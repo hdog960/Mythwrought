@@ -170,9 +170,27 @@ export async function openOrdinarySettlement(ports, scope, options = {}) {
   const settlement = await openOrdinarySettlementRoles(ports, scope, options);
   if (!['village','town'].includes(settlementClassForSite(scope?.site))) return settlement;
   const withHealer=await attachOrdinaryVillageHealer(ports,scope,options,settlement);
-  return attachRegisteredLibraries(ports,scope,options,withHealer);
+  const withInstitutions=await attachRegisteredLibraries(ports,scope,options,withHealer);
+  return attachReviewedGeneralStore(ports,scope,options,withInstitutions);
 }
 
+async function attachReviewedGeneralStore(ports,scope,{catalog,readCatalog,roads},settlement){
+  if(settlementClassForSite(scope?.site)!=='village')return settlement;
+  const world=ports.getWorld(),isCurrent=()=>ports.isCurrent()&&ports.getWorld()===world;
+  if(world?.seed!==scope.seed||!isCurrent())return settlement;
+  const {receipt:placement,paving,placementSha256,pavedStageSha256}=await inspectCombinedVillagePlacement({indexedDB:ports.indexedDB,identity:scope,isCurrent,includePaving:true});
+  const plots=paving&&isCurrent()?readVillageCohortPlacements(placement.request.evidence,placement.outcome):null;
+  if(!plots?.some(p=>p.canonicalId==='r2:general-store:mountain:small:01'||p.canonicalId==='r2:general-store:temperate:small:01'))return settlement;
+  const actualCatalog=catalog??await Promise.resolve().then(readCatalog).catch(()=>null);
+  const store=await import('./ordinary-reviewed-general-store.mjs').then(m=>m.openReviewedGeneralStore({...ports,isCurrent},{scope,placement,paving,placementSha256,pavedStageSha256},{roads,catalog:actualCatalog})).catch(()=>null);
+  if(!store||!isCurrent())return settlement;
+  const previous=settlement?.observe,trade=routeStockSettlementVenues([...(settlement?.isTradeAvailable&&settlement?.openCommerce?[settlement]:[]),store.venue]);
+  const descriptors=settlement?Object.getOwnPropertyDescriptors(settlement):{};
+  return Object.freeze(Object.defineProperties({}, {...descriptors,site:{enumerable:true,value:scope.site},isCurrent:{enumerable:true,value:isCurrent},
+    citizens:{enumerable:true,value:Object.freeze([...(settlement?.citizens??[]),store.citizen])},observe:{enumerable:true,value:()=>previous?.()??store.observe()},
+    commerce:{enumerable:true,get:()=>trade.commerce},commerceLabel:{enumerable:true,get:()=>trade.commerceLabel},
+    openCommerce:{enumerable:true,value:trade.openCommerce},isTradeAvailable:{enumerable:true,value:trade.isTradeAvailable}}));
+}
 async function attachRegisteredLibraries(ports,scope,{catalog,readCatalog,roads},settlement){
   const world=ports.getWorld(),isCurrent=()=>ports.isCurrent()&&ports.getWorld()===world;
   if(world?.seed!==scope.seed||!isCurrent())return settlement;

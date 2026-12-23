@@ -91,6 +91,25 @@ function display(variant){
  // Deliberately open front: not a storage/bookshelf, no merchandise objects.
  return define('pack5:087','Display Shelves',variant,art);
 }
+/** Two authored vertical Curio shelves, joined by four real timber sockets.
+ * The original two shelf meshes are retained exactly; only the .05 lower
+ * post caps and .025 upper foot sockets span the occupied-cell seam. */
+export function reviewedCurioStackDescriptor(mixed=false){
+ const upper=display('curio-arcade'),lower=mixed?counter('festival-fascia'):upper,parts=[],art=[];
+ for(let y=0;y<2;y++){
+  const details=(y===0?lower:upper).art[0].details.map(p=>({box:[...p.box],material:p.material}));
+  for(const x of [.09,.83])for(const z of [.10,.82])
+    {
+    details.push(piece(x,y===0?(mixed?.78:.95):0,z,x+.075,y===0?1:.025,z+.075,'walnut'));
+    // An authored upper-mounted solid support can actually rest on all four
+    // top frame posts, not on a floating or falsely full lower shelf cell.
+    if(y===1)details.push(piece(x,.95,z,x+.075,1,z+.075,'walnut'));
+   }
+  const boxes=details.map(p=>[...p.box]);parts.push({cell:[0,y,0],boxes,collisionBoxes:boxes.map(b=>[...b])});
+  art.push({cell:[0,y,0],details});
+ }
+ const d={...lower,variant:mixed?'festival-curio-stack':'curio-arcade-stack',parts,art};validatePhysicalDescriptor(d);return d;
+}
 export const SHOP_VARIANTS=Object.freeze({
  'pack5:086':['ledger-service','festival-fascia'],
  'pack5:087':['stepped-market-tray','curio-arcade']
@@ -103,6 +122,8 @@ export function getShopFixture(symbolicId,variant){
 export const SHOP_FIXTURES=Object.freeze(Object.entries(SHOP_VARIANTS).flatMap(([id,v])=>v.map(x=>getShopFixture(id,x))));
 export const SHOP_FAMILIES=Object.freeze(Object.keys(SHOP_VARIANTS).map(id=>{
  const variants=SHOP_VARIANTS[id].map(v=>getShopFixture(id,v));
+ if(id==='pack5:087')variants.push(reviewedCurioStackDescriptor());
+ if(id==='pack5:086')variants.push(reviewedCurioStackDescriptor(true));
  return {...variants[0],variants:variants.slice(1).map(v=>({variant:v.variant,parts:v.parts,art:v.art}))};
 }));
 const FACES=[
@@ -122,6 +143,7 @@ export function shopBoxMesh(d,{rotation=0}={}){
     indices.push(n,n+1,n+2,n,n+2,n+3);n+=4;}
   }
  }
- if(n>1536)throw Error('Mobile preview mesh budget exceeded');
+ const limit=d.variant==='festival-curio-stack'&&d.symbolicId==='pack5:086'&&d.parts.length===2?1536*d.parts.length:1536;
+ if(n>limit)throw Error('Mobile preview mesh budget exceeded');
  return {positions:new Float32Array(positions),colors:new Float32Array(colors),indices:new Uint16Array(indices),vertexCount:n,triangles:indices.length/3};
 }

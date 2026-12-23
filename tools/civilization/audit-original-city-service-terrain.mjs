@@ -1,3 +1,5 @@
+import {generalStoreSources,prepareReviewedGeneralStore} from '../../src/civilization/original-general-store.mjs';
+import {reviewedGeneralStoreStreet} from '../../src/civilization/ordinary-reviewed-general-store.mjs';
 import {institutionRoadIntermediatesClear} from './rank-local-road-outlets.mjs';
 import {prepareOrdinaryInstitutionHill,ordinaryTheaterHillDoorLanes} from '../../src/civilization/ordinary-theater-hill.mjs';
 import {readVillagePlacementSave,draftVillagePlacementStorage} from '../../src/civilization/placement-save-repair.mjs';
@@ -40,7 +42,7 @@ import { rankExactVillageFoundationCenters, scanVillageBearingTerrain, screenInd
 import { isOriginalModuleBlueprint, mountSettlementConstruction, originalModuleStaticPlacements, prepareSettlementMaterializer } from '../../src/civilization/settlement-materializer.mjs';
 import { discoverProceduralSettlementSite, readSettlementPlotBearing, settlementRegionContains } from '../../src/civilization/site-discovery.mjs';
 import { readOriginalTradeRouteTargets, tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
-import { findVillageConnection, scanVillageConnection, verifyPavedVillageConnections, hasWalkableSettlementEntrance } from '../../src/civilization/village-connection.mjs';
+import { findVillageConnection, scanVillageConnection, verifyPavedVillageConnections, hasWalkableSettlementEntrance, inspectWalkableSettlementEntrance } from '../../src/civilization/village-connection.mjs';
 import { inspectVillageGuestRooms } from '../../src/civilization/village-lodging.mjs';
 import { hearthPlotReservation, scanHearthPlot } from '../../src/civilization/village-plot.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
@@ -104,7 +106,20 @@ const townInstitutionProbe = selection.includes('--town-institution-probe');
 // The same exact r4 institution probe on a pristine stock Village, for a registered Village healers-house.
 const villageInstitutionProbe = selection.includes('--village-institution-probe');
 const institutionProbe = townInstitutionProbe || villageInstitutionProbe;
-const classification = villageInstitutionProbe ? 'village' : townTradeProbe || townModuleProbe || townInstitutionProbe || townShelterProbe ? 'town' :
+const storeBankOption=selection.find(v=>v.startsWith('--village-general-store-bank='));
+const villageGeneralStoreProbe=Boolean(storeBankOption);
+const storeBankRaw=storeBankOption&&await readFile(storeBankOption.slice('--village-general-store-bank='.length));
+const storeBank=storeBankRaw&&JSON.parse(storeBankRaw);
+let storeRetry;
+if(storeBank?.retry){const {path,sha256,origin}=storeBank.retry,raw=await readFile(path);assert.equal(createHash('sha256').update(raw).digest('hex'),sha256,'Changed causal merchant refusal evidence');const old=JSON.parse(raw),row=old.results.find(r=>r.canonicalId===storeBank.source.canonicalId&&r.sourceVersion===storeBank.source.sourceVersion),failure=row?.mountedRefusals?.find(r=>JSON.stringify(r.origin)===JSON.stringify(origin));
+ assert.deepEqual(old.site,storeBank.site);assert.equal(old.saveUnchanged,true);assert.equal(row.state,'exception');assert.equal(failure?.turns,0);assert.equal(failure?.reason,'Missing certified structural mount at '+origin.map((v,i)=>v+[2,4,3][i]).join(','));storeRetry=origin;
+}
+if(storeBank?.roadRetry){const {path,sha256,origin}=storeBank.roadRetry,raw=await readFile(path);
+ assert.deepEqual(origin,storeRetry,'Road diagnostic may not change the previously verified one-pose correction');assert.equal(createHash('sha256').update(raw).digest('hex'),sha256,'Changed exact road refusal evidence');
+ const old=JSON.parse(raw),row=old.results.find(r=>r.canonicalId===storeBank.source.canonicalId&&r.sourceVersion===storeBank.source.sourceVersion);
+ assert.deepEqual(old.site,storeBank.site);assert.equal(old.saveUnchanged,true);assert.equal(row.state,'exception');assert.equal(row.attempts,1);
+ assert.deepEqual(row.mountedRefusals,[{origin,turns:0,type:'AssertionError',reason:'Cold stock merchant entrance/road refused'}]);}
+const classification = villageInstitutionProbe || villageGeneralStoreProbe ? 'village' : townTradeProbe || townModuleProbe || townInstitutionProbe || townShelterProbe ? 'town' :
   !cityHearth && (serviceReport || villageHomeOption) ? 'village' : 'city';
 const siteOption = selection.find(value => value.startsWith(forestReport ? '--forest-clearing=' :
   '--' + classification + '-site='));
@@ -132,7 +147,7 @@ const minBaseY = minBaseYFlag ? Number(minBaseYFlag.match(/^--min-base-y=(\d+)$/
 const wideSurvey = Boolean(homeReport || wideCityOption);
 const ids = selection.filter(value => ![directoryOption, geometryManifestOption, orientationOption, turnReportOption, homeOption, villageHomeOption, forestOption, hearthOption, shelterOption, retainedOption,
   priorOption, siteOption, authoredTradeOption, diagnoseApproaches, wideCityOption, paveWorkplaces, reservedLotsOption,
-  terrainReachFlag, terrainCenterFlag, maxBaseYFlag, minBaseYFlag, sourceStageFlag,
+  terrainReachFlag, terrainCenterFlag, maxBaseYFlag, minBaseYFlag, sourceStageFlag,storeBankOption,
   '--capture-public-approach-course', '--bounded-footing', '--school-courses', '--civic-course', '--town-trade-probe', '--town-module-probe',
   '--town-institution-probe', '--village-institution-probe'].includes(value));
 const seed = Number(seedText), region = regionText?.split(',').map(Number);
@@ -148,7 +163,8 @@ assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && se
   Number(Boolean(wideCityOption)) + Number(schoolCourses) + Number(civicCourse) + Number(Boolean(paveWorkplaces)) +
   Number(Boolean(reservedLotsOption)) + Number(boundedFooting) + Number(capturePublicApproach) +
   Number(Boolean(terrainReachFlag)) + Number(Boolean(maxBaseYFlag)) + Number(Boolean(minBaseYFlag)) + Number(Boolean(terrainCenterFlag)) +
-  Number(townTradeProbe) + Number(townModuleProbe) + Number(townInstitutionProbe) + Number(villageInstitutionProbe) + Number(Boolean(sourceStageFlag)) &&
+  Number(townTradeProbe) + Number(townModuleProbe) + Number(townInstitutionProbe) + Number(villageInstitutionProbe) + Number(villageGeneralStoreProbe) + Number(Boolean(sourceStageFlag)) &&
+  (!villageGeneralStoreProbe || ids.length===1&&generalStoreSources.some(s=>s.canonicalId===ids[0])&&terrainReachFlag&&!institutionProbe&&!townTradeProbe&&!townModuleProbe&&!serviceReport&&!homeReport&&!priorReport&&!retainedReport&&!sourceStageFlag&&commonTurn===0&&storeBank?.site?.classification==='village') &&
   (!capturePublicApproach || ids.length === 1) &&
   (!sourceStageFlag || !priorReport && !retainedReport && sourceStageFlag.length > '--source-stage='.length) &&
   (!(schoolCourses || civicCourse) || classification === 'city' && !(schoolCourses && civicCourse)) &&
@@ -287,6 +303,7 @@ const { world } = retainedWorld ?? archivedSource ?? await createMountainV8Candi
   allowSurveyedFrontierFallback: true, allowRotatedStairFallback: true });
 const worldMilliseconds = Math.round(performance.now() - worldStarted);
 const site = discoverProceduralSettlementSite(world, ...region, alternateSite);
+if(villageGeneralStoreProbe){const sha=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');assert.deepEqual(site,storeBank.site,'Changed actual historical Village descriptor');assert.equal(sha(site),storeBank.siteSha256);assert.equal(storeBank.seed,seed);assert.equal(sha(storeBank.before),storeBank.beforeSha256);assert.deepEqual(readVillagePlacementSave(storage,seed,{includePack3:true}),storeBank.before,'Different actual six-bank pristine before');}
 assert.ok(site?.classification === classification && (!serviceBiome || site.biome === serviceBiome));
 const surveySite = terrainCenter ? { ...site, center: [terrainCenter[0], site.center[1], terrainCenter[1]] } : site;
 if (retainedReport) assert.deepEqual([retainedReport.builderHead, retainedReport.builderTree, retainedReport.seed, retainedReport.generator,
@@ -405,7 +422,8 @@ for (const canonicalId of ids) {
     shelterReport ? stable && isSettlementSizeEligible(classification, entry.size) : ['bathhouse', 'farm-barn', 'stable'].includes(entry.category));
   const auxiliary = scopedService || !serviceReport && site.biome === 'desert' && canonicalId.startsWith('r1:') &&
     ['bathhouse', 'farm-barn'].includes(entry?.category);
-  const tradeShop = ['bookshop', 'jeweler', 'tailor', 'butcher'].includes(entry?.category);
+  const generalSource=villageGeneralStoreProbe&&generalStoreSources.find(s=>s.canonicalId===canonicalId);
+  const tradeShop = ['bookshop', 'jeweler', 'tailor', 'butcher'].includes(entry?.category)||Boolean(generalSource);
   const classRole = representedSettlementFunctions(classification, [entry?.category])[0];
   const role = auxiliary ? 'auxiliary' : tradeShop ? 'commerce' : classRole ??
     ((townTradeProbe || institutionProbe) && isSettlementSizeEligible(classification, entry?.size) ?
@@ -414,7 +432,7 @@ for (const canonicalId of ids) {
   if (!source || entry?.biome !== site.biome || !(serviceReport ? eligibleScopedService :
     villageHomeOption ? reviewedHome && ['small', 'medium'].includes(entry.size) :
       townModuleProbe ? role === 'craft' && isSettlementSizeEligible(classification, entry.size) :
-        (villageInstitutionProbe ? isSettlementSizeEligible(classification, entry.size) : ['medium', 'large'].includes(entry.size)) && role)) {
+        (villageInstitutionProbe || villageGeneralStoreProbe ? isSettlementSizeEligible(classification, entry.size) : ['medium', 'large'].includes(entry.size)) && role)) {
     const result = { canonicalId, state: 'catalog-scope-refusal', biome: entry?.biome, size: entry?.size };
     results.push(result);
     rejectedBeforeRead++;
@@ -432,11 +450,16 @@ for (const canonicalId of ids) {
   // producer payload and its verified archive identity stay intact.
   const blueprint = producerId === canonicalId ? authoredBlueprint : { ...authoredBlueprint, id: canonicalId };
   const producer = producerId === canonicalId ? {} : { producerId };
-  let institution, contract, hearthEntry, homeTemplates, buildingOverlay, moduleCells;
+  let institution, contract, hearthEntry, homeTemplates, buildingOverlay, moduleCells,general;
   try {
     if (townModuleProbe && !isOriginalModuleBlueprint(blueprint)) throw Error('Expected an original Town craft module');
     if (institutionProbe && !isOriginalInstitutionBlueprint(blueprint)) throw Error('Expected an original ' + classification + ' institution');
-    if (scopedService) {
+    if(generalSource){
+      assert.deepEqual(storeBank.source,{canonicalId,sourceVersion,placementContractSha256:generalSource.placementSha256});assert.equal(sourceVersion,generalSource.sourceVersion);general=await prepareReviewedGeneralStore(blueprint,sourceVersion);assert(general);
+      contract=createTradeFixtureContract(blueprint,{sourceVersion,turns:0,maxFoundationCells:blueprint.voxels.filter(v=>v.kind==='foundation').length*4});
+      assert.equal(createHash('sha256').update(JSON.stringify(contract)).digest('hex'),generalSource.placementSha256);
+      assert.deepEqual([site.biome,storeBank.site.biome],[generalSource.biome,generalSource.biome]);
+    } else if (scopedService) {
       const binding = inn || scopedService.workday?.nativeBinding;
       const verified = brassfan ? scopedService.reception?.verifiedMovementTicks?.length === 2 &&
         scopedService.reception.verifiedMovementTicks.every(ticks => ticks > 0) :
@@ -582,7 +605,7 @@ for (const canonicalId of ids) {
   }) : [];
   if (retryModuleBatch) assert.ok(moduleCells?.length > MANUAL14_MAX_CELLS && contract.orientations.length === 1 &&
     moduleRetryOrigins.length > 0 && moduleRetryOrigins.length <= 4, 'Expected exact original module batch refusals');
-  const fixedOrigins = retained ? [retained.origin] : moduleRetryOrigins;
+  const fixedOrigins = retained ? [retained.origin] : general&&storeRetry?[storeRetry]:moduleRetryOrigins;
   const fixedPose = fixedOrigins.length > 0;
   const isFixedOrigin = origin => fixedOrigins.some(fixed => fixed.every((coordinate, axis) => coordinate === origin[axis]));
   if (!terrain && !fixedPose) {
@@ -649,7 +672,7 @@ for (const canonicalId of ids) {
         seenPlots.add(key);
         if (priorRefusals.has(key)) return 'retained-public-approach-refusal';
         promising.push(candidate);
-        return retained ? true : promising.length === 4;
+        return retained || general&&storeRetry ? true : promising.length === 4;
       },
     });
     let step = search.next();
@@ -831,6 +854,12 @@ for (const canonicalId of ids) {
           assert.ok(forward.ok && reverse.ok, JSON.stringify({ reason: 'original-shared-study-course', forward, reverse }));
           interiors.schoolCourses = { workday: { ...workday, outbound, returning }, study: { ...study, forward, reverse } };
         }
+      } else if(general){
+        const plot={canonicalId,sourceVersion,origin:plan.origin,turns:plan.turns};
+        const [workday]=inspectVillageWorkplaces(cold,[plot],[general.role]);assert(workday?.publicCell,'Mounted merchant workplace and exact fixtures/route refused');
+        const transform=tradePlacementTransform(blueprint,plan),local=generalSource.key==='highcrag-exchange'?[[6,2,1],[7,2,1],[8,2,1],[8,2,2]]:[[6,2,1],[6,2,2],[6,2,3],[6,2,4]],course=local.map(at=>{const [x,feet,z]=transform(at);return {x,feet,z};});
+        const forward=traverseRetainedDescent(cold,course),reverse=traverseRetainedDescent(cold,course.toReversed());assert(forward.ok&&reverse.ok,'Mounted public source corridor refused');
+        interiors={role:'shopkeeper',nativeWorkday:{route:workday.route,publicCell:workday.publicCell,fixtures:general.role.fixtures,sourceOwnedUpper:general.skip,lanternMoves:general.moves,lanternSupports:general.supports},publicCourse:{forward,reverse}};
       } else if (isOriginalModuleBlueprint(blueprint)) interiors = verifyOriginalModuleNavigation(cold, blueprint, plan);
       else if (Array.isArray(blueprint.voxels)) {
         const at = tradePlacementTransform(blueprint, plan);
@@ -844,7 +873,7 @@ for (const canonicalId of ids) {
         ...(candidate.footingFills?.length && { footingFills: candidate.footingFills, totalFoundationCells: candidate.totalFoundationCells }),
         stageSha256: createHash('sha256').update(stage.record).digest('hex'), mountedEntrances: plan.entrances, interiors, ...capturedApproach };
       if (retained) assert.equal(placementEvidence.stageSha256, retained.stageSha256, 'Retained placement bytes changed before road qualification');
-      if (shelterReport || retainedWorkplace || inn || paveWorkplaces || townModuleProbe || institutionProbe) {
+      if (shelterReport || retainedWorkplace || inn || paveWorkplaces || townModuleProbe || institutionProbe || villageGeneralStoreProbe) {
         const scopedRoad = prepareScopedAccess(cold, readback.storage, survey, candidate, expandedManual14Store, hill);
         if (hill) {
           assert.ok(scopedRoad.ok && consecutiveVillageRoadStages(stage.record,scopedRoad.record,stage.scope),JSON.stringify({state:scopedRoad.state??"nonconsecutive-institution-road-banks",counts:scopedRoad.counts}));
@@ -860,9 +889,31 @@ for (const canonicalId of ids) {
           verifyOriginalInstitution(reopened.world,blueprint,institution,plan,hearthsDoorCrossing);
           assert.ok(hill.current(),'Institution hill deadline or source changed');
         }
+        if(general){
+          assert(scopedRoad.ok&&consecutiveVillageRoadStages(stage.record,scopedRoad.record,stage.scope),'Merchant road did not stage');
+          const paved=openVillagePlacementStage(scopedRoad.record,stage.scope).stage,bank=draftVillagePlacementStorage(seed,paved.staged),reopened=openM2World(bank,planM2WorldChoice(seedText));
+          assert.equal(reopened.source,'primary');mountSettlementConstruction(reopened.world,bank,{allowCompactPack1:true,includePack3:true,expandedManual14Store});
+          const plot={canonicalId,sourceVersion,origin:plan.origin,turns:plan.turns},roads=paved.road.map(row=>row.at.join(','));
+          const streetOk=reviewedGeneralStoreStreet(reopened.world,stage.scope,plot,roads);
+          const roomOk=streetOk&&inspectVillageWorkplaces(reopened.world,[plot],[general.role]).length===1;
+          if(!streetOk||!roomOk){
+            const w=reopened.world,entry=plan.entrances[0];
+            const diagnostic={state:'refused-read-only-stage',authority:false,scope:stage.scope,plot,entrance:entry,approaches:candidate.approaches,
+              placementSha256:createHash('sha256').update(stage.record).digest('hex'),pavingSha256:createHash('sha256').update(scopedRoad.record).digest('hex'),
+              stockMountedCourse:inspectWalkableSettlementEntrance(w,candidate,entry),streetOk,roomOk,
+              roadRows:paved.road.map(row=>({...row,actualBlock:w.get(...row.at),actualPack2State:w.getPack2State?.(...row.at)})),
+              doorCells:[0,1,2].map(dy=>{const at=[entry.at[0],entry.at[1]+dy,entry.at[2]];return{at,block:w.get(...at),pack2:w.getPack2State?.(...at)};}),
+              thresholdFloor:w.manual14Layer?.get([entry.at[0],entry.at[1]-1,entry.at[2]])?.shape?.collisionBoxes,
+              stockBodyHeights:[-1,-.5,0,.5,1].map(dy=>{const[x,y,z]=entry.at,feet=y+dy;return{feet,bodyClear:!collides(w,x+.5,feet,z+.5),grounded:collides(w,x+.5,feet-.002,z+.5)};}),
+              placement:stage.record,paving:scopedRoad.record};
+            await writeFile(artifact+'.unaccepted-merchant-cold-diagnostic.json',JSON.stringify(diagnostic)+'\n',{flag:'wx'});
+          }
+          assert(streetOk,'Cold stock merchant entrance/road refused');
+          assert(roomOk,'Cold stock merchant room route refused');
+        }
         if (scopedRoad.ok) {
           await writeFile(artifact + (shelterReport ? '.shelter.json' : inn ? '.inn.json' : townModuleProbe ? '.module.json' :
-            institutionProbe ? '.institution.json' : '.workplace.json'),
+            villageGeneralStoreProbe ? '.general-store.json' : institutionProbe ? '.institution.json' : '.workplace.json'),
             JSON.stringify({ placement: stage.record, paving: scopedRoad.record }) + '\n', { flag: 'wx' });
           if(hill)placementEvidence.institutionRoad=scopedRoad.institutionRoad;
           placementEvidence.pavedStageSha256 = createHash('sha256').update(scopedRoad.record).digest('hex');

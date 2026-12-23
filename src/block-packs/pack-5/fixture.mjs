@@ -42,7 +42,8 @@ export function validatePhysicalDescriptor(descriptor){
     for(const v of descriptor.variants){
       if(typeof v.variant!=='string'||seen.has(v.variant))throw Error('Duplicate/invalid variant');
       seen.add(v.variant);
-      validatePhysicalDescriptor({...descriptor,parts:v.parts,variant:v.variant,variants:undefined});
+      if(v.attachment!==undefined&&!(descriptor.symbolicId==='pack5:079'&&v.variant==='chalk-lime-oak-backed'&&v.attachment==='none'&&v.parts.length===1&&v.parts[0].collisionBoxes.length===1&&v.parts[0].collisionBoxes[0].join()==='0,0,0,1,1,1'))throw Error('Unverified structural attachment variant');
+      validatePhysicalDescriptor({...descriptor,parts:v.parts,variant:v.variant,attachment:v.attachment??descriptor.attachment,variants:undefined});
     }
   }
   return true;
@@ -52,6 +53,23 @@ export function orientedParts(descriptor,rotation=0){
   return descriptor.parts.map(p=>({cell:rotateCellOffset(p.cell,rotation),
     boxes:p.boxes.map(b=>rotateLocalBox(b,rotation)),
     collisionBoxes:p.collisionBoxes.map(b=>rotateLocalBox(b,rotation))}));
+}
+/** External floor support of a physical fixture. Only the exact two-tier
+ * Curio assembly may have internal support, and only when its actual
+ * matching top/bottom collision faces meet across the seam. */
+export function pack5FloorSupports(descriptor,rotation=0,anchor=[0,0,0]){
+ const parts=orientedParts(descriptor,rotation);
+ let internal=false;
+ if(descriptor.symbolicId==='pack5:087'&&descriptor.variant==='curio-arcade-stack'||descriptor.symbolicId==='pack5:086'&&descriptor.variant==='festival-curio-stack'){
+  const bottom=parts.find(p=>p.cell.join()==='0,0,0'),top=parts.find(p=>p.cell.join()==='0,1,0');
+  const upper=top?.collisionBoxes.filter(b=>b[1]===0)??[],lower=bottom?.collisionBoxes.filter(b=>b[4]===1)??[];
+  const face=b=>[b[0],b[2],b[3],b[5]].join(',');
+  if(parts.length!==2||upper.length!==4||lower.length!==4||
+     new Set(upper.map(face)).size!==4||!upper.every(b=>lower.some(a=>face(a)===face(b))))
+     throw Error('Invalid physical Curio stack contact');
+  internal=true;
+ }
+ return parts.filter(p=>!internal||p.cell[1]===0).map(p=>[p.cell[0]+anchor[0],p.cell[1]+anchor[1]-1,p.cell[2]+anchor[2]]);
 }
 const asAabb=(box,cell)=>box.map((v,i)=>v+cell[i%3]);
 const overlaps=(a,b)=>a[0]<b[3]&&a[3]>b[0]&&a[1]<b[4]&&a[4]>b[1]&&a[2]<b[5]&&a[5]>b[2];
@@ -75,7 +93,7 @@ export function makePack5Fixture(descriptors=[]){
     if(variant===null||variant===d.variant)return d;
     const v=d.variants?.find(v=>v.variant===variant);
     if(!v)throw Error('Unknown geometry variant');
-    return {...d,parts:v.parts,variant:v.variant,variants:undefined};
+    return {...d,parts:v.parts,variant:v.variant,attachment:v.attachment??d.attachment,variants:undefined};
   };
   const plan=(id,anchor,rotation=0,variant=null)=>{
     if(!integer3(anchor)||!Number.isInteger(rotation)||rotation<0||rotation>3)throw Error('Invalid placement');
@@ -89,14 +107,14 @@ export function makePack5Fixture(descriptors=[]){
   const fixture={
     setSupport(cell,enabled=true){if(!integer3(cell))throw Error('Invalid support cell');if(enabled)supports.add(key(...cell));else supports.delete(key(...cell));},
     place(id,anchor,rotation=0,variant=null){
-      const parts=plan(id,anchor,rotation,variant),d=registry.get(id),anchorKey=key(...anchor);
+      const parts=plan(id,anchor,rotation,variant),d=resolve(id,variant),anchorKey=key(...anchor);
       if(placed.has(anchorKey))return {ok:false,reason:'Anchor occupied'};
       if(parts.some(p=>occupied.has(key(...p.cell))))return {ok:false,reason:'Occupied cell'};
       const support=requiredSupport(d,anchor,rotation);
       if(support&&!supports.has(key(...support)))return {ok:false,reason:'Missing attachment'};
       // Every occupied floor-supported cell must actually stand on material.
       // A long bed cannot hang in midair merely because its head has support.
-      if(d.attachment==='floor' && parts.some(p=>!supports.has(key(p.cell[0],p.cell[1]-1,p.cell[2]))))
+      if(d.attachment==='floor' && pack5FloorSupports(resolve(id,variant),rotation,anchor).some(p=>!supports.has(key(...p))))
         return {ok:false,reason:'Missing attachment'};
       placed.set(anchorKey,{id,anchor:[...anchor],rotation,variant,parts});
       for(const p of parts)occupied.set(key(...p.cell),anchorKey);

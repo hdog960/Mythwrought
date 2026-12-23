@@ -81,7 +81,7 @@ function verifyPhysicalRecords(world, rows, read, {externalCell=null,externalBac
  function solidAt(at){
   const own=read(at);
   if(own)return own.shape.collisionBoxes.length>0;
-  if(world.pack5Layer?.firedBrickBackingAt?.(at)||externalBacking?.(at)===true)return true;
+  if(world.pack5Layer?.firedBrickBackingAt?.(at)||world.pack5Layer?.structuralFloorBackingAt?.(at)||externalBacking?.(at)===true)return true;
   if(world.pack3Runtime?.get?.(at))
    return Boolean(world.pack3Runtime.readShape(...at)?.boxes?.length);
   const id=world.get(...at);

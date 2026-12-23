@@ -1,0 +1,64 @@
+import {createManual14Layer} from '../src/builder-assets/manual14-layer.mjs';import {createPack5ConstructionLayer} from '../src/pack5-integration/construction-layer.mjs';import {resolveManualFivePackAsset} from '../src/builder-assets/manual-five-pack.mjs';import {BLOCK} from '../src/voxel.mjs';
+import test from 'node:test';import assert from 'node:assert/strict';
+import {generalStoreSources,prepareReviewedGeneralStore} from '../src/civilization/original-general-store.mjs';
+import {readReviewedGeneralStore} from '../src/civilization/ordinary-reviewed-general-store.mjs';
+import {reviewedGeneralStoreWares} from '../src/civilization/original-shop-wares.mjs';
+import {deliveryStockForPolicy,merchantRestockQuantity} from '../src/age-of-discovery/commerce-settlement.mjs';
+import {priceQuote} from '../src/age-of-discovery/commerce-quote.mjs';
+import {redwashTerms} from '../src/civilization/redwash-stock-commerce.mjs';
+import {reviewedCurioStackDescriptor,getShopFixture,shopBoxMesh} from '../src/block-packs/pack-5/shop-workshop.mjs';
+import {pack5FloorSupports} from '../src/block-packs/pack-5/fixture.mjs';
+test('exact approved daily goods buy120 sell80 and stock8 only after a new completed shift; no generic source claims',async()=>{
+ for(const s of generalStoreSources){const d=deliveryStockForPolicy(s.stockPolicyRevision),ware=reviewedGeneralStoreWares.find(w=>w.canonicalId===s.canonicalId);
+  assert.deepEqual(d,{canonicalId:s.canonicalId,itemId:s.itemId,capacity:8,dailyTopUp:true});assert.equal(ware.item.id,s.itemId);
+  const terms={...redwashTerms,itemId:d.itemId,merchantId:s.canonicalId,stockCapacity:8,stockPolicyRevision:s.stockPolicyRevision,stock:7,revision:0,quantity:1};
+  assert.equal(priceQuote({...terms,side:'buy'},()=>true).unitUnits,120);
+  assert.equal(priceQuote({...terms,side:'sell'},()=>true).unitUnits,80);
+  assert.equal(merchantRestockQuantity(terms,0,0,0),0);
+  assert.equal(merchantRestockQuantity(terms,0,0,1),8);
+  assert.equal(merchantRestockQuantity(terms,3,1,1),0);
+  assert.equal(merchantRestockQuantity(terms,3,1,2),5);
+  assert.equal(await prepareReviewedGeneralStore({id:s.canonicalId,category:'general-store',biome:s.biome,size:'small'},s.sourceVersion),null);
+ }
+ assert.equal(await readReviewedGeneralStore({},null,[],null,()=>false),null);
+});
+test('mixed Festival counter and Curio upper retain both original geometries and real contact at four rotations',()=>{
+ const d=reviewedCurioStackDescriptor(true);assert.equal(d.symbolicId,'pack5:086');assert.equal(d.variant,'festival-curio-stack');
+ const base=getShopFixture('pack5:086','festival-fascia'),top=getShopFixture('pack5:087','curio-arcade');
+ assert.deepEqual(d.parts[0].boxes.slice(0,base.parts[0].boxes.length),base.parts[0].boxes);
+ assert.deepEqual(d.parts[1].boxes.slice(0,top.parts[0].boxes.length),top.parts[0].boxes);
+ for(let r=0;r<4;r++){assert.deepEqual(pack5FloorSupports(d,r),[[0,-1,0]]);assert.equal(shopBoxMesh(d,{rotation:r}).vertexCount,1656);}
+});
+
+test('front stock fixture has four real physical top contacts directly below the creator-approved oak lantern support',()=>{
+ const wood=new Set(),world={seed:42,get(x,y,z){return y===1&&(x===2||x===9)&&z===3?BLOCK.STONE:wood.has([x,y,z].join(','))?BLOCK.WOOD:BLOCK.AIR;}};
+ const pack=createPack5ConstructionLayer(world);world.pack5Layer=pack;const manual=createManual14Layer(world);world.manual14Layer=manual;
+ for(const [x,asset,variant] of [[2,'pack5:087','curio-arcade-stack'],[9,'pack5:086','festival-curio-stack']]){
+  assert(pack.place(asset,[x,2,3],2,variant).ok);const geometry=resolveManualFivePackAsset(asset,{variant,orientation:2});
+  assert.equal(geometry.collisionBoxes.filter(b=>b[4]===2&&b[1]>=1.95&&b[3]-b[0]>.07&&b[5]-b[2]>.07).length,4);
+  const lantern={at:[x,5,3],asset:'pack4:037',numericId:167,orientation:0};
+  assert.throws(()=>manual.placeMany([lantern]),/Missing certified structural mount/);wood.add([x,4,3].join(','));
+  assert.equal(manual.placeMany([lantern]),1);assert.equal(manual.get(lantern.at).numericId,167);
+ }
+});
+
+import {reviewedGeneralStoreStreet} from '../src/civilization/ordinary-reviewed-general-store.mjs';
+import {groundCell} from '../src/block-packs/pack-2/ground.mjs';
+test('merchant road uses actual Highcrag full mounted floor and stock entrance and rejects blocked or foreign pavers',()=>{
+ const source=generalStoreSources[1],plot={canonicalId:source.canonicalId,sourceVersion:source.sourceVersion,origin:[4856,9,8170],turns:0};
+ const scope={site:'civ:surface-v1:1518278573:6:10',seed:1518278573},cobble=groundCell(71,0);
+ const keys=new Set(['4862,9,8168','4862,9,8167']),foreign=new Set();let closed=false;
+ const world={seed:scope.seed,get(x,y,z){if(closed&&x===4862&&z===8170&&y>=11&&y<=12)return BLOCK.STONE;
+  if(keys.has([x,y,z].join(',')))return 71;return y<=9?BLOCK.STONE:BLOCK.AIR;},
+  getPack2State(...at){const k=at.join(',');return keys.has(k)&&!foreign.has(k)?cobble:null;}};
+ const layer=createManual14Layer(world);world.manual14Layer=layer;world.manual14Collision=layer.collision;
+ const slab=resolveManualFivePackAsset('pack1:005',{variant:'lower',orientation:0});
+ layer.placeMany([8170,8171].map(z=>({asset:'pack1:005',numericId:slab.numericId,variant:'lower',orientation:0,at:[4862,10,z]})));
+ assert.equal(reviewedGeneralStoreStreet(world,scope,plot,[...keys]),true);
+ closed=true;assert.equal(reviewedGeneralStoreStreet(world,scope,plot,[...keys]),false);closed=false;
+ layer.remove([4862,10,8170]);layer.remove([4862,10,8171]);
+ layer.placeMany([8170,8171].map(z=>({asset:'pack1:007',numericId:15,orientation:0,at:[4862,10,z]})));
+ assert.equal(reviewedGeneralStoreStreet(world,scope,plot,[...keys]),true);
+ assert.equal(reviewedGeneralStoreStreet(world,scope,{...plot,sourceVersion:'0'.repeat(64)},[...keys]),false);
+ keys.clear();assert.equal(reviewedGeneralStoreStreet(world,scope,plot,['4862,9,8168','4862,9,8167']),false);
+});

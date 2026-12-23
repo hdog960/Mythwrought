@@ -1,3 +1,4 @@
+import {biome130Block} from '../biome130-registry.mjs';
 import {markMobSourceMutation} from '../mobs/source-edit-epoch.mjs';
 /**
  * Opt-in builder construction layer for the 18 REAL physical Pack 5 families.
@@ -11,7 +12,7 @@ import {WORLD_MIN_Y,WORLD_MAX_Y} from '../depth.mjs';
 import {PHYSICAL_MAX_Y,UPPER_MIN_Y} from '../world-height.mjs';
 import {pack2ShapeOf} from '../pack2-integration.mjs';
 import {buildPack5UpperSections,pack5UpperMesh,Pack5UpperIndex} from './upper-sections.mjs';
-import {makePack5Fixture,orientedParts,rotateCellOffset} from '../block-packs/pack-5/fixture.mjs';
+import {makePack5Fixture,orientedParts,rotateCellOffset,pack5FloorSupports} from '../block-packs/pack-5/fixture.mjs';
 import {PACK5_BUILDER_FAMILIES,PACK5_BUILDER_CATALOG,resolvePack5BuilderAsset} from './catalog.mjs';
 
 export const PACK5_BUILDER_SIDECAR='mythwrought.pack5.builder-layer.v1';
@@ -34,8 +35,22 @@ function firedBrickBackingAt(fixture,cell){
     offset(record.anchor,part.cell).every((coordinate,axis)=>coordinate===cell[axis])&&fullCollision(part.collisionBoxes));
 }
 
+const sandstoneFloorId='pack5:081',sandstoneFloorVariant='moonwoven-glaze-sandstone-backed';
+const isSandstoneFloor=(symbolicId,variant)=>symbolicId===sandstoneFloorId&&variant===sandstoneFloorVariant;
+function actualWindSandstone(world,cell){
+ const source=biome130Block('biome130:006');
+ return world.get(...cell)===source.blockId&&source.solid===true&&fullCollision(source.boxes);
+}
+function structuralFloorBackingAt(fixture,world,cell){
+ const row=fixture.cell(cell);
+ if(!row||!isSandstoneFloor(row.symbolicId,row.variant)||cellKey(row.anchor)!==cellKey(cell)||
+    !actualWindSandstone(world,[cell[0],cell[1]-1,cell[2]]))return false;
+ const {descriptor}=resolvePack5BuilderAsset(row.symbolicId,row.variant);
+ return descriptor.attachment==='floor'&&descriptor.parts.length===1&&fullCollision(descriptor.parts[0].collisionBoxes);
+}
+const coupledBackingRow=row=>row?.[3]===PACK5_FIRED_BRICK||isSandstoneFloor(row?.[3],row?.[5]);
 function attachmentCells(descriptor,anchor,rotation,parts){
-  if(descriptor.attachment==='floor')return parts.map(part=>[part.cell[0],part.cell[1]-1,part.cell[2]]);
+  if(descriptor.attachment==='floor')return pack5FloorSupports(descriptor,rotation,anchor);
   if(descriptor.attachment==='ceiling')return [offset(anchor,[0,1,0])];
   if(descriptor.attachment==='wall')return [offset(anchor,rotateCellOffset([0,0,-1],rotation))];
   return [];
@@ -102,8 +117,9 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
   const supportsFor=(into,descriptor,anchor,rotation,parts)=>{
     const need=attachmentCells(descriptor,anchor,rotation,parts);
     if(need.some(cell=>world.ownsForgottenDepthsConstructionCell?.(...cell)))return false;
-    for(const cell of need)into.setSupport(cell,supportSolid(cell));
-    return need.every(supportSolid);
+    const supported=cell=>isSandstoneFloor(descriptor.symbolicId,descriptor.variant)?withinHost(cell)&&actualWindSandstone(world,cell):supportSolid(cell);
+    for(const cell of need)into.setSupport(cell,supported(cell));
+    return need.every(supported);
   };
   const attempt=(into,id,anchor,rotation=0,variant=null,playerBox=null)=>{
     if(!validCell(anchor)||!Number.isInteger(rotation)||rotation<0||rotation>3)
@@ -151,6 +167,7 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
     },
     cell(cell){return fixture.cell(cell);},
     firedBrickBackingAt(cell){return firedBrickBackingAt(fixture,cell);},
+    structuralFloorBackingAt(cell){return structuralFloorBackingAt(fixture,world,cell);},
     place(id,anchor,rotation=0,variant=null,{playerBox=null}={}){
       if(fixture.count()>=PACK5_BUILDER_MAX_INSTANCES)
         return {ok:false,reason:'Pack 5 builder instance budget reached'};
@@ -164,7 +181,7 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
     },
     remove(cell){
       const record=fixture.cell(cell);if(!record)return false;
-      if(firedBrickBackingAt(fixture,cell)&&world.manual14Layer?.supportsLegacyCell?.(cell))return false;
+      if((firedBrickBackingAt(fixture,cell)||structuralFloorBackingAt(fixture,world,cell))&&world.manual14Layer?.supportsLegacyCell?.(cell))return false;
       const prior=record.anchor[1]>=UPPER_MIN_Y?record:null;
       const removed=fixture.remove(cell);
       if(removed)fixtureChanged();
@@ -303,15 +320,15 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
       let restoredManual14;
       try{
         if(mountManual14){
-          for(const row of snapshot.entries)if(row?.[3]===PACK5_FIRED_BRICK)placeRow(row);
+          for(const row of snapshot.entries)if(coupledBackingRow(row))placeRow(row);
           // This projection only exposes the validated independent masonry while the coupled save is prepared.
           restoredManual14=mountManual14({occupied:cell=>Boolean(replacement.cell(cell)),
-            backing:cell=>firedBrickBackingAt(replacement,cell)});
+            backing:cell=>firedBrickBackingAt(replacement,cell)||structuralFloorBackingAt(replacement,world,cell)});
           world.manual14Layer=restoredManual14.layer;
         }
-        for(const row of snapshot.entries)if(!mountManual14||row?.[3]!==PACK5_FIRED_BRICK)placeRow(row);
-        for(const row of readRows())if(row.symbolicId===PACK5_FIRED_BRICK&&
-          world.manual14Layer?.supportsLegacyCell?.(row.anchor)&&!firedBrickBackingAt(replacement,row.anchor))
+        for(const row of snapshot.entries)if(!mountManual14||!coupledBackingRow(row))placeRow(row);
+        for(const row of readRows())if((row.symbolicId===PACK5_FIRED_BRICK||isSandstoneFloor(row.symbolicId,row.variant))&&
+          world.manual14Layer?.supportsLegacyCell?.(row.anchor)&&!firedBrickBackingAt(replacement,row.anchor)&&!structuralFloorBackingAt(replacement,world,row.anchor))
           throw Error('The saved masonry supports a mounted Pack 1/4 object');
         if(upperEnabled)publishUpper(buildPack5UpperSections(replacement.snapshot().entries));
         fixture=replacement;

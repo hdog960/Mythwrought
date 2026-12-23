@@ -30,6 +30,7 @@ const gardenCourtId='r4:healers-house:temperate:medium:01';
 const approvedGardenCourtRows=new WeakSet();
 const approvedVillageHealerRows=new WeakSet();
 const approvedVillageCivicClerkRows=new WeakSet();
+const approvedReviewedGeneralStoreRows=new WeakSet();
 const approvedResidenceRows=new WeakMap();
 const rootlanternId='r1:stable:enchanted-forest:medium:002';
 const verifiedStableRows=new WeakMap();
@@ -71,6 +72,11 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
     const {villageCivicHallSources}=await import('../../src/civilization/original-civic-hall.mjs');
     for(const entry of entries)if(villageCivicHallSources.some(source=>source.canonicalId===entry.canonicalId))
       assert(approvedVillageCivicClerkRows.has(entry),'Small Village Civic Hall requires a typed actual two-site clerk owner writer');
+  }
+  if(!candidateOnly){
+    const {generalStoreSources}=await import('../../src/civilization/original-general-store.mjs');
+    for(const entry of entries)if(generalStoreSources.some(source=>source.canonicalId===entry.canonicalId))
+      assert(approvedReviewedGeneralStoreRows.has(entry),'Reviewed general store requires typed actual two-site staffed purchase, sale and replenishment');
   }
   if(!candidateOnly){
     const {registeredLibrarySources}=await import('../../src/civilization/ordinary-registered-library.mjs');
@@ -293,6 +299,13 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
       const pins=await verifyReviewedVillageCivicClerk({entry,prefab,sites,artifacts:review.villageCivicClerkArtifacts,readArtifact:review.readStaffedArtifact});
       recordRole(row,pins);approvedVillageCivicClerkRows.add(row);
+    }
+    const {generalStoreSources}=await import('../../src/civilization/original-general-store.mjs');
+    if(generalStoreSources.some(source=>source.canonicalId===entry.canonicalId)){
+      const {verifyReviewedGeneralStore}=await import('./reviewed-general-store.mjs');
+      assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
+      const pins=await verifyReviewedGeneralStore({entry,prefab,sites,artifacts:review.reviewedGeneralStoreArtifacts,readArtifact:review.readStaffedArtifact});
+      recordRole(row,pins);approvedReviewedGeneralStoreRows.add(row);
     }
     if(entry.canonicalId===snowCivicHallId){
       const {verifyReviewedSnowCivicHall}=await import('./reviewed-snow-civic-hall.mjs');

@@ -40,6 +40,12 @@ export const fourWindsWares = Object.freeze([
     Object.freeze({ id: 'artifice:material:wool-winter-coat', name: 'Wool Winter Coat', stackMax: 16 })),
 ]);
 
+// Exact smallest two-source general-store ware declarations. Source geometry
+// and a genuine live workday remain independently required.
+export const reviewedGeneralStoreWares=Object.freeze([
+ Object.freeze({canonicalId:'r2:general-store:temperate:small:01',policy:'adventure:ad6:hearthlane-dried-produce-daily-v1',item:sunbarterWesternProduceWare.item,capacity:8,dailyTopUp:true}),
+ Object.freeze({canonicalId:'r2:general-store:mountain:small:01',policy:'adventure:ad6:highcrag-provisions-daily-v1',item:switchbackMountainProvisionsWare.item,capacity:8,dailyTopUp:true})
+]);
 // Each original shop or stall owns its workday stock. Both bookshops have travel shelves.
 export const originalShopWares = Object.freeze([
   Object.freeze({ canonicalId: 'r2:bookshop:desert:medium:04', policy: 'adventure:ad6:ochreprint-workday-v1',
@@ -59,4 +65,5 @@ export const originalShopWares = Object.freeze([
   switchbackCliffWoolWare,
   switchbackMountainProvisionsWare,
   ...fourWindsWares,
+  ...reviewedGeneralStoreWares,
 ]);

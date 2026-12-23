@@ -1,3 +1,4 @@
+import {prepareReviewedGeneralStore,generalStoreSources} from './original-general-store.mjs';
 import {planSnowTreeClearance} from './prestige-snow-bearing.mjs';
 import {prepareAuthoredStageStairs, requiresAuthoredStageStairs} from './authored-stage-stair-receiving.mjs';
 import {rederiveOrdinaryInstitutionHill,rederiveOrdinaryTheaterHill} from './ordinary-theater-hill.mjs';
@@ -487,6 +488,10 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
     if (!blueprint) throw Error('The original catalog did not admit ' + plan.canonicalId);
     if(requiresAuthoredStageStairs(blueprint)){
       if(!await prepareAuthoredStageStairs(blueprint,plan.sourceVersion))throw new SettlementLayoutRefusal('Unverified authored stage stairs');
+      requireCurrent();
+    }
+    if(generalStoreSources.some(s=>s.canonicalId===blueprint.id)){
+      if(!await prepareReviewedGeneralStore(blueprint,plan.sourceVersion))throw new SettlementLayoutRefusal('Unreviewed general-store fixture source');
       requireCurrent();
     }
     if (blueprint.category === 'theater' && blueprint.voxels?.some(cell => cell.material === 'pack5:086' && !cell.physicalVariant)) {

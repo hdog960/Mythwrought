@@ -1,8 +1,9 @@
+import {biome130Block} from '../../biome130-registry.mjs';
 /** Pack 5 M1 candidate surfaces. Source-only; never registers gameplay block IDs. */
 import {validatePhysicalDescriptor,rotateLocalBox} from './fixture.mjs';
 const b=(x0,y0,z0,x1,y1,z1,material)=>({box:[x0,y0,z0,x1,y1,z1],material});
 const MAT=Object.freeze({
-  lime:[0.89,0.86,0.74,1],chalk:[0.97,0.95,0.85,1],pearl:[0.82,0.87,0.82,1],sage:[0.55,0.67,0.57,1],
+  windSandstone:[...biome130Block('biome130:006').palette[0],1],oak:[.72,.52,.31,1],lime:[0.89,0.86,0.74,1],chalk:[0.97,0.95,0.85,1],pearl:[0.82,0.87,0.82,1],sage:[0.55,0.67,0.57,1],
   terra:[0.69,0.30,0.21,1],baked:[0.79,0.43,0.30,1],burnt:[0.43,0.20,0.20,1],mortar:[0.71,0.59,0.47,1],
   cream:[0.89,0.81,0.60,1],teal:[0.18,0.48,0.51,1],gold:[0.80,0.60,0.26,1],ink:[0.23,0.35,0.48,1],
   grout:[0.43,0.46,0.43,1],glaze:[0.63,0.77,0.76,1]
@@ -34,6 +35,17 @@ const plaster=(kind)=>{
   }else throw Error('Unknown stucco variant');
   return desc('pack5:079','Plaster & Stucco','wall',kind,art,[[.025,.025,.025,.975,.975,kind==='chalk-lime'?.141:.164]]);
 };
+/** Standalone originally authored plaster wall, with the creator's oak
+ * backing in the SAME voxel. Normal wall cladding remains unchanged. */
+export function reviewedSolidChalkLimeDescriptor(){
+ const base=plaster('chalk-lime'),shift=.859;
+ const art=[b(0,0,0,1,1,.884,'oak'),...base.art.map(({box,material})=>{
+  const at=[...box];at[2]+=shift;at[5]+=shift;return {box:at,material};
+ })];
+ // The wood and plaster form an honest structural cube; no surrounding
+ // cell is claimed or moved. Preserve the original chalk relief geometry.
+ return desc('pack5:079','Plaster & Stucco','none','chalk-lime-oak-backed',art,[[0,0,0,1,1,1]]);
+}
 function brick(kind){
   const art=[b(.03,0,.03,.97,1,.895,'mortar'),b(0,0,.895,1,1,.91,'mortar')];
   if(kind==='hearth-running-bond'){
@@ -107,6 +119,16 @@ function tiles(kind){
   // Walkable thin coverage: bounded thickness, not a pretend one-meter cube.
   return desc('pack5:081','Ceramic Interior Floor Tiles','floor',kind,art,[[0,.015,0,1,kind==='sunburst-encaustic'?.15:.128,1]]);
 }
+/** The approved original Moonwoven floor is a floor cell, not a thin item
+ * hovering under a higher authored walking/bench plane. Retain the thin tile
+ * relief atop its same-cell actual Wind-carved Sandstone solid substrate. */
+export function reviewedMoonwovenSandstoneFloorDescriptor(){
+ const base=tiles('moonwoven-glaze'),shift=.872;
+ const art=[b(0,0,0,1,shift+.015,1,'windSandstone'),...base.art.map(({box,material})=>{
+  const at=[...box];at[1]+=shift;at[4]+=shift;return {box:at,material};
+ })];
+ return desc('pack5:081','Ceramic Interior Floor Tiles','floor','moonwoven-glaze-sandstone-backed',art,[[0,0,0,1,1,1]]);
+}
 export const PACK5_SURFACE_VARIANTS=Object.freeze({
  'pack5:079':['chalk-lime','hand-troweled'],
  'pack5:080':['hearth-running-bond','kiln-soldier-course'],
@@ -120,7 +142,9 @@ export function getPack5Surface(symbolicId,variant){
 export const PACK5_SURFACES=Object.freeze(Object.entries(PACK5_SURFACE_VARIANTS).flatMap(([id,variants])=>variants.map(v=>getPack5Surface(id,v))));
 export const PACK5_SURFACE_FAMILIES=Object.freeze(Object.keys(PACK5_SURFACE_VARIANTS).map(id=>{
   const variants=PACK5_SURFACE_VARIANTS[id].map(v=>getPack5Surface(id,v));
-  return {...variants[0],variants:variants.slice(1).map(v=>({variant:v.variant,parts:v.parts,art:v.art}))};
+  if(id==='pack5:079')variants.push(reviewedSolidChalkLimeDescriptor());
+  if(id==='pack5:081')variants.push(reviewedMoonwovenSandstoneFloorDescriptor());
+  return {...variants[0],variants:variants.slice(1).map(v=>({variant:v.variant,parts:v.parts,art:v.art,...(v.variant==='chalk-lime-oak-backed'&&{attachment:v.attachment})}))};
 }));
 
 /** Immutable, bounded color-indexed triangles from authored physical boxes; preview only. */

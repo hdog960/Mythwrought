@@ -184,6 +184,25 @@ export async function openPendingPrestigeSources(builder,production) {
         receiver:'--pending-theater',requires:['prefab-receipt','site-evidence','owner-review']},
         retainedRefusal:'requires-initial-theater-receiver'};
     }
+    // Exact creator-reviewed small general stores: source-owned fixture choices
+    // and declared role only. Native placement, paid workday and owner review
+    // remain independent; no candidate approval can be inferred here.
+    if(category==='general-store'&&!fixture&&ordinaryClasses.includes('village')){
+      const {generalStoreSources,prepareReviewedGeneralStore}=await import('../../src/civilization/original-general-store.mjs');
+      const source=generalStoreSources.find(s=>s.canonicalId===canonicalId);
+      if(source){
+        check(source.sourceVersion===sourceVersion&&source.biome===biome&&size==='small','unsupported-reviewed-general-store-source');
+        const prepared=await prepareReviewedGeneralStore(blueprint,sourceVersion);
+        check(prepared&&prepared.authority===false,'unverified-reviewed-general-store-fixtures');
+        const {createTradeFixtureContract}=await load('tools/building-pool/fixture-placement-contracts.mjs');
+        const placement=createTradeFixtureContract(blueprint,{sourceVersion,turns:0,maxFoundationCells:inspected.foundations.length*4});
+        check(hash(placement)===source.placementSha256&&placement.entrances.length===1,'changed-reviewed-general-store-contract');
+        return {placement,readTransfer,report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,sourcePath:original.sourcePath,sourceBlob:original.sourceBlob,
+          contractSha256:hash(placement),dimensions:placement.dimensions,contacts:placement.foundations.length,entrances:placement.entrances,turns:0,
+          sourceRole:prepared.role,sourceFixtureChoices:prepared.choices,sourceOwnedUpper:prepared.skip,sourceLanternMoves:prepared.moves,sourceLanternSupports:prepared.supports,state:'source-bound-only',basis:'reviewed-original-general-store',
+          requires:['prefab-receipt','two-installed-village-merchant-jobs','owner-review']},retainedRefusal:'requires-general-store-native-receiver'};
+      }
+    }
     // Module plans have openings, not Hearth portals. Derive the *same bytes* as native
     // placement, including Builder's contract ordering. No navigation or site grant here.
     if(!fixture && /^r3:/.test(canonicalId) && Array.isArray(blueprint.modules)){

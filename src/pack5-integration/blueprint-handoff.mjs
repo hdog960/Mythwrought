@@ -3,7 +3,7 @@
  * Every physical box comes directly from the 18 approved source descriptors.
  * Does not place a building, register numeric IDs or edit another roadmap.
  */
-import {orientedParts,rotateCellOffset} from '../block-packs/pack-5/fixture.mjs';
+import {orientedParts,rotateCellOffset,pack5FloorSupports} from '../block-packs/pack-5/fixture.mjs';
 import {resolvePack5BuilderAsset} from './catalog.mjs';
 import {PACK5_BUILDER_SIDECAR} from './construction-layer.mjs';
 const directions=Object.freeze({north:0,east:1,south:2,west:3,none:0});
@@ -40,7 +40,7 @@ export function resolvePack5BlueprintPhysical(placement,{origin=[0,0,0]}={}){
   }
   const supports=[];
   if(descriptor.attachment==='floor')
-    for(const cell of occupied)supports.push([cell[0],cell[1]-1,cell[2]]);
+    supports.push(...pack5FloorSupports(descriptor,rotation,anchor));
   if(descriptor.attachment==='ceiling')supports.push(add(anchor,[0,1,0]));
   if(descriptor.attachment==='wall')
     supports.push(add(anchor,rotateCellOffset([0,0,-1],rotation)));

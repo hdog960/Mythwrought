@@ -1,3 +1,4 @@
+import {readPreparedGeneralStore,generalStoreSources} from './original-general-store.mjs';
 import {readPreparedAuthoredStageStairs, requiresAuthoredStageStairs} from './authored-stage-stair-receiving.mjs';
 import { resolveManualFivePackAsset } from '../builder-assets/manual-five-pack.mjs';
 import { resolveAuthoredPack3Asset } from '../builder-assets/pack3.mjs';
@@ -83,16 +84,24 @@ export function placeVillageTrade(world, { manual14, pack3, pack5, registerUpper
   }
   const overrides = tradeNativeMaterialOverrides(blueprint);
   const artisans = [], roofs = [], furnishings = [];
-  const choices = blueprint.category === 'butcher' ? readOriginalButcherFixtures(blueprint) :
+  const general=generalStoreSources.some(s=>s.canonicalId===blueprint.id)?readPreparedGeneralStore(blueprint,plan.sourceVersion):null;
+  requirePlacement(!generalStoreSources.some(s=>s.canonicalId===blueprint.id)||general,'Unverified reviewed general-store fixture source');
+  const includedUpper=new Set(general?.skip.map(at=>at.join(','))??[]);
+  const correctionMoves=new Map(general?.moves.map(row=>[row.from.join(','),row.to])??[]);
+  for(const row of general?.supports??[]){const at=orient(row.at);
+    requirePlacement(world.get(...at)===BLOCK.AIR&&!world.manual14Layer?.get?.(at)&&!world.pack5Layer?.cell?.(at)&&!world.pack3Runtime?.get?.(at),'Original lantern support cell occupied');
+    requirePlacement(world.set(...at,BLOCK.WOOD),'Original lantern wood support refused');registerUpperTradeCell?.(...at);}
+  const choices = general?general.choices:blueprint.category === 'butcher' ? readOriginalButcherFixtures(blueprint) :
     blueprint.category === 'market-square' ? readOriginalMarketFixtures(blueprint, cell => cell.physicalVariant === undefined) :
     blueprint.category === 'theater' ? readPreparedInactiveTheaterFixtures(blueprint, plan.sourceVersion) : null;
   const fixtureChoices = [...(choices ?? []),...(stageStairs ?? [])];
   const fixtures = new Map(fixtureChoices.map(choice => [choice.at.join(','), choice]));
   for (const voxel of blueprint.voxels) {
     const { x, y, z, material, orientation = 0, physicalVariant } = voxel;
-    const local = [x, y, z], key = local.join(','), at = orient(local), native = overrides.get(key);
+    const local = [x, y, z], key = local.join(','), at = orient(correctionMoves.get(key)??local), native = overrides.get(key);
     requirePlacement(world.get(...at) === BLOCK.AIR, 'Service voxel is occupied');
     registerUpperTradeCell?.(...at);
+    if(includedUpper.has(key))continue; // the exact real two-cell assembly owns this unchanged authored upper cell
     if (native) {
       requirePlacement(world.set(...at, native), 'Native service voxel was refused');
       continue;
@@ -139,6 +148,12 @@ export function placeVillageTrade(world, { manual14, pack3, pack5, registerUpper
     requirePlacement(world.placePack2(...at, panel.numericId, state), 'Service door placement was refused');
     registerUpperTradeCell?.(...at);
   }
+  for(const row of general?.supports??[]){const at=orient(row.at),below=orient(row.lower),anchor=orient(row.fixtureAnchor),placed=pack5.layer.cell(below);
+    requirePlacement(world.get(...at)===BLOCK.WOOD&&placed?.variant===row.variant&&placed.anchor.every((v,i)=>v===anchor[i]),'Lantern wood backing lacks its exact mounted stack');
+    const physical=resolveManualFivePackAsset(placed.symbolicId,{variant:placed.variant,orientation:placed.rotation});
+    const tops=physical.collisionBoxes.filter(box=>box[4]===2&&box[1]>=1.95&&box[3]-box[0]>.07&&box[5]-box[2]>.07);
+    requirePlacement(tops.length===4,'Lantern wood backing has no actual upper post contact');
+  }
   pack5.save();
-  return { doors, doorCells, fixtureChoices };
+  return { doors, doorCells, fixtureChoices,...(general&&{generalStoreCorrections:{moves:general.moves,supports:general.supports}}) };
 }
