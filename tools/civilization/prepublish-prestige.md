@@ -33,6 +33,20 @@ The state says what to do next. `format-only` lists each missing or misnamed fie
 
 In an owner review, use `buildIdentity(fullCommit)` for the `commit`, `seal` and `approvals` of `from` and `to`. To check an index without writing, run `node tools/civilization/passive-catalog-handoff.mjs INDEX.json INDEX_SHA256`.
 
+## Collect one house after its two runs
+
+For an original house in one Village class at turn zero, run this from the game root once both installed runs have passed:
+
+```
+node tools/civilization/prepare-house-prestige-review.mjs BUILDER NATIVE_REPORT NATIVE_REPORT_SHA256 NEW_FOLDER "WHO LOOKED AT THE PICTURES AND WHAT THEY SHOW" PAIR_1 RUN_FOLDER_1 PAIR_2 RUN_FOLDER_2
+```
+
+It walks a resident to every bed and back in both staged saves, then files the finished evidence. `NEW_FOLDER/index.json` is the input for this review, and the command prints its SHA-256. `NEW_FOLDER/residential-receiving.mjs` is the current room registry plus the rooms of this house, for the owner to review before sealing. The sentence about the pictures has to come from a person who looked at them.
+
+Use the checkout that made the runs. The launch record keeps the time at which the runner file was written, so a later checkout is refused. To build the packet elsewhere, first save the output of `node tests/helpers/civ-prestige-session-evidence.mjs RUN_FOLDER` there as `RUN_FOLDER/launch.json`.
+
+When the owner calls the writer, `readResidentialArtifact` returns the bytes of `NEW_FOLDER/review/artifacts/<digest>`. The stock house check counts the residents from those bytes.
+
 ## Detached owner handback
 
 Keep each site receipt, report, launcher, pair and manifest on its original digest. The index and
