@@ -346,15 +346,16 @@ export function mountSettlementConstruction(world, storage, { includePack3 = fal
         if (upper && !nativeUpperGroup?.keys.includes(key) && !indexedRoofCandidate && !expandedManual14Store && !fittings.packedOpaque && !fittings.indexedOpaque && !fittings.indexedTransparent &&
             !upperFurnitureOwners.has(key) && !upperTradeOwners.has(key)) continue;
         original ??= meshChunk(world, cx, cz, section);
+        const furniture=upper?pack5.layer.upperSection(key):null;
         const { vertices, indices, roofInstances, indexedRoofSelectors, styledOpaque } = composeTerrainMesh(original, pack3?.runtime, fittings.opaque,
-          upper ? pack5.layer.upperMesh(key) : null, cx, cz, section, fittings.packedOpaque, fittings.indexedOpaque, { reuseSurfaceSource: true });
+          furniture?.dense??null, cx, cz, section, fittings.packedOpaque, fittings.indexedOpaque, { reuseSurfaceSource: true });
         // The stock uploader also validates surface sections with a roof strip.
         if (!upper && !roofInstances) continue;
         const naturalWater = pack2WaterSectionVertices(world, cx, cz, section);
         const stockRoofUsesNaturalWater = indexedRoofCandidate && roofInstances && (fittings.packedOpaque || fittings.indexedOpaque);
         const water = stockRoofUsesNaturalWater ? naturalWater : fittings.indexedTransparent ?
           composeIndexedTransparentStream(naturalWater, fittings.indexedTransparent) : combineTerrainVertices(naturalWater, fittings.transparent);
-        measured.push({ key, bytes: validateUpperSectionGeometry(vertices, water, indices, fittings.packedOpaque, roofInstances, indexedRoofSelectors, styledOpaque, ownedFinalLimit?.(key)) });
+        measured.push({ key, bytes: validateUpperSectionGeometry(vertices, water, indices, fittings.packedOpaque, roofInstances, indexedRoofSelectors, styledOpaque, ownedFinalLimit?.(key),key,furniture?.brickRoof) });
       } catch (error) {
         if (!(error instanceof UpperTerrainBudgetExceeded || error instanceof RangeError &&
             (error.message.includes('budget') || error.message === 'Indexed terrain section exceeds addressable vertices')))

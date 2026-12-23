@@ -191,6 +191,7 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
     },
     upperOccupied:key=>upperIndex.has(key),get upperRevision(){return upperRevision;},
     upperMesh:key=>pack5UpperMesh(upperIndex,key),
+    upperSection:key=>upperIndex.section(key),
     /** Shape-exact hit, with legacy solid-world occlusion checked first. */
     raycast(origin,direction,maxDistance=6){
       // For low density, retain the source-exact reference behavior.

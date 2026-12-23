@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261223-alpha-ordinary-citizen-clock-dev-a';
-const ASSET_RELEASE='20261223-alpha-ordinary-citizen-clock-dev-a';
+const CACHE_NAME=CACHE_PREFIX+'20261223-alpha-exact-brick-roof-dev-a';
+const ASSET_RELEASE='20261223-alpha-exact-brick-roof-dev-a';
 const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/services/f5a79625e042728bd735bbc61ad4e9de5208910de662410696654febef817fbd.json.gz",
   "./assets/civilization/ordinary-desert-production/services/5211a182e38544f070b609601486e919034156edbb57771d4ab145fdbce0a27e.json.gz",
@@ -1698,6 +1698,8 @@ const SOURCE_ASSETS=[
   "./src/world-height-mesh-pages.mjs",
   "./src/world-height-natural-contract.mjs",
   "./src/world-height-profile-world.mjs",
+  "./src/pack5-integration/exact-brick-roof-plan.mjs",
+  "./src/pack5-integration/exact-brick-roof-gpu.mjs",
   "./src/pack5-integration/upper-sections.mjs",
   "./src/west-gallery-world.mjs",
   "./src/world-atmosphere/canopy-bridges.mjs",

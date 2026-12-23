@@ -6,7 +6,9 @@ import {resolvePack5BuilderAsset} from './catalog.mjs';
 import {orientedParts} from '../block-packs/pack-5/fixture.mjs';
 import {pack5TerrainVertices} from './terrain-buffer.mjs';
 import {runtimeMeshKey,runtimeSectionForY,PHYSICAL_MAX_Y,UPPER_MIN_Y} from '../world-height.mjs';
-import {UPPER_SECTION_BYTES} from '../world-height-budget.mjs';
+import {UPPER_SECTION_BYTES,UPPER_RAW_MESH_BYTES} from '../world-height-mesh-pages.mjs';
+import {isExactPack5BrickRow,planExactPack5BrickRoof} from './exact-brick-roof-plan.mjs';
+const composedCache=new WeakMap();
 const EMPTY=new Float32Array();
 const key=(x,y,z)=>runtimeMeshKey(Math.floor(x/16),Math.floor(z/16),runtimeSectionForY(y));
 export function pack5UpperRecord(row){
@@ -40,13 +42,27 @@ export class Pack5UpperIndex {
  get rowCount(){return this.#rows.size;}
  get(k){
   const bucket=this.#owners.get(k);if(!bucket)return undefined;
-  const out=new Float32Array(bucket.floats);let at=0;
-  for(const {row,length} of [...bucket.entries.values()].sort((a,b)=>rowKey(a.row).localeCompare(rowKey(b.row)))){
+  const packet=this.section(k);
+  if(packet?.brickRoof)throw Error('Exact brick roof needs composed upper recipient');
+  return packet?.dense;
+ }
+ section(k){
+  const bucket=this.#owners.get(k);if(!bucket)return undefined;
+  const cached=composedCache.get(bucket);if(cached)return cached;
+  const rows=[...bucket.entries.values()].sort((a,b)=>rowKey(a.row).localeCompare(rowKey(b.row)));
+  let brickRoof=null;
+  if(bucket.floats*4>UPPER_SECTION_BYTES){
+    brickRoof=planExactPack5BrickRoof(rows.map(v=>v.row).filter(isExactPack5BrickRow),{companions:bucket.denseFloats*4});
+    if(!brickRoof||brickRoof.owner!==k)throw Error('Pack5 upper composed geometry budget exceeded');
+  }
+  const out=new Float32Array(brickRoof?bucket.denseFloats:bucket.floats);let at=0;
+  for(const {row,length} of rows){
+   if(brickRoof&&isExactPack5BrickRow(row))continue;
    const m=pack5UpperRecord(row)?.get(k);
    if(!m||m.length!==length)throw Error('Pack5 source geometry changed after indexing');
    out.set(m,at);at+=m.length;
   }
-  return out;
+  const packet=Object.freeze({dense:out,brickRoof});composedCache.set(bucket,packet);return packet;
  }
  *values(){for(const k of this.keys())yield this.get(k);}
  withAdded(row){
@@ -56,8 +72,9 @@ export class Pack5UpperIndex {
   const owners=new Map(this.#owners),rows=new Map(this.#rows),affected=new Set(record.keys()),frozen=Object.freeze([...row]);
   for(const [owner,m] of record){
    const previous=owners.get(owner),entries=new Map(previous?.entries),floats=(previous?.floats??0)+m.length;
-   if(floats*4>UPPER_SECTION_BYTES)throw Error('Pack5 upper section geometry budget exceeded');
-   entries.set(k,{row:frozen,length:m.length});owners.set(owner,{entries,floats});
+   const brick=isExactPack5BrickRow(row), denseFloats=(previous?.denseFloats??0)+(brick?0:m.length);
+   if(denseFloats*4>UPPER_SECTION_BYTES||floats*4>UPPER_RAW_MESH_BYTES)throw Error('Pack5 upper section geometry budget exceeded');
+   entries.set(k,{row:frozen,length:m.length});owners.set(owner,{entries,floats,denseFloats});
   }
   rows.set(k,affected);return {index:new Pack5UpperIndex(owners,rows),affected:new Set(affected)};
  }
@@ -68,7 +85,7 @@ export class Pack5UpperIndex {
   for(const owner of affected){
    const old=owners.get(owner),entries=new Map(old.entries),entry=entries.get(k);
    entries.delete(k);
-   if(entries.size)owners.set(owner,{entries,floats:old.floats-entry.length});else owners.delete(owner);
+   if(entries.size)owners.set(owner,{entries,floats:old.floats-entry.length,denseFloats:old.denseFloats-(isExactPack5BrickRow(entry.row)?0:entry.length)});else owners.delete(owner);
   }
   rows.delete(k);return {index:new Pack5UpperIndex(owners,rows),affected:new Set(affected)};
  }

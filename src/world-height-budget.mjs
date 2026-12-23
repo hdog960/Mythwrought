@@ -18,6 +18,7 @@ export const UPPER_CPU_COMPOSITION_BYTES=8*1024*1024;
 export const OWNED_UPPER_STYLED_SECTION_BYTES=UPPER_STAGE_BYTES;
 // Ground is not governed by the upper owner aggregate; preserve its own bound.
 export const OWNED_GROUND_STYLED_SECTION_BYTES=1536*1024;
+import {exactPack5BrickBytes} from './pack5-integration/exact-brick-roof-plan.mjs';
 const ownedUpperStyledPackets=new WeakSet(),ownedGroundStyledRoofPackets=new WeakSet(),ownedUpperStyledResidents=new WeakSet();
 export function markOwnedUpperStyledPacket(packet){ownedUpperStyledPackets.add(packet);return packet;}
 export function markOwnedGroundStyledRoofPacket(packet){ownedGroundStyledRoofPackets.add(packet);return packet;}
@@ -55,7 +56,7 @@ export function planNativeUpperStaging(rows){
     residentByteLimit:SURFACE_CONSTRUCTION_GPU_OWNERS*UPPER_SECTION_BYTES,stagingByteLimit:UPPER_STAGE_BYTES};
 }
 export const terrainGpuChunkBytes=c=>(c.count+c.waterCount)*SKY_MESH_VERTEX_BYTES+
- ((c.indexCount??0)+(c.waterIndexCount??0))*Uint16Array.BYTES_PER_ELEMENT+(c.packedOpaque?.bytes??0)+(c.instancedRoof?.bytes??0)+(c.styledOpaque?.bytes??0);
+ ((c.indexCount??0)+(c.waterIndexCount??0))*Uint16Array.BYTES_PER_ELEMENT+(c.packedOpaque?.bytes??0)+(c.instancedRoof?.bytes??0)+(c.styledOpaque?.bytes??0)+(c.brickRoof?.bytes??0);
 export function upperGpuStats(chunks){
  let bytes=0,owners=0;
  for(const chunk of chunks.values()){
@@ -65,7 +66,7 @@ export function upperGpuStats(chunks){
  }
  return {bytes,owners};
 }
-export function validateUpperSectionGeometry(vertices,water,indices,packedOpaque,roofInstances,indexedRoofSelectors=false,styledOpaque, reviewedSectionToken, runtimeKey){
+export function validateUpperSectionGeometry(vertices,water,indices,packedOpaque,roofInstances,indexedRoofSelectors=false,styledOpaque, reviewedSectionToken, runtimeKey, brickRoof){
  if(!(vertices instanceof Float32Array)||vertices.length%9||
     !(water instanceof Float32Array&&water.length%9===0||isIndexedTransparentStream(water)))throw Error('Invalid upper packed vertices');
  if(indices&&(!(indices instanceof Uint16Array)||indices.length%3))throw Error('Invalid upper terrain indices');
@@ -96,7 +97,7 @@ export function validateUpperSectionGeometry(vertices,water,indices,packedOpaque
    styledOpaque.geometryBytes!==styledOpaque.positions.byteLength+styledOpaque.styleIds.byteLength+styledOpaque.texels.byteLength+indices.byteLength))
   throw Error('Invalid styled opaque terrain section');
  const opaqueBytes=styledOpaque?.geometryBytes??vertices.byteLength+(indices?.byteLength??0);
- const n=opaqueBytes+transparentStreamBytes(water)+packedBytes+instancedBytes;
+ const n=opaqueBytes+transparentStreamBytes(water)+packedBytes+instancedBytes+exactPack5BrickBytes(brickRoof,runtimeKey);
  const ownedLimit=ownedGroundRoof?OWNED_GROUND_STYLED_SECTION_BYTES:styledOpaque&&ownedUpperStyledPackets.has(styledOpaque)?OWNED_UPPER_STYLED_SECTION_BYTES:UPPER_SECTION_BYTES;
  const limit=Math.max(ownedLimit,reviewedNativeUpperLimit(reviewedSectionToken),measureReviewedNativeUpper(reviewedSectionToken,n),reviewedUpperDrawLimit(vertices,indices,water,runtimeKey));
  if(n>limit){const error=new UpperTerrainBudgetExceeded(ownedLimit>UPPER_SECTION_BYTES?'Owned '+(ownedGroundRoof?'ground':'upper')+' styled section exceeds the '+(ownedLimit/1048576)+' MiB budget':'Upper section exceeds inherited 864 KiB budget');error.renderBudget={phase:'section-resident',bytes:n,cap:limit};throw error;}
@@ -118,7 +119,7 @@ export function admitUpperGpuBatch(chunks,batch,ownerCapacity=UPPER_GPU_OWNERS,{
   if(item.section<=0)continue;
   if(seen.has(item.key))throw Error('Duplicate upper GPU owner');
   seen.add(item.key);
-  const n=validateUpperSectionGeometry(item.vertices,item.water,item.indices,item.packedOpaque,item.roofInstances,item.indexedRoofSelectors,item.styledOpaque,undefined,item.key);
+  const n=validateUpperSectionGeometry(item.vertices,item.water,item.indices,item.packedOpaque,item.roofInstances,item.indexedRoofSelectors,item.styledOpaque,undefined,item.key,item.brickRoof);
   const old=chunks.get(item.key),prior=old?terrainGpuChunkBytes(old):0;
   const currentExcess=excess(item.key,n,item.styledOpaque,ownedUpperStyledPackets),priorExcess=previousExcess.get(item.key)??0;
   authoredExcess+=currentExcess-priorExcess;
@@ -144,7 +145,7 @@ export function createUpperBatchBuilder(isResident){
  const batch=[];let staged=0;
  return Object.freeze({add(item){
   if(item.section>0){
-   const n=validateUpperSectionGeometry(item.vertices,item.water,item.indices,item.packedOpaque,item.roofInstances,item.indexedRoofSelectors,item.styledOpaque,undefined,item.key);
+   const n=validateUpperSectionGeometry(item.vertices,item.water,item.indices,item.packedOpaque,item.roofInstances,item.indexedRoofSelectors,item.styledOpaque,undefined,item.key,item.brickRoof);
    if(!isResident(item.key))return;
    if(staged+n>UPPER_STAGE_BYTES)throw Error('Upper staging budget exceeded before retaining batch');
    staged+=n;

@@ -1,0 +1,131 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1775983142:-8:-1",
+    "seed": 1775983142,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:temple:desert:small:01",
+    "sourceVersion": "5ca9737558377becb8c85707abf2926ac3b97c8d7fb96636878d78052391cfa0",
+    "origin": [
+      -5757,
+      12,
+      -430
+    ],
+    "turns": 0
+  },
+  "priorNativePairSha256": "0c6c38835023b182a33797800febadf43529e74780ceea948b5c37d6ded4402c",
+  "priorNativeReportSha256": "1f32a3793aaf077b0f6674bee2a4b8b78cb2422cb14284f66a023a3b23b2c585",
+  "manifestSha256": "3a5a2951d1268eef757d8e28ae39f5dd620145e0f7b4ac09be14abc7921058ed",
+  "privateOnly": true,
+  "admitted": false,
+  "verified": false,
+  "browserDependency": {
+    "version": "1.58.2",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "718c91812946dcfbb4b724cfa0084ee3be205c571df09094f218bc4571f43c2b",
+    "executableSha256": "7f26a37051ac798bbe82b870f1eb7743634ae79902c635f30235c96451b203d4"
+  },
+  "elapsed": {},
+  "errors": [],
+  "browserCustody": {
+    "schema": "mythwrought.sunveil-exact-query-browser-custody.v1",
+    "origin": "http://127.0.0.1:62975",
+    "launcherSha256": "5a7c933691b8b8f5427e64d2dabf8379c471fc8dd40fc6bab2a7c14f7e264567",
+    "profileAbsentMs": 1798041644262,
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798041644800,
+        "requests": [
+          {
+            "requestId": "41DD701DA120FB57829A86F965D8AFCC",
+            "method": "GET",
+            "url": "http://127.0.0.1:62975/preboot",
+            "ms": 1798041644808
+          },
+          {
+            "requestId": "655B75A607A68491D2BFCC76096D141D",
+            "method": "GET",
+            "url": "http://127.0.0.1:62975/?alpha-preview&sunveil-338-private-trial",
+            "ms": 1798041654314
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "41DD701DA120FB57829A86F965D8AFCC",
+            "url": "http://127.0.0.1:62975/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798041644815
+          },
+          {
+            "requestId": "655B75A607A68491D2BFCC76096D141D",
+            "url": "http://127.0.0.1:62975/?alpha-preview&sunveil-338-private-trial",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798041654318
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:62975/preboot",
+            "ms": 1798041644817
+          },
+          {
+            "url": "http://127.0.0.1:62975/?alpha-preview&sunveil-338-private-trial",
+            "ms": 1798041654321
+          }
+        ]
+      }
+    ]
+  },
+  "before": {
+    "receipt": {
+      "placementSha256": "e85368159b8526eaebc4439ac409bd5b2d599d97b123638e7bb5cba2d875a412",
+      "pavedStageSha256": "d983a5a4aaf0036a84637f4b5edbd19f9c2dac312284343c4da8579d4edd01e2",
+      "plots": [
+        {
+          "canonicalId": "r2:temple:desert:small:01",
+          "sourceVersion": "5ca9737558377becb8c85707abf2926ac3b97c8d7fb96636878d78052391cfa0",
+          "origin": [
+            -5757,
+            12,
+            -430
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "banks": {
+      "base": "82a2ce85768ff4ce709641154c2b4bff39c01c761da5d28f310ed59128dcb49e",
+      "profile": "9c2a7bc482cf8c54fc095616581596243484ded8db1b325a5d3de72d84e72472",
+      "pack2": "4f6b1669891a02284059df7a8dd0acecd73d92cb6675fe7cda3e97ed36ddcb2b",
+      "manual14": "a636bf3bbee6752bb260fd5c8f381f18019749564934ecac97c80159a128c313",
+      "pack5": "1fbd86e97043a14449d6c892289ef6792107c2d3e79f8a446526dcb4dd56c613",
+      "pack3": "c02fb8240c31a0202a99f34637e29a41da21807b519e960c22f344e6e1f82375"
+    },
+    "roads": [
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "altar": {
+      "symbolicId": "pack5:093",
+      "anchor": [
+        -5750,
+        15,
+        -416
+      ],
+      "rotation": 0,
+      "variant": "runesworn-stone-altar"
+    },
+    "oak": 4
+  },
+  "error": "AssertionError [ERR_ASSERTION]: {\"frame\":301,\"n\":0,\"ready\":false,\"missing\":[\"-359,-26\",\"-360,-26\",\"sky:-359,-26,0\",\"sky:-360,-26,0\"],\"pending\":[],\"faults\":[],\"pose\":{\"x\":-5764.5,\"z\":-448.5,\"feet\":9.000996249999998,\"yaw\":0.507098504392337,\"seed\":1775983142,\"creative\":false,\"onGround\":true},\"drawn\":[\"-360,-28\",\"-360,-29\",\"-361,-28\",\"-359,-28\",\"-360,-27\",\"-361,-29\",\"-359,-29\",\"-361,-27\",\"-359,-27\",\"-362,-29\",\"-362,-28\",\"-362,-27\",\"sky:-360,-27,0\",\"sky:-359,-27,0\"],\"brick\":[{\"key\":\"sky:-360,-27,0\",\"bytes\":15600,\"references\":229824,\"bounds\":[-5757,20,-430,-5744,27,-416],\"drawn\":true,\"owner\":\"regular\"}],\"upperGpu\":{\"bytes\":953904,\"owners\":2},\"nearbyGpu\":{\"bytes\":0,\"peakBytes\":0,\"peakCombinedBytes\":0,\"owners\":0,\"failures\":0,\"lastFailure\":null}}"
+}
