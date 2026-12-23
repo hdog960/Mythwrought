@@ -1,0 +1,238 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {createServer} from 'node:http';
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {extname,resolve} from 'node:path';
+import {chromium} from 'file:///C:/Users/Hunter/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs';
+import {workdayProofObserver,observeLiveWorkday} from './tools/civilization/observe-live-workday.mjs';
+import {pinnedPaverFootTarget} from './tools/civilization/pinned-paver-foot-target.mjs';
+import {recoverScopedSettlementFixture} from './tests/helpers/civ-reviewed-offline-stage.mjs';
+import {startColdCustody,retireSavedTab} from './tests/helpers/civ-prestige-cold-custody.mjs';
+import {walkStockStopBatch} from './tests/helpers/aetherwilds-stock-walk.mjs';
+import {readOrdinaryServiceLedger,readOrdinaryPlacementReceipts} from './tests/helpers/civ-ordinary-service-ledger.mjs';
+import {describeProceduralSettlement,settlementLandmarkId} from './src/civilization/settlement-identity.mjs';
+import {openVillagePlacementStage,consecutiveVillageRoadStages} from './src/civilization/placement-stage.mjs';
+import {forecastRimecroftWorkday} from './src/civilization/rimecroft-feed-workday.mjs';
+const sha=b=>createHash('sha256').update(b).digest('hex');
+const [pairFile,descriptorFile,out]=process.argv.slice(2);assert(out);
+const start=performance.now(),remaining=(max=40000)=>Math.max(1,Math.min(max,300000-(performance.now()-start)));
+const raw=await readFile(pairFile),descriptorRaw=await readFile(descriptorFile);
+assert.equal(sha(raw),'b9c101dcf15a87119400efb201112125620a5e0aa1212f5a75b697f01e5fc016');
+assert.equal(sha(descriptorRaw),'691903ce5437b6d16f22b9a180621a44f0373c2de9bdc7d8bb1a8d8f035f155d');
+const {site}=JSON.parse(descriptorRaw),{scope,placement,paving,proposal}=JSON.parse(raw);
+assert.equal(scope.site,site.id);assert(consecutiveVillageRoadStages(placement,paving,scope));
+const final=openVillagePlacementStage(paving,scope).stage;
+assert.deepEqual(final.plots.map(x=>[x.canonicalId,x.sourceVersion,x.turns]),[
+ ['r1:farm-barn:snow:medium:002','ffbe15c44f832289421aff6e8dcfec5c72623bd59e927372f37011f2cae73048',0]]);
+const plot=final.plots[0],workerShape=forecastRimecroftWorkday(plot);assert(workerShape&&workerShape.points.length===39);
+const placementSha256=sha(placement),pavingSha256=sha(paving);
+const manifest=await readFile('nonblock-stage-assets.json'),{assets,version}=JSON.parse(manifest);
+assert.deepEqual([sha(manifest),version],['6553b80d1c0bafd3b541ac085385ab219a84efe6ed16e3934b8044b3d35f5c02','20261222-v1562037']);
+const profile=resolve(out,'profile'),report={scope,version,manifest:sha(manifest),pair:sha(raw),placementSha256,pavingSha256,plot,errors:[],steps:[],approval:false};
+await mkdir(out);
+const note=async phase=>{report.phase=phase;report.steps.push({phase,ms:Math.round(performance.now()-start)});await writeFile(resolve(out,'progress.json'),JSON.stringify(report,null,2));console.log(phase,report.steps.at(-1).ms);};
+const mim={'.mjs':'text/javascript','.js':'text/javascript','.html':'text/html','.json':'application/json','.png':'image/png','.css':'text/css','.svg':'image/svg+xml','.webmanifest':'application/manifest+json','.gz':'application/gzip'};
+const server=createServer(async(req,res)=>{
+ try{
+  const path=new URL(req.url,'http://localhost').pathname;
+  if(path==='/preboot')return res.writeHead(200,{'content-type':'text/html'}).end('<title>Exact local Rimecroft custody</title>');
+  const key='.'+path;if(!Object.hasOwn(assets,key))throw Error('not sealed');
+  const body=await readFile(path==='/'?'index.html':key);assert.equal(sha(body),assets[key]);
+  res.writeHead(200,{'content-type':mim[extname(path)]??(path==='/'?'text/html':'application/octet-stream'),'cache-control':'no-store'}).end(body);
+ }catch{res.writeHead(404).end();}
+});
+await new Promise((ok,no)=>server.once('error',no).listen(0,'127.0.0.1',ok));
+const origin='http://127.0.0.1:'+server.address().port;
+const stop=()=>new Promise(ok=>{server.close(ok);server.closeAllConnections()});
+let context,page,custody;
+const wait=(fn,arg,ms)=>page.waitForFunction(fn,arg,{timeout:remaining(ms),polling:150}).then(h=>h.jsonValue());
+const aim=(p)=>page.evaluate(p=>window.__mythwroughtTest.aimAtStagedPoint(...p),p);
+const trade=()=>page.getByRole('button',{name:'Trade',exact:true});
+const ui=()=>page.getByRole('dialog',{name:'Trade at Rimecroft Forked Hay Depot',exact:true});
+const readStock=()=> readOrdinaryServiceLedger(page,scope);
+const item='artifice:material:livestock-feed';
+const body=raw=>JSON.parse(JSON.parse(raw).payload);
+async function saveRows(){return page.evaluate(async scope=>{
+ const {mountainV8Storage}=await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
+ const {mobSaveKey}=await import('/src/mobs/live-game.mjs');
+ const store=mountainV8Storage(localStorage);
+ const workKey='mythwrought-civ-'+scope.site+':r1-farm-barn-snow-medium-002-workday-v1:'+scope.seed;
+ const keys=store.getItem(workKey)?[workKey]:[];
+ return {keys,workday:keys.map(k=>[k,store.getItem(k)]),roster:store.getItem(mobSaveKey(scope.seed))};
+},scope);}
+async function held(){
+ const receipts=await readOrdinaryPlacementReceipts(page,scope);
+ assert.deepEqual(receipts,{placementSha256,pavedStageSha256:pavingSha256,plots:final.plots});
+ const checks=await page.evaluate(({scope,road})=>Promise.all([
+  road.map(c=>window.__mythwroughtTest.block(...c)),
+  import('/src/civilization/placement-save-repair.mjs').then(async s=>s.readVillagePlacementSave((await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs')).mountainV8Storage(localStorage),scope.seed,{includePack3:true}))
+ ]),{scope,road:final.road.map(p=>p.at)});
+ assert.deepEqual(checks[0],final.road.map(()=>71));
+ for(const [k,v] of Object.entries(checks[1]))assert.deepEqual(v,final.staged[k],k);
+ return {receipts,physical:checks[0],owners:Object.fromEntries(Object.entries(checks[1]).map(([k,v])=>[k,sha(JSON.stringify(v))]))};
+}
+async function launch(role){
+ context=await chromium.launchPersistentContext(profile,{executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,viewport:{width:932,height:520},isMobile:true,hasTouch:true,args:['--enable-gpu','--disable-crash-reporter']});
+ page=context.pages()[0]??await context.newPage();page.setDefaultTimeout(20000);page.on('pageerror',e=>report.errors.push(e.message));
+ await custody.begin(page,role);
+}
+async function boot(){
+ await context.setOffline(true);
+ const resp=await page.goto(origin+'/?alpha-preview',{waitUntil:'domcontentloaded',timeout:remaining(45000)});
+ assert(resp?.fromServiceWorker());assert.equal(sha(await resp.body()),assets['./']);
+ await wait(scope=>{const g=window.__mythwroughtTest,p=g?.fourBiomeProfile();return p?.seed===scope.seed&&p.generator===scope.generator&&
+  g.ordinarySettlementStatus().saveLease&&g.rimecroftFeedStatus()?.bound;},scope,55000);
+ if(await page.locator('#closeHelp').isVisible())await page.locator('#closeHelp').tap();
+}
+async function seat([x,y,z]){
+ await page.evaluate(p=>window.__mythwroughtTest.teleportCave(...p),[x,y,z]);
+ return wait(([x,y,z])=>{const g=window.__mythwroughtTest,p=g?.m5ObservedPose();
+   return p?.onGround&&!p.creative&&g.flightInfo().resident&&Math.abs(p.feet-y)<.08&&Math.hypot(p.x-x-.5,p.z-z-.5)<.15&&p;
+ },[x,y,z],18000);
+}
+async function walk(pts){
+ const result=await walkStockStopBatch(page,pts,-.27,remaining(40000)); assert(!result.blocked,JSON.stringify(result.blocked));
+ assert.equal(result.completed.length,pts.length);return result;
+}
+const pass=scope=>window.__mythwroughtTest?.ordinaryVillageWorkday('barn-worker',scope.site);
+// Custody census: player health and every hostile creature within 24 blocks (real roster, read only).
+const census=()=>page.evaluate(async()=>{const g=window.__mythwroughtTest,p=g?.m5ObservedPose();if(!g||!p)return null;
+ const {getSpecies}=await import('/src/mobs/species.mjs');
+ return {health:g.mobStatus()?.health??null,hostiles:g.mobRoster().filter(m=>getSpecies(m.species)?.classification==='hostile')
+  .map(m=>({id:m.id,species:m.species,state:m.state,d:+Math.hypot(m.position[0]-p.x,m.position[2]-p.z).toFixed(2)}))
+  .filter(m=>m.d<=24).sort((a,b)=>a.d-b.d)};});
+// Optional self-defense, test custody only. It answers only an observed attacker (a real health drop with that
+// hostile in melee reach and a clear line), with the game's own MINE action aimed at that creature. No movement,
+// no spawn or removal, no health, clock, stock or survival change. Any swing that is not a creature hit stops the run.
+const MELEE=2.4,SWING_MS=650;
+const readThreat=()=>page.evaluate(async melee=>{
+ const g=window.__mythwroughtTest,p=g?.m5ObservedPose();if(!g||!p)return null;
+ const {getSpecies}=await import('/src/mobs/species.mjs');const eye=[p.x,p.feet+1.55,p.z];
+ const hostiles=g.mobRoster().filter(m=>getSpecies(m.species)?.classification==='hostile'&&['active','idle'].includes(m.state)).map(m=>{
+  const center=[m.position[0],m.position[1]+getSpecies(m.species).body.height*.58,m.position[2]];
+  const d=Math.hypot(...center.map((v,i)=>v-eye[i]));let clear=true;
+  for(let k=1;k<20&&clear;k++){const q=center.map((v,i)=>eye[i]+(v-eye[i])*k/20);if(g.block(...q.map(Math.floor))!==0)clear=false;}
+  return {id:m.id,species:m.species,state:m.state,center,d:+d.toFixed(2),clear};
+ }).filter(h=>h.d<=24).sort((a,b)=>a.d-b.d);
+ return {health:g.mobStatus()?.health??null,hostiles,inReach:hostiles.filter(h=>h.d<=melee&&h.clear)};
+},MELEE);
+const trackedHealth=id=>page.evaluate(id=>{const a=window.__mythwroughtTest.mobAcceptanceSnapshot(id).tracked;
+ return a&&['active','idle'].includes(a.state)?a.health??null:0;},id);
+function startDefense(log){
+ let stop=false,last=null,attacker=null,lastSwing=-Infinity,failure=null;
+ const at=()=>Math.round(performance.now()-start);
+ const done=(async()=>{while(!stop&&!failure){
+  const t=await readThreat().catch(()=>null);
+  if(t&&t.health!==null){
+   if(last!==null&&t.health<last){
+    const target=t.inReach[0]??null;
+    log.push({ms:at(),event:'observed-hit',from:last,health:t.health,attacker:target&&{id:target.id,species:target.species,d:target.d},
+      nearest:t.hostiles[0]&&{id:t.hostiles[0].id,species:t.hostiles[0].species,d:t.hostiles[0].d,clear:t.hostiles[0].clear}});
+    if(target&&!attacker)attacker=target.id;
+   }
+   last=t.health;
+   const a=attacker&&t.hostiles.find(h=>h.id===attacker);
+   if(attacker&&!a){log.push({ms:at(),event:'attacker-gone',id:attacker});attacker=null;}
+   else if(a&&a.d<=MELEE&&a.clear&&performance.now()-lastSwing>=SWING_MS&&t.health>0){
+    const before=await trackedHealth(a.id);
+    await aim(a.center);await page.locator('#dig').tap();lastSwing=performance.now();
+    const status=await page.locator('#status').innerText().catch(()=>''),after=await trackedHealth(a.id);
+    const hit=/^Hit /.test(status)||(before!==null&&after!==null&&after<before);
+    log.push({ms:at(),event:'swing',id:a.id,species:a.species,d:a.d,before,after,status,hit});
+    if(!hit)failure='custody: defense swing did not register as a creature hit: '+status;
+   }
+  }
+  await new Promise(ok=>setTimeout(ok,200));
+ }})();
+ return {async stop(){stop=true;await done;if(failure)throw Error(failure);}};
+}
+async function transaction(side){
+ const title=(side==='buy'?'Buy':'Sell')+' Livestock Feed', units=side==='buy'?120:80;
+ await ui().getByRole('article').filter({hasText:title}).getByRole('button',{name:'Review offer',exact:true}).tap();
+ await ui().getByText(units+' coins '+String.fromCharCode(8212)+' confirm to trade.',{exact:true}).waitFor({timeout:remaining(8000)});
+ await ui().getByRole('button',{name:'Confirm trade',exact:true}).tap();
+ await ui().getByText('Trade confirmed.',{exact:true}).waitFor({timeout:remaining(8000)});
+}
+try{
+ custody=await startColdCustody(profile,origin);report.custody=custody.data;
+ await note('install sealed ordinary role');
+ await launch('warm');await page.goto(origin+'/preboot');
+ await page.evaluate(()=>navigator.serviceWorker.register('/sw-m5.js',{scope:'/',updateViaCache:'none'}).then(()=>true));
+ await wait(()=>navigator.serviceWorker.controller?.state==='activated',null,50000);
+ assert(await recoverScopedSettlementFixture(page,{identity:scope,placement,paving,expected:[placementSha256,pavingSha256],name:describeProceduralSettlement(site).name}));
+ await boot();report.warm=await held();
+ const startRoad=proposal.road.route.at(-2);
+ const exterior=proposal.road.route.toReversed().slice(2).concat(proposal.approach.toReversed().slice(1));
+ const local=[[17,1,0],[17,1,1],[17,1,2],[17,1,3],[17,1,4],[17,1,5],[16,1,5]];
+ const interior=local.map(p=>p.map((v,i)=>v+plot.origin[i]));
+ const corrected=(p)=>pinnedPaverFootTarget(p,final.road)??p;
+ const targetCourse=[...exterior,...interior].map(([x,y,z])=>corrected([x+.5,y,z+.5]));
+ assert(targetCourse.length&&targetCourse.every(p=>p.every(Number.isFinite)));report.correctedRoadTargets=targetCourse.slice(0,3);
+ await note('walk exact native road and authored counter route');
+ report.roadStart=await seat(startRoad);assert.equal(await trade().isVisible(),false);
+ report.walk=await walk(targetCourse);
+ report.workerBefore=await wait(pass,scope,20000);
+ report.custodyBefore=await census();
+ assert.equal(report.custodyBefore?.health,100,'custody: player below full health before the first-cycle watch');
+ assert.equal(JSON.parse(await readStock()).receipts.filter(r=>r.request.source==='civ:commerce:restock').length,0);
+ await note('await actual grounded worker and completed founding delivery');
+ const observer=workdayProofObserver({id:report.workerBefore.id,home:workerShape.home,station:workerShape.station,
+   homeIntent:'work-in-feed-store',publicIntent:'attend-feed-reception',initialCycles:report.workerBefore.completedCycles});
+ observer.sample({worker:report.workerBefore},0);
+ report.workerTrace=[];report.defense=[];
+ const defense=startDefense(report.defense);
+ let workProof;try{workProof=await observeLiveWorkday({observer,maxMs:remaining(145000),sample:()=>page.evaluate(async ({scope,placementSha256})=>{
+   const g=window.__mythwroughtTest,scene=document.querySelector('#scene');
+   const {mountainV8Storage}=await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
+   const {saveFingerprint}=await import('/src/persistence.mjs');
+   const storage=mountainV8Storage(localStorage),workKey='mythwrought-civ-'+scope.site+':r1-farm-barn-snow-medium-002-workday-v1:'+scope.seed;
+   const worker=g?.ordinaryVillageWorkday('barn-worker',scope.site);let savedHomeCycle=null;
+   const raw=storage.getItem(workKey);
+   if(raw){const save=JSON.parse(raw);if(saveFingerprint(save.payload)===save.checksum){const p=JSON.parse(save.payload);
+     if(p.id===worker?.id&&p.placement===placementSha256&&p.movement?.completedCycles>0)
+       savedHomeCycle={id:p.id,completedCycles:p.movement.completedCycles,position:p.movement.position};}}
+   const {getSpecies}=await import('/src/mobs/species.mjs'),pose=g?.m5ObservedPose();
+   const hostiles=pose?g.mobRoster().filter(m=>getSpecies(m.species)?.classification==='hostile')
+     .map(m=>({id:m.id,species:m.species,state:m.state,d:+Math.hypot(m.position[0]-pose.x,m.position[2]-pose.z).toFixed(2)}))
+     .filter(m=>m.d<=24).sort((a,b)=>a.d-b.d).slice(0,3):null;
+   return {worker,savedHomeCycle,health:g?.mobStatus()?.health??null,hostiles,trade:g?.ordinaryVillageAcceptance(scope.site)?.tradeAvailable,
+     feed:g?.rimecroftFeedStatus(),frames:Number(scene?.dataset.renderedFrames??0)};
+ },{scope,placementSha256}),onTrace:async row=>{report.workerTrace.push(row);await writeFile(resolve(out,'progress.json'),JSON.stringify(report,null,2));}});}
+ finally{await defense.stop();}
+ report.workProof=workProof;assert(workProof.ok,'Rimecroft real workday not witnessed: '+workProof.stage+' '+JSON.stringify(workProof.last));
+ report.worker=workProof.last.worker;
+ await aim([workerShape.station[0],workerShape.station[1]+1,workerShape.station[2]]);
+ await trade().tap();report.initialPanel=await ui().innerText();
+ await transaction('buy');await transaction('sell');await transaction('buy');
+ await ui().getByRole('button',{name:'Close',exact:true}).tap();
+ const paid=JSON.parse(await readStock());
+ const stock=paid.receipts.filter(r=>r.request.source==='civ:commerce:restock').map(r=>JSON.parse(r.outcome));
+ assert(stock.some(s=>s.merchantId===plot.canonicalId&&s.itemId===item));
+ const paidRows=paid.receipts.filter(r=>r.request.source==='civ:commerce:action').map(r=>JSON.parse(r.outcome));
+ assert.deepEqual(paidRows.map(r=>[r.merchantId,r.itemId,r.side,r.quantity,r.totalUnits]),
+  [['buy',120],['sell',80],['buy',120]].map(([side,total])=>[plot.canonicalId,item,side,1,total]));
+ const paidState=JSON.parse(paid.state);assert.equal(paidState.inventory.stock[item],1);
+ report.paid={stock,paidRows,revision:paid.revision};
+ // Worker + commerce qualification only. Natural animal consumption is a distinct unproved requirement.
+ const finalLedger=await readStock();
+ report.feedConsumptionQualified=false;
+ await writeFile(resolve(out,'ledger.json'),finalLedger,{flag:'wx'});
+ await note('normal Settings Save and independent stopped-origin cold reopen');
+ if(await page.locator('#menu').isVisible()&&!await page.locator('#save').isVisible())await page.locator('#menu').tap();
+ if(await page.locator('#advancedMenu').getAttribute('open')===null)await page.locator('#advancedMenu summary').first().tap();
+ await page.locator('#save').tap();
+ await page.getByText('World edits verified and saved',{exact:true}).waitFor({timeout:remaining(18000)});
+ report.saved=await held();const rows=await saveRows();assert(rows.workday.length>0);
+ await writeFile(resolve(out,'roster.json'),rows.roster,{flag:'wx'});
+ await writeFile(resolve(out,'workday.json'),JSON.stringify(rows.workday),{flag:'wx'});
+ await retireSavedTab(page,origin);await context.close();context=null;await custody.closed('warm');
+ await stop();await assert.rejects(fetch(origin,{signal:AbortSignal.timeout(3500)}),e=>e.cause?.code==='ECONNREFUSED');
+ await launch('cold');await boot();report.cold=await held();assert.deepEqual(report.cold,report.saved);
+ assert.equal(await readStock(),finalLedger);assert.deepEqual(await saveRows(),rows);
+ report.coldWorker=await wait(pass,scope,12000);assert.equal(report.coldWorker.id,report.worker.id);
+ assert.deepEqual(report.errors,[]);await context.close();context=null;await custody.closed('cold');report.ok=true;report.workerCommerceQualified=true;report.fullRoleQualified=false;
+ await note('independent stopped-origin cold worker and paid stock ledger proved; animal consumption remains unverified');
+}catch(error){report.error=String(error);report.ok=false;if(page)report.diagnostic=await page.evaluate(()=>({pose:window.__mythwroughtTest?.m5ObservedPose(),rimecroft:window.__mythwroughtTest?.rimecroftFeedStatus(),writer:document.querySelector('#scene')?.dataset.mobWriter,trade:[...document.querySelectorAll('dialog[open]')].map(x=>x.innerText),status:document.querySelector('#status')?.innerText})).catch(()=>null);throw error;}
+finally{if(context)await context.close();if(server.listening)await stop();await writeFile(resolve(out,'report.json'),JSON.stringify(report,null,2),{flag:'wx'});}
+
+
