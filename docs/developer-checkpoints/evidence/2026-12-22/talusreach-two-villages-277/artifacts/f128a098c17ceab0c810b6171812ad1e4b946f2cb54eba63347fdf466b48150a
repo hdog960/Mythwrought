@@ -1,0 +1,171 @@
+{
+  "ok": true,
+  "state": "detached-ordinary-theater",
+  "metrics": {
+    "poses": 806,
+    "columns": 3101,
+    "bearingRequests": 20322,
+    "supported": 0,
+    "scored": 0,
+    "checks": 1,
+    "waterColumns": 3331,
+    "refusals": {
+      "foundation-depth": 721,
+      "plot-reserved": 84
+    },
+    "staticClaims": {
+      "landmark": 81
+    },
+    "hardFootprintPreflight": {
+      "noRoom": false,
+      "turns": 1,
+      "poses": 1089,
+      "ms": 8
+    },
+    "footprintSpace": {
+      "afterStatic": {
+        "0": 811,
+        "1": 811,
+        "2": 811,
+        "3": 811
+      },
+      "deniedColumns": {
+        "noBearing": 0,
+        "water": 0,
+        "ownerOrBuffer": 0
+      },
+      "afterObservedColumns": {
+        "0": 811,
+        "1": 811,
+        "2": 811,
+        "3": 811
+      }
+    },
+    "maskRefusals": 84,
+    "reservationReads": 3101
+  },
+  "selectedContract": {
+    "basis": "single-trade-constructor",
+    "turnBasisSha256": "d1d07d3a06973a86154747411fe6bc733fee1f98b9d19d7abb5585bddb86ce03",
+    "placementContractSha256": "497702055d7ed5481d3f315ab20e48f2ed8d4029ab43807661340de63aaea14b",
+    "turns": 1
+  },
+  "pose": {
+    "origin": [
+      358,
+      18,
+      -287
+    ],
+    "turns": 1
+  },
+  "foundationCells": 999,
+  "contacts": 1092,
+  "approaches": [
+    [
+      [
+        397,
+        19,
+        -268
+      ],
+      [
+        398,
+        18,
+        -268
+      ],
+      [
+        399,
+        17,
+        -268
+      ],
+      [
+        400,
+        16,
+        -268
+      ],
+      [
+        401,
+        16,
+        -268
+      ]
+    ]
+  ],
+  "route": [
+    [
+      404,
+      15,
+      -268
+    ],
+    [
+      403,
+      15,
+      -268
+    ],
+    [
+      402,
+      15,
+      -268
+    ],
+    [
+      401,
+      16,
+      -268
+    ]
+  ],
+  "entrances": [
+    {
+      "door": {
+        "index": 0,
+        "at": [
+          396,
+          20,
+          -268
+        ],
+        "facing": "east"
+      },
+      "forward": true,
+      "reverse": true
+    }
+  ],
+  "pendingTheater": {
+    "canonicalId": "r2:theater:mountain:medium:02",
+    "sourceVersion": "72121466ba8f2331fbd19d9f0e2e3f78f67103fdc0bac5908aa59939b5bd9826",
+    "placementContractSha256": "840f2785d9d00b59b5c4dcb6978dad3e5df5c7c86cae05a818fa69aa082489ce",
+    "turnBasisSha256": "d1d07d3a06973a86154747411fe6bc733fee1f98b9d19d7abb5585bddb86ce03",
+    "biome": "mountain",
+    "size": "medium",
+    "sourceBlob": "913e73262981f0b92d164ffeb3d5ab70a8eded4f",
+    "targets": 5
+  },
+  "theaterSetupMs": 762,
+  "ordinarySha256": "d3fee34d0197880bfff844a8af3741b3624710bb8cb14574c5f0b036b1837106",
+  "inputSha256": "f4995ef060b0ca5ebbcfcad57d9daeb27c5f8d0834cd38e4609025d09eafb662",
+  "beforeSha256": "2ec20cccf6c3f549d9547f5db2c0fdad001456de357892b34929962f7fce8265",
+  "source": {
+    "canonicalId": "r2:theater:mountain:medium:02",
+    "sourceVersion": "72121466ba8f2331fbd19d9f0e2e3f78f67103fdc0bac5908aa59939b5bd9826",
+    "placementContractSha256": "840f2785d9d00b59b5c4dcb6978dad3e5df5c7c86cae05a818fa69aa082489ce",
+    "turnContracts": [
+      {
+        "turns": 0,
+        "placementContractSha256": "840f2785d9d00b59b5c4dcb6978dad3e5df5c7c86cae05a818fa69aa082489ce"
+      },
+      {
+        "turns": 1,
+        "placementContractSha256": "497702055d7ed5481d3f315ab20e48f2ed8d4029ab43807661340de63aaea14b"
+      },
+      {
+        "turns": 2,
+        "placementContractSha256": "3ae348d68ea894bfe4d66c241c43459a6bd3ea12d10e7ee94422071a160f0f6a"
+      },
+      {
+        "turns": 3,
+        "placementContractSha256": "ffa86062a5681de889989c8dacb996742e2d253e8763d80728db2cd1d4eed511"
+      }
+    ]
+  },
+  "siteSha256": "d5ee8c89205dfcbf67f3280f5c6db63019d31bd2dc30f86f2d01d68df5508de3",
+  "sourceUnchanged": true,
+  "milliseconds": 23785,
+  "authority": "detached-only",
+  "admitted": false
+}
