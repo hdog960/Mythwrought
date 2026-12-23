@@ -1,0 +1,218 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1417612859,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1417612859:1:-2",
+    "classification": "village",
+    "biome": "enchanted-forest",
+    "center": [
+      1087,
+      6,
+      -1163
+    ],
+    "radius": 16,
+    "minY": 3,
+    "maxY": 8,
+    "bearingSamples": 20,
+    "surfaceMaterials": [
+      403,
+      404,
+      405
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 96,
+  "terrainCenter": [
+    1087,
+    -1163
+  ],
+  "villageInstitutionProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r4:healers-house:enchanted-forest:small:02",
+      "sourceVersion": "3dee72f13f8af4f7a96e80d9ef2f4bca3a3416f493196df0ade7a9cc911ca187",
+      "role": "optional-institution",
+      "state": "native-placement",
+      "centers": 1,
+      "attempts": 289,
+      "indexedRefusals": 287,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "clearance": 2,
+        "plot-surface": 287
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          1072,
+          8,
+          -1215
+        ],
+        "turns": 0,
+        "foundations": 0,
+        "stageSha256": "2737982fbd484fcae31cdeca792042edcc1775081572f15809068903f2b2c96a",
+        "mountedEntrances": [
+          {
+            "at": [
+              1083,
+              10,
+              -1214
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "kind": "waiting",
+              "entranceToRoom": 5,
+              "forward": 5,
+              "reverse": 5
+            },
+            {
+              "kind": "treatment",
+              "entranceToRoom": 15,
+              "forward": 15,
+              "reverse": 15
+            },
+            {
+              "kind": "recovery",
+              "entranceToRoom": 15,
+              "forward": 15,
+              "reverse": 15
+            },
+            {
+              "kind": "herb-storage",
+              "entranceToRoom": 16,
+              "forward": 16,
+              "reverse": 16
+            }
+          ],
+          "fixtures": [
+            {
+              "at": [
+                1087,
+                11,
+                -1212
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1090,
+                11,
+                -1209
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1091,
+                11,
+                -1206
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1091,
+                11,
+                -1203
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1091,
+                11,
+                -1200
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1088,
+                11,
+                -1197
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1085,
+                11,
+                -1196
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1089,
+                10,
+                -1207
+              ],
+              "id": 171
+            },
+            {
+              "at": [
+                1077,
+                10,
+                -1201
+              ],
+              "id": 172
+            }
+          ]
+        },
+        "institutionRoad": {
+          "end": [
+            1079,
+            9,
+            -1219
+          ],
+          "counts": {},
+          "course": [
+            [
+              1083,
+              9,
+              -1219
+            ],
+            [
+              1082,
+              9,
+              -1219
+            ],
+            [
+              1081,
+              9,
+              -1219
+            ],
+            [
+              1080,
+              9,
+              -1219
+            ],
+            [
+              1079,
+              9,
+              -1219
+            ]
+          ],
+          "retainedStart": null
+        },
+        "pavedStageSha256": "1a7cba66257f974bd07eeca93f8c240ad4647f3aa659e5d5353116e690320c50"
+      }
+    }
+  ],
+  "worldMilliseconds": 7123,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 30092
+}
