@@ -3,9 +3,9 @@ const workerUrl=new URL(self.location.href);
 const staging=['localhost','127.0.0.1'].includes(workerUrl.hostname)&&
   workerUrl.searchParams.get('nonblock-staging')==='1';
 const CACHE_PREFIX='mythwrought-nonblock-stage-shell-';
-const STAGE_VERSION='20261223-v1562046';
-const STAGE_PREVIOUS_VERSION='20261223-v1562044';
-const SITE_RELEASE='20261223-alpha-village-healer-catalog-dev-a';
+const STAGE_VERSION='20261223-v1562047';
+const STAGE_PREVIOUS_VERSION='20261223-v1562046';
+const SITE_RELEASE='20261223-alpha-thorncrown-catalog-dev-a';
 const CACHE_NAME=CACHE_PREFIX+STAGE_VERSION;
 const scopeUrl=new URL(self.registration.scope);
 const manifestUrl=new URL('./nonblock-stage-assets.json',scopeUrl).href;

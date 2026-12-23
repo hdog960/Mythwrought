@@ -2,40 +2,44 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 283,
+  "priorProductionVersions": 284,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r4:healers-house:temperate:small:01",
-      "sourceVersion": "6772f4f2c0dfe51362bff7f3b805534cdc89488e838d57b411ebbfb780b471db",
-      "role": "healer",
-      "placementContractSha256": "1356f5be7a06345897376434cabfa0685b9d032a345bb7f34712aca61d3440d2",
+      "canonicalId": "r1:greenhouse:enchanted-forest:large:001",
+      "sourceVersion": "d36d78145d8cd39c643e632da3e99e165907067da327ef6d41c5278682ad4799",
+      "role": "passive-public-access",
+      "biome": "enchanted-forest",
       "classes": [
-        "village"
+        "town"
       ],
-      "biome": "temperate",
+      "prefabDependenciesSha256": "714124d40e90d7830c803c3e46a157583942e1ea29b13198c533657dfb707b6b",
       "source": {
-        "path": "src/building-pool/roadmap-4b/m1-exemplars.mjs",
-        "blob": "d6b64c19f2a76099fbeb80954e644d57d09d076b"
+        "path": "src/building-pool/roadmap-1b/m2-beacon-regions.mjs",
+        "blob": "71e66fa6eaf364b9ca55f7b632d9ff2fd5fed809"
       },
-      "prefabDependenciesSha256": "d07aa3b9a84261ab3793f4e22ec190d5e8b9989002f42324a996d07bd6ace85a",
-      "native": "sha256:a3c9bfd073fecaf0a3f02348eedb5bd52e8bc782ea9fbb74bd290db119cac5a6#r4:healers-house:temperate:small:01",
-      "originalVisual": "sha256:a3c9bfd073fecaf0a3f02348eedb5bd52e8bc782ea9fbb74bd290db119cac5a6#r4:healers-house:temperate:small:01",
-      "functional": "sha256:99d2d07202a1f9644fa74631c616892c978f93b6408ae9bd2283cd99718af15a#r4:healers-house:temperate:small:01",
-      "placementReceipt": "sha256:5a9269bfe84952b7376078760891007228a61718325493b1da536b448869a259#r4:healers-house:temperate:small:01",
-      "prefabQualificationReceiptSha256": "ba5c4dbd379bb1ede064cb1c3046cec6d114456105281de440278ab515d00621",
+      "native": "sha256:8d93b337a800ee3c7e9ab61e29f35dbcad4d10662785dd2b5735bdb9bec6eb10#r1:greenhouse:enchanted-forest:large:001",
+      "originalVisual": "sha256:8d93b337a800ee3c7e9ab61e29f35dbcad4d10662785dd2b5735bdb9bec6eb10#r1:greenhouse:enchanted-forest:large:001",
+      "functional": "sha256:2ccc33b70e4cae1c4df773b8bef624f9c781c048be0560c85a62ccf556c9c104#r1:greenhouse:enchanted-forest:large:001",
+      "placementReceipt": "sha256:00c82e5f437f16a4f640bec77648146484a357fe5c456eb8261d2468227a0053#r1:greenhouse:enchanted-forest:large:001",
+      "prefabQualificationReceiptSha256": "727237ff69d12125d8689fe067521208a2d39dbcf6438d9d6950c40fe8d63869",
       "siteQualificationReceiptsSha256": [
-        "5a9269bfe84952b7376078760891007228a61718325493b1da536b448869a259",
-        "f7bd0f8005534b9bd40a9f63eca3e750b66a4acd04f538175f5ccd6b8f4063dc"
+        "00c82e5f437f16a4f640bec77648146484a357fe5c456eb8261d2468227a0053",
+        "ac938bf5d8e10da79bd72200cfcffa6163036dbaae558adfc9deb047f4534f50"
       ],
-      "staffedJobEvidenceSha256": [
-        "99d2d07202a1f9644fa74631c616892c978f93b6408ae9bd2283cd99718af15a",
-        "be1ed26461e97e655f2c18cd2ab8ebe288f3a1109eadece8b5694ae8c346c395",
-        "d3d9a5bb46888527df5e6712bccbf12881f09d0e7f9b3c28e21e03ac9b2ab817",
-        "2770188ee9b1fd1b467097e6c8ab89a4d1508f1a74475a71a3a269d42bcbdd4f",
-        "0f46875c016e60ffe3b63d9c5171a8e28f1cd94eaf414a3636af3fbbca858682",
-        "5aedc7445d069faecf7c4c1ae12cd1bdcaec55d78c381958450b1f52baa8c6db"
-      ]
+      "placementContractSha256": "9905dc4adc13fdaa897a5874a5b9d08593b53c4b17576a7b5c35c8565beb3a32",
+      "productionReceivingParity": {
+        "canonicalId": "r1:greenhouse:enchanted-forest:large:001",
+        "sourceVersion": "d36d78145d8cd39c643e632da3e99e165907067da327ef6d41c5278682ad4799",
+        "classes": [
+          "town"
+        ],
+        "turns": [
+          0
+        ],
+        "doorSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "overlaySha256": "fa3230b99c398fc504791179928b7e6d9532f118503620aba4d2e3172695a2b6"
+      }
     }
   ]
 }
