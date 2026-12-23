@@ -1,0 +1,713 @@
+{
+  "schema": "mythwrought.installed-regional-stable-controlled-receipt.v1",
+  "animalOrigin": "stock-controlled-acceptance-fixture-not-natural",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:2:9",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:stable:desert:medium:001",
+    "sourceVersion": "586794cc6570ca112d5a1cd1ca4cd78d9271b694dfa5fae8f025d3316875d81d",
+    "origin": [
+      1884,
+      9,
+      7270
+    ],
+    "turns": 1
+  },
+  "pairSha256": "773a2de015c52758e8aa47ee92f31a35bf46424ff44cfbcd4f15364c966723b9",
+  "animalPlanSha256": "857bddfb6df43ca485758a91845f90d2f06f5ee4020a132021a869a8c16f3848",
+  "manifestSha256": "688ccd7e4e0ae7d7e130183d40030dea455a185d5e926c930251def7dc6142a5",
+  "release": "20261223-alpha-ochreshade-folding-narrow-navigation-candidate-dot",
+  "expected": [
+    "5fe0d5203122ab6700cbfff076aa3bd7a7ebb46b28ddd4f88d04158b314d3815",
+    "f2e9058ecf45eeefd686d535fb48bbe6a2ecae08ee270cc15b10155ee8de7ddc"
+  ],
+  "browserDependency": {
+    "version": "1.58.2",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "718c91812946dcfbb4b724cfa0084ee3be205c571df09094f218bc4571f43c2b",
+    "executableSha256": "7f26a37051ac798bbe82b870f1eb7743634ae79902c635f30235c96451b203d4"
+  },
+  "errors": [],
+  "elapsed": {},
+  "installed": false,
+  "priorResumeReportSha256": "1a795791ee53920920e068cbc13ca1c34fadc01d9837f617b11a2e99bce9582a",
+  "priorCommandFailureSha256": "e227c92634cbf1e1003913f2610cb9ac36b16c04299a5d56d996610fdf660c4d",
+  "oldNarrowStallReportSha256": "ca21512bf5ecb98322218e2e98f828bce256f63640b43e72dbf44c06df6a620f",
+  "migrationBasis": {
+    "oldManifestPin": "ef065810c7e06128d900224c4f925515ea946990d8b41024b78a1b20a4d25bbb",
+    "newManifestPin": "688ccd7e4e0ae7d7e130183d40030dea455a185d5e926c930251def7dc6142a5",
+    "officialBase": "3bebe80a8073632309502b513078ccfa15fe11ba",
+    "oldRelease": "20261223-alpha-ochreshade-folding-livestock-candidate-dot",
+    "newRelease": "20261223-alpha-ochreshade-folding-narrow-navigation-candidate-dot",
+    "changed": [
+      "./src/veilreach/nearby-terrain.mjs",
+      "./src/age-of-integration/private-temple-discovery.mjs",
+      "./src/civilization/settlement-materializer.mjs",
+      "./src/civilization/ordinary-desert-village.mjs",
+      "./src/civilization/ordinary-sunveil-sanctuary.mjs",
+      "./src/civilization/sunveil-sanctuary-source-receiving.mjs",
+      "./src/civilization/alpha-building-scope.mjs",
+      "./assets/civilization/ordinary-desert-production/catalog-pins.mjs",
+      "./assets/civilization/ordinary-desert-production/services/5ca9737558377becb8c85707abf2926ac3b97c8d7fb96636878d78052391cfa0.json.gz",
+      "./assets/civilization/ordinary-desert-production/catalog.json.gz",
+      "./assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+      "./src/civilization/grounded-service-visit.mjs",
+      "./src/civilization/trade-materializer.mjs",
+      "./src/mobs/navigation.mjs",
+      "./",
+      "./index.html",
+      "./src/app-update.mjs",
+      "./src/main.mjs",
+      "./src/pack5-integration/construction-layer.mjs",
+      "./src/world-height-budget.mjs",
+      "./src/pack5-integration/exact-brick-roof-plan.mjs",
+      "./src/pack5-integration/exact-brick-roof-gpu.mjs",
+      "./src/pack5-integration/upper-sections.mjs",
+      "./sw-m5.js",
+      "./sw-nonblock-stage.js"
+    ],
+    "oldReport": "ca21512bf5ecb98322218e2e98f828bce256f63640b43e72dbf44c06df6a620f",
+    "oldActualWaypoint": {
+      "i": 2,
+      "target": [
+        1906.5,
+        10,
+        7289.5
+      ],
+      "pre": [
+        1908.2848075787203,
+        10,
+        7288.750415345255
+      ],
+      "actual": [
+        1907.854546291089,
+        10,
+        7288.931116762363
+      ],
+      "grounded": true,
+      "monitor": {
+        "state": "arrived",
+        "distance": 1.4691575112178037,
+        "samples": 4,
+        "elapsed": 1133.1539000000012
+      }
+    }
+  },
+  "priorActualWaypoints": [
+    {
+      "i": 0,
+      "target": [
+        1910.5,
+        10,
+        7291.5
+      ],
+      "pre": [
+        1912.8200000000015,
+        10,
+        7291.5
+      ],
+      "actual": [
+        1912.0733333333355,
+        10,
+        7291.5
+      ],
+      "grounded": true
+    },
+    {
+      "i": 1,
+      "target": [
+        1910.5,
+        10,
+        7289.5
+      ],
+      "pre": [
+        1911.9800000000023,
+        10,
+        7291.5
+      ],
+      "actual": [
+        1911.4248131949525,
+        10,
+        7290.749747560749
+      ],
+      "grounded": true
+    }
+  ],
+  "priorActualFullExteriorCrossing": {
+    "threshold": [
+      1913,
+      10,
+      7291
+    ],
+    "from": [
+      1912.8200000000015,
+      10,
+      7291.5
+    ],
+    "to": [
+      1912.0733333333355,
+      10,
+      7291.5
+    ],
+    "grounded": true
+  },
+  "originalFailedReportSha256": "2c81fc121aaa78231ac368fe26ce9ed0848d499c9a843a163b3eacd1071ae430",
+  "priorDoorCycles": [
+    {
+      "id": "r1:stable:desert:medium:001#portal:21,1,1",
+      "closed": [
+        [
+          1913,
+          10,
+          7291,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": false
+          }
+        ],
+        [
+          1913,
+          11,
+          7291,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": false
+          }
+        ]
+      ],
+      "opened": [
+        [
+          1913,
+          10,
+          7291,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": true
+          }
+        ],
+        [
+          1913,
+          11,
+          7291,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": true
+          }
+        ]
+      ]
+    },
+    {
+      "id": "r1:stable:desert:medium:001#portal:17,1,8",
+      "closed": [
+        [
+          1906,
+          10,
+          7287,
+          67,
+          {
+            "id": 67,
+            "rotation": 2,
+            "variant": "folding-livestock",
+            "open": false
+          }
+        ],
+        [
+          1906,
+          11,
+          7287,
+          67,
+          {
+            "id": 67,
+            "rotation": 2,
+            "variant": "folding-livestock",
+            "open": false
+          }
+        ]
+      ],
+      "opened": [
+        [
+          1906,
+          10,
+          7287,
+          67,
+          {
+            "id": 67,
+            "rotation": 2,
+            "variant": "folding-livestock",
+            "open": true
+          }
+        ],
+        [
+          1906,
+          11,
+          7287,
+          67,
+          {
+            "id": 67,
+            "rotation": 2,
+            "variant": "folding-livestock",
+            "open": true
+          }
+        ]
+      ]
+    },
+    {
+      "id": "r1:stable:desert:medium:001#portal:5,1,14",
+      "closed": [
+        [
+          1900,
+          10,
+          7275,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": false
+          }
+        ],
+        [
+          1900,
+          11,
+          7275,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": false
+          }
+        ]
+      ],
+      "opened": [
+        [
+          1900,
+          10,
+          7275,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": true
+          }
+        ],
+        [
+          1900,
+          11,
+          7275,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": true
+          }
+        ]
+      ]
+    },
+    {
+      "id": "r1:stable:desert:medium:001#portal:13,1,14",
+      "closed": [
+        [
+          1900,
+          10,
+          7283,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": false
+          }
+        ],
+        [
+          1900,
+          11,
+          7283,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": false
+          }
+        ]
+      ],
+      "opened": [
+        [
+          1900,
+          10,
+          7283,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": true
+          }
+        ],
+        [
+          1900,
+          11,
+          7283,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": true
+          }
+        ]
+      ]
+    }
+  ],
+  "priorBodyClosureRefusal": {
+    "entity": "mob-ng0d2z-4",
+    "position": [
+      1913.5,
+      10,
+      7291.5
+    ],
+    "actual": "Cannot close a livestock door through an animal"
+  },
+  "priorWarmVisual": {
+    "schema": "mythwrought.stable-installed-warm-renderer.v1",
+    "initialization": "same-warm-installed-profile-native-proven-ground-camera",
+    "ownerCoverage": {
+      "keys": [
+        "117,454",
+        "117,455",
+        "118,454",
+        "118,455",
+        "118,456",
+        "118,457",
+        "119,454",
+        "119,455",
+        "119,456",
+        "119,457"
+      ],
+      "hits": [
+        {
+          "key": "117,454",
+          "frame": 82,
+          "count": 4,
+          "x": 1917.5,
+          "feet": 8.000996249999998,
+          "z": 7291.5
+        },
+        {
+          "key": "117,455",
+          "frame": 82,
+          "count": 4,
+          "x": 1917.5,
+          "feet": 8.000996249999998,
+          "z": 7291.5
+        },
+        {
+          "key": "118,454",
+          "frame": 82,
+          "count": 4,
+          "x": 1917.5,
+          "feet": 8.000996249999998,
+          "z": 7291.5
+        },
+        {
+          "key": "118,455",
+          "frame": 82,
+          "count": 4,
+          "x": 1917.5,
+          "feet": 8.000996249999998,
+          "z": 7291.5
+        },
+        {
+          "key": "118,456",
+          "frame": 82,
+          "count": 4,
+          "x": 1917.5,
+          "feet": 8.000996249999998,
+          "z": 7291.5
+        },
+        {
+          "key": "118,457",
+          "frame": 82,
+          "count": 4,
+          "x": 1917.5,
+          "feet": 8.000996249999998,
+          "z": 7291.5
+        },
+        {
+          "key": "119,454",
+          "frame": 82,
+          "count": 4,
+          "x": 1917.5,
+          "feet": 8.000996249999998,
+          "z": 7291.5
+        },
+        {
+          "key": "119,455",
+          "frame": 82,
+          "count": 4,
+          "x": 1917.5,
+          "feet": 8.000996249999998,
+          "z": 7291.5
+        },
+        {
+          "key": "119,456",
+          "frame": 82,
+          "count": 4,
+          "x": 1917.5,
+          "feet": 8.000996249999998,
+          "z": 7291.5
+        },
+        {
+          "key": "119,457",
+          "frame": 82,
+          "count": 4,
+          "x": 1917.5,
+          "feet": 8.000996249999998,
+          "z": 7291.5
+        }
+      ]
+    },
+    "visuals": {
+      "front": {
+        "sha256": "f8421746cd0a200c2a202630b7286514eb3b1b0f9a681dd383a0d563441854b9",
+        "frame": {
+          "ready": true,
+          "reason": "capture-for-review",
+          "expected": [
+            "117,454",
+            "117,455",
+            "118,454",
+            "118,455",
+            "118,456",
+            "118,457",
+            "119,454",
+            "119,455",
+            "119,456",
+            "119,457"
+          ],
+          "offscreen": [],
+          "ineligible": [],
+          "missing": [],
+          "pending": [],
+          "notDrawn": [],
+          "aimError": {
+            "yaw": 0,
+            "pitch": 1.1102230246251565e-16
+          },
+          "legal": true,
+          "aimed": true,
+          "fresh": true,
+          "healthy": true,
+          "frame": 72,
+          "pose": {
+            "x": 1917.5,
+            "z": 7291.5,
+            "feet": 8.000996249999998,
+            "onGround": true,
+            "creative": false
+          }
+        }
+      },
+      "inside": {
+        "sha256": "58f66416fc0c4b2440eb5d211ea4eff65c7ea6a8ce9e93109706903292dab293",
+        "frame": {
+          "ready": true,
+          "reason": "capture-for-review",
+          "expected": [
+            "118,454",
+            "118,455",
+            "118,456",
+            "119,454",
+            "119,455",
+            "119,456"
+          ],
+          "offscreen": [
+            "117,454",
+            "117,455",
+            "118,457",
+            "119,457"
+          ],
+          "ineligible": [],
+          "missing": [],
+          "pending": [],
+          "notDrawn": [],
+          "aimError": {
+            "yaw": 0,
+            "pitch": 0.002981444020840038
+          },
+          "legal": true,
+          "aimed": true,
+          "fresh": true,
+          "healthy": true,
+          "frame": 86,
+          "pose": {
+            "x": 1897.5,
+            "z": 7275.5,
+            "feet": 10.000996249999998,
+            "onGround": true,
+            "creative": false
+          }
+        }
+      }
+    },
+    "viewpoints": [
+      [
+        1917.5,
+        8,
+        7291.5
+      ],
+      [
+        1897.5,
+        10,
+        7275.5
+      ]
+    ],
+    "ok": true
+  },
+  "priorExteriorCrossing": {
+    "threshold": [
+      1913,
+      10,
+      7291
+    ],
+    "from": [
+      1914.5,
+      10,
+      7291.5
+    ],
+    "to": [
+      1912.9133333333348,
+      10,
+      7291.5
+    ],
+    "grounded": true
+  },
+  "installedPair": {
+    "verified": true,
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "pair": [
+      "5fe0d5203122ab6700cbfff076aa3bd7a7ebb46b28ddd4f88d04158b314d3815",
+      "f2e9058ecf45eeefd686d535fb48bbe6a2ecae08ee270cc15b10155ee8de7ddc"
+    ],
+    "faults": [],
+    "banks": {
+      "base": "0d57ddfcb4ff02134a956ff11bcfd17fc501d41e83eb019cf0ef48675a6c0700",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "1d3efecf087530fda9a7562b20193af1a3705ebf29068404fcf076720aa85b5c",
+      "manual14": "a47c839c9f9a4e57b76b8e44f451f95d882c053024f9158b1ecaf42308846964",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+    }
+  },
+  "resumedCustody": {
+    "schema": "mythwrought.retained-profile-continuation.v1",
+    "originalReportSha256": "2c81fc121aaa78231ac368fe26ce9ed0848d499c9a843a163b3eacd1071ae430",
+    "priorResumeReportSha256": "1a795791ee53920920e068cbc13ca1c34fadc01d9837f617b11a2e99bce9582a",
+    "priorCommandFailureSha256": "e227c92634cbf1e1003913f2610cb9ac36b16c04299a5d56d996610fdf660c4d",
+    "oldNarrowStallReportSha256": "ca21512bf5ecb98322218e2e98f828bce256f63640b43e72dbf44c06df6a620f",
+    "priorHistory": {
+      "sha256": "164c26f9e364b1451b95835bec945a59b4a6098c37e79a37fbb147649b9e1014",
+      "rows": [
+        {
+          "id": 1,
+          "url": "http://127.0.0.1:64599/preboot",
+          "visit_time": "13442516192210217"
+        },
+        {
+          "id": 2,
+          "url": "http://127.0.0.1:64599/?alpha-preview",
+          "visit_time": "13442516200038084"
+        },
+        {
+          "id": 3,
+          "url": "http://127.0.0.1:64599/?alpha-preview",
+          "visit_time": "13442516977029909"
+        },
+        {
+          "id": 4,
+          "url": "http://127.0.0.1:64599/?alpha-preview",
+          "visit_time": "13442517128259297"
+        },
+        {
+          "id": 5,
+          "url": "http://127.0.0.1:64599/?alpha-preview",
+          "visit_time": "13442517309364339"
+        }
+      ]
+    },
+    "priorSessions": [
+      {
+        "name": "Session_13442517130554163",
+        "bytes": 13395,
+        "sha256": "ebb88a0409d972d6d713a178f8526d07e687a9bb45fdb8cad05a0b9ddd2765a2",
+        "createdMs": 1798043530553.3743,
+        "modifiedMs": 1798043537953.9556,
+        "visits": [
+          "http://127.0.0.1:64599/?alpha-preview"
+        ]
+      },
+      {
+        "name": "Session_13442517311671193",
+        "bytes": 13395,
+        "sha256": "d727fd832593c6373e4dd0a5b7dd0567ae56851e7ff2551e713c961421e97334",
+        "createdMs": 1798043711671.2837,
+        "modifiedMs": 1798043719465.1206,
+        "visits": [
+          "http://127.0.0.1:64599/?alpha-preview"
+        ]
+      }
+    ],
+    "priorRosterLogSha256": "2cc81d811aa621dc3ad0a69e70763a50f1a072e7dbbd73aec646be2074e2e732",
+    "launches": [
+      {
+        "phase": "resume",
+        "startedMs": 1798044120718,
+        "requests": [
+          {
+            "requestId": "99CBF0196AD692B6603D4FDF60F39F1E",
+            "url": "http://127.0.0.1:64599/preboot",
+            "ms": 1798044120728
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "99CBF0196AD692B6603D4FDF60F39F1E",
+            "url": "http://127.0.0.1:64599/preboot",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798044120742
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:64599/preboot",
+            "ms": 1798044120745
+          }
+        ]
+      }
+    ]
+  },
+  "failure": "Error: page.evaluate: Error: new exact stock source cache set mismatch\n    at eval (eval at evaluate (:290:30), <anonymous>:5:64)\n    at async <anonymous>:316:30"
+}

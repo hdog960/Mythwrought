@@ -20,6 +20,14 @@ const facings = ['north', 'east', 'south', 'west'];
 const center = ([x, feet, z]) => [x + .5, feet, z + .5];
 const distanceTo = (point, target) => point.reduce((sum, value, axis) => sum + Math.abs(value - target[axis]), 0);
 
+/** Authored arrival may connect a stable with two, four or more pens. The
+ * exact passable interior portal, not a room-count heuristic, chooses loading stances. */
+export function stableLoadingApproach({blueprint,loading,aisleRoom,linkedPolicy,rooms}){
+ const portal=(linkedPolicy||rooms.length>4)&&blueprint.portals.find(({from,to,passable})=>passable&&(from===loading.id&&to===aisleRoom.id||to===loading.id&&from===aisleRoom.id));
+ if(linkedPolicy)assert.ok(portal,'No authored livestock passage from loading room to aisle');
+ const points=portal?blueprint.walkable.filter(point=>point.every((n,i)=>n>=loading.min[i]&&n<loading.max[i])).sort((a,b)=>distanceTo(a,portal.at)-distanceTo(b,portal.at)):blueprint.walkable;
+ return{portal:portal||null,points};
+}
 export function verifyOriginalStableShelter(world, blueprint, plan, overlay, reviewedPolicy) {
   const legacyPlan = blueprint.architecturalIdentity?.plan === 'stable';
   if (blueprint.category !== 'stable') return undefined;
@@ -98,13 +106,11 @@ export function verifyOriginalStableShelter(world, blueprint, plan, overlay, rev
   } else if (entrance.to !== aisleRoom.id) {
     const loading = blueprint.rooms.find(room => room.id === entrance.to);
     assert.ok(loading, 'The original animal entrance does not name an interior room');
-    const portal = rooms.length > 4 && blueprint.portals.find(({ from, to }) =>
-      from === loading.id && to === aisleRoom.id || to === loading.id && from === aisleRoom.id);
-    const loadingPoints = portal ? blueprint.walkable.filter(point => inRoom(point, loading))
-      .sort((first, second) => distanceTo(first, portal.at) - distanceTo(second, portal.at)) : blueprint.walkable;
-    const stance = loadingPoints.find(point => groundedInside(point, loading));
-    assert.ok(stance && traversable(playerAt(center(stance)), aisle),
-      'No reversible livestock route from the original loading room');
+    const {portal,points:loadingPoints}=stableLoadingApproach({blueprint,loading,aisleRoom,linkedPolicy,rooms});
+    // Bounded by original authored stances; each candidate must physically traverse
+    // both ways. When there is a real portal, test its actual threshold as well.
+    const stance=loadingPoints.find(point=>groundedInside(point,loading)&&(portal&&linkedPolicy?crosses(playerAt(center(point)),portal,aisle):traversable(playerAt(center(point)),aisle)));
+    assert.ok(stance,'No reversible livestock route from the original loading room');
   }
   const pens = [];
   const reachedRooms = new Map([[aisleRoom.id, aisle]]);

@@ -5,6 +5,7 @@ import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {gunzipSync} from 'node:zlib';
 import {isDeepStrictEqual as equal} from 'node:util';
+import {inspectReviewedOchreshadeHandback} from './reviewed-ochreshade-candidate-handback.mjs';
 import {inspectStockStableCandidateSnapshot} from './stock-stable-candidate-handback.mjs';
 import {inspectBrambleclaspCandidateHandback} from './reviewed-brambleclasp-candidate-handback.mjs';
 import {inspectHighpassHandback} from './reviewed-highpass-handback.mjs';
@@ -440,6 +441,12 @@ export function assessPrestigeHandback({sites,prefab,approvals,siteReviews,verif
     const checking=side=>field=>{step=side+'.'+field};
     try {
       const input=siteReviews?.get(site.sha256);
+      if(input&&JSON.parse(checked(input.bytes,input.expectedSha256,'owner pin')).schema==='prestige-owner-ochreshade-captured-v1'){
+        const body=JSON.parse(checked(input.bytes,input.expectedSha256,'Ochreshade owner pin'));
+        inspectReviewedOchreshadeHandback({body,input,site,prefab,approvals,current,
+          ops:{head,git,checked,same,need,snapshot,hash,sha,area,active,manifest}});
+        return {...d,from:body.from.base,owner:body.owner,review:input.expectedSha256,state:'verified-unchanged',capturedChain:true};
+      }
       if(input&&JSON.parse(checked(input.bytes,input.expectedSha256,'owner pin')).schema==='prestige-owner-stock-stable-candidate-v1'){
         const body=JSON.parse(checked(input.bytes,input.expectedSha256,'stock stable owner pin'));
         inspectStockStableCandidateSnapshot({body,input,site,prefab,approvals,current,

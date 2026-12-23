@@ -1,0 +1,1256 @@
+{
+  "schema": "mythwrought.installed-regional-stable-controlled-receipt.v1",
+  "animalOrigin": "stock-controlled-acceptance-fixture-not-natural",
+  "scope": {
+    "site": "civ:surface-v1:1775983142:3:0",
+    "seed": 1775983142,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:stable:desert:medium:001",
+    "sourceVersion": "586794cc6570ca112d5a1cd1ca4cd78d9271b694dfa5fae8f025d3316875d81d",
+    "origin": [
+      2731,
+      10,
+      363
+    ],
+    "turns": 1
+  },
+  "pairSha256": "98a2f3a8b47a1ca70b657692ce7e485534c151eb67b2448663aedef489bd6e3e",
+  "animalPlanSha256": "eca266a3ad606dd6242451263cd64950d4858f8d9a75a3c8f15688c76cad816d",
+  "manifestSha256": "d7791707c2532259964a732fcd0755feab71e8105556d0b09041574320f4726c",
+  "release": "20261223-alpha-ochreshade-folding-independent-candidate-dot",
+  "expected": [
+    "2fdd72fbf02498a15bb4fd8d43da1b7a52037ff7fb135f1abe70920bc204ba72",
+    "9dc9ddcb7c782624c3ab44413fbbb59dcb8f1319f9e807649f1971a7cbe8659a"
+  ],
+  "browserDependency": {
+    "version": "1.58.2",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "718c91812946dcfbb4b724cfa0084ee3be205c571df09094f218bc4571f43c2b",
+    "executableSha256": "7f26a37051ac798bbe82b870f1eb7743634ae79902c635f30235c96451b203d4"
+  },
+  "errors": [],
+  "elapsed": {
+    "installed": 15669,
+    "warmVisual": 27028,
+    "actualFourDoorCycles": 43892,
+    "bodyClosureRefusal": 45225,
+    "crossing-0": 56994,
+    "crossing-3": 83551,
+    "crossing-7": 133768,
+    "crossing-8": 144585,
+    "crossing-11": 184392,
+    "sheltered": 186592,
+    "saved": 188266,
+    "cold": 201355
+  },
+  "installed": true,
+  "browserCustody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:51240",
+    "profileAbsentMs": 1798045055038,
+    "launcherSha256": "8e05f93abc37108869a285d331bf3022ee4ade101b3149612dfe87e7c1f342f8",
+    "helperSha256": "8410b48e6751d304b5cec87fc6481ccc46f5602ff5b8fb29f0afcc1ec66cb628",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798045055432,
+        "requests": [
+          {
+            "requestId": "AFBB36DCF4AB142F9E9D0CB9C341A553",
+            "method": "GET",
+            "url": "http://127.0.0.1:51240/preboot",
+            "ms": 1798045055444
+          },
+          {
+            "requestId": "4A20FC2F9A26B23A1D6BE973BA7DB894",
+            "method": "GET",
+            "url": "http://127.0.0.1:51240/?alpha-preview",
+            "ms": 1798045063643
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "AFBB36DCF4AB142F9E9D0CB9C341A553",
+            "url": "http://127.0.0.1:51240/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798045055446
+          },
+          {
+            "requestId": "4A20FC2F9A26B23A1D6BE973BA7DB894",
+            "url": "http://127.0.0.1:51240/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798045063646
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:51240/preboot",
+            "ms": 1798045055448
+          },
+          {
+            "url": "http://127.0.0.1:51240/?alpha-preview",
+            "ms": 1798045063648
+          }
+        ],
+        "closedMs": 1798045242946,
+        "sessions": [
+          {
+            "name": "Session_13442518657748241",
+            "bytes": 16077,
+            "sha256": "fb4a5572b6a168e1845313ad0801daa967d3f0ce4f276ea967e62235b900df31",
+            "createdMs": 1798045057747.3677,
+            "modifiedMs": 1798045242443.7568,
+            "visits": [
+              "http://127.0.0.1:51240/preboot",
+              "http://127.0.0.1:51240/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798045243493,
+        "requests": [
+          {
+            "requestId": "2A31046B462798F80DDE4248F359C431",
+            "method": "GET",
+            "url": "http://127.0.0.1:51240/?alpha-preview",
+            "ms": 1798045243498
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "2A31046B462798F80DDE4248F359C431",
+            "url": "http://127.0.0.1:51240/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798045243518
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:51240/?alpha-preview",
+            "ms": 1798045243521
+          }
+        ],
+        "closedMs": 1798045256044,
+        "sessions": [
+          {
+            "name": "Session_13442518657748241",
+            "bytes": 16077,
+            "sha256": "fb4a5572b6a168e1845313ad0801daa967d3f0ce4f276ea967e62235b900df31",
+            "createdMs": 1798045057747.3677,
+            "modifiedMs": 1798045242443.7568,
+            "visits": [
+              "http://127.0.0.1:51240/preboot",
+              "http://127.0.0.1:51240/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442518845785730",
+            "bytes": 13395,
+            "sha256": "aec354323a4b39860d36fb6a809f678ea078cc41c53a56d7ba83c2c99035fd4e",
+            "createdMs": 1798045245785.1304,
+            "modifiedMs": 1798045253271.588,
+            "visits": [
+              "http://127.0.0.1:51240/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "ff9c7f93f0acf10a5280ac2626bdde593a82ceaa90cb853de9b0419fe28ca748"
+      }
+    ]
+  },
+  "actualFreshCache": {
+    "actualRelease": "20261223-alpha-ochreshade-folding-independent-candidate-dot",
+    "count": 1733,
+    "allVerified": true
+  },
+  "installedPair": {
+    "verified": true,
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "pair": [
+      "2fdd72fbf02498a15bb4fd8d43da1b7a52037ff7fb135f1abe70920bc204ba72",
+      "9dc9ddcb7c782624c3ab44413fbbb59dcb8f1319f9e807649f1971a7cbe8659a"
+    ],
+    "faults": [],
+    "banks": {
+      "base": "c3675d7f989085e568f9fd154ac6aa1862434d614035682edec66329ae0b7026",
+      "profile": "9c2a7bc482cf8c54fc095616581596243484ded8db1b325a5d3de72d84e72472",
+      "pack2": "b07c18f1b3e3479ef79610063d43973e5dc23e4af4e64f87a7bfe91a9c9576e2",
+      "manual14": "2a8320732a1d4fbff5051e314ed52101c99241d6ba66e5c0daf30752ed2e69ab",
+      "pack5": "3bf97010b0e9554be03c777ca326eb61175fde45816ff109257691b5d5f74b18",
+      "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+    }
+  },
+  "warmVisual": {
+    "schema": "mythwrought.stable-installed-warm-renderer.v1",
+    "initialization": "same-warm-installed-profile-native-proven-ground-camera",
+    "ownerCoverage": {
+      "keys": [
+        "170,23",
+        "171,22",
+        "171,23",
+        "171,24",
+        "171,25",
+        "172,22",
+        "172,23",
+        "172,24",
+        "172,25"
+      ],
+      "hits": [
+        {
+          "key": "170,23",
+          "frame": 70,
+          "count": 4,
+          "x": 2764.5,
+          "feet": 9.000996249999998,
+          "z": 384.5
+        },
+        {
+          "key": "171,22",
+          "frame": 70,
+          "count": 4,
+          "x": 2764.5,
+          "feet": 9.000996249999998,
+          "z": 384.5
+        },
+        {
+          "key": "171,23",
+          "frame": 70,
+          "count": 4,
+          "x": 2764.5,
+          "feet": 9.000996249999998,
+          "z": 384.5
+        },
+        {
+          "key": "171,24",
+          "frame": 70,
+          "count": 4,
+          "x": 2764.5,
+          "feet": 9.000996249999998,
+          "z": 384.5
+        },
+        {
+          "key": "171,25",
+          "frame": 70,
+          "count": 4,
+          "x": 2764.5,
+          "feet": 9.000996249999998,
+          "z": 384.5
+        },
+        {
+          "key": "172,22",
+          "frame": 70,
+          "count": 4,
+          "x": 2764.5,
+          "feet": 9.000996249999998,
+          "z": 384.5
+        },
+        {
+          "key": "172,23",
+          "frame": 70,
+          "count": 4,
+          "x": 2764.5,
+          "feet": 9.000996249999998,
+          "z": 384.5
+        },
+        {
+          "key": "172,24",
+          "frame": 70,
+          "count": 4,
+          "x": 2764.5,
+          "feet": 9.000996249999998,
+          "z": 384.5
+        },
+        {
+          "key": "172,25",
+          "frame": 70,
+          "count": 4,
+          "x": 2764.5,
+          "feet": 9.000996249999998,
+          "z": 384.5
+        }
+      ]
+    },
+    "visuals": {
+      "front": {
+        "sha256": "563a147ed24d9889d858c80f3f48a4e6ce82e45dc3b0977251456b33d03e961c",
+        "frame": {
+          "ready": true,
+          "reason": "capture-for-review",
+          "expected": [
+            "170,23",
+            "171,22",
+            "171,23",
+            "171,24",
+            "171,25",
+            "172,22",
+            "172,23",
+            "172,24",
+            "172,25"
+          ],
+          "offscreen": [],
+          "ineligible": [],
+          "missing": [],
+          "pending": [],
+          "notDrawn": [],
+          "aimError": {
+            "yaw": 0,
+            "pitch": 1.1102230246251565e-16
+          },
+          "legal": true,
+          "aimed": true,
+          "fresh": true,
+          "healthy": true,
+          "frame": 58,
+          "pose": {
+            "x": 2764.5,
+            "z": 384.5,
+            "feet": 9.000996249999998,
+            "onGround": true,
+            "creative": false
+          }
+        }
+      },
+      "inside": {
+        "sha256": "b08289b912dfdacf82db9f6c7c42513b2a1e74b126cde0786103c0e40ca924b3",
+        "frame": {
+          "ready": true,
+          "reason": "capture-for-review",
+          "expected": [
+            "171,22",
+            "171,23",
+            "171,24",
+            "172,22",
+            "172,23",
+            "172,24"
+          ],
+          "offscreen": [
+            "170,23",
+            "171,25",
+            "172,25"
+          ],
+          "ineligible": [],
+          "missing": [],
+          "pending": [],
+          "notDrawn": [],
+          "aimError": {
+            "yaw": 0,
+            "pitch": 2.0816681711721685e-16
+          },
+          "legal": true,
+          "aimed": true,
+          "fresh": true,
+          "healthy": true,
+          "frame": 77,
+          "pose": {
+            "x": 2744.5,
+            "z": 368.5,
+            "feet": 11.001469247000001,
+            "onGround": true,
+            "creative": false
+          }
+        }
+      }
+    },
+    "viewpoints": [
+      [
+        2764.5,
+        9,
+        384.5
+      ],
+      [
+        2744.5,
+        11,
+        368.5
+      ]
+    ],
+    "ok": true
+  },
+  "visualBasis": "genuine native covered cells and actual saved-road approach; no installed route claim from camera initialization",
+  "doorCycles": [
+    {
+      "id": "r1:stable:desert:medium:001#portal:21,1,1",
+      "closed": [
+        [
+          2760,
+          11,
+          384,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": false
+          }
+        ],
+        [
+          2760,
+          12,
+          384,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": false
+          }
+        ]
+      ],
+      "opened": [
+        [
+          2760,
+          11,
+          384,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": true
+          }
+        ],
+        [
+          2760,
+          12,
+          384,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": true
+          }
+        ]
+      ]
+    },
+    {
+      "id": "r1:stable:desert:medium:001#portal:17,1,8",
+      "closed": [
+        [
+          2753,
+          11,
+          380,
+          67,
+          {
+            "id": 67,
+            "rotation": 2,
+            "variant": "folding-livestock",
+            "open": false
+          }
+        ],
+        [
+          2753,
+          12,
+          380,
+          67,
+          {
+            "id": 67,
+            "rotation": 2,
+            "variant": "folding-livestock",
+            "open": false
+          }
+        ]
+      ],
+      "opened": [
+        [
+          2753,
+          11,
+          380,
+          67,
+          {
+            "id": 67,
+            "rotation": 2,
+            "variant": "folding-livestock",
+            "open": true
+          }
+        ],
+        [
+          2753,
+          12,
+          380,
+          67,
+          {
+            "id": 67,
+            "rotation": 2,
+            "variant": "folding-livestock",
+            "open": true
+          }
+        ]
+      ]
+    },
+    {
+      "id": "r1:stable:desert:medium:001#portal:5,1,14",
+      "closed": [
+        [
+          2747,
+          11,
+          368,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": false
+          }
+        ],
+        [
+          2747,
+          12,
+          368,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": false
+          }
+        ]
+      ],
+      "opened": [
+        [
+          2747,
+          11,
+          368,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": true
+          }
+        ],
+        [
+          2747,
+          12,
+          368,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": true
+          }
+        ]
+      ]
+    },
+    {
+      "id": "r1:stable:desert:medium:001#portal:13,1,14",
+      "closed": [
+        [
+          2747,
+          11,
+          376,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": false
+          }
+        ],
+        [
+          2747,
+          12,
+          376,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": false
+          }
+        ]
+      ],
+      "opened": [
+        [
+          2747,
+          11,
+          376,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": true
+          }
+        ],
+        [
+          2747,
+          12,
+          376,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": true
+          }
+        ]
+      ]
+    }
+  ],
+  "bodyClosureRefusal": {
+    "entity": "mob-tddhd2-1",
+    "position": [
+      2760.5,
+      11,
+      384.5
+    ],
+    "actual": "Cannot close a livestock door through an animal"
+  },
+  "animal": {
+    "id": "mob-tddhd2-2",
+    "position": [
+      2744.958624435885,
+      11,
+      376.4999981930356
+    ]
+  },
+  "cowWaypoints": [
+    {
+      "i": 0,
+      "target": [
+        2757.5,
+        11,
+        384.5
+      ],
+      "pre": [
+        2761.5,
+        11,
+        384.5
+      ],
+      "actual": [
+        2759.0733333333355,
+        11,
+        384.5
+      ],
+      "grounded": true,
+      "monitor": {
+        "state": "arrived",
+        "distance": 1.5733333333355404,
+        "samples": 20,
+        "elapsed": 7748.389500000005
+      }
+    },
+    {
+      "i": 1,
+      "target": [
+        2757.5,
+        11,
+        382.5
+      ],
+      "pre": [
+        2758.9800000000023,
+        11,
+        384.5
+      ],
+      "actual": [
+        2758.4248131949525,
+        11,
+        383.7497475607445
+      ],
+      "grounded": true,
+      "monitor": {
+        "state": "arrived",
+        "distance": 1.5547181130819572,
+        "samples": 8,
+        "elapsed": 2716.5043000000005
+      }
+    },
+    {
+      "i": 2,
+      "target": [
+        2753.5,
+        11,
+        382.5
+      ],
+      "pre": [
+        2758.3970538547,
+        11,
+        383.7122349387817
+      ],
+      "actual": [
+        2755.0567848056226,
+        11,
+        382.5015827373269
+      ],
+      "grounded": true,
+      "monitor": {
+        "state": "arrived",
+        "distance": 1.556785610183594,
+        "samples": 32,
+        "elapsed": 10488.681500000006
+      }
+    },
+    {
+      "i": 3,
+      "target": [
+        2753.5,
+        11,
+        377.5
+      ],
+      "pre": [
+        2755.010118327502,
+        11,
+        382.5014500814496
+      ],
+      "actual": [
+        2753.500026532466,
+        11,
+        379.07880032901613
+      ],
+      "grounded": true,
+      "monitor": {
+        "state": "arrived",
+        "distance": 1.5788003292390778,
+        "samples": 36,
+        "elapsed": 12738.3551
+      }
+    },
+    {
+      "i": 4,
+      "target": [
+        2750.5,
+        11,
+        376.5
+      ],
+      "pre": [
+        2753.5000243932454,
+        11,
+        379.0321336623985
+      ],
+      "actual": [
+        2751.6672911882515,
+        11,
+        377.46708073380825
+      ],
+      "grounded": true,
+      "monitor": {
+        "state": "arrived",
+        "distance": 1.5158541697250163,
+        "samples": 20,
+        "elapsed": 6779.754099999991
+      }
+    },
+    {
+      "i": 5,
+      "target": [
+        2750.5,
+        11,
+        372.5
+      ],
+      "pre": [
+        2751.6672911882515,
+        11,
+        377.46708073380825
+      ],
+      "actual": [
+        2751.500017724908,
+        11,
+        373.6731400244302
+      ],
+      "grounded": true,
+      "monitor": {
+        "state": "arrived",
+        "distance": 1.5415229375686839,
+        "samples": 30,
+        "elapsed": 10495.582599999994
+      }
+    },
+    {
+      "i": 6,
+      "target": [
+        2750.5,
+        11,
+        368.5
+      ],
+      "pre": [
+        2751.500017724908,
+        11,
+        373.6731400244302
+      ],
+      "actual": [
+        2750.500024796846,
+        11,
+        369.981073555581
+      ],
+      "grounded": true,
+      "monitor": {
+        "state": "arrived",
+        "distance": 1.4810735557886,
+        "samples": 33,
+        "elapsed": 11455.782299999992
+      }
+    },
+    {
+      "i": 7,
+      "target": [
+        2743.5,
+        11,
+        368.5
+      ],
+      "pre": [
+        2750.500024796846,
+        11,
+        369.981073555581
+      ],
+      "actual": [
+        2745.007327731745,
+        11,
+        368.5000126954935
+      ],
+      "grounded": true,
+      "monitor": {
+        "state": "arrived",
+        "distance": 1.5073277317985998,
+        "samples": 68,
+        "elapsed": 20420.954200000007
+      }
+    },
+    {
+      "i": 8,
+      "target": [
+        2750.5,
+        11,
+        368.5
+      ],
+      "pre": [
+        2744.960661065093,
+        11,
+        368.5000115276954
+      ],
+      "actual": [
+        2748.9663186584985,
+        11,
+        368.5000000009481
+      ],
+      "grounded": true,
+      "monitor": {
+        "state": "arrived",
+        "distance": 1.5336813415015058,
+        "samples": 31,
+        "elapsed": 10574.777200000011
+      }
+    },
+    {
+      "i": 9,
+      "target": [
+        2750.5,
+        11,
+        372.5
+      ],
+      "pre": [
+        2749.012985325165,
+        11,
+        368.5000000008652
+      ],
+      "actual": [
+        2749.956134950006,
+        11,
+        371.0370284259322
+      ],
+      "grounded": true,
+      "monitor": {
+        "state": "arrived",
+        "distance": 1.5607930737722846,
+        "samples": 23,
+        "elapsed": 7622.433799999999
+      }
+    },
+    {
+      "i": 10,
+      "target": [
+        2750.5,
+        11,
+        376.5
+      ],
+      "pre": [
+        2749.972396150434,
+        11,
+        371.0807702953299
+      ],
+      "actual": [
+        2750.4999692351475,
+        11,
+        374.9916262796618
+      ],
+      "grounded": true,
+      "monitor": {
+        "state": "arrived",
+        "distance": 1.5083737206519676,
+        "samples": 33,
+        "elapsed": 11738.31110000002
+      }
+    },
+    {
+      "i": 11,
+      "target": [
+        2743.5,
+        11,
+        376.5
+      ],
+      "pre": [
+        2750.4999720592373,
+        11,
+        375.03829294624296
+      ],
+      "actual": [
+        2745.0986244358837,
+        11,
+        376.4999976414405
+      ],
+      "grounded": true,
+      "monitor": {
+        "state": "arrived",
+        "distance": 1.5986244358854609,
+        "samples": 61,
+        "elapsed": 19779.212700000004
+      }
+    }
+  ],
+  "cowCrossings": [
+    {
+      "threshold": [
+        2760,
+        11,
+        384
+      ],
+      "from": [
+        2761.5,
+        11,
+        384.5
+      ],
+      "to": [
+        2759.0733333333355,
+        11,
+        384.5
+      ],
+      "grounded": true
+    },
+    {
+      "threshold": [
+        2753,
+        11,
+        380
+      ],
+      "from": [
+        2755.010118327502,
+        11,
+        382.5014500814496
+      ],
+      "to": [
+        2753.500026532466,
+        11,
+        379.07880032901613
+      ],
+      "grounded": true
+    },
+    {
+      "threshold": [
+        2747,
+        11,
+        368
+      ],
+      "from": [
+        2750.500024796846,
+        11,
+        369.981073555581
+      ],
+      "to": [
+        2745.007327731745,
+        11,
+        368.5000126954935
+      ],
+      "grounded": true
+    },
+    {
+      "threshold": [
+        2747,
+        11,
+        368
+      ],
+      "from": [
+        2744.960661065093,
+        11,
+        368.5000115276954
+      ],
+      "to": [
+        2748.9663186584985,
+        11,
+        368.5000000009481
+      ],
+      "grounded": true
+    },
+    {
+      "threshold": [
+        2747,
+        11,
+        376
+      ],
+      "from": [
+        2750.4999720592373,
+        11,
+        375.03829294624296
+      ],
+      "to": [
+        2745.0986244358837,
+        11,
+        376.4999976414405
+      ],
+      "grounded": true
+    }
+  ],
+  "animalInPen": {
+    "position": [
+      2744.958624435885,
+      11,
+      376.4999981930356
+    ],
+    "insideAuthoredPen": true
+  },
+  "warmStatus": "40 authored species · 2 present · 2 active · 0 companions · health 100/100 · Cow sheltered at Ochreshade Split-Yard Stable",
+  "warmRoster": {
+    "engine": {
+      "seed": 1775983142,
+      "next": 5,
+      "maxEntities": 32,
+      "maxActive": 8,
+      "entities": [
+        {
+          "id": "mob-tddhd2-2",
+          "species": "cow",
+          "origin": [
+            2761.5,
+            11,
+            384.5
+          ],
+          "position": [
+            2744.958624435885,
+            11,
+            376.4999981930356
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ],
+          "yaw": -1.570792386829526,
+          "state": "idle",
+          "health": 31,
+          "homeChunk": null,
+          "important": false,
+          "juvenile": false,
+          "randomState": 1437968724
+        },
+        {
+          "id": "mob-tddhd2-3",
+          "species": "sandstalker",
+          "origin": [
+            2753.5,
+            11.000996249999998,
+            385.5
+          ],
+          "position": [
+            2753.5,
+            11.00006048611111,
+            385.5
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "state": "idle",
+          "health": 29,
+          "homeChunk": "172,24,0",
+          "important": false,
+          "juvenile": false,
+          "randomState": 3011327757
+        }
+      ]
+    },
+    "companions": {
+      "capacity": 2,
+      "slots": []
+    },
+    "tamed": [
+      [
+        "mob-tddhd2-2",
+        "player"
+      ]
+    ],
+    "stayingTames": [
+      "mob-tddhd2-2"
+    ]
+  },
+  "settingsSave": "World edits verified and saved",
+  "saved": {
+    "verified": true,
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "pair": [
+      "2fdd72fbf02498a15bb4fd8d43da1b7a52037ff7fb135f1abe70920bc204ba72",
+      "9dc9ddcb7c782624c3ab44413fbbb59dcb8f1319f9e807649f1971a7cbe8659a"
+    ],
+    "faults": [],
+    "banks": {
+      "base": "c3675d7f989085e568f9fd154ac6aa1862434d614035682edec66329ae0b7026",
+      "profile": "9c2a7bc482cf8c54fc095616581596243484ded8db1b325a5d3de72d84e72472",
+      "pack2": "91f283fa470612bb7d43bb651e278b9bb0cdb0528fb978b495770108f8c7bce4",
+      "manual14": "2a8320732a1d4fbff5051e314ed52101c99241d6ba66e5c0daf30752ed2e69ab",
+      "pack5": "3bf97010b0e9554be03c777ca326eb61175fde45816ff109257691b5d5f74b18",
+      "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+    }
+  },
+  "originClosed": "ECONNREFUSED",
+  "cold": {
+    "verified": true,
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "pair": [
+      "2fdd72fbf02498a15bb4fd8d43da1b7a52037ff7fb135f1abe70920bc204ba72",
+      "9dc9ddcb7c782624c3ab44413fbbb59dcb8f1319f9e807649f1971a7cbe8659a"
+    ],
+    "faults": [],
+    "banks": {
+      "base": "c3675d7f989085e568f9fd154ac6aa1862434d614035682edec66329ae0b7026",
+      "profile": "9c2a7bc482cf8c54fc095616581596243484ded8db1b325a5d3de72d84e72472",
+      "pack2": "91f283fa470612bb7d43bb651e278b9bb0cdb0528fb978b495770108f8c7bce4",
+      "manual14": "2a8320732a1d4fbff5051e314ed52101c99241d6ba66e5c0daf30752ed2e69ab",
+      "pack5": "3bf97010b0e9554be03c777ca326eb61175fde45816ff109257691b5d5f74b18",
+      "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+    }
+  },
+  "coldFoldingDoorStates": [
+    [
+      [
+        2760,
+        11,
+        384,
+        67,
+        {
+          "id": 67,
+          "rotation": 1,
+          "variant": "folding-livestock",
+          "open": true
+        }
+      ],
+      [
+        2760,
+        12,
+        384,
+        67,
+        {
+          "id": 67,
+          "rotation": 1,
+          "variant": "folding-livestock",
+          "open": true
+        }
+      ]
+    ],
+    [
+      [
+        2753,
+        11,
+        380,
+        67,
+        {
+          "id": 67,
+          "rotation": 2,
+          "variant": "folding-livestock",
+          "open": true
+        }
+      ],
+      [
+        2753,
+        12,
+        380,
+        67,
+        {
+          "id": 67,
+          "rotation": 2,
+          "variant": "folding-livestock",
+          "open": true
+        }
+      ]
+    ],
+    [
+      [
+        2747,
+        11,
+        368,
+        67,
+        {
+          "id": 67,
+          "rotation": 1,
+          "variant": "folding-livestock",
+          "open": true
+        }
+      ],
+      [
+        2747,
+        12,
+        368,
+        67,
+        {
+          "id": 67,
+          "rotation": 1,
+          "variant": "folding-livestock",
+          "open": true
+        }
+      ]
+    ],
+    [
+      [
+        2747,
+        11,
+        376,
+        67,
+        {
+          "id": 67,
+          "rotation": 1,
+          "variant": "folding-livestock",
+          "open": true
+        }
+      ],
+      [
+        2747,
+        12,
+        376,
+        67,
+        {
+          "id": 67,
+          "rotation": 1,
+          "variant": "folding-livestock",
+          "open": true
+        }
+      ]
+    ]
+  ],
+  "coldAnimal": {
+    "position": [
+      2744.958624435885,
+      11,
+      376.4999981930356
+    ],
+    "insideAuthoredPen": true
+  },
+  "coldStatus": "40 authored species · 2 present · 1 active · 0 companions · health 100/100 · Cow sheltered at Ochreshade Split-Yard Stable"
+}

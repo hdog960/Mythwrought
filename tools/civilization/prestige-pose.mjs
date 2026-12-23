@@ -58,7 +58,7 @@ export function orientTwoDoorOriginal(original, plot, contract) {
 export function checkTurnedStage(image, mounted, at, turns) {
   const cells = JSON.parse(image.pack2[0] ?? '{}').cells ?? [], doors = new Set();
   for (const door of mounted.doors) {
-    const { state, blockId } = resolvePack2BuilderAsset(door.asset, (door.yaw + turns) % 4, { open: door.initialOpen });
+    const { state, blockId } = resolvePack2BuilderAsset(door.asset, (door.yaw + turns) % 4, { open: door.initialOpen, ...(door.variant!==undefined&&{variant:door.variant}) });
     assert.equal(door.cells.length, 2);
     for (const p of door.cells) {
       assert.deepEqual(cells.filter(c => c.slice(0, 3).join() === at(p).join()), [[...at(p), blockId, state]], 'different mounted door');

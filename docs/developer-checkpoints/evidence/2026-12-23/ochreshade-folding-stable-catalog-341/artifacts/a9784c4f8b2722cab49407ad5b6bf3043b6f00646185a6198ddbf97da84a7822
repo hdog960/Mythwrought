@@ -1,0 +1,272 @@
+{
+  "ok": true,
+  "metrics": {
+    "poses": 989,
+    "columns": 4906,
+    "bearingRequests": 699834,
+    "supported": 719,
+    "scored": 6,
+    "checks": 1,
+    "waterColumns": 1772,
+    "refusals": {
+      "prestige-cut-depth": 300,
+      "incomplete-authored-cut": 288,
+      "brush-only-bearing": 251,
+      "no-straight-outlet": 19
+    },
+    "detour": {
+      "natural": 29,
+      "scored": 0,
+      "checks": 0
+    },
+    "coarseParcelRefusals": 5127,
+    "coarseParcelSurvivors": 4282,
+    "unreadContactSamples": [
+      {
+        "at": [
+          2737,
+          null,
+          395
+        ],
+        "claimed": false,
+        "inside": true,
+        "native": null,
+        "treeProbe": false,
+        "caveProbe": false,
+        "brushOnly": true
+      },
+      {
+        "at": [
+          2737,
+          null,
+          396
+        ],
+        "claimed": false,
+        "inside": true,
+        "native": null,
+        "treeProbe": false,
+        "caveProbe": false,
+        "brushOnly": true
+      },
+      {
+        "at": [
+          2737,
+          null,
+          397
+        ],
+        "claimed": false,
+        "inside": true,
+        "native": null,
+        "treeProbe": false,
+        "caveProbe": false,
+        "brushOnly": true
+      },
+      {
+        "at": [
+          2737,
+          null,
+          398
+        ],
+        "claimed": false,
+        "inside": true,
+        "native": null,
+        "treeProbe": false,
+        "caveProbe": false,
+        "brushOnly": true
+      },
+      {
+        "at": [
+          2737,
+          null,
+          399
+        ],
+        "claimed": false,
+        "inside": true,
+        "native": null,
+        "treeProbe": false,
+        "caveProbe": false,
+        "brushOnly": true
+      },
+      {
+        "at": [
+          2737,
+          null,
+          400
+        ],
+        "claimed": false,
+        "inside": true,
+        "native": null,
+        "treeProbe": false,
+        "caveProbe": false,
+        "brushOnly": true
+      }
+    ],
+    "rankMs": 1244,
+    "caveRepairColumns": 23,
+    "brushHintColumns": 7,
+    "rankTranches": 1,
+    "receiverMs": 1338
+  },
+  "planSha256": "7307b1d6105e56d4edf0d6fa474a87c75b7a9cd5c41e44f5d12f93ba10bcf6f6",
+  "shelter": {
+    "animal": "cow",
+    "pens": [
+      {
+        "name": "quiet-stall",
+        "columns": 33,
+        "stance": [
+          2,
+          1,
+          15
+        ]
+      },
+      {
+        "name": "rest-stall",
+        "columns": 38,
+        "stance": [
+          10,
+          1,
+          15
+        ]
+      }
+    ],
+    "columns": 71
+  },
+  "pairSha256": "98a2f3a8b47a1ca70b657692ce7e485534c151eb67b2448663aedef489bd6e3e",
+  "proposal": {
+    "kind": "mythwrought.settlement-prestige.v1",
+    "scope": {
+      "site": "civ:surface-v1:1775983142:3:0",
+      "seed": 1775983142,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "beforeSha256": "769e557ebeb81cc5e8a4be4a9241be2d69459a1da4d7e8b9a1596bcd82fb61dd",
+    "original": {
+      "canonicalId": "r1:stable:desert:medium:001",
+      "sourceVersion": "586794cc6570ca112d5a1cd1ca4cd78d9271b694dfa5fae8f025d3316875d81d"
+    },
+    "pose": {
+      "origin": [
+        2731,
+        10,
+        363
+      ],
+      "turns": 1
+    },
+    "road": {
+      "route": [
+        [
+          2764,
+          9,
+          384
+        ],
+        [
+          2765,
+          9,
+          384
+        ],
+        [
+          2766,
+          9,
+          384
+        ],
+        [
+          2767,
+          9,
+          384
+        ],
+        [
+          2768,
+          8,
+          384
+        ]
+      ],
+      "cells": [
+        {
+          "at": [
+            2765,
+            8,
+            384
+          ],
+          "prior": 257,
+          "state": {
+            "id": 71,
+            "rotation": 1
+          }
+        },
+        {
+          "at": [
+            2766,
+            8,
+            384
+          ],
+          "prior": 257,
+          "state": {
+            "id": 71,
+            "rotation": 1
+          }
+        },
+        {
+          "at": [
+            2767,
+            8,
+            384
+          ],
+          "prior": 257,
+          "state": {
+            "id": 71,
+            "rotation": 1
+          }
+        }
+      ]
+    },
+    "approach": [
+      [
+        2762,
+        10,
+        384
+      ],
+      [
+        2763,
+        9,
+        384
+      ],
+      [
+        2764,
+        9,
+        384
+      ]
+    ],
+    "caveBearingColumns": [
+      [
+        2739,
+        405
+      ],
+      [
+        2739,
+        406
+      ],
+      [
+        2738,
+        405
+      ],
+      [
+        2738,
+        406
+      ]
+    ]
+  },
+  "inputSha256": "dbec4892243387e8d131a78d7f63694657e35fdeb4bb2ed9994b48be08c12c36",
+  "beforeSha256": "769e557ebeb81cc5e8a4be4a9241be2d69459a1da4d7e8b9a1596bcd82fb61dd",
+  "siteSha256": "32b5d6baf207c41d01d8490e591b8c98491c0f07832552ec1a65ed8f54d72d82",
+  "source": {
+    "canonicalId": "r1:stable:desert:medium:001",
+    "sourceVersion": "586794cc6570ca112d5a1cd1ca4cd78d9271b694dfa5fae8f025d3316875d81d",
+    "placementContractSha256": "efe223fab96000faa1338516134e6c76413477625db5bd5987746a7f9b4ba16e"
+  },
+  "sourceBindingSha256": "29d01fa8beb3868f6c0393857f6ddb085dfd0b8a4d8bf56b934cd7845fd92572",
+  "fixtureSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "milliseconds": 9107,
+  "authority": "detached-only",
+  "admitted": false
+}

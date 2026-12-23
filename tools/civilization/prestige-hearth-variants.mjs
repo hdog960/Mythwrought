@@ -54,7 +54,7 @@ export function checkHearthVariantOwners(mounted,plot,pack5,pack2){
   const panels=anchors(pack2.cells);
   assert.equal(panels.size,pack2.cells.length,'Duplicate Pack 2 cell');
   for(const door of mounted.doors){
-    const {blockId,state}=resolvePack2BuilderAsset(door.asset,(door.yaw+plot.turns)%4,{open:true});
+    const {blockId,state}=resolvePack2BuilderAsset(door.asset,(door.yaw+plot.turns)%4,{open:true,...(door.variant!==undefined&&{variant:door.variant})});
     assert.equal(door.cells.length,2);
     for(const point of door.cells){
       const pos=at(point);

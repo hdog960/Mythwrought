@@ -1,0 +1,572 @@
+{
+  "schema": "mythwrought.installed-regional-stable-controlled-receipt.v1",
+  "animalOrigin": "stock-controlled-acceptance-fixture-not-natural",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:2:9",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:stable:desert:medium:001",
+    "sourceVersion": "586794cc6570ca112d5a1cd1ca4cd78d9271b694dfa5fae8f025d3316875d81d",
+    "origin": [
+      1884,
+      9,
+      7270
+    ],
+    "turns": 1
+  },
+  "pairSha256": "773a2de015c52758e8aa47ee92f31a35bf46424ff44cfbcd4f15364c966723b9",
+  "animalPlanSha256": "857bddfb6df43ca485758a91845f90d2f06f5ee4020a132021a869a8c16f3848",
+  "manifestSha256": "ef065810c7e06128d900224c4f925515ea946990d8b41024b78a1b20a4d25bbb",
+  "release": "20261223-alpha-ochreshade-folding-livestock-candidate-dot",
+  "expected": [
+    "5fe0d5203122ab6700cbfff076aa3bd7a7ebb46b28ddd4f88d04158b314d3815",
+    "f2e9058ecf45eeefd686d535fb48bbe6a2ecae08ee270cc15b10155ee8de7ddc"
+  ],
+  "browserDependency": {
+    "version": "1.58.2",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "718c91812946dcfbb4b724cfa0084ee3be205c571df09094f218bc4571f43c2b",
+    "executableSha256": "7f26a37051ac798bbe82b870f1eb7743634ae79902c635f30235c96451b203d4"
+  },
+  "errors": [],
+  "elapsed": {
+    "installed": 16224,
+    "warmVisual": 29495,
+    "actualFourDoorCycles": 45723,
+    "bodyClosureRefusal": 47332
+  },
+  "installed": false,
+  "browserCustody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:64599",
+    "profileAbsentMs": 1798042591714,
+    "launcherSha256": "8e05f93abc37108869a285d331bf3022ee4ade101b3149612dfe87e7c1f342f8",
+    "helperSha256": "8410b48e6751d304b5cec87fc6481ccc46f5602ff5b8fb29f0afcc1ec66cb628",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798042592194,
+        "requests": [
+          {
+            "requestId": "DD553A722956CFECFD67BFB8A6B16369",
+            "method": "GET",
+            "url": "http://127.0.0.1:64599/preboot",
+            "ms": 1798042592202
+          },
+          {
+            "requestId": "A6BD9CB7809BDEB7E45536FF409FF24C",
+            "method": "GET",
+            "url": "http://127.0.0.1:64599/?alpha-preview",
+            "ms": 1798042600030
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "DD553A722956CFECFD67BFB8A6B16369",
+            "url": "http://127.0.0.1:64599/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798042592207
+          },
+          {
+            "requestId": "A6BD9CB7809BDEB7E45536FF409FF24C",
+            "url": "http://127.0.0.1:64599/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798042600033
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:64599/preboot",
+            "ms": 1798042592209
+          },
+          {
+            "url": "http://127.0.0.1:64599/?alpha-preview",
+            "ms": 1798042600036
+          }
+        ]
+      }
+    ]
+  },
+  "installedPair": {
+    "verified": true,
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "pair": [
+      "5fe0d5203122ab6700cbfff076aa3bd7a7ebb46b28ddd4f88d04158b314d3815",
+      "f2e9058ecf45eeefd686d535fb48bbe6a2ecae08ee270cc15b10155ee8de7ddc"
+    ],
+    "faults": [],
+    "banks": {
+      "base": "0d57ddfcb4ff02134a956ff11bcfd17fc501d41e83eb019cf0ef48675a6c0700",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "1d3efecf087530fda9a7562b20193af1a3705ebf29068404fcf076720aa85b5c",
+      "manual14": "a47c839c9f9a4e57b76b8e44f451f95d882c053024f9158b1ecaf42308846964",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+    }
+  },
+  "warmVisual": {
+    "schema": "mythwrought.stable-installed-warm-renderer.v1",
+    "initialization": "same-warm-installed-profile-native-proven-ground-camera",
+    "ownerCoverage": {
+      "keys": [
+        "117,454",
+        "117,455",
+        "118,454",
+        "118,455",
+        "118,456",
+        "118,457",
+        "119,454",
+        "119,455",
+        "119,456",
+        "119,457"
+      ],
+      "hits": [
+        {
+          "key": "117,454",
+          "frame": 82,
+          "count": 4,
+          "x": 1917.5,
+          "feet": 8.000996249999998,
+          "z": 7291.5
+        },
+        {
+          "key": "117,455",
+          "frame": 82,
+          "count": 4,
+          "x": 1917.5,
+          "feet": 8.000996249999998,
+          "z": 7291.5
+        },
+        {
+          "key": "118,454",
+          "frame": 82,
+          "count": 4,
+          "x": 1917.5,
+          "feet": 8.000996249999998,
+          "z": 7291.5
+        },
+        {
+          "key": "118,455",
+          "frame": 82,
+          "count": 4,
+          "x": 1917.5,
+          "feet": 8.000996249999998,
+          "z": 7291.5
+        },
+        {
+          "key": "118,456",
+          "frame": 82,
+          "count": 4,
+          "x": 1917.5,
+          "feet": 8.000996249999998,
+          "z": 7291.5
+        },
+        {
+          "key": "118,457",
+          "frame": 82,
+          "count": 4,
+          "x": 1917.5,
+          "feet": 8.000996249999998,
+          "z": 7291.5
+        },
+        {
+          "key": "119,454",
+          "frame": 82,
+          "count": 4,
+          "x": 1917.5,
+          "feet": 8.000996249999998,
+          "z": 7291.5
+        },
+        {
+          "key": "119,455",
+          "frame": 82,
+          "count": 4,
+          "x": 1917.5,
+          "feet": 8.000996249999998,
+          "z": 7291.5
+        },
+        {
+          "key": "119,456",
+          "frame": 82,
+          "count": 4,
+          "x": 1917.5,
+          "feet": 8.000996249999998,
+          "z": 7291.5
+        },
+        {
+          "key": "119,457",
+          "frame": 82,
+          "count": 4,
+          "x": 1917.5,
+          "feet": 8.000996249999998,
+          "z": 7291.5
+        }
+      ]
+    },
+    "visuals": {
+      "front": {
+        "sha256": "f8421746cd0a200c2a202630b7286514eb3b1b0f9a681dd383a0d563441854b9",
+        "frame": {
+          "ready": true,
+          "reason": "capture-for-review",
+          "expected": [
+            "117,454",
+            "117,455",
+            "118,454",
+            "118,455",
+            "118,456",
+            "118,457",
+            "119,454",
+            "119,455",
+            "119,456",
+            "119,457"
+          ],
+          "offscreen": [],
+          "ineligible": [],
+          "missing": [],
+          "pending": [],
+          "notDrawn": [],
+          "aimError": {
+            "yaw": 0,
+            "pitch": 1.1102230246251565e-16
+          },
+          "legal": true,
+          "aimed": true,
+          "fresh": true,
+          "healthy": true,
+          "frame": 72,
+          "pose": {
+            "x": 1917.5,
+            "z": 7291.5,
+            "feet": 8.000996249999998,
+            "onGround": true,
+            "creative": false
+          }
+        }
+      },
+      "inside": {
+        "sha256": "58f66416fc0c4b2440eb5d211ea4eff65c7ea6a8ce9e93109706903292dab293",
+        "frame": {
+          "ready": true,
+          "reason": "capture-for-review",
+          "expected": [
+            "118,454",
+            "118,455",
+            "118,456",
+            "119,454",
+            "119,455",
+            "119,456"
+          ],
+          "offscreen": [
+            "117,454",
+            "117,455",
+            "118,457",
+            "119,457"
+          ],
+          "ineligible": [],
+          "missing": [],
+          "pending": [],
+          "notDrawn": [],
+          "aimError": {
+            "yaw": 0,
+            "pitch": 0.002981444020840038
+          },
+          "legal": true,
+          "aimed": true,
+          "fresh": true,
+          "healthy": true,
+          "frame": 86,
+          "pose": {
+            "x": 1897.5,
+            "z": 7275.5,
+            "feet": 10.000996249999998,
+            "onGround": true,
+            "creative": false
+          }
+        }
+      }
+    },
+    "viewpoints": [
+      [
+        1917.5,
+        8,
+        7291.5
+      ],
+      [
+        1897.5,
+        10,
+        7275.5
+      ]
+    ],
+    "ok": true
+  },
+  "visualBasis": "genuine native covered cells and actual saved-road approach; no installed route claim from camera initialization",
+  "doorCycles": [
+    {
+      "id": "r1:stable:desert:medium:001#portal:21,1,1",
+      "closed": [
+        [
+          1913,
+          10,
+          7291,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": false
+          }
+        ],
+        [
+          1913,
+          11,
+          7291,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": false
+          }
+        ]
+      ],
+      "opened": [
+        [
+          1913,
+          10,
+          7291,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": true
+          }
+        ],
+        [
+          1913,
+          11,
+          7291,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": true
+          }
+        ]
+      ]
+    },
+    {
+      "id": "r1:stable:desert:medium:001#portal:17,1,8",
+      "closed": [
+        [
+          1906,
+          10,
+          7287,
+          67,
+          {
+            "id": 67,
+            "rotation": 2,
+            "variant": "folding-livestock",
+            "open": false
+          }
+        ],
+        [
+          1906,
+          11,
+          7287,
+          67,
+          {
+            "id": 67,
+            "rotation": 2,
+            "variant": "folding-livestock",
+            "open": false
+          }
+        ]
+      ],
+      "opened": [
+        [
+          1906,
+          10,
+          7287,
+          67,
+          {
+            "id": 67,
+            "rotation": 2,
+            "variant": "folding-livestock",
+            "open": true
+          }
+        ],
+        [
+          1906,
+          11,
+          7287,
+          67,
+          {
+            "id": 67,
+            "rotation": 2,
+            "variant": "folding-livestock",
+            "open": true
+          }
+        ]
+      ]
+    },
+    {
+      "id": "r1:stable:desert:medium:001#portal:5,1,14",
+      "closed": [
+        [
+          1900,
+          10,
+          7275,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": false
+          }
+        ],
+        [
+          1900,
+          11,
+          7275,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": false
+          }
+        ]
+      ],
+      "opened": [
+        [
+          1900,
+          10,
+          7275,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": true
+          }
+        ],
+        [
+          1900,
+          11,
+          7275,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": true
+          }
+        ]
+      ]
+    },
+    {
+      "id": "r1:stable:desert:medium:001#portal:13,1,14",
+      "closed": [
+        [
+          1900,
+          10,
+          7283,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": false
+          }
+        ],
+        [
+          1900,
+          11,
+          7283,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": false
+          }
+        ]
+      ],
+      "opened": [
+        [
+          1900,
+          10,
+          7283,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": true
+          }
+        ],
+        [
+          1900,
+          11,
+          7283,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": true
+          }
+        ]
+      ]
+    }
+  ],
+  "bodyClosureRefusal": {
+    "entity": "mob-ng0d2z-4",
+    "position": [
+      1913.5,
+      10,
+      7291.5
+    ],
+    "actual": "Cannot close a livestock door through an animal"
+  },
+  "animal": {
+    "id": "mob-ng0d2z-5",
+    "position": [
+      1914.5,
+      10,
+      7291.5
+    ]
+  },
+  "cowCrossings": [
+    {
+      "threshold": [
+        1913,
+        10,
+        7291
+      ],
+      "from": [
+        1914.5,
+        10,
+        7291.5
+      ],
+      "to": [
+        1912.9133333333348,
+        10,
+        7291.5
+      ],
+      "grounded": true
+    }
+  ],
+  "failure": "TimeoutError: page.waitForFunction: Timeout 20000ms exceeded."
+}

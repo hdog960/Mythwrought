@@ -1,0 +1,171 @@
+{
+  "ok": true,
+  "metrics": {
+    "poses": 17,
+    "columns": 1171,
+    "bearingRequests": 14626,
+    "supported": 17,
+    "scored": 4,
+    "checks": 1,
+    "waterColumns": 1698,
+    "refusals": {
+      "incomplete-authored-cut": 1
+    },
+    "detour": {
+      "natural": 0,
+      "scored": 0,
+      "checks": 0
+    },
+    "coarseParcelRefusals": 7121,
+    "coarseParcelSurvivors": 2288,
+    "rankMs": 375,
+    "caveRepairColumns": 0,
+    "brushHintColumns": 0,
+    "rankTranches": 1,
+    "receiverMs": 3094
+  },
+  "planSha256": "bd2d29f695abd0d60ce8c5fde19aee655d7a1eefa5643d88f22ece920e4c8e9e",
+  "shelter": {
+    "animal": "cow",
+    "pens": [
+      {
+        "name": "quiet-stall",
+        "columns": 33,
+        "stance": [
+          2,
+          1,
+          15
+        ]
+      },
+      {
+        "name": "rest-stall",
+        "columns": 38,
+        "stance": [
+          10,
+          1,
+          15
+        ]
+      }
+    ],
+    "columns": 71
+  },
+  "pairSha256": "773a2de015c52758e8aa47ee92f31a35bf46424ff44cfbcd4f15364c966723b9",
+  "proposal": {
+    "kind": "mythwrought.settlement-prestige.v1",
+    "scope": {
+      "site": "civ:surface-v1:1417612859:2:9",
+      "seed": 1417612859,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "beforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+    "original": {
+      "canonicalId": "r1:stable:desert:medium:001",
+      "sourceVersion": "586794cc6570ca112d5a1cd1ca4cd78d9271b694dfa5fae8f025d3316875d81d"
+    },
+    "pose": {
+      "origin": [
+        1884,
+        9,
+        7270
+      ],
+      "turns": 1
+    },
+    "road": {
+      "route": [
+        [
+          1917,
+          8,
+          7291
+        ],
+        [
+          1918,
+          8,
+          7291
+        ],
+        [
+          1919,
+          8,
+          7291
+        ],
+        [
+          1920,
+          8,
+          7291
+        ],
+        [
+          1921,
+          8,
+          7291
+        ]
+      ],
+      "cells": [
+        {
+          "at": [
+            1918,
+            7,
+            7291
+          ],
+          "prior": 261,
+          "state": {
+            "id": 71,
+            "rotation": 1
+          }
+        },
+        {
+          "at": [
+            1919,
+            7,
+            7291
+          ],
+          "prior": 261,
+          "state": {
+            "id": 71,
+            "rotation": 1
+          }
+        },
+        {
+          "at": [
+            1920,
+            7,
+            7291
+          ],
+          "prior": 261,
+          "state": {
+            "id": 71,
+            "rotation": 1
+          }
+        }
+      ]
+    },
+    "approach": [
+      [
+        1915,
+        9,
+        7291
+      ],
+      [
+        1916,
+        8,
+        7291
+      ],
+      [
+        1917,
+        8,
+        7291
+      ]
+    ]
+  },
+  "inputSha256": "d22737164769ebf28b3791926bab09ceae6e0ae29dfd81fbe941c4afcfcb8dbb",
+  "beforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+  "siteSha256": "737a88065ffb48ec4aafa72fd740d2b157bc8d2e4b064ee54fa7cabc8ed06ecc",
+  "source": {
+    "canonicalId": "r1:stable:desert:medium:001",
+    "sourceVersion": "586794cc6570ca112d5a1cd1ca4cd78d9271b694dfa5fae8f025d3316875d81d",
+    "placementContractSha256": "efe223fab96000faa1338516134e6c76413477625db5bd5987746a7f9b4ba16e"
+  },
+  "sourceBindingSha256": "29d01fa8beb3868f6c0393857f6ddb085dfd0b8a4d8bf56b934cd7845fd92572",
+  "fixtureSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "milliseconds": 19845,
+  "authority": "detached-only",
+  "admitted": false
+}
