@@ -388,7 +388,12 @@ export async function prepare({indexFile,indexPin,control=false,siteReviews,veri
   for(const k of ['site','placementSha256','pavingSha256',...(sites.some(s=>s.scope.placementAuthority==='prestige')?['prestigePlanSha256']:[])])
     assert.equal(new Set(sites.map(s=>s.scope[k])).size,sites.length,'repeated '+k);
   if(entry.role==='bath-attendant'){const {verifyReviewedSnowBath}=await import('./reviewed-snow-bath-job.mjs');await verifyReviewedSnowBath({entry,prefab,sites,readArtifact:artifact});}
-  if(entry.role==='barn-worker'){const {verifyReviewedSnowBarn}=await import('./reviewed-snow-barn-job.mjs');await verifyReviewedSnowBarn({entry,prefab,sites,readArtifact:artifact});}
+  if(entry.role==='barn-worker'){
+    // A typed livestock-feed barn has its own receiver; every other Snow barn keeps the grain proof.
+    const feed=await import('./reviewed-livestock-feed-barn-job.mjs');
+    if(feed.livestockFeedBarnFor(entry))await feed.verifyReviewedLivestockFeedBarn({entry,prefab,sites,readArtifact:artifact});
+    else{const {verifyReviewedSnowBarn}=await import('./reviewed-snow-barn-job.mjs');await verifyReviewedSnowBarn({entry,prefab,sites,readArtifact:artifact});}
+  }
   const assessment=assessOriginalProductionIntake({entry,prefab,sites,expectedScopes:sites.map(s=>s.scope)});
   const single=sites.length===1 && spec.policy ? oneSiteReferences(pin(spec.policy),prefab,sites[0],artifact):undefined;
   if(control&&sites.length===1)assert(single,'one-site historical control requires recorded policy');

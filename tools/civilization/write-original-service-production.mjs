@@ -289,7 +289,9 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       row.functional="sha256:"+jobPins[0]+"#"+entry.canonicalId;
     }
     if(entry.role==='barn-worker'){
-      const verifier=entry.canonicalId===forestFiberBarnId ? (await import('./reviewed-forest-fiber-barn-job.mjs')).verifyReviewedForestFiberBarn : (await import('./reviewed-snow-barn-job.mjs')).verifyReviewedSnowBarn;
+      const feed=await import('./reviewed-livestock-feed-barn-job.mjs');
+      const verifier=entry.canonicalId===forestFiberBarnId ? (await import('./reviewed-forest-fiber-barn-job.mjs')).verifyReviewedForestFiberBarn :
+        feed.livestockFeedBarnFor(entry) ? feed.verifyReviewedLivestockFeedBarn : (await import('./reviewed-snow-barn-job.mjs')).verifyReviewedSnowBarn;
       const jobPins=await verifier({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
       if(entry.canonicalId===forestFiberBarnId)approvedForestFiberBarnRows.add(row);
       row.staffedJobEvidenceSha256=jobPins;

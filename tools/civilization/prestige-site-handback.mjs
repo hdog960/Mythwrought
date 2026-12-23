@@ -154,6 +154,41 @@ function openReview(input,site,prefab,approvals,current) {
 // is the already verified single unrelated append; same biome/class pool changes refuse.
 // The trusted owner's verifier MUST reopen the archived original evidence using the
 // independently pinned runner and report, not echo the review JSON.
+/** Check every actual first-parent release independently. Never equate an aggregate
+ * append to a harmless change; each release must preserve earlier rows, sealed
+ * runtime assets and the captured biome/class pool. Developer-only tools are
+ * outside the installed manifest, and no runtime or unknown path is accepted. */
+export function checkCapturedAppendChain(from,to,subject,scope) {
+  git('merge-base','--is-ancestor',from.commit,to.commit);
+  const commits=git('rev-list','--first-parent','--reverse',from.commit+'..'+to.commit).toString().trim().split(/\s+/).filter(Boolean);
+  need(commits.length>0&&commits.at(-1)===to.commit,'empty capture chain');
+  let prior=from, a=snapshot(from), additions=0;
+  const developerOnly=p=>/^tools\/civilization\/[a-z0-9._-]+\.(mjs|md)$/.test(p)||/^tests\/[a-z0-9._-]+\.(test|replay)\.mjs$/.test(p);
+  for(const commit of commits){
+    same(git('rev-parse',commit+'^1').toString().trim(),prior.commit,'nonlinear captured history');
+    const raw=git('cat-file','blob',commit+':'+manifest), seal=sha(raw);
+    const ledger=gunzipSync(git('cat-file','blob',commit+':'+area+'production-approvals.json.gz'));
+    const next={commit,seal,approvals:sha(ledger)}, b=snapshot(next);
+    const changedPaths=changed(prior.commit,commit);
+    let allowed=[];
+    if(next.seal!==prior.seal){
+      allowed=appendOnly(a,b,subject);additions++;
+      const extra=b.ledger.admissions.at(-1),payload=JSON.parse(gunzipSync(b.get(area+'services/'+extra.sourceVersion+'.json.gz')));
+      need(payload.biome&&Array.isArray(extra.settlements),'unknown appended biome or class');
+      need(payload.biome!==scope.biome||!extra.settlements.includes(scope.classification),'appended building changes captured site pool');
+    } else same(next.approvals,prior.approvals,'same-seal approval change');
+    for(const p of changedPaths){
+      if(allowed.includes(p))continue;
+      need(developerOnly(p)&&!Object.hasOwn(a.assets,'./'+p)&&!Object.hasOwn(b.assets,'./'+p),'shared change '+p);
+      const row=git('ls-tree','-z',commit,'--',p).toString();
+      need(row.startsWith('100644 blob '),'non-file or removed developer tool '+p);
+    }
+    prior=next;a=b;
+  }
+  same(prior,to,'capture chain endpoint differs');
+  need(additions>0,'capture chain contains no append');
+  return additions;
+}
 function capturedReview(input,site,prefab,approvals,current,verifySite) {
   const body=JSON.parse(checked(input.bytes,input.expectedSha256,'owner capture pin'));
   const {from,to,owner,capture}=body;
@@ -161,7 +196,11 @@ function capturedReview(input,site,prefab,approvals,current,verifySite) {
   need(head()===to.commit&&from.seal===site.scope.runtimeDependenciesSha256&&to.seal===current&&to.approvals===approvals,'capture build identity');
   need(owner?.operator&&owner.session,'owner identity');same(JSON.parse(git('cat-file','blob',to.commit+':'+active)).active,owner,'owner mismatch');
   git('merge-base','--is-ancestor',from.commit,to.commit);
-  const a=snapshot(from),b=snapshot(to),allowed=appendOnly(a,b,prefab.subject);allowed.push(...deployment(to.commit));
+  const a=snapshot(from),b=snapshot(to);
+  if(b.ledger.admissions.length>a.ledger.admissions.length+1){
+    checkCapturedAppendChain(from,to,prefab.subject,site.scope);
+  } else {
+  const allowed=appendOnly(a,b,prefab.subject);allowed.push(...deployment(to.commit));
   // The exact prior Boulderfall owner bridge was committed together with its unrelated catalog append.
   // These four unsealed owner-only tools are not browser/runtime inputs. Keep all existing stock
   // captured evidence, append-only, source/role, owner and independent verifier requirements.
@@ -185,6 +224,7 @@ function capturedReview(input,site,prefab,approvals,current,verifySite) {
   const extra=b.ledger.admissions.at(-1),payload=JSON.parse(gunzipSync(b.get(area+'services/'+extra.sourceVersion+'.json.gz')));
   need(payload.biome&&Array.isArray(extra.settlements),'unknown appended biome or class');
   need(payload.biome!==site.scope.biome||!extra.settlements.includes(site.scope.classification),'appended building changes captured site pool');
+  }
   need(site.scope.baselineSha256===site.scope.prestigeBeforeSha256,'capture baseline differs');
   same(capture.pair,site.evidence.bearing.artifactSha256,'different capture pair');same(capture.pair,site.evidence.road.artifactSha256,'different capture road');
   for(const key of ['gameplay','settingsSave','offlineRecovery'])same(capture.report,site.evidence[key].artifactSha256,'different capture '+key);
