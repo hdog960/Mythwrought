@@ -2,31 +2,41 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 335,
+  "priorProductionVersions": 336,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r2:temple:temperate:small:01",
-      "sourceVersion": "e33b2a9446b1cd6ba1d9ec0420c6680ad4263292f34f85a4dfe6efcaaf4054fa",
-      "role": "self-service Eternal Flame sanctuary",
-      "placementContractSha256": "1c6aa812f335e8de8c460bc9bfa36ad04d0fa8577e12527459ac8bfd596e311c",
-      "prefabDependenciesSha256": "64d456d73d03a6230acbd096cdc6669b6a15f7d43de831225fba51383cfcb4c2",
+      "canonicalId": "r2:general-store:temperate:small:01",
+      "sourceVersion": "e43bf5745d584cccf97221ee79e5e622b437ddd44d0e123ee41b8b33e851009e",
+      "biome": "temperate",
+      "source": {
+        "path": "src/building-pool/roadmap-2a/m1-general-stores.mjs",
+        "blob": "b4f54484ea0ec088d262c7bb46f23aaa30b793e1"
+      },
+      "role": "shopkeeper",
+      "placementContractSha256": "9bb6d3cce6c303ac7a5ab74809be46fa93eb34bcc777719c88f4e5462a3f1cd3",
+      "prefabDependenciesSha256": "0b752409f979e70f1da2b86e67707516ed4575b7606beebca5a4a5deb7e9ffbd",
       "classes": [
         "village"
       ],
-      "biome": "temperate",
-      "source": {
-        "path": "src/building-pool/roadmap-2b/legacy-temples.mjs",
-        "blob": "a041465355bc18ed61856715bba4b2861426aef1"
-      },
-      "native": "sha256:6b11addd3f1de7f00a33f58ad93ce480ca0f1f21bae66ffe55715ddb7e9cf4f7#r2:temple:temperate:small:01",
-      "originalVisual": "sha256:16b6b2bd01dfb41bdcf2b7715bb782f17833313592b00d5c2d0d47518403e2f3#r2:temple:temperate:small:01",
-      "functional": "sha256:cee74305a57693bdbf6a016aca5425b80b7b4e735049d25efa955435ffd7bcb5#r2:temple:temperate:small:01",
-      "placementReceipt": "sha256:3f0cff52c3cb4a8ffed823245929d4adb1c61044c0bd1c74e848aae972dec6e7#r2:temple:temperate:small:01",
-      "prefabQualificationReceiptSha256": "365843f140486a3a65df3801a169f1bd027b909315f9891fc5b71292af7f9f5d",
+      "native": "sha256:d1db61779c4005fb77f01116c8bb40c3ad7b3c2931960e8061cec353ed6772b7#r2:general-store:temperate:small:01",
+      "originalVisual": "sha256:d1db61779c4005fb77f01116c8bb40c3ad7b3c2931960e8061cec353ed6772b7#r2:general-store:temperate:small:01",
+      "functional": "sha256:382467114d36eab4794d83ec848c19a50aecbe83dcc4c2a2d1316f563c27b469#r2:general-store:temperate:small:01",
+      "placementReceipt": "sha256:07a1ded6e8b97ae24f399facf74f5812f69b7a7160943f52064c380eed693987#r2:general-store:temperate:small:01",
+      "prefabQualificationReceiptSha256": "33f0fd11cac89a1fdc6ab11849a3a0748472b03f9d733fa923dbe201a0a8f9fb",
       "siteQualificationReceiptsSha256": [
-        "3f0cff52c3cb4a8ffed823245929d4adb1c61044c0bd1c74e848aae972dec6e7",
-        "1edf0ac7409b1e37667ddd9242b1f84a12022d4af774fc9e0c872b106b9a7716"
+        "07a1ded6e8b97ae24f399facf74f5812f69b7a7160943f52064c380eed693987",
+        "55fa867e76cefc132723da77c1610b85de75769d79e6650fc5775856e8bbaa22"
+      ],
+      "staffedJobEvidenceSha256": [
+        "382467114d36eab4794d83ec848c19a50aecbe83dcc4c2a2d1316f563c27b469",
+        "9868b09a1ac38a6121c08d3f69abd755f4d17bfc6e6abca4124b37619531f3cf",
+        "4d14949703de33c8e0e01c9769d1a394e6f4b1d76b82367e39e9c415bdf30983",
+        "afe94a82a947bd1d63e2110e91b5352a20b2e216215c77e27bc56569d03fe947",
+        "cb023bb1b764746729f5a276b56039fd52d982a35877e1d5c1ae041a6954f709",
+        "dede7eadc285a73c2f153757b23ea3f24796aefb49b007e72c28aa4c6fe14cbe",
+        "fe2ac3360eab4704860c2a202759a9431de864dd12cb275814fd4565aae618e6",
+        "f1cf080a55f505574e6e21518a7b1c672ea798cd877ac014e785a6b108e50e5f"
       ]
     }
   ]
