@@ -1,0 +1,336 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 2131249359,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:2131249359:5:-1",
+    "classification": "town",
+    "biome": "desert",
+    "center": [
+      4388,
+      8,
+      -436
+    ],
+    "radius": 30,
+    "minY": 6,
+    "maxY": 12,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      257,
+      258,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 64,
+  "townInstitutionProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r4:healers-house:desert:large:02",
+      "sourceVersion": "8f12a4e3a706f0b5e9224a616fa4d0bacf942aabbe25a5f679f839a9ba234709",
+      "role": "optional-institution",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 330,
+      "indexedRefusals": 326,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "surface-rise": 167,
+        "plot-surface": 120,
+        "foundation-depth": 39,
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          4381,
+          11,
+          -448
+        ],
+        "turns": 0,
+        "foundations": 1442,
+        "stageSha256": "7e76969de8ee0cb6e80faece9026937fcb4831ee25f1f0d92326d4ff35d50603",
+        "mountedEntrances": [
+          {
+            "at": [
+              4399,
+              13,
+              -447
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "kind": "waiting",
+              "entranceToRoom": 6,
+              "forward": 6,
+              "reverse": 6
+            },
+            {
+              "kind": "treatment",
+              "entranceToRoom": 22,
+              "forward": 22,
+              "reverse": 22
+            },
+            {
+              "kind": "recovery",
+              "entranceToRoom": 23,
+              "forward": 23,
+              "reverse": 23
+            },
+            {
+              "kind": "dispensary",
+              "entranceToRoom": 38,
+              "forward": 38,
+              "reverse": 38
+            },
+            {
+              "kind": "isolation-ward",
+              "entranceToRoom": 39,
+              "forward": 39,
+              "reverse": 39
+            },
+            {
+              "kind": "consultation",
+              "entranceToRoom": 47,
+              "forward": 47,
+              "reverse": 47
+            }
+          ],
+          "fixtures": [
+            {
+              "at": [
+                4403,
+                14,
+                -446
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                4389,
+                14,
+                -445
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                4404,
+                14,
+                -445
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                4410,
+                14,
+                -445
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                4414,
+                14,
+                -444
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                4414,
+                14,
+                -441
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                4414,
+                14,
+                -438
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                4397,
+                14,
+                -436
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                4384,
+                14,
+                -435
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                4404,
+                14,
+                -434
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                4384,
+                14,
+                -432
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                4406,
+                14,
+                -431
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                4384,
+                14,
+                -429
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                4406,
+                14,
+                -428
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                4384,
+                14,
+                -426
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                4405,
+                14,
+                -425
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                4384,
+                14,
+                -423
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                4397,
+                14,
+                -422
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                4384,
+                14,
+                -421
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                4414,
+                14,
+                -419
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                4385,
+                14,
+                -416
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                4391,
+                14,
+                -416
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                4397,
+                14,
+                -416
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                4403,
+                14,
+                -416
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                4409,
+                14,
+                -416
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                4400,
+                13,
+                -437
+              ],
+              "id": 171
+            },
+            {
+              "at": [
+                4409,
+                13,
+                -425
+              ],
+              "id": 172
+            }
+          ]
+        },
+        "pavedStageSha256": "9a998f2de8daa116c6ff28cb587440cca05795315f77d8ea0e774a86d67b2234"
+      }
+    }
+  ],
+  "worldMilliseconds": 16502,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 31320
+}
