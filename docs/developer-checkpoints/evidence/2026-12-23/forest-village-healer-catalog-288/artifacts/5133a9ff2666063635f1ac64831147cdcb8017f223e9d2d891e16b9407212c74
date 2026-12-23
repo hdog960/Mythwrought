@@ -1,0 +1,170 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1417612859,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1417612859:-1:1",
+    "classification": "village",
+    "biome": "enchanted-forest",
+    "center": [
+      -385,
+      8,
+      1156
+    ],
+    "radius": 16,
+    "minY": 6,
+    "maxY": 8,
+    "bearingSamples": 20,
+    "surfaceMaterials": [
+      403,
+      405
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 192,
+  "villageInstitutionProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r4:healers-house:enchanted-forest:small:01",
+      "sourceVersion": "ad8da06712ee5f9f37718007fbbfc9dde73b0bd66755352c76942793b2fe5b86",
+      "role": "optional-institution",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 579,
+      "indexedRefusals": 561,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "clearance": 14,
+        "plot-surface": 561,
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          -369,
+          10,
+          1140
+        ],
+        "turns": 0,
+        "foundations": 422,
+        "stageSha256": "b5c36959dafd356bde94da46ee64872a46da943d556b1aba81fdf92749dece11",
+        "mountedEntrances": [
+          {
+            "at": [
+              -360,
+              12,
+              1141
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "kind": "treatment",
+              "entranceToRoom": 11,
+              "forward": 11,
+              "reverse": 11
+            },
+            {
+              "kind": "recovery",
+              "entranceToRoom": 11,
+              "forward": 11,
+              "reverse": 11
+            },
+            {
+              "kind": "waiting",
+              "entranceToRoom": 5,
+              "forward": 5,
+              "reverse": 5
+            },
+            {
+              "kind": "botanical-consultation",
+              "entranceToRoom": 19,
+              "forward": 19,
+              "reverse": 19
+            }
+          ],
+          "fixtures": [
+            {
+              "at": [
+                -366,
+                13,
+                1141
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -364,
+                13,
+                1141
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -357,
+                13,
+                1141
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -355,
+                13,
+                1141
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -368,
+                13,
+                1146
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -353,
+                13,
+                1146
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -361,
+                12,
+                1142
+              ],
+              "id": 171
+            },
+            {
+              "at": [
+                -359,
+                12,
+                1142
+              ],
+              "id": 172
+            }
+          ]
+        },
+        "pavedStageSha256": "19d7817fa6352a3b2623f28db0d91cb9ad5508fbb9245f88f8576d25cbb7a7f4"
+      }
+    }
+  ],
+  "worldMilliseconds": 8344,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 34509
+}
