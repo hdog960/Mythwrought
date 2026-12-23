@@ -2,43 +2,43 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 347,
+  "priorProductionVersions": 348,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r4:schoolhouse:enchanted-forest:medium:01",
-      "sourceVersion": "0719a8fbc8ec56534a9ca4712e14b94916c70280986a31fd254898c5fe5c8aaf",
-      "role": "teacher",
+      "canonicalId": "r4:library:enchanted-forest:small:02",
+      "sourceVersion": "42a538ac691a516db11bd1c908474e542230780a97a06938ea155abd9a004018",
+      "role": "librarian",
       "classes": [
         "village"
       ],
       "biome": "enchanted-forest",
       "source": {
-        "path": "src/building-pool/roadmap-4b/m3-schoolhouses-second5.mjs",
-        "blob": "f2819fbc00be2055efa4e866e8c8e95d28671b2a"
+        "path": "src/building-pool/roadmap-4b/m2-variant02-expansion.mjs",
+        "blob": "ca346ebb4a5621a678d92a2b92a69a1c4a8fd9d5"
       },
-      "placementContractSha256": "1ee79a1557c0ddd007aa79ca5e793e02d2fde2c2de7267392143b25ae95d2440",
-      "prefabDependenciesSha256": "d55ebef9ffa23d69686d6e5c0f73333a592544f26ba7079e861ab961ee3c3ade",
-      "native": "sha256:185f29a023370f18fc3373bed4854c999b4a388982f9fa1f515a191c8c62b324#r4:schoolhouse:enchanted-forest:medium:01",
-      "originalVisual": "sha256:185f29a023370f18fc3373bed4854c999b4a388982f9fa1f515a191c8c62b324#r4:schoolhouse:enchanted-forest:medium:01",
-      "functional": "sha256:07f84d89349ab938e84e2dcb1e9eef0e4b3d197ac60fb1396c98764325c86104#r4:schoolhouse:enchanted-forest:medium:01",
-      "placementReceipt": "sha256:62b63f3e99eb4aac3bec00ec10ea7ce826e9dd9a4c9be093e936fe86f9a88fe7#r4:schoolhouse:enchanted-forest:medium:01",
-      "prefabQualificationReceiptSha256": "56fcd1181f211c07f40b9147d163d9c6a74338c32770287c39f3b10598094a3a",
+      "placementContractSha256": "04237240b6b13e4ae2d5555cd10b96a5e74ebdd1909fce219edd70d79bb3311a",
+      "prefabDependenciesSha256": "39364aaba7e160c8ee63399808e854408f4fc7435138a9a28599323572709925",
+      "native": "sha256:ecbc7a4945be3cbc5f20b0b27c929ffb3cd11eee4f2f7746710b734f44b137f0#r4:library:enchanted-forest:small:02",
+      "originalVisual": "sha256:ecbc7a4945be3cbc5f20b0b27c929ffb3cd11eee4f2f7746710b734f44b137f0#r4:library:enchanted-forest:small:02",
+      "functional": "sha256:8e01f43dab7f6ccabb05eccb1761c12156772082c41ab19aa72ba72767913379#r4:library:enchanted-forest:small:02",
+      "placementReceipt": "sha256:e531b9a13bce996fe87719e2cc9847c0f5786fbafe876db84d7be1ccfe08228f#r4:library:enchanted-forest:small:02",
+      "prefabQualificationReceiptSha256": "d97a78618d58c7a367e8d5298852f6bec3dca998734a6c0517f98a7b603696d8",
       "siteQualificationReceiptsSha256": [
-        "62b63f3e99eb4aac3bec00ec10ea7ce826e9dd9a4c9be093e936fe86f9a88fe7",
-        "7e0666f74630b00d66f195c93edadc4fb6c6b92334b9a2672dc47562a8c84f75"
+        "e531b9a13bce996fe87719e2cc9847c0f5786fbafe876db84d7be1ccfe08228f",
+        "2a1821efce8e2674e1683ea9043d4853c5ec87bdc29846edc624ed97707ddbee"
       ],
       "staffedJobEvidenceSha256": [
-        "07f84d89349ab938e84e2dcb1e9eef0e4b3d197ac60fb1396c98764325c86104",
-        "8980b8f3aa99b2ccf952c14d2b2cb60d1d1a8e60ab2c8053958259a7d77a332a",
-        "ab7ec4897df9905065883124509a96c70d8b01c4ba3fb8bc48ede8db52c7f021",
-        "38a8db99103eda2978071ecaa694e1b6f81d616da7b1141145510f6acb4f173c",
-        "8831b88dc404125932639b5e2b725d46daa189638c9e17faae33f1d95c521583",
-        "4acc2234df044e847774563d7f636bcab7a819d5710cc0cce17c35fabad6a3ac",
-        "8cbdd6d57873881263d4855ee72bf1398293d733cd1db85c2434a41264774b60",
-        "fdc21fd9c789ebc552ee4227f6a752b7a97ad7963fbdfff21de1b6b212222481",
-        "1d9c35eb11f7bbc5303d977beb66eaa12aa9ada106c0d240bfb7f7cbea3a36d5",
-        "10fa3684da31d3cfa17f30598f5717d8475328d05bb1b5a2e5a45d716655ed2d"
+        "8e01f43dab7f6ccabb05eccb1761c12156772082c41ab19aa72ba72767913379",
+        "8987ac24dda4c2ecaff548b1b4515d81c61bf210c53a72dd80c094c4802e2e55",
+        "5b446cc8a3559abad7ed0281d526e4f7a9dfd8f2654b95df3ef6e618c632bba2",
+        "efceb95dc7d9119576ee16e5c9c6fb4cef088de95445b0ceca381601cdd3f44b",
+        "a51a34170485def938dc54049d8302774f8ee7467ebac6a51cd01d777430f708",
+        "7ce7e0f7a04c507123810a182ab1ecde1bb7fff781a4a48f1d5ec6465cf26968",
+        "b6efd48f7d496313b5a5008d572f48544ff2153ea666704a345fa7462d9ec791",
+        "83fee32d30991e424ce284a2e3893e482f94b41a54b2d4a8b53fd8f15b897b07",
+        "a02176bb01284edbe7982fb88c76c039325d6205c7e48cb57e27fa91e9287c87",
+        "7b154cd752ec144594ea20f2c33ba31d0780f6ffaa2d77b1878b42ad42f30389"
       ]
     }
   ]
