@@ -1,0 +1,293 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1518278573,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1518278573:-3:4",
+    "classification": "village",
+    "biome": "temperate",
+    "center": [
+      -1951,
+      7,
+      3506
+    ],
+    "radius": 16,
+    "minY": 2,
+    "maxY": 8,
+    "bearingSamples": 23,
+    "surfaceMaterials": [
+      1,
+      3
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 144,
+  "terrainCenter": [
+    -1976,
+    3507
+  ],
+  "villageInstitutionProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r4:schoolhouse:temperate:small:01",
+      "sourceVersion": "5f4ada121937a61ef813dc0aaf0d5c2a4db168d7f30023e079e8906c35f42766",
+      "role": "optional-institution",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 5,
+      "indexedRefusals": 1,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "unconnected-plot": 3,
+        "plot-surface": 1
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          -1990,
+          8,
+          3549
+        ],
+        "turns": 0,
+        "foundations": 1142,
+        "stageSha256": "78203c4e88887df739f0f82407ab021561593526041144f0ed67b2e3dd8d733f",
+        "mountedEntrances": [
+          {
+            "at": [
+              -1971,
+              10,
+              3550
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "kind": "classroom",
+              "entranceToRoom": 24,
+              "forward": 24,
+              "reverse": 24
+            },
+            {
+              "kind": "shared-study",
+              "entranceToRoom": 33,
+              "forward": 33,
+              "reverse": 33
+            },
+            {
+              "kind": "teacher-area",
+              "entranceToRoom": 7,
+              "forward": 7,
+              "reverse": 7
+            },
+            {
+              "kind": "fieldcraft-workshop",
+              "entranceToRoom": 34,
+              "forward": 34,
+              "reverse": 34
+            }
+          ],
+          "fixtures": [
+            {
+              "at": [
+                -1975,
+                11,
+                3552
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1975,
+                11,
+                3555
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1985,
+                11,
+                3557
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1979,
+                11,
+                3557
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1968,
+                11,
+                3558
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1968,
+                11,
+                3561
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1968,
+                11,
+                3564
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1967,
+                11,
+                3567
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1961,
+                11,
+                3567
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1957,
+                11,
+                3568
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1984,
+                11,
+                3570
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1978,
+                11,
+                3570
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1975,
+                11,
+                3572
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1975,
+                11,
+                3575
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1980,
+                11,
+                3578
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1980,
+                11,
+                3579
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1957,
+                11,
+                3579
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1963,
+                11,
+                3582
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1975,
+                11,
+                3583
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1969,
+                11,
+                3583
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1963,
+                11,
+                3583
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1977,
+                10,
+                3565
+              ],
+              "id": 171
+            },
+            {
+              "at": [
+                -1958,
+                10,
+                3572
+              ],
+              "id": 172
+            }
+          ]
+        },
+        "pavedStageSha256": "bef3e6d30e34046b247b8591af6459348a6802d84e9f6b9c6ffec3f2bca724ad"
+      }
+    }
+  ],
+  "worldMilliseconds": 37062,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 204573
+}
