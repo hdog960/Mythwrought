@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
+import {openTheaterUnsignedOwnerPacket} from './theater-unsigned-owner-packet.mjs';
 import {reviewedTheaterClosedPocket} from './reviewed-theater-circulation.mjs';
 import {verifyOrdinaryTheaterDispatch,verifyOrdinaryTheaterNative,verifyOrdinaryTheaterInstalled} from './ordinary-theater-admission-ticket.mjs';
 import {openPinnedBuilderSources} from './pinned-builder-sources.mjs';
@@ -45,10 +46,12 @@ for(const [slotIndex,[requestFile,native,live]] of [[req1,native1,live1],[req2,n
  authored??=binding.source;
  const [pair,summary,reportBytes]=await Promise.all([readFile(join(native,'ordinary-theater.json')),readFile(join(native,'summary.json')),readFile(join(live,'report.json'))]);
  const deposit=verifyOrdinaryTheaterNative(binding,pair,summary);
- assert.deepEqual(JSON.parse(await readFile(join(native,'ordinary-theater-native-deposit.json'))),deposit);
+ const depositBytes=await readFile(join(native,'ordinary-theater-native-deposit.json'));
+ assert.deepEqual(JSON.parse(depositBytes),deposit);
  const images=Object.fromEntries(await Promise.all(['front','inside','returned'].map(async name=>[name,await readFile(join(live,name+'.png'))])));
  const installed=verifyOrdinaryTheaterInstalled(binding,deposit,reportBytes,images);
- assert.deepEqual(JSON.parse(await readFile(join(live,'ordinary-theater-installed-observation.json'))),installed);
+ const observationBytes=await readFile(join(live,'ordinary-theater-installed-observation.json'));
+ assert.deepEqual(JSON.parse(observationBytes),installed);
  const report=JSON.parse(reportBytes);
  assert.equal(report.executedLauncherSha256,expectedLauncher);
  const profile=join(live,'profile'),sessions=await readSessions(profile),documentHistory=await readDocumentHistory(profile,report.browserCustody);
@@ -58,7 +61,7 @@ for(const [slotIndex,[requestFile,native,live]] of [[req1,native1,live1],[req2,n
  rows.push({scope:{...deposit.scope,biome:ticket.subject.biome,classification:'village',origin:deposit.plot.origin,turns:deposit.plot.turns,
   placementAuthority:'ordinary',servicePath:'ordinary',placementSha256:deposit.stages[0],pavingSha256:deposit.stages[1],
   baselineSha256:binding.slot.beforeSha256,runtimeDependenciesSha256:ticket.build.seal},visuals,audience:installed.audience,
-  pair:store(pair),summary:store(summary),report:store(reportBytes),cold:store(custody),request:store(request)});
+  pair:store(pair),summary:store(summary),report:store(reportBytes),cold:store(custody),request:store(request),capturedDeposit:store(depositBytes),capturedObservation:store(observationBytes)});
 }
 const {canonicalId,sourceVersion,placementContractSha256}=ticket.subject;
 const subject={canonicalId,sourceVersion,role:'passive-public-access',placementContractSha256,prefabDependenciesSha256:hash(closure)};
@@ -96,8 +99,11 @@ assert.equal(assessment.state,'ready-for-owner-write',JSON.stringify(assessment)
 const write=(file,bytes)=>writeFile(join(out,file),bytes,{flag:'wx'});
 await write('entry.unsigned.json',json(entry));await write('prefab.unsigned.json',prefabBytes);
 for(const [i,bytes] of siteBytes.entries())await write('site'+(i+1)+'.unsigned.json',bytes);
-const result={state:'ready-for-independent-owner-review',ticketSha256,prefabReceiptSha256:sha(prefabBytes),
- siteReceiptSha256:siteBytes.map(sha),expectedScopes,authority:false,writerInvoked:false};
+const result={schema:'mythwrought.ordinary-theater-unsigned-owner-packet.v1',state:'ready-for-independent-owner-review',ticketSha256,
+ frozenBuild:ticket.build,entrySha256:sha(json(entry)),prefabArtifactSha256:artifactSha256,prefabReceiptSha256:sha(prefabBytes),
+ siteReceiptSha256:siteBytes.map(sha),expectedScopes,siteEvidence:rows.map(({audience,...r})=>r),
+ ownerReviewReadyAt:new Date().toISOString(),authority:false,writerInvoked:false};
+ await openTheaterUnsignedOwnerPacket(out,result,ticketSha256);
 await write('review.json',json(result));
 return result;
 }

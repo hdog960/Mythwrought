@@ -33,7 +33,7 @@ export async function finishTheaterReview({plan,ticketSha256,planSha256,attempt,
   if(e.code==='ENOENT')return false;throw e;
  })));
  if(!present.every(Boolean))return {state:'awaiting-installed-observations',ticketSha256,admitted:false,authority:false};
- return runPassiveAssessmentLifecycle({stateDir,ticketSha256,planSha256,attempt,assess:async()=>{
+ const outcome=await runPassiveAssessmentLifecycle({stateDir,ticketSha256,planSha256,attempt,assess:async()=>{
   const out=plan.out+'.'+(attempt??'initial');
   await review(out);
   const bytes=await readFile(join(out,'review.json')),result=JSON.parse(bytes);
@@ -44,4 +44,11 @@ export async function finishTheaterReview({plan,ticketSha256,planSha256,attempt,
   return {state:'ready-for-owner-review',authority:false,admitted:false,handoffSha256,
    eventSha256:sha(JSON.stringify({ticketSha256,planSha256,handoffSha256}))};
  }});
+ if(!['ready-for-owner-review','already-assessed'].includes(outcome.state))return outcome;
+ const ready=JSON.parse(await readFile(join(stateDir,'ready.json')));
+ assert.deepEqual(ready.scope,{ticketSha256,planSha256});assert.equal(ready.authority,false);
+ assert(/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,39}$/.test(ready.attempt));
+ const intakeDirectory=plan.out+'.'+ready.attempt,bytes=await readFile(join(intakeDirectory,'review.json'));
+ assert.equal(sha(bytes),ready.handoffSha256);const packet=JSON.parse(bytes);
+ return {...outcome,intakeDirectory,reviewSha256:ready.handoffSha256,frozenBuild:packet.frozenBuild,ownerReviewReadyAt:packet.ownerReviewReadyAt,authority:false,admitted:false};
 }
