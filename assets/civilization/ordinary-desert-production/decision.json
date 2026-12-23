@@ -2,33 +2,40 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 296,
+  "priorProductionVersions": 297,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r1:house:enchanted-forest:large:013",
-      "sourceVersion": "34831b0bb9ea2555b0677eb8d57e7f1c32a04f00224a7f0937bf18cb891616a6",
-      "role": "residence",
-      "biome": "enchanted-forest",
+      "canonicalId": "r4:healers-house:desert:medium:02",
+      "sourceVersion": "7217eee90bf18252414401b3cac82d72e53ba3aff5bed8659ddea967eb243c3d",
+      "role": "healer",
+      "placementContractSha256": "d20ee2a50a79838559b8d6661d35d6e1f13586e4c09954b9f9a071f475f43c82",
       "classes": [
-        "town"
+        "village"
       ],
-      "prefabDependenciesSha256": "a6f2525ef51e661b65b63b1b0fe4a6241f7a11bc4852c6f3143274aa923c17b5",
+      "biome": "desert",
       "source": {
-        "path": "src/building-pool/builder-b-hearths/session10-houses.mjs",
-        "blob": "4c24f9d406b50291f73c991453e01048eb476ad8"
+        "path": "src/building-pool/roadmap-4b/m2-variant02-expansion.mjs",
+        "blob": "ca346ebb4a5621a678d92a2b92a69a1c4a8fd9d5"
       },
-      "native": "sha256:16426a4991150482330c1540599999c97e0b2742da7e1259792fe668164eb86b#r1:house:enchanted-forest:large:013",
-      "originalVisual": "sha256:16426a4991150482330c1540599999c97e0b2742da7e1259792fe668164eb86b#r1:house:enchanted-forest:large:013",
-      "functional": "sha256:5c8d7f10c3be6bafc6f655c899b3a2e14fb5ff038fb52cdfa8dce0b3ee67ae6e#r1:house:enchanted-forest:large:013",
-      "placementReceipt": "sha256:498919b1f28e1099adbf553e5dfc8b2c8557e3b18a12c60443ff64a4214df876#r1:house:enchanted-forest:large:013",
-      "prefabQualificationReceiptSha256": "6387079e910cbd59554656f28184be45e125024b0750ceecfe5fc5f62c4eb8f4",
+      "prefabDependenciesSha256": "b46fb486ebf6fcdda06460b68ae00a7d65d5179db1b8351f37ad415d95193bb6",
+      "native": "sha256:cdeea4da12225c611609b8c7c5ba1a2f74e7b960a493ba37eaf9c041819ceccc#r4:healers-house:desert:medium:02",
+      "originalVisual": "sha256:cdeea4da12225c611609b8c7c5ba1a2f74e7b960a493ba37eaf9c041819ceccc#r4:healers-house:desert:medium:02",
+      "functional": "sha256:34d67365fba5b0d88db288d2c0a2f8aa09fd199a752d93428c467249e9b5752d#r4:healers-house:desert:medium:02",
+      "placementReceipt": "sha256:5afa5d5067365e3ded61e82b8a043928d766f7899fcd65a11bbd2a18a566c65c#r4:healers-house:desert:medium:02",
+      "prefabQualificationReceiptSha256": "60be6b6ad39c0997d9f64c3750bf928022980114fcbd65e4b9f459ae5dcaffae",
       "siteQualificationReceiptsSha256": [
-        "498919b1f28e1099adbf553e5dfc8b2c8557e3b18a12c60443ff64a4214df876",
-        "b51ee978ee8bd6ab8692506f22124f613c27e5ba0cd2a5e0147be3e04c8d56db"
+        "5afa5d5067365e3ded61e82b8a043928d766f7899fcd65a11bbd2a18a566c65c",
+        "dc12d9383e8fd58f45bf1f738d42be19f39e174cae8422933fe68660811dbc88"
       ],
-      "residentCapacity": 2,
-      "placementContractSha256": "5fa14cca4b5740e3e63010eb27c8bbf1a13943be9f16f045127e7325023c58bc"
+      "staffedJobEvidenceSha256": [
+        "34d67365fba5b0d88db288d2c0a2f8aa09fd199a752d93428c467249e9b5752d",
+        "2b3f14974c25ac29a6b3ccc7a7d7e36e8b7690e33564cff31ef2921dd431dbd0",
+        "d69ea2f8b783475dfe1ba83e019672529925bf6bc45dd5c7bd3f7034031e80a5",
+        "6979c636a693c208d3e25fe6b8d08b727035cffdd90f122012a1be9a0b00553e",
+        "52950253478f16ed4bfcf204a6a65ccddff8dee024487e81b3130a83edaf0bed",
+        "e761ce7cfbc1f062c9f4502b9a041033869617d93d3ee05820b712d3ad76aa52"
+      ]
     }
   ]
 }
