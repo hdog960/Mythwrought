@@ -157,11 +157,11 @@ export function claimedColumns(base, x0, z0, x1, z1, world, owners, released, su
   return blocked;
 }
 
-// v120 Mountain Villages use the same source-owned legacy-grove suppression as Forest.
+// v120 Mountain Villages and reviewed Towns use the same source-owned legacy-grove suppression as Forest.
 // This removes only the extinct seeded owner from the coarse mask; actual new
 // conifers, named landmarks, water, saved owners and per-cell collision remain
 // the native receiver's independent checks.
-const mountainLegacyMask=site=>site.biome==='mountain'&&site.classification==='village';
+const mountainLegacyMask=site=>site.biome==='mountain'&&['village','town'].includes(site.classification);
 const suppressedLegacyMask=site=>site.biome==='enchanted-forest'||mountainLegacyMask(site);
 // Same district owners as reservedAt. This index can only exclude columns.
 // Neither bearing, water nor height-dependent owner state is inferred here.
@@ -381,7 +381,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
   const startRanking = performance.now();
   const columns = new Map(), scores = [], deferred = [];
   const snowTree=site.biome==='snow'&&(site.classification==='village'||Boolean(town));
-  const mountainTree=site.biome==='mountain'&&site.classification==='village';
+  const mountainTree=site.biome==='mountain'&&(site.classification==='village'||Boolean(town));
   const treeField=snowTree?'snowTreeContacts':mountainTree?'mountainTreeContacts':'forestTreeContacts';
   const planTrees=probes=>snowTree?planSnowTreeClearance(world,site,{probes,reservedAt}):
     planGeneratedTreeClearance(world,{probes,reservedAt,biome:site.biome});

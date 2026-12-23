@@ -160,7 +160,7 @@ function prepareHillsideTreeReceiver(input) {
   const biome=snow?'snow':mountain?'mountain':'enchanted-forest';
   const field=snow?'snowTreeContacts':mountain?'mountainTreeContacts':'forestTreeContacts';
   const entry=catalog?.get(canonicalId),contract=entry?.placement;
-  if(!prestige||site?.biome!==biome||mountain&&site.classification!=='village'||entry?.biome!==site.biome||!contract||!tuple(pose?.origin)||
+  if(!prestige||site?.biome!==biome||mountain&&!['village','town'].includes(site.classification)||entry?.biome!==site.biome||!contract||!tuple(pose?.origin)||
      !Array.isArray(contacts)||!contacts.length||!contacts.every(tuple)||
      !Array.isArray(approach)||typeof reservedAt!=='function'||!preflight&&!treeBefore||
      input.temperateTreeAt!==undefined||input.temperateTreeContacts!==undefined||input.reviewedHillFooting||
@@ -277,7 +277,7 @@ function prepareHillsideReceiverCore({ world, site, catalog, blueprint, canonica
       while (local(outside[0], outside[2])) {
         const [a,,b] = outside;
         if (!prestige || !deferredRoad || reviewedHillFooting || sharedYardEdge ||
-            (site.classification !== 'village' && !(site.classification==='town'&&pairedDeep&&entry.category==='greenhouse')) || outerTreads.length>=(pairedDeep?3:2) ||
+            (site.classification !== 'village' && !(site.classification==='town'&&entry.category==='greenhouse')) || outerTreads.length>=(pairedDeep?3:2) ||
             (!pairedDeep && outerTreads.length===1 && (entry.category!=='greenhouse' || turns!==0 || dx!==0 || dz!==-1 ||
               threshold[1]!==y+1 || threshold[2]!==z+3 || blueprint.walkable.some(at=>{
                 const [px,,pz]=toWorld(at);return px===a&&pz>=z&&pz<threshold[2];
