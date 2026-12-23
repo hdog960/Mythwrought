@@ -118,7 +118,17 @@ function appendOnly(a,b,subject) {
       // the single authenticated new service line, then compare every remaining byte.
       const lines=['\n','\r\n'].map(eol=>'  "./'+service+'",'+eol).filter(line=>text.includes(line));
       need(lines.length===1&&text.split(lines[0]).length===2,'service cache entry');
-      text=text.replace(lines[0],'');
+      // Stock geometry insertion can convert the catalogue-pin anchor's CRLF to LF
+      // when it joins the one new authenticated line. Only that adjacent anchor
+      // terminator may be restored; all remaining worker bytes still compare exactly.
+      const anchor='  "./'+area+'catalog-pins.mjs",';
+      const adjacent=anchor+'\n'+lines[0];
+      if(text.includes(adjacent)&&text.split(anchor).length===2){
+        const before=a.get(file).toString();
+        if(before.includes(anchor+'\r\n')&&before.split(anchor).length===2)
+          text=text.replace(adjacent,anchor+'\r\n');
+        else text=text.replace(lines[0],'');
+      }else text=text.replace(lines[0],'');
     }
     const expected=a.get(file).toString().replaceAll(old,next).replaceAll(a.version,b.version);
     // The stock staging release updates its fallback pointer to the exact just-replaced seal.

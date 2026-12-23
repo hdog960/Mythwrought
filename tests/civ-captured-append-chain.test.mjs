@@ -21,3 +21,9 @@ test('single real append plus unsealed tool deployment uses the guarded chain, n
   assert.equal(checkCapturedAppendChain(before,tool,subject,scope),1);
   assert.throws(()=>checkCapturedAppendChain(before,tool,subject,{biome:'mountain',classification:'village'}),/changes captured site pool/);
 });
+
+test('one exact cache anchor newline change during stock geometry insertion does not invalidate unrelated sites',()=>{
+  const before=build('91eb0dd22'), after=build('552549c1f');
+  assert.equal(checkCapturedAppendChain(before,after,subject,{biome:'mountain',classification:'village'}),1);
+  assert.throws(()=>checkCapturedAppendChain(before,after,subject,{biome:'temperate',classification:'town'}),/changes captured site pool/);
+});
