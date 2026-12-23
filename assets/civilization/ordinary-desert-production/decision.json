@@ -2,40 +2,33 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 295,
+  "priorProductionVersions": 296,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r4:healers-house:mountain:medium:01",
-      "sourceVersion": "6bc6bc6a8ba5f5b14e9cdd8db034db6b19a1f751fe54e47db28a4d0928601eb1",
-      "role": "healer",
-      "placementContractSha256": "915dfaa6628bf5dcb7d9b436c196248d243e1f0e6bcd1d9b7e88e851f4332ae7",
+      "canonicalId": "r1:house:enchanted-forest:large:013",
+      "sourceVersion": "34831b0bb9ea2555b0677eb8d57e7f1c32a04f00224a7f0937bf18cb891616a6",
+      "role": "residence",
+      "biome": "enchanted-forest",
       "classes": [
-        "village"
+        "town"
       ],
-      "biome": "mountain",
+      "prefabDependenciesSha256": "a6f2525ef51e661b65b63b1b0fe4a6241f7a11bc4852c6f3143274aa923c17b5",
       "source": {
-        "path": "src/building-pool/roadmap-4b/m2-healing-library.mjs",
-        "blob": "fe3bd70477c9dc87ba02c5b2b3430cc69112fee1"
+        "path": "src/building-pool/builder-b-hearths/session10-houses.mjs",
+        "blob": "4c24f9d406b50291f73c991453e01048eb476ad8"
       },
-      "prefabDependenciesSha256": "83a9303a59a05688892db937a530e9daa472c3125448563d5c8e59b25bbd2cdc",
-      "native": "sha256:ebd681aeb0db9d47a2c12bd68f26c3268a3bd4c2c1cecba0f2fe4bd1873b3c44#r4:healers-house:mountain:medium:01",
-      "originalVisual": "sha256:ebd681aeb0db9d47a2c12bd68f26c3268a3bd4c2c1cecba0f2fe4bd1873b3c44#r4:healers-house:mountain:medium:01",
-      "functional": "sha256:a877d4e3660f2752f18f0d01c1e7e76b55f1ea7ac98250f0a85ed444b214395a#r4:healers-house:mountain:medium:01",
-      "placementReceipt": "sha256:5c4a9c89703e50ae2d2d5874002e40c5fab578f82a52255a68aceecf889db36a#r4:healers-house:mountain:medium:01",
-      "prefabQualificationReceiptSha256": "439514258d3235e8862d07e4de7458d7ce1eefd012a31b11e676692d3e139fab",
+      "native": "sha256:16426a4991150482330c1540599999c97e0b2742da7e1259792fe668164eb86b#r1:house:enchanted-forest:large:013",
+      "originalVisual": "sha256:16426a4991150482330c1540599999c97e0b2742da7e1259792fe668164eb86b#r1:house:enchanted-forest:large:013",
+      "functional": "sha256:5c8d7f10c3be6bafc6f655c899b3a2e14fb5ff038fb52cdfa8dce0b3ee67ae6e#r1:house:enchanted-forest:large:013",
+      "placementReceipt": "sha256:498919b1f28e1099adbf553e5dfc8b2c8557e3b18a12c60443ff64a4214df876#r1:house:enchanted-forest:large:013",
+      "prefabQualificationReceiptSha256": "6387079e910cbd59554656f28184be45e125024b0750ceecfe5fc5f62c4eb8f4",
       "siteQualificationReceiptsSha256": [
-        "5c4a9c89703e50ae2d2d5874002e40c5fab578f82a52255a68aceecf889db36a",
-        "b518a353ea36ecd2d7cf3ca35cc97c7b9c82fb2ed5b46e243206ef21dd2f56c5"
+        "498919b1f28e1099adbf553e5dfc8b2c8557e3b18a12c60443ff64a4214df876",
+        "b51ee978ee8bd6ab8692506f22124f613c27e5ba0cd2a5e0147be3e04c8d56db"
       ],
-      "staffedJobEvidenceSha256": [
-        "a877d4e3660f2752f18f0d01c1e7e76b55f1ea7ac98250f0a85ed444b214395a",
-        "5ef216dc54a06b11b51b39d974f25b1f234aa0fe514252e375641ee867e88e38",
-        "d67ca6ecafa6dd7955701df33a4edbec310268697c44340f6927c78e3013de7a",
-        "88a8f18567395e59aa40a9f75ebe4a4f1a60b5f59285a1d7b67eab17e0853852",
-        "c20b3a01c7bdd18ef55b36b81a45df517a2cc546f34564084db273483c2dd677",
-        "34a43d92caf1c42ec8a8a47e3061c13a3ecc745a7b6966795bf798454b8b9434"
-      ]
+      "residentCapacity": 2,
+      "placementContractSha256": "5fa14cca4b5740e3e63010eb27c8bbf1a13943be9f16f045127e7325023c58bc"
     }
   ]
 }
