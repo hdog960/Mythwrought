@@ -1078,8 +1078,10 @@ async function planInitialTheater({handle,source,site,world,storage,before,grove
       const refusal=describePairedTheaterStageRefusal(e,plan);
       if(!currentSource())return {ok:false,state:'changed-source-or-before',metrics};
       firstFailure??={ok:false,state:'paired-theater-stage-refused',...refusal,metrics};
-      if(basis)(metrics.stageRefusals??=[]).push(refusal);
-      if(!basis || !result.next)break;
+      // An authenticated archived fixed turn can try another actual plot too.
+      // The source and overall lot budget are rechecked above on every draft.
+      (metrics.stageRefusals??=[]).push(refusal);
+      if(!result.next)break;
       result=result.next();
     }
   }
