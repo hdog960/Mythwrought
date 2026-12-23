@@ -1,0 +1,170 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1775983142,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1775983142:3:0",
+    "classification": "village",
+    "biome": "desert",
+    "center": [
+      2722,
+      5,
+      374
+    ],
+    "radius": 16,
+    "minY": 3,
+    "maxY": 9,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      257,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 64,
+  "villageInstitutionProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r4:library:desert:small:01",
+      "sourceVersion": "a538999d0f05ddf4c0accdd8de7c978d1b3cce69b5d55d51da958733a81a53ee",
+      "role": "optional-institution",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 293,
+      "indexedRefusals": 265,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "surface-rise": 164,
+        "foundation-depth": 125,
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          2744,
+          11,
+          383
+        ],
+        "turns": 0,
+        "foundations": 371,
+        "stageSha256": "7245feb5431c2ab7da52842371c2ce11092909074a3112225f11b3e45543b97c",
+        "mountedEntrances": [
+          {
+            "at": [
+              2753,
+              13,
+              384
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "kind": "collections",
+              "entranceToRoom": 11,
+              "forward": 11,
+              "reverse": 11
+            },
+            {
+              "kind": "reading-room",
+              "entranceToRoom": 12,
+              "forward": 12,
+              "reverse": 12
+            },
+            {
+              "kind": "catalogue",
+              "entranceToRoom": 5,
+              "forward": 5,
+              "reverse": 5
+            },
+            {
+              "kind": "scribes-workroom",
+              "entranceToRoom": 21,
+              "forward": 21,
+              "reverse": 21
+            }
+          ],
+          "fixtures": [
+            {
+              "at": [
+                2747,
+                14,
+                384
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2749,
+                14,
+                384
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2757,
+                14,
+                384
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2759,
+                14,
+                384
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2745,
+                14,
+                389
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2761,
+                14,
+                389
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2752,
+                13,
+                385
+              ],
+              "id": 171
+            },
+            {
+              "at": [
+                2754,
+                13,
+                385
+              ],
+              "id": 172
+            }
+          ]
+        },
+        "pavedStageSha256": "5450d540512ec879db0d90ac68ce85dafb3d5ee47944d0d0ca65b98938a7fee6"
+      }
+    }
+  ],
+  "worldMilliseconds": 7683,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 15687
+}
