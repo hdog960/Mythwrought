@@ -2,43 +2,31 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 263,
+  "priorProductionVersions": 264,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r2:market-square:snow:medium:01",
-      "sourceVersion": "25d9fea5d2a6aebfe58ed136b7aa324b28fcb8df4d55bc05d6dafdc137be5aaa",
-      "role": "market-vendor",
-      "placementContractSha256": "ee8f55702e1b9932fd0c8918f7c0584b3cab06ef8025525d41c6900610f6af34",
-      "prefabDependenciesSha256": "820aef9252519cd3ec6af89a7b782058feb15c94ecc4a5488aad0074862ed667",
+      "canonicalId": "r2:theater:temperate:medium:02",
+      "sourceVersion": "d9ee328fe7f5a1d1428f8ec5fe829be5e3f64edd539fb4f1a45c89f3e1bfb38c",
+      "role": "passive-public-access",
+      "placementContractSha256": "9a9a10c09be767fbd1e769d02a71ce6363ca454185e7c87f940c7a0c6f7e7e65",
+      "prefabDependenciesSha256": "27cf4d73e5f645e90f817e56b9d8306e07a55082a4958b8b768126a88dce29f4",
+      "biome": "temperate",
       "classes": [
-        "city"
+        "village"
       ],
-      "biome": "snow",
       "source": {
-        "path": "src/building-pool/roadmap-2b/m1-regional-galleries.mjs",
-        "blob": "1c6c44ae340dd57d04ffd27df6ab71aac1a0eec2"
+        "path": "src/building-pool/roadmap-2b/m1-rime-and-river.mjs",
+        "blob": "4926c7e3954e823b06aa760276ac8ac80dccf70a"
       },
-      "native": "sha256:597ac1f1aee32385f6ff18a3face5ddc36446fc45a7866fa8cb5c920984b6326#r2:market-square:snow:medium:01",
-      "originalVisual": "sha256:597ac1f1aee32385f6ff18a3face5ddc36446fc45a7866fa8cb5c920984b6326#r2:market-square:snow:medium:01",
-      "functional": "sha256:765eb6ff6f2810d2d150c806d35987301d77c51e1a375a084b3df63138258f51#r2:market-square:snow:medium:01",
-      "placementReceipt": "sha256:b9c2241557ed1839fd935d8a4d86dc81fc747e2193d345765e43aa4b9927c2fb#r2:market-square:snow:medium:01",
-      "prefabQualificationReceiptSha256": "52a79d59e739486e6b2373f8b37c1a12768a4e3b5c80f7f2e9d21b5a38360615",
+      "native": "sha256:2cdf369fbf274b57b954e87ad668cfa116f17714c5cdd9b15a76396e15a5bf69#r2:theater:temperate:medium:02",
+      "originalVisual": "sha256:2cdf369fbf274b57b954e87ad668cfa116f17714c5cdd9b15a76396e15a5bf69#r2:theater:temperate:medium:02",
+      "functional": "sha256:4c787260f299637549d1e74d3c2d0e4deff1c6f0f62e80a3edb8d7933f4ec604#r2:theater:temperate:medium:02",
+      "placementReceipt": "sha256:7fd2fb3bffdeac3bffebf29a4cad64e3019532584b45e84e6f1a374632bcbb9a#r2:theater:temperate:medium:02",
+      "prefabQualificationReceiptSha256": "9764e5d85d62dfc69eebb067e6c529e9352d62841c57a1f23618fedc9b3b057b",
       "siteQualificationReceiptsSha256": [
-        "b9c2241557ed1839fd935d8a4d86dc81fc747e2193d345765e43aa4b9927c2fb",
-        "7c21c484d42bc3d54f64971b0b2558b0fce88721fe7bb50776ca63a7d8e8b26c"
-      ],
-      "staffedJobEvidenceSha256": [
-        "765eb6ff6f2810d2d150c806d35987301d77c51e1a375a084b3df63138258f51",
-        "70dd16cb0c8cfc672eccd8cfb02ae66721182a4c62bfd62e4c8745fbbada2c93",
-        "905429ab40ebd0be9f0e0f93b1b59d4ea8fdd6c39e49fb4e027023a3ec007c27",
-        "7574a3349e0bf2d94ed9b5c16cb36e863b428b8253493728266d65633cdca8e1",
-        "96e402351abd04bcfab82de578b305085b195f7140273a80ae8d366c38e38348",
-        "be21dae5152434f15b54e8772acb4d0181ab617d3f9a0c7403d73b1912c3612c",
-        "98f827cb5bdc357018456a1e02f3a0b2c70d337e5fece9c896e0095284e1772f",
-        "c46dc6382172430153218a176036df7fd2ac21399336c19c1d081e874d33b66b",
-        "f0cc0b757c6ff5eaa2432a2b8133026e67e49538f2aed3a90c495a7a29087bd6",
-        "3bbe692ddc4b0978fd3398d09b5dd440d43e2e6e6412df46ae26e5cb792a7ae8"
+        "7fd2fb3bffdeac3bffebf29a4cad64e3019532584b45e84e6f1a374632bcbb9a",
+        "2408246b3b6f06f497d652b090d7530e3642c6de304f3bbda77debfb68a8dbc2"
       ]
     }
   ]
