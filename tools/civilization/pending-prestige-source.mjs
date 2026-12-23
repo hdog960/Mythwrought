@@ -114,6 +114,17 @@ export async function openPendingPrestigeSources(builder,production) {
         const source={...subject,placementContractSha256};
         const reviewed=await openPendingTheater(builder,source);
         const {placement,expectedNavigation}=theaterInputs(reviewed,source,{classification:'village',biome});
+        // Opt-in rotating request. The fixed initial request stays byte-identical, so a
+        // running turn-0 proof keeps its ticket. The archived receipt transfers no site.
+        let rotatingProof;
+        try {
+          const {archivedTheaterTurnContracts}=await import('./paired-theater-frontage.mjs');
+          const {createTradeFixtureContract}=await load('tools/building-pool/fixture-placement-contracts.mjs');
+          const {turnContracts,refusedTurns}=archivedTheaterTurnContracts(blueprint,fixture,createTradeFixtureContract);
+          const rotatingSource={...source,turnContracts};
+          theaterInputs(await openPendingTheater(builder,rotatingSource),rotatingSource,{classification:'village',biome});
+          rotatingProof={turnContracts,refusedTurns,rotatingRequest:{producer:'frozen-builder',source:rotatingSource}};
+        } catch(error) { rotatingProof={rotatingRefusal:error.message}; }
         return {placement,readTransfer,report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,
           sourcePath:original.sourcePath,sourceBlob:original.sourceBlob,contractSha256:placementContractSha256,
           turns:reviewed.turns,dimensions:placement.dimensions,contacts:placement.foundations.length,
@@ -121,6 +132,7 @@ export async function openPendingPrestigeSources(builder,production) {
           basis:'archived-adjacent-trade-frontage',intrinsic:{builderEvidenceSha256:reviewed.evidenceSha256,
             preservedDoorPairs:2,reachedPositions:expectedNavigation,siteProofTransferred:false},
           state:'pending-source-derived',initialRequest:{producer:'frozen-builder',source},
+          ...rotatingProof,
           receiver:'--pending-theater',requires:['prefab-receipt','site-evidence','owner-review']},
           retainedRefusal:'requires-initial-theater-receiver'};
       }

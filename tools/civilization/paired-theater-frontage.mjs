@@ -116,6 +116,44 @@ export function singleTheaterContract(blueprint,original,createTradeFixtureContr
   return {placement:placements[0],placements,targets,turnContracts,refusedTurns};
 }
 
+// The selected-turn label a stage summary and ticket must carry for a rotating basis.
+export const theaterTurnBasisLabel=handle=>handle.archivedTurns!==undefined?'archived-paired-trade-constructor':'single-trade-constructor';
+
+// Archived adjacent leaves. The Builder fixture receipt proves only its own tested
+// orientation and site; it is never a placement for any new pose. Re-derive every
+// candidate turn from the same frozen source with the archived foundation budget,
+// keep both north leaves, and refuse any turn whose authored assets cannot rotate.
+// Returns geometry only: no site, receipt, navigation or admission authority.
+export function archivedTheaterTurnContracts(blueprint,fixture,createTradeFixtureContract){
+  const {placement:archived,testedSite:prior,sourceVersion}=fixture;
+  assert(hasArchivedAdjacentTheaterLeaves(blueprint,archived),'expected two adjacent original trade entrances');
+  const assets=new Map();
+  for(const {material,orientation=0,physicalVariant} of blueprint.voxels){
+    assert(!material.startsWith('pack5:')||physicalVariant,'missing physical variant');
+    assets.set(JSON.stringify([material,orientation,physicalVariant??null]),{material,orientation,physicalVariant});
+  }
+  const placements=[],turnContracts=[],refusedTurns=[];
+  for(const turns of [prior.turns,...[0,1,2,3].filter(turn=>turn!==prior.turns)]){
+    const p=createTradeFixtureContract(blueprint,{sourceVersion,turns,maxFoundationCells:archived.maxFoundationCells});
+    assert.deepEqual(p.orientations,[turns]);
+    for(const k of ['canonicalId','sourceVersion','dimensions','foundations','entrances','setbacks','surfaceKinds',
+      'maxFoundationDepth','maxFoundationCells','maxSurfaceRise'])assert.deepEqual(p[k],archived[k],'changed archived theater '+k);
+    assert(hasArchivedAdjacentTheaterLeaves(blueprint,p),'rotated archived theater lost an original leaf');
+    if(turns===prior.turns)assert.deepEqual(p,archived,'changed archived theater contract');
+    const failures=[];
+    for(const c of assets.values()){
+      try { orientedTradeShape(c.material,c.orientation,turns,c.physicalVariant); }
+      catch(e){ failures.push({...c,reason:e.message}); }
+    }
+    if(failures.length){ refusedTurns.push({turns,failures}); continue; }
+    placements.push(p);
+    turnContracts.push({turns,placementContractSha256:digest(p)});
+  }
+  // The request pin stays the archived tested contract, first in the ordered basis.
+  assert.equal(turnContracts[0]?.turns,prior.turns,'archived tested orientation refused');
+  return {placements,turnContracts,refusedTurns};
+}
+
 // Read the fixture separately. A provisional original's production placement is deliberately null.
 export async function openPendingTheater(builder, source) {
   const {canonicalId:id,sourceVersion:version,placementContractSha256} = source;
@@ -154,7 +192,8 @@ export async function openPendingTheater(builder, source) {
     return handle;
   }
   assert.equal(fixture.sourceVersion,version);
-  assert.equal(source.turnContracts,undefined,'archived theater fixture has one tested orientation');
+  // Without a basis the archived request stays fixed at its one tested turn.
+  const rotating=source.turnContracts!==undefined;
   assert.equal(fixture.canonicalId,id);
   const {testedSite:prior,placement} = fixture;
   assert.equal(digest(placement),placementContractSha256);
@@ -174,6 +213,19 @@ export async function openPendingTheater(builder, source) {
   assert(row.replay.navigation.reachedPositions>0);
   assert(hasArchivedAdjacentTheaterLeaves(blueprint,placement),'expected two adjacent original trade entrances');
   assert(blueprint.voxels.every(v=>!v.material.startsWith('pack5:') || v.physicalVariant),'missing physical variant');
+  if(rotating){
+    const derived=archivedTheaterTurnContracts(blueprint,fixture,createTradeFixtureContract);
+    assert.deepEqual(source.turnContracts,derived.turnContracts,'changed archived theater orientation basis');
+    assert.equal(digest(derived.placements[0]),placementContractSha256);
+    // The archived replay count is intrinsic interior circulation; mounted checks still
+    // require it at every turn plus current support under every authored route target.
+    const handle=Object.freeze({canonicalId:id,sourceVersion:version,placementContractSha256,
+      turnBasisSha256:digest(derived.turnContracts),archivedTurns:prior.turns,biome:entry.biome,size:entry.size,
+      evidenceSha256:prior.evidenceSha256});
+    sources.set(handle,{entry,placement,placements:derived.placements,blueprint,planBuildingPlacement,traceTradeNavigation,
+      targets:readOriginalTradeRouteTargets(blueprint),expectedNavigation:row.replay.navigation.reachedPositions});
+    return handle;
+  }
   const handle = Object.freeze({canonicalId:id,sourceVersion:version,placementContractSha256,
     turns:prior.turns,biome:entry.biome,size:entry.size,evidenceSha256:prior.evidenceSha256});
   sources.set(handle,{entry,placement,blueprint,planBuildingPlacement,traceTradeNavigation,
@@ -246,7 +298,8 @@ export function verifyMountedTheater(world,input,candidate,road) {
   const navigation=traceReviewedTheaterCirculation({blueprint:input.blueprint,targets,trace:input.traceTradeNavigation,
     clear:point=>!collides(world,...placedAt(point,0))});
   if(input.expectedNavigation!==undefined)assert.equal(navigation.reachedPositions,input.expectedNavigation);
-  else {
+  // A rotating basis always proves current target support, even with an archived count.
+  if(input.expectedNavigation===undefined||input.placements) {
     assert.deepEqual(targets,input.targets);
     for(const {x,y,z,name} of targets){
       const [u,h,v]=placedAt([x+.5,y,z+.5],0);

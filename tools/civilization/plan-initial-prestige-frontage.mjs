@@ -912,7 +912,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
 // Private, after the same original six banks, v120 descriptor and reservation checks as the Hearth path.
 // The ordinary records are never returned as a Prestige proposal or an install token.
 async function planInitialTheater({handle,source,site,world,storage,before,grove,contacts,current,reservedAt,blockedXZ,bounds,metrics,lotBudget,roadBiomeAllowed,roadReservedAt,onPhase}) {
-  const {theaterInputs,surveyPairedTheater,checkTheaterSupport,verifyMountedTheater,describePairedTheaterStageRefusal}=await import('./paired-theater-frontage.mjs');
+  const {theaterInputs,surveyPairedTheater,checkTheaterSupport,verifyMountedTheater,describePairedTheaterStageRefusal,theaterTurnBasisLabel}=await import('./paired-theater-frontage.mjs');
   const original=theaterInputs(handle,source,site);
   const {planBuildingPlacement,blueprint}=original;
   const snow=site.biome==='snow' && !grove;
@@ -964,7 +964,7 @@ async function planInitialTheater({handle,source,site,world,storage,before,grove
     if(lotBudget.expired(lot)){result=advanceTimedOut();continue;}
     const contractPin=original.placements ? source.turnContracts.find(p=>p.turns===plan.turns)?.placementContractSha256 :
       source.placementContractSha256;
-    const basis=original.placements ? {basis:'single-trade-constructor',turnBasisSha256:handle.turnBasisSha256,
+    const basis=original.placements ? {basis:theaterTurnBasisLabel(handle),turnBasisSha256:handle.turnBasisSha256,
       placementContractSha256:contractPin,turns:plan.turns} : undefined;
     const currentSource=()=>current() && hash(blueprint)===source.sourceVersion && hash(placement)===contractPin &&
       (!basis || hash(source.turnContracts)===handle.turnBasisSha256);

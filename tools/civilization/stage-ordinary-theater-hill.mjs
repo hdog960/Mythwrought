@@ -7,7 +7,7 @@ import {mountSettlementConstruction,prepareSettlementMaterializer} from '../../s
 import {openM2World,planM2WorldChoice} from '../../src/manual-biomes/m2-runtime-bridge.mjs';
 import {consecutiveVillageRoadStages,encodeVillagePlacementStage,openVillagePlacementStage} from '../../src/civilization/placement-stage.mjs';
 import {prepareVillageRoadPlacement} from '../../src/civilization/road-placement.mjs';
-import {surveyPairedTheater,checkTheaterSupport,verifyMountedTheater} from './paired-theater-frontage.mjs';
+import {surveyPairedTheater,checkTheaterSupport,verifyMountedTheater,theaterTurnBasisLabel} from './paired-theater-frontage.mjs';
 const js=JSON.stringify, hash=x=>createHash('sha256').update(js(x)).digest('hex'), key=at=>at.join(',');
 const same=(a,b)=>js(a)===js(b),fail=(reason,at)=>({ok:false,reason,at});
 
@@ -53,7 +53,7 @@ export async function stageOrdinaryTheaterHill({world,site,before,source,handle,
  const replacedByRoad=new Set(final.road.map(c=>key(c.at)));
  for(const {at,state} of brush.edits)if(!replacedByRoad.has(key(at))&&reopened.get(...at)!==state.id)return fail('theater-hill-fill-lost',at);
  const walks=verifyMountedTheater(reopened,{...input,placement:contract},candidate,road.route);
- return {ok:true,state:'detached-ordinary-theater',metrics,...(input.placements&&{selectedContract:{basis:'single-trade-constructor',turnBasisSha256:handle.turnBasisSha256,
+ return {ok:true,state:'detached-ordinary-theater',metrics,...(input.placements&&{selectedContract:{basis:theaterTurnBasisLabel(handle),turnBasisSha256:handle.turnBasisSha256,
    placementContractSha256:hash(contract),turns:pose.turns}}),pose,foundationCells:candidate.plan.foundationCells,contacts:contract.foundations.length,
    approaches:candidate.approaches,route:road.route,hill:{fills:brush.edits.length,authenticCanopyCells:trees.cells.length,brushSha256:hash(brush)},
    entrances:walks.map(w=>({door:w.entrance,forward:w.forward.ok,reverse:w.reverse.ok})),ordinary:{placement,paving:paved.record,scope}};

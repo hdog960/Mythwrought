@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {reviewedTheaterClosedPocket} from './reviewed-theater-circulation.mjs';
-import {openPendingTheater,theaterInputs} from './paired-theater-frontage.mjs';
+import {openPendingTheater,theaterInputs,theaterTurnBasisLabel} from './paired-theater-frontage.mjs';
 import {exactCurrentBuild} from './compile-passive-admission-ticket.mjs';
 import {verifyTheaterFastSourceBound,flatTheaterAudience,theaterFastSourceChoices} from './theater-fast-route-complement.mjs';
 import {readPreparedInactiveTheaterFixtures} from '../../src/civilization/original-trade-shop-fixtures.mjs';
@@ -121,7 +121,7 @@ export async function compileOrdinaryTheaterTicket({builder,requests,movementPol
  assert.deepEqual([b.request.site.biome,b.request.producer],[a.request.site.biome,a.request.producer]);
  const {canonicalId,sourceVersion,placementContractSha256,turnBasisSha256,sourceBlob,biome,evidenceSha256}=handle;
  return {schema:ordinaryTheaterTicketSchema,
-  subject:{canonicalId,sourceVersion,placementContractSha256,...(sourceBlob?{sourceBlob,turnBasisSha256}:{evidenceSha256}),turnContracts:turns,
+  subject:{canonicalId,sourceVersion,placementContractSha256,...(sourceBlob?{sourceBlob,turnBasisSha256}:{evidenceSha256,...(turnBasisSha256&&{turnBasisSha256,turnBasis:theaterTurnBasisLabel(handle)})}),turnContracts:turns,
    classification:'village',biome,role},build:await exactTheaterBuild(),
   obligations:{audience,inactiveFixtures:props,...(closedPocket&&{closedPocket}),...movementObligation(inspected,movementPolicy),receiptAuthority:'ordinary',roadBothWays:true,settingsSave:true,offlineRecovery:true},
   siteSlots:[a.slot,b.slot]};
@@ -137,7 +137,7 @@ export async function verifyOrdinaryTheaterDispatch({builder,ticketBytes,ticketS
  const source=await inspectOrdinaryPassiveTheaterSource(builder,request);
  const h=source.handle;
  assert.deepEqual(ticket.subject,{canonicalId:h.canonicalId,sourceVersion:h.sourceVersion,placementContractSha256:h.placementContractSha256,
-  ...(h.sourceBlob?{sourceBlob:h.sourceBlob,turnBasisSha256:h.turnBasisSha256}:{evidenceSha256:h.evidenceSha256}),turnContracts:source.turns,classification:'village',biome:h.biome,role});
+  ...(h.sourceBlob?{sourceBlob:h.sourceBlob,turnBasisSha256:h.turnBasisSha256}:{evidenceSha256:h.evidenceSha256,...(h.turnBasisSha256&&{turnBasisSha256:h.turnBasisSha256,turnBasis:theaterTurnBasisLabel(h)})}),turnContracts:source.turns,classification:'village',biome:h.biome,role});
  assert.deepEqual(ticket.obligations,{audience:source.audience,inactiveFixtures:source.props,...(source.closedPocket&&{closedPocket:source.closedPocket}),...movementObligation(source,ticket.obligations.movementPolicy),receiptAuthority:'ordinary',
   roadBothWays:true,settingsSave:true,offlineRecovery:true});
  return {ticket,slot,request,ticketSha256,slotIndex,source};
@@ -160,7 +160,7 @@ export function verifyOrdinaryTheaterNative(binding,pairBytes,summaryBytes){
   [slot.requestSha256,sha(pairBytes),slot.siteSha256,slot.beforeSha256]);
  assert.deepEqual(summary.source,request.source);
  assert.deepEqual(summary.pose,{origin:plot.origin,turns:plot.turns});
- if(ticket.subject.turnBasisSha256)assert.deepEqual(summary.selectedContract,{basis:'single-trade-constructor',
+ if(ticket.subject.turnBasisSha256)assert.deepEqual(summary.selectedContract,{basis:ticket.subject.turnBasis??'single-trade-constructor',
   turns:plot.turns,turnBasisSha256:ticket.subject.turnBasisSha256,placementContractSha256:selected.placementContractSha256});
  assert(paved.road.length&&summary.entrances?.length===source.placement.entrances.length&&summary.entrances.every(e=>e.forward&&e.reverse));
  return {schema:'mythwrought.ordinary-theater-native-deposit.v1',ticketSha256,slotIndex,requestSha256:slot.requestSha256,
