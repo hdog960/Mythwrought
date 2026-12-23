@@ -1,0 +1,385 @@
+{
+  "ok": true,
+  "state": "detached-ordinary-theater",
+  "metrics": {
+    "poses": 9409,
+    "columns": 5851,
+    "bearingRequests": 11686,
+    "supported": 0,
+    "scored": 0,
+    "checks": 0,
+    "waterColumns": 7562,
+    "refusals": {
+      "plot-reserved": 9328,
+      "clearance": 29,
+      "foundation-depth": 52
+    },
+    "staticClaims": {
+      "district-tree": 174,
+      "landmark": 448
+    },
+    "hardFootprintPreflight": {
+      "noRoom": false,
+      "turns": 1,
+      "poses": 9409,
+      "ms": 22
+    },
+    "forestTheaterTrees": {
+      "sourceProofs": 42,
+      "denied": 89
+    },
+    "footprintSpace": {
+      "afterStatic": {
+        "1": 2002
+      },
+      "deniedColumns": {
+        "noBearing": 16,
+        "water": 0,
+        "ownerOrBuffer": 0
+      },
+      "deniedColumnSamples": [
+        {
+          "at": [
+            -409,
+            9557
+          ],
+          "reason": "noBearing",
+          "biome": "enchanted-forest",
+          "top": null
+        },
+        {
+          "at": [
+            -408,
+            9558
+          ],
+          "reason": "noBearing",
+          "biome": "enchanted-forest",
+          "top": null
+        },
+        {
+          "at": [
+            -407,
+            9558
+          ],
+          "reason": "noBearing",
+          "biome": "enchanted-forest",
+          "top": null
+        },
+        {
+          "at": [
+            -406,
+            9558
+          ],
+          "reason": "noBearing",
+          "biome": "enchanted-forest",
+          "top": null
+        },
+        {
+          "at": [
+            -405,
+            9558
+          ],
+          "reason": "noBearing",
+          "biome": "enchanted-forest",
+          "top": null
+        },
+        {
+          "at": [
+            -418,
+            9531
+          ],
+          "reason": "noBearing",
+          "biome": "enchanted-forest",
+          "top": null
+        },
+        {
+          "at": [
+            -391,
+            9576
+          ],
+          "reason": "noBearing",
+          "biome": "enchanted-forest",
+          "top": null
+        },
+        {
+          "at": [
+            -418,
+            9532
+          ],
+          "reason": "noBearing",
+          "biome": "enchanted-forest",
+          "top": null
+        },
+        {
+          "at": [
+            -442,
+            9539
+          ],
+          "reason": "noBearing",
+          "biome": "enchanted-forest",
+          "top": null
+        },
+        {
+          "at": [
+            -410,
+            9559
+          ],
+          "reason": "noBearing",
+          "biome": "enchanted-forest",
+          "top": null
+        },
+        {
+          "at": [
+            -409,
+            9560
+          ],
+          "reason": "noBearing",
+          "biome": "enchanted-forest",
+          "top": null
+        },
+        {
+          "at": [
+            -409,
+            9561
+          ],
+          "reason": "noBearing",
+          "biome": "enchanted-forest",
+          "top": null
+        }
+      ],
+      "afterObservedColumns": {
+        "1": 81
+      }
+    },
+    "maskRefusals": 9312,
+    "reservationReads": 5851,
+    "repairedBearingColumns": [
+      {
+        "at": [
+          -461,
+          9499
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          -462,
+          9499
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          -463,
+          9498
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          -463,
+          9499
+        ],
+        "fills": 3
+      }
+    ],
+    "hillCandidateCount": 52,
+    "ordinaryTheaterHillAttempts": [
+      {
+        "origin": [
+          -434,
+          11,
+          9563
+        ],
+        "reason": "protected-fill",
+        "at": [
+          -420,
+          6,
+          9562
+        ]
+      },
+      {
+        "origin": [
+          -462,
+          11,
+          9497
+        ],
+        "reason": "protected-fill",
+        "at": [
+          -452,
+          10,
+          9496
+        ]
+      }
+    ],
+    "ordinaryTheaterHill": {
+      "poses": 8340,
+      "columns": 1567,
+      "bearingRequests": 3142,
+      "checks": 1,
+      "footprintSpace": {
+        "afterStatic": {
+          "1": 2002
+        },
+        "deniedColumns": {
+          "noBearing": 0,
+          "water": 0,
+          "ownerOrBuffer": 0
+        },
+        "afterObservedColumns": {
+          "1": 2002
+        }
+      },
+      "maskRefusals": 0,
+      "reservationReads": 1564,
+      "roadOutletRefusals": {},
+      "refusals": {
+        "outside-exact-pose": 8339
+      }
+    }
+  },
+  "pose": {
+    "origin": [
+      -437,
+      11,
+      9573
+    ],
+    "turns": 1
+  },
+  "foundationCells": 0,
+  "contacts": 915,
+  "approaches": [
+    [
+      [
+        -402,
+        12,
+        9592
+      ],
+      [
+        -401,
+        11,
+        9592
+      ],
+      [
+        -400,
+        10,
+        9592
+      ],
+      [
+        -399,
+        9,
+        9592
+      ],
+      [
+        -398,
+        8,
+        9592
+      ]
+    ],
+    [
+      [
+        -402,
+        12,
+        9593
+      ],
+      [
+        -401,
+        11,
+        9593
+      ],
+      [
+        -400,
+        10,
+        9593
+      ],
+      [
+        -399,
+        9,
+        9593
+      ],
+      [
+        -398,
+        8,
+        9593
+      ]
+    ]
+  ],
+  "route": [
+    [
+      -395,
+      8,
+      9592
+    ],
+    [
+      -396,
+      8,
+      9592
+    ],
+    [
+      -397,
+      8,
+      9592
+    ],
+    [
+      -398,
+      8,
+      9592
+    ]
+  ],
+  "hill": {
+    "fills": 6921,
+    "authenticCanopyCells": 2388,
+    "brushSha256": "57092f371dae7537c6451f6aa6d3249d00fe3b42b011af45a09b68653645b274"
+  },
+  "entrances": [
+    {
+      "door": {
+        "index": 0,
+        "at": [
+          -403,
+          13,
+          9592
+        ],
+        "facing": "east"
+      },
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "door": {
+        "index": 1,
+        "at": [
+          -403,
+          13,
+          9593
+        ],
+        "facing": "east"
+      },
+      "forward": true,
+      "reverse": true
+    }
+  ],
+  "pendingTheater": {
+    "canonicalId": "r2:theater:enchanted-forest:medium:02",
+    "sourceVersion": "f16ad70dcd049ba5d861dc7690da544ab7fb965c6abab60d07926bbf45544772",
+    "placementContractSha256": "5242a31f28a86994f723f8729c7f876f20f567222948afe531bbdb6e1fa91461",
+    "turns": 1,
+    "biome": "enchanted-forest",
+    "size": "medium",
+    "evidenceSha256": "9c74b1cbc9afbf6781e53095ac937e5d99bc30eb59f77829be98e9f6f42dfbc9"
+  },
+  "theaterSetupMs": 530,
+  "ordinarySha256": "797c12497201ecaa316edf30ebbc86de61610a35f6d4eabcfbfba74d55079979",
+  "inputSha256": "aee24ec36497e71fda1d4eb0f93984a4e2724386adc8b253886b8dd4a2ee862b",
+  "beforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+  "source": {
+    "canonicalId": "r2:theater:enchanted-forest:medium:02",
+    "sourceVersion": "f16ad70dcd049ba5d861dc7690da544ab7fb965c6abab60d07926bbf45544772",
+    "placementContractSha256": "5242a31f28a86994f723f8729c7f876f20f567222948afe531bbdb6e1fa91461"
+  },
+  "siteSha256": "19bab2a6bbc191ea19f00e8f7b9051fae6c18da090c215a4c7e0d33458dbab76",
+  "sourceUnchanged": true,
+  "milliseconds": 49887,
+  "authority": "detached-only",
+  "admitted": false
+}

@@ -1,0 +1,233 @@
+{
+  "ok": true,
+  "state": "detached-ordinary-theater",
+  "metrics": {
+    "poses": 960,
+    "columns": 1798,
+    "bearingRequests": 3599,
+    "supported": 0,
+    "scored": 0,
+    "checks": 1,
+    "waterColumns": 2194,
+    "refusals": {
+      "plot-reserved": 953,
+      "foundation-depth": 4,
+      "road": 2
+    },
+    "staticClaims": {
+      "landmark": 225
+    },
+    "hardFootprintPreflight": {
+      "noRoom": false,
+      "turns": 1,
+      "poses": 9409,
+      "ms": 16
+    },
+    "forestTheaterTrees": {
+      "sourceProofs": 13,
+      "denied": 3
+    },
+    "footprintSpace": {
+      "afterStatic": {
+        "1": 4418
+      },
+      "deniedColumns": {
+        "noBearing": 5,
+        "water": 0,
+        "ownerOrBuffer": 0
+      },
+      "deniedColumnSamples": [
+        {
+          "at": [
+            -1143,
+            -4267
+          ],
+          "reason": "noBearing",
+          "biome": "enchanted-forest",
+          "top": null
+        },
+        {
+          "at": [
+            -1144,
+            -4266
+          ],
+          "reason": "noBearing",
+          "biome": "enchanted-forest",
+          "top": null
+        },
+        {
+          "at": [
+            -1143,
+            -4265
+          ],
+          "reason": "noBearing",
+          "biome": "enchanted-forest",
+          "top": null
+        },
+        {
+          "at": [
+            -1114,
+            -4242
+          ],
+          "reason": "noBearing",
+          "biome": "enchanted-forest",
+          "top": null
+        },
+        {
+          "at": [
+            -1113,
+            -4241
+          ],
+          "reason": "noBearing",
+          "biome": "enchanted-forest",
+          "top": null
+        }
+      ],
+      "afterObservedColumns": {
+        "1": 2970
+      }
+    },
+    "maskRefusals": 950,
+    "reservationReads": 1795,
+    "roadOutletRefusals": {}
+  },
+  "pose": {
+    "origin": [
+      -1152,
+      12,
+      -4259
+    ],
+    "turns": 1
+  },
+  "foundationCells": 2068,
+  "contacts": 915,
+  "approaches": [
+    [
+      [
+        -1117,
+        13,
+        -4240
+      ],
+      [
+        -1116,
+        12,
+        -4240
+      ],
+      [
+        -1115,
+        11,
+        -4240
+      ],
+      [
+        -1114,
+        10,
+        -4240
+      ],
+      [
+        -1113,
+        10,
+        -4240
+      ]
+    ],
+    [
+      [
+        -1117,
+        13,
+        -4239
+      ],
+      [
+        -1116,
+        12,
+        -4239
+      ],
+      [
+        -1115,
+        11,
+        -4239
+      ],
+      [
+        -1114,
+        10,
+        -4239
+      ],
+      [
+        -1113,
+        10,
+        -4239
+      ]
+    ]
+  ],
+  "route": [
+    [
+      -1110,
+      9,
+      -4240
+    ],
+    [
+      -1111,
+      9,
+      -4240
+    ],
+    [
+      -1112,
+      10,
+      -4240
+    ],
+    [
+      -1113,
+      10,
+      -4240
+    ]
+  ],
+  "entrances": [
+    {
+      "door": {
+        "index": 0,
+        "at": [
+          -1118,
+          14,
+          -4240
+        ],
+        "facing": "east"
+      },
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "door": {
+        "index": 1,
+        "at": [
+          -1118,
+          14,
+          -4239
+        ],
+        "facing": "east"
+      },
+      "forward": true,
+      "reverse": true
+    }
+  ],
+  "pendingTheater": {
+    "canonicalId": "r2:theater:enchanted-forest:medium:02",
+    "sourceVersion": "f16ad70dcd049ba5d861dc7690da544ab7fb965c6abab60d07926bbf45544772",
+    "placementContractSha256": "5242a31f28a86994f723f8729c7f876f20f567222948afe531bbdb6e1fa91461",
+    "turns": 1,
+    "biome": "enchanted-forest",
+    "size": "medium",
+    "evidenceSha256": "9c74b1cbc9afbf6781e53095ac937e5d99bc30eb59f77829be98e9f6f42dfbc9"
+  },
+  "theaterSetupMs": 603,
+  "ordinarySha256": "4a116599cca1a1d6036226043a97dee5fbb03e066f540e189ee6981d645f7068",
+  "inputSha256": "c4451493f046a5e3719e7c2dfe169edefbe8f2106f0a1b77755a9186f5f29897",
+  "beforeSha256": "769e557ebeb81cc5e8a4be4a9241be2d69459a1da4d7e8b9a1596bcd82fb61dd",
+  "source": {
+    "canonicalId": "r2:theater:enchanted-forest:medium:02",
+    "sourceVersion": "f16ad70dcd049ba5d861dc7690da544ab7fb965c6abab60d07926bbf45544772",
+    "placementContractSha256": "5242a31f28a86994f723f8729c7f876f20f567222948afe531bbdb6e1fa91461"
+  },
+  "siteSha256": "81d21fb909130316293d39740e87487c2b5142dc6c5440670493481731ecd237",
+  "sourceUnchanged": true,
+  "milliseconds": 26916,
+  "authority": "detached-only",
+  "admitted": false
+}
