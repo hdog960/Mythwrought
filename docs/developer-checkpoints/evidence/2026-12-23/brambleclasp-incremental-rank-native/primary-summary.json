@@ -1,0 +1,561 @@
+{
+  "ok": true,
+  "metrics": {
+    "poses": 10,
+    "columns": 1870,
+    "bearingRequests": 65948,
+    "supported": 1,
+    "scored": 1,
+    "checks": 1,
+    "waterColumns": 4211,
+    "refusals": {
+      "known-contact-conflict": 9
+    },
+    "forestTreeSurvey": {
+      "nativeProofs": 27,
+      "proofReuses": 67
+    },
+    "detour": {
+      "natural": 0,
+      "scored": 0,
+      "checks": 0
+    },
+    "coarseParcelRefusals": 7472,
+    "coarseParcelSurvivors": 1937,
+    "treeRefusalReasons": {
+      "no-ordinary-tree-bearing": 5
+    },
+    "treeRefusalSamples": [],
+    "sampledColumns": 586,
+    "sampleSurvivors": 217,
+    "sparseRankedPoses": 407,
+    "sparseUnvisitedPoses": 1530,
+    "supportSamples": [
+      {
+        "x": -1126,
+        "z": -1961,
+        "min": 6,
+        "max": 14,
+        "front": 12,
+        "landing": 11,
+        "lowest": 10,
+        "highest": 11
+      }
+    ],
+    "rankMs": 8900,
+    "caveRepairColumns": 5,
+    "brushHintColumns": 0,
+    "rankTranches": 1,
+    "exactCutRepairs": 4,
+    "receiverMs": 9407
+  },
+  "planSha256": "d9be91cbc1bac600a845bd9c2ef008ac09ecb26286253a3099bfa4a37c7e887a",
+  "shelter": {
+    "animal": "cow",
+    "pens": [
+      {
+        "name": "west-root-stalls-front",
+        "columns": 88,
+        "stance": [
+          9,
+          1,
+          11
+        ]
+      },
+      {
+        "name": "west-root-stalls-back",
+        "columns": 128,
+        "stance": [
+          4,
+          1,
+          22
+        ]
+      },
+      {
+        "name": "east-high-lantern-front",
+        "columns": 70,
+        "stance": [
+          31,
+          1,
+          11
+        ]
+      },
+      {
+        "name": "east-high-lantern-back",
+        "columns": 61,
+        "stance": [
+          31,
+          1,
+          21
+        ]
+      }
+    ],
+    "columns": 347
+  },
+  "pairSha256": "9a22258e369d0343381e9187f6894b41b3ed6e5c8076eec97ec57aa97f9fe75a",
+  "proposal": {
+    "kind": "mythwrought.settlement-prestige.v1",
+    "scope": {
+      "site": "civ:surface-v1:1518278573:-2:-3",
+      "seed": 1518278573,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "beforeSha256": "110bf8cdac4b118a2a842aef81f8f6bda10c10522e098721763b9d8097754c09",
+    "original": {
+      "canonicalId": "r1:stable:enchanted-forest:medium:005",
+      "sourceVersion": "a4856d0aa4c958f408acb35e7649c102dfcf94566c63a69699aa98caad3a2044"
+    },
+    "pose": {
+      "origin": [
+        -1126,
+        10,
+        -1961
+      ],
+      "turns": 0
+    },
+    "road": {
+      "route": [
+        [
+          -1104,
+          12,
+          -1964
+        ],
+        [
+          -1104,
+          12,
+          -1965
+        ],
+        [
+          -1104,
+          13,
+          -1966
+        ],
+        [
+          -1104,
+          13,
+          -1967
+        ],
+        [
+          -1104,
+          13,
+          -1968
+        ]
+      ],
+      "cells": [
+        {
+          "at": [
+            -1104,
+            11,
+            -1965
+          ],
+          "prior": 403,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            -1104,
+            12,
+            -1966
+          ],
+          "prior": 403,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            -1104,
+            12,
+            -1967
+          ],
+          "prior": 403,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        }
+      ]
+    },
+    "approach": [
+      [
+        -1104,
+        12,
+        -1962
+      ],
+      [
+        -1104,
+        12,
+        -1963
+      ],
+      [
+        -1104,
+        12,
+        -1964
+      ]
+    ],
+    "forestTreeContacts": [
+      [
+        -1120,
+        17,
+        -1950
+      ],
+      [
+        -1120,
+        18,
+        -1932
+      ],
+      [
+        -1119,
+        17,
+        -1950
+      ],
+      [
+        -1119,
+        19,
+        -1932
+      ],
+      [
+        -1118,
+        19,
+        -1950
+      ],
+      [
+        -1118,
+        18,
+        -1934
+      ],
+      [
+        -1118,
+        19,
+        -1933
+      ],
+      [
+        -1118,
+        19,
+        -1932
+      ],
+      [
+        -1118,
+        19,
+        -1931
+      ],
+      [
+        -1118,
+        18,
+        -1930
+      ],
+      [
+        -1117,
+        17,
+        -1950
+      ],
+      [
+        -1117,
+        19,
+        -1932
+      ],
+      [
+        -1116,
+        17,
+        -1950
+      ],
+      [
+        -1116,
+        18,
+        -1932
+      ],
+      [
+        -1116,
+        18,
+        -1926
+      ],
+      [
+        -1115,
+        19,
+        -1926
+      ],
+      [
+        -1114,
+        18,
+        -1928
+      ],
+      [
+        -1114,
+        19,
+        -1927
+      ],
+      [
+        -1114,
+        19,
+        -1926
+      ],
+      [
+        -1114,
+        19,
+        -1925
+      ],
+      [
+        -1113,
+        19,
+        -1926
+      ],
+      [
+        -1112,
+        18,
+        -1926
+      ],
+      [
+        -1096,
+        17,
+        -1933
+      ],
+      [
+        -1095,
+        19,
+        -1933
+      ],
+      [
+        -1094,
+        16,
+        -1941
+      ],
+      [
+        -1094,
+        17,
+        -1933
+      ],
+      [
+        -1093,
+        16,
+        -1941
+      ],
+      [
+        -1093,
+        17,
+        -1933
+      ],
+      [
+        -1092,
+        16,
+        -1948
+      ],
+      [
+        -1092,
+        18,
+        -1941
+      ],
+      [
+        -1091,
+        16,
+        -1948
+      ],
+      [
+        -1091,
+        16,
+        -1941
+      ],
+      [
+        -1090,
+        18,
+        -1948
+      ],
+      [
+        -1090,
+        16,
+        -1941
+      ],
+      [
+        -1089,
+        16,
+        -1948
+      ],
+      [
+        -1088,
+        16,
+        -1948
+      ],
+      [
+        -1087,
+        13,
+        -1947
+      ],
+      [
+        -1086,
+        14,
+        -1947
+      ],
+      [
+        -1086,
+        15,
+        -1933
+      ],
+      [
+        -1085,
+        13,
+        -1949
+      ],
+      [
+        -1085,
+        14,
+        -1948
+      ],
+      [
+        -1085,
+        14,
+        -1947
+      ],
+      [
+        -1085,
+        14,
+        -1946
+      ],
+      [
+        -1085,
+        13,
+        -1945
+      ],
+      [
+        -1085,
+        15,
+        -1933
+      ],
+      [
+        -1098,
+        9,
+        -1940
+      ],
+      [
+        -1114,
+        18,
+        -1924
+      ],
+      [
+        -1100,
+        17,
+        -1926
+      ],
+      [
+        -1099,
+        18,
+        -1926
+      ],
+      [
+        -1098,
+        17,
+        -1928
+      ],
+      [
+        -1098,
+        18,
+        -1927
+      ],
+      [
+        -1098,
+        18,
+        -1926
+      ],
+      [
+        -1098,
+        18,
+        -1925
+      ],
+      [
+        -1098,
+        17,
+        -1924
+      ],
+      [
+        -1097,
+        18,
+        -1926
+      ],
+      [
+        -1096,
+        17,
+        -1926
+      ],
+      [
+        -1096,
+        17,
+        -1918
+      ],
+      [
+        -1095,
+        17,
+        -1918
+      ],
+      [
+        -1094,
+        19,
+        -1918
+      ],
+      [
+        -1093,
+        17,
+        -1918
+      ],
+      [
+        -1092,
+        17,
+        -1918
+      ],
+      [
+        -1089,
+        17,
+        -1925
+      ],
+      [
+        -1088,
+        17,
+        -1925
+      ],
+      [
+        -1087,
+        19,
+        -1925
+      ],
+      [
+        -1086,
+        17,
+        -1925
+      ],
+      [
+        -1110,
+        14,
+        -1950
+      ],
+      [
+        -1104,
+        14,
+        -1950
+      ],
+      [
+        -1104,
+        13,
+        -1940
+      ],
+      [
+        -1121,
+        16,
+        -1916
+      ]
+    ]
+  },
+  "inputSha256": "88f3ff9de40bc64ed6de690c80bb85dbce84550071dd19aef2aa762f2268c4c3",
+  "beforeSha256": "110bf8cdac4b118a2a842aef81f8f6bda10c10522e098721763b9d8097754c09",
+  "siteSha256": "6f4d15b26b9972ca2bf5568d2b0c481f5c6552719c3ecd3c456dd67f11877e88",
+  "source": {
+    "canonicalId": "r1:stable:enchanted-forest:medium:005",
+    "sourceVersion": "a4856d0aa4c958f408acb35e7649c102dfcf94566c63a69699aa98caad3a2044",
+    "placementContractSha256": "e3775756bb3a4cffcdc4673da1090406ed5775fa66823ff6745ef273dc524b70"
+  },
+  "sourceBindingSha256": "599951fc119c1c2cc6c13c273646e8ac9581ed20adf407e45f63d980c4023e99",
+  "fixtureSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "milliseconds": 74286,
+  "authority": "detached-only",
+  "admitted": false
+}

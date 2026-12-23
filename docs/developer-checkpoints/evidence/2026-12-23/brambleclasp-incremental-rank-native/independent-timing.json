@@ -1,0 +1,42 @@
+{
+  "budgetMs": 90000,
+  "phases": [
+    {
+      "phase": "worker-startup",
+      "atMs": 875
+    },
+    {
+      "phase": "verify-input-and-catalog",
+      "atMs": 1839
+    },
+    {
+      "phase": "verify-frozen-source",
+      "atMs": 2035
+    },
+    {
+      "phase": "open-and-mount-world",
+      "atMs": 2520
+    },
+    {
+      "phase": "rank-frontage-ground",
+      "atMs": 14009
+    },
+    {
+      "phase": "check-ranked-frontage",
+      "atMs": 23773
+    },
+    {
+      "phase": "stock-materializer-and-road",
+      "atMs": 44687
+    },
+    {
+      "phase": "check-ranked-frontage",
+      "atMs": 57740
+    },
+    {
+      "phase": "verify-and-seal-detached-result",
+      "atMs": 57740
+    }
+  ],
+  "elapsedMs": 60584
+}

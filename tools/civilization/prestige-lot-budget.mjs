@@ -7,6 +7,7 @@ export function createPrestigeLotBudget(now = () => performance.now(), end = now
   const lots = new Map(), timedOut = new Set();
   return {
     overallExpired: () => now() >= end,
+    remainingMs: () => Math.max(0,end-now()),
     timedOut,
     expired(key, phase = 'check') {
       // A ranked but queued lot must not age while another lot is inspected.
@@ -17,4 +18,20 @@ export function createPrestigeLotBudget(now = () => performance.now(), end = now
       return true;
     },
   };
+}
+
+/** Time/queue policy only. A ranked score remains a hint; the caller must run
+ * every normal stock owner/terrain/road/receiver check before acceptance. */
+export function createFrontageTrancheBudget(lotBudget,now=()=>performance.now()) {
+ const remaining=()=>lotBudget.remainingMs?.()??Infinity;
+ // The sparse sort is an optional priority hint. Leave unvisited poses for
+ // exact ranking; never interpret an incomplete hint as a rejected lot.
+ const sparseEnd=now()+Math.min(8000,remaining()/4);
+ const receiverReserve=Math.min(30000,remaining()/2);
+ let trancheStart=now();
+ return {
+  sparseExpired:()=>now()>=sparseEnd||lotBudget.overallExpired(),
+  ready:pending=>pending>0&&(pending>=4||now()-trancheStart>=8000||remaining()<=receiverReserve),
+  resume:()=>{trancheStart=now();},
+ };
 }

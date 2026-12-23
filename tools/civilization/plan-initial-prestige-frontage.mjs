@@ -6,7 +6,7 @@ import {attachCanopyGateTreeReservation} from './prestige-canopy-gate-tree-volum
 import {discoverTemperateTheaterTreeContacts} from './nominate-temperate-theater-tree-contacts.mjs';
 import {isGeneratedTreeCutRetryReason,planExactGeneratedTreeCutRetry} from './plan-exact-generated-tree-cut-retry.mjs';
 import {planExactForestFillRetry} from './plan-exact-forest-fill-retry.mjs';
-import {createPrestigeLotBudget} from './prestige-lot-budget.mjs';
+import {createPrestigeLotBudget,createFrontageTrancheBudget} from './prestige-lot-budget.mjs';
 import {planPrestigeBearingGap,prestigeBearingGapView,readPrestigeOpenDryGround,rederivePrestigeBearingGaps} from '../../src/civilization/prestige-bearing-gap.mjs';
 import {createGeneratedTreeBearingReader,planGeneratedTreeClearance,generatedTreeClearanceView,isSuppressedForestGrove,isForestCanopyClearanceMaterial} from '../../src/civilization/prestige-generated-trees.mjs';
 import {createSnowTreeBearingReader,inspectPrestigeSnowBearing,planSnowTreeClearance} from '../../src/civilization/prestige-snow-bearing.mjs';
@@ -378,7 +378,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
   // Candidate reservations only add protections; generated owners and water remain stock checks.
   if(town)addHeldForestTownReservations(claimed,town.heldLots);
   onPhase?.('rank-frontage-ground');
-  const startRanking = performance.now();
+  const startRanking = performance.now(), trancheBudget=createFrontageTrancheBudget(lotBudget);
   const columns = new Map(), scores = [], deferred = [];
   const snowTree=site.biome==='snow'&&(site.classification==='village'||Boolean(town));
   const mountainTree=site.biome==='mountain'&&(site.classification==='village'||Boolean(town));
@@ -496,13 +496,16 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     const ranked = [];
     const limit = Math.min(Math.floor(maxColumns/3),maxColumns-contract.foundations.length-(8+extraLaneColumns));
     const pitch = Math.max(3,Math.ceil(Math.sqrt((2*radius+w)*(2*radius+d)/Math.max(1,limit))));
-    for (const option of order) {
-      if(lotBudget.overallExpired())break;
+    let scanned=0;
+    sparse: for (const option of order) {
+      if(trancheBudget.sparseExpired())break;
+      scanned++;
       const {x,z,dist} = option;
       const samples = [];
       let edgeDistance = Infinity, edgeFeet;
       for (const [a,b] of foundations) {
         if ((x+a)%pitch || (z+b)%pitch) continue;
+        if(trancheBudget.sparseExpired()){scanned--;break sparse;}
         if (columns.size>=limit && !columns.has(key(x+a,z+b))) break;
         const feet = bearing(x+a,z+b);
         if (feet===null) { const k=key(x+a,z+b); const failed=metrics.sampleRefusals??=[]; if(failed.length<12&&!failed.some(r=>r.at.join(",")===k)){let top;for(let y=PHYSICAL_MAX_Y;y>=0;y--){const id=world.get(x+a,y,z+b);if(id!==BLOCK.AIR){top={y,id,below:world.get(x+a,y-1,z+b),protected:settlementCellProtected(world,x+a,y,z+b)};break;}}failed.push({at:[x+a,z+b],reason:!inside(x+a,z+b)?"outside-biome-or-region":claimed.has(k)?"district-claim":columns.get(k)?.water?"water":"no-bearing",top});} if(brushHints.has(k)&&deep.length<12)deep.push(option);samples.push(null);break; }
@@ -532,10 +535,22 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     }
     metrics.sampledColumns = columns.size;
     metrics.sampleSurvivors = ranked.length;
-    order = ranked.sort((a,b)=>a.priority-b.priority);
+    // A partial sparse survey is only a sort hint. All untouched poses retain
+    // their original order and can still reach the complete stock checks.
+    metrics.sparseRankedPoses=scanned;metrics.sparseUnvisitedPoses=order.length-scanned;
+    order = ranked.sort((a,b)=>a.priority-b.priority).concat(order.slice(scanned));
   }
+  let emitted=0, rankClock=startRanking, rankElapsed=0;
+  function* rankedTranches(){
+    const emit=()=>{
+      rankElapsed+=Math.round(performance.now()-rankClock);
+      metrics.rankMs=rankElapsed;metrics.caveRepairColumns=caveRepairs.size;metrics.brushHintColumns=brushHints.size;
+      const batch=scores.slice(emitted);emitted=scores.length;return batch;
+    };
+    const resumed=()=>{rankClock=performance.now();trancheBudget.resume();};
   for(const {x,z,dist} of order) {
-    if(lotBudget.overallExpired())return refuse('search-timed-out');
+    if(lotBudget.overallExpired())break;
+    if(trancheBudget.ready(scores.length-emitted)||scores.length-emitted>=maxAttempts){yield emit();resumed();}
     const lot=key(x,z);
     if(lotBudget.expired(lot,'rank'))continue;
     // Adjacent placements share most of their real samples. Charge only new
@@ -591,6 +606,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     const heights = [];
     let brushOnly = false;
     for (const [dx,dz] of foundations) {
+      if(lotBudget.overallExpired())break;
       const feet = bearing(x+dx,z+dz);
       if(feet===null) { brushOnly=brushHints.has(key(x+dx,z+dz));
         const [u,v]=[x+dx,z+dz],samples=metrics.unreadContactSamples??=[];
@@ -643,9 +659,10 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     }
     if (scores.length===priorScores) deferred.push({x,z,lane,landing,dist});
     if (scores.length-detour.scored>=targetScores && metrics.naturalEntry) break;
+    if(trancheBudget.ready(scores.length-emitted)||scores.length-emitted>=maxAttempts){yield emit();resumed();}
   }
-  onPhase?.('check-ranked-frontage');
-  metrics.rankMs = Math.round(performance.now()-startRanking);metrics.caveRepairColumns=caveRepairs.size;metrics.brushHintColumns=brushHints.size;
+  const last=emit();if(last.length)yield last;
+  }
   // Scores are hints. Only stock road, walk, support and protection readers can return a proposal.
   const held=new Set(), protectedFills=[], rejectedCuts=new Set();
   const footing=deepEntry && new Set(foundations.map(([a,b])=>key(a,b)));
@@ -657,19 +674,27 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     return refuse('invalid-exclusions');
   const excluded=new Set(avoid.map(at=>at.join(',')));
   const skip=(x,y,z)=>Boolean(focus&&focus[1]!==y)||excluded.has([x,y,z].join(','));
-  const queue=scores.filter(row=>!skip(row.x,row.y,row.z)).sort((a,b)=>a.cost-b.cost);
-  if (avoid.length) metrics.excluded=scores.length-queue.length;
+  const queue=[];
+  const maxAttempts=Math.min(maxChecks,targetScores);
+  let n=0,lastStockFailure=null;
+  if(avoid.length)metrics.excluded=0;
   // After a composed-section failure, take the next cheapest *different*
   // roof alignment along the authored Z before spending another native stage in that band.
   const phases=new Set(), phase=({x,y,z})=>y+','+(((turns%2?x:z)%16+16)%16);
-  for(let n=0;queue.length && n<Math.min(maxChecks,targetScores);){
+  for(const batch of rankedTranches()){
+    onPhase?.('check-ranked-frontage');
+    metrics.rankTranches=(metrics.rankTranches??0)+1;
+    const eligible=batch.filter(row=>!skip(row.x,row.y,row.z)&&!rejectedCuts.has(key(row.x,row.z)));
+    if(avoid.length)metrics.excluded+=batch.length-eligible.length;
+    queue.push(...eligible);queue.sort((a,b)=>a.cost-b.cost);
+  while(queue.length && n<maxAttempts){
     if(lotBudget.overallExpired())return refuse('search-timed-out');
     const idx=phases.size ? queue.findIndex(row=>!phases.has(phase(row))) : 0;
     const [option]=queue.splice(Math.max(0,idx),1);
     const {x,y,z,lane,approach,landing,dist,bent}=option;
     const lot=key(x,z);
     if(lotBudget.expired(lot))continue;
-    n++;
+    n++;lastStockFailure=null;
     if (deepEntry && protectedFills.some(([a,b,c])=>b<y && footing.has(key(a-x,c-z)) &&
         columns.get(key(a,c))?.topY<b)) {
       reject('same-protected-fill'); continue;
@@ -755,7 +780,8 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
       if (deepEntry && result.sectionKey) phases.add(phase(option));
       (metrics.stockRefusals??=[]).push({pose,reason:result.reason,sectionKey:result.sectionKey,pack3Budget:result.pack3Budget,renderFailure:result.renderFailure,historicalRenderRefusal:result.historicalRenderRefusal});
       // Keep the original bounded search budget, but a different ranked lot is not vetoed by three unrelated refusals.
-      if(metrics.checks>=Math.min(scores.length,maxChecks,targetScores)) return failure;
+      lastStockFailure=failure;
+      if(metrics.checks>=maxAttempts) return failure;
       continue;
     }
     const {planBytes, planSha256, placement, paving} = result;
@@ -764,6 +790,11 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     if(forestTownCandidate&&!verifyForestTownCandidateStagePair(forestTownCandidate,{scope:proposal.scope,placement,paving},beforeSha256))return refuse('invalid-forest-town-stage-pair');
     return {ok:true, metrics, planSha256,nativeUpperMeasurement:result.nativeUpperMeasurement,pair:{scope:proposal.scope, proposal, planBytes, placement, paving}};
   }
+    if(n>=maxAttempts)break;
+    if(!lotBudget.overallExpired())onPhase?.('rank-frontage-ground');
+  }
+  if(lotBudget.overallExpired())return refuse('search-timed-out');
+  if(lastStockFailure&&metrics.checks>=Math.min(scores.length,maxAttempts))return lastStockFailure;
   // A hill preview is unsigned and never an accepted stage pair. Do not
   // increase the receiver check budget or disturb successful shallow plans.
   const limit=Math.min(3,maxChecks-metrics.checks);
