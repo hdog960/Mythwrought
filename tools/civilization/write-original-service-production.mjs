@@ -57,7 +57,7 @@ export async function openOriginalServiceProduction(directory, { builderHead, bu
     [pins.expectedBuilderHead, pins.expectedIndexBytes, pins.expectedIndexSha256, pins.expectedApprovalBytes, pins.expectedApprovalSha256]);
   const catalog = JSON.parse(catalogBytes), packet = JSON.parse(approvalBytes);
   assert.deepEqual([catalog.geometry.builderTree, packet.indexSha256], [builderTree, pins.expectedIndexSha256]);
-  return { catalog, packet, geometry: { ...pins.geometry } };
+  return { catalog, packet, geometry: { ...pins.geometry }, authenticatedApprovalSha256:pins.expectedApprovalSha256 };
 }
 
 /** Authenticate the assembled catalog through the live reader and write a reproducible service packet. */
@@ -211,7 +211,15 @@ const approvedBarracksRows=new WeakSet();
 const barracksId='r3:barracks:temperate:small:1';
 const snowCivicHallId='r4:civic-hall:snow:medium:01';
 const sandhemId='r2:tailor:desert:large:03';
-export async function writeQualifiedOriginalServiceProduction({ expectedApprovalSha256, reviewedEntries, ...ports }) {
+export async function writeQualifiedOriginalServiceProduction({ expectedApprovalSha256, reviewedEntries, reportVerification=false, ...ports }) {
+  const started=performance.now(),timings={},roleEvidence=[],counts={writerSourceBinds:0,verifiedRoleEntries:0};
+  const elapsed=at=>Math.round(performance.now()-at);
+  const recordRole=(row,pins)=>{
+    assert(Array.isArray(pins)&&pins.length>0&&pins.every(pin=>/^[a-f0-9]{64}$/.test(pin)),'Malformed verifier evidence pins');
+    row.staffedJobEvidenceSha256=pins;
+    if(reportVerification)roleEvidence.push({canonicalId:row.canonicalId,sourceVersion:row.sourceVersion,role:row.role,pins:[...pins]});
+    counts.verifiedRoleEntries++;
+  };
   assert.equal(sha(JSON.stringify(ports.packet)), expectedApprovalSha256, 'Production baseline changed before owner intake');
   const current = new Map(ports.packet.admissions.map(entry => [entry.canonicalId, entry]));
   assert.equal(current.size, ports.packet.admissions.length, 'Existing catalog contains duplicate identities');
@@ -220,11 +228,15 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
   let pending;
   if (ports.pendingBuilder !== undefined) {
     const { bindPendingWriterSources } = await import('./prestige-qualification-flow.mjs');
+    const bindStarted=performance.now();
+    counts.writerSourceBinds++;
     pending = await bindPendingWriterSources({ root: ports.root ?? process.cwd(), builder: ports.pendingBuilder,
       entries: reviewedEntries.map(review => review.entry) });
     assert.equal(expectedApprovalSha256, pending.approvalsSha256, 'Pending source catalog baseline changed');
     assert.deepEqual([ports.builderHead, ports.builderTree], [pending.builderHead, pending.builderTree]);
+    timings.writerSourceBindMs=elapsed(bindStarted);
   }
+  const checksStarted=performance.now();
   for (const [index, review] of reviewedEntries.entries()) {
     const { prefab, sites, expectedScopes, alphaSingleSitePolicy, reviewedBoulderfallCrossBuild } = review;
     const entry = pending ? { ...review.entry, ...pending.bound[index] } : review.entry;
@@ -235,6 +247,7 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
     assert.equal(result.state, 'ready-for-owner-write', JSON.stringify(result));
     assert.ok(!Object.hasOwn(entry, 'alphaSingleSitePolicySha256'), 'Candidate entry cannot supply an Alpha policy decision');
     assert(!Object.hasOwn(entry,'residentCapacity'),'Caller cannot supply residential capacity');
+    assert(!Object.hasOwn(entry,'staffedJobEvidenceSha256'),'Caller cannot supply verified role evidence');
     const row = { ...entry, ...result.writerEvidence, prefabQualificationReceiptSha256: result.prefabReceiptSha256,
       siteQualificationReceiptsSha256: result.siteReceiptSha256, ...(result.reviewedCrossBuildSha256&&{reviewedCrossBuildSha256:result.reviewedCrossBuildSha256}) };
     if(entry.role==='lighthouse-signal'){
@@ -267,7 +280,7 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
           s.evidence.settingsSave.artifactSha256,s.evidence.offlineRecovery.artifactSha256],
           ['ordinary','ordinary','city','desert',1,proof.placement,proof.paving,proof.warm,proof.warm,proof.cold]);
       }
-      row.staffedJobEvidenceSha256=verified.flatMap(p=>[p.warm,p.cold]);
+      recordRole(row,verified.flatMap(p=>[p.warm,p.cold]));
       approvedSandhemRows.set(row,verified);
     }
     const {villageCivicHallSources}=await import('../../src/civilization/original-civic-hall.mjs');
@@ -275,48 +288,48 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       const {verifyReviewedVillageCivicClerk}=await import('./reviewed-village-civic-clerk.mjs');
       assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
       const pins=await verifyReviewedVillageCivicClerk({entry,prefab,sites,artifacts:review.villageCivicClerkArtifacts,readArtifact:review.readStaffedArtifact});
-      row.staffedJobEvidenceSha256=pins;approvedVillageCivicClerkRows.add(row);
+      recordRole(row,pins);approvedVillageCivicClerkRows.add(row);
     }
     if(entry.canonicalId===snowCivicHallId){
       const {verifyReviewedSnowCivicHall}=await import('./reviewed-snow-civic-hall.mjs');
       assert(!result.alphaSingleSitePolicySha256 && result.siteReceiptSha256.length===2);
       const pins=verifyReviewedSnowCivicHall({entry,sites,readArtifact:review.readSnowCivicHallArtifact});
-      row.staffedJobEvidenceSha256=pins.flat();
+      recordRole(row,pins.flat());
       approvedSnowCivicHallRows.add(row);
     }
     if(entry.canonicalId===snowLibraryId){
       const {verifyReviewedSnowLibrary}=await import('./reviewed-snow-library-job.mjs');
       assert(!result.alphaSingleSitePolicySha256 && result.siteReceiptSha256.length===2);
       const pins=verifyReviewedSnowLibrary({entry,sites,readArtifact:review.readSnowLibraryArtifact});
-      row.staffedJobEvidenceSha256=pins;
+      recordRole(row,pins);
       approvedSnowLibraryRows.add(row);
     }
     if(entry.canonicalId===snowForgeId){
       const {verifyReviewedSnowForgeWorker}=await import('./reviewed-snow-forge-successor-receiver.mjs');
       assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
       const pins=verifyReviewedSnowForgeWorker({entry,sites,readArtifact:review.readSnowForgeArtifact,proofs:review.snowForgeProofs});
-      row.staffedJobEvidenceSha256=pins;
+      recordRole(row,pins);
       row.functional='sha256:'+pins[0]+'#'+entry.canonicalId;
       approvedSnowForgeRows.add(row);
     }
     if(entry.canonicalId===barracksId){
       assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
       const {assertReviewedBarracksTypedSites}=await import('./reviewed-barracks-candidate-qa.mjs');
-      row.staffedJobEvidenceSha256=assertReviewedBarracksTypedSites({entry,sites,readArtifact:review.readBarracksArtifact});
+      recordRole(row,assertReviewedBarracksTypedSites({entry,sites,readArtifact:review.readBarracksArtifact}));
       approvedBarracksRows.add(row);
     }
     if(entry.canonicalId===temperateGatehouseId){
       const {verifyReviewedTemperateVillageGatehouse}=await import('./reviewed-temperate-gatehouse-job.mjs');
       assert(!result.alphaSingleSitePolicySha256 && result.siteReceiptSha256.length===2);
       const pins=verifyReviewedTemperateVillageGatehouse({entry,sites,readArtifact:review.readGatehouseArtifact});
-      row.staffedJobEvidenceSha256=pins.flat();
+      recordRole(row,pins.flat());
       approvedTemperateGatehouseRows.add(row);
     }
     if(entry.role==='bath-attendant'){
       const verifier=entry.canonicalId===forestTownBathId ? (await import('./reviewed-forest-town-bath-job.mjs')).verifyReviewedForestTownBath : (await import('./reviewed-snow-bath-job.mjs')).verifyReviewedSnowBath;
       const jobPins=await verifier({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
       if(entry.canonicalId===forestTownBathId)approvedForestTownBathRows.add(row);
-      row.staffedJobEvidenceSha256=jobPins;
+      recordRole(row,jobPins);
       row.functional="sha256:"+jobPins[0]+"#"+entry.canonicalId;
     }
     if(entry.role==='barn-worker'){
@@ -325,7 +338,7 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
         feed.livestockFeedBarnFor(entry) ? feed.verifyReviewedLivestockFeedBarn : (await import('./reviewed-snow-barn-job.mjs')).verifyReviewedSnowBarn;
       const jobPins=await verifier({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
       if(entry.canonicalId===forestFiberBarnId)approvedForestFiberBarnRows.add(row);
-      row.staffedJobEvidenceSha256=jobPins;
+      recordRole(row,jobPins);
       row.functional='sha256:'+jobPins[0]+'#'+entry.canonicalId;
     }
     if(entry.role==='healer'&&entry.canonicalId!==gardenCourtId){
@@ -333,34 +346,34 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
       const jobPins=await verifyReviewedVillageHealer({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
       approvedVillageHealerRows.add(row);
-      row.staffedJobEvidenceSha256=jobPins;
+      recordRole(row,jobPins);
       row.functional='sha256:'+jobPins[0]+'#'+entry.canonicalId;
     }
     if(entry.canonicalId===forestLumberyardId||entry.role==='lumber-worker'){
       const {verifyReviewedForestLumberyard}=await import('./reviewed-forest-lumberyard-job.mjs');
       const jobPins=await verifyReviewedForestLumberyard({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
       approvedForestLumberyardRows.add(row);
-      row.staffedJobEvidenceSha256=jobPins;
+      recordRole(row,jobPins);
       row.functional='sha256:'+jobPins[0]+'#'+entry.canonicalId;
     }
     if(entry.role==='librarian'&&(await import('../../src/civilization/ordinary-registered-library.mjs')).registeredLibraryFor(entry)){
       const {verifyReviewedRegisteredLibrary}=await import('./reviewed-registered-library-job.mjs');
       assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
       const pins=await verifyReviewedRegisteredLibrary({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
-      approvedRegisteredLibraryRows.add(row);row.staffedJobEvidenceSha256=pins;row.functional='sha256:'+pins[0]+'#'+entry.canonicalId;
+      approvedRegisteredLibraryRows.add(row);recordRole(row,pins);row.functional='sha256:'+pins[0]+'#'+entry.canonicalId;
     }
     if(entry.role==='teacher'&&(await import('../../src/civilization/ordinary-registered-school.mjs')).registeredSchoolFor({...entry,turns:0})){
       const {verifyReviewedRegisteredSchool}=await import('./reviewed-registered-school-job.mjs');
       assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
       const pins=await verifyReviewedRegisteredSchool({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
-      approvedRegisteredSchoolRows.add(row);row.staffedJobEvidenceSha256=pins;row.functional='sha256:'+pins[0]+'#'+entry.canonicalId;
+      approvedRegisteredSchoolRows.add(row);recordRole(row,pins);row.functional='sha256:'+pins[0]+'#'+entry.canonicalId;
     }
     if(entry.canonicalId===athenaeumLibraryId){
       const {verifyReviewedAthenaeum}=await import('./reviewed-athenaeum-librarian-job.mjs');
       assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
       const jobPins=await verifyReviewedAthenaeum({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
       approvedAthenaeumLibraryRows.add(row);
-      row.staffedJobEvidenceSha256=jobPins;
+      recordRole(row,jobPins);
       row.functional='sha256:'+jobPins[0]+'#'+entry.canonicalId;
     }
     if(entry.canonicalId===gardenCourtId){
@@ -368,7 +381,7 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
       const jobPins=await verifyReviewedGardenCourt({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
       approvedGardenCourtRows.add(row);
-      row.staffedJobEvidenceSha256=jobPins;
+      recordRole(row,jobPins);
       row.functional='sha256:'+jobPins[0]+'#'+entry.canonicalId;
     }
     if(entry.canonicalId===fourWindsMarketId){
@@ -376,7 +389,7 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
       const jobPins=await verifyReviewedFourWinds({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
       approvedFourWindsMarketRows.add(row);
-      row.staffedJobEvidenceSha256=jobPins;
+      recordRole(row,jobPins);
       row.functional='sha256:'+jobPins[0]+'#'+entry.canonicalId;
     }
     if(entry.canonicalId===hoarcurveId){
@@ -398,16 +411,26 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       approvedResidenceRows.set(row,row.residentCapacity);
     }
     if(entry.role==='passive-public-access'&&pending?.receivingMounts[index])passiveReceivingPlans.set(row,{entry:row,sites,mounted:pending.receivingMounts[index]});
+    if(review.expectedRoleEvidencePins!==undefined){
+      const proved=roleEvidence.find(r=>r.canonicalId===row.canonicalId&&r.sourceVersion===row.sourceVersion&&r.role===row.role);
+      assert(proved,'Expected role pins require actual guarded verification and reporting');
+      assert.deepEqual(proved.pins,review.expectedRoleEvidencePins,'Guarded role verifier pins differ from owner expectation');
+    }
     entries.push(row);
   }
-  if (entries.length === 0) return { newlyAdmitted: 0, qualifiedVersions: current.size, geometryReads: 0 };
+  timings.ownerEntryChecksMs=elapsed(checksStarted);
+  const withReport=result=>reportVerification?{...result,verification:{roleEvidence,counts,timings:{...timings,totalMs:elapsed(started)}}}:result;
+  if (entries.length === 0) return withReport({ newlyAdmitted: 0, qualifiedVersions: current.size, geometryReads: 0 });
+  const exportStarted=performance.now();
   const { catalog, geometry, payloads } = pending ? pending.prepareTransfer(ports) : ports;
   const packet = structuredClone(ports.packet);
   assert.equal(sha(JSON.stringify(packet)), expectedApprovalSha256, 'Production baseline changed during owner intake');
-  return writeOriginalServiceProduction({
+  const written=await writeOriginalServiceProduction({
     output: ports.output, builderHead: ports.builderHead, builderTree: ports.builderTree,
     catalog, packet, geometry, payloads, entries,
   });
+  timings.liveCatalogReadbackAndExportMs=elapsed(exportStarted);
+  return withReport(written);
 }
 
 
