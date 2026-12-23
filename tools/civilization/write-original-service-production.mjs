@@ -24,6 +24,8 @@ const fourWindsMarketId='r2:market-square:snow:medium:01';
 const approvedFourWindsMarketRows=new WeakSet();
 const athenaeumLibraryId='r4:library:temperate:medium:01';
 const approvedAthenaeumLibraryRows=new WeakSet();
+const gardenCourtId='r4:healers-house:temperate:medium:01';
+const approvedGardenCourtRows=new WeakSet();
 const approvedResidenceRows=new WeakMap();
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 
@@ -55,6 +57,8 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
   candidateReceiving, candidateOnly = false }) {
   for(const entry of entries)if(entry.canonicalId===athenaeumLibraryId&&!candidateOnly)
     assert.ok(approvedAthenaeumLibraryRows.has(entry),'Twin-Wing Athenaeum requires the typed exact two-site librarian owner writer');
+  for(const entry of entries)if(entry.canonicalId===gardenCourtId&&!candidateOnly)
+    assert.ok(approvedGardenCourtRows.has(entry),'Garden-Court requires the typed two-site Temperate Town treatment owner writer');
   for(const entry of entries)if(entry.canonicalId===fourWindsMarketId&&!candidateOnly)
     assert.ok(approvedFourWindsMarketRows.has(entry),'Four-Winds requires the typed exact two-site Snow City four-vendor owner writer');
   for(const entry of entries)if(entry.canonicalId===forestTownBathId&&!candidateOnly)
@@ -283,6 +287,14 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
       const jobPins=await verifyReviewedAthenaeum({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
       approvedAthenaeumLibraryRows.add(row);
+      row.staffedJobEvidenceSha256=jobPins;
+      row.functional='sha256:'+jobPins[0]+'#'+entry.canonicalId;
+    }
+    if(entry.canonicalId===gardenCourtId){
+      const {verifyReviewedGardenCourt}=await import('./reviewed-garden-court-healer-job.mjs');
+      assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
+      const jobPins=await verifyReviewedGardenCourt({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
+      approvedGardenCourtRows.add(row);
       row.staffedJobEvidenceSha256=jobPins;
       row.functional='sha256:'+jobPins[0]+'#'+entry.canonicalId;
     }

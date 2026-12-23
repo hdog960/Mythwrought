@@ -94,7 +94,8 @@ const serviceBiome = forestReport ? 'enchanted-forest' :
   cityHearth || hearthOption?.startsWith('--desert-services=') ? 'desert' : null;
 const townTradeProbe = selection.includes('--town-trade-probe');
 const townModuleProbe = selection.includes('--town-module-probe');
-const classification = townTradeProbe || townModuleProbe || townShelterProbe ? 'town' :
+const townInstitutionProbe = selection.includes('--town-institution-probe');
+const classification = townTradeProbe || townModuleProbe || townInstitutionProbe || townShelterProbe ? 'town' :
   !cityHearth && (serviceReport || villageHomeOption) ? 'village' : 'city';
 const siteOption = selection.find(value => value.startsWith(forestReport ? '--forest-clearing=' :
   '--' + classification + '-site='));
@@ -123,7 +124,8 @@ const wideSurvey = Boolean(homeReport || wideCityOption);
 const ids = selection.filter(value => ![directoryOption, geometryManifestOption, orientationOption, turnReportOption, homeOption, villageHomeOption, forestOption, hearthOption, shelterOption, retainedOption,
   priorOption, siteOption, authoredTradeOption, diagnoseApproaches, wideCityOption, paveWorkplaces, reservedLotsOption,
   terrainReachFlag, terrainCenterFlag, maxBaseYFlag, minBaseYFlag, sourceStageFlag,
-  '--capture-public-approach-course', '--bounded-footing', '--school-courses', '--civic-course', '--town-trade-probe', '--town-module-probe'].includes(value));
+  '--capture-public-approach-course', '--bounded-footing', '--school-courses', '--civic-course', '--town-trade-probe', '--town-module-probe',
+  '--town-institution-probe'].includes(value));
 const seed = Number(seedText), region = regionText?.split(',').map(Number);
 assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && seed === (seed | 0) &&
   region?.length === 2 && region.every(Number.isSafeInteger) && ids.length > 0 && ids.length <= 8 && new Set(ids).size === ids.length &&
@@ -137,16 +139,18 @@ assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && se
   Number(Boolean(wideCityOption)) + Number(schoolCourses) + Number(civicCourse) + Number(Boolean(paveWorkplaces)) +
   Number(Boolean(reservedLotsOption)) + Number(boundedFooting) + Number(capturePublicApproach) +
   Number(Boolean(terrainReachFlag)) + Number(Boolean(maxBaseYFlag)) + Number(Boolean(minBaseYFlag)) + Number(Boolean(terrainCenterFlag)) +
-  Number(townTradeProbe) + Number(townModuleProbe) + Number(Boolean(sourceStageFlag)) &&
+  Number(townTradeProbe) + Number(townModuleProbe) + Number(townInstitutionProbe) + Number(Boolean(sourceStageFlag)) &&
   (!capturePublicApproach || ids.length === 1) &&
   (!sourceStageFlag || !priorReport && !retainedReport && sourceStageFlag.length > '--source-stage='.length) &&
   (!(schoolCourses || civicCourse) || classification === 'city' && !(schoolCourses && civicCourse)) &&
   (!townTradeProbe || !townModuleProbe && !serviceReport && !villageHomeOption &&
     ids.length === 1 && ids[0].startsWith('r2:') && terrainReachFlag) &&
   (!townModuleProbe || !serviceReport && !homeReport && ids.every(id => /^r3[ab]?:/.test(id))) &&
+  (!townInstitutionProbe || !townTradeProbe && !townModuleProbe && !serviceReport && !homeReport &&
+    ids.length === 1 && ids[0].startsWith('r4:') && terrainReachFlag) &&
   (!townShelterProbe || shelterReport && sourceStageFlag && terrainReachFlag && !townTradeProbe && !townModuleProbe &&
     (pristineTownShelterProbe ? !reservedLotsOption : reservedLotsOption)) &&
-  (!reservedLotsOption || villageHomeOption || townShelterProbe || townModuleProbe && terrainReachFlag) &&
+  (!reservedLotsOption || villageHomeOption || townShelterProbe || (townModuleProbe || townInstitutionProbe) && terrainReachFlag) &&
   (!terrainCenterFlag || terrainReachFlag && terrainCenter?.every(Number.isSafeInteger) && settlementRegionContains(...region, ...terrainCenter)) &&
   (!terrainReachFlag || (ids.length === 1 || townModuleProbe && ids.length <= 4) && !wideSurvey && !retainedOption &&
     Number.isSafeInteger(terrainReach) && terrainReach >= 32 && terrainReach <= 192) &&
@@ -336,7 +340,8 @@ for (const canonicalId of ids) {
   const tradeShop = ['bookshop', 'jeweler', 'tailor', 'butcher'].includes(entry?.category);
   const classRole = representedSettlementFunctions(classification, [entry?.category])[0];
   const role = auxiliary ? 'auxiliary' : tradeShop ? 'commerce' : classRole ??
-    (townTradeProbe && isSettlementSizeEligible(classification, entry?.size) ? 'optional-trade' : undefined);
+    ((townTradeProbe || townInstitutionProbe) && isSettlementSizeEligible(classification, entry?.size) ?
+      townTradeProbe ? 'optional-trade' : 'optional-institution' : undefined);
   const reviewedHome = role === 'housing' && homeReport?.results.find(row => row.canonicalId === canonicalId && row.sourceVersion === source?.version);
   if (!source || entry?.biome !== site.biome || !(serviceReport ? eligibleScopedService :
     villageHomeOption ? reviewedHome && ['small', 'medium'].includes(entry.size) :
@@ -362,6 +367,7 @@ for (const canonicalId of ids) {
   let institution, contract, hearthEntry, homeTemplates, buildingOverlay, moduleCells;
   try {
     if (townModuleProbe && !isOriginalModuleBlueprint(blueprint)) throw Error('Expected an original Town craft module');
+    if (townInstitutionProbe && !isOriginalInstitutionBlueprint(blueprint)) throw Error('Expected an original Town institution');
     if (scopedService) {
       const binding = inn || scopedService.workday?.nativeBinding;
       const verified = brassfan ? scopedService.reception?.verifiedMovementTicks?.length === 2 &&
@@ -721,10 +727,11 @@ for (const canonicalId of ids) {
         ...(candidate.footingFills?.length && { footingFills: candidate.footingFills, totalFoundationCells: candidate.totalFoundationCells }),
         stageSha256: createHash('sha256').update(stage.record).digest('hex'), mountedEntrances: plan.entrances, interiors, ...capturedApproach };
       if (retained) assert.equal(placementEvidence.stageSha256, retained.stageSha256, 'Retained placement bytes changed before road qualification');
-      if (shelterReport || retainedWorkplace || inn || paveWorkplaces || townModuleProbe) {
+      if (shelterReport || retainedWorkplace || inn || paveWorkplaces || townModuleProbe || townInstitutionProbe) {
         const scopedRoad = prepareScopedAccess(cold, readback.storage, survey, candidate, expandedManual14Store);
         if (scopedRoad.ok) {
-          await writeFile(artifact + (shelterReport ? '.shelter.json' : inn ? '.inn.json' : townModuleProbe ? '.module.json' : '.workplace.json'),
+          await writeFile(artifact + (shelterReport ? '.shelter.json' : inn ? '.inn.json' : townModuleProbe ? '.module.json' :
+            townInstitutionProbe ? '.institution.json' : '.workplace.json'),
             JSON.stringify({ placement: stage.record, paving: scopedRoad.record }) + '\n', { flag: 'wx' });
           placementEvidence.pavedStageSha256 = createHash('sha256').update(scopedRoad.record).digest('hex');
           if (capturedApproach && consecutiveVillageRoadStages(stage.record, scopedRoad.record, stage.scope))
@@ -752,7 +759,7 @@ await writeFile(output, JSON.stringify({ builderHead, builderTree, seed, generat
   ...(commonTurn !== undefined && { requestedTurn: commonTurn }), ...(wideSurvey && { wideSurvey: true }),
   ...(terrainReachFlag && { terrainReach }), ...(terrainCenter && { terrainCenter }),
   ...(maxBaseYFlag && { maxBaseY }), ...(minBaseYFlag && { minBaseY }), ...(townTradeProbe && { townTradeProbe }),
-  ...(townModuleProbe && { townModuleProbe }), ...(townShelterProbe && { townShelterProbe }),
+  ...(townModuleProbe && { townModuleProbe }), ...(townInstitutionProbe && { townInstitutionProbe }), ...(townShelterProbe && { townShelterProbe }),
   ...(pristineTownShelterProbe && { pristineTownShelterProbe }),
   archiveReads, transferReads, rejectedBeforeRead, results,
   ...(geometryManifestSha256 && { geometryManifestSha256 }),

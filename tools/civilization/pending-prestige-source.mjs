@@ -225,6 +225,21 @@ export async function openPendingPrestigeSources(builder,production) {
         cells:overlay.staticPlacements.length,state:'source-bound-only',basis:'frozen-original-institution',
         requires:['prefab-receipt','site-evidence','owner-review']},retainedRefusal:'requires-institution-placement-receiver'};
     }
+    // The exact frozen Garden-Court Town infirmary source; no authority or job admission is implied.
+    if(!fixture && canonicalId==='r4:healers-house:temperate:medium:01') {
+      check(sourceVersion==='95a5f967619ca2426bafbf546e3797b785eb384672bc62efd0841353a2457e9e' &&
+        category==='healers-house'&&biome==='temperate'&&size==='medium','unsupported-temperate-town-healer-source');
+      const {prepareOriginalInstitution}=await import('./original-institution-placement.mjs');
+      const {contract,overlay}=prepareOriginalInstitution(blueprint,sourceVersion,createPlacementContract);
+      const placement=createPlacementContract({...contract,orientations:[0]});
+      check(hash(placement)==='89127a6285348c0d70551745c31ac2d6c6b0628059b5ac0b4e4af949a8b9c6ed'&&
+        contract.entrances.length===1&&overlay.staticPlacements.length===original.placements,'incompatible-temperate-town-healer-contract');
+      return {placement,readTransfer,report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,
+        sourcePath:original.sourcePath,sourceBlob:original.sourceBlob,contractSha256:hash(placement),
+        dimensions:placement.dimensions,contacts:placement.foundations.length,turns:0,
+        cells:overlay.staticPlacements.length,state:'source-bound-only',basis:'frozen-original-institution',
+        requires:['prefab-receipt','site-evidence','owner-review']},retainedRefusal:'requires-institution-placement-receiver'};
+    }
     // Source-only binding of the exact frozen Snow healer's original contract.
     if(!fixture && canonicalId==='r4:healers-house:snow:medium:01') {
       check(sourceVersion==='f5654e160395cad937d5ff7e5d638368097dbe771819088442c9ad5a8ec43495' &&

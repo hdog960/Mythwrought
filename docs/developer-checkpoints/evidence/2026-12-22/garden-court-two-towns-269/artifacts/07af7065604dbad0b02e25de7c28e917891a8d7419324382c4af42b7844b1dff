@@ -1,0 +1,235 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:27051:4:-3",
+    "seed": 27051,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r4:healers-house:temperate:medium:01",
+    "sourceVersion": "95a5f967619ca2426bafbf546e3797b785eb384672bc62efd0841353a2457e9e",
+    "origin": [
+      3520,
+      9,
+      -1886
+    ],
+    "turns": 0
+  },
+  "pairSha256": "4387d9f87c6d560bc53fc1b40bf3bf6b0fb447b5dc443f7c939adccbec2bcd60",
+  "manifestSha256": "94be7a7700d810d5b8fe2e1a69cd4229e36f9cbf1c4fa44ad9d1a4601bc7125c",
+  "candidateOnly": true,
+  "installed": true,
+  "admitted": false,
+  "errors": [],
+  "steps": [
+    {
+      "message": "the pinned build is installed for offline use",
+      "seconds": 4.884
+    },
+    {
+      "message": "the stock placement owner signed the exact infirmary and road; no wound yet",
+      "seconds": 20.785
+    },
+    {
+      "message": "the healer is walking the authored route to the examination ward",
+      "seconds": 21.179
+    },
+    {
+      "message": "a stock goblin wounded the patient on the road",
+      "seconds": 22.13
+    },
+    {
+      "message": "one cell from the healer there is no treatment",
+      "seconds": 27.339
+    },
+    {
+      "message": "the healer treated the patient once",
+      "seconds": 28.48
+    },
+    {
+      "message": "the patient walked back to the road and the healer finished the shift",
+      "seconds": 35.117
+    },
+    {
+      "message": "the normal Settings Save confirmed",
+      "seconds": 35.682
+    },
+    {
+      "message": "a separate offline browser recovered the same healer, workday and treatment",
+      "seconds": 52.089
+    }
+  ],
+  "warm": {
+    "startedMs": 1797993747057,
+    "commute": {
+      "id": "civ:surface-v1:27051:4:-3:garden-court-infirmary:healer",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "walk-to-treatment",
+      "restored": false,
+      "actor": {
+        "id": "mob-kvf-1",
+        "position": [
+          3531.5,
+          11,
+          -1880.4386666666667
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    },
+    "goblin": "mob-kvf-2",
+    "walkedIn": 22,
+    "beside": {
+      "healer": {
+        "id": "civ:surface-v1:27051:4:-3:garden-court-infirmary:healer",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-treatment",
+        "restored": false,
+        "actor": {
+          "id": "mob-kvf-1",
+          "position": [
+            3525.614763567395,
+            11,
+            -1879.4999280753045
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "treatment": null,
+      "pose": {
+        "x": 3527.6162982554074,
+        "z": -1879.4843947783988,
+        "feet": 11.00055291276166,
+        "yaw": -1.6986338582323162,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 93,
+      "offered": false
+    },
+    "aid": "Garden-Court Healer restored 7 health.",
+    "again": "Your health is already full.",
+    "healer": {
+      "id": "civ:surface-v1:27051:4:-3:garden-court-infirmary:healer",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-treatment",
+      "restored": false,
+      "actor": {
+        "id": "mob-kvf-1",
+        "position": [
+          3525.614763567395,
+          11,
+          -1879.4999280753045
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "pose": {
+      "x": 3526.6210079078915,
+      "z": -1879.4983689739222,
+      "feet": 11.00055291276166,
+      "yaw": -1.5842748136145122,
+      "seed": 27051,
+      "creative": false,
+      "onGround": true
+    },
+    "health": 100,
+    "walkedOut": 22,
+    "returned": {
+      "id": "civ:surface-v1:27051:4:-3:garden-court-infirmary:healer",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-waiting",
+      "restored": false,
+      "actor": {
+        "id": "mob-kvf-1",
+        "position": [
+          3531.4873646155297,
+          11,
+          -1880.390617214171
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "journalSha256": "f0086ff7b8e8a7681726a8c0b7622254095a9fa7ed3b5909c7f543d7306b8fec",
+    "workdaySha256": "f1f4511a3b90da4086c758726c868610ceab2019c6bf23c6ac9867dc22c575a4",
+    "receipt": {
+      "placementSha256": "5a725a49d24b4e86f2065eb57324aae70afcdbc057fce40c3a04710f4be8e4e2",
+      "pavedStageSha256": "2582dff36587bd9193a9c00a4e93db3f5dd4745a06b379acd52a9ea82ba8a2ae",
+      "plots": [
+        {
+          "canonicalId": "r4:healers-house:temperate:medium:01",
+          "sourceVersion": "95a5f967619ca2426bafbf546e3797b785eb384672bc62efd0841353a2457e9e",
+          "origin": [
+            3520,
+            9,
+            -1886
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "closedMs": 1797993782739
+  },
+  "saved": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "cold": {
+    "startedMs": 1797993782758,
+    "fromServiceWorker": true,
+    "journalSha256": "f0086ff7b8e8a7681726a8c0b7622254095a9fa7ed3b5909c7f543d7306b8fec",
+    "workdaySha256": "f1f4511a3b90da4086c758726c868610ceab2019c6bf23c6ac9867dc22c575a4",
+    "receipt": {
+      "placementSha256": "5a725a49d24b4e86f2065eb57324aae70afcdbc057fce40c3a04710f4be8e4e2",
+      "pavedStageSha256": "2582dff36587bd9193a9c00a4e93db3f5dd4745a06b379acd52a9ea82ba8a2ae",
+      "plots": [
+        {
+          "canonicalId": "r4:healers-house:temperate:medium:01",
+          "sourceVersion": "95a5f967619ca2426bafbf546e3797b785eb384672bc62efd0841353a2457e9e",
+          "origin": [
+            3520,
+            9,
+            -1886
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "healer": {
+      "id": "civ:surface-v1:27051:4:-3:garden-court-infirmary:healer",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-treatment",
+      "restored": true,
+      "actor": {
+        "id": "mob-kvf-7",
+        "position": [
+          3525.614767304394,
+          11,
+          -1879.4999280692114
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "pose": {
+      "x": 3526.5,
+      "z": -1879.5,
+      "feet": 11.001535642,
+      "yaw": 3.141592653589793,
+      "seed": 27051,
+      "creative": false,
+      "onGround": true
+    },
+    "health": 100,
+    "again": "Your health is already full.",
+    "glError": 0,
+    "contextLost": false
+  },
+  "verified": true
+}

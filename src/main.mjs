@@ -3257,7 +3257,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   ordinaryClinicControls.append(ordinaryClinicAid);
   let ordinaryClinicLabel='';
   async function mountOrdinaryClinicHealth(clinic,writer){
-    const healthWorld=world,session=writer.session;
+    const healthWorld=world,session=writer.session,{namespace,name}=clinic.ward??{namespace:'snow-city',name:'field hospital'};
     const isCurrent=()=>world===healthWorld&&mobSession===session&&mobWriter===writer&&writer.isCurrent()&&!storageReadOnly;
     const readPlayer=()=>!nativeDimension&&!g2CreativeEnabled?shrinePlayer():null;
     try{
@@ -3265,7 +3265,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       if(!isCurrent())return;
       const generator=healthWorld.base?.generationProfile?.generator;
       const owner=await openWardHealth({indexedDB:databaseFactory,site:clinic.healthSite,
-        ward:{scope:wardHealthScope({seed:healthWorld.seed,generator},'snow-city'),namespace:'snow-city'},
+        ward:{scope:wardHealthScope({seed:healthWorld.seed,generator},namespace),namespace},
         createTreatment:clinic.createTreatment,readTreatment:()=>readPlayer()?clinic.readTreatment():null,
         isPatientPresent:()=>Boolean(readPlayer()),isCurrent,
         legacyHealth:()=>session.status().health,now:()=>Math.floor(session.status().elapsed*1000),
@@ -3288,7 +3288,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       ordinaryClinicAid.textContent='Ask '+clinic.label+' for aid';
       if(!ordinaryClinicControls.isConnected)canvas.parentElement.append(ordinaryClinicControls);
       if(owner.health.project()?.health===0){respawnPrototype();void session.revive();}
-    }catch{if(isCurrent())message('The field hospital health record is unavailable.');}
+    }catch{if(isCurrent())message('The '+name+' health record is unavailable.');}
   }
   ordinaryClinicAid.onclick=async event=>{
     const owner=ordinaryClinicHealth;

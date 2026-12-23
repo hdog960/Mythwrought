@@ -32,6 +32,9 @@ const originalFixtures = [
   [1, 3, 6, 159], [20, 3, 6, 159], [10, 2, 2, 171], [12, 2, 2, 172],
 ];
 
+/** The authored ward in building coordinates, shared with ordinary Towns. */
+export const gardenCourtWard = Object.freeze({ canonicalId, sourceVersion, course: originalCourse, patient: originalPatient, fixtures: originalFixtures });
+
 export function readReviewedTemperateClinicPlan(seed, generator) {
   const approved = reviewedClinics.find(({ review: { scope } }) => seed === scope.seed && generator === scope.generator);
   if (!approved) return null;

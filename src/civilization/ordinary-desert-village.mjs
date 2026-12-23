@@ -180,12 +180,17 @@ export async function openOrdinarySettlement(ports, scope, { catalog, readCatalo
   const receipts = { scope, placement, paving, placementSha256, pavedStageSha256 };
   const activePorts = { ...ports, isCurrent };
   if(classification==='town'&&biome==='temperate'){
-    const {includesOrdinaryAthenaeum,openOrdinaryAthenaeum}=await import('./ordinary-athenaeum-librarian.mjs');
-    if(!includesOrdinaryAthenaeum(plots))return null;
-    const sourceCatalog=catalog??await Promise.resolve().then(readCatalog).catch(()=>null);
-    const role=await openOrdinaryAthenaeum(activePorts,receipts,{roads,catalog:sourceCatalog});
-    return role&&isCurrent()?Object.freeze({site:scope.site,citizens:[role.citizen],isCurrent,
-      observe:role.observe,isTradeAvailable:()=>false}):null;
+    const [{includesOrdinaryAthenaeum,openOrdinaryAthenaeum},{includesOrdinaryGardenCourt,openOrdinaryGardenCourt}]=await Promise.all([
+      import('./ordinary-athenaeum-librarian.mjs'),import('./ordinary-garden-court-healer.mjs')]);
+    const hasLibrary=includesOrdinaryAthenaeum(plots),hasInfirmary=includesOrdinaryGardenCourt(plots);
+    if(!hasLibrary&&!hasInfirmary)return null;
+    const source={roads,catalog:catalog??await Promise.resolve().then(readCatalog).catch(()=>null)};
+    // Each role stands alone: an infirmary that cannot open never costs the Town its librarian.
+    const [library,clinic]=await Promise.all([hasLibrary?openOrdinaryAthenaeum(activePorts,receipts,source):null,
+      hasInfirmary?openOrdinaryGardenCourt(activePorts,receipts,source).catch(()=>null):null]);
+    const roles=[library,clinic].filter(Boolean);
+    return roles.length&&isCurrent()?Object.freeze({site:scope.site,citizens:roles.map(role=>role.citizen),isCurrent,
+      observe:()=>roles.reduce((visit,role)=>visit??role.observe(),null),...(clinic&&{clinic}),isTradeAvailable:()=>false}):null;
   }
   if (classification === 'village' && biome === 'temperate' && scope.site === 'civ:surface-v1:180:4:-2' &&
       scope.generator === 'mythwrought-world-ascension-v120' &&
