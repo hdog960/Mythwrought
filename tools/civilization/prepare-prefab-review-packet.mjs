@@ -1,3 +1,4 @@
+import {compiledInstitutionPayloadSha256} from '../../src/civilization/ordinary-theater-hill.mjs';
 import { dependencyReader, localDependency, preflightPrefab } from './prestige-prefab-freshness.mjs';
 import { qualifierEntry } from './prefab-intrinsic-reuse.mjs';
 import { createHash } from 'node:crypto';
@@ -87,7 +88,7 @@ export async function preparePrefabReviewPacket({ root, manifest, builderEvidenc
     if (!payloadBytes) refuse('identity', 'missing-payload', payload ?? null);
     else {
       const parsed = JSON.parse(payload.endsWith('.gz') ? gunzipSync(payloadBytes) : payloadBytes);
-      if (parsed.id !== canonicalId || hash(parsed) !== sourceVersion) refuse('identity', 'stale-source');
+      if (parsed.id !== canonicalId || hash(parsed) !== (compiledInstitutionPayloadSha256(canonicalId,sourceVersion)??sourceVersion)) refuse('identity', 'stale-source');
     }
     // Authored artifact pinned by the authorized evidence list.
     const artifactBytes = artifact ? await tryRead(artifact) : null;

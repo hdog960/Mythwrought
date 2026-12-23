@@ -1,3 +1,4 @@
+import {authenticatePinnedBlueprint} from './pinned-builder-sources.mjs';
 import {isRegisteredSchoolId} from '../../src/civilization/ordinary-registered-school.mjs';
 import {pins as productionPins} from '../../assets/civilization/ordinary-desert-production/catalog-pins.mjs';
 import {PRESTIGE_SEARCH_MS} from './prestige-lot-budget.mjs';
@@ -211,19 +212,19 @@ export async function bindPendingWriterSources({root,builder,entries}){
     check(jsha(ports.catalog)===productionPins.expectedIndexSha256 &&
       jsha(ports.geometry)===jsha(productionPins.geometry),'pending-catalog-mismatch');
     const catalog=structuredClone(ports.catalog), geometry={...ports.geometry}, payloads=new Map();
-    for(const {original,payload} of transfers){
+    for(const {original,payload,payloadSha256} of transfers){
       const {canonicalId,version,sourcePath,sourceExport,sourceBlob}=original;
-      check(sha(payload)===version && JSON.parse(payload).id===canonicalId,'pending-payload-mismatch');
+      const exactPayload=authenticatePinnedBlueprint(JSON.parse(payload),original);check(sha(payload)===exactPayload&&exactPayload===payloadSha256&&JSON.parse(payload).id===canonicalId,'pending-payload-mismatch');
       for(const rows of [catalog.sources,catalog.geometry.records])
         check(!rows.some(r=>r.canonicalId===canonicalId || r.version===version),'occupied-pending-geometry');
       check(!Object.hasOwn(geometry,version),'occupied-pending-geometry');
       catalog.sources.push({...original,sourceSelection:'bounded'});
-      catalog.geometry.records.push({canonicalId,version,sourcePath,sourceExport,sourceBlob,producerId:canonicalId,bytes:payload.length});
+      catalog.geometry.records.push({canonicalId,version,sourcePath,sourceExport,sourceBlob,producerId:canonicalId,bytes:payload.length,...(original.versionBasis==="compiled-cells-and-source"&&{payloadSha256:exactPayload})});
       geometry[version]='ordinary-desert-production/services';
       payloads.set(version,Buffer.from(payload));
     }
     for(const [version,bytes] of ports.payloads??[])
-      check(payloads.has(version) && sha(bytes)===version,'foreign-pending-payload');
+      check(payloads.has(version) && sha(bytes)===sha(payloads.get(version)),'foreign-pending-payload');
     return {catalog,geometry,payloads};
   }
   return {builderHead:batch.builderHead,builderTree:batch.builderTree,approvalsSha256:productionPins.expectedApprovalSha256,bound,prepareTransfer,receivingMounts:transfers.map(t=>t.receivingMount)};

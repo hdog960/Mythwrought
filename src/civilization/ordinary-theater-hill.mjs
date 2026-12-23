@@ -189,6 +189,9 @@ export function rederiveOrdinaryTheaterHill(proof,world,{before,site,pose,contra
 // Institution receipts are distinct from theater receipts and cannot be serialized.
 // The stock authored contract is reconstructed before any terrain is inspected.
 const institutionIssued=new WeakMap();
+// Pinned compiled-cell source version and exact full authenticated payload digest; no shape or authoring bypass.
+const compiledInstitutionPayloads=new Map([['r4:schoolhouse:enchanted-forest:small:02|bf5a68b04d66ad6a4e4d1edcce320ca58111b8ec89344642ffa25480c3a6ddc1','a8c6423095154ea956dabfe38809b9e30ccc958e0cfab4db07b87decde40672f']]);
+export const compiledInstitutionPayloadSha256=(id,version)=>compiledInstitutionPayloads.get(id+'|'+version)??null;
 export async function authorizeOrdinaryInstitutionHill(site,blueprint,contract){
  if(site?.classification!=='village'||!supportsOrdinaryInstitutionHillBiome(site.biome)||
     blueprint?.biome!==site.biome||!contract||!(/^[a-f0-9]{64}$/).test(contract.sourceVersion))return null;
@@ -200,7 +203,7 @@ export async function authorizeOrdinaryInstitutionHill(site,blueprint,contract){
      js(contract.orientations)!==js(original.orientations.filter(turn=>contract.orientations.includes(turn))))return null;
   const bytes=await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(serialized));
   const hash=[...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join('');
-  return hash===original.sourceVersion&&expectedContract===js(contract)&&serialized===js(blueprint)
+  return (hash===original.sourceVersion||compiledInstitutionPayloadSha256(blueprint.id,original.sourceVersion)===hash)&&expectedContract===js(contract)&&serialized===js(blueprint)
    ?{source:serialized,contract:expectedContract}:null;
  }catch{return null;}
 }

@@ -87,8 +87,8 @@ export async function openPendingPrestigeSources(builder,production) {
     check(frozen.git('rev-parse',frozen.builderHead+':'+original.sourcePath)===original.sourceBlob,'changed-producer');
     const inspected=await frozen.inherited.inspectPlacementSource(canonicalId,sourceVersion);
     const {entry,fixture,blueprint}=inspected;
-    check(authenticatePinnedBlueprint(blueprint,original)===sourceVersion,'requires-separate-payload-version');
-    const readTransfer=()=>({original:structuredClone(original),payload:Buffer.from(JSON.stringify(blueprint))});
+    const payloadSha256=authenticatePinnedBlueprint(blueprint,original);check(original.versionBasis==='compiled-cells-and-source'||payloadSha256===sourceVersion,'requires-separate-payload-version');
+    const readTransfer=()=>({original:structuredClone(original),payload:Buffer.from(JSON.stringify(blueprint)),payloadSha256});
     const {category,biome,size}=entry;
     assert.deepEqual([registered.category,registered.biome,registered.size,entry.sourceVersion],[category,biome,size,sourceVersion]);
     const eligibleClasses=classes.filter(c=>isSettlementSizeEligible(c,size));
