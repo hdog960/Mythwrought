@@ -2,32 +2,33 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 279,
+  "priorProductionVersions": 280,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r2:theater:mountain:medium:01",
-      "sourceVersion": "20cae591f59f030425caf91c614fbc0af4b6a2699395a0ab01595c521d640496",
-      "role": "passive-public-access",
-      "placementContractSha256": "51a5ed97008923740c891021152d51371940c7204d5000fc16d596ed3014d837",
-      "prefabDependenciesSha256": "baf50738a1025df63fe6b813459e7bc1ddd08fa349a4f4d28be444adfb4a2019",
-      "biome": "mountain",
+      "canonicalId": "r1:house:enchanted-forest:medium:014",
+      "sourceVersion": "020581a380dcee4494138db912448a84d9ab751eabd571113de0d4ded3997303",
+      "role": "residence",
+      "biome": "enchanted-forest",
       "classes": [
         "village"
       ],
+      "prefabDependenciesSha256": "714124d40e90d7830c803c3e46a157583942e1ea29b13198c533657dfb707b6b",
       "source": {
-        "path": "src/building-pool/roadmap-2b/m1-sculpted-regional.mjs",
-        "blob": "d589b0ffc718e8c4e79c025946090e2edce746f4"
+        "path": "src/building-pool/builder-b-hearths/session13-houses.mjs",
+        "blob": "71b4ed539a5eb1633bb4773b8b35149df4afdedc"
       },
-      "native": "sha256:26bbbf79e8d08b31d83839c2d3c4fef7f67505baf72dbdfd3d9ad0a6af7d7b28#r2:theater:mountain:medium:01",
-      "originalVisual": "sha256:26bbbf79e8d08b31d83839c2d3c4fef7f67505baf72dbdfd3d9ad0a6af7d7b28#r2:theater:mountain:medium:01",
-      "functional": "sha256:febaee8df53453c7ea1040d1216a69b2d74a955ede2b9c8b18f028a3f127d889#r2:theater:mountain:medium:01",
-      "placementReceipt": "sha256:0f9ae6429d3944a654f4595cc34ea7a31808449f77eaf52312d1d69221c7be3b#r2:theater:mountain:medium:01",
-      "prefabQualificationReceiptSha256": "1c7961a5c873e471d0d645c441ce7c6f9d1a906e5046d9fab70940bc6338dc42",
+      "native": "sha256:8296fe7f9203446d1637c7180df962f783acf4ab63f0fba191530a7b4282af8e#r1:house:enchanted-forest:medium:014",
+      "originalVisual": "sha256:8296fe7f9203446d1637c7180df962f783acf4ab63f0fba191530a7b4282af8e#r1:house:enchanted-forest:medium:014",
+      "functional": "sha256:d07226849a722f2202ddef6a9b2c26000d2b794b05685261b8f8afc682feaa4a#r1:house:enchanted-forest:medium:014",
+      "placementReceipt": "sha256:a97f200c08e37a41743b0f834102f3c18d4941013f8bac75b7536e625463967f#r1:house:enchanted-forest:medium:014",
+      "prefabQualificationReceiptSha256": "f1125696c6a7b421a76a4d14cabcab2e936664214f2d2b3a5b6c2eb5588ae976",
       "siteQualificationReceiptsSha256": [
-        "0f9ae6429d3944a654f4595cc34ea7a31808449f77eaf52312d1d69221c7be3b",
-        "8ccf613b729bd33bc0a65734175f37fa84270e058d6d9f2dae97c62358757230"
-      ]
+        "a97f200c08e37a41743b0f834102f3c18d4941013f8bac75b7536e625463967f",
+        "c15765a9374b32855cac5ad06684b090f2a54688c2e62826c0019bf1c531bace"
+      ],
+      "residentCapacity": 2,
+      "placementContractSha256": "a48c2ea266e3fbc43bf28ff9445d11fa08905969c81cb5f20ad84f6fca4317b0"
     }
   ]
 }
