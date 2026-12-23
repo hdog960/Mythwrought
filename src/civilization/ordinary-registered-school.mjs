@@ -11,15 +11,19 @@ import { inspectOriginalGroundedInstitutionCourse } from './original-library-cou
 import { matchesServiceFloor } from './grounded-service-visit.mjs';
 import { openStaffedSchool } from './staffed-school.mjs';
 import { settlementClassForSite, settlementLandmarkId } from './settlement-identity.mjs';
-import { settlementRegionContains } from './site-discovery.mjs';
+import { settlementBiomeAt, settlementRegionContains } from './site-discovery.mjs';
 import { readVillageCohortPlacements, villagePlacementReceiptReference, villagePlacementReceiptRoute } from './placement-stage.mjs';
 import { VILLAGE_ROAD_PAVING_ID } from './village-road.mjs';
 
 const versions = new Map([
+  ["r4:schoolhouse:snow:small:01","87d28bc2cbbd762b898d50d534403f0bb21408d377389a1b223d82f8fa4faddf"],
+  ["r4:schoolhouse:temperate:small:01","5f4ada121937a61ef813dc0aaf0d5c2a4db168d7f30023e079e8906c35f42766"],
   ['r4:schoolhouse:desert:small:01', 'e39f70b11eb10f5e28e68b64258338fd967d324013ad90f8e18f76cc926052a2'],
   ['r4:schoolhouse:desert:small:02', 'c3fda9217a84b479ecb9d289e970fb077f59393ae3692cbd4a617c21cd0f6b8e'],
 ]);
 const authored = new Map([
+  ["r4:schoolhouse:snow:small:01",{"digest":"e8918b964d25e764ef1cd6d72eaaaec364e8c3bbb612a6520d5b171f7885bfb8","course":[[17.5,2,6.5],[17.5,2,7.5],[17.5,2,8.5],[17.5,2,9.5],[17.5,2,10.5],[17.5,2,11.5],[17.5,2,12.5],[17.5,2,13.5],[16.5,2,13.5],[15.5,2,13.5],[14.5,2,13.5],[13.5,2,13.5],[12.5,2,13.5],[11.5,2,13.5],[10.5,2,13.5],[9.5,2,13.5],[8.5,2,13.5]],"doorway":null}],
+  ["r4:schoolhouse:temperate:small:01",{"digest":"64d79c5bd38527bfc29c94056eba37d5eb34cd9a0dcd58faa1fe6c03b402544e","course":[[19.5,2,7.5],[19.5,2,8.5],[19.5,2,9.5],[19.5,2,10.5],[19.5,2,11.5],[19.5,2,12.5],[19.5,2,13.5],[19.5,2,14.5],[18.5,2,14.5],[17.5,2,14.5],[16.5,2,14.5],[15.5,2,14.5],[14.5,2,14.5],[13.5,2,14.5],[12.5,2,14.5],[11.5,2,14.5],[10.5,2,14.5],[9.5,2,14.5]],"doorway":null}],
   [
     "r4:schoolhouse:desert:small:01",
     {
@@ -248,18 +252,29 @@ const authored = new Map([
   ]
 ]);
 const nativeContracts = new Map([
+  ["r4:schoolhouse:snow:small:01","9a85b65e88a2a223a7bc0911fc78be351fd0eca7550a60fdbc8503ff59854233"],
+  ["r4:schoolhouse:temperate:small:01","9912c18e3b7c14fb2e59ec092459c739dfd867adb99a9759149be746ea47552f"],
   ['r4:schoolhouse:desert:small:01','2126edd700d8314b9322f2475ba86a46e24fd3a032b6789c7811d4f63c9ff0dd'],
   ['r4:schoolhouse:desert:small:02','c385f5341635b835bcbd98975878ebb4ef141ce91cd0085a8398b80e7f0b5f9c'],
 ]);
 const facings = ['north', 'east', 'south', 'west'];
 export const registeredSchoolFor = plot => versions.get(plot?.canonicalId) === plot?.sourceVersion &&
   versions.has(plot?.canonicalId) && Number.isInteger(plot.turns) && plot.turns >= 0 && plot.turns < 4;
+export function registeredSchoolSource(plot) {
+  if (!registeredSchoolFor(plot)) return null;
+  const [, , biome, size] = plot.canonicalId.split(':');
+  return {biome, size, settlement:'village', placementContractSha256:authored.get(plot.canonicalId).digest};
+}
+export const isRegisteredSchoolId = id => versions.has(id);
+export const isRegisteredSchoolVisit = (site, visitId) => [...versions.keys()].some(id =>
+  visitId===settlementLandmarkId(site,id.replaceAll(':','-')));
 const sha = async value => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',
   new TextEncoder().encode(JSON.stringify(value)))), byte => byte.toString(16).padStart(2, '0')).join('');
 
 export function inspectRegisteredSchool(world, blueprint, plot) {
-  if (!registeredSchoolFor(plot) || blueprint?.id !== plot.canonicalId || blueprint.type !== 'schoolhouse' ||
-      blueprint.biome !== 'desert' || blueprint.size !== 'small') return null;
+  const source=registeredSchoolSource(plot);
+  if (!source || blueprint?.id !== plot.canonicalId || blueprint.type !== 'schoolhouse' ||
+      blueprint.biome !== source.biome || blueprint.size !== source.size) return null;
   const {overlay, placement} = originalInstitutionPlacement(blueprint, plot.sourceVersion);
   const {at,playerAt} = housePositions(overlay, { ...plot, entrances: [{facing:facings[plot.turns]}] });
   const rooms = blueprint.spaces.map(({access}) => at(access));
@@ -278,8 +293,11 @@ export function inspectRegisteredSchool(world, blueprint, plot) {
   const {course,doorway} = authored.get(plot.canonicalId);
   const worker=ELDERWOOD_WORKERS.find(row=>row.id==='aw:root-archivist').species;
   const query=createWorldQuery(createM7MobCollisionReader(world),{resident:()=>true});
-  const route=fitAuthoredWorkerDoorway(world,{local:course,doorway,turns:plot.turns,at,playerAt,
-    check:point=>query.grounded(point,worker.body)});
+  const grounded=point=>query.grounded(point,worker.body);
+  const centers=doorway===null?course.map(playerAt):null;
+  const route=centers ? centers.every((point,i)=>grounded(point)&&(!i||
+    Array.from({length:15},(_,j)=>(j+1)/16).every(t=>grounded(point.map((v,k)=>centers[i-1][k]+(v-centers[i-1][k])*t))))) ? centers : null
+    : fitAuthoredWorkerDoorway(world,{local:course,doorway,turns:plot.turns,at,playerAt,check:grounded});
   if(!route) return null;
   const reverse=inspectOriginalGroundedInstitutionCourse(world,blueprint,plot,'teacher-area','classroom',
     route.map((_,index)=>course[index]));
@@ -287,6 +305,7 @@ export function inspectRegisteredSchool(world, blueprint, plot) {
   const to=blueprint.spaces.find(room=>room.kind==='classroom')?.access;
   const nav=new Set(blueprint.navigation.map(row=>row.at.join(',')));
   const key=p=>p?.map(Math.floor).join(',');
+  if(doorway===null&&!reverse)return null;
   if(!reverse&&(key(from)!==key(course[0])||key(to)!==key(course.at(-1))||
       !course.every(point=>nav.has(key(point)))))return null;
   return {placement, route, hasOriginalFittings, visit:route.at(-1).map(Math.floor)};
@@ -304,13 +323,19 @@ export function readRegisteredSchoolCustody({world,scope,placement,paving,placem
   const ref=reference(scope,placementSha256,placement,'placement');
   if(!ref || !reference(scope,pavedStageSha256,paving,'road') || paving.revision!==placement.revision+1) return [];
   const [seed,rx,rz]=scope.site.split(':').slice(2).map(Number), plots=readVillageCohortPlacements(ref,placement.outcome);
-  if(seed!==scope.seed || !plots || plots.some(plot=>plot.canonicalId.split(':')[2]!=='desert') ||
+  if(seed!==scope.seed || !plots ||
       !roads?.some(key=>{
         const point=typeof key==='string' && /^-?\d+,-?\d+,-?\d+$/.test(key) ? key.split(',').map(Number) : null;
         return point && settlementRegionContains(rx,rz,point[0],point[2]) &&
           world.get(...point)===VILLAGE_ROAD_PAVING_ID && world.getPack2State?.(...point)?.id===VILLAGE_ROAD_PAVING_ID;
       })) return [];
-  return plots.filter(plot=>registeredSchoolFor(plot)&&settlementRegionContains(rx,rz,plot.origin[0],plot.origin[2]))
+  return plots.filter(plot=>{
+    const source=registeredSchoolSource(plot);
+    if(!source || settlementClassForSite(scope.site)!==source.settlement ||
+        plots.some(row=>row.canonicalId.split(':')[2]!==source.biome) ||
+        !settlementRegionContains(rx,rz,plot.origin[0],plot.origin[2]))return false;
+    return source.biome==='desert'||settlementBiomeAt(plot.origin[0],plot.origin[2],seed)===source.biome;
+  })
     .map(plot=>({plot,ref}));
 }
 
@@ -318,11 +343,11 @@ export async function openRegisteredSchools(ports, receipts, {roads,catalog}={})
   const world=ports.getWorld(),isCurrent=()=>ports.isCurrent()&&ports.getWorld()===world;
   const {scope,placement,placementSha256}=receipts, result=[];
   for(const {plot,ref} of readRegisteredSchoolCustody({world,...receipts,roads,isCurrent})){
-    const entry=catalog?.get?.(plot.canonicalId);
+    const source=registeredSchoolSource(plot), entry=catalog?.get?.(plot.canonicalId);
     if(entry?.canonicalId!==plot.canonicalId || entry.sourceVersion!==plot.sourceVersion ||
-        entry.category!=='schoolhouse' || entry.biome!=='desert' || entry.size!=='small' ||
-        !entry.settlements?.includes('village') || !entry.placement?.orientations?.includes(plot.turns)) continue;
-    const blueprint=await catalog.loadBlueprint(plot.canonicalId,{settlement:'village',version:plot.sourceVersion});
+        entry.category!=='schoolhouse' || entry.biome!==source.biome || entry.size!==source.size ||
+        !entry.settlements?.includes(source.settlement) || !entry.placement?.orientations?.includes(plot.turns)) continue;
+    const blueprint=await catalog.loadBlueprint(plot.canonicalId,{settlement:source.settlement,version:plot.sourceVersion});
     if(!isCurrent()) return [];
     const inspected=inspectRegisteredSchool(world,blueprint,plot);
     if(!inspected || await sha(inspected.placement)!==nativeContracts.get(plot.canonicalId) || await sha(entry.placement)!==authored.get(plot.canonicalId).digest || !isCurrent()) continue;
@@ -331,9 +356,9 @@ export async function openRegisteredSchools(ports, receipts, {roads,catalog}={})
       isCurrent,scope:{worldId:'world:'+scope.seed,profileId:scope.generator},
       readPlayer:ports.readSchoolPlayer??ports.readPlayer},{
       placement:{scope,digest:placementSha256},reference:ref,placementReceipt:placement,
-      teacherId:scope.site+':'+id+':teacher',displayName:'Village Teacher',biome:'desert',scopeToSite:true,
+      teacherId:scope.site+':'+id+':teacher',displayName:'Village Teacher',biome:source.biome,scopeToSite:true,
       route:inspected.route,hasOriginalFittings:inspected.hasOriginalFittings,
-      visit:{id:settlementLandmarkId(scope.site,id),label:entry.title??'Desert Village School',point:inspected.visit}
+      visit:{id:settlementLandmarkId(scope.site,id),label:entry.title??(source.biome==='desert'?'Desert Village School':'Village School'),point:inspected.visit}
     });
     if(owner&&isCurrent())result.push(owner);
   }

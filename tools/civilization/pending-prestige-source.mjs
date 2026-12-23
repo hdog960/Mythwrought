@@ -297,15 +297,15 @@ export async function openPendingPrestigeSources(builder,production) {
         cells:overlay.staticPlacements.length,state:'source-bound-only',basis:'frozen-original-institution',
         requires:['prefab-receipt','two-installed-'+(registeredLibrary.settlement??'village')+'-librarian-jobs','owner-review']},retainedRefusal:'requires-institution-placement-receiver'};
     }
-    const {registeredSchoolFor}=await import('../../src/civilization/ordinary-registered-school.mjs');
-    const registeredSchool=registeredSchoolFor({canonicalId,sourceVersion,turns:0});
+    const {registeredSchoolSource}=await import('../../src/civilization/ordinary-registered-school.mjs');
+    const registeredSchool=registeredSchoolSource({canonicalId,sourceVersion,turns:0});
     if(!fixture && registeredSchool) {
       check(registeredSchool &&
-        category==='schoolhouse'&&biome==='desert'&&size==='small'&&eligibleClasses.includes('village'),'unsupported-registered-school-source');
+        category==='schoolhouse'&&biome===registeredSchool.biome&&size===registeredSchool.size&&eligibleClasses.includes(registeredSchool.settlement),'unsupported-registered-school-source');
       const {prepareOriginalInstitution}=await import('./original-institution-placement.mjs');
       const {contract,overlay}=prepareOriginalInstitution(blueprint,sourceVersion,createPlacementContract);
       const placement=createPlacementContract({...contract,orientations:[0]});
-      check(hash(placement)===(canonicalId.endsWith(':01')?'f0fddd099c8982af39aa20a34635258ec6940d0eb574b238770e7b8a4541c316':'1c47d7c8615be9e6a02f0a634f3c9f3994a2b6c32343f9610cbb69b64cf0629a')&&
+      check(hash(placement)===registeredSchool.placementContractSha256&&
         contract.entrances.length===1&&overlay.staticPlacements.length===original.placements,'incompatible-registered-school-contract');
       return {placement,readTransfer,report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,
         sourcePath:original.sourcePath,sourceBlob:original.sourceBlob,contractSha256:hash(placement),

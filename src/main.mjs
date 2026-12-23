@@ -51,6 +51,7 @@ import {WORLD_MIN_Y,WORLD_MAX_Y,sectionForY,sectionWindow,surfaceOpeningNearby,s
 import {createSharedMeshBlockReader,meshDepthSection} from './depth-mesh.mjs';
 import {GALLERY_CONSTRUCTION_LIMITS} from './living-underworld/entrance-mesh-costs.mjs';
 import {VILLAGE_ROAD_PAVING_ID} from './civilization/village-road.mjs';
+import {isRegisteredSchoolVisit} from './civilization/ordinary-registered-school.mjs';
 import {settlementClassForSite,settlementLandmarkId} from './civilization/settlement-identity.mjs';
 import {enableOrdinarySettlementSlot, readOrdinarySettlementIndex, describeOrdinarySettlementLocation,
   storeOrdinarySettlementLocation, verifyOrdinarySettlementLocation, recoverOrdinarySettlementPlacement} from './civilization/ordinary-settlement-index.mjs';
@@ -9216,7 +9217,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
             gardenCourtHealth?'garden-court':avalancheHealth?'preview-fixture':null}):null;
       },
       rimecroftFeedStatus(){return rimecroftPreview?{bound:!!rimecroftFeedBinding,result:rimecroftFeedResult,recovery:rimecroftFeedRecovery}:null;},
-      ordinaryRegisteredSchoolVisit(site){const visit=ordinaryStock.find(owner=>owner.site===site)?.observe?.()??null;return visit?.id?.includes('r4-schoolhouse-desert-small-')?visit:null;},
+      ordinaryRegisteredSchoolVisit(site){const visit=ordinaryStock.find(owner=>owner.site===site)?.observe?.()??null;return isRegisteredSchoolVisit(site,visit?.id)?visit:null;},
       ordinaryRegisteredLibraryVisit(site){const visit=ordinaryStock.find(owner=>owner.site===site)?.observe?.()??null;return visit?.service==='library-visit'?visit:null;},
       ordinaryVillageWorkday(occupation,site){
         const owners=site===undefined?ordinaryStock:ordinaryStock.filter(owner=>owner.site===site);
