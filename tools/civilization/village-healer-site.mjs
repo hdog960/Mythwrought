@@ -11,7 +11,9 @@ import { proceduralSettlementSites, settlementBiomeAt, settlementClassAtRegion, 
 import { pavedRoadPosition, VILLAGE_ROAD_PAVING_ID } from '../../src/civilization/village-road.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 import { openM2World, planM2WorldChoice } from '../../src/manual-biomes/m2-runtime-bridge.mjs';
-import { collides } from '../../src/voxel.mjs';
+import { collides, BLOCK } from '../../src/voxel.mjs';
+import {isCandidateGeologyMaterial} from '../../src/living-underworld/protected-entrance-envelope.mjs';
+import {mountainV8Material} from '../../src/manual-biomes/mountain-v8-materials.mjs';
 import { storageForVillageImage } from './village-plot-replay.mjs';
 
 // The Garden-Court Town intake (garden-court-town.mjs), for any registered Village healers-house:
@@ -42,8 +44,24 @@ export function villageHealerInteriorWalk(station) {
   });
 }
 
+// A foundation plan's foundationCells counts only added fill. Prove every authored
+// contact against the actual mounted, paved world instead of requiring an artificial minimum.
+export function verifyFoundationContactSupport(world,plot,contract){
+  assert.deepEqual([contract.canonicalId,contract.sourceVersion],[plot.canonicalId,plot.sourceVersion]);
+  assert.equal(plot.turns,0,'Village healer foundations must be unturned');
+  assert(contract.foundations.length>0);
+  const [ox,oy,oz]=plot.origin;
+  return contract.foundations.map(([x,z])=>{
+    const at=[ox+x,oy-1,oz+z],id=world.get(...at),material=mountainV8Material(id);
+    const terrain=id!==BLOCK.AIR&&(isCandidateGeologyMaterial(id)||[262,263,264].includes(id)||
+      material?.terrain===true&&material.solid===true&&material.boxes.some(b=>JSON.stringify(b)==='[0,0,0,1,1,1]'));
+    assert(terrain,'Unsupported authored foundation contact '+at+' material '+id);
+    return {at,id};
+  });
+}
+
 /** Authenticate one detached v120 Village placement and road for one registered healers-house, from its bytes alone. It admits and signs nothing. */
-export function receiveVillageHealerSite(bytes, { pairSha256 } = {}) {
+export function receiveVillageHealerSite(bytes, { pairSha256, placementContract } = {}) {
   assert.equal(sha(bytes), pairSha256, 'These are not the pinned pair bytes');
   const pair = JSON.parse(bytes), scope = villagePlacementStageScope(pair.placement);
   assert.deepEqual(pair.scope, scope, 'The pair names a different site than its placement');
@@ -67,6 +85,7 @@ export function receiveVillageHealerSite(bytes, { pairSha256 } = {}) {
   assert.deepEqual([site?.id, site?.classification, site?.biome], [scope.site, 'village', biome], 'Stock discovery must find this Village');
 
   const world = open(paved.staged), at = local => local.map((value, axis) => value + plot.origin[axis]), road = paved.road.map(cell => cell.at);
+  if(placementContract){assert.equal(sha(JSON.stringify(placementContract)),source.placementContractSha256);verifyFoundationContactSupport(world,plot,placementContract);}
   const columns = new Set([...world.base.edits.keys()].map(cell => { const [x, , z] = cell.split(','); return x + ',' + z; }));
   for (let x = -1; x <= extents.x; x++) for (let z = -1; z <= extents.z; z++) columns.add([plot.origin[0] + x, plot.origin[2] + z].join(','));
   for (const [x, , z] of road) columns.add(x + ',' + z);

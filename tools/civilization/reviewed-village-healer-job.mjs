@@ -50,7 +50,7 @@ export async function verifyReviewedVillageHealer({ entry, prefab, sites, readAr
     assert.ok(['ordinary', 'prestige'].includes(s.placementAuthority), 'Stock placement authority is required');
     const pairSha256 = evidence.bearing.artifactSha256;
     assert.equal(evidence.road.artifactSha256, pairSha256, 'Bearing and road must be one pair');
-    const received = receiveVillageHealerSite(await read(pairSha256), { pairSha256 });
+    const received = receiveVillageHealerSite(await read(pairSha256), { pairSha256, placementContract:entry.placement });
     assert.deepEqual([s.site, s.seed, s.generator, s.origin, s.placementSha256, s.pavingSha256],
       [received.scope.site, received.scope.seed, received.scope.generator, received.plot.origin, received.placementSha256, received.pavedStageSha256],
       'The site receipt differs from its pair');
