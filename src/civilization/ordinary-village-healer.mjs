@@ -1,0 +1,140 @@
+import { createPlayerTreatment } from '../age-of-integration/player-health-lifecycle.mjs';
+import { WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR as generator } from '../environment-ground.mjs';
+import { createM7MobCollisionReader } from '../mobs/ecosystem-world-geometry.mjs';
+import { createWorldQuery } from '../mobs/world-query.mjs';
+import { waterImmersion } from '../physics.mjs';
+import { collides } from '../voxel.mjs';
+import { ELDERWOOD_WORKERS } from '../world-ascension/aetherwilds-workplace-actors.mjs';
+import { runtimeSectionForY } from '../world-height.mjs';
+import { inspectVillageWorkplaces, openVillageWorkplaces } from './desert-village-workplaces.mjs';
+import { readVillageCohortPlacements, villagePlacementReceiptReference, villagePlacementReceiptRoute } from './placement-stage.mjs';
+import { settlementClassForSite } from './settlement-identity.mjs';
+import { settlementRegionContains } from './site-discovery.mjs';
+import { tradePlacementTransform } from './trade-materializer.mjs';
+import { VILLAGE_ROAD_PAVING_ID } from './village-road.mjs';
+import { fitAuthoredWorkerDoorway } from './worker-doorway-course.mjs';
+
+// One healer for an exact Alpha healers-house in an ordinary Village. The station is the one
+// healer-station.mjs derives from the original's own waiting and treatment rooms (tests rederive it
+// from the exact Builder bytes). The treatment is the stock createPlayerTreatment: heal to full,
+// only while the healer staffs the treatment cell and the patient stands on the patient cell.
+// No price, item or stock: this worker has no commerce.
+const settlement = 'village', turns = 0, occupation = 'healer', appearance = 'aw:canopy-healer';
+const intents = Object.freeze({ travel: Object.freeze(['walk-to-treatment', 'return-to-waiting']), rest: Object.freeze(['staff-treatment', 'staff-waiting']) });
+export const villageHealerAidSource = 'civ:village-healer-aid';
+export const villageHealerWard = biome => Object.freeze({ namespace: 'ordinary-' + biome + '-village', name: 'village healer' });
+
+const freeze = value => Array.isArray(value) ? Object.freeze(value.map(freeze)) :
+  value && typeof value === 'object' ? Object.freeze(Object.fromEntries(Object.entries(value).map(([key, row]) => [key, freeze(row)]))) : value;
+
+/**
+ * Exact sources this worker may staff. placementContractSha256 is the digest of the owner's catalog
+ * placement contract for the row; it stays null until the owner pins it, and every reader refuses null.
+ */
+export const ordinaryVillageHealerSources = freeze([{
+  canonicalId: 'r4:healers-house:temperate:small:01',
+  sourceVersion: '6772f4f2c0dfe51362bff7f3b805534cdc89488e838d57b411ebbfb780b471db',
+  biome: 'temperate', size: 'small', key: 'temperate-small-healers-house-01',
+  building: "Village Healer's House", displayName: 'Village Healer', placementContractSha256: '1356f5be7a06345897376434cabfa0685b9d032a345bb7f34712aca61d3440d2',
+  station: {
+    waitingRoom: 'front-waiting', treatmentRoom: 'treatment-bay', level: 2, floor: 4,
+    course: [[8.5, 2, 3.5], [8.5, 2, 4.5], [8.5, 2, 5.5], [8.5, 2, 6.5], [7.5, 2, 6.5], [6.5, 2, 6.5], [5.5, 2, 6.5], [4.5, 2, 6.5], [3.5, 2, 6.5], [2.5, 2, 6.5]],
+    patient: [3, 2, 6], extents: { x: 19, z: 18 }, entrance: { at: [9, 2, 1], facing: 'north' },
+    entry: [[9, 1], [9, 2], [9, 3], [8, 3]], doorway: null,
+  },
+}]);
+
+export const ordinaryVillageHealerFor = row => ordinaryVillageHealerSources.find(source =>
+  source.canonicalId === row?.canonicalId && source.sourceVersion === row.sourceVersion) ?? null;
+const isExactPlot = plot => plot?.turns === turns && ordinaryVillageHealerFor(plot) !== null;
+export const includesOrdinaryVillageHealer = plots => plots?.some(isExactPlot) === true;
+
+/** The stock village workplace contract for one registered source. */
+export function villageHealerWorkday(source) {
+  const { canonicalId, sourceVersion, key, building, displayName, station } = source;
+  return freeze({ canonicalId, sourceVersion, turns, key, extents: station.extents, building, displayName, occupation, appearance,
+    routeOffset: station.course, publicCell: station.patient, publicShift: 0, floor: station.floor,
+    fixtures: station.doorway ? [2, 3].map(y => ({ at: [station.doorway.at[0], y, station.doorway.at[2]], numericId: 67,
+      orientation: ['north', 'east', 'south', 'west'].indexOf(station.doorway.facing), pack2: true, open: true })) : [],
+    registryGeneration: 'civ-' + source.biome + '-village-healer-' + key, intents });
+}
+
+const digest = async value => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(value)))),
+  byte => byte.toString(16).padStart(2, '0')).join('');
+
+function isCommittedStage(scope, sha256, receipt, kind) {
+  if (!/^[a-f0-9]{64}$/.test(sha256 ?? '')) return false;
+  const reference = villagePlacementReceiptReference(scope, sha256, kind), { source, claim } = villagePlacementReceiptRoute(reference);
+  return receipt?.request?.evidence === reference && receipt.request.source === source && receipt.claim === claim &&
+    Number.isSafeInteger(receipt.revision) && receipt.revision > 0 && (kind !== 'road' || receipt.outcome === reference);
+}
+
+/** Read one live ordinary Village that already holds one registered healers-house, its road and its Village approval. It plans and approves nothing. */
+export async function readOrdinaryVillageHealerCustody({ world, receipts, roads, catalog, isCurrent } = {}) {
+  const { scope, placement, paving, placementSha256, pavedStageSha256 } = receipts ?? {};
+  if (isCurrent?.() !== true || scope?.generator !== generator || world?.seed !== scope.seed ||
+      world.base?.generationProfile?.generator !== generator || settlementClassForSite(scope.site) !== settlement ||
+      !isCommittedStage(scope, placementSha256, placement, 'placement') || !isCommittedStage(scope, pavedStageSha256, paving, 'road') ||
+      paving.revision !== placement.revision + 1) return null;
+  const [seed, regionX, regionZ] = scope.site.split(':').slice(2).map(Number);
+  const plots = readVillageCohortPlacements(placement.request.evidence, placement.outcome);
+  const healers = plots?.filter(isExactPlot) ?? [], [plot] = healers, source = ordinaryVillageHealerFor(plot);
+  if (seed !== scope.seed || healers.length !== 1 || !settlementRegionContains(regionX, regionZ, plot.origin[0], plot.origin[2]) ||
+      plots.some(row => row.canonicalId.split(':')[2] !== source.biome) || !/^[a-f0-9]{64}$/.test(source.placementContractSha256 ?? '')) return null;
+  const entry = catalog?.get?.(source.canonicalId);
+  if (entry?.canonicalId !== source.canonicalId || entry.sourceVersion !== source.sourceVersion || entry.category !== 'healers-house' ||
+      entry.biome !== source.biome || entry.size !== source.size || !entry.settlements?.includes(settlement) ||
+      await digest(entry.placement) !== source.placementContractSha256 || !isCurrent()) return null;
+  const isPaved = cell => {
+    const at = typeof cell === 'string' && /^-?\d+,-?\d+,-?\d+$/.test(cell) ? cell.split(',').map(Number) : null;
+    return at?.every(Number.isSafeInteger) && settlementRegionContains(regionX, regionZ, at[0], at[2]) &&
+      world.get(...at) === VILLAGE_ROAD_PAVING_ID && world.getPack2State?.(...at)?.id === VILLAGE_ROAD_PAVING_ID;
+  };
+  return Array.isArray(roads) && roads.some(isPaved) ? Object.freeze({ plot, source, placementSha256, pavedStageSha256 }) : null;
+}
+
+/** The derived waiting-to-treatment walk through any real open leaf on it, or null when a wall, floor, leaf or patient cell differs. */
+export function inspectOrdinaryVillageHealerRoute(world, plot) {
+  const source = isExactPlot(plot) && Array.isArray(plot.origin) ? ordinaryVillageHealerFor(plot) : null;
+  const healer = ELDERWOOD_WORKERS.find(({ id }) => id === appearance)?.species;
+  if (!source || !healer) return null;
+  const workday = villageHealerWorkday(source), { course, doorway } = source.station;
+  let contract = workday;
+  if (doorway) {
+    const at = tradePlacementTransform(workday, plot);
+    const query = createWorldQuery(createM7MobCollisionReader(world), { resident: () => true, sectionAt: runtimeSectionForY,
+      observe: ([x, feet, z]) => ({ hazard: waterImmersion(world, { x, feet, z }) > 0 }) });
+    const fitted = fitAuthoredWorkerDoorway(world, { local: course, doorway, turns: plot.turns, at, playerAt: point => at(point, 0),
+      check: ([x, feet, z]) => query.grounded([x, feet, z], healer.body) && !collides(world, x, feet, z) &&
+        collides(world, x, feet - .002, z) && waterImmersion(world, { x, feet, z }) === 0 });
+    if (!fitted) return null;
+    contract = freeze({ ...workday, routeOffset: fitted.map(point => point.map((value, axis) => value - plot.origin[axis])) });
+  }
+  return inspectVillageWorkplaces(world, [plot], [contract]).length === 1 ? contract : null;
+}
+
+/** Open the stock healer, their saved workday and the staffed treatment at one ordinary Village. */
+export async function openOrdinaryVillageHealer(ports, receipts, { roads, catalog } = {}) {
+  const world = ports?.getWorld?.(), isCurrent = () => ports?.isCurrent?.() === true && ports.getWorld() === world;
+  const custody = await readOrdinaryVillageHealerCustody({ world, receipts, roads, catalog, isCurrent });
+  const contract = custody && inspectOrdinaryVillageHealerRoute(world, custody.plot);
+  if (!contract) return null;
+  const { source } = custody;
+  const [owner] = await openVillageWorkplaces({ ...ports, isCurrent }, receipts, { biome: source.biome, contracts: [contract] });
+  if (!owner || !isCurrent()) return null;
+  const { citizen } = owner;
+  const observe = () => isCurrent() && ports.canTrade?.() === true &&
+    ['active', 'idle'].includes(ports.readCitizen(citizen.id)?.actor?.state) ? owner.observe() : null;
+  // This healer, at this site, beside this patient: the same evidence shape the Garden-Court ward records.
+  function readTreatment() {
+    const visit = observe();
+    return visit && { clinic: source.canonicalId, sourceVersion: source.sourceVersion, healerId: citizen.id,
+      registrationRevision: citizen.registrationRevision, placement: custody.placementSha256, sourceRevision: visit.sourceRevision, point: visit.point };
+  }
+  function createTreatment({ scope, actorId, isPresent }) {
+    if (typeof isPresent !== 'function') throw new TypeError('A current patient in the world health owner is required');
+    return createPlayerTreatment({ scope, actorId, source: villageHealerAidSource, observe: readTreatment, isPresent });
+  }
+  return Object.freeze({ citizen, observe, readTreatment, createTreatment, healthSite: receipts.scope.site, label: contract.displayName,
+    ward: villageHealerWard(source.biome), canonicalId: source.canonicalId });
+}

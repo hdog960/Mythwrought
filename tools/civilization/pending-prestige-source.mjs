@@ -251,6 +251,22 @@ export async function openPendingPrestigeSources(builder,production) {
         cells:overlay.staticPlacements.length,state:'source-bound-only',basis:'frozen-original-institution',
         requires:['prefab-receipt','site-evidence','owner-review']},retainedRefusal:'requires-institution-placement-receiver'};
     }
+    // Source-bound village healer. Registry is pinned, but real installed treatment, Save
+    // and independent site proof remain required before any approval.
+    if(!fixture && canonicalId==='r4:healers-house:temperate:small:01') {
+      check(sourceVersion==='6772f4f2c0dfe51362bff7f3b805534cdc89488e838d57b411ebbfb780b471db' &&
+        category==='healers-house'&&biome==='temperate'&&size==='small'&&eligibleClasses.includes('village'),'unsupported-village-healer-source');
+      const {prepareOriginalInstitution}=await import('./original-institution-placement.mjs');
+      const {contract,overlay}=prepareOriginalInstitution(blueprint,sourceVersion,createPlacementContract);
+      const placement=createPlacementContract({...contract,orientations:[0]});
+      check(hash(placement)==='1356f5be7a06345897376434cabfa0685b9d032a345bb7f34712aca61d3440d2'&&
+        contract.entrances.length===1&&overlay.staticPlacements.length===original.placements,'incompatible-village-healer-contract');
+      return {placement,readTransfer,report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,
+        sourcePath:original.sourcePath,sourceBlob:original.sourceBlob,contractSha256:hash(placement),
+        dimensions:placement.dimensions,contacts:placement.foundations.length,turns:0,
+        cells:overlay.staticPlacements.length,state:'source-bound-only',basis:'frozen-original-institution',
+        requires:['prefab-receipt','two-installed-village-healer-jobs','owner-review']},retainedRefusal:'requires-institution-placement-receiver'};
+    }
     // The exact frozen Garden-Court Town infirmary source; no authority or job admission is implied.
     if(!fixture && canonicalId==='r4:healers-house:temperate:medium:01') {
       check(sourceVersion==='95a5f967619ca2426bafbf546e3797b785eb384672bc62efd0841353a2457e9e' &&

@@ -317,7 +317,7 @@ export async function prepare({indexFile,indexPin,control=false,siteReviews,veri
   assert.deepEqual(classes,[town?'town':'village']);
   if(town)assert.deepEqual([hash(placement),entry.role],[town.placementContractSha256,'passive-public-access'],'not the reviewed Town original');
   requireNewAlphaBuilding(entry);
-  assert(['residence','passive-public-access','bath-attendant','barn-worker'].includes(entry.role),'use the dedicated job verifier');
+  assert(['residence','passive-public-access','bath-attendant','barn-worker','healer'].includes(entry.role),'use the dedicated job verifier');
   const existing=rows.find(row=>row.canonicalId===id);
   assert.equal(Boolean(existing),control,'existing originals only in --existing mode');
   const source=JSON.parse(artifact(version));
@@ -396,6 +396,7 @@ export async function prepare({indexFile,indexPin,control=false,siteReviews,veri
     if(feed.livestockFeedBarnFor(entry))await feed.verifyReviewedLivestockFeedBarn({entry,prefab,sites,readArtifact:artifact});
     else{const {verifyReviewedSnowBarn}=await import('./reviewed-snow-barn-job.mjs');await verifyReviewedSnowBarn({entry,prefab,sites,readArtifact:artifact});}
   }
+  if(entry.role==='healer'){const {verifyReviewedVillageHealer}=await import('./reviewed-village-healer-job.mjs');await verifyReviewedVillageHealer({entry,prefab,sites,readArtifact:artifact});}
   const assessment=assessOriginalProductionIntake({entry,prefab,sites,expectedScopes:sites.map(s=>s.scope)});
   const single=sites.length===1 && spec.policy ? oneSiteReferences(pin(spec.policy),prefab,sites[0],artifact):undefined;
   if(control&&sites.length===1)assert(single,'one-site historical control requires recorded policy');

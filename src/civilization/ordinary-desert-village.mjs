@@ -160,7 +160,34 @@ export async function openForestSettlementServices(ports, receipts, plots, class
 }
 
 /** Attach an actual generated settlement to the existing actor and trade owners. */
-export async function openOrdinarySettlement(ports, scope, { catalog, readCatalog, reviewedPopulation, roads } = {}) {
+export async function openOrdinarySettlement(ports, scope, options = {}) {
+  const settlement = await openOrdinarySettlementRoles(ports, scope, options);
+  return settlementClassForSite(scope?.site) === 'village' ? attachOrdinaryVillageHealer(ports, scope, options, settlement) : settlement;
+}
+
+// An exact registered healers-house adds its healer and ward to whatever the Village already opened.
+// It never replaces a stock clinic, and a healer that cannot open never costs the Village its other roles.
+async function attachOrdinaryVillageHealer(ports, scope, { catalog, readCatalog, roads }, settlement) {
+  const world = ports.getWorld(), isCurrent = () => ports.isCurrent() && ports.getWorld() === world;
+  if (settlement?.clinic || world?.seed !== scope.seed || !isCurrent()) return settlement;
+  const { receipt: placement, paving, placementSha256, pavedStageSha256 } = await inspectCombinedVillagePlacement({
+    indexedDB: ports.indexedDB, identity: scope, isCurrent, includePaving: true });
+  const plots = paving && isCurrent() ? readVillageCohortPlacements(placement.request.evidence, placement.outcome) : null;
+  const module = plots && await import('./ordinary-village-healer.mjs');
+  if (!module?.includesOrdinaryVillageHealer(plots)) return settlement;
+  const clinic = await module.openOrdinaryVillageHealer({ ...ports, isCurrent }, { scope, placement, paving, placementSha256, pavedStageSha256 },
+    { roads, catalog: catalog ?? await Promise.resolve().then(readCatalog).catch(() => null) }).catch(() => null);
+  if (!clinic || !isCurrent()) return settlement;
+  if (!settlement) return Object.freeze({ site: scope.site, citizens: [clinic.citizen], isCurrent, clinic, observe: clinic.observe, isTradeAvailable: () => false });
+  // Keep live commerce accessors: copy descriptors, never spread values.
+  const descriptors = Object.getOwnPropertyDescriptors(settlement), observe = settlement.observe;
+  return Object.freeze(Object.defineProperties({}, { ...descriptors,
+    citizens: { enumerable: true, value: Object.freeze([...settlement.citizens ?? [], clinic.citizen]) },
+    clinic: { enumerable: true, value: clinic },
+    observe: { enumerable: true, value: () => observe?.() ?? clinic.observe() } }));
+}
+
+async function openOrdinarySettlementRoles(ports, scope, { catalog, readCatalog, reviewedPopulation, roads } = {}) {
   const world = ports.getWorld();
   const isCurrent = () => ports.isCurrent() && ports.getWorld() === world;
   if (world?.seed !== scope.seed || world.base?.generationProfile?.generator !== scope.generator || !isCurrent()) return null;

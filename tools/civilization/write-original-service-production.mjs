@@ -297,6 +297,13 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       row.staffedJobEvidenceSha256=jobPins;
       row.functional='sha256:'+jobPins[0]+'#'+entry.canonicalId;
     }
+    if(entry.role==='healer'&&entry.canonicalId!==gardenCourtId){
+      const {verifyReviewedVillageHealer}=await import('./reviewed-village-healer-job.mjs');
+      assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
+      const jobPins=await verifyReviewedVillageHealer({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
+      row.staffedJobEvidenceSha256=jobPins;
+      row.functional='sha256:'+jobPins[0]+'#'+entry.canonicalId;
+    }
     if(entry.canonicalId===forestLumberyardId||entry.role==='lumber-worker'){
       const {verifyReviewedForestLumberyard}=await import('./reviewed-forest-lumberyard-job.mjs');
       const jobPins=await verifyReviewedForestLumberyard({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
