@@ -1,4 +1,5 @@
 export const fixtureOverlays = {
+  "r1:inn:enchanted-forest:medium:005": {"sourceVersion":"b7595a50c58a6a4dd08c01fc607208179491c940e3a25989a05ccf27842d6bc0","overrides":[[3955,{"at":[15,3,8],"orientation":"east"}],[3956,{"variant":"scholar-oak-stack"}]]},
   "r1:inn:temperate:medium:003": {"sourceVersion":"ecd6c336e798479f268eec9f5dfba996c1aa618aac44df845b73e1ed3c37f7a4","overrides":[[3151,{"at":[16,3,8],"orientation":"east"}],[3155,{"variant":"scholar-oak-stack"}]]},
   "r1:inn:snow:medium:001": {"sourceVersion":"564a968532fd73569a45323b8f0e573663dfb6907c549ce44ad626ee4d017fec","overrides":[[2577,{"at":[7,3,2],"orientation":"south"}]]},
   "r1:inn:snow:small:004": {"sourceVersion":"8b4f5c373e8753f89a349472d76aa66ae9d80047af996da816861cf78c56477a","overrides":[[2131,{"at":[4,1,8],"orientation":"south"}]]},

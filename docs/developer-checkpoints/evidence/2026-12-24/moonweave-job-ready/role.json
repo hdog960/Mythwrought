@@ -1,0 +1,127 @@
+{
+  "source": "r1:inn:enchanted-forest:medium:005",
+  "version": "b7595a50c58a6a4dd08c01fc607208179491c940e3a25989a05ccf27842d6bc0",
+  "contract": "cf693fd23e1a6913ef6d7a035f8e3cbb7712889db9d32f6e971e5b4b6f84d938",
+  "role": {
+    "key": "moonweave",
+    "canonicalId": "r1:inn:enchanted-forest:medium:005",
+    "sourceVersion": "b7595a50c58a6a4dd08c01fc607208179491c940e3a25989a05ccf27842d6bc0",
+    "turns": 0,
+    "extents": {
+      "x": 58,
+      "z": 53
+    },
+    "label": "Moonweave Lanternbridge Canopy Inn",
+    "building": "Moonweave Lanternbridge Canopy Inn",
+    "displayName": "Moonweave Lanternbridge Canopy Inn Innkeeper",
+    "occupation": "innkeeper",
+    "floor": 3,
+    "publicCell": [
+      31,
+      1,
+      6
+    ],
+    "route": [
+      [
+        32,
+        1,
+        8
+      ],
+      [
+        31,
+        1,
+        8
+      ]
+    ],
+    "publicShift": 0,
+    "fixture": {
+      "at": [
+        31,
+        1,
+        7
+      ],
+      "asset": "pack4:059",
+      "orientation": 0,
+      "numericId": 172
+    },
+    "intents": {
+      "travel": [
+        "walk-to-guest-reception",
+        "walk-to-arrival-hall"
+      ],
+      "rest": [
+        "staff-guest-reception",
+        "attend-arrival-hall"
+      ]
+    },
+    "rooms": [
+      {
+        "id": "south-west-moss-guest-room",
+        "bed": [
+          16,
+          1,
+          41
+        ],
+        "stance": [
+          15.5,
+          1,
+          41.5
+        ],
+        "variant": "wanderer-quilt",
+        "rotation": 0,
+        "label": "South West Moss Guest Room"
+      },
+      {
+        "id": "south-middle-bellflower-guest-room",
+        "bed": [
+          28,
+          1,
+          41
+        ],
+        "stance": [
+          27.5,
+          1,
+          41.5
+        ],
+        "variant": "wanderer-quilt",
+        "rotation": 0,
+        "label": "South Middle Bellflower Guest Room"
+      },
+      {
+        "id": "south-east-starwell-guest-room",
+        "bed": [
+          49,
+          1,
+          42
+        ],
+        "stance": [
+          48.5,
+          1,
+          42.5
+        ],
+        "variant": "wanderer-quilt",
+        "rotation": 0,
+        "label": "South East Starwell Guest Room"
+      }
+    ]
+  },
+  "overrides": [
+    [
+      3955,
+      {
+        "at": [
+          15,
+          3,
+          8
+        ],
+        "orientation": "east"
+      }
+    ],
+    [
+      3956,
+      {
+        "variant": "scholar-oak-stack"
+      }
+    ]
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "schema": "mythwrought.pixel.autonomous-inn-job.v1",
+  "id": "r1:inn:enchanted-forest:medium:005",
+  "key": "moonweave",
+  "head": "82f9de1a54a1d3350925566547aa4d4b1e83dfb5",
+  "startedUTC": "2026-12-24T23:17:30.262Z",
+  "status": "autonomous-job-verified-awaiting-owner-review",
+  "admitted": false,
+  "independentPixelCredit": true,
+  "steps": [
+    {
+      "siteId": "S1",
+      "status": 1,
+      "ms": 36615
+    },
+    {
+      "siteId": "S2",
+      "status": 0,
+      "ms": 49232
+    }
+  ],
+  "version": "b7595a50c58a6a4dd08c01fc607208179491c940e3a25989a05ccf27842d6bc0",
+  "contract": "cf693fd23e1a6913ef6d7a035f8e3cbb7712889db9d32f6e971e5b4b6f84d938",
+  "model": {
+    "name": "mythwrought-local-qwen:9b-16k",
+    "selection": {
+      "source": "r1:inn:enchanted-forest:medium:005",
+      "version": "b7595a50c58a6a4dd08c01fc607208179491c940e3a25989a05ccf27842d6bc0",
+      "desk": "desk:reception",
+      "beds": [
+        "bed:south-west-moss-guest-room",
+        "bed:south-middle-bellflower-guest-room",
+        "bed:south-east-starwell-guest-room"
+      ]
+    },
+    "siteOrder": [
+      "S1",
+      "S2",
+      "S3"
+    ]
+  },
+  "native": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/moonweave-auto-4151-S2",
+  "pairPin": "3c55f43f21fd9829248167bb2969eafb888fc4c023e37810e0125340cfaa8b63",
+  "handoff": {
+    "schema": "mythwrought.resume-handoff.v1",
+    "kind": "inn-job",
+    "id": "r1:inn:enchanted-forest:medium:005",
+    "version": "b7595a50c58a6a4dd08c01fc607208179491c940e3a25989a05ccf27842d6bc0",
+    "site": "civ:surface-v1:1417612859:-6:-11",
+    "seed": 1417612859,
+    "pair": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/moonweave-auto-4151-S2/plan/pair.json",
+    "pairPin": "3c55f43f21fd9829248167bb2969eafb888fc4c023e37810e0125340cfaa8b63",
+    "route": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/moonweave-job-row-4151.json",
+    "runtime": "D:/Mythwrought-Local-Workforce-DOT/moonweave-4151-stage",
+    "out": "D:/Mythwrought-Local-Workforce-DOT/moonweave-4151-stage/PJ4151",
+    "manifest": "D:/Mythwrought-Local-Workforce-DOT/moonweave-4151-stage/nonblock-stage-assets.json",
+    "seal": "6d9e11b23b4c7f3dd070d54e6e16b106425b997510c4d5539445289f54b8b759",
+    "firstDispatch": null,
+    "next": "Pixel autonomous installed job and typed proof, owner review only"
+  },
+  "receipt": {
+    "source": "r1:inn:enchanted-forest:medium:005",
+    "version": "b7595a50c58a6a4dd08c01fc607208179491c940e3a25989a05ccf27842d6bc0",
+    "role": "innkeeper",
+    "scope": {
+      "site": "civ:surface-v1:1417612859:-6:-11",
+      "seed": 1417612859,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "verifiedFunctional": true,
+    "ordinarySitesVerified": 1,
+    "catalogSitesRequired": 2,
+    "admitted": false,
+    "independentPixelCredit": false,
+    "reportSha256": "434af69cdac96fdeb0412474e6e90db54d2b27dc7394bcbf66575f2b6221ca65",
+    "manifestSha256": "6d9e11b23b4c7f3dd070d54e6e16b106425b997510c4d5539445289f54b8b759",
+    "pairSha256": "3c55f43f21fd9829248167bb2969eafb888fc4c023e37810e0125340cfaa8b63",
+    "paidLedgerSha256": "d7f0e092c0e94ec6e2ba18d33024bdb0f6755bb3b75465a85e105ce9fbfd5edb",
+    "workdaySha256": "a7db33bb0ebc2bcbd21012772bed27fcd7b96fc886a4687803fea10632e33c35"
+  },
+  "completedUTC": "2026-12-24T23:19:51.155Z"
+}
