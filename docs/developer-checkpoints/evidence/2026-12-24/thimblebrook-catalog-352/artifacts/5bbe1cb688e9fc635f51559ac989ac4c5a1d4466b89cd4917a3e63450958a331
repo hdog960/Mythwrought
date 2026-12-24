@@ -1,0 +1,436 @@
+{
+  "source": "r1:bathhouse:temperate:small:001",
+  "sourceVersion": "97ce0e7c3a9fca3324a3826702520b55f2280c49300fda44da089819506ab070",
+  "scope": {
+    "site": "civ:surface-v1:1518278573:-2:5",
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:bathhouse:temperate:small:001",
+    "sourceVersion": "97ce0e7c3a9fca3324a3826702520b55f2280c49300fda44da089819506ab070",
+    "origin": [
+      -1287,
+      6,
+      4279
+    ],
+    "turns": 0
+  },
+  "manifestSha256": "0dec6a24bb7fb0fc0f0ee5adb2453c53fecd888ce1e2bc5d7aa8d8c677c319ca",
+  "pairSha256": "f9cd152a601b3dd89cbd23b9d05a700e447909d1d9e059d47de2f8ea154d6235",
+  "candidateOnly": true,
+  "admitted": false,
+  "errors": [],
+  "steps": [
+    {
+      "phase": "exact site banks and road loaded",
+      "elapsedMs": 41334
+    },
+    {
+      "phase": "real exterior and outside service negative",
+      "elapsedMs": 42201
+    },
+    {
+      "phase": "actual entry and authored visitor route reached",
+      "elapsedMs": 44422
+    },
+    {
+      "phase": "actual grounded bath attendant served visitor",
+      "elapsedMs": 45779
+    },
+    {
+      "phase": "normal Settings Save verified worker and landmark",
+      "elapsedMs": 46236
+    },
+    {
+      "phase": "stopped-origin cold recovered exact worker, visit and six banks",
+      "elapsedMs": 65731
+    }
+  ],
+  "expectedVisitor": [
+    -1276.5,
+    7,
+    4282.5
+  ],
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:62205",
+    "profileAbsentMs": 1798073301858,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798073302209,
+        "requests": [
+          {
+            "requestId": "A622E1E770BDF60B59E1CF12D955F34D",
+            "method": "GET",
+            "url": "http://127.0.0.1:62205/preboot",
+            "ms": 1798073302217
+          },
+          {
+            "requestId": "EB6EE216C7553EFB6D18EC4CDF8611F1",
+            "method": "GET",
+            "url": "http://127.0.0.1:62205/?alpha-preview",
+            "ms": 1798073322692
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "A622E1E770BDF60B59E1CF12D955F34D",
+            "url": "http://127.0.0.1:62205/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798073302222
+          },
+          {
+            "requestId": "EB6EE216C7553EFB6D18EC4CDF8611F1",
+            "url": "http://127.0.0.1:62205/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798073322694
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:62205/preboot",
+            "ms": 1798073302225
+          },
+          {
+            "url": "http://127.0.0.1:62205/?alpha-preview",
+            "ms": 1798073322696
+          }
+        ],
+        "closedMs": 1798073348276,
+        "sessions": [
+          {
+            "name": "Session_13442546904571678",
+            "bytes": 12309,
+            "sha256": "f2df7e2667989864a95a10e5cb76160561bae7709d02f4d73ae8704547e78fc0",
+            "createdMs": 1798073304571.372,
+            "modifiedMs": 1798073348121.4302,
+            "visits": [
+              "http://127.0.0.1:62205/preboot",
+              "http://127.0.0.1:62205/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798073348642,
+        "requests": [
+          {
+            "requestId": "38080749E134F553C417AB0ABE08C811",
+            "method": "GET",
+            "url": "http://127.0.0.1:62205/?alpha-preview",
+            "ms": 1798073348650
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "38080749E134F553C417AB0ABE08C811",
+            "url": "http://127.0.0.1:62205/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798073348665
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:62205/?alpha-preview",
+            "ms": 1798073348667
+          }
+        ],
+        "closedMs": 1798073367574,
+        "sessions": [
+          {
+            "name": "Session_13442546904571678",
+            "bytes": 12309,
+            "sha256": "f2df7e2667989864a95a10e5cb76160561bae7709d02f4d73ae8704547e78fc0",
+            "createdMs": 1798073304571.372,
+            "modifiedMs": 1798073348121.4302,
+            "visits": [
+              "http://127.0.0.1:62205/preboot",
+              "http://127.0.0.1:62205/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442546951003653",
+            "bytes": 10420,
+            "sha256": "b56858b9c957dfb7eba5883d81a1e7a9d34d8e7030a323fbbe98ec4ec45ba5ac",
+            "createdMs": 1798073351003.0938,
+            "modifiedMs": 1798073367433.0876,
+            "visits": [
+              "http://127.0.0.1:62205/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "a0d54169ed97c3571d41d3f8df6a1aa958f38aa38be5575c4c36ab9579ba4704"
+      }
+    ]
+  },
+  "warmOwners": {
+    "receipt": {
+      "placementSha256": "8b007632af9ddf5ff5e05edf12290f1df290e9833b6e743eca7e0a75a4f6ee85",
+      "pavedStageSha256": "d0639ed686e7deb213950b50678a2785db16ead57969daf29603caf4dceaaa13",
+      "plots": [
+        {
+          "canonicalId": "r1:bathhouse:temperate:small:001",
+          "sourceVersion": "97ce0e7c3a9fca3324a3826702520b55f2280c49300fda44da089819506ab070",
+          "origin": [
+            -1287,
+            6,
+            4279
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "banks": {
+      "base": "812b99542031229998738deabc141492140d02318da412a6229f1be3d4e4ed93",
+      "profile": "3251de0364efce7bc3113da8bb56c88bc386fc9007f35816747bc685905c0501",
+      "pack2": "ca29bb7f4040f11ca5d0b79571a26f7b3a17c3cea8baa7af116f57cb43ca64fa",
+      "manual14": "8727313ff84ed87b57748166119fac2cd1c4115a567b4f486cba11564d2cd81b",
+      "pack5": "a51f5d465a696661782557b82c25610c06b3cecda229fa67d7caaa2b50e2dc9e",
+      "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+    }
+  },
+  "phase": "stopped-origin cold recovered exact worker, visit and six banks",
+  "exterior": "9b20df26852832d91a47381def7bc9977671e6e0d93a5c9957b43bea557cb654",
+  "visitorWalk": {
+    "completed": [
+      {
+        "point": [
+          -1279.5,
+          7,
+          4277.5
+        ],
+        "reached": {
+          "x": -1279.5,
+          "z": 4277.420935109813,
+          "feet": 7.0015356419999994,
+          "yaw": 0,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -1279.5,
+          7,
+          4278.5
+        ],
+        "reached": {
+          "x": -1279.5,
+          "z": 4278.410444950003,
+          "feet": 7.0015356419999994,
+          "yaw": 0,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -1279.5,
+          7,
+          4280.5
+        ],
+        "reached": {
+          "x": -1279.5,
+          "z": 4280.393897521034,
+          "feet": 7.0015356419999994,
+          "yaw": 0,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -1279.5,
+          7,
+          4281.5
+        ],
+        "reached": {
+          "x": -1279.5,
+          "z": 4281.386272516777,
+          "feet": 7.0015356419999994,
+          "yaw": 0,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -1278.5,
+          7,
+          4281.5
+        ],
+        "reached": {
+          "x": -1278.5874520349776,
+          "z": 4281.525718225062,
+          "feet": 7.0015356419999994,
+          "yaw": 1.8106626593919113,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -1277.5,
+          7,
+          4281.5
+        ],
+        "reached": {
+          "x": -1277.601337746179,
+          "z": 4281.49418718127,
+          "feet": 7.0015356419999994,
+          "yaw": 1.52564580781784,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -1276.5,
+          7,
+          4281.5
+        ],
+        "reached": {
+          "x": -1276.610442470341,
+          "z": 4281.500700014385,
+          "feet": 7.0015356419999994,
+          "yaw": 1.5755520830813619,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -1276.5,
+          7,
+          4282.5
+        ],
+        "reached": {
+          "x": -1276.4740943385102,
+          "z": 4282.41306586293,
+          "feet": 7.0015356419999994,
+          "yaw": -0.24338168422512482,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        }
+      }
+    ]
+  },
+  "worker": {
+    "id": "civ:surface-v1:1518278573:-2:5:thimblebrook-bath-attendant:bath-attendant",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "attend-towel-counter",
+    "restored": false,
+    "actor": {
+      "id": "mob-p3xz8t-1",
+      "position": [
+        -1276.6005840555501,
+        7,
+        4283.509418454818
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "action": "Use the bathing court",
+  "liveLandmark": {
+    "id": "civ_-2_5_thimblebrook-bath-attendant",
+    "kind": "institution",
+    "x": -1276.5,
+    "y": 7,
+    "z": 4282.5,
+    "label": "Thimblebrook Public Baths"
+  },
+  "interior": "dcf3e0a421e427ae37d6c9958c1421a6d5c588ae98d7c6c816f1129ad41a2ca3",
+  "saved": {
+    "workday": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"civ:surface-v1:1518278573:-2:5:thimblebrook-bath-attendant:bath-attendant\\\",\\\"placement\\\":\\\"8b007632af9ddf5ff5e05edf12290f1df290e9833b6e743eca7e0a75a4f6ee85\\\",\\\"movement\\\":{\\\"shift\\\":0,\\\"waypoint\\\":4,\\\"wait\\\":1.166666666666667,\\\"position\\\":[-1276.6005840555501,7,4283.509418454818]}}\",\"checksum\":\"1996aee4\"}",
+    "landmark": {
+      "id": "civ_-2_5_thimblebrook-bath-attendant",
+      "kind": "institution",
+      "x": -1276.5,
+      "y": 7,
+      "z": 4282.5,
+      "label": "Thimblebrook Public Baths"
+    }
+  },
+  "originClosed": "ECONNREFUSED",
+  "coldOwners": {
+    "receipt": {
+      "placementSha256": "8b007632af9ddf5ff5e05edf12290f1df290e9833b6e743eca7e0a75a4f6ee85",
+      "pavedStageSha256": "d0639ed686e7deb213950b50678a2785db16ead57969daf29603caf4dceaaa13",
+      "plots": [
+        {
+          "canonicalId": "r1:bathhouse:temperate:small:001",
+          "sourceVersion": "97ce0e7c3a9fca3324a3826702520b55f2280c49300fda44da089819506ab070",
+          "origin": [
+            -1287,
+            6,
+            4279
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "banks": {
+      "base": "812b99542031229998738deabc141492140d02318da412a6229f1be3d4e4ed93",
+      "profile": "3251de0364efce7bc3113da8bb56c88bc386fc9007f35816747bc685905c0501",
+      "pack2": "ca29bb7f4040f11ca5d0b79571a26f7b3a17c3cea8baa7af116f57cb43ca64fa",
+      "manual14": "8727313ff84ed87b57748166119fac2cd1c4115a567b4f486cba11564d2cd81b",
+      "pack5": "a51f5d465a696661782557b82c25610c06b3cecda229fa67d7caaa2b50e2dc9e",
+      "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+    }
+  },
+  "cold": {
+    "workday": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"civ:surface-v1:1518278573:-2:5:thimblebrook-bath-attendant:bath-attendant\\\",\\\"placement\\\":\\\"8b007632af9ddf5ff5e05edf12290f1df290e9833b6e743eca7e0a75a4f6ee85\\\",\\\"movement\\\":{\\\"shift\\\":0,\\\"waypoint\\\":4,\\\"wait\\\":1.166666666666667,\\\"position\\\":[-1276.6005840555501,7,4283.509418454818]}}\",\"checksum\":\"1996aee4\"}",
+    "landmark": {
+      "id": "civ_-2_5_thimblebrook-bath-attendant",
+      "kind": "institution",
+      "x": -1276.5,
+      "y": 7,
+      "z": 4282.5,
+      "label": "Thimblebrook Public Baths"
+    }
+  },
+  "coldActors": {
+    "site": {
+      "site": "civ:surface-v1:1518278573:-2:5",
+      "seed": 1518278573,
+      "generator": "mythwrought-world-ascension-v120",
+      "isolated": true
+    },
+    "name": "Aldergrove",
+    "phase": "reopened",
+    "citizens": [
+      "civ:surface-v1:1518278573:-2:5:thimblebrook-bath-attendant:bath-attendant"
+    ],
+    "tradeAvailable": false
+  },
+  "ok": true,
+  "elapsedMs": 65732
+}

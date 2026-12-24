@@ -1,0 +1,278 @@
+{
+  "ok": true,
+  "metrics": {
+    "poses": 2,
+    "columns": 277,
+    "bearingRequests": 530,
+    "supported": 2,
+    "scored": 6,
+    "checks": 1,
+    "waterColumns": 417,
+    "refusals": {},
+    "detour": {
+      "natural": 0,
+      "scored": 0,
+      "checks": 0
+    },
+    "coarseParcelRefusals": 1493,
+    "coarseParcelSurvivors": 908,
+    "naturalEntry": true,
+    "rankMs": 39,
+    "caveRepairColumns": 0,
+    "brushHintColumns": 0,
+    "rankTranches": 1,
+    "receiverMs": 648
+  },
+  "planSha256": "aab1d8aaee45336921a1c8475c14c8c6f429cfac99fdb9fd7991c4b440412a2d",
+  "workers": [
+    {
+      "contract": {
+        "key": "thimblebrook-bath-attendant",
+        "canonicalId": "r1:bathhouse:temperate:small:001",
+        "sourceVersion": "97ce0e7c3a9fca3324a3826702520b55f2280c49300fda44da089819506ab070",
+        "biome": "temperate",
+        "extents": {
+          "x": 15,
+          "z": 17
+        },
+        "building": "Thimblebrook Public Baths",
+        "displayName": "Thimblebrook Bath Attendant",
+        "occupation": "bath-attendant",
+        "publicShift": 0,
+        "publicService": "bathhouse",
+        "turns": 0,
+        "floor": 3,
+        "publicCell": [
+          10,
+          1,
+          3
+        ],
+        "routeOffset": [
+          [
+            9.5,
+            1,
+            8.5
+          ],
+          [
+            9.5,
+            1,
+            7.5
+          ],
+          [
+            9.5,
+            1,
+            6.5
+          ],
+          [
+            9.5,
+            1,
+            5.5
+          ],
+          [
+            9.5,
+            1,
+            4.5
+          ],
+          [
+            10.5,
+            1,
+            4.5
+          ]
+        ],
+        "fixtures": [
+          {
+            "at": [
+              11,
+              1,
+              3
+            ],
+            "block": 4,
+            "orientation": 0
+          },
+          {
+            "at": [
+              10,
+              1,
+              8
+            ],
+            "block": 4,
+            "orientation": 0
+          }
+        ],
+        "intents": {
+          "travel": [
+            "walk-to-towel-counter",
+            "return-to-wash-service"
+          ],
+          "rest": [
+            "attend-towel-counter",
+            "attend-wash-service"
+          ]
+        }
+      },
+      "route": [
+        [
+          -3453.5,
+          9,
+          4095.5
+        ],
+        [
+          -3453.5,
+          9,
+          4094.5
+        ],
+        [
+          -3453.5,
+          9,
+          4093.5
+        ],
+        [
+          -3453.5,
+          9,
+          4092.5
+        ],
+        [
+          -3453.5,
+          9,
+          4091.5
+        ],
+        [
+          -3452.5,
+          9,
+          4091.5
+        ]
+      ],
+      "publicCell": [
+        -3453,
+        9,
+        4090
+      ]
+    }
+  ],
+  "pairSha256": "80cf2d4160b2a3707f60e4fd57e5bdb06a043386e984149bed62b2c9509909f6",
+  "proposal": {
+    "kind": "mythwrought.settlement-prestige.v1",
+    "scope": {
+      "site": "civ:surface-v1:1518278573:-5:5",
+      "seed": 1518278573,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "beforeSha256": "110bf8cdac4b118a2a842aef81f8f6bda10c10522e098721763b9d8097754c09",
+    "original": {
+      "canonicalId": "r1:bathhouse:temperate:small:001",
+      "sourceVersion": "97ce0e7c3a9fca3324a3826702520b55f2280c49300fda44da089819506ab070"
+    },
+    "pose": {
+      "origin": [
+        -3463,
+        8,
+        4087
+      ],
+      "turns": 0
+    },
+    "road": {
+      "route": [
+        [
+          -3456,
+          8,
+          4084
+        ],
+        [
+          -3456,
+          8,
+          4083
+        ],
+        [
+          -3456,
+          8,
+          4082
+        ],
+        [
+          -3456,
+          8,
+          4081
+        ],
+        [
+          -3456,
+          8,
+          4080
+        ]
+      ],
+      "cells": [
+        {
+          "at": [
+            -3456,
+            7,
+            4083
+          ],
+          "prior": 1,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            -3456,
+            7,
+            4082
+          ],
+          "prior": 1,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            -3456,
+            7,
+            4081
+          ],
+          "prior": 1,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        }
+      ]
+    },
+    "approach": [
+      [
+        -3456,
+        8,
+        4086
+      ],
+      [
+        -3456,
+        8,
+        4085
+      ],
+      [
+        -3456,
+        8,
+        4084
+      ]
+    ]
+  },
+  "seed": 1518278573,
+  "region": [
+    -5,
+    5
+  ],
+  "searchCenter": [
+    -3456,
+    4096
+  ],
+  "siteSha256": "1144e4ced49ddf19a052222032ce830b485cb52e858fd080d24f7dfcbd7d065a",
+  "beforeSha256": "110bf8cdac4b118a2a842aef81f8f6bda10c10522e098721763b9d8097754c09",
+  "source": {
+    "canonicalId": "r1:bathhouse:temperate:small:001",
+    "sourceVersion": "97ce0e7c3a9fca3324a3826702520b55f2280c49300fda44da089819506ab070",
+    "placementContractSha256": "bcc7245d892061ebeb3a6a44e81290c2a1257254f4e2f4e25056a5e0b60eb116"
+  },
+  "milliseconds": 20121,
+  "authority": "detached-only",
+  "jobReady": false,
+  "admitted": false
+}

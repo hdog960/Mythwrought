@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261224-alpha-mossbridge-catalog-351-dev-a';
-const ASSET_RELEASE='20261224-alpha-mossbridge-catalog-351-dev-a';
+const CACHE_NAME=CACHE_PREFIX+'20261224-alpha-thimblebrook-catalog-352-dev-a';
+const ASSET_RELEASE='20261224-alpha-thimblebrook-catalog-352-dev-a';
 const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/services/f5a79625e042728bd735bbc61ad4e9de5208910de662410696654febef817fbd.json.gz",
   "./assets/civilization/ordinary-desert-production/services/5211a182e38544f070b609601486e919034156edbb57771d4ab145fdbce0a27e.json.gz",
@@ -865,6 +865,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/original-screeledge-bath.mjs",
   "./src/civilization/original-sunbarter-market.mjs",
   "./src/civilization/original-forest-bathhouses.mjs",
+  "./src/civilization/original-temperate-bathhouse.mjs",
   "./src/civilization/elderwillow-town-capability.mjs",
   "./src/civilization/original-forest-lumberyard.mjs",
   "./src/civilization/lodging-policy.mjs",
@@ -873,6 +874,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/alpha-building-scope.mjs",
   "./assets/civilization/alpha-1515-scope.mjs",
   "./assets/civilization/ordinary-desert-production/catalog-pins.mjs",
+  "./assets/civilization/ordinary-desert-production/services/97ce0e7c3a9fca3324a3826702520b55f2280c49300fda44da089819506ab070.json.gz",
   "./assets/civilization/ordinary-desert-production/services/39bd556eab26ff32da3e1a3c405db1ed0544d914a6b79f8b9cedcf4682eefe7b.json.gz",
   "./assets/civilization/ordinary-desert-production/services/80bff41b9f454e59452976726005e455cf7c358dcdedb5fe9db4bf8afc845a08.json.gz",
   "./assets/civilization/ordinary-desert-production/services/42a538ac691a516db11bd1c908474e542230780a97a06938ea155abd9a004018.json.gz",

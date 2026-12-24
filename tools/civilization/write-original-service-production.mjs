@@ -381,7 +381,8 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       approvedTemperateGatehouseRows.add(row);
     }
     if(entry.role==='bath-attendant'){
-      const verifier=entry.canonicalId===forestTownBathId ? (await import('./reviewed-forest-town-bath-job.mjs')).verifyReviewedForestTownBath : (await import('./reviewed-snow-bath-job.mjs')).verifyReviewedSnowBath;
+      const registeredBath=await import('./reviewed-registered-bath-job.mjs');
+      const verifier=registeredBath.registeredBathFor(entry) ? registeredBath.verifyReviewedRegisteredBath : entry.canonicalId===forestTownBathId ? (await import('./reviewed-forest-town-bath-job.mjs')).verifyReviewedForestTownBath : (await import('./reviewed-snow-bath-job.mjs')).verifyReviewedSnowBath;
       const jobPins=await verifier({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
       if(entry.canonicalId===forestTownBathId)approvedForestTownBathRows.add(row);
       recordRole(row,jobPins);
