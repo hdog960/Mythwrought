@@ -24,6 +24,8 @@ const terrainRunStageVersion = 9;
 const terrainRunRoadStageVersion = 10;
 const terrainDeltaStageVersion = 11;
 const constructionFenceStageVersion = 12;
+const sharedRoadBankStageVersion = 13;
+const sharedRoadBankKeys = ['profile','pack2','manual14','pack5','pack3','constructionFence'];
 const stageFormats = [stageVersion, roadStageVersion, serviceStageVersion, extensionStageVersion];
 export const MAX_VILLAGE_PLACEMENT_STAGE_LENGTH = 2 * 1024 * 1024;
 const maxStageLength = MAX_VILLAGE_PLACEMENT_STAGE_LENGTH;
@@ -363,6 +365,31 @@ function terrainRunRecord(stage, format, serialize = stageRecord) {
       if (record.length <= maxStageLength) return record;
     }
   }
+  // A road transaction retains many exact unchanged construction banks.
+  // Store each unchanged bank once, preserve every byte on reconstruction.
+  if(format===roadStageVersion){
+    const sharedBanks=sharedRoadBankKeys.filter(key=>Object.hasOwn(stage.before,key)&&Object.hasOwn(stage.staged,key)&&JSON.stringify(stage.before[key])===JSON.stringify(stage.staged[key]));
+    if(sharedBanks.length){
+      const compact=packStage(stage,format);
+      for(const image of [compact.before,compact.staged])for(const slot of [0,2])image.base[slot]=packTerrainRuns(image.base[slot])??image.base[slot];
+      let encoding=terrainRunStageVersion;
+      if(compact.before.base[0]?.runs&&roadPrimaryBytes(stage.before.base[0],stage.road,true)===stage.staged.base[0]){compact.staged.base[0]=false;encoding=terrainRunRoadStageVersion;}
+      // Pack 2 uses the same byte-exact primary/journal/backup envelope.
+      // A road changes a few entries; reuse the unchanged primary spans.
+      const pack2Compacted=!sharedBanks.includes('pack2');
+      if(pack2Compacted){
+        compact.before.pack2=compactBase(stage.before.pack2);
+        compact.staged.pack2=compactBase(stage.staged.pack2,stage.before.pack2[0]);
+        const prior=compact.before.pack2[0];
+        compact.before.pack2[2]=packBaseSpan(prior,compact.before.pack2[2]);
+        compact.staged.pack2[0]=packBaseSpan(prior,compact.staged.pack2[0]);
+        compact.staged.pack2[2]=packBaseSpan(prior,compact.staged.pack2[2]);
+      }
+      for(const key of sharedBanks)delete compact.staged[key];
+      const encoded=stageRecord(sharedRoadBankStageVersion,{encoding,sharedBanks,pack2Compacted,packed:compact,constructionFence:Object.hasOwn(stage.before,'constructionFence')});
+      if(encoded.length<=maxStageLength)return encoded;
+    }
+  }
   throw Error('Village stage exceeds its save budget');
 }
 
@@ -460,9 +487,23 @@ function decodeStage(record) {
     const { version, checksum, raw } = JSON.parse(record);
     if ((!stageFormats.includes(version) && version !== compactStageVersion && version !== cohortStageVersion &&
         version !== derivedRoadStageVersion && version !== pack3StageVersion && version !== terrainRunStageVersion &&
-        version !== terrainRunRoadStageVersion && version !== terrainDeltaStageVersion && version !== constructionFenceStageVersion) ||
+        version !== terrainRunRoadStageVersion && version !== terrainDeltaStageVersion && version !== constructionFenceStageVersion && version !== sharedRoadBankStageVersion) ||
         typeof raw !== 'string' || saveFingerprint(raw) !== checksum) return { state: 'invalid-stage' };
     const stage = JSON.parse(raw);
+    if(version===sharedRoadBankStageVersion){
+      const {encoding,sharedBanks,pack2Compacted,packed,constructionFence}=stage;
+      if(Object.keys(stage).length!==5||typeof pack2Compacted!=='boolean'||pack2Compacted===sharedBanks?.includes('pack2')||![terrainRunStageVersion,terrainRunRoadStageVersion].includes(encoding)||!Array.isArray(sharedBanks)||!sharedBanks.length||new Set(sharedBanks).size!==sharedBanks.length||sharedBanks.some(k=>!sharedRoadBankKeys.includes(k)||!Object.hasOwn(packed?.before??{},k)||Object.hasOwn(packed?.staged??{},k))||packed?.format!==roadStageVersion||typeof constructionFence!=='boolean'||constructionFence!==Object.hasOwn(packed.before,'constructionFence'))throw Error('Invalid shared road banks');
+      if(pack2Compacted){
+        const prior=packed.before.pack2[0];
+        packed.before.pack2[2]=unpackBaseSpan(prior,packed.before.pack2[2]);
+        packed.staged.pack2[0]=unpackBaseSpan(prior,packed.staged.pack2[0]);
+        packed.staged.pack2[2]=unpackBaseSpan(prior,packed.staged.pack2[2]);
+        packed.before.pack2=expandBase(packed.before.pack2);
+        packed.staged.pack2=expandBase(packed.staged.pack2,prior);
+      }
+      for(const k of sharedBanks)packed.staged[k]=structuredClone(packed.before[k]);
+      return {state:'verified',stage:unpackTerrainRunStage(packed,encoding,constructionFence)};
+    }
     if (version === constructionFenceStageVersion) {
       const { encoding, packed } = stage;
       if (Object.keys(stage).length !== 2 || !packed?.before) throw Error('Invalid construction fence stage');
@@ -558,3 +599,5 @@ export function repairVillagePlacementStage(storage, record, expectedScope, hasW
     authoredTerrain,
     paving: isVillagePavingStage(result.stage) });
 }
+
+
