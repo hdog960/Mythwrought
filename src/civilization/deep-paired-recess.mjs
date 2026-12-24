@@ -1,6 +1,6 @@
 /** A deeper paired front aperture retains its authored north entry and two-column throat. */
 export function sourcePairedRecess(blueprint) {
-  if(!['greenhouse','bathhouse'].includes(blueprint?.category)||!Array.isArray(blueprint.placements)||!Array.isArray(blueprint.walkable))return null;
+  if(!['greenhouse','bathhouse','farm-barn'].includes(blueprint?.category)||!Array.isArray(blueprint.placements)||!Array.isArray(blueprint.walkable))return null;
   const doors=blueprint.portals?.filter(p=>p.from==='outside');
   if(doors?.length!==1)return null;
   const p=doors[0],[x,y,z]=p.at??[];

@@ -11,3 +11,12 @@ test('authored three-deep paired entrance supports both lanes without changing l
  const opts={anchor:[17,3,3],depth:3,readBearing:()=>({topY:2,water:false}),isClear:()=>true};assert.equal(verifyDeepPairedTreads(opts).length,24);
  assert.equal(verifyDeepPairedTreads({...opts,isClear:([x,y,z])=>!(x===18&&y===4&&z===1)}),null);
 });
+
+test('farm barn paired aperture uses geometric proof, not a category veto',()=>{
+ const barn={...source,category:'farm-barn'};
+ assert.deepEqual(sourcePairedRecess(barn),{at,secondaryX:18,outerTreads:2});
+ assert.equal(deepPairedRecess(barn),null);
+ assert.equal(sourcePairedRecess({...barn,walkable:barn.walkable.filter(([x,,z])=>x!==18||z!==4)}),null);
+ assert.equal(sourcePairedRecess({...barn,placements:[...cells,{at:[17,2,3]}]}),null);
+ assert.equal(sourcePairedRecess({...barn,category:'house'}),null);
+});
