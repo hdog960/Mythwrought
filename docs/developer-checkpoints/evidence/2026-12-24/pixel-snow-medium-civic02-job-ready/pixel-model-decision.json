@@ -1,0 +1,192 @@
+{
+  "schema": "mythwrought.pixel.autonomous-stock-job.v1",
+  "startedUTC": "2026-12-24T15:33:09.118Z",
+  "model": "mythwrought-local-qwen:9b-16k",
+  "modelMs": 7928,
+  "facts": {
+    "schema": "mythwrought.pixel.authenticated-clerk-receiver.v1",
+    "source": {
+      "canonicalId": "r4:civic-hall:snow:medium:02",
+      "sourceVersion": "c1fe928013bd0cd646e7578335852b859d07b0551a7b56d0aef66cd0f7ec19bb",
+      "biome": "snow",
+      "placementSha256": "1190c3b74ea460f408e4c4b5b29718a799d59508f08822156c6f35d007c4c0aa"
+    },
+    "classification": "village",
+    "role": "municipal-clerk",
+    "receiverPresent": false,
+    "admitted": false,
+    "geometryUnchanged": true,
+    "requiresActualJobProof": true,
+    "doors": [
+      {
+        "at": [
+          23,
+          1,
+          18
+        ],
+        "closure": null,
+        "cells": [
+          {
+            "at": [
+              23,
+              3,
+              18
+            ],
+            "role": "beam",
+            "asset": "base:wood",
+            "facing": "north"
+          }
+        ]
+      },
+      {
+        "at": [
+          10,
+          1,
+          18
+        ],
+        "closure": null,
+        "cells": [
+          {
+            "at": [
+              10,
+              3,
+              18
+            ],
+            "role": "beam",
+            "asset": "base:wood",
+            "facing": "north"
+          }
+        ]
+      }
+    ],
+    "rooms": [
+      {
+        "kind": "meeting",
+        "access": [
+          17,
+          1,
+          17
+        ]
+      },
+      {
+        "kind": "administration",
+        "access": [
+          25,
+          1,
+          18
+        ]
+      },
+      {
+        "kind": "petition-aisle",
+        "access": [
+          6,
+          1,
+          17
+        ]
+      }
+    ]
+  },
+  "available": [
+    {
+      "id": "S1",
+      "seed": 1417612859,
+      "region": [
+        -1,
+        -4
+      ],
+      "center": [
+        -384,
+        -2688
+      ]
+    },
+    {
+      "id": "S2",
+      "seed": 1417612859,
+      "region": [
+        2,
+        -4
+      ],
+      "center": [
+        1873,
+        -2656
+      ]
+    },
+    {
+      "id": "S3",
+      "seed": 1417612859,
+      "region": [
+        -5,
+        0
+      ],
+      "center": [
+        -3518,
+        358
+      ]
+    },
+    {
+      "id": "S4",
+      "seed": 1417612859,
+      "region": [
+        -4,
+        -3
+      ],
+      "center": [
+        -2598,
+        -1919
+      ]
+    }
+  ],
+  "answer": {
+    "decision": "try",
+    "repair": "none",
+    "primary": "S1",
+    "fallback": "S2",
+    "reason": "source_clearance_valid"
+  },
+  "head": "ae8638e3f9a2f292a44f3d6fc68a6506182f633d",
+  "proofState": "halted-unverified",
+  "steps": [
+    {
+      "kind": "native",
+      "site": {
+        "id": "S1",
+        "seed": 1417612859,
+        "region": [
+          -1,
+          -4
+        ],
+        "center": [
+          -384,
+          -2688
+        ]
+      },
+      "elapsedMs": 16417,
+      "status": 0,
+      "error": null,
+      "nativeSha": "774b027ec11dc163796883f74b73ca71eb420561d1f13f7ddd98c5a2819e34a8",
+      "companionSha": "9de03b1fab271868f7dce5b88c2d7b1bee0b7a028090043a9a451426574e8b79"
+    },
+    {
+      "kind": "exact-source-row",
+      "sha": "8491fc93ae57eacc35c063b3253afea3d5da76a4e0a0d539ad3e81721cdc4ad5"
+    },
+    {
+      "kind": "route",
+      "pairPin": "79f9f68559e9b23821ba8e22fec28e534f8b9c3b8c613ce47a0a968025840832",
+      "roleRoute": 10
+    },
+    {
+      "kind": "candidate-only",
+      "candidateResult": {
+        "candidateVersions": 1,
+        "geometryReads": 1,
+        "decisionSha256": "1bc0edee0c5a21313d0a7e6231286764ab26e2da5565e8b8065c053bb2b8ff8a"
+      }
+    }
+  ],
+  "noExternalModelUsage": true,
+  "ownerVerificationPending": true,
+  "admitted": false,
+  "failure": "EISDIR: illegal operation on a directory, read",
+  "failedUTC": "2026-12-24T15:33:38.956Z"
+}
