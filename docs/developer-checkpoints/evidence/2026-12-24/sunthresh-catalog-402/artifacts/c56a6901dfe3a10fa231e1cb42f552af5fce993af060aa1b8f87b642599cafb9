@@ -1,0 +1,188 @@
+{
+  "ok": true,
+  "metrics": {
+    "poses": 37,
+    "columns": 3162,
+    "bearingRequests": 276313,
+    "supported": 12,
+    "scored": 4,
+    "checks": 1,
+    "waterColumns": 2359,
+    "refusals": {
+      "known-contact-conflict": 13,
+      "no-dry-paired-tread": 12
+    },
+    "detour": {
+      "natural": 1,
+      "scored": 0,
+      "checks": 0
+    },
+    "coarseParcelRefusals": 6551,
+    "coarseParcelSurvivors": 2858,
+    "sampledColumns": 1176,
+    "sampleSurvivors": 2551,
+    "sparseRankedPoses": 2858,
+    "sparseUnvisitedPoses": 0,
+    "supportSamples": [
+      {
+        "x": -2092,
+        "z": 2027,
+        "min": 6,
+        "max": 11,
+        "front": 9,
+        "landing": 9,
+        "lowest": 8,
+        "highest": 9
+      },
+      {
+        "x": -2091,
+        "z": 2027,
+        "min": 6,
+        "max": 11,
+        "front": 9,
+        "landing": 9,
+        "lowest": 8,
+        "highest": 9
+      },
+      {
+        "x": -2090,
+        "z": 2029,
+        "min": 6,
+        "max": 12,
+        "front": 9,
+        "landing": 9,
+        "lowest": 8,
+        "highest": 9
+      }
+    ],
+    "rankMs": 629,
+    "caveRepairColumns": 10,
+    "brushHintColumns": 0,
+    "rankTranches": 1,
+    "receiverMs": 5080
+  },
+  "planSha256": "407fa17f6c2bbcb1681078e4492931cec5362e19871c3d49c6c19ece1cc8f390",
+  "pendingIntrinsic": {
+    "sha256": "81e2282a34d006583ba79480227ed0b2bb4e2a4c5b83244e5f4ea873a13de124",
+    "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "settlement": "village"
+  },
+  "pairSha256": "f16a008a9b37ce1cbd3cb8bcb17f478529d3ff5a88705721bf63e1cb71139d49",
+  "proposal": {
+    "kind": "mythwrought.settlement-prestige.v1",
+    "scope": {
+      "site": "civ:surface-v1:1417612859:-3:2",
+      "seed": 1417612859,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "beforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+    "original": {
+      "canonicalId": "r1:farm-barn:desert:small:003",
+      "sourceVersion": "74ccd63a9e632fe678706375a754642fbe86c92ec89e8d20410d8f72ebc0b077"
+    },
+    "pose": {
+      "origin": [
+        -2092,
+        8,
+        2027
+      ],
+      "turns": 0
+    },
+    "road": {
+      "route": [
+        [
+          -2082,
+          10,
+          2024
+        ],
+        [
+          -2082,
+          10,
+          2023
+        ],
+        [
+          -2082,
+          10,
+          2022
+        ],
+        [
+          -2082,
+          10,
+          2021
+        ],
+        [
+          -2082,
+          10,
+          2020
+        ]
+      ],
+      "cells": [
+        {
+          "at": [
+            -2082,
+            9,
+            2023
+          ],
+          "prior": 257,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            -2082,
+            9,
+            2022
+          ],
+          "prior": 257,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            -2082,
+            9,
+            2021
+          ],
+          "prior": 257,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        }
+      ]
+    },
+    "approach": [
+      [
+        -2082,
+        9,
+        2026
+      ],
+      [
+        -2082,
+        10,
+        2025
+      ],
+      [
+        -2082,
+        10,
+        2024
+      ]
+    ]
+  },
+  "inputSha256": "8fedcda09807547bf5291116f541676b27bd3e3e2738cd86c992a1d6ffdf1303",
+  "beforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+  "source": {
+    "canonicalId": "r1:farm-barn:desert:small:003",
+    "sourceVersion": "74ccd63a9e632fe678706375a754642fbe86c92ec89e8d20410d8f72ebc0b077",
+    "placementContractSha256": "f8251ca4c71ebde8b7c6b2ba1a8ba5101b88289b36634ba2a87bad1595d45237"
+  },
+  "siteSha256": "5090bfa4874993caabc9ad75088fe77a4b61d74f374978352c236fd87551b464",
+  "sourceUnchanged": true,
+  "milliseconds": 13377,
+  "authority": "detached-only",
+  "admitted": false
+}

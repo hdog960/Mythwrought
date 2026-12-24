@@ -1,0 +1,662 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1417612859:-3:2",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:farm-barn:desert:small:003",
+    "sourceVersion": "74ccd63a9e632fe678706375a754642fbe86c92ec89e8d20410d8f72ebc0b077",
+    "origin": [
+      -2092,
+      8,
+      2027
+    ],
+    "turns": 0
+  },
+  "source": "r1:farm-barn:desert:small:003",
+  "sourceVersion": "74ccd63a9e632fe678706375a754642fbe86c92ec89e8d20410d8f72ebc0b077",
+  "pairSha256": "f16a008a9b37ce1cbd3cb8bcb17f478529d3ff5a88705721bf63e1cb71139d49",
+  "manifestSha256": "62c81f4452e576bbfc22838fbcb634207c8a31f87b2d6389e04ca6ce4ce41015",
+  "nativeWorkers": [
+    {
+      "contract": {
+        "key": "r1-farm-barn-desert-small-003",
+        "canonicalId": "r1:farm-barn:desert:small:003",
+        "sourceVersion": "74ccd63a9e632fe678706375a754642fbe86c92ec89e8d20410d8f72ebc0b077",
+        "turns": 0,
+        "extents": {
+          "x": 44,
+          "z": 41
+        },
+        "building": "Sunthresh Forked Grain Barn",
+        "displayName": "Sunthresh Forked Grain Barn Barn Worker",
+        "occupation": "barn-worker",
+        "appearance": "aw:seed-trader",
+        "routeOffset": [
+          [
+            11.5,
+            1,
+            19.5
+          ],
+          [
+            11.5,
+            1,
+            18.5
+          ],
+          [
+            11.5,
+            1,
+            17.5
+          ],
+          [
+            11.5,
+            1,
+            16.5
+          ],
+          [
+            11.5,
+            1,
+            15.5
+          ],
+          [
+            11.5,
+            1,
+            14.5
+          ],
+          [
+            11.5,
+            1,
+            13.5
+          ],
+          [
+            11.5,
+            1,
+            12.5
+          ],
+          [
+            11.5,
+            1,
+            11.5
+          ],
+          [
+            11.5,
+            1,
+            10.5
+          ],
+          [
+            11.5,
+            1,
+            9.5
+          ],
+          [
+            11.5,
+            1,
+            8.5
+          ]
+        ],
+        "publicCell": [
+          10,
+          1,
+          8
+        ],
+        "floor": 3,
+        "publicShift": 0,
+        "intents": {
+          "travel": [
+            "walk-to-grain-reception",
+            "return-to-grain-store"
+          ],
+          "rest": [
+            "attend-grain-reception",
+            "work-in-grain-store"
+          ]
+        },
+        "stockPolicyRevision": "adventure:ad6:r1-farm-barn-desert-small-003-grain-v1"
+      },
+      "route": [
+        [
+          -2080.5,
+          9,
+          2046.5
+        ],
+        [
+          -2080.5,
+          9,
+          2045.5
+        ],
+        [
+          -2080.5,
+          9,
+          2044.5
+        ],
+        [
+          -2080.5,
+          9,
+          2043.5
+        ],
+        [
+          -2080.5,
+          9,
+          2042.5
+        ],
+        [
+          -2080.5,
+          9,
+          2041.5
+        ],
+        [
+          -2080.5,
+          9,
+          2040.5
+        ],
+        [
+          -2080.5,
+          9,
+          2039.5
+        ],
+        [
+          -2080.5,
+          9,
+          2038.5
+        ],
+        [
+          -2080.5,
+          9,
+          2037.5
+        ],
+        [
+          -2080.5,
+          9,
+          2036.5
+        ],
+        [
+          -2080.5,
+          9,
+          2035.5
+        ]
+      ],
+      "publicCell": [
+        -2082,
+        9,
+        2035
+      ]
+    }
+  ],
+  "role": {
+    "key": "r1-farm-barn-desert-small-003",
+    "canonicalId": "r1:farm-barn:desert:small:003",
+    "sourceVersion": "74ccd63a9e632fe678706375a754642fbe86c92ec89e8d20410d8f72ebc0b077",
+    "turns": 0,
+    "extents": {
+      "x": 44,
+      "z": 41
+    },
+    "building": "Sunthresh Forked Grain Barn",
+    "displayName": "Sunthresh Forked Grain Barn Barn Worker",
+    "occupation": "barn-worker",
+    "appearance": "aw:seed-trader",
+    "routeOffset": [
+      [
+        11.5,
+        1,
+        19.5
+      ],
+      [
+        11.5,
+        1,
+        18.5
+      ],
+      [
+        11.5,
+        1,
+        17.5
+      ],
+      [
+        11.5,
+        1,
+        16.5
+      ],
+      [
+        11.5,
+        1,
+        15.5
+      ],
+      [
+        11.5,
+        1,
+        14.5
+      ],
+      [
+        11.5,
+        1,
+        13.5
+      ],
+      [
+        11.5,
+        1,
+        12.5
+      ],
+      [
+        11.5,
+        1,
+        11.5
+      ],
+      [
+        11.5,
+        1,
+        10.5
+      ],
+      [
+        11.5,
+        1,
+        9.5
+      ],
+      [
+        11.5,
+        1,
+        8.5
+      ]
+    ],
+    "publicCell": [
+      10,
+      1,
+      8
+    ],
+    "floor": 3,
+    "publicShift": 0,
+    "intents": {
+      "travel": [
+        "walk-to-grain-reception",
+        "return-to-grain-store"
+      ],
+      "rest": [
+        "attend-grain-reception",
+        "work-in-grain-store"
+      ]
+    },
+    "stockPolicyRevision": "adventure:ad6:r1-farm-barn-desert-small-003-grain-v1"
+  },
+  "steps": [
+    {
+      "phase": "exact source site, paved road and six owner banks loaded",
+      "elapsedMs": 17422
+    },
+    {
+      "phase": "authored grounded public counter and actual grain worker completed a real shift",
+      "elapsedMs": 46284
+    },
+    {
+      "phase": "normal Settings Save retained actual paid grain transaction and worker",
+      "elapsedMs": 48203
+    },
+    {
+      "phase": "actual stopped-origin offline worker, paid ledger and owner banks restored",
+      "elapsedMs": 55103
+    }
+  ],
+  "errors": [],
+  "candidateOnly": true,
+  "admitted": false,
+  "warmOwners": {
+    "receipt": {
+      "placementSha256": "345a979d7d39ea0b075d91ce239834debb2b25a026a60cd2bf5f92b006b5043c",
+      "pavedStageSha256": "b568f5ef0e85367feb4388684a85d120b18871c3cd6362126ef4bd417de42930",
+      "plots": [
+        {
+          "canonicalId": "r1:farm-barn:desert:small:003",
+          "sourceVersion": "74ccd63a9e632fe678706375a754642fbe86c92ec89e8d20410d8f72ebc0b077",
+          "origin": [
+            -2092,
+            8,
+            2027
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          -2087,
+          9,
+          2039
+        ],
+        "asset": "pack4:057",
+        "id": 170
+      },
+      {
+        "at": [
+          -2076,
+          9,
+          2032
+        ],
+        "asset": "pack4:058",
+        "id": 171
+      },
+      {
+        "at": [
+          -2087,
+          9,
+          2049
+        ],
+        "asset": "pack4:059",
+        "id": 172
+      },
+      {
+        "at": [
+          -2071,
+          9,
+          2050
+        ],
+        "asset": "pack4:059",
+        "id": 172
+      },
+      {
+        "at": [
+          -2056,
+          9,
+          2043
+        ],
+        "asset": "pack4:057",
+        "id": 170
+      },
+      {
+        "at": [
+          -2083,
+          9,
+          2061
+        ],
+        "asset": "pack4:057",
+        "id": 170
+      },
+      {
+        "at": [
+          -2076,
+          9,
+          2054
+        ],
+        "asset": "pack4:057",
+        "id": 170
+      },
+      {
+        "at": [
+          -2056,
+          9,
+          2058
+        ],
+        "asset": "pack4:058",
+        "id": 171
+      },
+      {
+        "at": [
+          -2065,
+          9,
+          2045
+        ],
+        "asset": "live:stone",
+        "id": 3
+      },
+      {
+        "at": [
+          -2064,
+          9,
+          2045
+        ],
+        "asset": "live:stone",
+        "id": 3
+      },
+      {
+        "at": [
+          -2063,
+          9,
+          2045
+        ],
+        "asset": "live:stone",
+        "id": 3
+      },
+      {
+        "at": [
+          -2065,
+          9,
+          2046
+        ],
+        "asset": "live:stone",
+        "id": 3
+      },
+      {
+        "at": [
+          -2064,
+          9,
+          2046
+        ],
+        "asset": "live:stone",
+        "id": 3
+      },
+      {
+        "at": [
+          -2063,
+          9,
+          2046
+        ],
+        "asset": "live:stone",
+        "id": 3
+      }
+    ],
+    "banks": {
+      "base": "8f7e561f7e53efc2ee8b9e01fbb6a48f0edf0c6b769cccb75452f2141d6cf32e",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "6ba4ab3a3d3345dda84cfb25c621f152d18f3b2f26906cc2048074a4cacb7707",
+      "manual14": "73d6c1d663ef2b7434bf97742cdc63fcee297feb55771271439bc65f54f49c04",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "af02d418412185f3ea915e00144806945d127a7dd3061644d3411aa1ac061274"
+    }
+  },
+  "barnStance": {
+    "x": -2081.5,
+    "z": 2035.5,
+    "feet": 9.001601743,
+    "yaw": 3.141592653589793,
+    "seed": 1417612859,
+    "creative": false,
+    "onGround": true
+  },
+  "barnWorkday": {
+    "id": "civ:surface-v1:1417612859:-3:2:r1-farm-barn-desert-small-003:barn-worker",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "attend-grain-reception",
+    "restored": false,
+    "completedCycles": 1,
+    "actor": {
+      "id": "mob-ng0d2z-1",
+      "position": [
+        -2080.5,
+        9,
+        2035.6141640291798
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "grain": {
+    "restock": {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r1:farm-barn:desert:small:003",
+      "itemId": "artifice:material:threshed-grain",
+      "cycle": 1,
+      "quantity": 1
+    },
+    "account": {
+      "wallet": 880,
+      "funds": 1120,
+      "stock": 0,
+      "revision": 2,
+      "lastSupplyCycle": 1
+    },
+    "purchase": {
+      "revision": 6,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "civ:commerce:action",
+        "sourceRevision": "0",
+        "attemptId": "b9a677a3-e398-4a02-b10c-2e729af58d84:action",
+        "expectedRevision": 5,
+        "evidence": "{\"scope\":{\"worldId\":\"world:1417612859:civ:surface-v1:1417612859:-3:2\",\"profileId\":\"mythwrought-world-ascension-v120\",\"generation\":\"combined-civ-placement-v1\",\"actorId\":\"civ-builder\"},\"attemptId\":\"b9a677a3-e398-4a02-b10c-2e729af58d84:action\",\"itemId\":\"artifice:material:threshed-grain\",\"merchantId\":\"r1:farm-barn:desert:small:003\",\"side\":\"buy\",\"quantity\":1,\"expectedAggregateRevision\":5,\"expectedStockRevision\":1,\"expectedCatalogRevision\":\"civ:r1-farm-barn-desert-small-003:wares-v1\",\"expectedValuationRevision\":\"adventure:ad5:r1-farm-barn-desert-small-003-v1\",\"expectedStockPolicyRevision\":\"adventure:ad6:r1-farm-barn-desert-small-003-grain-v1\",\"expectedCurrencyRef\":\"adventure:coin\",\"expectedTotalUnits\":120}"
+      },
+      "claim": "b9a677a3-e398-4a02-b10c-2e729af58d84:action",
+      "outcome": "{\"kind\":\"adventure-trade\",\"pendingRevision\":\"b9a677a3-e398-4a02-b10c-2e729af58d84\",\"quoteId\":\"b9a677a3-e398-4a02-b10c-2e729af58d84\",\"merchantId\":\"r1:farm-barn:desert:small:003\",\"itemId\":\"artifice:material:threshed-grain\",\"side\":\"buy\",\"quantity\":1,\"currencyRef\":\"adventure:coin\",\"totalUnits\":120}"
+    },
+    "quote": "Commerce\nClose\nBuy Threshed Grain\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+    "actual": {
+      "kind": "adventure-trade",
+      "pendingRevision": "b9a677a3-e398-4a02-b10c-2e729af58d84",
+      "quoteId": "b9a677a3-e398-4a02-b10c-2e729af58d84",
+      "merchantId": "r1:farm-barn:desert:small:003",
+      "itemId": "artifice:material:threshed-grain",
+      "side": "buy",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 120
+    }
+  },
+  "saved": "World edits verified and saved",
+  "paidLedgerSha256": "95ddf8566cc9fb8c55404159abe40ff27dd700a099eaf383f504b8c2c9c7eb1d",
+  "cold": {
+    "originState": "ECONNREFUSED",
+    "workdaySha256": "9089976db091e5560ce08ae33278550c8fc67afc020c1e0ab9842956c9c0d0ac",
+    "ledgerSha256": "95ddf8566cc9fb8c55404159abe40ff27dd700a099eaf383f504b8c2c9c7eb1d",
+    "sameWorker": true,
+    "exactOwners": true,
+    "offline": true,
+    "glError": 0,
+    "contextLost": false
+  },
+  "verified": true,
+  "jobReady": true,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:56942",
+    "profileAbsentMs": 1798146022290,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798146022641,
+        "requests": [
+          {
+            "requestId": "A359EDB4D0690FB6F54E69CECA438CB8",
+            "method": "GET",
+            "url": "http://127.0.0.1:56942/preboot",
+            "ms": 1798146022650
+          },
+          {
+            "requestId": "31597D8EF552795C7F14FD9C194A7565",
+            "method": "GET",
+            "url": "http://127.0.0.1:56942/?alpha-preview",
+            "ms": 1798146032135
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "A359EDB4D0690FB6F54E69CECA438CB8",
+            "url": "http://127.0.0.1:56942/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798146022664
+          },
+          {
+            "requestId": "31597D8EF552795C7F14FD9C194A7565",
+            "url": "http://127.0.0.1:56942/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798146032137
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:56942/preboot",
+            "ms": 1798146022667
+          },
+          {
+            "url": "http://127.0.0.1:56942/?alpha-preview",
+            "ms": 1798146032139
+          }
+        ],
+        "closedMs": 1798146070667,
+        "sessions": [
+          {
+            "name": "Session_13442619624998001",
+            "bytes": 12309,
+            "sha256": "b97d9f7adacf6df682591db78a9c60bd216277e3d4743e1871568c2a2f1c7e8f",
+            "createdMs": 1798146024997.6372,
+            "modifiedMs": 1798146070518.4272,
+            "visits": [
+              "http://127.0.0.1:56942/preboot",
+              "http://127.0.0.1:56942/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798146071000,
+        "requests": [
+          {
+            "requestId": "9DDF9930CB77F76C5A2016DE6A41B8C4",
+            "method": "GET",
+            "url": "http://127.0.0.1:56942/?alpha-preview",
+            "ms": 1798146071007
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "9DDF9930CB77F76C5A2016DE6A41B8C4",
+            "url": "http://127.0.0.1:56942/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798146071020
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:56942/?alpha-preview",
+            "ms": 1798146071022
+          }
+        ],
+        "closedMs": 1798146077572,
+        "sessions": [
+          {
+            "name": "Session_13442619624998001",
+            "bytes": 12309,
+            "sha256": "b97d9f7adacf6df682591db78a9c60bd216277e3d4743e1871568c2a2f1c7e8f",
+            "createdMs": 1798146024997.6372,
+            "modifiedMs": 1798146070518.4272,
+            "visits": [
+              "http://127.0.0.1:56942/preboot",
+              "http://127.0.0.1:56942/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442619673376374",
+            "bytes": 10612,
+            "sha256": "83c4ae442a93bd9bf37c18ea107cb97d5c32807237d6aa5f6d4a6bbef4afe9c6",
+            "createdMs": 1798146073375.7634,
+            "modifiedMs": 1798146077423.6792,
+            "visits": [
+              "http://127.0.0.1:56942/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "7b60a888ce58e663e628469ea1cd4a6e3315a321b5cc75943665dc5ad21f5e71"
+      }
+    ]
+  },
+  "wallSeconds": 55.2881937
+}

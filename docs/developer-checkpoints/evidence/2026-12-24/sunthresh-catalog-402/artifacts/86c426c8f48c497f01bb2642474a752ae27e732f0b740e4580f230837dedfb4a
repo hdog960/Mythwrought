@@ -1,0 +1,645 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:167826651:-1:-3",
+    "seed": 167826651,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:farm-barn:desert:small:003",
+    "sourceVersion": "74ccd63a9e632fe678706375a754642fbe86c92ec89e8d20410d8f72ebc0b077",
+    "origin": [
+      -537,
+      8,
+      -1603
+    ],
+    "turns": 0
+  },
+  "source": "r1:farm-barn:desert:small:003",
+  "sourceVersion": "74ccd63a9e632fe678706375a754642fbe86c92ec89e8d20410d8f72ebc0b077",
+  "pairSha256": "a0d878b55d43872ac7e5682c7fcf05f727d1aa5dccf2de13c3a2c2d02a4de199",
+  "manifestSha256": "62c81f4452e576bbfc22838fbcb634207c8a31f87b2d6389e04ca6ce4ce41015",
+  "nativeWorkers": [
+    {
+      "contract": {
+        "key": "r1-farm-barn-desert-small-003",
+        "canonicalId": "r1:farm-barn:desert:small:003",
+        "sourceVersion": "74ccd63a9e632fe678706375a754642fbe86c92ec89e8d20410d8f72ebc0b077",
+        "turns": 0,
+        "extents": {
+          "x": 44,
+          "z": 41
+        },
+        "building": "Sunthresh Forked Grain Barn",
+        "displayName": "Sunthresh Forked Grain Barn Barn Worker",
+        "occupation": "barn-worker",
+        "appearance": "aw:seed-trader",
+        "routeOffset": [
+          [
+            11.5,
+            1,
+            19.5
+          ],
+          [
+            11.5,
+            1,
+            18.5
+          ],
+          [
+            11.5,
+            1,
+            17.5
+          ],
+          [
+            11.5,
+            1,
+            16.5
+          ],
+          [
+            11.5,
+            1,
+            15.5
+          ],
+          [
+            11.5,
+            1,
+            14.5
+          ],
+          [
+            11.5,
+            1,
+            13.5
+          ],
+          [
+            11.5,
+            1,
+            12.5
+          ],
+          [
+            11.5,
+            1,
+            11.5
+          ],
+          [
+            11.5,
+            1,
+            10.5
+          ],
+          [
+            11.5,
+            1,
+            9.5
+          ],
+          [
+            11.5,
+            1,
+            8.5
+          ]
+        ],
+        "publicCell": [
+          10,
+          1,
+          8
+        ],
+        "floor": 3,
+        "publicShift": 0,
+        "intents": {
+          "travel": [
+            "walk-to-grain-reception",
+            "return-to-grain-store"
+          ],
+          "rest": [
+            "attend-grain-reception",
+            "work-in-grain-store"
+          ]
+        },
+        "stockPolicyRevision": "adventure:ad6:r1-farm-barn-desert-small-003-grain-v1"
+      },
+      "route": [
+        [
+          -525.5,
+          9,
+          -1583.5
+        ],
+        [
+          -525.5,
+          9,
+          -1584.5
+        ],
+        [
+          -525.5,
+          9,
+          -1585.5
+        ],
+        [
+          -525.5,
+          9,
+          -1586.5
+        ],
+        [
+          -525.5,
+          9,
+          -1587.5
+        ],
+        [
+          -525.5,
+          9,
+          -1588.5
+        ],
+        [
+          -525.5,
+          9,
+          -1589.5
+        ],
+        [
+          -525.5,
+          9,
+          -1590.5
+        ],
+        [
+          -525.5,
+          9,
+          -1591.5
+        ],
+        [
+          -525.5,
+          9,
+          -1592.5
+        ],
+        [
+          -525.5,
+          9,
+          -1593.5
+        ],
+        [
+          -525.5,
+          9,
+          -1594.5
+        ]
+      ],
+      "publicCell": [
+        -527,
+        9,
+        -1595
+      ]
+    }
+  ],
+  "role": {
+    "key": "r1-farm-barn-desert-small-003",
+    "canonicalId": "r1:farm-barn:desert:small:003",
+    "sourceVersion": "74ccd63a9e632fe678706375a754642fbe86c92ec89e8d20410d8f72ebc0b077",
+    "turns": 0,
+    "extents": {
+      "x": 44,
+      "z": 41
+    },
+    "building": "Sunthresh Forked Grain Barn",
+    "displayName": "Sunthresh Forked Grain Barn Barn Worker",
+    "occupation": "barn-worker",
+    "appearance": "aw:seed-trader",
+    "routeOffset": [
+      [
+        11.5,
+        1,
+        19.5
+      ],
+      [
+        11.5,
+        1,
+        18.5
+      ],
+      [
+        11.5,
+        1,
+        17.5
+      ],
+      [
+        11.5,
+        1,
+        16.5
+      ],
+      [
+        11.5,
+        1,
+        15.5
+      ],
+      [
+        11.5,
+        1,
+        14.5
+      ],
+      [
+        11.5,
+        1,
+        13.5
+      ],
+      [
+        11.5,
+        1,
+        12.5
+      ],
+      [
+        11.5,
+        1,
+        11.5
+      ],
+      [
+        11.5,
+        1,
+        10.5
+      ],
+      [
+        11.5,
+        1,
+        9.5
+      ],
+      [
+        11.5,
+        1,
+        8.5
+      ]
+    ],
+    "publicCell": [
+      10,
+      1,
+      8
+    ],
+    "floor": 3,
+    "publicShift": 0,
+    "intents": {
+      "travel": [
+        "walk-to-grain-reception",
+        "return-to-grain-store"
+      ],
+      "rest": [
+        "attend-grain-reception",
+        "work-in-grain-store"
+      ]
+    },
+    "stockPolicyRevision": "adventure:ad6:r1-farm-barn-desert-small-003-grain-v1"
+  },
+  "steps": [
+    {
+      "phase": "actual authored live structural blocks and exact original roof occupancy confirmed",
+      "elapsedMs": 18680
+    },
+    {
+      "phase": "genuine grounded facade, signed road approach and near interior captured for owner review; no paid job replay",
+      "elapsedMs": 20768
+    }
+  ],
+  "errors": [],
+  "candidateOnly": true,
+  "admitted": false,
+  "warmOwners": {
+    "receipt": {
+      "placementSha256": "3d622b6bc0c7e4a40d6b34fb631d950d3b337c794c6431fae3b156f96686ea0a",
+      "pavedStageSha256": "704e4e204516e610322607bdcb1ac6fcfa790bccea247ee36eca34a70936a9d9",
+      "plots": [
+        {
+          "canonicalId": "r1:farm-barn:desert:small:003",
+          "sourceVersion": "74ccd63a9e632fe678706375a754642fbe86c92ec89e8d20410d8f72ebc0b077",
+          "origin": [
+            -537,
+            8,
+            -1603
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          -532,
+          9,
+          -1591
+        ],
+        "asset": "pack4:057",
+        "id": 170
+      },
+      {
+        "at": [
+          -521,
+          9,
+          -1598
+        ],
+        "asset": "pack4:058",
+        "id": 171
+      },
+      {
+        "at": [
+          -532,
+          9,
+          -1581
+        ],
+        "asset": "pack4:059",
+        "id": 172
+      },
+      {
+        "at": [
+          -516,
+          9,
+          -1580
+        ],
+        "asset": "pack4:059",
+        "id": 172
+      },
+      {
+        "at": [
+          -501,
+          9,
+          -1587
+        ],
+        "asset": "pack4:057",
+        "id": 170
+      },
+      {
+        "at": [
+          -528,
+          9,
+          -1569
+        ],
+        "asset": "pack4:057",
+        "id": 170
+      },
+      {
+        "at": [
+          -521,
+          9,
+          -1576
+        ],
+        "asset": "pack4:057",
+        "id": 170
+      },
+      {
+        "at": [
+          -501,
+          9,
+          -1572
+        ],
+        "asset": "pack4:058",
+        "id": 171
+      },
+      {
+        "at": [
+          -510,
+          9,
+          -1585
+        ],
+        "asset": "live:stone",
+        "id": 3
+      },
+      {
+        "at": [
+          -509,
+          9,
+          -1585
+        ],
+        "asset": "live:stone",
+        "id": 3
+      },
+      {
+        "at": [
+          -508,
+          9,
+          -1585
+        ],
+        "asset": "live:stone",
+        "id": 3
+      },
+      {
+        "at": [
+          -510,
+          9,
+          -1584
+        ],
+        "asset": "live:stone",
+        "id": 3
+      },
+      {
+        "at": [
+          -509,
+          9,
+          -1584
+        ],
+        "asset": "live:stone",
+        "id": 3
+      },
+      {
+        "at": [
+          -508,
+          9,
+          -1584
+        ],
+        "asset": "live:stone",
+        "id": 3
+      }
+    ],
+    "banks": {
+      "base": "c24dd58ab49b825b33862bba76809abd3b913d1e74d9fc16f3f214dcd0a0f4d4",
+      "profile": "0ea9f92ef256038645acc8099f30bf01102dc2b3b9a9cfd891ec0cd478f5e22a",
+      "pack2": "6d28fbd0b329cbb356a50bf315792607ac050a922d3b03d6cba4442b0ddd8464",
+      "manual14": "4f2ad59fb76402804372f49a59db0afcad91557ad911e5e793fceffa1dde166f",
+      "pack5": "2172d3cf879c17ef3dd6d724c4577fec0a7866111ac1da45b5bdc1f2ecca2e8a",
+      "pack3": "02a1bc3d3724350d94fc016d881b16038b035aa013871229721dcb38c01c7ada"
+    }
+  },
+  "occupancy": {
+    "count": 842,
+    "roof": 0,
+    "failures": [],
+    "ok": true
+  },
+  "roof": {
+    "count": 836,
+    "sha256": "e5b551a51e57033175a18c39f30b71fe09d9fbeaccd7f7abab07128e3a1da590",
+    "actualSha256": "e5b551a51e57033175a18c39f30b71fe09d9fbeaccd7f7abab07128e3a1da590"
+  },
+  "facadeAttempts": [
+    {
+      "stand": [
+        -515,
+        9,
+        -1620
+      ],
+      "target": [
+        -515,
+        13,
+        -1599.5
+      ],
+      "pose": {
+        "x": -514.5,
+        "z": -1619.5,
+        "feet": 9.001535642,
+        "yaw": -0.02499479361892016,
+        "seed": 167826651,
+        "creative": false,
+        "onGround": true
+      },
+      "witness": {
+        "ready": true,
+        "reason": "capture-for-review",
+        "expected": [
+          "-33,-100"
+        ],
+        "offscreen": [],
+        "ineligible": [],
+        "missing": [],
+        "pending": [],
+        "notDrawn": [],
+        "aimError": {
+          "yaw": 0,
+          "pitch": 0
+        },
+        "legal": true,
+        "aimed": true,
+        "fresh": true,
+        "healthy": true,
+        "frame": 59
+      },
+      "image": "752d65e36bd9b552c495eec6b4cf561a27ce725dcd260ae300cc25dccf90df44",
+      "anchorCount": 16
+    }
+  ],
+  "facade": {
+    "stand": [
+      -515,
+      9,
+      -1620
+    ],
+    "target": [
+      -515,
+      13,
+      -1599.5
+    ],
+    "pose": {
+      "x": -514.5,
+      "z": -1619.5,
+      "feet": 9.001535642,
+      "yaw": -0.02499479361892016,
+      "seed": 167826651,
+      "creative": false,
+      "onGround": true
+    },
+    "witness": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "-33,-100"
+      ],
+      "offscreen": [],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0,
+        "pitch": 0
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 59
+    },
+    "image": "752d65e36bd9b552c495eec6b4cf561a27ce725dcd260ae300cc25dccf90df44",
+    "anchorCount": 16
+  },
+  "street": {
+    "stand": [
+      -527,
+      9,
+      -1606
+    ],
+    "target": [
+      -526.5,
+      10.5,
+      -1599.5
+    ],
+    "pose": {
+      "x": -526.5,
+      "z": -1605.5,
+      "feet": 9.001601743,
+      "yaw": 0,
+      "seed": 167826651,
+      "creative": false,
+      "onGround": true
+    },
+    "witness": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "-33,-100",
+        "-34,-100"
+      ],
+      "offscreen": [],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0,
+        "pitch": 0.0013995882174083175
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 78
+    },
+    "image": "c4d032744366ce49f404bfe063a194d355170f27868e1936b48990ec02527d82",
+    "anchorCount": 45
+  },
+  "interior": {
+    "stand": [
+      -526,
+      9,
+      -1595
+    ],
+    "target": [
+      -526.5,
+      10.1,
+      -1594.5
+    ],
+    "pose": {
+      "x": -525.5,
+      "z": -1594.5,
+      "feet": 9.01,
+      "yaw": -1.5707963267948966,
+      "seed": 167826651,
+      "creative": false,
+      "onGround": true
+    },
+    "witness": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "-33,-100",
+        "-34,-100"
+      ],
+      "offscreen": [],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0,
+        "pitch": 0.00700850756848581
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 92
+    },
+    "image": "61f8587001d90ee4eecd5d43cfcb7403758c3c18d3cd9ded63d2d296f6b5d875",
+    "anchorCount": 237
+  },
+  "ok": true,
+  "wallSeconds": 20.9366704
+}

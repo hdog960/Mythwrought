@@ -1,0 +1,333 @@
+{
+  "ok": true,
+  "metrics": {
+    "poses": 12,
+    "columns": 2581,
+    "bearingRequests": 212561,
+    "supported": 4,
+    "scored": 4,
+    "checks": 1,
+    "waterColumns": 2361,
+    "refusals": {
+      "no-dry-paired-tread": 4,
+      "brush-only-bearing": 1,
+      "known-contact-conflict": 3
+    },
+    "detour": {
+      "natural": 0,
+      "scored": 0,
+      "checks": 0
+    },
+    "coarseParcelRefusals": 7056,
+    "coarseParcelSurvivors": 2353,
+    "sampleRefusals": [
+      {
+        "at": [
+          -594,
+          -1641
+        ],
+        "reason": "no-bearing"
+      },
+      {
+        "at": [
+          -594,
+          -1647
+        ],
+        "reason": "no-bearing"
+      },
+      {
+        "at": [
+          -594,
+          -1650
+        ],
+        "reason": "no-bearing"
+      },
+      {
+        "at": [
+          -594,
+          -1653
+        ],
+        "reason": "no-bearing"
+      },
+      {
+        "at": [
+          -495,
+          -1542
+        ],
+        "reason": "water",
+        "top": {
+          "y": 6,
+          "id": 76,
+          "below": 258,
+          "protected": false
+        }
+      }
+    ],
+    "sampledColumns": 1123,
+    "sampleSurvivors": 1335,
+    "sparseRankedPoses": 2353,
+    "sparseUnvisitedPoses": 0,
+    "unreadContactSamples": [
+      {
+        "at": [
+          -535,
+          null,
+          -1598
+        ],
+        "claimed": false,
+        "inside": true,
+        "native": null,
+        "treeProbe": false,
+        "caveProbe": false,
+        "brushOnly": true
+      }
+    ],
+    "supportSamples": [
+      {
+        "x": -537,
+        "z": -1604,
+        "min": 6,
+        "max": 9,
+        "front": 9,
+        "landing": 9,
+        "lowest": 8,
+        "highest": 9
+      },
+      {
+        "x": -537,
+        "z": -1624,
+        "min": 8,
+        "max": 10,
+        "front": 9,
+        "landing": 9,
+        "lowest": 8,
+        "highest": 9
+      },
+      {
+        "x": -537,
+        "z": -1625,
+        "min": 8,
+        "max": 10,
+        "front": 9,
+        "landing": 9,
+        "lowest": 8,
+        "highest": 9
+      }
+    ],
+    "rankMs": 694,
+    "caveRepairColumns": 35,
+    "brushHintColumns": 5,
+    "rankTranches": 1,
+    "receiverMs": 2178
+  },
+  "planSha256": "da3d1ea8429a3a363e3d5c049f5819a2217902e69a0fc38ad5096ad596059a24",
+  "pendingIntrinsic": {
+    "sha256": "59f26325da5e88b4ff6f69cde8f63698450ea44ef84449ec3a5221ccdd22cbe4",
+    "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "settlement": "village"
+  },
+  "pairSha256": "a0d878b55d43872ac7e5682c7fcf05f727d1aa5dccf2de13c3a2c2d02a4de199",
+  "proposal": {
+    "kind": "mythwrought.settlement-prestige.v1",
+    "scope": {
+      "site": "civ:surface-v1:167826651:-1:-3",
+      "seed": 167826651,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "beforeSha256": "2ec20cccf6c3f549d9547f5db2c0fdad001456de357892b34929962f7fce8265",
+    "original": {
+      "canonicalId": "r1:farm-barn:desert:small:003",
+      "sourceVersion": "74ccd63a9e632fe678706375a754642fbe86c92ec89e8d20410d8f72ebc0b077"
+    },
+    "pose": {
+      "origin": [
+        -537,
+        8,
+        -1603
+      ],
+      "turns": 0
+    },
+    "road": {
+      "route": [
+        [
+          -527,
+          9,
+          -1606
+        ],
+        [
+          -527,
+          9,
+          -1607
+        ],
+        [
+          -527,
+          9,
+          -1608
+        ],
+        [
+          -527,
+          9,
+          -1609
+        ],
+        [
+          -527,
+          9,
+          -1610
+        ]
+      ],
+      "cells": [
+        {
+          "at": [
+            -527,
+            8,
+            -1607
+          ],
+          "prior": 257,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            -527,
+            8,
+            -1608
+          ],
+          "prior": 257,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            -527,
+            8,
+            -1609
+          ],
+          "prior": 257,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        }
+      ]
+    },
+    "approach": [
+      [
+        -527,
+        9,
+        -1604
+      ],
+      [
+        -527,
+        9,
+        -1605
+      ],
+      [
+        -527,
+        9,
+        -1606
+      ]
+    ],
+    "caveBearingColumns": [
+      [
+        -534,
+        -1587
+      ],
+      [
+        -534,
+        -1586
+      ],
+      [
+        -534,
+        -1585
+      ],
+      [
+        -534,
+        -1584
+      ],
+      [
+        -534,
+        -1583
+      ],
+      [
+        -534,
+        -1582
+      ],
+      [
+        -534,
+        -1581
+      ],
+      [
+        -533,
+        -1587
+      ],
+      [
+        -533,
+        -1586
+      ],
+      [
+        -533,
+        -1585
+      ],
+      [
+        -533,
+        -1584
+      ],
+      [
+        -533,
+        -1583
+      ],
+      [
+        -533,
+        -1582
+      ],
+      [
+        -533,
+        -1581
+      ],
+      [
+        -532,
+        -1587
+      ],
+      [
+        -532,
+        -1586
+      ],
+      [
+        -532,
+        -1585
+      ],
+      [
+        -532,
+        -1584
+      ],
+      [
+        -532,
+        -1583
+      ],
+      [
+        -532,
+        -1582
+      ],
+      [
+        -532,
+        -1581
+      ]
+    ]
+  },
+  "inputSha256": "913e53a9635bcfe944172acb25dea5242358ba5b06c7dde22b5d5bc36ee13119",
+  "beforeSha256": "2ec20cccf6c3f549d9547f5db2c0fdad001456de357892b34929962f7fce8265",
+  "source": {
+    "canonicalId": "r1:farm-barn:desert:small:003",
+    "sourceVersion": "74ccd63a9e632fe678706375a754642fbe86c92ec89e8d20410d8f72ebc0b077",
+    "placementContractSha256": "f8251ca4c71ebde8b7c6b2ba1a8ba5101b88289b36634ba2a87bad1595d45237"
+  },
+  "siteSha256": "bb1c650abd9debb1b3a9673c7a693e969bad8e230180cd0df1828d864f7eeff0",
+  "sourceUnchanged": true,
+  "milliseconds": 11286,
+  "authority": "detached-only",
+  "admitted": false
+}
