@@ -70,3 +70,13 @@ test('only typed discovery details are exposed; failures publish no artifact',as
  assert.doesNotMatch(JSON.stringify(unknown),/private|secret|Users/);
  assert.deepEqual(await readdir(root),['worker.mjs']);
 });
+
+test('source qualification mismatch gives actionable typed reason, never raw source paths',async t=>{
+ const {root,worker}=await fixture(t);
+ const fresh=join(root,'typed-source-worker.mjs');
+ await writeFile(fresh,`process.send({phase:'verify-frozen-source'});process.send({sourceRefusal:{reasons:[{check:'scope',reason:'mode-changed',details:'C:/Users/private/secret'},{check:'subject',reason:'unknown-secret'}],stack:'secret'}});console.error('ERR_ASSERTION C:/Users/private/secret');process.exitCode=1;`);
+ const x=await runSupervisedInitialPrestige(['--deadline-ms=2500','request','pin',join(root,'typed-source')],{file:fresh});
+ assert.equal(x.state,'source-proof-refused');
+ assert.deepEqual(x.sourceRefusal,{reasons:[{check:'scope',reason:'mode-changed'}]});
+ assert.doesNotMatch(JSON.stringify(x),/private|Users|secret/);
+});

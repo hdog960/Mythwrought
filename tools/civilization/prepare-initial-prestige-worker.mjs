@@ -174,7 +174,10 @@ async function pendingSource(subject=source) {
     builder:await builderIdentity(builder),approvedBuilderHead:frozen.builderHead,
     reportBytes:await readFile(intrinsic),reportSha256:intrinsicPin,
     request:{canonicalId:id,sourceVersion:version,placementContractSha256:contractPin,turns:requestedTurn,mode:residential?'--selected-houses':'--selected-hearth-services'}});
-  assert.equal(evidence.decision,'reuse',JSON.stringify(evidence.reasons));
+  if(evidence.decision!=='reuse'){
+    await new Promise(done=>process.send({sourceRefusal:{reasons:evidence.reasons}},done));
+    throw Error('Pending original source proof refused');
+  }
   assert(Array.isArray(evidence.row.fixtureOverrides));
   if(staffedBath){const {workday}=evidence.row;assert(workday?.occupation==='bath-attendant'&&workday.derivedFromOriginalRooms&&workday.verifiedMovementTicks?.every(n=>n>0)&&workday.nativeBinding?.canonicalId===id&&workday.nativeBinding.sourceVersion===version,'requires exact native bath workday');}
   if(staffedBarn){

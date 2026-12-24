@@ -13,6 +13,17 @@ const bufferLimit=8*1024*1024;
 const discoveryCodes=new Set(['world-open-refused','wrong-world-generator','nonpristine-world','changed-six-banks',
  'no-stock-descriptor','wrong-descriptor-class-or-biome','biome-mismatch','center-water','center-bearing-missing',
  'insufficient-dry-bearing','excess-relief']);
+const sourceChecks=Object.freeze({
+ record:['unpinned-or-altered-report','foreign-record'],builder:['builder-changed','fixture-changed','builder-worktree-modified','builder-not-current-pin'],
+ scope:['mode-changed'],dependencies:['dependency-drift'],harness:['missing-harness-provenance','excluded-phase-loaded','harness-drift'],
+ runtime:['missing-runtime-provenance','runtime-changed'],subject:['no-exact-row','ambiguous-row','missing-or-ambiguous-residential-turn','unproven-residential-turn','not-passed'],
+ contract:['missing-requested-contract','contract-changed','missing-requested-orientation','orientation-changed'],
+});
+function sanitizedSourceRefusal(v){
+ if(!Array.isArray(v?.reasons))return null;
+ const reasons=v.reasons.slice(0,32).filter(r=>typeof r?.check==='string'&&Object.hasOwn(sourceChecks,r.check)&&sourceChecks[r.check].includes(r.reason)).map(({check,reason})=>({check,reason}));
+ return reasons.length?{reasons}:null;
+}
 const biomeNames=new Set(['temperate','desert','snow','enchanted-forest','mountain']);
 function sanitizedDiscoveryRefusal(value){
  if(!discoveryCodes.has(value?.reason))return null;
@@ -46,7 +57,7 @@ export async function runSupervisedInitialPrestige(raw,{file=worker,onPhase,disp
  const timing={budgetMs:budget,phases:[]};
  const stage=phase=>{const record={phase,atMs:elapsed()};timing.phases.push(record);onPhase?.(record);};
  stage('worker-startup');
- let child, timer, discoveryRefusal, timedOut=false, interrupted=false, badOutput=false;
+ let child, timer, discoveryRefusal, sourceRefusal, timedOut=false, interrupted=false, badOutput=false;
  const onInterrupt=()=>{interrupted=true;child?.kill('SIGKILL');};
  const stderr=[],stdout=[];
  try{
@@ -66,6 +77,8 @@ export async function runSupervisedInitialPrestige(raw,{file=worker,onPhase,disp
       stage(message.phase);
     if(discover&&!discoveryRefusal&&timing.phases.at(-1)?.phase==='discover-site')
       discoveryRefusal=sanitizedDiscoveryRefusal(message?.discoveryRefusal)??undefined;
+    if(!sourceRefusal&&timing.phases.at(-1)?.phase==='verify-frozen-source')
+      sourceRefusal=sanitizedSourceRefusal(message?.sourceRefusal)??undefined;
    });
    child.once('error',reject);
    child.once('close',(code,signal)=>done({code,signal}));
@@ -88,6 +101,7 @@ export async function runSupervisedInitialPrestige(raw,{file=worker,onPhase,disp
   const summaryPath=join(folder,'summary.json');
   if(await absent(summaryPath)){
     if(ended.code!==0&&discoveryRefusal)return {code:ended.code||1,state:'site-discovery-refused',discoveryRefusal,timing:finished};
+    if(ended.code!==0&&sourceRefusal)return {code:ended.code||1,state:'source-proof-refused',sourceRefusal,timing:finished};
     return {code:ended.code||1,state:'worker-failed',stderr:errors,timing:finished};
   }
   const summary=JSON.parse(await readFile(summaryPath));
