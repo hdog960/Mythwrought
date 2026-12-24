@@ -1,0 +1,692 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:167826651:3:0",
+    "seed": 167826651,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:farm-barn:enchanted-forest:small:003",
+    "sourceVersion": "0a9b5cdc0b88a902c66606aee8f32ad103c57ea3cbb25623bab5db0eee00e81d",
+    "origin": [
+      2466,
+      8,
+      596
+    ],
+    "turns": 0
+  },
+  "source": "r1:farm-barn:enchanted-forest:small:003",
+  "sourceVersion": "0a9b5cdc0b88a902c66606aee8f32ad103c57ea3cbb25623bab5db0eee00e81d",
+  "pairSha256": "0873c2dcb86841c303f8a93a4564d0d30cc63fcce2c44259f4dfa28af34d4e93",
+  "manifestSha256": "93958324a92afb8a2716fea57a5f3c0824aa3c4eb3113c219670e5c67f41067b",
+  "nativeWorkers": [
+    {
+      "contract": {
+        "key": "r1-farm-barn-enchanted-forest-small-003",
+        "canonicalId": "r1:farm-barn:enchanted-forest:small:003",
+        "sourceVersion": "0a9b5cdc0b88a902c66606aee8f32ad103c57ea3cbb25623bab5db0eee00e81d",
+        "turns": 0,
+        "extents": {
+          "x": 33,
+          "z": 45
+        },
+        "building": "Fernbarrow Lantern Threshing Barn",
+        "displayName": "Fernbarrow Lantern Threshing Barn Barn Worker",
+        "occupation": "barn-worker",
+        "appearance": "aw:seed-trader",
+        "routeOffset": [
+          [
+            11.5,
+            1,
+            21.5
+          ],
+          [
+            10.5,
+            1,
+            21.5
+          ],
+          [
+            10.5,
+            1,
+            20.5
+          ],
+          [
+            9.5,
+            1,
+            20.5
+          ],
+          [
+            8.5,
+            1,
+            20.5
+          ],
+          [
+            8.5,
+            1,
+            19.5
+          ],
+          [
+            8.5,
+            1,
+            18.5
+          ],
+          [
+            8.5,
+            1,
+            17.5
+          ],
+          [
+            8.5,
+            1,
+            16.5
+          ],
+          [
+            8.5,
+            1,
+            15.5
+          ],
+          [
+            8.5,
+            1,
+            14.5
+          ],
+          [
+            8.5,
+            1,
+            13.5
+          ],
+          [
+            8.5,
+            1,
+            12.5
+          ],
+          [
+            9.5,
+            1,
+            12.5
+          ],
+          [
+            9.5,
+            1,
+            11.5
+          ],
+          [
+            9.5,
+            1,
+            10.5
+          ],
+          [
+            9.5,
+            1,
+            9.5
+          ],
+          [
+            9.5,
+            1,
+            8.5
+          ],
+          [
+            8.5,
+            1,
+            8.5
+          ],
+          [
+            8.5,
+            1,
+            7.5
+          ]
+        ],
+        "publicCell": [
+          7,
+          1,
+          7
+        ],
+        "floor": 3,
+        "publicShift": 0,
+        "intents": {
+          "travel": [
+            "walk-to-grain-reception",
+            "return-to-grain-store"
+          ],
+          "rest": [
+            "attend-grain-reception",
+            "work-in-grain-store"
+          ]
+        },
+        "stockPolicyRevision": "adventure:ad6:r1-farm-barn-enchanted-forest-small-003-grain-v1"
+      },
+      "route": [
+        [
+          2477.5,
+          9,
+          617.5
+        ],
+        [
+          2476.5,
+          9,
+          617.5
+        ],
+        [
+          2476.5,
+          9,
+          616.5
+        ],
+        [
+          2475.5,
+          9,
+          616.5
+        ],
+        [
+          2474.5,
+          9,
+          616.5
+        ],
+        [
+          2474.5,
+          9,
+          615.5
+        ],
+        [
+          2474.5,
+          9,
+          614.5
+        ],
+        [
+          2474.5,
+          9,
+          613.5
+        ],
+        [
+          2474.5,
+          9,
+          612.5
+        ],
+        [
+          2474.5,
+          9,
+          611.5
+        ],
+        [
+          2474.5,
+          9,
+          610.5
+        ],
+        [
+          2474.5,
+          9,
+          609.5
+        ],
+        [
+          2474.5,
+          9,
+          608.5
+        ],
+        [
+          2475.5,
+          9,
+          608.5
+        ],
+        [
+          2475.5,
+          9,
+          607.5
+        ],
+        [
+          2475.5,
+          9,
+          606.5
+        ],
+        [
+          2475.5,
+          9,
+          605.5
+        ],
+        [
+          2475.5,
+          9,
+          604.5
+        ],
+        [
+          2474.5,
+          9,
+          604.5
+        ],
+        [
+          2474.5,
+          9,
+          603.5
+        ]
+      ],
+      "publicCell": [
+        2473,
+        9,
+        603
+      ]
+    }
+  ],
+  "role": {
+    "key": "r1-farm-barn-enchanted-forest-small-003",
+    "canonicalId": "r1:farm-barn:enchanted-forest:small:003",
+    "sourceVersion": "0a9b5cdc0b88a902c66606aee8f32ad103c57ea3cbb25623bab5db0eee00e81d",
+    "turns": 0,
+    "extents": {
+      "x": 33,
+      "z": 45
+    },
+    "building": "Fernbarrow Lantern Threshing Barn",
+    "displayName": "Fernbarrow Lantern Threshing Barn Barn Worker",
+    "occupation": "barn-worker",
+    "appearance": "aw:seed-trader",
+    "routeOffset": [
+      [
+        11.5,
+        1,
+        21.5
+      ],
+      [
+        10.5,
+        1,
+        21.5
+      ],
+      [
+        10.5,
+        1,
+        20.5
+      ],
+      [
+        9.5,
+        1,
+        20.5
+      ],
+      [
+        8.5,
+        1,
+        20.5
+      ],
+      [
+        8.5,
+        1,
+        19.5
+      ],
+      [
+        8.5,
+        1,
+        18.5
+      ],
+      [
+        8.5,
+        1,
+        17.5
+      ],
+      [
+        8.5,
+        1,
+        16.5
+      ],
+      [
+        8.5,
+        1,
+        15.5
+      ],
+      [
+        8.5,
+        1,
+        14.5
+      ],
+      [
+        8.5,
+        1,
+        13.5
+      ],
+      [
+        8.5,
+        1,
+        12.5
+      ],
+      [
+        9.5,
+        1,
+        12.5
+      ],
+      [
+        9.5,
+        1,
+        11.5
+      ],
+      [
+        9.5,
+        1,
+        10.5
+      ],
+      [
+        9.5,
+        1,
+        9.5
+      ],
+      [
+        9.5,
+        1,
+        8.5
+      ],
+      [
+        8.5,
+        1,
+        8.5
+      ],
+      [
+        8.5,
+        1,
+        7.5
+      ]
+    ],
+    "publicCell": [
+      7,
+      1,
+      7
+    ],
+    "floor": 3,
+    "publicShift": 0,
+    "intents": {
+      "travel": [
+        "walk-to-grain-reception",
+        "return-to-grain-store"
+      ],
+      "rest": [
+        "attend-grain-reception",
+        "work-in-grain-store"
+      ]
+    },
+    "stockPolicyRevision": "adventure:ad6:r1-farm-barn-enchanted-forest-small-003-grain-v1"
+  },
+  "steps": [
+    {
+      "phase": "actual authored live structural blocks and exact original roof occupancy confirmed",
+      "elapsedMs": 18089
+    },
+    {
+      "phase": "genuine grounded facade, signed road approach and near interior captured for owner review; no paid job replay",
+      "elapsedMs": 19867
+    }
+  ],
+  "errors": [],
+  "candidateOnly": true,
+  "admitted": false,
+  "warmOwners": {
+    "receipt": {
+      "placementSha256": "54b37ec2d80f65f2bd1fc7b9f8f1c628449666758731efb6e17fb2792350bc26",
+      "pavedStageSha256": "cb9c3a44337afdc684ad81342142b2337a4184c39e0cbe9d991fd9102912dc8e",
+      "plots": [
+        {
+          "canonicalId": "r1:farm-barn:enchanted-forest:small:003",
+          "sourceVersion": "0a9b5cdc0b88a902c66606aee8f32ad103c57ea3cbb25623bab5db0eee00e81d",
+          "origin": [
+            2466,
+            8,
+            596
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          2474,
+          9,
+          605
+        ],
+        "id": 172
+      },
+      {
+        "at": [
+          2482,
+          9,
+          605
+        ],
+        "id": 170
+      },
+      {
+        "at": [
+          2477,
+          9,
+          620
+        ],
+        "id": 171
+      },
+      {
+        "at": [
+          2491,
+          9,
+          622
+        ],
+        "id": 170
+      },
+      {
+        "at": [
+          2481,
+          9,
+          632
+        ],
+        "id": 170
+      },
+      {
+        "at": [
+          2491,
+          9,
+          633
+        ],
+        "id": 171
+      }
+    ],
+    "banks": {
+      "base": "f23faad422b9832abf52630ed3cd8faf9229f2779fe2c205158a94fbb5af8809",
+      "profile": "0ea9f92ef256038645acc8099f30bf01102dc2b3b9a9cfd891ec0cd478f5e22a",
+      "pack2": "9e990a16ee5d7edf0074f567000be8bce6c93124b1aaf65f894fbe5aa551b724",
+      "manual14": "51bcd1a7e9cc1a37525e2f49cef8e5806b69f45eeea8e5caf7ee17582faaf7e1",
+      "pack5": "2172d3cf879c17ef3dd6d724c4577fec0a7866111ac1da45b5bdc1f2ecca2e8a",
+      "pack3": "3426227bb85738c99ed6f5b9843e49524e9e878353f1d47bfe6b0075d29c64aa"
+    }
+  },
+  "occupancy": {
+    "count": 2801,
+    "roof": 0,
+    "failures": [],
+    "ok": true
+  },
+  "roof": {
+    "count": 870,
+    "sha256": "7f378fac39e93e89f8a289ff1889251bbd90207d3de824df2016994487f40a62",
+    "actualSha256": "7f378fac39e93e89f8a289ff1889251bbd90207d3de824df2016994487f40a62"
+  },
+  "facadeAttempts": [
+    {
+      "stand": [
+        2494,
+        10,
+        577
+      ],
+      "target": [
+        2482.5,
+        13,
+        597.5
+      ],
+      "pose": {
+        "x": 2494.5,
+        "z": 577.5,
+        "feet": 9.999990052316285,
+        "yaw": -0.5404195002705842,
+        "seed": 167826651,
+        "creative": false,
+        "onGround": true
+      },
+      "witness": {
+        "ready": true,
+        "reason": "capture-for-review",
+        "expected": [
+          "154,37",
+          "155,37"
+        ],
+        "offscreen": [],
+        "ineligible": [],
+        "missing": [],
+        "pending": [],
+        "notDrawn": [],
+        "aimError": {
+          "yaw": 0,
+          "pitch": 0
+        },
+        "legal": true,
+        "aimed": true,
+        "fresh": true,
+        "healthy": true,
+        "frame": 49
+      },
+      "image": "2e5b05f8efb421fb06f2f59cf2b503d0b1105a3d7578ed8e008b00c1c8b27323",
+      "anchorCount": 245
+    }
+  ],
+  "facade": {
+    "stand": [
+      2494,
+      10,
+      577
+    ],
+    "target": [
+      2482.5,
+      13,
+      597.5
+    ],
+    "pose": {
+      "x": 2494.5,
+      "z": 577.5,
+      "feet": 9.999990052316285,
+      "yaw": -0.5404195002705842,
+      "seed": 167826651,
+      "creative": false,
+      "onGround": true
+    },
+    "witness": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "154,37",
+        "155,37"
+      ],
+      "offscreen": [],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0,
+        "pitch": 0
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 49
+    },
+    "image": "2e5b05f8efb421fb06f2f59cf2b503d0b1105a3d7578ed8e008b00c1c8b27323",
+    "anchorCount": 245
+  },
+  "street": {
+    "stand": [
+      2474,
+      8,
+      593
+    ],
+    "target": [
+      2474.5,
+      10.5,
+      597.5
+    ],
+    "pose": {
+      "x": 2474.5,
+      "z": 593.5,
+      "feet": 8.01,
+      "yaw": 0,
+      "seed": 167826651,
+      "creative": false,
+      "onGround": true
+    },
+    "witness": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "154,37",
+        "155,37"
+      ],
+      "offscreen": [],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0,
+        "pitch": 0.0019416746139832297
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 62
+    },
+    "image": "491967e5c0dcd833b1440c09125c71965ea221cc05279600ca13ef0091222e09",
+    "anchorCount": 301
+  },
+  "interior": {
+    "stand": [
+      2474,
+      9,
+      603
+    ],
+    "target": [
+      2473.5,
+      10.1,
+      603.5
+    ],
+    "pose": {
+      "x": 2474.5,
+      "z": 603.5,
+      "feet": 9.01,
+      "yaw": -1.5707963267948966,
+      "seed": 167826651,
+      "creative": false,
+      "onGround": true
+    },
+    "witness": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "154,37",
+        "154,38"
+      ],
+      "offscreen": [
+        "155,37",
+        "155,38"
+      ],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0,
+        "pitch": 0.008293067711800162
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 75
+    },
+    "image": "2f281a884c5f3c0fef779348708cd0710985b9aa36cdb080af9cdaf4a09c7a53",
+    "anchorCount": 754
+  },
+  "ok": true,
+  "wallSeconds": 20.0329931
+}

@@ -1,0 +1,576 @@
+{
+  "ok": true,
+  "metrics": {
+    "poses": 2,
+    "columns": 2039,
+    "bearingRequests": 225747,
+    "supported": 2,
+    "scored": 4,
+    "checks": 1,
+    "waterColumns": 4793,
+    "refusals": {},
+    "forestTreeSurvey": {
+      "nativeProofs": 51,
+      "proofReuses": 82
+    },
+    "detour": {
+      "natural": 0,
+      "scored": 0,
+      "checks": 0
+    },
+    "coarseParcelRefusals": 6623,
+    "coarseParcelSurvivors": 2786,
+    "treeRefusalReasons": {
+      "tree-dependent-bearing-still-refused": 3,
+      "no-ordinary-tree-bearing": 5
+    },
+    "treeRefusalSamples": [
+      {
+        "column": [
+          2481,
+          654
+        ],
+        "reason": "tree-dependent-bearing-still-refused",
+        "at": [
+          2481,
+          15,
+          654
+        ]
+      },
+      {
+        "column": [
+          2478,
+          657
+        ],
+        "reason": "tree-dependent-bearing-still-refused",
+        "at": [
+          2478,
+          15,
+          657
+        ]
+      },
+      {
+        "column": [
+          2466,
+          657
+        ],
+        "reason": "tree-dependent-bearing-still-refused",
+        "at": [
+          2466,
+          13,
+          657
+        ]
+      }
+    ],
+    "sampleRefusals": [
+      {
+        "at": [
+          2481,
+          654
+        ],
+        "reason": "no-bearing",
+        "top": {
+          "y": 38,
+          "id": 410,
+          "below": 410,
+          "protected": false
+        }
+      },
+      {
+        "at": [
+          2478,
+          657
+        ],
+        "reason": "no-bearing",
+        "top": {
+          "y": 32,
+          "id": 409,
+          "below": 0,
+          "protected": false
+        }
+      },
+      {
+        "at": [
+          2490,
+          585
+        ],
+        "reason": "no-bearing",
+        "top": {
+          "y": 9,
+          "id": 405,
+          "below": 404,
+          "protected": false
+        }
+      },
+      {
+        "at": [
+          2490,
+          582
+        ],
+        "reason": "no-bearing",
+        "top": {
+          "y": 9,
+          "id": 405,
+          "below": 404,
+          "protected": false
+        }
+      },
+      {
+        "at": [
+          2466,
+          657
+        ],
+        "reason": "no-bearing",
+        "top": {
+          "y": 13,
+          "id": 409,
+          "below": 409,
+          "protected": false
+        }
+      }
+    ],
+    "sampledColumns": 1230,
+    "sampleSurvivors": 1854,
+    "sparseRankedPoses": 2786,
+    "sparseUnvisitedPoses": 0,
+    "supportSamples": [
+      {
+        "x": 2466,
+        "z": 597,
+        "min": 6,
+        "max": 10,
+        "front": 8,
+        "landing": 8,
+        "lowest": 7,
+        "highest": 8
+      },
+      {
+        "x": 2466,
+        "z": 596,
+        "min": 6,
+        "max": 10,
+        "front": 8,
+        "landing": 8,
+        "lowest": 7,
+        "highest": 8
+      }
+    ],
+    "rankMs": 7983,
+    "caveRepairColumns": 3,
+    "brushHintColumns": 0,
+    "rankTranches": 1,
+    "exactCutRepairs": 1,
+    "receiverMs": 5519
+  },
+  "planSha256": "a8deab96a1d904712bc20ffa115c9e68b54f6da4048e979d776fe846a582fdae",
+  "pendingIntrinsic": {
+    "sha256": "d769e8c3bf27888c8c8e2fbb2a36129126fdb67f50c5cd3641b683168e7bf40b",
+    "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "settlement": "village"
+  },
+  "pairSha256": "0873c2dcb86841c303f8a93a4564d0d30cc63fcce2c44259f4dfa28af34d4e93",
+  "proposal": {
+    "kind": "mythwrought.settlement-prestige.v1",
+    "scope": {
+      "site": "civ:surface-v1:167826651:3:0",
+      "seed": 167826651,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "beforeSha256": "2ec20cccf6c3f549d9547f5db2c0fdad001456de357892b34929962f7fce8265",
+    "original": {
+      "canonicalId": "r1:farm-barn:enchanted-forest:small:003",
+      "sourceVersion": "0a9b5cdc0b88a902c66606aee8f32ad103c57ea3cbb25623bab5db0eee00e81d"
+    },
+    "pose": {
+      "origin": [
+        2466,
+        8,
+        596
+      ],
+      "turns": 0
+    },
+    "road": {
+      "route": [
+        [
+          2474,
+          8,
+          593
+        ],
+        [
+          2474,
+          8,
+          592
+        ],
+        [
+          2474,
+          8,
+          591
+        ],
+        [
+          2474,
+          9,
+          590
+        ],
+        [
+          2474,
+          9,
+          589
+        ]
+      ],
+      "cells": [
+        {
+          "at": [
+            2474,
+            7,
+            592
+          ],
+          "prior": 405,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            2474,
+            7,
+            591
+          ],
+          "prior": 405,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            2474,
+            8,
+            590
+          ],
+          "prior": 405,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        }
+      ]
+    },
+    "approach": [
+      [
+        2474,
+        8,
+        595
+      ],
+      [
+        2474,
+        8,
+        594
+      ],
+      [
+        2474,
+        8,
+        593
+      ]
+    ],
+    "forestTreeContacts": [
+      [
+        2469,
+        14,
+        603
+      ],
+      [
+        2470,
+        14,
+        603
+      ],
+      [
+        2471,
+        15,
+        604
+      ],
+      [
+        2472,
+        15,
+        604
+      ],
+      [
+        2473,
+        17,
+        604
+      ],
+      [
+        2474,
+        15,
+        604
+      ],
+      [
+        2475,
+        15,
+        604
+      ],
+      [
+        2480,
+        10,
+        597
+      ],
+      [
+        2481,
+        19,
+        597
+      ],
+      [
+        2481,
+        10,
+        598
+      ],
+      [
+        2482,
+        10,
+        597
+      ],
+      [
+        2484,
+        15,
+        604
+      ],
+      [
+        2485,
+        15,
+        604
+      ],
+      [
+        2486,
+        17,
+        604
+      ],
+      [
+        2469,
+        16,
+        612
+      ],
+      [
+        2470,
+        16,
+        612
+      ],
+      [
+        2471,
+        14,
+        611
+      ],
+      [
+        2472,
+        14,
+        611
+      ],
+      [
+        2473,
+        16,
+        611
+      ],
+      [
+        2474,
+        14,
+        611
+      ],
+      [
+        2475,
+        14,
+        611
+      ],
+      [
+        2480,
+        19,
+        622
+      ],
+      [
+        2481,
+        10,
+        621
+      ],
+      [
+        2481,
+        19,
+        622
+      ],
+      [
+        2481,
+        10,
+        623
+      ],
+      [
+        2482,
+        10,
+        622
+      ],
+      [
+        2484,
+        16,
+        613
+      ],
+      [
+        2485,
+        17,
+        613
+      ],
+      [
+        2486,
+        16,
+        611
+      ],
+      [
+        2486,
+        17,
+        612
+      ],
+      [
+        2486,
+        17,
+        613
+      ],
+      [
+        2486,
+        17,
+        614
+      ],
+      [
+        2486,
+        16,
+        615
+      ],
+      [
+        2495,
+        17,
+        619
+      ],
+      [
+        2482,
+        14,
+        637
+      ],
+      [
+        2483,
+        15,
+        637
+      ],
+      [
+        2484,
+        15,
+        629
+      ],
+      [
+        2484,
+        14,
+        635
+      ],
+      [
+        2484,
+        15,
+        636
+      ],
+      [
+        2484,
+        15,
+        637
+      ],
+      [
+        2485,
+        16,
+        629
+      ],
+      [
+        2485,
+        15,
+        637
+      ],
+      [
+        2486,
+        15,
+        627
+      ],
+      [
+        2486,
+        16,
+        628
+      ],
+      [
+        2486,
+        16,
+        629
+      ],
+      [
+        2486,
+        16,
+        630
+      ],
+      [
+        2486,
+        15,
+        631
+      ],
+      [
+        2486,
+        14,
+        637
+      ],
+      [
+        2487,
+        16,
+        629
+      ],
+      [
+        2488,
+        15,
+        629
+      ],
+      [
+        2492,
+        17,
+        637
+      ],
+      [
+        2493,
+        18,
+        637
+      ],
+      [
+        2494,
+        17,
+        635
+      ],
+      [
+        2494,
+        18,
+        636
+      ],
+      [
+        2494,
+        18,
+        637
+      ],
+      [
+        2495,
+        18,
+        637
+      ],
+      [
+        2469,
+        12,
+        625
+      ]
+    ]
+  },
+  "inputSha256": "9a114db5881a6c411e9c54820f2a01b8cf4d7a065ee0d41198828ae7845a4cb6",
+  "beforeSha256": "2ec20cccf6c3f549d9547f5db2c0fdad001456de357892b34929962f7fce8265",
+  "source": {
+    "canonicalId": "r1:farm-barn:enchanted-forest:small:003",
+    "sourceVersion": "0a9b5cdc0b88a902c66606aee8f32ad103c57ea3cbb25623bab5db0eee00e81d",
+    "placementContractSha256": "671d5d101a18874596e1d57b8441f42b38b589a04830cdd30ea4392a5a695c20"
+  },
+  "siteSha256": "2b59b53ac7ef1ab32edb98e7b12314cc3489265e0cc91c627ced70a2944d8e50",
+  "sourceUnchanged": true,
+  "milliseconds": 33303,
+  "authority": "detached-only",
+  "admitted": false
+}

@@ -1,0 +1,372 @@
+{
+  "ok": true,
+  "metrics": {
+    "poses": 3,
+    "columns": 2094,
+    "bearingRequests": 315419,
+    "supported": 3,
+    "scored": 4,
+    "checks": 2,
+    "waterColumns": 4580,
+    "refusals": {},
+    "forestTreeSurvey": {
+      "nativeProofs": 39,
+      "proofReuses": 52
+    },
+    "detour": {
+      "natural": 3,
+      "scored": 4,
+      "checks": 2
+    },
+    "coarseParcelRefusals": 6173,
+    "coarseParcelSurvivors": 3236,
+    "treeRefusalReasons": {
+      "no-ordinary-tree-bearing": 3
+    },
+    "treeRefusalSamples": [],
+    "sampledColumns": 1197,
+    "sampleSurvivors": 3236,
+    "sparseRankedPoses": 3236,
+    "sparseUnvisitedPoses": 0,
+    "supportSamples": [
+      {
+        "x": -2975,
+        "z": 2391,
+        "min": 8,
+        "max": 12,
+        "front": 9,
+        "landing": 10,
+        "lowest": 9,
+        "highest": 10
+      },
+      {
+        "x": -2974,
+        "z": 2391,
+        "min": 8,
+        "max": 12,
+        "front": 9,
+        "landing": 9,
+        "lowest": 8,
+        "highest": 9
+      },
+      {
+        "x": -2973,
+        "z": 2391,
+        "min": 7,
+        "max": 12,
+        "front": 9,
+        "landing": 9,
+        "lowest": 8,
+        "highest": 9
+      }
+    ],
+    "rankMs": 7601,
+    "caveRepairColumns": 3,
+    "brushHintColumns": 0,
+    "rankTranches": 1,
+    "receiverMs": 6297,
+    "stockRefusals": [
+      {
+        "pose": {
+          "origin": [
+            -2975,
+            10,
+            2391
+          ],
+          "turns": 0
+        },
+        "reason": "Upper section exceeds inherited 864 KiB budget",
+        "sectionKey": "sky:-185,151,0",
+        "renderFailure": {
+          "scope": {
+            "site": "civ:surface-v1:1417612859:-4:3",
+            "seed": 1417612859,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "original": {
+            "canonicalId": "r1:farm-barn:enchanted-forest:small:003",
+            "sourceVersion": "0a9b5cdc0b88a902c66606aee8f32ad103c57ea3cbb25623bab5db0eee00e81d"
+          },
+          "pose": {
+            "origin": [
+              -2975,
+              10,
+              2391
+            ],
+            "turns": 0
+          },
+          "beforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+          "planSha256": "7de15cd150b5a2e910f906fc4a0c4f3aea89b9068392d1537defec43130e77fc",
+          "sectionKey": "sky:-185,151,0",
+          "phase": "section-resident",
+          "bytes": 886704,
+          "cap": 884736
+        }
+      }
+    ]
+  },
+  "planSha256": "e683a241912b1e312578566f2f44dff318eb242ff8fd70fb205fd5750e0685d1",
+  "renderFailureWitnesses": [
+    {
+      "schema": "mythwrought.prestige-render-refusal.v1",
+      "scope": {
+        "site": "civ:surface-v1:1417612859:-4:3",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "original": {
+        "canonicalId": "r1:farm-barn:enchanted-forest:small:003",
+        "sourceVersion": "0a9b5cdc0b88a902c66606aee8f32ad103c57ea3cbb25623bab5db0eee00e81d"
+      },
+      "pose": {
+        "origin": [
+          -2975,
+          10,
+          2391
+        ],
+        "turns": 0
+      },
+      "beforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+      "planSha256": "7de15cd150b5a2e910f906fc4a0c4f3aea89b9068392d1537defec43130e77fc",
+      "sectionKey": "sky:-185,151,0",
+      "phase": "section-resident",
+      "bytes": 886704,
+      "cap": 884736,
+      "hostInputsSha256": "e404d1f5093875e7651fa50941e26bf59ebdefe517b72149fc28848516e50d6d",
+      "rendererClosureSha256": "9fec6bec89a6c803ebb58845129e9b04ad85d6e5195b964aec97ace7855feeb2",
+      "advisoryOnly": false,
+      "catalogAuthority": false,
+      "placementAuthority": false
+    }
+  ],
+  "pendingIntrinsic": {
+    "sha256": "221b44bff41001d9124390b95eef40002f695eba6b23fb214acc3319bb7140e4",
+    "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "settlement": "village"
+  },
+  "pairSha256": "ad3f98ea240eb9ee096e23568259fa3467e8292ba3dfd3c1ca6875018f6b282b",
+  "proposal": {
+    "kind": "mythwrought.settlement-prestige.v1",
+    "scope": {
+      "site": "civ:surface-v1:1417612859:-4:3",
+      "seed": 1417612859,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "beforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+    "original": {
+      "canonicalId": "r1:farm-barn:enchanted-forest:small:003",
+      "sourceVersion": "0a9b5cdc0b88a902c66606aee8f32ad103c57ea3cbb25623bab5db0eee00e81d"
+    },
+    "pose": {
+      "origin": [
+        -2973,
+        9,
+        2391
+      ],
+      "turns": 0
+    },
+    "road": {
+      "route": [
+        [
+          -2965,
+          8,
+          2388
+        ],
+        [
+          -2964,
+          8,
+          2388
+        ],
+        [
+          -2963,
+          8,
+          2388
+        ],
+        [
+          -2963,
+          8,
+          2387
+        ],
+        [
+          -2963,
+          7,
+          2386
+        ]
+      ],
+      "cells": [
+        {
+          "at": [
+            -2964,
+            7,
+            2388
+          ],
+          "prior": 405,
+          "state": {
+            "id": 71,
+            "rotation": 1
+          }
+        },
+        {
+          "at": [
+            -2963,
+            7,
+            2388
+          ],
+          "prior": 405,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            -2963,
+            7,
+            2387
+          ],
+          "prior": 405,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        }
+      ]
+    },
+    "approach": [
+      [
+        -2965,
+        9,
+        2390
+      ],
+      [
+        -2965,
+        9,
+        2389
+      ],
+      [
+        -2965,
+        8,
+        2388
+      ]
+    ],
+    "forestTreeContacts": [
+      [
+        -2965,
+        17,
+        2403
+      ],
+      [
+        -2965,
+        18,
+        2404
+      ],
+      [
+        -2959,
+        16,
+        2394
+      ],
+      [
+        -2958,
+        16,
+        2394
+      ],
+      [
+        -2957,
+        18,
+        2394
+      ],
+      [
+        -2956,
+        16,
+        2394
+      ],
+      [
+        -2955,
+        16,
+        2394
+      ],
+      [
+        -2967,
+        17,
+        2405
+      ],
+      [
+        -2967,
+        17,
+        2419
+      ],
+      [
+        -2967,
+        18,
+        2420
+      ],
+      [
+        -2966,
+        18,
+        2405
+      ],
+      [
+        -2965,
+        18,
+        2405
+      ],
+      [
+        -2965,
+        18,
+        2406
+      ],
+      [
+        -2965,
+        17,
+        2407
+      ],
+      [
+        -2964,
+        18,
+        2405
+      ],
+      [
+        -2963,
+        17,
+        2405
+      ],
+      [
+        -2956,
+        19,
+        2416
+      ],
+      [
+        -2955,
+        19,
+        2416
+      ],
+      [
+        -2965,
+        17,
+        2390
+      ],
+      [
+        -2965,
+        17,
+        2389
+      ],
+      [
+        -2965,
+        17,
+        2388
+      ]
+    ]
+  },
+  "inputSha256": "1ec00e492b612be6d00e79cffd7c99a5609df71dedba13bbfdee933d737a93cb",
+  "beforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+  "source": {
+    "canonicalId": "r1:farm-barn:enchanted-forest:small:003",
+    "sourceVersion": "0a9b5cdc0b88a902c66606aee8f32ad103c57ea3cbb25623bab5db0eee00e81d",
+    "placementContractSha256": "671d5d101a18874596e1d57b8441f42b38b589a04830cdd30ea4392a5a695c20"
+  },
+  "siteSha256": "d8dadf98dcad704644a6df059a87b66f06cb002f4674b10b13af6f1a3626ceac",
+  "sourceUnchanged": true,
+  "milliseconds": 28068,
+  "authority": "detached-only",
+  "admitted": false
+}
