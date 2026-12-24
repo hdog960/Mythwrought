@@ -128,7 +128,7 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
     assert.ok(approvedTemperateSmallForgeRows.has(entry),'Temperate Small Forge requires genuine typed two-site workday and stock owner review');
   for(const entry of entries)if(entry.canonicalId===barracksId&&!candidateOnly)
     assert.ok(approvedBarracksRows.has(entry),'Barracks requires the typed exact two-site guard owner writer');
-  for(const entry of entries)if(entry.canonicalId===temperateGatehouseId&&!candidateOnly)
+  for(const entry of entries)if(entry.role==='gatehouse-guard'&&!candidateOnly)
     assert.ok(approvedTemperateGatehouseRows.has(entry),'Original Gatehouse requires the typed two-site guard and gate owner writer');
   for(const entry of entries)if(entry.canonicalId==='r1:stable:enchanted-forest:small:001'&&!candidateOnly)assert(verifiedStableRows.has(entry),'Mossbridge requires exact typed two-site animal evidence');
   for(const entry of entries)if(entry.canonicalId==='r1:stable:snow:medium:002'&&!candidateOnly)assert(verifiedStableRows.has(entry),'Icepath requires exact typed two-site animal evidence');
@@ -382,6 +382,12 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       const pins=verifyReviewedTemperateVillageGatehouse({entry,sites,readArtifact:review.readGatehouseArtifact});
       recordRole(row,pins.flat());
       approvedTemperateGatehouseRows.add(row);
+    }
+    if(entry.role==='gatehouse-guard'&&entry.canonicalId!==temperateGatehouseId){
+      const {verifyReviewedOrdinaryGatehouse}=await import('./reviewed-ordinary-gatehouse-job.mjs');
+      assert(!result.alphaSingleSitePolicySha256&&sites.length===2);
+      const pins=await verifyReviewedOrdinaryGatehouse({entry,sites,readArtifact:review.readStaffedArtifact});
+      recordRole(row,pins);approvedTemperateGatehouseRows.add(row);row.functional='sha256:'+pins[1]+'#'+entry.canonicalId;
     }
     if(entry.role==='watchtower-lookout'){
       const {verifyReviewedWatchtowerLookout}=await import('./reviewed-watchtower-lookout.mjs');
