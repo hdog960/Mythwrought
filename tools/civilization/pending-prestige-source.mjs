@@ -310,7 +310,7 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
     const {villageCivicHallSources}=await import('../../src/civilization/original-civic-hall.mjs');
     const villageClerk=villageCivicHallSources.find(row=>row.canonicalId===canonicalId);
     if(!fixture && villageClerk){
-      check(sourceVersion===villageClerk.sourceVersion&&category==='civic-hall'&&biome===villageClerk.biome&&size==='small'&&eligibleClasses.includes('village'),'unsupported-village-civic-source');
+      check(sourceVersion===villageClerk.sourceVersion&&category==='civic-hall'&&biome===villageClerk.biome&&size===villageClerk.canonicalId.split(':')[3]&&['small','medium'].includes(size)&&eligibleClasses.includes('village'),'unsupported-village-civic-source');
       const {prepareOriginalInstitution}=await import('./original-institution-placement.mjs');
       const {contract,overlay}=prepareOriginalInstitution(blueprint,sourceVersion,createPlacementContract);
       const placement=createPlacementContract({...contract,orientations:[0]});

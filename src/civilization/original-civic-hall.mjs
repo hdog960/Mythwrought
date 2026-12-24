@@ -18,7 +18,11 @@ export const villageCivicHallSources=Object.freeze([
  Object.freeze({canonicalId:'r4:civic-hall:snow:small:01',sourceVersion:'5d17ae1c4c6a9ec1c8f090c493245895797641ba243a404ba39f540cdaf738c2',biome:'snow',placementSha256:'fdc64f26289871c304b6f4ac332c656b48ceecd070b0d57c97637473a51f3e38'}),
  Object.freeze({canonicalId:'r4:civic-hall:desert:small:01',sourceVersion:'52c5ef95e27f25670350194c3c51a7fc2131b71a669fb1c559140caad0f44061',biome:'desert',placementSha256:'c7ddf19bf6603b1d011ad12e64dec12d1ea64a5b7f8e630312ed6b7c671d5a96'}),
  Object.freeze({"canonicalId":"r4:civic-hall:enchanted-forest:small:01","sourceVersion":"1dbb51b764673db5289ea8dfe06bc209a7fa0666bdab8db808c5ee31ba08726c","biome":"enchanted-forest","placementSha256":"5ee9338601bbbfdac986d8b004e73085eae2cd1d635f7b92e77fcd06078707e8"}),
- Object.freeze({"canonicalId":"r4:civic-hall:mountain:small:01","sourceVersion":"a7796a04bc584e3af30265011c36e12a4657570054e56ebf8978a43064917939","biome":"mountain","placementSha256":"f3fdb7bb47f21d105ffb578f56c4039d9ce7c8bf0fe3f10365768eff82970d51"})
+ Object.freeze({"canonicalId":"r4:civic-hall:mountain:small:01","sourceVersion":"a7796a04bc584e3af30265011c36e12a4657570054e56ebf8978a43064917939","biome":"mountain","placementSha256":"f3fdb7bb47f21d105ffb578f56c4039d9ce7c8bf0fe3f10365768eff82970d51"}),
+ Object.freeze({"canonicalId":"r4:civic-hall:temperate:medium:01","sourceVersion":"f355704d98884a8e39c856b0ce29f9f97688be20d71d09bf996587f2143b39b1","biome":"temperate","placementSha256":"a2172f882e30bf66d13ef833284140a0463f34cf2d71607aadd778ea52faac2f"}),
+ Object.freeze({"canonicalId":"r4:civic-hall:mountain:medium:01","sourceVersion":"05b5ee50c4aaa13c37b6014e5dc3892db95bd29ca67e2530be822e90b9fa2c51","biome":"mountain","placementSha256":"175020608a2522daddf4545c55fecfb016482e10c0931d755975e0e8d422955c"}),
+ Object.freeze({"canonicalId":"r4:civic-hall:enchanted-forest:medium:01","sourceVersion":"b25a341e2928cf5b58811dc7d6045fa29559279f0ba9796484772178f58cebc8","biome":"enchanted-forest","placementSha256":"1dab08b3a08efd167fae157cc474cc0f3950b0983be1d9d8d7aec7629ae0d7e3"}),
+ Object.freeze({"canonicalId":"r4:civic-hall:temperate:medium:02","sourceVersion":"bf9d5490d39cc6512349551d7d43c079108f1c5453c71445e5e34e4a75c41305","biome":"temperate","placementSha256":"0be0b19bb5ce0b39cfa14d5ca5e90b7b1219e89a5c228bf7a5f85e9eedc090e3"})
 ]);
 const villageSource=plot=>villageCivicHallSources.find(s=>s.canonicalId===plot?.canonicalId&&s.sourceVersion===plot.sourceVersion&&plot.turns===0);
 const digest=async value=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(value)))),v=>v.toString(16).padStart(2,'0')).join('');
@@ -139,7 +143,7 @@ export async function readVillageCivicCustody(world,receipts,roads,catalog,isCur
  const plot=matches[0],source=villageSource(plot),entry=catalog?.get(plot.canonicalId);
  const [scopeSeed,rx,rz]=scope.site.split(':').slice(2).map(Number);
  if(scopeSeed!==scope.seed||!Array.isArray(plot.origin)||!settlementRegionContains(rx,rz,plot.origin[0],plot.origin[2]))return null;
- if(!plots.every(p=>p.canonicalId.split(':')[2]===source.biome)||entry?.canonicalId!==source.canonicalId||entry.sourceVersion!==source.sourceVersion||entry.category!=='civic-hall'||entry.biome!==source.biome||entry.size!=='small'||!entry.settlements?.includes('village')||await digest(entry.placement)!==source.placementSha256||!isCurrent())return null;
+ if(!plots.every(p=>p.canonicalId.split(':')[2]===source.biome)||entry?.canonicalId!==source.canonicalId||entry.sourceVersion!==source.sourceVersion||entry.category!=='civic-hall'||entry.biome!==source.biome||entry.size!==source.canonicalId.split(':')[3]||!entry.settlements?.includes('village')||await digest(entry.placement)!==source.placementSha256||!isCurrent())return null;
  const blueprint=await catalog.loadBlueprint(plot.canonicalId,{settlement:'village',version:plot.sourceVersion});
  if(!blueprint||await digest(blueprint)!==source.sourceVersion||!isCurrent()||!civicVillageStreet(world,scope,plot,blueprint,roads))return null;
  return {plot,source,blueprint,roads:roads.slice()};
