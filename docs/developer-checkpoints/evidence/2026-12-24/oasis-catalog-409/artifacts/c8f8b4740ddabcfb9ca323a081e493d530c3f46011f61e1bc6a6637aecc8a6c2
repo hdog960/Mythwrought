@@ -1,0 +1,149 @@
+{
+  "ok": true,
+  "metrics": {
+    "poses": 2,
+    "columns": 490,
+    "bearingRequests": 940,
+    "supported": 2,
+    "scored": 4,
+    "checks": 1,
+    "waterColumns": 666,
+    "refusals": {},
+    "detour": {
+      "natural": 0,
+      "scored": 0,
+      "checks": 0
+    },
+    "coarseParcelRefusals": 3190,
+    "coarseParcelSurvivors": 6219,
+    "rankMs": 74,
+    "caveRepairColumns": 0,
+    "brushHintColumns": 0,
+    "rankTranches": 1,
+    "receiverMs": 1564
+  },
+  "planSha256": "7e71625d427d2997b50922ee2b3428d5e349a960f50713f699b79bffed50f63f",
+  "pendingIntrinsic": {
+    "sha256": "94cac84ecb54ab27455a745d08a032eb66f198d91cd3966f126070db47d05907",
+    "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "settlement": "village"
+  },
+  "pairSha256": "281b411610ed1de45034576017be485e98eaaa1439e944f4e6c31a688f41c8c4",
+  "proposal": {
+    "kind": "mythwrought.settlement-prestige.v1",
+    "scope": {
+      "site": "civ:surface-v1:2131249359:-18:6",
+      "seed": 2131249359,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "beforeSha256": "9df1828309c40753f95c2af334e9e8c353062d787fb90dd0f01b9352a426a244",
+    "original": {
+      "canonicalId": "r1:inn:desert:medium:001",
+      "sourceVersion": "9b45481c31e121ba13760988946a24cd596f6d5b340e693f74edb3f2ca58de4c"
+    },
+    "pose": {
+      "origin": [
+        -13443,
+        11,
+        4980
+      ],
+      "turns": 0
+    },
+    "road": {
+      "route": [
+        [
+          -13432,
+          10,
+          4977
+        ],
+        [
+          -13432,
+          10,
+          4976
+        ],
+        [
+          -13432,
+          10,
+          4975
+        ],
+        [
+          -13432,
+          11,
+          4974
+        ],
+        [
+          -13432,
+          11,
+          4973
+        ]
+      ],
+      "cells": [
+        {
+          "at": [
+            -13432,
+            9,
+            4976
+          ],
+          "prior": 257,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            -13432,
+            9,
+            4975
+          ],
+          "prior": 257,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            -13432,
+            10,
+            4974
+          ],
+          "prior": 257,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        }
+      ]
+    },
+    "approach": [
+      [
+        -13432,
+        11,
+        4979
+      ],
+      [
+        -13432,
+        10,
+        4978
+      ],
+      [
+        -13432,
+        10,
+        4977
+      ]
+    ]
+  },
+  "inputSha256": "39bd07280cb38e71b3762e196c08b5f9dcbc690ee0f312f133a8ec4fdfdc559b",
+  "beforeSha256": "9df1828309c40753f95c2af334e9e8c353062d787fb90dd0f01b9352a426a244",
+  "source": {
+    "canonicalId": "r1:inn:desert:medium:001",
+    "sourceVersion": "9b45481c31e121ba13760988946a24cd596f6d5b340e693f74edb3f2ca58de4c",
+    "placementContractSha256": "f99a8a5023ce994461248c943746caa6a60cb5c89dfd83d0b329a251d025df62"
+  },
+  "siteSha256": "fe1c22f5edf29026acfcd4612d301268bfb73c0178da9e9ae266cde0f83b4eec",
+  "sourceUnchanged": true,
+  "milliseconds": 11208,
+  "authority": "detached-only",
+  "admitted": false
+}
