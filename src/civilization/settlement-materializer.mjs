@@ -553,6 +553,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
       positioned.push({ plan, approach: approaches[0], approachFill, ...plot });
     } else if (isOriginalModuleBlueprint(blueprint)) {
       const plot = originalModulePlot(blueprint, plan);
+      if (ordinaryInstitutionHill && blueprint.type==='gatehouse') institutionHillBlueprint=blueprint;
       positioned.push({ plan, approach: approaches[0], approachFill, ...plot });
     } else if (institution || Array.isArray(blueprint.placements) && Array.isArray(blueprint.walkable)) {
       const overlay = institution ? originalInstitutionPlacement(blueprint, plan.sourceVersion).overlay :
@@ -866,6 +867,15 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
     if (!pack5Exact ||
         (layers.pack3 && (world.pack3Runtime ? layers.pack3.runtime.serialize() !== world.pack3Runtime.serialize() :
           layers.pack3.runtime.size() !== 0))) return { ok: false, state: 'unsaved-source' };
+    // Exact native hill receipts authenticate the pristine ordinary bank before
+    // the empty Manual14 owner is expanded. The full fenced before/staged
+    // record remains authoritative for the subsequent save and recovery.
+    if(ordinaryInstitutionHill){
+      if(!expanding||priorFence!==null||world.manual14Layer?.size()!==0||candidate.manual14Layer?.size()!==0)
+        throw new SettlementLayoutRefusal('Ordinary institution hill requires a pristine expanded owner');
+      const terrainBefore=readVillagePlacementSave(storage,seed,{...owners,includeConstructionFence:false});
+      detachedDrafts.set(candidate,terrainBefore);
+    }
     saveNative(port, candidate, layers);
     const finalPages = store.view.pages;
     if (store.view.revision !== baseline.revision) {

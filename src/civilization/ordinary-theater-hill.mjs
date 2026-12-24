@@ -4,20 +4,25 @@ import {readSettlementPlotBearing,settlementCellProtected} from './site-discover
 import {verifyPavedVillageConnections} from './village-connection.mjs';
 import {PHYSICAL_MAX_Y} from '../world-height.mjs';
 import {originalInstitutionPlacement} from './original-institution.mjs';
+import {planSnowTreeClearance} from './prestige-snow-bearing.mjs';
+import {ENVIRONMENT_GROUND as G} from '../environment-ground.mjs';
+import {originalModulePlacement} from './original-module-placement-contract.mjs';
+import {deriveOriginalGatehouseGate} from './original-gatehouse-gate.mjs';
 import {orientFoundationContact} from './settlement-foundation-centers.mjs';
 import {mountainV8Material} from '../manual-biomes/mountain-v8-materials.mjs';
 import {BLOCK,BODY_HEIGHT,collides} from '../voxel.mjs';
 import {isCandidateGeologyMaterial} from '../living-underworld/protected-entrance-envelope.mjs';
 import {generatedTreeClearanceView,isPrestigeHillTreeContact,planGeneratedTreeClearance} from './prestige-generated-trees.mjs';
-import {inspectTerrainPreparationCell,inspectPrestigeOrdinaryCaveAdjacentCut,inspectPrestigeOrdinaryCaveFill,inspectTemperateGrove,inspectSettlementVegetation} from './terrain-preparation-protection.mjs';
+import {inspectTerrainPreparationCell,inspectPrestigeOrdinaryCaveAdjacentCut,inspectPrestigeOrdinaryCaveFill,inspectTemperateGrove,inspectSettlementVegetation,inspectSnowHillCutCell,inspectSnowHillFillCell} from './terrain-preparation-protection.mjs';
 import {planPrestigeHillBrush,maxPrestigeBrushEdits} from './prestige-hill-brush.mjs';
 import {prestigeBearingGapView} from './prestige-bearing-gap.mjs';
 
 const issued=new WeakMap(),js=JSON.stringify,key=at=>at.join(',');
 const fail=(reason,at)=>({ok:false,reason,at});
 // Shared institution allowlist; do not broaden the separate theater path.
-export const supportsOrdinaryInstitutionHillBiome=biome=>['enchanted-forest','mountain','temperate'].includes(biome);
-export const isOrdinaryInstitutionHillTreeContact=(world,biome,x,y,z)=>biome==='temperate'?
+export const supportsOrdinaryInstitutionHillBiome=biome=>['enchanted-forest','mountain','temperate','snow'].includes(biome);
+export const isOrdinaryInstitutionHillTreeContact=(world,biome,x,y,z)=>biome==='snow'?
+ [BLOCK.WOOD,G.coldNeedles,G.snowyNeedles,369,370,371,372,G.aetherBark,271,273,274,281,283,306].includes(world.get(x,y,z)):biome==='temperate'?
  [BLOCK.WOOD,BLOCK.LEAVES].includes(world.get(x,y,z)):biome==='mountain'&&world.get(x,y,z)===BLOCK.LEAVES?true:isPrestigeHillTreeContact(world,biome,x,y,z);
 function planInstitutionTemperateTrees(world,site,probes,reservedAt,current){
  const trees=[],cells=[],proofs=[],owners=new Set(),seen=new Set();
@@ -53,7 +58,7 @@ function planInstitutionMountainTrees(world,site,probes,reservedAt,current){
 }
 // Brush core includes the stock one-cell setback; no cuts on the outer slope
 // or approach. The stock terrain classifier retains ownership of every cell.
-export function planInstitutionHillCuts(world,{x,y,z,width,depth,height,reservedAt,current,groveProofs=[]}){
+export function planInstitutionHillCuts(world,{x,y,z,width,depth,height,reservedAt,current,groveProofs=[],biome}){
  const cuts=[],vegetationCuts=new Set(),waterColumns=new Map();
  function wet(a,c){
   const k=key([a,c]);
@@ -74,7 +79,7 @@ export function planInstitutionHillCuts(world,{x,y,z,width,depth,height,reserved
    if(id===BLOCK.AIR||vegetationCuts.has(key(at)))continue;
    if(b-y>=5)return fail('institution-cut-depth',at);
    for(let u=a-1;u<=a+1;u++)for(let v=c-1;v<=c+1;v++)if(wet(u,v))return fail('water-halo',at);
-   let checked=inspectTerrainPreparationCell(world,at,'cut',{reservedAt});if(!checked.ok&&checked.reason==='district-feature'){const grove=groveProofs.find(p=>p.has(key(checked.at)));if(grove)checked=grove.inspectCut(at);}if(!checked.ok&&['district-feature','generated-cave'].includes(checked.reason)){const cave=inspectPrestigeOrdinaryCaveAdjacentCut(world,at,{reservedAt});if(cave.ok)checked=cave;}
+   let checked=biome==='snow'?inspectSnowHillCutCell(world,at,{reservedAt}):inspectTerrainPreparationCell(world,at,'cut',{reservedAt});if(!checked.ok&&checked.reason==='district-feature'){const grove=groveProofs.find(p=>p.has(key(checked.at)));if(grove)checked=grove.inspectCut(at);}if(!checked.ok&&['district-feature','generated-cave'].includes(checked.reason)){const cave=inspectPrestigeOrdinaryCaveAdjacentCut(world,at,{reservedAt});if(cave.ok)checked=cave;}
    // Authenticated natural Alpine vegetation is a two-cell obstruction, not geology.
    // Remove the exact stem and bloom together; every protection/ownership check remains.
    if(!checked.ok&&checked.reason==='not-ordinary-solid'&&mountainV8Material(id)?.terrain===false){
@@ -98,11 +103,12 @@ function derive(world,input){
  if(current()!==true||!(input.institution?supportsOrdinaryInstitutionHillBiome(site.biome):['enchanted-forest','mountain'].includes(site.biome))||site.classification!=='village'||world.base.authoredTerrain||
     world.base.generationProfile.generator!==scope.generator||world.seed!==scope.seed||world.base.edits.size||world.edits.size||world.pack2Cells.size||
     world.manual14Layer?.size()!==0||world.pack3Runtime?.size()!==0||world.pack5Layer?.snapshot().entries.length!==0)return fail('unverified-pristine-theater-hill');
- const trees=input.institution&&site.biome==='temperate'?
+ const trees=input.institution&&site.biome==='snow'?
+   (probes.length?planSnowTreeClearance(world,site,{probes,reservedAt}):{ok:true,groups:[],cells:[]}):input.institution&&site.biome==='temperate'?
    planInstitutionTemperateTrees(world,site,probes,reservedAt,current):input.institution&&site.biome==='mountain'?planInstitutionMountainTrees(world,site,probes,reservedAt,current):planGeneratedTreeClearance(world,{probes,reservedAt,biome:site.biome});
  if(!trees.ok)return trees;
  const treeView=generatedTreeClearanceView(world,trees.cells);
- const excavation=input.institution?planInstitutionHillCuts(treeView,{x,y,z,width,depth,height:h,reservedAt,current,groveProofs:trees.proofs??[]}):{ok:true,cuts:[]};
+ const excavation=input.institution?planInstitutionHillCuts(treeView,{x,y,z,width,depth,height:h,reservedAt,current,groveProofs:trees.proofs??[],biome:site.biome}):{ok:true,cuts:[]};
  if(!excavation.ok)return excavation;
  const view=generatedTreeClearanceView(treeView,excavation.cuts),cleared=new Map(trees.cells.map(e=>[key(e.at),e.material]));
  const brush=planPrestigeHillBrush({scope:{...scope,beforeSha256},biome:site.biome,footprint:{min:[x,z],max:[x+width,z+depth]},
@@ -110,7 +116,7 @@ function derive(world,input){
    readCell(a,b,c){const id=view.get(a,b,c);return {id,kind:id===76||view.getPack2State(a,b,c)?.id===76?'water':
      reservedAt(a,b,c)!==false?'protected':id===BLOCK.AIR?'empty':(isCandidateGeologyMaterial(id)||site.biome==='mountain'&&mountainV8Material(id)?.terrain===true||id===BLOCK.ORE&&b<y-1&&world.get(a,b,c)===id&&world.base.naturalAndLandmarkBlock(a,b,c)===id)&&collides(view,a+.5,b+.99,c+.5)?'solid':'protected'};},
    inspectFill(a,b,c){const at=[a,b,c],id=world.get(...at);if(id!==BLOCK.AIR&&cleared.get(key(at))!==id)return 'protected';
-     const plain=inspectTerrainPreparationCell(view,at,'fill',{reservedAt});
+     const plain=site.biome==='snow'?inspectSnowHillFillCell(view,at,{reservedAt}):inspectTerrainPreparationCell(view,at,'fill',{reservedAt});
      const grove=plain.reason==='district-feature'&&trees.proofs?.find(p=>p.has(key(plain.at)));
      return plain.ok||Boolean(grove&&grove.inspectFill(at).ok)||inspectPrestigeOrdinaryCaveFill(view,at,{reservedAt}).ok?'clear':'protected';}});
  if(!brush.ok)return brush;
@@ -138,18 +144,23 @@ function derive(world,input){
  const {proofs:localProofs,...serializableTrees}=trees;return {ok:true,rows:{trees:serializableTrees,brush,...(input.institution&&{cuts:excavation.cuts}),...(merchantGrade&&{merchantGrade})},view:raised};
 }
 
-// Only an authenticated single entrance or the original adjacent pair may
+// Both the original adjacent pair and exact opposite exterior gatehouse thresholds may
 // contribute hill clearance probes. Both five-step road approaches remain verified.
 export function ordinaryTheaterHillDoorLanes(contract,pose){
  const doors=contract?.entrances,origin=pose?.origin,[w,,d]=contract?.dimensions??[];
  if(!Array.isArray(doors)||![1,2].includes(doors.length)||!Array.isArray(origin)||origin.length!==3||!origin.every(Number.isSafeInteger)||
     !Number.isSafeInteger(w)||!Number.isSafeInteger(d)||!contract.orientations?.includes(pose.turns)||
     !doors.every(q=>Array.isArray(q.at)&&q.at.length===3&&q.at.every(Number.isSafeInteger)))return null;
- if(doors.length===2){const [a,b]=doors.map(q=>q.at);if(a[1]!==b[1]||a[2]!==b[2]||Math.abs(a[0]-b[0])!==1)return null;}
+ if(doors.length===2){const [a,b]=doors.map(q=>q.at);
+  const adjacent=a[1]===b[1]&&a[2]===b[2]&&Math.abs(a[0]-b[0])===1&&doors.every(q=>!q.facing||q.facing==='north');
+  const opposite=contract.canonicalId?.startsWith('r3:gatehouse:')&&doors.every(q=>q.road===true)&&a[1]===b[1]&&a[0]===b[0]&&
+   doors.some(q=>q.at[2]===0&&q.facing==='north')&&doors.some(q=>q.at[2]===d-1&&q.facing==='south');
+  if(!adjacent&&!opposite)return null;
+ }
  const [dx,dz]=[[0,-1],[1,0],[0,1],[-1,0]][pose.turns]??[];if(!Number.isSafeInteger(dx)||!Number.isSafeInteger(dz))return null;
  const [x,,z]=origin,lanes=new Set();
- for(const {at:[u,,v]} of doors){const [a,b]=orientFoundationContact(u,v,w,d,pose.turns);
-   for(let i=1;i<=8;i++)lanes.add([x+a+dx*i,z+b+dz*i].join(','));}
+ for(const {at:[u,,v],facing} of doors){const [a,b]=orientFoundationContact(u,v,w,d,pose.turns),sign=facing==='south'?-1:1;
+   for(let i=1;i<=8;i++)lanes.add([x+a+dx*i*sign,z+b+dz*i*sign].join(','));}
  return lanes;
 }
 /** Only a cell that can intersect the exact institution envelope may seed a
@@ -165,10 +176,10 @@ export function ordinaryInstitutionHillProbeCeiling(contract,pose,x,z) {
  if(!lanes.has(key([x,z])))return null;
  const [dx,dz]=[[0,-1],[1,0],[0,1],[-1,0]][pose.turns];
  let top=-Infinity;
- for(const {at:[a,y,b]} of contract.entrances){
-  const [ex,ez]=orientFoundationContact(a,b,w,d,pose.turns), rx=x-ox-ex,rz=z-oz-ez;
-  const steps=rx*dx+rz*dz;
-  if(steps<1||steps>8||rx!==steps*dx||rz!==steps*dz)continue;
+ for(const {at:[a,y,b],facing} of contract.entrances){
+  const [ex,ez]=orientFoundationContact(a,b,w,d,pose.turns), rx=x-ox-ex,rz=z-oz-ez,sign=facing==='south'?-1:1;
+  const steps=(rx*dx+rz*dz)*sign;
+  if(steps<1||steps>8||rx!==steps*dx*sign||rz!==steps*dz*sign)continue;
   top=Math.max(top,Math.floor(oy+y+steps+BODY_HEIGHT-.000001));
  }
  return Number.isFinite(top)?Math.min(PHYSICAL_MAX_Y,top):null;
@@ -225,7 +236,8 @@ export async function authorizeOrdinaryInstitutionHill(site,blueprint,contract){
     blueprint?.biome!==site.biome||!contract||!(/^[a-f0-9]{64}$/).test(contract.sourceVersion))return null;
  const serialized=js(blueprint), expectedContract=js(contract);
  try{
-  const original=originalInstitutionPlacement(JSON.parse(serialized),contract.sourceVersion).placement;
+  const source=JSON.parse(serialized), gate=deriveOriginalGatehouseGate(source,contract.sourceVersion);
+  const original=gate?originalModulePlacement(source,contract.sourceVersion,site.biome):originalInstitutionPlacement(source,contract.sourceVersion).placement;
   if(Object.keys(original).some(k=>k!=='orientations'&&js(original[k])!==js(contract[k]))||
      !Array.isArray(contract.orientations)||!contract.orientations.length||
      js(contract.orientations)!==js(original.orientations.filter(turn=>contract.orientations.includes(turn))))return null;

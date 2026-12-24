@@ -81,6 +81,10 @@ function walkSettlementEntrance(world, { plan, approaches }, requiredEntrance, i
   const roadEnd = approaches[0]?.at(-1);
   if (!roadEnd) return false;
   const terrain = walkWorld(world);
+  // Opposite ends of a gatehouse have distinct roads. Adjacent paired leaves
+  // still start at the same shared road and must prove their short link.
+  const separateGateRoads=plan.canonicalId?.startsWith('r3:gatehouse:')&&plan.entrances.length===2&&
+    plan.entrances.some(e=>e.facing==='north')&&plan.entrances.some(e=>e.facing==='south');
   const directions = { north: [0, 1], east: [-1, 0], south: [0, -1], west: [1, 0] };
   return plan.entrances.some(({ at: entry, facing }, index) => {
     const approach = approaches[index];
@@ -90,8 +94,8 @@ function walkSettlementEntrance(world, { plan, approaches }, requiredEntrance, i
     const [ix, iz] = directions[facing], lateral = ix ? 2 : 0;
     const [x, y, z] = entry;
     for (const offset of [.1, -.1, 0, .25, -.25, .375, -.375]) {
-      const route = [roadPose(terrain, roadEnd)];
-      if (index > 0) route.push(roadPose(terrain, approach.at(-1)));
+      const route = [roadPose(terrain, separateGateRoads?approach.at(-1):roadEnd)];
+      if (index > 0&&!separateGateRoads) route.push(roadPose(terrain, approach.at(-1)));
       route.push(...approach.toReversed().map(point => {
         const step = roadPose(terrain, point);
         if (point[lateral] === entry[lateral]) {
@@ -109,7 +113,7 @@ function walkSettlementEntrance(world, { plan, approaches }, requiredEntrance, i
         const course = Object.freeze(route.map(point => Object.freeze(point)));
         inspect(Object.freeze({
           entrance: Object.freeze({ index, at: Object.freeze([...entry]), facing }),
-          offset, roadStart: course[0], approachRoadEnd: course[index > 0 ? 1 : 0], course, forward, reverse,
+          offset, roadStart: course[0], approachRoadEnd: course[index > 0&&!separateGateRoads ? 1 : 0], course, forward, reverse,
         }));
       }
       return true;

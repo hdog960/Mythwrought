@@ -16,6 +16,32 @@ export const temperateSmallGatehouseGuardSource = Object.freeze({
   sourceVersion: '012edd5fbbda042dd59aa2451dccf2f231c4b4327cdebbc3b0880caaace6b4f1',
   turns: Object.freeze([0]),
 });
+// Builder adcdef73, master-builder/session30-gatehouses.mjs blob 06c2ed79, getMasterSession30Gatehouses(): same authored
+// guard room, gateway and "guard staffing" feature. Each source keeps its own registry so Temperate saves are unchanged.
+export const mountainSmallGatehouseGuardSource = Object.freeze({
+  canonicalId: 'r3:gatehouse:mountain:small:1',
+  sourceVersion: '39e1f0340320a89e1a3b143ac6959374a8318e99260844d49d0a8a59b1346026',
+  turns: Object.freeze([0]),
+});
+// Same Builder blob 06c2ed79: the Snow small gatehouse's guard room, gateway and guard staffing feature.
+export const snowSmallGatehouseGuardSource = Object.freeze({
+  canonicalId: 'r3:gatehouse:snow:small:1',
+  sourceVersion: '8c8335e721881202095d2db11e2caf9d5fd4d757b6198f11c5f06ba410c5cd55',
+  turns: Object.freeze([0]),
+});
+// Same Builder blob 06c2ed79: the Forest small gatehouse's guard room, gateway and guard staffing feature.
+export const forestSmallGatehouseGuardSource = Object.freeze({
+  canonicalId: 'r3:gatehouse:enchanted-forest:small:1',
+  sourceVersion: '17049b054e307032349c88e7a715617c919778cdade5cd1aa62b60f8b08eff85',
+  turns: Object.freeze([0]),
+});
+const guardSources = new Map([
+  ['temperate', { source: temperateSmallGatehouseGuardSource, registryGeneration: 'civ-temperate-gatehouse-guard', habitat: 'meadow' }],
+  ['mountain', { source: mountainSmallGatehouseGuardSource, registryGeneration: 'civ-mountain-gatehouse-guard', habitat: 'mountain' }],
+  ['snow', { source: snowSmallGatehouseGuardSource, registryGeneration: 'civ-snow-gatehouse-guard', habitat: 'snow' }],
+  ['enchanted-forest', { source: forestSmallGatehouseGuardSource, registryGeneration: 'civ-forest-gatehouse-guard', habitat: 'enchanted-forest' }],
+]);
+const guardFor = plot => [...guardSources].find(([, { source }]) => plot?.canonicalId === source.canonicalId);
 export const gatehouseGuardIntents = Object.freeze({ travel: Object.freeze(['walk-to-guard-room', 'return-to-gateway']),
   rest: Object.freeze(['staff-guard-room', 'watch-gateway']) });
 // Stock long workplace stay (staffed publicans); stock guard model; the source authors neither name nor look.
@@ -89,14 +115,15 @@ export function deriveGatehouseGuardPosts(blueprint) {
     cells: Object.freeze(cells.map(cell => Object.freeze(cell))) });
 }
 
-const isExactPlot = plot => plot?.canonicalId === temperateSmallGatehouseGuardSource.canonicalId &&
-  plot.sourceVersion === temperateSmallGatehouseGuardSource.sourceVersion &&
-  temperateSmallGatehouseGuardSource.turns.includes(plot.turns) &&
-  Array.isArray(plot.origin) && plot.origin.length === 3 && plot.origin.every(Number.isSafeInteger);
+const isExactPlot = plot => {
+  const source = guardFor(plot)?.[1].source;
+  return Boolean(source) && plot.sourceVersion === source.sourceVersion && source.turns.includes(plot.turns) &&
+    Array.isArray(plot.origin) && plot.origin.length === 3 && plot.origin.every(Number.isSafeInteger);
+};
 
 /** The placed course from the gateway watch point to the guard room, checked on the actual world. Null refuses. */
 export function inspectPlacedGatehouseGuard(world, blueprint, plot) {
-  if (!isExactPlot(plot) || blueprint?.id !== plot.canonicalId || blueprint.biome !== 'temperate') return null;
+  if (!isExactPlot(plot) || blueprint?.id !== plot.canonicalId || blueprint.biome !== guardFor(plot)[0]) return null;
   let posts;
   try { posts = deriveGatehouseGuardPosts(blueprint); } catch { return null; }
   const at = tradePlacementTransform({ extents: { x: blueprint.envelope.width, z: blueprint.envelope.depth } }, plot);
@@ -137,10 +164,11 @@ export async function openPlacedGatehouseGuard(ports, { scope, placement, placem
   }
   const { course } = placed, watch = course[0], post = course.at(-1);
   const id = scope.site + ':gatehouse:guard';
+  const { registryGeneration, habitat } = guardFor(plot)[1];
   const citizen = await openWorkplaceCitizen({ ...ports, scope: { worldId: 'world:' + scope.seed, profileId: scope.generator },
     placement: { scope, digest: placementSha256 }, placementReceipt: placement, reference: placement?.request?.evidence,
-    isCurrent: current, participates, scopeToSite: true, registryGeneration: 'civ-temperate-gatehouse-guard', workplace: id,
-    displayName, appearance, biome: 'meadow', workplaceSeconds,
+    isCurrent: current, participates, scopeToSite: true, registryGeneration, workplace: id,
+    displayName, appearance, biome: habitat, workplaceSeconds,
     assignment: { id, occupation: 'gatehouse-guard', home: watch, guardRoom: post, placement: placementSha256 },
     shifts: [course.slice(1), course.slice(0, -1).reverse()], intents: gatehouseGuardIntents });
   if (!citizen) return null;

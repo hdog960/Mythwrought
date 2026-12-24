@@ -7,15 +7,7 @@ import { fitAuthoredWorkerDoorway } from '../../src/civilization/worker-doorway-
 import { forestLumberyardWorkday } from '../../src/civilization/original-forest-lumberyard.mjs';
 import { desertSmallWatchtowerLookoutSource, snowSmallWatchtowerLookoutSource, inspectPlacedWatchtowerLookout } from '../../src/civilization/original-watchtower-lookout.mjs';
 
-/** Construct the original default-facing footprint from a Builder module plan. */
-export function originalModulePlacement(blueprint, sourceVersion, surfaceKind) {
-  const { width, height, depth } = blueprint.envelope;
-  const foundations = blueprint.modules.find(module => module.role === 'foundation').cells.map(([x, , z]) => [x, z]);
-  const entrances = blueprint.openings.map(({ x, y, z, facing }) => ({ at: [x, y, z], facing, road: true }));
-  return { canonicalId: blueprint.id, sourceVersion, dimensions: [width, height, depth], foundations, entrances,
-    orientations: [0], surfaceKinds: [surfaceKind], setbacks: 1, maxFoundationDepth: 4, maxSurfaceRise: 4,
-    maxFoundationCells: foundations.length * 4 };
-}
+export {originalModulePlacement} from '../../src/civilization/original-module-placement-contract.mjs';
 
 // The Forest yard's side lanes leave its spine at a right angle. Its Builder clears each lane as a box, so a link may turn
 // only where both of its legs stay inside those boxes. Every other original keeps straight links only.

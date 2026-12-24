@@ -3,14 +3,15 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261224-alpha-mountain-legacy-grove-school-catalog-a';
-const ASSET_RELEASE='20261224-alpha-mountain-legacy-grove-school-catalog-a';
+const CACHE_NAME=CACHE_PREFIX+'20261224-alpha-snow-gatehouse-job-ready-a';
+const ASSET_RELEASE='20261224-alpha-snow-gatehouse-job-ready-a';
 const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/services/f5a79625e042728bd735bbc61ad4e9de5208910de662410696654febef817fbd.json.gz",
   "./assets/civilization/ordinary-desert-production/services/5211a182e38544f070b609601486e919034156edbb57771d4ab145fdbce0a27e.json.gz",
   "./assets/civilization/ordinary-desert-production/services/f832eecbb32a04eeaf92222c3199e81fb1a549216fb604740ec10385edd435a0.json.gz",
   "./src/civilization/frostward-temple.mjs",
   "./src/civilization/ordinary-gatehouse.mjs",
+  "./src/civilization/original-module-placement-contract.mjs",
   "./src/civilization/original-gatehouse-gate.mjs",
   "./src/civilization/original-gatehouse-guard.mjs",
   "./src/civilization/original-watchtower-lookout.mjs",

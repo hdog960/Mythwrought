@@ -11,6 +11,26 @@ export const temperateSmallGatehouseGateSource = Object.freeze({
   canonicalId: 'r3:gatehouse:temperate:small:1',
   sourceVersion: '012edd5fbbda042dd59aa2451dccf2f231c4b4327cdebbc3b0880caaace6b4f1',
 });
+// Builder adcdef73, master-builder/session30-gatehouses.mjs blob 06c2ed79, getMasterSession30Gatehouses(): the Mountain small
+// gatehouse authors the same "future movable gate" on its south gate and the same open north archway.
+export const mountainSmallGatehouseGateSource = Object.freeze({
+  canonicalId: 'r3:gatehouse:mountain:small:1',
+  sourceVersion: '39e1f0340320a89e1a3b143ac6959374a8318e99260844d49d0a8a59b1346026',
+});
+// Same Builder blob 06c2ed79: the Snow small gatehouse authors the same south movable gate and open north archway.
+export const snowSmallGatehouseGateSource = Object.freeze({
+  canonicalId: 'r3:gatehouse:snow:small:1',
+  sourceVersion: '8c8335e721881202095d2db11e2caf9d5fd4d757b6198f11c5f06ba410c5cd55',
+});
+// Same Builder blob 06c2ed79: the Forest small gatehouse authors the same south movable gate and open north archway.
+export const forestSmallGatehouseGateSource = Object.freeze({
+  canonicalId: 'r3:gatehouse:enchanted-forest:small:1',
+  sourceVersion: '17049b054e307032349c88e7a715617c919778cdade5cd1aa62b60f8b08eff85',
+});
+const gateSources = [temperateSmallGatehouseGateSource, mountainSmallGatehouseGateSource, snowSmallGatehouseGateSource,
+  forestSmallGatehouseGateSource];
+const isGateSource = (canonicalId, sourceVersion) =>
+  gateSources.some(source => source.canonicalId === canonicalId && source.sourceVersion === sourceVersion);
 const bearings = ['north', 'east', 'south', 'west'];
 const contains = ({ x, y, z, width, height, depth }, [cx, cy, cz]) =>
   cx >= x && cx < x + width && cy >= y && cy < y + height && cz >= z && cz < z + depth;
@@ -18,8 +38,7 @@ const contains = ({ x, y, z, width, height, depth }, [cx, cy, cz]) =>
 /** The single authored movable gate as a native panel assembly, or null. */
 export function deriveOriginalGatehouseGate(blueprint, sourceVersion) {
   const { id, type, envelope, openings, modules, clearances, features } = blueprint ?? {};
-  if (id !== temperateSmallGatehouseGateSource.canonicalId || sourceVersion !== temperateSmallGatehouseGateSource.sourceVersion ||
-      type !== 'gatehouse' || !envelope || envelope.x !== 0 || envelope.y !== 0 || envelope.z !== 0 ||
+  if (!isGateSource(id, sourceVersion) || type !== 'gatehouse' || !envelope || envelope.x !== 0 || envelope.y !== 0 || envelope.z !== 0 ||
       !Array.isArray(openings) || !Array.isArray(modules) || !Array.isArray(clearances)) return null;
   const actuators = (features ?? []).filter(feature => feature.name === 'future movable gate' && feature.assetRef === null);
   if (actuators.length !== 1) return null;
@@ -63,8 +82,7 @@ export function originalPlacedGatehouseGateGroups(blueprint, plot) {
 
 /** Reopen the placed gatehouse gate with the stock actuator and save authority. Null refuses. */
 export async function openPlacedGatehouseGateActuator({ world, storage, catalog, plots, settlement, isCurrent }) {
-  const plot = (plots ?? []).find(({ canonicalId, sourceVersion }) => canonicalId === temperateSmallGatehouseGateSource.canonicalId &&
-    sourceVersion === temperateSmallGatehouseGateSource.sourceVersion);
+  const plot = (plots ?? []).find(({ canonicalId, sourceVersion }) => isGateSource(canonicalId, sourceVersion));
   const entry = plot && catalog?.get(plot.canonicalId);
   if (!plot || entry?.category !== 'gatehouse' || entry.sourceVersion !== plot.sourceVersion ||
       !entry.settlements?.includes(settlement) || !entry.placement?.orientations?.includes(plot.turns) || !isCurrent()) return null;
