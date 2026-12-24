@@ -1,0 +1,289 @@
+{
+  "schema": "mythwrought.pixel.autonomous-library-job.v1",
+  "head": "554501e450dad49a30f69b4c3ef5e20786ed0f7a",
+  "id": "r4:library:enchanted-forest:large:02",
+  "version": "e1feb6c97149e7744a1f80902590e1a1a5ce8ffa9421cb9df8cbcd93f819895c",
+  "row": {
+    "canonicalId": "r4:library:enchanted-forest:large:02",
+    "sourceVersion": "e1feb6c97149e7744a1f80902590e1a1a5ce8ffa9421cb9df8cbcd93f819895c",
+    "biome": "enchanted-forest",
+    "size": "large",
+    "settlement": "town",
+    "key": "r4-library-enchanted-forest-large-02",
+    "building": "Enchanted Forest Town Library 02",
+    "displayName": "Town Librarian",
+    "placementContractSha256": "f83f5c1caf612fba24020d15314e76c2ef22a31ea8eb7292a0ae3ae861a35edc",
+    "station": {
+      "extents": {
+        "x": 40,
+        "z": 40
+      },
+      "course": [
+        [
+          19.5,
+          2,
+          6.5
+        ],
+        [
+          19.5,
+          2,
+          7.5
+        ],
+        [
+          19.5,
+          2,
+          8.5
+        ],
+        [
+          19.5,
+          2,
+          9.5
+        ],
+        [
+          19.5,
+          2,
+          10.5
+        ],
+        [
+          20.5,
+          2,
+          10.5
+        ],
+        [
+          20.5,
+          2,
+          11.5
+        ],
+        [
+          21.5,
+          2,
+          11.5
+        ],
+        [
+          22.5,
+          2,
+          11.5
+        ],
+        [
+          23.5,
+          2,
+          11.5
+        ],
+        [
+          23.5,
+          2,
+          12.5
+        ],
+        [
+          24.5,
+          2,
+          12.5
+        ],
+        [
+          24.5,
+          2,
+          13.5
+        ],
+        [
+          25.5,
+          2,
+          13.5
+        ],
+        [
+          25.5,
+          2,
+          14.5
+        ],
+        [
+          26.5,
+          2,
+          14.5
+        ],
+        [
+          26.5,
+          2,
+          15.5
+        ],
+        [
+          27.5,
+          2,
+          15.5
+        ],
+        [
+          27.5,
+          2,
+          16.5
+        ],
+        [
+          28.5,
+          2,
+          16.5
+        ],
+        [
+          29.5,
+          2,
+          16.5
+        ]
+      ],
+      "publicCell": [
+        29,
+        2,
+        16
+      ],
+      "entrance": {
+        "at": [
+          19,
+          2,
+          1
+        ],
+        "facing": "north"
+      },
+      "entry": [
+        [
+          19,
+          2,
+          1
+        ],
+        [
+          19,
+          2,
+          2
+        ],
+        [
+          19,
+          2,
+          3
+        ],
+        [
+          19,
+          2,
+          4
+        ],
+        [
+          19,
+          2,
+          5
+        ],
+        [
+          19,
+          2,
+          6
+        ]
+      ],
+      "doorway": null,
+      "floorAsset": "live:wood"
+    }
+  },
+  "sourcePin": "e1feb6c97149e7744a1f80902590e1a1a5ce8ffa9421cb9df8cbcd93f819895c",
+  "startedUTC": "2026-12-24T18:18:24.866Z",
+  "steps": [
+    {
+      "kind": "native",
+      "site": {
+        "id": "S3",
+        "seed": 167826651,
+        "region": [
+          -1,
+          11
+        ],
+        "center": [
+          -450,
+          8906
+        ]
+      },
+      "ms": 27207,
+      "status": 0,
+      "accepted": true,
+      "nativeSha256": "da98e356ac956754e8e78372709b252105d60f93b2c9d0518f6d18a11d8048f1"
+    }
+  ],
+  "proofState": "autonomous-job-verified-awaiting-owner-review",
+  "admitted": false,
+  "ownerVerificationPending": true,
+  "sites": [
+    {
+      "id": "S1",
+      "seed": 167826651,
+      "region": [
+        7,
+        5
+      ],
+      "center": [
+        5683,
+        4291
+      ]
+    },
+    {
+      "id": "S2",
+      "seed": 167826651,
+      "region": [
+        -3,
+        -10
+      ],
+      "center": [
+        -1984,
+        -7342
+      ]
+    },
+    {
+      "id": "S3",
+      "seed": 167826651,
+      "region": [
+        -1,
+        11
+      ],
+      "center": [
+        -450,
+        8906
+      ]
+    },
+    {
+      "id": "S4",
+      "seed": 167826651,
+      "region": [
+        1,
+        -11
+      ],
+      "center": [
+        1086,
+        -8110
+      ]
+    }
+  ],
+  "model": {
+    "name": "mythwrought-local-qwen:9b-16k",
+    "ms": 8246,
+    "answer": {
+      "decision": "try",
+      "primary": "S3",
+      "fallback": "S4",
+      "reason": "S3 center [-450, 8906] is closest to the route's northern extent (z=16.5), minimizing travel distance; S4 serves as a valid fallback in the "
+    }
+  },
+  "handoff": {
+    "schema": "mythwrought.resume-handoff.v1",
+    "kind": "library-job",
+    "id": "r4:library:enchanted-forest:large:02",
+    "version": "e1feb6c97149e7744a1f80902590e1a1a5ce8ffa9421cb9df8cbcd93f819895c",
+    "seed": 167826651,
+    "site": "civ:surface-v1:167826651:-1:11",
+    "pair": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PixelForestLargeLibrary02-Site1-pair-DOT.json",
+    "route": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PixelForestLargeLibrary02-typed-inputs-DOT.json",
+    "pairPin": "3fb998574aed63d75ff620d886a34e190ebe12d0a4c6278b85fdafb386475167",
+    "manifest": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PixelAutoLibrary-ForestLargeLibrary02-1798136299804-sealed-manifest.json",
+    "seal": "54a183084f537296b7e64ab1c187e40f2358caa7dca968b076145d3e44ec9145",
+    "out": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/LJ-1798136299804",
+    "next": "Autonomous Pixel librarian job; actual live proof then owner review"
+  },
+  "native": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PixelAutoLibrary-ForestLargeLibrary02-1798136299804-S3.json",
+  "candidate": "D:/Mythwrought-Local-Workforce-DOT/PixelAutoLibrary-ForestLargeLibrary02-1798136299804-candidate",
+  "visual": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/LV-1798136299804",
+  "completedUTC": "2026-12-24T18:20:54.351Z",
+  "typedPins": [
+    "286716655ee1b21781d7959b9a195a1a74005e97e7e4fdde80e3b76dec81ceb9",
+    "3fb998574aed63d75ff620d886a34e190ebe12d0a4c6278b85fdafb386475167",
+    "54a183084f537296b7e64ab1c187e40f2358caa7dca968b076145d3e44ec9145",
+    "3040f631c0e2a6d08bbe97e683581e9f79d43a17bbe283d15cada3a09e23e4a3",
+    "13a35927cdecd5789e68e426b2041b29466e2cceb899b44e7c153c9a2427f9b9"
+  ]
+}
