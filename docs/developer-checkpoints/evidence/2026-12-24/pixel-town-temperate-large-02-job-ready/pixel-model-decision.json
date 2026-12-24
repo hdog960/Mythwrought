@@ -1,0 +1,277 @@
+{
+  "schema": "mythwrought.pixel.autonomous-stock-job.v1",
+  "startedUTC": "2026-12-24T16:12:07.119Z",
+  "model": "mythwrought-local-qwen:9b-16k",
+  "modelMs": 8072,
+  "facts": {
+    "schema": "mythwrought.pixel.authenticated-clerk-receiver.v1",
+    "source": {
+      "canonicalId": "r4:civic-hall:temperate:large:02",
+      "sourceVersion": "f937e5e57499e8d7ea2b40d3600a41c2b0a143a33fa83c06c2fe2fa3f3797f44",
+      "biome": "temperate",
+      "placementSha256": "d3f207091709d60c89151dd62a125af888a46123d0b5217612ef3cc0278ee67f"
+    },
+    "classification": "town",
+    "role": "municipal-clerk",
+    "receiverPresent": false,
+    "admitted": false,
+    "geometryUnchanged": true,
+    "requiresActualJobProof": true,
+    "doors": [
+      {
+        "at": [
+          21,
+          1,
+          24
+        ],
+        "closure": null,
+        "cells": [
+          {
+            "at": [
+              21,
+              3,
+              24
+            ],
+            "role": "beam",
+            "asset": "base:wood",
+            "facing": "north"
+          }
+        ]
+      },
+      {
+        "at": [
+          37,
+          1,
+          23
+        ],
+        "closure": null,
+        "cells": [
+          {
+            "at": [
+              37,
+              3,
+              23
+            ],
+            "role": "beam",
+            "asset": "base:wood",
+            "facing": "north"
+          }
+        ]
+      },
+      {
+        "at": [
+          29,
+          1,
+          42
+        ],
+        "closure": null,
+        "cells": [
+          {
+            "at": [
+              29,
+              3,
+              42
+            ],
+            "role": "beam",
+            "asset": "base:wood",
+            "facing": "north"
+          }
+        ]
+      }
+    ],
+    "rooms": [
+      {
+        "kind": "meeting",
+        "access": [
+          23,
+          1,
+          27
+        ]
+      },
+      {
+        "kind": "administration",
+        "access": [
+          7,
+          1,
+          25
+        ]
+      },
+      {
+        "kind": "public-records",
+        "access": [
+          41,
+          1,
+          22
+        ]
+      },
+      {
+        "kind": "state-archive",
+        "access": [
+          31,
+          1,
+          45
+        ]
+      },
+      {
+        "kind": "civic-offices",
+        "access": [
+          51,
+          1,
+          34
+        ]
+      }
+    ]
+  },
+  "available": [
+    {
+      "id": "S1",
+      "seed": 1417612859,
+      "region": [
+        0,
+        2
+      ],
+      "center": [
+        365,
+        1893
+      ]
+    },
+    {
+      "id": "S2",
+      "seed": 1417612859,
+      "region": [
+        1,
+        -4
+      ],
+      "center": [
+        1247,
+        -2675
+      ]
+    },
+    {
+      "id": "S3",
+      "seed": 1417612859,
+      "region": [
+        -4,
+        -4
+      ],
+      "center": [
+        -2609,
+        -2749
+      ]
+    },
+    {
+      "id": "S4",
+      "seed": 1417612859,
+      "region": [
+        4,
+        -4
+      ],
+      "center": [
+        3481,
+        -2745
+      ]
+    }
+  ],
+  "answer": {
+    "decision": "try",
+    "repair": "none",
+    "primary": "S1",
+    "fallback": "S2",
+    "reason": "receiverPresent is false but admitted is also false; the missing row is the assignment. Source clearance (canonicalId, biome, placementSha256) is intact and requires no repair. Geometry remains unchanged per constraint."
+  },
+  "head": "4fbb6174ca57d01ad4861c554fe8127ea8b329f5",
+  "proofState": "autonomous-job-verified-awaiting-owner-review",
+  "steps": [
+    {
+      "kind": "native",
+      "site": {
+        "id": "S1",
+        "seed": 1417612859,
+        "region": [
+          0,
+          2
+        ],
+        "center": [
+          365,
+          1893
+        ]
+      },
+      "elapsedMs": 22255,
+      "status": 0,
+      "error": null,
+      "nativeSha": "4a883097741b1682f4ce5024673780d3da7525b3a5c45ddd4706e24316aaa65e",
+      "companionSha": "f53887255c12659321b941305efaa281b5159dfe6b59c6689d4187b9144c3e37"
+    },
+    {
+      "kind": "exact-source-row",
+      "sha": "01c395e805db947561907e2097d528ed95a873e60fe73ae3b5009a3560f91b2c"
+    },
+    {
+      "kind": "route",
+      "pairPin": "0b02a17f23d8be5a8fa0e2751e06b2772e73dcc6277019c61b7643ba56e926c4",
+      "roleRoute": 21
+    },
+    {
+      "kind": "candidate-only",
+      "candidateResult": {
+        "candidateVersions": 1,
+        "geometryReads": 1,
+        "decisionSha256": "339d979f5dcd9f37538afc5380953ec42e618cf1c7e79dd536b6ecbfa9c53546"
+      }
+    },
+    {
+      "kind": "actual-workday-save-cold-typed-proof",
+      "reportSha": "dada627860d17879fadf3095efa7acbb056dbf0f3ccfd9db3b25a461bbc65f78"
+    }
+  ],
+  "noExternalModelUsage": true,
+  "ownerVerificationPending": true,
+  "admitted": false,
+  "handoff": {
+    "schema": "mythwrought.resume-handoff.v1",
+    "kind": "job",
+    "id": "r4:civic-hall:temperate:large:02",
+    "version": "f937e5e57499e8d7ea2b40d3600a41c2b0a143a33fa83c06c2fe2fa3f3797f44",
+    "seed": 1417612859,
+    "site": "civ:surface-v1:1417612859:0:2",
+    "pair": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/DuetCivic-town-temperate-large-02-Site1-pair.json",
+    "route": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/DuetCivic-town-temperate-large-02-route-evidence.json",
+    "pairPin": "0b02a17f23d8be5a8fa0e2751e06b2772e73dcc6277019c61b7643ba56e926c4",
+    "manifest": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PixelAuto-town-temperate-large-02-1798128721239-sealed-manifest.json",
+    "seal": "deff4b0511dd8900bb160e86a5962323cf3515cb35cfe71fb37fae6a6ee9ca21",
+    "out": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PixelAuto-town-temperate-large-02-1798128721239-Installed",
+    "visual": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PixelAuto-town-temperate-large-02-1798128721239-Visual",
+    "next": "Pixel autonomous actual job; independently review complete evidence before publication"
+  },
+  "completedUTC": "2026-12-24T16:16:08.274Z",
+  "proofResult": {
+    "scope": {
+      "site": "civ:surface-v1:1417612859:0:2",
+      "seed": 1417612859,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "plot": {
+      "canonicalId": "r4:civic-hall:temperate:large:02",
+      "sourceVersion": "f937e5e57499e8d7ea2b40d3600a41c2b0a143a33fa83c06c2fe2fa3f3797f44",
+      "origin": [
+        351,
+        9,
+        1867
+      ],
+      "turns": 0
+    },
+    "source": {
+      "canonicalId": "r4:civic-hall:temperate:large:02",
+      "sourceVersion": "f937e5e57499e8d7ea2b40d3600a41c2b0a143a33fa83c06c2fe2fa3f3797f44",
+      "biome": "temperate",
+      "placementSha256": "d3f207091709d60c89151dd62a125af888a46123d0b5217612ef3cc0278ee67f"
+    },
+    "reportSha256": "dada627860d17879fadf3095efa7acbb056dbf0f3ccfd9db3b25a461bbc65f78",
+    "journalSha256": "8e1b601072747689777b2a5472483b53caa22ac9073b8edae60d02339d744c67",
+    "pairSha256": "0b02a17f23d8be5a8fa0e2751e06b2772e73dcc6277019c61b7643ba56e926c4",
+    "manifestSha256": "deff4b0511dd8900bb160e86a5962323cf3515cb35cfe71fb37fae6a6ee9ca21",
+    "verified": true,
+    "admitted": false
+  },
+  "visualSha": "03640a903afcd66f8886d08ae18514f0f2acbb71e8dfebb6136388ff2b2c4c9a"
+}
