@@ -1,0 +1,127 @@
+{
+  "source": "r1:inn:temperate:medium:003",
+  "version": "ecd6c336e798479f268eec9f5dfba996c1aa618aac44df845b73e1ed3c37f7a4",
+  "contract": "2d3ab99a786b75997df753916a55bf368120147a07b0b7461850b3e0820afa86",
+  "role": {
+    "key": "foxglade",
+    "canonicalId": "r1:inn:temperate:medium:003",
+    "sourceVersion": "ecd6c336e798479f268eec9f5dfba996c1aa618aac44df845b73e1ed3c37f7a4",
+    "turns": 0,
+    "extents": {
+      "x": 53,
+      "z": 49
+    },
+    "label": "Foxglade Courtyard Travelers' Hearth Inn",
+    "building": "Foxglade Courtyard Travelers' Hearth Inn",
+    "displayName": "Foxglade Courtyard Travelers' Hearth Inn Innkeeper",
+    "occupation": "innkeeper",
+    "floor": 3,
+    "publicCell": [
+      29,
+      1,
+      7
+    ],
+    "route": [
+      [
+        30,
+        1,
+        9
+      ],
+      [
+        29,
+        1,
+        9
+      ]
+    ],
+    "publicShift": 0,
+    "fixture": {
+      "at": [
+        29,
+        1,
+        8
+      ],
+      "asset": "pack4:059",
+      "orientation": 0,
+      "numericId": 172
+    },
+    "intents": {
+      "travel": [
+        "walk-to-guest-reception",
+        "walk-to-arrival-hall"
+      ],
+      "rest": [
+        "staff-guest-reception",
+        "attend-arrival-hall"
+      ]
+    },
+    "rooms": [
+      {
+        "id": "west-private-guest-room",
+        "bed": [
+          20,
+          1,
+          18
+        ],
+        "stance": [
+          19.5,
+          1,
+          18.5
+        ],
+        "variant": "wanderer-quilt",
+        "rotation": 0,
+        "label": "West Private Guest Room"
+      },
+      {
+        "id": "south-west-guest-suite",
+        "bed": [
+          24,
+          1,
+          42
+        ],
+        "stance": [
+          23.5,
+          1,
+          42.5
+        ],
+        "variant": "wanderer-quilt",
+        "rotation": 0,
+        "label": "South West Guest Suite"
+      },
+      {
+        "id": "south-east-guest-suite",
+        "bed": [
+          43,
+          1,
+          41
+        ],
+        "stance": [
+          42.5,
+          1,
+          41.5
+        ],
+        "variant": "wanderer-quilt",
+        "rotation": 0,
+        "label": "South East Guest Suite"
+      }
+    ]
+  },
+  "overrides": [
+    [
+      3151,
+      {
+        "at": [
+          16,
+          3,
+          8
+        ],
+        "orientation": "east"
+      }
+    ],
+    [
+      3155,
+      {
+        "variant": "scholar-oak-stack"
+      }
+    ]
+  ]
+}
