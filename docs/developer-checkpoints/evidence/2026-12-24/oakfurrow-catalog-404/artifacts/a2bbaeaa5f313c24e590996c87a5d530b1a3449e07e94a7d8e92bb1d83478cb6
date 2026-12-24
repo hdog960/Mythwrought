@@ -1,0 +1,731 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:167826651:-2:0",
+    "seed": 167826651,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:farm-barn:temperate:medium:002",
+    "sourceVersion": "883ee3dfa93dd5a7c95bb56b6d1a49bcbf14248c512a87a51b69c750cf23150f",
+    "origin": [
+      -1092,
+      9,
+      615
+    ],
+    "turns": 0
+  },
+  "source": "r1:farm-barn:temperate:medium:002",
+  "sourceVersion": "883ee3dfa93dd5a7c95bb56b6d1a49bcbf14248c512a87a51b69c750cf23150f",
+  "pairSha256": "da1b5e05f63e9b159723be4d70bff1f33dea343e427341418928174a7bb131c6",
+  "manifestSha256": "68ce1811a5557da24b07bab29699cdcd54476f9f570ac6719af2f38deccfaefb",
+  "nativeWorkers": [
+    {
+      "contract": {
+        "key": "r1-farm-barn-temperate-medium-002",
+        "canonicalId": "r1:farm-barn:temperate:medium:002",
+        "sourceVersion": "883ee3dfa93dd5a7c95bb56b6d1a49bcbf14248c512a87a51b69c750cf23150f",
+        "turns": 0,
+        "extents": {
+          "x": 68,
+          "z": 62
+        },
+        "building": "Oakfurrow Four-Wing Harvest Barn",
+        "displayName": "Oakfurrow Four-Wing Harvest Barn Barn Worker",
+        "occupation": "barn-worker",
+        "appearance": "aw:seed-trader",
+        "routeOffset": [
+          [
+            15.5,
+            1,
+            15.5
+          ],
+          [
+            16.5,
+            1,
+            15.5
+          ],
+          [
+            17.5,
+            1,
+            15.5
+          ],
+          [
+            18.5,
+            1,
+            15.5
+          ],
+          [
+            19.5,
+            1,
+            15.5
+          ],
+          [
+            20.5,
+            1,
+            15.5
+          ],
+          [
+            21.5,
+            1,
+            15.5
+          ],
+          [
+            22.5,
+            1,
+            15.5
+          ],
+          [
+            23.5,
+            1,
+            15.5
+          ],
+          [
+            24.5,
+            1,
+            15.5
+          ],
+          [
+            24.5,
+            1,
+            16.5
+          ],
+          [
+            24.5,
+            1,
+            17.5
+          ],
+          [
+            24.5,
+            1,
+            18.5
+          ],
+          [
+            25.5,
+            1,
+            18.5
+          ],
+          [
+            26.5,
+            1,
+            18.5
+          ],
+          [
+            27.5,
+            1,
+            18.5
+          ],
+          [
+            28.5,
+            1,
+            18.5
+          ],
+          [
+            29.5,
+            1,
+            18.5
+          ],
+          [
+            30.5,
+            1,
+            18.5
+          ],
+          [
+            31.5,
+            1,
+            18.5
+          ],
+          [
+            32.5,
+            1,
+            18.5
+          ]
+        ],
+        "publicCell": [
+          31,
+          1,
+          18
+        ],
+        "floor": 3,
+        "publicShift": 0,
+        "intents": {
+          "travel": [
+            "walk-to-grain-reception",
+            "return-to-grain-store"
+          ],
+          "rest": [
+            "attend-grain-reception",
+            "work-in-grain-store"
+          ]
+        },
+        "stockPolicyRevision": "adventure:ad6:r1-farm-barn-temperate-medium-002-grain-v1"
+      },
+      "route": [
+        [
+          -1076.5,
+          10,
+          630.5
+        ],
+        [
+          -1075.5,
+          10,
+          630.5
+        ],
+        [
+          -1074.5,
+          10,
+          630.5
+        ],
+        [
+          -1073.5,
+          10,
+          630.5
+        ],
+        [
+          -1072.5,
+          10,
+          630.5
+        ],
+        [
+          -1071.5,
+          10,
+          630.5
+        ],
+        [
+          -1070.5,
+          10,
+          630.5
+        ],
+        [
+          -1069.5,
+          10,
+          630.5
+        ],
+        [
+          -1068.5,
+          10,
+          630.5
+        ],
+        [
+          -1067.5,
+          10,
+          630.5
+        ],
+        [
+          -1067.5,
+          10,
+          631.5
+        ],
+        [
+          -1067.5,
+          10,
+          632.5
+        ],
+        [
+          -1067.5,
+          10,
+          633.5
+        ],
+        [
+          -1066.5,
+          10,
+          633.5
+        ],
+        [
+          -1065.5,
+          10,
+          633.5
+        ],
+        [
+          -1064.5,
+          10,
+          633.5
+        ],
+        [
+          -1063.5,
+          10,
+          633.5
+        ],
+        [
+          -1062.5,
+          10,
+          633.5
+        ],
+        [
+          -1061.5,
+          10,
+          633.5
+        ],
+        [
+          -1060.5,
+          10,
+          633.5
+        ],
+        [
+          -1059.5,
+          10,
+          633.5
+        ]
+      ],
+      "publicCell": [
+        -1061,
+        10,
+        633
+      ]
+    }
+  ],
+  "role": {
+    "key": "r1-farm-barn-temperate-medium-002",
+    "canonicalId": "r1:farm-barn:temperate:medium:002",
+    "sourceVersion": "883ee3dfa93dd5a7c95bb56b6d1a49bcbf14248c512a87a51b69c750cf23150f",
+    "turns": 0,
+    "extents": {
+      "x": 68,
+      "z": 62
+    },
+    "building": "Oakfurrow Four-Wing Harvest Barn",
+    "displayName": "Oakfurrow Four-Wing Harvest Barn Barn Worker",
+    "occupation": "barn-worker",
+    "appearance": "aw:seed-trader",
+    "routeOffset": [
+      [
+        15.5,
+        1,
+        15.5
+      ],
+      [
+        16.5,
+        1,
+        15.5
+      ],
+      [
+        17.5,
+        1,
+        15.5
+      ],
+      [
+        18.5,
+        1,
+        15.5
+      ],
+      [
+        19.5,
+        1,
+        15.5
+      ],
+      [
+        20.5,
+        1,
+        15.5
+      ],
+      [
+        21.5,
+        1,
+        15.5
+      ],
+      [
+        22.5,
+        1,
+        15.5
+      ],
+      [
+        23.5,
+        1,
+        15.5
+      ],
+      [
+        24.5,
+        1,
+        15.5
+      ],
+      [
+        24.5,
+        1,
+        16.5
+      ],
+      [
+        24.5,
+        1,
+        17.5
+      ],
+      [
+        24.5,
+        1,
+        18.5
+      ],
+      [
+        25.5,
+        1,
+        18.5
+      ],
+      [
+        26.5,
+        1,
+        18.5
+      ],
+      [
+        27.5,
+        1,
+        18.5
+      ],
+      [
+        28.5,
+        1,
+        18.5
+      ],
+      [
+        29.5,
+        1,
+        18.5
+      ],
+      [
+        30.5,
+        1,
+        18.5
+      ],
+      [
+        31.5,
+        1,
+        18.5
+      ],
+      [
+        32.5,
+        1,
+        18.5
+      ]
+    ],
+    "publicCell": [
+      31,
+      1,
+      18
+    ],
+    "floor": 3,
+    "publicShift": 0,
+    "intents": {
+      "travel": [
+        "walk-to-grain-reception",
+        "return-to-grain-store"
+      ],
+      "rest": [
+        "attend-grain-reception",
+        "work-in-grain-store"
+      ]
+    },
+    "stockPolicyRevision": "adventure:ad6:r1-farm-barn-temperate-medium-002-grain-v1"
+  },
+  "steps": [
+    {
+      "phase": "actual authored live structural blocks and exact original roof occupancy confirmed",
+      "elapsedMs": 17769
+    },
+    {
+      "phase": "genuine grounded facade, signed road approach and near interior captured for owner review; no paid job replay",
+      "elapsedMs": 19502
+    }
+  ],
+  "errors": [],
+  "candidateOnly": true,
+  "admitted": false,
+  "warmOwners": {
+    "receipt": {
+      "placementSha256": "ee5aa442b60a541f676cf327e21a3c0735bc8412799d9694488e93217ec2901b",
+      "pavedStageSha256": "bfbb4dbe9b263d000884ab6e7cce96f2271b514de6b2a596d890a479aa2f4be2",
+      "plots": [
+        {
+          "canonicalId": "r1:farm-barn:temperate:medium:002",
+          "sourceVersion": "883ee3dfa93dd5a7c95bb56b6d1a49bcbf14248c512a87a51b69c750cf23150f",
+          "origin": [
+            -1092,
+            9,
+            615
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          -1083,
+          10,
+          630
+        ],
+        "asset": "pack4:057",
+        "id": 170
+      },
+      {
+        "at": [
+          -1074,
+          10,
+          627
+        ],
+        "asset": "pack4:059",
+        "id": 172
+      },
+      {
+        "at": [
+          -1083,
+          10,
+          641
+        ],
+        "asset": "pack4:059",
+        "id": 172
+      },
+      {
+        "at": [
+          -1049,
+          10,
+          640
+        ],
+        "asset": "pack4:059",
+        "id": 172
+      },
+      {
+        "at": [
+          -1035,
+          10,
+          644
+        ],
+        "asset": "pack4:057",
+        "id": 170
+      },
+      {
+        "at": [
+          -1047,
+          10,
+          653
+        ],
+        "asset": "pack4:058",
+        "id": 171
+      },
+      {
+        "at": [
+          -1078,
+          10,
+          663
+        ],
+        "asset": "pack4:057",
+        "id": 170
+      },
+      {
+        "at": [
+          -1070,
+          10,
+          667
+        ],
+        "asset": "pack4:057",
+        "id": 170
+      }
+    ],
+    "banks": {
+      "base": "6a968f4cb30a1db04fc88d042e18eb45dd114723e808ca8ec8b4c444184cad4d",
+      "profile": "0ea9f92ef256038645acc8099f30bf01102dc2b3b9a9cfd891ec0cd478f5e22a",
+      "pack2": "4a0907dcf8af39ffd6114657e1aaeadfe269d7d0f153ad058ff68a8d0f1efc33",
+      "manual14": "74dbfcb5144e8433283784b2566fb492985a715100b180ad64f8539c22870975",
+      "pack5": "2172d3cf879c17ef3dd6d724c4577fec0a7866111ac1da45b5bdc1f2ecca2e8a",
+      "pack3": "8606c7e36d841907fa095727f8cb605cc176fc7fe648e786d4eb94097bd44f90"
+    }
+  },
+  "occupancy": {
+    "count": 1947,
+    "roof": 0,
+    "failures": [],
+    "ok": true
+  },
+  "roof": {
+    "count": 1947,
+    "sha256": "343f6d16dc481e7fa4442aba7ae14d635dafd0941428e24e15569e5f713b8415",
+    "actualSha256": "343f6d16dc481e7fa4442aba7ae14d635dafd0941428e24e15569e5f713b8415"
+  },
+  "facadeAttempts": [
+    {
+      "stand": [
+        -1064,
+        8,
+        598
+      ],
+      "target": [
+        -1058,
+        14,
+        618.5
+      ],
+      "pose": {
+        "x": -1063.5,
+        "z": 598.5,
+        "feet": 8.001800634,
+        "yaw": 0.26836621090590684,
+        "seed": 167826651,
+        "creative": false,
+        "onGround": true
+      },
+      "witness": {
+        "ready": true,
+        "reason": "capture-for-review",
+        "expected": [
+          "-66,38",
+          "-67,38"
+        ],
+        "offscreen": [],
+        "ineligible": [],
+        "missing": [],
+        "pending": [],
+        "notDrawn": [],
+        "aimError": {
+          "yaw": 5.551115123125783e-17,
+          "pitch": 2.7755575615628914e-17
+        },
+        "legal": true,
+        "aimed": true,
+        "fresh": true,
+        "healthy": true,
+        "frame": 45
+      },
+      "image": "c3f9bc8aeed3e049eaa1276a6be30170978be844f3b0a95e2f7886bd43d53b4d",
+      "anchorCount": 28
+    }
+  ],
+  "facade": {
+    "stand": [
+      -1064,
+      8,
+      598
+    ],
+    "target": [
+      -1058,
+      14,
+      618.5
+    ],
+    "pose": {
+      "x": -1063.5,
+      "z": 598.5,
+      "feet": 8.001800634,
+      "yaw": 0.26836621090590684,
+      "seed": 167826651,
+      "creative": false,
+      "onGround": true
+    },
+    "witness": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "-66,38",
+        "-67,38"
+      ],
+      "offscreen": [],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 5.551115123125783e-17,
+        "pitch": 2.7755575615628914e-17
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 45
+    },
+    "image": "c3f9bc8aeed3e049eaa1276a6be30170978be844f3b0a95e2f7886bd43d53b4d",
+    "anchorCount": 28
+  },
+  "street": {
+    "stand": [
+      -1062,
+      10,
+      612
+    ],
+    "target": [
+      -1061.5,
+      11.5,
+      618.5
+    ],
+    "pose": {
+      "x": -1061.5,
+      "z": 612.5,
+      "feet": 10.01,
+      "yaw": 0,
+      "seed": 167826651,
+      "creative": false,
+      "onGround": true
+    },
+    "witness": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "-66,38",
+        "-67,38"
+      ],
+      "offscreen": [],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0,
+        "pitch": 0.0013995882174083175
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 65
+    },
+    "image": "a2757772765fc2112f4f52cede903d90c4e25d05ef05020a231cd77b2fb40a1c",
+    "anchorCount": 42
+  },
+  "interior": {
+    "stand": [
+      -1060,
+      10,
+      633
+    ],
+    "target": [
+      -1060.5,
+      11.1,
+      633.5
+    ],
+    "pose": {
+      "x": -1059.5,
+      "z": 633.5,
+      "feet": 10.01,
+      "yaw": -1.5707963267948966,
+      "seed": 167826651,
+      "creative": false,
+      "onGround": true
+    },
+    "witness": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "-67,39",
+        "-67,40"
+      ],
+      "offscreen": [
+        "-66,39",
+        "-66,40"
+      ],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0,
+        "pitch": 0.006953602496862887
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 80
+    },
+    "image": "7e51acba95c5a8bd7593d9fc80bad1a3879afaaef76bda2d5dbf51b7961a8989",
+    "anchorCount": 329
+  },
+  "ok": true,
+  "wallSeconds": 19.670099299999997
+}
