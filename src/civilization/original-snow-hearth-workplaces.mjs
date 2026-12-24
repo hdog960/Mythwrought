@@ -1,5 +1,7 @@
+import { originalRimewellBath } from './original-rimewell-bath.mjs';
 // The native workplace reader verifies these routes on the exact original Snow versions.
 export const originalSnowHearthWorkplaces = [
+  originalRimewellBath,
   {
     key: "r1-bathhouse-snow-medium-001",
     canonicalId: "r1:bathhouse:snow:medium:001",

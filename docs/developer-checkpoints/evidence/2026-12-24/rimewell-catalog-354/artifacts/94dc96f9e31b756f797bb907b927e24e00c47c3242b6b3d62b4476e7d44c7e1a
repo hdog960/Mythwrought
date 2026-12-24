@@ -1,0 +1,690 @@
+{
+  "ok": true,
+  "metrics": {
+    "poses": 3,
+    "columns": 1488,
+    "bearingRequests": 127881,
+    "supported": 3,
+    "scored": 5,
+    "checks": 1,
+    "waterColumns": 2982,
+    "refusals": {},
+    "forestTreeSurvey": {
+      "reads": 155,
+      "proofs": 155,
+      "reused": 0
+    },
+    "detour": {
+      "natural": 0,
+      "scored": 0,
+      "checks": 0
+    },
+    "coarseParcelRefusals": 1093,
+    "coarseParcelSurvivors": 1308,
+    "treeRefusalReasons": {
+      "Snow candidate intersects protected or unreviewed terrain (reserved) at -10253,15,2720": 1,
+      "not-snow-tree": 1
+    },
+    "treeRefusalSamples": [
+      {
+        "column": [
+          -10251,
+          2715
+        ],
+        "reason": "Snow candidate intersects protected or unreviewed terrain (reserved) at -10253,15,2720",
+        "probe": [
+          -10251,
+          15,
+          2715
+        ]
+      },
+      {
+        "column": [
+          -10200,
+          2706
+        ],
+        "reason": "not-snow-tree"
+      }
+    ],
+    "sampleRefusals": [
+      {
+        "at": [
+          -10251,
+          2715
+        ],
+        "reason": "no-bearing",
+        "top": {
+          "y": 15,
+          "id": 407,
+          "below": 0,
+          "protected": false
+        }
+      }
+    ],
+    "sampledColumns": 601,
+    "sampleSurvivors": 1296,
+    "sparseRankedPoses": 1308,
+    "sparseUnvisitedPoses": 0,
+    "supportSamples": [
+      {
+        "x": -10264,
+        "z": 2678,
+        "min": 6,
+        "max": 10,
+        "front": 8,
+        "landing": 8,
+        "lowest": 7,
+        "highest": 8
+      },
+      {
+        "x": -10264,
+        "z": 2681,
+        "min": 7,
+        "max": 10,
+        "front": 8,
+        "landing": 8,
+        "lowest": 7,
+        "highest": 8
+      },
+      {
+        "x": -10264,
+        "z": 2679,
+        "min": 6,
+        "max": 10,
+        "front": 8,
+        "landing": 8,
+        "lowest": 7,
+        "highest": 8
+      }
+    ],
+    "rankMs": 3317,
+    "caveRepairColumns": 1,
+    "brushHintColumns": 0,
+    "rankTranches": 1,
+    "receiverMs": 3194
+  },
+  "planSha256": "9c566021c315e6e02cfc5dcdff467d8b9c5e9666123dcae00a8476c647dea052",
+  "workers": [
+    {
+      "contract": {
+        "key": "rimewell-bath-attendant",
+        "canonicalId": "r1:bathhouse:snow:small:004",
+        "sourceVersion": "c4aac9f3fe0c03f360073d3f1f816c45fce510b8c42bf30c9be920829e145fa1",
+        "biome": "snow",
+        "extents": {
+          "x": 43,
+          "z": 34
+        },
+        "building": "Rimewell Three-Basin Baths",
+        "displayName": "Rimewell Bath Attendant",
+        "occupation": "bath-attendant",
+        "publicShift": 0,
+        "publicService": "bathhouse",
+        "turns": 0,
+        "floor": 3,
+        "publicCell": [
+          7,
+          1,
+          26
+        ],
+        "routeOffset": [
+          [
+            8.5,
+            1,
+            23.5
+          ],
+          [
+            8.5,
+            1,
+            24.5
+          ],
+          [
+            8.5,
+            1,
+            25.5
+          ],
+          [
+            8.5,
+            1,
+            26.5
+          ]
+        ],
+        "fixtures": [
+          {
+            "at": [
+              6,
+              1,
+              27
+            ],
+            "block": 3,
+            "orientation": 0
+          },
+          {
+            "at": [
+              7,
+              1,
+              27
+            ],
+            "block": 3,
+            "orientation": 0
+          }
+        ],
+        "intents": {
+          "travel": [
+            "walk-to-west-basin",
+            "return-to-warming-entry"
+          ],
+          "rest": [
+            "attend-west-basin",
+            "attend-warming-entry"
+          ]
+        }
+      },
+      "route": [
+        [
+          -10255.5,
+          9,
+          2701.5
+        ],
+        [
+          -10255.5,
+          9,
+          2702.5
+        ],
+        [
+          -10255.5,
+          9,
+          2703.5
+        ],
+        [
+          -10255.5,
+          9,
+          2704.5
+        ]
+      ],
+      "publicCell": [
+        -10257,
+        9,
+        2704
+      ]
+    }
+  ],
+  "pairSha256": "7eef5e66d518be8063eaaa42ee0dd8aca427302ca5d911a0625356c8b010e299",
+  "proposal": {
+    "kind": "mythwrought.settlement-prestige.v1",
+    "scope": {
+      "site": "civ:surface-v1:1417612859:-14:3",
+      "seed": 1417612859,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "beforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+    "original": {
+      "canonicalId": "r1:bathhouse:snow:small:004",
+      "sourceVersion": "c4aac9f3fe0c03f360073d3f1f816c45fce510b8c42bf30c9be920829e145fa1"
+    },
+    "pose": {
+      "origin": [
+        -10264,
+        8,
+        2678
+      ],
+      "turns": 0
+    },
+    "road": {
+      "route": [
+        [
+          -10256,
+          7,
+          2675
+        ],
+        [
+          -10256,
+          7,
+          2674
+        ],
+        [
+          -10256,
+          7,
+          2673
+        ],
+        [
+          -10256,
+          7,
+          2672
+        ],
+        [
+          -10256,
+          7,
+          2671
+        ]
+      ],
+      "cells": [
+        {
+          "at": [
+            -10256,
+            6,
+            2674
+          ],
+          "prior": 272,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            -10256,
+            6,
+            2673
+          ],
+          "prior": 272,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            -10256,
+            6,
+            2672
+          ],
+          "prior": 272,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        }
+      ]
+    },
+    "approach": [
+      [
+        -10256,
+        8,
+        2677
+      ],
+      [
+        -10256,
+        8,
+        2676
+      ],
+      [
+        -10256,
+        7,
+        2675
+      ]
+    ],
+    "snowTreeContacts": [
+      [
+        -10262,
+        16,
+        2682
+      ],
+      [
+        -10262,
+        16,
+        2683
+      ],
+      [
+        -10261,
+        16,
+        2681
+      ],
+      [
+        -10261,
+        18,
+        2682
+      ],
+      [
+        -10261,
+        17,
+        2683
+      ],
+      [
+        -10260,
+        16,
+        2680
+      ],
+      [
+        -10260,
+        18,
+        2681
+      ],
+      [
+        -10260,
+        19,
+        2682
+      ],
+      [
+        -10260,
+        18,
+        2683
+      ],
+      [
+        -10260,
+        16,
+        2684
+      ],
+      [
+        -10259,
+        16,
+        2680
+      ],
+      [
+        -10259,
+        16,
+        2681
+      ],
+      [
+        -10259,
+        18,
+        2682
+      ],
+      [
+        -10259,
+        18,
+        2683
+      ],
+      [
+        -10259,
+        15,
+        2684
+      ],
+      [
+        -10258,
+        15,
+        2681
+      ],
+      [
+        -10258,
+        16,
+        2682
+      ],
+      [
+        -10244,
+        8,
+        2684
+      ],
+      [
+        -10244,
+        11,
+        2690
+      ],
+      [
+        -10244,
+        10,
+        2691
+      ],
+      [
+        -10243,
+        12,
+        2690
+      ],
+      [
+        -10243,
+        13,
+        2691
+      ],
+      [
+        -10242,
+        11,
+        2690
+      ],
+      [
+        -10242,
+        12,
+        2691
+      ],
+      [
+        -10236,
+        12,
+        2691
+      ],
+      [
+        -10235,
+        11,
+        2691
+      ],
+      [
+        -10228,
+        8,
+        2691
+      ],
+      [
+        -10262,
+        12,
+        2694
+      ],
+      [
+        -10262,
+        15,
+        2695
+      ],
+      [
+        -10262,
+        15,
+        2696
+      ],
+      [
+        -10262,
+        15,
+        2697
+      ],
+      [
+        -10262,
+        12,
+        2698
+      ],
+      [
+        -10261,
+        12,
+        2695
+      ],
+      [
+        -10261,
+        12,
+        2696
+      ],
+      [
+        -10261,
+        12,
+        2697
+      ],
+      [
+        -10253,
+        9,
+        2707
+      ],
+      [
+        -10252,
+        17,
+        2695
+      ],
+      [
+        -10252,
+        17,
+        2696
+      ],
+      [
+        -10252,
+        17,
+        2697
+      ],
+      [
+        -10251,
+        17,
+        2695
+      ],
+      [
+        -10251,
+        17,
+        2696
+      ],
+      [
+        -10251,
+        17,
+        2697
+      ],
+      [
+        -10236,
+        13,
+        2692
+      ],
+      [
+        -10236,
+        13,
+        2693
+      ],
+      [
+        -10236,
+        13,
+        2694
+      ],
+      [
+        -10236,
+        12,
+        2695
+      ],
+      [
+        -10236,
+        12,
+        2703
+      ],
+      [
+        -10236,
+        14,
+        2704
+      ],
+      [
+        -10236,
+        14,
+        2705
+      ],
+      [
+        -10236,
+        15,
+        2706
+      ],
+      [
+        -10236,
+        14,
+        2707
+      ],
+      [
+        -10236,
+        11,
+        2708
+      ],
+      [
+        -10235,
+        12,
+        2692
+      ],
+      [
+        -10235,
+        14,
+        2693
+      ],
+      [
+        -10235,
+        13,
+        2694
+      ],
+      [
+        -10235,
+        12,
+        2704
+      ],
+      [
+        -10235,
+        14,
+        2705
+      ],
+      [
+        -10235,
+        14,
+        2706
+      ],
+      [
+        -10235,
+        12,
+        2707
+      ],
+      [
+        -10234,
+        11,
+        2692
+      ],
+      [
+        -10234,
+        12,
+        2693
+      ],
+      [
+        -10234,
+        12,
+        2694
+      ],
+      [
+        -10234,
+        12,
+        2706
+      ],
+      [
+        -10228,
+        9,
+        2707
+      ],
+      [
+        -10228,
+        9,
+        2708
+      ],
+      [
+        -10227,
+        9,
+        2707
+      ],
+      [
+        -10227,
+        11,
+        2708
+      ],
+      [
+        -10226,
+        9,
+        2707
+      ],
+      [
+        -10226,
+        10,
+        2708
+      ],
+      [
+        -10225,
+        9,
+        2708
+      ]
+    ]
+  },
+  "seed": 1417612859,
+  "region": [
+    -14,
+    3
+  ],
+  "searchCenter": [
+    -10240,
+    2688
+  ],
+  "siteSha256": "3efe53ab7f9ea238d2b55f4cacfb528655070acd1eca42bc1aaab96b93781a86",
+  "beforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+  "source": {
+    "canonicalId": "r1:bathhouse:snow:small:004",
+    "sourceVersion": "c4aac9f3fe0c03f360073d3f1f816c45fce510b8c42bf30c9be920829e145fa1",
+    "placementContractSha256": "13005877ef81b101e31a1c49497003f8b9c3e1e6ad6ebf43b887823128ade63d"
+  },
+  "milliseconds": 17005,
+  "authority": "detached-only",
+  "jobReady": false,
+  "admitted": false
+}
