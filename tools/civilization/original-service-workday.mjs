@@ -303,6 +303,17 @@ export function deriveCragsteamBathRoles(blueprint) {
     { visitor, staff, occupation: 'bath-attendant' } : undefined;
 }
 
+// Source-exact temperate bathing service: the unheated rest gallery is the public room;
+// the original north wool-entry cubby is the staffed reception. No new fixtures/heat.
+export function deriveWistermereBathRoles(blueprint) {
+  if (blueprint.id !== 'r1:bathhouse:temperate:medium:002' || blueprint.biome !== 'temperate' || blueprint.category !== 'bathhouse') return undefined;
+  const staff='north-wool-entry',visitor='west-unheated-rest-gallery';
+  const inside=(at,id)=>{const r=blueprint.rooms.find(c=>c.id===id);return r&&at.every((v,i)=>v>=r.min[i]&&v<r.max[i]);};
+  const fitting=(room,purpose)=>blueprint.placements.filter(c=>c.asset==='pack4:059'&&c.role==='furnishing'&&c.purpose===purpose&&inside(c.at,room)).length===1;
+  const passage=(from,to)=>blueprint.portals.filter(p=>p.from===from&&p.to===to&&p.passable).length===1;
+  return passage('outside',staff)&&passage(staff,visitor)&&fitting(staff,'empty-wool-cubby')&&fitting(visitor,'unheated-handwashing-rim')?{visitor,staff,occupation:'bath-attendant'}:undefined;
+}
+
 export function verifyAuthoredHearthWorkday(world, blueprint, plan, overlay, doors) {
   const barn = originalBarnRoles.get(blueprint.id);
   const baths = originalBathRoles.get(blueprint.id);
@@ -311,7 +322,7 @@ export function verifyAuthoredHearthWorkday(world, blueprint, plan, overlay, doo
   const derived = !barn && !baths && !originalSnow &&
     (deriveDesertHearthRoles(blueprint) ?? deriveSnowHearthRoles(blueprint) ??
       deriveMountainBarnRoles(blueprint) ?? deriveForestBathRoles(blueprint) ?? deriveScreeledgeBathRoles(blueprint) ??
-      deriveCragsteamBathRoles(blueprint));
+      deriveCragsteamBathRoles(blueprint) ?? deriveWistermereBathRoles(blueprint));
   const roles = barn ? { ...barn, occupation: 'barn-worker' } : baths ? { ...baths, occupation: 'bath-attendant' } :
     originalSnow ?? derived;
   if (!roles) return undefined;

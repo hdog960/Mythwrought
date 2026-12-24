@@ -145,3 +145,231 @@ export const originalWrenstepBath = Object.freeze({
     ]
   }
 });
+
+// Original authored native workday, no geometry change.
+export const originalWistermereBath = Object.freeze({
+  "key": "wistermere-bath-attendant",
+  "canonicalId": "r1:bathhouse:temperate:medium:002",
+  "sourceVersion": "d7d1cdb26ba29438eef6cb97afe1f047a74109473e23c8f5723fab2567b9c1d2",
+  "biome": "temperate",
+  "extents": {
+    "x": 56,
+    "z": 57
+  },
+  "building": "Wistermere Crescent Baths",
+  "displayName": "Wistermere Bath Attendant",
+  "occupation": "bath-attendant",
+  "publicShift": 0,
+  "publicService": "bathhouse",
+  "turns": 0,
+  "floor": 3,
+  "publicCell": [
+    12,
+    1,
+    28
+  ],
+  "routeOffset": [
+    [
+      27.5,
+      1,
+      9.5
+    ],
+    [
+      26.5,
+      1,
+      9.5
+    ],
+    [
+      25.5,
+      1,
+      9.5
+    ],
+    [
+      24.5,
+      1,
+      9.5
+    ],
+    [
+      23.5,
+      1,
+      9.5
+    ],
+    [
+      22.5,
+      1,
+      9.5
+    ],
+    [
+      21.5,
+      1,
+      9.5
+    ],
+    [
+      20.5,
+      1,
+      9.5
+    ],
+    [
+      19.5,
+      1,
+      9.5
+    ],
+    [
+      18.5,
+      1,
+      9.5
+    ],
+    [
+      18.5,
+      1,
+      10.5
+    ],
+    [
+      18.5,
+      1,
+      11.5
+    ],
+    [
+      18.5,
+      1,
+      12.5
+    ],
+    [
+      18.5,
+      1,
+      13.5
+    ],
+    [
+      18.5,
+      1,
+      14.5
+    ],
+    [
+      18.5,
+      1,
+      15.5
+    ],
+    [
+      18.5,
+      1,
+      16.5
+    ],
+    [
+      18.5,
+      1,
+      17.5
+    ],
+    [
+      18.5,
+      1,
+      18.5
+    ],
+    [
+      18.5,
+      1,
+      19.5
+    ],
+    [
+      17.5,
+      1,
+      19.5
+    ],
+    [
+      16.5,
+      1,
+      19.5
+    ],
+    [
+      15.5,
+      1,
+      19.5
+    ],
+    [
+      14.5,
+      1,
+      19.5
+    ],
+    [
+      13.5,
+      1,
+      19.5
+    ],
+    [
+      13.5,
+      1,
+      20.5
+    ],
+    [
+      13.5,
+      1,
+      21.5
+    ],
+    [
+      13.5,
+      1,
+      22.5
+    ],
+    [
+      13.5,
+      1,
+      23.5
+    ],
+    [
+      13.5,
+      1,
+      24.5
+    ],
+    [
+      13.5,
+      1,
+      25.5
+    ],
+    [
+      13.5,
+      1,
+      26.5
+    ],
+    [
+      13.5,
+      1,
+      27.5
+    ],
+    [
+      13.5,
+      1,
+      28.5
+    ]
+  ],
+  "fixtures": [
+    {
+      "at": [
+        27,
+        1,
+        8
+      ],
+      "asset": "pack4:059",
+      "numericId": 172,
+      "orientation": 0
+    },
+    {
+      "at": [
+        12,
+        1,
+        24
+      ],
+      "asset": "pack4:059",
+      "numericId": 172,
+      "orientation": 0
+    }
+  ],
+  "intents": {
+    "travel": [
+      "walk-to-rest-gallery",
+      "return-to-wool-entry"
+    ],
+    "rest": [
+      "attend-rest-gallery",
+      "attend-wool-entry"
+    ]
+  }
+});
