@@ -1,0 +1,137 @@
+{
+  "source": "r1:inn:mountain:small:001",
+  "version": "092d0fecbaa3a952632858e11384894a29b545e27cb211100be5bc475903fbec",
+  "contract": "c412732b55e473d21ca3cebaa262a274083acd1bfb57dcd6804a1ec1291ad349",
+  "role": {
+    "key": "peakstone",
+    "canonicalId": "r1:inn:mountain:small:001",
+    "sourceVersion": "092d0fecbaa3a952632858e11384894a29b545e27cb211100be5bc475903fbec",
+    "turns": 0,
+    "extents": {
+      "x": 36,
+      "z": 33
+    },
+    "label": "Peakstone Wayfarers Cabin Inn",
+    "building": "Peakstone Wayfarers Cabin Inn",
+    "displayName": "Peakstone Wayfarers Cabin Inn Innkeeper",
+    "occupation": "innkeeper",
+    "floor": 3,
+    "publicCell": [
+      20,
+      1,
+      4
+    ],
+    "route": [
+      [
+        21,
+        1,
+        6
+      ],
+      [
+        20,
+        1,
+        6
+      ]
+    ],
+    "publicShift": 0,
+    "fixture": {
+      "at": [
+        20,
+        1,
+        5
+      ],
+      "asset": "pack4:059",
+      "orientation": 0,
+      "numericId": 172
+    },
+    "intents": {
+      "travel": [
+        "walk-to-guest-reception",
+        "walk-to-arrival-hall"
+      ],
+      "rest": [
+        "staff-guest-reception",
+        "attend-arrival-hall"
+      ]
+    },
+    "rooms": [
+      {
+        "id": "west-guest-one",
+        "bed": [
+          7,
+          1,
+          20
+        ],
+        "stance": [
+          6.5,
+          1,
+          20.5
+        ],
+        "variant": "wanderer-quilt",
+        "rotation": 0,
+        "label": "West Guest One"
+      },
+      {
+        "id": "west-guest-two",
+        "bed": [
+          7,
+          1,
+          25
+        ],
+        "stance": [
+          6.5,
+          1,
+          25.5
+        ],
+        "variant": "wanderer-quilt",
+        "rotation": 0,
+        "label": "West Guest Two"
+      },
+      {
+        "id": "east-guest-one",
+        "bed": [
+          28,
+          1,
+          20
+        ],
+        "stance": [
+          27.5,
+          1,
+          20.5
+        ],
+        "variant": "wanderer-quilt",
+        "rotation": 0,
+        "label": "East Guest One"
+      },
+      {
+        "id": "east-guest-two",
+        "bed": [
+          28,
+          1,
+          26
+        ],
+        "stance": [
+          27.5,
+          1,
+          26.5
+        ],
+        "variant": "wanderer-quilt",
+        "rotation": 0,
+        "label": "East Guest Two"
+      }
+    ]
+  },
+  "overrides": [
+    [
+      1816,
+      {
+        "at": [
+          5,
+          1,
+          9
+        ],
+        "orientation": "south"
+      }
+    ]
+  ]
+}
