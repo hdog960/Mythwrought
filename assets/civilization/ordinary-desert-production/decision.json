@@ -2,47 +2,47 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 401,
+  "priorProductionVersions": 402,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r1:farm-barn:desert:small:003",
-      "sourceVersion": "74ccd63a9e632fe678706375a754642fbe86c92ec89e8d20410d8f72ebc0b077",
-      "biome": "desert",
+      "canonicalId": "r1:farm-barn:enchanted-forest:small:004",
+      "sourceVersion": "4c4cc4ee77a88bf31e8c6a975fe740b48b93e64e8f93b9b6b032bf6682f04e65",
+      "biome": "enchanted-forest",
       "source": {
-        "path": "src/building-pool/builder-8/session02-services.mjs",
-        "blob": "b181efa154c473b313ccad1b517897c3a3cacc95"
+        "path": "src/building-pool/builder-6/session11-husbandry.mjs",
+        "blob": "7a56c925fb22133d4b54e970780fbead173f0bc9"
       },
       "role": "barn-worker",
-      "placementContractSha256": "f8251ca4c71ebde8b7c6b2ba1a8ba5101b88289b36634ba2a87bad1595d45237",
-      "prefabDependenciesSha256": "d587ab07a516a530858bb31c9a50799f8c015ff400e006cc856ce210782ecc9d",
+      "placementContractSha256": "043eef5f3b7662ed5546c8042982b0062a871aa7e08c91bce162085fa2853528",
+      "prefabDependenciesSha256": "5aedc9669e7574c556651686d7072fa76faa9dc3daab68a70e426537bb01423f",
       "classes": [
         "village"
       ],
-      "native": "sha256:1d719b6fd6d6dd5ceb6aa468a5c0f1377ccd0f673a0ca087c30f6f34332706c5#r1:farm-barn:desert:small:003",
-      "originalVisual": "sha256:1d719b6fd6d6dd5ceb6aa468a5c0f1377ccd0f673a0ca087c30f6f34332706c5#r1:farm-barn:desert:small:003",
-      "functional": "sha256:3357d78cf884540bd92f597e7fef6e359b4b1b0708fd3352229c52e08b125de7#r1:farm-barn:desert:small:003",
-      "placementReceipt": "sha256:aee57c79aded1a19f63a915182b121f3c8cf4a59809d0eadab055238f8a84f1b#r1:farm-barn:desert:small:003",
-      "prefabQualificationReceiptSha256": "4e30f7a743c50fa6836b09f933ab75e47236a0b545ebaa3e3aa5e4e76fcc6390",
+      "native": "sha256:db81d00834da9c4071a0a1ad986990abada20ab2ff4909bfd2ed5b36b406065a#r1:farm-barn:enchanted-forest:small:004",
+      "originalVisual": "sha256:db81d00834da9c4071a0a1ad986990abada20ab2ff4909bfd2ed5b36b406065a#r1:farm-barn:enchanted-forest:small:004",
+      "functional": "sha256:45fbe2c109bad4e2e37883ebcf7c0ba968f9cea3417817caf2b1f794b70f78e0#r1:farm-barn:enchanted-forest:small:004",
+      "placementReceipt": "sha256:5ee9d3190f1bf27dd5636d257ffda52bda93564f98b2dac83730430293bf7de1#r1:farm-barn:enchanted-forest:small:004",
+      "prefabQualificationReceiptSha256": "9a45058834392b02f93c079d5329552c6c33ee1368dd1f0318c6c0cbdd746c02",
       "siteQualificationReceiptsSha256": [
-        "aee57c79aded1a19f63a915182b121f3c8cf4a59809d0eadab055238f8a84f1b",
-        "4a8afdfd03a7f5c4886a1f335bc15623504fc41298bc83a14915f7fe0181e6a8"
+        "5ee9d3190f1bf27dd5636d257ffda52bda93564f98b2dac83730430293bf7de1",
+        "5fc52e71733d7c1935bf63f4d85d49742f2e395b00f95ae800ba51168351e432"
       ],
       "staffedJobEvidenceSha256": [
-        "3357d78cf884540bd92f597e7fef6e359b4b1b0708fd3352229c52e08b125de7",
-        "a0d878b55d43872ac7e5682c7fcf05f727d1aa5dccf2de13c3a2c2d02a4de199",
-        "62c81f4452e576bbfc22838fbcb634207c8a31f87b2d6389e04ca6ce4ce41015",
-        "1053f77f437bd161d01e475c958a8ba6e348f07d531115fccfecb87682896e89",
-        "67352bfbbef6e500fb1416dbaa2ed10ac0e7d0eccdf4da4b75475e74e4d2f277",
-        "86c426c8f48c497f01bb2642474a752ae27e732f0b740e4580f230837dedfb4a",
-        "62c81f4452e576bbfc22838fbcb634207c8a31f87b2d6389e04ca6ce4ce41015",
-        "4e9acba7bd88df9d2df6b3fb67e5742826ac7aa984f94c410722ea5be4ad43b3",
-        "f16a008a9b37ce1cbd3cb8bcb17f478529d3ff5a88705721bf63e1cb71139d49",
-        "62c81f4452e576bbfc22838fbcb634207c8a31f87b2d6389e04ca6ce4ce41015",
-        "95ddf8566cc9fb8c55404159abe40ff27dd700a099eaf383f504b8c2c9c7eb1d",
-        "9089976db091e5560ce08ae33278550c8fc67afc020c1e0ab9842956c9c0d0ac",
-        "d7708cdf60612c8cd2a993f700a8d7ac72b040918eb88c26ca253db57ddcd6d2",
-        "62c81f4452e576bbfc22838fbcb634207c8a31f87b2d6389e04ca6ce4ce41015"
+        "45fbe2c109bad4e2e37883ebcf7c0ba968f9cea3417817caf2b1f794b70f78e0",
+        "9e5320fe1a8e65cce54558aaa6ce9bfed6779b7e92784d2e3d17882096f8f236",
+        "b9f61b1c723adb9c9904ce77164248472bb743ad0c0dddf8f250e3b7e1c1682f",
+        "b20d6e9fbeb0afa91603818b5269bd5e969d0dd685acb9da19222dc9170b742a",
+        "f8a33e4d17a138fdd03e95e0f6d0cf4ef9bac35ff9adb2abfa1e15fe5ff23b8f",
+        "342f5d34d3c518edb64210a93a55520804e1d8757393d226aec712a9835f8c79",
+        "b9f61b1c723adb9c9904ce77164248472bb743ad0c0dddf8f250e3b7e1c1682f",
+        "d406427c303cac55ef9a70d25789e7d03fb2ef6d890beb81cd4d97e651af3e46",
+        "258cef37a813bc37b9df002cd655bdbb52e4a2e8bdb005cd834e78863c596dee",
+        "b9f61b1c723adb9c9904ce77164248472bb743ad0c0dddf8f250e3b7e1c1682f",
+        "b301456d3feb6e18cc7a6ba1767b5d473016cb5ca33cdcb0b2fef0238b4a2454",
+        "95aae9672dd4df3d1be201f2548fefa0c5fd2a66a3936ed71a7642e899570eff",
+        "2259e46d9432dc9f20bf864e5045cb1350b3e676e6ec48860905635b25f22931",
+        "b9f61b1c723adb9c9904ce77164248472bb743ad0c0dddf8f250e3b7e1c1682f"
       ]
     }
   ]

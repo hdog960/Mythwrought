@@ -1,0 +1,708 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1417612859:4:1",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:farm-barn:enchanted-forest:small:004",
+    "sourceVersion": "4c4cc4ee77a88bf31e8c6a975fe740b48b93e64e8f93b9b6b032bf6682f04e65",
+    "origin": [
+      3542,
+      10,
+      1111
+    ],
+    "turns": 0
+  },
+  "source": "r1:farm-barn:enchanted-forest:small:004",
+  "sourceVersion": "4c4cc4ee77a88bf31e8c6a975fe740b48b93e64e8f93b9b6b032bf6682f04e65",
+  "pairSha256": "258cef37a813bc37b9df002cd655bdbb52e4a2e8bdb005cd834e78863c596dee",
+  "manifestSha256": "b9f61b1c723adb9c9904ce77164248472bb743ad0c0dddf8f250e3b7e1c1682f",
+  "nativeWorkers": [
+    {
+      "contract": {
+        "key": "r1-farm-barn-enchanted-forest-small-004",
+        "canonicalId": "r1:farm-barn:enchanted-forest:small:004",
+        "sourceVersion": "4c4cc4ee77a88bf31e8c6a975fe740b48b93e64e8f93b9b6b032bf6682f04e65",
+        "turns": 0,
+        "extents": {
+          "x": 58,
+          "z": 48
+        },
+        "building": "Ferncrown Zigzag Harvest Barn",
+        "displayName": "Ferncrown Zigzag Harvest Barn Barn Worker",
+        "occupation": "barn-worker",
+        "appearance": "aw:seed-trader",
+        "routeOffset": [
+          [
+            27.5,
+            1,
+            18.5
+          ],
+          [
+            26.5,
+            1,
+            18.5
+          ],
+          [
+            25.5,
+            1,
+            18.5
+          ],
+          [
+            24.5,
+            1,
+            18.5
+          ],
+          [
+            23.5,
+            1,
+            18.5
+          ],
+          [
+            22.5,
+            1,
+            18.5
+          ],
+          [
+            22.5,
+            1,
+            17.5
+          ],
+          [
+            22.5,
+            1,
+            16.5
+          ],
+          [
+            21.5,
+            1,
+            16.5
+          ],
+          [
+            20.5,
+            1,
+            16.5
+          ],
+          [
+            19.5,
+            1,
+            16.5
+          ],
+          [
+            18.5,
+            1,
+            16.5
+          ],
+          [
+            17.5,
+            1,
+            16.5
+          ],
+          [
+            16.5,
+            1,
+            16.5
+          ],
+          [
+            15.5,
+            1,
+            16.5
+          ],
+          [
+            15.5,
+            1,
+            15.5
+          ],
+          [
+            15.5,
+            1,
+            14.5
+          ],
+          [
+            15.5,
+            1,
+            13.5
+          ],
+          [
+            15.5,
+            1,
+            12.5
+          ],
+          [
+            15.5,
+            1,
+            11.5
+          ]
+        ],
+        "publicCell": [
+          14,
+          1,
+          11
+        ],
+        "floor": 3,
+        "publicShift": 0,
+        "intents": {
+          "travel": [
+            "walk-to-grain-reception",
+            "return-to-grain-store"
+          ],
+          "rest": [
+            "attend-grain-reception",
+            "work-in-grain-store"
+          ]
+        },
+        "stockPolicyRevision": "adventure:ad6:r1-farm-barn-enchanted-forest-small-004-grain-v1"
+      },
+      "route": [
+        [
+          3569.5,
+          11,
+          1129.5
+        ],
+        [
+          3568.5,
+          11,
+          1129.5
+        ],
+        [
+          3567.5,
+          11,
+          1129.5
+        ],
+        [
+          3566.5,
+          11,
+          1129.5
+        ],
+        [
+          3565.5,
+          11,
+          1129.5
+        ],
+        [
+          3564.5,
+          11,
+          1129.5
+        ],
+        [
+          3564.5,
+          11,
+          1128.5
+        ],
+        [
+          3564.5,
+          11,
+          1127.5
+        ],
+        [
+          3563.5,
+          11,
+          1127.5
+        ],
+        [
+          3562.5,
+          11,
+          1127.5
+        ],
+        [
+          3561.5,
+          11,
+          1127.5
+        ],
+        [
+          3560.5,
+          11,
+          1127.5
+        ],
+        [
+          3559.5,
+          11,
+          1127.5
+        ],
+        [
+          3558.5,
+          11,
+          1127.5
+        ],
+        [
+          3557.5,
+          11,
+          1127.5
+        ],
+        [
+          3557.5,
+          11,
+          1126.5
+        ],
+        [
+          3557.5,
+          11,
+          1125.5
+        ],
+        [
+          3557.5,
+          11,
+          1124.5
+        ],
+        [
+          3557.5,
+          11,
+          1123.5
+        ],
+        [
+          3557.5,
+          11,
+          1122.5
+        ]
+      ],
+      "publicCell": [
+        3556,
+        11,
+        1122
+      ]
+    }
+  ],
+  "role": {
+    "key": "r1-farm-barn-enchanted-forest-small-004",
+    "canonicalId": "r1:farm-barn:enchanted-forest:small:004",
+    "sourceVersion": "4c4cc4ee77a88bf31e8c6a975fe740b48b93e64e8f93b9b6b032bf6682f04e65",
+    "turns": 0,
+    "extents": {
+      "x": 58,
+      "z": 48
+    },
+    "building": "Ferncrown Zigzag Harvest Barn",
+    "displayName": "Ferncrown Zigzag Harvest Barn Barn Worker",
+    "occupation": "barn-worker",
+    "appearance": "aw:seed-trader",
+    "routeOffset": [
+      [
+        27.5,
+        1,
+        18.5
+      ],
+      [
+        26.5,
+        1,
+        18.5
+      ],
+      [
+        25.5,
+        1,
+        18.5
+      ],
+      [
+        24.5,
+        1,
+        18.5
+      ],
+      [
+        23.5,
+        1,
+        18.5
+      ],
+      [
+        22.5,
+        1,
+        18.5
+      ],
+      [
+        22.5,
+        1,
+        17.5
+      ],
+      [
+        22.5,
+        1,
+        16.5
+      ],
+      [
+        21.5,
+        1,
+        16.5
+      ],
+      [
+        20.5,
+        1,
+        16.5
+      ],
+      [
+        19.5,
+        1,
+        16.5
+      ],
+      [
+        18.5,
+        1,
+        16.5
+      ],
+      [
+        17.5,
+        1,
+        16.5
+      ],
+      [
+        16.5,
+        1,
+        16.5
+      ],
+      [
+        15.5,
+        1,
+        16.5
+      ],
+      [
+        15.5,
+        1,
+        15.5
+      ],
+      [
+        15.5,
+        1,
+        14.5
+      ],
+      [
+        15.5,
+        1,
+        13.5
+      ],
+      [
+        15.5,
+        1,
+        12.5
+      ],
+      [
+        15.5,
+        1,
+        11.5
+      ]
+    ],
+    "publicCell": [
+      14,
+      1,
+      11
+    ],
+    "floor": 3,
+    "publicShift": 0,
+    "intents": {
+      "travel": [
+        "walk-to-grain-reception",
+        "return-to-grain-store"
+      ],
+      "rest": [
+        "attend-grain-reception",
+        "work-in-grain-store"
+      ]
+    },
+    "stockPolicyRevision": "adventure:ad6:r1-farm-barn-enchanted-forest-small-004-grain-v1"
+  },
+  "steps": [
+    {
+      "phase": "exact source site, paved road and six owner banks loaded",
+      "elapsedMs": 16567
+    },
+    {
+      "phase": "authored grounded public counter and actual grain worker completed a real shift",
+      "elapsedMs": 58320
+    },
+    {
+      "phase": "normal Settings Save retained actual paid grain transaction and worker",
+      "elapsedMs": 59933
+    },
+    {
+      "phase": "actual stopped-origin offline worker, paid ledger and owner banks restored",
+      "elapsedMs": 67166
+    }
+  ],
+  "errors": [],
+  "candidateOnly": true,
+  "admitted": false,
+  "warmOwners": {
+    "receipt": {
+      "placementSha256": "872b70620a8153fe658369a70094a77690374ca5348be42ebf2b9f60d9933f70",
+      "pavedStageSha256": "ad81b2c609313d348c678ee6df69a72a1ee13ac25fa6f48e4489f6c8e59f7385",
+      "plots": [
+        {
+          "canonicalId": "r1:farm-barn:enchanted-forest:small:004",
+          "sourceVersion": "4c4cc4ee77a88bf31e8c6a975fe740b48b93e64e8f93b9b6b032bf6682f04e65",
+          "origin": [
+            3542,
+            10,
+            1111
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          3553,
+          11,
+          1116
+        ],
+        "asset": "pack4:057",
+        "id": 170
+      },
+      {
+        "at": [
+          3561,
+          11,
+          1124
+        ],
+        "asset": "pack4:059",
+        "id": 172
+      },
+      {
+        "at": [
+          3569,
+          11,
+          1130
+        ],
+        "asset": "pack4:059",
+        "id": 172
+      },
+      {
+        "at": [
+          3588,
+          11,
+          1124
+        ],
+        "asset": "pack4:057",
+        "id": 170
+      },
+      {
+        "at": [
+          3571,
+          11,
+          1149
+        ],
+        "asset": "pack4:057",
+        "id": 170
+      },
+      {
+        "at": [
+          3556,
+          11,
+          1151
+        ],
+        "asset": "pack4:059",
+        "id": 172
+      }
+    ],
+    "banks": {
+      "base": "74be6a26839c662edad3d73fcc4fb18fd678a7eccb56a91ac9e56ff766e942ab",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "c06f451c555815a3f320da0c8d2db8dbd3e97e3b4887f56edfa43597b306db8e",
+      "manual14": "ccde2789fdc624824e9442e6288bbfc1576411d7aa7ea2d21b95183778d6e4fd",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "f236cde9c26bb20706e2d6d611bc2a231f740abf9b2eab25ed164c6fd591cf13"
+    }
+  },
+  "barnStance": {
+    "x": 3556.5,
+    "z": 1122.5,
+    "feet": 11.001535642,
+    "yaw": 3.141592653589793,
+    "seed": 1417612859,
+    "creative": false,
+    "onGround": true
+  },
+  "barnWorkday": {
+    "id": "civ:surface-v1:1417612859:4:1:r1-farm-barn-enchanted-forest-small-004:barn-worker",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "attend-grain-reception",
+    "restored": false,
+    "completedCycles": 1,
+    "actor": {
+      "id": "mob-ng0d2z-1",
+      "position": [
+        3557.5000005061333,
+        11,
+        1122.583669217085
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "grain": {
+    "restock": {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r1:farm-barn:enchanted-forest:small:004",
+      "itemId": "artifice:material:threshed-grain",
+      "cycle": 1,
+      "quantity": 1
+    },
+    "account": {
+      "wallet": 880,
+      "funds": 1120,
+      "stock": 0,
+      "revision": 2,
+      "lastSupplyCycle": 1
+    },
+    "purchase": {
+      "revision": 6,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "civ:commerce:action",
+        "sourceRevision": "0",
+        "attemptId": "907016ed-be98-4924-8b91-01360b38ba04:action",
+        "expectedRevision": 5,
+        "evidence": "{\"scope\":{\"worldId\":\"world:1417612859:civ:surface-v1:1417612859:4:1\",\"profileId\":\"mythwrought-world-ascension-v120\",\"generation\":\"combined-civ-placement-v1\",\"actorId\":\"civ-builder\"},\"attemptId\":\"907016ed-be98-4924-8b91-01360b38ba04:action\",\"itemId\":\"artifice:material:threshed-grain\",\"merchantId\":\"r1:farm-barn:enchanted-forest:small:004\",\"side\":\"buy\",\"quantity\":1,\"expectedAggregateRevision\":5,\"expectedStockRevision\":1,\"expectedCatalogRevision\":\"civ:r1-farm-barn-enchanted-forest-small-004:wares-v1\",\"expectedValuationRevision\":\"adventure:ad5:r1-farm-barn-enchanted-forest-small-004-v1\",\"expectedStockPolicyRevision\":\"adventure:ad6:r1-farm-barn-enchanted-forest-small-004-grain-v1\",\"expectedCurrencyRef\":\"adventure:coin\",\"expectedTotalUnits\":120}"
+      },
+      "claim": "907016ed-be98-4924-8b91-01360b38ba04:action",
+      "outcome": "{\"kind\":\"adventure-trade\",\"pendingRevision\":\"907016ed-be98-4924-8b91-01360b38ba04\",\"quoteId\":\"907016ed-be98-4924-8b91-01360b38ba04\",\"merchantId\":\"r1:farm-barn:enchanted-forest:small:004\",\"itemId\":\"artifice:material:threshed-grain\",\"side\":\"buy\",\"quantity\":1,\"currencyRef\":\"adventure:coin\",\"totalUnits\":120}"
+    },
+    "quote": "Commerce\nClose\nBuy Threshed Grain\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+    "actual": {
+      "kind": "adventure-trade",
+      "pendingRevision": "907016ed-be98-4924-8b91-01360b38ba04",
+      "quoteId": "907016ed-be98-4924-8b91-01360b38ba04",
+      "merchantId": "r1:farm-barn:enchanted-forest:small:004",
+      "itemId": "artifice:material:threshed-grain",
+      "side": "buy",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 120
+    }
+  },
+  "saved": "World edits verified and saved",
+  "paidLedgerSha256": "b301456d3feb6e18cc7a6ba1767b5d473016cb5ca33cdcb0b2fef0238b4a2454",
+  "cold": {
+    "originState": "ECONNREFUSED",
+    "workdaySha256": "95aae9672dd4df3d1be201f2548fefa0c5fd2a66a3936ed71a7642e899570eff",
+    "ledgerSha256": "b301456d3feb6e18cc7a6ba1767b5d473016cb5ca33cdcb0b2fef0238b4a2454",
+    "sameWorker": true,
+    "exactOwners": true,
+    "offline": true,
+    "glError": 0,
+    "contextLost": false
+  },
+  "verified": true,
+  "jobReady": true,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:58269",
+    "profileAbsentMs": 1798146388076,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798146388549,
+        "requests": [
+          {
+            "requestId": "E58D3B688FB57A7B5C5C04D384E58BCA",
+            "method": "GET",
+            "url": "http://127.0.0.1:58269/preboot",
+            "ms": 1798146388557
+          },
+          {
+            "requestId": "4BDCE629B663F5BD67EFD1459BC48379",
+            "method": "GET",
+            "url": "http://127.0.0.1:58269/?alpha-preview",
+            "ms": 1798146397260
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "E58D3B688FB57A7B5C5C04D384E58BCA",
+            "url": "http://127.0.0.1:58269/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798146388567
+          },
+          {
+            "requestId": "4BDCE629B663F5BD67EFD1459BC48379",
+            "url": "http://127.0.0.1:58269/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798146397262
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:58269/preboot",
+            "ms": 1798146388569
+          },
+          {
+            "url": "http://127.0.0.1:58269/?alpha-preview",
+            "ms": 1798146397265
+          }
+        ],
+        "closedMs": 1798146448214,
+        "sessions": [
+          {
+            "name": "Session_13442619990897666",
+            "bytes": 12309,
+            "sha256": "c8ad5052accbe1230b4a125974124582bdd6ba42d5a2ffab5675b3f2ab791d47",
+            "createdMs": 1798146390897.3872,
+            "modifiedMs": 1798146448037.0151,
+            "visits": [
+              "http://127.0.0.1:58269/preboot",
+              "http://127.0.0.1:58269/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798146448579,
+        "requests": [
+          {
+            "requestId": "71A4067E620BE565CCA7C661A04132A6",
+            "method": "GET",
+            "url": "http://127.0.0.1:58269/?alpha-preview",
+            "ms": 1798146448588
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "71A4067E620BE565CCA7C661A04132A6",
+            "url": "http://127.0.0.1:58269/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798146448603
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:58269/?alpha-preview",
+            "ms": 1798146448606
+          }
+        ],
+        "closedMs": 1798146455453,
+        "sessions": [
+          {
+            "name": "Session_13442619990897666",
+            "bytes": 12309,
+            "sha256": "c8ad5052accbe1230b4a125974124582bdd6ba42d5a2ffab5675b3f2ab791d47",
+            "createdMs": 1798146390897.3872,
+            "modifiedMs": 1798146448037.0151,
+            "visits": [
+              "http://127.0.0.1:58269/preboot",
+              "http://127.0.0.1:58269/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442620050948319",
+            "bytes": 10612,
+            "sha256": "be8a5a887458fe05029bd6e8407824740b2e43cae285a858e09c1a31ee861788",
+            "createdMs": 1798146450947.483,
+            "modifiedMs": 1798146455296.2512,
+            "visits": [
+              "http://127.0.0.1:58269/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "0a45b41f6491a509e6e1276e65c40b48647e67daa6ba15bdc0e40dcec6c27ed9"
+      }
+    ]
+  },
+  "wallSeconds": 67.39361770000001
+}
