@@ -316,6 +316,27 @@ export function deriveWistermereBathRoles(blueprint) {
 
 // Exact authored arrival bench and threshing table establish a grain-handling job;
 // both must be unique, in the named rooms and connected by an authored passable portal.
+export function deriveBriarfordGrainRoles(blueprint) {
+  if (blueprint.id !== 'r1:farm-barn:temperate:small:004' || blueprint.category !== 'farm-barn') return undefined;
+  const visitor='public-threshing-entry',staff='west-grain-processing';
+  const inside=(at,id)=>{const r=blueprint.rooms.find(c=>c.id===id);return r&&at.every((v,i)=>v>=r.min[i]&&v<r.max[i]);};
+  const fitting=(room,purpose)=>blueprint.placements.filter(c=>c.asset==='pack4:059'&&c.role==='furnishing'&&c.purpose===purpose&&inside(c.at,room)).length===1;
+  const passage=(from,to)=>blueprint.portals.filter(p=>p.from===from&&p.to===to&&p.passable&&p.opening==='two-high-physical-opening').length===1;
+  return passage('outside',visitor)&&passage(visitor,staff)&&fitting(visitor,'dry-seed-weights')&&fitting(staff,'sack-loading')?{visitor,staff,occupation:'barn-worker',activity:'grain handling'}:undefined;
+}
+
+export function deriveAuthoredSimpleGrainRoles(blueprint) {
+  const lane={
+    'r1:farm-barn:desert:small:003':{visitor:'arrival',staff:'threshing',visitorFitting:['pack4:058',[16,1,5]],staffFitting:['pack4:059',[5,1,22]]},
+    'r1:farm-barn:enchanted-forest:small:004':{visitor:'tools',staff:'threshing',visitorFitting:['pack4:059',[19,1,13]],staffFitting:['pack4:059',[27,1,19]]}
+  }[blueprint.id];
+  if(!lane||blueprint.category!=='farm-barn')return undefined;
+  const {visitor,staff,visitorFitting,staffFitting}=lane;
+  const fitted=(room,[asset,at])=>{const r=blueprint.rooms.find(x=>x.id===room);return r&&at.every((v,i)=>v>=r.min[i]&&v<r.max[i])&&blueprint.placements.filter(c=>c.asset===asset&&c.role==='furnishing'&&c.at.every((v,i)=>v===at[i])).length===1;};
+  const passage=(from,to)=>blueprint.portals.filter(p=>p.from===from&&p.to===to&&p.passable&&p.opening==='three-high paired aperture').length===1;
+  return passage('outside',visitor)&&passage(visitor,staff)&&fitted(visitor,visitorFitting)&&fitted(staff,staffFitting)?{visitor,staff,occupation:'barn-worker',activity:'grain handling'}:undefined;
+}
+
 export function deriveArrivalThreshingBarnRoles(blueprint) {
   if (!['r1:farm-barn:enchanted-forest:small:003','r1:farm-barn:snow:medium:003'].includes(blueprint.id) || blueprint.category!=='farm-barn') return undefined;
   const visitor='arrival',staff='threshing';
@@ -332,7 +353,7 @@ export function verifyAuthoredHearthWorkday(world, blueprint, plan, overlay, doo
   const derived = !barn && !baths && !originalSnow &&
     (deriveDesertHearthRoles(blueprint) ?? deriveSnowHearthRoles(blueprint) ??
       deriveMountainBarnRoles(blueprint) ?? deriveForestBathRoles(blueprint) ?? deriveScreeledgeBathRoles(blueprint) ??
-      deriveCragsteamBathRoles(blueprint) ?? deriveWistermereBathRoles(blueprint) ?? deriveArrivalThreshingBarnRoles(blueprint));
+      deriveCragsteamBathRoles(blueprint) ?? deriveWistermereBathRoles(blueprint) ?? deriveArrivalThreshingBarnRoles(blueprint) ?? deriveBriarfordGrainRoles(blueprint) ?? deriveAuthoredSimpleGrainRoles(blueprint));
   const roles = barn ? { ...barn, occupation: 'barn-worker' } : baths ? { ...baths, occupation: 'bath-attendant' } :
     originalSnow ?? derived;
   if (!roles) return undefined;

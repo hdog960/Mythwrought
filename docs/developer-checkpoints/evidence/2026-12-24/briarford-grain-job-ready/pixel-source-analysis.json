@@ -1,0 +1,9 @@
+{
+  "finishedUTC": "2026-12-24T20:47:08.5353517+00:00",
+  "response": "```json\n{\n  \"id\": \"r1:farm-barn:temperate:small:004\",\n  \"visitor\": [\"public-threshing-entry\"],\n  \"staff\": [\"west-grain-processing\", \"east-cart-holding\", \"rear-hay-distribution\", \"low-river-drying-annex\"],\n  \"evidence\": {\n    \"fittings\": [\n      {\"at\": [23, 1, 7], \"purpose\": \"dry-seed-weights\"},\n      {\"at\": [9, 1, 17], \"purpose\": \"sack-loading\"},\n      {\"at\": [36, 1, 20], \"purpose\": \"wagon-rack\"},\n      {\"at\": [23, 1, 36], \"purpose\": \"hay-stacker-clearance-marker\"},\n      {\"at\": [6, 1, 37], \"purpose\": \"grain-drying-survey\"}\n    ],\n    \"portals\": [\n      {\"from\": \"outside\", \"to\": \"public-threshing-entry\"},\n      {\"from\": \"public-threshing-entry\", \"to\": \"west-grain-processing\"},\n      {\"from\": \"public-threshing-entry\", \"to\": \"east-cart-holding\"},\n      {\"from\": \"west-grain-processing\", \"to\": \"rear-hay-distribution\"},\n      {\"from\": \"east-cart-holding\", \"to\": \"rear-hay-distribution\"},\n      {\"from\": \"west-grain-processing\", \"to\": \"low-river-drying-annex\"},\n      {\"from\": \"rear-hay-distribution\", \"to\": \"low-river-drying-annex\"}\n    ]\n  },\n  \"nextTest\": \"verify physical access through two-high-physical-opening portals\",\n  \"uncertainty\": \"none\"\n}\n```",
+  "done": true,
+  "total_duration": 6724112000,
+  "model": "mythwrought-local-qwen:9b-16k",
+  "done_reason": "stop",
+  "startedUTC": "2026-12-24T20:47:01.7595517+00:00"
+}

@@ -1,0 +1,175 @@
+{
+  "ok": true,
+  "metrics": {
+    "poses": 2,
+    "columns": 1774,
+    "bearingRequests": 83375,
+    "supported": 2,
+    "scored": 4,
+    "checks": 1,
+    "waterColumns": 2489,
+    "refusals": {},
+    "detour": {
+      "natural": 0,
+      "scored": 0,
+      "checks": 0
+    },
+    "coarseParcelRefusals": 8831,
+    "coarseParcelSurvivors": 578,
+    "sampledColumns": 592,
+    "sampleSurvivors": 578,
+    "sparseRankedPoses": 578,
+    "sparseUnvisitedPoses": 0,
+    "supportSamples": [
+      {
+        "x": 1113,
+        "z": 992,
+        "min": 6,
+        "max": 10,
+        "front": 9,
+        "landing": 9,
+        "lowest": 8,
+        "highest": 9
+      },
+      {
+        "x": 1114,
+        "z": 992,
+        "min": 6,
+        "max": 10,
+        "front": 9,
+        "landing": 9,
+        "lowest": 8,
+        "highest": 9
+      }
+    ],
+    "rankMs": 219,
+    "caveRepairColumns": 1,
+    "brushHintColumns": 0,
+    "rankTranches": 1,
+    "receiverMs": 1677
+  },
+  "planSha256": "53c4530be81e34d1caf6101c5394f16953863c491f4503ff88404ce1a536c47d",
+  "pendingIntrinsic": {
+    "sha256": "f7cb8cc7c8b41bb7ab806a00ef724593d6a517731f775feb5b438d433da60ef4",
+    "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "settlement": "village"
+  },
+  "pairSha256": "a1e6696ecde062700ac46b395bbc49317e524eeea47ecd98c1dd21d1ebbb281a",
+  "proposal": {
+    "kind": "mythwrought.settlement-prestige.v1",
+    "scope": {
+      "site": "civ:surface-v1:167826651:1:1",
+      "seed": 167826651,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "beforeSha256": "2ec20cccf6c3f549d9547f5db2c0fdad001456de357892b34929962f7fce8265",
+    "original": {
+      "canonicalId": "r1:farm-barn:temperate:small:004",
+      "sourceVersion": "e6e9d687e395627d1c4e886fecca259462c2802330c2d12fb36da454afce5e49"
+    },
+    "pose": {
+      "origin": [
+        1113,
+        8,
+        992
+      ],
+      "turns": 0
+    },
+    "road": {
+      "route": [
+        [
+          1136,
+          9,
+          989
+        ],
+        [
+          1136,
+          9,
+          988
+        ],
+        [
+          1136,
+          9,
+          987
+        ],
+        [
+          1136,
+          9,
+          986
+        ],
+        [
+          1136,
+          9,
+          985
+        ]
+      ],
+      "cells": [
+        {
+          "at": [
+            1136,
+            8,
+            988
+          ],
+          "prior": 1,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            1136,
+            8,
+            987
+          ],
+          "prior": 1,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            1136,
+            8,
+            986
+          ],
+          "prior": 1,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        }
+      ]
+    },
+    "approach": [
+      [
+        1136,
+        9,
+        991
+      ],
+      [
+        1136,
+        9,
+        990
+      ],
+      [
+        1136,
+        9,
+        989
+      ]
+    ]
+  },
+  "inputSha256": "8614dd04f8d3ae31ae8839bc2431904741e4319b181d82b578dae8590b17b879",
+  "beforeSha256": "2ec20cccf6c3f549d9547f5db2c0fdad001456de357892b34929962f7fce8265",
+  "source": {
+    "canonicalId": "r1:farm-barn:temperate:small:004",
+    "sourceVersion": "e6e9d687e395627d1c4e886fecca259462c2802330c2d12fb36da454afce5e49",
+    "placementContractSha256": "66bb2e89798e60136db1edcfb1015ee1921ea5523c0fd0b2b45812c3ff8ede0f"
+  },
+  "siteSha256": "bc073536c5be5e86a61a64c691375e4efe0bc1baf9d67c8f034b005acf2d8ab5",
+  "sourceUnchanged": true,
+  "milliseconds": 10263,
+  "authority": "detached-only",
+  "admitted": false
+}
