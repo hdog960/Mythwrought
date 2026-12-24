@@ -7,7 +7,7 @@ import {claimedColumns} from './plan-initial-prestige-frontage.mjs';
 import {generalStoreSources,prepareReviewedGeneralStore,reviewedGeneralStorePlacement} from '../../src/civilization/original-general-store.mjs';
 import {reviewedGeneralStoreStreet} from '../../src/civilization/ordinary-reviewed-general-store.mjs';
 import {institutionRoadIntermediatesClear} from './rank-local-road-outlets.mjs';
-import {prepareOrdinaryInstitutionHill,prepareOrdinaryMerchantHill,chooseMerchantHillBase,ordinaryTheaterHillDoorLanes,supportsOrdinaryInstitutionHillBiome,readOrdinaryInstitutionHillTreeProbe} from '../../src/civilization/ordinary-theater-hill.mjs';
+import {prepareOrdinaryInstitutionHill,prepareOrdinaryMerchantHill,chooseMerchantHillBase,ordinaryTheaterHillDoorLanes,supportsOrdinaryInstitutionHillBiome,readOrdinaryInstitutionHillTreeProbe,readOrdinaryInstitutionHillTreeProbes} from '../../src/civilization/ordinary-theater-hill.mjs';
 import {readVillagePlacementSave,draftVillagePlacementStorage} from '../../src/civilization/placement-save-repair.mjs';
 import {openManual14ConstructionWorldStorage} from '../../src/civilization/manual14-construction-world-storage.mjs';
 import {openManual14ExpandedStore} from '../../src/builder-assets/manual14-expanded-store.mjs';
@@ -817,8 +817,7 @@ for (const canonicalId of ids) {
           if(performance.now()>=deadline)break;
           const [a,c]=key.split(',').map(Number);
           if(outsideSearch(a,c))continue;
-          const probe=readOrdinaryInstitutionHillTreeProbe(world,site.biome,contract,pose,a,c);
-          if(probe)probes.push(probe);
+          probes.push(...readOrdinaryInstitutionHillTreeProbes(world,site.biome,contract,pose,a,c));
         }
         const merchant=villageGeneralStoreProbe&&generalSource?.biome==="temperate"; const proof=await (merchant?prepareOrdinaryMerchantHill:prepareOrdinaryInstitutionHill)(world,{scope,before:serialized,beforeSha256,site,pose,contract,blueprint,probes,reservedAt,current,autoExteriorRamp:turns===0&&!merchant});
         if(!proof.ok){institutionHillRefusals.push({pose,reason:proof.reason,at:proof.at});continue;}

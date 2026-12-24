@@ -108,3 +108,12 @@ test('exact Alpha large Town institution can use the stock hill issuer, without 
  assert.equal(await authorizeOrdinaryInstitutionHill(site,bp,{...contract,sourceVersion:'0'.repeat(64)}),null);
  assert.equal(await authorizeOrdinaryInstitutionHill(site,{...bp,cells:[]},contract),null);
 });
+
+ test('Forest tall institution reads both separated generated canopies inside exact footprint, without widening lane or clearance ownership',async()=>{
+ const {readOrdinaryInstitutionHillTreeProbes}=await import('../src/civilization/ordinary-theater-hill.mjs');
+ const pose={origin:[-1937,10,-2702],turns:0},contract={dimensions:[35,24,29],entrances:[{at:[17,1,0],facing:'north'}],orientations:[0]};
+ const x=-1903,z=-2678,canopy=new Set([13,14,15,30]);const w={get:(a,b,c)=>a===x&&c===z&&canopy.has(b)?409:0};
+ assert.deepEqual(readOrdinaryInstitutionHillTreeProbes(w,'enchanted-forest',contract,pose,x,z),[[x,30,z],[x,15,z]]);
+ assert.deepEqual(readOrdinaryInstitutionHillTreeProbes(w,'enchanted-forest',contract,pose,x+50,z),[]);
+ assert.deepEqual(readOrdinaryInstitutionHillTreeProbes(w,'mountain',contract,pose,x,z),[]);
+ });

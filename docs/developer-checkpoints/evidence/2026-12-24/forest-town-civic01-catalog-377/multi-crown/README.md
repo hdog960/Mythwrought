@@ -1,0 +1,1 @@
+Native exact same lot refused lower Aether canopy ID409 when only topmost crown was probed. New bounded probe collects one actual contact per contiguous tree run, with unchanged source/owner protections, and the exact same lot passed; native generated paired immutable stage replayed in the two-site original sealed browser stage. Published new brush helper with focused controls.

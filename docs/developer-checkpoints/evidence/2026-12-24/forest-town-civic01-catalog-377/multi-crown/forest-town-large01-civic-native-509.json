@@ -1,0 +1,82 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 167826651,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:167826651:-3:-4",
+    "classification": "town",
+    "biome": "enchanted-forest",
+    "center": [
+      -1906,
+      8,
+      -2766
+    ],
+    "radius": 30,
+    "minY": 3,
+    "maxY": 9,
+    "bearingSamples": 21,
+    "surfaceMaterials": [
+      403,
+      404,
+      405
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 70,
+  "terrainCenter": [
+    -1920,
+    -2688
+  ],
+  "townInstitutionProbe": true,
+  "archiveReads": 0,
+  "transferReads": 1,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r4:civic-hall:enchanted-forest:large:01",
+      "sourceVersion": "d387c3a7374004704549f278d822bda8ee06c6dec8fc482a1d5f4562db562e1b",
+      "role": "optional-institution",
+      "state": "exception",
+      "centers": 0,
+      "attempts": 0,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {},
+      "mountedRefusals": [],
+      "institutionHillRefusals": [
+        {
+          "pose": {
+            "origin": [
+              -1937,
+              10,
+              -2702
+            ],
+            "turns": 0
+          },
+          "reason": "not-ordinary-solid",
+          "at": [
+            -1903,
+            13,
+            -2678
+          ]
+        }
+      ]
+    }
+  ],
+  "worldMilliseconds": 8368,
+  "sourcePlacementStage": {
+    "scope": {
+      "site": "civ:surface-v1:167826651:-2:2",
+      "seed": 167826651,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "archiveSha256": "f10e2259cfab5ecd317244e815b78df62e1ff5214d4dea80bcf9e0063a1e90e1",
+    "slot": "before"
+  },
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 15685
+}

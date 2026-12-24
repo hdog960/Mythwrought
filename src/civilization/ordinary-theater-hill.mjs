@@ -212,6 +212,25 @@ export function readOrdinaryInstitutionHillTreeProbe(world,biome,contract,pose,x
 }
 /** This read-only proof does not survive serialization; original bytes and whole
  * terrain source are independently checked on the eventual pristine draft. */
+// Tall Forest institutions may intersect two separate tree crowns in one column.
+// A single top probe clears the upper tree but leaves the lower crown. Collect
+// one actual tree contact per contiguous run inside the same authored envelope.
+// Whole-tree provenance, district protection, overlap and budget still govern.
+export function readOrdinaryInstitutionHillTreeProbes(world,biome,contract,pose,x,z){
+ const first=readOrdinaryInstitutionHillTreeProbe(world,biome,contract,pose,x,z);
+ if(biome!=='enchanted-forest')return first?[first]:[];
+ const hi=ordinaryInstitutionHillProbeCeiling(contract,pose,x,z);
+ if(hi===null)return [];
+ const floor=Math.max(0,pose.origin[1]-1),out=[];let previousTree=false;
+ for(let y=hi;y>=floor;y--){
+  const isTree=isOrdinaryInstitutionHillTreeContact(world,biome,x,y,z);
+  if(isTree&&!previousTree)out.push([x,y,z]);
+  previousTree=isTree;
+ }
+ if(first&&!out.some(at=>key(at)===key(first)))out.push(first);
+ return out;
+}
+
 export function prepareOrdinaryTheaterHill(world,input){return prepareHill(world,input,false);}
 function prepareHill(world,input,institution,merchantSource){
  const {scope,before,site,pose,contract,probes,reservedAt,current}=input??{};
