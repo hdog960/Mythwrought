@@ -148,7 +148,10 @@ async function pendingSource(subject=source) {
   const {canonicalId:id,sourceVersion:version,placementContractSha256:contractPin} = source;
   const base = stock.catalog.get(id), prior = archive?.get(id);
   assert(base && !base.sourceVersion && !base.placement && base.settlements.length===0);
-  assert(site.classification==='village' && base.biome===site.biome && isSettlementSizeEligible('village',base.size));
+  if(site.classification!=='village'||base.biome!==site.biome||!isSettlementSizeEligible('village',base.size)){
+    await new Promise(done=>process.send({sourceRefusal:{reasons:[{check:'scope',reason:'class-size-ineligible'}]}},done));
+    throw Error('Pending source does not belong to this ordinary Village class');
+  }
   if(highpassMode){
     assert(direct&&requestedTurn===0&&base.category==='lighthouse'&&producer==='frozen-builder'&&version===intrinsicPin);
     const {openPendingHighpassSuccessor}=await import('./pending-highpass-successor.mjs');
@@ -221,7 +224,8 @@ async function pendingSource(subject=source) {
         nativeDerivedOverrides=new Map(nativeHearthOverlay(blueprint,{buildHearthsDoorSuccessor,auditM1PhysicalSources}).overrides);
       }
       assert(validInnNativePack5VariantReceiving(blueprint,i,patch,nativeDerivedOverrides.get(i)),'unverified native inn furnishing variant');continue;
-    }    if(staffedInn&&cell?.role==='door'){
+    }
+    if(staffedInn&&cell?.role==='door'){
       const received=prepareHearthDoorFixtureInput(blueprint,evidence.row.fixtureOverrides);
       const restored=buildHearthsDoorSuccessor(received);
       assert(validInnRestoredJambReceiving(blueprint,i,patch,restored),'unverified restored inn jamb');continue;

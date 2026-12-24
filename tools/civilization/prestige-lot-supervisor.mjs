@@ -15,7 +15,7 @@ const discoveryCodes=new Set(['world-open-refused','wrong-world-generator','nonp
  'insufficient-dry-bearing','excess-relief']);
 const sourceChecks=Object.freeze({
  record:['unpinned-or-altered-report','foreign-record'],builder:['builder-changed','fixture-changed','builder-worktree-modified','builder-not-current-pin'],
- scope:['mode-changed'],dependencies:['dependency-drift'],harness:['missing-harness-provenance','excluded-phase-loaded','harness-drift'],
+ scope:['mode-changed','class-size-ineligible'],dependencies:['dependency-drift'],harness:['missing-harness-provenance','excluded-phase-loaded','harness-drift'],
  runtime:['missing-runtime-provenance','runtime-changed'],subject:['no-exact-row','ambiguous-row','missing-or-ambiguous-residential-turn','unproven-residential-turn','not-passed'],
  contract:['missing-requested-contract','contract-changed','missing-requested-orientation','orientation-changed'],
 });

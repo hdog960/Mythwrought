@@ -428,7 +428,18 @@ export function validInnSconceReceiving(blueprint,index,patch,derivedPatch){
      (blueprint.walkable??[]).some(p=>p.join()===at.join()||p.join()===[at[0],at[1]-1,at[2]].join())||
      (blueprint.portals??[]).some(p=>p.at.join()===at.join()||p.at.join()===[at[0],at[1]-1,at[2]].join()))return false;
   const support=[at[0]-facing[0],at[1],at[2]-facing[1]];
-  return blueprint.placements.some(p=>p.at.join()===support.join()&&p.role==='wall');
+  return blueprint.placements.some(p=>{
+    if(p.at.join()!==support.join())return false;
+    if(p.role==='wall')return true;
+    // The verified original sconce can be supported by a full authored
+    // interior partition. Exact independent native derivation is mandatory;
+    // a decorative or partial collision box cannot provide wall backing.
+    if(p.role!=='partition'||JSON.stringify(patch)!==JSON.stringify(derivedPatch))return false;
+    try{
+      const physical=resolveManualFivePackAsset(p.asset,{orientation:p.orientation??'north',variant:p.variant??null});
+      return physical.physical===true&&physical.collisionBoxes.some(b=>b.length===6&&b.every((v,i)=>v===[0,0,0,1,1,1][i]));
+    }catch{return false;}
+  });
 }
 // Only a real native-derived variant of the exact unassigned authored
 // furnishing may be added. This never changes position, orientation or asset.
