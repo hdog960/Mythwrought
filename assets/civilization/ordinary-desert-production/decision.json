@@ -2,39 +2,37 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 367,
+  "priorProductionVersions": 368,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r4:healers-house:enchanted-forest:medium:01",
-      "sourceVersion": "ef9d4e79e815498d403315a89b28dd82b1606d8c7e02730fbe803556c5be64bf",
-      "role": "healer",
-      "placementContractSha256": "ebbeb6f58d867bb292f1789975c2d262c489f7325777420dddea01b3d398ac4c",
+      "canonicalId": "r4:civic-hall:temperate:medium:01",
+      "sourceVersion": "f355704d98884a8e39c856b0ce29f9f97688be20d71d09bf996587f2143b39b1",
+      "role": "municipal-clerk",
+      "placementContractSha256": "a2172f882e30bf66d13ef833284140a0463f34cf2d71607aadd778ea52faac2f",
+      "prefabDependenciesSha256": "478f44ed70f54dcb1abe0ba69e798a5c9c93987ff31d57c3754ed86e7f923f4f",
+      "biome": "temperate",
+      "source": {
+        "path": "src/building-pool/roadmap-4a/m1-blueprints.mjs",
+        "blob": "14ecb6fcfbe5cfeea97976670d14afb93bc6fe45"
+      },
       "classes": [
         "village"
       ],
-      "biome": "enchanted-forest",
-      "source": {
-        "path": "src/building-pool/roadmap-4b/m2-distinctive.mjs",
-        "blob": "4a3bddd06d4d8d91f65279649c7545661c81729d"
-      },
-      "prefabDependenciesSha256": "23a7ef64b3577f41503a98ddd37bf69879cadbcb0e38ded66203d79debaf037c",
-      "native": "sha256:2806d0d97085e4177730f55fb85942bcc19b33940fc01f84e34c4684f4703235#r4:healers-house:enchanted-forest:medium:01",
-      "originalVisual": "sha256:2806d0d97085e4177730f55fb85942bcc19b33940fc01f84e34c4684f4703235#r4:healers-house:enchanted-forest:medium:01",
-      "functional": "sha256:767ccd19ead77b845836f41a0365918c77bd35790c2854e3bcb6e11ef1324d65#r4:healers-house:enchanted-forest:medium:01",
-      "placementReceipt": "sha256:b37ec9e3622c02b53ddfda82f703a0fccaa7b0abeeef839c5ae3cff3a9c8076c#r4:healers-house:enchanted-forest:medium:01",
-      "prefabQualificationReceiptSha256": "a03e39a3989cbc4cd5c18b3bfb6b38e2e6b0ac222fad31f54950f8aa5813502e",
+      "native": "sha256:c83edf66da91c24f1cd2e1fa0a07db7b4174416d0db28263c71a75e56b8ee262#r4:civic-hall:temperate:medium:01",
+      "originalVisual": "sha256:c83edf66da91c24f1cd2e1fa0a07db7b4174416d0db28263c71a75e56b8ee262#r4:civic-hall:temperate:medium:01",
+      "functional": "sha256:860cdfae4ef5c3a518484bdea89615c1a21f42d7d712efb5e2817abc62aa4c4e#r4:civic-hall:temperate:medium:01",
+      "placementReceipt": "sha256:0aabbd1a20d9794fb697b838bbb1c1c0b30c35a695ac623df2cec6516136e423#r4:civic-hall:temperate:medium:01",
+      "prefabQualificationReceiptSha256": "81b06c3f79f19b1659ee7a21739e17f27115c9017063762da64f43a8415cb64b",
       "siteQualificationReceiptsSha256": [
-        "b37ec9e3622c02b53ddfda82f703a0fccaa7b0abeeef839c5ae3cff3a9c8076c",
-        "d60345286033f2599e7100c108672c69a2c899ecbad39116fe688c908d93d5b5"
+        "0aabbd1a20d9794fb697b838bbb1c1c0b30c35a695ac623df2cec6516136e423",
+        "a9fb82a740d6b69a84d34ba415eef3ef5f7a6341bed890fb5213c58afa036f27"
       ],
       "staffedJobEvidenceSha256": [
-        "767ccd19ead77b845836f41a0365918c77bd35790c2854e3bcb6e11ef1324d65",
-        "cf94992df4db690ba9ebe2a6fd1d6ef91caff2d57a5b16f397a79640d1f0d0d3",
-        "5d2c8237593446e6fe3e6866e3d8b3fdc9ea9cee4b9fd58794f256aff68a53a1",
-        "783ed48928373a90ec6f6f36418d04aea51b4b940526ed7f8ccc1511d004c8ae",
-        "e1a8f3ec9c9a4b0a8d6aeee14ebeff805a84fe8e245b5e32bf3fc0f7145a5ea1",
-        "c200f6ec0b8c934ac87055db5d629689805295a7d6931ec133722a38d5e452c5"
+        "860cdfae4ef5c3a518484bdea89615c1a21f42d7d712efb5e2817abc62aa4c4e",
+        "0586df7b747821115873ce6c1a88c380bd1e5752c9dbcaf7e9d88614b95fad68",
+        "bcfc34d7d34d6d09840776b040ce13e0a25096964fc92080ae245c411ace33b7",
+        "ce7240ace42f93bab6dfa45989c3f1e1d20c2792630ef3f1e89036d663f6da9e"
       ]
     }
   ]

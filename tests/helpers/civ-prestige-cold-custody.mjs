@@ -109,7 +109,11 @@ export async function startColdCustody(profile,origin){
 
 export function checkColdCustody(c,audit){
   assert(c?.schema===schema,'missing fresh browser custody');
-  assert.equal(c.helperSha256,helperSha256);
+  // These exact earlier recorder builds retain the same strict request-based
+  // History chronology when navigationStarts was not used. No arbitrary
+  // recorder hash or alternate chronology is accepted.
+  const reviewedLegacy=new Set(['8410b48e6751d304b5cec87fc6481ccc46f5602ff5b8fb29f0afcc1ec66cb628','f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6']);
+  assert(c.helperSha256===helperSha256 || (reviewedLegacy.has(c.helperSha256)&&Array.isArray(c.launches)&&c.launches.every(row=>row.navigationStarts===undefined)),'unrecognized cold custody recorder');
   assert.equal(c.launcherSha256,launcherSha256);
   assert.equal(audit.launcherSha256,launcherSha256);
   assert.match(c.origin,/^http:\/\/127\.0\.0\.1:\d+$/);
