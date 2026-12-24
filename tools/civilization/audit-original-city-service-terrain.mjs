@@ -6,7 +6,8 @@ import {projectMountainMerchantFootprint} from '../../src/civilization/mountain-
 import {claimedColumns} from './plan-initial-prestige-frontage.mjs';
 import {generalStoreSources,prepareReviewedGeneralStore,reviewedGeneralStorePlacement} from '../../src/civilization/original-general-store.mjs';
 import {reviewedGeneralStoreStreet} from '../../src/civilization/ordinary-reviewed-general-store.mjs';
-import {institutionRoadIntermediatesClear} from './rank-local-road-outlets.mjs';
+import {institutionRoadIntermediatesClear,hasAdjacentPavedFrontage} from './rank-local-road-outlets.mjs';
+import {civicVillageStreet} from '../../src/civilization/original-civic-hall.mjs';
 import {prepareOrdinaryInstitutionHill,prepareOrdinaryMerchantHill,chooseMerchantHillBase,ordinaryTheaterHillDoorLanes,supportsOrdinaryInstitutionHillBiome,readOrdinaryInstitutionHillTreeProbe,readOrdinaryInstitutionHillTreeProbes,ordinaryInstitutionHillCenters} from '../../src/civilization/ordinary-theater-hill.mjs';
 import {readVillagePlacementSave,draftVillagePlacementStorage} from '../../src/civilization/placement-save-repair.mjs';
 import {openManual14ConstructionWorldStorage} from '../../src/civilization/manual14-construction-world-storage.mjs';
@@ -469,7 +470,7 @@ function prepareScopedAccess(world, storage, survey, candidate, expandedManual14
         !institutionRoadIntermediatesClear(link.route,legal)){tally('no-verified-two-way-route');continue;}
       const {plan}=prepareSurveyedRoadPlacement({survey:{...survey,links:[link.route]},world,storage,
         retainNaturalApproaches:true,verifyNavigation:true,expandedManual14Store,retainPack3Owner:true,isReserved:(a,c)=>outsideSearch(a,c)||water(a,c)});
-      if(plan.ok)return {...plan,institutionRoad:{end,counts,course:[...naturalPrefix,...link.route],retainedStart:naturalPrefix.length?roadStart:null}};
+      if(plan.ok){if(candidate.plan.canonicalId.startsWith('r4:civic-hall:')){const paved=openVillagePlacementStage(plan.record,villagePlacementStageScope(plan.record)).stage;if(!hasAdjacentPavedFrontage(paved.road)){tally('civic-frontage-needs-adjacent-pavers');continue;}}return {...plan,institutionRoad:{end,counts,course:[...naturalPrefix,...link.route],retainedStart:naturalPrefix.length?roadStart:null}};}
       tally(plan.state);
     }
     return {ok:false,state:'institution-no-walkable-outlet',counts};
@@ -1028,6 +1029,7 @@ for (const canonicalId of ids) {
           const {course,retainedStart}=scopedRoad.institutionRoad;
           if(retainedStart)assert.ok(!paved.road.some(({at})=>at[0]===retainedStart[0]&&at[2]===retainedStart[2]),'Institution natural approach was paved');
           assert.ok(verifyPavedVillageConnections(reopened.world,[course]).ok,'Cold institution whole road is not bidirectional');
+          if(canonicalId.startsWith('r4:civic-hall:'))assert.ok(civicVillageStreet(reopened.world,stage.scope,paved.plots[0],blueprint,paved.road.map(r=>r.at.join(','))),'Cold native civic frontage must satisfy actual clerk receiver');
           if(exactVillageGatehouse){
             const entrances=plan.entrances.map(e=>({facing:e.facing,at:e.at,ok:hasWalkableSettlementEntrance(reopened.world,candidate,e)})),network=verifyPavedVillageConnections(reopened.world,scopedRoad.institutionRoad.network);
             assert(entrances.every(e=>e.ok)&&scopedRoad.institutionRoad.courses.length===2&&network.ok,JSON.stringify({state:'cold-gatehouse-access',entrances,network}));

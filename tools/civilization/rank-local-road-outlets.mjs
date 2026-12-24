@@ -49,3 +49,11 @@ export function rankLocalRoadOutlets({world, site, start, preferred, facing, col
 
 // The already-mounted natural seed is index 0 only; every later node needs ordinary authority.
 export const institutionRoadIntermediatesClear=(route,legal)=>route.every(([x,y,z],i)=>i===0||legal(x,y-1,z)===true);
+
+// Native civic hills must produce a usable paved frontage, not merely one isolated paver in an otherwise walkable natural path.
+export function hasAdjacentPavedFrontage(rows){
+ if(!Array.isArray(rows)||rows.length<2)return false;
+ const points=rows.map(r=>r?.at);if(points.some(p=>!Array.isArray(p)||p.length!==3||!p.every(Number.isSafeInteger)))return false;
+ const columns=new Map(points.map(([x,y,z])=>[x+','+z,y]));
+ return points.some(([x,y,z])=>[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dz])=>{const n=columns.get((x+dx)+','+(z+dz));return Number.isSafeInteger(n)&&Math.abs(n-y)<=1;}));
+}

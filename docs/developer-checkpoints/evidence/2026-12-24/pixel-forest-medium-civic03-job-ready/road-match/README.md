@@ -1,0 +1,1 @@
+The exact previously accepted native site had only one isolated paver; live civic receiver rejected it. Native now continues searching for connected adjacent paving, then cold verifies the same actual civic receiver. Same placement preserved, different road stage accepted.\n

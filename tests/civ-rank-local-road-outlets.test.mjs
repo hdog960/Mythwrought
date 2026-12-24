@@ -23,3 +23,5 @@ test('stale scope refuses before reading a column',()=>{
  const r=rankLocalRoadOutlets({start:[0,10,0],preferred:[0,-5],facing:'north',column:()=>assert.fail('read'),
  reserved:()=>false,blocked:()=>false,isCurrent:()=>false});assert.equal(r.state,'interrupted');
 });
+
+test('civic road outlet rejects isolated single paver and disconnected or impossibly steep pairs',async()=>{const {hasAdjacentPavedFrontage}=await import('../tools/civilization/rank-local-road-outlets.mjs');const rows=(...at)=>at.map(at=>({at}));assert.equal(hasAdjacentPavedFrontage(rows([311,5,1049])),false);assert.equal(hasAdjacentPavedFrontage(rows([311,5,1049],[313,5,1049])),false);assert.equal(hasAdjacentPavedFrontage(rows([311,5,1049],[310,8,1049])),false);assert.equal(hasAdjacentPavedFrontage(rows([311,5,1049],[310,6,1049])),true);});

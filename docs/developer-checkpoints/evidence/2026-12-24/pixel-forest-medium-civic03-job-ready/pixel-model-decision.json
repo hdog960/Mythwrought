@@ -1,0 +1,205 @@
+{
+  "schema": "mythwrought.pixel.autonomous-stock-job.v1",
+  "startedUTC": "2026-12-24T15:08:49.086Z",
+  "model": "mythwrought-local-qwen:9b-16k",
+  "modelMs": 7746,
+  "facts": {
+    "schema": "mythwrought.pixel.authenticated-clerk-receiver.v1",
+    "source": {
+      "canonicalId": "r4:civic-hall:enchanted-forest:medium:03",
+      "sourceVersion": "d276d08ea352bd4be960992c8cbea01fdcea3bbf1394d1d793b5ef175daab8b1",
+      "biome": "enchanted-forest",
+      "placementSha256": "5272cc54b887cff5117a9d5e06e2a3e47bb2775e75cf66b623cae6efe2dd2a26"
+    },
+    "classification": "village",
+    "role": "municipal-clerk",
+    "receiverPresent": false,
+    "admitted": false,
+    "geometryUnchanged": true,
+    "requiresActualJobProof": true,
+    "doors": [
+      {
+        "at": [
+          20,
+          1,
+          25
+        ],
+        "closure": null,
+        "cells": [
+          {
+            "at": [
+              20,
+              3,
+              25
+            ],
+            "role": "beam",
+            "asset": "base:wood",
+            "facing": "north"
+          }
+        ]
+      },
+      {
+        "at": [
+          34,
+          1,
+          25
+        ],
+        "closure": null,
+        "cells": [
+          {
+            "at": [
+              34,
+              3,
+              25
+            ],
+            "role": "beam",
+            "asset": "base:wood",
+            "facing": "north"
+          }
+        ]
+      },
+      {
+        "at": [
+          32,
+          1,
+          36
+        ],
+        "closure": null,
+        "cells": [
+          {
+            "at": [
+              32,
+              3,
+              36
+            ],
+            "role": "beam",
+            "asset": "base:wood",
+            "facing": "north"
+          }
+        ]
+      }
+    ],
+    "rooms": [
+      {
+        "kind": "meeting",
+        "access": [
+          32,
+          1,
+          19
+        ]
+      },
+      {
+        "kind": "administration",
+        "access": [
+          14,
+          1,
+          28
+        ]
+      },
+      {
+        "kind": "records",
+        "access": [
+          47,
+          1,
+          25
+        ]
+      },
+      {
+        "kind": "public-archive",
+        "access": [
+          32,
+          1,
+          41
+        ]
+      }
+    ]
+  },
+  "available": [
+    {
+      "id": "S1",
+      "seed": 167826651,
+      "region": [
+        0,
+        1
+      ],
+      "center": [
+        283,
+        1077
+      ]
+    },
+    {
+      "id": "S2",
+      "seed": 167826651,
+      "region": [
+        -1,
+        -1
+      ],
+      "center": [
+        -438,
+        -433
+      ]
+    },
+    {
+      "id": "S3",
+      "seed": 167826651,
+      "region": [
+        0,
+        3
+      ],
+      "center": [
+        410,
+        2619
+      ]
+    },
+    {
+      "id": "S4",
+      "seed": 167826651,
+      "region": [
+        3,
+        0
+      ],
+      "center": [
+        2733,
+        349
+      ]
+    }
+  ],
+  "answer": {
+    "decision": "try",
+    "repair": "none",
+    "primary": "S1",
+    "fallback": "S3",
+    "reason": "receiver_absent_but_authentic"
+  },
+  "head": "34c1b5b27814b75f6255cc64b05aa025170b0ad5",
+  "proofState": "model-decision",
+  "steps": [
+    {
+      "kind": "native",
+      "site": {
+        "id": "S1",
+        "seed": 167826651,
+        "region": [
+          0,
+          1
+        ],
+        "center": [
+          283,
+          1077
+        ]
+      },
+      "elapsedMs": 31802,
+      "status": 0,
+      "error": null,
+      "nativeSha": "b1c16c20d58dd4c3b96e79522afb46d87e1b1d228ee460b26b69b5ad317a237c",
+      "companionSha": "558ffa3578c2f982e0d513ac6d05f7a8dc2103f8e8e44184103e9c4ddf3598a9"
+    },
+    {
+      "kind": "exact-source-row",
+      "sha": "110a7999b405ac08b55219c9e873c67ad1906962691415cb328b13507fb637ca"
+    }
+  ],
+  "noExternalModelUsage": true,
+  "ownerVerificationPending": true,
+  "admitted": false
+}
