@@ -2,43 +2,43 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 361,
+  "priorProductionVersions": 362,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r3:watchtower:desert:small:1",
-      "sourceVersion": "878153b009a3f815f4ed002f87629ed28b47ca2e9fb618b9d603019cf09d42b8",
+      "canonicalId": "r3:watchtower:snow:small:1",
+      "sourceVersion": "16aa45cfd6cc9350bc40826f70c9907d072d25edbca2ac2bbceb2b8d94a6c3f6",
       "role": "watchtower-lookout",
-      "placementContractSha256": "6e718dd6eef820c10464f749b52f0c989348a711b4fba07075d8a81fcada90dd",
-      "prefabDependenciesSha256": "30925af24a8517aa1e3222795f98c922ce82f4e10a90c7e84b2c2a42560f966c",
+      "placementContractSha256": "942363a12cd324def1a6266b128244d39ece51424b7d675ab4d0630d2cb05248",
+      "prefabDependenciesSha256": "bd0a12e7a5cd09a06c73203b12d2381618fce491bbbbb6916de5e8c4c2a09078",
       "source": {
         "path": "src/building-pool/roadmap-3b/legacy-watchtowers.mjs",
         "blob": "2d4e1c7161072717009023cda132208bc9ea2234"
       },
-      "biome": "desert",
+      "biome": "snow",
       "classes": [
         "town"
       ],
-      "native": "sha256:75892afdd8a915704eca762b46def8b60ac7e27fc1399e8082fe0429966c5cd1#r3:watchtower:desert:small:1",
-      "originalVisual": "sha256:75892afdd8a915704eca762b46def8b60ac7e27fc1399e8082fe0429966c5cd1#r3:watchtower:desert:small:1",
-      "functional": "sha256:6871f8d5ae95f0c0bd959500dd3bfda1b15b5205c63a9ab5fef079cdc3a75141#r3:watchtower:desert:small:1",
-      "placementReceipt": "sha256:341e1ceb6fe857083d63ca9660f850f934863d12685f6ee4347587cbf639258c#r3:watchtower:desert:small:1",
-      "prefabQualificationReceiptSha256": "1152986d1ee5d837ceab33788e86e5b26685dcbf2fe07bb7f9291d131f08cdbd",
+      "native": "sha256:0e9206cedbae04322b8a27597ddd6aded93d22c433d1097c32b5ddfb50c2e9cd#r3:watchtower:snow:small:1",
+      "originalVisual": "sha256:0e9206cedbae04322b8a27597ddd6aded93d22c433d1097c32b5ddfb50c2e9cd#r3:watchtower:snow:small:1",
+      "functional": "sha256:578645eb672d99440e5f085e6ca521488c28737f9eb8ba4b66ae9fb29d0b8cc8#r3:watchtower:snow:small:1",
+      "placementReceipt": "sha256:a1c335d0ea61df9218385ccb16ff908b55a0793423bdcaf2e97e782ba6101ccd#r3:watchtower:snow:small:1",
+      "prefabQualificationReceiptSha256": "99647c49006ab358e66eeff6feaf2b8d0587f03966c072c85354e9fd723c48ab",
       "siteQualificationReceiptsSha256": [
-        "341e1ceb6fe857083d63ca9660f850f934863d12685f6ee4347587cbf639258c",
-        "0eff1a589d8648365c6b95fc973bff99296425ed3953dcac25548632ee71aedd"
+        "a1c335d0ea61df9218385ccb16ff908b55a0793423bdcaf2e97e782ba6101ccd",
+        "df1ab7d18097e1a2c16c1b59ecab58e6a9db12d29ddc92b637c9a3911ad6d548"
       ],
       "staffedJobEvidenceSha256": [
-        "6871f8d5ae95f0c0bd959500dd3bfda1b15b5205c63a9ab5fef079cdc3a75141",
-        "8b861a30bccef3985a4e9531d68f5d21b57bb0c04a11fa45fa118e7fd64ded3e",
-        "d2e17eb35c9f0ee4ce7f6dec8d76f3ebb1529267553602c05b4a8599c860ccd6",
-        "7154187198ac046737d86cc803ad3ce3352beb0f503cdf1336647c1a2ec6ad2f",
-        "cb503063444bb244f861ebe4e68006c85ac0cfbca334f8e53d7e96f4611c1340",
-        "de04246f6b4c671469ece814553f2be57f7f893f0ec9ed53b32918f1a2a20b65",
-        "35727d4214d77edf7b8adb03ebdb90e0b60dd4ae827c3bdb9a71f62353379743",
-        "d2e17eb35c9f0ee4ce7f6dec8d76f3ebb1529267553602c05b4a8599c860ccd6",
-        "e70b7e9c8472572b23d4846125697d66996c33f67eb633b43320be07353582a7",
-        "09c9eb1c30b3cf85ee022185670cb82c06f34d23f1301f365261b97991a3f732"
+        "578645eb672d99440e5f085e6ca521488c28737f9eb8ba4b66ae9fb29d0b8cc8",
+        "14a1918757dffd9757a1ab3067d481fceb49564b393f680dc46b42728acb4566",
+        "520f2629b8dc6ec5b51389b7693b6b7f3190f4060102626bd118afc7c8bf8578",
+        "dbe27576aef5f76b6c516b0f7616ce579a23e5aa702ce067aedb16a628b6a2d6",
+        "d98c59d4f3dd065ad3433135a4be1fd910c16edc09a90fb0bb360f43c95ad3e9",
+        "74f9f1ddc1d4c200936183f9cede7d1e6467d385a82298f25e2cac2870d730f1",
+        "74ac91c831c735983e55022e703c1287045ec8797d5d70c6b9a853c875744561",
+        "520f2629b8dc6ec5b51389b7693b6b7f3190f4060102626bd118afc7c8bf8578",
+        "fdd2b07fae97c137adbaa97bde4f93e95c8175d533ed4fa3cb6166ad709e0cee",
+        "df59f36a78ba1f53bd813d562c0f0e7670dd19edc5032b901554cac00487a87d"
       ]
     }
   ]
