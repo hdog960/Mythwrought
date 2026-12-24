@@ -1,0 +1,39 @@
+import assert from 'node:assert/strict';import{createHash}from'node:crypto';import{physicalRegionAt}from'../../src/world-height.mjs';import{openVillagePlacementStage,consecutiveVillageRoadStages}from'../../src/civilization/placement-stage.mjs';import{openPendingStable,inspectStagedStable}from'./prepare-initial-stable.mjs';
+const sha=b=>createHash('sha256').update(b).digest('hex'),hash=v=>sha(JSON.stringify(v));
+export const mossbridgeId='r1:stable:enchanted-forest:small:001';
+const sourceVersion='39bd556eab26ff32da3e1a3c405db1ed0544d914a6b79f8b9cedcf4682eefe7b',contract='c07b81785841c6fc8b1d784fd832ec39ebc2c4029b95dcb7420997ec48e375b9',seal='29c744542b4aaac5df503225854e01ff890b23056df59b6723c120f3621d1646';
+const pairs=new Map([['civ:surface-v1:1417612859:-10:9',['2d8b6f4245395cb3d23585e10acd7800d57de5f94fefe697d49bdc2aa8440450','e599c1faf2bfe0e06caf5b85ea2bc3a48c5d748639065538f474416c1b5fb373','5c5433cfe6fa998b5f7286722e312a5d94123972f6f9fb4936b2d1eeeafdbbd7']],['civ:surface-v1:167826651:-10:9',['af75d050ed2d04fdc7e86599dcdb14345a822e5b08e735167ff2b949c1176532','09e97119858866f83b2da103467619b43e88ab04ce94f86c1ef6f68a4edcaf92','76f9ad4b0de61b65a51e6f0897967df94ef66b9c65d8fb22b303be91a26b30de']]]);
+export async function verifyReviewedMossbridge({entry,prefab,sites,readArtifact,builder,geometryDirectory}){
+ assert.deepEqual([entry.canonicalId,entry.sourceVersion,entry.biome,entry.role,entry.classes,hash(entry.placement),entry.source],[mossbridgeId,sourceVersion,'enchanted-forest','owned animal shelter',['village'],contract,{path:'src/building-pool/roadmap-1b/legacy-import.mjs',blob:'7fc6a9ff83b8668b605911596e18d6d0e973b7c8'}]);
+ assert.deepEqual([prefab.subject.role,prefab.evidence.authoredRole.artifactSha256],[entry.role,sourceVersion]);
+ assert.deepEqual(sites.map(s=>s.scope.site).sort(),[...pairs.keys()].sort());
+ const {openMossbridgeSource}=await import('./pending-mossbridge-source.mjs'); const stable=await openMossbridgeSource(builder,{canonicalId:mossbridgeId,sourceVersion,placementContractSha256:contract},geometryDirectory);assert.equal(hash(stable.fixture),'542a12426f1c661a05f1ed5cd46798d8bc422f702628eeded839f39a00ec96aa');
+ const read=async h=>{const b=Buffer.from(await readArtifact(h));assert.equal(sha(b),h);return b},pins=[];
+ for(const {scope,evidence} of sites){
+  const [pairPin,nativePin,playerPin]=pairs.get(scope.site),pair=JSON.parse(await read(pairPin));
+  const {stage:placed}=openVillagePlacementStage(pair.placement,pair.scope),{stage:paved}=openVillagePlacementStage(pair.paving,pair.scope);assert(consecutiveVillageRoadStages(pair.placement,pair.paving,pair.scope));assert.equal(placed.plots.length,1);assert(paved.road.length);
+  const plot=placed.plots[0];assert.deepEqual([plot.canonicalId,plot.sourceVersion,plot.turns],[mossbridgeId,sourceVersion,0]);
+  assert.deepEqual([scope.seed,scope.generator,scope.classification,scope.biome,scope.origin,scope.turns,scope.placementAuthority,scope.servicePath,scope.baselineSha256,scope.placementSha256,scope.pavingSha256,scope.prestigePlanSha256,scope.prestigeBeforeSha256,scope.runtimeDependenciesSha256,evidence.bearing.artifactSha256,evidence.road.artifactSha256],[pair.scope.seed,pair.scope.generator,'village','enchanted-forest',plot.origin,0,'prestige','ordinary',pair.proposal.beforeSha256,sha(pair.placement),sha(pair.paving),sha(pair.planBytes),pair.proposal.beforeSha256,seal,pairPin,pairPin]);
+  const native=JSON.parse(await read(nativePin));assert.deepEqual([native.ok,native.pairSha256,native.planSha256,native.beforeSha256,native.sourceBindingSha256,native.authority,native.admitted],[true,pairPin,sha(pair.planBytes),pair.proposal.beforeSha256,stable.sourceBindingSha256,'detached-only',false]);
+  const physical=await inspectStagedStable(stable,pair);assert.deepEqual(physical,native.shelter);assert.equal(physical.columns,28);assert.deepEqual(physical.pens.map(p=>p.columns),[6,6,8,8]);
+  const bundlePin=evidence.gameplay.artifactSha256;assert.equal(evidence.settingsSave.artifactSha256,bundlePin);assert.equal(evidence.offlineRecovery.artifactSha256,bundlePin);
+  const bundle=JSON.parse(await read(bundlePin));assert.equal(bundle.nativePlayer,playerPin);assert.equal(bundle.native,nativePin);const route=JSON.parse(await read(playerPin)),animal=JSON.parse(await read(bundle.animal));
+  assert.deepEqual([route.pairPin,animal.pairSha256,route.manifestPin,animal.manifestSha256,route.scope,animal.scope,route.plot,animal.plot],[pairPin,pairPin,seal,seal,pair.scope,pair.scope,plot,plot]);
+  assert.deepEqual([route.schema,route.ok,route.readOnly,route.installed,route.nativeRoute.ok,route.nativeRoute.dt,route.route.length],['mythwrought.mossbridge-native-player-route.v1',true,true,false,true,1/60,19]);
+  assert.equal(route.nativeRoute.routeSha256,hash(route.route));assert.deepEqual(route.nativeRoute,route.mounted.stableNative);
+  for(const [trip,points] of [[route.nativeRoute.inward,route.route],[route.nativeRoute.outward,route.route.toReversed()]]){assert(trip.ok&&!trip.blocked&&trip.completed.length===points.length);for(const [i,p] of trip.completed.entries()){assert.deepEqual(p.point,points[i]);assert(Number.isSafeInteger(p.frames)&&p.frames>=0&&Math.abs(p.reached[1]-p.point[1])<=.025&&Math.hypot(p.reached[0]-p.point[0],p.reached[2]-p.point[2])<=.12)}}
+  assert.deepEqual(route.expected,animal.expected);assert.deepEqual(animal.expected,[sha(pair.placement),sha(pair.paving)]);
+  assert.deepEqual([animal.nativePlayerRouteSha256,animal.schema,animal.animalOrigin,animal.installed,animal.errors,animal.settingsSave,animal.originClosed],[playerPin,'mythwrought.installed-regional-stable-controlled-receipt.v1','stock-controlled-acceptance-fixture-not-natural',true,[],'World edits verified and saved','ECONNREFUSED']);
+  assert.equal(bundle.compatibility,undefined); const visualReport=animal;
+  const v=visualReport.warmVisual;assert.deepEqual([v.schema,v.initialization,v.ok],['mythwrought.stable-installed-warm-renderer.v1','same-warm-installed-profile-native-proven-ground-camera',true]);assert.deepEqual(visualReport.afterVisual,visualReport.installedPair);
+  const expectedKeys=[...new Set(stable.blueprint.placements.map(r=>physicalRegionAt(...r.at.map((n,i)=>n+plot.origin[i])).key))].sort();
+  assert.deepEqual(v.ownerCoverage.keys,expectedKeys);assert.deepEqual(v.ownerCoverage.hits.map(r=>r.key).sort(),expectedKeys);assert(v.viewpoints.every(p=>route.route.some(q=>hash(p)===hash(q))));
+  for(const hit of v.ownerCoverage.hits)assert(hit.count>=4&&Number.isFinite(hit.frame)&&v.viewpoints.some(p=>Math.hypot(hit.x-p[0],hit.z-p[2])<=.18&&Math.abs(hit.feet-p[1])<=.025));
+  for(const name of ['front','inside']){const img=v.visuals[name],f=img.frame,p=f.pose;assert(f.legal&&f.aimed&&f.fresh&&f.healthy&&f.expected.length>0&&!f.missing.length&&!f.pending.length&&!f.notDrawn.length&&p.onGround&&!p.creative);assert(bundle.visuals.includes(img.sha256));const bytes=await read(img.sha256);assert(bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]))&&bytes.length>1024);}
+  assert(animal.warmStatus.includes('Cow sheltered at Mossbridge Empty Pens')&&animal.coldStatus.includes('Cow sheltered at Mossbridge Empty Pens'));
+  assert(animal.animalInPen.insideAuthoredPen&&animal.coldAnimal.insideAuthoredPen&&animal.warmRoster.stayingTames.includes(animal.animal.id)&&animal.warmRoster.tamed.some(([id,owner])=>id===animal.animal.id&&owner==='player'));
+  assert.deepEqual(animal.cold,animal.saved);assert.equal(animal.cold.verified,true);assert.deepEqual(animal.cold.faults,[]);assert.deepEqual(animal.browserCustody.launches.map(l=>l.label),['warm','cold']);assert(animal.browserCustody.launches[1].responses.some(r=>r.serviceWorker===true));
+  pins.push(pairPin,nativePin,bundlePin,playerPin,bundle.animal,...bundle.visuals);
+ }
+ return {pins,fixture:stable.fixture};
+}

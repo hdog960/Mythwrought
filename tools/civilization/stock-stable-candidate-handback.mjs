@@ -1,7 +1,7 @@
 import {gunzipSync} from 'node:zlib';
 // These are the ordinary stock writer's currently separately typed, mandatory animal guards.
 // A new typed source only needs registering here after its writer guard exists: never add a site or build exception.
-const typedStableIds=new Set(['r1:stable:enchanted-forest:medium:002','r1:stable:snow:small:002','r1:stable:enchanted-forest:medium:005','r1:stable:desert:small:004']);
+const typedStableIds=new Set(['r1:stable:enchanted-forest:medium:002','r1:stable:snow:small:002','r1:stable:enchanted-forest:medium:005','r1:stable:desert:small:004','r1:stable:enchanted-forest:small:001']);
 const digest=/^[0-9a-f]{64}$/;
 const civic='src/civilization/original-civic-hall.mjs';
 const norm=b=>b.toString().replace(/\r\n/g,'\n');
@@ -64,7 +64,10 @@ export function inspectStockStableCandidateSnapshot({body,input,site,prefab,appr
  const policyPath='src/civilization/original-stable-shelters.mjs',readerPath='src/civilization/ordinary-desert-village.mjs',candidateExtra=[];
  if(base.assets['./'+policyPath]!==b.assets['./'+policyPath]){
    const policyRaw=raw(capture.stablePolicy),policy=JSON.parse(policyRaw);same([policy.canonicalId,policy.sourceVersion],[id,version],'source-bound candidate policy');
-   const old=base.get(policyPath).toString(),end=old.lastIndexOf('];');need(end>0&&!old.includes(id),'prior policy or source exists');same(b.get(policyPath).toString(),old.slice(0,end)+'  '+JSON.stringify(policy)+',\n'+old.slice(end),'candidate exact one policy row');candidateExtra.push(policyPath);
+   const old=base.get(policyPath).toString(),end=old.lastIndexOf('];');need(end>0&&!old.includes(id),'prior policy or source exists');const line='  '+JSON.stringify(policy)+','+String.fromCharCode(10),anchor='export const originalRegionalStableShelters = ['+String.fromCharCode(10);
+   need(old.split(anchor).length===2,'ambiguous stable policy registry');
+   const actual=b.get(policyPath).toString(),append=old.slice(0,end)+line+old.slice(end),prepend=old.replace(anchor,anchor+line);
+   need(actual===append||actual===prepend,'candidate exact one policy row');candidateExtra.push(policyPath);
  }
  if(base.assets['./'+readerPath]!==b.assets['./'+readerPath]){
    need(site.scope.biome==='desert','candidate unrelated reader change');const old=base.get(readerPath).toString();const anchor='export async function openDesertSettlementWorkplaces';const oldCall='readAnimalShelter: desertTown ? openReviewedOchreshadeShelter(world, receipts, plots, isCurrent) : null,\r\n';
@@ -72,6 +75,18 @@ export function inspectStockStableCandidateSnapshot({body,input,site,prefab,appr
    need(old.split(anchor).length===2&&old.split(oldCall).length===2,'exact original Desert callback');same(b.get(readerPath).toString(),old.replace(anchor,helper+anchor).replace(oldCall,'readAnimalShelter: openOrdinaryDesertAnimalShelter({world,receipts,plots,isCurrent,classification}),\n'),'changed candidate reader code');candidateExtra.push(readerPath);
  }
 
+ const fixturePath=area+'service-receiving.mjs';
+ if(base.assets['./'+fixturePath]!==b.assets['./'+fixturePath]){
+   const pinned=raw(capture.stableFixture),fixture=JSON.parse(pinned);
+   same(fixture.sourceVersion,version,'candidate fixture source version');
+   const parseFixtures=bytes=>JSON.parse(/^export const fixtureOverlays = (\{[^]*\});\r?\n?$/.exec(bytes.toString())[1]);
+   const old=parseFixtures(base.get(fixturePath)),next=parseFixtures(b.get(fixturePath));
+   need(!Object.hasOwn(old,id),'candidate overwrote existing stock fixture');
+   same(next,{...old,[id]:fixture},'candidate exact one fixture overlay');
+   // The mandatory actual animal writer independently reopens the authenticated source
+   // and compares the approved exact fixture before it grants production authority.
+   candidateExtra.push(fixturePath);
+ }
  let priorCandidateVersion;
  if(capture.causalCompatibility){
    const proof=JSON.parse(raw(capture.causalCompatibility)),old=Buffer.from(proof.oldManifestBase64,'base64');same(sha(old),proof.oldSeal,'retained old candidate seal');same([proof.sourceVersion,proof.newSeal,proof.authority],[version,from.seal,false],'causal candidate compatibility');const oldManifest=JSON.parse(old);

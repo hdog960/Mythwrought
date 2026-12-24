@@ -38,6 +38,7 @@ const rootlanternColumnsByPen = [
 ];
 
 export const originalRegionalStableShelters = [
+  {"canonicalId":"r1:stable:enchanted-forest:small:001","label":"Mossbridge Empty Pens","sourceVersion":"39bd556eab26ff32da3e1a3c405db1ed0544d914a6b79f8b9cedcf4682eefe7b","turns":0,"floor":4,"roofAsset":"pack3:023","penNames":["west-front","east-front","west-rear","east-rear"],"columns":[[2,3,6],[2,4,6],[3,2,6],[3,3,6],[3,4,6],[4,3,6],[8,3,6],[9,3,6],[9,4,6],[10,2,6],[10,3,6],[10,4,6],[2,7,6],[2,8,6],[2,9,6],[3,6,6],[3,7,6],[3,8,6],[3,9,6],[4,7,7],[8,7,7],[9,7,6],[9,8,6],[9,9,6],[10,6,6],[10,7,6],[10,8,6],[10,9,6]],"columnsByPen":[[[2,3,6],[2,4,6],[3,2,6],[3,3,6],[3,4,6],[4,3,6]],[[8,3,6],[9,3,6],[9,4,6],[10,2,6],[10,3,6],[10,4,6]],[[2,7,6],[2,8,6],[2,9,6],[3,6,6],[3,7,6],[3,8,6],[3,9,6],[4,7,7]],[[8,7,7],[9,7,6],[9,8,6],[9,9,6],[10,6,6],[10,7,6],[10,8,6],[10,9,6]]]},
   {
     canonicalId: 'r1:stable:enchanted-forest:medium:002', label: 'Rootlantern Shelter',
     sourceVersion: '3021817f15ab060400324d67f5fc1641e67eaa91bf79344ffb08314d323a4d37', turns: 0,

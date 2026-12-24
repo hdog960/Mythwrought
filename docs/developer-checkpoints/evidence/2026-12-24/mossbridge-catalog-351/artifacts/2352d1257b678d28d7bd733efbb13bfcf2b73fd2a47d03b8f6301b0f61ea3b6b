@@ -1,0 +1,453 @@
+{
+  "schema": "mythwrought.installed-regional-stable-controlled-receipt.v1",
+  "animalOrigin": "stock-controlled-acceptance-fixture-not-natural",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:-10:9",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:stable:enchanted-forest:small:001",
+    "sourceVersion": "39bd556eab26ff32da3e1a3c405db1ed0544d914a6b79f8b9cedcf4682eefe7b",
+    "origin": [
+      -7238,
+      9,
+      7289
+    ],
+    "turns": 0
+  },
+  "pairSha256": "2d8b6f4245395cb3d23585e10acd7800d57de5f94fefe697d49bdc2aa8440450",
+  "animalPlanSha256": "b89ed6f031e2ec8c66908eb712b4bc47dd69c2266d66a1f20193f8629e9639c6",
+  "manifestSha256": "29c744542b4aaac5df503225854e01ff890b23056df59b6723c120f3621d1646",
+  "release": "20261223-alpha-mossbridge-private-a",
+  "expected": [
+    "9254a2221be5e0e536e8c6da2b97996de3d54c148b454435f2886625e8a30036",
+    "aea09843952098d72688245ca3daa8ef32cea108ad496693018934704dccaf98"
+  ],
+  "browserDependency": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "errors": [],
+  "elapsed": {
+    "installed": 14772,
+    "warmVisual": 22053,
+    "sheltered": 29014,
+    "saved": 46071,
+    "cold": 59834
+  },
+  "installed": true,
+  "browserCustody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:52631",
+    "profileAbsentMs": 1798070810560,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798070810957,
+        "requests": [
+          {
+            "requestId": "EF2DDE02007D1F85AEFEBF5289D6E210",
+            "method": "GET",
+            "url": "http://127.0.0.1:52631/preboot",
+            "ms": 1798070810965
+          },
+          {
+            "requestId": "16AB9D6DC333628ECF77E4BCCD7BD339",
+            "method": "GET",
+            "url": "http://127.0.0.1:52631/?alpha-preview",
+            "ms": 1798070818310
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "EF2DDE02007D1F85AEFEBF5289D6E210",
+            "url": "http://127.0.0.1:52631/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798070810971
+          },
+          {
+            "requestId": "16AB9D6DC333628ECF77E4BCCD7BD339",
+            "url": "http://127.0.0.1:52631/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798070818312
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:52631/preboot",
+            "ms": 1798070810993
+          },
+          {
+            "url": "http://127.0.0.1:52631/?alpha-preview",
+            "ms": 1798070818315
+          }
+        ],
+        "closedMs": 1798070856351,
+        "sessions": [
+          {
+            "name": "Session_13442544413272876",
+            "bytes": 16077,
+            "sha256": "9b7a7e74600b347ee477681a44e9f9812e6e009a8866af1a7e015870377adf9c",
+            "createdMs": 1798070813272.576,
+            "modifiedMs": 1798070840696.9045,
+            "visits": [
+              "http://127.0.0.1:52631/preboot",
+              "http://127.0.0.1:52631/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798070856686,
+        "requests": [
+          {
+            "requestId": "DEF2D026AC9D054B1194D00E2B02DDCA",
+            "method": "GET",
+            "url": "http://127.0.0.1:52631/?alpha-preview",
+            "ms": 1798070856693
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "DEF2D026AC9D054B1194D00E2B02DDCA",
+            "url": "http://127.0.0.1:52631/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798070856708
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:52631/?alpha-preview",
+            "ms": 1798070856710
+          }
+        ],
+        "closedMs": 1798070870117,
+        "sessions": [
+          {
+            "name": "Session_13442544413272876",
+            "bytes": 16077,
+            "sha256": "9b7a7e74600b347ee477681a44e9f9812e6e009a8866af1a7e015870377adf9c",
+            "createdMs": 1798070813272.576,
+            "modifiedMs": 1798070840696.9045,
+            "visits": [
+              "http://127.0.0.1:52631/preboot",
+              "http://127.0.0.1:52631/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442544459057050",
+            "bytes": 13395,
+            "sha256": "369edc969818701bfb6af9657479b8719071961c0f142a2b18dd6575ea2c199e",
+            "createdMs": 1798070859056.5176,
+            "modifiedMs": 1798070866406.416,
+            "visits": [
+              "http://127.0.0.1:52631/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "3b3059ee1a1547e41e4fbdd0ed21bacf87b5d07dac6419f2db90103868b2d5d4"
+      }
+    ]
+  },
+  "installedPair": {
+    "verified": true,
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "pair": [
+      "9254a2221be5e0e536e8c6da2b97996de3d54c148b454435f2886625e8a30036",
+      "aea09843952098d72688245ca3daa8ef32cea108ad496693018934704dccaf98"
+    ],
+    "faults": [],
+    "banks": {
+      "base": "6542ca8fca1c2ff4b4bcd64c57d2759a077daecd814240153a9e831ef901202a",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "7ac7ebb2a233c5e4b87a68aaa9fbd2a1d75f0b4bbcf3e48735b7932808eaf699",
+      "manual14": "e3fa012d57c3c01fba8c8fc6b3a5affe8a968d9dc92c98e1626fb00cb74538f7",
+      "pack5": "8a95e4f0dc29ba535f014b2b6720e0461553016d0726e3ea3d693156867c5b3a",
+      "pack3": "ab1b4c7db5b0aa0130c4d22aa5f5e4d1b117e2b6465c9ec8312760f2ec74c31f"
+    }
+  },
+  "nativePlayerRouteSha256": "5c5433cfe6fa998b5f7286722e312a5d94123972f6f9fb4936b2d1eeeafdbbd7",
+  "warmVisual": {
+    "schema": "mythwrought.stable-installed-warm-renderer.v1",
+    "initialization": "same-warm-installed-profile-native-proven-ground-camera",
+    "ownerCoverage": {
+      "keys": [
+        "-452,455",
+        "-452,456",
+        "-453,455",
+        "-453,456"
+      ],
+      "hits": [
+        {
+          "key": "-452,455",
+          "frame": 49,
+          "count": 4,
+          "x": -7231.5,
+          "feet": 10.000996249999998,
+          "z": 7282.5
+        },
+        {
+          "key": "-452,456",
+          "frame": 49,
+          "count": 4,
+          "x": -7231.5,
+          "feet": 10.000996249999998,
+          "z": 7282.5
+        },
+        {
+          "key": "-453,455",
+          "frame": 49,
+          "count": 4,
+          "x": -7231.5,
+          "feet": 10.000996249999998,
+          "z": 7282.5
+        },
+        {
+          "key": "-453,456",
+          "frame": 49,
+          "count": 4,
+          "x": -7231.5,
+          "feet": 10.000996249999998,
+          "z": 7282.5
+        }
+      ]
+    },
+    "visuals": {
+      "front": {
+        "sha256": "eb417bd07c6c1044912092580066257fa7d511add98794e559dc522755278eec",
+        "frame": {
+          "ready": true,
+          "reason": "capture-for-review",
+          "expected": [
+            "-452,455",
+            "-452,456",
+            "-453,455",
+            "-453,456"
+          ],
+          "offscreen": [],
+          "ineligible": [],
+          "missing": [],
+          "pending": [],
+          "notDrawn": [],
+          "aimError": {
+            "yaw": 0,
+            "pitch": 8.326672684688674e-17
+          },
+          "legal": true,
+          "aimed": true,
+          "fresh": true,
+          "healthy": true,
+          "frame": 38,
+          "pose": {
+            "x": -7231.5,
+            "z": 7282.5,
+            "feet": 10.000996249999998,
+            "onGround": true,
+            "creative": false
+          }
+        }
+      },
+      "inside": {
+        "sha256": "ab65e8e6f84fdb53672ebdfe6fdaacf1124fd3b41ba92a9affb6289039721fba",
+        "frame": {
+          "ready": true,
+          "reason": "capture-for-review",
+          "expected": [
+            "-452,455",
+            "-452,456",
+            "-453,455",
+            "-453,456"
+          ],
+          "offscreen": [],
+          "ineligible": [],
+          "missing": [],
+          "pending": [],
+          "notDrawn": [],
+          "aimError": {
+            "yaw": 0,
+            "pitch": 1.3183898417423734e-16
+          },
+          "legal": true,
+          "aimed": true,
+          "fresh": true,
+          "healthy": true,
+          "frame": 55,
+          "pose": {
+            "x": -7231.5,
+            "z": 7293.5,
+            "feet": 10.001535642,
+            "onGround": true,
+            "creative": false
+          }
+        }
+      }
+    },
+    "viewpoints": [
+      [
+        -7231.5,
+        10,
+        7282.5
+      ],
+      [
+        -7231.5,
+        10,
+        7293.5
+      ]
+    ],
+    "ok": true
+  },
+  "afterVisual": {
+    "verified": true,
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "pair": [
+      "9254a2221be5e0e536e8c6da2b97996de3d54c148b454435f2886625e8a30036",
+      "aea09843952098d72688245ca3daa8ef32cea108ad496693018934704dccaf98"
+    ],
+    "faults": [],
+    "banks": {
+      "base": "6542ca8fca1c2ff4b4bcd64c57d2759a077daecd814240153a9e831ef901202a",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "7ac7ebb2a233c5e4b87a68aaa9fbd2a1d75f0b4bbcf3e48735b7932808eaf699",
+      "manual14": "e3fa012d57c3c01fba8c8fc6b3a5affe8a968d9dc92c98e1626fb00cb74538f7",
+      "pack5": "8a95e4f0dc29ba535f014b2b6720e0461553016d0726e3ea3d693156867c5b3a",
+      "pack3": "ab1b4c7db5b0aa0130c4d22aa5f5e4d1b117e2b6465c9ec8312760f2ec74c31f"
+    }
+  },
+  "animal": {
+    "id": "mob-ng0d2z-3",
+    "position": [
+      -7234.5,
+      10,
+      7292.5
+    ]
+  },
+  "animalInPen": {
+    "position": [
+      -7234.5,
+      10,
+      7292.5
+    ],
+    "insideAuthoredPen": true
+  },
+  "warmStatus": "40 authored species · 1 present · 1 active · 0 companions · health 100/100 · Cow sheltered at Mossbridge Empty Pens",
+  "warmRoster": {
+    "engine": {
+      "seed": 1417612859,
+      "next": 3,
+      "maxEntities": 32,
+      "maxActive": 8,
+      "entities": [
+        {
+          "id": "mob-ng0d2z-3",
+          "species": "cow",
+          "origin": [
+            -7234.5,
+            10,
+            7292.5
+          ],
+          "position": [
+            -7234.5,
+            10,
+            7292.5
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "state": "idle",
+          "health": 31,
+          "homeChunk": null,
+          "important": false,
+          "juvenile": false,
+          "randomState": 2396611344
+        }
+      ]
+    },
+    "companions": {
+      "capacity": 2,
+      "slots": []
+    },
+    "tamed": [
+      [
+        "mob-ng0d2z-3",
+        "player"
+      ]
+    ],
+    "stayingTames": [
+      "mob-ng0d2z-3"
+    ]
+  },
+  "settingsSave": "World edits verified and saved",
+  "saved": {
+    "verified": true,
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "pair": [
+      "9254a2221be5e0e536e8c6da2b97996de3d54c148b454435f2886625e8a30036",
+      "aea09843952098d72688245ca3daa8ef32cea108ad496693018934704dccaf98"
+    ],
+    "faults": [],
+    "banks": {
+      "base": "6542ca8fca1c2ff4b4bcd64c57d2759a077daecd814240153a9e831ef901202a",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "7ac7ebb2a233c5e4b87a68aaa9fbd2a1d75f0b4bbcf3e48735b7932808eaf699",
+      "manual14": "e3fa012d57c3c01fba8c8fc6b3a5affe8a968d9dc92c98e1626fb00cb74538f7",
+      "pack5": "8a95e4f0dc29ba535f014b2b6720e0461553016d0726e3ea3d693156867c5b3a",
+      "pack3": "ab1b4c7db5b0aa0130c4d22aa5f5e4d1b117e2b6465c9ec8312760f2ec74c31f"
+    }
+  },
+  "originClosed": "ECONNREFUSED",
+  "cold": {
+    "verified": true,
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "pair": [
+      "9254a2221be5e0e536e8c6da2b97996de3d54c148b454435f2886625e8a30036",
+      "aea09843952098d72688245ca3daa8ef32cea108ad496693018934704dccaf98"
+    ],
+    "faults": [],
+    "banks": {
+      "base": "6542ca8fca1c2ff4b4bcd64c57d2759a077daecd814240153a9e831ef901202a",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "7ac7ebb2a233c5e4b87a68aaa9fbd2a1d75f0b4bbcf3e48735b7932808eaf699",
+      "manual14": "e3fa012d57c3c01fba8c8fc6b3a5affe8a968d9dc92c98e1626fb00cb74538f7",
+      "pack5": "8a95e4f0dc29ba535f014b2b6720e0461553016d0726e3ea3d693156867c5b3a",
+      "pack3": "ab1b4c7db5b0aa0130c4d22aa5f5e4d1b117e2b6465c9ec8312760f2ec74c31f"
+    }
+  },
+  "coldAnimal": {
+    "position": [
+      -7234.5,
+      10,
+      7292.5
+    ],
+    "insideAuthoredPen": true
+  },
+  "coldStatus": "40 authored species · 2 present · 2 active · 0 companions · health 100/100 · Cow sheltered at Mossbridge Empty Pens",
+  "offlinePageReasserted": true
+}

@@ -35,6 +35,10 @@ export const reviewedStables=Object.freeze({'r1:stable:enchanted-forest:medium:0
 
 /** The exact frozen original with its reviewed fixtures, its stock contract and the pens that the game already registers. */
 export async function openPendingStable(builder,{canonicalId,sourceVersion,placementContractSha256}){
+  if(canonicalId==='r1:stable:enchanted-forest:small:001'){
+    const {openMossbridgeSource}=await import('./pending-mossbridge-source.mjs');
+    return openMossbridgeSource(builder,{canonicalId,sourceVersion,placementContractSha256});
+  }
   if(canonicalId==='r1:stable:desert:medium:002'){
     const {openSandwayStable}=await import('./pending-sandway-stable-source.mjs');
     return openSandwayStable(builder,{canonicalId,sourceVersion,placementContractSha256});

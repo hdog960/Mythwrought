@@ -2727,5 +2727,77 @@ export const fixtureOverlays = {
         10
       ]
     ]
+  },
+  "r1:stable:enchanted-forest:small:001": {
+    "sourceVersion": "39bd556eab26ff32da3e1a3c405db1ed0544d914a6b79f8b9cedcf4682eefe7b",
+    "overrides": [
+      [
+        365,
+        {
+          "numericId": 160
+        }
+      ],
+      [
+        366,
+        {
+          "numericId": 160
+        }
+      ],
+      [
+        367,
+        {
+          "numericId": 160
+        }
+      ],
+      [
+        368,
+        {
+          "numericId": 160
+        }
+      ],
+      [
+        718,
+        {
+          "variant": "stone-feed-trough"
+        }
+      ],
+      [
+        719,
+        {
+          "variant": "stone-feed-trough"
+        }
+      ],
+      [
+        720,
+        {
+          "variant": "stone-feed-trough"
+        }
+      ],
+      [
+        721,
+        {
+          "variant": "stone-feed-trough"
+        }
+      ],
+      [
+        722,
+        {
+          "variant": "pantry-cupboard"
+        }
+      ]
+    ],
+    "dividerPairs": [],
+    "dividerSingles": [
+      [
+        4,
+        1,
+        9
+      ],
+      [
+        8,
+        1,
+        9
+      ]
+    ]
   }
 };

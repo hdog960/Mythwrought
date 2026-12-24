@@ -367,7 +367,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
       highpassRecessCellBlocks(authoredPassage,at))))
     return refuse('occupied-recess');
   const searchCenter=bounds.searchCenter??[cx,cz];
-  if(bounds.searchCenter!==undefined&&(!(reviewedResidentialTown||reviewedPassiveTown)||!Array.isArray(searchCenter)||searchCenter.length!==2||
+  if(bounds.searchCenter!==undefined&&(!(reviewedResidentialTown||reviewedPassiveTown||(!town&&!cityFirstRoad&&site.classification==='village'))||!Array.isArray(searchCenter)||searchCenter.length!==2||
       !searchCenter.every(Number.isSafeInteger)||!settlementRegionContains(regionX,regionZ,...searchCenter)))
     return refuse('invalid-reviewed-town-search-center');
   const [searchX,searchZ]=searchCenter;
