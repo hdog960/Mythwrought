@@ -67,7 +67,16 @@ function legacySourceAt(base, [x, y, z], action, allowOrdinaryCaveFill = false, 
   if ((action === 'fill' || action === 'cut' && (snowTreeCutNeighbor || snowHillCut)) && generated !== legacy && legacy === BLOCK.AIR &&
       (generated === BLOCK.WOOD || generated === BLOCK.LEAVES) &&
       settlementBiomeAt(x,z,base.seed) === 'snow' &&
-      (base.naturalAndLandmarkBlock(x,y,z) === BLOCK.AIR || action === 'fill' && naturalSnowBelow &&
+      (base.naturalAndLandmarkBlock(x,y,z) === BLOCK.AIR ||
+        // A real Snow needle can win above a suppressed legacy grove's old claim.
+        // Check the independent stock geology view with Snow ornament sources
+        // omitted; a live grove (or named/cave geometry) must remain protected.
+        action === 'cut' && snowTreeCutNeighbor &&
+        [406,407].includes(base.naturalAndLandmarkBlock(x,y,z)) &&
+        typeof base.withSnowSettlementGeology === 'function' &&
+        base.withSnowSettlementGeology({minX:x-1,maxX:x+2,minZ:z-1,maxZ:z+2},
+          () => base.naturalAndLandmarkBlock(x,y,z)) === BLOCK.AIR ||
+        action === 'fill' && naturalSnowBelow &&
         base.isWinningNaturalSnowColumnBearing?.(x,y,z,base.naturalAndLandmarkBlock(x,y,z))===true ||
         (action === 'cut' && snowHillCut || action === 'fill' && snowHillFillNeighbor) &&
         base.isWinningNaturalSnowHillCell?.(x,y,z,base.naturalAndLandmarkBlock(x,y,z))===true) &&
@@ -302,7 +311,7 @@ function inspectNaturalCell(world, at, action, { reservedAt = null, knownEmptyOw
       const reason = placedSourceAt(world, base, readers, cell, faceReservation) ?? protectedTerrainAt(world, base, cell, action, allowOrdinaryCaveFill,
         naturalCaveStoneNeighbor===true&&(dy===-1||dy===0&&(dx!==0||dz!==0)||
           dy===1&&allowVerifiedCaveShelfAbove===true&&isPrestigeOrdinaryCaveStoneShelf(world,cell,{reservedAt,knownEmptyOwners})),
-        action==='fill'&&dy===-1, snowTreeCut&&action==='cut'&&Boolean(dx||dy||dz),snowHillCut&&action==='cut',snowHillFillNeighbor&&action==='fill'&&Boolean(dx||dy||dz));
+        action==='fill'&&dy===-1, snowTreeCut&&action==='cut',snowHillCut&&action==='cut',snowHillFillNeighbor&&action==='fill'&&Boolean(dx||dy||dz));
       if (grove?.has(worldKey(...cell)) && (action === 'fill' || action === 'cut' && Boolean(dx||dy||dz)) && reason === 'district-feature' &&
           world.get(...cell) === grove.get(worldKey(...cell))) {
         if (!dx && !dy && !dz) material = BLOCK.AIR;

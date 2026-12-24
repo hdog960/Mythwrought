@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {openVillagePlacementStage,villagePlacementStageScope} from '../src/civilization/placement-stage.mjs';
+import {draftVillagePlacementStorage} from '../src/civilization/placement-save-repair.mjs';
+import {mountSettlementConstruction} from '../src/civilization/settlement-materializer.mjs';
+import {openM2World,planM2WorldChoice} from '../src/manual-biomes/m2-runtime-bridge.mjs';
+import {inspectSnowTreeSourceCell} from '../src/civilization/terrain-preparation-protection.mjs';
+import {isSuppressedForestGrove} from '../src/civilization/prestige-generated-trees.mjs';
+test('a winning stock Snow needle is not reserved by a suppressed legacy tree, but a live grove and real reservation remain protected',()=>{
+ const donor=JSON.parse(fs.readFileSync(new URL('../docs/developer-checkpoints/evidence/2026-12-24/duet-cragsteam-job-ready/pair.json',import.meta.url))),seed=1775983142;
+ const storage=draftVillagePlacementStorage(seed,openVillagePlacementStage(donor.placement,villagePlacementStageScope(donor.placement)).stage.before);
+ const {world}=openM2World(storage,planM2WorldChoice(String(seed)));mountSettlementConstruction(world,storage,{includePack3:true,allowCompactPack1:true});
+ const hidden=[20106,12,20889],live=[1284,11,-9704],owner=p=>{const d=world.base.liveDistrictAt(p[0],p[2]),t=d.trees.filter(t=>t.cells.some(c=>c.slice(0,3).every((v,i)=>v===p[i])));assert.equal(t.length,1);return isSuppressedForestGrove(world.base,d,t[0]);};
+ assert(owner(hidden));assert(!owner(live));assert.equal(world.get(...hidden),406);assert.equal(world.get(...live),7);
+ assert.deepEqual(inspectSnowTreeSourceCell(world,hidden,406,{reservedAt:()=>false}),{ok:true,material:406});
+ assert.equal(inspectSnowTreeSourceCell(world,hidden,406,{reservedAt:(...p)=>p.join()===hidden.join()}).ok,false);
+ assert.equal(inspectSnowTreeSourceCell(world,live,7,{reservedAt:()=>false}).reason,'district-feature');
+ assert.equal(inspectSnowTreeSourceCell(world,hidden,407,{reservedAt:()=>false}).ok,false);
+});
