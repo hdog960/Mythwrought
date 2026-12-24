@@ -20,8 +20,7 @@ import { planPrivateOasisCatch, privateFishingCatchSource, validPrivateOasisCatc
 import { readSettledStarterDamage } from './durable-attack-reservation.mjs';
 import { isLodgingSource, lodgingCheckInSource, lodgingRestSource, planSharedLodging, validLodgingAccount } from './shared-lodging-plan.mjs';
 import {readLodgingPolicy} from '../civilization/lodging-policy.mjs';
-import {livestockFeedSource,replayRimecroftFeedInventory} from './livestock-feed-intent.mjs';
-import {rimecroftFeedWorkplace} from '../civilization/rimecroft-feed-stock.mjs';
+import {livestockFeedSource,replayRimecroftFeedInventory,validRimecroftFeedBinding} from './livestock-feed-intent.mjs';
 import { validWorldHealth } from './world-health-owner.mjs';
 
 const adoptionSource = 'mob:adopt-legacy-roster';
@@ -867,7 +866,8 @@ function rosterReceiptMatches(receipts, adoption, births, { original, checksum, 
         break;
       }
       case livestockFeedSource: {
-        const terms=merchantSlot(merchantState,rimecroftFeedWorkplace.canonicalId)?.binding.terms;
+        const terms=[merchantState.merchantOffer,...(merchantState.additionalMerchants??[]).map(row=>row.binding)]
+          .map(offer=>offer?.terms).find(terms=>validRimecroftFeedBinding(scope,settlement,terms));
         const next=replayRimecroftFeedInventory({scope,settlement,terms,inventory:expectedInventory,receipt,actorId});
         if(!next)return false;
         expectedInventory=next;

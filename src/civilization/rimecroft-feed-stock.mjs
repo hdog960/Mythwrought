@@ -231,3 +231,286 @@ export const rimecroftFeedWorkplace=Object.freeze({...{
 }});
 export const rimecroftFeedProduction=Object.freeze({canonicalId:rimecroftFeedWorkplace.canonicalId,
   itemId:livestockFeedItem.id,capacity:8,foundingLots:8});
+
+// Approved regional Basaltstep job contract; catalog admission requires independent site evidence. Rimecroft remains independently pinned.
+export const basaltstepFeedWorkplace=Object.freeze({
+  "key": "r1-farm-barn-mountain-medium-002",
+  "canonicalId": "r1:farm-barn:mountain:medium:002",
+  "sourceVersion": "0a8d29d942ec16eb00abd4359a4d4f30481eb4de543cf7724040e1c5bb00298f",
+  "turns": 0,
+  "extents": {
+    "x": 44,
+    "z": 44
+  },
+  "building": "Basaltstep Sawtooth Fold Barn",
+  "displayName": "Basaltstep Sawtooth Fold Barn Barn Worker",
+  "occupation": "barn-worker",
+  "appearance": "aw:seed-trader",
+  "routeOffset": [
+    [
+      20.5,
+      1,
+      35.5
+    ],
+    [
+      21.5,
+      1,
+      35.5
+    ],
+    [
+      22.5,
+      1,
+      35.5
+    ],
+    [
+      23.5,
+      1,
+      35.5
+    ],
+    [
+      23.5,
+      1,
+      34.5
+    ],
+    [
+      23.5,
+      1,
+      33.5
+    ],
+    [
+      23.5,
+      1,
+      32.5
+    ],
+    [
+      23.5,
+      1,
+      31.5
+    ],
+    [
+      23.5,
+      1,
+      30.5
+    ],
+    [
+      23.5,
+      1,
+      29.5
+    ],
+    [
+      23.5,
+      1,
+      28.5
+    ],
+    [
+      23.5,
+      1,
+      27.5
+    ],
+    [
+      23.5,
+      1,
+      26.5
+    ],
+    [
+      24.5,
+      1,
+      26.5
+    ],
+    [
+      24.5,
+      1,
+      25.5
+    ],
+    [
+      25.5,
+      1,
+      25.5
+    ],
+    [
+      25.5,
+      1,
+      24.5
+    ],
+    [
+      25.5,
+      1,
+      23.5
+    ],
+    [
+      25.5,
+      1,
+      22.5
+    ],
+    [
+      26.5,
+      1,
+      22.5
+    ],
+    [
+      27.5,
+      1,
+      22.5
+    ],
+    [
+      27.5,
+      1,
+      21.5
+    ],
+    [
+      28.5,
+      1,
+      21.5
+    ],
+    [
+      28.5,
+      1,
+      20.5
+    ],
+    [
+      28.5,
+      1,
+      19.5
+    ],
+    [
+      28.5,
+      1,
+      18.5
+    ],
+    [
+      28.5,
+      1,
+      17.5
+    ],
+    [
+      28.5,
+      1,
+      16.5
+    ],
+    [
+      28.5,
+      1,
+      15.5
+    ],
+    [
+      28.5,
+      1,
+      14.5
+    ],
+    [
+      28.5,
+      1,
+      13.5
+    ],
+    [
+      28.5,
+      1,
+      12.5
+    ],
+    [
+      28.5,
+      1,
+      11.5
+    ],
+    [
+      28.5,
+      1,
+      10.5
+    ],
+    [
+      28.5,
+      1,
+      9.5
+    ],
+    [
+      27.5,
+      1,
+      9.5
+    ],
+    [
+      27.5,
+      1,
+      8.5
+    ],
+    [
+      26.5,
+      1,
+      8.5
+    ],
+    [
+      25.5,
+      1,
+      8.5
+    ],
+    [
+      24.5,
+      1,
+      8.5
+    ],
+    [
+      23.5,
+      1,
+      8.5
+    ],
+    [
+      22.5,
+      1,
+      8.5
+    ],
+    [
+      21.5,
+      1,
+      8.5
+    ],
+    [
+      20.5,
+      1,
+      8.5
+    ],
+    [
+      19.5,
+      1,
+      8.5
+    ],
+    [
+      19.5,
+      1,
+      7.5
+    ],
+    [
+      19.5,
+      1,
+      6.5
+    ],
+    [
+      19.5,
+      1,
+      5.5
+    ],
+    [
+      19.5,
+      1,
+      4.5
+    ]
+  ],
+  "publicCell": [
+    18,
+    1,
+    4
+  ],
+  "floor": 3,
+  "publicShift": 0,
+  "intents": {
+    "travel": [
+      "walk-to-feed-reception",
+      "return-to-feed-store"
+    ],
+    "rest": [
+      "attend-feed-reception",
+      "work-in-feed-store"
+    ]
+  },
+  "stockPolicyRevision": "adventure:ad6:r1-farm-barn-mountain-medium-002-feed-v1"
+});
+export const regionalLivestockFeedBarns=Object.freeze([basaltstepFeedWorkplace]);
+export const regionalLivestockFeedProduction=Object.freeze(regionalLivestockFeedBarns.map(w=>Object.freeze([w.stockPolicyRevision,Object.freeze({canonicalId:w.canonicalId,itemId:livestockFeedItem.id,capacity:8,foundingLots:8})])));

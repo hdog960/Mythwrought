@@ -1,5 +1,5 @@
 import {applyPrivateInventoryDelta,readPrivateInventory,replacePrivateInventory} from './private-inventory-ports.mjs';
-import {livestockFeedItem,rimecroftFeedPolicy,rimecroftFeedWorkplace} from '../civilization/rimecroft-feed-stock.mjs';
+import {livestockFeedItem,rimecroftFeedPolicy,rimecroftFeedWorkplace,regionalLivestockFeedBarns} from '../civilization/rimecroft-feed-stock.mjs';
 
 export const livestockFeedSource='livestock:feed-v1';
 const id=x=>typeof x==='string'&&/^[A-Za-z0-9:._/-]{1,128}$/.test(x);
@@ -55,9 +55,11 @@ export function validRimecroftFeedBinding(scope,settlement,terms){
   return typeof settlement==='string'&&/^civ:surface-v1:-?[0-9]+:-?[0-9]+:-?[0-9]+$/.test(settlement)&&
     scope?.worldId==='world:'+settlement.split(':')[2]+':'+settlement&&
     scope.profileId==='mythwrought-world-ascension-v120'&&scope.generation==='combined-civ-placement-v1'&&
-    terms?.merchantId===rimecroftFeedWorkplace.canonicalId&&terms.placementVersion===rimecroftFeedWorkplace.sourceVersion&&
-    terms.itemId===livestockFeedItem.id&&terms.stockPolicyRevision===rimecroftFeedPolicy&&
-    terms.catalogRevision==='civ:rimecroft:feed-wares-v1'&&terms.valuationRevision==='adventure:ad5:rimecroft-feed-v1';
+    terms?.itemId===livestockFeedItem.id&&(
+      (terms.merchantId===rimecroftFeedWorkplace.canonicalId&&terms.placementVersion===rimecroftFeedWorkplace.sourceVersion&&
+       terms.stockPolicyRevision===rimecroftFeedPolicy&&terms.catalogRevision==='civ:rimecroft:feed-wares-v1'&&terms.valuationRevision==='adventure:ad5:rimecroft-feed-v1')||
+      regionalLivestockFeedBarns.some(w=>terms.merchantId===w.canonicalId&&terms.placementVersion===w.sourceVersion&&
+        terms.stockPolicyRevision===w.stockPolicyRevision&&terms.catalogRevision==='civ:'+w.key+':wares-v1'&&terms.valuationRevision==='adventure:ad5:'+w.key+'-v1'));
 }
 
 // Cold merchant replay checks only the transaction it owns: exact stock

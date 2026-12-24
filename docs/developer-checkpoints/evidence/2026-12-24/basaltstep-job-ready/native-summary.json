@@ -1,0 +1,282 @@
+{
+  "ok": true,
+  "metrics": {
+    "poses": 7,
+    "columns": 2586,
+    "bearingRequests": 605504,
+    "supported": 2,
+    "scored": 4,
+    "checks": 1,
+    "waterColumns": 2896,
+    "refusals": {
+      "prestige-cut-depth": 2,
+      "no-dry-door-landing": 2,
+      "no-straight-outlet": 1
+    },
+    "forestTreeSurvey": {
+      "nativeProofs": 11,
+      "proofReuses": 30
+    },
+    "detour": {
+      "natural": 6,
+      "scored": 4,
+      "checks": 1
+    },
+    "coarseParcelRefusals": 4027,
+    "coarseParcelSurvivors": 5382,
+    "treeRefusalReasons": {
+      "no-ordinary-tree-bearing": 10
+    },
+    "treeRefusalSamples": [],
+    "sampledColumns": 1580,
+    "sampleSurvivors": 1011,
+    "sparseRankedPoses": 5382,
+    "sparseUnvisitedPoses": 0,
+    "supportSamples": [
+      {
+        "x": -6455,
+        "z": -6559,
+        "min": 13,
+        "max": 18,
+        "front": 17,
+        "landing": 17,
+        "lowest": 16,
+        "highest": 17
+      },
+      {
+        "x": -6455,
+        "z": -6558,
+        "min": 13,
+        "max": 18,
+        "front": 17,
+        "landing": 17,
+        "lowest": 16,
+        "highest": 17
+      }
+    ],
+    "rankMs": 1794,
+    "caveRepairColumns": 10,
+    "brushHintColumns": 0,
+    "rankTranches": 1,
+    "receiverMs": 6808
+  },
+  "planSha256": "0d8b03a9ad21243bf8baf50638003dc0e22f3e1f7c84e32baccbc8f72df383d0",
+  "pendingIntrinsic": {
+    "sha256": "194539a1028d41ff7483c9ba799131e17a79dd34eda90a407f7ff8d31947d35f",
+    "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "settlement": "village"
+  },
+  "pairSha256": "89b771939c3faf55ff1e99d5cb1014456a6392fdd2d367aeee6d308849f100bd",
+  "proposal": {
+    "kind": "mythwrought.settlement-prestige.v1",
+    "scope": {
+      "site": "civ:surface-v1:1417612859:-9:-9",
+      "seed": 1417612859,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "beforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+    "original": {
+      "canonicalId": "r1:farm-barn:mountain:medium:002",
+      "sourceVersion": "0a8d29d942ec16eb00abd4359a4d4f30481eb4de543cf7724040e1c5bb00298f"
+    },
+    "pose": {
+      "origin": [
+        -6455,
+        17,
+        -6559
+      ],
+      "turns": 0
+    },
+    "road": {
+      "route": [
+        [
+          -6438,
+          17,
+          -6560
+        ],
+        [
+          -6438,
+          16,
+          -6561
+        ],
+        [
+          -6438,
+          16,
+          -6562
+        ],
+        [
+          -6438,
+          16,
+          -6563
+        ],
+        [
+          -6438,
+          16,
+          -6564
+        ]
+      ],
+      "cells": [
+        {
+          "at": [
+            -6438,
+            15,
+            -6562
+          ],
+          "prior": 505,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            -6438,
+            15,
+            -6563
+          ],
+          "prior": 505,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        }
+      ]
+    },
+    "approach": [
+      [
+        -6436,
+        17,
+        -6560
+      ],
+      [
+        -6437,
+        17,
+        -6560
+      ],
+      [
+        -6438,
+        17,
+        -6560
+      ]
+    ],
+    "mountainTreeContacts": [
+      [
+        -6438,
+        16,
+        -6534
+      ],
+      [
+        -6438,
+        16,
+        -6533
+      ],
+      [
+        -6438,
+        16,
+        -6532
+      ],
+      [
+        -6437,
+        16,
+        -6535
+      ],
+      [
+        -6437,
+        18,
+        -6534
+      ],
+      [
+        -6437,
+        18,
+        -6533
+      ],
+      [
+        -6437,
+        18,
+        -6532
+      ],
+      [
+        -6437,
+        16,
+        -6531
+      ],
+      [
+        -6436,
+        16,
+        -6535
+      ],
+      [
+        -6436,
+        18,
+        -6534
+      ],
+      [
+        -6436,
+        19,
+        -6533
+      ],
+      [
+        -6436,
+        18,
+        -6532
+      ],
+      [
+        -6436,
+        16,
+        -6531
+      ],
+      [
+        -6435,
+        16,
+        -6535
+      ],
+      [
+        -6435,
+        18,
+        -6534
+      ],
+      [
+        -6435,
+        18,
+        -6533
+      ],
+      [
+        -6435,
+        18,
+        -6532
+      ],
+      [
+        -6435,
+        16,
+        -6531
+      ],
+      [
+        -6434,
+        16,
+        -6534
+      ],
+      [
+        -6434,
+        16,
+        -6533
+      ],
+      [
+        -6434,
+        16,
+        -6532
+      ]
+    ]
+  },
+  "inputSha256": "24e5581695297c5e8fa8adaf3b51a45b7ec870e373f6102301955b24722a96c2",
+  "beforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+  "source": {
+    "canonicalId": "r1:farm-barn:mountain:medium:002",
+    "sourceVersion": "0a8d29d942ec16eb00abd4359a4d4f30481eb4de543cf7724040e1c5bb00298f",
+    "placementContractSha256": "78ca1830f2f7ce6ff0c9f7182b42b307bf45378b073ceb1ca2f009dff5cab237"
+  },
+  "siteSha256": "a783a29ad9c5f016e8324e3bc0f89c9aa6cd39481f1678d4f07d295584181742",
+  "sourceUnchanged": true,
+  "milliseconds": 16254,
+  "authority": "detached-only",
+  "admitted": false
+}

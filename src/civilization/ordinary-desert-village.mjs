@@ -19,6 +19,8 @@ import { authorizesElderwillowTownService } from './elderwillow-town-capability.
 import { admittedForestLumberyardPlot, forestLumberyardTrade, forestLumberyardWorkday, isExactForestLumberyardPlot,
   openForestLumberyardCommerce } from './original-forest-lumberyard.mjs';
 import { originalRegionalGrainBarns } from './original-grain-barns.mjs';
+import {regionalLivestockFeedBarns} from './rimecroft-feed-stock.mjs';
+import {openSiteLivestockFeed} from './rimecroft-feed-live.mjs';
 import { originalRegionalInns } from './original-regional-inns.mjs';
 import { originalScreeledgeBath } from './original-screeledge-bath.mjs';
 import { hasOriginalSunbarterMarket, openOriginalSunbarterMarketStaff } from './original-sunbarter-market.mjs';
@@ -444,7 +446,7 @@ async function openOrdinarySettlementRoles(ports, scope, { catalog, readCatalog,
     return service && Object.freeze({ ...service, site: scope.site, isCurrent, isTradeAvailable: () => false });
   }
   if (classification !== 'village' && !desertTown) return null;
-  const originalBarns = [...originalRegionalGrainBarns,...(biome === 'enchanted-forest' ? originalFiberBarns : [])]
+  const originalBarns = [...originalRegionalGrainBarns,...regionalLivestockFeedBarns,...(biome === 'enchanted-forest' ? originalFiberBarns : [])]
     .filter(contract => contract.canonicalId.split(':')[2] === biome);
   const originalInns = originalRegionalInns.filter(contract => contract.canonicalId.split(':')[2] === biome);
   const originalBaths = biome === 'mountain' ? [originalScreeledgeBath, originalStoneveinBath, originalCragsteamBath] :
@@ -518,6 +520,10 @@ async function openOrdinarySettlementRoles(ports, scope, { catalog, readCatalog,
         valuationRevision: 'adventure:ad5:' + contract.key + '-v1', stockPolicyRevision: contract.stockPolicyRevision,
       });
     }));
+    const feedWorker=workplaces.find(w=>regionalLivestockFeedBarns.some(b=>b.canonicalId===w.canonicalId&&b.sourceVersion===w.sourceVersion));
+    const regionalFeed=feedWorker&&ports.enableRimecroftFeed?Object.freeze({site:scope.site,
+      bind:args=>openSiteLivestockFeed({...args,indexedDB:mountainV8DatabaseFactory(activePorts.indexedDB),
+        scope:combinedVillagePlacementScope(scope),seed:scope.seed,site:scope.site,siteCurrent:isCurrent})}):null;
     const reception = workplaces.find(workplace => workplace.occupation === 'innkeeper');
     const baths = workplaces.find(workplace => workplace.occupation === 'bath-attendant');
     const lodging = reception ? await openVillageLodging(activePorts, receipts, plots, reception) : null;
@@ -532,6 +538,7 @@ async function openOrdinarySettlementRoles(ports, scope, { catalog, readCatalog,
       get commerce() { return trade.commerce; }, get commerceLabel() { return trade.commerceLabel; },
       openCommerce: trade.openCommerce, isTradeAvailable: trade.isTradeAvailable,
       readAnimalShelter: openRegionalAnimalShelter(world, plots, isCurrent),
+      ...(regionalFeed?{rimecroftFeed:regionalFeed}:{}),
       readWarmRoom: () => ports.canTrade?.() === true ? baths?.observe() ?? null : null,
       readLodgingOffer: lodging?.readOffer, readGuestRest: lodging?.readRest });
   }
