@@ -65,12 +65,12 @@ function mountedWorld(blueprint = tower) {
       z1 > q[2] + e && z0 < q[5] - e) };
 }
 
-test('the exact original is the uncataloged Alpha Desert small watchtower with one turn-0 module contract and no hinges', () => {
+test('the exact original is the cataloged Alpha Desert small watchtower with one turn-0 module contract and no hinges', () => {
   assert.equal(createHash('sha256').update(bytes).digest('hex'), version);
   assert.deepEqual([tower.id, tower.type, tower.biome, tower.size], [source.canonicalId, 'watchtower', 'desert', 'small']);
   assert.equal(source.sourceVersion, version);
   assert.deepEqual(alphaBuildingScope.originals.find(row => row[0] === tower.id).slice(0, 3), [tower.id, version, 'alpha']);
-  assert.equal(admissions.some(row => row.canonicalId === tower.id), false, 'Not yet cataloged');
+  const approved=admissions.find(row=>row.canonicalId===tower.id); assert(approved,'Verified Desert lookout admission missing'); assert.deepEqual([approved.sourceVersion,approved.settlements],[version,['town']]);
   // Module originals have only their source pose: the native module contract is the exact turn-0 placement contract.
   const placement = originalModulePlacement(tower, version, 'desert');
   assert.deepEqual([placement.dimensions, placement.orientations, placement.entrances, placement.foundations.length],

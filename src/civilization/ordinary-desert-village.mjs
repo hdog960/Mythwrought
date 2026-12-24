@@ -179,14 +179,14 @@ export async function openOrdinarySettlement(ports, scope, options = {}) {
   return attachDesertWatchtowerLookout(ports,scope,options,withForge);
 }
 
-// An exact placed Desert Town watchtower adds its lookout to whatever the Town already opened; a refusal costs only the lookout.
+// An exact placed Desert or Snow Town watchtower adds its lookout to whatever the Town already opened; a refusal costs only the lookout.
 async function attachDesertWatchtowerLookout(ports,scope,{catalog,readCatalog},settlement){
   if(settlementClassForSite(scope.site)!=='town')return settlement;
   const world=ports.getWorld(),isCurrent=()=>ports.isCurrent()&&ports.getWorld()===world;
   if(world?.seed!==scope.seed||!isCurrent())return settlement;
   const {receipt:placement,paving,placementSha256}=await inspectCombinedVillagePlacement({indexedDB:ports.indexedDB,identity:scope,isCurrent,includePaving:true});
   const plots=paving&&isCurrent()?readVillageCohortPlacements(placement.request.evidence,placement.outcome):null;
-  if(!plots?.some(plot=>plot.canonicalId==='r3:watchtower:desert:small:1'))return settlement;
+  if(!plots?.some(plot=>['r3:watchtower:desert:small:1','r3:watchtower:snow:small:1'].includes(plot.canonicalId)))return settlement;
   const {openPlacedWatchtowerLookout}=await import('./original-watchtower-lookout.mjs');
   const actualCatalog=catalog??await Promise.resolve().then(readCatalog).catch(()=>null);
   const lookout=await openPlacedWatchtowerLookout({...ports,isCurrent},{scope,placement,placementSha256},plots,actualCatalog).catch(()=>null);

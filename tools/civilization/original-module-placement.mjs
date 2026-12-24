@@ -5,7 +5,7 @@ import { collides } from '../../src/voxel.mjs';
 import { deriveOriginalGatehouseGate } from '../../src/civilization/original-gatehouse-gate.mjs';
 import { fitAuthoredWorkerDoorway } from '../../src/civilization/worker-doorway-course.mjs';
 import { forestLumberyardWorkday } from '../../src/civilization/original-forest-lumberyard.mjs';
-import { desertSmallWatchtowerLookoutSource, inspectPlacedWatchtowerLookout } from '../../src/civilization/original-watchtower-lookout.mjs';
+import { desertSmallWatchtowerLookoutSource, snowSmallWatchtowerLookoutSource, inspectPlacedWatchtowerLookout } from '../../src/civilization/original-watchtower-lookout.mjs';
 
 /** Construct the original default-facing footprint from a Builder module plan. */
 export function originalModulePlacement(blueprint, sourceVersion, surfaceKind) {
@@ -30,14 +30,15 @@ function authoredCorner(blueprint, plan, a, b) {
 }
 
 export function verifyOriginalModuleNavigation(world, blueprint, plan) {
-  if(blueprint.id===desertSmallWatchtowerLookoutSource.canonicalId && plan.sourceVersion===desertSmallWatchtowerLookoutSource.sourceVersion && plan.turns===0){
+  const lookoutSource=[desertSmallWatchtowerLookoutSource,snowSmallWatchtowerLookoutSource].find(s=>blueprint.id===s.canonicalId&&plan.sourceVersion===s.sourceVersion&&plan.turns===0);
+  if(lookoutSource){
     const placed=inspectPlacedWatchtowerLookout(world,blueprint,plan);assert(placed,'Original Watchtower exact stair or lookout not grounded');
     const nodes=new Map(blueprint.navigation.nodes.map(n=>[n.id,n])),entry=nodes.get(blueprint.navigation.entry),base=nodes.get(placed.posts.post);
     assert(entry&&base&&entry.x===base.x&&entry.y===base.y&&blueprint.navigation.edges.some(e=>e.from===entry.id&&e.to===base.id&&e.kind==='level'));
     const [ox,oy,oz]=plan.origin,entryRoute=[];for(let z=entry.z;z!==base.z;z+=Math.sign(base.z-entry.z)){const x=ox+entry.x,y=oy+entry.y,wz=oz+z,feet=[y,y-.5].find(h=>!collides(world,x+.5,h,wz+.5)&&collides(world,x+.5,h-.002,wz+.5));assert(feet!==undefined,'Original Watchtower entrance access lacks footing');entryRoute.push({x,feet,z:wz});}
     const course=placed.course.map(([x,feet,z])=>({x:x-.5,feet,z:z-.5})),full=entryRoute.concat(course);
     const forward=traverseRetainedDescent(world,full),reverse=traverseRetainedDescent(world,full.toReversed());assert(forward.ok&&reverse.ok,'Exact Watchtower entrance/stair/lookout traversal');
-    return {rooms:blueprint.spaces.map(({id,accessNode})=>({id,accessNode})),courses:[{from:entry.id,to:placed.posts.watch,positions:full.length,movementTicks:[forward.frames,reverse.frames]}],watchtowerLookout:{source:desertSmallWatchtowerLookoutSource,posts:placed.posts,course:placed.course,playerCourse:full}};
+    return {rooms:blueprint.spaces.map(({id,accessNode})=>({id,accessNode})),courses:[{from:entry.id,to:placed.posts.watch,positions:full.length,movementTicks:[forward.frames,reverse.frames]}],watchtowerLookout:{source:lookoutSource,posts:placed.posts,course:placed.course,playerCourse:full}};
   }
   const { width, depth } = blueprint.envelope;
   const at = tradePlacementTransform({ extents: { x: width, z: depth } }, plan);

@@ -466,7 +466,7 @@ for (const canonicalId of ids) {
   const generalSource=villageGeneralStoreProbe&&generalStoreSources.find(s=>s.canonicalId===canonicalId);
   const tradeShop = ['bookshop', 'jeweler', 'tailor', 'butcher'].includes(entry?.category)||Boolean(generalSource);
   const classRole = representedSettlementFunctions(classification, [entry?.category])[0];
-  const exactTownLookout = townModuleProbe && canonicalId === 'r3:watchtower:desert:small:1' && source?.version === '878153b009a3f815f4ed002f87629ed28b47ca2e9fb618b9d603019cf09d42b8' && entry?.category === 'watchtower' && site.biome === 'desert' && requestedTurn === 0;
+  const exactTownLookout = townModuleProbe && entry?.category==='watchtower' && requestedTurn===0 && ((canonicalId==='r3:watchtower:desert:small:1'&&source?.version==='878153b009a3f815f4ed002f87629ed28b47ca2e9fb618b9d603019cf09d42b8'&&site.biome==='desert')||(canonicalId==='r3:watchtower:snow:small:1'&&source?.version==='16aa45cfd6cc9350bc40826f70c9907d072d25edbca2ac2bbceb2b8d94a6c3f6'&&site.biome==='snow'));
   const role = exactTownLookout ? 'watchtower-lookout' : auxiliary ? 'auxiliary' : tradeShop ? 'commerce' : classRole ??
     ((townTradeProbe || institutionProbe) && isSettlementSizeEligible(classification, entry?.size) ?
       townTradeProbe ? 'optional-trade' : 'optional-institution' : undefined);

@@ -17,6 +17,16 @@ export const desertSmallWatchtowerLookoutSource = Object.freeze({
   sourceVersion: '878153b009a3f815f4ed002f87629ed28b47ca2e9fb618b9d603019cf09d42b8',
   biome: 'desert', settlement: 'town', turns: Object.freeze([0]),
 });
+// Same Builder blob 2d4e1c71, createLegacyWatchtowerBlueprint('snow', 'small'): the same authored entry chamber, stair,
+// observation platform and lookout. Each source keeps its own registry, so Desert saves are unchanged.
+export const snowSmallWatchtowerLookoutSource = Object.freeze({
+  canonicalId: 'r3:watchtower:snow:small:1',
+  sourceVersion: '16aa45cfd6cc9350bc40826f70c9907d072d25edbca2ac2bbceb2b8d94a6c3f6',
+  biome: 'snow', settlement: 'town', turns: Object.freeze([0]),
+});
+const lookoutSources = Object.freeze([desertSmallWatchtowerLookoutSource, snowSmallWatchtowerLookoutSource]);
+export const watchtowerLookoutIds = Object.freeze(lookoutSources.map(({ canonicalId }) => canonicalId));
+const sourceFor = plot => lookoutSources.find(source => source.canonicalId === plot?.canonicalId);
 export const watchtowerLookoutIntents = Object.freeze({ travel: Object.freeze(['climb-to-lookout', 'descend-to-entry-chamber']),
   rest: Object.freeze(['watch-from-lookout', 'staff-entry-chamber']) });
 // Stock long workplace stay and stock guard model (gatehouse guard); half-slab floors and stair halves rise 0.5.
@@ -106,14 +116,13 @@ export function deriveWatchtowerLookoutPosts(blueprint) {
     cells: Object.freeze(cells.map(cell => Object.freeze(cell))) });
 }
 
-const isExactPlot = plot => plot?.canonicalId === desertSmallWatchtowerLookoutSource.canonicalId &&
-  plot.sourceVersion === desertSmallWatchtowerLookoutSource.sourceVersion &&
-  desertSmallWatchtowerLookoutSource.turns.includes(plot.turns) &&
+const isExactPlot = plot => Boolean(sourceFor(plot)) && plot.sourceVersion === sourceFor(plot).sourceVersion &&
+  sourceFor(plot).turns.includes(plot.turns) &&
   Array.isArray(plot.origin) && plot.origin.length === 3 && plot.origin.every(Number.isSafeInteger);
 
 /** The placed course from the entry chamber up to the lookout, grounded on the actual world. Null refuses. */
 export function inspectPlacedWatchtowerLookout(world, blueprint, plot) {
-  if (!isExactPlot(plot) || blueprint?.id !== plot.canonicalId || blueprint.biome !== desertSmallWatchtowerLookoutSource.biome) return null;
+  if (!isExactPlot(plot) || blueprint?.id !== plot.canonicalId || blueprint.biome !== sourceFor(plot).biome) return null;
   let posts;
   try { posts = deriveWatchtowerLookoutPosts(blueprint); } catch { return null; }
   const at = tradePlacementTransform({ extents: { x: blueprint.envelope.width, z: blueprint.envelope.depth } }, plot);
@@ -134,8 +143,9 @@ export async function openPlacedWatchtowerLookout(ports, { scope, placement, pla
   const settlement = settlementClassForSite(scope?.site);
   const plot = (plots ?? []).find(isExactPlot);
   const entry = plot && catalog?.get(plot.canonicalId);
-  if (!plot || settlement !== desertSmallWatchtowerLookoutSource.settlement || entry?.category !== 'watchtower' ||
-      entry.sourceVersion !== plot.sourceVersion || entry.biome !== desertSmallWatchtowerLookoutSource.biome ||
+  const source = sourceFor(plot);
+  if (!plot || settlement !== source.settlement || entry?.category !== 'watchtower' ||
+      entry.sourceVersion !== plot.sourceVersion || entry.biome !== source.biome ||
       !entry.settlements?.includes(settlement) || !entry.placement?.orientations?.includes(plot.turns) || !ports.isCurrent()) return null;
   const blueprint = await catalog.loadBlueprint(plot.canonicalId, { settlement, version: plot.sourceVersion });
   if (!blueprint || !ports.isCurrent()) return null;
@@ -160,8 +170,8 @@ export async function openPlacedWatchtowerLookout(ports, { scope, placement, pla
   const id = scope.site + ':watchtower:lookout';
   const citizen = await openWorkplaceCitizen({ ...ports, scope: { worldId: 'world:' + scope.seed, profileId: scope.generator },
     placement: { scope, digest: placementSha256 }, placementReceipt: placement, reference: placement?.request?.evidence,
-    isCurrent: current, participates, scopeToSite: true, registryGeneration: 'civ-desert-watchtower-lookout', workplace: id,
-    displayName, appearance, biome: 'desert', workplaceSeconds, stepHeight,
+    isCurrent: current, participates, scopeToSite: true, registryGeneration: 'civ-' + source.biome + '-watchtower-lookout', workplace: id,
+    displayName, appearance, biome: source.biome, workplaceSeconds, stepHeight,
     assignment: { id, occupation: 'watchtower-lookout', home: chamber, lookout, placement: placementSha256 },
     shifts: [course.slice(1), course.slice(0, -1).reverse()], intents: watchtowerLookoutIntents });
   if (!citizen) return null;
