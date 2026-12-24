@@ -1,0 +1,238 @@
+{
+  "schema": "mythwrought.pixel.autonomous-library-job.v1",
+  "head": "fd80a37b6fd9dd43e71bd03a730e26aefc85006e",
+  "id": "r4:library:mountain:large:02",
+  "version": "bd7c0742208b929de45487459ce9c1aa0021b2c8bd2a65c06dbdd794f2ec4c1d",
+  "row": {
+    "canonicalId": "r4:library:mountain:large:02",
+    "sourceVersion": "bd7c0742208b929de45487459ce9c1aa0021b2c8bd2a65c06dbdd794f2ec4c1d",
+    "biome": "mountain",
+    "size": "large",
+    "settlement": "town",
+    "key": "r4-library-mountain-large-02",
+    "building": "Mountain Town Library 02",
+    "displayName": "Town Librarian",
+    "placementContractSha256": "0a518fb83bc42469d1da3bffe415eef4c57d950bd9b47d968d71b5d6514e71a6",
+    "station": {
+      "extents": {
+        "x": 41,
+        "z": 38
+      },
+      "course": [
+        [
+          19.5,
+          2,
+          5.5
+        ],
+        [
+          19.5,
+          2,
+          6.5
+        ],
+        [
+          19.5,
+          2,
+          7.5
+        ],
+        [
+          19.5,
+          2,
+          8.5
+        ],
+        [
+          19.5,
+          2,
+          9.5
+        ],
+        [
+          19.5,
+          2,
+          10.5
+        ],
+        [
+          19.5,
+          2,
+          11.5
+        ],
+        [
+          19.5,
+          2,
+          12.5
+        ],
+        [
+          20.5,
+          2,
+          12.5
+        ],
+        [
+          21.5,
+          2,
+          12.5
+        ],
+        [
+          22.5,
+          2,
+          12.5
+        ],
+        [
+          23.5,
+          2,
+          12.5
+        ],
+        [
+          24.5,
+          2,
+          12.5
+        ],
+        [
+          25.5,
+          2,
+          12.5
+        ],
+        [
+          26.5,
+          2,
+          12.5
+        ],
+        [
+          27.5,
+          2,
+          12.5
+        ],
+        [
+          28.5,
+          2,
+          12.5
+        ],
+        [
+          29.5,
+          2,
+          12.5
+        ],
+        [
+          30.5,
+          2,
+          12.5
+        ]
+      ],
+      "publicCell": [
+        30,
+        2,
+        12
+      ],
+      "entrance": {
+        "at": [
+          19,
+          2,
+          1
+        ],
+        "facing": "north"
+      },
+      "entry": [
+        [
+          19,
+          2,
+          1
+        ],
+        [
+          19,
+          2,
+          2
+        ],
+        [
+          19,
+          2,
+          3
+        ],
+        [
+          19,
+          2,
+          4
+        ],
+        [
+          19,
+          2,
+          5
+        ]
+      ],
+      "doorway": null,
+      "floorAsset": "live:wood"
+    }
+  },
+  "sourcePin": "bd7c0742208b929de45487459ce9c1aa0021b2c8bd2a65c06dbdd794f2ec4c1d",
+  "startedUTC": "2026-12-24T18:30:45.627Z",
+  "steps": [
+    {
+      "kind": "native",
+      "site": {
+        "id": "S1",
+        "seed": 1417612859,
+        "region": [
+          3,
+          -1
+        ],
+        "center": [
+          2808,
+          -264
+        ]
+      },
+      "ms": 12643,
+      "status": 0,
+      "accepted": true,
+      "nativeSha256": "fdca340fb7351fa2c8dc8f5eb4a675e3a4ce5d30ed25502313bf0b39ac258c1a"
+    }
+  ],
+  "proofState": "autonomous-job-verified-awaiting-owner-review",
+  "admitted": false,
+  "ownerVerificationPending": true,
+  "sites": [
+    {
+      "id": "S1",
+      "seed": 1417612859,
+      "region": [
+        3,
+        -1
+      ],
+      "center": [
+        2808,
+        -264
+      ]
+    }
+  ],
+  "model": {
+    "name": "mythwrought-local-qwen:9b-16k",
+    "ms": 7604,
+    "answer": {
+      "decision": "try",
+      "primary": "S1",
+      "fallback": "none",
+      "reason": "Single valid site (S1) exists; fallback unavailable per constraints."
+    }
+  },
+  "handoff": {
+    "schema": "mythwrought.resume-handoff.v1",
+    "kind": "library-job",
+    "id": "r4:library:mountain:large:02",
+    "version": "bd7c0742208b929de45487459ce9c1aa0021b2c8bd2a65c06dbdd794f2ec4c1d",
+    "seed": 1417612859,
+    "site": "civ:surface-v1:1417612859:3:-1",
+    "pair": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PixelMountainLargeLibrary02-Site1-pair-DOT.json",
+    "route": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PixelMountainLargeLibrary02-typed-inputs-DOT.json",
+    "pairPin": "83b8be5b82fe2d7c7da7e8583904174e4bc7273d92d32f0c32ac9f571726d6bc",
+    "manifest": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PixelAutoLibrary-MountainLargeLibrary02-1798137044738-sealed-manifest.json",
+    "seal": "321342fdd775af76e50bda6994014bd729f78e065e39d0c0a365f8ce2ad382df",
+    "out": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/LJ-1798137044738",
+    "next": "Autonomous Pixel librarian job; actual live proof then owner review"
+  },
+  "native": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PixelAutoLibrary-MountainLargeLibrary02-1798137044738-S1.json",
+  "candidate": "D:/Mythwrought-Local-Workforce-DOT/PixelAutoLibrary-MountainLargeLibrary02-1798137044738-candidate",
+  "visual": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/LV-1798137044738",
+  "completedUTC": "2026-12-24T18:33:52.753Z",
+  "typedPins": [
+    "525c3998d0fe6f5340e9e75785a5e134b60961261c0323199856518221847808",
+    "83b8be5b82fe2d7c7da7e8583904174e4bc7273d92d32f0c32ac9f571726d6bc",
+    "321342fdd775af76e50bda6994014bd729f78e065e39d0c0a365f8ce2ad382df",
+    "6fbb2a221bffa0aeddaeb8ddf11fd97b206a302f34c8a6d919b4dc83d15d98c6",
+    "53c47306cb3b27dbe8d6443298cfc5836f8a1b32fb24382ac1d50c737bf29b2e"
+  ]
+}
