@@ -7,7 +7,7 @@ import {claimedColumns} from './plan-initial-prestige-frontage.mjs';
 import {generalStoreSources,prepareReviewedGeneralStore,reviewedGeneralStorePlacement} from '../../src/civilization/original-general-store.mjs';
 import {reviewedGeneralStoreStreet} from '../../src/civilization/ordinary-reviewed-general-store.mjs';
 import {institutionRoadIntermediatesClear} from './rank-local-road-outlets.mjs';
-import {prepareOrdinaryInstitutionHill,prepareOrdinaryMerchantHill,chooseMerchantHillBase,ordinaryTheaterHillDoorLanes,supportsOrdinaryInstitutionHillBiome,readOrdinaryInstitutionHillTreeProbe,readOrdinaryInstitutionHillTreeProbes} from '../../src/civilization/ordinary-theater-hill.mjs';
+import {prepareOrdinaryInstitutionHill,prepareOrdinaryMerchantHill,chooseMerchantHillBase,ordinaryTheaterHillDoorLanes,supportsOrdinaryInstitutionHillBiome,readOrdinaryInstitutionHillTreeProbe,readOrdinaryInstitutionHillTreeProbes,ordinaryInstitutionHillCenters} from '../../src/civilization/ordinary-theater-hill.mjs';
 import {readVillagePlacementSave,draftVillagePlacementStorage} from '../../src/civilization/placement-save-repair.mjs';
 import {openManual14ConstructionWorldStorage} from '../../src/civilization/manual14-construction-world-storage.mjs';
 import {openManual14ExpandedStore} from '../../src/builder-assets/manual14-expanded-store.mjs';
@@ -797,7 +797,7 @@ for (const canonicalId of ids) {
     const scope={site:site.id,seed,generator}, deadline=performance.now()+90000;
     const current=()=>performance.now()<deadline&&snapshot()===before;
     const reservedAt=(x,y,z)=>outsideSearch(x,z)||Boolean(settlementCellProtected(world,x,y,z));
-    for(const center of (terrainCenterFlag?[surveySite.center,...centers.filter(c=>c[0]!==surveySite.center[0]||c[2]!==surveySite.center[2])]:centers.length?centers:[surveySite.center]).slice(0,2)){
+    for(const center of (institutionProbe&&institution?ordinaryInstitutionHillCenters(surveySite.center,centers,{outsideSearch}):(terrainCenterFlag?[surveySite.center,...centers.filter(c=>c[0]!==surveySite.center[0]||c[2]!==surveySite.center[2])]:centers.length?centers:[surveySite.center]).slice(0,2))){
       if(!current())break;
       for(const turns of contract.orientations.slice(0,4)){
         if(!current()||promising.length)break;

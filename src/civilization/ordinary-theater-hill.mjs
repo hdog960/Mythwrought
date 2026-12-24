@@ -22,6 +22,12 @@ import {inspectExactTradePlotApproaches} from './village-plot.mjs';
 const issued=new WeakMap(),js=JSON.stringify,key=at=>at.join(',');
 const fail=(reason,at)=>({ok:false,reason,at});
 // Shared institution allowlist; do not broaden the separate theater path.
+// Stock flat-center discovery can return zero for a valid wide institution. A bounded nearby shift is a new candidate, never permission to clear reserved ground.
+export function ordinaryInstitutionHillCenters(anchor,centers,{outsideSearch=()=>false}={}){
+ if(!Array.isArray(anchor)||anchor.length!==3||!anchor.every(Number.isSafeInteger)||!Array.isArray(centers))return [];
+ const [x,y,z]=anchor,offsets=[[-16,0],[16,0],[0,-16],[0,16],[-16,-16],[-16,16],[16,-16],[16,16],[-28,0],[28,0],[0,-28],[0,28]];
+ const seen=new Set(),out=[];for(const c of [anchor,...centers.slice(0,2),...offsets.map(([dx,dz])=>[x+dx,y,z+dz])]){if(!Array.isArray(c)||c.length!==3||!c.every(Number.isSafeInteger)||outsideSearch(c[0],c[2]))continue;const k=c[0]+','+c[2];if(seen.has(k))continue;seen.add(k);out.push(c);}return out;
+}
 export const supportsOrdinaryInstitutionHillBiome=biome=>['enchanted-forest','mountain','temperate','snow'].includes(biome);
 // Town hill preparation uses the same source-bound, single-site terrain contract.
 // Only exact Alpha large institutions are admitted; Town eligibility never grants a City, merchant or unrelated source.

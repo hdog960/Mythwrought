@@ -1,0 +1,1 @@
+Previously exact center was refused for protected fill. Bounded alternative native hill centers keep the original source, maximum five-block excavation, protected-owner checks and existing 90-second lot deadline. The same lot succeeded after a 16-block shift; all other actual refusals retained.\n

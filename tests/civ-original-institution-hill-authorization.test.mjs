@@ -117,3 +117,6 @@ test('exact Alpha large Town institution can use the stock hill issuer, without 
  assert.deepEqual(readOrdinaryInstitutionHillTreeProbes(w,'enchanted-forest',contract,pose,x+50,z),[]);
  assert.deepEqual(readOrdinaryInstitutionHillTreeProbes(w,'mountain',contract,pose,x,z),[]);
  });
+
+// The candidate planner only proposes alternative centers; independent native issuer retains full protection and the existing lot deadline.
+test('wide institution with no stock flat center tries bounded deterministic shifts without reserving a blocked center',async()=>{const {ordinaryInstitutionHillCenters}=await import('../src/civilization/ordinary-theater-hill.mjs');const rows=ordinaryInstitutionHillCenters([0,8,0],[],{outsideSearch:(x,z)=>x===-16||Math.abs(x)>20||Math.abs(z)>20});assert.deepEqual(rows.slice(0,4),[[0,8,0],[16,8,0],[0,8,-16],[0,8,16]]);assert(rows.every(([x,,z])=>Math.abs(x)<=20&&Math.abs(z)<=20&&x!==-16));assert.equal(new Set(rows.map(([x,,z])=>x+','+z)).size,rows.length);assert.deepEqual(ordinaryInstitutionHillCenters([0,8,0],[[0,8,0]])[0],[0,8,0]);assert.equal(ordinaryInstitutionHillCenters([0,8,0],[],{outsideSearch:()=>true}).length,0);});
