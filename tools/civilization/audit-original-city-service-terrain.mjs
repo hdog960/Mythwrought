@@ -432,11 +432,19 @@ function prepareScopedAccess(world, storage, survey, candidate, expandedManual14
         roadStart=prefix.at(-1);naturalPrefix=prefix.slice(0,-1);
       }
     }
+    // A verified institution ramp is the same mounted natural approach authority as a merchant grade. Preserve only the matching physically traversable suffix.
+    if(hill.institutionGrade&&!hill.merchantGrade){
+      const courses=hill.institutionGrade.courses;
+      if(!Array.isArray(courses)||!courses.length||courses.some(c=>!Array.isArray(c)||c.length<3||c.some(([a,,b])=>outsideSearch(a,b)||water(a,b)))||!verifyPavedVillageConnections(world,courses).ok)return {ok:false,state:'institution-grade-prefix-unverified',counts};
+      const matching=courses.find(c=>c.some(p=>p.join()===start.join())||Math.abs(c[0][0]-start[0])+Math.abs(c[0][2]-start[2])===1&&verifyPavedVillageConnections(world,[[start,c[0]]]).ok);
+      if(matching){const i=matching.findIndex(p=>p.join()===start.join()),prefix=i>=0?matching.slice(i):[start,...matching];if(!verifyPavedVillageConnections(world,[prefix]).ok)return {ok:false,state:'institution-grade-prefix-not-bidirectional',counts};roadStart=prefix.at(-1);naturalPrefix=prefix.slice(0,-1);}
+
+    }
     const facing=candidate.plan.entrances[0]?.facing;
     const dir={north:[0,-1],east:[1,0],south:[0,1],west:[-1,0]}[facing];
     const [ox,,oz]=candidate.plan.origin,[w,,d]=hill.dimensions;
     const [wx,wz]=candidate.plan.turns%2?[d,w]:[w,d];
-    if(dir&&!hill.merchantGrade){
+    if(dir&&!hill.merchantGrade&&!naturalPrefix.length){
       const u=x+dir[0],v=z+dir[1],ground=column(u,v);
       const exterior=u===ox-1&&facing==='west'||u===ox+wx&&facing==='east'||
         v===oz-1&&facing==='north'||v===oz+wz&&facing==='south';
@@ -454,7 +462,7 @@ function prepareScopedAccess(world, storage, survey, candidate, expandedManual14
     offsets.sort((a,b)=>a.distance-b.distance||a.dx-b.dx||a.dz-b.dz);
     for(const {dx,dz} of offsets){
       if(!hill.current())return {ok:false,state:'institution-road-deadline',counts};
-      const u=(hill.merchantGrade?roadStart[0]:x)+dx,v=(hill.merchantGrade?roadStart[2]:z)+dz;
+      const u=((hill.merchantGrade||hill.institutionGrade&&naturalPrefix.length)?roadStart[0]:x)+dx,v=((hill.merchantGrade||hill.institutionGrade&&naturalPrefix.length)?roadStart[2]:z)+dz;
       if(own(u,v)){tally('reserved');continue;}
       const bearing=column(u,v);
       if(!bearing||bearing.water){tally(bearing?.water?'water':'no-bearing');continue;}
@@ -829,7 +837,7 @@ for (const canonicalId of ids) {
           screenFoundation:(a,c,t)=>a===x&&c===z&&t===turns?undefined:'different-hill-pose',
           acceptPlacement(candidate){
             if(JSON.stringify(candidate.plan.origin)!==JSON.stringify(pose.origin))return 'changed-hill-base';
-            promising.push(candidate);hillProofs.set(candidate,{proof:proof.proof,current,dimensions:contract.dimensions,...(merchant&&{merchant:true,merchantGrade:proof.rows.merchantGrade})});return true;
+            promising.push(candidate);hillProofs.set(candidate,{proof:proof.proof,current,dimensions:contract.dimensions,...(proof.rows.institutionGrade&&{institutionGrade:proof.rows.institutionGrade}),...(merchant&&{merchant:true,merchantGrade:proof.rows.merchantGrade})});return true;
           },
         });
         let step;do{step=scan.next();}while(!step.done&&current());

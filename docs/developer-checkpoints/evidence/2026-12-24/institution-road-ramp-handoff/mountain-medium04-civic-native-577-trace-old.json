@@ -1,0 +1,96 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 2131249359,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:2131249359:2:1",
+    "classification": "village",
+    "biome": "mountain",
+    "center": [
+      1800,
+      17,
+      1152
+    ],
+    "radius": 16,
+    "minY": 5,
+    "maxY": 17,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      272,
+      400,
+      401,
+      402,
+      502,
+      504
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 70,
+  "terrainCenter": [
+    1792,
+    1152
+  ],
+  "villageInstitutionProbe": true,
+  "archiveReads": 0,
+  "transferReads": 1,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r4:civic-hall:mountain:medium:04",
+      "sourceVersion": "96c87ff5eee9ae70d2a976b27b7a02194312e4dd493fc696f7ec00f0d643fc57",
+      "role": "optional-institution",
+      "state": "exception",
+      "centers": 5,
+      "attempts": 1020,
+      "indexedRefusals": 935,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "surface-rise": 17,
+        "foundation-depth": 233,
+        "plot-surface": 685,
+        "plot-reserved": 85
+      },
+      "mountedRefusals": [
+        {
+          "origin": [
+            1777,
+            13,
+            1124
+          ],
+          "turns": 0,
+          "type": "AssertionError",
+          "reason": "{\"state\":\"institution-no-walkable-outlet\",\"counts\":{\"no-bearing\":13,\"no-verified-two-way-route\":260,\"reserved\":247}}"
+        }
+      ],
+      "institutionHillRefusals": [
+        {
+          "pose": {
+            "origin": [
+              1745,
+              13,
+              1124
+            ],
+            "turns": 0
+          },
+          "reason": "no-authorized-bearing-base"
+        }
+      ]
+    }
+  ],
+  "worldMilliseconds": 8371,
+  "sourcePlacementStage": {
+    "scope": {
+      "site": "civ:surface-v1:2131249359:-1:2",
+      "seed": 2131249359,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "archiveSha256": "f0f7364687a414bd6c8e93ccd5a675796d7095093934d612320847029b331b41",
+    "slot": "before"
+  },
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 28073
+}
