@@ -175,7 +175,27 @@ export async function openOrdinarySettlement(ports, scope, options = {}) {
   const withHealer=await attachOrdinaryVillageHealer(ports,scope,options,settlement);
   const withInstitutions=await attachRegisteredLibraries(ports,scope,options,withHealer);
   const withStore=await attachReviewedGeneralStore(ports,scope,options,withInstitutions);
-  return attachTemperateSmallForge(ports,scope,options,withStore);
+  const withForge=await attachTemperateSmallForge(ports,scope,options,withStore);
+  return attachDesertWatchtowerLookout(ports,scope,options,withForge);
+}
+
+// An exact placed Desert Town watchtower adds its lookout to whatever the Town already opened; a refusal costs only the lookout.
+async function attachDesertWatchtowerLookout(ports,scope,{catalog,readCatalog},settlement){
+  if(settlementClassForSite(scope.site)!=='town')return settlement;
+  const world=ports.getWorld(),isCurrent=()=>ports.isCurrent()&&ports.getWorld()===world;
+  if(world?.seed!==scope.seed||!isCurrent())return settlement;
+  const {receipt:placement,paving,placementSha256}=await inspectCombinedVillagePlacement({indexedDB:ports.indexedDB,identity:scope,isCurrent,includePaving:true});
+  const plots=paving&&isCurrent()?readVillageCohortPlacements(placement.request.evidence,placement.outcome):null;
+  if(!plots?.some(plot=>plot.canonicalId==='r3:watchtower:desert:small:1'))return settlement;
+  const {openPlacedWatchtowerLookout}=await import('./original-watchtower-lookout.mjs');
+  const actualCatalog=catalog??await Promise.resolve().then(readCatalog).catch(()=>null);
+  const lookout=await openPlacedWatchtowerLookout({...ports,isCurrent},{scope,placement,placementSha256},plots,actualCatalog).catch(()=>null);
+  if(!lookout||!isCurrent())return settlement;
+  const descriptors=settlement?Object.getOwnPropertyDescriptors(settlement):{site:{enumerable:true,value:scope.site},
+    isCurrent:{enumerable:true,value:isCurrent},isTradeAvailable:{enumerable:true,value:()=>false}};
+  return Object.freeze(Object.defineProperties({}, {...descriptors,
+    citizens:{enumerable:true,value:Object.freeze([...settlement?.citizens??[],lookout.citizen])},
+    readWatchtowerDuty:{enumerable:true,value:lookout.readDuty}}));
 }
 
 // Exact placed Village forge still works with other ordinary roles and their live venues.

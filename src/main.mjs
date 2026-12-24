@@ -9251,6 +9251,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       rimecroftFeedStatus(){return rimecroftPreview?{bound:!!rimecroftFeedBinding,result:rimecroftFeedResult,recovery:rimecroftFeedRecovery}:null;},
       ordinaryRegisteredSchoolVisit(site){const visit=ordinaryStock.find(owner=>owner.site===site)?.observe?.()??null;return isRegisteredSchoolVisit(site,visit?.id)?visit:null;},
       ordinaryRegisteredLibraryVisit(site){const visit=ordinaryStock.find(owner=>owner.site===site)?.observe?.()??null;return visit?.service==='library-visit'?visit:null;},
+      ordinaryWatchtowerDuty(site){const owner=ordinaryStock.find(row=>row.site===site&&row.readWatchtowerDuty);return owner?.readWatchtowerDuty()??null;},
       ordinaryVillageWorkday(occupation,site){
         const owners=site===undefined?ordinaryStock:ordinaryStock.filter(owner=>owner.site===site);
         const citizen=owners.flatMap(owner=>owner.citizens).find(owner=>owner.id.endsWith(':'+occupation));

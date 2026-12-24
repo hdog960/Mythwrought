@@ -1,0 +1,179 @@
+// Ordinary service receiver for the lookout of one exact original watchtower.
+// The lookout alternates between the two posts the tower authors itself: the entry chamber
+// (its guard-access space) and the lookout at the end of its observation floor. The walk is the
+// tower's own navigation graph, up its authored stair, with one turn only where the tower's own
+// clearances hold both legs. It adds no combat, hostile watching, weapons, signal, items or trade;
+// the inert signal mount stays inert.
+import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
+import { collides } from '../voxel.mjs';
+import { settlementClassForSite } from './settlement-identity.mjs';
+import { tradePlacementTransform } from './trade-materializer.mjs';
+import { openWorkplaceCitizen } from './workplace-citizen.mjs';
+
+// Builder adcdef73, roadmap-3b/legacy-watchtowers.mjs blob 2d4e1c71, createLegacyWatchtowerBlueprint('desert', 'small').
+// Module originals are placed only in their source pose, so turn 0 is the only placement.
+export const desertSmallWatchtowerLookoutSource = Object.freeze({
+  canonicalId: 'r3:watchtower:desert:small:1',
+  sourceVersion: '878153b009a3f815f4ed002f87629ed28b47ca2e9fb618b9d603019cf09d42b8',
+  biome: 'desert', settlement: 'town', turns: Object.freeze([0]),
+});
+export const watchtowerLookoutIntents = Object.freeze({ travel: Object.freeze(['climb-to-lookout', 'descend-to-entry-chamber']),
+  rest: Object.freeze(['watch-from-lookout', 'staff-entry-chamber']) });
+// Stock long workplace stay and stock guard model (gatehouse guard); half-slab floors and stair halves rise 0.5.
+const workplaceSeconds = 60, appearance = 'aw:leaf-weaver', displayName = 'Watchtower Lookout', stepHeight = .6;
+export const watchtowerLookoutStepHeight = stepHeight;
+
+function nodePath(navigation, from, to) {
+  const previous = new Map([[from, null]]), queue = [from];
+  for (let head = 0; head < queue.length; head++) {
+    const id = queue[head];
+    if (id === to) break;
+    for (const { from: a, to: b } of navigation.edges ?? []) {
+      const next = a === id ? b : b === id ? a : null;
+      if (next !== null && !previous.has(next)) { previous.set(next, id); queue.push(next); }
+    }
+  }
+  if (!previous.has(to)) return null;
+  const path = [];
+  for (let id = to; id !== null; id = previous.get(id)) path.unshift(id);
+  return path;
+}
+
+/** The lookout's two authored posts and the cell walk between them, in building cells. Throws with every reason. */
+export function deriveWatchtowerLookoutPosts(blueprint) {
+  const reasons = [];
+  if (blueprint?.type !== 'watchtower') reasons.push('not-a-watchtower');
+  if (blueprint?.architecture?.observationAccess !== true) reasons.push('no-authored-observation-access');
+  const spaces = kind => (blueprint?.spaces ?? []).filter(space => space.kind === kind);
+  const [room, ...extraRooms] = spaces('guard-access');
+  const [floor, ...extraFloors] = spaces('observation');
+  if (!room || extraRooms.length) reasons.push('needs-exactly-one-guard-access-space');
+  if (!floor || extraFloors.length) reasons.push('needs-exactly-one-observation-floor');
+  const navigation = blueprint?.navigation ?? {}, edges = navigation.edges ?? [];
+  const nodes = new Map((navigation.nodes ?? []).map(node => [node.id, node]));
+  const inside = (space, { x, y, z }) => x >= space.bounds.x && x < space.bounds.x + space.bounds.width &&
+    y >= space.bounds.y && y < space.bounds.y + space.bounds.height && z >= space.bounds.z && z < space.bounds.z + space.bounds.depth;
+  const post = room && nodes.get(room.accessNode);
+  if (room && (!post || !inside(room, post))) reasons.push('post-outside-guard-access-space');
+  // The watch point is the observation floor's one authored dead end: the lookout itself.
+  const degree = id => edges.filter(({ from, to }) => from === id || to === id).length;
+  const watches = floor ? [...nodes.values()].filter(node => node.kind === 'observation' && inside(floor, node) &&
+    node.id !== floor.accessNode && degree(node.id) === 1) : [];
+  if (floor && watches.length !== 1) reasons.push('needs-exactly-one-authored-lookout');
+  const ids = post && watches.length === 1 ? nodePath(navigation, room.accessNode, watches[0].id) : null;
+  if (post && watches.length === 1 && !ids) reasons.push('lookout-not-reachable');
+  const cleared = ({ x, y, z }) => (blueprint?.clearances ?? []).some(box => y >= box.y && y < box.y + box.height &&
+    x >= box.x && x < box.x + box.width && z >= box.z && z < box.z + box.depth);
+  const solid = new Set();
+  for (const { cells } of blueprint?.modules ?? []) for (const [x, y, z] of cells) solid.add([x, y, z].join());
+  let cells = null, stairs = 0, corner = null;
+  if (ids && !reasons.length) {
+    cells = [[post.x, post.y, post.z]];
+    for (let i = 1; i < ids.length && !reasons.length; i++) {
+      const a = nodes.get(ids[i - 1]), b = nodes.get(ids[i]);
+      const edge = edges.find(({ from, to }) => from === a.id && to === b.id || from === b.id && to === a.id);
+      const dx = b.x - a.x, dz = b.z - a.z, dy = b.y - a.y, run = Math.abs(dx) + Math.abs(dz);
+      if (edge.kind === 'stair') {
+        if (Math.abs(dy) !== 1 || run !== 1) reasons.push('stair-needs-one-cell-rise:' + a.id + '-' + b.id);
+        else { cells.push([b.x, b.y, b.z]); stairs++; }
+        continue;
+      }
+      if (edge.kind !== 'level' || dy !== 0) { reasons.push('unsupported-edge:' + a.id + '-' + b.id); continue; }
+      let legs = [[a, b]];
+      if (dx && dz) {
+        // A turn holds only where both straight legs stay inside the tower's own clearances.
+        const open = (p, q) => Array.from({ length: Math.abs(q.x - p.x) + Math.abs(q.z - p.z) + 1 }, (_, k) =>
+          ({ x: p.x + Math.sign(q.x - p.x) * k, y: p.y, z: p.z + Math.sign(q.z - p.z) * k })).every(cleared);
+        const turns = [{ x: a.x, y: a.y, z: b.z }, { x: b.x, y: a.y, z: a.z }].filter(c => open(a, c) && open(c, b));
+        if (turns.length !== 1 || corner) { reasons.push('no-single-authored-turn:' + a.id + '-' + b.id); continue; }
+        corner = turns[0];
+        legs = [[a, corner], [corner, b]];
+      }
+      for (const [p, q] of legs) for (let k = 1, n = Math.abs(q.x - p.x) + Math.abs(q.z - p.z); k <= n; k++)
+        cells.push([p.x + Math.sign(q.x - p.x) * k, p.y, p.z + Math.sign(q.z - p.z) * k]);
+    }
+    const blocked = cells?.find(([x, y, z]) => [0, 1].some(up => solid.has([x, y + up, z].join())) || !solid.has([x, y - 1, z].join()));
+    if (blocked) reasons.push('route-blocked:' + blocked.join(','));
+    if (!stairs) reasons.push('no-authored-stair');
+  }
+  if (reasons.length) {
+    const error = new Error('Watchtower lookout refused: ' + reasons.join(', '));
+    error.reasons = reasons;
+    throw error;
+  }
+  return Object.freeze({ canonicalId: blueprint.id, room: room.id, floor: floor.id, post: room.accessNode,
+    watch: watches[0].id, nodes: Object.freeze([...ids]), stairs, corner: Object.freeze([corner.x, corner.y, corner.z]),
+    cells: Object.freeze(cells.map(cell => Object.freeze(cell))) });
+}
+
+const isExactPlot = plot => plot?.canonicalId === desertSmallWatchtowerLookoutSource.canonicalId &&
+  plot.sourceVersion === desertSmallWatchtowerLookoutSource.sourceVersion &&
+  desertSmallWatchtowerLookoutSource.turns.includes(plot.turns) &&
+  Array.isArray(plot.origin) && plot.origin.length === 3 && plot.origin.every(Number.isSafeInteger);
+
+/** The placed course from the entry chamber up to the lookout, grounded on the actual world. Null refuses. */
+export function inspectPlacedWatchtowerLookout(world, blueprint, plot) {
+  if (!isExactPlot(plot) || blueprint?.id !== plot.canonicalId || blueprint.biome !== desertSmallWatchtowerLookoutSource.biome) return null;
+  let posts;
+  try { posts = deriveWatchtowerLookoutPosts(blueprint); } catch { return null; }
+  const at = tradePlacementTransform({ extents: { x: blueprint.envelope.width, z: blueprint.envelope.depth } }, plot);
+  // Authored node levels name the cell above the walked surface: a full step, a stair's upper half or a half slab.
+  const course = posts.cells.map(cell => {
+    const [wx, wy, wz] = at(cell);
+    const feet = [wy, wy - .5].find(y => !collides(world, wx + .5, y, wz + .5) && collides(world, wx + .5, y - .002, wz + .5));
+    return feet === undefined ? null : Object.freeze([wx + .5, feet, wz + .5]);
+  });
+  if (!course.every(Boolean)) return null;
+  // Each authored step rises one cell in two stair halves; nothing climbs more than one cell between points.
+  for (let i = 1; i < course.length; i++) if (Math.abs(course[i][1] - course[i - 1][1]) > 1) return null;
+  return Object.freeze({ posts, course: Object.freeze(course) });
+}
+
+/** Bind the lookout to one exact placed watchtower in an ordinary Desert Town. Each refusal costs only this service. */
+export async function openPlacedWatchtowerLookout(ports, { scope, placement, placementSha256 }, plots, catalog) {
+  const settlement = settlementClassForSite(scope?.site);
+  const plot = (plots ?? []).find(isExactPlot);
+  const entry = plot && catalog?.get(plot.canonicalId);
+  if (!plot || settlement !== desertSmallWatchtowerLookoutSource.settlement || entry?.category !== 'watchtower' ||
+      entry.sourceVersion !== plot.sourceVersion || entry.biome !== desertSmallWatchtowerLookoutSource.biome ||
+      !entry.settlements?.includes(settlement) || !entry.placement?.orientations?.includes(plot.turns) || !ports.isCurrent()) return null;
+  const blueprint = await catalog.loadBlueprint(plot.canonicalId, { settlement, version: plot.sourceVersion });
+  if (!blueprint || !ports.isCurrent()) return null;
+  const { getWorld, readCitizen } = ports;
+  const world = getWorld();
+  const current = () => getWorld() === world && ports.isCurrent();
+  const placed = inspectPlacedWatchtowerLookout(world, blueprint, plot);
+  if (!placed) return null;
+  // A later edit on the walk stands the lookout down; restoring it resumes the same saved workday.
+  const sourceRevision = createMobSourceRevision(world), expected = JSON.stringify(placed.course);
+  let lastRevision = sourceRevision(), clear = true;
+  function participates() {
+    if (!current()) return false;
+    const revision = sourceRevision();
+    if (revision !== lastRevision) {
+      clear = JSON.stringify(inspectPlacedWatchtowerLookout(world, blueprint, plot)?.course) === expected;
+      lastRevision = revision;
+    }
+    return clear;
+  }
+  const { course } = placed, chamber = course[0], lookout = course.at(-1);
+  const id = scope.site + ':watchtower:lookout';
+  const citizen = await openWorkplaceCitizen({ ...ports, scope: { worldId: 'world:' + scope.seed, profileId: scope.generator },
+    placement: { scope, digest: placementSha256 }, placementReceipt: placement, reference: placement?.request?.evidence,
+    isCurrent: current, participates, scopeToSite: true, registryGeneration: 'civ-desert-watchtower-lookout', workplace: id,
+    displayName, appearance, biome: 'desert', workplaceSeconds, stepHeight,
+    assignment: { id, occupation: 'watchtower-lookout', home: chamber, lookout, placement: placementSha256 },
+    shifts: [course.slice(1), course.slice(0, -1).reverse()], intents: watchtowerLookoutIntents });
+  if (!citizen) return null;
+  /** Which authored post the registered lookout is standing at, or null. */
+  function readDuty() {
+    const status = readCitizen(id), actor = status?.actor;
+    if (!participates() || status?.registrationRevision !== citizen.registrationRevision || actor?.grounded !== true ||
+        !['active', 'idle'].includes(actor.state)) return null;
+    const shift = watchtowerLookoutIntents.rest.indexOf(status.intent);
+    if (shift < 0) return null;
+    const endpoint = shift === 0 ? lookout : chamber;
+    return Math.hypot(...endpoint.map((value, axis) => value - actor.position[axis])) <= .18 ? status.intent : null;
+  }
+  return Object.freeze({ citizen, course, readDuty });
+}

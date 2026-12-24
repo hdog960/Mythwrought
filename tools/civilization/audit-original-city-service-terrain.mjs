@@ -466,13 +466,14 @@ for (const canonicalId of ids) {
   const generalSource=villageGeneralStoreProbe&&generalStoreSources.find(s=>s.canonicalId===canonicalId);
   const tradeShop = ['bookshop', 'jeweler', 'tailor', 'butcher'].includes(entry?.category)||Boolean(generalSource);
   const classRole = representedSettlementFunctions(classification, [entry?.category])[0];
-  const role = auxiliary ? 'auxiliary' : tradeShop ? 'commerce' : classRole ??
+  const exactTownLookout = townModuleProbe && canonicalId === 'r3:watchtower:desert:small:1' && source?.version === '878153b009a3f815f4ed002f87629ed28b47ca2e9fb618b9d603019cf09d42b8' && entry?.category === 'watchtower' && site.biome === 'desert' && requestedTurn === 0;
+  const role = exactTownLookout ? 'watchtower-lookout' : auxiliary ? 'auxiliary' : tradeShop ? 'commerce' : classRole ??
     ((townTradeProbe || institutionProbe) && isSettlementSizeEligible(classification, entry?.size) ?
       townTradeProbe ? 'optional-trade' : 'optional-institution' : undefined);
   const reviewedHome = role === 'housing' && homeReport?.results.find(row => row.canonicalId === canonicalId && row.sourceVersion === source?.version);
   if (!source || entry?.biome !== site.biome || !(serviceReport ? eligibleScopedService :
     villageHomeOption ? reviewedHome && ['small', 'medium'].includes(entry.size) :
-      townModuleProbe ? role === 'craft' && isSettlementSizeEligible(classification, entry.size) :
+      townModuleProbe ? (role === 'craft' || exactTownLookout) && isSettlementSizeEligible(classification, entry.size) :
         (villageInstitutionProbe || villageGeneralStoreProbe ? isSettlementSizeEligible(classification, entry.size) : ['medium', 'large'].includes(entry.size)) && role)) {
     const result = { canonicalId, state: 'catalog-scope-refusal', biome: entry?.biome, size: entry?.size };
     results.push(result);
