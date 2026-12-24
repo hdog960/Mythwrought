@@ -16,6 +16,7 @@ import {generatedTreeClearanceView,isPrestigeHillTreeContact,planGeneratedTreeCl
 import {inspectTerrainPreparationCell,inspectPrestigeOrdinaryCaveAdjacentCut,inspectPrestigeOrdinaryCaveFill,inspectTemperateGrove,inspectSettlementVegetation,inspectSnowHillCutCell,inspectSnowHillFillCell} from './terrain-preparation-protection.mjs';
 import {planPrestigeHillBrush,maxPrestigeBrushEdits} from './prestige-hill-brush.mjs';
 import {prestigeBearingGapView} from './prestige-bearing-gap.mjs';
+import {inspectExactTradePlotApproaches} from './village-plot.mjs';
 
 const issued=new WeakMap(),js=JSON.stringify,key=at=>at.join(',');
 const fail=(reason,at)=>({ok:false,reason,at});
@@ -121,14 +122,19 @@ function derive(world,input){
      return plain.ok||Boolean(grove&&grove.inspectFill(at).ok)||inspectPrestigeOrdinaryCaveFill(view,at,{reservedAt}).ok?'clear':'protected';}});
  if(!brush.ok)return brush;
  if(!brush.edits.length&&!excavation.cuts.length||brush.edits.length+trees.cells.length+excavation.cuts.length>maxPrestigeBrushEdits)return fail('invalid-theater-hill-work');
- let merchantGrade,raised=prestigeBearingGapView(view,brush.edits.map(e=>({at:e.at,fill:e.state.id})));
+ let merchantGrade,institutionGrade,raised=prestigeBearingGapView(view,brush.edits.map(e=>({at:e.at,fill:e.state.id})));
  if(input.merchant){
    const grade=planMerchantExteriorRamps(world,raised,site,{pose,contract,reservedAt,current,existingFills:brush.edits});
    if(!grade.ok)return grade;
    if(brush.edits.length+excavation.cuts.length+trees.cells.length+grade.rows.length>maxPrestigeBrushEdits)return fail('merchant-road-grade-budget');
    brush.edits.push(...grade.rows);raised=grade.view;merchantGrade={courses:grade.courses,addedRows:grade.rows.length};
  }
- if(input.exteriorGrade){
+ if(input.institution&&input.autoExteriorRamp&&!input.merchant){
+   const grade=planAutomaticInstitutionExteriorRamp(world,raised,site,{pose,contract,reservedAt,current,existingFills:brush.edits});
+   if(grade.ok&&grade.rows.length&&brush.edits.length+excavation.cuts.length+trees.cells.length+grade.rows.length<=maxPrestigeBrushEdits){
+     brush.edits.push(...grade.rows);raised=grade.view;institutionGrade={courses:grade.courses,addedRows:grade.rows.length};
+   }
+ } if(input.exteriorGrade){
    const {course,facing}=input.exteriorGrade,entry=contract.entrances[0];
    const [ex,ez]=orientFoundationContact(entry.at[0],entry.at[2],w,d,pose.turns);
    const expectedFacing=['north','east','south','west'][pose.turns];
@@ -141,7 +147,7 @@ function derive(world,input){
    if(brush.edits.length+excavation.cuts.length+trees.cells.length+grade.rows.length>maxPrestigeBrushEdits)return fail('institution-grade-budget');
    const {proofs:localProofs,...serializableTrees}=trees;return {ok:true,rows:{trees:serializableTrees,cuts:excavation.cuts,brush:{...brush,edits:[...brush.edits,...grade.rows]},roadCourse:course},view:grade.view};
  }
- const {proofs:localProofs,...serializableTrees}=trees;return {ok:true,rows:{trees:serializableTrees,brush,...(input.institution&&{cuts:excavation.cuts}),...(merchantGrade&&{merchantGrade})},view:raised};
+ const {proofs:localProofs,...serializableTrees}=trees;return {ok:true,rows:{trees:serializableTrees,brush,...(input.institution&&{cuts:excavation.cuts}),...(merchantGrade&&{merchantGrade}),...(institutionGrade&&{institutionGrade})},view:raised};
 }
 
 // Both the original adjacent pair and exact opposite exterior gatehouse thresholds may
@@ -212,7 +218,7 @@ function prepareHill(world,input,institution,merchantSource){
  if(mountainMerchant?probes.some(at=>!mountainMerchantContactInScope(site,merchantSource,contract,[x,z],at)):!lanes||probes.some(at=>!Array.isArray(at)||at.length!==3||
    !at.every(Number.isSafeInteger)||institution&&(ordinaryInstitutionHillProbeCeiling(contract,pose,at[0],at[2])??-Infinity)<at[1]||!lanes.has([at[0],at[2]].join(','))&&
    !(at[0]>=x-1&&at[0]<x+width+1&&at[2]>=z-1&&at[2]<z+depth+1)))return fail('unrelated-theater-hill-canopy');
- const selected={...structuredClone({scope,before,site,pose,contract,probes,beforeSha256:input.beforeSha256,exteriorGrade:institution?input.exteriorGrade:undefined}),reservedAt,current,institution,merchant:Boolean(merchantSource)};
+ const selected={...structuredClone({scope,before,site,pose,contract,probes,beforeSha256:input.beforeSha256,exteriorGrade:institution?input.exteriorGrade:undefined,autoExteriorRamp:institution&&input.autoExteriorRamp===true}),reservedAt,current,institution,merchant:Boolean(merchantSource)};
  const r=derive(world,selected);if(!r.ok)return r;
  const proof=Object.freeze({schema:'ordinary-theater-native-hill-v1'});
  issued.set(proof,{input:selected,rows:js(r.rows)});
@@ -270,7 +276,7 @@ export function planInstitutionExteriorGrade(world,view,site,{course,facing,rese
     typeof reservedAt!=='function'||typeof current!=='function'||course.some(p=>!Array.isArray(p)||p.length!==3||!p.every(Number.isSafeInteger)))
    return fail('invalid-institution-exterior-grade');
  const owned=new Map(existingFills.map(r=>[key(r.at),r]));
- const rows=[],wet=new Map(),surface=site.biome==='mountain'?402:405,subsoil=site.biome==='mountain'?400:403;
+ const rows=[],wet=new Map(),[surface,subsoil]=({mountain:[402,400],snow:[272,278],temperate:[1,3],'enchanted-forest':[405,403]})[site.biome];
  for(let i=1;i<course.length;i++){
    const [x,feet,z]=course[i],prior=course[i-1],at=[x,feet-1,z];
    if(!current()||x-prior[0]!==delta[0]||z-prior[2]!==delta[1]||Math.abs(feet-prior[1])>1||reservedAt(...at)!==false)
@@ -312,7 +318,7 @@ export function planInstitutionExteriorGrade(world,view,site,{course,facing,rese
        if(existing?.prior===BLOCK.AIR&&[surface,subsoil].includes(existing.state.id)&&view.get(...at)===existing.state.id)continue;
        return fail('institution-road-foreign-projection',at);
      }
-     const standard=inspectTerrainPreparationCell(world,at,'fill',{reservedAt});
+     const standard=site.biome==='snow'?inspectSnowHillFillCell(world,at,{reservedAt}):inspectTerrainPreparationCell(world,at,'fill',{reservedAt});
      const check=standard.ok?standard:inspectPrestigeOrdinaryCaveFill(world,at,{reservedAt});
      if(!check.ok)return fail(check.reason,check.at??at);
      rows.push({at,prior:BLOCK.AIR,state:{id:y===feet-1?surface:subsoil,rotation:0}});
@@ -386,4 +392,37 @@ function planMerchantExteriorRamps(world,view,site,{pose,contract,reservedAt,cur
  }
  if(!verifyPavedVillageConnections(projected,courses).ok)return fail('merchant-exterior-ramp-not-bidirectional');
  return {ok:true,rows,view:projected,courses};
+}
+
+/** Source-authenticated ordinary hill fallback: extend only a failed downhill
+ * approach to an actual natural landing. No terrain mutation or broad waiver. */
+export function planAutomaticInstitutionExteriorRamp(world,view,site,{pose,contract,reservedAt,current,existingFills=[]}){
+ if(pose.turns!==0)return fail('institution-auto-grade-unsupported-turn');
+ let projected=view;const all=[],courses=[];
+ const failures=[],approaches=inspectExactTradePlotApproaches(projected,site,contract,pose,{isReserved:()=>false,onApproachRefusal:r=>failures.push(r)});
+ if(!approaches)return fail('institution-auto-grade-no-exact-approaches');
+ for(const failure of failures){
+  if(!current()||failure.reason!=='road-grade'||failure.fromY>=failure.previousY)return fail('institution-auto-grade-not-downhill',failure.at);
+  const prior=failure.route.at(-1),[x,feet,z]=prior??[],delta={north:[0,-1],east:[1,0],south:[0,1],west:[-1,0]}[failure.anchor.facing];
+  if(!delta||!prior)return fail('institution-auto-grade-no-previous-tread',failure.at);
+  const start=readSettlementPlotBearing(projected,x,z,site.biome);
+  if(!start||start.water||start.topY+1!==feet)return fail('institution-auto-grade-previous-tread-unverified',prior);
+  const cols=[{at:prior,feet,clear:true}],dx=delta[0],dz=delta[1];let chosen;
+  for(let i=1;i<=8&&current();i++){
+   const a=x+dx*i,b=z+dz*i,p=readSettlementPlotBearing(projected,a,b,site.biome),old=readSettlementPlotBearing(world,a,b,site.biome);
+   if(!p||p.water||reservedAt(a,p.topY,b)!==false||settlementCellProtected(world,a,p.topY,b))break;
+   cols.push({at:[a,p.topY+1,b],feet:p.topY+1,clear:true});
+   if(i<2||!old||old.water||old.topY!==p.topY||old.id!==p.id)continue;
+   const heights=merchantGradeProfile(cols);
+   if(!heights||heights.slice(1,-1).some((h,j)=>h===cols[j+1].feet))continue;
+   const course=cols.map((c,j)=>[c.at[0],heights[j],c.at[2]]);
+   const grade=planInstitutionExteriorGrade(world,projected,site,{course,facing:failure.anchor.facing,reservedAt,current,existingFills:[...existingFills,...all]});
+   if(grade.ok){chosen={...grade,course};break;}
+  }
+  if(!chosen)return fail('institution-auto-grade-no-natural-landing',failure.at);
+  projected=chosen.view;all.push(...chosen.rows);courses.push(chosen.course);
+ }
+ const after=inspectExactTradePlotApproaches(projected,site,contract,pose,{isReserved:()=>false});
+ if(!after||after.some(a=>a.route.length<5)||!verifyPavedVillageConnections(projected,courses).ok)return fail('institution-auto-grade-still-unwalkable');
+ return {ok:true,rows:all,view:projected,courses};
 }

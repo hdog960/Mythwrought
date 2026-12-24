@@ -820,12 +820,12 @@ for (const canonicalId of ids) {
           const probe=readOrdinaryInstitutionHillTreeProbe(world,site.biome,contract,pose,a,c);
           if(probe)probes.push(probe);
         }
-        const merchant=villageGeneralStoreProbe&&generalSource?.biome==="temperate"; const proof=await (merchant?prepareOrdinaryMerchantHill:prepareOrdinaryInstitutionHill)(world,{scope,before:serialized,beforeSha256,site,pose,contract,blueprint,probes,reservedAt,current});
+        const merchant=villageGeneralStoreProbe&&generalSource?.biome==="temperate"; const proof=await (merchant?prepareOrdinaryMerchantHill:prepareOrdinaryInstitutionHill)(world,{scope,before:serialized,beforeSha256,site,pose,contract,blueprint,probes,reservedAt,current,autoExteriorRamp:turns===0&&!merchant});
         if(!proof.ok){institutionHillRefusals.push({pose,reason:proof.reason,at:proof.at});continue;}
-        if(exactVillageGatehouse)console.log(JSON.stringify({gatehouseApproaches:inspectExactTradePlotApproaches(proof.view,site,contract,pose,{isReserved:outsideSearch,onApproachRefusal:row=>console.log(JSON.stringify({gatehouseApproachRefusal:row,pose}))})}));
+        if(exactVillageGatehouse||process.env.MW_INSTITUTION_ROAD_TRACE==="1")console.log(JSON.stringify({gatehouseApproaches:inspectExactTradePlotApproaches(proof.view,site,contract,pose,{isReserved:outsideSearch,onApproachRefusal:row=>console.log(JSON.stringify({gatehouseApproachRefusal:row,pose}))})}));
         const scan=scanHearthPlot(proof.view,site,contract,planBuildingPlacement,classification,{
           centers:[[cx,pose.origin[1],cz]],radius:1,stride:1,tradeApproach:true,isReserved:outsideSearch,screenPose:screenMaterialBudget,
-          ...(exactVillageGatehouse&&{adaptEntranceTerrain:true}),
+          adaptEntranceTerrain:true,
           screenFoundation:(a,c,t)=>a===x&&c===z&&t===turns?undefined:'different-hill-pose',
           acceptPlacement(candidate){
             if(JSON.stringify(candidate.plan.origin)!==JSON.stringify(pose.origin))return 'changed-hill-base';
@@ -851,7 +851,7 @@ for (const canonicalId of ids) {
       else {
         merchantHillMeasurement={trees:proof.rows.trees.cells.length,cuts:proof.rows.cuts.length,brush:proof.rows.brush.edits.length,grade:proof.rows.merchantGrade};
         if(retainedMerchantHill){assert.deepEqual(pose.origin,retainedMerchantHill.origin);assert.deepEqual(merchantHillMeasurement,retainedMerchantHill.measurement);}
-        if(exactVillageGatehouse)console.log(JSON.stringify({gatehouseApproaches:inspectExactTradePlotApproaches(proof.view,site,contract,pose,{isReserved:outsideSearch,onApproachRefusal:row=>console.log(JSON.stringify({gatehouseApproachRefusal:row,pose}))})}));
+        if(exactVillageGatehouse||process.env.MW_INSTITUTION_ROAD_TRACE==="1")console.log(JSON.stringify({gatehouseApproaches:inspectExactTradePlotApproaches(proof.view,site,contract,pose,{isReserved:outsideSearch,onApproachRefusal:row=>console.log(JSON.stringify({gatehouseApproachRefusal:row,pose}))})}));
         const scan=scanHearthPlot(proof.view,site,contract,planBuildingPlacement,classification,{centers:[[surveySite.center[0],selection.baseY,surveySite.center[2]]],radius:1,stride:1,tradeApproach:true,isReserved:outsideSearch,screenPose:screenMaterialBudget,screenFoundation:(a,b,t)=>a===x&&b===z&&t===0?undefined:'different-merchant-hill-pose',acceptPlacement(candidate){if(JSON.stringify(candidate.plan.origin)!==JSON.stringify(pose.origin))return 'different-merchant-hill-height';promising.push(candidate);hillProofs.set(candidate,{proof:proof.proof,current,dimensions:contract.dimensions,merchant:true,merchantGrade:proof.rows.merchantGrade});return true;}});
         let step;do{step=scan.next();}while(!step.done&&current());
         if(!promising.length)institutionHillRefusals.push({pose,selection,reason:'no-projected-merchant-native-fit',refusals:step.done?step.value.refusals:null});

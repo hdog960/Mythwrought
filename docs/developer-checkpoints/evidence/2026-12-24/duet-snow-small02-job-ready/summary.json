@@ -1,0 +1,569 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1775983142,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1775983142:-13:-21",
+    "classification": "village",
+    "biome": "snow",
+    "center": [
+      -9720,
+      11,
+      -15744
+    ],
+    "radius": 16,
+    "minY": 9,
+    "maxY": 12,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      272
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 70,
+  "terrainCenter": [
+    -9856,
+    -16000
+  ],
+  "villageInstitutionProbe": true,
+  "archiveReads": 0,
+  "transferReads": 1,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r4:schoolhouse:snow:small:02",
+      "sourceVersion": "9b673919b476bc79a71cd90a73a317b7327bbb5cc8b5bc397e30edcc05bdae3e",
+      "role": "optional-institution",
+      "state": "native-placement",
+      "centers": 0,
+      "attempts": 0,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {},
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          -9884,
+          9,
+          -16028
+        ],
+        "turns": 0,
+        "foundations": 0,
+        "stageSha256": "ad39d55ef53be5aac34545563532f7d2b1f56e989ab5b77064be3d91223a79fc",
+        "mountedEntrances": [
+          {
+            "at": [
+              -9855,
+              11,
+              -16027
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "kind": "classroom",
+              "entranceToRoom": 33,
+              "forward": 33,
+              "reverse": 33
+            },
+            {
+              "kind": "shared-study",
+              "entranceToRoom": 41,
+              "forward": 41,
+              "reverse": 41
+            },
+            {
+              "kind": "teacher-area",
+              "entranceToRoom": 8,
+              "forward": 8,
+              "reverse": 8
+            },
+            {
+              "kind": "snow-science-experiment",
+              "entranceToRoom": 60,
+              "forward": 60,
+              "reverse": 60
+            },
+            {
+              "kind": "winter-stove-maintenance",
+              "entranceToRoom": 63,
+              "forward": 63,
+              "reverse": 63
+            },
+            {
+              "kind": "snow-map-and-rescue",
+              "entranceToRoom": 35,
+              "forward": 35,
+              "reverse": 35
+            }
+          ],
+          "fixtures": [
+            {
+              "at": [
+                -9852,
+                12,
+                -16026
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -9852,
+                12,
+                -16023
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -9877,
+                12,
+                -16022
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -9871,
+                12,
+                -16022
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -9865,
+                12,
+                -16022
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -9882,
+                12,
+                -16021
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -9882,
+                12,
+                -16018
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -9882,
+                12,
+                -16015
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -9882,
+                12,
+                -16012
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -9846,
+                12,
+                -16012
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -9840,
+                12,
+                -16012
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -9834,
+                12,
+                -16012
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -9852,
+                12,
+                -16011
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -9830,
+                12,
+                -16010
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -9852,
+                12,
+                -16008
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -9830,
+                12,
+                -16007
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -9882,
+                12,
+                -16004
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -9883,
+                12,
+                -16001
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -9883,
+                12,
+                -15998
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -9873,
+                12,
+                -15996
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -9830,
+                12,
+                -15995
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -9872,
+                12,
+                -15993
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -9883,
+                12,
+                -15990
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -9829,
+                12,
+                -15987
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -9829,
+                12,
+                -15984
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -9850,
+                12,
+                -15982
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -9877,
+                12,
+                -15980
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -9851,
+                12,
+                -15979
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -9877,
+                12,
+                -15976
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -9836,
+                12,
+                -15976
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -9877,
+                12,
+                -15975
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -9871,
+                12,
+                -15972
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -9865,
+                12,
+                -15972
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -9859,
+                12,
+                -15972
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -9853,
+                12,
+                -15972
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -9847,
+                12,
+                -15972
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -9846,
+                11,
+                -16003
+              ],
+              "id": 171
+            },
+            {
+              "at": [
+                -9863,
+                11,
+                -15989
+              ],
+              "id": 172
+            }
+          ]
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:1775983142:-13:-21",
+            "seed": 1775983142,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "village",
+          "plot": {
+            "canonicalId": "r4:schoolhouse:snow:small:02",
+            "sourceVersion": "9b673919b476bc79a71cd90a73a317b7327bbb5cc8b5bc397e30edcc05bdae3e",
+            "origin": [
+              -9884,
+              9,
+              -16028
+            ],
+            "turns": 0
+          },
+          "contractSha256": "c66bccf50d17e73d67c776fdf3082ecbfdf2f91367902dbb5136885275b2912a",
+          "placementSha256": "ad39d55ef53be5aac34545563532f7d2b1f56e989ab5b77064be3d91223a79fc",
+          "mountedImageSha256": "73759ad112968e087b535977f53500506adf15308cda5bae2bb6685ba7971678",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                -9855,
+                11,
+                -16027
+              ],
+              "facing": "north"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": -9855,
+              "feet": 6,
+              "z": -16032
+            },
+            "approachRoadEnd": {
+              "x": -9855,
+              "feet": 6,
+              "z": -16032
+            },
+            "course": [
+              {
+                "x": -9855,
+                "feet": 6,
+                "z": -16032
+              },
+              {
+                "x": -9854.9,
+                "feet": 6,
+                "z": -16032
+              },
+              {
+                "x": -9854.9,
+                "feet": 7,
+                "z": -16031
+              },
+              {
+                "x": -9854.9,
+                "feet": 8,
+                "z": -16030
+              },
+              {
+                "x": -9854.9,
+                "feet": 9,
+                "z": -16029
+              },
+              {
+                "x": -9854.9,
+                "feet": 10,
+                "z": -16028
+              },
+              {
+                "x": -9854.9,
+                "feet": 11,
+                "z": -16027
+              },
+              {
+                "x": -9855,
+                "feet": 11,
+                "z": -16026
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 184,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "53ca024d2cd922980325452106fdaa94d143cda8901a700dba5e4723c5696ec8"
+        },
+        "institutionRoad": {
+          "end": [
+            -9858,
+            5,
+            -16033
+          ],
+          "counts": {
+            "no-bearing": 1
+          },
+          "course": [
+            [
+              -9855,
+              6,
+              -16032
+            ],
+            [
+              -9855,
+              5,
+              -16033
+            ],
+            [
+              -9856,
+              5,
+              -16033
+            ],
+            [
+              -9857,
+              5,
+              -16033
+            ],
+            [
+              -9858,
+              5,
+              -16033
+            ]
+          ],
+          "retainedStart": null
+        },
+        "pavedStageSha256": "53ca024d2cd922980325452106fdaa94d143cda8901a700dba5e4723c5696ec8"
+      }
+    }
+  ],
+  "worldMilliseconds": 5662,
+  "sourcePlacementStage": {
+    "scope": {
+      "site": "civ:surface-v1:1775983142:16:26",
+      "seed": 1775983142,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "archiveSha256": "ece39f4b43870ab1f3ce008d5bd3af7e3d1ffb458618ee4f8628a095bdc43dbf",
+    "slot": "before"
+  },
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 27411
+}

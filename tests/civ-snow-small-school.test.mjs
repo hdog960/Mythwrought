@@ -7,6 +7,7 @@ import {originalInstitutionPlacement} from '../src/civilization/original-institu
 // Snow small school 02: Builder adcdef73 master-builder/session17-wave4-aperture-repairs.mjs blob d4b3e676, 56x18x57.
 const plot={canonicalId:'r4:schoolhouse:snow:small:02',sourceVersion:'9b673919b476bc79a71cd90a73a317b7327bbb5cc8b5bc397e30edcc05bdae3e',turns:0};
 const forest={canonicalId:'r4:schoolhouse:enchanted-forest:small:01',sourceVersion:'85422b7bcd62719e399c2e62ba3b4658f3cb3d24b6c4d954eec07b13d50f129f',turns:0};
+const mountain={canonicalId:'r4:schoolhouse:mountain:medium:01',sourceVersion:'adffae368d2c4e24e88eb1bee281a09adf53d1f180359c012b54f9694df22e20',turns:0};
 const sha=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
 const evidence=new URL('../docs/developer-checkpoints/evidence/2026-12-24/schoolhouse-snow-small-02/'+plot.sourceVersion+'.json',import.meta.url);
 test('Snow small school 02 opens only on its exact version, biome and stock turns',()=>{
@@ -43,6 +44,20 @@ test('Forest small school 01 opens only on its exact version, biome and stock tu
  const nav=new Set(blueprint.navigation.filter(n=>n.mode==='walk').map(n=>n.at.join(',')));
  // Open hall: south from the teacher area, then west to the classroom; no door on the way.
  const course=[...Array(5)].map((_,i)=>[24,2,5+i]).concat([...Array(15)].map((_,i)=>[23-i,2,9]));
+ assert.deepEqual([course[0],course.at(-1)],[blueprint.spaces.find(s=>s.kind==='teacher-area').access,blueprint.spaces.find(s=>s.kind==='classroom').access]);
+ assert(course.every(p=>nav.has(p.join(','))));
+ assert(!blueprint.openings.some(o=>o.kind!=='window'&&course.some(p=>p.join(',')===o.at.join(','))));
+});
+test('Mountain medium school 01 opens only on its exact version and keeps its open-hall course',()=>{
+ for(const turns of [0,1,2,3]) assert.equal(registeredSchoolFor({...mountain,turns}),true);
+ assert.equal(registeredSchoolFor({...mountain,sourceVersion:forest.sourceVersion}),false);
+ assert.deepEqual([registeredSchoolSource(mountain)?.biome,registeredSchoolSource(mountain)?.size],['mountain','medium']);
+ assert.equal(registeredSchoolSource(mountain)?.placementContractSha256,'9c7e42951133ec965e404e3cb86046fca21303e9f0f6e788f838afe0883f1a39');
+ const blueprint=JSON.parse(readFileSync(new URL('../docs/developer-checkpoints/evidence/2026-12-24/schoolhouse-mountain-medium-01/'+mountain.sourceVersion+'.json',import.meta.url)));
+ assert.equal(sha(blueprint),mountain.sourceVersion);
+ assert.equal(sha(originalInstitutionPlacement(blueprint,mountain.sourceVersion).placement),'9594e78d77bd0f0f79a12fb07634468535e1ddf0d92e2058ee8d4b1c2145247d');
+ const nav=new Set(blueprint.navigation.filter(n=>n.mode==='walk').map(n=>n.at.join(',')));
+ const course=[...Array(10)].map((_,i)=>[21,2,6+i]).concat([...Array(11)].map((_,i)=>[20-i,2,15]));
  assert.deepEqual([course[0],course.at(-1)],[blueprint.spaces.find(s=>s.kind==='teacher-area').access,blueprint.spaces.find(s=>s.kind==='classroom').access]);
  assert(course.every(p=>nav.has(p.join(','))));
  assert(!blueprint.openings.some(o=>o.kind!=='window'&&course.some(p=>p.join(',')===o.at.join(','))));
