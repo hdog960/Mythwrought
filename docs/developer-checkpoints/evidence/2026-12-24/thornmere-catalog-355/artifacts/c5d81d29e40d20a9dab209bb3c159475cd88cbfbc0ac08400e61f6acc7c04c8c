@@ -1,0 +1,680 @@
+{
+  "ok": true,
+  "metrics": {
+    "poses": 3,
+    "columns": 1798,
+    "bearingRequests": 155732,
+    "supported": 3,
+    "scored": 5,
+    "checks": 1,
+    "waterColumns": 2852,
+    "refusals": {},
+    "forestTreeSurvey": {
+      "nativeProofs": 28,
+      "proofReuses": 105
+    },
+    "detour": {
+      "natural": 0,
+      "scored": 0,
+      "checks": 0
+    },
+    "coarseParcelRefusals": 742,
+    "coarseParcelSurvivors": 1659,
+    "sampledColumns": 629,
+    "sampleSurvivors": 1659,
+    "sparseRankedPoses": 1659,
+    "sparseUnvisitedPoses": 0,
+    "supportSamples": [
+      {
+        "x": -4260,
+        "z": 7264,
+        "min": 5,
+        "max": 9,
+        "front": 7,
+        "landing": 7,
+        "lowest": 6,
+        "highest": 7
+      },
+      {
+        "x": -4248,
+        "z": 7255,
+        "min": 5,
+        "max": 9,
+        "front": 6,
+        "landing": 6,
+        "lowest": 5,
+        "highest": 6
+      },
+      {
+        "x": -4260,
+        "z": 7263,
+        "min": 5,
+        "max": 9,
+        "front": 7,
+        "landing": 7,
+        "lowest": 6,
+        "highest": 7
+      }
+    ],
+    "rankMs": 5773,
+    "caveRepairColumns": 0,
+    "brushHintColumns": 0,
+    "rankTranches": 1,
+    "receiverMs": 8675
+  },
+  "planSha256": "88a0cecfc7089ec0286e885eb190178c25149a7baf43b079eaf6aa3ab8f8f435",
+  "workers": [
+    {
+      "contract": {
+        "key": "thornmere-bath-attendant",
+        "canonicalId": "r1:bathhouse:enchanted-forest:medium:002",
+        "sourceVersion": "6591bf3a2e87c9c37e856c3dad66b29e32ed7d7f2580cebbe77ea75999e1d694",
+        "biome": "enchanted-forest",
+        "extents": {
+          "x": 39,
+          "z": 42
+        },
+        "building": "Thornmere Petal-Court Baths",
+        "displayName": "Thornmere Bath Attendant",
+        "occupation": "bath-attendant",
+        "publicShift": 0,
+        "publicService": "bathhouse",
+        "turns": 0,
+        "floor": 3,
+        "publicCell": [
+          22,
+          1,
+          4
+        ],
+        "routeOffset": [
+          [
+            20.5,
+            1,
+            6.5
+          ],
+          [
+            21.5,
+            1,
+            6.5
+          ],
+          [
+            21.5,
+            1,
+            5.5
+          ]
+        ],
+        "fixtures": [
+          {
+            "at": [
+              22,
+              1,
+              5
+            ],
+            "block": 4,
+            "orientation": 0
+          }
+        ],
+        "intents": {
+          "travel": [
+            "walk-to-bath-book",
+            "return-to-ritual-entry"
+          ],
+          "rest": [
+            "attend-bath-book",
+            "attend-ritual-entry"
+          ]
+        }
+      },
+      "route": [
+        [
+          -4239.5,
+          8,
+          7269.5
+        ],
+        [
+          -4238.5,
+          8,
+          7269.5
+        ],
+        [
+          -4238.5,
+          8,
+          7268.5
+        ]
+      ],
+      "publicCell": [
+        -4238,
+        8,
+        7267
+      ]
+    }
+  ],
+  "pairSha256": "04cb7af850716a08a326ce2ea8e6904b12ea709471ec0c281a06966964607815",
+  "proposal": {
+    "kind": "mythwrought.settlement-prestige.v1",
+    "scope": {
+      "site": "civ:surface-v1:1417612859:-6:9",
+      "seed": 1417612859,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "beforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+    "original": {
+      "canonicalId": "r1:bathhouse:enchanted-forest:medium:002",
+      "sourceVersion": "6591bf3a2e87c9c37e856c3dad66b29e32ed7d7f2580cebbe77ea75999e1d694"
+    },
+    "pose": {
+      "origin": [
+        -4260,
+        7,
+        7263
+      ],
+      "turns": 0
+    },
+    "road": {
+      "route": [
+        [
+          -4240,
+          7,
+          7260
+        ],
+        [
+          -4240,
+          7,
+          7259
+        ],
+        [
+          -4240,
+          7,
+          7258
+        ],
+        [
+          -4240,
+          7,
+          7257
+        ],
+        [
+          -4240,
+          7,
+          7256
+        ]
+      ],
+      "cells": [
+        {
+          "at": [
+            -4240,
+            6,
+            7259
+          ],
+          "prior": 403,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            -4240,
+            6,
+            7258
+          ],
+          "prior": 403,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            -4240,
+            6,
+            7257
+          ],
+          "prior": 403,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        }
+      ]
+    },
+    "approach": [
+      [
+        -4240,
+        7,
+        7262
+      ],
+      [
+        -4240,
+        7,
+        7261
+      ],
+      [
+        -4240,
+        7,
+        7260
+      ]
+    ],
+    "forestTreeContacts": [
+      [
+        -4259,
+        16,
+        7283
+      ],
+      [
+        -4258,
+        16,
+        7283
+      ],
+      [
+        -4255,
+        17,
+        7276
+      ],
+      [
+        -4254,
+        17,
+        7276
+      ],
+      [
+        -4254,
+        16,
+        7283
+      ],
+      [
+        -4254,
+        14,
+        7292
+      ],
+      [
+        -4253,
+        19,
+        7276
+      ],
+      [
+        -4253,
+        16,
+        7283
+      ],
+      [
+        -4253,
+        15,
+        7292
+      ],
+      [
+        -4252,
+        17,
+        7276
+      ],
+      [
+        -4252,
+        18,
+        7283
+      ],
+      [
+        -4252,
+        14,
+        7290
+      ],
+      [
+        -4252,
+        15,
+        7291
+      ],
+      [
+        -4252,
+        15,
+        7292
+      ],
+      [
+        -4252,
+        15,
+        7293
+      ],
+      [
+        -4252,
+        14,
+        7294
+      ],
+      [
+        -4251,
+        17,
+        7276
+      ],
+      [
+        -4251,
+        16,
+        7283
+      ],
+      [
+        -4251,
+        15,
+        7292
+      ],
+      [
+        -4250,
+        16,
+        7283
+      ],
+      [
+        -4250,
+        14,
+        7292
+      ],
+      [
+        -4248,
+        15,
+        7275
+      ],
+      [
+        -4247,
+        15,
+        7275
+      ],
+      [
+        -4247,
+        12,
+        7293
+      ],
+      [
+        -4246,
+        15,
+        7266
+      ],
+      [
+        -4246,
+        17,
+        7275
+      ],
+      [
+        -4246,
+        13,
+        7293
+      ],
+      [
+        -4245,
+        17,
+        7266
+      ],
+      [
+        -4245,
+        15,
+        7275
+      ],
+      [
+        -4245,
+        15,
+        7283
+      ],
+      [
+        -4245,
+        12,
+        7291
+      ],
+      [
+        -4245,
+        13,
+        7292
+      ],
+      [
+        -4245,
+        13,
+        7293
+      ],
+      [
+        -4245,
+        13,
+        7294
+      ],
+      [
+        -4245,
+        12,
+        7295
+      ],
+      [
+        -4244,
+        15,
+        7266
+      ],
+      [
+        -4244,
+        15,
+        7275
+      ],
+      [
+        -4244,
+        15,
+        7283
+      ],
+      [
+        -4244,
+        13,
+        7293
+      ],
+      [
+        -4243,
+        15,
+        7266
+      ],
+      [
+        -4243,
+        17,
+        7283
+      ],
+      [
+        -4243,
+        6,
+        7287
+      ],
+      [
+        -4243,
+        12,
+        7293
+      ],
+      [
+        -4242,
+        15,
+        7283
+      ],
+      [
+        -4242,
+        19,
+        7287
+      ],
+      [
+        -4241,
+        15,
+        7283
+      ],
+      [
+        -4241,
+        19,
+        7286
+      ],
+      [
+        -4241,
+        19,
+        7287
+      ],
+      [
+        -4241,
+        19,
+        7288
+      ],
+      [
+        -4240,
+        19,
+        7287
+      ],
+      [
+        -4240,
+        19,
+        7288
+      ],
+      [
+        -4240,
+        12,
+        7293
+      ],
+      [
+        -4239,
+        13,
+        7269
+      ],
+      [
+        -4239,
+        6,
+        7287
+      ],
+      [
+        -4239,
+        13,
+        7293
+      ],
+      [
+        -4238,
+        14,
+        7269
+      ],
+      [
+        -4238,
+        12,
+        7291
+      ],
+      [
+        -4238,
+        13,
+        7292
+      ],
+      [
+        -4238,
+        13,
+        7293
+      ],
+      [
+        -4238,
+        13,
+        7294
+      ],
+      [
+        -4238,
+        12,
+        7295
+      ],
+      [
+        -4237,
+        13,
+        7267
+      ],
+      [
+        -4237,
+        14,
+        7268
+      ],
+      [
+        -4237,
+        14,
+        7269
+      ],
+      [
+        -4237,
+        14,
+        7270
+      ],
+      [
+        -4237,
+        13,
+        7271
+      ],
+      [
+        -4236,
+        14,
+        7269
+      ],
+      [
+        -4235,
+        13,
+        7269
+      ],
+      [
+        -4231,
+        14,
+        7278
+      ],
+      [
+        -4231,
+        13,
+        7279
+      ],
+      [
+        -4230,
+        14,
+        7284
+      ],
+      [
+        -4229,
+        15,
+        7284
+      ],
+      [
+        -4228,
+        14,
+        7282
+      ],
+      [
+        -4228,
+        15,
+        7283
+      ],
+      [
+        -4228,
+        15,
+        7284
+      ],
+      [
+        -4228,
+        15,
+        7285
+      ],
+      [
+        -4228,
+        14,
+        7286
+      ],
+      [
+        -4227,
+        15,
+        7284
+      ],
+      [
+        -4226,
+        14,
+        7284
+      ],
+      [
+        -4240,
+        13,
+        7258
+      ]
+    ]
+  },
+  "seed": 1417612859,
+  "region": [
+    -6,
+    9
+  ],
+  "searchCenter": [
+    -4224,
+    7296
+  ],
+  "siteSha256": "873905aa303e8aa852ded3d67f2ab49e6e8764c3ce1b9202e3d13b82dace9347",
+  "beforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+  "source": {
+    "canonicalId": "r1:bathhouse:enchanted-forest:medium:002",
+    "sourceVersion": "6591bf3a2e87c9c37e856c3dad66b29e32ed7d7f2580cebbe77ea75999e1d694",
+    "placementContractSha256": "5ddcea8d1f61fc54a727c6eac81168da6a3994b97374e11efc9017ddf45d1f96"
+  },
+  "milliseconds": 26048,
+  "authority": "detached-only",
+  "jobReady": false,
+  "admitted": false
+}

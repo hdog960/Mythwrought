@@ -1,3 +1,4 @@
+import { originalThornmereBath } from './original-thornmere-bath.mjs';
 const attendant = {
   occupation: 'bath-attendant', publicShift: 0, publicService: 'bathhouse', turns: 0,
   intents: { travel: ['walk-to-bathing-court', 'return-to-bath-shelter'],
@@ -6,6 +7,7 @@ const attendant = {
 
 // The native workday audit derives these positions from the original courts and service rooms.
 export const originalForestBathhouses = [
+  originalThornmereBath,
   {
     ...attendant, key: 'moonfern-pocket-bath-grove', canonicalId: 'r1:bathhouse:enchanted-forest:small:001',
     sourceVersion: '4f7609a69f4f9f20519b03345c9430c5b286373c6e96b71e63c67fd49405ff2f',
