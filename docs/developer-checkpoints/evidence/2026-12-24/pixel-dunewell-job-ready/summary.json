@@ -1,0 +1,445 @@
+{
+  "ok": true,
+  "metrics": {
+    "poses": 6,
+    "columns": 2891,
+    "bearingRequests": 167454,
+    "supported": 5,
+    "scored": 4,
+    "checks": 1,
+    "waterColumns": 4344,
+    "refusals": {
+      "no-dry-paired-tread": 1
+    },
+    "detour": {
+      "natural": 0,
+      "scored": 0,
+      "checks": 0
+    },
+    "coarseParcelRefusals": 1645,
+    "coarseParcelSurvivors": 756,
+    "sampledColumns": 693,
+    "sampleSurvivors": 620,
+    "sparseRankedPoses": 756,
+    "sparseUnvisitedPoses": 0,
+    "supportSamples": [
+      {
+        "x": -417,
+        "z": 11875,
+        "min": 7,
+        "max": 13,
+        "front": 10,
+        "landing": 10,
+        "lowest": 9,
+        "highest": 10
+      },
+      {
+        "x": -415,
+        "z": 11875,
+        "min": 7,
+        "max": 13,
+        "front": 11,
+        "landing": 11,
+        "lowest": 10,
+        "highest": 11
+      },
+      {
+        "x": -411,
+        "z": 11871,
+        "min": 7,
+        "max": 13,
+        "front": 11,
+        "landing": 11,
+        "lowest": 10,
+        "highest": 11
+      }
+    ],
+    "rankMs": 559,
+    "caveRepairColumns": 2,
+    "brushHintColumns": 0,
+    "rankTranches": 1,
+    "receiverMs": 9709
+  },
+  "planSha256": "0f3e4bdf4e53a5c2b41af592e351ed856d7e7c093b74c3acb073b057c1ceae43",
+  "workers": [
+    {
+      "contract": {
+        "key": "dunewell-bath-attendant",
+        "canonicalId": "r1:bathhouse:desert:medium:002",
+        "sourceVersion": "a56fdbfdded5b2d21ec583534f83ab2834b2e908c8ecd55c8bc6626b1d6d40c3",
+        "biome": "desert",
+        "extents": {
+          "x": 61,
+          "z": 62
+        },
+        "building": "Dunewell Three-Cistern Bath Court",
+        "displayName": "Dunewell Three-Cistern Bath Court Attendant",
+        "occupation": "bath-attendant",
+        "publicShift": 0,
+        "publicService": "bathhouse",
+        "turns": 0,
+        "floor": 3,
+        "publicCell": [
+          33,
+          1,
+          6
+        ],
+        "routeOffset": [
+          [
+            21.5,
+            1,
+            12.5
+          ],
+          [
+            22.5,
+            1,
+            12.5
+          ],
+          [
+            23.5,
+            1,
+            12.5
+          ],
+          [
+            24.5,
+            1,
+            12.5
+          ],
+          [
+            25.5,
+            1,
+            12.5
+          ],
+          [
+            26.5,
+            1,
+            12.5
+          ],
+          [
+            27.5,
+            1,
+            12.5
+          ],
+          [
+            28.5,
+            1,
+            12.5
+          ],
+          [
+            29.5,
+            1,
+            12.5
+          ],
+          [
+            30.5,
+            1,
+            12.5
+          ],
+          [
+            31.5,
+            1,
+            12.5
+          ],
+          [
+            32.5,
+            1,
+            12.5
+          ],
+          [
+            33.5,
+            1,
+            12.5
+          ],
+          [
+            33.5,
+            1,
+            11.5
+          ],
+          [
+            33.5,
+            1,
+            10.5
+          ],
+          [
+            34.5,
+            1,
+            10.5
+          ],
+          [
+            34.5,
+            1,
+            9.5
+          ],
+          [
+            34.5,
+            1,
+            8.5
+          ],
+          [
+            34.5,
+            1,
+            7.5
+          ],
+          [
+            34.5,
+            1,
+            6.5
+          ]
+        ],
+        "fixtures": [
+          {
+            "at": [
+              20,
+              1,
+              12
+            ],
+            "asset": "pack4:057",
+            "numericId": 170,
+            "orientation": 0
+          },
+          {
+            "at": [
+              35,
+              1,
+              6
+            ],
+            "asset": "pack4:058",
+            "numericId": 171,
+            "orientation": 0
+          }
+        ],
+        "intents": {
+          "travel": [
+            "walk-to-public-service",
+            "return-to-arrival-fixture"
+          ],
+          "rest": [
+            "attend-public-service",
+            "attend-arrival-fixture"
+          ]
+        }
+      },
+      "route": [
+        [
+          -393.5,
+          11,
+          11887.5
+        ],
+        [
+          -392.5,
+          11,
+          11887.5
+        ],
+        [
+          -391.5,
+          11,
+          11887.5
+        ],
+        [
+          -390.5,
+          11,
+          11887.5
+        ],
+        [
+          -389.5,
+          11,
+          11887.5
+        ],
+        [
+          -388.5,
+          11,
+          11887.5
+        ],
+        [
+          -387.5,
+          11,
+          11887.5
+        ],
+        [
+          -386.5,
+          11,
+          11887.5
+        ],
+        [
+          -385.5,
+          11,
+          11887.5
+        ],
+        [
+          -384.5,
+          11,
+          11887.5
+        ],
+        [
+          -383.5,
+          11,
+          11887.5
+        ],
+        [
+          -382.5,
+          11,
+          11887.5
+        ],
+        [
+          -381.5,
+          11,
+          11887.5
+        ],
+        [
+          -381.5,
+          11,
+          11886.5
+        ],
+        [
+          -381.5,
+          11,
+          11885.5
+        ],
+        [
+          -380.5,
+          11,
+          11885.5
+        ],
+        [
+          -380.5,
+          11,
+          11884.5
+        ],
+        [
+          -380.5,
+          11,
+          11883.5
+        ],
+        [
+          -380.5,
+          11,
+          11882.5
+        ],
+        [
+          -380.5,
+          11,
+          11881.5
+        ]
+      ],
+      "publicCell": [
+        -382,
+        11,
+        11881
+      ]
+    }
+  ],
+  "pairSha256": "231b3a01d18e61b3ef5458d7c6ea7ac93ca1ab02980e9f9fc5182b43e5f5a5f1",
+  "proposal": {
+    "kind": "mythwrought.settlement-prestige.v1",
+    "scope": {
+      "site": "civ:surface-v1:1417612859:-1:15",
+      "seed": 1417612859,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "beforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+    "original": {
+      "canonicalId": "r1:bathhouse:desert:medium:002",
+      "sourceVersion": "a56fdbfdded5b2d21ec583534f83ab2834b2e908c8ecd55c8bc6626b1d6d40c3"
+    },
+    "pose": {
+      "origin": [
+        -415,
+        10,
+        11875
+      ],
+      "turns": 0
+    },
+    "road": {
+      "route": [
+        [
+          -389,
+          11,
+          11872
+        ],
+        [
+          -389,
+          10,
+          11871
+        ],
+        [
+          -389,
+          10,
+          11870
+        ],
+        [
+          -389,
+          10,
+          11869
+        ],
+        [
+          -389,
+          10,
+          11868
+        ]
+      ],
+      "cells": [
+        {
+          "at": [
+            -389,
+            9,
+            11870
+          ],
+          "prior": 258,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            -389,
+            9,
+            11869
+          ],
+          "prior": 258,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        }
+      ]
+    },
+    "approach": [
+      [
+        -389,
+        11,
+        11874
+      ],
+      [
+        -389,
+        11,
+        11873
+      ],
+      [
+        -389,
+        11,
+        11872
+      ]
+    ]
+  },
+  "seed": 1417612859,
+  "region": [
+    -1,
+    15
+  ],
+  "searchCenter": [
+    -384,
+    11904
+  ],
+  "siteSha256": "c51de9a92a33aa39c8cbe1b3da9203c195cd4cec02e37a8bd6965d339ebfdac3",
+  "beforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+  "source": {
+    "canonicalId": "r1:bathhouse:desert:medium:002",
+    "sourceVersion": "a56fdbfdded5b2d21ec583534f83ab2834b2e908c8ecd55c8bc6626b1d6d40c3",
+    "placementContractSha256": "ba8b1d410f9d78c169999a876943ce08218309d1d83427f8a9925d3f3922416c"
+  },
+  "milliseconds": 23170,
+  "authority": "detached-only",
+  "jobReady": false,
+  "admitted": false
+}

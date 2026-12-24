@@ -1,0 +1,26 @@
+{
+  "schema": "pixel.private-bath-role-registration.v1",
+  "id": "r1:bathhouse:desert:medium:002",
+  "version": "a56fdbfdded5b2d21ec583534f83ab2834b2e908c8ecd55c8bc6626b1d6d40c3",
+  "nativePairSha256": "231b3a01d18e61b3ef5458d7c6ea7ac93ca1ab02980e9f9fc5182b43e5f5a5f1",
+  "baseCommit": "24d03e6a6c43a4c7f260b138b645875066ece204",
+  "changes": [
+    {
+      "file": "src/civilization/original-dunewell-bath.mjs",
+      "before": null,
+      "after": "38189caf19f5aacee413a20490bfc2c25092b969cef8eb6606b59b0c6dd12e99"
+    },
+    {
+      "file": "src/civilization/desert-village-workplaces.mjs",
+      "before": "a902341028d4b3133eafca84dda28d0c6f5fa2bbf592a062b7e0eea4b9b34fa0",
+      "after": "633d4d6452fa672f4a495793d628e123770a20cd4be0f5b139843f9a48acbf4c"
+    },
+    {
+      "file": "sw-m5.js",
+      "before": "25efd8f2232056504bab846193f65b96796a1bda43df5a5d8e246ce26d78abd9",
+      "after": "8a3d92135f061a667b7c3b41464678e39ff812b1e44340dfe6efd3d230e6e496"
+    }
+  ],
+  "authority": false,
+  "jobReady": false
+}

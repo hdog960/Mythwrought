@@ -43,7 +43,7 @@ function legacySourceAt(base, [x, y, z], action, allowOrdinaryCaveFill = false, 
   if (!district || typeof district.get !== 'function') return 'unknown-district-source';
   const generated = district.get(x, y, z, legacy);
   if (!knownMaterial(generated)) return 'unknown-district-source';
-  if (generated !== legacy && action === 'fill' && base.suppressesOrdinaryGroveCell?.(x,y,z,district,generated)===true)return null;
+  if (generated !== legacy && (action === 'fill' || action === 'cut') && base.suppressesOrdinaryGroveCell?.(x,y,z,district,generated)===true)return null;
   // The stock V120 Forest climate can suppress a nominal legacy tree and replace
   // its old trunk/crown cell with ordinary woodland ground. A neighboring
   // authentic cut must not be blocked by that absent tree. Keep every named

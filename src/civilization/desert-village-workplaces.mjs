@@ -1,3 +1,4 @@
+import {originalDunewellBath} from './original-dunewell-bath.mjs';
 import {fitAuthoredWorkerDoorways} from './worker-doorway-course.mjs';
 import {generalStoreSources} from './original-general-store.mjs';
 import { originalDesertHearthWorkplaces } from '../../assets/civilization/ordinary-desert-production/hearth-workplaces.mjs';
@@ -55,6 +56,7 @@ const workplaces = [
   },
   brassfanWorkplace,
   ...originalDesertHearthWorkplaces,
+  originalDunewellBath,
 ];
 
 function supportedFloor(world, point, floor) {
