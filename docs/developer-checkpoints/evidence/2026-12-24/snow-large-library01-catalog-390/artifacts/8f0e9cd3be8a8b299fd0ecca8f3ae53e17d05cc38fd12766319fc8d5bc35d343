@@ -1,0 +1,604 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 167826651,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:167826651:-1:-2",
+    "classification": "town",
+    "biome": "snow",
+    "center": [
+      -362,
+      9,
+      -1216
+    ],
+    "radius": 30,
+    "minY": 6,
+    "maxY": 12,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      272,
+      279
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 70,
+  "terrainCenter": [
+    -362,
+    -1216
+  ],
+  "townInstitutionProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r4:library:snow:large:01",
+      "sourceVersion": "8f222002a4df7cb7b30fcc8b5227be251df19ce2741d745969d829f459367233",
+      "role": "optional-institution",
+      "state": "native-placement",
+      "centers": 0,
+      "attempts": 0,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {},
+      "mountedRefusals": [],
+      "institutionHillRefusals": [
+        {
+          "pose": {
+            "origin": [
+              -380,
+              9,
+              -1231
+            ],
+            "turns": 0
+          },
+          "reason": "unattributed-snow-needle",
+          "at": [
+            -365,
+            9,
+            -1220
+          ]
+        },
+        {
+          "pose": {
+            "origin": [
+              -396,
+              10,
+              -1231
+            ],
+            "turns": 0
+          },
+          "reason": "unattributed-snow-needle",
+          "at": [
+            -365,
+            9,
+            -1220
+          ]
+        },
+        {
+          "pose": {
+            "origin": [
+              -364,
+              9,
+              -1231
+            ],
+            "turns": 0
+          },
+          "reason": "unattributed-snow-needle",
+          "at": [
+            -365,
+            9,
+            -1220
+          ]
+        },
+        {
+          "pose": {
+            "origin": [
+              -380,
+              8,
+              -1247
+            ],
+            "turns": 0
+          },
+          "reason": "unattributed-snow-needle",
+          "at": [
+            -365,
+            9,
+            -1220
+          ]
+        },
+        {
+          "pose": {
+            "origin": [
+              -380,
+              10,
+              -1215
+            ],
+            "turns": 0
+          },
+          "reason": "Snow candidate intersects protected or unreviewed terrain (district-feature) at -360,14,-1190",
+          "at": [
+            -362,
+            14,
+            -1192
+          ]
+        },
+        {
+          "pose": {
+            "origin": [
+              -396,
+              9,
+              -1247
+            ],
+            "turns": 0
+          },
+          "reason": "unattributed-snow-needle",
+          "at": [
+            -365,
+            9,
+            -1220
+          ]
+        },
+        {
+          "pose": {
+            "origin": [
+              -396,
+              9,
+              -1215
+            ],
+            "turns": 0
+          },
+          "reason": "Snow candidate intersects protected or unreviewed terrain (district-feature) at -360,14,-1190",
+          "at": [
+            -362,
+            14,
+            -1192
+          ]
+        },
+        {
+          "pose": {
+            "origin": [
+              -364,
+              8,
+              -1247
+            ],
+            "turns": 0
+          },
+          "reason": "unattributed-snow-needle",
+          "at": [
+            -365,
+            9,
+            -1220
+          ]
+        },
+        {
+          "pose": {
+            "origin": [
+              -364,
+              12,
+              -1215
+            ],
+            "turns": 0
+          },
+          "reason": "Snow candidate intersects protected or unreviewed terrain (district-feature) at -360,14,-1190",
+          "at": [
+            -362,
+            14,
+            -1192
+          ]
+        }
+      ],
+      "accepted": {
+        "origin": [
+          -408,
+          11,
+          -1231
+        ],
+        "turns": 0,
+        "foundations": 0,
+        "stageSha256": "a64d2e927254ebcb55a6d0e71e4c24402c7c2059c34b6eaa601f176779f5e752",
+        "mountedEntrances": [
+          {
+            "at": [
+              -402,
+              13,
+              -1229
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "kind": "collections",
+              "entranceToRoom": 6,
+              "forward": 6,
+              "reverse": 6
+            },
+            {
+              "kind": "reading-room",
+              "entranceToRoom": 40,
+              "forward": 40,
+              "reverse": 40
+            },
+            {
+              "kind": "lending-atrium",
+              "entranceToRoom": 24,
+              "forward": 24,
+              "reverse": 24
+            },
+            {
+              "kind": "archive",
+              "entranceToRoom": 23,
+              "forward": 23,
+              "reverse": 23
+            },
+            {
+              "kind": "manuscript-vault",
+              "entranceToRoom": 43,
+              "forward": 43,
+              "reverse": 43
+            }
+          ],
+          "fixtures": [
+            {
+              "at": [
+                -385,
+                14,
+                -1229
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -379,
+                14,
+                -1229
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -385,
+                14,
+                -1228
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -406,
+                14,
+                -1226
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -385,
+                14,
+                -1225
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -406,
+                14,
+                -1223
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -385,
+                14,
+                -1222
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -406,
+                14,
+                -1220
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -395,
+                14,
+                -1219
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -389,
+                14,
+                -1219
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -376,
+                14,
+                -1218
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -376,
+                14,
+                -1215
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -392,
+                14,
+                -1214
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -386,
+                14,
+                -1214
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -406,
+                14,
+                -1212
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -385,
+                14,
+                -1211
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -406,
+                14,
+                -1209
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -385,
+                14,
+                -1208
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -406,
+                14,
+                -1206
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -385,
+                14,
+                -1205
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -402,
+                14,
+                -1204
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -385,
+                14,
+                -1204
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -379,
+                14,
+                -1204
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -384,
+                13,
+                -1219
+              ],
+              "id": 171
+            },
+            {
+              "at": [
+                -403,
+                13,
+                -1213
+              ],
+              "id": 172
+            }
+          ]
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:167826651:-1:-2",
+            "seed": 167826651,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "town",
+          "plot": {
+            "canonicalId": "r4:library:snow:large:01",
+            "sourceVersion": "8f222002a4df7cb7b30fcc8b5227be251df19ce2741d745969d829f459367233",
+            "origin": [
+              -408,
+              11,
+              -1231
+            ],
+            "turns": 0
+          },
+          "contractSha256": "6eb9db8663c2fc4486f08e1323c9329d40b11a31282b325b6539b546d2210fb2",
+          "placementSha256": "a64d2e927254ebcb55a6d0e71e4c24402c7c2059c34b6eaa601f176779f5e752",
+          "mountedImageSha256": "b0abea605cdd23f3ae2135455fda398b88ebdcc19215721fcf46d9f7adeb34be",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                -402,
+                13,
+                -1229
+              ],
+              "facing": "north"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": -402,
+              "feet": 11,
+              "z": -1234
+            },
+            "approachRoadEnd": {
+              "x": -402,
+              "feet": 11,
+              "z": -1234
+            },
+            "course": [
+              {
+                "x": -402,
+                "feet": 11,
+                "z": -1234
+              },
+              {
+                "x": -401.9,
+                "feet": 11,
+                "z": -1234
+              },
+              {
+                "x": -401.9,
+                "feet": 12,
+                "z": -1233
+              },
+              {
+                "x": -401.9,
+                "feet": 11,
+                "z": -1232
+              },
+              {
+                "x": -401.9,
+                "feet": 11,
+                "z": -1231
+              },
+              {
+                "x": -401.9,
+                "feet": 12,
+                "z": -1230
+              },
+              {
+                "x": -401.9,
+                "feet": 13,
+                "z": -1229
+              },
+              {
+                "x": -402,
+                "feet": 13,
+                "z": -1228
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 106,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 147,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "0a32e5fc5b8b6ef94005d3f44cd19d4663a9f37b45302bfc9077042c6a53b8c1"
+        },
+        "institutionRoad": {
+          "end": [
+            -406,
+            11,
+            -1234
+          ],
+          "counts": {},
+          "course": [
+            [
+              -402,
+              11,
+              -1234
+            ],
+            [
+              -403,
+              11,
+              -1234
+            ],
+            [
+              -404,
+              11,
+              -1234
+            ],
+            [
+              -405,
+              11,
+              -1234
+            ],
+            [
+              -406,
+              11,
+              -1234
+            ]
+          ],
+          "retainedStart": null
+        },
+        "pavedStageSha256": "0a32e5fc5b8b6ef94005d3f44cd19d4663a9f37b45302bfc9077042c6a53b8c1"
+      }
+    }
+  ],
+  "worldMilliseconds": 6079,
+  "sourcePlacementStage": {
+    "scope": {
+      "site": "civ:surface-v1:167826651:-3:-5",
+      "seed": 167826651,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "archiveSha256": "91965cfd1374d2d0eb8fc354de6ec5f49d0d09c13a74d611805c744384da11f6",
+    "slot": "before"
+  },
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 17165
+}
