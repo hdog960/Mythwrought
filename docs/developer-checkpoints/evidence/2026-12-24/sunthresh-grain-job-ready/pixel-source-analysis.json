@@ -1,0 +1,9 @@
+{
+  "startedUTC": "2026-12-24T20:49:34.1794124+00:00",
+  "response": "{\n  \"id\": \"r1:farm-barn:desert:small:003\",\n  \"visitor\": \"arrival\",\n  \"staff\": \"grain-reserve\",\n  \"preciseEvidence\": {\n    \"visitorRoom\": \"arrival (min:[4,1,4], max:[17,5,14]) contains pack4:057 at [5,1,12] and pack4:059 at [5,1,22]\",\n    \"staffRoom\": \"grain-reserve (min:[8,1,26], max:[19,5,36]) contains pack4:057 at [36,1,16] (outside bounds? No, 36 is outside 19 max. Re-evaluating assets vs rooms)\",\n    \"assetRecheck\": {\n      \"pack4_057_locations\": [\n        {\"at\": [5,1,12], \"room\": \"arrival\"},\n        {\"at\": [36,1,16], \"room\": \"sorting (min 20, max 38) - YES\"},\n        {\"at\": [9,1,34], \"room\": \"grain-reserve (min 8, max 19) - NO, x=9 is in range but z=34 is outside max z=36? Wait. grain-reserve min:[8,1,26] max:[19,5,36]. x=9 is in [8,19]. z=34 is in [26,36]. YES.\"},\n        {\"at\": [16,1,27], \"room\": \"grain-reserve (x=16 in 8-19, z=27 in 26-36) - YES\"}\n      ],\n      \"pack4_058_locations\": [\n        {\"at\": [16,1,5], \"room\": \"arrival\"},\n        {\"at\": [36,1,31], \"room\": \"sorting\"}\n      ],\n      \"pack4_059_locations\": [\n        {\"at\": [5,1,22], \"room\": \"arrival\"},\n        {\"at\": [",
+  "total_duration": 8119628200,
+  "model": "mythwrought-local-qwen:9b-16k",
+  "done": true,
+  "finishedUTC": "2026-12-24T20:49:42.3522390+00:00",
+  "done_reason": "length"
+}
