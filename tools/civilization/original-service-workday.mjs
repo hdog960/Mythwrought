@@ -314,6 +314,16 @@ export function deriveWistermereBathRoles(blueprint) {
   return passage('outside',staff)&&passage(staff,visitor)&&fitting(staff,'empty-wool-cubby')&&fitting(visitor,'unheated-handwashing-rim')?{visitor,staff,occupation:'bath-attendant'}:undefined;
 }
 
+// Exact authored arrival bench and threshing table establish a grain-handling job;
+// both must be unique, in the named rooms and connected by an authored passable portal.
+export function deriveArrivalThreshingBarnRoles(blueprint) {
+  if (!['r1:farm-barn:enchanted-forest:small:003','r1:farm-barn:snow:medium:003'].includes(blueprint.id) || blueprint.category!=='farm-barn') return undefined;
+  const visitor='arrival',staff='threshing';
+  const inside=(at,id)=>{const r=blueprint.rooms.find(c=>c.id===id);return r&&at.every((v,i)=>v>=r.min[i]&&v<r.max[i]);};
+  const fitting=(room,asset,purpose)=>blueprint.placements.filter(c=>c.asset===asset&&c.role==='furnishing'&&c.purpose===purpose&&inside(c.at,room)).length===1;
+  const passage=(from,to)=>blueprint.portals.filter(p=>p.from===from&&p.to===to&&p.passable).length===1;
+  return passage('outside',visitor)&&passage(visitor,staff)&&fitting(visitor,'pack4:059','arrival-bench')&&fitting(staff,'pack4:058','threshing-table')?{visitor,staff,occupation:'barn-worker',activity:'grain handling'}:undefined;
+}
 export function verifyAuthoredHearthWorkday(world, blueprint, plan, overlay, doors) {
   const barn = originalBarnRoles.get(blueprint.id);
   const baths = originalBathRoles.get(blueprint.id);
@@ -322,7 +332,7 @@ export function verifyAuthoredHearthWorkday(world, blueprint, plan, overlay, doo
   const derived = !barn && !baths && !originalSnow &&
     (deriveDesertHearthRoles(blueprint) ?? deriveSnowHearthRoles(blueprint) ??
       deriveMountainBarnRoles(blueprint) ?? deriveForestBathRoles(blueprint) ?? deriveScreeledgeBathRoles(blueprint) ??
-      deriveCragsteamBathRoles(blueprint) ?? deriveWistermereBathRoles(blueprint));
+      deriveCragsteamBathRoles(blueprint) ?? deriveWistermereBathRoles(blueprint) ?? deriveArrivalThreshingBarnRoles(blueprint));
   const roles = barn ? { ...barn, occupation: 'barn-worker' } : baths ? { ...baths, occupation: 'bath-attendant' } :
     originalSnow ?? derived;
   if (!roles) return undefined;
@@ -525,3 +535,4 @@ export function verifyAuthoredServiceWorkday(world, blueprint, plan, { marketSta
   }
   throw Error('Original staff area lacks a bidirectional engine route to the service stance');
 }
+

@@ -1,6 +1,7 @@
 import { originalRimewellBath } from './original-rimewell-bath.mjs';
 // The native workplace reader verifies these routes on the exact original Snow versions.
 export const originalSnowHearthWorkplaces = [
+  {"key":"r1-farm-barn-snow-medium-003","canonicalId":"r1:farm-barn:snow:medium:003","sourceVersion":"3be73f1b96649c33543f91df04442a634f4a5360c04f88097fc132615a09f858","turns":0,"extents":{"x":46,"z":51},"building":"Snowbarley Stepped Granary","displayName":"Snowbarley Stepped Granary Barn Worker","occupation":"barn-worker","appearance":"aw:seed-trader","routeOffset":[[11.5,1,21.5],[10.5,1,21.5],[9.5,1,21.5],[8.5,1,21.5],[8.5,1,20.5],[8.5,1,19.5],[8.5,1,18.5],[8.5,1,17.5],[8.5,1,16.5],[8.5,1,15.5],[8.5,1,14.5],[8.5,1,13.5],[9.5,1,13.5],[9.5,1,12.5],[9.5,1,11.5],[9.5,1,10.5],[9.5,1,9.5],[9.5,1,8.5],[9.5,1,7.5]],"publicCell":[8,1,7],"floor":3,"publicShift":0,"intents":{"travel":["walk-to-grain-reception","return-to-grain-store"],"rest":["attend-grain-reception","work-in-grain-store"]},"stockPolicyRevision":"adventure:ad6:r1-farm-barn-snow-medium-003-grain-v1"},
   originalRimewellBath,
   {
     key: "r1-bathhouse-snow-medium-001",
