@@ -408,9 +408,42 @@ export function verifyAuthoredHearthWorkday(world, blueprint, plan, overlay, doo
   throw Error('Original service rooms have no shared player and employee route');
 }
 
+export function selectAuthoredInnReception(blueprint) {
+  const entrances=blueprint.portals.filter(p=>p.from==='outside'&&p.passable);
+  const entry=entrances[0];
+  const named=blueprint.architecturalIdentity?.reception;
+  if(typeof named!=='string'||named===entry?.to)return blueprint.rooms.find(r=>r.id===entry?.to);
+  if(entrances.length!==1)return undefined;
+  const passages=blueprint.portals.filter(p=>p.passable&&((p.from===entry.to&&p.to===named)||(p.to===entry.to&&p.from===named)));
+  return passages.length===1?blueprint.rooms.find(r=>r.id===named):undefined;
+}
+
+export function validInnSconceReceiving(blueprint,index,patch){
+  const original=blueprint.placements?.[index],at=patch?.at,room=blueprint.rooms?.find(r=>r.id===original?.room);
+  if(original?.asset!=='pack4:064'||original.role!=='furnishing'||!room||!Array.isArray(at)||at.length!==3||!at.every(Number.isSafeInteger)||
+     Object.keys(patch).sort().join()!=='at,orientation'||!at.every((x,i)=>x>=room.min[i]&&x<room.max[i])||
+     Math.abs(at[0]-original.at[0])+Math.abs(at[2]-original.at[2])>2||at[1]<original.at[1]||at[1]-original.at[1]>2)return false;
+  const facing={north:[0,-1],east:[1,0],south:[0,1],west:[-1,0]}[patch.orientation];
+  if(!facing||blueprint.placements.some((p,i)=>i!==index&&p.at.join()===at.join()))return false;
+  const support=[at[0]-facing[0],at[1],at[2]-facing[1]];
+  return blueprint.placements.some(p=>p.at.join()===support.join()&&p.role==='wall');
+}
+export function verifiedInnNativeEvidence(evidence,blueprint){
+  const r=evidence?.reception,rooms=evidence?.rooms,coord=p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite);
+  const valid=Boolean(evidence?.category==='inn'&&evidence.state==='native-compatible'&&r&&coord(r.fixture?.at)&&coord(r.publicCell)&&
+    Array.isArray(r.route)&&r.route.length>=2&&r.route.every(coord)&&Number.isSafeInteger(r.floor)&&
+    Array.isArray(r.verifiedMovementTicks)&&r.verifiedMovementTicks.length===2&&r.verifiedMovementTicks.every(n=>Number.isSafeInteger(n)&&n>0)&&
+    Array.isArray(rooms)&&rooms.length>0&&new Set(rooms.map(x=>x.room)).size===rooms.length&&rooms.every(x=>typeof x.room==='string'&&coord(x.bed)&&
+      typeof x.bedVariant==='string'&&Number.isSafeInteger(x.bedRotation)&&Array.isArray(x.route)&&x.route.length>=2&&x.route.every(coord)));
+  if(!valid||!blueprint)return valid;
+  const beds=blueprint.placements.filter(p=>p.role==='furnishing'&&p.asset==='pack5:082');
+  const origin=evidence.nativeOrigin;
+  return Boolean(evidence.canonicalId===blueprint.id&&evidence.turns===0&&coord(origin)&&beds.length===rooms.length&&
+    beds.every(b=>rooms.some(x=>x.room===b.room&&x.bedVariant===b.variant&&x.bed.every((v,i)=>v===b.at[i]+origin[i]))));
+}
+
 export function verifyAuthoredInnReception(world, blueprint, plan, overlay) {
-  const entry = blueprint.portals.find(portal => portal.from === 'outside');
-  const reception = blueprint.rooms.find(room => room.id === entry?.to);
+  const reception = selectAuthoredInnReception(blueprint);
   if (!reception) return undefined;
   const desks = overlay.staticPlacements.filter(cell => cell.room === reception.id && cell.role === 'furnishing' &&
     cell.asset === 'pack5:086' && cell.variant === 'ledger-service');
@@ -565,4 +598,3 @@ export function verifyAuthoredServiceWorkday(world, blueprint, plan, { marketSta
   }
   throw Error('Original staff area lacks a bidirectional engine route to the service stance');
 }
-

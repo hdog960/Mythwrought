@@ -1,4 +1,5 @@
 import {authoredBareRecessFacing,isOpenRecess,openRecessPlacement} from './open-hearth-recess.mjs';
+import {verifiedInnNativeEvidence,validInnSconceReceiving} from './original-service-workday.mjs';
 // Run one detached first-building + real paving pair. No world writes or site grants.
 import assert from 'node:assert/strict';
 import {isDeepStrictEqual} from 'node:util';
@@ -169,7 +170,8 @@ async function pendingSource(subject=source) {
   const residential=direct&&entry.category==='house'&&id.startsWith('r1:house:');
   const staffedBath=direct&&entry.category==='bathhouse'&&id.startsWith('r1:bathhouse:');
   const staffedBarn=direct&&entry.category==='farm-barn'&&id.startsWith('r1:farm-barn:');
-  assert(residential||staffedBath||staffedBarn||entry.category==='greenhouse'&&id.startsWith('r1:greenhouse:'));
+  const staffedInn=direct&&entry.category==='inn'&&id.startsWith('r1:inn:');
+  assert(residential||staffedBath||staffedBarn||staffedInn||entry.category==='greenhouse'&&id.startsWith('r1:greenhouse:'));
   const evidence = await assessIntrinsicReuse({root:fileURLToPath(new URL('../../',import.meta.url)),
     builder:await builderIdentity(builder),approvedBuilderHead:frozen.builderHead,
     reportBytes:await readFile(intrinsic),reportSha256:intrinsicPin,
@@ -189,6 +191,7 @@ async function pendingSource(subject=source) {
   }
   const {blueprint} = await readPinnedBlueprint(frozen.inherited,original);
   assert.equal(sha(JSON.stringify(blueprint)),version);
+  if(staffedInn)assert(verifiedInnNativeEvidence(evidence.row,blueprint),'requires exact native inn reception and all authored guest rooms');
   if(residential){
     const {prepareResidentialReceiving}=await import('./residential-receiving-input.mjs');
     const canonical=evidence.baseRow??evidence.row;
@@ -201,6 +204,7 @@ async function pendingSource(subject=source) {
   }else for(const item of evidence.row.fixtureOverrides){
     assert(Array.isArray(item)&&item.length===2&&Number.isSafeInteger(item[0]));
     const [i,patch]=item,cell=blueprint.placements[i];
+    if(staffedInn&&validInnSconceReceiving(blueprint,i,patch))continue;
     assert(cell?.asset==="pack5:080"&&cell.occupancy?.kind==="unresolved"&&cell.variant===undefined);
     assert.deepEqual(patch,{variant:"hearth-running-bond"});
   }

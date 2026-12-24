@@ -3281,7 +3281,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         lodgingDialog.close();
         let text='The room could not be rented.';
         if(result.ok)text='Room rented. Rest at your guest bed.';
-        if(result.state==='shared-coins-unavailable')text='Open the settlement purse at a staffed merchant first.';
+        if(result.state==='lodging-placement-unavailable')text='This inn is not ready for a verified stay yet.';
         message(text);
       }catch{lodgingDialog.close();message('The room could not be rented.');}
       finally{canvas.focus({preventScroll:true});}
@@ -9886,4 +9886,3 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         document.getElementById('capturePanel').hidden});
   }
 }
-

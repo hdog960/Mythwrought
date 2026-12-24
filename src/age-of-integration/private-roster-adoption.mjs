@@ -19,6 +19,7 @@ import { originalStallMerchantId } from '../civilization/market-stall-identity.m
 import { planPrivateOasisCatch, privateFishingCatchSource, validPrivateOasisCatch } from './private-oasis-catch.mjs';
 import { readSettledStarterDamage } from './durable-attack-reservation.mjs';
 import { isLodgingSource, lodgingCheckInSource, lodgingRestSource, planSharedLodging, validLodgingAccount } from './shared-lodging-plan.mjs';
+import {readLodgingPolicy} from '../civilization/lodging-policy.mjs';
 import {livestockFeedSource,replayRimecroftFeedInventory} from './livestock-feed-intent.mjs';
 import {rimecroftFeedWorkplace} from '../civilization/rimecroft-feed-stock.mjs';
 import { validWorldHealth } from './world-health-owner.mjs';
@@ -94,8 +95,25 @@ function withMerchantAccount(state, slot, account) {
   return { ...state, merchantAccount: { ...primary, wallet }, additionalMerchants };
 }
 
+// Lodging and trade share one site purse. An inn alone creates it only via an authenticated
+// paid room receipt; the first legitimate merchant adopts the remaining coins without resetting them.
+const lodgingOpeningCoins=1000,lodgingCurrency='adventure:coin';
+function lodgingCoinAccount(state){
+  const terms=state.merchantOffer?.terms;
+  return terms?{account:state.merchantAccount??initialMerchantAccount(terms),currencyRef:terms.currencyRef}:
+    {account:{wallet:state.lodgingWallet??lodgingOpeningCoins},currencyRef:lodgingCurrency};
+}
+function withLodgingCoinAccount(state,account){
+  return state.merchantOffer?{...state,merchantAccount:account,adventure:state.adventure??{pendingTrade:null}}:
+    {...state,lodgingWallet:account.wallet};
+}
 function withMerchantOffer(state, binding) {
-  if (!state.merchantOffer) return { ...state, merchantOffer: binding };
+  if (!state.merchantOffer){
+    if(state.lodgingWallet===undefined)return {...state,merchantOffer:binding};
+    if(binding.terms.currencyRef!==lodgingCurrency||binding.terms.playerFunds!==lodgingOpeningCoins)return null;
+    const {lodgingWallet,...rest}=state;
+    return {...rest,merchantOffer:binding,merchantAccount:{...initialMerchantAccount(binding.terms),wallet:lodgingWallet},adventure:{pendingTrade:null}};
+  }
   const primary = state.merchantOffer.terms;
   if (primary.currencyRef !== binding.terms.currencyRef || primary.playerFunds !== binding.terms.playerFunds ||
       state.adventure?.pendingTrade || merchantSlot(state, binding.terms.merchantId)) return null;
@@ -579,12 +597,12 @@ export async function commitSharedLodging({ indexedDB, scope, seed, isCurrent, r
   if (!isCurrent()) return fail('write-authority');
   const saved = await readPrivateCreatureRoster({ indexedDB, scope, seed, isCurrent });
   if (!saved.ok) return saved;
-  if (!saved.merchantOffer) return fail('shared-coins-unavailable');
+  if(!Number.isSafeInteger(saved.lodgingAggregateRevision??saved.merchantOfferAggregateRevision))return fail('lodging-placement-unavailable');
   if (saved.merchantPending) return fail('pending-trade');
   const observation = readSiteAction(saved.lodging?.stay);
   if (!observation || !isCurrent()) return fail('lodging-unavailable');
   const evidence = JSON.stringify(observation.binding);
-  const expectedRevision = saved.merchantOfferAggregateRevision;
+  const expectedRevision = saved.lodgingAggregateRevision??saved.merchantOfferAggregateRevision;
   const source = rest ? lodgingRestSource : lodgingCheckInSource;
   const stayRevision = saved.lodging?.stay?.revision;
   if (rest ? !stayRevision : stayRevision) return fail('lodging-entitlement');
@@ -599,14 +617,11 @@ export async function commitSharedLodging({ indexedDB, scope, seed, isCurrent, r
       const state = JSON.parse(raw);
       const current = readSiteAction(state.lodging?.stay);
       if (!current || current.sourceRevision !== observation.sourceRevision || JSON.stringify(current.binding) !== evidence) return null;
-      const terms = state.merchantOffer?.terms;
-      if (!terms || state.attackPending || state.healthPending) return null;
-      const adventure = state.adventure ?? { pendingTrade: null };
-      const plan = planSharedLodging({ scope, request, settlement: state.settlement, receipts: JSON.parse(snapshot).receipts,
-        account: state.merchantAccount ?? initialMerchantAccount(terms), currencyRef: terms.currencyRef,
-        lodging: state.lodging, pendingTrade: adventure.pendingTrade });
-      return plan && { claim: plan.claim, outcome: plan.outcome,
-        state: JSON.stringify({ ...state, merchantAccount: plan.account, adventure, lodging: plan.lodging }) };
+      if(state.attackPending||state.healthPending)return null;
+      const {account,currencyRef}=lodgingCoinAccount(state);
+      const plan=planSharedLodging({scope,request,settlement:state.settlement,receipts:JSON.parse(snapshot).receipts,
+        account,currencyRef,lodging:state.lodging,pendingTrade:state.adventure?.pendingTrade});
+      return plan&&{claim:plan.claim,outcome:plan.outcome,state:JSON.stringify({...withLodgingCoinAccount(state,plan.account),lodging:plan.lodging})};
     },
   });
   if (!owner) return fail('lodging-unavailable');
@@ -708,13 +723,14 @@ export function validPrivateCivilizationState(raw) {
   try {
     const state = JSON.parse(raw), keys = Object.keys(state);
     return keys.every(key => ['settlement', 'roster', 'attackPending', 'inventory', 'fishingCatch', 'health', 'healthPending',
-      'merchantOffer', 'merchantAccount', 'additionalMerchants', 'adventure', 'lodging'].includes(key)) &&
+      'merchantOffer', 'merchantAccount', 'additionalMerchants', 'adventure', 'lodging','lodgingWallet'].includes(key)) &&
       typeof state.settlement === 'string' && /^civ:surface-v1:-?\d+:-?\d+:-?\d+$/.test(state.settlement) &&
       (state.roster === undefined || state.roster === null || typeof state.roster === 'string') &&
       validPrivateInventory(state.inventory) &&
       (state.merchantOffer === undefined || validSharedMerchantOffer(state.merchantOffer)) &&
       validSharedMerchantAccount(state) && validAdditionalMerchants(state) &&
-      validLodgingAccount(state.lodging) && (state.lodging === undefined || Boolean(state.merchantAccount)) &&
+      validLodgingAccount(state.lodging) && (state.lodging === undefined || Boolean(state.merchantAccount)||state.lodgingWallet!==undefined) &&
+      (state.lodgingWallet===undefined||(!state.merchantOffer&&!state.merchantAccount&&!state.adventure&&natural(state.lodgingWallet)&&state.lodging&&state.lodgingWallet+state.lodging.funds===lodgingOpeningCoins)) &&
       validPrivateOasisCatch(state.fishingCatch) &&
       validWorldHealth(state) &&
       (state.attackPending == null || (typeof state.attackPending === 'object' && !Array.isArray(state.attackPending)));
@@ -744,7 +760,7 @@ function merchantForCommerceReceipt(receipt, pending, scope) {
 }
 
 function rosterReceiptMatches(receipts, adoption, births, { original, checksum, settlement, seed, scope, inventory, fishingCatch,
-  payload, merchantOffer, merchantAccount, additionalMerchants, adventure, lodging }) {
+  payload, merchantOffer, merchantAccount, additionalMerchants, adventure, lodging,lodgingWallet }) {
   let current = original;
   const starters = new Map(births.map(birth => [birth.id, birth]));
   const defeated = new Set();
@@ -767,13 +783,11 @@ function rosterReceiptMatches(receipts, adoption, births, { original, checksum, 
       continue;
     }
     if (isLodgingSource(receipt.request.source)) {
-      const terms = merchantState.merchantOffer?.terms;
-      if (!terms) return false;
-      const plan = planSharedLodging({ scope, request: receipt.request, settlement,
-        receipts: receipts.slice(0, receipt.revision - 1), account: merchantState.merchantAccount ?? initialMerchantAccount(terms),
-        currencyRef: terms.currencyRef, lodging: lodgingState, pendingTrade: pending });
-      if (!plan || plan.claim !== receipt.claim || plan.outcome !== receipt.outcome) return false;
-      merchantState = { ...merchantState, merchantAccount: plan.account };
+      const {account,currencyRef}=lodgingCoinAccount(merchantState);
+      const plan=planSharedLodging({scope,request:receipt.request,settlement,receipts:receipts.slice(0,receipt.revision-1),
+        account,currencyRef,lodging:lodgingState,pendingTrade:pending});
+      if(!plan||plan.claim!==receipt.claim||plan.outcome!==receipt.outcome)return false;
+      merchantState=withLodgingCoinAccount(merchantState,plan.account);
       lodgingState = plan.lodging;
       continue;
     }
@@ -885,6 +899,7 @@ function rosterReceiptMatches(receipts, adoption, births, { original, checksum, 
       JSON.stringify(merchantAccount) !== JSON.stringify(merchantState.merchantAccount) ||
       JSON.stringify(additionalMerchants) !== JSON.stringify(merchantState.additionalMerchants) ||
       JSON.stringify(lodging) !== JSON.stringify(lodgingState) ||
+      lodgingWallet!==merchantState.lodgingWallet ||
       JSON.stringify(adventure) !== JSON.stringify(merchantAccount ? { pendingTrade: pending } : undefined)) return false;
   const recorded = expectedInventory.revision === 0 ? undefined : expectedInventory;
   if (JSON.stringify(inventory) !== JSON.stringify(recorded) ||
@@ -914,7 +929,7 @@ function validatePrivateRosterSnapshot(snapshot, { scope, seed, isCurrent, produ
   const { state: raw, receipts } = JSON.parse(snapshot.raw);
   const state = JSON.parse(raw);
   const { roster, attackPending, settlement, inventory, fishingCatch, merchantOffer, merchantAccount,
-    additionalMerchants, adventure, lodging } = state;
+    additionalMerchants, adventure, lodging,lodgingWallet } = state;
   const placements = scopedPlacementReceipts(receipts, scope, seed, settlement);
   const records = readSharedMerchantOffers(receipts, placements, state);
   if (!records) return fail('merchant-offer-receipt');
@@ -922,7 +937,9 @@ function validatePrivateRosterSnapshot(snapshot, { scope, seed, isCurrent, produ
   const offer = slot && records.get(slot.binding.terms.merchantId);
   const trade = merchantQuoteId && receipts.find(row => row.request.source === 'civ:commerce:action' &&
     row.request.attemptId === merchantQuoteId + ':action');
+  const knownInn=placements.some(r=>{const plots=placementReads.get(r.request.source)?.(r.request.evidence,r.outcome);return (Array.isArray(plots)?plots:plots?[plots]:[]).some(p=>Boolean(readLodgingPolicy(p)));});
   const placementState = { ...(placements.length ? { placementReceipts: placements } : {}),
+    ...(knownInn?{lodgingAggregateRevision:snapshot.revision}:{}),...(lodgingWallet!==undefined?{lodgingWallet}:{}),
     ...(lodging ? { lodging } : {}),
     ...(offer ? { merchantOffer: slot.binding, merchantOfferReceipt: offer, merchantOfferAggregateRevision: snapshot.revision,
       merchantPrimary: slot.primary,
@@ -940,12 +957,12 @@ function validatePrivateRosterSnapshot(snapshot, { scope, seed, isCurrent, produ
   const productionState = { ...(productionReceipt ? { productionReceipt } : {}),
     ...(merchantFundingReceipt ? { merchantFundingReceipt } : {}),
     ...(unpaidProduction.length ? { unpaidProduction } : {}) };
-  const replayContext = { settlement, seed, scope, inventory, fishingCatch, merchantOffer, merchantAccount, additionalMerchants, adventure, lodging };
+  const replayContext = { settlement, seed, scope, inventory, fishingCatch, merchantOffer, merchantAccount, additionalMerchants, adventure, lodging,lodgingWallet };
   if (roster == null && !adoption && fishingCatch === undefined) {
-    if (inventory === undefined && merchantAccount === undefined &&
+    if (inventory === undefined && merchantAccount === undefined && lodgingWallet===undefined &&
         !receipts.some(row => sharedCommerceSources.has(row.request.source) || isLodgingSource(row.request.source))) return { ok: true, ...placementState };
     try {
-      if (primaryOffer && rosterReceiptMatches(receipts, { revision: 0 }, [], replayContext))
+      if ((primaryOffer||lodgingWallet!==undefined) && rosterReceiptMatches(receipts, { revision: 0 }, [], replayContext))
         return { ok: true, inventory, ...placementState, ...productionState };
     } catch { /* A malformed ledger cannot authorize a merchant. */ }
     return fail('merchant-commerce-receipt');

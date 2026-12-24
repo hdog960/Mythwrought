@@ -3,6 +3,7 @@ const lodgingIntents = Object.freeze({ travel: ['walk-to-guest-reception', 'walk
   rest: ['staff-guest-reception', 'attend-arrival-hall'] });
 
 export const originalRegionalInns = [
+  {"key":"wayfarer-lantern","canonicalId":"r1:inn:temperate:small:001","sourceVersion":"ad57903327d85ecd67e16185d266051cfd79760ddab05199856f62ca2aa57149","turns":0,"extents":{"x":17,"z":18},"label":"Wayfarer's Lantern Inn","building":"Wayfarer's Lantern Inn","displayName":"Wayfarer Lantern Innkeeper","occupation":"innkeeper","floor":3,"publicCell":[3,1,2],"route":[[4,1,4],[3,1,4]],"publicShift":0,"fixture":{"at":[3,1,3],"asset":"pack4:059","orientation":0,"numericId":172},"intents":{"travel":["walk-to-guest-reception","walk-to-arrival-hall"],"rest":["staff-guest-reception","attend-arrival-hall"]},"rooms":[{"id":"guest-west","label":"West guest room","bed":[3,1,11],"stance":[2.5,1,11.5],"variant":"wanderer-quilt","rotation":0},{"id":"guest-east","label":"East guest room","bed":[12,1,11],"stance":[11.5,1,11.5],"variant":"wanderer-quilt","rotation":0}]},
   {
     key: 'hawthorn', canonicalId: 'r1:inn:enchanted-forest:small:005',
     sourceVersion: '6e44cebb0a4d36b71cc53f133d5ad61e91fd12f1a5e844ea1b7afa76d8f586b1', turns: 1,

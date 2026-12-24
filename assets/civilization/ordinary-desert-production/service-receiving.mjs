@@ -1,4 +1,5 @@
 export const fixtureOverlays = {
+  "r1:inn:temperate:small:001": {"sourceVersion":"ad57903327d85ecd67e16185d266051cfd79760ddab05199856f62ca2aa57149","overrides":[[638,{"at":[13,3,2],"orientation":"south"}]]},
   "r1:lighthouse:temperate:small:003": {
     "sourceVersion": "6214b023dae640b7d180c1300e66307cad8ff65eb4db0c380792745d60938d99",
     "overrides": [],
