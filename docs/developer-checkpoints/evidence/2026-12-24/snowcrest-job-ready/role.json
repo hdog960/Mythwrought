@@ -1,0 +1,137 @@
+{
+  "source": "r1:inn:snow:small:004",
+  "version": "8b4f5c373e8753f89a349472d76aa66ae9d80047af996da816861cf78c56477a",
+  "contract": "4ae5eba22b541cc493203ff02bb857af7603f177b6db63dfa1414143dc85f073",
+  "role": {
+    "key": "snowcrest",
+    "canonicalId": "r1:inn:snow:small:004",
+    "sourceVersion": "8b4f5c373e8753f89a349472d76aa66ae9d80047af996da816861cf78c56477a",
+    "turns": 0,
+    "extents": {
+      "x": 42,
+      "z": 39
+    },
+    "label": "Snowcrest Hearthpine Waystation",
+    "building": "Snowcrest Hearthpine Waystation",
+    "displayName": "Snowcrest Hearthpine Waystation Innkeeper",
+    "occupation": "innkeeper",
+    "floor": 4,
+    "publicCell": [
+      21,
+      1,
+      4
+    ],
+    "route": [
+      [
+        22,
+        1,
+        6
+      ],
+      [
+        21,
+        1,
+        6
+      ]
+    ],
+    "publicShift": 0,
+    "fixture": {
+      "at": [
+        21,
+        1,
+        5
+      ],
+      "asset": "pack4:059",
+      "orientation": 0,
+      "numericId": 172
+    },
+    "intents": {
+      "travel": [
+        "walk-to-guest-reception",
+        "walk-to-arrival-hall"
+      ],
+      "rest": [
+        "staff-guest-reception",
+        "attend-arrival-hall"
+      ]
+    },
+    "rooms": [
+      {
+        "id": "west-court-suite",
+        "bed": [
+          7,
+          1,
+          22
+        ],
+        "stance": [
+          6.5,
+          1,
+          22.5
+        ],
+        "variant": "wanderer-quilt",
+        "rotation": 0,
+        "label": "West Court Suite"
+      },
+      {
+        "id": "west-back-bedroom",
+        "bed": [
+          7,
+          1,
+          32
+        ],
+        "stance": [
+          6.5,
+          1,
+          32.5
+        ],
+        "variant": "wanderer-quilt",
+        "rotation": 0,
+        "label": "West Back Bedroom"
+      },
+      {
+        "id": "east-court-suite",
+        "bed": [
+          34,
+          1,
+          22
+        ],
+        "stance": [
+          33.5,
+          1,
+          22.5
+        ],
+        "variant": "wanderer-quilt",
+        "rotation": 0,
+        "label": "East Court Suite"
+      },
+      {
+        "id": "east-back-bedroom",
+        "bed": [
+          34,
+          1,
+          33
+        ],
+        "stance": [
+          33.5,
+          1,
+          33.5
+        ],
+        "variant": "wanderer-quilt",
+        "rotation": 0,
+        "label": "East Back Bedroom"
+      }
+    ]
+  },
+  "overrides": [
+    [
+      2131,
+      {
+        "at": [
+          4,
+          1,
+          8
+        ],
+        "orientation": "south"
+      }
+    ]
+  ]
+}
