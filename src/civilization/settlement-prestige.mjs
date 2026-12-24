@@ -40,7 +40,7 @@ export async function preparePrestigeSettlement({ world, storage, site, catalog,
   if (entry?.sourceVersion !== sourceVersion || !entry.placement ||
       !entry.settlements.includes(site.classification)) return refused('exact-placement-contract-required');
   const blueprint = await catalog.loadBlueprint(canonicalId, { settlement: site.classification, version: sourceVersion });
-  if (!blueprint || await sha(bytes(blueprint)) !== sourceVersion) return refused('wrong-prestige-source');
+  if (!blueprint || await sha(bytes(blueprint)) !== (entry.authenticatedPayloadSha256??sourceVersion)) return refused('wrong-prestige-source');
 
   if (proposal.approachFill !== undefined && pavedRoutePermit === undefined)
     return refused('unverified-paved-route-permit');

@@ -475,7 +475,7 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
         hash(blueprint)===payloadSha256,'stale-pending-source');
       const {classification}=site;
       check(eligibleClasses.includes(classification) && site.biome===biome,'incompatible-pending-class-or-biome');
-      const row=Object.freeze({...subject,category,biome,size,settlements:Object.freeze([classification]),placement});
+      const row=Object.freeze({...subject,category,biome,size,settlements:Object.freeze([classification]),placement,...(payloadSha256!==sourceVersion&&{authenticatedPayloadSha256:payloadSha256})});
       const matches=(id,o)=>id===canonicalId && o?.version===sourceVersion && o.settlement===classification;
       return Object.freeze({get:id=>id===canonicalId?row:null,
         loadBlueprint:async(id,o)=>matches(id,o)?structuredClone(blueprint):null,

@@ -263,7 +263,7 @@ async function pendingSource(subject=source) {
   assert.deepEqual(placement,evidence.row.placement);
   assert.equal(sha(JSON.stringify(placement)),contractPin);
   const candidate = Object.freeze({canonicalId:id,sourceVersion:version,biome:entry.biome,size:entry.size,
-    category:entry.category,placement,settlements:Object.freeze(['village'])});
+    category:entry.category,placement,...(exactPayloadPin!==version&&{authenticatedPayloadSha256:exactPayloadPin}),settlements:Object.freeze(['village'])});
   const exact = (key,o)=>key===id && o?.version===version && o.settlement==='village';
   return Object.freeze({get:key=>key===id?candidate:null,
     loadBlueprint:async(key,o)=>exact(key,o)?blueprint:null,

@@ -279,7 +279,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
       (!theater && (!entry.settlements.includes(site.classification) || contractTurn(contract) === undefined ||
       typeof catalog.planPlacement !== 'function'))) return refuse('different-contract');
   const blueprint = theater?.blueprint ?? await catalog.loadBlueprint(canonicalId,{version:sourceVersion, settlement:site.classification});
-  if (blueprint?.id !== canonicalId || blueprint.biome !== site.biome || hash(blueprint) !== sourceVersion ||
+  const exactPayloadPin=entry.authenticatedPayloadSha256??sourceVersion; if (blueprint?.id !== canonicalId || blueprint.biome !== site.biome || hash(blueprint) !== exactPayloadPin ||
       !current() || hash(site) !== siteSha256 || hash(contract) !== placementContractSha256) return refuse('changed-source-or-before');
   const s = contract.setbacks;
   const wet = new Map();
@@ -854,7 +854,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     }
     brush.shortlist=shortlist.length;brush.detours=around.length;
     if(revision()!==epoch)return refuse('stale-frontage');
-    const stable=()=>current() && hash(site)===siteSha256 && hash(blueprint)===sourceVersion &&
+    const stable=()=>current() && hash(site)===siteSha256 && hash(blueprint)===exactPayloadPin &&
       hash(catalog.get(canonicalId)?.placement)===placementContractSha256;
     const byPriority=(a,b)=>a.edge-b.edge||b.samples-a.samples||a.cost-b.cost;
     shortlist.sort(byPriority);around.sort(byPriority);

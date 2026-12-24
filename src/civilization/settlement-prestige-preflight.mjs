@@ -159,7 +159,7 @@ export async function preflightPrestigeParcels({ world, storage, site, catalog, 
       (before.pack2[0] === null ? pack2.cells.length !== 0 : before.pack2[0] !== JSON.stringify(pack2)))
     return { ok: false, state: 'unsaved-prestige-before-image' };
   const blueprint = await catalog.loadBlueprint(canonicalId, { settlement: site.classification, version: sourceVersion });
-  if (!blueprint || await sha(blueprint) !== sourceVersion) return { ok: false, state: 'wrong-prestige-source' };
+  if (!blueprint || await sha(blueprint) !== (entry.authenticatedPayloadSha256??sourceVersion)) return { ok: false, state: 'wrong-prestige-source' };
   if (!current()) return { ok: false, state: 'stale-prestige-before-image' };
 
   const candidates = [];
