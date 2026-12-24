@@ -142,7 +142,7 @@ const { catalog: archive } = direct ? {catalog:null} : await openReviewedBounded
 // A bounded pack for another class authenticates geometry only. Independently derive
 // the candidate contract from frozen Builder input, as in audit-hearth-clearing-village.
 // The single-row planner is local to this detached run and can never schedule a plot.
-let lighthouse,pendingFixtureOverrides=[];
+let lighthouse,pendingFixtureOverrides=[]; const pendingPayloadPins=new Map();
 async function pendingSource(subject=source) {
   const source=subject,requestedTurn=source.turns??0;
   const {canonicalId:id,sourceVersion:version,placementContractSha256:contractPin} = source;
@@ -194,7 +194,7 @@ async function pendingSource(subject=source) {
       workday.nativeBinding.sourceVersion===version&&workday.nativeBinding.turns===0,'requires exact native workday');
   }
   const {blueprint} = await readPinnedBlueprint(frozen.inherited,original);
-  const exactPayloadPin=authenticatePinnedBlueprint(blueprint,original);
+  const exactPayloadPin=authenticatePinnedBlueprint(blueprint,original); pendingPayloadPins.set(version,exactPayloadPin);
   if(staffedInn)assert(verifiedInnNativeEvidence(evidence.row,blueprint),'requires exact native inn reception and all authored guest rooms');
   if(residential){
     const {prepareResidentialReceiving}=await import('./residential-receiving-input.mjs');
@@ -301,7 +301,7 @@ const plan=async(subject,catalog,lotBudget)=>{
   const result=await planInitialPrestigeFrontage({world, storage, site, siteSha256, source:subject, catalog,
   beforeSha256, bounds, pendingTheater,nativeUpperReview,inspectPriorRenderFailure, lotBudget, onPhase:phase, stageVillageHill:!pendingTheater&&!nativeUpperReview,
   buildHearthsDoorSuccessor(blueprint) {
-    assert.equal(sha(JSON.stringify(blueprint)), subject.sourceVersion);
+    assert.equal(sha(JSON.stringify(blueprint)), pendingPayloadPins.get(subject.sourceVersion)??subject.sourceVersion);
     if (lighthouse) {
       assert.deepEqual(blueprint,lighthouse.mounted.original);
       return structuredClone(lighthouse.mounted);

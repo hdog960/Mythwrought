@@ -11,7 +11,7 @@ import {loadPack2LiveWorld} from '../../src/pack2-world.mjs';
 import {draftVillagePlacementStorage,readVillagePlacementSave,villagePlacementSaveKeys} from '../../src/civilization/placement-save-repair.mjs';
 import {mountSettlementConstruction} from '../../src/civilization/settlement-materializer.mjs';
 import {openOriginalServiceProduction} from './write-original-service-production.mjs';
-import {openPinnedBuilderSources,readPinnedBlueprint,readPinnedHearthDoors} from './pinned-builder-sources.mjs';
+import {openPinnedBuilderSources,readPinnedBlueprint,readPinnedHearthDoors,authenticatePinnedBlueprint} from './pinned-builder-sources.mjs';
 import {deriveHearthVariants,checkHearthVariantOwners} from './prestige-hearth-variants.mjs';
 import {qualifyHearthBatch,intrinsicHearthContract} from './qualify-residential-building-family.mjs';
 
@@ -38,7 +38,7 @@ async function bindVisualSource(builder,frozen,intrinsic){
   const {createHearthFixtureContract}=await load('tools/building-pool/fixture-placement-contracts.mjs');
   const {createPlacementContract}=await load('src/building-pool/unified/placement.mjs');
   const doors=original.pairedDoorOverlay?await readPinnedHearthDoors(original,blueprint,load):undefined;
-  const derived=deriveHearthVariants(blueprint,sourceVersion,auditM1PhysicalSources,doors);
+  const derived=deriveHearthVariants(blueprint,sourceVersion,auditM1PhysicalSources,doors,authenticatePinnedBlueprint(blueprint,original));
   const placement=intrinsicHearthContract(blueprint,sourceVersion,0,createHearthFixtureContract,createPlacementContract);
   const producer={path:original.sourcePath,blob:original.sourceBlob};
   const source=Object.freeze({canonicalId,sourceVersion,overlaySha256:derived.overlaySha256});

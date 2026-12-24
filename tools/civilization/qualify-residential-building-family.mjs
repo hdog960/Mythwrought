@@ -480,7 +480,7 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
           assert.equal(turns,0);
           assert.deepEqual(result.placement,intrinsicHearthContract(blueprint,sourceVersion,turns,createHearthFixtureContract,createPlacementContract));
           const {deriveHearthVariants,checkHearthVariantOwners}=await import('./prestige-hearth-variants.mjs');
-          const derived=deriveHearthVariants(blueprint,sourceVersion,auditM1PhysicalSources,pairedDoors);
+          const derived=deriveHearthVariants(blueprint,sourceVersion,auditM1PhysicalSources,pairedDoors,sha(geometry));
           assert.deepEqual(overrides,derived.binding.overrides);
           assert.equal(sha(JSON.stringify(overlay)),derived.overlaySha256);
           checkHearthVariantOwners(derived.mounted,plan,snapshot[3],snapshot[1]);
