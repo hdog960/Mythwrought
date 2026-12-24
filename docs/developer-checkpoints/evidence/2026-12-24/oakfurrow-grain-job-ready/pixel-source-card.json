@@ -1,0 +1,268 @@
+{
+  "id": "r1:farm-barn:temperate:medium:002",
+  "version": "883ee3dfa93dd5a7c95bb56b6d1a49bcbf14248c512a87a51b69c750cf23150f",
+  "rows": [
+    {
+      "room": "cart-north",
+      "fixtures": [],
+      "portals": [
+        {
+          "from": "outside",
+          "to": "cart-north",
+          "at": [
+            30,
+            1,
+            3
+          ],
+          "passable": true,
+          "opening": "three-high paired aperture"
+        },
+        {
+          "from": "cart-north",
+          "to": "grain",
+          "at": [
+            25,
+            1,
+            18
+          ],
+          "passable": true,
+          "opening": "three-high paired aperture"
+        },
+        {
+          "from": "cart-north",
+          "to": "thresh",
+          "at": [
+            38,
+            1,
+            29
+          ],
+          "passable": true,
+          "opening": "three-high paired aperture"
+        },
+        {
+          "from": "cart-north",
+          "to": "cart-south",
+          "at": [
+            30,
+            1,
+            34
+          ],
+          "passable": true,
+          "opening": "three-high paired aperture"
+        }
+      ]
+    },
+    {
+      "room": "cart-south",
+      "fixtures": [],
+      "portals": [
+        {
+          "from": "cart-north",
+          "to": "cart-south",
+          "at": [
+            30,
+            1,
+            34
+          ],
+          "passable": true,
+          "opening": "three-high paired aperture"
+        },
+        {
+          "from": "cart-south",
+          "to": "feed",
+          "at": [
+            25,
+            1,
+            44
+          ],
+          "passable": true,
+          "opening": "three-high paired aperture"
+        }
+      ]
+    },
+    {
+      "room": "grain",
+      "fixtures": [
+        {
+          "asset": "pack4:057",
+          "at": [
+            9,
+            1,
+            15
+          ],
+          "purpose": null
+        },
+        {
+          "asset": "pack4:059",
+          "at": [
+            18,
+            1,
+            12
+          ],
+          "purpose": null
+        }
+      ],
+      "portals": [
+        {
+          "from": "cart-north",
+          "to": "grain",
+          "at": [
+            25,
+            1,
+            18
+          ],
+          "passable": true,
+          "opening": "three-high paired aperture"
+        },
+        {
+          "from": "grain",
+          "to": "sorting",
+          "at": [
+            12,
+            1,
+            20
+          ],
+          "passable": true,
+          "opening": "three-high paired aperture"
+        }
+      ]
+    },
+    {
+      "room": "sorting",
+      "fixtures": [
+        {
+          "asset": "pack4:059",
+          "at": [
+            9,
+            1,
+            26
+          ],
+          "purpose": null
+        }
+      ],
+      "portals": [
+        {
+          "from": "grain",
+          "to": "sorting",
+          "at": [
+            12,
+            1,
+            20
+          ],
+          "passable": true,
+          "opening": "three-high paired aperture"
+        }
+      ]
+    },
+    {
+      "room": "thresh",
+      "fixtures": [
+        {
+          "asset": "pack4:059",
+          "at": [
+            43,
+            1,
+            25
+          ],
+          "purpose": null
+        },
+        {
+          "asset": "pack4:057",
+          "at": [
+            57,
+            1,
+            29
+          ],
+          "purpose": null
+        }
+      ],
+      "portals": [
+        {
+          "from": "cart-north",
+          "to": "thresh",
+          "at": [
+            38,
+            1,
+            29
+          ],
+          "passable": true,
+          "opening": "three-high paired aperture"
+        },
+        {
+          "from": "thresh",
+          "to": "drying",
+          "at": [
+            48,
+            1,
+            31
+          ],
+          "passable": true,
+          "opening": "three-high paired aperture"
+        }
+      ]
+    },
+    {
+      "room": "drying",
+      "fixtures": [
+        {
+          "asset": "pack4:058",
+          "at": [
+            45,
+            1,
+            38
+          ],
+          "purpose": null
+        }
+      ],
+      "portals": [
+        {
+          "from": "thresh",
+          "to": "drying",
+          "at": [
+            48,
+            1,
+            31
+          ],
+          "passable": true,
+          "opening": "three-high paired aperture"
+        }
+      ]
+    },
+    {
+      "room": "feed",
+      "fixtures": [
+        {
+          "asset": "pack4:057",
+          "at": [
+            14,
+            1,
+            48
+          ],
+          "purpose": null
+        },
+        {
+          "asset": "pack4:057",
+          "at": [
+            22,
+            1,
+            52
+          ],
+          "purpose": null
+        }
+      ],
+      "portals": [
+        {
+          "from": "cart-south",
+          "to": "feed",
+          "at": [
+            25,
+            1,
+            44
+          ],
+          "passable": true,
+          "opening": "three-high paired aperture"
+        }
+      ]
+    }
+  ]
+}

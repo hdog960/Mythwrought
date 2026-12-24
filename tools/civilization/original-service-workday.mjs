@@ -325,6 +325,15 @@ export function deriveBriarfordGrainRoles(blueprint) {
   return passage('outside',visitor)&&passage(visitor,staff)&&fitting(visitor,'dry-seed-weights')&&fitting(staff,'sack-loading')?{visitor,staff,occupation:'barn-worker',activity:'grain handling'}:undefined;
 }
 
+export function deriveOakfurrowGrainRoles(blueprint) {
+  if(blueprint.id!=='r1:farm-barn:temperate:medium:002'||blueprint.category!=='farm-barn')return undefined;
+  const visitor='cart-north',staff='grain';
+  const passage=(from,to)=>blueprint.portals.filter(p=>p.from===from&&p.to===to&&p.passable&&p.opening==='three-high paired aperture').length===1;
+  const room=blueprint.rooms.find(r=>r.id===staff);
+  const fitting=(asset,at)=>room&&at.every((v,i)=>v>=room.min[i]&&v<room.max[i])&&blueprint.placements.filter(c=>c.asset===asset&&c.role==='furnishing'&&c.at.every((v,i)=>v===at[i])).length===1;
+  return passage('outside',visitor)&&passage(visitor,staff)&&fitting('pack4:057',[9,1,15])&&fitting('pack4:059',[18,1,12])?{visitor,staff,occupation:'barn-worker',activity:'grain handling'}:undefined;
+}
+
 export function deriveAuthoredSimpleGrainRoles(blueprint) {
   const lane={
     'r1:farm-barn:desert:small:003':{visitor:'arrival',staff:'threshing',visitorFitting:['pack4:058',[16,1,5]],staffFitting:['pack4:059',[5,1,22]]},
@@ -353,7 +362,7 @@ export function verifyAuthoredHearthWorkday(world, blueprint, plan, overlay, doo
   const derived = !barn && !baths && !originalSnow &&
     (deriveDesertHearthRoles(blueprint) ?? deriveSnowHearthRoles(blueprint) ??
       deriveMountainBarnRoles(blueprint) ?? deriveForestBathRoles(blueprint) ?? deriveScreeledgeBathRoles(blueprint) ??
-      deriveCragsteamBathRoles(blueprint) ?? deriveWistermereBathRoles(blueprint) ?? deriveArrivalThreshingBarnRoles(blueprint) ?? deriveBriarfordGrainRoles(blueprint) ?? deriveAuthoredSimpleGrainRoles(blueprint));
+      deriveCragsteamBathRoles(blueprint) ?? deriveWistermereBathRoles(blueprint) ?? deriveArrivalThreshingBarnRoles(blueprint) ?? deriveBriarfordGrainRoles(blueprint) ?? deriveAuthoredSimpleGrainRoles(blueprint) ?? deriveOakfurrowGrainRoles(blueprint));
   const roles = barn ? { ...barn, occupation: 'barn-worker' } : baths ? { ...baths, occupation: 'bath-attendant' } :
     originalSnow ?? derived;
   if (!roles) return undefined;

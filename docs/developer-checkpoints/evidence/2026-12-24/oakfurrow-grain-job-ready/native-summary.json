@@ -1,0 +1,187 @@
+{
+  "ok": true,
+  "metrics": {
+    "poses": 18,
+    "columns": 2812,
+    "bearingRequests": 64593,
+    "supported": 11,
+    "scored": 4,
+    "checks": 1,
+    "waterColumns": 4817,
+    "refusals": {
+      "no-dry-paired-tread": 7
+    },
+    "detour": {
+      "natural": 2,
+      "scored": 0,
+      "checks": 0
+    },
+    "coarseParcelRefusals": 9211,
+    "coarseParcelSurvivors": 198,
+    "sampledColumns": 486,
+    "sampleSurvivors": 198,
+    "sparseRankedPoses": 198,
+    "sparseUnvisitedPoses": 0,
+    "supportSamples": [
+      {
+        "x": -1091,
+        "z": 608,
+        "min": 6,
+        "max": 11,
+        "front": 9,
+        "landing": 9,
+        "lowest": 8,
+        "highest": 9
+      },
+      {
+        "x": -1091,
+        "z": 607,
+        "min": 6,
+        "max": 12,
+        "front": 9,
+        "landing": 9,
+        "lowest": 8,
+        "highest": 9
+      },
+      {
+        "x": -1091,
+        "z": 611,
+        "min": 6,
+        "max": 11,
+        "front": 9,
+        "landing": 9,
+        "lowest": 8,
+        "highest": 9
+      }
+    ],
+    "rankMs": 327,
+    "caveRepairColumns": 1,
+    "brushHintColumns": 0,
+    "rankTranches": 1,
+    "receiverMs": 3257
+  },
+  "planSha256": "eb3a0ac66fb07c262a4f9b9c12e430614d640dd7c1dca8bc584795a1a982970d",
+  "pendingIntrinsic": {
+    "sha256": "8115e529b153bb00e44ca904dbba4c230dcc2c2b1a12dad573c834f9f82b13a3",
+    "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "settlement": "village"
+  },
+  "pairSha256": "da1b5e05f63e9b159723be4d70bff1f33dea343e427341418928174a7bb131c6",
+  "proposal": {
+    "kind": "mythwrought.settlement-prestige.v1",
+    "scope": {
+      "site": "civ:surface-v1:167826651:-2:0",
+      "seed": 167826651,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "beforeSha256": "2ec20cccf6c3f549d9547f5db2c0fdad001456de357892b34929962f7fce8265",
+    "original": {
+      "canonicalId": "r1:farm-barn:temperate:medium:002",
+      "sourceVersion": "883ee3dfa93dd5a7c95bb56b6d1a49bcbf14248c512a87a51b69c750cf23150f"
+    },
+    "pose": {
+      "origin": [
+        -1092,
+        9,
+        615
+      ],
+      "turns": 0
+    },
+    "road": {
+      "route": [
+        [
+          -1062,
+          10,
+          612
+        ],
+        [
+          -1062,
+          10,
+          611
+        ],
+        [
+          -1062,
+          9,
+          610
+        ],
+        [
+          -1062,
+          9,
+          609
+        ],
+        [
+          -1062,
+          9,
+          608
+        ]
+      ],
+      "cells": [
+        {
+          "at": [
+            -1062,
+            9,
+            611
+          ],
+          "prior": 1,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            -1062,
+            8,
+            610
+          ],
+          "prior": 1,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            -1062,
+            8,
+            609
+          ],
+          "prior": 1,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        }
+      ]
+    },
+    "approach": [
+      [
+        -1062,
+        10,
+        614
+      ],
+      [
+        -1062,
+        10,
+        613
+      ],
+      [
+        -1062,
+        10,
+        612
+      ]
+    ]
+  },
+  "inputSha256": "b095635e2d5477065e14b1655e48acc1b13bba78b6972e3ec87540acc3b690ed",
+  "beforeSha256": "2ec20cccf6c3f549d9547f5db2c0fdad001456de357892b34929962f7fce8265",
+  "source": {
+    "canonicalId": "r1:farm-barn:temperate:medium:002",
+    "sourceVersion": "883ee3dfa93dd5a7c95bb56b6d1a49bcbf14248c512a87a51b69c750cf23150f",
+    "placementContractSha256": "fe5a5affb92bf3bfafe1e37a8768ec443bd302cd8894a4e90bc05d42eb05e5dd"
+  },
+  "siteSha256": "9b1bf5f17416f77342d8810dbc6524f7872c2c5230e99f98973f5285c920080e",
+  "sourceUnchanged": true,
+  "milliseconds": 13455,
+  "authority": "detached-only",
+  "admitted": false
+}
