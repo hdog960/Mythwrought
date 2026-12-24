@@ -287,6 +287,22 @@ function deriveScreeledgeBathRoles(blueprint) {
   return changingBench && passage ? { visitor, staff, occupation: 'bath-attendant' } : undefined;
 }
 
+export function deriveCragsteamBathRoles(blueprint) {
+  // Exact source only: its own west linen room serves its deep dry bathing chamber through the reception hall.
+  if (blueprint.id !== 'r1:bathhouse:mountain:small:003' ||
+      blueprint.architecturalIdentity?.sourceParts?.length !== 4) return undefined;
+  const staff = 'linen', visitor = 'bath', arrival = 'arrival';
+  const inside = (at, id) => { const room = blueprint.rooms.find(candidate => candidate.id === id);
+    return room && at.every((value, axis) => value >= room.min[axis] && value < room.max[axis]); };
+  const furnished = (id, asset) => blueprint.placements.filter(cell =>
+    cell.role === 'furnishing' && cell.asset === asset && inside(cell.at, id)).length === 1;
+  const passage = (from, to) => blueprint.portals.filter(portal =>
+    portal.from === from && portal.to === to && portal.passable).length === 1;
+  return passage('outside', arrival) && passage(arrival, staff) && passage(arrival, visitor) &&
+    furnished(staff, 'pack4:057') && furnished(visitor, 'pack4:058') ?
+    { visitor, staff, occupation: 'bath-attendant' } : undefined;
+}
+
 export function verifyAuthoredHearthWorkday(world, blueprint, plan, overlay, doors) {
   const barn = originalBarnRoles.get(blueprint.id);
   const baths = originalBathRoles.get(blueprint.id);
@@ -294,7 +310,8 @@ export function verifyAuthoredHearthWorkday(world, blueprint, plan, overlay, doo
   const originalSnow = snow && [snow.visitor, snow.staff].every(id => blueprint.rooms.some(room => room.id === id)) ? snow : null;
   const derived = !barn && !baths && !originalSnow &&
     (deriveDesertHearthRoles(blueprint) ?? deriveSnowHearthRoles(blueprint) ??
-      deriveMountainBarnRoles(blueprint) ?? deriveForestBathRoles(blueprint) ?? deriveScreeledgeBathRoles(blueprint));
+      deriveMountainBarnRoles(blueprint) ?? deriveForestBathRoles(blueprint) ?? deriveScreeledgeBathRoles(blueprint) ??
+      deriveCragsteamBathRoles(blueprint));
   const roles = barn ? { ...barn, occupation: 'barn-worker' } : baths ? { ...baths, occupation: 'bath-attendant' } :
     originalSnow ?? derived;
   if (!roles) return undefined;
