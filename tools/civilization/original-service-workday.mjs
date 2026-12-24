@@ -598,3 +598,16 @@ export function verifyAuthoredServiceWorkday(world, blueprint, plan, { marketSta
   }
   throw Error('Original staff area lacks a bidirectional engine route to the service stance');
 }
+
+/** A legacy stowed leaf is replaced by its authenticated stock jamb.
+ * The fixture override addresses that same frozen slot after restoration;
+ * it is never an override of the actual hinged leaf or its opening. */
+export function validInnRestoredJambReceiving(blueprint,index,patch,successor){
+ const old=blueprint?.placements?.[index],jamb=successor?.staticPlacements?.[index],same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ return Boolean(blueprint?.category==='inn'&&old?.role==='door'&&old.asset==='pack2:020'&&
+   same(patch,{variant:'hearth-running-bond'})&&jamb?.asset==='pack5:080'&&['wall','partition'].includes(jamb.role)&&
+   jamb.occupancy?.kind==='unresolved'&&jamb.variant===undefined&&same(jamb.at,old.at)&&
+   successor.restoredJambs?.some(row=>same(row,jamb))&&successor.doors?.some(door=>door.asset==='pack2:020'&&same(door.sourceStowedAt,old.at))&&
+   blueprint.placements.some(cell=>['wall','partition'].includes(cell.role)&&cell.asset===jamb.asset&&cell.orientation===jamb.orientation&&
+     same(cell.occupancy,jamb.occupancy)&&cell.variant===undefined));
+}

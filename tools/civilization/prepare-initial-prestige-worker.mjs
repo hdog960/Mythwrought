@@ -1,5 +1,5 @@
 import {authoredBareRecessFacing,isOpenRecess,openRecessPlacement} from './open-hearth-recess.mjs';
-import {verifiedInnNativeEvidence,validInnSconceReceiving} from './original-service-workday.mjs';
+import {verifiedInnNativeEvidence,validInnSconceReceiving,validInnRestoredJambReceiving} from './original-service-workday.mjs';
 // Run one detached first-building + real paving pair. No world writes or site grants.
 import assert from 'node:assert/strict';
 import {isDeepStrictEqual} from 'node:util';
@@ -12,7 +12,7 @@ import { buildHearthsDoorSuccessor, createBuildingCatalog } from '../../assets/c
 import { openReviewedBoundedSettlementCatalog } from '../../src/civilization/bounded-building-source.mjs';
 import { openOrdinaryDesertProduction } from '../../src/civilization/ordinary-desert-production.mjs';
 import { draftVillagePlacementStorage, readVillagePlacementSave } from '../../src/civilization/placement-save-repair.mjs';
-import { buildReviewedHearthOverlay } from '../../src/civilization/reviewed-hearth-overlay.mjs';
+import { buildReviewedHearthOverlay,prepareHearthDoorFixtureInput } from '../../src/civilization/reviewed-hearth-overlay.mjs';
 import { mountSettlementConstruction } from '../../src/civilization/settlement-materializer.mjs';
 import { consecutiveVillageRoadStages } from '../../src/civilization/placement-stage.mjs';
 import { openM2World, planM2WorldChoice } from '../../src/manual-biomes/m2-runtime-bridge.mjs';
@@ -205,6 +205,11 @@ async function pendingSource(subject=source) {
     assert(Array.isArray(item)&&item.length===2&&Number.isSafeInteger(item[0]));
     const [i,patch]=item,cell=blueprint.placements[i];
     if(staffedInn&&validInnSconceReceiving(blueprint,i,patch))continue;
+    if(staffedInn&&cell?.role==='door'){
+      const received=prepareHearthDoorFixtureInput(blueprint,evidence.row.fixtureOverrides);
+      const restored=buildHearthsDoorSuccessor(received);
+      assert(validInnRestoredJambReceiving(blueprint,i,patch,restored),'unverified restored inn jamb');continue;
+    }
     assert(cell?.asset==="pack5:080"&&cell.occupancy?.kind==="unresolved"&&cell.variant===undefined);
     assert.deepEqual(patch,{variant:"hearth-running-bond"});
   }
