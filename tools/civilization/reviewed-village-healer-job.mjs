@@ -12,6 +12,12 @@ const pin = /^[0-9a-f]{64}$/;
  * Two Villages, each with its own pair, installed wound and treatment, Settings Save and stopped-origin
  * offline recovery, on the same sealed build as that site's visual walk. Returns the pins it read.
  */
+export function assertRegisteredHealerStation(authored, registeredSource) {
+  const registered = JSON.parse(JSON.stringify(registeredSource));
+  // Only exact authored absence admits an omitted optional field. A genuine doorway still requires its full identity.
+  if (authored.doorway === null && !Object.hasOwn(registered, 'doorway')) registered.doorway = null;
+  assert.deepEqual(authored, registered, 'The registered station differs from the one these bytes derive');
+}
 export async function verifyReviewedVillageHealer({ entry, prefab, sites, readArtifact }) {
   const source = ordinaryVillageHealerFor(entry);
   assert.ok(source, 'Only a registered Village healers-house may use the village healer evidence');
@@ -36,8 +42,7 @@ export async function verifyReviewedVillageHealer({ entry, prefab, sites, readAr
   // The station comes from the original bytes themselves, never from a report.
   const station = deriveHealerStation(JSON.parse(await read(source.sourceVersion)));
   const { canonicalId, waitingRoom, treatmentRoom, level, floor, course, patient, extents, entrance, entry: walkIn, doorway } = station;
-  assert.deepEqual({ waitingRoom, treatmentRoom, level, floor, course, patient, extents, entrance, entry: walkIn, doorway },
-    JSON.parse(JSON.stringify(source.station)), 'The registered station differs from the one these bytes derive');
+  assertRegisteredHealerStation({ waitingRoom, treatmentRoom, level, floor, course, patient, extents, entrance, entry: walkIn, doorway }, source.station);
   assert.equal(canonicalId, source.canonicalId);
 
   const records = typedRole ? sites.map(({ evidence }) => evidence.gameplay?.artifactSha256) : witness.healerTreatmentReports;

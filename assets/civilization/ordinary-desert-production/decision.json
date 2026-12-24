@@ -2,43 +2,39 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 366,
+  "priorProductionVersions": 367,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r4:schoolhouse:snow:medium:01",
-      "sourceVersion": "c2bc8a2f95ed3270456ee63bc561349e874c1ba006fb54a1f12d1ca4a37ff3e2",
-      "role": "teacher",
-      "placementContractSha256": "50f70b33486ace1c6f329faf22210e8fbbdbf4986f04fd7c3102891f0e8e65b1",
-      "prefabDependenciesSha256": "3d89834bda5c7b34842af6bd818d9648c799b08a315dfe2d9df4c4e006258566",
-      "source": {
-        "path": "src/building-pool/roadmap-4b/m3-schoolhouses-second5.mjs",
-        "blob": "f2819fbc00be2055efa4e866e8c8e95d28671b2a"
-      },
-      "biome": "snow",
+      "canonicalId": "r4:healers-house:enchanted-forest:medium:01",
+      "sourceVersion": "ef9d4e79e815498d403315a89b28dd82b1606d8c7e02730fbe803556c5be64bf",
+      "role": "healer",
+      "placementContractSha256": "ebbeb6f58d867bb292f1789975c2d262c489f7325777420dddea01b3d398ac4c",
       "classes": [
         "village"
       ],
-      "native": "sha256:0e2a17d1b8c20fad8875ae0069ee962a0b286e9916db80c6b876e5d8f8de3c2e#r4:schoolhouse:snow:medium:01",
-      "originalVisual": "sha256:0e2a17d1b8c20fad8875ae0069ee962a0b286e9916db80c6b876e5d8f8de3c2e#r4:schoolhouse:snow:medium:01",
-      "functional": "sha256:ba77dd3d8f4518b0011e20ace34b87dc5bdcedf70e2cdaa0b2f0a398cbd053da#r4:schoolhouse:snow:medium:01",
-      "placementReceipt": "sha256:f62c55e9a9edc5e53d947628512c1a17877ac2c87a68e670713706ac2077fbba#r4:schoolhouse:snow:medium:01",
-      "prefabQualificationReceiptSha256": "20ddd6cdd9eda30769cbd3a2d5a6ab72aedc260e981cf13097891c845b3bc81c",
+      "biome": "enchanted-forest",
+      "source": {
+        "path": "src/building-pool/roadmap-4b/m2-distinctive.mjs",
+        "blob": "4a3bddd06d4d8d91f65279649c7545661c81729d"
+      },
+      "prefabDependenciesSha256": "23a7ef64b3577f41503a98ddd37bf69879cadbcb0e38ded66203d79debaf037c",
+      "native": "sha256:2806d0d97085e4177730f55fb85942bcc19b33940fc01f84e34c4684f4703235#r4:healers-house:enchanted-forest:medium:01",
+      "originalVisual": "sha256:2806d0d97085e4177730f55fb85942bcc19b33940fc01f84e34c4684f4703235#r4:healers-house:enchanted-forest:medium:01",
+      "functional": "sha256:767ccd19ead77b845836f41a0365918c77bd35790c2854e3bcb6e11ef1324d65#r4:healers-house:enchanted-forest:medium:01",
+      "placementReceipt": "sha256:b37ec9e3622c02b53ddfda82f703a0fccaa7b0abeeef839c5ae3cff3a9c8076c#r4:healers-house:enchanted-forest:medium:01",
+      "prefabQualificationReceiptSha256": "a03e39a3989cbc4cd5c18b3bfb6b38e2e6b0ac222fad31f54950f8aa5813502e",
       "siteQualificationReceiptsSha256": [
-        "f62c55e9a9edc5e53d947628512c1a17877ac2c87a68e670713706ac2077fbba",
-        "7e6a9201956622b2e4601dbb8009904e511805c9f1cda65dd9d0e95e9fc38fc6"
+        "b37ec9e3622c02b53ddfda82f703a0fccaa7b0abeeef839c5ae3cff3a9c8076c",
+        "d60345286033f2599e7100c108672c69a2c899ecbad39116fe688c908d93d5b5"
       ],
       "staffedJobEvidenceSha256": [
-        "ba77dd3d8f4518b0011e20ace34b87dc5bdcedf70e2cdaa0b2f0a398cbd053da",
-        "f44ca80577d15a7cfcc41815fd71cedc05426ae341f7c83371a79f0f3d9e751f",
-        "f32f167f73d823042bbd101bf0b362e540930c9cfe2cc721083fd78539d75d11",
-        "ece777d9d80b6e70886defc29c1fc88e2857efee620168b1eb3794ff9c3927ae",
-        "1d92b6e55b5158668079a7640becf290b4c41b6c044d907221476f6410c5f371",
-        "0a01f884d90e54c245802cad92e31148decc461f3ef9683a571ca95b06d25158",
-        "2442a7acd414ce022378e5292f8f4f027a862f4373c708d98da2be832f170583",
-        "f32f167f73d823042bbd101bf0b362e540930c9cfe2cc721083fd78539d75d11",
-        "e12be0fceeaeb16a7c0619783d08ccd1a1ee160b480aa25cc1ae65a511e4bbfe",
-        "135106426a01dda12facf80724191d2c8c588e30679891031a6499b094bc290c"
+        "767ccd19ead77b845836f41a0365918c77bd35790c2854e3bcb6e11ef1324d65",
+        "cf94992df4db690ba9ebe2a6fd1d6ef91caff2d57a5b16f397a79640d1f0d0d3",
+        "5d2c8237593446e6fe3e6866e3d8b3fdc9ea9cee4b9fd58794f256aff68a53a1",
+        "783ed48928373a90ec6f6f36418d04aea51b4b940526ed7f8ccc1511d004c8ae",
+        "e1a8f3ec9c9a4b0a8d6aeee14ebeff805a84fe8e245b5e32bf3fc0f7145a5ea1",
+        "c200f6ec0b8c934ac87055db5d629689805295a7d6931ec133722a38d5e452c5"
       ]
     }
   ]
