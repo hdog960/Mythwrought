@@ -227,7 +227,7 @@ export async function bindPendingWriterSources({root,builder,entries,geometryDir
       check(payloads.has(version) && sha(bytes)===sha(payloads.get(version)),'foreign-pending-payload');
     return {catalog,geometry,payloads};
   }
-  return {builderHead:batch.builderHead,builderTree:batch.builderTree,approvalsSha256:productionPins.expectedApprovalSha256,bound,prepareTransfer,receivingMounts:transfers.map(t=>t.receivingMount)};
+  return {builderHead:batch.builderHead,builderTree:batch.builderTree,approvalsSha256:productionPins.expectedApprovalSha256,bound,payloadPins:transfers.map(t=>t.payloadSha256),prepareTransfer,receivingMounts:transfers.map(t=>t.receivingMount)};
 }
 
 export async function runQualificationFlow({root,work,validateOnly=false,now=()=>performance.now()}) {

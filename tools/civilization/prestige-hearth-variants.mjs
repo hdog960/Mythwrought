@@ -13,9 +13,9 @@ import {validInnSconceReceiving} from './original-service-workday.mjs';
 const hash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
 // Caller authenticates the frozen Builder and its exact blueprint before this step.
-export function deriveHearthVariants(blueprint,sourceVersion,auditM1PhysicalSources,pairedDoors){
+export function deriveHearthVariants(blueprint,sourceVersion,auditM1PhysicalSources,pairedDoors,expectedPayloadSha256=sourceVersion){
   const canonicalId=blueprint.id;
-  assert.equal(hash(blueprint),sourceVersion,'Different original payload');
+  assert.equal(hash(blueprint),expectedPayloadSha256,'Different original payload');
   const {overlay,overrides}=nativeHearthOverlay(blueprint,{buildHearthsDoorSuccessor,auditM1PhysicalSources,pairedDoors});
   const review=pairedDoors?{doorOverlays:{[canonicalId]:pairedDoors}}:{};
   const base=buildReviewedHearthOverlay(blueprint,sourceVersion,review,buildHearthsDoorSuccessor);
@@ -36,7 +36,7 @@ export function deriveHearthVariants(blueprint,sourceVersion,auditM1PhysicalSour
   const mounted=buildReviewedHearthOverlay(blueprint,sourceVersion,
     {...review,fixtureOverlays:{[canonicalId]:binding}},buildHearthsDoorSuccessor);
   const overlaySha256=hash(overlay);
-  const pack5=inspectPack5SourceAdmissibility({canonicalId,sourceVersion,blueprint,mountedOverlay:mounted,
+  const pack5=inspectPack5SourceAdmissibility({canonicalId,sourceVersion,expectedPayloadSha256,blueprint,mountedOverlay:mounted,
     expectedOverlaySha256:overlaySha256});
   assert.equal(pack5.state,'verified','Unverified or unresolved successor overlay');
   return {binding,mounted,overlaySha256,pack5};

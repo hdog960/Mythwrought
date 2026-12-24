@@ -52,3 +52,14 @@ test('Saffron Passway exact original independently derives its mounted lamp and 
  const {auditM1PhysicalSources}=await import(pathToFileURL(resolve(builder,'src/building-pool/roadmap-1a/m1-physical-sources.mjs')));const {readPinnedBlueprint}=await import('../tools/civilization/pinned-builder-sources.mjs');const {blueprint}=await readPinnedBlueprint(f.inherited,f.sources.get(id));assert.equal(hash(blueprint),v);
  const d=deriveHearthVariants(blueprint,v,auditM1PhysicalSources);assert.deepEqual(d.binding.overrides.find(([i])=>i===1785),[1785,{at:[5,1,8],orientation:'south'}]);assert.equal(d.pack5.state,'verified');assert.equal(d.mounted.staticPlacements[1785].asset,'pack4:064');assert.deepEqual(d.mounted.staticPlacements[1785].at,[5,1,8]);
 });
+
+test('Compiled Fablebend version retains an independently authenticated exact payload pin',{skip:!builder},async()=>{
+ const f=await openPinnedBuilderSources(builder),id='r1:inn:temperate:small:005',v='64a017f73ee5f9a6f04b00185fed1c5971991d4c99b3dc66ea970cee9a821a28';
+ const {readPinnedBlueprint,authenticatePinnedBlueprint}=await import('../tools/civilization/pinned-builder-sources.mjs');
+ const original=f.sources.get(id),{blueprint}=await readPinnedBlueprint(f.inherited,original);
+ const pin=authenticatePinnedBlueprint(blueprint,original);assert.equal(original.version,v);assert.notEqual(pin,v);assert.equal(pin,'345fa84fef95f725d554289e82afa3ce89478af3cefdb8136f4a14579960f7af');
+ const {auditM1PhysicalSources}=await import(pathToFileURL(resolve(builder,'src/building-pool/roadmap-1a/m1-physical-sources.mjs')));
+ const d=deriveHearthVariants(blueprint,v,auditM1PhysicalSources,undefined,pin);assert.equal(d.pack5.state,'verified');
+ const altered=structuredClone(blueprint);altered.placements[0].asset='pack4:064';assert.throws(()=>deriveHearthVariants(altered,v,auditM1PhysicalSources,undefined,pin));
+ assert.throws(()=>deriveHearthVariants(blueprint,v,auditM1PhysicalSources));
+});

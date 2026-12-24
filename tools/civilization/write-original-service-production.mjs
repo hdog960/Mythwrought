@@ -402,7 +402,7 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
     if(entry.role==='innkeeper'){
       const {verifyReviewedRegisteredInn}=await import('./reviewed-registered-inn-job.mjs');
       assert(!result.alphaSingleSitePolicySha256&&sites.length===2);
-      const jobPins=await verifyReviewedRegisteredInn({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
+      const jobPins=await verifyReviewedRegisteredInn({entry,prefab,sites,readArtifact:review.readStaffedArtifact,expectedPayloadSha256:pending?.payloadPins?.[index]??entry.sourceVersion});
       recordRole(row,jobPins);row.functional='sha256:'+jobPins[0]+'#'+entry.canonicalId;
     }
     if(entry.role==='bath-attendant'){

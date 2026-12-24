@@ -30,14 +30,14 @@ function observe(rows) {
  * by the trusted receiving adapter, not an unverified candidate. Without the
  * actual mounted-ready overlay a raw observation is only a diagnostic. */
 export function inspectPack5SourceAdmissibility({canonicalId,sourceVersion,blueprint,
-  mountedOverlay,expectedOverlaySha256}={}) {
+  mountedOverlay,expectedOverlaySha256,expectedPayloadSha256=sourceVersion}={}) {
   const subject={canonicalId,sourceVersion,scope:'pack5-source-variants-only',grantsPlacementAuthority:false};
   const not=(reason,rawObservation)=>({...subject,state:'not-verified',reason,...(rawObservation&&{rawObservation})});
   if(!blueprint||blueprint.id!==canonicalId||!Array.isArray(blueprint.placements)||
-      blueprint.placements.length>maxRows||digest(blueprint)!==sourceVersion)return not('unverified-exact-original');
+      blueprint.placements.length>maxRows||digest(blueprint)!==expectedPayloadSha256)return not('unverified-exact-original');
   if(!mountedOverlay)return not('no-authenticated-mounted-ready-overlay',observe(blueprint.placements));
   if(!Array.isArray(mountedOverlay.staticPlacements)||mountedOverlay.staticPlacements.length>maxRows||
-      !mountedOverlay.original||digest(mountedOverlay.original)!==sourceVersion||
+      !mountedOverlay.original||digest(mountedOverlay.original)!==expectedPayloadSha256||
       digest(mountedOverlay)!==expectedOverlaySha256)return not('stale-or-foreign-mounted-overlay');
   const observed=observe(mountedOverlay.staticPlacements);
   return {...subject,state:observed.issueCount?'refused':'verified',...observed};

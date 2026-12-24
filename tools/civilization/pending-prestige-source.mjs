@@ -436,11 +436,11 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
       const doors=original.pairedDoorOverlay?await readPinnedHearthDoors(original,blueprint,load,overlays):undefined;
       const review=doors?{doorOverlays:{[canonicalId]:doors}}:{};
       mounted=buildReviewedHearthOverlay(blueprint,sourceVersion,review,buildHearthsDoorSuccessor);
-      report.pack5=inspectPack5SourceAdmissibility({...subject,blueprint,mountedOverlay:mounted,expectedOverlaySha256:hash(mounted)});
+      report.pack5=inspectPack5SourceAdmissibility({...subject,blueprint,expectedPayloadSha256:payloadSha256,mountedOverlay:mounted,expectedOverlaySha256:hash(mounted)});
       if(report.pack5.state==='refused' && report.pack5.issues.some(i=>i.kind==='missing-variant')){
         const {deriveHearthVariants}=await import('./prestige-hearth-variants.mjs');
         const {auditM1PhysicalSources}=await load('src/building-pool/roadmap-1a/m1-physical-sources.mjs');
-        const derived=deriveHearthVariants(blueprint,sourceVersion,auditM1PhysicalSources,doors);
+        const derived=deriveHearthVariants(blueprint,sourceVersion,auditM1PhysicalSources,doors,payloadSha256);
         mounted=derived.mounted;
         report.pack5=derived.pack5;
         report.fixtureSha256=hash(derived.binding);
@@ -472,7 +472,7 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
     function forScreen(candidate,site){
       check(candidate.source==='frozen-builder-pending' && candidate.canonicalId===canonicalId && candidate.sourceVersion===sourceVersion &&
         candidate.contractSha256===contractSha256 && hash(placement)===contractSha256 &&
-        hash(blueprint)===sourceVersion,'stale-pending-source');
+        hash(blueprint)===payloadSha256,'stale-pending-source');
       const {classification}=site;
       check(eligibleClasses.includes(classification) && site.biome===biome,'incompatible-pending-class-or-biome');
       const row=Object.freeze({...subject,category,biome,size,settlements:Object.freeze([classification]),placement});

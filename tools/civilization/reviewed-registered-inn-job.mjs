@@ -9,10 +9,10 @@ import {saveFingerprint} from '../../src/persistence.mjs';
 import {routePosition} from '../../src/civilization/workplace-citizen.mjs';
 const sha=b=>createHash('sha256').update(b).digest('hex'),hash=v=>sha(JSON.stringify(v));
 export const registeredInnFor=({canonicalId,sourceVersion})=>originalRegionalInns.find(r=>r.canonicalId===canonicalId&&r.sourceVersion===sourceVersion);
-export async function verifyReviewedRegisteredInn({entry,prefab,sites,readArtifact}){
- const role=registeredInnFor(entry);assert(role&&typeof readArtifact==='function');assert.deepEqual([entry.role,entry.classes],['innkeeper',['village']]);assert.equal(prefab.evidence.authoredRole.artifactSha256,entry.sourceVersion);assert(sites.length===2&&new Set(sites.map(s=>s.scope.seed)).size===2);
+export async function verifyReviewedRegisteredInn({entry,prefab,sites,readArtifact,expectedPayloadSha256=entry.sourceVersion}){
+ const role=registeredInnFor(entry);assert(role&&typeof readArtifact==='function');assert.deepEqual([entry.role,entry.classes],['innkeeper',['village']]);assert.equal(prefab.evidence.authoredRole.artifactSha256,expectedPayloadSha256);assert(sites.length===2&&new Set(sites.map(s=>s.scope.seed)).size===2);
  const bytes=async p=>{assert.match(p??'',/^[a-f0-9]{64}$/);const b=await readArtifact(p);assert(b&&sha(b)===p);return Buffer.from(b);},json=async p=>JSON.parse(await bytes(p)),pins=[];
- const bp=await json(entry.sourceVersion),basis=await json(prefab.evidence.structure.artifactSha256);
+ const bp=await json(expectedPayloadSha256),basis=await json(prefab.evidence.structure.artifactSha256);
  assert.equal(bp.id,entry.canonicalId);assert.equal(bp.category,'inn');const beds=bp.placements.filter(p=>p.role==='furnishing'&&p.asset==='pack5:082');assert.equal(beds.length,role.rooms.length);for(const room of role.rooms)assert(beds.some(b=>b.at.join()===room.bed.join()&&b.room===room.id&&b.variant===room.variant));assert(bp.placements.some(p=>p.at.join()===role.fixture.at.join()&&p.asset===role.fixture.asset&&p.role==='furnishing'));
  assert(basis.siteArtifacts?.length===2);
  for(const {scope:s,evidence:e}of sites){

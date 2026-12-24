@@ -18,7 +18,7 @@ import { consecutiveVillageRoadStages } from '../../src/civilization/placement-s
 import { openM2World, planM2WorldChoice } from '../../src/manual-biomes/m2-runtime-bridge.mjs';
 import { discoverProceduralSettlementSite, mayHaveSettlementBiome, settlementClassAtRegion } from '../../src/civilization/site-discovery.mjs';
 import { planInitialPrestigeFrontage, rankResidentialTurns } from './plan-initial-prestige-frontage.mjs';
-import { openPinnedBuilderSources, readPinnedBlueprint } from './pinned-builder-sources.mjs';
+import { openPinnedBuilderSources, readPinnedBlueprint, authenticatePinnedBlueprint } from './pinned-builder-sources.mjs';
 import { assessIntrinsicReuse, builderIdentity, certifiedResidentialTurns } from './prefab-intrinsic-reuse.mjs';
 import { pins } from '../../assets/civilization/ordinary-desert-production/catalog-pins.mjs';
 import {createPrestigeLotBudget,LOT_DEADLINE_MS,normalizePrestigeRequestBounds} from './prestige-lot-budget.mjs';
@@ -194,7 +194,7 @@ async function pendingSource(subject=source) {
       workday.nativeBinding.sourceVersion===version&&workday.nativeBinding.turns===0,'requires exact native workday');
   }
   const {blueprint} = await readPinnedBlueprint(frozen.inherited,original);
-  assert.equal(sha(JSON.stringify(blueprint)),version);
+  const exactPayloadPin=authenticatePinnedBlueprint(blueprint,original);
   if(staffedInn)assert(verifiedInnNativeEvidence(evidence.row,blueprint),'requires exact native inn reception and all authored guest rooms');
   if(residential){
     const {prepareResidentialReceiving}=await import('./residential-receiving-input.mjs');
@@ -237,7 +237,7 @@ async function pendingSource(subject=source) {
   if (direct) {
     assert.equal(blueprint.id,id);
     const payload = gunzipSync(await readFile(join(intrinsic+'.geometry',version+'.json.gz')));
-    assert.equal(sha(payload),version);
+    assert.equal(sha(payload),exactPayloadPin);
     assert.deepEqual(JSON.parse(payload),blueprint);
   } else assert.deepEqual(await archive.inspectBlueprint(id,version),blueprint);
   const load = name=>import(pathToFileURL(resolve(builder,name)));
