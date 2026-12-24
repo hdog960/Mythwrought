@@ -1,0 +1,265 @@
+{
+  "schema": "mythwrought.pixel.autonomous-school-job.v1",
+  "head": "676e09a175bbed617e6e8b1872e8b885f74856ae",
+  "id": "r4:schoolhouse:mountain:medium:01",
+  "version": "adffae368d2c4e24e88eb1bee281a09adf53d1f180359c012b54f9694df22e20",
+  "row": {
+    "canonicalId": "r4:schoolhouse:mountain:medium:01",
+    "sourceVersion": "adffae368d2c4e24e88eb1bee281a09adf53d1f180359c012b54f9694df22e20",
+    "biome": "mountain",
+    "size": "medium",
+    "settlement": "village",
+    "key": "r4-schoolhouse-mountain-medium-01",
+    "building": "Granitepath Split-Level Lecture School",
+    "displayName": "Village Teacher",
+    "placementContractSha256": "9c7e42951133ec965e404e3cb86046fca21303e9f0f6e788f838afe0883f1a39",
+    "station": {
+      "extents": {
+        "x": 44,
+        "z": 42
+      },
+      "course": [
+        [
+          21.5,
+          2,
+          6.5
+        ],
+        [
+          21.5,
+          2,
+          7.5
+        ],
+        [
+          21.5,
+          2,
+          8.5
+        ],
+        [
+          21.5,
+          2,
+          9.5
+        ],
+        [
+          21.5,
+          2,
+          10.5
+        ],
+        [
+          21.5,
+          2,
+          11.5
+        ],
+        [
+          21.5,
+          2,
+          12.5
+        ],
+        [
+          21.5,
+          2,
+          13.5
+        ],
+        [
+          21.5,
+          2,
+          14.5
+        ],
+        [
+          21.5,
+          2,
+          15.5
+        ],
+        [
+          20.5,
+          2,
+          15.5
+        ],
+        [
+          19.5,
+          2,
+          15.5
+        ],
+        [
+          18.5,
+          2,
+          15.5
+        ],
+        [
+          17.5,
+          2,
+          15.5
+        ],
+        [
+          16.5,
+          2,
+          15.5
+        ],
+        [
+          15.5,
+          2,
+          15.5
+        ],
+        [
+          14.5,
+          2,
+          15.5
+        ],
+        [
+          13.5,
+          2,
+          15.5
+        ],
+        [
+          12.5,
+          2,
+          15.5
+        ],
+        [
+          11.5,
+          2,
+          15.5
+        ],
+        [
+          10.5,
+          2,
+          15.5
+        ]
+      ],
+      "publicCell": [
+        10,
+        2,
+        15
+      ],
+      "entrance": {
+        "at": [
+          21,
+          2,
+          1
+        ],
+        "facing": "north"
+      },
+      "entry": [
+        [
+          21,
+          2,
+          1
+        ],
+        [
+          21,
+          2,
+          2
+        ],
+        [
+          21,
+          2,
+          3
+        ],
+        [
+          21,
+          2,
+          4
+        ],
+        [
+          21,
+          2,
+          5
+        ],
+        [
+          21,
+          2,
+          6
+        ]
+      ],
+      "doorway": null,
+      "floorAsset": "live:wood"
+    }
+  },
+  "sourcePin": "adffae368d2c4e24e88eb1bee281a09adf53d1f180359c012b54f9694df22e20",
+  "startedUTC": "2026-12-24T19:33:06.656Z",
+  "steps": [
+    {
+      "kind": "native",
+      "site": {
+        "id": "S1",
+        "seed": 1518278573,
+        "region": [
+          -1,
+          0
+        ],
+        "center": [
+          -612,
+          216
+        ]
+      },
+      "ms": 33281,
+      "status": 0,
+      "accepted": true,
+      "nativeSha256": "9beabe20eebf891120281cd9355660b71ad427ab255e6a80ca0b6eb5b1202418"
+    }
+  ],
+  "proofState": "autonomous-job-verified-awaiting-owner-review",
+  "admitted": false,
+  "ownerVerificationPending": true,
+  "sites": [
+    {
+      "id": "S1",
+      "seed": 1518278573,
+      "region": [
+        -1,
+        0
+      ],
+      "center": [
+        -612,
+        216
+      ]
+    },
+    {
+      "id": "S2",
+      "seed": 1518278573,
+      "region": [
+        -1,
+        0
+      ],
+      "center": [
+        -292,
+        280
+      ]
+    }
+  ],
+  "model": {
+    "name": "mythwrought-local-qwen:9b-16k",
+    "ms": 7768,
+    "answer": {
+      "decision": "try",
+      "primary": "S1",
+      "fallback": "S2",
+      "reason": "Two distinct valid site IDs (S1, S2) available; no geometry change or publication required."
+    }
+  },
+  "handoff": {
+    "schema": "mythwrought.resume-handoff.v1",
+    "kind": "school-job",
+    "id": "r4:schoolhouse:mountain:medium:01",
+    "version": "adffae368d2c4e24e88eb1bee281a09adf53d1f180359c012b54f9694df22e20",
+    "seed": 1518278573,
+    "site": "civ:surface-v1:1518278573:-1:0",
+    "pair": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PixelMountainMediumSchool01-Site1-pair-DOT.json",
+    "route": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PixelMountainMediumSchool01-typed-inputs-DOT.json",
+    "pairPin": "83e2e7f82ca2d98c935f81bc0f1ddf5245faa978c41e3ba427a3702823fa8515",
+    "manifest": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PixelAutoSchool-MountainMediumSchool01-1798140785726-sealed-manifest.json",
+    "seal": "44d2581256d9b87617e7e6616c0ff171d6cfc5c093948844fdb10264c3fca581",
+    "out": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/SJ-1798140785726",
+    "next": "Autonomous Pixel teacher job; actual live proof then owner review"
+  },
+  "native": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PixelAutoSchool-MountainMediumSchool01-1798140785726-S1.json",
+  "candidate": "D:/Mythwrought-Local-Workforce-DOT/PixelAutoSchool-MountainMediumSchool01-1798140785726-candidate",
+  "visual": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/SV-1798140785726",
+  "completedUTC": "2026-12-24T19:37:44.593Z",
+  "typedPins": [
+    "b2b52b492b542efd58b67e20558f25db115a121a6e10878a7554071edf6d05e4",
+    "83e2e7f82ca2d98c935f81bc0f1ddf5245faa978c41e3ba427a3702823fa8515",
+    "44d2581256d9b87617e7e6616c0ff171d6cfc5c093948844fdb10264c3fca581",
+    "dafc6ba189a3e33daec405a5776a519c153149871a2f615657a16d6a21708f9d",
+    "68d93b4448dc081a6bc3879d41fb2608388f2c903f64b4b3d7afe5d25f39667c"
+  ]
+}
