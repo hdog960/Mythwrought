@@ -412,7 +412,26 @@ export function selectAuthoredInnReception(blueprint) {
   const entrances=blueprint.portals.filter(p=>p.from==='outside'&&p.passable);
   const entry=entrances[0];
   const named=blueprint.architecturalIdentity?.reception;
-  if(typeof named!=='string'||named===entry?.to)return blueprint.rooms.find(r=>r.id===entry?.to);
+  if(typeof named!=='string'){
+    const arrival=blueprint.rooms.find(r=>r.id===entry?.to);
+    if(!arrival||entrances.length!==1)return arrival;
+    const fixtureRoom=id=>blueprint.placements.filter(c=>c.room===id&&c.role==='furnishing'&&
+      (c.asset==='pack4:059'||c.asset==='pack5:086'));
+    if(fixtureRoom(arrival.id).length)return arrival;
+    // No named counter: use only an existing unique nearest accessible service-table room.
+    // A tie or ambiguous furniture remains unresolved, not invented by the receiver.
+    const distances=new Map([[arrival.id,0]]),queue=[arrival.id];for(let i=0;i<queue.length;i++){
+      const room=queue[i];for(const portal of blueprint.portals.filter(p=>p.passable&&p.from!=='outside'&&p.to!=='outside')){
+        const next=portal.from===room?portal.to:portal.to===room?portal.from:null;
+        if(next&&!distances.has(next)){distances.set(next,distances.get(room)+1);queue.push(next);}
+      }
+    }
+    const candidates=blueprint.rooms.filter(r=>distances.has(r.id)&&fixtureRoom(r.id).length);
+    if(!candidates.length)return arrival;const closest=Math.min(...candidates.map(r=>distances.get(r.id)));
+    const nearest=candidates.filter(r=>distances.get(r.id)===closest);
+    return nearest.length===1&&fixtureRoom(nearest[0].id).length===1?nearest[0]:undefined;
+  }
+  if(named===entry?.to)return blueprint.rooms.find(r=>r.id===entry?.to);
   if(entrances.length!==1)return undefined;
   const passages=blueprint.portals.filter(p=>p.passable&&((p.from===entry.to&&p.to===named)||(p.to===entry.to&&p.from===named)));
   return passages.length===1?blueprint.rooms.find(r=>r.id===named):undefined;
@@ -504,6 +523,10 @@ export function verifyAuthoredInnReception(world, blueprint, plan, overlay) {
     .find(local => walk.has(local.join(',')) && query.grounded(toWorld(local), worker.body));
   const visitor = side(1), counter = side(-1);
   assert.ok(visitor && counter, 'The original reception lacks separate public and innkeeper stances');
+  if(!blueprint.architecturalIdentity?.reception&&reception.id!==blueprint.portals.find(p=>p.from==='outside'&&p.passable)?.to){
+    const target=at(visitor),routes=traceOriginalHearthRoutes(world,blueprint,{at,playerAt},[target],{buildHearthsDoorSuccessor:()=>overlay});
+    const accessible=routes.get(target.join(','));assert(accessible?.forward.ok&&accessible?.reverse.ok&&accessible.waypoints?.length,'Original alternate reception has no genuine public route');
+  }
   const floorAt = cell => {
     const [x, y, z] = at(cell);
     return world.get(x, y - 1, z);
