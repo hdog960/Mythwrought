@@ -1,0 +1,1170 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1775983142:16:26",
+    "seed": 1775983142,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:farm-barn:mountain:medium:002",
+    "sourceVersion": "0a8d29d942ec16eb00abd4359a4d4f30481eb4de543cf7724040e1c5bb00298f",
+    "origin": [
+      12907,
+      9,
+      20214
+    ],
+    "turns": 0
+  },
+  "source": "r1:farm-barn:mountain:medium:002",
+  "sourceVersion": "0a8d29d942ec16eb00abd4359a4d4f30481eb4de543cf7724040e1c5bb00298f",
+  "pairSha256": "62b3b1a0e36875c8e0b41af123cdfee8af236fb25a2366b58cc31b1e9d659096",
+  "manifestSha256": "b8a4ccf3db21292fc682d67f8e806e6c7102fefb901b6ff13176dde6730a1e71",
+  "nativeWorkers": [
+    {
+      "contract": {
+        "key": "r1-farm-barn-mountain-medium-002",
+        "canonicalId": "r1:farm-barn:mountain:medium:002",
+        "sourceVersion": "0a8d29d942ec16eb00abd4359a4d4f30481eb4de543cf7724040e1c5bb00298f",
+        "turns": 0,
+        "extents": {
+          "x": 44,
+          "z": 44
+        },
+        "building": "Basaltstep Sawtooth Fold Barn",
+        "displayName": "Basaltstep Sawtooth Fold Barn Barn Worker",
+        "occupation": "barn-worker",
+        "appearance": "aw:seed-trader",
+        "routeOffset": [
+          [
+            20.5,
+            1,
+            35.5
+          ],
+          [
+            21.5,
+            1,
+            35.5
+          ],
+          [
+            22.5,
+            1,
+            35.5
+          ],
+          [
+            23.5,
+            1,
+            35.5
+          ],
+          [
+            23.5,
+            1,
+            34.5
+          ],
+          [
+            23.5,
+            1,
+            33.5
+          ],
+          [
+            23.5,
+            1,
+            32.5
+          ],
+          [
+            23.5,
+            1,
+            31.5
+          ],
+          [
+            23.5,
+            1,
+            30.5
+          ],
+          [
+            23.5,
+            1,
+            29.5
+          ],
+          [
+            23.5,
+            1,
+            28.5
+          ],
+          [
+            23.5,
+            1,
+            27.5
+          ],
+          [
+            23.5,
+            1,
+            26.5
+          ],
+          [
+            24.5,
+            1,
+            26.5
+          ],
+          [
+            24.5,
+            1,
+            25.5
+          ],
+          [
+            25.5,
+            1,
+            25.5
+          ],
+          [
+            25.5,
+            1,
+            24.5
+          ],
+          [
+            25.5,
+            1,
+            23.5
+          ],
+          [
+            25.5,
+            1,
+            22.5
+          ],
+          [
+            26.5,
+            1,
+            22.5
+          ],
+          [
+            27.5,
+            1,
+            22.5
+          ],
+          [
+            27.5,
+            1,
+            21.5
+          ],
+          [
+            28.5,
+            1,
+            21.5
+          ],
+          [
+            28.5,
+            1,
+            20.5
+          ],
+          [
+            28.5,
+            1,
+            19.5
+          ],
+          [
+            28.5,
+            1,
+            18.5
+          ],
+          [
+            28.5,
+            1,
+            17.5
+          ],
+          [
+            28.5,
+            1,
+            16.5
+          ],
+          [
+            28.5,
+            1,
+            15.5
+          ],
+          [
+            28.5,
+            1,
+            14.5
+          ],
+          [
+            28.5,
+            1,
+            13.5
+          ],
+          [
+            28.5,
+            1,
+            12.5
+          ],
+          [
+            28.5,
+            1,
+            11.5
+          ],
+          [
+            28.5,
+            1,
+            10.5
+          ],
+          [
+            28.5,
+            1,
+            9.5
+          ],
+          [
+            27.5,
+            1,
+            9.5
+          ],
+          [
+            27.5,
+            1,
+            8.5
+          ],
+          [
+            26.5,
+            1,
+            8.5
+          ],
+          [
+            25.5,
+            1,
+            8.5
+          ],
+          [
+            24.5,
+            1,
+            8.5
+          ],
+          [
+            23.5,
+            1,
+            8.5
+          ],
+          [
+            22.5,
+            1,
+            8.5
+          ],
+          [
+            21.5,
+            1,
+            8.5
+          ],
+          [
+            20.5,
+            1,
+            8.5
+          ],
+          [
+            19.5,
+            1,
+            8.5
+          ],
+          [
+            19.5,
+            1,
+            7.5
+          ],
+          [
+            19.5,
+            1,
+            6.5
+          ],
+          [
+            19.5,
+            1,
+            5.5
+          ],
+          [
+            19.5,
+            1,
+            4.5
+          ]
+        ],
+        "publicCell": [
+          18,
+          1,
+          4
+        ],
+        "floor": 3,
+        "publicShift": 0,
+        "intents": {
+          "travel": [
+            "walk-to-feed-reception",
+            "return-to-feed-store"
+          ],
+          "rest": [
+            "attend-feed-reception",
+            "work-in-feed-store"
+          ]
+        },
+        "stockPolicyRevision": "adventure:ad6:r1-farm-barn-mountain-medium-002-feed-v1"
+      },
+      "route": [
+        [
+          12927.5,
+          10,
+          20249.5
+        ],
+        [
+          12928.5,
+          10,
+          20249.5
+        ],
+        [
+          12929.5,
+          10,
+          20249.5
+        ],
+        [
+          12930.5,
+          10,
+          20249.5
+        ],
+        [
+          12930.5,
+          10,
+          20248.5
+        ],
+        [
+          12930.5,
+          10,
+          20247.5
+        ],
+        [
+          12930.5,
+          10,
+          20246.5
+        ],
+        [
+          12930.5,
+          10,
+          20245.5
+        ],
+        [
+          12930.5,
+          10,
+          20244.5
+        ],
+        [
+          12930.5,
+          10,
+          20243.5
+        ],
+        [
+          12930.5,
+          10,
+          20242.5
+        ],
+        [
+          12930.5,
+          10,
+          20241.5
+        ],
+        [
+          12930.5,
+          10,
+          20240.5
+        ],
+        [
+          12931.5,
+          10,
+          20240.5
+        ],
+        [
+          12931.5,
+          10,
+          20239.5
+        ],
+        [
+          12932.5,
+          10,
+          20239.5
+        ],
+        [
+          12932.5,
+          10,
+          20238.5
+        ],
+        [
+          12932.5,
+          10,
+          20237.5
+        ],
+        [
+          12932.5,
+          10,
+          20236.5
+        ],
+        [
+          12933.5,
+          10,
+          20236.5
+        ],
+        [
+          12934.5,
+          10,
+          20236.5
+        ],
+        [
+          12934.5,
+          10,
+          20235.5
+        ],
+        [
+          12935.5,
+          10,
+          20235.5
+        ],
+        [
+          12935.5,
+          10,
+          20234.5
+        ],
+        [
+          12935.5,
+          10,
+          20233.5
+        ],
+        [
+          12935.5,
+          10,
+          20232.5
+        ],
+        [
+          12935.5,
+          10,
+          20231.5
+        ],
+        [
+          12935.5,
+          10,
+          20230.5
+        ],
+        [
+          12935.5,
+          10,
+          20229.5
+        ],
+        [
+          12935.5,
+          10,
+          20228.5
+        ],
+        [
+          12935.5,
+          10,
+          20227.5
+        ],
+        [
+          12935.5,
+          10,
+          20226.5
+        ],
+        [
+          12935.5,
+          10,
+          20225.5
+        ],
+        [
+          12935.5,
+          10,
+          20224.5
+        ],
+        [
+          12935.5,
+          10,
+          20223.5
+        ],
+        [
+          12934.5,
+          10,
+          20223.5
+        ],
+        [
+          12934.5,
+          10,
+          20222.5
+        ],
+        [
+          12933.5,
+          10,
+          20222.5
+        ],
+        [
+          12932.5,
+          10,
+          20222.5
+        ],
+        [
+          12931.5,
+          10,
+          20222.5
+        ],
+        [
+          12930.5,
+          10,
+          20222.5
+        ],
+        [
+          12929.5,
+          10,
+          20222.5
+        ],
+        [
+          12928.5,
+          10,
+          20222.5
+        ],
+        [
+          12927.5,
+          10,
+          20222.5
+        ],
+        [
+          12926.5,
+          10,
+          20222.5
+        ],
+        [
+          12926.5,
+          10,
+          20221.5
+        ],
+        [
+          12926.5,
+          10,
+          20220.5
+        ],
+        [
+          12926.5,
+          10,
+          20219.5
+        ],
+        [
+          12926.5,
+          10,
+          20218.5
+        ]
+      ],
+      "publicCell": [
+        12925,
+        10,
+        20218
+      ]
+    }
+  ],
+  "role": {
+    "key": "r1-farm-barn-mountain-medium-002",
+    "canonicalId": "r1:farm-barn:mountain:medium:002",
+    "sourceVersion": "0a8d29d942ec16eb00abd4359a4d4f30481eb4de543cf7724040e1c5bb00298f",
+    "turns": 0,
+    "extents": {
+      "x": 44,
+      "z": 44
+    },
+    "building": "Basaltstep Sawtooth Fold Barn",
+    "displayName": "Basaltstep Sawtooth Fold Barn Barn Worker",
+    "occupation": "barn-worker",
+    "appearance": "aw:seed-trader",
+    "routeOffset": [
+      [
+        20.5,
+        1,
+        35.5
+      ],
+      [
+        21.5,
+        1,
+        35.5
+      ],
+      [
+        22.5,
+        1,
+        35.5
+      ],
+      [
+        23.5,
+        1,
+        35.5
+      ],
+      [
+        23.5,
+        1,
+        34.5
+      ],
+      [
+        23.5,
+        1,
+        33.5
+      ],
+      [
+        23.5,
+        1,
+        32.5
+      ],
+      [
+        23.5,
+        1,
+        31.5
+      ],
+      [
+        23.5,
+        1,
+        30.5
+      ],
+      [
+        23.5,
+        1,
+        29.5
+      ],
+      [
+        23.5,
+        1,
+        28.5
+      ],
+      [
+        23.5,
+        1,
+        27.5
+      ],
+      [
+        23.5,
+        1,
+        26.5
+      ],
+      [
+        24.5,
+        1,
+        26.5
+      ],
+      [
+        24.5,
+        1,
+        25.5
+      ],
+      [
+        25.5,
+        1,
+        25.5
+      ],
+      [
+        25.5,
+        1,
+        24.5
+      ],
+      [
+        25.5,
+        1,
+        23.5
+      ],
+      [
+        25.5,
+        1,
+        22.5
+      ],
+      [
+        26.5,
+        1,
+        22.5
+      ],
+      [
+        27.5,
+        1,
+        22.5
+      ],
+      [
+        27.5,
+        1,
+        21.5
+      ],
+      [
+        28.5,
+        1,
+        21.5
+      ],
+      [
+        28.5,
+        1,
+        20.5
+      ],
+      [
+        28.5,
+        1,
+        19.5
+      ],
+      [
+        28.5,
+        1,
+        18.5
+      ],
+      [
+        28.5,
+        1,
+        17.5
+      ],
+      [
+        28.5,
+        1,
+        16.5
+      ],
+      [
+        28.5,
+        1,
+        15.5
+      ],
+      [
+        28.5,
+        1,
+        14.5
+      ],
+      [
+        28.5,
+        1,
+        13.5
+      ],
+      [
+        28.5,
+        1,
+        12.5
+      ],
+      [
+        28.5,
+        1,
+        11.5
+      ],
+      [
+        28.5,
+        1,
+        10.5
+      ],
+      [
+        28.5,
+        1,
+        9.5
+      ],
+      [
+        27.5,
+        1,
+        9.5
+      ],
+      [
+        27.5,
+        1,
+        8.5
+      ],
+      [
+        26.5,
+        1,
+        8.5
+      ],
+      [
+        25.5,
+        1,
+        8.5
+      ],
+      [
+        24.5,
+        1,
+        8.5
+      ],
+      [
+        23.5,
+        1,
+        8.5
+      ],
+      [
+        22.5,
+        1,
+        8.5
+      ],
+      [
+        21.5,
+        1,
+        8.5
+      ],
+      [
+        20.5,
+        1,
+        8.5
+      ],
+      [
+        19.5,
+        1,
+        8.5
+      ],
+      [
+        19.5,
+        1,
+        7.5
+      ],
+      [
+        19.5,
+        1,
+        6.5
+      ],
+      [
+        19.5,
+        1,
+        5.5
+      ],
+      [
+        19.5,
+        1,
+        4.5
+      ]
+    ],
+    "publicCell": [
+      18,
+      1,
+      4
+    ],
+    "floor": 3,
+    "publicShift": 0,
+    "intents": {
+      "travel": [
+        "walk-to-feed-reception",
+        "return-to-feed-store"
+      ],
+      "rest": [
+        "attend-feed-reception",
+        "work-in-feed-store"
+      ]
+    },
+    "stockPolicyRevision": "adventure:ad6:r1-farm-barn-mountain-medium-002-feed-v1"
+  },
+  "steps": [
+    {
+      "phase": "exact source site, paved road and six owner banks loaded",
+      "elapsedMs": 22707
+    },
+    {
+      "phase": "authored grounded public counter and actual livestock feed worker completed a real shift",
+      "elapsedMs": 110959
+    },
+    {
+      "phase": "paid livestock feed buy-sell-buy with real worker completed",
+      "elapsedMs": 112574
+    },
+    {
+      "phase": "normal Settings Save retained actual paid livestock feed transaction and worker",
+      "elapsedMs": 114965
+    },
+    {
+      "phase": "actual stopped-origin offline worker, paid ledger and owner banks restored",
+      "elapsedMs": 123092
+    }
+  ],
+  "errors": [],
+  "defense": [],
+  "horseLog": [],
+  "candidateOnly": true,
+  "admitted": false,
+  "warmOwners": {
+    "receipt": {
+      "placementSha256": "01d57fa0779d05af43429cc6a55f6aba2f4772eebd4bfc0057f9a5b980c52835",
+      "pavedStageSha256": "eedbf72673e201d3e0caf3b69b1caedb984817e7d685e5cc9024fd55abbc0689",
+      "plots": [
+        {
+          "canonicalId": "r1:farm-barn:mountain:medium:002",
+          "sourceVersion": "0a8d29d942ec16eb00abd4359a4d4f30481eb4de543cf7724040e1c5bb00298f",
+          "origin": [
+            12907,
+            9,
+            20214
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          12918,
+          10,
+          20219
+        ],
+        "asset": "live:wood",
+        "id": 4
+      },
+      {
+        "at": [
+          12935,
+          10,
+          20219
+        ],
+        "asset": "live:wood",
+        "id": 4
+      },
+      {
+        "at": [
+          12913,
+          10,
+          20233
+        ],
+        "asset": "live:wood",
+        "id": 4
+      },
+      {
+        "at": [
+          12941,
+          10,
+          20231
+        ],
+        "asset": "live:wood",
+        "id": 4
+      },
+      {
+        "at": [
+          12926,
+          10,
+          20237
+        ],
+        "asset": "live:wood",
+        "id": 4
+      },
+      {
+        "at": [
+          12927,
+          10,
+          20242
+        ],
+        "asset": "live:wood",
+        "id": 4
+      },
+      {
+        "at": [
+          12928,
+          10,
+          20250
+        ],
+        "asset": "live:wood",
+        "id": 4
+      },
+      {
+        "at": [
+          12923,
+          10,
+          20219
+        ],
+        "asset": "pack1:006",
+        "id": 14
+      }
+    ],
+    "banks": {
+      "base": "8b6935d81eaeb4c1e7977110a7fda4d98bab3dbfbb11ebad9fef92eace902acb",
+      "profile": "9c2a7bc482cf8c54fc095616581596243484ded8db1b325a5d3de72d84e72472",
+      "pack2": "8fd3c237892826b392227534938c420e50de44769a477142dfd432d01690888f",
+      "manual14": "c023c5ddcda16aad9955daaf3bc5252127396a7dd68be9ea6cbcc3e94357eee5",
+      "pack5": "3bf97010b0e9554be03c777ca326eb61175fde45816ff109257691b5d5f74b18",
+      "pack3": "1221ce58f27b85d5e36aa84ad850c41523bd938b467a5d6bb7c21c0744a90196"
+    }
+  },
+  "barnStance": {
+    "x": 12925.5,
+    "z": 20218.5,
+    "feet": 10.01,
+    "yaw": 3.141592653589793,
+    "seed": 1775983142,
+    "creative": false,
+    "onGround": true
+  },
+  "barnWorkday": {
+    "id": "civ:surface-v1:1775983142:16:26:r1-farm-barn-mountain-medium-002:barn-worker",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "attend-feed-reception",
+    "restored": false,
+    "completedCycles": 1,
+    "actor": {
+      "id": "mob-tddhd2-1",
+      "position": [
+        12926.50000586925,
+        10,
+        20218.593970902653
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "counter": "fe72a61065a2db82c3d4a1c6ce7ab0d7e1c36f803c7051af8ad96bd33a787ae1",
+  "feedTrade": {
+    "restock": {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r1:farm-barn:mountain:medium:002",
+      "itemId": "artifice:material:livestock-feed",
+      "cycle": 1,
+      "quantity": 1
+    },
+    "account": {
+      "wallet": 840,
+      "funds": 1160,
+      "stock": 0,
+      "revision": 4,
+      "lastSupplyCycle": 1
+    },
+    "purchase": {
+      "revision": 12,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "civ:commerce:action",
+        "sourceRevision": "0",
+        "attemptId": "d9084e35-13b8-42b5-b0ee-418036b56430:action",
+        "expectedRevision": 11,
+        "evidence": "{\"scope\":{\"worldId\":\"world:1775983142:civ:surface-v1:1775983142:16:26\",\"profileId\":\"mythwrought-world-ascension-v120\",\"generation\":\"combined-civ-placement-v1\",\"actorId\":\"civ-builder\"},\"attemptId\":\"d9084e35-13b8-42b5-b0ee-418036b56430:action\",\"itemId\":\"artifice:material:livestock-feed\",\"merchantId\":\"r1:farm-barn:mountain:medium:002\",\"side\":\"buy\",\"quantity\":1,\"expectedAggregateRevision\":11,\"expectedStockRevision\":3,\"expectedCatalogRevision\":\"civ:r1-farm-barn-mountain-medium-002:wares-v1\",\"expectedValuationRevision\":\"adventure:ad5:r1-farm-barn-mountain-medium-002-v1\",\"expectedStockPolicyRevision\":\"adventure:ad6:r1-farm-barn-mountain-medium-002-feed-v1\",\"expectedCurrencyRef\":\"adventure:coin\",\"expectedTotalUnits\":120}"
+      },
+      "claim": "d9084e35-13b8-42b5-b0ee-418036b56430:action",
+      "outcome": "{\"kind\":\"adventure-trade\",\"pendingRevision\":\"d9084e35-13b8-42b5-b0ee-418036b56430\",\"quoteId\":\"d9084e35-13b8-42b5-b0ee-418036b56430\",\"merchantId\":\"r1:farm-barn:mountain:medium:002\",\"itemId\":\"artifice:material:livestock-feed\",\"side\":\"buy\",\"quantity\":1,\"currencyRef\":\"adventure:coin\",\"totalUnits\":120}"
+    },
+    "quote": "Commerce\nClose\nBuy Livestock Feed\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+    "actual": {
+      "kind": "adventure-trade",
+      "pendingRevision": "d9084e35-13b8-42b5-b0ee-418036b56430",
+      "quoteId": "d9084e35-13b8-42b5-b0ee-418036b56430",
+      "merchantId": "r1:farm-barn:mountain:medium:002",
+      "itemId": "artifice:material:livestock-feed",
+      "side": "buy",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 120
+    }
+  },
+  "saved": "World edits verified and saved",
+  "paidLedgerSha256": "509ec1e1cc65fc79fdeacacaba0b9b4ccd920534d2d53e4b5d417c6b8aba983d",
+  "cold": {
+    "originState": "ECONNREFUSED",
+    "workdaySha256": "9837798177ca1326ca1ab255ee2e25b5ed0ed75bfaefe0a857ed41977ec1854a",
+    "ledgerSha256": "509ec1e1cc65fc79fdeacacaba0b9b4ccd920534d2d53e4b5d417c6b8aba983d",
+    "sameWorker": true,
+    "exactOwners": true,
+    "offline": true,
+    "glError": 0,
+    "contextLost": false
+  },
+  "verified": true,
+  "jobReady": true,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:59953",
+    "profileAbsentMs": 1798150808538,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "0f43185ebcb56490edb87268216603bbe15a5410af28146244b759fc8d801906",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798150808922,
+        "requests": [
+          {
+            "requestId": "492B353ED7E2998C4681DA6965C5C188",
+            "method": "GET",
+            "url": "http://127.0.0.1:59953/preboot",
+            "ms": 1798150808931
+          },
+          {
+            "requestId": "6F773A10C67F8BDCCBBB30DCA3BC3F4B",
+            "method": "GET",
+            "url": "http://127.0.0.1:59953/?alpha-preview",
+            "ms": 1798150822927
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "492B353ED7E2998C4681DA6965C5C188",
+            "url": "http://127.0.0.1:59953/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798150808949
+          },
+          {
+            "requestId": "6F773A10C67F8BDCCBBB30DCA3BC3F4B",
+            "url": "http://127.0.0.1:59953/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798150822929
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:59953/preboot",
+            "ms": 1798150808951
+          },
+          {
+            "url": "http://127.0.0.1:59953/?alpha-preview",
+            "ms": 1798150822931
+          }
+        ],
+        "closedMs": 1798150923771,
+        "sessions": [
+          {
+            "name": "Session_13442624411284663",
+            "bytes": 12309,
+            "sha256": "afd25d33f5ee68b7e1c0661f47feee414352f7466815c6d63b3225429d1c4e67",
+            "createdMs": 1798150811284.3672,
+            "modifiedMs": 1798150923535.2708,
+            "visits": [
+              "http://127.0.0.1:59953/preboot",
+              "http://127.0.0.1:59953/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798150924227,
+        "requests": [
+          {
+            "requestId": "2649FFC4423E65BD2A759502A7F8544D",
+            "method": "GET",
+            "url": "http://127.0.0.1:59953/?alpha-preview",
+            "ms": 1798150924236
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "2649FFC4423E65BD2A759502A7F8544D",
+            "url": "http://127.0.0.1:59953/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798150924250
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:59953/?alpha-preview",
+            "ms": 1798150924253
+          }
+        ],
+        "closedMs": 1798150931796,
+        "sessions": [
+          {
+            "name": "Session_13442624411284663",
+            "bytes": 12309,
+            "sha256": "afd25d33f5ee68b7e1c0661f47feee414352f7466815c6d63b3225429d1c4e67",
+            "createdMs": 1798150811284.3672,
+            "modifiedMs": 1798150923535.2708,
+            "visits": [
+              "http://127.0.0.1:59953/preboot",
+              "http://127.0.0.1:59953/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442624526600321",
+            "bytes": 10612,
+            "sha256": "3d5ef54452f6778b55f8f9de6845fdac79b3684e53b30d379138617538f5fb1b",
+            "createdMs": 1798150926599.7314,
+            "modifiedMs": 1798150931655.6885,
+            "visits": [
+              "http://127.0.0.1:59953/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "eac7835df89803929a60e41a300f02f7fc42d1ad56d129aef98de6f7079642ef"
+      }
+    ]
+  },
+  "wallSeconds": 123.2741031
+}

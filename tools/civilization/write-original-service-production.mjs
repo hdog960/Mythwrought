@@ -415,9 +415,10 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
     }
     if(entry.role==='barn-worker'){
       const feed=await import('./reviewed-livestock-feed-barn-job.mjs');
+      const regionalFeed=await import('./reviewed-regional-feed-barn-job.mjs');
       const grain=await import('./reviewed-arrival-threshing-grain-job.mjs');
       const verifier=grain.arrivalThreshingGrainFor(entry) ? grain.verifyReviewedArrivalThreshingGrain : entry.canonicalId===forestFiberBarnId ? (await import('./reviewed-forest-fiber-barn-job.mjs')).verifyReviewedForestFiberBarn :
-        feed.livestockFeedBarnFor(entry) ? feed.verifyReviewedLivestockFeedBarn : (await import('./reviewed-snow-barn-job.mjs')).verifyReviewedSnowBarn;
+        regionalFeed.regionalFeedBarnFor(entry) ? regionalFeed.verifyReviewedRegionalFeedBarn : feed.livestockFeedBarnFor(entry) ? feed.verifyReviewedLivestockFeedBarn : (await import('./reviewed-snow-barn-job.mjs')).verifyReviewedSnowBarn;
       const jobPins=await verifier({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
       if(entry.canonicalId===forestFiberBarnId)approvedForestFiberBarnRows.add(row);
       recordRole(row,jobPins);
@@ -546,7 +547,3 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
   timings.liveCatalogReadbackAndExportMs=elapsed(exportStarted);
   return withReport(written);
 }
-
-
-
-

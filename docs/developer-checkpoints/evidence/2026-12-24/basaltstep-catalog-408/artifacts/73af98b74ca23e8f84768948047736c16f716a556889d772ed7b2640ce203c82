@@ -1,0 +1,183 @@
+{
+  "ok": true,
+  "metrics": {
+    "poses": 2,
+    "columns": 1886,
+    "bearingRequests": 110700,
+    "supported": 2,
+    "scored": 4,
+    "checks": 1,
+    "waterColumns": 2539,
+    "refusals": {},
+    "forestTreeSurvey": {
+      "nativeProofs": 1,
+      "proofReuses": 1
+    },
+    "detour": {
+      "natural": 0,
+      "scored": 0,
+      "checks": 0
+    },
+    "coarseParcelRefusals": 8437,
+    "coarseParcelSurvivors": 972,
+    "treeRefusalReasons": {
+      "no-ordinary-tree-bearing": 10
+    },
+    "treeRefusalSamples": [],
+    "sampledColumns": 923,
+    "sampleSurvivors": 140,
+    "sparseRankedPoses": 972,
+    "sparseUnvisitedPoses": 0,
+    "supportSamples": [
+      {
+        "x": 12907,
+        "z": 20214,
+        "min": 5,
+        "max": 12,
+        "front": 10,
+        "landing": 9,
+        "lowest": 8,
+        "highest": 9
+      },
+      {
+        "x": 12906,
+        "z": 20214,
+        "min": 5,
+        "max": 12,
+        "front": 9,
+        "landing": 9,
+        "lowest": 8,
+        "highest": 9
+      }
+    ],
+    "rankMs": 2529,
+    "caveRepairColumns": 10,
+    "brushHintColumns": 0,
+    "rankTranches": 1,
+    "receiverMs": 12364
+  },
+  "planSha256": "8f0bbdc2d8498182b858f1d2dec293cfcaa377c49b3394aa3f1107bdbbf2b9a8",
+  "pendingIntrinsic": {
+    "sha256": "7809db3adc0537e7529596f3bff9496ba334f483388b1fd59d48a859d2e018d2",
+    "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "settlement": "village"
+  },
+  "pairSha256": "62b3b1a0e36875c8e0b41af123cdfee8af236fb25a2366b58cc31b1e9d659096",
+  "proposal": {
+    "kind": "mythwrought.settlement-prestige.v1",
+    "scope": {
+      "site": "civ:surface-v1:1775983142:16:26",
+      "seed": 1775983142,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "beforeSha256": "769e557ebeb81cc5e8a4be4a9241be2d69459a1da4d7e8b9a1596bcd82fb61dd",
+    "original": {
+      "canonicalId": "r1:farm-barn:mountain:medium:002",
+      "sourceVersion": "0a8d29d942ec16eb00abd4359a4d4f30481eb4de543cf7724040e1c5bb00298f"
+    },
+    "pose": {
+      "origin": [
+        12907,
+        9,
+        20214
+      ],
+      "turns": 0
+    },
+    "road": {
+      "route": [
+        [
+          12926,
+          10,
+          20211
+        ],
+        [
+          12926,
+          10,
+          20210
+        ],
+        [
+          12926,
+          10,
+          20209
+        ],
+        [
+          12926,
+          10,
+          20208
+        ],
+        [
+          12926,
+          10,
+          20207
+        ]
+      ],
+      "cells": [
+        {
+          "at": [
+            12926,
+            9,
+            20210
+          ],
+          "prior": 401,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            12926,
+            9,
+            20209
+          ],
+          "prior": 401,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            12926,
+            9,
+            20208
+          ],
+          "prior": 401,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        }
+      ]
+    },
+    "approach": [
+      [
+        12926,
+        10,
+        20213
+      ],
+      [
+        12926,
+        10,
+        20212
+      ],
+      [
+        12926,
+        10,
+        20211
+      ]
+    ]
+  },
+  "inputSha256": "20ae7f0becb61b115530c9f6699c9e72810b1c914af82f04ebd6db36229c5cdb",
+  "beforeSha256": "769e557ebeb81cc5e8a4be4a9241be2d69459a1da4d7e8b9a1596bcd82fb61dd",
+  "source": {
+    "canonicalId": "r1:farm-barn:mountain:medium:002",
+    "sourceVersion": "0a8d29d942ec16eb00abd4359a4d4f30481eb4de543cf7724040e1c5bb00298f",
+    "placementContractSha256": "78ca1830f2f7ce6ff0c9f7182b42b307bf45378b073ceb1ca2f009dff5cab237"
+  },
+  "siteSha256": "436d8eed9200efe87297344f3e684c96624c61c26c03574c077ccc51d67e718e",
+  "sourceUnchanged": true,
+  "milliseconds": 26677,
+  "authority": "detached-only",
+  "admitted": false
+}
