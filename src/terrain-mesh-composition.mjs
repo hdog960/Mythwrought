@@ -4,7 +4,7 @@ import { PACK3_RUNTIME_EXPANDED_INPUT_LIMIT } from './builder-assets/pack3-runti
 import { pack3RoofInstanceBytes } from './builder-assets/pack3-roof-instancing.mjs';
 import { indexTerrainTriangles, indexTerrainTrianglesInFinalBuffers, MAX_INDEXED_TERRAIN_VERTICES, planIndexedTerrainFinalBuffers, planIndexedTerrainRanges } from './indexed-terrain-geometry.mjs';
 import { encodeIndexedTerrainStyles } from './indexed-terrain-style.mjs';
-import { UPPER_SECTION_BYTES, UPPER_STAGE_BYTES, UPPER_CPU_COMPOSITION_BYTES, UpperTerrainBudgetExceeded, validateUpperSectionGeometry } from './world-height-budget.mjs';
+import { UPPER_SECTION_BYTES, UPPER_STAGE_BYTES, UPPER_CPU_COMPOSITION_BYTES, UpperTerrainBudgetExceeded, validateUpperSectionGeometry, markSharedGroundStyleIndex } from './world-height-budget.mjs';
 
 const vertexBytes = 9 * Float32Array.BYTES_PER_ELEMENT;
 const indexBytes = Uint16Array.BYTES_PER_ELEMENT;
@@ -175,12 +175,13 @@ export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, 
       const actualRetained=retainedSourceBytes+(plan.retainedIndexScratchBytes??0);
       indices = plan.indices;
       const bakedBytes = packedOpaque ? packedOpaque.vertices.byteLength + packedOpaque.indices.byteLength : 0;
-      const residentCompanions = bakedBytes + roofBytes + indices.byteLength;
+      const residentCompanions = bakedBytes + roofBytes;
       const denseBytes = plan.vertexCount * vertexBytes + indices.byteLength;
-      if (actualRetained + denseBytes > UPPER_STAGE_BYTES || residentCompanions + denseBytes > UPPER_SECTION_BYTES) {
+      if (actualRetained + denseBytes > UPPER_STAGE_BYTES || residentCompanions + indices.byteLength + denseBytes > UPPER_SECTION_BYTES) {
         // The style packet owns the single terrain index buffer, so do not charge
-        // it again as a roof companion for the new authenticated ground path.
-        styledOpaque = encodeIndexedTerrainStyles(plan, original, { residentCompanions:residentCompanions-(authoredGround?indices.byteLength:0), retainedSourceBytes:actualRetained,cpuLimit,expandedResident:authoredGround,ownedGroundRoof:authoredGround,allowSeparatePositions:authoredGround });
+        // it again as a roof companion for the exact ground style path.
+        styledOpaque = encodeIndexedTerrainStyles(plan, original, { residentCompanions:residentCompanions, retainedSourceBytes:actualRetained,cpuLimit,expandedResident:authoredGround,ownedGroundRoof:authoredGround,allowSeparatePositions:authoredGround });
+        markSharedGroundStyleIndex(styledOpaque);
         vertices = new Float32Array();
       } else {
         vertices = plan.materializeVertices();
@@ -278,3 +279,5 @@ export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, 
   const combined = combineTerrainVertices(roofAndTerrain, fittings);
   return { vertices: furniture ? combineTerrainVertices(combined, furniture) : combined };
 }
+
+

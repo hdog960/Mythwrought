@@ -19,7 +19,9 @@ export const OWNED_UPPER_STYLED_SECTION_BYTES=UPPER_STAGE_BYTES;
 // Ground is not governed by the upper owner aggregate; preserve its own bound.
 export const OWNED_GROUND_STYLED_SECTION_BYTES=1536*1024;
 import {exactPack5BrickBytes} from './pack5-integration/exact-brick-roof-plan.mjs';
-const ownedUpperStyledPackets=new WeakSet(),ownedGroundStyledRoofPackets=new WeakSet(),ownedUpperStyledResidents=new WeakSet();
+const ownedUpperStyledPackets=new WeakSet(),ownedGroundStyledRoofPackets=new WeakSet(),ownedUpperStyledResidents=new WeakSet(),sharedGroundStyleIndices=new WeakSet();
+export function markSharedGroundStyleIndex(packet){sharedGroundStyleIndices.add(packet);return packet;}
+export function hasSharedGroundStyleIndex(packet){return sharedGroundStyleIndices.has(packet)||ownedGroundStyledRoofPackets.has(packet);}
 export function markOwnedUpperStyledPacket(packet){ownedUpperStyledPackets.add(packet);return packet;}
 export function markOwnedGroundStyledRoofPacket(packet){ownedGroundStyledRoofPackets.add(packet);return packet;}
 export function isOwnedGroundStyledRoofPacket(packet){return ownedGroundStyledRoofPackets.has(packet);}
@@ -90,7 +92,7 @@ export function validateUpperSectionGeometry(vertices,water,indices,packedOpaque
   // The ground style VAO already owns the single terrain EBO; the roof VAO
   // allocates its own selector/strip buffers, counted by pack3RoofInstanceBytes.
   // Preserve the conservative legacy accounting for every other packet.
-  instancedBytes=pack3RoofInstanceBytes(roofInstances,indexedRoofSelectors)+(ownedGroundRoof?0:indices.byteLength);
+  instancedBytes=pack3RoofInstanceBytes(roofInstances,indexedRoofSelectors)+(hasSharedGroundStyleIndex(styledOpaque)?0:indices.byteLength);
  }
  if(styledOpaque?.indexRanges&&(!ownedUpperStyledPackets.has(styledOpaque)||!validTerrainIndexRanges(indices,styledOpaque.positions.length/3,styledOpaque.indexRanges)))throw Error('Invalid segmented owned upper geometry');
  if(styledOpaque&&(vertices.length||indices!==styledOpaque.indices||
@@ -153,3 +155,4 @@ export function createUpperBatchBuilder(isResident){
   batch.push(item);
  },get staged(){return staged;},finish:()=>batch});
 }
+

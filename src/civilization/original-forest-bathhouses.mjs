@@ -1,3 +1,4 @@
+import {originalFernmistBath} from './original-fernmist-bath.mjs';
 import { originalMoonmossBath } from './original-moonmoss-bath.mjs';
 import { originalThornmereBath } from './original-thornmere-bath.mjs';
 const attendant = {
@@ -10,6 +11,7 @@ const attendant = {
 export const originalForestBathhouses = [
   originalThornmereBath,
   originalMoonmossBath,
+  originalFernmistBath,
   {
     ...attendant, key: 'moonfern-pocket-bath-grove', canonicalId: 'r1:bathhouse:enchanted-forest:small:001',
     sourceVersion: '4f7609a69f4f9f20519b03345c9430c5b286373c6e96b71e63c67fd49405ff2f',
@@ -48,4 +50,5 @@ export const elderwillowBathSanctuary = originalForestBathhouses.find(contract =
 export const ordinaryForestSettlementBaths = Object.freeze([elderwillowBathSanctuary]);
 export const isExactElderwillowPlot = plot => plot?.canonicalId === elderwillowBathSanctuary.canonicalId &&
   plot.sourceVersion === elderwillowBathSanctuary.sourceVersion && plot.turns === elderwillowBathSanctuary.turns;
+
 

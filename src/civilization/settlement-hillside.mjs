@@ -1,5 +1,5 @@
 import {authoredBareRecessFacing} from './authored-bare-recess.mjs';
-import {deepPairedRecess,verifyDeepPairedTreads} from './deep-paired-recess.mjs';
+import {sourcePairedRecess,verifyDeepPairedTreads} from './deep-paired-recess.mjs';
 import {highpassAuthoredPassage,previewHighpassPassage} from './highpass-passage.mjs';
 import {matchesComposedHillJointRoad,readComposedHillJointRoadBearing,isInitialHillJointRoad} from './prestige-hill-composed.mjs';
 import { bindReviewedHillFooting, isReviewedHillFooting } from './reviewed-hill-footing.mjs';
@@ -240,7 +240,7 @@ function prepareHillsideReceiverCore({ world, site, catalog, blueprint, canonica
   const lip = [threshold[0] + dx, threshold[1], threshold[2] + dz];
   const recessed = local(lip[0], lip[2]);
   const authoredPassage=prestige&&deferredRoad&&!reviewedHillFooting&&!sharedYardEdge&&!pavedRoute&&site.classification==='village'?highpassAuthoredPassage(blueprint,contract,turns):null;
-  const pairedSource=prestige&&deferredRoad&&!reviewedHillFooting&&!sharedYardEdge&&!pavedRoute&&(site.classification==='village'||site.classification==='town'&&entry.category==='greenhouse')&&turns===0&&dx===0&&dz===-1?deepPairedRecess(blueprint):null;
+  const pairedSource=prestige&&deferredRoad&&!reviewedHillFooting&&!sharedYardEdge&&!pavedRoute&&(site.classification==='village'||site.classification==='town'&&entry.category==='greenhouse')&&turns===0&&dx===0&&dz===-1?sourcePairedRecess(blueprint):null;
   const pairedDeep=pairedSource&&same(toWorld(pairedSource.at),threshold);
   const bareRecess=prestige&&deferredRoad&&!reviewedHillFooting&&!sharedYardEdge&&!pavedRoute&&site.classification==='village'?authoredBareRecessFacing(blueprint):null;
   const exactBareRecess=bareRecess?.facing===contract.entrances[0].facing&&blueprint.portals.some(p=>p.from==='outside'&&same(toWorld(p.at),threshold));
@@ -269,7 +269,7 @@ function prepareHillsideReceiverCore({ world, site, catalog, blueprint, canonica
       // Beyond the lip every vacant tread must use untouched, independently verified ground.
       // The stock approach still starts outside and never supplies this height.
       if(pairedDeep){
-        pairedTreads=verifyDeepPairedTreads({anchor:threshold,
+        pairedTreads=verifyDeepPairedTreads({anchor:threshold,depth:pairedSource.at[2],
           readBearing:(a,b)=>inSettlementSiteRegion(site,a,b)&&settlementBiomeAt(a,b,world.seed)===site.biome&&
             readSettlementPlotBearing(world,a,b,site.biome),
           isClear:(at,support)=>physicalCellY(at[1])&&reservedAt(...at)===false&&
@@ -280,7 +280,7 @@ function prepareHillsideReceiverCore({ world, site, catalog, blueprint, canonica
       while (local(outside[0], outside[2])) {
         const [a,,b] = outside;
         if (!prestige || !deferredRoad || reviewedHillFooting || sharedYardEdge ||
-            (site.classification !== 'village' && !(site.classification==='town'&&entry.category==='greenhouse')) || outerTreads.length>=(exactBareRecess?bareRecess.inset-1:pairedDeep?3:2) ||
+            (site.classification !== 'village' && !(site.classification==='town'&&entry.category==='greenhouse')) || outerTreads.length>=(exactBareRecess?bareRecess.inset-1:pairedDeep?pairedSource.outerTreads:2) ||
             (!pairedDeep && !exactBareRecess && outerTreads.length===1 && (entry.category!=='greenhouse' || turns!==0 || dx!==0 || dz!==-1 ||
               threshold[1]!==y+1 || threshold[2]!==z+3 || blueprint.walkable.some(at=>{
                 const [px,,pz]=toWorld(at);return px===a&&pz>=z&&pz<threshold[2];
@@ -884,4 +884,5 @@ export function applyHillsideReceiver(candidate, world, hillFootingStorage) {
     ...(proof.cave && {cave:JSON.parse(proof.cave),caveBefore:proof.inputs.caveBefore}),
     ...(proof.grove && { grove: JSON.parse(proof.grove), treeBefore: proof.inputs.treeBefore })};
 }
+
 

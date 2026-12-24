@@ -256,8 +256,11 @@ export function isPrestigeOrdinaryCaveStoneShelf(world,at,{reservedAt,knownEmpty
     const [x,y,z]=at, raw=baseBlock(...at,base.seed), district=base.liveDistrictAt(x,z);
     return Number.isSafeInteger(base.seed)&&world.get(...at)===BLOCK.STONE&&
       world.get(x,y-1,z)===BLOCK.AIR&&base.naturalAndLandmarkBlock(...at)===BLOCK.STONE&&
-      raw===BLOCK.AIR&&base.legacyBlockAt(...at)===raw&&Array.isArray(district?.caves)&&
-      district.caveMaterialAt?.(...at,raw)===BLOCK.STONE&&district.get(...at,raw)===BLOCK.STONE&&
+      base.legacyBlockAt(...at)===raw&&Array.isArray(district?.caves)&&
+      ((raw===BLOCK.AIR&&district.caveMaterialAt?.(...at,raw)===BLOCK.STONE)||
+       (raw===BLOCK.STONE&&base.naturalAndLandmarkBlock(x,y-1,z)===BLOCK.AIR&&
+        base.naturalAndLandmarkBlock(x,y+1,z)===BLOCK.AIR&&world.get(x,y+1,z)===BLOCK.AIR&&
+        reservedAt(x,y-1,z)===false&&reservedAt(x,y+1,z)===false))&&district.get(...at,raw)===BLOCK.STONE&&
       !placedSourceAt(world,base,readers,at,reservedAt)&&
       !protectedTerrainAt(world,base,at,'fill',true,true);
   }catch{return false;}
@@ -482,3 +485,4 @@ export function inspectSettlementVegetation(world, stemAt, options) {
   }
   return { ok: true, cuts: [{ at: stemAt, material: stem.material }, { at: bloomAt, material: bloom.material }] };
 }
+

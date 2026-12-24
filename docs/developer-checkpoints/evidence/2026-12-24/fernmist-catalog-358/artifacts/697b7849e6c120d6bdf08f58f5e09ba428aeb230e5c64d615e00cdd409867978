@@ -1,0 +1,458 @@
+{
+  "source": "r1:bathhouse:enchanted-forest:small:002",
+  "sourceVersion": "4942a244012a1fd2cbe44eb8644ddc6b50e2f93f019d2d15e2f7822395da67b9",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:-6:2",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:bathhouse:enchanted-forest:small:002",
+    "sourceVersion": "4942a244012a1fd2cbe44eb8644ddc6b50e2f93f019d2d15e2f7822395da67b9",
+    "origin": [
+      -4035,
+      9,
+      2038
+    ],
+    "turns": 0
+  },
+  "manifestSha256": "0965ca4e5b938962df7d14f0b86aae7482fe150114b20feb831cb0c8ab896d36",
+  "pairSha256": "58186c62845a2c1c5722781890dacfb07604a97b8fac5c129a19fc271ea50fab",
+  "candidateOnly": true,
+  "admitted": false,
+  "errors": [],
+  "steps": [
+    {
+      "phase": "exact site banks and road loaded",
+      "elapsedMs": 16408
+    },
+    {
+      "phase": "original facade captured with actual renderer owner witness",
+      "elapsedMs": 19992
+    },
+    {
+      "phase": "real exterior and outside service negative",
+      "elapsedMs": 20503
+    },
+    {
+      "phase": "actual entry and authored visitor route reached",
+      "elapsedMs": 23073
+    },
+    {
+      "phase": "actual grounded bath attendant served visitor",
+      "elapsedMs": 25412
+    },
+    {
+      "phase": "normal Settings Save verified worker and landmark",
+      "elapsedMs": 26350
+    },
+    {
+      "phase": "stopped-origin cold recovered exact worker, visit and six banks",
+      "elapsedMs": 32708
+    }
+  ],
+  "expectedVisitor": [
+    -4015.5,
+    10,
+    2043.5
+  ],
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:51677",
+    "profileAbsentMs": 1798077544394,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798077544738,
+        "requests": [
+          {
+            "requestId": "EF205CD7AAA9D1C47A37A6D27D40DE63",
+            "method": "GET",
+            "url": "http://127.0.0.1:51677/preboot",
+            "ms": 1798077544748
+          },
+          {
+            "requestId": "71C5ECDDD95650DC15A806D6DE681A2E",
+            "method": "GET",
+            "url": "http://127.0.0.1:51677/?alpha-preview",
+            "ms": 1798077553552
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "EF205CD7AAA9D1C47A37A6D27D40DE63",
+            "url": "http://127.0.0.1:51677/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798077544759
+          },
+          {
+            "requestId": "71C5ECDDD95650DC15A806D6DE681A2E",
+            "url": "http://127.0.0.1:51677/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798077553554
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:51677/preboot",
+            "ms": 1798077544761
+          },
+          {
+            "url": "http://127.0.0.1:51677/?alpha-preview",
+            "ms": 1798077553557
+          }
+        ],
+        "closedMs": 1798077570934,
+        "sessions": [
+          {
+            "name": "Session_13442551147108564",
+            "bytes": 12309,
+            "sha256": "fd92a50f928a585573338276c43dc7e35d0b042aeb8f38190836f9717e42899a",
+            "createdMs": 1798077547107.256,
+            "modifiedMs": 1798077570773.4773,
+            "visits": [
+              "http://127.0.0.1:51677/preboot",
+              "http://127.0.0.1:51677/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798077571295,
+        "requests": [
+          {
+            "requestId": "897B3C64441A57D97E7300F00A534DD2",
+            "method": "GET",
+            "url": "http://127.0.0.1:51677/?alpha-preview",
+            "ms": 1798077571301
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "897B3C64441A57D97E7300F00A534DD2",
+            "url": "http://127.0.0.1:51677/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798077571317
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:51677/?alpha-preview",
+            "ms": 1798077571319
+          }
+        ],
+        "closedMs": 1798077577093,
+        "sessions": [
+          {
+            "name": "Session_13442551147108564",
+            "bytes": 12309,
+            "sha256": "fd92a50f928a585573338276c43dc7e35d0b042aeb8f38190836f9717e42899a",
+            "createdMs": 1798077547107.256,
+            "modifiedMs": 1798077570773.4773,
+            "visits": [
+              "http://127.0.0.1:51677/preboot",
+              "http://127.0.0.1:51677/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442551173670789",
+            "bytes": 10420,
+            "sha256": "18281393dee538a155a6515b0088811b57803164bd66b9c83c4be2a7870fdff7",
+            "createdMs": 1798077573670.7993,
+            "modifiedMs": 1798077576948.9827,
+            "visits": [
+              "http://127.0.0.1:51677/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "56980442150259c6c5f48e6f081d889aba514d690f6b283238d86046c8837c3e"
+      }
+    ]
+  },
+  "warmOwners": {
+    "receipt": {
+      "placementSha256": "585380f43050f8148c044e7f79a6a8cce2e32b8b21ea6eae83cf66b30b1806dc",
+      "pavedStageSha256": "091236216ef7928853e7b7f78ecc9d7b0b947e8279e20071218fa9896a2b65ce",
+      "plots": [
+        {
+          "canonicalId": "r1:bathhouse:enchanted-forest:small:002",
+          "sourceVersion": "4942a244012a1fd2cbe44eb8644ddc6b50e2f93f019d2d15e2f7822395da67b9",
+          "origin": [
+            -4035,
+            9,
+            2038
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "banks": {
+      "base": "e29af077ce86245f7441b63491ae4dfbdecbf53c097171af4eacd40c7152000a",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "9e7de4749a61627a81c22dced2ec0acf364e9b2a3736429da589a625d216803d",
+      "manual14": "a90a222f2f00192bd907141dbc7d428b28773f08be3fcf4c3002419ae5071309",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "c9bbcdce6f6e4f03b298c6cd797ea700c0305aee3f981f759469aa9d987a889f"
+    }
+  },
+  "phase": "stopped-origin cold recovered exact worker, visit and six banks",
+  "facadeWitness": {
+    "ready": false,
+    "reason": "camera-selection",
+    "expected": [
+      "-251,127",
+      "-251,128",
+      "-252,127",
+      "-252,128"
+    ],
+    "offscreen": [],
+    "ineligible": [
+      "-251,129",
+      "-252,129"
+    ],
+    "missing": [],
+    "pending": [],
+    "notDrawn": [],
+    "aimError": {
+      "yaw": 0,
+      "pitch": 0.0005375525780921819
+    },
+    "legal": true,
+    "aimed": true,
+    "fresh": true,
+    "healthy": true,
+    "frame": 79
+  },
+  "gpuFaults": [],
+  "facade": "63d5fcdeb2066b2021dc99b311d5d41237bc5d144aa4fda0427741643ae25ef3",
+  "facadeSeat": [
+    -4018,
+    9,
+    2026
+  ],
+  "exterior": "45f4ed292e34901b3a82b6a18df1647bbd0714b1f50d98ad5fe8375f61a9e1fc",
+  "visitorWalk": {
+    "completed": [
+      {
+        "point": [
+          -4017.5,
+          10,
+          2036.5
+        ],
+        "reached": {
+          "x": -4017.5,
+          "z": 2036.4205258069553,
+          "feet": 10.001601743,
+          "yaw": 0,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -4017.5,
+          10,
+          2037.5
+        ],
+        "reached": {
+          "x": -4017.5,
+          "z": 2037.4113079425551,
+          "feet": 10.001601743,
+          "yaw": 0,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -4017.5,
+          10,
+          2041.5
+        ],
+        "reached": {
+          "x": -4017.5,
+          "z": 2041.3773855873396,
+          "feet": 10.001601743,
+          "yaw": 0,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -4016.5,
+          10,
+          2041.5
+        ],
+        "reached": {
+          "x": -4016.5859432034267,
+          "z": 2041.5246625081254,
+          "feet": 10.001601743,
+          "yaw": 1.8028269913933492,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -4016.5,
+          10,
+          2042.5
+        ],
+        "reached": {
+          "x": -4016.470889141859,
+          "z": 2042.3998679148729,
+          "feet": 10.001601743,
+          "yaw": -0.24703380754313395,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -4015.5,
+          10,
+          2042.5
+        ],
+        "reached": {
+          "x": -4015.5913687227708,
+          "z": 2042.5263817317589,
+          "feet": 10.001601743,
+          "yaw": 1.80907990414566,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -4015.5,
+          10,
+          2043.5
+        ],
+        "reached": {
+          "x": -4015.472313610484,
+          "z": 2043.4065842592545,
+          "feet": 10.001601743,
+          "yaw": -0.24788109883593654,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      }
+    ]
+  },
+  "worker": {
+    "id": "civ:surface-v1:1417612859:-6:2:fernmist-bath-attendant:bath-attendant",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "attend-reception-seat",
+    "restored": false,
+    "actor": {
+      "id": "mob-ng0d2z-1",
+      "position": [
+        -4014.500078503386,
+        10,
+        2043.6156538941193
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "action": "Use the bathing court",
+  "liveLandmark": {
+    "id": "civ_-6_2_fernmist-bath-attendant",
+    "kind": "institution",
+    "x": -4015.5,
+    "y": 10,
+    "z": 2043.5,
+    "label": "Fernmist Twin-Spring Bath Court"
+  },
+  "interior": "405dfb759220e29c2635939f82e6e3fab7e2280e8f927cba74031973e95af5fc",
+  "saved": {
+    "workday": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"civ:surface-v1:1417612859:-6:2:fernmist-bath-attendant:bath-attendant\\\",\\\"placement\\\":\\\"585380f43050f8148c044e7f79a6a8cce2e32b8b21ea6eae83cf66b30b1806dc\\\",\\\"movement\\\":{\\\"shift\\\":0,\\\"waypoint\\\":10,\\\"wait\\\":0.9666666666666666,\\\"position\\\":[-4014.500078503386,10,2043.6156538941193]}}\",\"checksum\":\"a63b7f50\"}",
+    "landmark": {
+      "id": "civ_-6_2_fernmist-bath-attendant",
+      "kind": "institution",
+      "x": -4015.5,
+      "y": 10,
+      "z": 2043.5,
+      "label": "Fernmist Twin-Spring Bath Court"
+    }
+  },
+  "originClosed": "ECONNREFUSED",
+  "coldOwners": {
+    "receipt": {
+      "placementSha256": "585380f43050f8148c044e7f79a6a8cce2e32b8b21ea6eae83cf66b30b1806dc",
+      "pavedStageSha256": "091236216ef7928853e7b7f78ecc9d7b0b947e8279e20071218fa9896a2b65ce",
+      "plots": [
+        {
+          "canonicalId": "r1:bathhouse:enchanted-forest:small:002",
+          "sourceVersion": "4942a244012a1fd2cbe44eb8644ddc6b50e2f93f019d2d15e2f7822395da67b9",
+          "origin": [
+            -4035,
+            9,
+            2038
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "banks": {
+      "base": "e29af077ce86245f7441b63491ae4dfbdecbf53c097171af4eacd40c7152000a",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "9e7de4749a61627a81c22dced2ec0acf364e9b2a3736429da589a625d216803d",
+      "manual14": "a90a222f2f00192bd907141dbc7d428b28773f08be3fcf4c3002419ae5071309",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "c9bbcdce6f6e4f03b298c6cd797ea700c0305aee3f981f759469aa9d987a889f"
+    }
+  },
+  "cold": {
+    "workday": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"civ:surface-v1:1417612859:-6:2:fernmist-bath-attendant:bath-attendant\\\",\\\"placement\\\":\\\"585380f43050f8148c044e7f79a6a8cce2e32b8b21ea6eae83cf66b30b1806dc\\\",\\\"movement\\\":{\\\"shift\\\":0,\\\"waypoint\\\":10,\\\"wait\\\":0.9666666666666666,\\\"position\\\":[-4014.500078503386,10,2043.6156538941193]}}\",\"checksum\":\"a63b7f50\"}",
+    "landmark": {
+      "id": "civ_-6_2_fernmist-bath-attendant",
+      "kind": "institution",
+      "x": -4015.5,
+      "y": 10,
+      "z": 2043.5,
+      "label": "Fernmist Twin-Spring Bath Court"
+    }
+  },
+  "coldActors": {
+    "site": {
+      "site": "civ:surface-v1:1417612859:-6:2",
+      "seed": 1417612859,
+      "generator": "mythwrought-world-ascension-v120",
+      "isolated": true
+    },
+    "name": "Pearfield",
+    "phase": "reopened",
+    "citizens": [
+      "civ:surface-v1:1417612859:-6:2:fernmist-bath-attendant:bath-attendant"
+    ],
+    "tradeAvailable": false
+  },
+  "ok": true,
+  "elapsedMs": 32708
+}

@@ -58,7 +58,7 @@ import {enableOrdinarySettlementSlot, readOrdinarySettlementIndex, describeOrdin
   storeOrdinarySettlementLocation, verifyOrdinarySettlementLocation, recoverOrdinarySettlementPlacement} from './civilization/ordinary-settlement-index.mjs';
 import {PHYSICAL_MAX_Y,runtimeSectionForY,runtimeSectionBounds,runtimeMeshKey,runtimeEditSections,physicalBodyRegions,upperOccupancyRevision,upperOccupancy} from './world-height.mjs';
 import {planHeightStream,surfaceTurnExchange,surfaceGroundTurnExchange,surfaceVisiblePrioritySignature,pickVisibleAuthoredUpperQueue} from './world-height-stream.mjs';
-import {UPPER_GPU_OWNERS,SURFACE_CONSTRUCTION_GPU_OWNERS,UPPER_SECTION_BYTES,UPPER_STAGE_BYTES,admitUpperGpuBatch,upperGpuStats,validateUpperSectionGeometry,createUpperBatchBuilder,terrainGpuChunkBytes,isOwnedGroundStyledRoofPacket} from './world-height-budget.mjs';
+import {UPPER_GPU_OWNERS,SURFACE_CONSTRUCTION_GPU_OWNERS,UPPER_SECTION_BYTES,UPPER_STAGE_BYTES,admitUpperGpuBatch,upperGpuStats,validateUpperSectionGeometry,createUpperBatchBuilder,terrainGpuChunkBytes,hasSharedGroundStyleIndex} from './world-height-budget.mjs';
 import {DEFAULT_WORLD_SEED,SELECTED_SEED_KEY,LEGACY_WORLD_KEY,worldSeedFromText,worldSlotKey} from './seeds.mjs';
 import {SKY_VERTEX_SHADER,SKY_FRAGMENT_SHADER,refineTwilightShader} from './sky.mjs';
 import {sampleSkyAtmosphere,projectSunToScreen} from './sky-atmosphere.mjs';
@@ -5579,7 +5579,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         packedOpaque=uploadPackedOpaqueTerrain(gl,packed,traceMeasure);
         packedOpaque.bounds=veilreachUploadedBounds(packed.vertices,8);
       }
-      if(roofInstances)instancedRoof=uploadPack3RoofInstances(gl,roofGpuForUpload(),roofInstances,isOwnedGroundStyledRoofPacket(styled)?0:indices.byteLength,traceMeasure,indexedRoofSelectors);
+      if(roofInstances)instancedRoof=uploadPack3RoofInstances(gl,roofGpuForUpload(),roofInstances,hasSharedGroundStyleIndex(styled)?0:indices.byteLength,traceMeasure,indexedRoofSelectors);
       if(brickPacket)brickRoof=uploadBrickRoof(brickPacket);
       const result={buffer,count:vertices.length/9,indexBuffer,indexCount:indexBuffer?indices.length:0,indexRanges,waterBuffer,waterCount:waterVertices.length/9,
         waterIndexBuffer,waterIndexCount:waterIndices?.length??0,packedOpaque,instancedRoof,styledOpaque,brickRoof,manualVertices,manualInstances,
@@ -9885,3 +9885,4 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         document.getElementById('capturePanel').hidden});
   }
 }
+

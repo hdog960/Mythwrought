@@ -1,6 +1,6 @@
 import {addTheaterHillChoice,rankTheaterHillChoices} from './theater-hill-choice.mjs';
 import {keepLegacyGroveTree} from '../../src/manual-biomes/environment-v7.mjs';
-import {deepPairedRecess} from '../../src/civilization/deep-paired-recess.mjs';
+import {sourcePairedRecess} from '../../src/civilization/deep-paired-recess.mjs';
 import {highpassAuthoredPassage,highpassRecessCellBlocks} from '../../src/civilization/highpass-passage.mjs';
 import {attachCanopyGateTreeReservation} from './prestige-canopy-gate-tree-volume.mjs';
 import {discoverTemperateTheaterTreeContacts} from './nominate-temperate-theater-tree-contacts.mjs';
@@ -346,7 +346,8 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     return refuse('unsupported-frontage');
   // From here every world read uses the turned footprint, contacts and doorway. The authored source stays as it is.
   const {turns,w,d,foundations,out:[ox,oz],inset,authored,column} = orientPrestigeContract(contract,contractTurn(contract));
-  const pairedDeep=inset===4&&turns===0&&ox===0&&oz===-1&&deepPairedRecess(blueprint);
+  const pairedProof=turns===0&&ox===0&&oz===-1&&sourcePairedRecess(blueprint);
+  const pairedDeep=pairedProof&&pairedProof.at[2]===inset;
   const bareRecess=authoredBareRecessFacing(blueprint);
   const exactBareRecess=bareRecess?.facing===door.facing&&bareRecess.inset===inset;
   if (inset > 3 && !pairedDeep && !exactBareRecess) return refuse('unsupported-frontage');
@@ -357,11 +358,11 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
   const porch = inset === 1 && blueprint.walkable.some(at=>onDoorway(0)(at) && at[1]===1) &&
     blueprint.placements.some(p=>['floor','foundation'].includes(p.role) && p.occupancy?.kind==='full-cell' &&
       onDoorway(0)(p.at) && p.at[1]===0);
-  if (inset===3 && !exactBareRecess && (entry.category!=='greenhouse' || !isOpenRecess(blueprint) ||
+  if (inset===3 && !pairedDeep && !exactBareRecess && (entry.category!=='greenhouse' || !isOpenRecess(blueprint) ||
       !blueprint.portals.some(p=>p.from==='outside'&&p.at.join()===door.at.join())))return refuse('unverified-open-recess');
   const outerCount = Math.max(0,inset-1), deepEntry = outerCount>0;
   const needsLanding = inset > 0 && !porch;
-  const extraLaneColumns=pairedDeep?7:outerCount>=2?outerCount:0;
+  const extraLaneColumns=pairedDeep?(2*inset-1):outerCount>=2?outerCount:0;
   if ((outerCount>=2||pairedDeep) && maxColumns<contract.foundations.length+8+extraLaneColumns) return refuse('insufficient-contact-and-lane-budget');
   // Beyond the lip only consecutive, unoccupied natural treads are eligible.
   const authoredPassage=highpassAuthoredPassage(blueprint,contract,turns);
@@ -574,8 +575,8 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     // columns, reserving every possible lane and recess read before probing.
     const room=maxColumns-columns.size;
     const laneBudget=7+Number(needsLanding)+outerCount;
-    if (room<contract.foundations.length+laneBudget+(pairedDeep?4:0)) {
-      let needed=pairedDeep?4:0;
+    if (room<contract.foundations.length+laneBudget+(pairedDeep?inset:0)) {
+      let needed=pairedDeep?inset:0;
       for(let step=-7;step<laneBudget-7;step++) {
         const [a,b]=column(step);
         if (!columns.has(key(x+a,z+b))) needed++;
@@ -603,7 +604,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
       if (landing!==null) deferred.push({x,z,lane,landing,dist});
       reject('no-dry-door-landing'); continue;
     }
-    if(pairedDeep && Array.from({length:4},(_,j)=>column(j)).some(([a,b],j)=>
+    if(pairedDeep && Array.from({length:inset},(_,j)=>column(j)).some(([a,b],j)=>
       claimed.has(key(x+a+1,z+b)) || bearing(x+a+1,z+b)!==tread(j))) {reject('no-dry-paired-tread');continue;}
     let tooDeep=false;
     if (needsLanding && foundations.some(([dx,dz])=>{
@@ -1161,3 +1162,4 @@ async function planInitialTheater({handle,source,site,world,storage,before,grove
   return lotBudget.overallExpired()?{ok:false,state:'search-timed-out',metrics}:lotBudget.timedOut.size?{ok:false,state:'lot-timed-out',metrics}:
     firstFailure??{ok:false,state:'no-paired-theater-frontage',metrics};
 }
+

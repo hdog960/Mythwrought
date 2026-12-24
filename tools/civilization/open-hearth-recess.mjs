@@ -1,11 +1,15 @@
-import {deepPairedRecess} from '../../src/civilization/deep-paired-recess.mjs';
+import {sourcePairedRecess} from '../../src/civilization/deep-paired-recess.mjs';
 import {authoredBareRecessFacing} from '../../src/civilization/authored-bare-recess.mjs';
 export {authoredBareRecessFacing};
 // Strict subset of the frozen openPortalPlacement constructor. This only derives
 // a candidate. The native path must still match the independent intrinsic report.
 export function isOpenRecess(blueprint) {
-  if(deepPairedRecess(blueprint))return true;
-  if(authoredBareRecessFacing(blueprint))return true;
+  if(sourcePairedRecess(blueprint))return true;
+  if(authoredBareRecessFacing(blueprint)){
+    // A mislabeled three-high paired aperture must not fall through as a one-lane bare opening.
+    const pairedGeometry=sourcePairedRecess({...blueprint,portals:blueprint.portals.map(p=>p.from==='outside'?{...p,opening:'three-high paired aperture'}:p)});
+    return !pairedGeometry;
+  }
   if(!Array.isArray(blueprint.placements)||!Array.isArray(blueprint.walkable))return false;
   const doors=blueprint.portals?.filter(p=>p.from==='outside');
   if(doors?.length!==1 || doors[0].passable!==true ||
@@ -48,4 +52,6 @@ export function openRecessPlacement(blueprint,sourceVersion,createPlacementContr
     entrances:[{at,facing:authoredBareRecessFacing(blueprint)?.facing??'north',road:true}],setbacks:1,
     maxFoundationDepth:4,maxFoundationCells:foundations.length*4,maxSurfaceRise:4});
 }
+
+
 
