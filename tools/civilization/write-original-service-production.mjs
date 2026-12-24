@@ -26,6 +26,7 @@ const athenaeumLibraryId='r4:library:temperate:medium:01';
 const approvedAthenaeumLibraryRows=new WeakSet();
 const approvedRegisteredLibraryRows=new WeakSet();
 const approvedRegisteredSchoolRows=new WeakSet();
+const approvedWatchtowerLookoutRows=new WeakSet();
 const gardenCourtId='r4:healers-house:temperate:medium:01';
 const approvedGardenCourtRows=new WeakSet();
 const approvedVillageHealerRows=new WeakSet();
@@ -137,6 +138,7 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
   for(const entry of entries)if(entry.canonicalId===duneshadeFourBayId&&!candidateOnly)assert(approvedDuneshadeFourBayRows.has(entry),'Duneshade requires exact typed two-site animal evidence');
   for(const entry of entries)if(entry.canonicalId===ochreshadeId&&!candidateOnly)assert(approvedOchreshadeRows.has(entry),'Ochreshade requires exact typed two-site folding livestock evidence');
   for(const entry of entries)if(entry.canonicalId===sandwayId&&!candidateOnly)assert(verifiedStableRows.has(entry),'Sandway requires exact two-site controlled animal evidence');
+  for(const entry of entries)if(entry.role==='watchtower-lookout'&&!candidateOnly) assert(approvedWatchtowerLookoutRows.has(entry),'Watchtower requires exact typed two-site lookout evidence');
   const before = packet.admissions.length;
   const pending = candidateOnly || Boolean(candidateReceiving);
   if (pending) assert.ok(entries.every(entry => entry.originalVisual), 'A receiving candidate requires its own visual receipt');
@@ -380,6 +382,12 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       const pins=verifyReviewedTemperateVillageGatehouse({entry,sites,readArtifact:review.readGatehouseArtifact});
       recordRole(row,pins.flat());
       approvedTemperateGatehouseRows.add(row);
+    }
+    if(entry.role==='watchtower-lookout'){
+      const {verifyReviewedWatchtowerLookout}=await import('./reviewed-watchtower-lookout.mjs');
+      assert(!result.alphaSingleSitePolicySha256&&sites.length===2);
+      const pins=await verifyReviewedWatchtowerLookout({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
+      recordRole(row,pins);approvedWatchtowerLookoutRows.add(row);row.functional='sha256:'+pins[0]+'#'+entry.canonicalId;
     }
     if(entry.role==='bath-attendant'){
       const registeredBath=await import('./reviewed-registered-bath-job.mjs');

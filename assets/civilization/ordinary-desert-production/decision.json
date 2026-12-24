@@ -2,48 +2,44 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 360,
+  "priorProductionVersions": 361,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r1:stable:snow:medium:002",
-      "sourceVersion": "1a3a22744498f95c4abab5274138f97fd6f2c450d4542a7668248d5408376a0a",
-      "role": "owned animal shelter",
+      "canonicalId": "r3:watchtower:desert:small:1",
+      "sourceVersion": "878153b009a3f815f4ed002f87629ed28b47ca2e9fb618b9d603019cf09d42b8",
+      "role": "watchtower-lookout",
+      "placementContractSha256": "6e718dd6eef820c10464f749b52f0c989348a711b4fba07075d8a81fcada90dd",
+      "prefabDependenciesSha256": "30925af24a8517aa1e3222795f98c922ce82f4e10a90c7e84b2c2a42560f966c",
       "source": {
-        "path": "src/building-pool/roadmap-1b/legacy-import.mjs",
-        "blob": "7fc6a9ff83b8668b605911596e18d6d0e973b7c8"
+        "path": "src/building-pool/roadmap-3b/legacy-watchtowers.mjs",
+        "blob": "2d4e1c7161072717009023cda132208bc9ea2234"
       },
-      "biome": "snow",
+      "biome": "desert",
       "classes": [
-        "village"
+        "town"
       ],
-      "prefabDependenciesSha256": "94324eb38fd63e1bc0165edb175d472cf0e0cc46cdce58212a0654297a16b80b",
-      "native": "sha256:94324eb38fd63e1bc0165edb175d472cf0e0cc46cdce58212a0654297a16b80b#r1:stable:snow:medium:002",
-      "originalVisual": "sha256:94324eb38fd63e1bc0165edb175d472cf0e0cc46cdce58212a0654297a16b80b#r1:stable:snow:medium:002",
-      "functional": "sha256:835e70156af937580ab2a17db51ada7798a935f368c7aaccfc153cfd5a9c4f91#r1:stable:snow:medium:002",
-      "placementReceipt": "sha256:ba213c5e8fd141da61043167bca3ff6bcd69693c4d61c94f1dbaf07d9f0bafdd#r1:stable:snow:medium:002",
-      "prefabQualificationReceiptSha256": "539fd539de56f643be8a12132c72ad53fb7fd6537bdb168c6635bcce82c9e726",
+      "native": "sha256:75892afdd8a915704eca762b46def8b60ac7e27fc1399e8082fe0429966c5cd1#r3:watchtower:desert:small:1",
+      "originalVisual": "sha256:75892afdd8a915704eca762b46def8b60ac7e27fc1399e8082fe0429966c5cd1#r3:watchtower:desert:small:1",
+      "functional": "sha256:6871f8d5ae95f0c0bd959500dd3bfda1b15b5205c63a9ab5fef079cdc3a75141#r3:watchtower:desert:small:1",
+      "placementReceipt": "sha256:341e1ceb6fe857083d63ca9660f850f934863d12685f6ee4347587cbf639258c#r3:watchtower:desert:small:1",
+      "prefabQualificationReceiptSha256": "1152986d1ee5d837ceab33788e86e5b26685dcbf2fe07bb7f9291d131f08cdbd",
       "siteQualificationReceiptsSha256": [
-        "ba213c5e8fd141da61043167bca3ff6bcd69693c4d61c94f1dbaf07d9f0bafdd",
-        "0ef728ab2f44414ed8448bb38ddd3eb2b4738f4f2dd87e18da603a36ca52e76d"
+        "341e1ceb6fe857083d63ca9660f850f934863d12685f6ee4347587cbf639258c",
+        "0eff1a589d8648365c6b95fc973bff99296425ed3953dcac25548632ee71aedd"
       ],
-      "stableEvidenceSha256": [
-        "cf5643ce72260e6c45ce9ca27f1c924d866dfbf92211fcb91d4d52062b2665e9",
-        "aefda69e01b0a2295ecc7fb0325bb2e945d2e381996f835e3f4aa44a19cada3b",
-        "835e70156af937580ab2a17db51ada7798a935f368c7aaccfc153cfd5a9c4f91",
-        "f21234d5452078d87f4f40f6e01f2b33d21680925d62c90e3faf4ea7fbac544a",
-        "4ea950fba98b5ae043e0d274683a06bc2b7808812cd55b95350b64c45e9f1185",
-        "cccb181762bd3e09ea52c4b070d3cd3f4b85460d60cd75e3a536c2ca531bab09",
-        "eda8b069cd7861682cf3010e3c8581e37f07b702b2adcf2c1241cfb378db2be0",
-        "17438c364f3b9316a5a519a87caa9bc51de8485c20514e877dfa186a755fcbf6",
-        "fbf1fa33e86d58196045c772fe9ad031f68243a13d04cfc907dc775a7c3dbd4b",
-        "64a83a9bbfcd5e840f447fcad4974b990d236fa36edf71e8706dae948fe136ec",
-        "79b6543800ed7690d1fd701fedf692e9cd7854d7f546b663188e121d0ab97127",
-        "3156b361876a8ad9d8e8a09747e1b3174bd514df16f5bd309dcf821dfd2fdd3a",
-        "ff89717e863f2f1bfbdc2f3f81ef9b873f91415e2b6e93f5e48c7ecaf3093875",
-        "fb60ce9d782c25273e0991d3d0c4c1442562def14df6312ea5cad6e5fd67b438"
-      ],
-      "placementContractSha256": "52b3687df970ca0b5e3d8b6eb90302e4015499f6ca484ff014bf83751ecbe9c4"
+      "staffedJobEvidenceSha256": [
+        "6871f8d5ae95f0c0bd959500dd3bfda1b15b5205c63a9ab5fef079cdc3a75141",
+        "8b861a30bccef3985a4e9531d68f5d21b57bb0c04a11fa45fa118e7fd64ded3e",
+        "d2e17eb35c9f0ee4ce7f6dec8d76f3ebb1529267553602c05b4a8599c860ccd6",
+        "7154187198ac046737d86cc803ad3ce3352beb0f503cdf1336647c1a2ec6ad2f",
+        "cb503063444bb244f861ebe4e68006c85ac0cfbca334f8e53d7e96f4611c1340",
+        "de04246f6b4c671469ece814553f2be57f7f893f0ec9ed53b32918f1a2a20b65",
+        "35727d4214d77edf7b8adb03ebdb90e0b60dd4ae827c3bdb9a71f62353379743",
+        "d2e17eb35c9f0ee4ce7f6dec8d76f3ebb1529267553602c05b4a8599c860ccd6",
+        "e70b7e9c8472572b23d4846125697d66996c33f67eb633b43320be07353582a7",
+        "09c9eb1c30b3cf85ee022185670cb82c06f34d23f1301f365261b97991a3f732"
+      ]
     }
   ]
 }
