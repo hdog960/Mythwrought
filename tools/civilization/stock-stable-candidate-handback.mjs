@@ -1,7 +1,7 @@
 import {gunzipSync} from 'node:zlib';
 // These are the ordinary stock writer's currently separately typed, mandatory animal guards.
 // A new typed source only needs registering here after its writer guard exists: never add a site or build exception.
-const typedStableIds=new Set(['r1:stable:enchanted-forest:medium:002','r1:stable:snow:small:002','r1:stable:enchanted-forest:medium:005','r1:stable:desert:small:004','r1:stable:enchanted-forest:small:001']);
+const typedStableIds=new Set(['r1:stable:enchanted-forest:medium:002','r1:stable:snow:small:002','r1:stable:enchanted-forest:medium:005','r1:stable:desert:small:004','r1:stable:enchanted-forest:small:001','r1:stable:snow:medium:002']);
 const digest=/^[0-9a-f]{64}$/;
 const civic='src/civilization/original-civic-hall.mjs';
 const norm=b=>b.toString().replace(/\r\n/g,'\n');

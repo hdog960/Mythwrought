@@ -1,0 +1,206 @@
+{
+  "ok": true,
+  "metrics": {
+    "poses": 176,
+    "columns": 1060,
+    "bearingRequests": 61430,
+    "supported": 176,
+    "scored": 5,
+    "checks": 1,
+    "waterColumns": 853,
+    "refusals": {
+      "incomplete-authored-cut": 62
+    },
+    "forestTreeSurvey": {
+      "reads": 67,
+      "proofs": 67,
+      "reused": 0
+    },
+    "detour": {
+      "natural": 0,
+      "scored": 0,
+      "checks": 0
+    },
+    "coarseParcelRefusals": 4435,
+    "coarseParcelSurvivors": 4974,
+    "rankMs": 1703,
+    "caveRepairColumns": 0,
+    "brushHintColumns": 0,
+    "rankTranches": 1,
+    "receiverMs": 1231
+  },
+  "planSha256": "859ed71da6be7745acba935d363ae91e1948801a0d2324910acac786ad30cd66",
+  "shelter": {
+    "animal": "cow",
+    "pens": [
+      {
+        "name": "west-front",
+        "columns": 30,
+        "stance": [
+          2,
+          1,
+          3
+        ]
+      },
+      {
+        "name": "east-front",
+        "columns": 30,
+        "stance": [
+          11,
+          1,
+          3
+        ]
+      },
+      {
+        "name": "west-rear",
+        "columns": 20,
+        "stance": [
+          2,
+          1,
+          10
+        ]
+      },
+      {
+        "name": "east-rear",
+        "columns": 20,
+        "stance": [
+          11,
+          1,
+          10
+        ]
+      }
+    ],
+    "columns": 100
+  },
+  "pairSha256": "cf5643ce72260e6c45ce9ca27f1c924d866dfbf92211fcb91d4d52062b2665e9",
+  "proposal": {
+    "kind": "mythwrought.settlement-prestige.v1",
+    "scope": {
+      "site": "civ:surface-v1:1417612859:2:3",
+      "seed": 1417612859,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "beforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+    "original": {
+      "canonicalId": "r1:stable:snow:medium:002",
+      "sourceVersion": "1a3a22744498f95c4abab5274138f97fd6f2c450d4542a7668248d5408376a0a"
+    },
+    "pose": {
+      "origin": [
+        1984,
+        7,
+        2736
+      ],
+      "turns": 0
+    },
+    "road": {
+      "route": [
+        [
+          1993,
+          7,
+          2733
+        ],
+        [
+          1993,
+          7,
+          2732
+        ],
+        [
+          1993,
+          8,
+          2731
+        ],
+        [
+          1993,
+          8,
+          2730
+        ],
+        [
+          1993,
+          8,
+          2729
+        ]
+      ],
+      "cells": [
+        {
+          "at": [
+            1993,
+            6,
+            2732
+          ],
+          "prior": 279,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            1993,
+            7,
+            2731
+          ],
+          "prior": 279,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            1993,
+            7,
+            2730
+          ],
+          "prior": 279,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        }
+      ]
+    },
+    "approach": [
+      [
+        1993,
+        7,
+        2735
+      ],
+      [
+        1993,
+        7,
+        2734
+      ],
+      [
+        1993,
+        7,
+        2733
+      ]
+    ],
+    "snowTreeContacts": [
+      [
+        1987,
+        7,
+        2748
+      ],
+      [
+        1996,
+        5,
+        2744
+      ]
+    ]
+  },
+  "inputSha256": "aeb1c06cc661518d128090897437d10822d29ad68fdd1f1e118f3c349f76a941",
+  "beforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+  "siteSha256": "dc929b3099965aad465d3fc3eaaccda4df5a53ac712d2f704452778e32b79e1b",
+  "source": {
+    "canonicalId": "r1:stable:snow:medium:002",
+    "sourceVersion": "1a3a22744498f95c4abab5274138f97fd6f2c450d4542a7668248d5408376a0a",
+    "placementContractSha256": "52b3687df970ca0b5e3d8b6eb90302e4015499f6ca484ff014bf83751ecbe9c4"
+  },
+  "sourceBindingSha256": "6d53f18431f8664fbe4e6804e4c3a1ea41952e549d22305d6abc18647376b9a9",
+  "fixtureSha256": "a691719875babc8c37b4c33dfc836f1a92e8ba577ecd4c52b54b407b316b3bb4",
+  "milliseconds": 11503,
+  "authority": "detached-only",
+  "admitted": false
+}

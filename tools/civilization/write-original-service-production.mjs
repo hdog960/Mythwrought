@@ -130,6 +130,7 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
   for(const entry of entries)if(entry.canonicalId===temperateGatehouseId&&!candidateOnly)
     assert.ok(approvedTemperateGatehouseRows.has(entry),'Original Gatehouse requires the typed two-site guard and gate owner writer');
   for(const entry of entries)if(entry.canonicalId==='r1:stable:enchanted-forest:small:001'&&!candidateOnly)assert(verifiedStableRows.has(entry),'Mossbridge requires exact typed two-site animal evidence');
+  for(const entry of entries)if(entry.canonicalId==='r1:stable:snow:medium:002'&&!candidateOnly)assert(verifiedStableRows.has(entry),'Icepath requires exact typed two-site animal evidence');
   for(const entry of entries)if(entry.canonicalId===rootlanternId&&!candidateOnly)assert(verifiedStableRows.has(entry),'Rootlantern requires exact typed two-site animal evidence');
   for(const entry of entries)if(entry.canonicalId===hoarcurveId&&!candidateOnly)assert(approvedHoarcurveRows.has(entry),'Hoarcurve requires exact typed two-site animal evidence');
   for(const entry of entries)if(entry.canonicalId===brambleclaspId&&!candidateOnly)assert(approvedBrambleclaspRows.has(entry),'Brambleclasp requires exact typed two-site animal evidence');
@@ -458,6 +459,13 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       const {verifyReviewedMossbridge}=await import('./reviewed-mossbridge-stable.mjs');
       assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
       const verified=await verifyReviewedMossbridge({entry,prefab,sites,readArtifact:review.readStableArtifact,builder:ports.pendingBuilder,geometryDirectory:ports.geometryDirectory});
+      verifiedStableRows.set(row,verified.fixture);
+      row.stableEvidenceSha256=verified.pins;
+    }
+    if(entry.canonicalId==='r1:stable:snow:medium:002'){
+      const {verifyReviewedIcepath}=await import('./reviewed-icepath-stable.mjs');
+      assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
+      const verified=await verifyReviewedIcepath({entry,prefab,sites,readArtifact:review.readStableArtifact,builder:ports.pendingBuilder,geometryDirectory:ports.geometryDirectory});
       verifiedStableRows.set(row,verified.fixture);
       row.stableEvidenceSha256=verified.pins;
     }

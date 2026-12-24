@@ -1,0 +1,617 @@
+{
+  "ok": true,
+  "metrics": {
+    "poses": 21,
+    "columns": 589,
+    "bearingRequests": 1576,
+    "supported": 3,
+    "scored": 4,
+    "checks": 1,
+    "waterColumns": 757,
+    "refusals": {
+      "missing-dry-bearing": 18
+    },
+    "forestTreeSurvey": {
+      "reads": 73,
+      "proofs": 73,
+      "reused": 0
+    },
+    "detour": {
+      "natural": 1,
+      "scored": 1,
+      "checks": 0
+    },
+    "coarseParcelRefusals": 3993,
+    "coarseParcelSurvivors": 5416,
+    "treeRefusalReasons": {
+      "Snow candidate intersects protected or unreviewed terrain (reserved) at -1177,9,-7244": 7
+    },
+    "treeRefusalSamples": [
+      {
+        "column": [
+          -1180,
+          -7249
+        ],
+        "reason": "Snow candidate intersects protected or unreviewed terrain (reserved) at -1177,9,-7244",
+        "probe": [
+          -1180,
+          9,
+          -7249
+        ]
+      },
+      {
+        "column": [
+          -1181,
+          -7248
+        ],
+        "reason": "Snow candidate intersects protected or unreviewed terrain (reserved) at -1177,9,-7244",
+        "probe": [
+          -1181,
+          9,
+          -7248
+        ]
+      },
+      {
+        "column": [
+          -1179,
+          -7249
+        ],
+        "reason": "Snow candidate intersects protected or unreviewed terrain (reserved) at -1177,9,-7244",
+        "probe": [
+          -1179,
+          9,
+          -7249
+        ]
+      },
+      {
+        "column": [
+          -1182,
+          -7247
+        ],
+        "reason": "Snow candidate intersects protected or unreviewed terrain (reserved) at -1177,9,-7244",
+        "probe": [
+          -1182,
+          8,
+          -7247
+        ]
+      },
+      {
+        "column": [
+          -1178,
+          -7247
+        ],
+        "reason": "Snow candidate intersects protected or unreviewed terrain (reserved) at -1177,9,-7244",
+        "probe": [
+          -1178,
+          8,
+          -7247
+        ]
+      },
+      {
+        "column": [
+          -1183,
+          -7246
+        ],
+        "reason": "Snow candidate intersects protected or unreviewed terrain (reserved) at -1177,9,-7244",
+        "probe": [
+          -1183,
+          9,
+          -7246
+        ]
+      },
+      {
+        "column": [
+          -1177,
+          -7246
+        ],
+        "reason": "Snow candidate intersects protected or unreviewed terrain (reserved) at -1177,9,-7244",
+        "probe": [
+          -1177,
+          9,
+          -7246
+        ]
+      }
+    ],
+    "unreadContactSamples": [
+      {
+        "at": [
+          -1180,
+          9,
+          -7249
+        ],
+        "top": {
+          "y": 9,
+          "id": 407,
+          "below": 0,
+          "protected": false,
+          "reserved": false
+        },
+        "claimed": false,
+        "inside": true,
+        "native": null,
+        "treeProbe": false,
+        "caveProbe": false,
+        "brushOnly": false
+      },
+      {
+        "at": [
+          -1181,
+          9,
+          -7248
+        ],
+        "top": {
+          "y": 9,
+          "id": 407,
+          "below": 406,
+          "protected": false,
+          "reserved": false
+        },
+        "claimed": false,
+        "inside": true,
+        "native": null,
+        "treeProbe": false,
+        "caveProbe": false,
+        "brushOnly": false
+      },
+      {
+        "at": [
+          -1179,
+          9,
+          -7249
+        ],
+        "top": {
+          "y": 9,
+          "id": 407,
+          "below": 0,
+          "protected": false,
+          "reserved": false
+        },
+        "claimed": false,
+        "inside": true,
+        "native": null,
+        "treeProbe": false,
+        "caveProbe": false,
+        "brushOnly": false
+      },
+      {
+        "at": [
+          -1182,
+          8,
+          -7247
+        ],
+        "top": {
+          "y": 8,
+          "id": 407,
+          "below": 0,
+          "protected": false,
+          "reserved": false
+        },
+        "claimed": false,
+        "inside": true,
+        "native": null,
+        "treeProbe": false,
+        "caveProbe": false,
+        "brushOnly": false
+      },
+      {
+        "at": [
+          -1178,
+          8,
+          -7247
+        ],
+        "top": {
+          "y": 8,
+          "id": 407,
+          "below": 0,
+          "protected": false,
+          "reserved": false
+        },
+        "claimed": false,
+        "inside": true,
+        "native": null,
+        "treeProbe": false,
+        "caveProbe": false,
+        "brushOnly": false
+      },
+      {
+        "at": [
+          -1183,
+          9,
+          -7246
+        ],
+        "top": {
+          "y": 9,
+          "id": 407,
+          "below": 0,
+          "protected": false,
+          "reserved": false
+        },
+        "claimed": false,
+        "inside": true,
+        "native": null,
+        "treeProbe": false,
+        "caveProbe": false,
+        "brushOnly": false
+      },
+      {
+        "at": [
+          -1177,
+          9,
+          -7246
+        ],
+        "top": {
+          "y": 9,
+          "id": 406,
+          "below": 0,
+          "protected": false,
+          "reserved": false
+        },
+        "claimed": false,
+        "inside": true,
+        "native": null,
+        "treeProbe": false,
+        "caveProbe": false,
+        "brushOnly": false
+      }
+    ],
+    "rankMs": 1819,
+    "caveRepairColumns": 0,
+    "brushHintColumns": 0,
+    "rankTranches": 1,
+    "receiverMs": 1480
+  },
+  "planSha256": "11837c6224e7a2e5e865e52b8245c3c7c213cb6deaa5e6b3f08b953aa8c2e231",
+  "shelter": {
+    "animal": "cow",
+    "pens": [
+      {
+        "name": "west-front",
+        "columns": 30,
+        "stance": [
+          2,
+          1,
+          3
+        ]
+      },
+      {
+        "name": "east-front",
+        "columns": 30,
+        "stance": [
+          11,
+          1,
+          3
+        ]
+      },
+      {
+        "name": "west-rear",
+        "columns": 20,
+        "stance": [
+          2,
+          1,
+          10
+        ]
+      },
+      {
+        "name": "east-rear",
+        "columns": 20,
+        "stance": [
+          11,
+          1,
+          10
+        ]
+      }
+    ],
+    "columns": 100
+  },
+  "pairSha256": "17438c364f3b9316a5a519a87caa9bc51de8485c20514e877dfa186a755fcbf6",
+  "proposal": {
+    "kind": "mythwrought.settlement-prestige.v1",
+    "scope": {
+      "site": "civ:surface-v1:1775983142:-2:-10",
+      "seed": 1775983142,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "beforeSha256": "769e557ebeb81cc5e8a4be4a9241be2d69459a1da4d7e8b9a1596bcd82fb61dd",
+    "original": {
+      "canonicalId": "r1:stable:snow:medium:002",
+      "sourceVersion": "1a3a22744498f95c4abab5274138f97fd6f2c450d4542a7668248d5408376a0a"
+    },
+    "pose": {
+      "origin": [
+        -1178,
+        9,
+        -7265
+      ],
+      "turns": 0
+    },
+    "road": {
+      "route": [
+        [
+          -1169,
+          10,
+          -7268
+        ],
+        [
+          -1169,
+          11,
+          -7269
+        ],
+        [
+          -1169,
+          12,
+          -7270
+        ],
+        [
+          -1169,
+          12,
+          -7271
+        ],
+        [
+          -1169,
+          12,
+          -7272
+        ]
+      ],
+      "cells": [
+        {
+          "at": [
+            -1169,
+            10,
+            -7269
+          ],
+          "prior": 272,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            -1169,
+            11,
+            -7270
+          ],
+          "prior": 272,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            -1169,
+            11,
+            -7271
+          ],
+          "prior": 272,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        }
+      ]
+    },
+    "approach": [
+      [
+        -1169,
+        9,
+        -7266
+      ],
+      [
+        -1169,
+        9,
+        -7267
+      ],
+      [
+        -1169,
+        10,
+        -7268
+      ]
+    ],
+    "snowTreeContacts": [
+      [
+        -1178,
+        12,
+        -7258
+      ],
+      [
+        -1178,
+        12,
+        -7257
+      ],
+      [
+        -1178,
+        13,
+        -7256
+      ],
+      [
+        -1178,
+        12,
+        -7255
+      ],
+      [
+        -1178,
+        12,
+        -7254
+      ],
+      [
+        -1177,
+        12,
+        -7259
+      ],
+      [
+        -1177,
+        12,
+        -7258
+      ],
+      [
+        -1177,
+        15,
+        -7257
+      ],
+      [
+        -1177,
+        15,
+        -7256
+      ],
+      [
+        -1177,
+        15,
+        -7255
+      ],
+      [
+        -1177,
+        12,
+        -7254
+      ],
+      [
+        -1177,
+        12,
+        -7253
+      ],
+      [
+        -1176,
+        12,
+        -7259
+      ],
+      [
+        -1176,
+        13,
+        -7258
+      ],
+      [
+        -1176,
+        15,
+        -7257
+      ],
+      [
+        -1176,
+        16,
+        -7256
+      ],
+      [
+        -1176,
+        15,
+        -7255
+      ],
+      [
+        -1176,
+        13,
+        -7254
+      ],
+      [
+        -1176,
+        12,
+        -7253
+      ],
+      [
+        -1175,
+        12,
+        -7259
+      ],
+      [
+        -1175,
+        12,
+        -7258
+      ],
+      [
+        -1175,
+        15,
+        -7257
+      ],
+      [
+        -1175,
+        15,
+        -7256
+      ],
+      [
+        -1175,
+        15,
+        -7255
+      ],
+      [
+        -1175,
+        12,
+        -7254
+      ],
+      [
+        -1175,
+        12,
+        -7253
+      ],
+      [
+        -1174,
+        12,
+        -7258
+      ],
+      [
+        -1174,
+        12,
+        -7257
+      ],
+      [
+        -1174,
+        13,
+        -7256
+      ],
+      [
+        -1174,
+        12,
+        -7255
+      ],
+      [
+        -1174,
+        12,
+        -7254
+      ],
+      [
+        -1173,
+        12,
+        -7257
+      ],
+      [
+        -1173,
+        12,
+        -7256
+      ],
+      [
+        -1173,
+        12,
+        -7255
+      ],
+      [
+        -1172,
+        8,
+        -7256
+      ],
+      [
+        -1165,
+        7,
+        -7261
+      ],
+      [
+        -1160,
+        14,
+        -7260
+      ],
+      [
+        -1160,
+        14,
+        -7259
+      ]
+    ]
+  },
+  "inputSha256": "9392fccc14b3969ea426d1ee0295a0d5c854397e7b1a3c685e3ec319009f50f7",
+  "beforeSha256": "769e557ebeb81cc5e8a4be4a9241be2d69459a1da4d7e8b9a1596bcd82fb61dd",
+  "siteSha256": "0eae0b0e261df4618a25bc74938e8bffc942739de1aea67a70a3baa53e726841",
+  "source": {
+    "canonicalId": "r1:stable:snow:medium:002",
+    "sourceVersion": "1a3a22744498f95c4abab5274138f97fd6f2c450d4542a7668248d5408376a0a",
+    "placementContractSha256": "52b3687df970ca0b5e3d8b6eb90302e4015499f6ca484ff014bf83751ecbe9c4"
+  },
+  "sourceBindingSha256": "6d53f18431f8664fbe4e6804e4c3a1ea41952e549d22305d6abc18647376b9a9",
+  "fixtureSha256": "a691719875babc8c37b4c33dfc836f1a92e8ba577ecd4c52b54b407b316b3bb4",
+  "milliseconds": 11655,
+  "authority": "detached-only",
+  "admitted": false
+}

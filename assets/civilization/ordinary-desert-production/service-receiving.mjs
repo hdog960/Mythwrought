@@ -2799,5 +2799,88 @@ export const fixtureOverlays = {
         9
       ]
     ]
+  },
+  "r1:stable:snow:medium:002": {
+    "sourceVersion": "1a3a22744498f95c4abab5274138f97fd6f2c450d4542a7668248d5408376a0a",
+    "overrides": [
+      [
+        1193,
+        {
+          "variant": "stone-feed-trough"
+        }
+      ],
+      [
+        1194,
+        {
+          "variant": "stone-feed-trough"
+        }
+      ],
+      [
+        1195,
+        {
+          "variant": "stone-feed-trough"
+        }
+      ],
+      [
+        1196,
+        {
+          "variant": "stone-feed-trough"
+        }
+      ],
+      [
+        1197,
+        {
+          "variant": "pantry-cupboard"
+        }
+      ]
+    ],
+    "dividerPairs": [
+      [
+        [
+          7,
+          1,
+          5
+        ],
+        [
+          7,
+          1,
+          6
+        ]
+      ],
+      [
+        [
+          11,
+          1,
+          5
+        ],
+        [
+          11,
+          1,
+          6
+        ]
+      ]
+    ],
+    "dividerSingles": [
+      [
+        7,
+        1,
+        7
+      ],
+      [
+        7,
+        1,
+        12
+      ],
+      [
+        11,
+        1,
+        7
+      ],
+      [
+        11,
+        1,
+        12
+      ]
+    ]
   }
 };
