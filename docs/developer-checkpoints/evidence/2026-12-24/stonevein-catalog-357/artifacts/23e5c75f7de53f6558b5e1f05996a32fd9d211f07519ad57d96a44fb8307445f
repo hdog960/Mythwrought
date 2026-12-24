@@ -1,0 +1,549 @@
+{
+  "source": "r1:bathhouse:mountain:medium:004",
+  "sourceVersion": "97566dbdf668edd765454ef541f823a362e32d14adb577b2bc85420c63cab965",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:5:3",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:bathhouse:mountain:medium:004",
+    "sourceVersion": "97566dbdf668edd765454ef541f823a362e32d14adb577b2bc85420c63cab965",
+    "origin": [
+      4329,
+      18,
+      2421
+    ],
+    "turns": 0
+  },
+  "manifestSha256": "15497c52e9867aa12e72f5d634b6fa7ee8b19d7d7c28f22768fb9598a11b0897",
+  "pairSha256": "2067ecfc1319f57683205432fafa05244e547a4b647e91a7a1d5374e1e92a4c0",
+  "candidateOnly": true,
+  "admitted": false,
+  "errors": [],
+  "steps": [
+    {
+      "phase": "exact site banks and road loaded",
+      "elapsedMs": 14666
+    },
+    {
+      "phase": "original facade captured with actual renderer owner witness",
+      "elapsedMs": 16391
+    },
+    {
+      "phase": "real exterior and outside service negative",
+      "elapsedMs": 16838
+    },
+    {
+      "phase": "actual entry and authored visitor route reached",
+      "elapsedMs": 20220
+    },
+    {
+      "phase": "actual grounded bath attendant served visitor",
+      "elapsedMs": 20690
+    },
+    {
+      "phase": "normal Settings Save verified worker and landmark",
+      "elapsedMs": 21252
+    },
+    {
+      "phase": "stopped-origin cold recovered exact worker, visit and six banks",
+      "elapsedMs": 27541
+    }
+  ],
+  "expectedVisitor": [
+    4352.5,
+    19,
+    2429.5
+  ],
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:56923",
+    "profileAbsentMs": 1798076505590,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798076505947,
+        "requests": [
+          {
+            "requestId": "E5A2A24C84C9C9F693472A65B505FC31",
+            "method": "GET",
+            "url": "http://127.0.0.1:56923/preboot",
+            "ms": 1798076505956
+          },
+          {
+            "requestId": "ECC91C13030B27F7F75ADF55961ED7A9",
+            "method": "GET",
+            "url": "http://127.0.0.1:56923/?alpha-preview",
+            "ms": 1798076513323
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "E5A2A24C84C9C9F693472A65B505FC31",
+            "url": "http://127.0.0.1:56923/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798076505965
+          },
+          {
+            "requestId": "ECC91C13030B27F7F75ADF55961ED7A9",
+            "url": "http://127.0.0.1:56923/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798076513325
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:56923/preboot",
+            "ms": 1798076505967
+          },
+          {
+            "url": "http://127.0.0.1:56923/?alpha-preview",
+            "ms": 1798076513327
+          }
+        ],
+        "closedMs": 1798076527037,
+        "sessions": [
+          {
+            "name": "Session_13442550108326124",
+            "bytes": 12309,
+            "sha256": "f5d441e3398dbeff55b26b2e415bd78827fd358de843d7389e8f5c01933d857c",
+            "createdMs": 1798076508325.8037,
+            "modifiedMs": 1798076526875.8403,
+            "visits": [
+              "http://127.0.0.1:56923/preboot",
+              "http://127.0.0.1:56923/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798076527361,
+        "requests": [
+          {
+            "requestId": "6B2A61E276A87FD65DA82FC3479223DB",
+            "method": "GET",
+            "url": "http://127.0.0.1:56923/?alpha-preview",
+            "ms": 1798076527370
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "6B2A61E276A87FD65DA82FC3479223DB",
+            "url": "http://127.0.0.1:56923/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798076527385
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:56923/?alpha-preview",
+            "ms": 1798076527388
+          }
+        ],
+        "closedMs": 1798076533125,
+        "sessions": [
+          {
+            "name": "Session_13442550108326124",
+            "bytes": 12309,
+            "sha256": "f5d441e3398dbeff55b26b2e415bd78827fd358de843d7389e8f5c01933d857c",
+            "createdMs": 1798076508325.8037,
+            "modifiedMs": 1798076526875.8403,
+            "visits": [
+              "http://127.0.0.1:56923/preboot",
+              "http://127.0.0.1:56923/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442550129759509",
+            "bytes": 10420,
+            "sha256": "5f8cb7eb764d24e53dab330c446b16d8d7f333f3ee8747dbdfbc1b589a2207b6",
+            "createdMs": 1798076529759.2993,
+            "modifiedMs": 1798076532982.015,
+            "visits": [
+              "http://127.0.0.1:56923/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "f0e3fde30a2dff7c63b0be82e88a00272e08cae8b0792f4e11f3731885987dc1"
+      }
+    ]
+  },
+  "warmOwners": {
+    "receipt": {
+      "placementSha256": "2e215145813f6c7b4d40b8feceef4fe574c2a591ffdc0cc5f0754d09bf2c3c7c",
+      "pavedStageSha256": "618c7cd879854ef2d3d5914555656948737df0a8ddc9258740cbc7e713c71c7f",
+      "plots": [
+        {
+          "canonicalId": "r1:bathhouse:mountain:medium:004",
+          "sourceVersion": "97566dbdf668edd765454ef541f823a362e32d14adb577b2bc85420c63cab965",
+          "origin": [
+            4329,
+            18,
+            2421
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "banks": {
+      "base": "32e85cd6698fd8ce89c6b0fd3df66b6d74c3d6d9fb3d961ef3c03ecb56f03b9a",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "9ff1175cb5872aac2c382cd2a704ecb57ecac49d76a2f75efa642722c9cf3e31",
+      "manual14": "4d62d52d8dff7358bbfb7e879e7199cf01df88c57eb2d60b8d742adeae6b9d65",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "7d7fa049ec0e9af055beb0dbf9dce46c79ae857fbd3e25a72d33fb8083b181a8"
+    }
+  },
+  "phase": "stopped-origin cold recovered exact worker, visit and six banks",
+  "facadeWitness": {
+    "ready": false,
+    "reason": "camera-selection",
+    "expected": [
+      "270,151",
+      "270,152",
+      "271,151",
+      "271,152",
+      "272,151",
+      "272,152",
+      "sky:270,151,0",
+      "sky:270,152,0",
+      "sky:271,151,0",
+      "sky:271,152,0",
+      "sky:272,151,0",
+      "sky:272,152,0"
+    ],
+    "offscreen": [],
+    "ineligible": [
+      "270,153",
+      "271,153",
+      "272,153",
+      "sky:270,153,0",
+      "sky:271,153,0",
+      "sky:272,153,0"
+    ],
+    "missing": [],
+    "pending": [],
+    "notDrawn": [],
+    "aimError": {
+      "yaw": 0,
+      "pitch": 0.00030350508357779304
+    },
+    "legal": true,
+    "aimed": true,
+    "fresh": true,
+    "healthy": true,
+    "frame": 82
+  },
+  "facade": "cd2c351f147c869a9e3e79ea5edf5fa6c550b2ca72820aaf12ebeb1db87ff24a",
+  "facadeSeat": [
+    4349,
+    9,
+    2409
+  ],
+  "exterior": "4001aa727ac9b1e03a6100dcc7120338cfe2055526c6941a2e2893ee1cf8dc42",
+  "visitorWalk": {
+    "completed": [
+      {
+        "point": [
+          4349.5,
+          18,
+          2419.5
+        ],
+        "reached": {
+          "x": 4349.5,
+          "z": 2419.420477329598,
+          "feet": 18.001535642,
+          "yaw": 0,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          4349.5,
+          18,
+          2420.5
+        ],
+        "reached": {
+          "x": 4349.5,
+          "z": 2420.409984089457,
+          "feet": 18.001535642,
+          "yaw": 0,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          4349.5,
+          19,
+          2423.5
+        ],
+        "reached": {
+          "x": 4349.5,
+          "z": 2423.3853866156555,
+          "feet": 19.0006928685625,
+          "yaw": 0,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          4349.5,
+          19,
+          2424.5
+        ],
+        "reached": {
+          "x": 4349.5,
+          "z": 2424.3769116155963,
+          "feet": 19.0006928685625,
+          "yaw": 0,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          4350.5,
+          19,
+          2424.5
+        ],
+        "reached": {
+          "x": 4350.414854979509,
+          "z": 2424.5246890697513,
+          "feet": 19.0006928685625,
+          "yaw": 1.8034052809174645,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          4351.5,
+          19,
+          2424.5
+        ],
+        "reached": {
+          "x": 4351.400484736904,
+          "z": 2424.4945553153175,
+          "feet": 19.0006928685625,
+          "yaw": 1.5279294381678672,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          4352.5,
+          19,
+          2424.5
+        ],
+        "reached": {
+          "x": 4352.391821207469,
+          "z": 2424.5006824534976,
+          "feet": 19.0006928685625,
+          "yaw": 1.5754894701221884,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          4352.5,
+          19,
+          2425.5
+        ],
+        "reached": {
+          "x": 4352.525566548908,
+          "z": 2425.416643232875,
+          "feet": 19.0006928685625,
+          "yaw": -0.24782596814580277,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          4352.5,
+          19,
+          2426.5
+        ],
+        "reached": {
+          "x": 4352.499900469971,
+          "z": 2426.472285878983,
+          "feet": 19.0006928685625,
+          "yaw": 0.0015668355293914726,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          4352.5,
+          19,
+          2427.5
+        ],
+        "reached": {
+          "x": 4352.5000586283495,
+          "z": 2427.3927755142417,
+          "feet": 19.0006928685625,
+          "yaw": -0.0004447307410731064,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          4352.5,
+          19,
+          2428.5
+        ],
+        "reached": {
+          "x": 4352.500001968131,
+          "z": 2428.3855743574027,
+          "feet": 19.0006928685625,
+          "yaw": -0.000017200087257715415,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          4352.5,
+          19,
+          2429.5
+        ],
+        "reached": {
+          "x": 4352.5000002082525,
+          "z": 2429.3766743413917,
+          "feet": 19.0006928685625,
+          "yaw": -0.0000016886407701505556,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      }
+    ]
+  },
+  "worker": {
+    "id": "civ:surface-v1:1417612859:5:3:stonevein-bath-attendant:bath-attendant",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "attend-towel-cabinet",
+    "restored": false,
+    "actor": {
+      "id": "mob-ng0d2z-2",
+      "position": [
+        4352.386661112859,
+        19,
+        2428.5
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "action": "Use the bathing court",
+  "liveLandmark": {
+    "id": "civ_5_3_stonevein-bath-attendant",
+    "kind": "institution",
+    "x": 4352.5,
+    "y": 19,
+    "z": 2429.5,
+    "label": "Stonevein Switchback Thermal Baths"
+  },
+  "interior": "6d176b4576ad506531c8e8b03e944ea04cdff7de5644fcaaad19e9c5b9d77806",
+  "saved": {
+    "workday": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"civ:surface-v1:1417612859:5:3:stonevein-bath-attendant:bath-attendant\\\",\\\"placement\\\":\\\"2e215145813f6c7b4d40b8feceef4fe574c2a591ffdc0cc5f0754d09bf2c3c7c\\\",\\\"movement\\\":{\\\"shift\\\":0,\\\"waypoint\\\":5,\\\"wait\\\":1.5333333333333348,\\\"position\\\":[4352.386661112859,19,2428.5]}}\",\"checksum\":\"141280e7\"}",
+    "landmark": {
+      "id": "civ_5_3_stonevein-bath-attendant",
+      "kind": "institution",
+      "x": 4352.5,
+      "y": 19,
+      "z": 2429.5,
+      "label": "Stonevein Switchback Thermal Baths"
+    }
+  },
+  "originClosed": "ECONNREFUSED",
+  "coldOwners": {
+    "receipt": {
+      "placementSha256": "2e215145813f6c7b4d40b8feceef4fe574c2a591ffdc0cc5f0754d09bf2c3c7c",
+      "pavedStageSha256": "618c7cd879854ef2d3d5914555656948737df0a8ddc9258740cbc7e713c71c7f",
+      "plots": [
+        {
+          "canonicalId": "r1:bathhouse:mountain:medium:004",
+          "sourceVersion": "97566dbdf668edd765454ef541f823a362e32d14adb577b2bc85420c63cab965",
+          "origin": [
+            4329,
+            18,
+            2421
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "banks": {
+      "base": "32e85cd6698fd8ce89c6b0fd3df66b6d74c3d6d9fb3d961ef3c03ecb56f03b9a",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "9ff1175cb5872aac2c382cd2a704ecb57ecac49d76a2f75efa642722c9cf3e31",
+      "manual14": "4d62d52d8dff7358bbfb7e879e7199cf01df88c57eb2d60b8d742adeae6b9d65",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "7d7fa049ec0e9af055beb0dbf9dce46c79ae857fbd3e25a72d33fb8083b181a8"
+    }
+  },
+  "cold": {
+    "workday": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"civ:surface-v1:1417612859:5:3:stonevein-bath-attendant:bath-attendant\\\",\\\"placement\\\":\\\"2e215145813f6c7b4d40b8feceef4fe574c2a591ffdc0cc5f0754d09bf2c3c7c\\\",\\\"movement\\\":{\\\"shift\\\":0,\\\"waypoint\\\":5,\\\"wait\\\":1.5333333333333348,\\\"position\\\":[4352.386661112859,19,2428.5]}}\",\"checksum\":\"141280e7\"}",
+    "landmark": {
+      "id": "civ_5_3_stonevein-bath-attendant",
+      "kind": "institution",
+      "x": 4352.5,
+      "y": 19,
+      "z": 2429.5,
+      "label": "Stonevein Switchback Thermal Baths"
+    }
+  },
+  "coldActors": {
+    "site": {
+      "site": "civ:surface-v1:1417612859:5:3",
+      "seed": 1417612859,
+      "generator": "mythwrought-world-ascension-v120",
+      "isolated": true
+    },
+    "name": "Highhollow",
+    "phase": "reopened",
+    "citizens": [
+      "civ:surface-v1:1417612859:5:3:stonevein-bath-attendant:bath-attendant"
+    ],
+    "tradeAvailable": false
+  },
+  "ok": true,
+  "elapsedMs": 27542
+}

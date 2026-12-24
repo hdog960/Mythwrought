@@ -1,0 +1,319 @@
+{
+  "ok": true,
+  "metrics": {
+    "poses": 2,
+    "columns": 1254,
+    "bearingRequests": 25351,
+    "supported": 2,
+    "scored": 4,
+    "checks": 1,
+    "waterColumns": 1992,
+    "refusals": {},
+    "forestTreeSurvey": {
+      "nativeProofs": 0,
+      "proofReuses": 0
+    },
+    "detour": {
+      "natural": 0,
+      "scored": 0,
+      "checks": 0
+    },
+    "coarseParcelRefusals": 2206,
+    "coarseParcelSurvivors": 195,
+    "sampledColumns": 245,
+    "sampleSurvivors": 195,
+    "sparseRankedPoses": 195,
+    "sparseUnvisitedPoses": 0,
+    "supportSamples": [
+      {
+        "x": 4326,
+        "z": 5854,
+        "min": 6,
+        "max": 9,
+        "front": 9,
+        "landing": 8,
+        "lowest": 7,
+        "highest": 8
+      },
+      {
+        "x": 4326,
+        "z": 5853,
+        "min": 6,
+        "max": 9,
+        "front": 9,
+        "landing": 9,
+        "lowest": 8,
+        "highest": 9
+      }
+    ],
+    "rankMs": 182,
+    "caveRepairColumns": 0,
+    "brushHintColumns": 0,
+    "rankTranches": 1,
+    "receiverMs": 2019
+  },
+  "planSha256": "400a863c6cf08031b8ce84149c99af4e85c9b8f924256c5c8a0039a719e0a8e7",
+  "workers": [
+    {
+      "contract": {
+        "key": "stonevein-bath-attendant",
+        "canonicalId": "r1:bathhouse:mountain:medium:004",
+        "sourceVersion": "97566dbdf668edd765454ef541f823a362e32d14adb577b2bc85420c63cab965",
+        "biome": "mountain",
+        "extents": {
+          "x": 38,
+          "z": 43
+        },
+        "building": "Stonevein Switchback Thermal Baths",
+        "displayName": "Stonevein Bath Attendant",
+        "occupation": "bath-attendant",
+        "publicShift": 0,
+        "publicService": "bathhouse",
+        "turns": 0,
+        "floor": 3,
+        "publicCell": [
+          23,
+          1,
+          8
+        ],
+        "routeOffset": [
+          [
+            17.5,
+            1,
+            7.5
+          ],
+          [
+            18.5,
+            1,
+            7.5
+          ],
+          [
+            19.5,
+            1,
+            7.5
+          ],
+          [
+            20.5,
+            1,
+            7.5
+          ],
+          [
+            21.5,
+            1,
+            7.5
+          ],
+          [
+            22.5,
+            1,
+            7.5
+          ],
+          [
+            23.5,
+            1,
+            7.5
+          ]
+        ],
+        "fixtures": [
+          {
+            "at": [
+              17,
+              1,
+              6
+            ],
+            "asset": "pack4:059",
+            "numericId": 172,
+            "orientation": 0
+          },
+          {
+            "at": [
+              24,
+              1,
+              6
+            ],
+            "asset": "pack4:059",
+            "numericId": 172,
+            "orientation": 0
+          }
+        ],
+        "intents": {
+          "travel": [
+            "walk-to-towel-cabinet",
+            "return-to-changing-bench"
+          ],
+          "rest": [
+            "attend-towel-cabinet",
+            "attend-changing-bench"
+          ]
+        }
+      },
+      "route": [
+        [
+          4343.5,
+          9,
+          5860.5
+        ],
+        [
+          4344.5,
+          9,
+          5860.5
+        ],
+        [
+          4345.5,
+          9,
+          5860.5
+        ],
+        [
+          4346.5,
+          9,
+          5860.5
+        ],
+        [
+          4347.5,
+          9,
+          5860.5
+        ],
+        [
+          4348.5,
+          9,
+          5860.5
+        ],
+        [
+          4349.5,
+          9,
+          5860.5
+        ]
+      ],
+      "publicCell": [
+        4349,
+        9,
+        5861
+      ]
+    }
+  ],
+  "pairSha256": "3390063a8452081726396662d0adce2811e0242f421d92aafa4ba90dbd26458a",
+  "proposal": {
+    "kind": "mythwrought.settlement-prestige.v1",
+    "scope": {
+      "site": "civ:surface-v1:1417612859:5:7",
+      "seed": 1417612859,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "beforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+    "original": {
+      "canonicalId": "r1:bathhouse:mountain:medium:004",
+      "sourceVersion": "97566dbdf668edd765454ef541f823a362e32d14adb577b2bc85420c63cab965"
+    },
+    "pose": {
+      "origin": [
+        4326,
+        8,
+        5853
+      ],
+      "turns": 0
+    },
+    "road": {
+      "route": [
+        [
+          4346,
+          9,
+          5850
+        ],
+        [
+          4346,
+          9,
+          5849
+        ],
+        [
+          4346,
+          8,
+          5848
+        ],
+        [
+          4346,
+          8,
+          5847
+        ],
+        [
+          4346,
+          8,
+          5846
+        ]
+      ],
+      "cells": [
+        {
+          "at": [
+            4346,
+            8,
+            5849
+          ],
+          "prior": 1,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            4346,
+            7,
+            5848
+          ],
+          "prior": 1,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            4346,
+            7,
+            5847
+          ],
+          "prior": 1,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        }
+      ]
+    },
+    "approach": [
+      [
+        4346,
+        9,
+        5852
+      ],
+      [
+        4346,
+        9,
+        5851
+      ],
+      [
+        4346,
+        9,
+        5850
+      ]
+    ]
+  },
+  "seed": 1417612859,
+  "region": [
+    5,
+    7
+  ],
+  "searchCenter": [
+    4352,
+    5888
+  ],
+  "siteSha256": "0f181ad266abfcc8744802444b0347811033616dfc46faeef0b64b425dd79c74",
+  "beforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+  "source": {
+    "canonicalId": "r1:bathhouse:mountain:medium:004",
+    "sourceVersion": "97566dbdf668edd765454ef541f823a362e32d14adb577b2bc85420c63cab965",
+    "placementContractSha256": "db3cad692b68b6ec471a3e6b3a0cdefe5a5950db74cb734d88e5f47d70bfc526"
+  },
+  "milliseconds": 12461,
+  "authority": "detached-only",
+  "jobReady": false,
+  "admitted": false
+}

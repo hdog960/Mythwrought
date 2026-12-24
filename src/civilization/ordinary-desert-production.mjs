@@ -1,3 +1,4 @@
+import { originalStoneveinBath } from './original-stonevein-bath.mjs';
 import { originalThimblebrookBath, originalWrenstepBath } from './original-temperate-bathhouse.mjs';
 import { pins } from '../../assets/civilization/ordinary-desert-production/catalog-pins.mjs';
 import { fixtureOverlays as serviceFixtures } from '../../assets/civilization/ordinary-desert-production/service-receiving.mjs';
@@ -29,7 +30,7 @@ import { hasWalkableSettlementEntrance } from './village-connection.mjs';
 import { inspectVillageGuestRooms } from './village-lodging.mjs';
 
 const regionalBarns = [...originalRegionalGrainBarns, ...originalFiberBarns];
-const regionalServices = [...originalRegionalInns, ...originalForestBathhouses, originalScreeledgeBath, originalThimblebrookBath, originalWrenstepBath];
+const regionalServices = [...originalRegionalInns, ...originalForestBathhouses, originalScreeledgeBath, originalStoneveinBath, originalThimblebrookBath, originalWrenstepBath];
 const regionalWorkplaces = [...regionalBarns, ...regionalServices];
 const regionalVillageBiomes = ['temperate', 'mountain', 'enchanted-forest'];
 
@@ -179,3 +180,4 @@ export async function openOrdinaryDesertProduction({
     },
   });
 }
+

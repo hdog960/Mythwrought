@@ -1,3 +1,4 @@
+import { originalStoneveinBath } from './original-stonevein-bath.mjs';
 import { originalThimblebrookBath, originalWrenstepBath } from './original-temperate-bathhouse.mjs';
 import { originalDesertHearthWorkplaces } from '../../assets/civilization/ordinary-desert-production/hearth-workplaces.mjs';
 import { WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR } from '../environment-ground.mjs';
@@ -425,7 +426,7 @@ async function openOrdinarySettlementRoles(ports, scope, { catalog, readCatalog,
   const originalBarns = (biome === 'enchanted-forest' ? originalFiberBarns : originalRegionalGrainBarns)
     .filter(contract => contract.canonicalId.split(':')[2] === biome);
   const originalInns = originalRegionalInns.filter(contract => contract.canonicalId.split(':')[2] === biome);
-  const originalBaths = biome === 'mountain' ? [originalScreeledgeBath] :
+  const originalBaths = biome === 'mountain' ? [originalScreeledgeBath, originalStoneveinBath] :
     biome === 'enchanted-forest' ? originalForestBathhouses : biome === 'temperate' ? [originalThimblebrookBath, originalWrenstepBath] : [];
   if (!['desert', 'snow'].includes(biome) && !originalBarns.length && !originalInns.length && !originalBaths.length) return null;
   const easternTown = desertTown && scope.site === 'civ:surface-v1:-1247:2:3' &&
@@ -558,3 +559,4 @@ async function openOrdinarySettlementRoles(ports, scope, { catalog, readCatalog,
     readAnimalShelter: openOrdinaryDesertAnimalShelter({world,receipts,plots,isCurrent,classification}),
     readLodgingOffer: lodging?.readOffer, readGuestRest: lodging?.readRest, observe, isCurrent });
 }
+
