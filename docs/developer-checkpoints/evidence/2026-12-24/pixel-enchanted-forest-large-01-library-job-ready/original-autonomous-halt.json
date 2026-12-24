@@ -1,0 +1,237 @@
+{
+  "schema": "mythwrought.pixel.autonomous-library-job.v1",
+  "head": "bad2d4cdfbd32d88b6d355a5ffec5ab671dca0c5",
+  "id": "r4:library:enchanted-forest:large:01",
+  "version": "c02c9f937b5338d026dd6bddb1545e3b8155b806bcd667510e68d9f69496bab6",
+  "row": {
+    "canonicalId": "r4:library:enchanted-forest:large:01",
+    "sourceVersion": "c02c9f937b5338d026dd6bddb1545e3b8155b806bcd667510e68d9f69496bab6",
+    "biome": "enchanted-forest",
+    "size": "large",
+    "settlement": "town",
+    "key": "r4-library-enchanted-forest-large-01",
+    "building": "Enchanted Forest Town Library 01",
+    "displayName": "Town Librarian",
+    "placementContractSha256": "6d0bc39fcdfddc7be9a0a4c424afd158157ae178aa3b382889debc8770116ea7",
+    "station": {
+      "extents": {
+        "x": 32,
+        "z": 34
+      },
+      "course": [
+        [
+          16.5,
+          2,
+          5.5
+        ],
+        [
+          16.5,
+          2,
+          6.5
+        ],
+        [
+          17.5,
+          2,
+          6.5
+        ],
+        [
+          18.5,
+          2,
+          6.5
+        ],
+        [
+          19.5,
+          2,
+          6.5
+        ],
+        [
+          20.5,
+          2,
+          6.5
+        ],
+        [
+          21.5,
+          2,
+          6.5
+        ],
+        [
+          22.5,
+          2,
+          6.5
+        ],
+        [
+          23.5,
+          2,
+          6.5
+        ],
+        [
+          24.5,
+          2,
+          6.5
+        ],
+        [
+          25.5,
+          2,
+          6.5
+        ]
+      ],
+      "publicCell": [
+        25,
+        2,
+        6
+      ],
+      "entrance": {
+        "at": [
+          16,
+          2,
+          1
+        ],
+        "facing": "north"
+      },
+      "entry": [
+        [
+          16,
+          2,
+          1
+        ],
+        [
+          16,
+          2,
+          2
+        ],
+        [
+          16,
+          2,
+          3
+        ],
+        [
+          16,
+          2,
+          4
+        ],
+        [
+          16,
+          2,
+          5
+        ]
+      ],
+      "doorway": {
+        "kind": "door",
+        "at": [
+          18,
+          2,
+          6
+        ],
+        "facing": "east",
+        "plannedClosure": "pack2:020"
+      },
+      "floorAsset": "live:stone"
+    }
+  },
+  "sourcePin": "c02c9f937b5338d026dd6bddb1545e3b8155b806bcd667510e68d9f69496bab6",
+  "startedUTC": "2026-12-24T18:45:00.156Z",
+  "steps": [
+    {
+      "kind": "native",
+      "site": {
+        "id": "S1",
+        "seed": 167826651,
+        "region": [
+          7,
+          5
+        ],
+        "center": [
+          5683,
+          4291
+        ]
+      },
+      "ms": 18890,
+      "status": 0,
+      "accepted": true,
+      "nativeSha256": "5e9a36a05d3fc8266906e435a55d82b08148081b190a6764ba6e05fcb685964a"
+    }
+  ],
+  "proofState": "halted-unverified",
+  "admitted": false,
+  "ownerVerificationPending": true,
+  "sites": [
+    {
+      "id": "S1",
+      "seed": 167826651,
+      "region": [
+        7,
+        5
+      ],
+      "center": [
+        5683,
+        4291
+      ]
+    },
+    {
+      "id": "S2",
+      "seed": 167826651,
+      "region": [
+        -3,
+        -10
+      ],
+      "center": [
+        -1984,
+        -7342
+      ]
+    },
+    {
+      "id": "S3",
+      "seed": 167826651,
+      "region": [
+        1,
+        -11
+      ],
+      "center": [
+        1086,
+        -8110
+      ]
+    },
+    {
+      "id": "S4",
+      "seed": 167826651,
+      "region": [
+        11,
+        1
+      ],
+      "center": [
+        8941,
+        1214
+      ]
+    }
+  ],
+  "model": {
+    "name": "mythwrought-local-qwen:9b-16k",
+    "ms": 7732,
+    "answer": {
+      "decision": "try",
+      "primary": "S1",
+      "fallback": "S2",
+      "reason": "S1 is the canonical site matching the provided row data; S2 serves as a distinct fallback within the same seed region."
+    }
+  },
+  "handoff": {
+    "schema": "mythwrought.resume-handoff.v1",
+    "kind": "library-job",
+    "id": "r4:library:enchanted-forest:large:01",
+    "version": "c02c9f937b5338d026dd6bddb1545e3b8155b806bcd667510e68d9f69496bab6",
+    "seed": 167826651,
+    "site": "civ:surface-v1:167826651:7:5",
+    "pair": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PixelForestLargeLibrary01-Site1-pair-DOT.json",
+    "route": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PixelForestLargeLibrary01-typed-inputs-DOT.json",
+    "pairPin": "d2667e91fd1fcd1c30400d4f9b1c501fba462d10f0212c6fbc53511b1911420d",
+    "manifest": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PixelAutoLibrary-ForestLargeLibrary01-1798137897452-sealed-manifest.json",
+    "seal": "076cbcb4524a736f6a04958cc2d36f162edaca592a2e572284fb93e7bc6a4379",
+    "out": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/LJ-1798137897452",
+    "next": "Autonomous Pixel librarian job; actual live proof then owner review"
+  },
+  "native": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PixelAutoLibrary-ForestLargeLibrary01-1798137897452-S1.json",
+  "candidate": "D:/Mythwrought-Local-Workforce-DOT/PixelAutoLibrary-ForestLargeLibrary01-1798137897452-candidate",
+  "visual": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/LV-1798137897452",
+  "error": "[\"run-pixel-library-adaptive-visual-DOT.mjs\",\"PixelForestLargeLibrary01\",\"1\",\"LV-1798137897452\",\"--browser-proof\",\"076cbcb4524a736f6a04958cc2d36f162edaca592a2e572284fb93e7bc6a4379\"]\n\n1 !== 0\n",
+  "failedUTC": "2026-12-24T18:46:47.036Z"
+}
