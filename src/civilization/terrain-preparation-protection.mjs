@@ -331,7 +331,7 @@ const maxGroveCells = 226;
 export function inspectTemperateGrove(world, site, at, reservedAt) {
   const fail = (reason, cell = at) => ({ ok: false, reason, at: cell });
   if (!validCell(at) || typeof reservedAt !== 'function' || !Array.isArray(site?.center) ||
-      site.biome !== 'temperate' || site.classification !== 'village' ||
+      !['temperate','mountain'].includes(site.biome) || site.classification !== 'village' ||
       world?.base?.generationProfile?.generator !== WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR)
     return fail('invalid-grove-scope');
   try {
@@ -344,7 +344,7 @@ export function inspectTemperateGrove(world, site, at, reservedAt) {
     if (!readers) return fail('unknown-construction-owners');
     const [x,,z] = at;
     const within = (a,b) => settlementRegionContains(region.regionX,region.regionZ,a,b) &&
-      settlementBiomeAt(a,b,seed) === 'temperate';
+      settlementBiomeAt(a,b,seed) === site.biome;
     if (!within(x,z)) return fail('invalid-grove-scope');
     // Independent generation reproduces court, cave and grove precedence.
     // Replaying just a shape at a supplied root does not prove its presence.

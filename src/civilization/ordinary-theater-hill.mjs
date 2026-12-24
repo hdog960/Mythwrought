@@ -18,7 +18,7 @@ const fail=(reason,at)=>({ok:false,reason,at});
 // Shared institution allowlist; do not broaden the separate theater path.
 export const supportsOrdinaryInstitutionHillBiome=biome=>['enchanted-forest','mountain','temperate'].includes(biome);
 export const isOrdinaryInstitutionHillTreeContact=(world,biome,x,y,z)=>biome==='temperate'?
- [BLOCK.WOOD,BLOCK.LEAVES].includes(world.get(x,y,z)):isPrestigeHillTreeContact(world,biome,x,y,z);
+ [BLOCK.WOOD,BLOCK.LEAVES].includes(world.get(x,y,z)):biome==='mountain'&&world.get(x,y,z)===BLOCK.LEAVES?true:isPrestigeHillTreeContact(world,biome,x,y,z);
 function planInstitutionTemperateTrees(world,site,probes,reservedAt,current){
  const trees=[],cells=[],proofs=[],owners=new Set(),seen=new Set();
  for(const at of probes){
@@ -35,6 +35,22 @@ function planInstitutionTemperateTrees(world,site,probes,reservedAt,current){
  return {ok:true,trees,cells,proofs};
 }
 
+// A live legacy grove can reach a Mountain Village. Reuse the independent seeded
+// whole-grove owner proof for its exact natural cells, not a generic leaf exemption.
+function planInstitutionMountainTrees(world,site,probes,reservedAt,current){
+ const legacy=[],modern=[];
+ for(const at of probes){
+  const district=world.base.liveDistrictAt(at[0],at[2]);
+  const material=world.get(...at),live=[BLOCK.WOOD,BLOCK.LEAVES].includes(material)&&district?.trees?.some(t=>t.cells.some(c=>c[0]===at[0]&&c[1]===at[1]&&c[2]===at[2]&&c[3]===material));
+  (live?legacy:modern).push(at);
+ }
+ const groves=planInstitutionTemperateTrees(world,site,legacy,reservedAt,current);if(!groves.ok)return groves;
+ const native=planGeneratedTreeClearance(world,{probes:modern,reservedAt,biome:'mountain'});if(!native.ok)return native;
+ const keys=new Set(groves.cells.map(c=>key(c.at)));
+ if(native.cells.some(c=>keys.has(key(c.at))))return fail('overlapping-institution-tree-generators');
+ if(groves.cells.length+native.cells.length>maxPrestigeBrushEdits)return fail('institution-grove-budget');
+ return {ok:true,trees:[...groves.trees,...native.trees],cells:[...groves.cells,...native.cells],proofs:groves.proofs};
+}
 // Brush core includes the stock one-cell setback; no cuts on the outer slope
 // or approach. The stock terrain classifier retains ownership of every cell.
 export function planInstitutionHillCuts(world,{x,y,z,width,depth,height,reservedAt,current,groveProofs=[]}){
@@ -83,7 +99,7 @@ function derive(world,input){
     world.base.generationProfile.generator!==scope.generator||world.seed!==scope.seed||world.base.edits.size||world.edits.size||world.pack2Cells.size||
     world.manual14Layer?.size()!==0||world.pack3Runtime?.size()!==0||world.pack5Layer?.snapshot().entries.length!==0)return fail('unverified-pristine-theater-hill');
  const trees=input.institution&&site.biome==='temperate'?
-   planInstitutionTemperateTrees(world,site,probes,reservedAt,current):planGeneratedTreeClearance(world,{probes,reservedAt,biome:site.biome});
+   planInstitutionTemperateTrees(world,site,probes,reservedAt,current):input.institution&&site.biome==='mountain'?planInstitutionMountainTrees(world,site,probes,reservedAt,current):planGeneratedTreeClearance(world,{probes,reservedAt,biome:site.biome});
  if(!trees.ok)return trees;
  const treeView=generatedTreeClearanceView(world,trees.cells);
  const excavation=input.institution?planInstitutionHillCuts(treeView,{x,y,z,width,depth,height:h,reservedAt,current,groveProofs:trees.proofs??[]}):{ok:true,cuts:[]};
