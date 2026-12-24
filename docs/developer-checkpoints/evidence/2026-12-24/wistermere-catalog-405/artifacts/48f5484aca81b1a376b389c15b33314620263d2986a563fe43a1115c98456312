@@ -1,0 +1,185 @@
+{
+  "ok": true,
+  "metrics": {
+    "poses": 3,
+    "columns": 3919,
+    "bearingRequests": 430454,
+    "supported": 3,
+    "scored": 5,
+    "checks": 1,
+    "waterColumns": 3799,
+    "refusals": {},
+    "detour": {
+      "natural": 1,
+      "scored": 1,
+      "checks": 0
+    },
+    "coarseParcelRefusals": 7750,
+    "coarseParcelSurvivors": 1659,
+    "sampledColumns": 1057,
+    "sampleSurvivors": 1659,
+    "sparseRankedPoses": 1659,
+    "sparseUnvisitedPoses": 0,
+    "supportSamples": [
+      {
+        "x": 465,
+        "z": 2008,
+        "min": 3,
+        "max": 8,
+        "front": 6,
+        "landing": 7,
+        "lowest": 6,
+        "highest": 7
+      },
+      {
+        "x": 466,
+        "z": 2008,
+        "min": 3,
+        "max": 8,
+        "front": 7,
+        "landing": 7,
+        "lowest": 6,
+        "highest": 7
+      },
+      {
+        "x": 458,
+        "z": 2022,
+        "min": 3,
+        "max": 8,
+        "front": 7,
+        "landing": 7,
+        "lowest": 6,
+        "highest": 7
+      }
+    ],
+    "rankMs": 586,
+    "caveRepairColumns": 6,
+    "brushHintColumns": 0,
+    "rankTranches": 1,
+    "receiverMs": 3089
+  },
+  "planSha256": "4ecc0db0049f7becee7eb2f69d4c9c9a08c8cf84af4cb400b1abd2e995da39ff",
+  "pendingIntrinsic": {
+    "sha256": "793f978b68a55afa365aa91a6dfe00b5fbd7db4c700106eac96b03693d68360a",
+    "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "settlement": "village"
+  },
+  "pairSha256": "3d4783eaae5e6ae9b7c7d96686a5a3aa428d502dfcd3d7220faa96adc396dd4d",
+  "proposal": {
+    "kind": "mythwrought.settlement-prestige.v1",
+    "scope": {
+      "site": "civ:surface-v1:1518278573:0:2",
+      "seed": 1518278573,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "beforeSha256": "110bf8cdac4b118a2a842aef81f8f6bda10c10522e098721763b9d8097754c09",
+    "original": {
+      "canonicalId": "r1:bathhouse:temperate:medium:002",
+      "sourceVersion": "d7d1cdb26ba29438eef6cb97afe1f047a74109473e23c8f5723fab2567b9c1d2"
+    },
+    "pose": {
+      "origin": [
+        466,
+        7,
+        2008
+      ],
+      "turns": 0
+    },
+    "road": {
+      "route": [
+        [
+          493,
+          6,
+          2005
+        ],
+        [
+          493,
+          6,
+          2004
+        ],
+        [
+          493,
+          6,
+          2003
+        ],
+        [
+          493,
+          6,
+          2002
+        ],
+        [
+          493,
+          6,
+          2001
+        ]
+      ],
+      "cells": [
+        {
+          "at": [
+            493,
+            5,
+            2004
+          ],
+          "prior": 1,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            493,
+            5,
+            2003
+          ],
+          "prior": 1,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            493,
+            5,
+            2002
+          ],
+          "prior": 1,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        }
+      ]
+    },
+    "approach": [
+      [
+        493,
+        7,
+        2007
+      ],
+      [
+        493,
+        7,
+        2006
+      ],
+      [
+        493,
+        6,
+        2005
+      ]
+    ]
+  },
+  "inputSha256": "7f639287449a7346102c16d0d2354e5e9555c5a2bcfbea6ec70c447ed18ebdce",
+  "beforeSha256": "110bf8cdac4b118a2a842aef81f8f6bda10c10522e098721763b9d8097754c09",
+  "source": {
+    "canonicalId": "r1:bathhouse:temperate:medium:002",
+    "sourceVersion": "d7d1cdb26ba29438eef6cb97afe1f047a74109473e23c8f5723fab2567b9c1d2",
+    "placementContractSha256": "94d1fe94faaed740d28116ecd8d3b27c07489af0de0d2bc5c6db1d25308751b8"
+  },
+  "siteSha256": "10fb3b764fd78264977bf5cfa0294455b10d0bd185580048978de359ab1a39af",
+  "sourceUnchanged": true,
+  "milliseconds": 24916,
+  "authority": "detached-only",
+  "admitted": false
+}
