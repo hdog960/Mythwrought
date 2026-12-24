@@ -1,0 +1,256 @@
+{
+  "ok": false,
+  "state": "no-verified-frontage-within-bounds",
+  "metrics": {
+    "poses": 1069,
+    "columns": 6969,
+    "bearingRequests": 1088951,
+    "supported": 324,
+    "scored": 15,
+    "checks": 15,
+    "waterColumns": 6557,
+    "refusals": {
+      "known-contact-conflict": 436,
+      "unsupported-cut-column": 15,
+      "no-straight-outlet": 60,
+      "no-dry-outer-tread": 116,
+      "no-dry-door-landing": 52,
+      "prestige-cut-depth": 81,
+      "incomplete-authored-cut": 119
+    },
+    "detour": {
+      "natural": 194,
+      "scored": 0,
+      "checks": 0
+    },
+    "coarseParcelRefusals": 8340,
+    "coarseParcelSurvivors": 1069,
+    "sampledColumns": 741,
+    "sampleSurvivors": 1069,
+    "sparseRankedPoses": 1069,
+    "sparseUnvisitedPoses": 0,
+    "supportSamples": [
+      {
+        "x": 955,
+        "z": 2647,
+        "min": 3,
+        "max": 11,
+        "front": 9,
+        "landing": 9,
+        "lowest": 8,
+        "highest": 9
+      },
+      {
+        "x": 958,
+        "z": 2653,
+        "min": 4,
+        "max": 11,
+        "front": 9,
+        "landing": 9,
+        "lowest": 8,
+        "highest": 9
+      },
+      {
+        "x": 957,
+        "z": 2653,
+        "min": 4,
+        "max": 11,
+        "front": 9,
+        "landing": 9,
+        "lowest": 8,
+        "highest": 9
+      }
+    ],
+    "rankMs": 1776,
+    "caveRepairColumns": 90,
+    "brushHintColumns": 0,
+    "rankTranches": 4,
+    "firstRefusal": {
+      "pose": {
+        "origin": [
+          958,
+          8,
+          2653
+        ],
+        "turns": 0
+      },
+      "approach": [
+        [
+          985,
+          9,
+          2652
+        ],
+        [
+          985,
+          9,
+          2651
+        ],
+        [
+          985,
+          9,
+          2650
+        ]
+      ],
+      "at": [
+        983,
+        8,
+        2686
+      ],
+      "reason": "unsupported-cut-column"
+    },
+    "brush": {
+      "attempts": [
+        {
+          "pose": {
+            "origin": [
+              952,
+              11,
+              2644
+            ],
+            "turns": 0
+          },
+          "anchor": [
+            979,
+            7,
+            2637
+          ],
+          "ok": false,
+          "reason": "protected-fill",
+          "at": [
+            991,
+            8,
+            2643
+          ],
+          "detail": {
+            "id": 0,
+            "blocked": false,
+            "obstruction": {
+              "ok": false,
+              "reason": "district-feature",
+              "at": [
+                991,
+                7,
+                2643
+              ],
+              "material": 0
+            }
+          }
+        },
+        {
+          "pose": {
+            "origin": [
+              954,
+              11,
+              2647
+            ],
+            "turns": 0
+          },
+          "anchor": [
+            981,
+            8,
+            2642
+          ],
+          "ok": false,
+          "reason": "protected-fill",
+          "at": [
+            987,
+            8,
+            2646
+          ],
+          "detail": {
+            "id": 0,
+            "blocked": false,
+            "obstruction": {
+              "ok": false,
+              "reason": "district-feature",
+              "at": [
+                987,
+                7,
+                2646
+              ],
+              "material": 0
+            }
+          }
+        },
+        {
+          "pose": {
+            "origin": [
+              962,
+              11,
+              2653
+            ],
+            "turns": 0
+          },
+          "anchor": [
+            982,
+            9,
+            2646
+          ],
+          "detour": true,
+          "ok": false,
+          "reason": "unverified-outer-tread",
+          "at": [
+            989,
+            11,
+            2654
+          ]
+        }
+      ],
+      "blocked": [
+        {
+          "pose": {
+            "origin": [
+              951,
+              11,
+              2644
+            ],
+            "turns": 0
+          },
+          "anchor": [
+            978,
+            7,
+            2637
+          ],
+          "conflict": {
+            "reason": "reserved-fill-neighbor",
+            "at": [
+              949,
+              10,
+              2660
+            ]
+          }
+        }
+      ],
+      "deepSamples": 0,
+      "deferred": 797,
+      "raised": 141,
+      "missing": 0,
+      "tooSteep": 0,
+      "partialChecks": 0,
+      "inspected": 15,
+      "detours": 182,
+      "noWayOut": 11,
+      "repeated": 32,
+      "cliffs": 0,
+      "shortlist": 756,
+      "ms": 4622
+    }
+  },
+  "pendingIntrinsic": {
+    "sha256": "793f978b68a55afa365aa91a6dfe00b5fbd7db4c700106eac96b03693d68360a",
+    "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "settlement": "village"
+  },
+  "inputSha256": "773292e4f7a7b0fbb3c06b65ed69369cfdfea6c1310f781605c30ef35f9b5731",
+  "beforeSha256": "2ec20cccf6c3f549d9547f5db2c0fdad001456de357892b34929962f7fce8265",
+  "source": {
+    "canonicalId": "r1:bathhouse:temperate:medium:002",
+    "sourceVersion": "d7d1cdb26ba29438eef6cb97afe1f047a74109473e23c8f5723fab2567b9c1d2",
+    "placementContractSha256": "94d1fe94faaed740d28116ecd8d3b27c07489af0de0d2bc5c6db1d25308751b8"
+  },
+  "siteSha256": "7e570bc7a0f16f8c81451b15efd061f0085e1813a3cb75c246f1625b43044a7a",
+  "sourceUnchanged": true,
+  "milliseconds": 23590,
+  "authority": "detached-only",
+  "admitted": false
+}

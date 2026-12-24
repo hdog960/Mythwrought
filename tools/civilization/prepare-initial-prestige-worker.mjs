@@ -20,7 +20,7 @@ import { planInitialPrestigeFrontage, rankResidentialTurns } from './plan-initia
 import { openPinnedBuilderSources, readPinnedBlueprint } from './pinned-builder-sources.mjs';
 import { assessIntrinsicReuse, builderIdentity, certifiedResidentialTurns } from './prefab-intrinsic-reuse.mjs';
 import { pins } from '../../assets/civilization/ordinary-desert-production/catalog-pins.mjs';
-import {createPrestigeLotBudget,LOT_DEADLINE_MS} from './prestige-lot-budget.mjs';
+import {createPrestigeLotBudget,LOT_DEADLINE_MS,normalizePrestigeRequestBounds} from './prestige-lot-budget.mjs';
 import {openNativeUpperReview} from '../../src/civilization/reviewed-settlement-upper-allowance.mjs';
 import { isSettlementSizeEligible } from '../../src/civilization/settlement-catalog-offer.mjs';
 import { isTwoDoorOriginal, twoDoorContract } from './two-door-plan.mjs';
@@ -50,7 +50,7 @@ assert(output && !extra.length && (mode===undefined || theaterMode || highpassMo
 const bytes = await readFile(input);
 assert.equal(sha(bytes), inputPin);
 const request=JSON.parse(bytes);
-const { seed, before, beforeSha256, source, producer, bounds } = request;
+const { seed, before, beforeSha256, source, producer } = request; const bounds=normalizePrestigeRequestBounds(request);
 let autoTurns=source.autoTurns===true;
 let certifiedTurnRows=[];
 assert(!autoTurns || (mode==='--pending-intrinsic' && source.turns===undefined && /^r1:house:/.test(source.canonicalId)), 'Auto turns require an exact pending house');

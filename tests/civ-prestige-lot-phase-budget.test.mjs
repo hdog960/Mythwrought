@@ -39,3 +39,10 @@ test('sparse search cedes time and partial untouched poses remain possible; rese
  now=65900;assert(p.ready(1));assert.equal(overall.remainingMs(),24100);
  now=90000;assert(overall.overallExpired());assert.equal(overall.remainingMs(),0);
 });
+test('legacy ranked scout center is preserved, conflicting center is refused',async()=>{
+ const {normalizePrestigeRequestBounds}=await import('../tools/civilization/prestige-lot-budget.mjs');
+ assert.deepEqual(normalizePrestigeRequestBounds({bounds:{radius:48},searchCenter:[1005,2670]}),{radius:48,searchCenter:[1005,2670]});
+ assert.deepEqual(normalizePrestigeRequestBounds({bounds:{radius:48,searchCenter:[1005,2670]}}),{radius:48,searchCenter:[1005,2670]});
+ assert.throws(()=>normalizePrestigeRequestBounds({bounds:{searchCenter:[0,0]},searchCenter:[1005,2670]}),/conflicting/);
+ assert.throws(()=>normalizePrestigeRequestBounds({bounds:{},searchCenter:[0,0,0]}),/invalid/);
+});

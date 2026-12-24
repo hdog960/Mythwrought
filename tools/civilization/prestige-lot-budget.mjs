@@ -35,3 +35,15 @@ export function createFrontageTrancheBudget(lotBudget,now=()=>performance.now())
   resume:()=>{trancheStart=now();},
  };
 }
+
+/** Normalize the historical top-level scout center without losing the chosen parcel.
+ * The request bytes remain authenticated, and conflicting centers are refused. */
+export function normalizePrestigeRequestBounds(request) {
+ const bounds=request?.bounds;
+ if(!bounds||typeof bounds!=='object'||Array.isArray(bounds))throw Error('missing Prestige bounds');
+ const top=request.searchCenter,nested=bounds.searchCenter;
+ const valid=value=>Array.isArray(value)&&value.length===2&&value.every(Number.isSafeInteger);
+ if(top!==undefined&&!valid(top)||nested!==undefined&&!valid(nested))throw Error('invalid Prestige scout center');
+ if(top!==undefined&&nested!==undefined&&(top[0]!==nested[0]||top[1]!==nested[1]))throw Error('conflicting Prestige scout centers');
+ return top===undefined?bounds:{...bounds,searchCenter:[...top]};
+}

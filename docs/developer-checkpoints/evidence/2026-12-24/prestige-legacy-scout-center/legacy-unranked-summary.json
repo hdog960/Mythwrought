@@ -1,0 +1,67 @@
+{
+  "ok": false,
+  "state": "no-verified-frontage-within-bounds",
+  "metrics": {
+    "poses": 0,
+    "columns": 0,
+    "bearingRequests": 0,
+    "supported": 0,
+    "scored": 0,
+    "checks": 0,
+    "waterColumns": 0,
+    "refusals": {},
+    "detour": {
+      "natural": 0,
+      "scored": 0,
+      "checks": 0
+    },
+    "coarseParcelRefusals": 9409,
+    "coarseParcelSurvivors": 0,
+    "coarseParcelCauseDetail": {
+      "overlappingCounts": {
+        "district-tree": 7102,
+        "outside-biome": 5247,
+        "landmark": 9032
+      },
+      "approachClaim": 547,
+      "witness": {
+        "origin": [
+          1137,
+          2674
+        ],
+        "at": [
+          1163,
+          2673
+        ],
+        "reasons": [
+          "district-tree"
+        ]
+      },
+      "waterAndBearingChecked": false
+    },
+    "sampledColumns": 0,
+    "sampleSurvivors": 0,
+    "sparseRankedPoses": 0,
+    "sparseUnvisitedPoses": 0,
+    "rankMs": 66,
+    "caveRepairColumns": 0,
+    "brushHintColumns": 0
+  },
+  "pendingIntrinsic": {
+    "sha256": "793f978b68a55afa365aa91a6dfe00b5fbd7db4c700106eac96b03693d68360a",
+    "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "settlement": "village"
+  },
+  "inputSha256": "ef2dfcec11c607c88ed256066735363ae1eabd8863c7336b5e330aac1f983e93",
+  "beforeSha256": "2ec20cccf6c3f549d9547f5db2c0fdad001456de357892b34929962f7fce8265",
+  "source": {
+    "canonicalId": "r1:bathhouse:temperate:medium:002",
+    "sourceVersion": "d7d1cdb26ba29438eef6cb97afe1f047a74109473e23c8f5723fab2567b9c1d2",
+    "placementContractSha256": "94d1fe94faaed740d28116ecd8d3b27c07489af0de0d2bc5c6db1d25308751b8"
+  },
+  "siteSha256": "7e570bc7a0f16f8c81451b15efd061f0085e1813a3cb75c246f1625b43044a7a",
+  "sourceUnchanged": true,
+  "milliseconds": 7291,
+  "authority": "detached-only",
+  "admitted": false
+}
