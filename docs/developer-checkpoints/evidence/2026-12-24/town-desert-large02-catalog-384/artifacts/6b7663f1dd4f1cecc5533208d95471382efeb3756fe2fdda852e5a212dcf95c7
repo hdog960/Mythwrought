@@ -1,0 +1,1051 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1417612859:-6:-4",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r4:civic-hall:desert:large:02",
+    "sourceVersion": "08fe5fd19a154379db20d104e93e64ed72b12de2a82156a361f20df8922c1281",
+    "origin": [
+      -4301,
+      14,
+      -2703
+    ],
+    "turns": 0
+  },
+  "source": {
+    "canonicalId": "r4:civic-hall:desert:large:02",
+    "sourceVersion": "08fe5fd19a154379db20d104e93e64ed72b12de2a82156a361f20df8922c1281",
+    "biome": "desert",
+    "placementSha256": "06cc0af97d89618b99ac88cb30bd7efe1ff739d593b5e1af7e8b0a10a781f4c1"
+  },
+  "pairSha256": "ec3634e27305f36888ebd599ef56570da325acfb92cdc3156fbe2eb0027cef1d",
+  "expected": [
+    "3824f250a84627ce340d2b6d60a6fadb6f3f8cfb65c0a186c76ea78636181cb8",
+    "bd7324f8cd5d5590b0cad26fd1b557ecfa5e7720ba6f0f69d26491aa54383d2f"
+  ],
+  "manifestPin": "2baa05c6a7a058da74a2b8d691b14bb8baec2c37d504f3c2247d221fe1be6437",
+  "route": [
+    [
+      -4281.5,
+      15,
+      -2678.5
+    ],
+    [
+      -4280.5,
+      15,
+      -2678.5
+    ],
+    [
+      -4279.5,
+      15,
+      -2678.5
+    ],
+    [
+      -4278.5,
+      15,
+      -2678.5
+    ],
+    [
+      -4277.5,
+      15,
+      -2678.5
+    ],
+    [
+      -4276.5,
+      15,
+      -2678.5
+    ],
+    [
+      -4276.5,
+      15,
+      -2677.5
+    ]
+  ],
+  "records": [
+    -4282,
+    15,
+    -2679
+  ],
+  "council": 2,
+  "browserDependency": {
+    "version": "1.58.2",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "718c91812946dcfbb4b724cfa0084ee3be205c571df09094f218bc4571f43c2b",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "elapsed": {
+    "mounted": 7946.691600000001,
+    "warm": 13725.7155,
+    "started": 35382.426,
+    "council": 68152.10549999999,
+    "completed": 87569.6643,
+    "saved": 91019.5852,
+    "cold": 98892.6004
+  },
+  "errors": [],
+  "candidateOnly": true,
+  "admitted": false,
+  "verified": true,
+  "browserCustody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:53336",
+    "profileAbsentMs": 1798129600368,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798129600801,
+        "requests": [
+          {
+            "requestId": "9EB1BC6EE974C2237B88F05490D84431",
+            "method": "GET",
+            "url": "http://127.0.0.1:53336/preboot",
+            "ms": 1798129600816
+          },
+          {
+            "requestId": "1D38F7104C118AD02A6F56F992D63F57",
+            "method": "GET",
+            "url": "http://127.0.0.1:53336/?alpha-preview",
+            "ms": 1798129608317
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "9EB1BC6EE974C2237B88F05490D84431",
+            "url": "http://127.0.0.1:53336/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798129600832
+          },
+          {
+            "requestId": "1D38F7104C118AD02A6F56F992D63F57",
+            "url": "http://127.0.0.1:53336/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798129608318
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:53336/preboot",
+            "ms": 1798129600835
+          },
+          {
+            "url": "http://127.0.0.1:53336/?alpha-preview",
+            "ms": 1798129608320
+          }
+        ],
+        "closedMs": 1798129691384,
+        "sessions": [
+          {
+            "name": "Session_13442603203173873",
+            "bytes": 16073,
+            "sha256": "c8f26eac086e5be85fe84d26c9ac8594dedddc0abfb9ba5893d984c959745fb3",
+            "createdMs": 1798129603173.4846,
+            "modifiedMs": 1798129690829.9946,
+            "visits": [
+              "http://127.0.0.1:53336/preboot",
+              "http://127.0.0.1:53336/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798129691755,
+        "requests": [
+          {
+            "requestId": "BCCDDB8B7796AD3081E062556333A3D5",
+            "method": "GET",
+            "url": "http://127.0.0.1:53336/?alpha-preview",
+            "ms": 1798129691760
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "BCCDDB8B7796AD3081E062556333A3D5",
+            "url": "http://127.0.0.1:53336/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798129691774
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:53336/?alpha-preview",
+            "ms": 1798129691776
+          }
+        ],
+        "closedMs": 1798129699246,
+        "sessions": [
+          {
+            "name": "Session_13442603203173873",
+            "bytes": 16073,
+            "sha256": "c8f26eac086e5be85fe84d26c9ac8594dedddc0abfb9ba5893d984c959745fb3",
+            "createdMs": 1798129603173.4846,
+            "modifiedMs": 1798129690829.9946,
+            "visits": [
+              "http://127.0.0.1:53336/preboot",
+              "http://127.0.0.1:53336/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442603294117112",
+            "bytes": 13395,
+            "sha256": "2fdf8eca46e904a86dc445b4284037dad745c2df3c5971aacd6f0d8c0694a9b4",
+            "createdMs": 1798129694116.458,
+            "modifiedMs": 1798129698893.8433,
+            "visits": [
+              "http://127.0.0.1:53336/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "918484c0236336e86980ac879fcbb161ec9caac52622cab913ed673745834a1a"
+      }
+    ]
+  },
+  "before": {
+    "receipt": {
+      "placementSha256": "3824f250a84627ce340d2b6d60a6fadb6f3f8cfb65c0a186c76ea78636181cb8",
+      "pavedStageSha256": "bd7324f8cd5d5590b0cad26fd1b557ecfa5e7720ba6f0f69d26491aa54383d2f",
+      "plots": [
+        {
+          "canonicalId": "r4:civic-hall:desert:large:02",
+          "sourceVersion": "08fe5fd19a154379db20d104e93e64ed72b12de2a82156a361f20df8922c1281",
+          "origin": [
+            -4301,
+            14,
+            -2703
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "banks": {
+      "base": "b736e428204f399ef5ed473e127b8e1114287c1e0adce373db60aaff038aed39",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "9d7cf31bd7cfd519e2cd5d9b69d8f565d1413a2447b3659300436c2cc29ccfbb",
+      "manual14": "1990d900fe56b2e1ac4155ba9b56af1d2871d0a7db17d816b5d7512cdec460cf",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "61165e729cd3d910c6c6f7054bc7c022b8b81008ab5a3f5b9202178f9e61a34c"
+    },
+    "roads": [
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          -4275,
+          16,
+          -2696
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -4266,
+          16,
+          -2696
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -4246,
+          16,
+          -2683
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -4295,
+          16,
+          -2680
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -4243,
+          16,
+          -2668
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -4271,
+          16,
+          -2655
+        ],
+        "numericId": 159,
+        "orientation": 0
+      }
+    ]
+  },
+  "cameraCandidate": {
+    "at": [
+      -4270.5,
+      12,
+      -2716.5
+    ],
+    "clear": 9,
+    "score": 895
+  },
+  "frontResidency": {
+    "at": [
+      -4270.5,
+      12,
+      -2716.5
+    ],
+    "target": [
+      -4270.5,
+      19.16,
+      -2703
+    ],
+    "required": [
+      "-266,-168",
+      "-266,-169",
+      "-267,-168",
+      "-267,-169",
+      "-268,-168",
+      "-268,-169",
+      "-269,-168",
+      "sky:-266,-168,0",
+      "sky:-267,-168,0",
+      "sky:-267,-169,0",
+      "sky:-268,-168,0",
+      "sky:-268,-169,0"
+    ],
+    "witness": {
+      "frame": 79,
+      "required": [
+        "-266,-168",
+        "-266,-169",
+        "-267,-168",
+        "-267,-169",
+        "-268,-168",
+        "-268,-169",
+        "-269,-168",
+        "sky:-266,-168,0",
+        "sky:-267,-168,0",
+        "sky:-267,-169,0",
+        "sky:-268,-168,0",
+        "sky:-268,-169,0"
+      ],
+      "missing": [],
+      "pending": [],
+      "faults": [],
+      "ready": true,
+      "n": 4,
+      "pose": {
+        "x": -4270.5,
+        "z": -2716.5,
+        "feet": 12.000996249999998,
+        "yaw": 0.03569911267932397,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "camera": {
+        "eye": [
+          -4270.5,
+          13.550996249999999,
+          -2716.5
+        ],
+        "forward": [
+          0.03271610113138145,
+          0.3997255689939772,
+          0.9160508316786806
+        ],
+        "right": [
+          -0.9993628543475496,
+          0,
+          0.03569153051241249
+        ],
+        "up": [
+          -0.01426681734233998,
+          0.9166348615956308,
+          -0.3994708855855194
+        ],
+        "aspect": 1.6151761517615175,
+        "tan": 0.7265425280053609
+      },
+      "wanted": [
+        "-267,-170",
+        "-267,-171",
+        "-268,-170",
+        "-266,-170",
+        "-267,-169",
+        "-268,-171",
+        "-266,-171",
+        "-268,-169",
+        "-266,-169",
+        "sky:-267,-169,0",
+        "sky:-268,-169,0",
+        "sky:-267,-168,0",
+        "sky:-268,-168,0",
+        "sky:-266,-168,0",
+        "-267,-172",
+        "-269,-170",
+        "-265,-170",
+        "-267,-168",
+        "-268,-172",
+        "-266,-172",
+        "-269,-171",
+        "-265,-171",
+        "-268,-168",
+        "-266,-168",
+        "-269,-168"
+      ],
+      "drawn": [
+        "-267,-170",
+        "-267,-171",
+        "-268,-170",
+        "-266,-170",
+        "-267,-169",
+        "-268,-171",
+        "-268,-169",
+        "-266,-169",
+        "-269,-170",
+        "-267,-168",
+        "-268,-168",
+        "-266,-168",
+        "-269,-168",
+        "sky:-267,-169,0",
+        "sky:-268,-169,0",
+        "sky:-267,-168,0",
+        "sky:-268,-168,0",
+        "sky:-266,-168,0"
+      ]
+    },
+    "sha256": "a7aa8dca078b33a55cf0ad8840c46d2715ee846ee9eaff89ac417a49fd48b1af"
+  },
+  "front": "a7aa8dca078b33a55cf0ad8840c46d2715ee846ee9eaff89ac417a49fd48b1af",
+  "streamingCoverageViews": [],
+  "recordsVisit": {
+    "clerk": {
+      "id": "civ:surface-v1:1417612859:-6:-4:civic-hall:clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-municipal-records",
+      "restored": false,
+      "actor": {
+        "id": "mob-ng0d2z-2",
+        "position": [
+          -4281.416288763433,
+          15,
+          -2678.499999374299
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "visit": {
+      "id": "civ_-6_-4_municipal-records",
+      "label": "Municipal Records",
+      "sourceRevision": 0,
+      "point": [
+        -4282,
+        15,
+        -2679
+      ]
+    },
+    "pose": {
+      "x": -4281.5,
+      "z": -2678.5,
+      "feet": 15.000996249999998,
+      "yaw": 0.03569911267932397,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "started": 1,
+  "forward": 7,
+  "councilVisit": {
+    "clerk": {
+      "id": "civ:surface-v1:1417612859:-6:-4:civic-hall:clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "attend-council",
+      "restored": false,
+      "actor": {
+        "id": "mob-ng0d2z-2",
+        "position": [
+          -4276.511549022982,
+          15,
+          -2677.6017866772463
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "visit": {
+      "id": "civ_-6_-4_council-hall",
+      "label": "Council Hall",
+      "sourceRevision": 0,
+      "point": [
+        -4277,
+        15,
+        -2678
+      ]
+    },
+    "pose": {
+      "x": -4276.475146575952,
+      "z": -2677.540673989911,
+      "feet": 15.000996249999998,
+      "yaw": -0.35488226759681146,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "councilCameraRay": {
+    "target": [
+      -4276.975146575952,
+      15.780996249999998,
+      -2671.290673989911
+    ],
+    "length": 7,
+    "pose": {
+      "x": -4276.475146575952,
+      "z": -2677.540673989911,
+      "feet": 15.000996249999998,
+      "yaw": -0.35488226759681146,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "councilResidency": {
+    "at": [
+      -4276.5,
+      15,
+      -2677.5
+    ],
+    "target": [
+      -4276.975146575952,
+      15.780996249999998,
+      -2671.290673989911
+    ],
+    "required": [
+      "-266,-166",
+      "-266,-167",
+      "-266,-168",
+      "-266,-169",
+      "-267,-166",
+      "-267,-167",
+      "-267,-168",
+      "-267,-169",
+      "-268,-166",
+      "-268,-167",
+      "-268,-168",
+      "-268,-169",
+      "-269,-167",
+      "-269,-168",
+      "sky:-266,-168,0",
+      "sky:-267,-167,0",
+      "sky:-267,-168,0",
+      "sky:-267,-169,0",
+      "sky:-268,-167,0",
+      "sky:-268,-168,0",
+      "sky:-268,-169,0"
+    ],
+    "witness": {
+      "frame": 220,
+      "required": [
+        "-266,-166",
+        "-266,-167",
+        "-266,-168",
+        "-266,-169",
+        "-267,-166",
+        "-267,-167",
+        "-267,-168",
+        "-267,-169",
+        "-268,-166",
+        "-268,-167",
+        "-268,-168",
+        "-268,-169",
+        "-269,-167",
+        "-269,-168",
+        "sky:-266,-168,0",
+        "sky:-267,-167,0",
+        "sky:-267,-168,0",
+        "sky:-267,-169,0",
+        "sky:-268,-167,0",
+        "sky:-268,-168,0",
+        "sky:-268,-169,0"
+      ],
+      "missing": [],
+      "pending": [],
+      "faults": [],
+      "ready": true,
+      "n": 4,
+      "pose": {
+        "x": -4276.475146575952,
+        "z": -2677.540673989911,
+        "feet": 15.000996249999998,
+        "yaw": 0,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "camera": {
+        "eye": [
+          -4276.475146575952,
+          16.550996249999997,
+          -2677.540673989911
+        ],
+        "forward": [
+          0,
+          -0.03996803834887168,
+          0.9992009587217894
+        ],
+        "right": [
+          -1,
+          0,
+          0
+        ],
+        "up": [
+          0,
+          0.9992009587217894,
+          0.03996803834887168
+        ],
+        "aspect": 1.6151761517615175,
+        "tan": 0.7265425280053609
+      },
+      "wanted": [
+        "-268,-168",
+        "-268,-169",
+        "-269,-168",
+        "-267,-168",
+        "-268,-167",
+        "-269,-169",
+        "-267,-169",
+        "-269,-167",
+        "-267,-167",
+        "sky:-268,-168,0",
+        "sky:-267,-168,0",
+        "sky:-268,-167,0",
+        "sky:-267,-167,0",
+        "sky:-268,-169,0",
+        "sky:-267,-169,0",
+        "sky:-266,-168,0",
+        "-268,-170",
+        "-270,-168",
+        "-266,-168",
+        "-268,-166",
+        "-267,-170",
+        "-266,-169",
+        "-266,-167",
+        "-267,-166",
+        "-266,-166"
+      ],
+      "drawn": [
+        "-267,-168",
+        "-268,-168",
+        "-266,-168",
+        "-269,-168",
+        "sky:-267,-168,0",
+        "sky:-268,-168,0",
+        "-268,-167",
+        "-269,-167",
+        "-267,-167",
+        "-268,-166",
+        "-266,-167",
+        "-267,-166",
+        "-266,-166",
+        "sky:-268,-167,0",
+        "sky:-267,-167,0"
+      ]
+    },
+    "sha256": "2d0326584257094367a4a07b9c5237a63b8b557b08dd0a5efc3d10f245d2f9a4"
+  },
+  "councilImage": "2d0326584257094367a4a07b9c5237a63b8b557b08dd0a5efc3d10f245d2f9a4",
+  "councilAlternates": [
+    {
+      "name": "council-direction-0.png",
+      "yaw": 0,
+      "sha256": "4b22e9d6bde3ff3204359df8feb4d65bcb5f9bc97d810fe1c9f9b7de4e3854e9"
+    },
+    {
+      "name": "council-direction-1.png",
+      "yaw": 1.5707963267948966,
+      "sha256": "3abdda16947bd56942d95347abbbfa1fb80012e60e7de29af0969deccdd9b504"
+    },
+    {
+      "name": "council-direction-2.png",
+      "yaw": 3.141592653589793,
+      "sha256": "de004d036275804d34f5fe0cdc8ee9b71bc6927c7a3ac5a9ff54b9b69220bf98"
+    },
+    {
+      "name": "council-direction-3.png",
+      "yaw": 4.71238898038469,
+      "sha256": "320d70b5f20bc5f960ad248b5afad8836b371ac34bf7a5b2dd9a79efbeb4c703"
+    }
+  ],
+  "reverse": 7,
+  "returnVisit": {
+    "clerk": {
+      "id": "civ:surface-v1:1417612859:-6:-4:civic-hall:clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-municipal-records",
+      "restored": false,
+      "actor": {
+        "id": "mob-ng0d2z-2",
+        "position": [
+          -4281.416315572729,
+          15,
+          -2678.4999993846623
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "visit": {
+      "id": "civ_-6_-4_municipal-records",
+      "label": "Municipal Records",
+      "sourceRevision": 0,
+      "point": [
+        -4282,
+        15,
+        -2679
+      ]
+    },
+    "pose": {
+      "x": -4281.485351039923,
+      "z": -2678.4999999955567,
+      "feet": 15.000996249999998,
+      "yaw": -1.5707966301450467,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "journalSha256": "d3a99ab92aef858a8dbb9f35e95c54991192739a17db86e90c65c9fd87b62b80",
+  "journalReceipts": [
+    {
+      "revision": 1,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "adventure:quest:accept",
+        "attemptId": "discovery:quest:council-record-1417612859--6--4",
+        "expectedRevision": 0,
+        "sourceRevision": "0",
+        "evidence": "{\"id\":\"civ_-6_-4_municipal-records\",\"label\":\"Municipal Records\",\"sourceRevision\":0,\"point\":[-4282,15,-2679]}"
+      },
+      "claim": "discovery:quest:council-record-1417612859--6--4",
+      "outcome": "{\"lesson\":\"discovery:quest:council-record-1417612859--6--4\",\"visit\":{\"id\":\"civ_-6_-4_municipal-records\",\"label\":\"Municipal Records\",\"sourceRevision\":0,\"point\":[-4282,15,-2679]},\"source\":\"adventure:quest:accept\"}"
+    },
+    {
+      "revision": 2,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "adventure:civic:register",
+        "attemptId": "civ_-6_-4_council-hall",
+        "expectedRevision": 1,
+        "sourceRevision": "0",
+        "evidence": "{\"id\":\"civ_-6_-4_council-hall\",\"label\":\"Council Hall\",\"sourceRevision\":0,\"point\":[-4277,15,-2678]}"
+      },
+      "claim": "civ_-6_-4_council-hall",
+      "outcome": "{\"lesson\":\"discovery:quest:council-record-1417612859--6--4\",\"visit\":{\"id\":\"civ_-6_-4_council-hall\",\"label\":\"Council Hall\",\"sourceRevision\":0,\"point\":[-4277,15,-2678]},\"source\":\"adventure:civic:register\"}"
+    },
+    {
+      "revision": 3,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "adventure:quest:complete",
+        "attemptId": "discovery:quest:council-record-1417612859--6--4:complete",
+        "expectedRevision": 2,
+        "sourceRevision": "0",
+        "evidence": "{\"id\":\"civ_-6_-4_municipal-records\",\"label\":\"Municipal Records\",\"sourceRevision\":0,\"point\":[-4282,15,-2679]}"
+      },
+      "claim": "discovery:quest:council-record-1417612859--6--4:complete",
+      "outcome": "{\"lesson\":\"discovery:quest:council-record-1417612859--6--4\",\"visit\":{\"id\":\"civ_-6_-4_municipal-records\",\"label\":\"Municipal Records\",\"sourceRevision\":0,\"point\":[-4282,15,-2679]},\"source\":\"adventure:quest:complete\"}"
+    }
+  ],
+  "journalImage": "e3ef38c388e5a723793b3e1101f9df15187f5033f02ab5b0a7073e7459050cf5",
+  "streamingCoverage": {
+    "keys": [
+      "-266,-166",
+      "-266,-167",
+      "-266,-168",
+      "-266,-169",
+      "-267,-166",
+      "-267,-167",
+      "-267,-168",
+      "-267,-169",
+      "-268,-166",
+      "-268,-167",
+      "-268,-168",
+      "-268,-169",
+      "-269,-167",
+      "-269,-168",
+      "sky:-266,-168,0",
+      "sky:-267,-167,0",
+      "sky:-267,-168,0",
+      "sky:-267,-169,0",
+      "sky:-268,-167,0",
+      "sky:-268,-168,0",
+      "sky:-268,-169,0"
+    ],
+    "covered": [
+      "-266,-166",
+      "-266,-167",
+      "-266,-168",
+      "-266,-169",
+      "-267,-166",
+      "-267,-167",
+      "-267,-168",
+      "-267,-169",
+      "-268,-166",
+      "-268,-167",
+      "-268,-168",
+      "-268,-169",
+      "-269,-167",
+      "-269,-168",
+      "sky:-266,-168,0",
+      "sky:-267,-167,0",
+      "sky:-267,-168,0",
+      "sky:-267,-169,0",
+      "sky:-268,-167,0",
+      "sky:-268,-168,0",
+      "sky:-268,-169,0"
+    ],
+    "additionalViews": 0
+  },
+  "settingsSave": "World edits verified and saved",
+  "saved": {
+    "receipt": {
+      "placementSha256": "3824f250a84627ce340d2b6d60a6fadb6f3f8cfb65c0a186c76ea78636181cb8",
+      "pavedStageSha256": "bd7324f8cd5d5590b0cad26fd1b557ecfa5e7720ba6f0f69d26491aa54383d2f",
+      "plots": [
+        {
+          "canonicalId": "r4:civic-hall:desert:large:02",
+          "sourceVersion": "08fe5fd19a154379db20d104e93e64ed72b12de2a82156a361f20df8922c1281",
+          "origin": [
+            -4301,
+            14,
+            -2703
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "banks": {
+      "base": "b736e428204f399ef5ed473e127b8e1114287c1e0adce373db60aaff038aed39",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "9d7cf31bd7cfd519e2cd5d9b69d8f565d1413a2447b3659300436c2cc29ccfbb",
+      "manual14": "1990d900fe56b2e1ac4155ba9b56af1d2871d0a7db17d816b5d7512cdec460cf",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "61165e729cd3d910c6c6f7054bc7c022b8b81008ab5a3f5b9202178f9e61a34c"
+    },
+    "roads": [
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          -4275,
+          16,
+          -2696
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -4266,
+          16,
+          -2696
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -4246,
+          16,
+          -2683
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -4295,
+          16,
+          -2680
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -4243,
+          16,
+          -2668
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -4271,
+          16,
+          -2655
+        ],
+        "numericId": 159,
+        "orientation": 0
+      }
+    ]
+  },
+  "originClosed": "ECONNREFUSED",
+  "cold": {
+    "receipt": {
+      "placementSha256": "3824f250a84627ce340d2b6d60a6fadb6f3f8cfb65c0a186c76ea78636181cb8",
+      "pavedStageSha256": "bd7324f8cd5d5590b0cad26fd1b557ecfa5e7720ba6f0f69d26491aa54383d2f",
+      "plots": [
+        {
+          "canonicalId": "r4:civic-hall:desert:large:02",
+          "sourceVersion": "08fe5fd19a154379db20d104e93e64ed72b12de2a82156a361f20df8922c1281",
+          "origin": [
+            -4301,
+            14,
+            -2703
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "banks": {
+      "base": "b736e428204f399ef5ed473e127b8e1114287c1e0adce373db60aaff038aed39",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "9d7cf31bd7cfd519e2cd5d9b69d8f565d1413a2447b3659300436c2cc29ccfbb",
+      "manual14": "1990d900fe56b2e1ac4155ba9b56af1d2871d0a7db17d816b5d7512cdec460cf",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "61165e729cd3d910c6c6f7054bc7c022b8b81008ab5a3f5b9202178f9e61a34c"
+    },
+    "roads": [
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          -4275,
+          16,
+          -2696
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -4266,
+          16,
+          -2696
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -4246,
+          16,
+          -2683
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -4295,
+          16,
+          -2680
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -4243,
+          16,
+          -2668
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -4271,
+          16,
+          -2655
+        ],
+        "numericId": 159,
+        "orientation": 0
+      }
+    ]
+  },
+  "coldJournalSha256": "d3a99ab92aef858a8dbb9f35e95c54991192739a17db86e90c65c9fd87b62b80",
+  "coldClerk": {
+    "clerk": {
+      "id": "civ:surface-v1:1417612859:-6:-4:civic-hall:clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-municipal-records",
+      "restored": true,
+      "actor": {
+        "id": "mob-ng0d2z-4",
+        "position": [
+          -4281.416315572729,
+          15,
+          -2678.4999993846623
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "visit": {
+      "id": "civ_-6_-4_municipal-records",
+      "label": "Municipal Records",
+      "sourceRevision": 0,
+      "point": [
+        -4282,
+        15,
+        -2679
+      ]
+    },
+    "pose": {
+      "x": -4281.5,
+      "z": -2678.5,
+      "feet": 15.000996249999998,
+      "yaw": 3.141592653589793,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    }
+  }
+}
