@@ -57,7 +57,7 @@ import {settlementClassForSite,settlementLandmarkId} from './civilization/settle
 import {enableOrdinarySettlementSlot, readOrdinarySettlementIndex, describeOrdinarySettlementLocation,
   storeOrdinarySettlementLocation, verifyOrdinarySettlementLocation, recoverOrdinarySettlementPlacement} from './civilization/ordinary-settlement-index.mjs';
 import {PHYSICAL_MAX_Y,runtimeSectionForY,runtimeSectionBounds,runtimeMeshKey,runtimeEditSections,physicalBodyRegions,upperOccupancyRevision,upperOccupancy} from './world-height.mjs';
-import {planHeightStream,surfaceTurnExchange,surfaceGroundTurnExchange,surfaceVisiblePrioritySignature,pickVisibleAuthoredUpperQueue} from './world-height-stream.mjs';
+import {planHeightStream,surfaceTurnExchange,surfaceGroundTurnExchange,surfaceGroundPrioritySignature,surfaceVisiblePrioritySignature,pickVisibleAuthoredUpperQueue} from './world-height-stream.mjs';
 import {UPPER_GPU_OWNERS,SURFACE_CONSTRUCTION_GPU_OWNERS,UPPER_SECTION_BYTES,UPPER_STAGE_BYTES,admitUpperGpuBatch,upperGpuStats,validateUpperSectionGeometry,createUpperBatchBuilder,terrainGpuChunkBytes,hasSharedGroundStyleIndex} from './world-height-budget.mjs';
 import {DEFAULT_WORLD_SEED,SELECTED_SEED_KEY,LEGACY_WORLD_KEY,worldSeedFromText,worldSlotKey} from './seeds.mjs';
 import {SKY_VERTEX_SHADER,SKY_FRAGMENT_SHADER,refineTwilightShader} from './sky.mjs';
@@ -6380,7 +6380,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     const center=baseCenter+caveFocus+(player.feet>=16||player.feet>=3&&occupancy!=='0:0:0:0:0:0'?'|height:'+active+':'+Number(player.feet>=16)+':'+occupancy+':'+[...bodyKeys].join(';')+':'+[player.x,player.feet,player.z].map(v=>Math.floor(v/2)).join(','):'')+
       (lookahead?.size?'|flight:'+Array.from(lookahead.keys()).sort().join(';'):'');
     if(center!==surfacePriorityCenter){surfacePriorityCenter=center;surfacePriorityAttempts.clear();}
-    const prioritySignature=surfaceVisiblePrioritySignature(surfaceCandidates,planes,player,wanted,upperOwnerCapacity);
+    const prioritySignature=[surfaceVisiblePrioritySignature(surfaceCandidates,planes,player,wanted,upperOwnerCapacity),surfaceGroundPrioritySignature(world,surfaceGroundCandidates,planes,player,wanted)].filter(Boolean).join(';');
     const priorityKeys=prioritySignature?prioritySignature.split(';'):[];
     const priorityRefresh=priorityKeys.some(key=>!surfacePriorityAttempts.has(key));
     if(priorityRefresh)for(const key of priorityKeys)surfacePriorityAttempts.add(key);

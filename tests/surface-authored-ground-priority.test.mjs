@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {surfaceGroundTurnExchange} from '../src/world-height-stream.mjs';
+import {surfaceGroundTurnExchange,surfaceGroundPrioritySignature} from '../src/world-height-stream.mjs';
 
 // Stock camera planes and selected keys captured at the Mossglass doorway.
 // GPU donor fields below are controlled inputs, not a replay of the browser.
@@ -43,4 +43,17 @@ test('refuses absent planes, movement, wet donors, unknown/visible uploaded boun
  assert.equal(f.step(),null);
  for(const value of f.chunks.values())value.visualBounds=ground.find(c=>c.key===missing[0]).bounds;
  assert.equal(f.step(),null);
+});
+
+test('grounded authored building requests a bounded visible physical ground replan, never air-only or while airborne',()=>{
+ const make=edits=>({get(){throw Error('must not read voxels');},edits,pack2Cells:new Map(),manual14Layer:{entriesInSection(){return [];}}});
+ const center='-2680,8,-405', first='-2656,8,-384', second='-2672,8,-384';
+ const wanted=new Set(selected),world=make(new Map([[center,1],[first,1],[second,1]]));
+ const signature=surfaceGroundPrioritySignature(world,ground,planes,player,wanted);
+ assert.deepEqual(signature.split(';').sort(),missing.map(k=>'ground:'+k).sort());
+ assert.equal(surfaceGroundPrioritySignature(world,ground,planes,{...player,onGround:false},wanted),'');
+ assert.equal(surfaceGroundPrioritySignature(world,ground,null,player,wanted),'');
+ assert.equal(surfaceGroundPrioritySignature(make(new Map([[center,0],[first,1],[second,1]])),ground,planes,player,wanted),'');
+ assert.equal(surfaceGroundPrioritySignature(make(new Map([[center,1],[first,0],[second,0]])),ground,planes,player,wanted),'');
+ assert.equal(surfaceGroundPrioritySignature(world,ground,planes,player,new Set([...wanted,...missing])),'');
 });

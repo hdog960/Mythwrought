@@ -118,13 +118,21 @@ export function planHeightStream(world,player,legacy,surfaceCandidates,planes=nu
    return keys.has(k)&&((!near&&world.pack3Runtime?.upperOccupied?.(k))||
      world.edits?.upperOccupied?.(k)||world.manual14Layer?.upperOccupied?.(k));
   };
-  if(tail.length>slots&&ground.some(underRoof)){
-   const occupied=constructionAtSurface(world);
-   if(occupied){
-    const keep=new Set(tail.slice(0,slots).filter(c=>underRoof(c)||occupied(c)));
-    for(const c of tail.slice(slots))if(keep.size<slots&&underRoof(c)&&occupied(c))keep.add(c);
+  if(tail.length>slots){
+   const occupied=constructionAtSurface(world),physical=constructionAtSurface(world,true);
+   const roofPriority=ground.some(underRoof);
+   // A player inside genuinely authored ground can see a distant wing of
+   // the same surface structure even when its roof is wholly below the
+   // upper section. Natural upper owners still retain their existing slots.
+   // Prefer positive physical construction only; keep the fixed 25 cap,
+   // inner body owners, upper limits, and original roof ordering.
+   const groundedAuthored=!roofPriority&&player.onGround===true&&physical?.({cx,cz})&&tail.slice(slots).some(physical);
+   if(occupied&&(roofPriority||groundedAuthored)){
+    const wantedGround=roofPriority?occupied:physical;
+    const keep=new Set(tail.slice(0,slots).filter(c=>underRoof(c)||wantedGround(c)));
+    for(const c of tail.slice(slots))if(keep.size<slots&&underRoof(c)&&wantedGround(c))keep.add(c);
     // Adjacent ground-only wings need no corresponding upper roof cell.
-    for(const c of tail.slice(slots))if(keep.size<slots&&occupied(c))keep.add(c);
+    for(const c of tail.slice(slots))if(keep.size<slots&&wantedGround(c))keep.add(c);
     for(const c of tail)if(keep.size<slots)keep.add(c);
     for(const c of tail)if(keep.has(c))insert(c);
    }
@@ -205,6 +213,15 @@ export function surfaceTurnExchange(candidates,planes,player,chunks){
 
 
 /** Borrow one existing ground slot for exact authored geometry in the stock view. */
+/** Once a grounded player enters a real authored surface owner, request one
+ * bounded replan for visible missing physical ground, not on every frame.
+ * The caller deduplicates these exact keys by streaming center. */
+export function surfaceGroundPrioritySignature(world,candidates,planes,player,wanted){
+ if(!candidates.length||!planes||player.onGround!==true||player.feet<3||runtimeSectionForY(player.feet)!==0)return '';
+ const physical=constructionAtSurface(world,true),cx=Math.floor(player.x/16),cz=Math.floor(player.z/16);
+ if(!physical?.({cx,cz}))return '';
+ return candidates.filter(c=>!wanted.has(c.key)&&physical(c)&&!outside(planes,c.bounds)).map(c=>'ground:'+c.key).sort().join(';');
+}
 export function surfaceGroundTurnExchange(world,candidates,planes,player,chunks,wanted){
  if(!candidates.length||!planes||player.onGround!==true||player.feet<3||runtimeSectionForY(player.feet)!==0||
     ![player.vX,player.vZ].every(Number.isFinite)||Math.hypot(player.vX,player.vZ)>.001)return null;

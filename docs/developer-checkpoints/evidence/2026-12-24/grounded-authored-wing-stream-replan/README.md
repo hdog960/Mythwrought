@@ -1,0 +1,3 @@
+# Grounded authored surface replan
+
+Same exact accepted Forest Large Town Library 01 source/pair, same signed player route, real forward input and aligned first post-aim frame. Original runtime: eight visible ground owners eligible, ninth 158,-306 ineligible, genuine white wall gap in arrival screenshot; next sampled frame after 350ms all nine eligible/drawn. Candidate: all nine wanted and drawn at first aligned arrival, no gap, no extra owner budget. Ordinary approach, not teleport-only claim. Body cores and upper budgets stay fixed. Functional catalog and source unchanged; no claim of complete renderer resolution on all hardware.
