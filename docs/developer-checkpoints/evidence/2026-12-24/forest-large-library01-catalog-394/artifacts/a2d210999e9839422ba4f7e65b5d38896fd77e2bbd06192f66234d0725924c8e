@@ -1,0 +1,521 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1417612859:3:-7",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "source": {
+    "canonicalId": "r4:library:enchanted-forest:large:01",
+    "sourceVersion": "c02c9f937b5338d026dd6bddb1545e3b8155b806bcd667510e68d9f69496bab6",
+    "biome": "enchanted-forest",
+    "size": "large",
+    "settlement": "town",
+    "key": "r4-library-enchanted-forest-large-01",
+    "building": "Enchanted Forest Town Library 01",
+    "displayName": "Town Librarian",
+    "placementContractSha256": "6d0bc39fcdfddc7be9a0a4c424afd158157ae178aa3b382889debc8770116ea7",
+    "station": {
+      "extents": {
+        "x": 32,
+        "z": 34
+      },
+      "course": [
+        [
+          16.5,
+          2,
+          5.5
+        ],
+        [
+          16.5,
+          2,
+          6.5
+        ],
+        [
+          17.5,
+          2,
+          6.5
+        ],
+        [
+          18.5,
+          2,
+          6.5
+        ],
+        [
+          19.5,
+          2,
+          6.5
+        ],
+        [
+          20.5,
+          2,
+          6.5
+        ],
+        [
+          21.5,
+          2,
+          6.5
+        ],
+        [
+          22.5,
+          2,
+          6.5
+        ],
+        [
+          23.5,
+          2,
+          6.5
+        ],
+        [
+          24.5,
+          2,
+          6.5
+        ],
+        [
+          25.5,
+          2,
+          6.5
+        ]
+      ],
+      "publicCell": [
+        25,
+        2,
+        6
+      ],
+      "entrance": {
+        "at": [
+          16,
+          2,
+          1
+        ],
+        "facing": "north"
+      },
+      "entry": [
+        [
+          16,
+          2,
+          1
+        ],
+        [
+          16,
+          2,
+          2
+        ],
+        [
+          16,
+          2,
+          3
+        ],
+        [
+          16,
+          2,
+          4
+        ],
+        [
+          16,
+          2,
+          5
+        ]
+      ],
+      "doorway": {
+        "kind": "door",
+        "at": [
+          18,
+          2,
+          6
+        ],
+        "facing": "east",
+        "plannedClosure": "pack2:020"
+      },
+      "floorAsset": "live:stone"
+    }
+  },
+  "plot": {
+    "canonicalId": "r4:library:enchanted-forest:large:01",
+    "sourceVersion": "c02c9f937b5338d026dd6bddb1545e3b8155b806bcd667510e68d9f69496bab6",
+    "origin": [
+      2535,
+      7,
+      -4922
+    ],
+    "turns": 0
+  },
+  "placementSha256": "f672dc10dd8ea648505f0f86c8876c96b62e28714f4408f937db6d1f464d32a2",
+  "pavingSha256": "c75787b45b979a05f96c90b0fed7303d847b27435c04acdbc49ea4d469dd117a",
+  "pairSha256": "15e5088c26a86e97c4c9e8cbf3344e9225c3a53413ac54d9489a39f125f56379",
+  "version": "20261224-v1562274",
+  "manifestSha256": "076cbcb4524a736f6a04958cc2d36f162edaca592a2e572284fb93e7bc6a4379",
+  "authority": "isolated-candidate-only",
+  "admitted": false,
+  "steps": [
+    {
+      "phase": "new visual-only frontage, no replay of worker proof",
+      "elapsedMs": 18279
+    }
+  ],
+  "errors": [],
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:60964",
+    "profileAbsentMs": 1798138285263,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798138285643,
+        "requests": [
+          {
+            "requestId": "E1CDAA16DB2AE2270E01001EC6521769",
+            "method": "GET",
+            "url": "http://127.0.0.1:60964/preboot",
+            "ms": 1798138285652
+          },
+          {
+            "requestId": "14508FFD4B922755E9F05F31D766BA5D",
+            "method": "GET",
+            "url": "http://127.0.0.1:60964/?alpha-preview",
+            "ms": 1798138293935
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "E1CDAA16DB2AE2270E01001EC6521769",
+            "url": "http://127.0.0.1:60964/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798138285660
+          },
+          {
+            "requestId": "14508FFD4B922755E9F05F31D766BA5D",
+            "url": "http://127.0.0.1:60964/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798138293937
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:60964/preboot",
+            "ms": 1798138285662
+          },
+          {
+            "url": "http://127.0.0.1:60964/?alpha-preview",
+            "ms": 1798138293939
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:60964/preboot",
+            "ms": 1798138285646
+          }
+        ]
+      }
+    ]
+  },
+  "warmOwners": {
+    "receipt": {
+      "placementSha256": "f672dc10dd8ea648505f0f86c8876c96b62e28714f4408f937db6d1f464d32a2",
+      "pavedStageSha256": "c75787b45b979a05f96c90b0fed7303d847b27435c04acdbc49ea4d469dd117a",
+      "plots": [
+        {
+          "canonicalId": "r4:library:enchanted-forest:large:01",
+          "sourceVersion": "c02c9f937b5338d026dd6bddb1545e3b8155b806bcd667510e68d9f69496bab6",
+          "origin": [
+            2535,
+            7,
+            -4922
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "banks": {
+      "base": "70dec614ae45d72feb5de50c187f3f18e193c41cbf0bd8913ffeff3f4611885d",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "bac8bd87002b9f93fc2a852b87535a370cc8b2c71a2d1e57a26a9cc64e528f77",
+      "manual14": "ba927f8461ca83a91873f4dadbb49d8fcc91a17e4fad324b54ca82ca5105b26d",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+    }
+  },
+  "cameraAttempts": [
+    {
+      "candidate": {
+        "at": [
+          2551,
+          10,
+          -4943
+        ],
+        "target": [
+          2551,
+          13,
+          -4920.5
+        ],
+        "blocked": 0,
+        "score": 0.9465989017566692
+      },
+      "witness": {
+        "ready": true,
+        "reason": "capture-for-review",
+        "expected": [
+          "158,-308",
+          "159,-308",
+          "160,-308"
+        ],
+        "offscreen": [],
+        "ineligible": [],
+        "missing": [],
+        "pending": [],
+        "notDrawn": [],
+        "aimError": {
+          "yaw": 3.469446951953614e-18,
+          "pitch": 0.00038000368631622983
+        },
+        "legal": true,
+        "aimed": true,
+        "fresh": true,
+        "healthy": true,
+        "frame": 65
+      }
+    }
+  ],
+  "camera": {
+    "at": [
+      2551,
+      10,
+      -4943
+    ],
+    "target": [
+      2551,
+      13,
+      -4920.5
+    ],
+    "blocked": 0,
+    "score": 0.9465989017566692
+  },
+  "frontage": "50b745da946040248a6e31f58c5baf3024b5b52fe2de3410e07e5eaa79813dd8",
+  "witness": {
+    "ready": true,
+    "reason": "capture-for-review",
+    "expected": [
+      "158,-308",
+      "159,-308",
+      "160,-308"
+    ],
+    "offscreen": [],
+    "ineligible": [],
+    "missing": [],
+    "pending": [],
+    "notDrawn": [],
+    "aimError": {
+      "yaw": 3.469446951953614e-18,
+      "pitch": 0.00038000368631622983
+    },
+    "legal": true,
+    "aimed": true,
+    "fresh": true,
+    "healthy": true,
+    "frame": 65
+  },
+  "occupancy": {
+    "count": 396,
+    "roof": 90,
+    "failures": [],
+    "ok": true
+  },
+  "interiorPose": {
+    "x": 2560.5,
+    "z": -4915.5,
+    "feet": 9.01,
+    "yaw": -0.7354397676755056,
+    "seed": 1417612859,
+    "creative": false,
+    "onGround": true
+  },
+  "interior": "f7e023ee87e2e0d8041c2b7f4fdce93a894be6b2f0e96541297af9dfb718a2d6",
+  "streetAttempts": [
+    {
+      "stand": [
+        2551,
+        7,
+        -4926
+      ],
+      "aim": [
+        2551.5,
+        10.5,
+        -4920.5
+      ],
+      "anchorCount": 644,
+      "pose": {
+        "x": 2551.5,
+        "z": -4925.5,
+        "feet": 7.01,
+        "yaw": 0,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "occupancy": {
+        "count": 644,
+        "roof": 204,
+        "failures": [],
+        "ok": true
+      },
+      "witness": {
+        "ready": true,
+        "reason": "capture-for-review",
+        "expected": [
+          "158,-307",
+          "158,-308",
+          "159,-307",
+          "159,-308"
+        ],
+        "offscreen": [],
+        "ineligible": [],
+        "missing": [],
+        "pending": [],
+        "notDrawn": [],
+        "aimError": {
+          "yaw": 0,
+          "pitch": 0.0014476219998820759
+        },
+        "legal": true,
+        "aimed": true,
+        "fresh": true,
+        "healthy": true,
+        "frame": 99
+      },
+      "image": "a20a1162f7c29800894fef1cb8dec80f102615398a366434ed55d1c2a8eff23f",
+      "classification": "actual-grounded-view"
+    }
+  ],
+  "streetApproach": {
+    "stand": [
+      2551,
+      7,
+      -4926
+    ],
+    "aim": [
+      2551.5,
+      10.5,
+      -4920.5
+    ],
+    "anchorCount": 644,
+    "pose": {
+      "x": 2551.5,
+      "z": -4925.5,
+      "feet": 7.01,
+      "yaw": 0,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    },
+    "occupancy": {
+      "count": 644,
+      "roof": 204,
+      "failures": [],
+      "ok": true
+    },
+    "witness": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "158,-307",
+        "158,-308",
+        "159,-307",
+        "159,-308"
+      ],
+      "offscreen": [],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0,
+        "pitch": 0.0014476219998820759
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 99
+    },
+    "image": "a20a1162f7c29800894fef1cb8dec80f102615398a366434ed55d1c2a8eff23f",
+    "classification": "actual-grounded-view"
+  },
+  "nearCorridor": {
+    "stand": [
+      2549,
+      9,
+      -4905
+    ],
+    "aim": [
+      2539.5,
+      10,
+      -4893.5
+    ],
+    "anchorCount": 1531,
+    "pose": {
+      "x": 2549.5,
+      "z": -4904.5,
+      "feet": 9.01,
+      "yaw": -0.7378150601204649,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    },
+    "occupancy": {
+      "count": 1531,
+      "roof": 481,
+      "failures": [],
+      "ok": true
+    },
+    "witness": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "158,-306",
+        "158,-307",
+        "158,-308",
+        "159,-306",
+        "159,-307",
+        "159,-308",
+        "160,-306",
+        "160,-307"
+      ],
+      "offscreen": [
+        "160,-308"
+      ],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0,
+        "pitch": 0.0005641393291504204
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 111
+    },
+    "image": "2ee2ee236c1812a3db575154774c141e61570c064ac69f0612f86492ee37092e",
+    "classification": "actual-grounded-view"
+  },
+  "distanceControls": {
+    "recess": "catalog-390",
+    "corridor": "catalog-391",
+    "policy": "near evidence does not excuse player-visible streaming in ordinary street view"
+  },
+  "phase": "new visual-only frontage, no replay of worker proof",
+  "ok": true,
+  "elapsedMs": 18460
+}
