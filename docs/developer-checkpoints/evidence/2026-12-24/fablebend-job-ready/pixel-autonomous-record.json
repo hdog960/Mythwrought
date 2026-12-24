@@ -1,0 +1,61 @@
+{
+  "schema": "mythwrought.pixel.autonomous-inn-job.v1",
+  "id": "r1:inn:temperate:small:005",
+  "key": "fablebend",
+  "head": "f0448ad6a04c6ba311a3b9f17b14733b1b307885",
+  "startedUTC": "2026-12-24T23:36:06.096Z",
+  "status": "held-unverified",
+  "admitted": false,
+  "independentPixelCredit": false,
+  "steps": [
+    {
+      "siteId": "S1",
+      "status": 1,
+      "ms": 9615,
+      "disposition": {
+        "action": "retry-site",
+        "state": "changed-source-or-before"
+      }
+    },
+    {
+      "siteId": "S2",
+      "status": 1,
+      "ms": 4973,
+      "disposition": {
+        "action": "retry-site",
+        "state": "changed-source-or-before"
+      }
+    },
+    {
+      "siteId": "S3",
+      "status": 1,
+      "ms": 4974,
+      "disposition": {
+        "action": "retry-site",
+        "state": "changed-source-or-before"
+      }
+    }
+  ],
+  "version": "64a017f73ee5f9a6f04b00185fed1c5971991d4c99b3dc66ea970cee9a821a28",
+  "contract": "c868c4a5dc3a0ea0c283b61daf1848fa9abcd1b61db1fccfb447a2f97bd59d88",
+  "model": {
+    "name": "mythwrought-local-qwen:9b-16k",
+    "selection": {
+      "source": "r1:inn:temperate:small:005",
+      "version": "64a017f73ee5f9a6f04b00185fed1c5971991d4c99b3dc66ea970cee9a821a28",
+      "desk": "desk:reception",
+      "beds": [
+        "bed:west-guest",
+        "bed:west-bunk",
+        "bed:east-guest",
+        "bed:rear-hearth"
+      ]
+    },
+    "siteOrder": [
+      "S1",
+      "S2",
+      "S3"
+    ]
+  },
+  "failure": "AssertionError [ERR_ASSERTION]: No eligible native site; do not claim job-ready\n    at file:///D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/pixel-autonomous-regional-inn-job-DOT.mjs:10:1\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+}

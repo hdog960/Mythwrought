@@ -1,0 +1,137 @@
+{
+  "source": "r1:inn:temperate:small:005",
+  "version": "64a017f73ee5f9a6f04b00185fed1c5971991d4c99b3dc66ea970cee9a821a28",
+  "contract": "c868c4a5dc3a0ea0c283b61daf1848fa9abcd1b61db1fccfb447a2f97bd59d88",
+  "role": {
+    "key": "fablebend",
+    "canonicalId": "r1:inn:temperate:small:005",
+    "sourceVersion": "64a017f73ee5f9a6f04b00185fed1c5971991d4c99b3dc66ea970cee9a821a28",
+    "turns": 0,
+    "extents": {
+      "x": 34,
+      "z": 32
+    },
+    "label": "Fablebend Twin-Court Travelers Inn",
+    "building": "Fablebend Twin-Court Travelers Inn",
+    "displayName": "Fablebend Twin-Court Travelers Inn Innkeeper",
+    "occupation": "innkeeper",
+    "floor": 3,
+    "publicCell": [
+      16,
+      1,
+      6
+    ],
+    "route": [
+      [
+        17,
+        1,
+        8
+      ],
+      [
+        16,
+        1,
+        8
+      ]
+    ],
+    "publicShift": 0,
+    "fixture": {
+      "at": [
+        16,
+        1,
+        7
+      ],
+      "asset": "pack4:059",
+      "orientation": 0,
+      "numericId": 172
+    },
+    "intents": {
+      "travel": [
+        "walk-to-guest-reception",
+        "walk-to-arrival-hall"
+      ],
+      "rest": [
+        "staff-guest-reception",
+        "attend-arrival-hall"
+      ]
+    },
+    "rooms": [
+      {
+        "id": "west-guest",
+        "bed": [
+          4,
+          1,
+          6
+        ],
+        "stance": [
+          3.5,
+          1,
+          6.5
+        ],
+        "variant": "wanderer-quilt",
+        "rotation": 0,
+        "label": "West Guest"
+      },
+      {
+        "id": "west-bunk",
+        "bed": [
+          6,
+          1,
+          16
+        ],
+        "stance": [
+          5.5,
+          1,
+          16.5
+        ],
+        "variant": "wanderer-quilt",
+        "rotation": 0,
+        "label": "West Bunk"
+      },
+      {
+        "id": "east-guest",
+        "bed": [
+          28,
+          1,
+          16
+        ],
+        "stance": [
+          27.5,
+          1,
+          16.5
+        ],
+        "variant": "wanderer-quilt",
+        "rotation": 0,
+        "label": "East Guest"
+      },
+      {
+        "id": "rear-hearth",
+        "bed": [
+          13,
+          1,
+          25
+        ],
+        "stance": [
+          12.5,
+          1,
+          25.5
+        ],
+        "variant": "wanderer-quilt",
+        "rotation": 0,
+        "label": "Rear Hearth"
+      }
+    ]
+  },
+  "overrides": [
+    [
+      1556,
+      {
+        "at": [
+          21,
+          3,
+          6
+        ],
+        "orientation": "east"
+      }
+    ]
+  ]
+}
