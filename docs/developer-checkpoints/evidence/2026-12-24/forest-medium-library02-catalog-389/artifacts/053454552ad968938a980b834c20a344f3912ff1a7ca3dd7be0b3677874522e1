@@ -1,0 +1,310 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:167826651:-1:-1",
+    "seed": 167826651,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "source": {
+    "canonicalId": "r4:library:enchanted-forest:medium:02",
+    "sourceVersion": "74952021261af6ba9b909fc50801b6179e6a5d748be7bb1fa219996a240ebed5",
+    "biome": "enchanted-forest",
+    "size": "medium",
+    "settlement": "village",
+    "key": "r4-library-enchanted-forest-medium-02",
+    "building": "Enchanted Forest Village Library 02",
+    "displayName": "Village Librarian",
+    "placementContractSha256": "b5a7f5a89ad921661d3eee763959781c7346f3c86504d8b7f7a6521cfbf907d5",
+    "station": {
+      "extents": {
+        "x": 34,
+        "z": 34
+      },
+      "course": [
+        [
+          17.5,
+          2,
+          6.5
+        ],
+        [
+          17.5,
+          2,
+          7.5
+        ],
+        [
+          17.5,
+          2,
+          8.5
+        ],
+        [
+          17.5,
+          2,
+          9.5
+        ],
+        [
+          17.5,
+          2,
+          10.5
+        ],
+        [
+          17.5,
+          2,
+          11.5
+        ],
+        [
+          17.5,
+          2,
+          12.5
+        ],
+        [
+          17.5,
+          2,
+          13.5
+        ],
+        [
+          18.5,
+          2,
+          13.5
+        ],
+        [
+          19.5,
+          2,
+          13.5
+        ],
+        [
+          20.5,
+          2,
+          13.5
+        ],
+        [
+          21.5,
+          2,
+          13.5
+        ],
+        [
+          22.5,
+          2,
+          13.5
+        ],
+        [
+          23.5,
+          2,
+          13.5
+        ],
+        [
+          24.5,
+          2,
+          13.5
+        ]
+      ],
+      "publicCell": [
+        24,
+        2,
+        13
+      ],
+      "entrance": {
+        "at": [
+          17,
+          2,
+          1
+        ],
+        "facing": "north"
+      },
+      "entry": [
+        [
+          17,
+          2,
+          1
+        ],
+        [
+          17,
+          2,
+          2
+        ],
+        [
+          17,
+          2,
+          3
+        ],
+        [
+          17,
+          2,
+          4
+        ],
+        [
+          17,
+          2,
+          5
+        ],
+        [
+          17,
+          2,
+          6
+        ]
+      ],
+      "doorway": null,
+      "floorAsset": "live:wood"
+    }
+  },
+  "plot": {
+    "canonicalId": "r4:library:enchanted-forest:medium:02",
+    "sourceVersion": "74952021261af6ba9b909fc50801b6179e6a5d748be7bb1fa219996a240ebed5",
+    "origin": [
+      -483,
+      11,
+      -450
+    ],
+    "turns": 0
+  },
+  "placementSha256": "14b5b6930b70d425d0f7eb3277e5f7dfec184bc4e67ea809cd648259429e1776",
+  "pavingSha256": "629196b3ae7ec129edef413f627ffc5587143f8b841c2124fe92793e772d6739",
+  "pairSha256": "f1dcd8dec35d17c79dbc648bb31953b9054420c068a13207801c406ffe94465b",
+  "version": "20261224-v1562258",
+  "manifestSha256": "2508efb4dde882ac3940eea50983112a697412250cb3144562fc621fc918e90c",
+  "authority": "isolated-candidate-only",
+  "admitted": false,
+  "steps": [
+    {
+      "phase": "new visual-only frontage, no replay of worker proof",
+      "elapsedMs": 19664
+    }
+  ],
+  "errors": [],
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:64521",
+    "profileAbsentMs": 1798134966003,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798134966361,
+        "requests": [
+          {
+            "requestId": "92F75BB7E88821D3B05E77506E0EAEAD",
+            "method": "GET",
+            "url": "http://127.0.0.1:64521/preboot",
+            "ms": 1798134966370
+          },
+          {
+            "requestId": "A703392F05E438BACEF98FB51EB8811E",
+            "method": "GET",
+            "url": "http://127.0.0.1:64521/?alpha-preview",
+            "ms": 1798134975723
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "92F75BB7E88821D3B05E77506E0EAEAD",
+            "url": "http://127.0.0.1:64521/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798134966391
+          },
+          {
+            "requestId": "A703392F05E438BACEF98FB51EB8811E",
+            "url": "http://127.0.0.1:64521/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798134975725
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:64521/preboot",
+            "ms": 1798134966393
+          },
+          {
+            "url": "http://127.0.0.1:64521/?alpha-preview",
+            "ms": 1798134975727
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:64521/preboot",
+            "ms": 1798134966364
+          }
+        ]
+      }
+    ]
+  },
+  "warmOwners": {
+    "receipt": {
+      "placementSha256": "14b5b6930b70d425d0f7eb3277e5f7dfec184bc4e67ea809cd648259429e1776",
+      "pavedStageSha256": "629196b3ae7ec129edef413f627ffc5587143f8b841c2124fe92793e772d6739",
+      "plots": [
+        {
+          "canonicalId": "r4:library:enchanted-forest:medium:02",
+          "sourceVersion": "74952021261af6ba9b909fc50801b6179e6a5d748be7bb1fa219996a240ebed5",
+          "origin": [
+            -483,
+            11,
+            -450
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "banks": {
+      "base": "0e7d392de2e9ad8f96b773ad1a9661039cc90621e0ea1fa7be1c243063fe25f8",
+      "profile": "0ea9f92ef256038645acc8099f30bf01102dc2b3b9a9cfd891ec0cd478f5e22a",
+      "pack2": "76f9c9c7f38d8f02574e769949cadebc76b39d9dfa8dfc7f5ef9b1171188ef7a",
+      "manual14": "26c87caa3e635632b7b02c1e8d1810563369486a4f98afebfeb6319223d85254",
+      "pack5": "2172d3cf879c17ef3dd6d724c4577fec0a7866111ac1da45b5bdc1f2ecca2e8a",
+      "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+    }
+  },
+  "camera": {
+    "at": [
+      -446,
+      12,
+      -475
+    ],
+    "target": [
+      -466,
+      17,
+      -448.5
+    ],
+    "blocked": 0,
+    "score": 13.711075415387782
+  },
+  "witness": {
+    "ready": true,
+    "reason": "capture-for-review",
+    "expected": [
+      "-29,-28",
+      "-29,-29",
+      "-30,-28",
+      "-30,-29"
+    ],
+    "offscreen": [],
+    "ineligible": [],
+    "missing": [],
+    "pending": [],
+    "notDrawn": [],
+    "aimError": {
+      "yaw": 0,
+      "pitch": 0.0002509343438746869
+    },
+    "legal": true,
+    "aimed": true,
+    "fresh": true,
+    "healthy": true,
+    "frame": 82
+  },
+  "occupancy": {
+    "count": 114,
+    "roof": 21,
+    "failures": [],
+    "ok": true
+  },
+  "frontage": "9bdf8173d6ced3c3ee764345b2bb48d6d3e526cef8758cf587cb46d5181d51c2",
+  "phase": "new visual-only frontage, no replay of worker proof",
+  "ok": true,
+  "elapsedMs": 19831
+}
