@@ -1,0 +1,137 @@
+{
+  "source": "r1:inn:snow:medium:001",
+  "version": "564a968532fd73569a45323b8f0e573663dfb6907c549ce44ad626ee4d017fec",
+  "contract": "f50334c6fa3350f2c8decf27a8583df50005b8fa0bebbd0520a887ea4efc6ba5",
+  "role": {
+    "key": "frostwick",
+    "canonicalId": "r1:inn:snow:medium:001",
+    "sourceVersion": "564a968532fd73569a45323b8f0e573663dfb6907c549ce44ad626ee4d017fec",
+    "turns": 0,
+    "extents": {
+      "x": 46,
+      "z": 42
+    },
+    "label": "Frostwick Sledders Lodge",
+    "building": "Frostwick Sledders Lodge",
+    "displayName": "Frostwick Sledders Lodge Innkeeper",
+    "occupation": "innkeeper",
+    "floor": 4,
+    "publicCell": [
+      21,
+      1,
+      4
+    ],
+    "route": [
+      [
+        22,
+        1,
+        6
+      ],
+      [
+        21,
+        1,
+        6
+      ]
+    ],
+    "publicShift": 0,
+    "fixture": {
+      "at": [
+        21,
+        1,
+        5
+      ],
+      "asset": "pack4:059",
+      "orientation": 0,
+      "numericId": 172
+    },
+    "intents": {
+      "travel": [
+        "walk-to-guest-reception",
+        "walk-to-arrival-hall"
+      ],
+      "rest": [
+        "staff-guest-reception",
+        "attend-arrival-hall"
+      ]
+    },
+    "rooms": [
+      {
+        "id": "west-guest-one",
+        "bed": [
+          7,
+          1,
+          24
+        ],
+        "stance": [
+          6.5,
+          1,
+          24.5
+        ],
+        "variant": "wanderer-quilt",
+        "rotation": 0,
+        "label": "West Guest One"
+      },
+      {
+        "id": "west-guest-two",
+        "bed": [
+          7,
+          1,
+          36
+        ],
+        "stance": [
+          6.5,
+          1,
+          36.5
+        ],
+        "variant": "wanderer-quilt",
+        "rotation": 0,
+        "label": "West Guest Two"
+      },
+      {
+        "id": "east-guest-one",
+        "bed": [
+          38,
+          1,
+          24
+        ],
+        "stance": [
+          37.5,
+          1,
+          24.5
+        ],
+        "variant": "wanderer-quilt",
+        "rotation": 0,
+        "label": "East Guest One"
+      },
+      {
+        "id": "east-guest-two",
+        "bed": [
+          38,
+          1,
+          37
+        ],
+        "stance": [
+          37.5,
+          1,
+          37.5
+        ],
+        "variant": "wanderer-quilt",
+        "rotation": 0,
+        "label": "East Guest Two"
+      }
+    ]
+  },
+  "overrides": [
+    [
+      2577,
+      {
+        "at": [
+          7,
+          3,
+          2
+        ],
+        "orientation": "south"
+      }
+    ]
+  ]
+}
