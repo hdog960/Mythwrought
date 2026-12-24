@@ -126,3 +126,28 @@ test('Temperate small civic hall 02: the clerk walk crosses an open authored doo
   assert.deepEqual([course[0], course.at(-1)], ['administration', 'meeting'].map(kind => blueprint.spaces.find(s => s.kind === kind).access));
   assert(course.every(point => walk.has(point.join(','))) && course.some(point => point.join(',') === '16,1,13'));
 });
+
+
+const smallSiblings = [{"canonicalId": "r4:civic-hall:snow:small:02", "sourceVersion": "93fceeecc2123b95298d089b8a086cb2c70f93f326dbb3f92be63e8aed0ffd1a", "biome": "snow", "placementSha256": "b01cf4916ae1baaf54ca21993fa949ec0c03f8e863e8c410007877e054540ac8", "native": "866d2d21b2380d2e5641000a09950dc41c93c5fa2251391cbeb7ef7a8abef616"}, {"canonicalId": "r4:civic-hall:desert:small:02", "sourceVersion": "95b041c27e2220982372bf215ef2fa3e7c21d68927b78e7b5741145a22e3742f", "biome": "desert", "placementSha256": "18eaccb6549686d1dd4d276e62f556d82817194ade902a3aa5c9e9e02599d1f0", "native": "7d133a612fcc732b607cd4e94d95a75e00c6d417871faa6e5e8656d4da78b129"}, {"canonicalId": "r4:civic-hall:enchanted-forest:small:02", "sourceVersion": "fa2ec3ad21359c83646d486666cd0cdc15d733e8f39bb9ddf5aaf2c2ef6ae0d4", "biome": "enchanted-forest", "placementSha256": "36116b26fd398ab8ef9c2ad7b6a9b8fbbe9d337db068ac9ade89cf18ea47d673", "native": "97e9b40ee2ba073fb31421da34dd8a42a8c81f2ff261ecbe4892451831e4b0ab"}, {"canonicalId": "r4:civic-hall:mountain:small:02", "sourceVersion": "7a3e61ba466bbfb0f66cc36755b75257716b8b7a4e56089e0be04d16682db866", "biome": "mountain", "placementSha256": "02f78f64401f537faae0bd1351a6a7bd1370354c4cd60d099638f4b803d7f8d2", "native": "ffa445afca89745c9e24bcf91a305e3ed522219de7c1bd36905dc32c94ad12e8"}];
+test('Snow, Desert, Forest and Mountain small civic hall 02: the clerk doorway holds only a lintel beam two cells above the walk', () => {
+  for (const row of smallSiblings) {
+    const { native, ...expected } = row;
+    assert.deepEqual(villageCivicHallSources.filter(source => source.canonicalId === row.canonicalId), [expected]);
+    const own = JSON.parse(readFileSync(new URL('../docs/developer-checkpoints/evidence/2026-12-24/civic-hall-' + row.biome + '-small-02/' +
+      row.sourceVersion + '.json', import.meta.url)));
+    assert.equal(sha(own), row.sourceVersion);
+    const { overlay, placement } = originalInstitutionPlacement(own, row.sourceVersion);
+    assert.equal(sha(placement), native);
+    const walk = new Set(own.navigation.filter(n => n.mode === 'walk').map(n => n.at.join(',')));
+    const doors = own.openings.filter(opening => opening.kind === 'door');
+    assert.equal(doors.length, 2);
+    for (const door of doors) {
+      assert.equal(door.plannedClosure, undefined);
+      const [x, y, z] = door.at;
+      const cells = overlay.staticPlacements.filter(c => c.at[0] === x && c.at[2] === z && c.at[1] >= y && c.at[1] < y + 3);
+      // Feet and head cells are clear; the one authored cell is the wood lintel at y + 2.
+      assert.deepEqual(cells.map(c => [c.at[1] - y, c.role, c.asset]), [[2, 'beam', 'live:wood']]);
+      assert(walk.has(door.at.join(',')));
+    }
+  }
+});
