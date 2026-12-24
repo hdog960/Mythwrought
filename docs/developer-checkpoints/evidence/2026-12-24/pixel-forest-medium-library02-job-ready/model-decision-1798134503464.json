@@ -1,0 +1,202 @@
+{
+  "model": "mythwrought-local-qwen:9b-16k",
+  "elapsedMs": 9617,
+  "source": {
+    "canonicalId": "r4:library:enchanted-forest:medium:02",
+    "sourceVersion": "74952021261af6ba9b909fc50801b6179e6a5d748be7bb1fa219996a240ebed5",
+    "biome": "enchanted-forest",
+    "size": "medium",
+    "settlement": "village",
+    "key": "r4-library-enchanted-forest-medium-02",
+    "building": "Enchanted Forest Village Library 02",
+    "displayName": "Village Librarian",
+    "placementContractSha256": "b5a7f5a89ad921661d3eee763959781c7346f3c86504d8b7f7a6521cfbf907d5",
+    "station": {
+      "extents": {
+        "x": 34,
+        "z": 34
+      },
+      "course": [
+        [
+          17.5,
+          2,
+          6.5
+        ],
+        [
+          17.5,
+          2,
+          7.5
+        ],
+        [
+          17.5,
+          2,
+          8.5
+        ],
+        [
+          17.5,
+          2,
+          9.5
+        ],
+        [
+          17.5,
+          2,
+          10.5
+        ],
+        [
+          17.5,
+          2,
+          11.5
+        ],
+        [
+          17.5,
+          2,
+          12.5
+        ],
+        [
+          17.5,
+          2,
+          13.5
+        ],
+        [
+          18.5,
+          2,
+          13.5
+        ],
+        [
+          19.5,
+          2,
+          13.5
+        ],
+        [
+          20.5,
+          2,
+          13.5
+        ],
+        [
+          21.5,
+          2,
+          13.5
+        ],
+        [
+          22.5,
+          2,
+          13.5
+        ],
+        [
+          23.5,
+          2,
+          13.5
+        ],
+        [
+          24.5,
+          2,
+          13.5
+        ]
+      ],
+      "publicCell": [
+        24,
+        2,
+        13
+      ],
+      "entrance": {
+        "at": [
+          17,
+          2,
+          1
+        ],
+        "facing": "north"
+      },
+      "entry": [
+        [
+          17,
+          2,
+          1
+        ],
+        [
+          17,
+          2,
+          2
+        ],
+        [
+          17,
+          2,
+          3
+        ],
+        [
+          17,
+          2,
+          4
+        ],
+        [
+          17,
+          2,
+          5
+        ],
+        [
+          17,
+          2,
+          6
+        ]
+      ],
+      "doorway": null,
+      "floorAsset": "live:wood"
+    }
+  },
+  "sites": [
+    {
+      "id": "S1",
+      "seed": 1417612859,
+      "region": [
+        -2,
+        -3
+      ],
+      "center": [
+        -1065,
+        -2007
+      ]
+    },
+    {
+      "id": "S2",
+      "seed": 1417612859,
+      "region": [
+        -4,
+        0
+      ],
+      "center": [
+        -2653,
+        330
+      ]
+    },
+    {
+      "id": "S3",
+      "seed": 1417612859,
+      "region": [
+        0,
+        4
+      ],
+      "center": [
+        379,
+        3374
+      ]
+    },
+    {
+      "id": "S4",
+      "seed": 1417612859,
+      "region": [
+        4,
+        1
+      ],
+      "center": [
+        3461,
+        1181
+      ]
+    }
+  ],
+  "answer": {
+    "decision": "hold",
+    "primary": "S1",
+    "fallback": "S2",
+    "reason": "The source-bound station and route are derived from a pinned blueprint. A genuine authoring problem is evident: the `station.course` array contains 16 points that trace a straight line along the Z-axis (varying only the third coordinate) while maintaining constant X and Y values for the first half, then shifting X. This geometry does not form a closed loop or a functional circulation path required for a 'functional librarian' job in a voxel environment; it appears to be an incomplete or malformed route definition rather than a valid station layout. No native checks are performed as the fundamental geometry is invalid for operation."
+  },
+  "proofState": "model-decision-only"
+}
