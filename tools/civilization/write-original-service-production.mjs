@@ -399,6 +399,12 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       const pins=await verifyReviewedWatchtowerLookout({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
       recordRole(row,pins);approvedWatchtowerLookoutRows.add(row);row.functional='sha256:'+pins[0]+'#'+entry.canonicalId;
     }
+    if(entry.role==='innkeeper'){
+      const {verifyReviewedRegisteredInn}=await import('./reviewed-registered-inn-job.mjs');
+      assert(!result.alphaSingleSitePolicySha256&&sites.length===2);
+      const jobPins=await verifyReviewedRegisteredInn({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
+      recordRole(row,jobPins);row.functional='sha256:'+jobPins[0]+'#'+entry.canonicalId;
+    }
     if(entry.role==='bath-attendant'){
       const registeredBath=await import('./reviewed-registered-bath-job.mjs');
       const verifier=registeredBath.registeredBathFor(entry) ? registeredBath.verifyReviewedRegisteredBath : entry.canonicalId===forestTownBathId ? (await import('./reviewed-forest-town-bath-job.mjs')).verifyReviewedForestTownBath : (await import('./reviewed-snow-bath-job.mjs')).verifyReviewedSnowBath;
