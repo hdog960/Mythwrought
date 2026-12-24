@@ -294,6 +294,10 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       assert(!result.alphaSingleSitePolicySha256&&sites.length===2&&prestige.length===2);
       const verified=await verifyReviewedSandway({entry,prefab,sites,builder:ports.pendingBuilder,readArtifact:review.readStableArtifact,approvalSha256:expectedApprovalSha256});
       verifiedStableRows.set(row,verified.fixture);row.stableEvidenceSha256=verified.pins;handbackGuards.set(row,verified.guard);
+    }else if (prestige.length && (await import('./reviewed-arrival-threshing-grain-job.mjs')).arrivalThreshingGrainFor(entry)) {
+      const {verifyGrainCandidateHandback}=await import('./reviewed-grain-candidate-handback.mjs');
+      const verified=await verifyGrainCandidateHandback({entry,prefab,sites,readArtifact:review.readStaffedArtifact,approvalSha256:expectedApprovalSha256});
+      handbackGuards.set(row,verified.guard);
     }else if (prestige.length) {
       const { guard } = requirePrestigeHandback({ sites: prestige, prefab, approvals: expectedApprovalSha256,
         siteReviews: ports.siteReviews, verifySite: ports.verifySite });
@@ -405,7 +409,8 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
     }
     if(entry.role==='barn-worker'){
       const feed=await import('./reviewed-livestock-feed-barn-job.mjs');
-      const verifier=entry.canonicalId===forestFiberBarnId ? (await import('./reviewed-forest-fiber-barn-job.mjs')).verifyReviewedForestFiberBarn :
+      const grain=await import('./reviewed-arrival-threshing-grain-job.mjs');
+      const verifier=grain.arrivalThreshingGrainFor(entry) ? grain.verifyReviewedArrivalThreshingGrain : entry.canonicalId===forestFiberBarnId ? (await import('./reviewed-forest-fiber-barn-job.mjs')).verifyReviewedForestFiberBarn :
         feed.livestockFeedBarnFor(entry) ? feed.verifyReviewedLivestockFeedBarn : (await import('./reviewed-snow-barn-job.mjs')).verifyReviewedSnowBarn;
       const jobPins=await verifier({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
       if(entry.canonicalId===forestFiberBarnId)approvedForestFiberBarnRows.add(row);
@@ -535,6 +540,7 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
   timings.liveCatalogReadbackAndExportMs=elapsed(exportStarted);
   return withReport(written);
 }
+
 
 
 

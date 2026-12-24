@@ -1,0 +1,689 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1417612859:-4:-3",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:farm-barn:snow:medium:003",
+    "sourceVersion": "3be73f1b96649c33543f91df04442a634f4a5360c04f88097fc132615a09f858",
+    "origin": [
+      -2702,
+      11,
+      -1824
+    ],
+    "turns": 0
+  },
+  "source": "r1:farm-barn:snow:medium:003",
+  "sourceVersion": "3be73f1b96649c33543f91df04442a634f4a5360c04f88097fc132615a09f858",
+  "pairSha256": "a621e1d9d8eba08b7be3ab75798a9eec3fd11307575790b76fdae41bccef0981",
+  "manifestSha256": "e50427fdafff9bfe4192f2b25642f9ff74d07ea2a3daca59f51c082ffe2f9ff7",
+  "nativeWorkers": [
+    {
+      "contract": {
+        "key": "r1-farm-barn-snow-medium-003",
+        "canonicalId": "r1:farm-barn:snow:medium:003",
+        "sourceVersion": "3be73f1b96649c33543f91df04442a634f4a5360c04f88097fc132615a09f858",
+        "turns": 0,
+        "extents": {
+          "x": 46,
+          "z": 51
+        },
+        "building": "Snowbarley Stepped Granary",
+        "displayName": "Snowbarley Stepped Granary Barn Worker",
+        "occupation": "barn-worker",
+        "appearance": "aw:seed-trader",
+        "routeOffset": [
+          [
+            11.5,
+            1,
+            21.5
+          ],
+          [
+            10.5,
+            1,
+            21.5
+          ],
+          [
+            9.5,
+            1,
+            21.5
+          ],
+          [
+            8.5,
+            1,
+            21.5
+          ],
+          [
+            8.5,
+            1,
+            20.5
+          ],
+          [
+            8.5,
+            1,
+            19.5
+          ],
+          [
+            8.5,
+            1,
+            18.5
+          ],
+          [
+            8.5,
+            1,
+            17.5
+          ],
+          [
+            8.5,
+            1,
+            16.5
+          ],
+          [
+            8.5,
+            1,
+            15.5
+          ],
+          [
+            8.5,
+            1,
+            14.5
+          ],
+          [
+            8.5,
+            1,
+            13.5
+          ],
+          [
+            9.5,
+            1,
+            13.5
+          ],
+          [
+            9.5,
+            1,
+            12.5
+          ],
+          [
+            9.5,
+            1,
+            11.5
+          ],
+          [
+            9.5,
+            1,
+            10.5
+          ],
+          [
+            9.5,
+            1,
+            9.5
+          ],
+          [
+            9.5,
+            1,
+            8.5
+          ],
+          [
+            9.5,
+            1,
+            7.5
+          ]
+        ],
+        "publicCell": [
+          8,
+          1,
+          7
+        ],
+        "floor": 3,
+        "publicShift": 0,
+        "intents": {
+          "travel": [
+            "walk-to-grain-reception",
+            "return-to-grain-store"
+          ],
+          "rest": [
+            "attend-grain-reception",
+            "work-in-grain-store"
+          ]
+        },
+        "stockPolicyRevision": "adventure:ad6:r1-farm-barn-snow-medium-003-grain-v1"
+      },
+      "route": [
+        [
+          -2690.5,
+          12,
+          -1802.5
+        ],
+        [
+          -2691.5,
+          12,
+          -1802.5
+        ],
+        [
+          -2692.5,
+          12,
+          -1802.5
+        ],
+        [
+          -2693.5,
+          12,
+          -1802.5
+        ],
+        [
+          -2693.5,
+          12,
+          -1803.5
+        ],
+        [
+          -2693.5,
+          12,
+          -1804.5
+        ],
+        [
+          -2693.5,
+          12,
+          -1805.5
+        ],
+        [
+          -2693.5,
+          12,
+          -1806.5
+        ],
+        [
+          -2693.5,
+          12,
+          -1807.5
+        ],
+        [
+          -2693.5,
+          12,
+          -1808.5
+        ],
+        [
+          -2693.5,
+          12,
+          -1809.5
+        ],
+        [
+          -2693.5,
+          12,
+          -1810.5
+        ],
+        [
+          -2692.5,
+          12,
+          -1810.5
+        ],
+        [
+          -2692.5,
+          12,
+          -1811.5
+        ],
+        [
+          -2692.5,
+          12,
+          -1812.5
+        ],
+        [
+          -2692.5,
+          12,
+          -1813.5
+        ],
+        [
+          -2692.5,
+          12,
+          -1814.5
+        ],
+        [
+          -2692.5,
+          12,
+          -1815.5
+        ],
+        [
+          -2692.5,
+          12,
+          -1816.5
+        ]
+      ],
+      "publicCell": [
+        -2694,
+        12,
+        -1817
+      ]
+    }
+  ],
+  "role": {
+    "key": "r1-farm-barn-snow-medium-003",
+    "canonicalId": "r1:farm-barn:snow:medium:003",
+    "sourceVersion": "3be73f1b96649c33543f91df04442a634f4a5360c04f88097fc132615a09f858",
+    "turns": 0,
+    "extents": {
+      "x": 46,
+      "z": 51
+    },
+    "building": "Snowbarley Stepped Granary",
+    "displayName": "Snowbarley Stepped Granary Barn Worker",
+    "occupation": "barn-worker",
+    "appearance": "aw:seed-trader",
+    "routeOffset": [
+      [
+        11.5,
+        1,
+        21.5
+      ],
+      [
+        10.5,
+        1,
+        21.5
+      ],
+      [
+        9.5,
+        1,
+        21.5
+      ],
+      [
+        8.5,
+        1,
+        21.5
+      ],
+      [
+        8.5,
+        1,
+        20.5
+      ],
+      [
+        8.5,
+        1,
+        19.5
+      ],
+      [
+        8.5,
+        1,
+        18.5
+      ],
+      [
+        8.5,
+        1,
+        17.5
+      ],
+      [
+        8.5,
+        1,
+        16.5
+      ],
+      [
+        8.5,
+        1,
+        15.5
+      ],
+      [
+        8.5,
+        1,
+        14.5
+      ],
+      [
+        8.5,
+        1,
+        13.5
+      ],
+      [
+        9.5,
+        1,
+        13.5
+      ],
+      [
+        9.5,
+        1,
+        12.5
+      ],
+      [
+        9.5,
+        1,
+        11.5
+      ],
+      [
+        9.5,
+        1,
+        10.5
+      ],
+      [
+        9.5,
+        1,
+        9.5
+      ],
+      [
+        9.5,
+        1,
+        8.5
+      ],
+      [
+        9.5,
+        1,
+        7.5
+      ]
+    ],
+    "publicCell": [
+      8,
+      1,
+      7
+    ],
+    "floor": 3,
+    "publicShift": 0,
+    "intents": {
+      "travel": [
+        "walk-to-grain-reception",
+        "return-to-grain-store"
+      ],
+      "rest": [
+        "attend-grain-reception",
+        "work-in-grain-store"
+      ]
+    },
+    "stockPolicyRevision": "adventure:ad6:r1-farm-barn-snow-medium-003-grain-v1"
+  },
+  "steps": [
+    {
+      "phase": "exact source site, paved road and six owner banks loaded",
+      "elapsedMs": 15574
+    },
+    {
+      "phase": "authored grounded public counter and actual grain worker completed a real shift",
+      "elapsedMs": 57390
+    },
+    {
+      "phase": "normal Settings Save retained actual paid grain transaction and worker",
+      "elapsedMs": 58995
+    },
+    {
+      "phase": "actual stopped-origin offline worker, paid ledger and owner banks restored",
+      "elapsedMs": 65590
+    }
+  ],
+  "errors": [],
+  "candidateOnly": true,
+  "admitted": false,
+  "warmOwners": {
+    "receipt": {
+      "placementSha256": "f900883ce63b9ba07466317a90d8c6c109262982ede93c3ab28bd4bf629796f8",
+      "pavedStageSha256": "9d94a0a58619968de1f8ee4413d6464652a768510a3e7874357e5b92c4e25e9b",
+      "plots": [
+        {
+          "canonicalId": "r1:farm-barn:snow:medium:003",
+          "sourceVersion": "3be73f1b96649c33543f91df04442a634f4a5360c04f88097fc132615a09f858",
+          "origin": [
+            -2702,
+            11,
+            -1824
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          -2694,
+          12,
+          -1814
+        ],
+        "id": 172
+      },
+      {
+        "at": [
+          -2684,
+          12,
+          -1814
+        ],
+        "id": 170
+      },
+      {
+        "at": [
+          -2692,
+          12,
+          -1801
+        ],
+        "id": 171
+      },
+      {
+        "at": [
+          -2671,
+          12,
+          -1801
+        ],
+        "id": 171
+      },
+      {
+        "at": [
+          -2693,
+          12,
+          -1785
+        ],
+        "id": 170
+      },
+      {
+        "at": [
+          -2667,
+          12,
+          -1787
+        ],
+        "id": 170
+      }
+    ],
+    "banks": {
+      "base": "ac7b719460ec9c2f13745059487ef1d9be0a005f69eedc5edd296547bdba2a56",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "a55ee3dd185db64fa1fd806811044004cce3aa4ffa81692a4237fcae61e1247d",
+      "manual14": "0b5135597315da99d2bf02da1ab503f693a0a1434b3d58f362ee8c44e64853a8",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "cc4820736df3faf4c0504009ac3db17b73f2a471f0b0b93bb6801b834b9c9b55"
+    }
+  },
+  "barnStance": {
+    "x": -2693.5,
+    "z": -1816.5,
+    "feet": 12.001800634,
+    "yaw": 3.141592653589793,
+    "seed": 1417612859,
+    "creative": false,
+    "onGround": true
+  },
+  "barnWorkday": {
+    "id": "civ:surface-v1:1417612859:-4:-3:r1-farm-barn-snow-medium-003:barn-worker",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "attend-grain-reception",
+    "restored": false,
+    "completedCycles": 1,
+    "actor": {
+      "id": "mob-ng0d2z-1",
+      "position": [
+        -2692.500000068226,
+        12,
+        -1816.3860436378636
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "grain": {
+    "restock": {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r1:farm-barn:snow:medium:003",
+      "itemId": "artifice:material:threshed-grain",
+      "cycle": 1,
+      "quantity": 1
+    },
+    "account": {
+      "wallet": 880,
+      "funds": 1120,
+      "stock": 0,
+      "revision": 2,
+      "lastSupplyCycle": 1
+    },
+    "purchase": {
+      "revision": 6,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "civ:commerce:action",
+        "sourceRevision": "0",
+        "attemptId": "d265aec0-b3ba-43cb-807e-d69c527e5218:action",
+        "expectedRevision": 5,
+        "evidence": "{\"scope\":{\"worldId\":\"world:1417612859:civ:surface-v1:1417612859:-4:-3\",\"profileId\":\"mythwrought-world-ascension-v120\",\"generation\":\"combined-civ-placement-v1\",\"actorId\":\"civ-builder\"},\"attemptId\":\"d265aec0-b3ba-43cb-807e-d69c527e5218:action\",\"itemId\":\"artifice:material:threshed-grain\",\"merchantId\":\"r1:farm-barn:snow:medium:003\",\"side\":\"buy\",\"quantity\":1,\"expectedAggregateRevision\":5,\"expectedStockRevision\":1,\"expectedCatalogRevision\":\"civ:r1-farm-barn-snow-medium-003:wares-v1\",\"expectedValuationRevision\":\"adventure:ad5:r1-farm-barn-snow-medium-003-v1\",\"expectedStockPolicyRevision\":\"adventure:ad6:r1-farm-barn-snow-medium-003-grain-v1\",\"expectedCurrencyRef\":\"adventure:coin\",\"expectedTotalUnits\":120}"
+      },
+      "claim": "d265aec0-b3ba-43cb-807e-d69c527e5218:action",
+      "outcome": "{\"kind\":\"adventure-trade\",\"pendingRevision\":\"d265aec0-b3ba-43cb-807e-d69c527e5218\",\"quoteId\":\"d265aec0-b3ba-43cb-807e-d69c527e5218\",\"merchantId\":\"r1:farm-barn:snow:medium:003\",\"itemId\":\"artifice:material:threshed-grain\",\"side\":\"buy\",\"quantity\":1,\"currencyRef\":\"adventure:coin\",\"totalUnits\":120}"
+    },
+    "quote": "Commerce\nClose\nBuy Threshed Grain\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+    "actual": {
+      "kind": "adventure-trade",
+      "pendingRevision": "d265aec0-b3ba-43cb-807e-d69c527e5218",
+      "quoteId": "d265aec0-b3ba-43cb-807e-d69c527e5218",
+      "merchantId": "r1:farm-barn:snow:medium:003",
+      "itemId": "artifice:material:threshed-grain",
+      "side": "buy",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 120
+    }
+  },
+  "saved": "World edits verified and saved",
+  "paidLedgerSha256": "4ae5ad669c9aa70082642d3c59ea7aac6d6e79373456f86522361574155beae2",
+  "cold": {
+    "originState": "ECONNREFUSED",
+    "workdaySha256": "c935c535cc98898174bccbaeabf30d7cf299c4ba28d1799c0777f3b05308dfb0",
+    "ledgerSha256": "4ae5ad669c9aa70082642d3c59ea7aac6d6e79373456f86522361574155beae2",
+    "sameWorker": true,
+    "exactOwners": true,
+    "offline": true,
+    "glError": 0,
+    "contextLost": false
+  },
+  "verified": true,
+  "jobReady": true,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:57726",
+    "profileAbsentMs": 1798143928796,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798143929274,
+        "requests": [
+          {
+            "requestId": "F0FD857B1A334512C37CE4295ABB9B8A",
+            "method": "GET",
+            "url": "http://127.0.0.1:57726/preboot",
+            "ms": 1798143929284
+          },
+          {
+            "requestId": "7AFAE9D525F8ED6AF3D6289EDBA37BD3",
+            "method": "GET",
+            "url": "http://127.0.0.1:57726/?alpha-preview",
+            "ms": 1798143937059
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "F0FD857B1A334512C37CE4295ABB9B8A",
+            "url": "http://127.0.0.1:57726/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798143929290
+          },
+          {
+            "requestId": "7AFAE9D525F8ED6AF3D6289EDBA37BD3",
+            "url": "http://127.0.0.1:57726/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798143937061
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:57726/preboot",
+            "ms": 1798143929292
+          },
+          {
+            "url": "http://127.0.0.1:57726/?alpha-preview",
+            "ms": 1798143937064
+          }
+        ],
+        "closedMs": 1798143987981,
+        "sessions": [
+          {
+            "name": "Session_13442617531627680",
+            "bytes": 12309,
+            "sha256": "2c9c89f76acd83722697f52fe39a6d9d2202de2411739256274a9a62497fdc74",
+            "createdMs": 1798143931627.405,
+            "modifiedMs": 1798143987817.0227,
+            "visits": [
+              "http://127.0.0.1:57726/preboot",
+              "http://127.0.0.1:57726/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798143988337,
+        "requests": [
+          {
+            "requestId": "08630E6B397559D2DCBA2E444DCD0729",
+            "method": "GET",
+            "url": "http://127.0.0.1:57726/?alpha-preview",
+            "ms": 1798143988345
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "08630E6B397559D2DCBA2E444DCD0729",
+            "url": "http://127.0.0.1:57726/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798143988359
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:57726/?alpha-preview",
+            "ms": 1798143988362
+          }
+        ],
+        "closedMs": 1798143994632,
+        "sessions": [
+          {
+            "name": "Session_13442617531627680",
+            "bytes": 12309,
+            "sha256": "2c9c89f76acd83722697f52fe39a6d9d2202de2411739256274a9a62497fdc74",
+            "createdMs": 1798143931627.405,
+            "modifiedMs": 1798143987817.0227,
+            "visits": [
+              "http://127.0.0.1:57726/preboot",
+              "http://127.0.0.1:57726/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442617590728210",
+            "bytes": 10612,
+            "sha256": "6f26067b985ef7baff5b9961b6239f63ee71690ce73aa90d7df9ac2678a404fd",
+            "createdMs": 1798143990727.5857,
+            "modifiedMs": 1798143994490.04,
+            "visits": [
+              "http://127.0.0.1:57726/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "21ea1d0179803026dde2b3970b281a57beda5935d0cdcfe5e489a72795aa494c"
+      }
+    ]
+  },
+  "wallSeconds": 65.86224
+}
