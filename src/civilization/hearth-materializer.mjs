@@ -1,3 +1,4 @@
+import {authoredBareRecessFacing} from './authored-bare-recess.mjs';
 import { resolveManualFivePackAsset } from '../builder-assets/manual-five-pack.mjs';
 import { MANUAL14_MAX_CELLS } from '../builder-assets/manual14-layer.mjs';
 import { manual14ChunkKey, validateManual14ChunkBudgets } from '../builder-assets/manual14-mesh.mjs';
@@ -231,9 +232,13 @@ function placeHearthShell(world, overlay, plan, at, approachFill, manualRows, ro
 }
 
 export function housePositions(overlay, plan) {
-  const facing = ['north', 'east', 'south', 'west'][plan.turns];
-  requirePlacement(facing && plan.entrances[0].facing === facing, 'House entrance differs from its plan');
-  return hearthPositionTransform(overlay, plan);
+  const facings = ['north','east','south','west'];
+  requirePlacement(Number.isInteger(plan.turns)&&plan.turns>=0&&plan.turns<4, 'House turns differ from its plan');
+  const transformed=hearthPositionTransform(overlay,plan),bare=authoredBareRecessFacing(overlay.original);
+  const facing=facings[(facings.indexOf(bare?.facing??'north')+plan.turns)%4];
+  const portal=bare&&overlay.original.portals.find(p=>p.from==='outside');
+  requirePlacement(facing && plan.entrances[0].facing===facing && (!bare||transformed.at(portal.at).join()===plan.entrances[0].at.join()), 'House entrance differs from its plan');
+  return transformed;
 }
 
 function hearthPositionTransform(overlay, plan) {
@@ -251,3 +256,4 @@ function hearthPositionTransform(overlay, plan) {
   const at = ([dx, dy, dz]) => playerAt([dx + .5, dy, dz + .5]).map(Math.floor);
   return { at, playerAt };
 }
+

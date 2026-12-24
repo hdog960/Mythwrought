@@ -1,3 +1,5 @@
+import {authoredBareRecessFacing} from '../../src/civilization/authored-bare-recess.mjs';
+import {orientFoundationContact} from '../../src/civilization/settlement-foundation-centers.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -256,7 +258,8 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
         assert.equal(roofWitness.version, sourceVersion);
         origin = roofWitness.alignment;
         const manualCells = overlay.staticPlacements.filter(cell => /^pack[14]:/.test(cell.asset));
-        const north = { origin, turns: 0, entrances: [{ facing: 'north' }] };
+        const bare=authoredBareRecessFacing(overlay.original),portal=bare&&overlay.original.portals.find(p=>p.from==='outside');
+          const north = { origin, turns: 0, entrances: [{ facing: bare?.facing??'north', ...(portal&&{at:portal.at.map((v,i)=>v+origin[i])}) }] };
         if (manualCells.length) validateHearthManual14Budget(manualCells, north, housePositions(overlay, north).at, allowCompactPack1);
         result.roofAlignment = { origin, instancedSections: roofWitness.sections };
       } else {
@@ -265,7 +268,8 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
         let manualBudgetRefusals = 0;
         result.roofAlignment = chooseNorthRoofOrigin(overlay.staticPlacements, [8, 8, 8], origin => {
           if (!manualCells.length) return true;
-          const north = { origin, turns: 0, entrances: [{ facing: 'north' }] };
+          const bare=authoredBareRecessFacing(overlay.original),portal=bare&&overlay.original.portals.find(p=>p.from==='outside');
+          const north = { origin, turns: 0, entrances: [{ facing: bare?.facing??'north', ...(portal&&{at:portal.at.map((v,i)=>v+origin[i])}) }] };
           try {
             validateHearthManual14Budget(manualCells, north, housePositions(overlay, north).at, allowCompactPack1);
           } catch (error) {
@@ -288,8 +292,11 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
       check = 'native-placement-contract';
       const contract = placement ? createPlacementContract(placement) :
         intrinsicHearthContract(blueprint,sourceVersion,turns,createHearthFixtureContract,createPlacementContract);
+      const bare=authoredBareRecessFacing(overlay.original),portal=bare&&overlay.original.portals.find(p=>p.from==='outside');
+      const facings=['north','east','south','west'],entryFacing=facings[(facings.indexOf(bare?.facing??'north')+turns)%4];
+      const rotatedPortal=portal&&orientFoundationContact(portal.at[0],portal.at[2],blueprint.footprint.width,blueprint.footprint.depth,turns);
       const recessAt = turns !== 0 && !testedSite
-        ? housePositions(overlay, { origin, turns, entrances: [{ facing:['north','east','south','west'][turns] }] }).at : null;
+        ? housePositions(overlay, { origin, turns, entrances: [{ facing:entryFacing,...(rotatedPortal&&{at:[origin[0]+rotatedPortal[0],origin[1]+portal.at[1],origin[2]+rotatedPortal[1]]}) }] }).at : null;
       const recessed = !testedSite ? new Set(contract.foundations.filter((_, index) => index % 4 === 0)
         .map(([x,z]) => {
           const [wx,,wz] = recessAt ? recessAt([x,0,z]) : [origin[0]+x,0,origin[2]+z];

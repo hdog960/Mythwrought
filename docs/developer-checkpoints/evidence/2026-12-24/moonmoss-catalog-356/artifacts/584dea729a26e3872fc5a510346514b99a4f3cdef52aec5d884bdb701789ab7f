@@ -1,0 +1,644 @@
+{
+  "ok": true,
+  "metrics": {
+    "poses": 50,
+    "columns": 1665,
+    "bearingRequests": 59277,
+    "supported": 18,
+    "scored": 8,
+    "checks": 8,
+    "waterColumns": 2272,
+    "refusals": {
+      "missing-dry-bearing": 3,
+      "known-contact-conflict": 28,
+      "prestige-cut-depth": 2,
+      "protected-parcel-or-approach": 7
+    },
+    "forestTreeSurvey": {
+      "nativeProofs": 12,
+      "proofReuses": 61
+    },
+    "detour": {
+      "natural": 0,
+      "scored": 0,
+      "checks": 0
+    },
+    "coarseParcelRefusals": 1518,
+    "coarseParcelSurvivors": 883,
+    "treeRefusalReasons": {
+      "no-ordinary-tree-bearing": 4,
+      "tree-dependent-bearing-still-refused": 2
+    },
+    "treeRefusalSamples": [
+      {
+        "column": [
+          -7365,
+          5685
+        ],
+        "reason": "tree-dependent-bearing-still-refused",
+        "at": [
+          -7365,
+          16,
+          5685
+        ]
+      },
+      {
+        "column": [
+          -7364,
+          5685
+        ],
+        "reason": "tree-dependent-bearing-still-refused",
+        "at": [
+          -7364,
+          16,
+          5685
+        ]
+      }
+    ],
+    "sampleRefusals": [
+      {
+        "at": [
+          -7368,
+          5685
+        ],
+        "reason": "no-bearing",
+        "top": {
+          "y": 15,
+          "id": 402,
+          "below": 0,
+          "protected": false
+        }
+      },
+      {
+        "at": [
+          -7368,
+          5688
+        ],
+        "reason": "no-bearing",
+        "top": {
+          "y": 15,
+          "id": 402,
+          "below": 0,
+          "protected": false
+        }
+      },
+      {
+        "at": [
+          -7365,
+          5685
+        ],
+        "reason": "no-bearing",
+        "top": {
+          "y": 16,
+          "id": 409,
+          "below": 409,
+          "protected": false
+        }
+      }
+    ],
+    "sampledColumns": 385,
+    "sampleSurvivors": 568,
+    "sparseRankedPoses": 883,
+    "sparseUnvisitedPoses": 0,
+    "unreadContactSamples": [
+      {
+        "at": [
+          -7364,
+          16,
+          5685
+        ],
+        "top": {
+          "y": 16,
+          "id": 409,
+          "below": 409,
+          "protected": false,
+          "reserved": false
+        },
+        "claimed": false,
+        "inside": true,
+        "native": null,
+        "treeProbe": false,
+        "caveProbe": false,
+        "brushOnly": false
+      },
+      {
+        "at": [
+          -7366,
+          9,
+          5686
+        ],
+        "top": {
+          "y": 9,
+          "id": 405,
+          "below": 404,
+          "protected": false,
+          "reserved": false
+        },
+        "claimed": false,
+        "inside": true,
+        "native": null,
+        "treeProbe": false,
+        "caveProbe": false,
+        "brushOnly": false
+      },
+      {
+        "at": [
+          -7365,
+          9,
+          5686
+        ],
+        "top": {
+          "y": 9,
+          "id": 405,
+          "below": 404,
+          "protected": false,
+          "reserved": false
+        },
+        "claimed": false,
+        "inside": true,
+        "native": null,
+        "treeProbe": false,
+        "caveProbe": false,
+        "brushOnly": false
+      }
+    ],
+    "supportSamples": [
+      {
+        "x": -7370,
+        "z": 5674,
+        "min": 5,
+        "max": 12,
+        "front": 11,
+        "landing": 11,
+        "lowest": 10,
+        "highest": 11
+      },
+      {
+        "x": -7380,
+        "z": 5685,
+        "min": 8,
+        "max": 16,
+        "front": 9,
+        "landing": 10,
+        "lowest": 9,
+        "highest": 10
+      },
+      {
+        "x": -7378,
+        "z": 5685,
+        "min": 8,
+        "max": 16,
+        "front": 10,
+        "landing": 11,
+        "lowest": 10,
+        "highest": 11
+      }
+    ],
+    "rankMs": 2091,
+    "caveRepairColumns": 0,
+    "brushHintColumns": 0,
+    "rankTranches": 2,
+    "receiverMs": 3251
+  },
+  "planSha256": "e4005c9603f678f904e13815c11ca4e7305018fbc11ffab66a43ee51ea4f1b4e",
+  "workers": [
+    {
+      "contract": {
+        "key": "moonmoss-bath-attendant",
+        "canonicalId": "r1:bathhouse:enchanted-forest:small:003",
+        "sourceVersion": "3a81164e488c68d97778775761fc1ec70099a9f62f713837b02854ffab502e14",
+        "biome": "enchanted-forest",
+        "extents": {
+          "x": 41,
+          "z": 38
+        },
+        "building": "Moonmoss Sheltered Basin House",
+        "displayName": "Moonmoss Bath Attendant",
+        "occupation": "bath-attendant",
+        "publicShift": 0,
+        "publicService": "bathhouse",
+        "turns": 0,
+        "floor": 3,
+        "publicCell": [
+          28,
+          1,
+          21
+        ],
+        "routeOffset": [
+          [
+            34.5,
+            1,
+            21.5
+          ],
+          [
+            33.5,
+            1,
+            21.5
+          ],
+          [
+            32.5,
+            1,
+            21.5
+          ],
+          [
+            31.5,
+            1,
+            21.5
+          ],
+          [
+            30.5,
+            1,
+            21.5
+          ],
+          [
+            29.5,
+            1,
+            21.5
+          ]
+        ],
+        "fixtures": [
+          {
+            "at": [
+              33,
+              1,
+              22
+            ],
+            "asset": "pack4:058",
+            "numericId": 171,
+            "orientation": 0
+          },
+          {
+            "at": [
+              27,
+              1,
+              21
+            ],
+            "asset": "pack4:059",
+            "numericId": 172,
+            "orientation": 0
+          }
+        ],
+        "intents": {
+          "travel": [
+            "walk-to-rest-bench",
+            "return-to-service-table"
+          ],
+          "rest": [
+            "attend-rest-bench",
+            "attend-service-table"
+          ]
+        }
+      },
+      "route": [
+        [
+          -7333.5,
+          10,
+          5693.5
+        ],
+        [
+          -7334.5,
+          10,
+          5693.5
+        ],
+        [
+          -7335.5,
+          10,
+          5693.5
+        ],
+        [
+          -7336.5,
+          10,
+          5693.5
+        ],
+        [
+          -7337.5,
+          10,
+          5693.5
+        ],
+        [
+          -7338.5,
+          10,
+          5693.5
+        ]
+      ],
+      "publicCell": [
+        -7340,
+        10,
+        5693
+      ]
+    }
+  ],
+  "pairSha256": "fdc6c1d23e870e8b4bd52029f4590156c1d688174d6640a2d15a8a337cd60447",
+  "proposal": {
+    "kind": "mythwrought.settlement-prestige.v1",
+    "scope": {
+      "site": "civ:surface-v1:1417612859:-10:7",
+      "seed": 1417612859,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "beforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+    "original": {
+      "canonicalId": "r1:bathhouse:enchanted-forest:small:003",
+      "sourceVersion": "3a81164e488c68d97778775761fc1ec70099a9f62f713837b02854ffab502e14"
+    },
+    "pose": {
+      "origin": [
+        -7368,
+        9,
+        5672
+      ],
+      "turns": 0
+    },
+    "road": {
+      "route": [
+        [
+          -7371,
+          11,
+          5692
+        ],
+        [
+          -7372,
+          11,
+          5692
+        ],
+        [
+          -7373,
+          11,
+          5692
+        ],
+        [
+          -7374,
+          11,
+          5692
+        ],
+        [
+          -7375,
+          11,
+          5692
+        ]
+      ],
+      "cells": [
+        {
+          "at": [
+            -7372,
+            10,
+            5692
+          ],
+          "prior": 405,
+          "state": {
+            "id": 71,
+            "rotation": 1
+          }
+        },
+        {
+          "at": [
+            -7373,
+            10,
+            5692
+          ],
+          "prior": 405,
+          "state": {
+            "id": 71,
+            "rotation": 1
+          }
+        },
+        {
+          "at": [
+            -7374,
+            10,
+            5692
+          ],
+          "prior": 405,
+          "state": {
+            "id": 71,
+            "rotation": 1
+          }
+        }
+      ]
+    },
+    "approach": [
+      [
+        -7369,
+        11,
+        5692
+      ],
+      [
+        -7370,
+        11,
+        5692
+      ],
+      [
+        -7371,
+        11,
+        5692
+      ]
+    ],
+    "forestTreeContacts": [
+      [
+        -7359,
+        17,
+        5698
+      ],
+      [
+        -7358,
+        17,
+        5698
+      ],
+      [
+        -7357,
+        19,
+        5698
+      ],
+      [
+        -7356,
+        17,
+        5698
+      ],
+      [
+        -7355,
+        17,
+        5698
+      ],
+      [
+        -7351,
+        18,
+        5690
+      ],
+      [
+        -7350,
+        19,
+        5690
+      ],
+      [
+        -7349,
+        18,
+        5688
+      ],
+      [
+        -7349,
+        19,
+        5689
+      ],
+      [
+        -7349,
+        19,
+        5690
+      ],
+      [
+        -7349,
+        19,
+        5691
+      ],
+      [
+        -7349,
+        18,
+        5692
+      ],
+      [
+        -7348,
+        19,
+        5690
+      ],
+      [
+        -7347,
+        18,
+        5690
+      ],
+      [
+        -7341,
+        17,
+        5692
+      ],
+      [
+        -7340,
+        18,
+        5692
+      ],
+      [
+        -7339,
+        17,
+        5690
+      ],
+      [
+        -7339,
+        18,
+        5691
+      ],
+      [
+        -7339,
+        18,
+        5692
+      ],
+      [
+        -7339,
+        18,
+        5693
+      ],
+      [
+        -7339,
+        17,
+        5694
+      ],
+      [
+        -7338,
+        18,
+        5692
+      ],
+      [
+        -7343,
+        16,
+        5706
+      ],
+      [
+        -7342,
+        17,
+        5706
+      ],
+      [
+        -7341,
+        16,
+        5704
+      ],
+      [
+        -7341,
+        17,
+        5705
+      ],
+      [
+        -7341,
+        17,
+        5706
+      ],
+      [
+        -7340,
+        17,
+        5706
+      ],
+      [
+        -7339,
+        16,
+        5706
+      ],
+      [
+        -7337,
+        17,
+        5692
+      ],
+      [
+        -7334,
+        16,
+        5692
+      ],
+      [
+        -7333,
+        17,
+        5692
+      ],
+      [
+        -7332,
+        16,
+        5690
+      ],
+      [
+        -7332,
+        17,
+        5691
+      ],
+      [
+        -7332,
+        17,
+        5692
+      ],
+      [
+        -7332,
+        17,
+        5693
+      ],
+      [
+        -7332,
+        16,
+        5694
+      ]
+    ]
+  },
+  "seed": 1417612859,
+  "region": [
+    -10,
+    7
+  ],
+  "searchCenter": [
+    -7360,
+    5696
+  ],
+  "siteSha256": "6ef5fe50185b4283370da22452102c32807c311e4d7c1b0036d18611cbdd2431",
+  "beforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+  "source": {
+    "canonicalId": "r1:bathhouse:enchanted-forest:small:003",
+    "sourceVersion": "3a81164e488c68d97778775761fc1ec70099a9f62f713837b02854ffab502e14",
+    "placementContractSha256": "3c9ed633268e64d28b86bb2eb07059b0d193b49a8abe535fcc252b32ed5c9b24"
+  },
+  "milliseconds": 14734,
+  "authority": "detached-only",
+  "jobReady": false,
+  "admitted": false
+}

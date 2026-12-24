@@ -14,7 +14,7 @@ import {FourRegionWorld} from '../../src/manual-biomes/profile-world.mjs';
 import {Pack2LiveWorld} from '../../src/pack2-world.mjs';
 import {planVoxelTree,TREE_VARIANTS} from '../../src/voxel-trees.mjs';
 import {isCandidateGeologyMaterial} from '../../src/living-underworld/protected-entrance-envelope.mjs';
-import {isOpenRecess} from './open-hearth-recess.mjs';
+import {isOpenRecess,authoredBareRecessFacing} from './open-hearth-recess.mjs';
 import {contractTurn,orientPrestigeContract} from './prestige-turn.mjs';
 import {authoredCutDepth,clearOf,findHillWaysOut,findNaturalLane,meetsBrushRefusal} from './prestige-frontage-detour.mjs';
 import assert from 'node:assert/strict';
@@ -347,7 +347,9 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
   // From here every world read uses the turned footprint, contacts and doorway. The authored source stays as it is.
   const {turns,w,d,foundations,out:[ox,oz],inset,authored,column} = orientPrestigeContract(contract,contractTurn(contract));
   const pairedDeep=inset===4&&turns===0&&ox===0&&oz===-1&&deepPairedRecess(blueprint);
-  if (inset > 3 && !pairedDeep) return refuse('unsupported-frontage');
+  const bareRecess=authoredBareRecessFacing(blueprint);
+  const exactBareRecess=bareRecess?.facing===door.facing&&bareRecess.inset===inset;
+  if (inset > 3 && !pairedDeep && !exactBareRecess) return refuse('unsupported-frontage');
   const onDoorway = step => { const [a,b] = authored(step); return ([x,,z]) => x === a && z === b; };
   // A recessed opening may have no authored porch. Only the stock natural landing or
   // a single stock-supported infill can connect it. Allow at most one additional
@@ -355,12 +357,12 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
   const porch = inset === 1 && blueprint.walkable.some(at=>onDoorway(0)(at) && at[1]===1) &&
     blueprint.placements.some(p=>['floor','foundation'].includes(p.role) && p.occupancy?.kind==='full-cell' &&
       onDoorway(0)(p.at) && p.at[1]===0);
-  if (inset===3 && (entry.category!=='greenhouse' || !isOpenRecess(blueprint) ||
+  if (inset===3 && !exactBareRecess && (entry.category!=='greenhouse' || !isOpenRecess(blueprint) ||
       !blueprint.portals.some(p=>p.from==='outside'&&p.at.join()===door.at.join())))return refuse('unverified-open-recess');
   const outerCount = Math.max(0,inset-1), deepEntry = outerCount>0;
   const needsLanding = inset > 0 && !porch;
-  const extraLaneColumns=pairedDeep?7:outerCount===2?2:0;
-  if ((outerCount===2||pairedDeep) && maxColumns<contract.foundations.length+8+extraLaneColumns) return refuse('insufficient-contact-and-lane-budget');
+  const extraLaneColumns=pairedDeep?7:outerCount>=2?outerCount:0;
+  if ((outerCount>=2||pairedDeep) && maxColumns<contract.foundations.length+8+extraLaneColumns) return refuse('insufficient-contact-and-lane-budget');
   // Beyond the lip only consecutive, unoccupied natural treads are eligible.
   const authoredPassage=highpassAuthoredPassage(blueprint,contract,turns);
   if (deepEntry && Array.from({length:inset},(_,step)=>onDoorway(step)).some(open=>blueprint.placements.some(({at})=>open(at)&&

@@ -1,3 +1,4 @@
+import {authoredBareRecessFacing} from './authored-bare-recess.mjs';
 import {deepPairedRecess,verifyDeepPairedTreads} from './deep-paired-recess.mjs';
 import {highpassAuthoredPassage,previewHighpassPassage} from './highpass-passage.mjs';
 import {matchesComposedHillJointRoad,readComposedHillJointRoadBearing,isInitialHillJointRoad} from './prestige-hill-composed.mjs';
@@ -241,6 +242,8 @@ function prepareHillsideReceiverCore({ world, site, catalog, blueprint, canonica
   const authoredPassage=prestige&&deferredRoad&&!reviewedHillFooting&&!sharedYardEdge&&!pavedRoute&&site.classification==='village'?highpassAuthoredPassage(blueprint,contract,turns):null;
   const pairedSource=prestige&&deferredRoad&&!reviewedHillFooting&&!sharedYardEdge&&!pavedRoute&&(site.classification==='village'||site.classification==='town'&&entry.category==='greenhouse')&&turns===0&&dx===0&&dz===-1?deepPairedRecess(blueprint):null;
   const pairedDeep=pairedSource&&same(toWorld(pairedSource.at),threshold);
+  const bareRecess=prestige&&deferredRoad&&!reviewedHillFooting&&!sharedYardEdge&&!pavedRoute&&site.classification==='village'?authoredBareRecessFacing(blueprint):null;
+  const exactBareRecess=bareRecess?.facing===contract.entrances[0].facing&&blueprint.portals.some(p=>p.from==='outside'&&same(toWorld(p.at),threshold));
   let pairedTreads;
   let recessProof;
   const outerTreads = [];
@@ -277,8 +280,8 @@ function prepareHillsideReceiverCore({ world, site, catalog, blueprint, canonica
       while (local(outside[0], outside[2])) {
         const [a,,b] = outside;
         if (!prestige || !deferredRoad || reviewedHillFooting || sharedYardEdge ||
-            (site.classification !== 'village' && !(site.classification==='town'&&entry.category==='greenhouse')) || outerTreads.length>=(pairedDeep?3:2) ||
-            (!pairedDeep && outerTreads.length===1 && (entry.category!=='greenhouse' || turns!==0 || dx!==0 || dz!==-1 ||
+            (site.classification !== 'village' && !(site.classification==='town'&&entry.category==='greenhouse')) || outerTreads.length>=(exactBareRecess?bareRecess.inset-1:pairedDeep?3:2) ||
+            (!pairedDeep && !exactBareRecess && outerTreads.length===1 && (entry.category!=='greenhouse' || turns!==0 || dx!==0 || dz!==-1 ||
               threshold[1]!==y+1 || threshold[2]!==z+3 || blueprint.walkable.some(at=>{
                 const [px,,pz]=toWorld(at);return px===a&&pz>=z&&pz<threshold[2];
               }))) ||
@@ -550,7 +553,7 @@ function prepareHillsideReceiverCore({ world, site, catalog, blueprint, canonica
     const originalLane = [...prefix, ...approach];
     if(pairedTreads?.some(at=>depthByColumn.has(at[0]+','+at[2])||cuts.has(worldKey(...at))||view.get(...at)!==world.get(...at)))
       return fail('changed-paired-recess-tread',lip);
-    if (outerTreads.length===2) for (const [a,,b] of outerTreads)
+    if (outerTreads.length>=2) for (const [a,,b] of outerTreads)
       if (depthByColumn.has(a+','+b)) return fail('changed-outer-tread',[a,b]);
     // Existing natural ground wins. Otherwise exactly one block may close the
     // recess, with the same protected terrain rules as a first exterior tread.
@@ -881,3 +884,4 @@ export function applyHillsideReceiver(candidate, world, hillFootingStorage) {
     ...(proof.cave && {cave:JSON.parse(proof.cave),caveBefore:proof.inputs.caveBefore}),
     ...(proof.grove && { grove: JSON.parse(proof.grove), treeBefore: proof.inputs.treeBefore })};
 }
+

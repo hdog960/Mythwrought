@@ -1,4 +1,4 @@
-import {isOpenRecess,openRecessPlacement} from './open-hearth-recess.mjs';
+import {authoredBareRecessFacing,isOpenRecess,openRecessPlacement} from './open-hearth-recess.mjs';
 // Run one detached first-building + real paving pair. No world writes or site grants.
 import assert from 'node:assert/strict';
 import {isDeepStrictEqual} from 'node:util';
@@ -212,7 +212,8 @@ async function pendingSource(subject=source) {
   const {createHearthFixtureContract} = await load('tools/building-pool/fixture-placement-contracts.mjs');
   const {createPlacementContract,planBuildingPlacement} = await load('src/building-pool/unified/placement.mjs');
   const portals = blueprint.portals.filter(p=>p.from==='outside');
-  const deep = direct && portals.length===1 && [3,4].includes(portals[0].at[2]);
+  const authoredBare=direct&&authoredBareRecessFacing(blueprint);
+  const deep = direct && portals.length===1 && (Boolean(authoredBare)||[3,4].includes(portals[0].at[2]));
   if(deep)assert(isOpenRecess(blueprint),'unverified open recess');
   const recessed = direct && portals.length===1 && portals[0].at[2]===2 && portals[0].passable &&
     portals[0].opening==='two-high-physical-opening';
