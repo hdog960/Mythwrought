@@ -1,0 +1,373 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1775983142:0:10",
+    "seed": 1775983142,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "source": {
+    "canonicalId": "r4:library:snow:large:02",
+    "sourceVersion": "bc92e2bc09f41e388b2f052b050d0cbc5fa8bd8fc1be9e95256a4319728c95c2",
+    "biome": "snow",
+    "size": "large",
+    "settlement": "town",
+    "key": "r4-library-snow-large-02",
+    "building": "Snow Town Library 02",
+    "displayName": "Town Librarian",
+    "placementContractSha256": "7bbdb53b902e704b28d7604f3432e2510b1c226e753f82314468b9d0e1d6d051",
+    "station": {
+      "extents": {
+        "x": 38,
+        "z": 34
+      },
+      "course": [
+        [
+          17.5,
+          2,
+          4.5
+        ],
+        [
+          17.5,
+          2,
+          5.5
+        ],
+        [
+          17.5,
+          2,
+          6.5
+        ],
+        [
+          18.5,
+          2,
+          6.5
+        ],
+        [
+          19.5,
+          2,
+          6.5
+        ],
+        [
+          20.5,
+          2,
+          6.5
+        ],
+        [
+          20.5,
+          2,
+          7.5
+        ],
+        [
+          21.5,
+          2,
+          7.5
+        ],
+        [
+          21.5,
+          2,
+          8.5
+        ],
+        [
+          21.5,
+          2,
+          9.5
+        ],
+        [
+          21.5,
+          2,
+          10.5
+        ],
+        [
+          21.5,
+          2,
+          11.5
+        ],
+        [
+          21.5,
+          2,
+          12.5
+        ],
+        [
+          22.5,
+          2,
+          12.5
+        ],
+        [
+          23.5,
+          2,
+          12.5
+        ],
+        [
+          24.5,
+          2,
+          12.5
+        ],
+        [
+          25.5,
+          2,
+          12.5
+        ],
+        [
+          26.5,
+          2,
+          12.5
+        ],
+        [
+          27.5,
+          2,
+          12.5
+        ],
+        [
+          28.5,
+          2,
+          12.5
+        ]
+      ],
+      "publicCell": [
+        28,
+        2,
+        12
+      ],
+      "entrance": {
+        "at": [
+          17,
+          2,
+          1
+        ],
+        "facing": "north"
+      },
+      "entry": [
+        [
+          17,
+          2,
+          1
+        ],
+        [
+          17,
+          2,
+          2
+        ],
+        [
+          17,
+          2,
+          3
+        ],
+        [
+          17,
+          2,
+          4
+        ]
+      ],
+      "doorway": null,
+      "floorAsset": "live:wood"
+    }
+  },
+  "plot": {
+    "canonicalId": "r4:library:snow:large:02",
+    "sourceVersion": "bc92e2bc09f41e388b2f052b050d0cbc5fa8bd8fc1be9e95256a4319728c95c2",
+    "origin": [
+      345,
+      9,
+      8048
+    ],
+    "turns": 0
+  },
+  "placementSha256": "4c5853248ffa2de1f0657cbb93c74458942ec183c75febf9902b784eeeb9c186",
+  "pavingSha256": "a6c4076d94f2eb2d0b63d057e42854ec0841ec254d4feec3445e2837a00eb096",
+  "pairSha256": "b176ba64395d0c5db9be45ec362c94fb481342dc02e4a9fffdd0c58f84727270",
+  "version": "20261224-v1562264",
+  "manifestSha256": "9f22d42f9716ecdd8db2bbe35780a4426bba32a8e9a9799a02d80dbe5c914ef9",
+  "authority": "isolated-candidate-only",
+  "admitted": false,
+  "steps": [
+    {
+      "phase": "new visual-only frontage, no replay of worker proof",
+      "elapsedMs": 16954
+    }
+  ],
+  "errors": [],
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:56212",
+    "profileAbsentMs": 1798136230475,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798136230869,
+        "requests": [
+          {
+            "requestId": "C79DE7F629728D8A57F66B9690525263",
+            "method": "GET",
+            "url": "http://127.0.0.1:56212/preboot",
+            "ms": 1798136230878
+          },
+          {
+            "requestId": "7C91EF154EC6CBFEF438C0BCF6DD1842",
+            "method": "GET",
+            "url": "http://127.0.0.1:56212/?alpha-preview",
+            "ms": 1798136238339
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "C79DE7F629728D8A57F66B9690525263",
+            "url": "http://127.0.0.1:56212/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798136230889
+          },
+          {
+            "requestId": "7C91EF154EC6CBFEF438C0BCF6DD1842",
+            "url": "http://127.0.0.1:56212/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798136238341
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:56212/preboot",
+            "ms": 1798136230891
+          },
+          {
+            "url": "http://127.0.0.1:56212/?alpha-preview",
+            "ms": 1798136238344
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:56212/preboot",
+            "ms": 1798136230872
+          }
+        ]
+      }
+    ]
+  },
+  "warmOwners": {
+    "receipt": {
+      "placementSha256": "4c5853248ffa2de1f0657cbb93c74458942ec183c75febf9902b784eeeb9c186",
+      "pavedStageSha256": "a6c4076d94f2eb2d0b63d057e42854ec0841ec254d4feec3445e2837a00eb096",
+      "plots": [
+        {
+          "canonicalId": "r4:library:snow:large:02",
+          "sourceVersion": "bc92e2bc09f41e388b2f052b050d0cbc5fa8bd8fc1be9e95256a4319728c95c2",
+          "origin": [
+            345,
+            9,
+            8048
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "banks": {
+      "base": "7ee03334510ac7447ea0c20f08ca5d4ddb476b0bf384e110f4cd0c2ba4dc7360",
+      "profile": "9c2a7bc482cf8c54fc095616581596243484ded8db1b325a5d3de72d84e72472",
+      "pack2": "78dbbd4f8f9acb18e5b6c76258a67a2157e2885d07f10f2ef526ef7bdbd3f1d1",
+      "manual14": "30bc1c3a7c44ddb3da38aa72d355cd6301a18d8f076d0142e021526c24f911cc",
+      "pack5": "3bf97010b0e9554be03c777ca326eb61175fde45816ff109257691b5d5f74b18",
+      "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+    }
+  },
+  "cameraAttempts": [
+    {
+      "candidate": {
+        "at": [
+          354,
+          12,
+          8030
+        ],
+        "target": [
+          364,
+          15,
+          8049.5
+        ],
+        "blocked": 0,
+        "score": 2.2079240091530785
+      },
+      "witness": {
+        "ready": true,
+        "reason": "capture-for-review",
+        "expected": [
+          "21,503",
+          "22,503"
+        ],
+        "offscreen": [],
+        "ineligible": [],
+        "missing": [],
+        "pending": [],
+        "notDrawn": [],
+        "aimError": {
+          "yaw": 0,
+          "pitch": 0.0003842104903265531
+        },
+        "legal": true,
+        "aimed": true,
+        "fresh": true,
+        "healthy": true,
+        "frame": 85
+      }
+    }
+  ],
+  "camera": {
+    "at": [
+      354,
+      12,
+      8030
+    ],
+    "target": [
+      364,
+      15,
+      8049.5
+    ],
+    "blocked": 0,
+    "score": 2.2079240091530785
+  },
+  "frontage": "433e724b1647921bbe0bc26fbf73265e4a0f2a2d2c7cc759b226b6b4807bc33f",
+  "witness": {
+    "ready": true,
+    "reason": "capture-for-review",
+    "expected": [
+      "21,503",
+      "22,503"
+    ],
+    "offscreen": [],
+    "ineligible": [],
+    "missing": [],
+    "pending": [],
+    "notDrawn": [],
+    "aimError": {
+      "yaw": 0,
+      "pitch": 0.0003842104903265531
+    },
+    "legal": true,
+    "aimed": true,
+    "fresh": true,
+    "healthy": true,
+    "frame": 85
+  },
+  "occupancy": {
+    "count": 245,
+    "roof": 47,
+    "failures": [],
+    "ok": true
+  },
+  "interiorPose": {
+    "x": 366.5,
+    "z": 8058.5,
+    "feet": 11.01,
+    "yaw": 1.2924966677897853,
+    "seed": 1775983142,
+    "creative": false,
+    "onGround": true
+  },
+  "interior": "ec61c46582e880e23d7c22a45b0c865c7ef77d93471f85d48c0f91b1890633f1",
+  "phase": "new visual-only frontage, no replay of worker proof",
+  "ok": true,
+  "elapsedMs": 17122
+}
