@@ -340,7 +340,7 @@ const maxGroveCells = 226;
 export function inspectTemperateGrove(world, site, at, reservedAt) {
   const fail = (reason, cell = at) => ({ ok: false, reason, at: cell });
   if (!validCell(at) || typeof reservedAt !== 'function' || !Array.isArray(site?.center) ||
-      !['temperate','mountain'].includes(site.biome) || site.classification !== 'village' ||
+      !['temperate','mountain'].includes(site.biome) || !['village','town'].includes(site.classification) ||
       world?.base?.generationProfile?.generator !== WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR)
     return fail('invalid-grove-scope');
   try {
