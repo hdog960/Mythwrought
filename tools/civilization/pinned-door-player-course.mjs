@@ -16,8 +16,9 @@ export function fitPinnedOpenLeafCourse(points,doors,pack2Rows){
   const next=points.map(p=>[...p]),tight=new Set(),receipts=[];
   for(const door of doors){
     if(!finite(door?.at)||door.plannedClosure!=='pack2:020')return {ok:false,reason:'wrong-authored-leaf'};
-    const index=points.findIndex(p=>key(cell(p))===key(door.at));
-    if(index===-1)continue;
+    const indices=points.flatMap((p,i)=>key(cell(p))===key(door.at)?[i]:[]);
+    if(!indices.length)continue;
+    for(const index of indices){
     const rotation=turnNames.indexOf(door.facing);
     const upper=[door.at[0],door.at[1]+1,door.at[2]];
     const halves=[door.at,upper].map(p=>rows.get(key(p)));
@@ -46,6 +47,7 @@ export function fitPinnedOpenLeafCourse(points,doors,pack2Rows){
     const picked=offsets[0];
     for(const i of range){next[i][lateral]=door.at[lateral]+picked;tight.add(i);}
     receipts.push({at:door.at,rotation,open:true,stockCenteredClear:canCross(.5),lateralAxis:lateral,lateralOffset:picked});
+    }
   }
   return {ok:true,points:next,tight:[...tight],receipts};
 }
