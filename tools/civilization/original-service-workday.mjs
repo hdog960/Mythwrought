@@ -418,13 +418,15 @@ export function selectAuthoredInnReception(blueprint) {
   return passages.length===1?blueprint.rooms.find(r=>r.id===named):undefined;
 }
 
-export function validInnSconceReceiving(blueprint,index,patch){
+export function validInnSconceReceiving(blueprint,index,patch,derivedPatch){
   const original=blueprint.placements?.[index],at=patch?.at,room=blueprint.rooms?.find(r=>r.id===original?.room);
   if(original?.asset!=='pack4:064'||original.role!=='furnishing'||!room||!Array.isArray(at)||at.length!==3||!at.every(Number.isSafeInteger)||
      Object.keys(patch).sort().join()!=='at,orientation'||!at.every((x,i)=>x>=room.min[i]&&x<room.max[i])||
-     Math.abs(at[0]-original.at[0])+Math.abs(at[2]-original.at[2])>2||at[1]<original.at[1]||at[1]-original.at[1]>2)return false;
+     (Math.abs(at[0]-original.at[0])+Math.abs(at[2]-original.at[2])>2&&JSON.stringify(patch)!==JSON.stringify(derivedPatch))||at[1]<original.at[1]||at[1]-original.at[1]>2)return false;
   const facing={north:[0,-1],east:[1,0],south:[0,1],west:[-1,0]}[patch.orientation];
-  if(!facing||blueprint.placements.some((p,i)=>i!==index&&p.at.join()===at.join()))return false;
+  if(!facing||blueprint.placements.some((p,i)=>i!==index&&p.at.join()===at.join())||
+     (blueprint.walkable??[]).some(p=>p.join()===at.join()||p.join()===[at[0],at[1]-1,at[2]].join())||
+     (blueprint.portals??[]).some(p=>p.at.join()===at.join()||p.at.join()===[at[0],at[1]-1,at[2]].join()))return false;
   const support=[at[0]-facing[0],at[1],at[2]-facing[1]];
   return blueprint.placements.some(p=>p.at.join()===support.join()&&p.role==='wall');
 }

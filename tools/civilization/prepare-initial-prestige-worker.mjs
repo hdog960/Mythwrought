@@ -25,6 +25,7 @@ import {createPrestigeLotBudget,LOT_DEADLINE_MS,normalizePrestigeRequestBounds} 
 import {openNativeUpperReview} from '../../src/civilization/reviewed-settlement-upper-allowance.mjs';
 import { isSettlementSizeEligible } from '../../src/civilization/settlement-catalog-offer.mjs';
 import { isTwoDoorOriginal, twoDoorContract } from './two-door-plan.mjs';
+import {nativeHearthOverlay} from './native-hearth-overlay.mjs';
 
 assert(process.send, 'Use the supervised prepare-initial-prestige.mjs CLI');
 const start = performance.now();
@@ -201,10 +202,19 @@ async function pendingSource(subject=source) {
     }
     await prepareResidentialReceiving({blueprint,result:canonical,fixtureSha256:sha(JSON.stringify(canonical.fixtureOverrides)),
       contractSha256:requestedTurn?sha(JSON.stringify(canonical.placement)):contractPin});
-  }else for(const item of evidence.row.fixtureOverrides){
+  }else {
+  let nativeDerivedOverrides;
+  for(const item of evidence.row.fixtureOverrides){
     assert(Array.isArray(item)&&item.length===2&&Number.isSafeInteger(item[0]));
     const [i,patch]=item,cell=blueprint.placements[i];
     if(staffedInn&&validInnSconceReceiving(blueprint,i,patch))continue;
+    if(staffedInn&&cell?.asset==='pack4:064'){
+      if(!nativeDerivedOverrides){
+        const {auditM1PhysicalSources}=await import(pathToFileURL(resolve(builder,'src/building-pool/roadmap-1a/m1-physical-sources.mjs')));
+        nativeDerivedOverrides=new Map(nativeHearthOverlay(blueprint,{buildHearthsDoorSuccessor,auditM1PhysicalSources}).overrides);
+      }
+      assert(validInnSconceReceiving(blueprint,i,patch,nativeDerivedOverrides.get(i)),'unverified original sconce mount');continue;
+    }
     if(staffedInn&&cell?.role==='door'){
       const received=prepareHearthDoorFixtureInput(blueprint,evidence.row.fixtureOverrides);
       const restored=buildHearthsDoorSuccessor(received);
@@ -212,7 +222,7 @@ async function pendingSource(subject=source) {
     }
     assert(cell?.asset==="pack5:080"&&cell.occupancy?.kind==="unresolved"&&cell.variant===undefined);
     assert.deepEqual(patch,{variant:"hearth-running-bond"});
-  }
+  }}
   pendingFixtureOverrides=structuredClone(evidence.row.fixtureOverrides);
   if (direct) {
     assert.equal(blueprint.id,id);

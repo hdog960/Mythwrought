@@ -29,3 +29,11 @@ test('inn sconce receiving accepts only nearby original wall-supported mounting,
  assert.equal(workday.validInnSconceReceiving?.(b,0,{at:[13,3,3],orientation:'south'}),false);
  assert.equal(workday.validInnSconceReceiving?.(b,1,{at:[13,3,2],orientation:'south'}),false);
 });
+test('longer same-room original sconce repair requires identical independently rederived stock mount',()=>{
+ const b={rooms:[{id:'reception',min:[1,1,1],max:[12,4,14]}],placements:[{at:[7,1,5],role:'furnishing',asset:'pack4:064',room:'reception',orientation:'north'},{at:[5,1,7],role:'wall',asset:'pack5:080'}],walkable:[],portals:[]};
+ const patch={at:[5,1,8],orientation:'south'};
+ assert.equal(workday.validInnSconceReceiving(b,0,patch),false);
+ assert.equal(workday.validInnSconceReceiving(b,0,patch,patch),true);
+ assert.equal(workday.validInnSconceReceiving(b,0,patch,{...patch,orientation:'north'}),false);
+ const blocked={...b,walkable:[patch.at]};assert.equal(workday.validInnSconceReceiving(blocked,0,patch,patch),false);
+});
