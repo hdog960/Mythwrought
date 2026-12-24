@@ -1,0 +1,295 @@
+{
+  "schema": "mythwrought.pixel.autonomous-stock-job.v1",
+  "startedUTC": "2026-12-24T16:26:04.537Z",
+  "model": "mythwrought-local-qwen:9b-16k",
+  "modelMs": 8305,
+  "facts": {
+    "schema": "mythwrought.pixel.authenticated-clerk-receiver.v1",
+    "source": {
+      "canonicalId": "r4:civic-hall:desert:large:02",
+      "sourceVersion": "08fe5fd19a154379db20d104e93e64ed72b12de2a82156a361f20df8922c1281",
+      "biome": "desert",
+      "placementSha256": "06cc0af97d89618b99ac88cb30bd7efe1ff739d593b5e1af7e8b0a10a781f4c1"
+    },
+    "classification": "town",
+    "role": "municipal-clerk",
+    "receiverPresent": false,
+    "admitted": false,
+    "geometryUnchanged": true,
+    "requiresActualJobProof": true,
+    "doors": [
+      {
+        "at": [
+          22,
+          1,
+          24
+        ],
+        "closure": null,
+        "cells": [
+          {
+            "at": [
+              22,
+              3,
+              24
+            ],
+            "role": "beam",
+            "asset": "base:wood",
+            "facing": "north"
+          }
+        ]
+      },
+      {
+        "at": [
+          38,
+          1,
+          23
+        ],
+        "closure": null,
+        "cells": [
+          {
+            "at": [
+              38,
+              3,
+              23
+            ],
+            "role": "beam",
+            "asset": "base:wood",
+            "facing": "north"
+          }
+        ]
+      },
+      {
+        "at": [
+          29,
+          1,
+          40
+        ],
+        "closure": null,
+        "cells": [
+          {
+            "at": [
+              29,
+              3,
+              40
+            ],
+            "role": "beam",
+            "asset": "base:wood",
+            "facing": "north"
+          }
+        ]
+      }
+    ],
+    "rooms": [
+      {
+        "kind": "meeting",
+        "access": [
+          24,
+          1,
+          25
+        ]
+      },
+      {
+        "kind": "administration",
+        "access": [
+          19,
+          1,
+          24
+        ]
+      },
+      {
+        "kind": "records-office",
+        "access": [
+          48,
+          1,
+          22
+        ]
+      },
+      {
+        "kind": "archives",
+        "access": [
+          32,
+          1,
+          44
+        ]
+      },
+      {
+        "kind": "hearing-room",
+        "access": [
+          46,
+          1,
+          37
+        ]
+      }
+    ]
+  },
+  "available": [
+    {
+      "id": "S1",
+      "seed": 1417612859,
+      "region": [
+        -2,
+        -6
+      ],
+      "center": [
+        -1221,
+        -4132
+      ]
+    },
+    {
+      "id": "S2",
+      "seed": 1417612859,
+      "region": [
+        1,
+        -7
+      ],
+      "center": [
+        1194,
+        -5040
+      ]
+    },
+    {
+      "id": "S3",
+      "seed": 1417612859,
+      "region": [
+        -6,
+        -4
+      ],
+      "center": [
+        -4292,
+        -2677
+      ]
+    },
+    {
+      "id": "S4",
+      "seed": 1417612859,
+      "region": [
+        -4,
+        6
+      ],
+      "center": [
+        -2601,
+        4986
+      ]
+    }
+  ],
+  "answer": {
+    "decision": "try",
+    "repair": "none",
+    "primary": "S1",
+    "fallback": "S3",
+    "reason": "receiver_present=false is the assignment; no source incompatibility exists to warrant a hold."
+  },
+  "head": "1cc123fb701b02ed2d5b1e5ef00ad39c249946df",
+  "proofState": "autonomous-job-verified-awaiting-owner-review",
+  "steps": [
+    {
+      "kind": "native",
+      "site": {
+        "id": "S1",
+        "seed": 1417612859,
+        "region": [
+          -2,
+          -6
+        ],
+        "center": [
+          -1221,
+          -4132
+        ]
+      },
+      "elapsedMs": 7485,
+      "status": 0,
+      "error": null
+    },
+    {
+      "kind": "native",
+      "site": {
+        "id": "S3",
+        "seed": 1417612859,
+        "region": [
+          -6,
+          -4
+        ],
+        "center": [
+          -4292,
+          -2677
+        ]
+      },
+      "elapsedMs": 13397,
+      "status": 0,
+      "error": null,
+      "nativeSha": "9683e7b04b6c000ef457e9811f31bc2f4b48dbcd3c9255d9aea8ac2e462d8b5a",
+      "companionSha": "c1f257fa3b4dce007f18b7060ca2e96ecba56ace8456a2195946ae5d4f78fbc7"
+    },
+    {
+      "kind": "exact-source-row",
+      "sha": "122263e8baa71cd4ba152ccd134bcd956295d4e5a06fc76cd5e33a108ea85c8d"
+    },
+    {
+      "kind": "route",
+      "pairPin": "ec3634e27305f36888ebd599ef56570da325acfb92cdc3156fbe2eb0027cef1d",
+      "roleRoute": 7
+    },
+    {
+      "kind": "candidate-only",
+      "candidateResult": {
+        "candidateVersions": 1,
+        "geometryReads": 1,
+        "decisionSha256": "acfc8c345d2f52abf1cc7ecf868e749b69be7b864d40aac9d2d4ee386b6e89d5"
+      }
+    },
+    {
+      "kind": "actual-workday-save-cold-typed-proof",
+      "reportSha": "6b7663f1dd4f1cecc5533208d95471382efeb3756fe2fdda852e5a212dcf95c7"
+    }
+  ],
+  "noExternalModelUsage": true,
+  "ownerVerificationPending": true,
+  "admitted": false,
+  "handoff": {
+    "schema": "mythwrought.resume-handoff.v1",
+    "kind": "job",
+    "id": "r4:civic-hall:desert:large:02",
+    "version": "08fe5fd19a154379db20d104e93e64ed72b12de2a82156a361f20df8922c1281",
+    "seed": 1417612859,
+    "site": "civ:surface-v1:1417612859:-6:-4",
+    "pair": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/DuetCivic-town-desert-large-02-Site1-pair.json",
+    "route": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/DuetCivic-town-desert-large-02-route-evidence.json",
+    "pairPin": "ec3634e27305f36888ebd599ef56570da325acfb92cdc3156fbe2eb0027cef1d",
+    "manifest": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PixelAuto-town-desert-large-02-1798129558049-sealed-manifest.json",
+    "seal": "2baa05c6a7a058da74a2b8d691b14bb8baec2c37d504f3c2247d221fe1be6437",
+    "out": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PixelAuto-town-desert-large-02-1798129558049-Installed",
+    "visual": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PixelAuto-town-desert-large-02-1798129558049-Visual",
+    "next": "Pixel autonomous actual job; independently review complete evidence before publication"
+  },
+  "completedUTC": "2026-12-24T16:28:48.665Z",
+  "proofResult": {
+    "scope": {
+      "site": "civ:surface-v1:1417612859:-6:-4",
+      "seed": 1417612859,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "plot": {
+      "canonicalId": "r4:civic-hall:desert:large:02",
+      "sourceVersion": "08fe5fd19a154379db20d104e93e64ed72b12de2a82156a361f20df8922c1281",
+      "origin": [
+        -4301,
+        14,
+        -2703
+      ],
+      "turns": 0
+    },
+    "source": {
+      "canonicalId": "r4:civic-hall:desert:large:02",
+      "sourceVersion": "08fe5fd19a154379db20d104e93e64ed72b12de2a82156a361f20df8922c1281",
+      "biome": "desert",
+      "placementSha256": "06cc0af97d89618b99ac88cb30bd7efe1ff739d593b5e1af7e8b0a10a781f4c1"
+    },
+    "reportSha256": "6b7663f1dd4f1cecc5533208d95471382efeb3756fe2fdda852e5a212dcf95c7",
+    "journalSha256": "d3a99ab92aef858a8dbb9f35e95c54991192739a17db86e90c65c9fd87b62b80",
+    "pairSha256": "ec3634e27305f36888ebd599ef56570da325acfb92cdc3156fbe2eb0027cef1d",
+    "manifestSha256": "2baa05c6a7a058da74a2b8d691b14bb8baec2c37d504f3c2247d221fe1be6437",
+    "verified": true,
+    "admitted": false
+  },
+  "visualSha": "b3a272f572f938aae49e18984395d0c8c28959ddee375c7e82e53be85160adae"
+}

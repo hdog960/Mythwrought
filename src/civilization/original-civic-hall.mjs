@@ -39,7 +39,8 @@ export const townCivicHallSources=Object.freeze([
  Object.freeze({"canonicalId":"r4:civic-hall:temperate:large:01","sourceVersion":"9817d37fd38cb821b2956541e313464f0e0db430bcad198025dbad14a9c1b181","biome":"temperate","placementSha256":"ff56ff7cb8eacf7b5a19a634039eb6a731fb5746032e602aff0dd1f074a047d6"}),
  Object.freeze({"canonicalId":"r4:civic-hall:mountain:large:01","sourceVersion":"952f13b247d863d107a42c01694bd65bd4086c26e7ccd7b462a8a121d7c01b3e","biome":"mountain","placementSha256":"7782964fe150ee5442a98c6a39b20d13abe3b1cdfb47ca1c202f49ea48b71acc"}),
  Object.freeze({"canonicalId":"r4:civic-hall:enchanted-forest:large:01","sourceVersion":"d387c3a7374004704549f278d822bda8ee06c6dec8fc482a1d5f4562db562e1b","biome":"enchanted-forest","placementSha256":"097055ce19006a91ea186d73c09c47c72d273b3d7fc576255d45b6ca8242da6e"}),
- Object.freeze({"canonicalId":"r4:civic-hall:temperate:large:02","sourceVersion":"f937e5e57499e8d7ea2b40d3600a41c2b0a143a33fa83c06c2fe2fa3f3797f44","biome":"temperate","placementSha256":"d3f207091709d60c89151dd62a125af888a46123d0b5217612ef3cc0278ee67f"})
+ Object.freeze({"canonicalId":"r4:civic-hall:temperate:large:02","sourceVersion":"f937e5e57499e8d7ea2b40d3600a41c2b0a143a33fa83c06c2fe2fa3f3797f44","biome":"temperate","placementSha256":"d3f207091709d60c89151dd62a125af888a46123d0b5217612ef3cc0278ee67f"}),
+ Object.freeze({"canonicalId":"r4:civic-hall:desert:large:02","sourceVersion":"08fe5fd19a154379db20d104e93e64ed72b12de2a82156a361f20df8922c1281","biome":"desert","placementSha256":"06cc0af97d89618b99ac88cb30bd7efe1ff739d593b5e1af7e8b0a10a781f4c1"})
 ]);
 const townSource=plot=>townCivicHallSources.find(s=>s.canonicalId===plot?.canonicalId&&s.sourceVersion===plot.sourceVersion&&plot.turns===0);
 const civicSizes=Object.freeze({village:['small','medium'],town:['large']});
