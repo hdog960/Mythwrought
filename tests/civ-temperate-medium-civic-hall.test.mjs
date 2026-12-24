@@ -105,3 +105,24 @@ test('medium Village custody reaches exact source loading and rejects a mislabel
  assert.equal(await readVillageCivicCustody(world,receipts,[],catalog,()=>true),null);assert.equal(loads,1,'exact medium source must reach authenticated blueprint loading');
  assert.equal(await readVillageCivicCustody(world,receipts,[],{...catalog,get:()=>({...entry,size:'small'})},()=>true),null);assert.equal(loads,1,'mislabeled source must not load');
 });
+
+test('Temperate small civic hall 02: the clerk walk crosses an open authored doorway, so no door adapter or fixture is added', () => {
+  const small = { canonicalId: 'r4:civic-hall:temperate:small:02',
+    sourceVersion: 'baf41ba77eb9c244ea21f6297c3245a4f493b82fd4cd61cf3b7b7201df529530', turns: 0 };
+  assert.deepEqual(villageCivicHallSources.filter(row => row.canonicalId === small.canonicalId),
+    [{ canonicalId: small.canonicalId, sourceVersion: small.sourceVersion, biome: 'temperate',
+      placementSha256: 'f3ac3693ece5f6d20cb6ecbe714a6cd8da5a01e10466cba36fdcd6ad498d2b67' }]);
+  const blueprint = JSON.parse(readFileSync(new URL('../docs/developer-checkpoints/evidence/2026-12-24/civic-hall-temperate-small-02/' +
+    small.sourceVersion + '.json', import.meta.url)));
+  assert.equal(sha(blueprint), small.sourceVersion);
+  const { overlay, placement } = originalInstitutionPlacement(blueprint, small.sourceVersion);
+  assert.equal(sha(placement), '0becd3cf256744daeb7a3c64ad6ff9e615fc8e52b3e96117f28ef73119179829');
+  const door = blueprint.openings.filter(opening => opening.kind === 'door');
+  assert.deepEqual(door, [{ kind: 'door', at: [16, 1, 13], facing: 'east' }]);
+  // Nothing authored stands in the doorway (no panel, no planned closure), so no fitter or closure applies.
+  assert.equal(overlay.staticPlacements.filter(c => c.at[0] === 16 && c.at[2] === 13 && c.at[1] >= 1 && c.at[1] <= 3).length, 0);
+  const walk = new Set(blueprint.navigation.filter(n => n.mode === 'walk').map(n => n.at.join(',')));
+  const course = [...Array(9)].map((_, i) => [23 - i, 1, 13]).concat([[15, 1, 14], [14, 1, 14]]);
+  assert.deepEqual([course[0], course.at(-1)], ['administration', 'meeting'].map(kind => blueprint.spaces.find(s => s.kind === kind).access));
+  assert(course.every(point => walk.has(point.join(','))) && course.some(point => point.join(',') === '16,1,13'));
+});
