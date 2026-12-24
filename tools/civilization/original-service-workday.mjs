@@ -430,6 +430,17 @@ export function validInnSconceReceiving(blueprint,index,patch,derivedPatch){
   const support=[at[0]-facing[0],at[1],at[2]-facing[1]];
   return blueprint.placements.some(p=>p.at.join()===support.join()&&p.role==='wall');
 }
+// Only a real native-derived variant of the exact unassigned authored
+// furnishing may be added. This never changes position, orientation or asset.
+export function validInnNativePack5VariantReceiving(blueprint,index,patch,derivedPatch){
+  const original=blueprint?.placements?.[index];
+  if(blueprint?.category!=='inn'||original?.role!=='furnishing'||!/^pack5:\d{3}$/.test(original.asset)||
+     original.occupancy?.kind!=='unresolved'||original.variant!==undefined||!patch||
+     Object.keys(patch).join()!=='variant'||typeof patch.variant!=='string'||
+     JSON.stringify(patch)!==JSON.stringify(derivedPatch))return false;
+  try{return resolveManualFivePackAsset(original.asset,{orientation:original.orientation??'north',variant:patch.variant}).sourcePack===5;}
+  catch{return false;}
+}
 export function verifiedInnNativeEvidence(evidence,blueprint){
   const r=evidence?.reception,rooms=evidence?.rooms,coord=p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite);
   const valid=Boolean(evidence?.category==='inn'&&evidence.state==='native-compatible'&&r&&coord(r.fixture?.at)&&coord(r.publicCell)&&

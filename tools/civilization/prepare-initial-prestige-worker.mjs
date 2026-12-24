@@ -1,5 +1,5 @@
 import {authoredBareRecessFacing,isOpenRecess,openRecessPlacement} from './open-hearth-recess.mjs';
-import {verifiedInnNativeEvidence,validInnSconceReceiving,validInnRestoredJambReceiving} from './original-service-workday.mjs';
+import {verifiedInnNativeEvidence,validInnSconceReceiving,validInnRestoredJambReceiving,validInnNativePack5VariantReceiving} from './original-service-workday.mjs';
 // Run one detached first-building + real paving pair. No world writes or site grants.
 import assert from 'node:assert/strict';
 import {isDeepStrictEqual} from 'node:util';
@@ -215,7 +215,13 @@ async function pendingSource(subject=source) {
       }
       assert(validInnSconceReceiving(blueprint,i,patch,nativeDerivedOverrides.get(i)),'unverified original sconce mount');continue;
     }
-    if(staffedInn&&cell?.role==='door'){
+    if(staffedInn&&cell?.role==='furnishing'&&cell.asset?.startsWith('pack5:')){
+      if(!nativeDerivedOverrides){
+        const {auditM1PhysicalSources}=await import(pathToFileURL(resolve(builder,'src/building-pool/roadmap-1a/m1-physical-sources.mjs')));
+        nativeDerivedOverrides=new Map(nativeHearthOverlay(blueprint,{buildHearthsDoorSuccessor,auditM1PhysicalSources}).overrides);
+      }
+      assert(validInnNativePack5VariantReceiving(blueprint,i,patch,nativeDerivedOverrides.get(i)),'unverified native inn furnishing variant');continue;
+    }    if(staffedInn&&cell?.role==='door'){
       const received=prepareHearthDoorFixtureInput(blueprint,evidence.row.fixtureOverrides);
       const restored=buildHearthsDoorSuccessor(received);
       assert(validInnRestoredJambReceiving(blueprint,i,patch,restored),'unverified restored inn jamb');continue;

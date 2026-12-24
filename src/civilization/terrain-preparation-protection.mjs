@@ -284,6 +284,16 @@ export function inspectSnowHillCutCell(world, at, options) {
   return inspectNaturalCell(world, at, 'cut', options, isOrdinarySolid, undefined, false, true);
 }
 
+// Ordinary Prestige receiving shares the Snow hill's exact native-cap
+// provenance check; this is not generic permission to cut district claims.
+// The established cave-adjacent proof remains available for genuine cave cells.
+export function inspectPrestigeSiteCutCell(world,site,at,options) {
+  if(site?.biome==='snow'&&settlementBiomeAt(at[0],at[2],world.seed)==='snow'){
+    const snow=inspectSnowHillCutCell(world,at,options);
+    if(snow.ok)return snow;
+  }
+  return inspectPrestigeOrdinaryCaveAdjacentCut(world,at,options);
+}
 /** Only a Snow hill fill's non-target neighbors may be proven ordinary
  * current Snow ground over absent legacy tree ownership. Fill itself is AIR. */
 export function inspectSnowHillFillCell(world, at, options) {

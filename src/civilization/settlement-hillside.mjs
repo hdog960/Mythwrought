@@ -18,7 +18,7 @@ import { planPrestigeBearingGap, prestigeBearingGapView, planPrestigeAdjacentCav
 import { settlementFootingContacts } from './settlement-footing-fills.mjs';
 import { maxSettlementFootprintCuts } from './settlement-footprint-cuts.mjs';
 import { readSettlementPlotBearing, settlementBiomeAt, settlementCellProtected } from './site-discovery.mjs';
-import { inspectTemperateGrove, inspectTemperateGroveBatch, inspectTerrainPreparationCell, inspectPrestigeOrdinaryCaveAdjacentCut } from './terrain-preparation-protection.mjs';
+import { inspectTemperateGrove, inspectTemperateGroveBatch, inspectTerrainPreparationCell, inspectPrestigeSiteCutCell } from './terrain-preparation-protection.mjs';
 import { maxPrestigeBrushEdits } from './prestige-hill-brush.mjs';
 import { planGeneratedTreeClearance, generatedTreeClearanceView, maxGeneratedTreeClearanceCells } from './prestige-generated-trees.mjs';
 import {planSnowTreeClearance} from './prestige-snow-bearing.mjs';
@@ -481,7 +481,7 @@ function prepareHillsideReceiverCore({ world, site, catalog, blueprint, canonica
     if (count > (footprint ? maxPrestigeTerrainCutDepth : maxSettlementTerrainCutDepth) ||
         (kind === 'interior' ? ++interiorCount > (footprint?prestigeFootprintCutBudget(contract):maxSettlementFootprintCuts) : ++laneCount > maxSettlementEntranceCuts))
       return fail('hillside-cut-budget', at);
-    const check = prestige ? inspectPrestigeOrdinaryCaveAdjacentCut(world,[px,py,pz],{reservedAt,knownEmptyOwners}) : inspectTerrainPreparationCell(world, [px, py, pz], 'cut', { reservedAt, knownEmptyOwners });
+    const check = prestige ? inspectPrestigeSiteCutCell(world,site,[px,py,pz],{reservedAt,knownEmptyOwners}) : inspectTerrainPreparationCell(world, [px, py, pz], 'cut', { reservedAt, knownEmptyOwners });
     if (!check.ok) return { ...fail('protected-cut', at), protection: check.reason,
       ...(preflight && { observedAt: check.at }) };
     cuts.set(key, { at, material: check.material });
