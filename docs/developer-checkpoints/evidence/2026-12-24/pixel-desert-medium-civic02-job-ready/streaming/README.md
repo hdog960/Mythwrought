@@ -1,0 +1,1 @@
+Whole-source residency is verified across actual grounded rendered viewpoints. Retains dry front visible-ray, exact source, stable chunks and gameplay/save/offline checks.\n

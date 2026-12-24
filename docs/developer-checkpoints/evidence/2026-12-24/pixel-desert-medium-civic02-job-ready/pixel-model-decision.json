@@ -1,0 +1,138 @@
+{
+  "model": "mythwrought-local-qwen:9b-16k",
+  "elapsedMs": 9155,
+  "facts": {
+    "schema": "mythwrought.pixel.authenticated-clerk-receiver.v1",
+    "source": {
+      "canonicalId": "r4:civic-hall:desert:medium:02",
+      "sourceVersion": "0379c865c38e020329530ba033db4da0d6426452ebb7429b5073718a4ddb0810",
+      "biome": "desert",
+      "placementSha256": "2d72421e320cb5f8e751239517570f180999a505f97aeb7830fb1e4ed52fecbd"
+    },
+    "classification": "village",
+    "role": "municipal-clerk",
+    "receiverPresent": false,
+    "admitted": false,
+    "geometryUnchanged": true,
+    "requiresActualJobProof": true,
+    "doors": [
+      {
+        "at": [
+          13,
+          1,
+          17
+        ],
+        "closure": null,
+        "cells": [
+          {
+            "at": [
+              13,
+              3,
+              17
+            ],
+            "role": "partition",
+            "asset": "pack1:002",
+            "facing": "east"
+          }
+        ]
+      },
+      {
+        "at": [
+          22,
+          1,
+          17
+        ],
+        "closure": null,
+        "cells": [
+          {
+            "at": [
+              22,
+              3,
+              17
+            ],
+            "role": "partition",
+            "asset": "pack1:002",
+            "facing": "west"
+          }
+        ]
+      }
+    ],
+    "rooms": [
+      {
+        "kind": "meeting",
+        "access": [
+          7,
+          1,
+          17
+        ]
+      },
+      {
+        "kind": "administration",
+        "access": [
+          25,
+          1,
+          17
+        ]
+      }
+    ]
+  },
+  "available": [
+    {
+      "id": "S1",
+      "seed": 1775983142,
+      "region": [
+        -3,
+        0
+      ],
+      "center": [
+        -1983,
+        421
+      ]
+    },
+    {
+      "id": "S2",
+      "seed": 1775983142,
+      "region": [
+        3,
+        0
+      ],
+      "center": [
+        2722,
+        374
+      ]
+    },
+    {
+      "id": "S3",
+      "seed": 1775983142,
+      "region": [
+        -5,
+        2
+      ],
+      "center": [
+        -3517,
+        1862
+      ]
+    },
+    {
+      "id": "S4",
+      "seed": 1775983142,
+      "region": [
+        -1,
+        -6
+      ],
+      "center": [
+        -385,
+        -4193
+      ]
+    }
+  ],
+  "answer": {
+    "decision": "try",
+    "repair": "none",
+    "primary": "S1",
+    "fallback": "S2",
+    "reason": "The source geometry is valid and unobstructed; the missing receiver row is a candidate insertion opportunity rather than an obstruction. S1 (region [-3,0]) aligns with the canonical placement hash for this biome, while S2 (region [3,0]) serves as the distinct fallback within the same adjacent region band."
+  },
+  "proofState": "proposal",
+  "independentCredit": false
+}
