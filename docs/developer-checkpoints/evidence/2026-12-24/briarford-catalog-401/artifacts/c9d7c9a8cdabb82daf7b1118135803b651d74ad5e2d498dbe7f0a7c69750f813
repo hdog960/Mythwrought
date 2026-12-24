@@ -1,0 +1,387 @@
+{
+  "ok": true,
+  "metrics": {
+    "poses": 10,
+    "columns": 3737,
+    "bearingRequests": 308933,
+    "supported": 9,
+    "scored": 14,
+    "checks": 11,
+    "waterColumns": 5533,
+    "refusals": {
+      "surface": 6,
+      "unsupported-cut-column": 2,
+      "known-contact-conflict": 1
+    },
+    "detour": {
+      "natural": 0,
+      "scored": 0,
+      "checks": 0
+    },
+    "coarseParcelRefusals": 7242,
+    "coarseParcelSurvivors": 2167,
+    "sampleRefusals": [
+      {
+        "at": [
+          2097,
+          -1395
+        ],
+        "reason": "no-bearing"
+      },
+      {
+        "at": [
+          2097,
+          -1392
+        ],
+        "reason": "no-bearing"
+      },
+      {
+        "at": [
+          2094,
+          -1398
+        ],
+        "reason": "no-bearing"
+      },
+      {
+        "at": [
+          2094,
+          -1386
+        ],
+        "reason": "no-bearing"
+      }
+    ],
+    "sampledColumns": 910,
+    "sampleSurvivors": 2078,
+    "sparseRankedPoses": 2167,
+    "sparseUnvisitedPoses": 0,
+    "supportSamples": [
+      {
+        "x": 2138,
+        "z": -1467,
+        "min": 2,
+        "max": 11,
+        "front": 9,
+        "landing": 10,
+        "lowest": 9,
+        "highest": 10
+      },
+      {
+        "x": 2139,
+        "z": -1467,
+        "min": 7,
+        "max": 11,
+        "front": 9,
+        "landing": 10,
+        "lowest": 9,
+        "highest": 10
+      },
+      {
+        "x": 2100,
+        "z": -1420,
+        "min": 6,
+        "max": 9,
+        "front": 7,
+        "landing": 7,
+        "lowest": 6,
+        "highest": 7
+      }
+    ],
+    "rankMs": 738,
+    "caveRepairColumns": 20,
+    "brushHintColumns": 4,
+    "rankTranches": 3,
+    "receiverMs": 4151,
+    "stockRefusals": [
+      {
+        "pose": {
+          "origin": [
+            2140,
+            10,
+            -1467
+          ],
+          "turns": 0
+        },
+        "reason": "Upper section exceeds inherited 864 KiB budget",
+        "sectionKey": "sky:135,-91,0",
+        "renderFailure": {
+          "scope": {
+            "site": "civ:surface-v1:1417612859:2:-2",
+            "seed": 1417612859,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "original": {
+            "canonicalId": "r1:farm-barn:temperate:small:004",
+            "sourceVersion": "e6e9d687e395627d1c4e886fecca259462c2802330c2d12fb36da454afce5e49"
+          },
+          "pose": {
+            "origin": [
+              2140,
+              10,
+              -1467
+            ],
+            "turns": 0
+          },
+          "beforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+          "planSha256": "b41869d129933fdee2b30ca7cc28a01e326126aee9bd6298e87b27b78f8b6191",
+          "sectionKey": "sky:135,-91,0",
+          "phase": "section-resident",
+          "bytes": 911244,
+          "cap": 884736
+        }
+      },
+      {
+        "pose": {
+          "origin": [
+            2140,
+            10,
+            -1468
+          ],
+          "turns": 0
+        },
+        "reason": "Upper section exceeds inherited 864 KiB budget",
+        "sectionKey": "sky:135,-91,0",
+        "renderFailure": {
+          "scope": {
+            "site": "civ:surface-v1:1417612859:2:-2",
+            "seed": 1417612859,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "original": {
+            "canonicalId": "r1:farm-barn:temperate:small:004",
+            "sourceVersion": "e6e9d687e395627d1c4e886fecca259462c2802330c2d12fb36da454afce5e49"
+          },
+          "pose": {
+            "origin": [
+              2140,
+              10,
+              -1468
+            ],
+            "turns": 0
+          },
+          "beforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+          "planSha256": "b6bebe22dd9492632ed0a8d5bbcf94cb00bf7235e9e6ddcf0e63af135305d8ff",
+          "sectionKey": "sky:135,-91,0",
+          "phase": "section-resident",
+          "bytes": 909372,
+          "cap": 884736
+        }
+      }
+    ],
+    "firstRefusal": {
+      "pose": {
+        "origin": [
+          2140,
+          9,
+          -1467
+        ],
+        "turns": 0
+      },
+      "approach": [
+        [
+          2163,
+          10,
+          -1468
+        ],
+        [
+          2163,
+          10,
+          -1469
+        ],
+        [
+          2163,
+          10,
+          -1470
+        ]
+      ],
+      "reason": "surface"
+    }
+  },
+  "planSha256": "332fb765884cbe54b2a8cb3484e4fc0ce40949e2716f11da7cb307573cce04a5",
+  "renderFailureWitnesses": [
+    {
+      "schema": "mythwrought.prestige-render-refusal.v1",
+      "scope": {
+        "site": "civ:surface-v1:1417612859:2:-2",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "original": {
+        "canonicalId": "r1:farm-barn:temperate:small:004",
+        "sourceVersion": "e6e9d687e395627d1c4e886fecca259462c2802330c2d12fb36da454afce5e49"
+      },
+      "pose": {
+        "origin": [
+          2140,
+          10,
+          -1467
+        ],
+        "turns": 0
+      },
+      "beforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+      "planSha256": "b41869d129933fdee2b30ca7cc28a01e326126aee9bd6298e87b27b78f8b6191",
+      "sectionKey": "sky:135,-91,0",
+      "phase": "section-resident",
+      "bytes": 911244,
+      "cap": 884736,
+      "hostInputsSha256": "4e86bf8886d2fe76e0ff3661ecefc8588ea30f0c4101b26ac52563940f09afcb",
+      "rendererClosureSha256": "3ea308c4d9f3e2efc1f4dbc95be14a552c9c46cf3360d52c6cf27e02c7584b5c",
+      "advisoryOnly": false,
+      "catalogAuthority": false,
+      "placementAuthority": false
+    },
+    {
+      "schema": "mythwrought.prestige-render-refusal.v1",
+      "scope": {
+        "site": "civ:surface-v1:1417612859:2:-2",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "original": {
+        "canonicalId": "r1:farm-barn:temperate:small:004",
+        "sourceVersion": "e6e9d687e395627d1c4e886fecca259462c2802330c2d12fb36da454afce5e49"
+      },
+      "pose": {
+        "origin": [
+          2140,
+          10,
+          -1468
+        ],
+        "turns": 0
+      },
+      "beforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+      "planSha256": "b6bebe22dd9492632ed0a8d5bbcf94cb00bf7235e9e6ddcf0e63af135305d8ff",
+      "sectionKey": "sky:135,-91,0",
+      "phase": "section-resident",
+      "bytes": 909372,
+      "cap": 884736,
+      "hostInputsSha256": "4e86bf8886d2fe76e0ff3661ecefc8588ea30f0c4101b26ac52563940f09afcb",
+      "rendererClosureSha256": "3ea308c4d9f3e2efc1f4dbc95be14a552c9c46cf3360d52c6cf27e02c7584b5c",
+      "advisoryOnly": false,
+      "catalogAuthority": false,
+      "placementAuthority": false
+    }
+  ],
+  "pendingIntrinsic": {
+    "sha256": "3a041e61b6a0340cd3b5da4711714608993027301c921a6bddafd3e3ba12af9f",
+    "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "settlement": "village"
+  },
+  "pairSha256": "24c8239a5ce017d203cfee47a2304696a401baadc3e9b8a7dfc7e5dc19e89b1e",
+  "proposal": {
+    "kind": "mythwrought.settlement-prestige.v1",
+    "scope": {
+      "site": "civ:surface-v1:1417612859:2:-2",
+      "seed": 1417612859,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "beforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+    "original": {
+      "canonicalId": "r1:farm-barn:temperate:small:004",
+      "sourceVersion": "e6e9d687e395627d1c4e886fecca259462c2802330c2d12fb36da454afce5e49"
+    },
+    "pose": {
+      "origin": [
+        2100,
+        8,
+        -1427
+      ],
+      "turns": 0
+    },
+    "road": {
+      "route": [
+        [
+          2123,
+          8,
+          -1430
+        ],
+        [
+          2123,
+          8,
+          -1431
+        ],
+        [
+          2123,
+          8,
+          -1432
+        ],
+        [
+          2123,
+          8,
+          -1433
+        ],
+        [
+          2123,
+          8,
+          -1434
+        ]
+      ],
+      "cells": [
+        {
+          "at": [
+            2123,
+            7,
+            -1431
+          ],
+          "prior": 1,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            2123,
+            7,
+            -1432
+          ],
+          "prior": 1,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            2123,
+            7,
+            -1433
+          ],
+          "prior": 1,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        }
+      ]
+    },
+    "approach": [
+      [
+        2123,
+        8,
+        -1428
+      ],
+      [
+        2123,
+        8,
+        -1429
+      ],
+      [
+        2123,
+        8,
+        -1430
+      ]
+    ]
+  },
+  "inputSha256": "39d5bf1abfc8c738e6fea27a418c55881f260d58bb993f7fceb6d0dc04e882d2",
+  "beforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+  "source": {
+    "canonicalId": "r1:farm-barn:temperate:small:004",
+    "sourceVersion": "e6e9d687e395627d1c4e886fecca259462c2802330c2d12fb36da454afce5e49",
+    "placementContractSha256": "66bb2e89798e60136db1edcfb1015ee1921ea5523c0fd0b2b45812c3ff8ede0f"
+  },
+  "siteSha256": "5f7f9caff8539a9932d9c43b94bbb1a979cd5d9edde900f4e7ef3d415a9c5371",
+  "sourceUnchanged": true,
+  "milliseconds": 16331,
+  "authority": "detached-only",
+  "admitted": false
+}
