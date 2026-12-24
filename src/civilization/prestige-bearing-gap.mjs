@@ -4,7 +4,7 @@ import {PHYSICAL_MIN_Y,PHYSICAL_MAX_Y} from '../world-height.mjs';
 import {isCandidateGeologyMaterial} from '../living-underworld/protected-entrance-envelope.mjs';
 import {mountainV8Material} from '../manual-biomes/mountain-v8-materials.mjs';
 import {readSettlementPlotBearing,settlementCellProtected} from './site-discovery.mjs';
-import {inspectPrestigeOrdinaryCaveFill,isPrestigeOrdinaryCaveStoneShelf} from './terrain-preparation-protection.mjs';
+import {inspectPrestigeOrdinaryCaveFill,inspectPrestigeOrdinaryCaveAdjacentCut,isPrestigeOrdinaryCaveStoneShelf} from './terrain-preparation-protection.mjs';
 import {previewSettlementFootingFills} from './settlement-footing-fills.mjs';
 const solid=id=>id!==BLOCK.AIR&&(isCandidateGeologyMaterial(id)||[262,263,264].includes(id)||mountainV8Material(id)?.terrain===true);
 /** Read-only repair of a natural solid cap over a shallow ordinary cave.
@@ -129,7 +129,7 @@ export function inspectPrestigeCaveFoundationColumn(world,site,column,{reservedA
     maxDepth<1||maxDepth>10||toYExclusive<=fromY||toYExclusive-fromY>maxDepth||
     base?.generationProfile?.generator!=='mythwrought-world-ascension-v120'||base.authoredTerrain)return null;
   const bearing=readSettlementPlotBearing(world,x,z,site.biome);
-  if(bearing?.topY!==bottom[1]||bearing.id!==BLOCK.STONE||reservedAt(...bottom)!==false)return null;
+  if(bearing?.topY!==bottom[1]||bearing.water||reservedAt(...bottom)!==false)return null;
   const district=base.liveDistrictAt(x,z);
   if(!Array.isArray(district?.caves)||district.seed!==base.seed)return null;
   const exact=(at,expected)=>{
@@ -138,7 +138,17 @@ export function inspectPrestigeCaveFoundationColumn(world,site,column,{reservedA
       district.caveMaterialAt?.(...at,raw)===expected&&district.get(...at,raw)===expected&&
       base.naturalAndLandmarkBlock(...at)===expected&&world.get(...at)===expected;
   };
-  if(!exact(bottom,BLOCK.STONE)||!exact(mouth,BLOCK.AIR))return null;
+  const carved=bearing.id===BLOCK.STONE&&exact(bottom,BLOCK.STONE)&&exact(mouth,BLOCK.AIR);
+  // A normal open-air footing beside an authenticated cave may have the same
+  // false neighbor refusal. The stock cut inspector can prove the existing
+  // bearing is unowned ordinary geology without actually cutting it.
+  const mouthRaw=baseBlock(...mouth,base.seed);
+  const ordinary=mouthRaw===BLOCK.AIR&&base.legacyBlockAt(...mouth)===BLOCK.AIR&&
+    district.caveMaterialAt?.(...mouth,mouthRaw)===BLOCK.AIR&&district.get(...mouth,mouthRaw)===BLOCK.AIR&&
+    base.naturalAndLandmarkBlock(...mouth)===BLOCK.AIR&&world.get(...mouth)===BLOCK.AIR&&
+    base.naturalAndLandmarkBlock(...bottom)===bearing.id&&world.get(...bottom)===bearing.id&&
+    inspectPrestigeOrdinaryCaveAdjacentCut(world,bottom,{reservedAt,knownEmptyOwners}).ok;
+  if(!carved&&!ordinary)return null;
   for(let a=x-1;a<=x+1;a++)for(let b=z-1;b<=z+1;b++)for(let y=Math.min(0,fromY-maxDepth-1);y<=PHYSICAL_MAX_Y;y++){
     const mat=world.get(a,y,b);
     if(!Number.isSafeInteger(mat)||mat===76||world.getPack2State?.(a,y,b)?.id===76)return null;
