@@ -1,0 +1,430 @@
+{
+  "source": "r1:bathhouse:temperate:small:002",
+  "sourceVersion": "131e106dc1e6500ad141e1fa3ab21fe09fe83fcf66f95e9ffca11355e2c3d0a7",
+  "scope": {
+    "site": "civ:surface-v1:1518278573:-2:7",
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:bathhouse:temperate:small:002",
+    "sourceVersion": "131e106dc1e6500ad141e1fa3ab21fe09fe83fcf66f95e9ffca11355e2c3d0a7",
+    "origin": [
+      -1230,
+      5,
+      5613
+    ],
+    "turns": 0
+  },
+  "manifestSha256": "1d721fc2bec0da8914c195e55e2ac138d8ea253ccdf160b24495d8e8960782f3",
+  "pairSha256": "43a8ff4a2e1a4d9d638847f466491797f8ac1a5f8f32abbb5a311e4f706fdfcc",
+  "candidateOnly": true,
+  "admitted": false,
+  "errors": [],
+  "steps": [
+    {
+      "phase": "exact site banks and road loaded",
+      "elapsedMs": 41337
+    },
+    {
+      "phase": "full original facade rendered in same installed session",
+      "elapsedMs": 41963
+    },
+    {
+      "phase": "real exterior and outside service negative",
+      "elapsedMs": 42664
+    },
+    {
+      "phase": "actual entry and authored visitor route reached",
+      "elapsedMs": 44641
+    },
+    {
+      "phase": "actual grounded bath attendant served visitor",
+      "elapsedMs": 45099
+    },
+    {
+      "phase": "normal Settings Save verified worker and landmark",
+      "elapsedMs": 45568
+    },
+    {
+      "phase": "stopped-origin cold recovered exact worker, visit and six banks",
+      "elapsedMs": 65609
+    }
+  ],
+  "expectedVisitor": [
+    -1215.5,
+    6,
+    5617.5
+  ],
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:55792",
+    "profileAbsentMs": 1798074240254,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798074240657,
+        "requests": [
+          {
+            "requestId": "C617B6292872997CD1253D7EE2874D53",
+            "method": "GET",
+            "url": "http://127.0.0.1:55792/preboot",
+            "ms": 1798074240664
+          },
+          {
+            "requestId": "B1EE3107D43EB20622A5A36BCD6E6E8C",
+            "method": "GET",
+            "url": "http://127.0.0.1:55792/?alpha-preview",
+            "ms": 1798074261156
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "C617B6292872997CD1253D7EE2874D53",
+            "url": "http://127.0.0.1:55792/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798074240670
+          },
+          {
+            "requestId": "B1EE3107D43EB20622A5A36BCD6E6E8C",
+            "url": "http://127.0.0.1:55792/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798074261159
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:55792/preboot",
+            "ms": 1798074240672
+          },
+          {
+            "url": "http://127.0.0.1:55792/?alpha-preview",
+            "ms": 1798074261161
+          }
+        ],
+        "closedMs": 1798074286001,
+        "sessions": [
+          {
+            "name": "Session_13442547843006290",
+            "bytes": 12309,
+            "sha256": "891592c9958ce1247dbcf7bdc249a87a48a90e50d8efdd4af6cdb9439640d52c",
+            "createdMs": 1798074243006.032,
+            "modifiedMs": 1798074285847.9294,
+            "visits": [
+              "http://127.0.0.1:55792/preboot",
+              "http://127.0.0.1:55792/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798074286328,
+        "requests": [
+          {
+            "requestId": "55854C14D7C159D41D48AE23B33AAE68",
+            "method": "GET",
+            "url": "http://127.0.0.1:55792/?alpha-preview",
+            "ms": 1798074286334
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "55854C14D7C159D41D48AE23B33AAE68",
+            "url": "http://127.0.0.1:55792/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798074286350
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:55792/?alpha-preview",
+            "ms": 1798074286352
+          }
+        ],
+        "closedMs": 1798074305856,
+        "sessions": [
+          {
+            "name": "Session_13442547843006290",
+            "bytes": 12309,
+            "sha256": "891592c9958ce1247dbcf7bdc249a87a48a90e50d8efdd4af6cdb9439640d52c",
+            "createdMs": 1798074243006.032,
+            "modifiedMs": 1798074285847.9294,
+            "visits": [
+              "http://127.0.0.1:55792/preboot",
+              "http://127.0.0.1:55792/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442547888707024",
+            "bytes": 10420,
+            "sha256": "a764c0033c2bcc419ecf95dfd650c5cc795d26cafdbd654dc9adbd3e4dea0b8f",
+            "createdMs": 1798074288706.2532,
+            "modifiedMs": 1798074305718.1357,
+            "visits": [
+              "http://127.0.0.1:55792/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "e551188cfc0ea5f195a2230a09c3cf87287fea17b03b97c25c45277f904bc98e"
+      }
+    ]
+  },
+  "warmOwners": {
+    "receipt": {
+      "placementSha256": "6daf0ff1e3a9ff8ee663bac893fb43757bbb046373afdfd8f5a13914ae0fa13c",
+      "pavedStageSha256": "150cf14a6f1948930b831e2f2318341ece25e25735f32f037a0e23110c5803cb",
+      "plots": [
+        {
+          "canonicalId": "r1:bathhouse:temperate:small:002",
+          "sourceVersion": "131e106dc1e6500ad141e1fa3ab21fe09fe83fcf66f95e9ffca11355e2c3d0a7",
+          "origin": [
+            -1230,
+            5,
+            5613
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "banks": {
+      "base": "6129613200e425909af7aba348c1eed550399f80fa9a12cc18305c1caff5a17a",
+      "profile": "3251de0364efce7bc3113da8bb56c88bc386fc9007f35816747bc685905c0501",
+      "pack2": "0b6b2c47169f28f30b510c299a25adeeb6e5e2097cf31848e3209ba76d8fd05e",
+      "manual14": "5193433bef8c188d33446734f71fbfb0161754099a35be6d0c865cb664fca275",
+      "pack5": "a51f5d465a696661782557b82c25610c06b3cecda229fa67d7caaa2b50e2dc9e",
+      "pack3": "47d063e8f1936a085849039bbba542f8f88c534bd2748721894abb7cc4a8136a"
+    }
+  },
+  "phase": "stopped-origin cold recovered exact worker, visit and six banks",
+  "facade": "21e43edac48616732377752b1af074732a442c3af201be79000194830d9ac3a6",
+  "facadeSeat": [
+    -1217,
+    13,
+    5591
+  ],
+  "exterior": "b9cc89f8dd0d2071d43822e98577b338a158e0cbac3a4065f7e0a1b57ddaa11b",
+  "visitorWalk": {
+    "completed": [
+      {
+        "point": [
+          -1216.5,
+          5,
+          5611.5
+        ],
+        "reached": {
+          "x": -1216.5,
+          "z": 5611.421029122565,
+          "feet": 4.999990054135309,
+          "yaw": 0,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -1216.5,
+          5,
+          5612.5
+        ],
+        "reached": {
+          "x": -1216.5,
+          "z": 5612.411389537944,
+          "feet": 4.999990054135309,
+          "yaw": 0,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -1216.5,
+          6,
+          5614.5
+        ],
+        "reached": {
+          "x": -1216.5,
+          "z": 5614.394417193109,
+          "feet": 6.000626772885309,
+          "yaw": 0,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -1216.5,
+          6,
+          5615.5
+        ],
+        "reached": {
+          "x": -1216.5,
+          "z": 5615.385942188859,
+          "feet": 6.000626772885309,
+          "yaw": 0,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -1215.5,
+          6,
+          5615.5
+        ],
+        "reached": {
+          "x": -1215.5861290617852,
+          "z": 5615.52564357679,
+          "feet": 6.000626772885309,
+          "yaw": 1.8117222782539917,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -1215.5,
+          6,
+          5616.5
+        ],
+        "reached": {
+          "x": -1215.4706517057816,
+          "z": 5616.399181444505,
+          "feet": 6.000626772885309,
+          "yaw": -0.24680809664606385,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -1215.5,
+          6,
+          5617.5
+        ],
+        "reached": {
+          "x": -1215.5061261931928,
+          "z": 5617.384593762406,
+          "feet": 6.000626772885309,
+          "yaw": 0.04265659183125054,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        }
+      }
+    ]
+  },
+  "worker": {
+    "id": "civ:surface-v1:1518278573:-2:7:wrenstep-bath-attendant:bath-attendant",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "attend-spa-route-card",
+    "restored": false,
+    "actor": {
+      "id": "mob-p3xz8t-1",
+      "position": [
+        -1216.5,
+        6,
+        5618.585562304793
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "action": "Use the bathing court",
+  "liveLandmark": {
+    "id": "civ_-2_7_wrenstep-bath-attendant",
+    "kind": "institution",
+    "x": -1215.5,
+    "y": 6,
+    "z": 5617.5,
+    "label": "Wrenstep Reed-Braid Bath Gallery"
+  },
+  "interior": "36d5abb831a41f54f926735cc5e64e60cba5b9841c428856dcdea18c6402810f",
+  "saved": {
+    "workday": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"civ:surface-v1:1518278573:-2:7:wrenstep-bath-attendant:bath-attendant\\\",\\\"placement\\\":\\\"6daf0ff1e3a9ff8ee663bac893fb43757bbb046373afdfd8f5a13914ae0fa13c\\\",\\\"movement\\\":{\\\"shift\\\":0,\\\"waypoint\\\":1,\\\"wait\\\":2.2666666666666684,\\\"position\\\":[-1216.5,6,5618.585562304793]}}\",\"checksum\":\"f586b0f4\"}",
+    "landmark": {
+      "id": "civ_-2_7_wrenstep-bath-attendant",
+      "kind": "institution",
+      "x": -1215.5,
+      "y": 6,
+      "z": 5617.5,
+      "label": "Wrenstep Reed-Braid Bath Gallery"
+    }
+  },
+  "originClosed": "ECONNREFUSED",
+  "coldOwners": {
+    "receipt": {
+      "placementSha256": "6daf0ff1e3a9ff8ee663bac893fb43757bbb046373afdfd8f5a13914ae0fa13c",
+      "pavedStageSha256": "150cf14a6f1948930b831e2f2318341ece25e25735f32f037a0e23110c5803cb",
+      "plots": [
+        {
+          "canonicalId": "r1:bathhouse:temperate:small:002",
+          "sourceVersion": "131e106dc1e6500ad141e1fa3ab21fe09fe83fcf66f95e9ffca11355e2c3d0a7",
+          "origin": [
+            -1230,
+            5,
+            5613
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "banks": {
+      "base": "6129613200e425909af7aba348c1eed550399f80fa9a12cc18305c1caff5a17a",
+      "profile": "3251de0364efce7bc3113da8bb56c88bc386fc9007f35816747bc685905c0501",
+      "pack2": "0b6b2c47169f28f30b510c299a25adeeb6e5e2097cf31848e3209ba76d8fd05e",
+      "manual14": "5193433bef8c188d33446734f71fbfb0161754099a35be6d0c865cb664fca275",
+      "pack5": "a51f5d465a696661782557b82c25610c06b3cecda229fa67d7caaa2b50e2dc9e",
+      "pack3": "47d063e8f1936a085849039bbba542f8f88c534bd2748721894abb7cc4a8136a"
+    }
+  },
+  "cold": {
+    "workday": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"civ:surface-v1:1518278573:-2:7:wrenstep-bath-attendant:bath-attendant\\\",\\\"placement\\\":\\\"6daf0ff1e3a9ff8ee663bac893fb43757bbb046373afdfd8f5a13914ae0fa13c\\\",\\\"movement\\\":{\\\"shift\\\":0,\\\"waypoint\\\":1,\\\"wait\\\":2.2666666666666684,\\\"position\\\":[-1216.5,6,5618.585562304793]}}\",\"checksum\":\"f586b0f4\"}",
+    "landmark": {
+      "id": "civ_-2_7_wrenstep-bath-attendant",
+      "kind": "institution",
+      "x": -1215.5,
+      "y": 6,
+      "z": 5617.5,
+      "label": "Wrenstep Reed-Braid Bath Gallery"
+    }
+  },
+  "coldActors": {
+    "site": {
+      "site": "civ:surface-v1:1518278573:-2:7",
+      "seed": 1518278573,
+      "generator": "mythwrought-world-ascension-v120",
+      "isolated": true
+    },
+    "name": "Cloverstead",
+    "phase": "reopened",
+    "citizens": [
+      "civ:surface-v1:1518278573:-2:7:wrenstep-bath-attendant:bath-attendant"
+    ],
+    "tradeAvailable": false
+  },
+  "ok": true,
+  "elapsedMs": 65610
+}

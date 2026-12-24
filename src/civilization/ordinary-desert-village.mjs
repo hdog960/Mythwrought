@@ -1,4 +1,4 @@
-import { originalThimblebrookBath } from './original-temperate-bathhouse.mjs';
+import { originalThimblebrookBath, originalWrenstepBath } from './original-temperate-bathhouse.mjs';
 import { originalDesertHearthWorkplaces } from '../../assets/civilization/ordinary-desert-production/hearth-workplaces.mjs';
 import { WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR } from '../environment-ground.mjs';
 import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
@@ -426,7 +426,7 @@ async function openOrdinarySettlementRoles(ports, scope, { catalog, readCatalog,
     .filter(contract => contract.canonicalId.split(':')[2] === biome);
   const originalInns = originalRegionalInns.filter(contract => contract.canonicalId.split(':')[2] === biome);
   const originalBaths = biome === 'mountain' ? [originalScreeledgeBath] :
-    biome === 'enchanted-forest' ? originalForestBathhouses : biome === 'temperate' ? [originalThimblebrookBath] : [];
+    biome === 'enchanted-forest' ? originalForestBathhouses : biome === 'temperate' ? [originalThimblebrookBath, originalWrenstepBath] : [];
   if (!['desert', 'snow'].includes(biome) && !originalBarns.length && !originalInns.length && !originalBaths.length) return null;
   const easternTown = desertTown && scope.site === 'civ:surface-v1:-1247:2:3' &&
     scope.generator === WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR;

@@ -1,0 +1,264 @@
+{
+  "ok": true,
+  "metrics": {
+    "poses": 2,
+    "columns": 850,
+    "bearingRequests": 48968,
+    "supported": 2,
+    "scored": 4,
+    "checks": 1,
+    "waterColumns": 1170,
+    "refusals": {},
+    "detour": {
+      "natural": 0,
+      "scored": 0,
+      "checks": 0
+    },
+    "coarseParcelRefusals": 1568,
+    "coarseParcelSurvivors": 833,
+    "sampledColumns": 343,
+    "sampleSurvivors": 833,
+    "sparseRankedPoses": 833,
+    "sparseUnvisitedPoses": 0,
+    "supportSamples": [
+      {
+        "x": -3606,
+        "z": 2799,
+        "min": 8,
+        "max": 11,
+        "front": 10,
+        "landing": 10,
+        "lowest": 9,
+        "highest": 10
+      },
+      {
+        "x": -3606,
+        "z": 2798,
+        "min": 8,
+        "max": 11,
+        "front": 10,
+        "landing": 10,
+        "lowest": 9,
+        "highest": 10
+      }
+    ],
+    "rankMs": 124,
+    "caveRepairColumns": 0,
+    "brushHintColumns": 0,
+    "rankTranches": 1,
+    "receiverMs": 1039
+  },
+  "planSha256": "47c849ed6895ca562e6cbe0d338b2cb6b59d6bd303d815eed2c96d592c997a7d",
+  "workers": [
+    {
+      "contract": {
+        "key": "wrenstep-bath-attendant",
+        "canonicalId": "r1:bathhouse:temperate:small:002",
+        "sourceVersion": "131e106dc1e6500ad141e1fa3ab21fe09fe83fcf66f95e9ffca11355e2c3d0a7",
+        "biome": "temperate",
+        "extents": {
+          "x": 28,
+          "z": 32
+        },
+        "building": "Wrenstep Reed-Braid Bath Gallery",
+        "displayName": "Wrenstep Bath Attendant",
+        "occupation": "bath-attendant",
+        "publicShift": 0,
+        "publicService": "bathhouse",
+        "turns": 0,
+        "floor": 3,
+        "publicCell": [
+          14,
+          1,
+          4
+        ],
+        "routeOffset": [
+          [
+            13.5,
+            1,
+            7.5
+          ],
+          [
+            13.5,
+            1,
+            6.5
+          ],
+          [
+            13.5,
+            1,
+            5.5
+          ]
+        ],
+        "fixtures": [
+          {
+            "at": [
+              14,
+              1,
+              5
+            ],
+            "block": 4,
+            "orientation": 0
+          }
+        ],
+        "intents": {
+          "travel": [
+            "walk-to-spa-route-card",
+            "return-to-front-hall"
+          ],
+          "rest": [
+            "attend-spa-route-card",
+            "attend-front-hall"
+          ]
+        }
+      },
+      "route": [
+        [
+          -3592.5,
+          11,
+          2805.5
+        ],
+        [
+          -3592.5,
+          11,
+          2804.5
+        ],
+        [
+          -3592.5,
+          11,
+          2803.5
+        ]
+      ],
+      "publicCell": [
+        -3592,
+        11,
+        2802
+      ]
+    }
+  ],
+  "pairSha256": "5a0443c0b736631f6adc13644811f98b62515f9c42b85808432dd3fcdbd1550f",
+  "proposal": {
+    "kind": "mythwrought.settlement-prestige.v1",
+    "scope": {
+      "site": "civ:surface-v1:1518278573:-5:3",
+      "seed": 1518278573,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "beforeSha256": "110bf8cdac4b118a2a842aef81f8f6bda10c10522e098721763b9d8097754c09",
+    "original": {
+      "canonicalId": "r1:bathhouse:temperate:small:002",
+      "sourceVersion": "131e106dc1e6500ad141e1fa3ab21fe09fe83fcf66f95e9ffca11355e2c3d0a7"
+    },
+    "pose": {
+      "origin": [
+        -3606,
+        10,
+        2798
+      ],
+      "turns": 0
+    },
+    "road": {
+      "route": [
+        [
+          -3593,
+          10,
+          2795
+        ],
+        [
+          -3593,
+          10,
+          2794
+        ],
+        [
+          -3593,
+          10,
+          2793
+        ],
+        [
+          -3593,
+          10,
+          2792
+        ],
+        [
+          -3593,
+          10,
+          2791
+        ]
+      ],
+      "cells": [
+        {
+          "at": [
+            -3593,
+            9,
+            2794
+          ],
+          "prior": 1,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            -3593,
+            9,
+            2793
+          ],
+          "prior": 1,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            -3593,
+            9,
+            2792
+          ],
+          "prior": 1,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        }
+      ]
+    },
+    "approach": [
+      [
+        -3593,
+        10,
+        2797
+      ],
+      [
+        -3593,
+        10,
+        2796
+      ],
+      [
+        -3593,
+        10,
+        2795
+      ]
+    ]
+  },
+  "seed": 1518278573,
+  "region": [
+    -5,
+    3
+  ],
+  "searchCenter": [
+    -3584,
+    2816
+  ],
+  "siteSha256": "430892ee80cb62fc51652916affe80e0c9aed893d76a90587684b5f3cf536208",
+  "beforeSha256": "110bf8cdac4b118a2a842aef81f8f6bda10c10522e098721763b9d8097754c09",
+  "source": {
+    "canonicalId": "r1:bathhouse:temperate:small:002",
+    "sourceVersion": "131e106dc1e6500ad141e1fa3ab21fe09fe83fcf66f95e9ffca11355e2c3d0a7",
+    "placementContractSha256": "7f60e5f5aa45287f03382144344b2c8f157d418dbdc2db0fd2cdb794f169a7a9"
+  },
+  "milliseconds": 21081,
+  "authority": "detached-only",
+  "jobReady": false,
+  "admitted": false
+}
