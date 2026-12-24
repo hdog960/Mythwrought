@@ -1,0 +1,292 @@
+{
+  "ok": true,
+  "metrics": {
+    "poses": 19,
+    "columns": 2603,
+    "bearingRequests": 534422,
+    "supported": 4,
+    "scored": 4,
+    "checks": 1,
+    "waterColumns": 3489,
+    "refusals": {
+      "no-dry-outer-tread": 9,
+      "no-straight-outlet": 4,
+      "no-dry-paired-tread": 2
+    },
+    "forestTreeSurvey": {
+      "nativeProofs": 11,
+      "proofReuses": 30
+    },
+    "detour": {
+      "natural": 6,
+      "scored": 3,
+      "checks": 1
+    },
+    "coarseParcelRefusals": 4986,
+    "coarseParcelSurvivors": 4423,
+    "treeRefusalReasons": {
+      "no-ordinary-tree-bearing": 8
+    },
+    "treeRefusalSamples": [],
+    "sampledColumns": 1404,
+    "sampleSurvivors": 731,
+    "sparseRankedPoses": 4423,
+    "sparseUnvisitedPoses": 0,
+    "supportSamples": [
+      {
+        "x": -6462,
+        "z": -6563,
+        "min": 12,
+        "max": 18,
+        "front": 16,
+        "landing": 17,
+        "lowest": 16,
+        "highest": 17
+      },
+      {
+        "x": -6464,
+        "z": -6563,
+        "min": 12,
+        "max": 18,
+        "front": 16,
+        "landing": 16,
+        "lowest": 15,
+        "highest": 16
+      },
+      {
+        "x": -6462,
+        "z": -6562,
+        "min": 12,
+        "max": 18,
+        "front": 16,
+        "landing": 17,
+        "lowest": 16,
+        "highest": 17
+      }
+    ],
+    "rankMs": 1712,
+    "caveRepairColumns": 8,
+    "brushHintColumns": 0,
+    "rankTranches": 1,
+    "receiverMs": 7322
+  },
+  "planSha256": "af49da8982c846fa9abd7e64ada09f63c93c81ea5ecdb58ed4dc285b1814df77",
+  "pendingIntrinsic": {
+    "sha256": "df7f5b134895775c6c723126541635eed8a64c1fd736428ffd99673eb79f8f99",
+    "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "settlement": "village"
+  },
+  "pairSha256": "9b576d4b890d1430ba6c188a243659fb05c7a1f3c2fe9d0a3c1da4c42b74e6bb",
+  "proposal": {
+    "kind": "mythwrought.settlement-prestige.v1",
+    "scope": {
+      "site": "civ:surface-v1:1417612859:-9:-9",
+      "seed": 1417612859,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "beforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+    "original": {
+      "canonicalId": "r1:bathhouse:mountain:small:003",
+      "sourceVersion": "8426bb427d310fdd565fea0553b5c2782ce01690307cf1834fd63854893d0677"
+    },
+    "pose": {
+      "origin": [
+        -6462,
+        16,
+        -6563
+      ],
+      "turns": 0
+    },
+    "road": {
+      "route": [
+        [
+          -6442,
+          16,
+          -6564
+        ],
+        [
+          -6442,
+          15,
+          -6565
+        ],
+        [
+          -6442,
+          15,
+          -6566
+        ],
+        [
+          -6442,
+          15,
+          -6567
+        ],
+        [
+          -6442,
+          14,
+          -6568
+        ]
+      ],
+      "cells": [
+        {
+          "at": [
+            -6442,
+            14,
+            -6566
+          ],
+          "prior": 505,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            -6442,
+            14,
+            -6567
+          ],
+          "prior": 504,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        }
+      ]
+    },
+    "approach": [
+      [
+        -6440,
+        16,
+        -6564
+      ],
+      [
+        -6441,
+        16,
+        -6564
+      ],
+      [
+        -6442,
+        16,
+        -6564
+      ]
+    ],
+    "mountainTreeContacts": [
+      [
+        -6438,
+        16,
+        -6534
+      ],
+      [
+        -6438,
+        16,
+        -6533
+      ],
+      [
+        -6438,
+        16,
+        -6532
+      ],
+      [
+        -6437,
+        16,
+        -6535
+      ],
+      [
+        -6437,
+        18,
+        -6534
+      ],
+      [
+        -6437,
+        18,
+        -6533
+      ],
+      [
+        -6437,
+        18,
+        -6532
+      ],
+      [
+        -6437,
+        16,
+        -6531
+      ],
+      [
+        -6436,
+        16,
+        -6535
+      ],
+      [
+        -6436,
+        18,
+        -6534
+      ],
+      [
+        -6436,
+        19,
+        -6533
+      ],
+      [
+        -6436,
+        18,
+        -6532
+      ],
+      [
+        -6436,
+        16,
+        -6531
+      ],
+      [
+        -6435,
+        16,
+        -6535
+      ],
+      [
+        -6435,
+        18,
+        -6534
+      ],
+      [
+        -6435,
+        18,
+        -6533
+      ],
+      [
+        -6435,
+        18,
+        -6532
+      ],
+      [
+        -6435,
+        16,
+        -6531
+      ],
+      [
+        -6434,
+        16,
+        -6534
+      ],
+      [
+        -6434,
+        16,
+        -6533
+      ],
+      [
+        -6434,
+        16,
+        -6532
+      ]
+    ]
+  },
+  "inputSha256": "f04c9bc212eee4e7e71e77a7d46f1c8c8fbc387ddbf77b023fd5de6c5026b784",
+  "beforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+  "source": {
+    "canonicalId": "r1:bathhouse:mountain:small:003",
+    "sourceVersion": "8426bb427d310fdd565fea0553b5c2782ce01690307cf1834fd63854893d0677",
+    "placementContractSha256": "2e696e108a14ac0dd0697dadf2301c019bade0118fe2dee7fc681e7e515fecc8"
+  },
+  "siteSha256": "a783a29ad9c5f016e8324e3bc0f89c9aa6cd39481f1678d4f07d295584181742",
+  "sourceUnchanged": true,
+  "milliseconds": 16950,
+  "authority": "detached-only",
+  "admitted": false
+}
