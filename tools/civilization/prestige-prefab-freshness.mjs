@@ -28,7 +28,7 @@ const validRows = rows => Array.isArray(rows) && rows.length && rows.every(r => 
 // The host has checked the manifest's payload, artifact pin, gate content and subject.
 // Never take a Builder identity, version or replacement command from the physical report.
 export async function preflightPrefab({root, candidate, contract, authored, current, physical, builder,
-  approvalsSha256, binding, blockers, read}) {
+  approvalsSha256, binding, boundPayloadSha256, blockers, read}) {
   const {canonicalId, sourceVersion, role} = candidate;
   const recorded = authored.closure ?? authored.closures ?? authored.currentDependencies;
   let firstDependency = null;
@@ -81,21 +81,21 @@ export async function preflightPrefab({root, candidate, contract, authored, curr
   if (record !== undefined && (record?.canonicalId !== canonicalId || record.version !== sourceVersion ||
       record.sourcePath !== source.path || record.sourceBlob !== source.blob)) return restore('foreign-frozen-record');
   const checkout = resolve(root,builder);
-  let identity, exact;
+  let identity, exact, exactPayloadSha256;
   try {
     identity = await builderIdentity(checkout);
-    if (binding) exact = binding;
+    if (binding) { exact = binding; exactPayloadSha256=boundPayloadSha256??sourceVersion; }
     else {
       const {bindPendingWriterSources} = await import('./prestige-qualification-flow.mjs');
       const verified = await bindPendingWriterSources({root,builder:checkout,entries:[{canonicalId,sourceVersion,placement:contract}]});
-      exact = verified.bound[0];
+      exact = verified.bound[0]; exactPayloadSha256=verified.payloadPins[0];
     }
   } catch {
     return stop('unverified-builder-source', 'Reopen the clean pinned Builder and verify the original and contract with --bind-pending.');
   }
   if (!identity.clean || identity.head !== pins.expectedBuilderHead || identity.head !== source?.commit ||
       identity.tree !== source.tree || exact.canonicalId !== canonicalId || exact.sourceVersion !== sourceVersion ||
-      source.payloadSha256 !== sourceVersion || source.blob !== exact.source.blob || source.path !== exact.source.path ||
+      source.payloadSha256 !== exactPayloadSha256 || source.blob !== exact.source.blob || source.path !== exact.source.path ||
       native.producer?.blob !== source.blob || native.producer.path !== source.path ||
       hash(exact.placement) !== hash(contract) || authored.subject.role !== role)
     return restore('foreign-builder-source');

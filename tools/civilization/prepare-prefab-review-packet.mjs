@@ -160,7 +160,7 @@ export async function preparePrefabReviewPacket({ root, manifest, builderEvidenc
     if (intrinsic && authored) {
       const blockers = missing.filter(m => m.reason !== 'stale-dependency' && m.reason !== 'missing-dependency');
       row.freshness = await preflightPrefab({root,candidate,contract,authored,current:closureRows,physical,
-        builder:frozenBuilder,approvalsSha256:sha(approvalsBytes),binding,blockers,read:readDependency});
+        builder:frozenBuilder,approvalsSha256:sha(approvalsBytes),binding,boundPayloadSha256:pending?.payloadPins?.[index],blockers,read:readDependency});
       if (row.freshness.state !== 'reuse') refuse('freshness', row.freshness.reason, row.freshness);
     }
     const subjectKey = hash(subject);
