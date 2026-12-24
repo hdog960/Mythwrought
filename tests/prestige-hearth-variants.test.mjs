@@ -47,3 +47,8 @@ test('Snowbud stays unchanged when the source has no assignments',{skip:!builder
   assert.equal(d.pack5.checked,0);
   assert.equal(d.overlaySha256,hash({original:blueprint,staticPlacements:blueprint.placements,doors:[]}));
 });
+test('Saffron Passway exact original independently derives its mounted lamp and brick variant binding',{skip:!builder},async()=>{
+ const f=await openPinnedBuilderSources(builder),id='r1:inn:desert:small:001',v='da648ee251566013f274d118ad25dd599da339a12207e563362658dd958c47f6';
+ const {auditM1PhysicalSources}=await import(pathToFileURL(resolve(builder,'src/building-pool/roadmap-1a/m1-physical-sources.mjs')));const {readPinnedBlueprint}=await import('../tools/civilization/pinned-builder-sources.mjs');const {blueprint}=await readPinnedBlueprint(f.inherited,f.sources.get(id));assert.equal(hash(blueprint),v);
+ const d=deriveHearthVariants(blueprint,v,auditM1PhysicalSources);assert.deepEqual(d.binding.overrides.find(([i])=>i===1785),[1785,{at:[5,1,8],orientation:'south'}]);assert.equal(d.pack5.state,'verified');assert.equal(d.mounted.staticPlacements[1785].asset,'pack4:064');assert.deepEqual(d.mounted.staticPlacements[1785].at,[5,1,8]);
+});

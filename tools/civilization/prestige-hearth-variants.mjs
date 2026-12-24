@@ -8,6 +8,7 @@ import {housePositions,resolveHearthCell} from '../../src/civilization/hearth-ma
 import {resolvePack2BuilderAsset} from '../../src/builder-assets/pack2.mjs';
 import {inspectPack5SourceAdmissibility} from './prestige-pack5-source-precheck.mjs';
 import {nativeHearthOverlay} from './native-hearth-overlay.mjs';
+import {validInnSconceReceiving} from './original-service-workday.mjs';
 
 const hash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
@@ -21,6 +22,10 @@ export function deriveHearthVariants(blueprint,sourceVersion,auditM1PhysicalSour
   const seen=new Set();
   for(const [index,patch] of overrides){
     const cell=base.staticPlacements[index];
+    if(blueprint.category==='inn'&&blueprint.placements[index]?.asset==='pack4:064'){
+      assert(Number.isSafeInteger(index)&&!seen.has(index)&&validInnSconceReceiving(blueprint,index,patch,patch),'Unverified inn wall mount');
+      seen.add(index);continue;
+    }
     assert(Number.isSafeInteger(index)&&!seen.has(index)&&cell?.asset.startsWith('pack5:')&&
       cell.variant===undefined,'Expected an unassigned Pack 5 successor cell');
     assert.deepEqual(Object.keys(patch),['variant'],'Only variant assignments are supported');
