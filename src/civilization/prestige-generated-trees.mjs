@@ -12,6 +12,7 @@ import { BLOCK, worldKey, chunkCoord } from '../voxel.mjs';
 import { settlementCellProtected, readSettlementPlotBearing } from './site-discovery.mjs';
 import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
 import { WORLD_MAX_Y } from '../depth.mjs';
+import { MOUNTAIN_V8_MATERIAL as M } from '../manual-biomes/mountain-v8-materials.mjs';
 
 export const maxGeneratedTreeClearanceTrees = 50;
 export const maxGeneratedTreeClearanceCells = 40960;
@@ -26,7 +27,7 @@ const decorativeCanopy=tree=>tree.owner==='wilds-canopy'&&tree.kind==='fungus'&&
 const amethystCrown=tree=>tree.owner==='wilds-canopy'&&tree.kind==='tree'&&tree.familyId===3&&tree.family==='Amethyst Crown';
 const ordinaryCanopyTree=tree=>tree.owner==='wilds-canopy'&&tree.kind==='tree'&&WILDS_FAMILIES[tree.familyId]?.kind==='tree'&&WILDS_FAMILIES[tree.familyId]?.name===tree.family;
 const unsupportedCanopy=tree=>tree.owner==='wilds-canopy'&&tree.kind!=='tree'&&!decorativeCanopy(tree);
-const mountainTreeMaterials=new Set([BLOCK.WOOD,G.coldNeedles]);
+const mountainTreeMaterials=new Set([BLOCK.WOOD,G.coldNeedles,M['conifer-trunk'],M['conifer-needles'],M.flower,M['flower-petal'],M.heather,M['heather-tip']]);
 const treeMaterial=(id,biome)=>biome==='mountain'?mountainTreeMaterials.has(id):isEnchantedTreeMaterial(id);
 const districtPlans = ['court', 'rotunda', 'rotundaApproach', 'twinwood', 'canopyGate', 'archwood', 'fallenGiant'];
 const refuse = (reason, at) => ({ ok: false, reason, ...(at && { at }) });
@@ -67,6 +68,10 @@ function treesNear(source, x, z, cache) {
         rows.push({owner:mountain?'mountain-m7-conifer':'unrelated-source-tree',site:[tx,tz],origin:root,family:'Mountain cold fir',cells,
           live:(a,b,c)=>{const material=source.base._environmentTreeAt(a,b,c);
             return source.base.isUnlayeredMountainConiferCell(a,b,c,material)?material:BLOCK.AIR;}});
+      });
+      source.base.inspectWholeMountainV8Plants?.(cx,cz,({tx,tz,root,cells,kind})=>{
+        rows.push({owner:kind==='dwarf-conifer'?'mountain-v8-conifer':'mountain-v8-flora',site:[tx,tz],origin:root,family:'Mountain V8 '+kind,cells,
+          live:(a,b,c)=>source.base._mountainV8ConiferAt(a,b,c)});
       });
       cache.set(k,rows);
     }
@@ -124,7 +129,7 @@ export function planGeneratedTreeClearance(world, { probes, reservedAt, maxTrees
     const owners = treesNear(source, at[0], at[2], cache).filter(tree => claims(tree, at).length);
     // Never launder: a tree material that no generated tree claims is not ordinary.
     if (owners.length === 0) return refuse('unknown-tree-provenance', at);
-    if(source.mountain&&owners.some(tree=>tree.owner!=='mountain-m7-conifer'))return refuse('ambiguous-mountain-tree-provenance',at);
+    if(source.mountain&&owners.some(tree=>tree.owner!=='mountain-m7-conifer'&&tree.owner!=='mountain-v8-conifer'&&tree.owner!=='mountain-v8-flora'))return refuse('ambiguous-mountain-tree-provenance',at);
     if (owners.some(unsupportedCanopy) || new Set(owners.map(t=>t.owner)).size !== 1)
       return refuse('ambiguous-tree-provenance', at);
     if([BLOCK.CRYSTAL,G.gneiss].includes(world.get(...at))&&!owners.every(decorativeCanopy)&&

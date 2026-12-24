@@ -833,6 +833,35 @@ export class FourRegionWorld extends VoxelWorld{
       throw Error('Mountain vegetation survey requires its native v120 source');
     this.#readEnvironmentTreeChunk(cx,cz,new Set(),null,visit);
   }
+  // Native V8 vegetation uses a separate exact 8x8 tile source. Expose
+  // only complete, source-proven plants for opt-in Prestige clearance.
+  inspectWholeMountainV8Plants(cx,cz,visit){
+    if(this.profile.generator!==WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR||this.profile.version!==1||
+       this.#authoredTerrain||this.#snowGeologyBounds||![cx,cz].every(Number.isSafeInteger)||typeof visit!=='function')
+      throw Error('Mountain V8 vegetation survey requires its native v120 source');
+    this._mountainV8ConiferAt(cx*16,0,cz*16);
+    const cache=this._mountainV8ConiferChunks.get(cx+','+cz);
+    if(!cache)return;
+    for(let tx=cx*2;tx<cx*2+2;tx++)for(let tz=cz*2;tz<cz*2+2;tz++){
+      const source=mountainV8TileRoot(tx,tz,this.seed);
+      if(!source)continue;
+      const {rootX:x,rootZ:z}=source;
+      for(const [kind,pattern] of Object.entries(MOUNTAIN_V8_PLANT_PATTERNS)){
+        const stem=M[pattern[0][3]],bottoms=[];
+        for(const [key,id] of cache){
+          if(id!==stem)continue;
+          const [a,b,c]=key.split(',').map(Number);
+          if(a===x&&c===z&&cache.get(worldKey(x,b-1,z))!==id)bottoms.push(b);
+        }
+        if(bottoms.length!==1)continue;
+        const y=bottoms[0]-1,root=[x,y,z];
+        if(this.naturalAndLandmarkBlock(...root)!==M['alpine-grass'])continue;
+        const cells=pattern.map(([dx,dy,dz,material])=>[x+dx,y+dy,z+dz,M[material]]);
+        if(cells.some(([a,b,c,id])=>cache.get(worldKey(a,b,c))!==id))continue;
+        visit({tx,tz,root,cells,kind});
+      }
+    }
+  }
   // The independently generated V8 tree/flower must not be hidden by an identical
   // profile pass. Only the exact winning ordinary M7 conifer belongs to this proof.
   isUnlayeredMountainConiferCell(x,y,z,id){
