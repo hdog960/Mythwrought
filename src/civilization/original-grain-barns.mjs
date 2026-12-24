@@ -3,6 +3,7 @@ const grainWorkdayIntents = Object.freeze({ travel: ['walk-to-grain-reception', 
   rest: ['attend-grain-reception', 'work-in-grain-store'] });
 
 export const originalRegionalGrainBarns = [
+  {"key":"r1-farm-barn-enchanted-forest-small-003","canonicalId":"r1:farm-barn:enchanted-forest:small:003","sourceVersion":"0a9b5cdc0b88a902c66606aee8f32ad103c57ea3cbb25623bab5db0eee00e81d","turns":0,"extents":{"x":33,"z":45},"building":"Fernbarrow Lantern Threshing Barn","displayName":"Fernbarrow Lantern Threshing Barn Barn Worker","occupation":"barn-worker","appearance":"aw:seed-trader","routeOffset":[[11.5,1,21.5],[10.5,1,21.5],[10.5,1,20.5],[9.5,1,20.5],[8.5,1,20.5],[8.5,1,19.5],[8.5,1,18.5],[8.5,1,17.5],[8.5,1,16.5],[8.5,1,15.5],[8.5,1,14.5],[8.5,1,13.5],[8.5,1,12.5],[9.5,1,12.5],[9.5,1,11.5],[9.5,1,10.5],[9.5,1,9.5],[9.5,1,8.5],[8.5,1,8.5],[8.5,1,7.5]],"publicCell":[7,1,7],"floor":3,"publicShift":0,"intents":{"travel":["walk-to-grain-reception","return-to-grain-store"],"rest":["attend-grain-reception","work-in-grain-store"]},"stockPolicyRevision":"adventure:ad6:r1-farm-barn-enchanted-forest-small-003-grain-v1"},
   {
     key: 'talus-storehouse', canonicalId: 'r1:farm-barn:mountain:small:001',
     sourceVersion: 'e4d7aab2923569f90578af8d22525f094daba364e3f8ce0d54da85c0452b494f',

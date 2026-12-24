@@ -444,7 +444,7 @@ async function openOrdinarySettlementRoles(ports, scope, { catalog, readCatalog,
     return service && Object.freeze({ ...service, site: scope.site, isCurrent, isTradeAvailable: () => false });
   }
   if (classification !== 'village' && !desertTown) return null;
-  const originalBarns = (biome === 'enchanted-forest' ? originalFiberBarns : originalRegionalGrainBarns)
+  const originalBarns = [...originalRegionalGrainBarns,...(biome === 'enchanted-forest' ? originalFiberBarns : [])]
     .filter(contract => contract.canonicalId.split(':')[2] === biome);
   const originalInns = originalRegionalInns.filter(contract => contract.canonicalId.split(':')[2] === biome);
   const originalBaths = biome === 'mountain' ? [originalScreeledgeBath, originalStoneveinBath, originalCragsteamBath] :
