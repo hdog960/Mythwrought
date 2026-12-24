@@ -1,0 +1,225 @@
+{
+  "schema": "mythwrought.pixel.autonomous-stock-job.v1",
+  "startedUTC": "2026-12-24T15:44:32.334Z",
+  "model": "mythwrought-local-qwen:9b-16k",
+  "modelMs": 8452,
+  "facts": {
+    "schema": "mythwrought.pixel.authenticated-clerk-receiver.v1",
+    "source": {
+      "canonicalId": "r4:civic-hall:mountain:medium:04",
+      "sourceVersion": "96c87ff5eee9ae70d2a976b27b7a02194312e4dd493fc696f7ec00f0d643fc57",
+      "biome": "mountain",
+      "placementSha256": "7caefc6b989d3f831ed99d9b7ef9ded176e2cc2deb2cf8065e6bb8e671c11864"
+    },
+    "classification": "village",
+    "role": "municipal-clerk",
+    "receiverPresent": false,
+    "admitted": false,
+    "geometryUnchanged": true,
+    "requiresActualJobProof": true,
+    "doors": [
+      {
+        "at": [
+          24,
+          1,
+          24
+        ],
+        "closure": null,
+        "cells": [
+          {
+            "at": [
+              24,
+              3,
+              24
+            ],
+            "role": "beam",
+            "asset": "base:wood",
+            "facing": "north"
+          }
+        ]
+      },
+      {
+        "at": [
+          41,
+          1,
+          24
+        ],
+        "closure": null,
+        "cells": [
+          {
+            "at": [
+              41,
+              3,
+              24
+            ],
+            "role": "beam",
+            "asset": "base:wood",
+            "facing": "north"
+          }
+        ]
+      },
+      {
+        "at": [
+          27,
+          1,
+          44
+        ],
+        "closure": null,
+        "cells": [
+          {
+            "at": [
+              27,
+              3,
+              44
+            ],
+            "role": "beam",
+            "asset": "base:wood",
+            "facing": "north"
+          }
+        ]
+      }
+    ],
+    "rooms": [
+      {
+        "kind": "meeting",
+        "access": [
+          34,
+          1,
+          15
+        ]
+      },
+      {
+        "kind": "administration",
+        "access": [
+          15,
+          1,
+          26
+        ]
+      },
+      {
+        "kind": "registry",
+        "access": [
+          44,
+          1,
+          27
+        ]
+      },
+      {
+        "kind": "public-hearing",
+        "access": [
+          47,
+          1,
+          48
+        ]
+      },
+      {
+        "kind": "civic-archive",
+        "access": [
+          19,
+          1,
+          39
+        ]
+      }
+    ]
+  },
+  "available": [
+    {
+      "id": "S1",
+      "seed": 1417612859,
+      "region": [
+        -1,
+        -2
+      ],
+      "center": [
+        -264,
+        -1272
+      ]
+    },
+    {
+      "id": "S2",
+      "seed": 1417612859,
+      "region": [
+        2,
+        1
+      ],
+      "center": [
+        2040,
+        1272
+      ]
+    },
+    {
+      "id": "S3",
+      "seed": 1417612859,
+      "region": [
+        -2,
+        -2
+      ],
+      "center": [
+        -1272,
+        -1152
+      ]
+    },
+    {
+      "id": "S4",
+      "seed": 1417612859,
+      "region": [
+        -2,
+        2
+      ],
+      "center": [
+        -1152,
+        1920
+      ]
+    }
+  ],
+  "answer": {
+    "decision": "try",
+    "repair": "none",
+    "primary": "S1",
+    "fallback": "S3",
+    "reason": "receiver absent but admitted false; source clearance intact; geometry unchanged."
+  },
+  "head": "5dfe7a5e63ed7c7cf3b714d90d606214c5b36793",
+  "proofState": "native-hold",
+  "steps": [
+    {
+      "kind": "native",
+      "site": {
+        "id": "S1",
+        "seed": 1417612859,
+        "region": [
+          -1,
+          -2
+        ],
+        "center": [
+          -264,
+          -1272
+        ]
+      },
+      "elapsedMs": 13278,
+      "status": 0,
+      "error": null
+    },
+    {
+      "kind": "native",
+      "site": {
+        "id": "S3",
+        "seed": 1417612859,
+        "region": [
+          -2,
+          -2
+        ],
+        "center": [
+          -1272,
+          -1152
+        ]
+      },
+      "elapsedMs": 8870,
+      "status": 0,
+      "error": null
+    }
+  ],
+  "noExternalModelUsage": true,
+  "ownerVerificationPending": true,
+  "admitted": false
+}

@@ -1,0 +1,262 @@
+{
+  "schema": "mythwrought.pixel.autonomous-stock-job.v1",
+  "startedUTC": "2026-12-24T15:48:22.586Z",
+  "model": "mythwrought-local-qwen:9b-16k",
+  "modelMs": 8900,
+  "facts": {
+    "schema": "mythwrought.pixel.authenticated-clerk-receiver.v1",
+    "source": {
+      "canonicalId": "r4:civic-hall:mountain:medium:04",
+      "sourceVersion": "96c87ff5eee9ae70d2a976b27b7a02194312e4dd493fc696f7ec00f0d643fc57",
+      "biome": "mountain",
+      "placementSha256": "7caefc6b989d3f831ed99d9b7ef9ded176e2cc2deb2cf8065e6bb8e671c11864"
+    },
+    "classification": "village",
+    "role": "municipal-clerk",
+    "receiverPresent": false,
+    "admitted": false,
+    "geometryUnchanged": true,
+    "requiresActualJobProof": true,
+    "doors": [
+      {
+        "at": [
+          24,
+          1,
+          24
+        ],
+        "closure": null,
+        "cells": [
+          {
+            "at": [
+              24,
+              3,
+              24
+            ],
+            "role": "beam",
+            "asset": "base:wood",
+            "facing": "north"
+          }
+        ]
+      },
+      {
+        "at": [
+          41,
+          1,
+          24
+        ],
+        "closure": null,
+        "cells": [
+          {
+            "at": [
+              41,
+              3,
+              24
+            ],
+            "role": "beam",
+            "asset": "base:wood",
+            "facing": "north"
+          }
+        ]
+      },
+      {
+        "at": [
+          27,
+          1,
+          44
+        ],
+        "closure": null,
+        "cells": [
+          {
+            "at": [
+              27,
+              3,
+              44
+            ],
+            "role": "beam",
+            "asset": "base:wood",
+            "facing": "north"
+          }
+        ]
+      }
+    ],
+    "rooms": [
+      {
+        "kind": "meeting",
+        "access": [
+          34,
+          1,
+          15
+        ]
+      },
+      {
+        "kind": "administration",
+        "access": [
+          15,
+          1,
+          26
+        ]
+      },
+      {
+        "kind": "registry",
+        "access": [
+          44,
+          1,
+          27
+        ]
+      },
+      {
+        "kind": "public-hearing",
+        "access": [
+          47,
+          1,
+          48
+        ]
+      },
+      {
+        "kind": "civic-archive",
+        "access": [
+          19,
+          1,
+          39
+        ]
+      }
+    ]
+  },
+  "available": [
+    {
+      "id": "S1",
+      "seed": 1775983142,
+      "region": [
+        -2,
+        1
+      ],
+      "center": [
+        -1152,
+        1272
+      ]
+    },
+    {
+      "id": "S2",
+      "seed": 1775983142,
+      "region": [
+        2,
+        -1
+      ],
+      "center": [
+        1920,
+        -384
+      ]
+    },
+    {
+      "id": "S3",
+      "seed": 1775983142,
+      "region": [
+        0,
+        3
+      ],
+      "center": [
+        384,
+        2688
+      ]
+    },
+    {
+      "id": "S4",
+      "seed": 1775983142,
+      "region": [
+        -3,
+        -1
+      ],
+      "center": [
+        -1920,
+        -264
+      ]
+    }
+  ],
+  "answer": {
+    "decision": "try",
+    "repair": "none",
+    "primary": "S1",
+    "fallback": "S3",
+    "reason": "receiverPresent is false but geometryUnchanged is true; the missing row can be added via the guarded stock-job tool without altering overhead beam y+2 or open threshold. Source clearance does not require repair as admitted=false and no incompatibility exists."
+  },
+  "head": "5dfe7a5e63ed7c7cf3b714d90d606214c5b36793",
+  "proofState": "halted-unverified",
+  "steps": [
+    {
+      "kind": "native",
+      "site": {
+        "id": "S1",
+        "seed": 1775983142,
+        "region": [
+          -2,
+          1
+        ],
+        "center": [
+          -1152,
+          1272
+        ]
+      },
+      "elapsedMs": 11876,
+      "status": 0,
+      "error": null
+    },
+    {
+      "kind": "native",
+      "site": {
+        "id": "S3",
+        "seed": 1775983142,
+        "region": [
+          0,
+          3
+        ],
+        "center": [
+          384,
+          2688
+        ]
+      },
+      "elapsedMs": 52360,
+      "status": 0,
+      "error": null,
+      "nativeSha": "a0d9118ea6d14cc97215cdf818833f46a6d128aa6e577b42c6bf88e6c19614cf",
+      "companionSha": "0581f5c3eed7d822ec11dcb59b321c0921688a9152af6e068c00e5bf22f6862f"
+    },
+    {
+      "kind": "exact-source-row",
+      "sha": "f9b9716706fd227c6169b47334d42ccc69bc07d013d9fd98847f76395335e43c"
+    },
+    {
+      "kind": "route",
+      "pairPin": "55a54afec988340ac7f4fa12e50f56173b3969b69516f86f38338f35d512a166",
+      "roleRoute": 31
+    },
+    {
+      "kind": "candidate-only",
+      "candidateResult": {
+        "candidateVersions": 1,
+        "geometryReads": 1,
+        "decisionSha256": "ba6b0601b49d7ae0a264c48e74dbde35716816d66663b5cce38df83d9c58e4ba"
+      }
+    }
+  ],
+  "noExternalModelUsage": true,
+  "ownerVerificationPending": true,
+  "admitted": false,
+  "handoff": {
+    "schema": "mythwrought.resume-handoff.v1",
+    "kind": "job",
+    "id": "r4:civic-hall:mountain:medium:04",
+    "version": "96c87ff5eee9ae70d2a976b27b7a02194312e4dd493fc696f7ec00f0d643fc57",
+    "seed": 1775983142,
+    "site": "civ:surface-v1:1775983142:0:3",
+    "pair": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/DuetCivic-mountain-medium-04-Site1-pair.json",
+    "route": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/DuetCivic-mountain-medium-04-route-evidence.json",
+    "pairPin": "55a54afec988340ac7f4fa12e50f56173b3969b69516f86f38338f35d512a166",
+    "manifest": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PixelAuto-mountain-medium-04-1798127282200-sealed-manifest.json",
+    "seal": "c4f62e2ce40a61db9cff45ea47d555c46fa896a5db1b9493f095a6e41be219c2",
+    "out": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PixelAuto-mountain-medium-04-1798127282200-Installed",
+    "visual": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PixelAuto-mountain-medium-04-1798127282200-Visual",
+    "next": "Pixel autonomous actual job; independently review complete evidence before publication"
+  },
+  "failure": "stock child refused tests/civ-medium-village-clerk-browser-DOT.mjs\n\n1 !== 0\n",
+  "failedUTC": "2026-12-24T15:50:46.692Z"
+}
