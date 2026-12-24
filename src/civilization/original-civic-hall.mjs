@@ -25,6 +25,14 @@ export const villageCivicHallSources=Object.freeze([
  Object.freeze({"canonicalId":"r4:civic-hall:temperate:medium:02","sourceVersion":"bf9d5490d39cc6512349551d7d43c079108f1c5453c71445e5e34e4a75c41305","biome":"temperate","placementSha256":"0be0b19bb5ce0b39cfa14d5ca5e90b7b1219e89a5c228bf7a5f85e9eedc090e3"})
 ]);
 const villageSource=plot=>villageCivicHallSources.find(s=>s.canonicalId===plot?.canonicalId&&s.sourceVersion===plot.sourceVersion&&plot.turns===0);
+export const townCivicHallSources=Object.freeze([
+ Object.freeze({"canonicalId":"r4:civic-hall:temperate:large:01","sourceVersion":"9817d37fd38cb821b2956541e313464f0e0db430bcad198025dbad14a9c1b181","biome":"temperate","placementSha256":"ff56ff7cb8eacf7b5a19a634039eb6a731fb5746032e602aff0dd1f074a047d6"}),
+ Object.freeze({"canonicalId":"r4:civic-hall:mountain:large:01","sourceVersion":"952f13b247d863d107a42c01694bd65bd4086c26e7ccd7b462a8a121d7c01b3e","biome":"mountain","placementSha256":"7782964fe150ee5442a98c6a39b20d13abe3b1cdfb47ca1c202f49ea48b71acc"}),
+ Object.freeze({"canonicalId":"r4:civic-hall:enchanted-forest:large:01","sourceVersion":"d387c3a7374004704549f278d822bda8ee06c6dec8fc482a1d5f4562db562e1b","biome":"enchanted-forest","placementSha256":"097055ce19006a91ea186d73c09c47c72d273b3d7fc576255d45b6ca8242da6e"})
+]);
+const townSource=plot=>townCivicHallSources.find(s=>s.canonicalId===plot?.canonicalId&&s.sourceVersion===plot.sourceVersion&&plot.turns===0);
+const civicSizes=Object.freeze({village:['small','medium'],town:['large']});
+export const ordinaryCivicHallSource=(plot,classification)=>classification==='village'?villageSource(plot):classification==='town'?townSource(plot):undefined;
 const digest=async value=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(value)))),v=>v.toString(16).padStart(2,'0')).join('');
 
 
@@ -58,7 +66,7 @@ const isSnowCivicHall = (blueprint, plot) => blueprint.biome === 'snow' &&
 
 export function inspectOriginalCivicHall(world, blueprint, plot) {
   if (blueprint.type !== 'civic-hall' || blueprint.id !== plot.canonicalId ||
-      blueprint.biome !== 'desert' && !isSnowCivicHall(blueprint, plot) && villageSource(plot)?.biome!==blueprint.biome) return null;
+      blueprint.biome !== 'desert' && !isSnowCivicHall(blueprint, plot) && (villageSource(plot)??townSource(plot))?.biome!==blueprint.biome) return null;
   const course = inspectOriginalGroundedInstitutionCourse(world, blueprint, plot, 'administration', 'meeting');
   if (!course) return null;
   const { materials, overlay } = originalInstitutionPlacement(blueprint, plot.sourceVersion);
@@ -73,7 +81,7 @@ export function inspectOriginalCivicHall(world, blueprint, plot) {
   })) return null;
   const records = course.route[0].map(Math.floor), council = course.route.at(-1).map(Math.floor);
   if (![records, council].every(([x, y, z]) => world.get(x, y - 1, z) === BLOCK.STONE)) return null;
-  if(villageSource(plot)){
+  if(villageSource(plot)||townSource(plot)){
     const lane=course.route.map(([x,feet,z])=>({x:x-.5,feet,z:z-.5}));
     if(!traverseRetainedDescent(world,lane).ok||!traverseRetainedDescent(world,lane.toReversed()).ok)return null;
   }
@@ -84,6 +92,7 @@ const clerkBiomes = {
   desert: { registryGeneration: 'civ-desert-municipal-clerk',
     accepts: ({ canonicalId }) => canonicalId.split(':')[2] === 'desert' },
   village: { registryGeneration: 'civ-village-municipal-clerk', accepts:plot=>!!villageSource(plot) },
+  town: { registryGeneration: 'civ-town-municipal-clerk', accepts:plot=>!!townSource(plot) },
   snow: { registryGeneration: 'civ-snow-municipal-clerk',
     accepts: ({ canonicalId, sourceVersion }) => canonicalId === snowCivicHallSource.canonicalId &&
       sourceVersion === snowCivicHallSource.sourceVersion },
@@ -134,24 +143,25 @@ export function civicVillageStreet(world,scope,plot,blueprint,roads){
 }
 export async function readVillageCivicCustody(world,receipts,roads,catalog,isCurrent){
  const {scope,placement,paving,placementSha256:placed,pavedStageSha256:paved}=receipts??{};
- if(!isCurrent()||scope?.generator!==generator||world?.seed!==scope.seed||world.base?.generationProfile?.generator!==generator||settlementClassForSite(scope.site)!=='village'||! /^[a-f0-9]{64}$/.test(placed??'')||! /^[a-f0-9]{64}$/.test(paved??'')||placed===paved)return null;
+ if(!isCurrent()||scope?.generator!==generator||world?.seed!==scope.seed||world.base?.generationProfile?.generator!==generator||!['village','town'].includes(settlementClassForSite(scope.site))||! /^[a-f0-9]{64}$/.test(placed??'')||! /^[a-f0-9]{64}$/.test(paved??'')||placed===paved)return null;
  const ref=villagePlacementReceiptReference(scope,placed,'placement'),road=villagePlacementReceiptReference(scope,paved,'road');
  if(placement?.revision!==1||placement.claim!==scope.site||placement.request?.source!=='civ:placement'||placement.request.evidence!==ref||
     paving?.revision!==2||paving.claim!==scope.site+':road'||paving.request?.source!=='civ:road'||paving.request.expectedRevision!==1||paving.request.evidence!==road||paving.outcome!==road)return null;
- const plots=readVillageCohortPlacements(ref,placement.outcome),matches=plots?.filter(villageSource)??[];
+ const classification=settlementClassForSite(scope.site),sourceFor=plot=>ordinaryCivicHallSource(plot,classification);
+ const plots=readVillageCohortPlacements(ref,placement.outcome),matches=plots?.filter(sourceFor)??[];
  if(matches.length!==1)return null;
- const plot=matches[0],source=villageSource(plot),entry=catalog?.get(plot.canonicalId);
+ const plot=matches[0],source=sourceFor(plot),entry=catalog?.get(plot.canonicalId);
  const [scopeSeed,rx,rz]=scope.site.split(':').slice(2).map(Number);
  if(scopeSeed!==scope.seed||!Array.isArray(plot.origin)||!settlementRegionContains(rx,rz,plot.origin[0],plot.origin[2]))return null;
- if(!plots.every(p=>p.canonicalId.split(':')[2]===source.biome)||entry?.canonicalId!==source.canonicalId||entry.sourceVersion!==source.sourceVersion||entry.category!=='civic-hall'||entry.biome!==source.biome||entry.size!==source.canonicalId.split(':')[3]||!entry.settlements?.includes('village')||await digest(entry.placement)!==source.placementSha256||!isCurrent())return null;
- const blueprint=await catalog.loadBlueprint(plot.canonicalId,{settlement:'village',version:plot.sourceVersion});
+ if(!plots.every(p=>p.canonicalId.split(':')[2]===source.biome)||entry?.canonicalId!==source.canonicalId||entry.sourceVersion!==source.sourceVersion||entry.category!=='civic-hall'||entry.biome!==source.biome||entry.size!==source.canonicalId.split(':')[3]||!civicSizes[classification].includes(entry.size)||!entry.settlements?.includes(classification)||await digest(entry.placement)!==source.placementSha256||!isCurrent())return null;
+ const blueprint=await catalog.loadBlueprint(plot.canonicalId,{settlement:classification,version:plot.sourceVersion});
  if(!blueprint||await digest(blueprint)!==source.sourceVersion||!isCurrent()||!civicVillageStreet(world,scope,plot,blueprint,roads))return null;
- return {plot,source,blueprint,roads:roads.slice()};
+ return {plot,source,blueprint,roads:roads.slice(),classification};
 }
 export async function openPlacedVillageCivicHall(ports,receipts,{roads,catalog}){
  const custody=await readVillageCivicCustody(ports.getWorld(),receipts,roads,catalog,ports.isCurrent);
  if(!custody)return null;
- return openPlacedCivicHall(ports,receipts,[custody.plot],catalog,'village',custody);
+ return openPlacedCivicHall(ports,receipts,[custody.plot],catalog,custody.classification,custody);
 }
 async function openPlacedCivicHall(ports, { scope, placement, placementSha256 }, plots, catalog, biome,custody) {
   const { registryGeneration, accepts } = clerkBiomes[biome];

@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';import {createHash} from 'node:crypto';
 import {settlementLandmarkId,settlementClassForSite} from '../../src/civilization/settlement-identity.mjs';
-import {villageCivicHallSources} from '../../src/civilization/original-civic-hall.mjs';
+import {ordinaryCivicHallSource} from '../../src/civilization/original-civic-hall.mjs';
 import {villagePlacementStageScope,openVillagePlacementStage,consecutiveVillageRoadStages} from '../../src/civilization/placement-stage.mjs';
 import {checkColdCustody} from '../../tests/helpers/civ-prestige-cold-custody.mjs';
 const sha=x=>createHash('sha256').update(x).digest('hex'),hash=x=>sha(JSON.stringify(x));
 export function verifySmallVillageClerkTrial({pairBytes,reportBytes,journalBytes,routeEvidence,manifestSha256,visuals,coldAudit}){
  const pair=JSON.parse(pairBytes),r=JSON.parse(reportBytes),journal=JSON.parse(journalBytes),scope=villagePlacementStageScope(pair.placement);
- assert.equal(settlementClassForSite(scope.site),'village');assert(consecutiveVillageRoadStages(pair.placement,pair.paving,scope));
- const P=openVillagePlacementStage(pair.placement,scope).stage,R=openVillagePlacementStage(pair.paving,scope).stage,plot=P.plots[0],source=villageCivicHallSources.find(s=>s.canonicalId===plot.canonicalId&&s.sourceVersion===plot.sourceVersion);assert(source&&plot.turns===0);
+ const classification=settlementClassForSite(scope.site);assert(['village','town'].includes(classification));assert(consecutiveVillageRoadStages(pair.placement,pair.paving,scope));
+ const P=openVillagePlacementStage(pair.placement,scope).stage,R=openVillagePlacementStage(pair.paving,scope).stage,plot=P.plots[0],source=ordinaryCivicHallSource(plot,classification);assert(source&&plot.turns===0);
  assert.deepEqual(P.plots,R.plots);assert.deepEqual([r.scope,r.plot,r.source,r.pairSha256,r.expected,r.manifestPin,r.candidateOnly,r.admitted,r.verified,r.errors],
  [scope,plot,source,sha(pairBytes),[sha(pair.placement),sha(pair.paving)],manifestSha256,true,false,true,[]]);
  const {route,records,council,fixtures}=routeEvidence.result.route;assert.equal(routeEvidence.result.road,true);

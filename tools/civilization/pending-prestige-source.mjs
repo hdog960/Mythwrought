@@ -307,17 +307,17 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
         cells:overlay.staticPlacements.length,state:'source-bound-only',basis:'frozen-original-institution',
         requires:['prefab-receipt','two-installed-'+(villageHealer.settlement??'village')+'-healer-jobs','owner-review']},retainedRefusal:'requires-institution-placement-receiver'};
     }
-    const {villageCivicHallSources}=await import('../../src/civilization/original-civic-hall.mjs');
-    const villageClerk=villageCivicHallSources.find(row=>row.canonicalId===canonicalId);
+    const {villageCivicHallSources,townCivicHallSources}=await import('../../src/civilization/original-civic-hall.mjs');
+    const villageClerk=villageCivicHallSources.find(row=>row.canonicalId===canonicalId)??townCivicHallSources.find(row=>row.canonicalId===canonicalId);const clerkClass=townCivicHallSources.includes(villageClerk)?'town':'village';
     if(!fixture && villageClerk){
-      check(sourceVersion===villageClerk.sourceVersion&&category==='civic-hall'&&biome===villageClerk.biome&&size===villageClerk.canonicalId.split(':')[3]&&['small','medium'].includes(size)&&eligibleClasses.includes('village'),'unsupported-village-civic-source');
+      check(sourceVersion===villageClerk.sourceVersion&&category==='civic-hall'&&biome===villageClerk.biome&&size===villageClerk.canonicalId.split(':')[3]&&(clerkClass==='village'?['small','medium'].includes(size):size==='large')&&eligibleClasses.includes(clerkClass),'unsupported-ordinary-civic-source');
       const {prepareOriginalInstitution}=await import('./original-institution-placement.mjs');
       const {contract,overlay}=prepareOriginalInstitution(blueprint,sourceVersion,createPlacementContract);
       const placement=createPlacementContract({...contract,orientations:[0]});
       check(hash(placement)===villageClerk.placementSha256&&contract.entrances.length===1&&overlay.staticPlacements.length===original.placements,'incompatible-village-civic-contract');
       return {placement,readTransfer,report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,sourcePath:original.sourcePath,sourceBlob:original.sourceBlob,contractSha256:hash(placement),
         dimensions:placement.dimensions,contacts:placement.foundations.length,turns:0,cells:overlay.staticPlacements.length,state:'source-bound-only',basis:'frozen-original-institution',
-        requires:['prefab-receipt','two-installed-village-clerk-jobs','owner-review']},retainedRefusal:'requires-institution-placement-receiver'};
+        requires:['prefab-receipt','two-installed-'+clerkClass+'-clerk-jobs','owner-review']},retainedRefusal:'requires-institution-placement-receiver'};
     }
     const {registeredLibraryFor}=await import('../../src/civilization/ordinary-registered-library.mjs');
     const registeredLibrary=registeredLibraryFor({canonicalId,sourceVersion});

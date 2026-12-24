@@ -249,7 +249,7 @@ async function attachRegisteredLibraries(ports,scope,{catalog,readCatalog,roads}
     await import('./ordinary-registered-library.mjs').then(m=>m.openRegisteredLibraries({...ports,isCurrent},intake,{roads,catalog:actualCatalog})).catch(()=>[]):[];
   const schools=plots.some(plot=>plot.canonicalId.startsWith('r4:schoolhouse:'))?
     await import('./ordinary-registered-school.mjs').then(m=>m.openRegisteredSchools({...ports,isCurrent},intake,{roads,catalog:actualCatalog})).catch(()=>[]):[];
-  const civic=plots.some(plot=>plot.canonicalId.startsWith('r4:civic-hall:'))&&settlementClassForSite(scope.site)==='village'?
+  const civic=plots.some(plot=>plot.canonicalId.startsWith('r4:civic-hall:'))&&['village','town'].includes(settlementClassForSite(scope.site))?
     await import('./original-civic-hall.mjs').then(m=>m.openPlacedVillageCivicHall({...ports,isCurrent},intake,{roads,catalog:actualCatalog})).catch(()=>null):null;
   if(!(libraries.length||schools.length||civic)||!isCurrent())return settlement;
   const observe=()=>[...libraries,...schools].reduce((visit,role)=>visit??role.observe(),null)??civic?.lesson.observe()??null;

@@ -76,8 +76,8 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
   if(!candidateOnly)for(const entry of entries)if(entry.canonicalId==='r2:temple:desert:small:01')
     assert(approvedSunveilReligionRows.has(entry),'Sunveil Sanctuary requires exact two-site self-service Religion verification');
   if(!candidateOnly){
-    const {villageCivicHallSources}=await import('../../src/civilization/original-civic-hall.mjs');
-    for(const entry of entries)if(villageCivicHallSources.some(source=>source.canonicalId===entry.canonicalId))
+    const {villageCivicHallSources,townCivicHallSources}=await import('../../src/civilization/original-civic-hall.mjs');
+    for(const entry of entries)if([...villageCivicHallSources,...townCivicHallSources].some(source=>source.canonicalId===entry.canonicalId))
       assert(approvedVillageCivicClerkRows.has(entry),'Small Village Civic Hall requires a typed actual two-site clerk owner writer');
   }
   if(!candidateOnly){
@@ -327,8 +327,8 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       recordRole(row,verified.flatMap(p=>[p.warm,p.cold]));
       approvedSandhemRows.set(row,verified);
     }
-    const {villageCivicHallSources}=await import('../../src/civilization/original-civic-hall.mjs');
-    if(villageCivicHallSources.some(source=>source.canonicalId===entry.canonicalId)){
+    const {villageCivicHallSources,townCivicHallSources}=await import('../../src/civilization/original-civic-hall.mjs');
+    if([...villageCivicHallSources,...townCivicHallSources].some(source=>source.canonicalId===entry.canonicalId)){
       const {verifyReviewedVillageCivicClerk}=await import('./reviewed-village-civic-clerk.mjs');
       assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
       const pins=await verifyReviewedVillageCivicClerk({entry,prefab,sites,artifacts:review.villageCivicClerkArtifacts,readArtifact:review.readStaffedArtifact});
