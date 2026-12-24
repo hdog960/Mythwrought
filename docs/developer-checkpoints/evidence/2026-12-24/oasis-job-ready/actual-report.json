@@ -1,0 +1,1590 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:2131249359:-18:6",
+    "seed": 2131249359,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:inn:desert:medium:001",
+    "sourceVersion": "9b45481c31e121ba13760988946a24cd596f6d5b340e693f74edb3f2ca58de4c",
+    "origin": [
+      -13443,
+      11,
+      4980
+    ],
+    "turns": 0
+  },
+  "source": "r1:inn:desert:medium:001",
+  "sourceVersion": "9b45481c31e121ba13760988946a24cd596f6d5b340e693f74edb3f2ca58de4c",
+  "pairSha256": "281b411610ed1de45034576017be485e98eaaa1439e944f4e6c31a688f41c8c4",
+  "manifestSha256": "0a69a030c004fc71afb0b7387588bca6d1231e0438e60ef378058ea8c5dd3b6d",
+  "native": {
+    "workers": [
+      {
+        "contract": {
+          "key": "oasis-caravan",
+          "canonicalId": "r1:inn:desert:medium:001",
+          "sourceVersion": "9b45481c31e121ba13760988946a24cd596f6d5b340e693f74edb3f2ca58de4c",
+          "turns": 0,
+          "extents": {
+            "x": 23,
+            "z": 20
+          },
+          "label": "Oasis Caravan Court",
+          "building": "Oasis Caravan Court",
+          "displayName": "Oasis Caravan Innkeeper",
+          "occupation": "innkeeper",
+          "floor": 3,
+          "publicCell": [
+            8,
+            1,
+            3
+          ],
+          "route": [
+            [
+              9,
+              1,
+              5
+            ],
+            [
+              8,
+              1,
+              5
+            ]
+          ],
+          "publicShift": 0,
+          "fixture": {
+            "at": [
+              8,
+              1,
+              4
+            ],
+            "asset": "pack4:059",
+            "orientation": 0,
+            "numericId": 172
+          },
+          "intents": {
+            "travel": [
+              "walk-to-guest-reception",
+              "walk-to-arrival-hall"
+            ],
+            "rest": [
+              "staff-guest-reception",
+              "attend-arrival-hall"
+            ]
+          },
+          "rooms": [
+            {
+              "id": "west-front",
+              "label": "West Front guest room",
+              "bed": [
+                3,
+                1,
+                9
+              ],
+              "stance": [
+                2.5,
+                1,
+                9.5
+              ],
+              "variant": "wanderer-quilt",
+              "rotation": 0
+            },
+            {
+              "id": "east-front",
+              "label": "East Front guest room",
+              "bed": [
+                17,
+                1,
+                9
+              ],
+              "stance": [
+                16.5,
+                1,
+                9.5
+              ],
+              "variant": "wanderer-quilt",
+              "rotation": 0
+            },
+            {
+              "id": "west-rear",
+              "label": "West Rear guest room",
+              "bed": [
+                3,
+                1,
+                15
+              ],
+              "stance": [
+                2.5,
+                1,
+                15.5
+              ],
+              "variant": "wanderer-quilt",
+              "rotation": 0
+            },
+            {
+              "id": "east-rear",
+              "label": "East Rear guest room",
+              "bed": [
+                17,
+                1,
+                15
+              ],
+              "stance": [
+                16.5,
+                1,
+                15.5
+              ],
+              "variant": "wanderer-quilt",
+              "rotation": 0
+            }
+          ]
+        },
+        "route": [
+          [
+            -13433.5,
+            12,
+            4985.5
+          ],
+          [
+            -13434.5,
+            12,
+            4985.5
+          ]
+        ],
+        "publicCell": [
+          -13435,
+          12,
+          4983
+        ]
+      }
+    ],
+    "rooms": {
+      "policy": {
+        "currencyRef": "adventure:coin",
+        "revision": "civ:lodging:v1",
+        "tariff": 120,
+        "bedAsset": "pack5:082",
+        "key": "oasis-caravan",
+        "canonicalId": "r1:inn:desert:medium:001",
+        "sourceVersion": "9b45481c31e121ba13760988946a24cd596f6d5b340e693f74edb3f2ca58de4c",
+        "turns": 0,
+        "extents": {
+          "x": 23,
+          "z": 20
+        },
+        "label": "Oasis Caravan Court",
+        "building": "Oasis Caravan Court",
+        "displayName": "Oasis Caravan Innkeeper",
+        "occupation": "innkeeper",
+        "floor": 3,
+        "publicCell": [
+          8,
+          1,
+          3
+        ],
+        "route": [
+          [
+            9,
+            1,
+            5
+          ],
+          [
+            8,
+            1,
+            5
+          ]
+        ],
+        "publicShift": 0,
+        "fixture": {
+          "at": [
+            8,
+            1,
+            4
+          ],
+          "asset": "pack4:059",
+          "orientation": 0,
+          "numericId": 172
+        },
+        "intents": {
+          "travel": [
+            "walk-to-guest-reception",
+            "walk-to-arrival-hall"
+          ],
+          "rest": [
+            "staff-guest-reception",
+            "attend-arrival-hall"
+          ]
+        },
+        "rooms": [
+          {
+            "id": "west-front",
+            "label": "West Front guest room",
+            "bed": [
+              3,
+              1,
+              9
+            ],
+            "stance": [
+              2.5,
+              1,
+              9.5
+            ],
+            "variant": "wanderer-quilt",
+            "rotation": 0
+          },
+          {
+            "id": "east-front",
+            "label": "East Front guest room",
+            "bed": [
+              17,
+              1,
+              9
+            ],
+            "stance": [
+              16.5,
+              1,
+              9.5
+            ],
+            "variant": "wanderer-quilt",
+            "rotation": 0
+          },
+          {
+            "id": "west-rear",
+            "label": "West Rear guest room",
+            "bed": [
+              3,
+              1,
+              15
+            ],
+            "stance": [
+              2.5,
+              1,
+              15.5
+            ],
+            "variant": "wanderer-quilt",
+            "rotation": 0
+          },
+          {
+            "id": "east-rear",
+            "label": "East Rear guest room",
+            "bed": [
+              17,
+              1,
+              15
+            ],
+            "stance": [
+              16.5,
+              1,
+              15.5
+            ],
+            "variant": "wanderer-quilt",
+            "rotation": 0
+          }
+        ]
+      },
+      "rooms": [
+        {
+          "id": "west-front",
+          "label": "West Front guest room",
+          "bed": [
+            -13440,
+            12,
+            4989
+          ],
+          "stance": [
+            -13440.5,
+            12,
+            4989.5
+          ],
+          "variant": "wanderer-quilt",
+          "rotation": 0
+        },
+        {
+          "id": "east-front",
+          "label": "East Front guest room",
+          "bed": [
+            -13426,
+            12,
+            4989
+          ],
+          "stance": [
+            -13426.5,
+            12,
+            4989.5
+          ],
+          "variant": "wanderer-quilt",
+          "rotation": 0
+        },
+        {
+          "id": "west-rear",
+          "label": "West Rear guest room",
+          "bed": [
+            -13440,
+            12,
+            4995
+          ],
+          "stance": [
+            -13440.5,
+            12,
+            4995.5
+          ],
+          "variant": "wanderer-quilt",
+          "rotation": 0
+        },
+        {
+          "id": "east-rear",
+          "label": "East Rear guest room",
+          "bed": [
+            -13426,
+            12,
+            4995
+          ],
+          "stance": [
+            -13426.5,
+            12,
+            4995.5
+          ],
+          "variant": "wanderer-quilt",
+          "rotation": 0
+        }
+      ]
+    }
+  },
+  "role": {
+    "key": "oasis-caravan",
+    "canonicalId": "r1:inn:desert:medium:001",
+    "sourceVersion": "9b45481c31e121ba13760988946a24cd596f6d5b340e693f74edb3f2ca58de4c",
+    "turns": 0,
+    "extents": {
+      "x": 23,
+      "z": 20
+    },
+    "label": "Oasis Caravan Court",
+    "building": "Oasis Caravan Court",
+    "displayName": "Oasis Caravan Innkeeper",
+    "occupation": "innkeeper",
+    "floor": 3,
+    "publicCell": [
+      8,
+      1,
+      3
+    ],
+    "route": [
+      [
+        9,
+        1,
+        5
+      ],
+      [
+        8,
+        1,
+        5
+      ]
+    ],
+    "publicShift": 0,
+    "fixture": {
+      "at": [
+        8,
+        1,
+        4
+      ],
+      "asset": "pack4:059",
+      "orientation": 0,
+      "numericId": 172
+    },
+    "intents": {
+      "travel": [
+        "walk-to-guest-reception",
+        "walk-to-arrival-hall"
+      ],
+      "rest": [
+        "staff-guest-reception",
+        "attend-arrival-hall"
+      ]
+    },
+    "rooms": [
+      {
+        "id": "west-front",
+        "label": "West Front guest room",
+        "bed": [
+          3,
+          1,
+          9
+        ],
+        "stance": [
+          2.5,
+          1,
+          9.5
+        ],
+        "variant": "wanderer-quilt",
+        "rotation": 0
+      },
+      {
+        "id": "east-front",
+        "label": "East Front guest room",
+        "bed": [
+          17,
+          1,
+          9
+        ],
+        "stance": [
+          16.5,
+          1,
+          9.5
+        ],
+        "variant": "wanderer-quilt",
+        "rotation": 0
+      },
+      {
+        "id": "west-rear",
+        "label": "West Rear guest room",
+        "bed": [
+          3,
+          1,
+          15
+        ],
+        "stance": [
+          2.5,
+          1,
+          15.5
+        ],
+        "variant": "wanderer-quilt",
+        "rotation": 0
+      },
+      {
+        "id": "east-rear",
+        "label": "East Rear guest room",
+        "bed": [
+          17,
+          1,
+          15
+        ],
+        "stance": [
+          16.5,
+          1,
+          15.5
+        ],
+        "variant": "wanderer-quilt",
+        "rotation": 0
+      }
+    ]
+  },
+  "steps": [
+    {
+      "phase": "exact source, road, six banks, desk, table and beds loaded",
+      "elapsedMs": 21385
+    },
+    {
+      "phase": "real innkeeper rented original room for 120 shared coins without another merchant",
+      "elapsedMs": 23638
+    },
+    {
+      "phase": "wrong guest room refused, correct paid bed rested once",
+      "elapsedMs": 24057
+    },
+    {
+      "phase": "normal Settings Save verified exact inn ledger and worker",
+      "elapsedMs": 24586
+    },
+    {
+      "phase": "stopped-origin offline recovered exact room payment, consumed stay and original worker",
+      "elapsedMs": 34402
+    }
+  ],
+  "errors": [],
+  "candidateOnly": true,
+  "admitted": false,
+  "warmOwners": {
+    "receipt": {
+      "placementSha256": "39161b10b775ac46f0fcdd0a24ef1feb1b9afa41338b2e6cc42b92fd07de2aa5",
+      "pavedStageSha256": "4af09c3a9be1b780fcd7df35d6008c98b5da4c47c0928fea811f492afb6474d1",
+      "plots": [
+        {
+          "canonicalId": "r1:inn:desert:medium:001",
+          "sourceVersion": "9b45481c31e121ba13760988946a24cd596f6d5b340e693f74edb3f2ca58de4c",
+          "origin": [
+            -13443,
+            11,
+            4980
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "desk": {
+      "at": [
+        -13435,
+        12,
+        4984
+      ],
+      "numericId": 172,
+      "asset": "pack4:059",
+      "sourcePack": 4,
+      "orientation": 0,
+      "variant": null,
+      "supportAt": null,
+      "supports": [
+        [
+          -13435,
+          11,
+          4984
+        ]
+      ],
+      "shape": {
+        "symbol": "pack4:059",
+        "sourcePack": 4,
+        "numericId": 172,
+        "orientation": 0,
+        "variant": null,
+        "visibleBoxes": [
+          [
+            0.085,
+            0.72,
+            0.095,
+            0.915,
+            0.79,
+            0.905
+          ],
+          [
+            0.09,
+            0.79,
+            0.1,
+            0.91,
+            0.816,
+            0.3
+          ],
+          [
+            0.09,
+            0.79,
+            0.7,
+            0.91,
+            0.816,
+            0.9
+          ],
+          [
+            0.1,
+            0.79,
+            0.31,
+            0.89,
+            0.816,
+            0.69
+          ],
+          [
+            0.09,
+            0.655,
+            0.09,
+            0.91,
+            0.723,
+            0.18
+          ],
+          [
+            0.09,
+            0.655,
+            0.82,
+            0.91,
+            0.723,
+            0.91
+          ],
+          [
+            0.09,
+            0.655,
+            0.18,
+            0.18,
+            0.723,
+            0.82
+          ],
+          [
+            0.82,
+            0.655,
+            0.18,
+            0.91,
+            0.723,
+            0.82
+          ],
+          [
+            0.15,
+            0,
+            0.15,
+            0.23,
+            0.72,
+            0.23
+          ],
+          [
+            0.135,
+            0.09,
+            0.135,
+            0.245,
+            0.155,
+            0.245
+          ],
+          [
+            0.15,
+            0,
+            0.77,
+            0.23,
+            0.72,
+            0.85
+          ],
+          [
+            0.135,
+            0.09,
+            0.755,
+            0.245,
+            0.155,
+            0.865
+          ],
+          [
+            0.77,
+            0,
+            0.15,
+            0.85,
+            0.72,
+            0.23
+          ],
+          [
+            0.755,
+            0.09,
+            0.135,
+            0.865,
+            0.155,
+            0.245
+          ],
+          [
+            0.77,
+            0,
+            0.77,
+            0.85,
+            0.72,
+            0.85
+          ],
+          [
+            0.755,
+            0.09,
+            0.755,
+            0.865,
+            0.155,
+            0.865
+          ],
+          [
+            0.23,
+            0.46,
+            0.2,
+            0.77,
+            0.51,
+            0.28
+          ],
+          [
+            0.23,
+            0.46,
+            0.72,
+            0.77,
+            0.51,
+            0.8
+          ],
+          [
+            0.47,
+            0.74,
+            0.46,
+            0.53,
+            0.835,
+            0.54
+          ]
+        ],
+        "selectionBoxes": [
+          [
+            0.085,
+            0.72,
+            0.095,
+            0.915,
+            0.79,
+            0.905
+          ],
+          [
+            0.09,
+            0.79,
+            0.1,
+            0.91,
+            0.816,
+            0.3
+          ],
+          [
+            0.09,
+            0.79,
+            0.7,
+            0.91,
+            0.816,
+            0.9
+          ],
+          [
+            0.1,
+            0.79,
+            0.31,
+            0.89,
+            0.816,
+            0.69
+          ],
+          [
+            0.09,
+            0.655,
+            0.09,
+            0.91,
+            0.723,
+            0.18
+          ],
+          [
+            0.09,
+            0.655,
+            0.82,
+            0.91,
+            0.723,
+            0.91
+          ],
+          [
+            0.09,
+            0.655,
+            0.18,
+            0.18,
+            0.723,
+            0.82
+          ],
+          [
+            0.82,
+            0.655,
+            0.18,
+            0.91,
+            0.723,
+            0.82
+          ],
+          [
+            0.15,
+            0,
+            0.15,
+            0.23,
+            0.72,
+            0.23
+          ],
+          [
+            0.135,
+            0.09,
+            0.135,
+            0.245,
+            0.155,
+            0.245
+          ],
+          [
+            0.15,
+            0,
+            0.77,
+            0.23,
+            0.72,
+            0.85
+          ],
+          [
+            0.135,
+            0.09,
+            0.755,
+            0.245,
+            0.155,
+            0.865
+          ],
+          [
+            0.77,
+            0,
+            0.15,
+            0.85,
+            0.72,
+            0.23
+          ],
+          [
+            0.755,
+            0.09,
+            0.135,
+            0.865,
+            0.155,
+            0.245
+          ],
+          [
+            0.77,
+            0,
+            0.77,
+            0.85,
+            0.72,
+            0.85
+          ],
+          [
+            0.755,
+            0.09,
+            0.755,
+            0.865,
+            0.155,
+            0.865
+          ],
+          [
+            0.23,
+            0.46,
+            0.2,
+            0.77,
+            0.51,
+            0.28
+          ],
+          [
+            0.23,
+            0.46,
+            0.72,
+            0.77,
+            0.51,
+            0.8
+          ],
+          [
+            0.47,
+            0.74,
+            0.46,
+            0.53,
+            0.835,
+            0.54
+          ]
+        ],
+        "collisionBoxes": [
+          [
+            0.085,
+            0.72,
+            0.095,
+            0.915,
+            0.79,
+            0.905
+          ],
+          [
+            0.09,
+            0.79,
+            0.1,
+            0.91,
+            0.816,
+            0.3
+          ],
+          [
+            0.09,
+            0.79,
+            0.7,
+            0.91,
+            0.816,
+            0.9
+          ],
+          [
+            0.1,
+            0.79,
+            0.31,
+            0.89,
+            0.816,
+            0.69
+          ],
+          [
+            0.09,
+            0.655,
+            0.09,
+            0.91,
+            0.723,
+            0.18
+          ],
+          [
+            0.09,
+            0.655,
+            0.82,
+            0.91,
+            0.723,
+            0.91
+          ],
+          [
+            0.09,
+            0.655,
+            0.18,
+            0.18,
+            0.723,
+            0.82
+          ],
+          [
+            0.82,
+            0.655,
+            0.18,
+            0.91,
+            0.723,
+            0.82
+          ],
+          [
+            0.15,
+            0,
+            0.15,
+            0.23,
+            0.72,
+            0.23
+          ],
+          [
+            0.135,
+            0.09,
+            0.135,
+            0.245,
+            0.155,
+            0.245
+          ],
+          [
+            0.15,
+            0,
+            0.77,
+            0.23,
+            0.72,
+            0.85
+          ],
+          [
+            0.135,
+            0.09,
+            0.755,
+            0.245,
+            0.155,
+            0.865
+          ],
+          [
+            0.77,
+            0,
+            0.15,
+            0.85,
+            0.72,
+            0.23
+          ],
+          [
+            0.755,
+            0.09,
+            0.135,
+            0.865,
+            0.155,
+            0.245
+          ],
+          [
+            0.77,
+            0,
+            0.77,
+            0.85,
+            0.72,
+            0.85
+          ],
+          [
+            0.755,
+            0.09,
+            0.755,
+            0.865,
+            0.155,
+            0.865
+          ],
+          [
+            0.23,
+            0.46,
+            0.2,
+            0.77,
+            0.51,
+            0.28
+          ],
+          [
+            0.23,
+            0.46,
+            0.72,
+            0.77,
+            0.51,
+            0.8
+          ]
+        ],
+        "occupiedOffsets": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "supportOffsets": [
+          [
+            0,
+            -1,
+            0
+          ]
+        ],
+        "supportPolicy": "floor",
+        "physical": true,
+        "builderResolvable": true,
+        "livePlaceable": false,
+        "saveWritten": false
+      }
+    },
+    "beds": [
+      {
+        "symbolicId": "pack5:082",
+        "anchor": [
+          -13440,
+          12,
+          4989
+        ],
+        "rotation": 0,
+        "variant": "wanderer-quilt"
+      },
+      {
+        "symbolicId": "pack5:082",
+        "anchor": [
+          -13426,
+          12,
+          4989
+        ],
+        "rotation": 0,
+        "variant": "wanderer-quilt"
+      },
+      {
+        "symbolicId": "pack5:082",
+        "anchor": [
+          -13440,
+          12,
+          4995
+        ],
+        "rotation": 0,
+        "variant": "wanderer-quilt"
+      },
+      {
+        "symbolicId": "pack5:082",
+        "anchor": [
+          -13426,
+          12,
+          4995
+        ],
+        "rotation": 0,
+        "variant": "wanderer-quilt"
+      }
+    ],
+    "table": {
+      "at": [
+        -13429,
+        12,
+        4984
+      ],
+      "numericId": 171,
+      "asset": "pack4:058",
+      "sourcePack": 4,
+      "orientation": 0,
+      "variant": null,
+      "supportAt": null,
+      "supports": [
+        [
+          -13429,
+          11,
+          4984
+        ]
+      ],
+      "shape": {
+        "symbol": "pack4:058",
+        "sourcePack": 4,
+        "numericId": 171,
+        "orientation": 0,
+        "variant": null,
+        "visibleBoxes": [
+          [
+            0.08,
+            0.43,
+            0.19,
+            0.92,
+            0.51,
+            0.72
+          ],
+          [
+            0.08,
+            0.51,
+            0.19,
+            0.92,
+            0.535,
+            0.32
+          ],
+          [
+            0.08,
+            0.51,
+            0.39,
+            0.92,
+            0.535,
+            0.54
+          ],
+          [
+            0.08,
+            0.51,
+            0.6,
+            0.92,
+            0.535,
+            0.72
+          ],
+          [
+            0.1,
+            0,
+            0.22,
+            0.2,
+            0.44,
+            0.34
+          ],
+          [
+            0.8,
+            0,
+            0.22,
+            0.9,
+            0.44,
+            0.34
+          ],
+          [
+            0.1,
+            0,
+            0.61,
+            0.2,
+            0.44,
+            0.71
+          ],
+          [
+            0.8,
+            0,
+            0.61,
+            0.9,
+            0.44,
+            0.71
+          ],
+          [
+            0.11,
+            0.52,
+            0.67,
+            0.2,
+            0.88,
+            0.75
+          ],
+          [
+            0.8,
+            0.52,
+            0.67,
+            0.89,
+            0.88,
+            0.75
+          ],
+          [
+            0.16,
+            0.73,
+            0.67,
+            0.84,
+            0.84,
+            0.76
+          ],
+          [
+            0.16,
+            0.57,
+            0.67,
+            0.84,
+            0.66,
+            0.76
+          ],
+          [
+            0.18,
+            0.31,
+            0.29,
+            0.82,
+            0.365,
+            0.36
+          ]
+        ],
+        "selectionBoxes": [
+          [
+            0.08,
+            0.43,
+            0.19,
+            0.92,
+            0.51,
+            0.72
+          ],
+          [
+            0.08,
+            0.51,
+            0.19,
+            0.92,
+            0.535,
+            0.32
+          ],
+          [
+            0.08,
+            0.51,
+            0.39,
+            0.92,
+            0.535,
+            0.54
+          ],
+          [
+            0.08,
+            0.51,
+            0.6,
+            0.92,
+            0.535,
+            0.72
+          ],
+          [
+            0.1,
+            0,
+            0.22,
+            0.2,
+            0.44,
+            0.34
+          ],
+          [
+            0.8,
+            0,
+            0.22,
+            0.9,
+            0.44,
+            0.34
+          ],
+          [
+            0.1,
+            0,
+            0.61,
+            0.2,
+            0.44,
+            0.71
+          ],
+          [
+            0.8,
+            0,
+            0.61,
+            0.9,
+            0.44,
+            0.71
+          ],
+          [
+            0.11,
+            0.52,
+            0.67,
+            0.2,
+            0.88,
+            0.75
+          ],
+          [
+            0.8,
+            0.52,
+            0.67,
+            0.89,
+            0.88,
+            0.75
+          ],
+          [
+            0.16,
+            0.73,
+            0.67,
+            0.84,
+            0.84,
+            0.76
+          ],
+          [
+            0.16,
+            0.57,
+            0.67,
+            0.84,
+            0.66,
+            0.76
+          ],
+          [
+            0.18,
+            0.31,
+            0.29,
+            0.82,
+            0.365,
+            0.36
+          ]
+        ],
+        "collisionBoxes": [
+          [
+            0.08,
+            0.43,
+            0.19,
+            0.92,
+            0.51,
+            0.72
+          ],
+          [
+            0.08,
+            0.51,
+            0.19,
+            0.92,
+            0.535,
+            0.32
+          ],
+          [
+            0.08,
+            0.51,
+            0.39,
+            0.92,
+            0.535,
+            0.54
+          ],
+          [
+            0.08,
+            0.51,
+            0.6,
+            0.92,
+            0.535,
+            0.72
+          ],
+          [
+            0.1,
+            0,
+            0.22,
+            0.2,
+            0.44,
+            0.34
+          ],
+          [
+            0.8,
+            0,
+            0.22,
+            0.9,
+            0.44,
+            0.34
+          ],
+          [
+            0.1,
+            0,
+            0.61,
+            0.2,
+            0.44,
+            0.71
+          ],
+          [
+            0.8,
+            0,
+            0.61,
+            0.9,
+            0.44,
+            0.71
+          ],
+          [
+            0.11,
+            0.52,
+            0.67,
+            0.2,
+            0.88,
+            0.75
+          ],
+          [
+            0.8,
+            0.52,
+            0.67,
+            0.89,
+            0.88,
+            0.75
+          ],
+          [
+            0.16,
+            0.73,
+            0.67,
+            0.84,
+            0.84,
+            0.76
+          ],
+          [
+            0.16,
+            0.57,
+            0.67,
+            0.84,
+            0.66,
+            0.76
+          ]
+        ],
+        "occupiedOffsets": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "supportOffsets": [
+          [
+            0,
+            -1,
+            0
+          ]
+        ],
+        "supportPolicy": "floor",
+        "physical": true,
+        "builderResolvable": true,
+        "livePlaceable": false,
+        "saveWritten": false
+      }
+    },
+    "banks": {
+      "base": "7591f99c9df4a70db10eebc7ded92d6174c3ea7fcd987fb9564295a2bd21d92b",
+      "profile": "0ceceb03035b442fde68a8ae498e53fd591bd7f15350df4b4c8f13377ed4b6bd",
+      "pack2": "1cff99f3be2ca3b32cd1715d75944d7975820565ed9540aa99c770f7f37fd33a",
+      "manual14": "f80cb550d2c2e0097c201cd568a0dfd345c8849cde06e13132066d21b9510040",
+      "pack5": "7e10da1c43253998c07124a1925dc0bf89297553c176b492e271a86b0eb14755",
+      "pack3": "e120e8634c56995dbbc007285279842a9ee0c2aa33a42e92a5dce95fc6a9b4b8"
+    }
+  },
+  "exterior": "073c01769afc80b44e5d708844b0024f2696562d9108a607cabd32791ec0789a",
+  "publicStance": {
+    "x": -13434.5,
+    "z": 4983.5,
+    "feet": 12.001535642,
+    "yaw": -0.35877067027057225,
+    "seed": 2131249359,
+    "creative": false,
+    "onGround": true
+  },
+  "innkeeper": {
+    "id": "civ:surface-v1:2131249359:-18:6:oasis-caravan:innkeeper",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "staff-guest-reception",
+    "restored": false,
+    "actor": {
+      "id": "mob-z8w2j3-1",
+      "position": [
+        -13434.402008888886,
+        12,
+        4985.5
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "wrongRoomRefused": true,
+  "repeatRefused": true,
+  "interior": "b551ec92fe893f643931eb2076435f28b9070a91aa4d224e2de630bbde033f5f",
+  "saved": "World edits verified and saved",
+  "cold": {
+    "originState": "ECONNREFUSED",
+    "ledgerSha256": "7e6bc13b182629ba20725e3ef31adb199c83e7a65a01ade4721521c60e60b525",
+    "workdaySha256": "9b9870dd016672abf3ff06f4dbeaca8ded2529e2e8f5e07a452db41b9b501594",
+    "sameWorker": true,
+    "exactOwners": true,
+    "offline": true,
+    "glError": 0,
+    "contextLost": false
+  },
+  "verified": true,
+  "jobReady": true,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:55043",
+    "profileAbsentMs": 1798151302380,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "0f43185ebcb56490edb87268216603bbe15a5410af28146244b759fc8d801906",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798151302772,
+        "requests": [
+          {
+            "requestId": "91FDB11A19E82B06C41517F445F7F099",
+            "method": "GET",
+            "url": "http://127.0.0.1:55043/preboot",
+            "ms": 1798151302782
+          },
+          {
+            "requestId": "6CA3BB1A224B51D9F64F2F8B38DF24A6",
+            "method": "GET",
+            "url": "http://127.0.0.1:55043/?alpha-preview",
+            "ms": 1798151313399
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "91FDB11A19E82B06C41517F445F7F099",
+            "url": "http://127.0.0.1:55043/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798151302792
+          },
+          {
+            "requestId": "6CA3BB1A224B51D9F64F2F8B38DF24A6",
+            "url": "http://127.0.0.1:55043/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798151313401
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:55043/preboot",
+            "ms": 1798151302794
+          },
+          {
+            "url": "http://127.0.0.1:55043/?alpha-preview",
+            "ms": 1798151313404
+          }
+        ],
+        "closedMs": 1798151327195,
+        "sessions": [
+          {
+            "name": "Session_13442624905122643",
+            "bytes": 19256,
+            "sha256": "29f78647afa0fe4a179fbe105c156dc24f80e5f94aca3276f9d56e40f85aafd6",
+            "createdMs": 1798151305122.3994,
+            "modifiedMs": 1798151327023.9355,
+            "visits": [
+              "http://127.0.0.1:55043/preboot",
+              "http://127.0.0.1:55043/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798151327531,
+        "requests": [
+          {
+            "requestId": "13504B21BE008028871F3DBBDBE94A4C",
+            "method": "GET",
+            "url": "http://127.0.0.1:55043/?alpha-preview",
+            "ms": 1798151327540
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "13504B21BE008028871F3DBBDBE94A4C",
+            "url": "http://127.0.0.1:55043/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798151327553
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:55043/?alpha-preview",
+            "ms": 1798151327556
+          }
+        ],
+        "closedMs": 1798151336996,
+        "sessions": [
+          {
+            "name": "Session_13442624905122643",
+            "bytes": 19256,
+            "sha256": "29f78647afa0fe4a179fbe105c156dc24f80e5f94aca3276f9d56e40f85aafd6",
+            "createdMs": 1798151305122.3994,
+            "modifiedMs": 1798151327023.9355,
+            "visits": [
+              "http://127.0.0.1:55043/preboot",
+              "http://127.0.0.1:55043/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442624929920122",
+            "bytes": 10612,
+            "sha256": "83d1059c0e4b96457083aea31a4f445808e415f15a083cf3591743acfffded83",
+            "createdMs": 1798151329919.5652,
+            "modifiedMs": 1798151336852.3523,
+            "visits": [
+              "http://127.0.0.1:55043/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "f3e1a782544a9ce3eb72fd28e6a2cf57057d040adf6c126730c28f518c7693cd"
+      }
+    ]
+  },
+  "wallSeconds": 34.6225933
+}
