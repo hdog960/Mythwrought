@@ -95,3 +95,16 @@ test('actual Mountain school flower is cut as an authenticated pair, never when 
  for(const at of [stem,bloom])assert.equal(planInstitutionHillCuts(world,{...opts,reservedAt:(...p)=>String(p)===String(at)}).ok,false);
  assert.deepEqual([world.get(...stem),world.get(...bloom)],[507,508]);
 });
+
+test('exact Alpha large Town institution can use the stock hill issuer, without opening city or foreign source access',async()=>{
+ const {readFileSync}=await import('node:fs');
+ const v='d387c3a7374004704549f278d822bda8ee06c6dec8fc482a1d5f4562db562e1b';
+ const bp=JSON.parse(readFileSync(new URL('../docs/developer-checkpoints/evidence/2026-12-24/civic-hall-enchanted-forest-large-01/'+v+'.json',import.meta.url)));
+ const {placement:contract}=originalInstitutionPlacement(bp,v);
+ const site={id:'civ:surface-v1:1417612859:-3:-3',classification:'town',biome:'enchanted-forest'};
+ assert.ok(await authorizeOrdinaryInstitutionHill(site,bp,contract));
+ assert.equal(await authorizeOrdinaryInstitutionHill({...site,classification:'city'},bp,contract),null);
+ assert.equal(await authorizeOrdinaryInstitutionHill({...site,biome:'mountain'},bp,contract),null);
+ assert.equal(await authorizeOrdinaryInstitutionHill(site,bp,{...contract,sourceVersion:'0'.repeat(64)}),null);
+ assert.equal(await authorizeOrdinaryInstitutionHill(site,{...bp,cells:[]},contract),null);
+});

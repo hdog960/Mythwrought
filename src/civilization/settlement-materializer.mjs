@@ -2,7 +2,7 @@ import {mountainMerchantContactInScope} from './mountain-merchant-tree-projectio
 import {prepareReviewedGeneralStore,generalStoreSources} from './original-general-store.mjs';
 import {planSnowTreeClearance} from './prestige-snow-bearing.mjs';
 import {prepareAuthoredStageStairs, requiresAuthoredStageStairs} from './authored-stage-stair-receiving.mjs';
-import {rederiveOrdinaryMerchantHill,rederiveOrdinaryInstitutionHill,rederiveOrdinaryTheaterHill,supportsOrdinaryInstitutionHillBiome} from './ordinary-theater-hill.mjs';
+import {rederiveOrdinaryMerchantHill,rederiveOrdinaryInstitutionHill,rederiveOrdinaryTheaterHill,supportsOrdinaryInstitutionHillBiome,supportsOrdinaryInstitutionHillSite} from './ordinary-theater-hill.mjs';
 import { generatedTreeClearanceView, planGeneratedTreeClearance } from './prestige-generated-trees.mjs';
 import { rederivePrestigeBearingGaps } from './prestige-bearing-gap.mjs';
 import { frostwardExactCityHillDimensions } from './frostward-temple.mjs';
@@ -600,7 +600,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
   if (trees && (hillside || positioned.length !== 1 || priorSave))
     throw new SettlementLayoutRefusal('Grove removal requires its single detached site');
   if(ordinaryInstitutionHill&&(ordinaryTheaterHill||ordinaryTheaterCave||hillside||trees||snowCityBearing||priorSave||
-    positioned.length!==1||!institutionHillBlueprint||site.classification!=='village'||
+    positioned.length!==1||!institutionHillBlueprint||!supportsOrdinaryInstitutionHillSite(site,positioned[0].plan)||
     !supportsOrdinaryInstitutionHillBiome(site.biome)))
     throw new SettlementLayoutRefusal('Unrelated ordinary institution hill');
   if(ordinaryMerchantHill&&(ordinaryInstitutionHill||ordinaryTheaterHill||ordinaryTheaterCave||hillside||trees||snowCityBearing||priorSave||positioned.length!==1||site.classification!=='village'||!['mountain','temperate'].includes(site.biome)||!generalStoreSources.some(s=>s.biome===site.biome&&s.canonicalId===positioned[0].plan.canonicalId&&s.sourceVersion===positioned[0].plan.sourceVersion)))throw new SettlementLayoutRefusal('Unrelated ordinary merchant hill');

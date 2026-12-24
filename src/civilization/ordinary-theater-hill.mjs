@@ -4,6 +4,7 @@ import {readSettlementPlotBearing,settlementCellProtected} from './site-discover
 import {verifyPavedVillageConnections} from './village-connection.mjs';
 import {PHYSICAL_MAX_Y} from '../world-height.mjs';
 import {originalInstitutionPlacement} from './original-institution.mjs';
+import {allowsNewAlphaBuilding} from './alpha-building-scope.mjs';
 import {planSnowTreeClearance} from './prestige-snow-bearing.mjs';
 import {ENVIRONMENT_GROUND as G} from '../environment-ground.mjs';
 import {originalModulePlacement} from './original-module-placement-contract.mjs';
@@ -22,6 +23,12 @@ const issued=new WeakMap(),js=JSON.stringify,key=at=>at.join(',');
 const fail=(reason,at)=>({ok:false,reason,at});
 // Shared institution allowlist; do not broaden the separate theater path.
 export const supportsOrdinaryInstitutionHillBiome=biome=>['enchanted-forest','mountain','temperate','snow'].includes(biome);
+// Town hill preparation uses the same source-bound, single-site terrain contract.
+// Only exact Alpha large institutions are admitted; Town eligibility never grants a City, merchant or unrelated source.
+export function supportsOrdinaryInstitutionHillSite(site,contract){
+ if(site?.classification==='village')return true;
+ return site?.classification==='town'&&/^r4:(?:civic-hall|schoolhouse|library|healers-house):[^:]+:large:\d+$/.test(contract?.canonicalId??'')&&allowsNewAlphaBuilding(contract);
+}
 export const isOrdinaryInstitutionHillTreeContact=(world,biome,x,y,z)=>biome==='snow'?
  [BLOCK.WOOD,G.coldNeedles,G.snowyNeedles,369,370,371,372,G.aetherBark,271,273,274,281,283,306].includes(world.get(x,y,z)):biome==='temperate'?
  [BLOCK.WOOD,BLOCK.LEAVES].includes(world.get(x,y,z)):biome==='mountain'&&world.get(x,y,z)===BLOCK.LEAVES?true:isPrestigeHillTreeContact(world,biome,x,y,z);
@@ -101,7 +108,7 @@ export function planInstitutionHillCuts(world,{x,y,z,width,depth,height,reserved
 function derive(world,input){
  const {scope,beforeSha256,site,pose,contract,probes,reservedAt,current}=input;
  const [x,y,z]=pose.origin,[w,h,d]=contract.dimensions,[width,depth]=pose.turns%2?[d,w]:[w,d];
- if(current()!==true||!(input.institution?supportsOrdinaryInstitutionHillBiome(site.biome):['enchanted-forest','mountain'].includes(site.biome))||site.classification!=='village'||world.base.authoredTerrain||
+ if(current()!==true||!(input.institution?supportsOrdinaryInstitutionHillBiome(site.biome):['enchanted-forest','mountain'].includes(site.biome))||!(input.institution&&!input.merchant?supportsOrdinaryInstitutionHillSite(site,contract):site.classification==='village')||world.base.authoredTerrain||
     world.base.generationProfile.generator!==scope.generator||world.seed!==scope.seed||world.base.edits.size||world.edits.size||world.pack2Cells.size||
     world.manual14Layer?.size()!==0||world.pack3Runtime?.size()!==0||world.pack5Layer?.snapshot().entries.length!==0)return fail('unverified-pristine-theater-hill');
  const trees=input.institution&&site.biome==='snow'?
@@ -238,7 +245,7 @@ const institutionIssued=new WeakMap();
 const compiledInstitutionPayloads=new Map([['r4:schoolhouse:enchanted-forest:small:02|bf5a68b04d66ad6a4e4d1edcce320ca58111b8ec89344642ffa25480c3a6ddc1','a8c6423095154ea956dabfe38809b9e30ccc958e0cfab4db07b87decde40672f']]);
 export const compiledInstitutionPayloadSha256=(id,version)=>compiledInstitutionPayloads.get(id+'|'+version)??null;
 export async function authorizeOrdinaryInstitutionHill(site,blueprint,contract){
- if(site?.classification!=='village'||!supportsOrdinaryInstitutionHillBiome(site.biome)||
+ if(!supportsOrdinaryInstitutionHillSite(site,contract)||!supportsOrdinaryInstitutionHillBiome(site.biome)||
     blueprint?.biome!==site.biome||!contract||!(/^[a-f0-9]{64}$/).test(contract.sourceVersion))return null;
  const serialized=js(blueprint), expectedContract=js(contract);
  try{
