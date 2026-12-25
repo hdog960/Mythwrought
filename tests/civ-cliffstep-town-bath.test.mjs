@@ -43,7 +43,7 @@ function mounted({ missing = null } = {}) {
 test('the exact Alpha Cliffstep bath derives its attendant from its own arrival locker hall and wet washing room', () => {
   assert.equal(sha(bytes), version);
   assert.deepEqual(alphaBuildingScope.originals.find(r => r[0] === blueprint.id).slice(0, 3), [blueprint.id, version, 'alpha']);
-  assert.equal(admissions.find(r => r.canonicalId === blueprint.id), undefined, 'not cataloged');
+  assert.equal(admissions.find(r => r.canonicalId === blueprint.id)?.sourceVersion, version, 'exact original cataloged');
   assert.deepEqual(deriveCliffstepBathRoles(blueprint), { visitor: 'right-wet-washing-room', staff: 'arrival-locker-hall', occupation: 'bath-attendant' });
   assert.equal(deriveCliffstepBathRoles({ ...blueprint, id: 'r1:bathhouse:mountain:large:002' }), undefined);
   assert.equal(deriveCliffstepBathRoles({ ...blueprint, placements: blueprint.placements.filter(c => c.purpose !== 'traveler-towel-room') }), undefined);

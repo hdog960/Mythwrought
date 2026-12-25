@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261225-alpha-regional-town-bath-ready-a';
-const ASSET_RELEASE='20261225-alpha-regional-town-bath-ready-a';
+const CACHE_NAME=CACHE_PREFIX+'20261225-alpha-cliffstep-catalog-a';
+const ASSET_RELEASE='20261225-alpha-cliffstep-catalog-a';
 const SOURCE_ASSETS=[
   "./src/civilization/ordinary-village-butcher.mjs",
   "./src/civilization/original-village-butchers.mjs",
@@ -892,6 +892,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/alpha-building-scope.mjs",
   "./assets/civilization/alpha-1515-scope.mjs",
   "./assets/civilization/ordinary-desert-production/catalog-pins.mjs",
+  "./assets/civilization/ordinary-desert-production/services/e0be9e32d34b5f053453e661b64729bbb7de9f899462f1125c89501d93f6f5b8.json.gz",
   "./assets/civilization/ordinary-desert-production/services/34dd6cba5fc9c2552abe19e0b7f576636fe6bd8f65183cbd7a1fd8149bda9390.json.gz",
   "./assets/civilization/ordinary-desert-production/services/893a80460b38404c5dd02bd7a0538a0ad4d9cfddd333aacc46dcac8ccde18da5.json.gz",
   "./assets/civilization/ordinary-desert-production/services/89d47ab71697f03c0d70252868aca837b37019b525b030cde303c6670a92baf9.json.gz",

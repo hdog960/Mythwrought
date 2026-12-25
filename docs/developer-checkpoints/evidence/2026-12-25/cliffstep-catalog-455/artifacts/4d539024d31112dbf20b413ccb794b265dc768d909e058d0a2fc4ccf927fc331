@@ -1,0 +1,782 @@
+{
+  "source": "r1:bathhouse:mountain:large:001",
+  "sourceVersion": "e0be9e32d34b5f053453e661b64729bbb7de9f899462f1125c89501d93f6f5b8",
+  "scope": {
+    "site": "civ:surface-v1:1775983142:3:7",
+    "seed": 1775983142,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:bathhouse:mountain:large:001",
+    "sourceVersion": "e0be9e32d34b5f053453e661b64729bbb7de9f899462f1125c89501d93f6f5b8",
+    "origin": [
+      2536,
+      10,
+      5866
+    ],
+    "turns": 0
+  },
+  "manifestSha256": "098ef4c596227027c9c019e106cd74de6a882ec9ad76af4700b068742fae9ffe",
+  "pairSha256": "f889da17705ed9b7a9580ffc2a4be007ab6c7dadef49230e945145539a09f1af",
+  "candidateOnly": true,
+  "admitted": false,
+  "errors": [],
+  "steps": [
+    {
+      "phase": "exact site banks and road loaded",
+      "elapsedMs": 19986
+    },
+    {
+      "phase": "original facade captured with actual renderer owner witness",
+      "elapsedMs": 21993
+    },
+    {
+      "phase": "real exterior and outside service negative",
+      "elapsedMs": 22487
+    },
+    {
+      "phase": "actual entry and authored visitor route reached",
+      "elapsedMs": 29391
+    },
+    {
+      "phase": "actual grounded bath attendant served visitor",
+      "elapsedMs": 30755
+    },
+    {
+      "phase": "normal Settings Save verified worker and landmark",
+      "elapsedMs": 31473
+    },
+    {
+      "phase": "stopped-origin cold recovered exact worker, visit and six banks",
+      "elapsedMs": 38951
+    }
+  ],
+  "expectedVisitor": [
+    2558.5,
+    11,
+    5880.5
+  ],
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:58272",
+    "profileAbsentMs": 1798203165486,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "0f43185ebcb56490edb87268216603bbe15a5410af28146244b759fc8d801906",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798203165995,
+        "requests": [
+          {
+            "requestId": "AE9EF1E898B4306C5F0F5ABBDD92B042",
+            "method": "GET",
+            "url": "http://127.0.0.1:58272/preboot",
+            "ms": 1798203166004
+          },
+          {
+            "requestId": "2DC3199AEE6EA06794F8CDB6B93461B8",
+            "method": "GET",
+            "url": "http://127.0.0.1:58272/?alpha-preview",
+            "ms": 1798203175975
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "AE9EF1E898B4306C5F0F5ABBDD92B042",
+            "url": "http://127.0.0.1:58272/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798203166009
+          },
+          {
+            "requestId": "2DC3199AEE6EA06794F8CDB6B93461B8",
+            "url": "http://127.0.0.1:58272/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798203175977
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:58272/preboot",
+            "ms": 1798203166011
+          },
+          {
+            "url": "http://127.0.0.1:58272/?alpha-preview",
+            "ms": 1798203175981
+          }
+        ],
+        "closedMs": 1798203197178,
+        "sessions": [
+          {
+            "name": "Session_13442676768336818",
+            "bytes": 12309,
+            "sha256": "bfaefceb2fdf101d9de7cb280e23bee7864c9900a62907456a9fcaaf0c13ea9b",
+            "createdMs": 1798203168335.2349,
+            "modifiedMs": 1798203197000.464,
+            "visits": [
+              "http://127.0.0.1:58272/preboot",
+              "http://127.0.0.1:58272/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798203197665,
+        "requests": [
+          {
+            "requestId": "7EC6AA898CE4E4F3D639ECB64CF0B7FB",
+            "method": "GET",
+            "url": "http://127.0.0.1:58272/?alpha-preview",
+            "ms": 1798203197675
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "7EC6AA898CE4E4F3D639ECB64CF0B7FB",
+            "url": "http://127.0.0.1:58272/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798203197692
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:58272/?alpha-preview",
+            "ms": 1798203197694
+          }
+        ],
+        "closedMs": 1798203204422,
+        "sessions": [
+          {
+            "name": "Session_13442676768336818",
+            "bytes": 12309,
+            "sha256": "bfaefceb2fdf101d9de7cb280e23bee7864c9900a62907456a9fcaaf0c13ea9b",
+            "createdMs": 1798203168335.2349,
+            "modifiedMs": 1798203197000.464,
+            "visits": [
+              "http://127.0.0.1:58272/preboot",
+              "http://127.0.0.1:58272/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442676800057642",
+            "bytes": 10420,
+            "sha256": "72661bb32b41713697c3280e9dc202589596c6cb838aa6ac75b9a99d18a98c55",
+            "createdMs": 1798203200057.2576,
+            "modifiedMs": 1798203204276.9016,
+            "visits": [
+              "http://127.0.0.1:58272/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "d6c16410857b1918bee36e9884eb50045279469a61f4c957618fec5b892c70f6"
+      }
+    ]
+  },
+  "warmOwners": {
+    "receipt": {
+      "placementSha256": "7d77af15b0819e075af356a732ab89cc69a80e4e9c8ce0f9c3ccca5ba765ba4d",
+      "pavedStageSha256": "9777e35357407f276d47c3a985e5228111f4f158a0756b9af315f6ac89ca3298",
+      "plots": [
+        {
+          "canonicalId": "r1:bathhouse:mountain:large:001",
+          "sourceVersion": "e0be9e32d34b5f053453e661b64729bbb7de9f899462f1125c89501d93f6f5b8",
+          "origin": [
+            2536,
+            10,
+            5866
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71
+    ],
+    "banks": {
+      "base": "33500af476f49d995b48ba3b894242315470b989a4f451c7390b61c7da9d9f44",
+      "profile": "9c2a7bc482cf8c54fc095616581596243484ded8db1b325a5d3de72d84e72472",
+      "pack2": "308faca087c833a88d9e45efd00c8077f4a108355f4b9a8ccc9ef2abe10b528d",
+      "manual14": "ca687e65bb659684a56c1d7f08e259f70ed46dadc750086c162e1ca835e3f49e",
+      "pack5": "3bf97010b0e9554be03c777ca326eb61175fde45816ff109257691b5d5f74b18",
+      "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+    }
+  },
+  "phase": "stopped-origin cold recovered exact worker, visit and six banks",
+  "facadeWitness": {
+    "ready": false,
+    "reason": "camera-selection",
+    "expected": [
+      "158,366",
+      "158,367",
+      "159,366",
+      "159,367",
+      "160,366",
+      "160,367"
+    ],
+    "offscreen": [],
+    "ineligible": [
+      "158,368",
+      "159,368",
+      "160,368"
+    ],
+    "missing": [],
+    "pending": [],
+    "notDrawn": [],
+    "aimError": {
+      "yaw": 0,
+      "pitch": 0.0005489513265476836
+    },
+    "legal": true,
+    "aimed": true,
+    "fresh": true,
+    "healthy": true,
+    "frame": 77
+  },
+  "facade": "1d713c3b667ecd3f81226e6bb3d2f8f66e016072354040fa89cd6f79c8cfdb7f",
+  "facadeSeat": [
+    2550,
+    16,
+    5850
+  ],
+  "exterior": "eb46c201b2576783c6253bf32f2fe77184a1340130b9c37f1977a4357131bc1a",
+  "visitorWalk": {
+    "completed": [
+      {
+        "point": [
+          2550.6,
+          9,
+          5861.5
+        ],
+        "reached": {
+          "x": 2550.5,
+          "z": 5861.5,
+          "feet": 9.001469247000001,
+          "yaw": 1.0303768265243125,
+          "seed": 1775983142,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          2550.6,
+          8,
+          5862.5
+        ],
+        "reached": {
+          "x": 2550.5981200677306,
+          "z": 5862.481200677305,
+          "feet": 7.999990015592524,
+          "yaw": 0.09966865247484191,
+          "seed": 1775983142,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          2550.6,
+          8,
+          5863.5
+        ],
+        "reached": {
+          "x": 2550.600113001059,
+          "z": 5863.418550918452,
+          "feet": 7.999990015592524,
+          "yaw": -0.0009555973846297622,
+          "seed": 1775983142,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          2550.6,
+          9,
+          5864.5
+        ],
+        "reached": {
+          "x": 2550.600002000494,
+          "z": 5864.409033532237,
+          "feet": 9.000626734342525,
+          "yaw": -0.00002199340775900657,
+          "seed": 1775983142,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          2550.6,
+          10,
+          5865.5
+        ],
+        "reached": {
+          "x": 2550.600000172097,
+          "z": 5865.400538192029,
+          "feet": 10.000770289030026,
+          "yaw": -0.000001730287885277469,
+          "seed": 1775983142,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          2550.6,
+          11,
+          5867.5
+        ],
+        "reached": {
+          "x": 2550.600000009036,
+          "z": 5867.384012905659,
+          "feet": 11.000913843717527,
+          "yaw": -7.790404228402161e-8,
+          "seed": 1775983142,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          2550.5,
+          11,
+          5868.5
+        ],
+        "reached": {
+          "x": 2550.516820976475,
+          "z": 5868.371052842409,
+          "feet": 11.000913843717527,
+          "yaw": -0.1250664836870367,
+          "seed": 1775983142,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          2551.5,
+          11,
+          5868.5
+        ],
+        "reached": {
+          "x": 2551.407067059472,
+          "z": 5868.524683011312,
+          "feet": 11.000913843717527,
+          "yaw": 1.78845946703713,
+          "seed": 1775983142,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          2552.5,
+          11,
+          5868.5
+        ],
+        "reached": {
+          "x": 2552.392934061842,
+          "z": 5868.49496530342,
+          "feet": 11.000913843717527,
+          "yaw": 1.533672935306718,
+          "seed": 1775983142,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          2553.5,
+          11,
+          5868.5
+        ],
+        "reached": {
+          "x": 2553.384302157542,
+          "z": 5868.500519943912,
+          "feet": 11.000913843717527,
+          "yaw": 1.5741089500560483,
+          "seed": 1775983142,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          2554.5,
+          11,
+          5868.5
+        ],
+        "reached": {
+          "x": 2554.3762493843033,
+          "z": 5868.499996491812,
+          "feet": 11.000913843717527,
+          "yaw": 1.5708280608294793,
+          "seed": 1775983142,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          2555.5,
+          11,
+          5868.5
+        ],
+        "reached": {
+          "x": 2555.3690493443896,
+          "z": 5868.49999950894,
+          "feet": 11.000913843717527,
+          "yaw": 1.5707925768377882,
+          "seed": 1775983142,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          2556.5,
+          11,
+          5868.5
+        ],
+        "reached": {
+          "x": 2556.4306993438345,
+          "z": 5868.4999999710435,
+          "feet": 11.000913843717527,
+          "yaw": 1.5707959089512227,
+          "seed": 1775983142,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          2557.5,
+          11,
+          5868.5
+        ],
+        "reached": {
+          "x": 2557.4217993438274,
+          "z": 5868.49999999803,
+          "feet": 11.000913843717527,
+          "yaw": 1.5707963015948103,
+          "seed": 1775983142,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          2558.5,
+          11,
+          5868.5
+        ],
+        "reached": {
+          "x": 2558.413749343829,
+          "z": 5868.499999999853,
+          "feet": 11.000913843717527,
+          "yaw": 1.5707963250780006,
+          "seed": 1775983142,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          2558.5,
+          11,
+          5869.5
+        ],
+        "reached": {
+          "x": 2558.528390750315,
+          "z": 5869.411214547151,
+          "feet": 11.000913843717527,
+          "yaw": -0.26529367862622644,
+          "seed": 1775983142,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          2558.5,
+          11,
+          5870.5
+        ],
+        "reached": {
+          "x": 2558.493236197282,
+          "z": 5870.396563280775,
+          "feet": 11.000913843717527,
+          "yaw": 0.05202495910904524,
+          "seed": 1775983142,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          2558.5,
+          11,
+          5871.5
+        ],
+        "reached": {
+          "x": 2558.500828757155,
+          "z": 5871.388247449974,
+          "feet": 11.000913843717527,
+          "yaw": -0.005574280573811386,
+          "seed": 1775983142,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          2558.5,
+          11,
+          5872.5
+        ],
+        "reached": {
+          "x": 2558.499999274136,
+          "z": 5872.46434201584,
+          "feet": 11.000913843717527,
+          "yaw": 0.000020320272865599523,
+          "seed": 1775983142,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          2558.5,
+          11,
+          5873.5
+        ],
+        "reached": {
+          "x": 2558.499999977696,
+          "z": 5873.46351696373,
+          "feet": 11.000913843717527,
+          "yaw": 6.113444478686267e-7,
+          "seed": 1775983142,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          2558.5,
+          11,
+          5874.5
+        ],
+        "reached": {
+          "x": 2558.499999997885,
+          "z": 5874.3853419630495,
+          "feet": 11.000913843717527,
+          "yaw": 1.8448775906901553e-8,
+          "seed": 1775983142,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          2558.5,
+          11,
+          5875.5
+        ],
+        "reached": {
+          "x": 2558.499999999777,
+          "z": 5875.377291963039,
+          "feet": 11.000913843717527,
+          "yaw": 1.8125746084535115e-9,
+          "seed": 1775983142,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          2558.5,
+          11,
+          5876.5
+        ],
+        "reached": {
+          "x": 2558.4999999999754,
+          "z": 5876.367966963046,
+          "feet": 11.000913843717527,
+          "yaw": 1.889550277095017e-10,
+          "seed": 1775983142,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          2558.5,
+          11,
+          5877.5
+        ],
+        "reached": {
+          "x": 2558.4999999999973,
+          "z": 5877.360341963053,
+          "feet": 11.000913843717527,
+          "yaw": 1.9469884298457153e-11,
+          "seed": 1775983142,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          2558.5,
+          11,
+          5878.5
+        ],
+        "reached": {
+          "x": 2558.4999999999995,
+          "z": 5878.42284196306,
+          "feet": 11.000913843717527,
+          "yaw": 9.157029422079425e-12,
+          "seed": 1775983142,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          2558.5,
+          11,
+          5879.5
+        ],
+        "reached": {
+          "x": 2558.4999999999995,
+          "z": 5879.413516963066,
+          "feet": 11.000913843717527,
+          "yaw": 2.9116308647489683e-12,
+          "seed": 1775983142,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          2558.5,
+          11,
+          5880.5
+        ],
+        "reached": {
+          "x": 2558.4999999999995,
+          "z": 5880.404616963073,
+          "feet": 11.000913843717527,
+          "yaw": 2.747584705424779e-12,
+          "seed": 1775983142,
+          "creative": false,
+          "onGround": true
+        }
+      }
+    ]
+  },
+  "worker": {
+    "id": "civ:surface-v1:1775983142:3:7:r1-bathhouse-mountain-large-001:bath-attendant",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "attend-bathing-court",
+    "restored": false,
+    "actor": {
+      "id": "mob-tddhd2-1",
+      "position": [
+        2557.4998976885413,
+        11,
+        5880.383803602558
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "action": "Use the bathing court",
+  "liveLandmark": {
+    "id": "civ_3_7_r1-bathhouse-mountain-large-001",
+    "kind": "institution",
+    "x": 2558.5,
+    "y": 11,
+    "z": 5880.5,
+    "label": "Cliffstep Travertine Bath Terrace"
+  },
+  "interior": "40f2bc849430d8ff83d4da304638b1224d50bd7cd1c52105908b7d94af22def0",
+  "saved": {
+    "workday": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"civ:surface-v1:1775983142:3:7:r1-bathhouse-mountain-large-001:bath-attendant\\\",\\\"placement\\\":\\\"7d77af15b0819e075af356a732ab89cc69a80e4e9c8ce0f9c3ccca5ba765ba4d\\\",\\\"movement\\\":{\\\"shift\\\":0,\\\"waypoint\\\":15,\\\"wait\\\":1.166666666666667,\\\"position\\\":[2557.4998976885413,11,5880.383803602558]}}\",\"checksum\":\"1b7e3284\"}",
+    "landmark": {
+      "id": "civ_3_7_r1-bathhouse-mountain-large-001",
+      "kind": "institution",
+      "x": 2558.5,
+      "y": 11,
+      "z": 5880.5,
+      "label": "Cliffstep Travertine Bath Terrace"
+    }
+  },
+  "originClosed": "ECONNREFUSED",
+  "coldOwners": {
+    "receipt": {
+      "placementSha256": "7d77af15b0819e075af356a732ab89cc69a80e4e9c8ce0f9c3ccca5ba765ba4d",
+      "pavedStageSha256": "9777e35357407f276d47c3a985e5228111f4f158a0756b9af315f6ac89ca3298",
+      "plots": [
+        {
+          "canonicalId": "r1:bathhouse:mountain:large:001",
+          "sourceVersion": "e0be9e32d34b5f053453e661b64729bbb7de9f899462f1125c89501d93f6f5b8",
+          "origin": [
+            2536,
+            10,
+            5866
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71
+    ],
+    "banks": {
+      "base": "33500af476f49d995b48ba3b894242315470b989a4f451c7390b61c7da9d9f44",
+      "profile": "9c2a7bc482cf8c54fc095616581596243484ded8db1b325a5d3de72d84e72472",
+      "pack2": "308faca087c833a88d9e45efd00c8077f4a108355f4b9a8ccc9ef2abe10b528d",
+      "manual14": "ca687e65bb659684a56c1d7f08e259f70ed46dadc750086c162e1ca835e3f49e",
+      "pack5": "3bf97010b0e9554be03c777ca326eb61175fde45816ff109257691b5d5f74b18",
+      "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+    }
+  },
+  "cold": {
+    "workday": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"civ:surface-v1:1775983142:3:7:r1-bathhouse-mountain-large-001:bath-attendant\\\",\\\"placement\\\":\\\"7d77af15b0819e075af356a732ab89cc69a80e4e9c8ce0f9c3ccca5ba765ba4d\\\",\\\"movement\\\":{\\\"shift\\\":0,\\\"waypoint\\\":15,\\\"wait\\\":1.166666666666667,\\\"position\\\":[2557.4998976885413,11,5880.383803602558]}}\",\"checksum\":\"1b7e3284\"}",
+    "landmark": {
+      "id": "civ_3_7_r1-bathhouse-mountain-large-001",
+      "kind": "institution",
+      "x": 2558.5,
+      "y": 11,
+      "z": 5880.5,
+      "label": "Cliffstep Travertine Bath Terrace"
+    }
+  },
+  "coldActors": {
+    "site": {
+      "site": "civ:surface-v1:1775983142:3:7",
+      "seed": 1775983142,
+      "generator": "mythwrought-world-ascension-v120",
+      "isolated": true
+    },
+    "name": "Screebridge",
+    "phase": "reopened",
+    "citizens": [
+      "civ:surface-v1:1775983142:3:7:r1-bathhouse-mountain-large-001:bath-attendant"
+    ],
+    "tradeAvailable": false
+  },
+  "ok": true,
+  "elapsedMs": 38952
+}
