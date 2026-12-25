@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261225-alpha-stonefall-job-ready-pristine-brush';
-const ASSET_RELEASE='20261225-alpha-stonefall-job-ready-pristine-brush';
+const CACHE_NAME=CACHE_PREFIX+'20261225-alpha-stonefall-catalog-a';
+const ASSET_RELEASE='20261225-alpha-stonefall-catalog-a';
 const SOURCE_ASSETS=[
   "./src/civilization/ordinary-village-butcher.mjs",
   "./src/civilization/original-village-butchers.mjs",
@@ -888,6 +888,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/alpha-building-scope.mjs",
   "./assets/civilization/alpha-1515-scope.mjs",
   "./assets/civilization/ordinary-desert-production/catalog-pins.mjs",
+  "./assets/civilization/ordinary-desert-production/services/89d47ab71697f03c0d70252868aca837b37019b525b030cde303c6670a92baf9.json.gz",
   "./assets/civilization/ordinary-desert-production/services/f8c64cc518ebfee582f1e712125f0b6208ccb6481ca992a351014ef4baed2d59.json.gz",
   "./assets/civilization/ordinary-desert-production/services/32e6eae6bf6f512adba7dbd67a80e459a196094b8dcdad2b4ab1bd073283adce.json.gz",
   "./assets/civilization/ordinary-desert-production/services/7451a2f5f4b827dce39c9e4cc2b1e5d50cde97fdeff1f7a63e8295548cffa5a5.json.gz",
