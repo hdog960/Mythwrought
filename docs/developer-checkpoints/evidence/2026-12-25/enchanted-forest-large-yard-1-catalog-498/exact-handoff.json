@@ -1,0 +1,35 @@
+{
+  "schema": "mythwrought.resume-handoff.v1",
+  "kind": "lumberyard-catalog-paired",
+  "id": "r3:lumberyard:enchanted-forest:large:1",
+  "version": "b1e6f5f71dd4338eeff74b94d0acd4fdef36f1b3f8cf1ab43e83161bbdb623bd",
+  "runtime": "D:/Mythwrought-Local-Workforce-DOT/yard-batch-review-2053",
+  "seal": "b569036cd004789d41b0cff5e84c0ec849cf86ccfb4a7a95437e7e3714e3b770",
+  "manifest": "D:/Mythwrought-Local-Workforce-DOT/yard-batch-review-2053/nonblock-stage-assets.json",
+  "pairs": [
+    {
+      "pair": "D:/Mythwrought-Local-Workforce-DOT/claude-yard-batch-2052/enchanted-forest-large-yard-1/evidence/enchanted-forest-large-yard-1-job-ready/site-1/native-pair.json",
+      "route": "D:/Mythwrought-Local-Workforce-DOT/claude-yard-batch-2052/enchanted-forest-large-yard-1/evidence/enchanted-forest-large-yard-1-job-ready/site-1/native-report.json",
+      "pairPin": "8685bcec8718e38a1ba3c8ea2e16772332048a07190554216782f6fa56a3fc4a",
+      "seed": 2131249359,
+      "site": "civ:surface-v1:2131249359:2:-5",
+      "out": "D:/Mythwrought-Local-Workforce-DOT/enchanted-forest-large-yard-1-494-installed-1"
+    },
+    {
+      "pair": "D:/Mythwrought-Local-Workforce-DOT/claude-yard-batch-2052/enchanted-forest-large-yard-1/evidence/enchanted-forest-large-yard-1-job-ready/site-2-distinct-seed/native-pair.json",
+      "route": "D:/Mythwrought-Local-Workforce-DOT/claude-yard-batch-2052/enchanted-forest-large-yard-1/evidence/enchanted-forest-large-yard-1-job-ready/site-2-distinct-seed/native-report.json",
+      "pairPin": "b3ef46e6ebe0308011e9cd3710b92c9b59484e98034863484df4c46d8446e728",
+      "seed": 1417612859,
+      "site": "civ:surface-v1:1417612859:6:-5",
+      "out": "D:/Mythwrought-Local-Workforce-DOT/forest-large-yard1-2207-installed-planned"
+    }
+  ],
+  "runner": "forest-large-yard1-planned-view-DOT.mjs",
+  "num": 498,
+  "n": "enchanted-forest-large-yard-1",
+  "head": "a011b15131dc1b64bb6cc96e2586351255dd965e",
+  "classification": "town",
+  "contract": "0ca90d3bcc5d2320b3ee8530cff1cfb3052f02eec61ed9c07cc8706ff016b6dd",
+  "firstDispatch": "2026-12-25T21:38:28.268Z",
+  "retryReason": "First accepted site retained; second site required stock defense then ranked source-relative camera that covers all six frontage regions, including previously missing west. Original prompt preserved."
+}

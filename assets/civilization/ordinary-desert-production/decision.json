@@ -2,43 +2,53 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 496,
+  "priorProductionVersions": 497,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r3:watchtower:mountain:medium:2",
-      "sourceVersion": "df3592fe977143612ac64c14e53c42b8da78ab6ec519c7a0e4f124224a7e6bae",
-      "role": "watchtower-lookout",
-      "placementContractSha256": "e6cf4cde5bf1d23ff70b4ac3490abaea99c131b9a11292057ec9f057cd341767",
-      "prefabDependenciesSha256": "a5563b02163198dbc31e4624767bef8d1614b83772b126e88f3d1005722c0d3c",
+      "canonicalId": "r3:lumberyard:enchanted-forest:large:1",
+      "sourceVersion": "b1e6f5f71dd4338eeff74b94d0acd4fdef36f1b3f8cf1ab43e83161bbdb623bd",
+      "biome": "enchanted-forest",
       "source": {
-        "path": "src/building-pool/roadmap-3b/m2-watchtower-variant2-medium-large.mjs",
-        "blob": "d8f50ee663bf94eb538eb31a341fbce615bb4174"
+        "path": "src/building-pool/roadmap-3b/m2-missing-sizes.mjs",
+        "blob": "05b67daa0cf179be9ab4aaa7d22294eda37941d7"
       },
-      "biome": "mountain",
+      "role": "lumber-worker",
+      "placementContractSha256": "0ca90d3bcc5d2320b3ee8530cff1cfb3052f02eec61ed9c07cc8706ff016b6dd",
+      "prefabDependenciesSha256": "68dc2c5ae6d784c0586e3f348c98832754599db423fb9b0b87132857c9ffe3a2",
       "classes": [
         "town"
       ],
-      "native": "sha256:18317612ec57ac33b78801e7db03009be47c69689959d43a7e6b6a6ee016d44c#r3:watchtower:mountain:medium:2",
-      "originalVisual": "sha256:18317612ec57ac33b78801e7db03009be47c69689959d43a7e6b6a6ee016d44c#r3:watchtower:mountain:medium:2",
-      "functional": "sha256:ff63671c1707516925f51632978582eb234d3f4e72df130ca7aa08a81dd16e08#r3:watchtower:mountain:medium:2",
-      "placementReceipt": "sha256:eacd71d727e544e6d693dfaa181bba2323314dbd1f564c3ad4ed2297d22b7051#r3:watchtower:mountain:medium:2",
-      "prefabQualificationReceiptSha256": "7c93aacd27453013b9351921d7ae40d8ea6f15178770c082d2da9ecd571beaf6",
+      "native": "sha256:21ee195de685f2746894770ea1109e319aeaaac688be053697a0a2d58177cebf#r3:lumberyard:enchanted-forest:large:1",
+      "originalVisual": "sha256:21ee195de685f2746894770ea1109e319aeaaac688be053697a0a2d58177cebf#r3:lumberyard:enchanted-forest:large:1",
+      "functional": "sha256:ff2be0a26633069442248ed220eab3accf0566e951c68f133fb5e71d10388880#r3:lumberyard:enchanted-forest:large:1",
+      "placementReceipt": "sha256:1ff08c01995cc3f768405a20f9d5391756899531abd87fbb0d0988b732a72202#r3:lumberyard:enchanted-forest:large:1",
+      "prefabQualificationReceiptSha256": "f1f8cffe14324db4f576d85f7263c283545750cbb869c45252efb722c69fa707",
       "siteQualificationReceiptsSha256": [
-        "eacd71d727e544e6d693dfaa181bba2323314dbd1f564c3ad4ed2297d22b7051",
-        "2517b06275bfd918fe2e86b94b0a82f515ccbe9da51bf8a3fc8e4262383f5228"
+        "1ff08c01995cc3f768405a20f9d5391756899531abd87fbb0d0988b732a72202",
+        "c4bac276d57ce1e00dbf8071d3adfecb092e0445e3bbe952c403b2d0fb42ec10"
       ],
       "staffedJobEvidenceSha256": [
-        "ff63671c1707516925f51632978582eb234d3f4e72df130ca7aa08a81dd16e08",
-        "df9430ed2b9cd46f6257fc18f28feb856a1c87eb48c45d5aaf20bb7584aa2051",
-        "b2a371ab6954b4aa7376858bfdddd53b108acf51841f988f24b52853181fd314",
-        "4e0299c956ecb2fce7efd35c5a8365b60592d8a0ee5e7da19d448c661dff3419",
-        "6dcbfb13b29775f1083fa4c1464cfee60b2cbbcc92880affd03121660a1751c6",
-        "31de5cde78201fcf3d2ac03994e3048a3fc30d320a75a26eab7df330ac35ad29",
-        "509b9a75b006eceafc8f49f37fd3a563ca9329661bf048e4774ca90dc8f2e926",
-        "314db1f5e12fc1bed6ee56738c76c7eaba9b557e57b5068e1084ce9ce2517bbc",
-        "90d0d132ed566e7f54a0bf753818004069c4c56e39a956a8290bddd998f571a9",
-        "b27df4ff629cc1efa1c4d16c32e11f6b575ba55a072f47bda66101beea2fbcf4"
+        "ff2be0a26633069442248ed220eab3accf0566e951c68f133fb5e71d10388880",
+        "8685bcec8718e38a1ba3c8ea2e16772332048a07190554216782f6fa56a3fc4a",
+        "16136854f5871d11674edb6813697f495125420caae47dea7d480f39584d8f1f",
+        "f7ddb5db7f43a31c677cc7c26866a4db8c134998a147d6af6f9abb06d413c6ad",
+        "9218fb6e648becfca7f4d2bae876a9b4b8a5beb1259fa0a13f3df07ac9e26cd0",
+        "7d79d6ee244373a3c1b0cddfdcc42cc06ffafc82db2fad8e53ff6a72c188b965",
+        "2babcdab8c147ce51676cde1347e91e65b178e572dab329fd62022183cb76443",
+        "0550de48ae5b180ab085c867ee17822baf6dd17490405dc0d11bb35ee61393d9",
+        "3eca12f466c19683f2e06d769d23b9c0948646abe627494687648b2b9387f01f",
+        "8e24ab8a5bf41352b24d32e0b85a30c04bfa070fd8c1e6a50ee913c0a0a082b0",
+        "f34f57383f4997f5d72e668e36b8aa84b95ae06dc9abc33858d952c5cc6bbcc9",
+        "b3ef46e6ebe0308011e9cd3710b92c9b59484e98034863484df4c46d8446e728",
+        "342acf4ac6b652004d15afb0d50bea4d846f38efc1796dbb70cf48ddb9e67bc8",
+        "0dc9b0bb5d1cd18c27812831caf01cb1d9de08af392d8612622e4858ece0a248",
+        "e4f9888b43675bd63bf86f86fd539956d24e048fefa6b3b6ff95de9eb162710d",
+        "3143da4212ec66abbc17460dc85bc7e2b106aff79a18263028558340b1094ffe",
+        "2c0bab83715c15d882cb642174f16d6a1a8859b169cdd3113d32b6e56dcc28d3",
+        "c4ef4f481e86603f2eef39612d5dee3a494afa747801ca84773b7901962c7274",
+        "0ca163b4b8f0337f818d6abd18adcf2050a42eb08c4220f80177a99be4f9ac47",
+        "21b8c24930f65999db0657f5ee8f2c91927e99cef9ae74ed26e6cf3e611f054c"
       ]
     }
   ]
