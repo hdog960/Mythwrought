@@ -1,0 +1,706 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:17666723:-7:-4",
+    "seed": 17666723,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:tailor:snow:small:03",
+    "sourceVersion": "79393a3feda7c18c8d76c2dee79ecb85bd8100e2bc6b1c880825d434081e9f29",
+    "origin": [
+      -5119,
+      7,
+      -2816
+    ],
+    "turns": 0
+  },
+  "pairSha256": "333b3b9a9e70af037fd5f0a91f5e2dbec095f6fb87e332974d3dfa17b7a361b0",
+  "manifestSha256": "f9302f185cd98cce84b3d03d15468c41e59571e0b48845080e3b38915fcdda94",
+  "reportPin": "17bbc661c8c0f761cd2d430fe0d3a170e5826e95e070a0a2fd00d58d03acb8c5",
+  "candidateOnly": true,
+  "installed": true,
+  "admitted": false,
+  "errors": [],
+  "steps": [
+    {
+      "message": "exact sealed store, paved street and saved owners opened by the installed game",
+      "seconds": 34.365
+    },
+    {
+      "message": "the whole shop front drew from a standing place outside",
+      "seconds": 37.796
+    },
+    {
+      "message": "the customer walked from the paved road through the door to the counter",
+      "seconds": 41.262
+    },
+    {
+      "message": "the clerk finished a real shift and traded Wool Winter Coat: buy 120, sell 80, buy 120",
+      "seconds": 86.953
+    },
+    {
+      "message": "the next finished workday restocked 1, leaving 8 on the shelf",
+      "seconds": 119.948
+    },
+    {
+      "message": "the normal Settings Save kept the paid and restocked records",
+      "seconds": 120.832
+    },
+    {
+      "message": "a separate offline start recovered the same clerk, workday, ledger, fixtures and road",
+      "seconds": 138.498
+    }
+  ],
+  "trades": [
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "250ea3ca-b9fb-4d0d-a538-f66377daaa0d",
+        "quoteId": "250ea3ca-b9fb-4d0d-a538-f66377daaa0d",
+        "merchantId": "r2:tailor:snow:small:03",
+        "itemId": "artifice:material:wool-winter-coat",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "quote": "Commerce\nClose\nBuy Wool Winter Coat\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "9583a6dcde31315fa64ff654d90b2bc4548898032523590e61f184e2a41fb157",
+      "worker": {
+        "id": "civ:surface-v1:17666723:-7:-4:winterthread:tailor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-tailor-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-ainqb-1",
+          "position": [
+            -5106.399387877112,
+            9,
+            -2810.4905361815954
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "f3bb88c3-1575-42f8-8fa4-bc946478ba85",
+        "quoteId": "f3bb88c3-1575-42f8-8fa4-bc946478ba85",
+        "merchantId": "r2:tailor:snow:small:03",
+        "itemId": "artifice:material:wool-winter-coat",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      },
+      "quote": "Commerce\nClose\nBuy Wool Winter Coat\nReview offer\nSell Wool Winter Coat\nReview offer\n\n80 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "f4201c6e18dd1091145c50291cd8dfb91153284ea0ee247680ae6895b39b8f62",
+      "worker": {
+        "id": "civ:surface-v1:17666723:-7:-4:winterthread:tailor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-tailor-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-ainqb-1",
+          "position": [
+            -5106.399387877112,
+            9,
+            -2810.4905361815954
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "694a246e-9a8b-44aa-9322-346a8fd7c942",
+        "quoteId": "694a246e-9a8b-44aa-9322-346a8fd7c942",
+        "merchantId": "r2:tailor:snow:small:03",
+        "itemId": "artifice:material:wool-winter-coat",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "quote": "Commerce\nClose\nBuy Wool Winter Coat\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "a3d5d445f2bcd176e624b10c508459dfb4510a838ac0f27e9244b99f05e352e8",
+      "worker": {
+        "id": "civ:surface-v1:17666723:-7:-4:winterthread:tailor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-tailor-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-ainqb-1",
+          "position": [
+            -5106.399387877112,
+            9,
+            -2810.4905361815954
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    }
+  ],
+  "refills": [
+    {
+      "merchantId": "r2:tailor:snow:small:03",
+      "cycle": 2,
+      "priorCycle": 1,
+      "stock": 8,
+      "worker": {
+        "id": "civ:surface-v1:17666723:-7:-4:winterthread:tailor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-tailor-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-ainqb-1",
+          "position": [
+            -5106.399387877112,
+            9,
+            -2810.4905361815954
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "ledgerSha256": "06717ec4fafb74121f0442d99cf7ad088ceff06033e58fd87a1a723b3832e8a9"
+    }
+  ],
+  "held": {
+    "receipt": {
+      "placementSha256": "58fe64e647c72c0a68356ff16492e2de7c1ee2bbfe2c2fa35f5c1102e75721f2",
+      "pavedStageSha256": "9848eff80d289d29d6bfcfe38d78da62c48ba5f56eee21a3c9dffc3d0fe07ff3",
+      "plots": [
+        {
+          "canonicalId": "r2:tailor:snow:small:03",
+          "sourceVersion": "79393a3feda7c18c8d76c2dee79ecb85bd8100e2bc6b1c880825d434081e9f29",
+          "origin": [
+            -5119,
+            7,
+            -2816
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "physical": [
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          -5114,
+          9,
+          -2811
+        ],
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 3,
+        "anchor": [
+          -5114,
+          9,
+          -2811
+        ]
+      },
+      {
+        "at": [
+          -5108,
+          9,
+          -2811
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 1,
+        "anchor": [
+          -5108,
+          9,
+          -2811
+        ]
+      },
+      {
+        "at": [
+          -5114,
+          9,
+          -2807
+        ],
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 3,
+        "anchor": [
+          -5114,
+          9,
+          -2807
+        ]
+      },
+      {
+        "at": [
+          -5105,
+          9,
+          -2795
+        ],
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -5099,
+          9,
+          -2806
+        ],
+        "numericId": 171,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -5096,
+          9,
+          -2799
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -5109,
+          9,
+          -2805
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -5098,
+          9,
+          -2794
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -5111,
+          9,
+          -2814
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 0,
+        "open": true
+      },
+      {
+        "at": [
+          -5111,
+          10,
+          -2814
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 0,
+        "open": true
+      },
+      {
+        "at": [
+          -5110,
+          9,
+          -2814
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 0,
+        "open": true
+      },
+      {
+        "at": [
+          -5110,
+          10,
+          -2814
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 0,
+        "open": true
+      }
+    ],
+    "owners": {
+      "base": "bbedf2363964597ec8cf0065d7566cfbc9849bced92d7d604edf203638ca96d1",
+      "profile": "b1dbd1e159c69ff4db510b745b05975871520b90f57e658e4fc68d24580bd0e6",
+      "pack2": "a7638ee1c3051d39d3334611485b6734f4a4540ba3dd3af670e22c3f340246e0",
+      "manual14": "082d139368b9cb533bc425ece916bedcd50c012c8a8bd0bf207210717f446bee",
+      "pack5": "95142b43062e10710cf625a021b4332be46ba3f13568757acb8d187c48db37aa",
+      "pack3": "1942ad7091260357cb6c0004d2b9b8c686c7f71eba439fb930f8876ea54f7bd5"
+    }
+  },
+  "storageWarm": [],
+  "frontage": {
+    "candidate": {
+      "at": [
+        -5111,
+        8,
+        -2826
+      ],
+      "clear": 8,
+      "score": 800
+    },
+    "target": [
+      -5110.5,
+      10.8,
+      -2813.5
+    ],
+    "witness": {
+      "frame": 93,
+      "missing": [],
+      "pending": [],
+      "faults": [],
+      "pose": {
+        "x": -5110.5,
+        "z": -2825.5,
+        "feet": 8.001800634,
+        "yaw": 0,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      },
+      "ready": true,
+      "n": 4,
+      "reason": "capture-for-review",
+      "drawnInView": 4
+    },
+    "required": [
+      "-319,-175",
+      "-319,-176",
+      "-320,-175",
+      "-320,-176"
+    ],
+    "sha256": "c3cbaf94dce775c6360480c3cde029a593778c6cc312b229cfacac367c83740c"
+  },
+  "walkedIn": 13,
+  "warm": {
+    "startedMs": 1798211753779,
+    "workers": [
+      {
+        "p": {
+          "x": -5108.599128264914,
+          "z": -2810.5047689214184,
+          "feet": 9.000950085763746,
+          "yaw": 1.5339610245264448,
+          "seed": 17666723,
+          "creative": false,
+          "onGround": true
+        },
+        "w": {
+          "id": "civ:surface-v1:17666723:-7:-4:winterthread:tailor",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-tailor-counter",
+          "restored": false,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-ainqb-1",
+            "position": [
+              -5106.399387877112,
+              9,
+              -2810.4905361815954
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        }
+      }
+    ],
+    "ledgerSha256": "06717ec4fafb74121f0442d99cf7ad088ceff06033e58fd87a1a723b3832e8a9",
+    "workdaySha256": [
+      "084d31bc71414fa4e78bd9173b4b3f2444e2703583caf7353ba5e904646b5902"
+    ],
+    "closedMs": 1798211873864
+  },
+  "counterSha256": "68df54eaad7fe8aac14d4b20ed819b4119fab98cfe08bb82d7f0fcbdd4b9b265",
+  "restockMovement": {
+    "walk": {
+      "completed": [
+        {
+          "point": [
+            -5109.5,
+            9,
+            -2810.5
+          ],
+          "reached": {
+            "x": -5109.380395020633,
+            "z": -2810.5006331497875,
+            "feet": 9.000950085763746,
+            "yaw": -1.5655027020906327,
+            "seed": 17666723,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -5110.5,
+            9,
+            -2810.5
+          ],
+          "reached": {
+            "x": -5110.368570052553,
+            "z": -2810.4997986680746,
+            "feet": 9.000950085763746,
+            "yaw": -1.5720892913437228,
+            "seed": 17666723,
+            "creative": false,
+            "onGround": true
+          }
+        }
+      ]
+    },
+    "off": {
+      "p": {
+        "x": -5110.3737633206265,
+        "z": -2810.499803260521,
+        "feet": 9.000950085763746,
+        "yaw": -1.5720892913437228,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:17666723:-7:-4:winterthread:tailor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-tailor-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-ainqb-1",
+          "position": [
+            -5103.351849759505,
+            9,
+            -2794.500690729883
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "available": false
+    },
+    "back": {
+      "completed": [
+        {
+          "point": [
+            -5109.5,
+            9,
+            -2810.5
+          ],
+          "reached": {
+            "x": -5109.592973868916,
+            "z": -2810.4999790656916,
+            "feet": 9.000950085763746,
+            "yaw": 1.5710214901442188,
+            "seed": 17666723,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -5108.5,
+            9,
+            -2810.5
+          ],
+          "reached": {
+            "x": -5108.60480182478,
+            "z": -2810.4999981132105,
+            "feet": 9.000950085763746,
+            "yaw": 1.5708143328259372,
+            "seed": 17666723,
+            "creative": false,
+            "onGround": true
+          }
+        }
+      ]
+    }
+  },
+  "saved": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "cold": {
+    "startedMs": 1798211874323,
+    "fromServiceWorker": true,
+    "workers": [
+      {
+        "p": {
+          "x": -5108.5,
+          "z": -2810.5,
+          "feet": 9.001601743,
+          "yaw": 3.141592653589793,
+          "seed": 17666723,
+          "creative": false,
+          "onGround": true
+        },
+        "w": {
+          "id": "civ:surface-v1:17666723:-7:-4:winterthread:tailor",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-tailor-counter",
+          "restored": true,
+          "completedCycles": 2,
+          "actor": {
+            "id": "mob-ainqb-e",
+            "position": [
+              -5106.399387877112,
+              9,
+              -2810.4905361815954
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        }
+      }
+    ],
+    "ledgerSha256": "06717ec4fafb74121f0442d99cf7ad088ceff06033e58fd87a1a723b3832e8a9",
+    "workdaySha256": [
+      "084d31bc71414fa4e78bd9173b4b3f2444e2703583caf7353ba5e904646b5902"
+    ],
+    "glError": 0,
+    "contextLost": false
+  },
+  "storageCold": [],
+  "coldCounterSha256": "ee5373ef7775bc71728635f45f0c798ea7dd9e0317b2f3ded8fcfd0f8798bd34",
+  "verified": true,
+  "jobReady": true,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:56150",
+    "profileAbsentMs": 1798211753321,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "0f43185ebcb56490edb87268216603bbe15a5410af28146244b759fc8d801906",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798211753779,
+        "requests": [
+          {
+            "requestId": "E8F0375EA330807B99158D6B9C762D24",
+            "method": "GET",
+            "url": "http://127.0.0.1:56150/preboot",
+            "ms": 1798211753788
+          },
+          {
+            "requestId": "2F31BF306A01AA75B868CC971A7358D0",
+            "method": "GET",
+            "url": "http://127.0.0.1:56150/?alpha-preview",
+            "ms": 1798211770696
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "E8F0375EA330807B99158D6B9C762D24",
+            "url": "http://127.0.0.1:56150/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798211753795
+          },
+          {
+            "requestId": "2F31BF306A01AA75B868CC971A7358D0",
+            "url": "http://127.0.0.1:56150/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798211770700
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:56150/preboot",
+            "ms": 1798211753797
+          },
+          {
+            "url": "http://127.0.0.1:56150/?alpha-preview",
+            "ms": 1798211770713
+          }
+        ],
+        "closedMs": 1798211873861,
+        "sessions": [
+          {
+            "name": "Session_13442685356105318",
+            "bytes": 12293,
+            "sha256": "ba33570393d10a740e624d99bb5d7c9ac8c9dc1f4cac93c57fb443adb4f6edf4",
+            "createdMs": 1798211756105.0667,
+            "modifiedMs": 1798211873667.8909,
+            "visits": [
+              "http://127.0.0.1:56150/preboot",
+              "http://127.0.0.1:56150/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798211874323,
+        "requests": [
+          {
+            "requestId": "686D98A5FC06CDA156FF2AD8E654133A",
+            "method": "GET",
+            "url": "http://127.0.0.1:56150/?alpha-preview",
+            "ms": 1798211874333
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "686D98A5FC06CDA156FF2AD8E654133A",
+            "url": "http://127.0.0.1:56150/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798211874348
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:56150/?alpha-preview",
+            "ms": 1798211874352
+          }
+        ],
+        "closedMs": 1798211891520,
+        "sessions": [
+          {
+            "name": "Session_13442685356105318",
+            "bytes": 12293,
+            "sha256": "ba33570393d10a740e624d99bb5d7c9ac8c9dc1f4cac93c57fb443adb4f6edf4",
+            "createdMs": 1798211756105.0667,
+            "modifiedMs": 1798211873667.8909,
+            "visits": [
+              "http://127.0.0.1:56150/preboot",
+              "http://127.0.0.1:56150/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442685476688976",
+            "bytes": 10612,
+            "sha256": "ce013b7221b5b23617824740baa3f582f72eecfe308a2a3f8ff1b16987337a6d",
+            "createdMs": 1798211876689.124,
+            "modifiedMs": 1798211891366.917,
+            "visits": [
+              "http://127.0.0.1:56150/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "068d4a9d1e8b55a56837aa616790c97eec661110fbca380904d406be7c949d3e"
+      }
+    ]
+  },
+  "wallSeconds": 138.498
+}

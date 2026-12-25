@@ -2,53 +2,41 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 467,
+  "priorProductionVersions": 468,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r3:lumberyard:temperate:small:2",
-      "sourceVersion": "80f99e9e9a5aa98499b3276c2dcff827328e3d14b27b6f53b62a0e02b65ab1d0",
-      "biome": "temperate",
+      "canonicalId": "r2:tailor:snow:small:03",
+      "sourceVersion": "79393a3feda7c18c8d76c2dee79ecb85bd8100e2bc6b1c880825d434081e9f29",
+      "biome": "snow",
       "source": {
-        "path": "src/building-pool/roadmap-3b/m2-variant2.mjs",
-        "blob": "13a08ed4ff990bd41093130670fcb397cb3f791d"
+        "path": "src/building-pool/builder-a/session02-commerce.mjs",
+        "blob": "146d45c039174b92820b5bb356d37b4a3acc12ff"
       },
-      "role": "lumber-worker",
-      "placementContractSha256": "c3e98562988b601e8de9f934cda95032e9085eb7622198550f763a6906fbf6ff",
-      "prefabDependenciesSha256": "4f278a1262ae93f234aa2ad7c97eb554405fb241b171785ff9fcc0d3e94b63fc",
+      "role": "tailor",
+      "placementContractSha256": "e18be2434cfb90159293ec072394f9b2463a460bf67ec8abe2846d12d0c898ec",
+      "prefabDependenciesSha256": "9c78557b902661ac88699ad5b84ac2e14a27944b5801f12c7b8d539d6ae46da4",
       "classes": [
         "village"
       ],
-      "native": "sha256:56a89394ae546245c693aa95c92123dac85d73ffed660815bcc13ed5bed04066#r3:lumberyard:temperate:small:2",
-      "originalVisual": "sha256:56a89394ae546245c693aa95c92123dac85d73ffed660815bcc13ed5bed04066#r3:lumberyard:temperate:small:2",
-      "functional": "sha256:07485fd0edb100689b7172967d49e5c53b1660116ccf02653d08aa12b0d35899#r3:lumberyard:temperate:small:2",
-      "placementReceipt": "sha256:66029b227f11dc62a1f320736b3711297072e7aae39775af3b16361924e1263d#r3:lumberyard:temperate:small:2",
-      "prefabQualificationReceiptSha256": "f93e8c729b26b03e8ae97fc65bec3aa2afd283ddb9b025da9fd299fd130bc9aa",
+      "native": "sha256:cf507876c146804555601d8d50398f1f12fe3034f80ca78fed588829f0f253af#r2:tailor:snow:small:03",
+      "originalVisual": "sha256:cf507876c146804555601d8d50398f1f12fe3034f80ca78fed588829f0f253af#r2:tailor:snow:small:03",
+      "functional": "sha256:6ebd01a2bb6e9b7a7ad977f8b261012ce8ed932447a04da40027d9dde66d35a4#r2:tailor:snow:small:03",
+      "placementReceipt": "sha256:5a1800f5e150198b1ba1a7644b805c0e06b1ba1356c0f03a852823755295ddf2#r2:tailor:snow:small:03",
+      "prefabQualificationReceiptSha256": "c7f881d132035e4f81af7667ed088d11a86fcc9285e7daef01b86609240de63a",
       "siteQualificationReceiptsSha256": [
-        "66029b227f11dc62a1f320736b3711297072e7aae39775af3b16361924e1263d",
-        "ea059d3b38e4287ddde30c3c4a84ee1cdf93d7dbbfbd2548c3e8617eb822384e"
+        "5a1800f5e150198b1ba1a7644b805c0e06b1ba1356c0f03a852823755295ddf2",
+        "72a9972fd73b709ae57d48cdf0832ef4fb724fb3e9e6f6b9459a614fa48557ce"
       ],
       "staffedJobEvidenceSha256": [
-        "07485fd0edb100689b7172967d49e5c53b1660116ccf02653d08aa12b0d35899",
-        "1cc84912b1d9149cef2a9a0d2338ff7fd8d2ebcf403957f748cdf5c14c392575",
-        "83b7b254a483a6644c7a7e93da07f7987f340bbaa2ee7dcf84353382d3b49a4d",
-        "eff310fc4ca8e46c5493a28776420618f0ee122d04c5ec1dc733640301eaf53f",
-        "c88dc6870466390eb14b8ee7dbc941f1cc10e24a879dd8c70e0167073cc6e47c",
-        "47f34c2f7f952bfe141b2d8d007a0cd9094fb592a5eb3d4820bdf652b490642b",
-        "e6aa65cf9c93e7d310baa566169e3b8bf60c8d959d2aba961baa7cb9bf7b361e",
-        "70f6441029d02f4c3d10b1cb318925f43218cc66cc2eca6ea82ee62ad06eeeee",
-        "261885beee4b543c2456d210d49eaa85c333b332b9562248788719489b106482",
-        "3040da1993df7fd10d31495c849b255e5751c38348365d607c7dab781c1c76bc",
-        "c4819c3a69f691946c49ce1a311115229df58a20ac3bf7f1a7ea328db3a47d5c",
-        "7cb82b52ce7c8a68bf78010aeff7cb20cfae316ec42ed9689eb04e76731b2b20",
-        "b3a84ad70be0d1bb7179c6df2141a41213971a048e159a44a717e709408d08a0",
-        "c9689efea4659b5a1c1615b08b0832ccd3be40a4d40ff22f8ff1688d2f5230b9",
-        "078338bdae5ff5f3d17d4164a225b4be232dc451f469dbd84278bb631b3f621c",
-        "1b6146aa895ec197607be54945ce44d1b4c0d8afe849016c5d4ee2d4af952818",
-        "56ec9ee9864b7c99ba3b4f4e746bf8ee571a2c46407e43dba824f0e23cd9b0b8",
-        "a5e4e291ba9113b5902b7b6280731a055473b5e0036a148fd625b1508fdf76c3",
-        "158daafc7dc47f16e9ff516370ae7589282311893022ef865db071d28114bb4a",
-        "8e2e82823ecbe8b73bb0d3df7beb4005d0a8967dea88a87e41194ea5888eddc0"
+        "6ebd01a2bb6e9b7a7ad977f8b261012ce8ed932447a04da40027d9dde66d35a4",
+        "06717ec4fafb74121f0442d99cf7ad088ceff06033e58fd87a1a723b3832e8a9",
+        "9c23dbf100468ce6d992765768715c1ad597ab1cb529456adb99c45dbebeb6f5",
+        "bb251b65b26f6de6d028746603e1cc04a58efddba05f84d3c0c9e52f7dbf00f9",
+        "a149d77f0c1ab7bb15c36d8bef0c5659a318502a4ccb953d83cdc94000b7c80e",
+        "443784b8d4a42d3f212b86cb6f731c5aa949e6afacbbcf40647993f392ab47c2",
+        "7261d0b8438bba1e0690ca6d0730c8313e66882d67e52beed583e8ebf8f8a8f7",
+        "afd4ae99bf39833f490cd24ad9bebffaa4af24c1c8af04d75aac8ceccc84448c"
       ]
     }
   ]
