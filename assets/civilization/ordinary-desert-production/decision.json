@@ -2,44 +2,37 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 499,
+  "priorProductionVersions": 500,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r3:watchtower:desert:medium:2",
-      "sourceVersion": "af17c071e9921bd61af57d94dd2a76ce0080969eb364c040e6488a4a1ee7b71c",
-      "role": "watchtower-lookout",
-      "placementContractSha256": "a8df1c7fc1012f4a79c842f1ab7c3a6b33a85d4c9f897bed40faeb6ecad53cd3",
-      "prefabDependenciesSha256": "a5563b02163198dbc31e4624767bef8d1614b83772b126e88f3d1005722c0d3c",
-      "source": {
-        "path": "src/building-pool/roadmap-3b/m2-watchtower-variant2-medium-large.mjs",
-        "blob": "d8f50ee663bf94eb538eb31a341fbce615bb4174"
-      },
-      "biome": "desert",
+      "canonicalId": "r2:temple:mountain:small:03",
+      "sourceVersion": "bef45c59303fd285f72e913d577876f8817ac07a7f90f3f8d69f9c781eb4bdd8",
+      "role": "self-service Veiled Order sanctuary",
+      "placementContractSha256": "d3eca62ea8126780991c67527d3e3e03894e2900c55876b83c3a8b8b57b79e44",
+      "prefabDependenciesSha256": "489e33fd163c85a14fa7a0235c7b2e5367b0dc01fe8a81e5ddd6acac2eb4750b",
+      "biome": "mountain",
       "classes": [
-        "town"
+        "village"
       ],
-      "native": "sha256:ada554fa8376e5eb77d4d386352c84cc4eedb9295b33d2bd57f98a370af0dc1c#r3:watchtower:desert:medium:2",
-      "originalVisual": "sha256:ada554fa8376e5eb77d4d386352c84cc4eedb9295b33d2bd57f98a370af0dc1c#r3:watchtower:desert:medium:2",
-      "functional": "sha256:ebff3b101ce5899868397571b7475b750554c29acc2c20019f7199583a26ed73#r3:watchtower:desert:medium:2",
-      "placementReceipt": "sha256:cc2c119ef136e2e5ead1d3e53be96e28cca7cc9901ffbf50c903ab45cf666bdf#r3:watchtower:desert:medium:2",
-      "prefabQualificationReceiptSha256": "bf5d017415c93ebdedde92f1d56a7b86f1c08a44e9ada8aea2021e52391ba31d",
+      "source": {
+        "path": "src/building-pool/unified/released-temples.mjs",
+        "blob": "e39311d4a0aec2708bb6d0462f92e3c9cc1c7fa6"
+      },
+      "native": "sha256:9cc50534daeecea8bb75cf3b767528ed5ae349eb909d1298cc6746a306cb8b6e#r2:temple:mountain:small:03",
+      "originalVisual": "sha256:9cc50534daeecea8bb75cf3b767528ed5ae349eb909d1298cc6746a306cb8b6e#r2:temple:mountain:small:03",
+      "functional": "sha256:335bd4ab11609b89d0157becc43562f064b01093a0689ee52d21032a88fdf869#r2:temple:mountain:small:03",
+      "placementReceipt": "sha256:4ba435fa2f9102ebaa3778b21b7fbe8859021f02ec2939354464dccfa6e61091#r2:temple:mountain:small:03",
+      "prefabQualificationReceiptSha256": "62c7eaa05b044437c50d14f00524ae9aab84e19bc308c1754db34e40ca5b0cf0",
       "siteQualificationReceiptsSha256": [
-        "cc2c119ef136e2e5ead1d3e53be96e28cca7cc9901ffbf50c903ab45cf666bdf",
-        "0f93c327e17c876204ee8695c75d3b835fd9934091b89a8542141c3ad1b22f1b"
+        "4ba435fa2f9102ebaa3778b21b7fbe8859021f02ec2939354464dccfa6e61091",
+        "e7506305c5dc16b4825e05b223b414baa064d23cda4d1dfca736858da942f662"
       ],
       "staffedJobEvidenceSha256": [
-        "ebff3b101ce5899868397571b7475b750554c29acc2c20019f7199583a26ed73",
-        "08532d0891f0938dd4637a65476ea067c128cdb505f4243a30dc59dd860c0c72",
-        "a1ab89d9fcbb7a9125e65a216927cf6f410fb846db82bbf38f8e4d63a1eafe82",
-        "c80c4a1ecd303274675de8ad39d18ebb62b81e821e4b1f38d0cd5167f8bcc7ca",
-        "f7c2cd865bf4e50b0e948b1550575cc153188e0aaa5e7161d095993b4824ddf3",
-        "bbab57352b547314173c30a8e690aaadcf2e4f72ef52db25a02a20c97430cd8e",
-        "5271e8e65d24e171d9133532a1cc9ed5234adbb129fcb28e4b43369843a4aca2",
-        "622c7b4489346c29a40908e5aceeb83d24096072f2502428f2b18d6bfd7e4e7e",
-        "d25d71097919f4d791fccdfc95193eb96f19ec7c885486e06e7d7eed354ea214",
-        "574fe84c9d68e59761442e328182ad3eef59432561fc80bd7a9b914bc3871d12",
-        "3fc91ccf4babc9c1d226c1164239f9f1605187bebce4388cad8a7a8e32ff6b45"
+        "335bd4ab11609b89d0157becc43562f064b01093a0689ee52d21032a88fdf869",
+        "5404bfc5a6f20b6ea3c6b17fc5486541d95eb8661c46397ecfdfe8b640fac663",
+        "b01302d3be1d623450bb0de1c36e13f30b79ab2e3b591c5f68390b12e61d3728",
+        "0c6fd46b448c9b55ef033eff949661b8f72ef47729a3541fabd9e2ff417d92ad"
       ]
     }
   ]
