@@ -33,8 +33,14 @@ export const mountainSmall2GatehouseGateSource = Object.freeze({
   canonicalId: 'r3:gatehouse:mountain:small:2',
   sourceVersion: '50e873146f84db6bcc8048bb98197f29f7d600ab895429797f3789e4d4dcb5f1',
 });
+// Builder adcdef73 unified catalog, inspectBlueprint('r3:gatehouse:temperate:small:2'): a second Temperate small gatehouse with its own south
+// movable gate, seven lanes wide, and an open north archway.
+export const temperateSmall2GatehouseGateSource = Object.freeze({
+  canonicalId: 'r3:gatehouse:temperate:small:2',
+  sourceVersion: '5590539233b02e012a3b837d0f30c5aabdef18937d80006814365f2740ef09ca',
+});
 const gateSources = [temperateSmallGatehouseGateSource, mountainSmallGatehouseGateSource, snowSmallGatehouseGateSource,
-  forestSmallGatehouseGateSource, mountainSmall2GatehouseGateSource];
+  forestSmallGatehouseGateSource, mountainSmall2GatehouseGateSource, temperateSmall2GatehouseGateSource];
 const isGateSource = (canonicalId, sourceVersion) =>
   gateSources.some(source => source.canonicalId === canonicalId && source.sourceVersion === sourceVersion);
 const bearings = ['north', 'east', 'south', 'west'];

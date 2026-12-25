@@ -2,11 +2,11 @@ import {inspectCombinedVillagePlacement} from './service-placement.mjs';
 import {readVillageCohortPlacements} from './placement-stage.mjs';
 import {VILLAGE_ROAD_PAVING_ID} from './village-road.mjs';
 import {settlementClassForSite} from './settlement-identity.mjs';
-import {forestSmallGatehouseGateSource,mountainSmall2GatehouseGateSource,mountainSmallGatehouseGateSource,openPlacedGatehouseGateActuator,snowSmallGatehouseGateSource,temperateSmallGatehouseGateSource} from './original-gatehouse-gate.mjs';
+import {forestSmallGatehouseGateSource,mountainSmall2GatehouseGateSource,mountainSmallGatehouseGateSource,openPlacedGatehouseGateActuator,snowSmallGatehouseGateSource,temperateSmall2GatehouseGateSource,temperateSmallGatehouseGateSource} from './original-gatehouse-gate.mjs';
 import {openPlacedGatehouseGuard} from './original-gatehouse-guard.mjs';
 
 // Exact Village gatehouses by biome; each opens only in a Village of its own biome. A biome may hold more than one exact source.
-const villageGatehouses=Object.freeze({temperate:[temperateSmallGatehouseGateSource],mountain:[mountainSmallGatehouseGateSource,mountainSmall2GatehouseGateSource],snow:[snowSmallGatehouseGateSource],'enchanted-forest':[forestSmallGatehouseGateSource]});
+const villageGatehouses=Object.freeze({temperate:[temperateSmallGatehouseGateSource,temperateSmall2GatehouseGateSource],mountain:[mountainSmallGatehouseGateSource,mountainSmall2GatehouseGateSource],snow:[snowSmallGatehouseGateSource],'enchanted-forest':[forestSmallGatehouseGateSource]});
 export const ordinaryGatehouseIds=Object.freeze([...Object.values(villageGatehouses).map(([first])=>first),
   ...Object.values(villageGatehouses).flatMap(rest=>rest.slice(1))].map(({canonicalId})=>canonicalId));
 const approvedSource=(catalog,biome,source)=>{const entry=catalog?.get(source.canonicalId);

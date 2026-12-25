@@ -41,11 +41,18 @@ export const mountainSmall2GatehouseGuardSource = Object.freeze({
   sourceVersion: '50e873146f84db6bcc8048bb98197f29f7d600ab895429797f3789e4d4dcb5f1',
   turns: Object.freeze([0]),
 });
+// Builder adcdef73 unified catalog, Temperate small gatehouse 2: its own guard room, gateway and guard staffing feature.
+export const temperateSmall2GatehouseGuardSource = Object.freeze({
+  canonicalId: 'r3:gatehouse:temperate:small:2',
+  sourceVersion: '5590539233b02e012a3b837d0f30c5aabdef18937d80006814365f2740ef09ca',
+  turns: Object.freeze([0]),
+});
 const guardSources = new Map([
   ['temperate', { source: temperateSmallGatehouseGuardSource, registryGeneration: 'civ-temperate-gatehouse-guard', habitat: 'meadow' }],
   ['mountain', { source: mountainSmallGatehouseGuardSource, registryGeneration: 'civ-mountain-gatehouse-guard', habitat: 'mountain' }],
   ['snow', { source: snowSmallGatehouseGuardSource, registryGeneration: 'civ-snow-gatehouse-guard', habitat: 'snow' }],
   ['enchanted-forest', { source: forestSmallGatehouseGuardSource, registryGeneration: 'civ-forest-gatehouse-guard', habitat: 'enchanted-forest' }],
+  ['temperate-small-2', { source: temperateSmall2GatehouseGuardSource, registryGeneration: 'civ-temperate-small-2-gatehouse-guard', habitat: 'meadow' }],
   ['mountain-small-2', { source: mountainSmall2GatehouseGuardSource, registryGeneration: 'civ-mountain-small-2-gatehouse-guard', habitat: 'mountain' }],
 ]);
 const guardFor = plot => [...guardSources].find(([, { source }]) => plot?.canonicalId === source.canonicalId);
