@@ -13,7 +13,7 @@ import { requireFittedConstruction, SettlementLayoutRefusal, withVerifiedClearan
 
 const liveIds = { 'live:stone': BLOCK.STONE, 'live:wood': BLOCK.WOOD, 'live:crystal': BLOCK.CRYSTAL,
   'live:dirt': BLOCK.DIRT, 'live:deepstone': BLOCK.DEEPSTONE,
-  'builtin:stone': BLOCK.STONE, 'builtin:wood': BLOCK.WOOD };
+  'builtin:stone': BLOCK.STONE, 'builtin:wood': BLOCK.WOOD, 'builtin:dirt': BLOCK.DIRT };
 
 export function isHearthLiveMaterial(asset) {
   return Object.hasOwn(liveIds, asset) || asset.startsWith('biome130:');

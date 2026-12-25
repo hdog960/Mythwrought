@@ -175,7 +175,7 @@ export function originalModuleStaticPlacements(blueprint, sourceVersion) {
       (role === 'wall' || role === 'source finished stock reserve');
     const anvil = blueprint.type === 'blacksmith' && asset === 'pack5:088' && blueprint.features?.some(feature =>
       feature.name === 'anvil' && feature.assetRef === asset && feature.position.every((value, axis) => value === cell[axis]));
-    const registeredMaterial = /^(?:builtin:(?:stone|wood)|biome130:\d{3}|pack[1-4]:\d{3})$/.test(asset);
+    const registeredMaterial = /^(?:builtin:(?:stone|wood|dirt)|biome130:\d{3}|pack[1-4]:\d{3})$/.test(asset);
     const declaredAnvil = asset === 'pack5:088' && blueprint.type === 'armorer' && authored?.variant === 'blackiron-horn' &&
       blueprint.features?.some(feature => feature.assetRef === asset && feature.position.every((value, axis) => value === cell[axis]));
     if (authored && (!bearings.includes(authored.orientation) || Object.keys(authored.state ?? {}).length ||

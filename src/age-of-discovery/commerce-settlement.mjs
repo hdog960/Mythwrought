@@ -20,7 +20,7 @@ export const forestLumberyardStockPolicy = 'adventure:ad6:forest-lumberyard-work
 // Five exact Village yards keep that same ware, founding lots and capacity, each under its own merchant id.
 const villageLumberyardPolicies = new Map([['r3:lumberyard:snow:small:1', 'snow-lumberyard-1'], ['r3:lumberyard:mountain:small:1', 'mountain-lumberyard-1'],
   ['r3:lumberyard:mountain:small:2', 'mountain-lumberyard-2'], ['r3:lumberyard:temperate:small:2', 'temperate-lumberyard-2'],
-  ['r3:lumberyard:snow:medium:1', 'snow-lumberyard-medium-1']]
+  ['r3:lumberyard:snow:medium:1', 'snow-lumberyard-medium-1'], ['r3:lumberyard:temperate:small:1', 'temperate-lumberyard-1']]
   .map(([canonicalId, key]) => [canonicalId, 'adventure:ad6:' + key + '-workday-v1']));
 export const villageLumberyardStockPolicy = canonicalId => villageLumberyardPolicies.get(canonicalId);
 const blacksmithPolicies = new Map(['small', 'medium', 'large'].map(size =>

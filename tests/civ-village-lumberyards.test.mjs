@@ -9,7 +9,7 @@ test('each Village yard sells the approved splitwood slat at 120/80, one lot for
   for(const y of villageLumberyards){const supply=deliveryStockForPolicy(y.stockPolicyRevision);assert.deepEqual(supply,{...approved,canonicalId:y.canonicalId});
     const terms={...redwashTerms,itemId:supply.itemId,merchantId:y.canonicalId,stockPolicyRevision:y.stockPolicyRevision,stockCapacity:8,stock:2,revision:0,quantity:1};assert(allowsRegisteredMerchantWare(terms));
     assert.deepEqual(['buy','sell'].map(side=>priceQuote({...terms,side},()=>true).totalUnits),[120,80]);assert.deepEqual([[0,0,0],[0,0,1],[0,1,2],[3,8,9]].map(row=>merchantRestockQuantity(terms,...row)),[0,1,1,0]);}
-  assert.equal(villageLumberyardStockPolicy('r3:lumberyard:temperate:small:1'),undefined);
+  assert.equal(villageLumberyardStockPolicy('r3:lumberyard:temperate:small:3'),undefined);
 });
 test('a wrong version, turn, gate side or missing street is refused before the world is read, and both files reach the offline list',()=>{
   const world={get:()=>assert.fail('read the world for a refused yard')},scope={site:'civ:surface-v1:167826651:-4:3',seed:167826651},[y]=villageLumberyards,plot={canonicalId:y.canonicalId,sourceVersion:y.sourceVersion,turns:0,origin:[-2595,10,2805]};

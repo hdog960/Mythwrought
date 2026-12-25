@@ -54,6 +54,7 @@ const originals = [
     extents: { x: 36, z: 35 }, gate: [17, 2, 34], floor: slab,
     route: course([12, 1.5, 10], [12, 1.5, 11], [27, 1.5, 11]), publicCell: [27, 1.5, 12], fixtures: [timber([11, 2, 10]), crate([28, 2, 11])],
   },
+  {"key":"temperate-lumberyard-1","canonicalId":"r3:lumberyard:temperate:small:1","biome":"temperate","building":"Temperate Lumberyard","sourceVersion":"07aaec83cf51726a04843e8712fc7bce6b9ddc815d1b047be8693603ef80ae85","placementContractSha256":"b12159d7f9460a0e9618185ed91660eb8ab1568efa707315b464f9a952acd2ae","extents":{"x":24,"z":21},"gate":[11,2,20],"floor":[59,2],"route":[[7,2,4],[8,2,4],[9,2,4],[10,2,4],[11,2,4],[12,2,4],[13,2,4],[14,2,4],[15,2,4],[16,2,4],[16,2,5],[16,2,6],[16,2,7],[16,2,8],[17,2,8],[18,2,8],[18,2,9],[18,2,10],[18,2,11],[18,2,12]],"publicCell":[19,2,12],"fixtures":[{"at":[6,2,4],"block":4},{"at":[18,2,13],"numericId":170,"orientation":0}]},
 ];
 export const villageLumberyards = Object.freeze(originals.map(yard => Object.freeze({ ...yard, turns: 0, publicShift: 0,
   displayName: 'Lumberyard Worker', occupation: 'lumber-worker', registryGeneration: 'civ-' + yard.key + '-worker-v1',
