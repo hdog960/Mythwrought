@@ -233,7 +233,7 @@ export async function openOrdinarySettlement(ports, scope, options = {}) {
   const withButcher=await attachVillageMerchant(ports,scope,options,withStore,()=>import('./ordinary-village-butcher.mjs')
     .then(m=>({owns:m.villageButcherForPlot,open:m.openVillageButcher})));
   const withYard=await attachVillageMerchant(ports,scope,options,withButcher,()=>import('./ordinary-village-lumberyard.mjs')
-    .then(m=>({owns:m.villageLumberyardForPlot,open:m.openVillageLumberyard})));
+    .then(m=>({owns:m.villageLumberyardForPlot,open:m.openVillageLumberyard})),['village','town']);
   const withForge=await attachSmallForge(ports,scope,options,withYard);
   const withLookout=await attachDesertWatchtowerLookout(ports,scope,options,withForge);
   const withGrain=await attachRegisteredTownGrain(ports,scope,options,withLookout);
@@ -300,8 +300,8 @@ async function attachSmallForge(ports,scope,{catalog,readCatalog,roads},settleme
 }
 
 // An exact placed Village merchant adds its counter to whatever the Village already opened; a refusal costs only that counter.
-async function attachVillageMerchant(ports,scope,{catalog,readCatalog,roads},settlement,load){
-  if(settlementClassForSite(scope?.site)!=='village')return settlement;
+async function attachVillageMerchant(ports,scope,{catalog,readCatalog,roads},settlement,load,classes=['village']){
+  if(!classes.includes(settlementClassForSite(scope?.site)))return settlement;
   const world=ports.getWorld(),isCurrent=()=>ports.isCurrent()&&ports.getWorld()===world;
   if(world?.seed!==scope.seed||!isCurrent())return settlement;
   const {receipt:placement,paving,placementSha256,pavedStageSha256}=await inspectCombinedVillagePlacement({indexedDB:ports.indexedDB,identity:scope,isCurrent,includePaving:true});

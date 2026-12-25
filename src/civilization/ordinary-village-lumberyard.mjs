@@ -4,6 +4,7 @@ import { openVillageWorkplaces } from './desert-village-workplaces.mjs';
 import { readCommittedVillagePlots, thresholdStreet } from './ordinary-reviewed-general-store.mjs';
 import { villageLumberyardForPlot } from './original-village-lumberyards.mjs';
 import { redwashTerms } from './redwash-stock-commerce.mjs';
+import { settlementClassForSite } from './settlement-identity.mjs';
 import { openWorkdaySettlementCommerce } from './stock-settlement-commerce.mjs';
 
 export { villageLumberyardForPlot };
@@ -19,11 +20,13 @@ export const villageLumberyardStreet = (world, scope, plot, roads) => {
 /** Open the exact placed yard's workday and its approved slats. Committed receipts and the live street stay required. */
 export async function openVillageLumberyard(ports, receipts, { roads, catalog }) {
   const world = ports.getWorld(), present = () => ports.isCurrent() && ports.getWorld() === world;
-  const plots = readCommittedVillagePlots(world, receipts, present), matches = plots?.filter(villageLumberyardForPlot) ?? [];
+  // Each yard opens only in the settlement class its row names: small and medium in Villages, large in Towns.
+  const classification = settlementClassForSite(receipts?.scope?.site), plots = readCommittedVillagePlots(world, receipts, present, classification),
+    matches = plots?.filter(plot => villageLumberyardForPlot(plot)?.classification === classification) ?? [];
   if (matches.length !== 1) return null;
   const [plot] = matches, row = villageLumberyardForPlot(plot), entry = catalog?.get(row.canonicalId);
   if (!plots.every(({ canonicalId }) => canonicalId.split(':')[2] === row.biome) || entry?.category !== 'lumberyard' ||
-      entry.sourceVersion !== row.sourceVersion || entry.biome !== row.biome || !entry.settlements?.includes('village') ||
+      entry.sourceVersion !== row.sourceVersion || entry.biome !== row.biome || !entry.settlements?.includes(classification) ||
       await digest(entry.placement) !== row.placementContractSha256 || !present()) return null;
   const revision = createMobSourceRevision(world), readStreet = () => villageLumberyardStreet(world, receipts.scope, plot, roads);
   let checked = revision(), street = readStreet();

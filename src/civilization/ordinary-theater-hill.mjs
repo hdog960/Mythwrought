@@ -51,6 +51,7 @@ export function supportsOrdinaryInstitutionHillSite(site,contract){
  if(exactHearthHillPolicies().some(p=>p.placementContractSha256&&p.canonicalId===contract?.canonicalId&&p.sourceVersion===contract?.sourceVersion&&(p.settlement??'village')===site?.classification&&p.canonicalId.split(':')[2]===site.biome))return true;
  if(site?.classification==='village')return true;
  if(site?.classification==='town'&&lookoutSources.some(s=>s.canonicalId===contract?.canonicalId&&s.sourceVersion===contract?.sourceVersion&&s.biome===site.biome&&s.settlement==='town'))return allowsNewAlphaBuilding(contract);
+ if(site?.classification==='town'&&villageLumberyards.some(r=>r.classification==='town'&&r.canonicalId===contract?.canonicalId&&r.sourceVersion===contract?.sourceVersion&&r.biome===site.biome))return allowsNewAlphaBuilding(contract);
  return site?.classification==='town'&&Boolean(contract)&&allowsNewAlphaBuilding(contract)&&(/^r4:(?:civic-hall|schoolhouse|library|healers-house):[^:]+:large:\d+$/.test(contract?.canonicalId??'')||(site.biome==='desert'&&contract?.canonicalId==='r4:schoolhouse:desert:medium:02'&&contract?.sourceVersion==='12bb9525eff083b537f219cbc92bcce9f1a4dbdc4203da03c5e49ef0b63832a5'));
 }
 export const isOrdinaryInstitutionHillTreeContact=(world,biome,x,y,z)=>biome==='snow'?
@@ -297,7 +298,7 @@ export async function authorizeOrdinaryInstitutionHill(site,blueprint,contract){
   if(exactStable){const digest=async s=>[...new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');return source.id===contract.canonicalId&&['stable','inn','farm-barn','butcher','bathhouse'].includes(source.category)&&source.category===exactStable.canonicalId.split(':')[1]&&allowsNewAlphaBuilding(contract)&&await digest(serialized)===contract.sourceVersion&&await digest(expectedContract)===exactStable.placementContractSha256&&serialized===js(blueprint)&&expectedContract===js(contract)?{source:serialized,contract:expectedContract}:null;}
   const gate=deriveOriginalGatehouseGate(source,contract.sourceVersion);
   const lookout=lookoutSources.find(s=>s.canonicalId===source.id&&s.sourceVersion===contract.sourceVersion&&s.biome===site.biome&&s.settlement===site.classification);
-  const craft=site.classification==='village'&&allowsNewAlphaBuilding(contract)&&[...villageLumberyards,...smallForgeCandidates.filter(r=>r.classification==='village')].some(r=>r.canonicalId===source.id&&r.sourceVersion===contract.sourceVersion&&r.biome===site.biome);
+  const craft=allowsNewAlphaBuilding(contract)&&[...villageLumberyards,...smallForgeCandidates.filter(r=>r.classification==='village')].some(r=>r.classification===site.classification&&r.canonicalId===source.id&&r.sourceVersion===contract.sourceVersion&&r.biome===site.biome);
   const original=gate||lookout||craft?originalModulePlacement(source,contract.sourceVersion,site.biome):originalInstitutionPlacement(source,contract.sourceVersion).placement;
   if(Object.keys(original).some(k=>k!=='orientations'&&js(original[k])!==js(contract[k]))||
      !Array.isArray(contract.orientations)||!contract.orientations.length||

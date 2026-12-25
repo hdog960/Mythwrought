@@ -1,0 +1,8 @@
+// Checks one packed yard job from its files alone, with the repository's checker. No browser, no save, no approval.
+//   node recheck-yard-job.mjs EVIDENCE_DIR      (run from a checkout that has the yard patch)
+import {createHash} from 'node:crypto';import {readFile} from 'node:fs/promises';import {resolve} from 'node:path';import {pathToFileURL} from 'node:url';
+const dir=resolve(process.argv[2]),sha=b=>createHash('sha256').update(b).digest('hex'),{verifyVillageLumberyardJob}=await import(pathToFileURL(resolve('tools/civilization/reviewed-village-lumberyard-job.mjs')));
+const names={source:'original-source.json',manifest:'private-manifest.json',pair:'site-1/native-pair.json',native:'site-1/native-report.json',witness:'site-1/mounted-lane.json',report:'site-1/actual-job-report.json',ledger:'site-1/ledger.json',workday:'site-1/workday.json',coldAudit:'site-1/cold-audit.json',front:'site-1/front.png',worker:'site-1/worker.png',coldWorker:'site-1/cold-worker.png'};
+const files=Object.fromEntries(await Promise.all(Object.entries(names).map(async([key,name])=>[key,await readFile(resolve(dir,name))]))),store=new Map(Object.values(files).map(b=>[sha(b),b])),{source,...artifacts}=Object.fromEntries(Object.entries(files).map(([key,b])=>[key,sha(b)]));
+const {plot:{canonicalId}}=JSON.parse(files.report),result=await verifyVillageLumberyardJob({canonicalId,sourceVersion:source,artifacts,readArtifact:pin=>store.get(pin)});
+console.log(JSON.stringify({verified:canonicalId,site:result.scope.site,delivered:result.delivered,cycles:result.cycles,files:store.size,artifacts,admitted:false}));

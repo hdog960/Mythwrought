@@ -13,7 +13,7 @@ import {customerCourse} from './reviewed-general-store.mjs';
 import {smallForgeCandidates} from '../../src/civilization/original-blacksmith-workplace.mjs';
 import {villageLumberyards} from '../../src/civilization/original-village-lumberyards.mjs';
 const registeredVillageGatehouse=(id,version,biome)=>sharedGatehouseGateSources.some(row=>row.canonicalId===id&&(version===undefined||row.sourceVersion===version&&id.split(':')[2]===biome));
-const registeredVillageCraft=(id,version,biome)=>[...smallForgeCandidates.filter(row=>row.classification==='village'),...villageLumberyards].some(row=>row.canonicalId===id&&(version===undefined||row.sourceVersion===version&&row.biome===biome));
+const registeredVillageCraft=(id,version,biome,settlement)=>[...smallForgeCandidates.filter(row=>row.classification==='village'),...villageLumberyards].some(row=>row.canonicalId===id&&(version===undefined||row.sourceVersion===version&&row.biome===biome&&row.classification===settlement));
 import {villageButchers} from '../../src/civilization/original-village-butchers.mjs';
 import {villageButcherStreet} from '../../src/civilization/ordinary-village-butcher.mjs';
 import {villageButcherPlacement} from './village-butcher-source.mjs';
@@ -553,7 +553,7 @@ for (const canonicalId of ids) {
   const classRole = representedSettlementFunctions(classification, [entry?.category])[0];
   const exactTownLookout=townModuleProbe&&entry?.category==='watchtower'&&requestedTurn===0&&lookoutSources.some(r=>r.canonicalId===canonicalId&&r.sourceVersion===source?.version&&r.biome===site.biome&&r.settlement===classification);
   const exactVillageGatehouse=villageModuleProbe && entry?.category==="gatehouse" && requestedTurn===0 && registeredVillageGatehouse(canonicalId,source?.version??null,site.biome);
-  const exactVillageCraft=villageModuleProbe&&['blacksmith','lumberyard'].includes(entry?.category)&&requestedTurn===0&&registeredVillageCraft(canonicalId,source?.version??null,site.biome);
+  const exactVillageCraft=moduleProbe&&['blacksmith','lumberyard'].includes(entry?.category)&&requestedTurn===0&&registeredVillageCraft(canonicalId,source?.version??null,site.biome,classification);
   const role = exactVillageCraft ? 'craft' : exactVillageGatehouse ? 'gatehouse-guard' : exactTownLookout ? 'watchtower-lookout' : auxiliary ? 'auxiliary' : tradeShop ? 'commerce' : classRole ??
     ((townTradeProbe || institutionProbe) && isSettlementSizeEligible(classification, entry?.size) ?
       townTradeProbe ? 'optional-trade' : 'optional-institution' : undefined);

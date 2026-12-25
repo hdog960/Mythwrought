@@ -51,9 +51,9 @@ export function thresholdStreet(world,scope,plot,roads,threshold,facing){
  return false;
 }
 /** Plots of one current ordinary Village whose exact placement and road receipts are both committed, or null. */
-export function readCommittedVillagePlots(world,receipts,isCurrent){
+export function readCommittedVillagePlots(world,receipts,isCurrent,classification='village'){
  const {scope,placement,paving,placementSha256:placed,pavedStageSha256:paved}=receipts??{};
- if(!isCurrent()||scope?.generator!==generator||scope.seed!==world?.seed||world.base?.generationProfile?.generator!==generator||settlementClassForSite(scope.site)!=='village'||!validPin(placed)||!validPin(paved)||placed===paved)return null;
+ if(!isCurrent()||scope?.generator!==generator||scope.seed!==world?.seed||world.base?.generationProfile?.generator!==generator||!['village','town'].includes(classification)||settlementClassForSite(scope.site)!==classification||!validPin(placed)||!validPin(paved)||placed===paved)return null;
  const ref=villagePlacementReceiptReference(scope,placed,'placement'),road=villagePlacementReceiptReference(scope,paved,'road');
  if(placement?.revision!==1||placement.claim!==scope.site||placement.request?.source!=='civ:placement'||placement.request.evidence!==ref||
     paving?.revision!==2||paving.claim!==scope.site+':road'||paving.request?.source!=='civ:road'||paving.request.expectedRevision!==1||paving.request.evidence!==road||paving.outcome!==road)return null;
