@@ -1,0 +1,848 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:167826651:10:12",
+    "seed": 167826651,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:farm-barn:snow:large:001",
+    "sourceVersion": "3059802936e36c189b0183569e2ddd3a12befdcf5498b13bbf3fbff3ce310efd",
+    "origin": [
+      8050,
+      8,
+      9859
+    ],
+    "turns": 0
+  },
+  "source": "r1:farm-barn:snow:large:001",
+  "sourceVersion": "3059802936e36c189b0183569e2ddd3a12befdcf5498b13bbf3fbff3ce310efd",
+  "pairSha256": "af6c7d6adb1e6a7ada8d660e3309ba86331dc9547cca1863b9f25cf6b946c33b",
+  "manifestSha256": "70a2162d5327f7785953575b7ddb1dfb10f6b440d5fe1d7dddf1fc4812f04629",
+  "nativeWorkers": [
+    {
+      "contract": {
+        "key": "r1-farm-barn-snow-large-001",
+        "canonicalId": "r1:farm-barn:snow:large:001",
+        "sourceVersion": "3059802936e36c189b0183569e2ddd3a12befdcf5498b13bbf3fbff3ce310efd",
+        "turns": 0,
+        "extents": {
+          "x": 31,
+          "z": 35
+        },
+        "building": "Whitebarrow Deep-Winter Granary",
+        "displayName": "Whitebarrow Deep-Winter Granary Barn Worker",
+        "occupation": "barn-worker",
+        "appearance": "aw:seed-trader",
+        "routeOffset": [
+          [
+            6.5,
+            1,
+            17.5
+          ],
+          [
+            7.5,
+            1,
+            17.5
+          ],
+          [
+            8.5,
+            1,
+            17.5
+          ],
+          [
+            9.5,
+            1,
+            17.5
+          ],
+          [
+            10.5,
+            1,
+            17.5
+          ],
+          [
+            10.5,
+            1,
+            16.5
+          ],
+          [
+            10.5,
+            1,
+            15.5
+          ],
+          [
+            10.5,
+            1,
+            14.5
+          ],
+          [
+            11.5,
+            1,
+            14.5
+          ],
+          [
+            12.5,
+            1,
+            14.5
+          ],
+          [
+            13.5,
+            1,
+            14.5
+          ],
+          [
+            14.5,
+            1,
+            14.5
+          ],
+          [
+            15.5,
+            1,
+            14.5
+          ],
+          [
+            15.5,
+            1,
+            13.5
+          ],
+          [
+            15.5,
+            1,
+            12.5
+          ],
+          [
+            15.5,
+            1,
+            11.5
+          ],
+          [
+            15.5,
+            1,
+            10.5
+          ],
+          [
+            15.5,
+            1,
+            9.5
+          ],
+          [
+            16.5,
+            1,
+            9.5
+          ],
+          [
+            16.5,
+            1,
+            8.5
+          ],
+          [
+            16.5,
+            1,
+            7.5
+          ],
+          [
+            16.5,
+            1,
+            6.5
+          ],
+          [
+            16.5,
+            1,
+            5.5
+          ]
+        ],
+        "publicCell": [
+          15,
+          1,
+          5
+        ],
+        "floor": 3,
+        "publicShift": 0,
+        "intents": {
+          "travel": [
+            "walk-to-grain-reception",
+            "return-to-grain-store"
+          ],
+          "rest": [
+            "attend-grain-reception",
+            "work-in-grain-store"
+          ]
+        },
+        "stockPolicyRevision": "adventure:ad6:r1-farm-barn-snow-large-001-grain-v1",
+        "settlement": "town",
+        "placementContractSha256": "e77858a5f8cf8eee07f5cd1c8995417876e196aad81b77efdd1e73bc5d5fd7a5"
+      },
+      "route": [
+        [
+          8056.5,
+          9,
+          9876.5
+        ],
+        [
+          8057.5,
+          9,
+          9876.5
+        ],
+        [
+          8058.5,
+          9,
+          9876.5
+        ],
+        [
+          8059.5,
+          9,
+          9876.5
+        ],
+        [
+          8060.5,
+          9,
+          9876.5
+        ],
+        [
+          8060.5,
+          9,
+          9875.5
+        ],
+        [
+          8060.5,
+          9,
+          9874.5
+        ],
+        [
+          8060.5,
+          9,
+          9873.5
+        ],
+        [
+          8061.5,
+          9,
+          9873.5
+        ],
+        [
+          8062.5,
+          9,
+          9873.5
+        ],
+        [
+          8063.5,
+          9,
+          9873.5
+        ],
+        [
+          8064.5,
+          9,
+          9873.5
+        ],
+        [
+          8065.5,
+          9,
+          9873.5
+        ],
+        [
+          8065.5,
+          9,
+          9872.5
+        ],
+        [
+          8065.5,
+          9,
+          9871.5
+        ],
+        [
+          8065.5,
+          9,
+          9870.5
+        ],
+        [
+          8065.5,
+          9,
+          9869.5
+        ],
+        [
+          8065.5,
+          9,
+          9868.5
+        ],
+        [
+          8066.5,
+          9,
+          9868.5
+        ],
+        [
+          8066.5,
+          9,
+          9867.5
+        ],
+        [
+          8066.5,
+          9,
+          9866.5
+        ],
+        [
+          8066.5,
+          9,
+          9865.5
+        ],
+        [
+          8066.5,
+          9,
+          9864.5
+        ]
+      ],
+      "publicCell": [
+        8065,
+        9,
+        9864
+      ]
+    }
+  ],
+  "role": {
+    "key": "r1-farm-barn-snow-large-001",
+    "canonicalId": "r1:farm-barn:snow:large:001",
+    "sourceVersion": "3059802936e36c189b0183569e2ddd3a12befdcf5498b13bbf3fbff3ce310efd",
+    "turns": 0,
+    "extents": {
+      "x": 31,
+      "z": 35
+    },
+    "building": "Whitebarrow Deep-Winter Granary",
+    "displayName": "Whitebarrow Deep-Winter Granary Barn Worker",
+    "occupation": "barn-worker",
+    "appearance": "aw:seed-trader",
+    "routeOffset": [
+      [
+        6.5,
+        1,
+        17.5
+      ],
+      [
+        7.5,
+        1,
+        17.5
+      ],
+      [
+        8.5,
+        1,
+        17.5
+      ],
+      [
+        9.5,
+        1,
+        17.5
+      ],
+      [
+        10.5,
+        1,
+        17.5
+      ],
+      [
+        10.5,
+        1,
+        16.5
+      ],
+      [
+        10.5,
+        1,
+        15.5
+      ],
+      [
+        10.5,
+        1,
+        14.5
+      ],
+      [
+        11.5,
+        1,
+        14.5
+      ],
+      [
+        12.5,
+        1,
+        14.5
+      ],
+      [
+        13.5,
+        1,
+        14.5
+      ],
+      [
+        14.5,
+        1,
+        14.5
+      ],
+      [
+        15.5,
+        1,
+        14.5
+      ],
+      [
+        15.5,
+        1,
+        13.5
+      ],
+      [
+        15.5,
+        1,
+        12.5
+      ],
+      [
+        15.5,
+        1,
+        11.5
+      ],
+      [
+        15.5,
+        1,
+        10.5
+      ],
+      [
+        15.5,
+        1,
+        9.5
+      ],
+      [
+        16.5,
+        1,
+        9.5
+      ],
+      [
+        16.5,
+        1,
+        8.5
+      ],
+      [
+        16.5,
+        1,
+        7.5
+      ],
+      [
+        16.5,
+        1,
+        6.5
+      ],
+      [
+        16.5,
+        1,
+        5.5
+      ]
+    ],
+    "publicCell": [
+      15,
+      1,
+      5
+    ],
+    "floor": 3,
+    "publicShift": 0,
+    "intents": {
+      "travel": [
+        "walk-to-grain-reception",
+        "return-to-grain-store"
+      ],
+      "rest": [
+        "attend-grain-reception",
+        "work-in-grain-store"
+      ]
+    },
+    "stockPolicyRevision": "adventure:ad6:r1-farm-barn-snow-large-001-grain-v1",
+    "settlement": "town",
+    "placementContractSha256": "e77858a5f8cf8eee07f5cd1c8995417876e196aad81b77efdd1e73bc5d5fd7a5"
+  },
+  "steps": [
+    {
+      "phase": "actual authored live structural blocks and exact original live roof occupancy confirmed",
+      "elapsedMs": 27254
+    },
+    {
+      "phase": "genuine grounded facade, signed road approach and near interior captured for owner review; no paid job replay",
+      "elapsedMs": 30199
+    }
+  ],
+  "errors": [],
+  "candidateOnly": true,
+  "admitted": false,
+  "warmOwners": {
+    "receipt": {
+      "placementSha256": "d0ba74ef3eb1811574a709e94a1dbc3e2a9efeb54b6d835e89855c7fb2109265",
+      "pavedStageSha256": "12715233cfc2e9577a2394ccfcad03b312ae4f3a190140333c885a679b67998d",
+      "plots": [
+        {
+          "canonicalId": "r1:farm-barn:snow:large:001",
+          "sourceVersion": "3059802936e36c189b0183569e2ddd3a12befdcf5498b13bbf3fbff3ce310efd",
+          "origin": [
+            8050,
+            8,
+            9859
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          8054,
+          9,
+          9863
+        ],
+        "asset": "live:wood",
+        "id": 4,
+        "expected": 4
+      },
+      {
+        "at": [
+          8076,
+          9,
+          9863
+        ],
+        "asset": "live:wood",
+        "id": 4,
+        "expected": 4
+      },
+      {
+        "at": [
+          8054,
+          9,
+          9873
+        ],
+        "asset": "live:wood",
+        "id": 4,
+        "expected": 4
+      },
+      {
+        "at": [
+          8076,
+          9,
+          9873
+        ],
+        "asset": "live:wood",
+        "id": 4,
+        "expected": 4
+      },
+      {
+        "at": [
+          8054,
+          9,
+          9880
+        ],
+        "asset": "live:wood",
+        "id": 4,
+        "expected": 4
+      },
+      {
+        "at": [
+          8076,
+          9,
+          9880
+        ],
+        "asset": "live:wood",
+        "id": 4,
+        "expected": 4
+      },
+      {
+        "at": [
+          8055,
+          9,
+          9888
+        ],
+        "asset": "live:wood",
+        "id": 4,
+        "expected": 4
+      },
+      {
+        "at": [
+          8075,
+          9,
+          9888
+        ],
+        "asset": "live:wood",
+        "id": 4,
+        "expected": 4
+      }
+    ],
+    "banks": {
+      "base": "4184de1ee0eda4a642b874a6ae44821f2f7a0421bd3d20772e01020b0f8f9bf0",
+      "profile": "0ea9f92ef256038645acc8099f30bf01102dc2b3b9a9cfd891ec0cd478f5e22a",
+      "pack2": "41ae4b10945ba66d7038bb5603007f91147a50e3e2d330fc7bc5e004115b94c6",
+      "manual14": "5229d13ef2e2caff7e446f3adc91a9553fffaff214cf172e71810807ced2bdd7",
+      "pack5": "2172d3cf879c17ef3dd6d724c4577fec0a7866111ac1da45b5bdc1f2ecca2e8a",
+      "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+    }
+  },
+  "occupancy": {
+    "count": 3352,
+    "roof": 1034,
+    "failures": [],
+    "ok": true
+  },
+  "windows": [
+    {
+      "at": [
+        8054,
+        10,
+        9860
+      ],
+      "id": 159
+    },
+    {
+      "at": [
+        8076,
+        10,
+        9860
+      ],
+      "id": 159
+    },
+    {
+      "at": [
+        8051,
+        10,
+        9866
+      ],
+      "id": 159
+    },
+    {
+      "at": [
+        8079,
+        10,
+        9866
+      ],
+      "id": 159
+    },
+    {
+      "at": [
+        8051,
+        10,
+        9878
+      ],
+      "id": 159
+    },
+    {
+      "at": [
+        8079,
+        10,
+        9878
+      ],
+      "id": 159
+    },
+    {
+      "at": [
+        8055,
+        10,
+        9892
+      ],
+      "id": 159
+    },
+    {
+      "at": [
+        8075,
+        10,
+        9892
+      ],
+      "id": 159
+    }
+  ],
+  "roof": {
+    "count": 1034,
+    "sha256": "fcfd400d2bc2263d27fe531ec9bd6763e0e80b8ba9bcc72e643b20bfaafba41d",
+    "actualSha256": "fcfd400d2bc2263d27fe531ec9bd6763e0e80b8ba9bcc72e643b20bfaafba41d"
+  },
+  "facadeAttempts": [
+    {
+      "stand": [
+        8065,
+        5,
+        9840
+      ],
+      "target": [
+        8065.5,
+        13,
+        9860.5
+      ],
+      "pose": {
+        "x": 8065.5,
+        "z": 9840.5,
+        "feet": 5.001601742999999,
+        "yaw": 0,
+        "seed": 167826651,
+        "creative": false,
+        "onGround": true
+      },
+      "witness": {
+        "ready": true,
+        "reason": "capture-for-review",
+        "expected": [
+          "503,616",
+          "504,616",
+          "sky:503,616,0",
+          "sky:504,616,0"
+        ],
+        "offscreen": [],
+        "ineligible": [],
+        "missing": [],
+        "pending": [],
+        "notDrawn": [],
+        "aimError": {
+          "yaw": 0,
+          "pitch": 0
+        },
+        "legal": true,
+        "aimed": true,
+        "fresh": true,
+        "healthy": true,
+        "frame": 97
+      },
+      "image": "d10c362dd2e2b27f79c07d4ced14084649e6df382304234356968d8de2a3b7ea",
+      "anchorCount": 366
+    }
+  ],
+  "facade": {
+    "stand": [
+      8065,
+      5,
+      9840
+    ],
+    "target": [
+      8065.5,
+      13,
+      9860.5
+    ],
+    "pose": {
+      "x": 8065.5,
+      "z": 9840.5,
+      "feet": 5.001601742999999,
+      "yaw": 0,
+      "seed": 167826651,
+      "creative": false,
+      "onGround": true
+    },
+    "witness": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "503,616",
+        "504,616",
+        "sky:503,616,0",
+        "sky:504,616,0"
+      ],
+      "offscreen": [],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0,
+        "pitch": 0
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 97
+    },
+    "image": "d10c362dd2e2b27f79c07d4ced14084649e6df382304234356968d8de2a3b7ea",
+    "anchorCount": 366
+  },
+  "street": {
+    "stand": [
+      8058,
+      6,
+      9855
+    ],
+    "target": [
+      8058.5,
+      10.5,
+      9860.5
+    ],
+    "pose": {
+      "x": 8058.5,
+      "z": 9855.5,
+      "feet": 6.01,
+      "yaw": 0,
+      "seed": 167826651,
+      "creative": false,
+      "onGround": true
+    },
+    "witness": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "503,616",
+        "504,616",
+        "sky:503,616,0",
+        "sky:504,616,0"
+      ],
+      "offscreen": [],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0,
+        "pitch": 0.0012472050744247731
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 110
+    },
+    "image": "95260a20931d44522571268528412f7db83ceee38474f7fca9c44b630348dacb",
+    "anchorCount": 372
+  },
+  "interior": {
+    "stand": [
+      8066,
+      9,
+      9864
+    ],
+    "target": [
+      8065.5,
+      10.1,
+      9864.5
+    ],
+    "pose": {
+      "x": 8066.5,
+      "z": 9864.5,
+      "feet": 9.01,
+      "yaw": -1.5707963267948966,
+      "seed": 167826651,
+      "creative": false,
+      "onGround": true
+    },
+    "witness": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "503,616",
+        "503,617",
+        "504,616",
+        "504,617",
+        "sky:503,616,0",
+        "sky:503,617,0",
+        "sky:504,616,0",
+        "sky:504,617,0"
+      ],
+      "offscreen": [],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0,
+        "pitch": 0.00700850756848581
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 125
+    },
+    "image": "8f006e1467a1bb438afeb0bc4869e20e7928db941c8a75ba0c7d4f716270301e",
+    "anchorCount": 806
+  },
+  "ok": true,
+  "wallSeconds": 30.4083923
+}
