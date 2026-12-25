@@ -17,7 +17,7 @@ const inside = (at, id) => { const r = blueprint.rooms.find(c => c.id === id); r
 test('the exact Alpha Willowcrown bath derives its attendant from its own ticketing hall and private washing room', () => {
   assert.equal(createHash('sha256').update(bytes).digest('hex'), version);
   assert.deepEqual(alphaBuildingScope.originals.find(r => r[0] === blueprint.id).slice(0, 3), [blueprint.id, version, 'alpha']);
-  assert.equal(admissions.find(r => r.canonicalId === blueprint.id), undefined, 'not cataloged');
+  assert.equal(admissions.find(r => r.canonicalId === blueprint.id)?.sourceVersion, version, 'cataloged exact original');
   assert.deepEqual(deriveWillowcrownBathRoles(blueprint), { visitor: 'eastern-private-washing', staff: 'front-ticketing-hall', occupation: 'bath-attendant' });
   assert.equal(deriveWillowcrownBathRoles({ ...blueprint, id: 'r1:bathhouse:temperate:large:002' }), undefined);
   assert.equal(deriveWillowcrownBathRoles({ ...blueprint, placements: blueprint.placements.filter(c => c.purpose !== 'towel-counter') }), undefined);

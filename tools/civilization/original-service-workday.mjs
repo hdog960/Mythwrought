@@ -325,6 +325,15 @@ export function deriveWistermereBathRoles(blueprint) {
 
 // Source-exact temperate bath service: the front ticketing hall, with its own ticket bench and towel counter, is the
 // staffed room; the eastern private washing room with its drained rims is the public room. No new fixtures, heat or goods.
+export function deriveBriarloopBathRoles(blueprint) {
+  if(blueprint.id!=='r1:bathhouse:temperate:large:002'||blueprint.biome!=='temperate'||blueprint.category!=='bathhouse')return undefined;
+  const staff='north-arrival-vault',visitor='east-grand-raised-bath';
+  const inside=(at,id)=>{const r=blueprint.rooms.find(c=>c.id===id);return r&&at.every((v,i)=>v>=r.min[i]&&v<r.max[i]);};
+  const fittings=(room,purpose)=>blueprint.placements.filter(c=>c.role==='furnishing'&&c.purpose===purpose&&inside(c.at,room)).length;
+  const passage=(from,to)=>blueprint.portals.filter(p=>p.from===from&&p.to===to&&p.passable).length===1;
+  return passage('outside',staff)&&passage(staff,visitor)&&fittings(staff,'reed-waterless-heat-ledger')===1&&fittings(staff,'terrace-bath-map')===1&&
+    fittings(visitor,'silent-steam-generator')===1?{visitor,staff,occupation:'bath-attendant'}:undefined;
+}
 export function deriveWillowcrownBathRoles(blueprint) {
   if(blueprint.id!=='r1:bathhouse:temperate:large:001'||blueprint.biome!=='temperate'||blueprint.category!=='bathhouse')return undefined;
   const staff='front-ticketing-hall',visitor='eastern-private-washing';
@@ -390,7 +399,7 @@ export function verifyAuthoredHearthWorkday(world, blueprint, plan, overlay, doo
   const derived = !barn && !baths && !originalSnow &&
     (deriveDesertHearthRoles(blueprint) ?? deriveSnowHearthRoles(blueprint) ??
       deriveMountainBarnRoles(blueprint) ?? deriveForestBathRoles(blueprint) ?? deriveScreeledgeBathRoles(blueprint) ??
-      deriveCragsteamBathRoles(blueprint) ?? deriveStonefallBathRoles(blueprint) ?? deriveWistermereBathRoles(blueprint) ?? deriveWillowcrownBathRoles(blueprint) ?? deriveArrivalThreshingBarnRoles(blueprint) ?? deriveBriarfordGrainRoles(blueprint) ?? deriveAuthoredSimpleGrainRoles(blueprint) ?? deriveOakfurrowGrainRoles(blueprint));
+      deriveCragsteamBathRoles(blueprint) ?? deriveStonefallBathRoles(blueprint) ?? deriveWistermereBathRoles(blueprint) ?? deriveWillowcrownBathRoles(blueprint) ?? deriveBriarloopBathRoles(blueprint) ?? deriveArrivalThreshingBarnRoles(blueprint) ?? deriveBriarfordGrainRoles(blueprint) ?? deriveAuthoredSimpleGrainRoles(blueprint) ?? deriveOakfurrowGrainRoles(blueprint));
   const roles = barn ? { ...barn, occupation: 'barn-worker' } : baths ? { ...baths, occupation: 'bath-attendant' } :
     originalSnow ?? derived;
   if (!roles) return undefined;

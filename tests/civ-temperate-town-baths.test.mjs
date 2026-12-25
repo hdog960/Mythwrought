@@ -59,7 +59,7 @@ test('the shared owner opens the exact attendant on the mounted Town house and r
 });
 
 test('the Town receiver admits one exact plot only with a same-version Town catalog row', () => {
-  assert.deepEqual(originalTemperateTownBaths, [row]);
+  assert.deepEqual(originalTemperateTownBaths.map(r => r.key), [row.key, 'r1-bathhouse-temperate-large-002']);
   assert.ok(!villageBaths.some(bath => originalTemperateTownBaths.includes(bath)), 'Village baths are unchanged and separate');
   assert.deepEqual(admittedTemperateTownBaths([house, plot], asCatalog(entry)), [row]);
   for (const value of [null, { ...entry, settlements: ['village'] }, { ...entry, settlements: ['city'] }, { ...entry, sourceVersion: 'f'.repeat(64) },

@@ -1,9 +1,9 @@
 import { openVillageWorkplaces } from './desert-village-workplaces.mjs';
-import { originalWillowcrownBath } from './original-temperate-bathhouse.mjs';
+import { originalBriarloopBath, originalWillowcrownBath } from './original-temperate-bathhouse.mjs';
 
 // Exact Temperate originals whose stock attendant binding is placed natively in an ordinary Town.
 // A later original joins this list only with its own exact row; Village baths are never read here.
-export const originalTemperateTownBaths = Object.freeze([originalWillowcrownBath]);
+export const originalTemperateTownBaths = Object.freeze([originalWillowcrownBath, originalBriarloopBath]);
 
 const exactPlotFor = (plots, row) => {
   const matches = plots.filter(plot => plot?.canonicalId === row.canonicalId);
