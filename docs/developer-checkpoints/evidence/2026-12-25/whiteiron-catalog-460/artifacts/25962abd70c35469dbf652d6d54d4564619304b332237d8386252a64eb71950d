@@ -1,0 +1,345 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1775983142,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1775983142:-3:2",
+    "classification": "village",
+    "biome": "snow",
+    "center": [
+      -1976,
+      8,
+      1983
+    ],
+    "radius": 16,
+    "minY": 4,
+    "maxY": 8,
+    "bearingSamples": 19,
+    "surfaceMaterials": [
+      3,
+      272
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 52,
+  "terrainCenter": [
+    -1976,
+    1983
+  ],
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r2:butcher:snow:small:01",
+      "sourceVersion": "a6d7e9373144bf6dcb0c8f49275ebf2dfbdb8406c6bc3d0cc9b752020af0f4e5",
+      "role": "commerce",
+      "state": "native-placement",
+      "centers": 0,
+      "attempts": 0,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {},
+      "mountedRefusals": [],
+      "institutionHillRefusals": [
+        {
+          "pose": {
+            "origin": [
+              -1987,
+              8,
+              1973
+            ],
+            "turns": 0
+          },
+          "reason": "no-authorized-bearing-base"
+        }
+      ],
+      "accepted": {
+        "origin": [
+          -2003,
+          7,
+          1973
+        ],
+        "turns": 0,
+        "foundations": 0,
+        "stageSha256": "33b9351f5fff70779e3f1e08cc683810e26832eedbcfb6909c802d0b45a71709",
+        "mountedEntrances": [
+          {
+            "at": [
+              -1992,
+              9,
+              1973
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "role": "butcher",
+          "nativeWorkday": {
+            "route": [
+              [
+                -1985.5,
+                9,
+                1986.5
+              ],
+              [
+                -1985.5,
+                9,
+                1985.5
+              ],
+              [
+                -1985.5,
+                9,
+                1984.5
+              ],
+              [
+                -1985.5,
+                9,
+                1983.5
+              ],
+              [
+                -1985.5,
+                9,
+                1982.5
+              ],
+              [
+                -1985.5,
+                9,
+                1981.5
+              ],
+              [
+                -1985.5,
+                9,
+                1980.5
+              ],
+              [
+                -1985.5,
+                9,
+                1979.5
+              ]
+            ],
+            "publicCell": [
+              -1988,
+              9,
+              1979
+            ],
+            "fixtures": [
+              {
+                "asset": "pack5:086",
+                "at": [
+                  4,
+                  2,
+                  6
+                ],
+                "orientation": 3,
+                "variant": "ledger-service"
+              },
+              {
+                "asset": "pack5:086",
+                "at": [
+                  6,
+                  2,
+                  6
+                ],
+                "orientation": 3,
+                "variant": "ledger-service"
+              },
+              {
+                "asset": "pack5:086",
+                "at": [
+                  16,
+                  2,
+                  6
+                ],
+                "orientation": 1,
+                "variant": "ledger-service"
+              },
+              {
+                "asset": "pack5:086",
+                "at": [
+                  18,
+                  2,
+                  6
+                ],
+                "orientation": 1,
+                "variant": "ledger-service"
+              },
+              {
+                "at": [
+                  18,
+                  2,
+                  14
+                ],
+                "numericId": 172,
+                "orientation": 0
+              }
+            ],
+            "sourceOwnedUpper": [],
+            "lanternMoves": [],
+            "lanternSupports": []
+          },
+          "publicCourse": {
+            "forward": {
+              "ok": true,
+              "frames": 130,
+              "reached": 10,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 131,
+              "reached": 10,
+              "reason": null
+            }
+          }
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:1775983142:-3:2",
+            "seed": 1775983142,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "village",
+          "plot": {
+            "canonicalId": "r2:butcher:snow:small:01",
+            "sourceVersion": "a6d7e9373144bf6dcb0c8f49275ebf2dfbdb8406c6bc3d0cc9b752020af0f4e5",
+            "origin": [
+              -2003,
+              7,
+              1973
+            ],
+            "turns": 0
+          },
+          "contractSha256": "f3105365319193fe0f3b01c065129e7d45a2683e755bf506293093bcae9106be",
+          "placementSha256": "33b9351f5fff70779e3f1e08cc683810e26832eedbcfb6909c802d0b45a71709",
+          "mountedImageSha256": "e3a31bb39fb8a2cb0b8a06686121436b551ddad4d0c788bec1433c51e051e9c0",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                -1992,
+                9,
+                1973
+              ],
+              "facing": "north"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": -1992,
+              "feet": 6,
+              "z": 1968
+            },
+            "approachRoadEnd": {
+              "x": -1992,
+              "feet": 6,
+              "z": 1968
+            },
+            "course": [
+              {
+                "x": -1992,
+                "feet": 6,
+                "z": 1968
+              },
+              {
+                "x": -1991.9,
+                "feet": 6,
+                "z": 1968
+              },
+              {
+                "x": -1991.9,
+                "feet": 6,
+                "z": 1969
+              },
+              {
+                "x": -1991.9,
+                "feet": 6,
+                "z": 1970
+              },
+              {
+                "x": -1991.9,
+                "feet": 7,
+                "z": 1971
+              },
+              {
+                "x": -1991.9,
+                "feet": 8,
+                "z": 1972
+              },
+              {
+                "x": -1991.9,
+                "feet": 9,
+                "z": 1973
+              },
+              {
+                "x": -1992,
+                "feet": 9,
+                "z": 1974
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 148,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "894f3c6fe7664ad533ae0562c054fccfb44b253b3d9a277cab2d96e5f122f574"
+        },
+        "institutionRoad": {
+          "end": [
+            -1996,
+            7,
+            1968
+          ],
+          "counts": {},
+          "course": [
+            [
+              -1992,
+              6,
+              1968
+            ],
+            [
+              -1993,
+              7,
+              1968
+            ],
+            [
+              -1994,
+              7,
+              1968
+            ],
+            [
+              -1995,
+              7,
+              1968
+            ],
+            [
+              -1996,
+              7,
+              1968
+            ]
+          ],
+          "retainedStart": null
+        },
+        "pavedStageSha256": "894f3c6fe7664ad533ae0562c054fccfb44b253b3d9a277cab2d96e5f122f574"
+      }
+    }
+  ],
+  "worldMilliseconds": 5615,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 11798
+}
