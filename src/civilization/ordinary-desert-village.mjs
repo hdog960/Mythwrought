@@ -282,11 +282,11 @@ async function attachSmallForge(ports,scope,{catalog,readCatalog,roads},settleme
   if(world?.seed!==scope.seed||!isCurrent())return settlement;
   const {receipt:placement,paving,placementSha256,pavedStageSha256}=await inspectCombinedVillagePlacement({indexedDB:ports.indexedDB,identity:scope,isCurrent,includePaving:true});
   const plots=paving&&isCurrent()?readVillageCohortPlacements(placement.request.evidence,placement.outcome):null;
-  const wanted=classification==='village'?'r3:blacksmith:temperate:small:1':'r3:blacksmith:snow:small:1';
-  if(!plots?.some(plot=>plot.canonicalId===wanted))return settlement;
-  const {openPlacedTemperateSmallForge,openPlacedSnowSmallForge}=await import('./original-blacksmith-workplace.mjs');
-  const openForge=classification==='village'?openPlacedTemperateSmallForge:openPlacedSnowSmallForge;
-  const forge=await openForge({...ports,isCurrent},{scope,placement,paving,placementSha256,pavedStageSha256},{roads,catalog:catalog??await Promise.resolve().then(readCatalog).catch(()=>null)}).catch(()=>null);
+  const wanted=(classification==='village'?['r3:blacksmith:temperate:small:1','r3:blacksmith:mountain:small:1']:['r3:blacksmith:snow:small:1'])
+    .find(id=>plots?.some(plot=>plot.canonicalId===id));
+  if(!wanted)return settlement;
+  const {openPlacedRegisteredSmallForge:openForge}=await import('./original-blacksmith-workplace.mjs');
+  const forge=await openForge({...ports,isCurrent},{scope,placement,paving,placementSha256,pavedStageSha256},{roads,catalog:catalog??await Promise.resolve().then(readCatalog).catch(()=>null)},wanted).catch(()=>null);
   if(!forge||!isCurrent())return settlement;
   const trade=routeStockSettlementVenues([...(settlement?.openCommerce?[settlement]:[]),forge.commerce]);
   const descriptors=settlement?Object.getOwnPropertyDescriptors(settlement):{},previous=settlement?.observe;

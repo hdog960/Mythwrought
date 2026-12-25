@@ -1,0 +1,251 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 17666723,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:17666723:2:-4",
+    "classification": "village",
+    "biome": "snow",
+    "center": [
+      2040,
+      9,
+      -2808
+    ],
+    "radius": 16,
+    "minY": 4,
+    "maxY": 9,
+    "bearingSamples": 24,
+    "surfaceMaterials": [
+      1,
+      272,
+      279
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 64,
+  "terrainCenter": [
+    1878,
+    -2788
+  ],
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r2:tailor:snow:small:02",
+      "sourceVersion": "b33d728349301b2226c27f0dbb7652588ae1d8ec6a7422b2b9f63718309d57c3",
+      "role": "commerce",
+      "state": "native-placement",
+      "centers": 4,
+      "attempts": 815,
+      "indexedRefusals": 784,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "foundation-depth": 92,
+        "plot-surface": 597,
+        "road": 6,
+        "unconnected-plot": 1,
+        "surface-rise": 119
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          1876,
+          8,
+          -2806
+        ],
+        "turns": 0,
+        "foundations": 1587,
+        "stageSha256": "f21e2be7d22c273e30778f9e8ade202509b030f39b1feed96ce62341fe56eea3",
+        "mountedEntrances": [
+          {
+            "at": [
+              1885,
+              10,
+              -2806
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "role": "tailor",
+          "nativeWorkday": {
+            "route": [
+              [
+                1885.5,
+                10,
+                -2785.5
+              ],
+              [
+                1885.5,
+                10,
+                -2786.5
+              ],
+              [
+                1885.5,
+                10,
+                -2787.5
+              ],
+              [
+                1885.5,
+                10,
+                -2788.5
+              ],
+              [
+                1885.5,
+                10,
+                -2789.5
+              ],
+              [
+                1885.5,
+                10,
+                -2790.5
+              ],
+              [
+                1885.5,
+                10,
+                -2791.5
+              ],
+              [
+                1885.5,
+                10,
+                -2792.5
+              ],
+              [
+                1885.5,
+                10,
+                -2793.5
+              ],
+              [
+                1885.5,
+                10,
+                -2794.5
+              ],
+              [
+                1885.5,
+                10,
+                -2795.5
+              ]
+            ],
+            "publicCell": [
+              1885,
+              10,
+              -2798
+            ],
+            "fixtures": [
+              {
+                "at": [
+                  9,
+                  2,
+                  9
+                ],
+                "asset": "pack5:086",
+                "variant": "ledger-service",
+                "orientation": 2,
+                "authoredUse": "service-counter"
+              },
+              {
+                "at": [
+                  7,
+                  2,
+                  7
+                ],
+                "asset": "pack5:087",
+                "variant": "stepped-market-tray",
+                "orientation": 3,
+                "authoredUse": "display-shelves"
+              },
+              {
+                "at": [
+                  26,
+                  2,
+                  7
+                ],
+                "asset": "pack5:087",
+                "variant": "stepped-market-tray",
+                "orientation": 1,
+                "authoredUse": "display-shelves"
+              },
+              {
+                "at": [
+                  8,
+                  2,
+                  20
+                ],
+                "asset": "pack4:059",
+                "numericId": 172,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  23,
+                  2,
+                  25
+                ],
+                "asset": "pack4:059",
+                "numericId": 172,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  11,
+                  2,
+                  34
+                ],
+                "asset": "pack4:057",
+                "numericId": 170,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  27,
+                  2,
+                  34
+                ],
+                "asset": "pack4:057",
+                "numericId": 170,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  30,
+                  2,
+                  35
+                ],
+                "asset": "pack4:035",
+                "numericId": 165,
+                "orientation": 0
+              }
+            ],
+            "sourceOwnedUpper": [],
+            "lanternMoves": [],
+            "lanternSupports": []
+          },
+          "publicCourse": {
+            "forward": {
+              "ok": true,
+              "frames": 101,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 101,
+              "reached": 8,
+              "reason": null
+            }
+          }
+        },
+        "pavedStageSha256": "c69c948af4dfc0bf8295ad7517740d5286199d034515ece5b1286026bfc0122c"
+      }
+    }
+  ],
+  "worldMilliseconds": 9888,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 15873
+}

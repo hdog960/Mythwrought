@@ -202,7 +202,29 @@ const walk = async (stops, pitch = 0) => {
   return result;
 };
 const aim = point => page.evaluate(point => window.__mythwroughtTest.aimAtStagedPoint(...point), point);
-const picture = async (name, point) => { await aim(point); await page.waitForTimeout(700); return sha(await page.screenshot({ path: out(name) })); };
+/** Waits until the running game really draws every part of the shop in view, four frames in a row, then takes the picture.
+    Pack 5 floors, walls and roofs stream in a page at a time after a start, so their own pending count must reach zero too. */
+async function drawn(target, name, limit, needed = []) {
+  await aim(target);
+  await page.evaluate(() => window.__mythwroughtTest.startCivVisualWitness());
+  try {
+    let n = 0, previous = -1, seen;
+    for (const until = Date.now() + limit; Date.now() < until && n < 4; await page.waitForTimeout(90)) {
+      const { frame, state } = await page.evaluate(regions => {
+        const game = window.__mythwroughtTest, frame = game.civVisualWitnessFrame(), { chunks, pending } = game.snapshot();
+        return { frame, state: { missing: regions.filter(key => !chunks.includes(key)), pending: regions.filter(key => pending.includes(key)), faults: game.gpuUploadFaults(), pose: game.m5ObservedPose(),
+          pack5Pending: Number(document.getElementById('scene').dataset.pack5PendingPages) } };
+      }, needed);
+      if (!frame || frame.frame === previous) continue;
+      previous = frame.frame;
+      const view = visualFrameHandoff(rows, frame, { target }), ready = view.ready && !state.missing.length && !state.pending.length && !state.faults.length && state.pack5Pending === 0;
+      n = ready ? n + 1 : 0;
+      seen = { frame: frame.frame, ...state, ready, n, reason: view.reason, drawnInView: view.expected?.length };
+    }
+    return { witness: seen, sha256: sha(await page.screenshot({ path: out(name) })) };
+  } finally { await page.evaluate(() => window.__mythwroughtTest.stopCivVisualWitness()); }
+}
+const picture = async (name, point) => { const { witness, sha256 } = await drawn(point, name, 90000); (report.pictures ??= {})[name] = witness; return sha256; };
 const readWorkday = () => page.evaluate(async key => (await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs')).mountainV8Storage(localStorage).getItem(key), workdayKey);
 const panel = () => page.locator('dialog.stock-commerce-dialog[open]');
 async function openTrade() {
@@ -227,25 +249,8 @@ async function shopFront() {
   const [view] = front;
   await page.evaluate(([x, y, z]) => window.__mythwroughtTest.teleportCave(x, y, z), view.at);
   await wait(([x, feet, z]) => { const p = window.__mythwroughtTest.m5ObservedPose(); return p.onGround && !p.creative && Math.hypot(p.x - x - .5, p.z - z - .5) < .12 && Math.abs(p.feet - feet) < .03; }, view.at);
-  await aim(target);
-  await page.evaluate(() => window.__mythwroughtTest.startCivVisualWitness());
-  try {
-    let n = 0, previous = -1, seen;
-    for (const until = Date.now() + 120000; Date.now() < until && n < 4; await page.waitForTimeout(90)) {
-      const { frame, state } = await page.evaluate(regions => {
-        const game = window.__mythwroughtTest, frame = game.civVisualWitnessFrame(), { chunks, pending } = game.snapshot();
-        return { frame, state: { missing: regions.filter(key => !chunks.includes(key)), pending: regions.filter(key => pending.includes(key)), faults: game.gpuUploadFaults(), pose: game.m5ObservedPose() } };
-      }, regions);
-      if (!frame || frame.frame === previous) continue;
-      previous = frame.frame;
-      const drawn = visualFrameHandoff(rows, frame, { target }), ready = drawn.ready && !state.missing.length && !state.pending.length && !state.faults.length;
-      n = ready ? n + 1 : 0;
-      seen = { frame: frame.frame, ...state, ready, n, reason: drawn.reason, drawnInView: drawn.expected?.length };
-    }
-    report.frontage = { candidate: view, target, witness: seen, required: regions };
-    report.frontage.sha256 = sha(await page.screenshot({ path: out('front.png') }));
-    assert.ok(seen?.n >= 4, 'The shop front never finished drawing: ' + JSON.stringify(seen));
-  } finally { await page.evaluate(() => window.__mythwroughtTest.stopCivVisualWitness()); }
+  report.frontage = { candidate: view, target, required: regions, ...await drawn(target, 'front.png', 120000, regions) };
+  assert.ok(report.frontage.witness?.n >= 4, 'The shop front never finished drawing: ' + JSON.stringify(report.frontage.witness));
 }
 
 try {

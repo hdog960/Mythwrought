@@ -57,6 +57,17 @@ test('front stock fixture has four real physical top contacts directly below the
   assert.equal(manual.placeMany([lantern]),1);assert.equal(manual.get(lantern.at).numericId,167);
  }
 });
+import {biome130Block} from '../src/biome130-registry.mjs';
+test('a medium Exchange lantern stands on two oak blocks over the mounted stack, or on one over its solid authored office wall',()=>{
+ assert.deepEqual(generalStoreSources.filter(s=>s.size==='medium').map(s=>[s.canonicalId,s.itemId,s.lanternWall,s.lanternSupports]),
+  [['r2:general-store:desert:medium:01','artifice:material:dried-produce','biome130:091',[[2,6,3],[13,6,3]]],['r2:general-store:mountain:medium:01','artifice:material:mountain-provisions','pack1:005',[[2,6,3],[13,6,3]]]]);
+ const wood=new Set(),adobe=biome130Block('biome130:091').blockId,world={seed:42,get(x,y,z){return y===1&&x===2&&z===3?BLOCK.STONE:x===13&&z===3&&y<=4?adobe:wood.has([x,y,z].join(','))?BLOCK.WOOD:BLOCK.AIR;}};
+ const pack=createPack5ConstructionLayer(world);world.pack5Layer=pack;const manual=createManual14Layer(world);world.manual14Layer=manual;
+ assert(pack.place('pack5:087',[2,2,3],3,'curio-arcade-stack').ok);
+ for(const [x,post] of [[2,[4,5]],[13,[5]]]){const lantern={at:[x,6,3],asset:'pack4:037',numericId:167,orientation:0};
+  for(const y of post){assert.throws(()=>manual.placeMany([lantern]),/Missing certified structural mount/);wood.add([x,y,3].join(','));}
+  assert.equal(manual.placeMany([lantern]),1);}
+});
 
 import {reviewedGeneralStoreStreet} from '../src/civilization/ordinary-reviewed-general-store.mjs';
 import {groundCell} from '../src/block-packs/pack-2/ground.mjs';

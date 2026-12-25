@@ -1,4 +1,4 @@
-import { deliveryStockForPolicy, desertBlacksmithStockPolicy, snowBlacksmithStockPolicy, temperateBlacksmithStockPolicy } from '../age-of-discovery/commerce-settlement.mjs';
+import { deliveryStockForPolicy, desertBlacksmithStockPolicy, mountainBlacksmithStockPolicy, snowBlacksmithStockPolicy, temperateBlacksmithStockPolicy } from '../age-of-discovery/commerce-settlement.mjs';
 import { WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR } from '../environment-ground.mjs';
 import { VILLAGE_ROAD_PAVING_ID } from './village-road.mjs';
 import { hasWalkableSettlementEntrance, verifyPavedVillageConnections } from './village-connection.mjs';
@@ -33,9 +33,10 @@ const smallDesertForge = 'r3:blacksmith:desert:small:1';
 // The one Snow original whose authored forge bay, stock bay, anvil and hearth match the Desert smithy course.
 export const snowMediumForge = snowBlacksmithSource.canonicalId;
 const smithBiomes = {
-  temperate: { registryGeneration: 'civ-temperate-blacksmith', label: 'Temperate Blacksmith', stockPolicy: temperateBlacksmithStockPolicy },
+  temperate: { registryGeneration: 'civ-temperate-blacksmith', label: 'Temperate Blacksmith', stockPolicy: temperateBlacksmithStockPolicy, revision: 'temperate-blacksmith' },
   desert: { registryGeneration: 'civ-desert-blacksmith', label: 'Desert Blacksmith', stockPolicy: desertBlacksmithStockPolicy },
   snow: { registryGeneration: 'civ-snow-blacksmith', label: 'Snow Blacksmith', stockPolicy: snowBlacksmithStockPolicy },
+  mountain: { registryGeneration: 'civ-mountain-blacksmith', label: 'Mountain Blacksmith', stockPolicy: mountainBlacksmithStockPolicy, revision: 'mountain-blacksmith' },
 };
 const smithBiome = canonicalId => canonicalId.split(':')[2];
 const coppermarketForge = Object.freeze({
@@ -178,6 +179,10 @@ const staged = (scope,pin,receipt,kind) => {
     Number.isSafeInteger(receipt.revision)&&receipt.revision>0&&(kind!=='road'||receipt.outcome===ref);
 };
 export const snowSmallForgeCandidate=Object.freeze({canonicalId:'r3:blacksmith:snow:small:1',sourceVersion:'ad509fff5a7509c92ea4d39707a5cb59ce89f9adfe5fba9833427fc1da8a9bcc',biome:'snow',classification:'town',turns:0,placementContractSha256:'9615f2e932355d297ca4a8bb992bdb4c591e1c42604c36ea253e6fa6649d82ed'});
+// One more exact Village forge of the same authored family. It names its own authored south entrance.
+export const mountainSmallForgeCandidate=Object.freeze({canonicalId:'r3:blacksmith:mountain:small:1',sourceVersion:'0d8bafbe2b478072e40ab02afec10face0278b9b2088ed9eb139f693a9f98798',biome:'mountain',classification:'village',turns:0,entrance:Object.freeze([8,2,18]),placementContractSha256:'ce17d79bcfaa144bbac356d2101c158b6f5248e611f2931204b581a29d753cfd'});
+export const smallForgeCandidates=Object.freeze([temperateSmallForgeCandidate,snowSmallForgeCandidate,mountainSmallForgeCandidate]);
+const registeredSmallForge=canonicalId=>smallForgeCandidates.find(row=>row.canonicalId===canonicalId);
 export const readTemperateSmallForgeCustody=(args)=>readSmallForgeCustody(args,temperateSmallForgeCandidate);
 export const readSnowSmallForgeCustody=(args)=>readSmallForgeCustody(args,snowSmallForgeCandidate);
 async function readSmallForgeCustody({world,receipts,catalog,roads,isCurrent}={},wanted) {
@@ -208,9 +213,10 @@ async function readSmallForgeCustody({world,receipts,catalog,roads,isCurrent}={}
 /** Actual road custody, bounded to the exact authored south-facing entrance. A remote paver alone is not a grant. */
 export const temperateForgePavedApproach=(world,scope,plot,placement,roads)=>smallForgePavedApproach(world,scope,plot,placement,roads,temperateSmallForgeCandidate);
 export const snowForgePavedApproach=(world,scope,plot,placement,roads)=>smallForgePavedApproach(world,scope,plot,placement,roads,snowSmallForgeCandidate);
+export const registeredForgePavedApproach=(world,scope,plot,placement,roads)=>{const wanted=registeredSmallForge(plot?.canonicalId);return Boolean(wanted)&&smallForgePavedApproach(world,scope,plot,placement,roads,wanted);};
 function smallForgePavedApproach(world,scope,plot,placement,roads,wanted){
   if(plot?.canonicalId!==wanted.canonicalId||plot.sourceVersion!==wanted.sourceVersion||plot.turns!==0||
-     placement?.entrances?.length!==1||JSON.stringify(placement.entrances[0])!==JSON.stringify({at:[6,2,wanted===snowSmallForgeCandidate?17:15],facing:'south',road:true})||
+     placement?.entrances?.length!==1||JSON.stringify(placement.entrances[0])!==JSON.stringify({at:wanted.entrance??[6,2,wanted===snowSmallForgeCandidate?17:15],facing:'south',road:true})||
      !Array.isArray(roads)||!roads.length||roads.length>4096)return false;
   const [,rx,rz]=scope.site.split(':').slice(2).map(Number),inside=(x,z)=>settlementRegionContains(rx,rz,x,z);
   const [sx,sy,sz]=placement.entrances[0].at.map((v,i)=>v+plot.origin[i]);
@@ -252,6 +258,7 @@ function smallForgePavedApproach(world,scope,plot,placement,roads,wanted){
 
 export const openPlacedTemperateSmallForge=(ports,receipts,options)=>openPlacedSmallForge(ports,receipts,options,temperateSmallForgeCandidate);
 export const openPlacedSnowSmallForge=(ports,receipts,options)=>openPlacedSmallForge(ports,receipts,options,snowSmallForgeCandidate);
+export const openPlacedRegisteredSmallForge=async(ports,receipts,options,canonicalId)=>{const wanted=registeredSmallForge(canonicalId);return wanted?openPlacedSmallForge(ports,receipts,options,wanted):null;};
 async function openPlacedSmallForge(ports,receipts,{catalog,roads}={},wanted) {
   if(ports?.isCurrent?.()!==true)return null;
   const world=ports.getWorld(), isCurrent=()=>ports.isCurrent()===true&&ports.getWorld()===world;
@@ -336,6 +343,8 @@ async function openBlacksmithVenue(ports, receipts, plot, mounted, catalog) {
   const { getWorld, readPlayer, readCitizen } = ports;
   const biome = smithBiome(canonicalId);
   const label = catalog.get(canonicalId)?.name ?? smithBiomes[biome].label;
+  // Desert and Snow forges keep the ledger revision they were saved with.
+  const revision = smithBiomes[biome].revision ?? 'desert-blacksmith';
   const id = scope.site + ':blacksmith';
   const stockPolicyRevision = smithBiomes[biome].stockPolicy(canonicalId);
   const supply = deliveryStockForPolicy(stockPolicyRevision);
@@ -362,8 +371,8 @@ async function openBlacksmithVenue(ports, receipts, plot, mounted, catalog) {
     readCounter: () => ports.canTrade?.() === true && readSupplyCycle() > 0 ? observe() : null,
   }, { label, placementReference: placement.request.evidence,
     terms: { ...redwashTerms, merchantId: supply.canonicalId, itemId: supply.itemId, placementVersion: sourceVersion,
-      catalogRevision: biome==='temperate'?'civ:temperate-blacksmith:wares-v1':'civ:desert-blacksmith:wares-v1',
-      valuationRevision: biome==='temperate'?'adventure:ad5:temperate-blacksmith-v1':'adventure:ad5:desert-blacksmith-v1',
+      catalogRevision: 'civ:'+revision+':wares-v1',
+      valuationRevision: 'adventure:ad5:'+revision+'-v1',
       stockPolicyRevision, stockCapacity: supply.capacity, stock: 0 } });
   return commerce ? { citizen, observe, commerce } : null;
 }

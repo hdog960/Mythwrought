@@ -6,7 +6,7 @@ import {physicalRegionAt} from '../../src/world-height.mjs';
 const sha=x=>createHash('sha256').update(x).digest('hex'),hash=x=>sha(JSON.stringify(x)),pin=/^[a-f0-9]{64}$/;
 const baseCanonical=raw=>{const v=JSON.parse(raw);return {...v,edits:[...v.edits].sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2]||a[3]-b[3])};};
 export async function verifyReviewedGeneralStore({entry,prefab,sites,artifacts,readArtifact}){
- const source=generalStoreSources.find(s=>s.canonicalId===entry.canonicalId&&s.sourceVersion===entry.sourceVersion);assert(source);if(source.category==='tailor'){const {verifyReviewedTailor}=await import('./reviewed-tailor.mjs');return verifyReviewedTailor({entry,prefab,sites,artifacts,readArtifact});}const occupation=source.occupation??'shopkeeper';assert.deepEqual([entry.biome,entry.role,entry.classes],[source.biome,occupation,['village']]);assert.equal(hash(entry.placement),source.placementSha256);
+ const source=generalStoreSources.find(s=>s.canonicalId===entry.canonicalId&&s.sourceVersion===entry.sourceVersion);assert(source);if(source.category==='tailor'&&source.finiteDelivery){const {verifyReviewedTailor}=await import('./reviewed-tailor.mjs');return verifyReviewedTailor({entry,prefab,sites,artifacts,readArtifact});}const occupation=source.occupation??'shopkeeper';assert.deepEqual([entry.biome,entry.role,entry.classes],[source.biome,occupation,['village']]);assert.equal(hash(entry.placement),source.placementSha256);
  assert.equal(prefab.subject.role,occupation);assert.equal(prefab.evidence.authoredRole.artifactSha256,source.sourceVersion);
  assert(sites.length===2&&new Set(sites.map(s=>s.scope.seed)).size===2&&artifacts?.length===2);
  const result=await verifyStoreSites({source,sites,artifacts,readArtifact});
@@ -17,16 +17,19 @@ export async function verifyReviewedGeneralStoreJob({canonicalId,sourceVersion,s
  const source=generalStoreSources.find(s=>s.canonicalId===canonicalId&&s.sourceVersion===sourceVersion);assert(source&&canonicalId.split(':')[1]===reviewedShopCategory(source));
  return verifyStoreSites({source,sites:[site],artifacts:[artifact],readArtifact});
 }
-/** The wing one standing customer can see whole: a compact shop counts in full, a long one by its west entrance front. */
-export const storefrontRows=(source,bp)=>['dunequill-split-souk','sunquill'].includes(source.key)?bp.voxels.filter(p=>p.x<=Math.floor(source.extents.x/3)):bp.voxels;
+/** The wing one standing customer can see whole: a compact shop counts in full, a long one by the third behind its west or north entrance. */
+export const storefrontRows=(source,bp)=>{const wing=source.frontWing??(['dunequill-split-souk','sunquill'].includes(source.key)?'west':undefined);
+ return wing==='west'?bp.voxels.filter(p=>p.x<=Math.floor(source.extents.x/3)):wing==='north'?bp.voxels.filter(p=>p.z<=Math.floor(source.extents.z/3)):bp.voxels;};
 /** A single-door shop's authored walk from just inside the door to its public counter cell. */
-export const customerCourse=source=>source.key==='miragescript'?[...Array.from({length:12},(_,z)=>[10,2,z+1]),[11,2,12]]:
- ['highcrag-exchange','sunveil-exchange'].includes(source.key)?[[6,2,1],[7,2,1],[8,2,1],[8,2,2]]:[[6,2,1],[6,2,2],[6,2,3],[6,2,4]];
+const exchanges=['highcrag-exchange','sunveil-exchange','sunveil-exchange-medium','highcrag-exchange-medium'];
+export const customerCourse=source=>source.customerCourse?source.customerCourse:source.key==='miragescript'?[...Array.from({length:12},(_,z)=>[10,2,z+1]),[11,2,12]]:
+ exchanges.includes(source.key)?[0,1,2].map(step=>[source.publicCell[0]-2+step,2,1]).concat([source.publicCell]):[[6,2,1],[6,2,2],[6,2,3],[6,2,4]];
 // Original goods stands, seats and tables beyond the counter and shelves, checked in the warm and the cold world.
 const stands={'pack4:057':170,'pack4:058':171,'pack4:059':172};
 const storageRoles={'maplebrook-crossway':['storage'],'dunequill-split-souk':['display-table','display-crate','dispatch-crate'],'sunveil-exchange':[undefined],
+ 'sunveil-exchange-medium':[undefined],'highcrag-exchange-medium':[undefined],
  miragescript:['protected-manuscript-stock','shaded-reader-seat'],sunquill:['reading-table','reading-bench','archive-stock']};
-const storageCounts={'sunveil-exchange':4,miragescript:5};
+const storageCounts={'sunveil-exchange':4,'sunveil-exchange-medium':4,'highcrag-exchange-medium':4,miragescript:5};
 export const storageStands=(source,bp)=>storageRoles[source.key]?bp.voxels.filter(v=>Object.hasOwn(stands,v.material)&&storageRoles[source.key].includes(v.role)):[];
 async function verifyStoreSites({source,sites,artifacts,readArtifact}){
  const read=async k=>{assert.match(k??'',pin);const b=await readArtifact(k);assert(b&&sha(b)===k,'wrong merchant evidence '+k);return Buffer.from(b);},open=async k=>JSON.parse(await read(k));

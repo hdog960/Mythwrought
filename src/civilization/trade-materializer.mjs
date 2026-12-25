@@ -192,7 +192,13 @@ export function placeVillageTrade(world, { manual14, pack3, pack5, registerUpper
       doorCells.push(at);registerUpperTradeCell?.(...at);
     }
   }
-  for(const row of general?.supports??[]){const at=orient(row.at),below=orient(row.lower),anchor=orient(row.fixtureAnchor),placed=pack5.layer.cell(below);
+  for(const row of general?.supports??[]){const at=orient(row.at),below=orient(row.lower);
+    for(let y=at[1];y>below[1];y--)requirePlacement(world.get(at[0],y,at[2])===BLOCK.WOOD,'Original lantern oak support is incomplete');
+    if(row.wall){
+      const owned=row.wall.startsWith('biome130:')?world.get(...below)===biome130Block(row.wall).blockId:world.manual14Layer?.get?.(below)?.numericId===resolveManualFivePackAsset(row.wall,{orientation:0}).numericId;
+      requirePlacement(owned,'Lantern wood backing lacks its authored solid wall');continue;
+    }
+    const anchor=orient(row.fixtureAnchor),placed=pack5.layer.cell(below);
     requirePlacement(world.get(...at)===BLOCK.WOOD&&placed?.variant===row.variant&&placed.anchor.every((v,i)=>v===anchor[i]),'Lantern wood backing lacks its exact mounted stack');
     const physical=resolveManualFivePackAsset(placed.symbolicId,{variant:placed.variant,orientation:placed.rotation});
     const tops=physical.collisionBoxes.filter(box=>box[4]===2&&box[1]>=1.95&&box[3]-box[0]>.07&&box[5]-box[2]>.07);

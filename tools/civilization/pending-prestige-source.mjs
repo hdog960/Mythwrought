@@ -198,11 +198,11 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
     // Exact creator-reviewed small general stores: source-owned fixture choices
     // and declared role only. Native placement, paid workday and owner review
     // remain independent; no candidate approval can be inferred here.
-    if(['general-store','bookshop','tailor'].includes(category)&&!fixture&&ordinaryClasses.includes('village')){
-      const {generalStoreSources,prepareReviewedGeneralStore,reviewedGeneralStorePlacement}=await import('../../src/civilization/original-general-store.mjs');
+    if(['general-store','bookshop','tailor','jeweler'].includes(category)&&!fixture&&ordinaryClasses.includes('village')){
+      const {generalStoreSources,prepareReviewedGeneralStore,reviewedGeneralStorePlacement,reviewedShopSize}=await import('../../src/civilization/original-general-store.mjs');
       const source=generalStoreSources.find(s=>s.canonicalId===canonicalId);
       if(source){
-        check(source.sourceVersion===sourceVersion&&source.biome===biome&&size==='small','unsupported-reviewed-general-store-source');
+        check(source.sourceVersion===sourceVersion&&source.biome===biome&&size===reviewedShopSize(source),'unsupported-reviewed-general-store-source');
         const prepared=await prepareReviewedGeneralStore(blueprint,sourceVersion);
         check(prepared&&prepared.authority===false,'unverified-reviewed-general-store-fixtures');
         const {createTradeFixtureContract}=await load('tools/building-pool/fixture-placement-contracts.mjs');
@@ -244,10 +244,11 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
       assert.deepEqual(placement.foundations,inspected.foundations);
       // Generic inspector omits the exact original forge module's authored opening.
       // Its source version and exact south-facing opening are independently pinned; do not infer an entrance from other geometry.
-      if(canonicalId==='r3:blacksmith:temperate:small:1'&&sourceVersion==='5286d94566be0da942364102b5b42b937f212f347eda4baa52a080c06e3f8dd9'||canonicalId==='r3:blacksmith:snow:small:1'&&sourceVersion==='ad509fff5a7509c92ea4d39707a5cb59ce89f9adfe5fba9833427fc1da8a9bcc'){
+      const forge=category==='blacksmith'&&(await import('../../src/civilization/original-blacksmith-workplace.mjs')).smallForgeCandidates.find(row=>row.canonicalId===canonicalId&&row.sourceVersion===sourceVersion);
+      if(forge){
         assert.equal(blueprint.openings.length,1);
         assert.deepEqual(placement.entrances,blueprint.openings.map(({x,y,z,facing})=>({at:[x,y,z],facing,road:true})));
-        assert.deepEqual(placement.entrances,[{at:[6,2,biome==='snow'?17:15],facing:'south',road:true}]);
+        assert.deepEqual(placement.entrances,[{at:forge.entrance??[6,2,biome==='snow'?17:15],facing:'south',road:true}]);
       }else assert.deepEqual(placement.entrances,inspected.entrances.map(({at,facing})=>({at,facing,road:true})));
       const cells=originalModuleStaticPlacements(blueprint,sourceVersion);
       check(cells.length>0,'missing-module-cells');

@@ -49,13 +49,28 @@ export const reviewedGeneralStoreWares=Object.freeze([
  Object.freeze({canonicalId:'r2:general-store:mountain:small:02',policy:'adventure:ad6:cragberry-east-gate-daily-v1',item:switchbackMountainProvisionsWare.item,capacity:8,dailyTopUp:true}),
  Object.freeze({canonicalId:'r2:general-store:temperate:small:04',policy:'adventure:ad6:maplebrook-crossway-daily-v1',item:sunbarterWesternProduceWare.item,capacity:8,dailyTopUp:true}),
  Object.freeze({canonicalId:'r2:general-store:desert:small:01',policy:'adventure:ad6:sunveil-exchange-daily-v1',item:sunbarterWesternProduceWare.item,capacity:8,dailyTopUp:true}),
- Object.freeze({canonicalId:'r2:general-store:desert:small:02',policy:'adventure:ad6:dunequill-split-souk-daily-v1',item:sunbarterWesternProduceWare.item,capacity:8,dailyTopUp:true})
+ Object.freeze({canonicalId:'r2:general-store:desert:small:02',policy:'adventure:ad6:dunequill-split-souk-daily-v1',item:sunbarterWesternProduceWare.item,capacity:8,dailyTopUp:true}),
+ Object.freeze({canonicalId:'r2:general-store:desert:medium:01',policy:'adventure:ad6:sunveil-exchange-medium-daily-v1',item:sunbarterWesternProduceWare.item,capacity:8,dailyTopUp:true}),
+ Object.freeze({canonicalId:'r2:general-store:mountain:medium:01',policy:'adventure:ad6:highcrag-exchange-medium-daily-v1',item:switchbackMountainProvisionsWare.item,capacity:8,dailyTopUp:true})
 ]);
 // Sandhem's robe is the one approved tailor's ware. A smaller desert tailor sells that same item on Sandhem's
 // finite rule (one robe per completed workday, eight in all) under its own merchant policy.
 const sandhemFinishedRobe = Object.freeze({ id: 'artifice:material:sandhem-finished-robe', name: 'Sandhem Finished Robe', stackMax: 16 });
 export const reviewedTailorWares = Object.freeze([
   Object.freeze({ canonicalId: 'r2:tailor:desert:small:03', policy: 'adventure:ad6:silkshade-workday-v1', item: sandhemFinishedRobe, capacity: 8 }),
+]);
+// The Four-Winds winter coat is the approved Snow garment. A Snow clothier sells that same item on the same daily supply
+// under its own merchant policy; it stays a tradable item only, with no equip or heat mechanics.
+export const reviewedSnowTailorWares = Object.freeze([
+  Object.freeze({ canonicalId: 'r2:tailor:snow:small:03', policy: 'adventure:ad6:winterthread-daily-v1',
+    item: fourWindsWares.at(-1).item, capacity: 8, dailyTopUp: true }),
+  Object.freeze({ canonicalId: 'r2:tailor:snow:small:02', policy: 'adventure:ad6:froststep-daily-v1', item: fourWindsWares.at(-1).item, capacity: 8, dailyTopUp: true }),
+]);
+// Ochrefacet's bead strand is the approved small jewelry item. A smaller Desert jeweler sells it on Ochrefacet's exact
+// supply (one strand per completed workday, eight in all) under its own merchant policy.
+const desertBeadStrand = Object.freeze({ id: 'artifice:material:desert-bead-strand', name: 'Desert Bead Strand', stackMax: 16 });
+export const reviewedJewelerWares = Object.freeze([
+  Object.freeze({ canonicalId: 'r2:jeweler:desert:small:01', policy: 'adventure:ad6:sunstone-workday-v1', item: desertBeadStrand, capacity: 8 }),
 ]);
 // Each original shop or stall owns its workday stock. Every Desert bookshop sells the travel volume.
 // Small Village butchers sell Carmineford's approved Salted Provisions on its exact supply: one lot per completed
@@ -71,7 +86,7 @@ export const originalShopWares = Object.freeze([
   Object.freeze({ canonicalId: 'r2:bookshop:desert:medium:04', policy: 'adventure:ad6:ochreprint-workday-v1',
     item: desertTravelVolume, capacity: 8 }),
   Object.freeze({ canonicalId: 'r2:jeweler:desert:medium:04', policy: 'adventure:ad6:ochrefacet-workday-v1',
-    item: Object.freeze({ id: 'artifice:material:desert-bead-strand', name: 'Desert Bead Strand', stackMax: 16 }), capacity: 8 }),
+    item: desertBeadStrand, capacity: 8 }),
   Object.freeze({ canonicalId: 'r2:bookshop:desert:large:03', policy: 'adventure:ad6:duneleaf-workday-v1',
     item: desertTravelVolume, capacity: 8 }),
   Object.freeze({ canonicalId: 'r2:bookshop:desert:small:01', policy: 'adventure:ad6:miragescript-workday-v1',
@@ -91,5 +106,7 @@ export const originalShopWares = Object.freeze([
   ...fourWindsWares,
   ...reviewedGeneralStoreWares,
   ...reviewedTailorWares,
+  ...reviewedSnowTailorWares,
+  ...reviewedJewelerWares,
   ...villageButcherWares,
 ]);

@@ -11,7 +11,7 @@ import {openVillageWorkplaces} from './desert-village-workplaces.mjs';
 import {deliveryStockForPolicy} from '../age-of-discovery/commerce-settlement.mjs';
 import {redwashTerms} from './redwash-stock-commerce.mjs';
 import {openWorkdaySettlementCommerce} from './stock-settlement-commerce.mjs';
-import {generalStoreSources,prepareReviewedGeneralStore,reviewedShopCategory} from './original-general-store.mjs';
+import {generalStoreSources,prepareReviewedGeneralStore,reviewedShopCategory,reviewedShopSize} from './original-general-store.mjs';
 const hash=async value=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(value)))),n=>n.toString(16).padStart(2,'0')).join('');
 const validPin=v=>/^[a-f0-9]{64}$/.test(v??'');
 export const reviewedGeneralStoreSourceForPlot=plot=>generalStoreSources.find(s=>s.canonicalId===plot?.canonicalId&&s.sourceVersion===plot.sourceVersion&&plot.turns===0);
@@ -60,7 +60,7 @@ export async function readReviewedGeneralStore(world,receipts,roads,catalog,isCu
  const {scope}=receipts??{},plots=readCommittedVillagePlots(world,receipts,isCurrent),matches=plots?.filter(candidateSource)??[];if(matches.length!==1)return null;
  const plot=matches[0],source=candidateSource(plot),entry=catalog?.get(plot.canonicalId);
  if(!plots.every(p=>p.canonicalId.split(':')[2]===source.biome)||entry?.canonicalId!==source.canonicalId||entry.sourceVersion!==source.sourceVersion||
-    entry.category!==reviewedShopCategory(source)||entry.biome!==source.biome||entry.size!=='small'||!entry.settlements?.includes('village')||await hash(entry.placement)!==source.placementSha256||!isCurrent())return null;
+    entry.category!==reviewedShopCategory(source)||entry.biome!==source.biome||entry.size!==reviewedShopSize(source)||!entry.settlements?.includes('village')||await hash(entry.placement)!==source.placementSha256||!isCurrent())return null;
  const blueprint=await catalog.loadBlueprint(plot.canonicalId,{settlement:'village',version:plot.sourceVersion}),proof=await prepareReviewedGeneralStore(blueprint,plot.sourceVersion);
  if(!proof||!isCurrent()||!reviewedGeneralStoreStreet(world,scope,plot,roads))return null;
  return {source,plot,role:proof.role};
