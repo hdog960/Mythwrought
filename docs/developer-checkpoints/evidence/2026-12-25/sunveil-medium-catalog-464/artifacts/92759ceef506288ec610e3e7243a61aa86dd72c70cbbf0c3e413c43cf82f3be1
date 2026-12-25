@@ -1,0 +1,555 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 17666723,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:17666723:-2:-6",
+    "classification": "village",
+    "biome": "desert",
+    "center": [
+      -1124,
+      13,
+      -4161
+    ],
+    "radius": 16,
+    "minY": 10,
+    "maxY": 13,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      257,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 52,
+  "terrainCenter": [
+    -1124,
+    -4161
+  ],
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r2:general-store:desert:medium:01",
+      "sourceVersion": "fa398b7338ae25bab13ea7652cac27ccbfd5b31acef2c982c6bcd3addf7a7239",
+      "role": "commerce",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 4,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          -1146,
+          13,
+          -4172
+        ],
+        "turns": 0,
+        "foundations": 168,
+        "stageSha256": "c63eaee9c11a797251136e13c0cf76340cb6a5a62d4f7662b6e0628493ef0133",
+        "mountedEntrances": [
+          {
+            "at": [
+              -1138,
+              15,
+              -4172
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "role": "shopkeeper",
+          "nativeWorkday": {
+            "route": [
+              [
+                -1136.5,
+                15,
+                -4156.5
+              ],
+              [
+                -1136.5,
+                15,
+                -4157.5
+              ],
+              [
+                -1135.5,
+                15,
+                -4157.5
+              ],
+              [
+                -1135.5,
+                15,
+                -4158.5
+              ],
+              [
+                -1135.5,
+                15,
+                -4159.5
+              ],
+              [
+                -1135.5,
+                15,
+                -4160.5
+              ],
+              [
+                -1135.5,
+                15,
+                -4161.5
+              ],
+              [
+                -1135.5,
+                15,
+                -4162.5
+              ],
+              [
+                -1135.5,
+                15,
+                -4163.5
+              ],
+              [
+                -1135.5,
+                15,
+                -4164.5
+              ],
+              [
+                -1135.5,
+                15,
+                -4165.5
+              ],
+              [
+                -1135.5,
+                15,
+                -4166.5
+              ],
+              [
+                -1135.5,
+                15,
+                -4167.5
+              ]
+            ],
+            "publicCell": [
+              -1136,
+              15,
+              -4170
+            ],
+            "fixtures": [
+              {
+                "at": [
+                  10,
+                  2,
+                  3
+                ],
+                "asset": "pack5:086",
+                "variant": "festival-fascia",
+                "orientation": 2,
+                "authoredUse": "service-counter"
+              },
+              {
+                "at": [
+                  11,
+                  2,
+                  3
+                ],
+                "asset": "pack5:086",
+                "variant": "festival-fascia",
+                "orientation": 2,
+                "authoredUse": "service-counter"
+              },
+              {
+                "at": [
+                  13,
+                  2,
+                  7
+                ],
+                "asset": "pack5:086",
+                "variant": "festival-fascia",
+                "orientation": 2,
+                "authoredUse": "service-counter"
+              },
+              {
+                "at": [
+                  2,
+                  2,
+                  3
+                ],
+                "asset": "pack5:087",
+                "variant": "curio-arcade-stack",
+                "orientation": 3,
+                "authoredUse": "display-shelves"
+              },
+              {
+                "at": [
+                  2,
+                  2,
+                  5
+                ],
+                "asset": "pack5:087",
+                "variant": "curio-arcade-stack",
+                "orientation": 3,
+                "authoredUse": "display-shelves"
+              },
+              {
+                "at": [
+                  13,
+                  2,
+                  5
+                ],
+                "asset": "pack5:087",
+                "variant": "curio-arcade-stack",
+                "orientation": 1,
+                "authoredUse": "display-shelves"
+              },
+              {
+                "at": [
+                  2,
+                  2,
+                  8
+                ],
+                "asset": "pack5:087",
+                "variant": "curio-arcade-stack",
+                "orientation": 3,
+                "authoredUse": "display-shelves"
+              },
+              {
+                "at": [
+                  13,
+                  2,
+                  8
+                ],
+                "asset": "pack5:087",
+                "variant": "curio-arcade-stack",
+                "orientation": 1,
+                "authoredUse": "display-shelves"
+              },
+              {
+                "at": [
+                  2,
+                  2,
+                  15
+                ],
+                "asset": "pack4:037",
+                "numericId": 167,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  13,
+                  2,
+                  15
+                ],
+                "asset": "pack4:037",
+                "numericId": 167,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  2,
+                  5,
+                  3
+                ],
+                "block": 4,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  2,
+                  4,
+                  3
+                ],
+                "block": 4,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  2,
+                  6,
+                  3
+                ],
+                "asset": "pack4:037",
+                "numericId": 167,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  13,
+                  5,
+                  3
+                ],
+                "block": 4,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  13,
+                  6,
+                  3
+                ],
+                "asset": "pack4:037",
+                "numericId": 167,
+                "orientation": 0
+              }
+            ],
+            "sourceOwnedUpper": [
+              [
+                2,
+                3,
+                3
+              ],
+              [
+                2,
+                3,
+                5
+              ],
+              [
+                13,
+                3,
+                5
+              ],
+              [
+                2,
+                3,
+                8
+              ],
+              [
+                13,
+                3,
+                8
+              ]
+            ],
+            "lanternMoves": [
+              {
+                "from": [
+                  2,
+                  6,
+                  15
+                ],
+                "to": [
+                  2,
+                  2,
+                  15
+                ],
+                "asset": "pack4:037",
+                "reason": "creator-approved-move-to-authored-solid-floor"
+              },
+              {
+                "from": [
+                  13,
+                  6,
+                  15
+                ],
+                "to": [
+                  13,
+                  2,
+                  15
+                ],
+                "asset": "pack4:037",
+                "reason": "creator-approved-move-to-authored-solid-floor"
+              }
+            ],
+            "lanternSupports": [
+              {
+                "at": [
+                  2,
+                  5,
+                  3
+                ],
+                "lantern": [
+                  2,
+                  6,
+                  3
+                ],
+                "lower": [
+                  2,
+                  3,
+                  3
+                ],
+                "fixtureAnchor": [
+                  2,
+                  2,
+                  3
+                ],
+                "variant": "curio-arcade-stack",
+                "asset": "live:wood",
+                "reason": "creator-approved-solid-wood-under-original-lantern"
+              },
+              {
+                "at": [
+                  2,
+                  4,
+                  3
+                ],
+                "lantern": [
+                  2,
+                  6,
+                  3
+                ],
+                "lower": [
+                  2,
+                  3,
+                  3
+                ],
+                "fixtureAnchor": [
+                  2,
+                  2,
+                  3
+                ],
+                "variant": "curio-arcade-stack",
+                "asset": "live:wood",
+                "reason": "creator-approved-solid-wood-under-original-lantern"
+              },
+              {
+                "at": [
+                  13,
+                  5,
+                  3
+                ],
+                "lantern": [
+                  13,
+                  6,
+                  3
+                ],
+                "lower": [
+                  13,
+                  4,
+                  3
+                ],
+                "wall": "biome130:091",
+                "asset": "live:wood",
+                "reason": "creator-approved-solid-wood-under-original-lantern"
+              }
+            ]
+          },
+          "publicCourse": {
+            "forward": {
+              "ok": true,
+              "frames": 46,
+              "reached": 4,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 46,
+              "reached": 4,
+              "reason": null
+            }
+          }
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:17666723:-2:-6",
+            "seed": 17666723,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "village",
+          "plot": {
+            "canonicalId": "r2:general-store:desert:medium:01",
+            "sourceVersion": "fa398b7338ae25bab13ea7652cac27ccbfd5b31acef2c982c6bcd3addf7a7239",
+            "origin": [
+              -1146,
+              13,
+              -4172
+            ],
+            "turns": 0
+          },
+          "contractSha256": "0f3f10aca0dc379d8cb1fa725ac884624cedc5a88e3780294f02f03336186bdb",
+          "placementSha256": "c63eaee9c11a797251136e13c0cf76340cb6a5a62d4f7662b6e0628493ef0133",
+          "mountedImageSha256": "c477329200e8677ab410b5cc6bf6af8b4096013fbc04dbdcdc1d32c2daf76367",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                -1138,
+                15,
+                -4172
+              ],
+              "facing": "north"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": -1138,
+              "feet": 12,
+              "z": -4177
+            },
+            "approachRoadEnd": {
+              "x": -1138,
+              "feet": 12,
+              "z": -4177
+            },
+            "course": [
+              {
+                "x": -1138,
+                "feet": 12,
+                "z": -4177
+              },
+              {
+                "x": -1137.9,
+                "feet": 12,
+                "z": -4177
+              },
+              {
+                "x": -1137.9,
+                "feet": 12,
+                "z": -4176
+              },
+              {
+                "x": -1137.9,
+                "feet": 12,
+                "z": -4175
+              },
+              {
+                "x": -1137.9,
+                "feet": 13,
+                "z": -4174
+              },
+              {
+                "x": -1137.9,
+                "feet": 14,
+                "z": -4173
+              },
+              {
+                "x": -1137.9,
+                "feet": 15,
+                "z": -4172
+              },
+              {
+                "x": -1138,
+                "feet": 15,
+                "z": -4171
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 148,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "49b37337865be1feca053b4b0c41e616bda19a5f1c8a5463c80c9de6acfc74d2"
+        },
+        "pavedStageSha256": "49b37337865be1feca053b4b0c41e616bda19a5f1c8a5463c80c9de6acfc74d2"
+      }
+    }
+  ],
+  "worldMilliseconds": 11801,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 16089
+}

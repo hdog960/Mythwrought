@@ -2,41 +2,41 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 462,
+  "priorProductionVersions": 463,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r2:general-store:mountain:medium:01",
-      "sourceVersion": "a02fa1ca68c0dd2aec30d099233f5771fc4ec645f935eee3c45c38eb69ea72c3",
-      "biome": "mountain",
+      "canonicalId": "r2:general-store:desert:medium:01",
+      "sourceVersion": "fa398b7338ae25bab13ea7652cac27ccbfd5b31acef2c982c6bcd3addf7a7239",
+      "biome": "desert",
       "source": {
         "path": "src/building-pool/roadmap-2a/m1-general-stores.mjs",
         "blob": "b4f54484ea0ec088d262c7bb46f23aaa30b793e1"
       },
       "role": "shopkeeper",
-      "placementContractSha256": "34176b76ea582d56fc6b9a8b7a139ab028535a700d52789c743ea5d17b5c0e17",
+      "placementContractSha256": "0f3f10aca0dc379d8cb1fa725ac884624cedc5a88e3780294f02f03336186bdb",
       "prefabDependenciesSha256": "dcc01587a37921f1c06003eea8a8bfcb879457a84cd3dde0c07dd46b8b988ce5",
       "classes": [
         "village"
       ],
-      "native": "sha256:b04a0ece06bed78fa8f75d9e898a024f634c817f95dbec52faf830f61b6a99f7#r2:general-store:mountain:medium:01",
-      "originalVisual": "sha256:b04a0ece06bed78fa8f75d9e898a024f634c817f95dbec52faf830f61b6a99f7#r2:general-store:mountain:medium:01",
-      "functional": "sha256:bf75ad5e6a9dd4b3f92b50f0281af3d44662e75d2c20994e0325971f8f8bcbe3#r2:general-store:mountain:medium:01",
-      "placementReceipt": "sha256:765af639d774b5d0626f1592bbd333826cbce5ae17f33ea01915d3e424f9bd59#r2:general-store:mountain:medium:01",
-      "prefabQualificationReceiptSha256": "2c22621783d7cd469b79c56938458a9a8e0958fd530e711836531e297b25b846",
+      "native": "sha256:edf0aa4e798598442c7acc461d9eed330adb8abba7a583f24ba78645d743eb60#r2:general-store:desert:medium:01",
+      "originalVisual": "sha256:edf0aa4e798598442c7acc461d9eed330adb8abba7a583f24ba78645d743eb60#r2:general-store:desert:medium:01",
+      "functional": "sha256:9a0f348b6e00fa4067727f6cb80a3b52dab4c265b65ec9431a114d1c6604d0f9#r2:general-store:desert:medium:01",
+      "placementReceipt": "sha256:00091fcdd86c6e24ad3d7163e9260fd197bef22ddc30f46d85323385a202cb0b#r2:general-store:desert:medium:01",
+      "prefabQualificationReceiptSha256": "733397278aa982f8973bb83012d75d247fc239d4a5aa37157b5cbb028d0d8fb5",
       "siteQualificationReceiptsSha256": [
-        "765af639d774b5d0626f1592bbd333826cbce5ae17f33ea01915d3e424f9bd59",
-        "8d2df8053d69d06d6505cae0a1b75f10efc5fa3561ab5c17b53f3639a27e26d9"
+        "00091fcdd86c6e24ad3d7163e9260fd197bef22ddc30f46d85323385a202cb0b",
+        "24086e34d516fa6c6da25d0a07d248487ccd2b736c9a45b4b93b80827f659c58"
       ],
       "staffedJobEvidenceSha256": [
-        "bf75ad5e6a9dd4b3f92b50f0281af3d44662e75d2c20994e0325971f8f8bcbe3",
-        "db7564b59d02977b4c5a0782679a508514c01e9d40682188dc4a6255d226a6c2",
-        "782649e661320e3d5d2956c0599cd078b7d9bb3ab254f97c902a2b8f366ef43a",
-        "30c742084f8b0b040ca5850083ee9d0dc42726a1f257851914e6512632ceeb87",
-        "8bb9ef62571f2edb870705c42d3b165455118e336f61b8a1ccc2528d217bc588",
-        "7030c8d5ff0b4568b9bfd7e9e521a0c5f1949f16547596c29d8977de7d3374c5",
-        "24a00a8b7ff057ba9f7ead3e5c1bc28a2e286c827ae802d2e91e65aabe711db7",
-        "159cabf4c61ce014d98b9280648a0bc785bd0b4aadb023658bd3d1a0cfaedb2b"
+        "9a0f348b6e00fa4067727f6cb80a3b52dab4c265b65ec9431a114d1c6604d0f9",
+        "f3f3ab9dc663e2fd57c71cbe3b06df7eef4b712957a5c4fbe05521ab94f8889d",
+        "b8a984a9b5adb3a9cedad466ccb5a1c6c2f0719f1e8414385152b03299c6e8c1",
+        "38d37b32a0bb64c7249ab7af5d7a6cf9ab3cfb50b2930d8982eac4e9db7ceecc",
+        "c5494ded71fa9b75d43a83f6a4b70dea91ead6668b67ff421d59136da652939b",
+        "fe0bb69ea07f1aa2f7b259002c49112d0fe1a0d525ebf61d0d4ca9505c204f7a",
+        "44618dda1d733c240a0ca93d6a0a874b425fc10887465af1ef5c606b62bb8b28",
+        "275d6fd6527bdc3105bcf98870a3e0410a6852504eadaa189124229e09843e8d"
       ]
     }
   ]
