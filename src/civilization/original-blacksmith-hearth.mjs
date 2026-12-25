@@ -11,6 +11,7 @@ export const isSupportedSnowBlacksmithSource = (id, version) =>
   id === snowBlacksmithSource.canonicalId &&
   (version === snowBlacksmithSource.sourceVersion || version === snowBlacksmithSupportedSource.sourceVersion);
 const originalHearths = new Map([
+  ["r3:blacksmith:snow:small:1", "ad509fff5a7509c92ea4d39707a5cb59ce89f9adfe5fba9833427fc1da8a9bcc"],
   ['r3:blacksmith:temperate:small:1', '5286d94566be0da942364102b5b42b937f212f347eda4baa52a080c06e3f8dd9'],
   ['r3:blacksmith:desert:small:1', '0b2d65cc23c3045dc02b445046d416c82ea754823b2e784d01511c4e4ffa18ea'],
   ['r3:blacksmith:desert:medium:1', 'b613ecfcafdd6a8a65f4843c416fd7d3b5d63e782ae767ef66c89e02aef7ef2d'],

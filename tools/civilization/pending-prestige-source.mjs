@@ -229,10 +229,10 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
       assert.deepEqual(placement.foundations,inspected.foundations);
       // Generic inspector omits the exact original forge module's authored opening.
       // Its source version and exact south-facing opening are independently pinned; do not infer an entrance from other geometry.
-      if(canonicalId==='r3:blacksmith:temperate:small:1'&&sourceVersion==='5286d94566be0da942364102b5b42b937f212f347eda4baa52a080c06e3f8dd9'){
+      if(canonicalId==='r3:blacksmith:temperate:small:1'&&sourceVersion==='5286d94566be0da942364102b5b42b937f212f347eda4baa52a080c06e3f8dd9'||canonicalId==='r3:blacksmith:snow:small:1'&&sourceVersion==='ad509fff5a7509c92ea4d39707a5cb59ce89f9adfe5fba9833427fc1da8a9bcc'){
         assert.equal(blueprint.openings.length,1);
         assert.deepEqual(placement.entrances,blueprint.openings.map(({x,y,z,facing})=>({at:[x,y,z],facing,road:true})));
-        assert.deepEqual(placement.entrances,[{at:[6,2,15],facing:'south',road:true}]);
+        assert.deepEqual(placement.entrances,[{at:[6,2,biome==='snow'?17:15],facing:'south',road:true}]);
       }else assert.deepEqual(placement.entrances,inspected.entrances.map(({at,facing})=>({at,facing,road:true})));
       const cells=originalModuleStaticPlacements(blueprint,sourceVersion);
       check(cells.length>0,'missing-module-cells');

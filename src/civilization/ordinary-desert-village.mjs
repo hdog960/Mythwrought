@@ -177,7 +177,7 @@ export async function openOrdinarySettlement(ports, scope, options = {}) {
   const withHealer=await attachOrdinaryVillageHealer(ports,scope,options,settlement);
   const withInstitutions=await attachRegisteredLibraries(ports,scope,options,withHealer);
   const withStore=await attachReviewedGeneralStore(ports,scope,options,withInstitutions);
-  const withForge=await attachTemperateSmallForge(ports,scope,options,withStore);
+  const withForge=await attachSmallForge(ports,scope,options,withStore);
   return attachDesertWatchtowerLookout(ports,scope,options,withForge);
 }
 
@@ -201,15 +201,18 @@ async function attachDesertWatchtowerLookout(ports,scope,{catalog,readCatalog},s
 }
 
 // Exact placed Village forge still works with other ordinary roles and their live venues.
-async function attachTemperateSmallForge(ports,scope,{catalog,readCatalog,roads},settlement){
-  if(settlementClassForSite(scope.site)!=='village')return settlement;
+async function attachSmallForge(ports,scope,{catalog,readCatalog,roads},settlement){
+  const classification=settlementClassForSite(scope.site);
+  if(!['village','town'].includes(classification))return settlement;
   const world=ports.getWorld(),isCurrent=()=>ports.isCurrent()&&ports.getWorld()===world;
   if(world?.seed!==scope.seed||!isCurrent())return settlement;
   const {receipt:placement,paving,placementSha256,pavedStageSha256}=await inspectCombinedVillagePlacement({indexedDB:ports.indexedDB,identity:scope,isCurrent,includePaving:true});
   const plots=paving&&isCurrent()?readVillageCohortPlacements(placement.request.evidence,placement.outcome):null;
-  if(!plots?.some(plot=>plot.canonicalId==='r3:blacksmith:temperate:small:1'))return settlement;
-  const {openPlacedTemperateSmallForge}=await import('./original-blacksmith-workplace.mjs');
-  const forge=await openPlacedTemperateSmallForge({...ports,isCurrent},{scope,placement,paving,placementSha256,pavedStageSha256},{roads,catalog:catalog??await Promise.resolve().then(readCatalog).catch(()=>null)}).catch(()=>null);
+  const wanted=classification==='village'?'r3:blacksmith:temperate:small:1':'r3:blacksmith:snow:small:1';
+  if(!plots?.some(plot=>plot.canonicalId===wanted))return settlement;
+  const {openPlacedTemperateSmallForge,openPlacedSnowSmallForge}=await import('./original-blacksmith-workplace.mjs');
+  const openForge=classification==='village'?openPlacedTemperateSmallForge:openPlacedSnowSmallForge;
+  const forge=await openForge({...ports,isCurrent},{scope,placement,paving,placementSha256,pavedStageSha256},{roads,catalog:catalog??await Promise.resolve().then(readCatalog).catch(()=>null)}).catch(()=>null);
   if(!forge||!isCurrent())return settlement;
   const trade=routeStockSettlementVenues([...(settlement?.openCommerce?[settlement]:[]),forge.commerce]);
   const descriptors=settlement?Object.getOwnPropertyDescriptors(settlement):{},previous=settlement?.observe;

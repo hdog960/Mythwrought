@@ -21,7 +21,7 @@ const blacksmithPolicies = new Map(['small', 'medium', 'large'].map(size =>
   ['r3:blacksmith:desert:' + size + ':1', 'adventure:ad6:desert-blacksmith-' + size + '-workday-v1']));
 export const desertBlacksmithStockPolicy = canonicalId => blacksmithPolicies.get(canonicalId);
 // The exact Snow medium forge keeps the Desert smithy's recipe, founding lots and capacity under its own merchant id.
-const snowBlacksmithPolicies = new Map([['r3:blacksmith:snow:medium:1', 'adventure:ad6:snow-blacksmith-medium-workday-v1']]);
+const snowBlacksmithPolicies = new Map([["r3:blacksmith:snow:small:1", "adventure:ad6:snow-blacksmith-small-workday-v1"], ['r3:blacksmith:snow:medium:1', 'adventure:ad6:snow-blacksmith-medium-workday-v1']]);
 export const snowBlacksmithStockPolicy = canonicalId => snowBlacksmithPolicies.get(canonicalId);
 // Exact original approved Temperate forge: same finite recipe delivery, own merchant identity.
 const temperateBlacksmithPolicies = new Map([['r3:blacksmith:temperate:small:1', 'adventure:ad6:temperate-blacksmith-small-workday-v1']]);

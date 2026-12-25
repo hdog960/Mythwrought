@@ -177,8 +177,10 @@ const staged = (scope,pin,receipt,kind) => {
   return receipt?.request?.source===route.source&&receipt.request.evidence===ref&&receipt.claim===route.claim&&
     Number.isSafeInteger(receipt.revision)&&receipt.revision>0&&(kind!=='road'||receipt.outcome===ref);
 };
-export async function readTemperateSmallForgeCustody({world,receipts,catalog,roads,isCurrent}={}) {
-  const wanted=temperateSmallForgeCandidate;
+export const snowSmallForgeCandidate=Object.freeze({canonicalId:'r3:blacksmith:snow:small:1',sourceVersion:'ad509fff5a7509c92ea4d39707a5cb59ce89f9adfe5fba9833427fc1da8a9bcc',biome:'snow',classification:'town',turns:0,placementContractSha256:'9615f2e932355d297ca4a8bb992bdb4c591e1c42604c36ea253e6fa6649d82ed'});
+export const readTemperateSmallForgeCustody=(args)=>readSmallForgeCustody(args,temperateSmallForgeCandidate);
+export const readSnowSmallForgeCustody=(args)=>readSmallForgeCustody(args,snowSmallForgeCandidate);
+async function readSmallForgeCustody({world,receipts,catalog,roads,isCurrent}={},wanted) {
   const {scope,placement,paving,placementSha256,pavedStageSha256}=receipts??{};
   if(isCurrent?.()!==true||scope?.generator!==WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR||
     world?.seed!==scope.seed||world.base?.generationProfile?.generator!==scope.generator||
@@ -199,15 +201,16 @@ export async function readTemperateSmallForgeCustody({world,receipts,catalog,roa
     await hashSource(entry.placement)!==wanted.placementContractSha256||!isCurrent())return null;
   const blueprint=await catalog?.inspectBlueprint?.(wanted.canonicalId,wanted.sourceVersion);
   if(!blueprint||await hashSource(blueprint)!==wanted.sourceVersion||!isCurrent()||
-     !temperateForgePavedApproach(world,scope,plot,entry.placement,roads))return null;
+     !smallForgePavedApproach(world,scope,plot,entry.placement,roads,wanted))return null;
   return {plot,blueprint};
 }
 
 /** Actual road custody, bounded to the exact authored south-facing entrance. A remote paver alone is not a grant. */
-export function temperateForgePavedApproach(world,scope,plot,placement,roads){
-  const wanted=temperateSmallForgeCandidate;
+export const temperateForgePavedApproach=(world,scope,plot,placement,roads)=>smallForgePavedApproach(world,scope,plot,placement,roads,temperateSmallForgeCandidate);
+export const snowForgePavedApproach=(world,scope,plot,placement,roads)=>smallForgePavedApproach(world,scope,plot,placement,roads,snowSmallForgeCandidate);
+function smallForgePavedApproach(world,scope,plot,placement,roads,wanted){
   if(plot?.canonicalId!==wanted.canonicalId||plot.sourceVersion!==wanted.sourceVersion||plot.turns!==0||
-     placement?.entrances?.length!==1||JSON.stringify(placement.entrances[0])!==JSON.stringify({at:[6,2,15],facing:'south',road:true})||
+     placement?.entrances?.length!==1||JSON.stringify(placement.entrances[0])!==JSON.stringify({at:[6,2,wanted===snowSmallForgeCandidate?17:15],facing:'south',road:true})||
      !Array.isArray(roads)||!roads.length||roads.length>4096)return false;
   const [,rx,rz]=scope.site.split(':').slice(2).map(Number),inside=(x,z)=>settlementRegionContains(rx,rz,x,z);
   const [sx,sy,sz]=placement.entrances[0].at.map((v,i)=>v+plot.origin[i]);
@@ -247,10 +250,12 @@ export function temperateForgePavedApproach(world,scope,plot,placement,roads){
   return false;
 }
 
-export async function openPlacedTemperateSmallForge(ports,receipts,{catalog,roads}={}) {
+export const openPlacedTemperateSmallForge=(ports,receipts,options)=>openPlacedSmallForge(ports,receipts,options,temperateSmallForgeCandidate);
+export const openPlacedSnowSmallForge=(ports,receipts,options)=>openPlacedSmallForge(ports,receipts,options,snowSmallForgeCandidate);
+async function openPlacedSmallForge(ports,receipts,{catalog,roads}={},wanted) {
   if(ports?.isCurrent?.()!==true)return null;
   const world=ports.getWorld(), isCurrent=()=>ports.isCurrent()===true&&ports.getWorld()===world;
-  const proof=await readTemperateSmallForgeCustody({world,receipts,catalog,roads,isCurrent});
+  const proof=await readSmallForgeCustody({world,receipts,catalog,roads,isCurrent},wanted);
   if(!proof)return null;
   const mounted=await openOriginalBlacksmithCourse({...ports,isCurrent},proof.plot,()=>proof.blueprint);
   if(!mounted||!isCurrent())return null;
@@ -259,7 +264,7 @@ export async function openPlacedTemperateSmallForge(ports,receipts,{catalog,road
   const participates=()=>{
     if(!mounted.participates())return false;
     const next=sourceRevision();
-    if(next!==revision){roadClear=temperateForgePavedApproach(world,receipts.scope,proof.plot,catalog.get(proof.plot.canonicalId).placement,roads);revision=next;}
+    if(next!==revision){roadClear=smallForgePavedApproach(world,receipts.scope,proof.plot,catalog.get(proof.plot.canonicalId).placement,roads,wanted);revision=next;}
     return roadClear&&revision===sourceRevision();
   };
   return openBlacksmithVenue(ports,receipts,proof.plot,{...mounted,participates},catalog);
