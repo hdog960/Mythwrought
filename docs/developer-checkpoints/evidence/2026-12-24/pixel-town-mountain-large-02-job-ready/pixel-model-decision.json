@@ -1,0 +1,241 @@
+{
+  "schema": "mythwrought.pixel.autonomous-stock-job.v1",
+  "startedUTC": "2026-12-25T06:10:35.131Z",
+  "model": "mythwrought-local-qwen:9b-16k",
+  "modelMs": 8283,
+  "facts": {
+    "schema": "mythwrought.pixel.authenticated-clerk-receiver.v1",
+    "source": {
+      "canonicalId": "r4:civic-hall:mountain:large:02",
+      "sourceVersion": "26f5530be0d13e3122c4e9f93da6a8e4f178146ada3ca733dc0d45495aec548d",
+      "biome": "mountain",
+      "placementSha256": "ca2005639d0beda943533d63a2c50a37e885448234fb7a13a33cc41ad41a228d"
+    },
+    "classification": "town",
+    "role": "municipal-clerk",
+    "receiverPresent": false,
+    "admitted": false,
+    "geometryUnchanged": true,
+    "requiresActualJobProof": true,
+    "doors": [
+      {
+        "at": [
+          20,
+          1,
+          24
+        ],
+        "closure": null,
+        "cells": [
+          {
+            "at": [
+              20,
+              3,
+              24
+            ],
+            "role": "beam",
+            "asset": "base:wood",
+            "facing": "north"
+          }
+        ]
+      },
+      {
+        "at": [
+          33,
+          1,
+          22
+        ],
+        "closure": null,
+        "cells": [
+          {
+            "at": [
+              33,
+              3,
+              22
+            ],
+            "role": "beam",
+            "asset": "base:wood",
+            "facing": "north"
+          }
+        ]
+      },
+      {
+        "at": [
+          27,
+          1,
+          39
+        ],
+        "closure": null,
+        "cells": [
+          {
+            "at": [
+              27,
+              3,
+              39
+            ],
+            "role": "beam",
+            "asset": "base:wood",
+            "facing": "north"
+          }
+        ]
+      }
+    ],
+    "rooms": [
+      {
+        "kind": "meeting",
+        "access": [
+          27,
+          1,
+          24
+        ]
+      },
+      {
+        "kind": "administration",
+        "access": [
+          7,
+          1,
+          25
+        ]
+      },
+      {
+        "kind": "public-audit",
+        "access": [
+          37,
+          1,
+          22
+        ]
+      },
+      {
+        "kind": "charter-vault",
+        "access": [
+          40,
+          1,
+          41
+        ]
+      },
+      {
+        "kind": "sealed-office",
+        "access": [
+          44,
+          1,
+          32
+        ]
+      }
+    ]
+  },
+  "available": [
+    {
+      "id": "S1",
+      "seed": 167826651,
+      "region": [
+        7,
+        -9
+      ],
+      "center": [
+        5664,
+        -6440
+      ]
+    }
+  ],
+  "answer": {
+    "decision": "try",
+    "repair": "none",
+    "primary": "S1",
+    "fallback": "none",
+    "reason": "A genuine stock prospect exists at S1; the missing receiver can be added exactly without geometry change or inventing new sites."
+  },
+  "head": "1e221cad46df058660d8051bcc627dbbd463a57e",
+  "proofState": "autonomous-job-verified-awaiting-owner-review",
+  "steps": [
+    {
+      "kind": "native",
+      "site": {
+        "id": "S1",
+        "seed": 167826651,
+        "region": [
+          7,
+          -9
+        ],
+        "center": [
+          5664,
+          -6440
+        ]
+      },
+      "elapsedMs": 38911,
+      "status": 0,
+      "error": null,
+      "nativeSha": "8453e04b09e9c2c61073f376dce2569dfa21dacafb1cae39a5dcac59ab8f354c",
+      "companionSha": "c57f3f73699694f94c7a311e9c10400677b15277c1943316c460645c2ebbea74"
+    },
+    {
+      "kind": "exact-source-row",
+      "sha": "f5cf05ff6f8bed707a522f80ee7c3af1774a9b7c20cdb253c1a9702d18847711"
+    },
+    {
+      "kind": "route",
+      "pairPin": "5a3e122e0e987aa7b9b7ad84f2481f9f28ebb68d21de0a7f475061aa080030d4",
+      "roleRoute": 22
+    },
+    {
+      "kind": "candidate-only",
+      "candidateResult": {
+        "candidateVersions": 1,
+        "geometryReads": 1,
+        "decisionSha256": "fbfec7d7051c0e28e6d5e65845da80b15ee241099602a6113ffd6e238dac2bb7"
+      }
+    },
+    {
+      "kind": "actual-workday-save-cold-typed-proof",
+      "reportSha": "23d55b88ee434782ce7c230a25949955b4beedd6e0e462e287079f1456902e97"
+    }
+  ],
+  "noExternalModelUsage": true,
+  "ownerVerificationPending": true,
+  "admitted": false,
+  "handoff": {
+    "schema": "mythwrought.resume-handoff.v1",
+    "kind": "job",
+    "id": "r4:civic-hall:mountain:large:02",
+    "version": "26f5530be0d13e3122c4e9f93da6a8e4f178146ada3ca733dc0d45495aec548d",
+    "seed": 167826651,
+    "site": "civ:surface-v1:167826651:7:-9",
+    "pair": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/DuetCivic-town-mountain-large-02-Site1-pair.json",
+    "route": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/DuetCivic-town-mountain-large-02-route-evidence.json",
+    "pairPin": "5a3e122e0e987aa7b9b7ad84f2481f9f28ebb68d21de0a7f475061aa080030d4",
+    "manifest": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PixelAuto-town-mountain-large-02-1798178977776-sealed-manifest.json",
+    "seal": "2c87432ec2a51d67b42dbadb11174575449620b3434e7241df5529ca683e46ad",
+    "out": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PJ-1798178977776",
+    "visual": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PV-1798178977776",
+    "next": "Pixel autonomous actual job; independently review complete evidence before publication"
+  },
+  "completedUTC": "2026-12-25T06:15:02.189Z",
+  "proofResult": {
+    "scope": {
+      "site": "civ:surface-v1:167826651:7:-9",
+      "seed": 167826651,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "plot": {
+      "canonicalId": "r4:civic-hall:mountain:large:02",
+      "sourceVersion": "26f5530be0d13e3122c4e9f93da6a8e4f178146ada3ca733dc0d45495aec548d",
+      "origin": [
+        5665,
+        13,
+        -6464
+      ],
+      "turns": 0
+    },
+    "source": {
+      "canonicalId": "r4:civic-hall:mountain:large:02",
+      "sourceVersion": "26f5530be0d13e3122c4e9f93da6a8e4f178146ada3ca733dc0d45495aec548d",
+      "biome": "mountain",
+      "placementSha256": "ca2005639d0beda943533d63a2c50a37e885448234fb7a13a33cc41ad41a228d"
+    },
+    "reportSha256": "23d55b88ee434782ce7c230a25949955b4beedd6e0e462e287079f1456902e97",
+    "journalSha256": "fc501597ae853621a56fdedfbb4b36e4a582c6f99f48d6bd4f1ef290b2b85a0a",
+    "pairSha256": "5a3e122e0e987aa7b9b7ad84f2481f9f28ebb68d21de0a7f475061aa080030d4",
+    "manifestSha256": "2c87432ec2a51d67b42dbadb11174575449620b3434e7241df5529ca683e46ad",
+    "verified": true,
+    "admitted": false
+  },
+  "visualSha": "1f59a019ba065c351862f20481c8c237a91092d02529202dcf71100defa438ed"
+}
