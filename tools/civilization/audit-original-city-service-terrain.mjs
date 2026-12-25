@@ -80,6 +80,8 @@ import { walkResidentRoute } from './resident-route-traversal.mjs';
 import { storageForVillageImage } from './village-plot-replay.mjs';
 
 const [builder, output, seedText, generator, regionText, ...selection] = process.argv.slice(2);
+// Registered Village craft must always retain the actual entrance course consumed by the installed job verifier.
+if(selection.includes('--village-module-probe') && selection.some(id=>registeredVillageCraft(id)) && !selection.includes('--capture-public-approach-course')) selection.push('--capture-public-approach-course');
 const directoryOption = selection.find(value => value.startsWith('--geometry-directory='));
 const geometryDirectory = directoryOption?.slice('--geometry-directory='.length);
 const geometryManifestOption = selection.find(value => value.startsWith('--geometry-manifest-sha256='));
