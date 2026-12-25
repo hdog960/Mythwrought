@@ -1,0 +1,651 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:167826651:2:-3",
+    "seed": 167826651,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "source": {
+    "canonicalId": "r4:schoolhouse:temperate:large:01",
+    "sourceVersion": "f7782efb9a22bfcb5796df02b5a7c9fd800a9f7f0a67eada05b98a50e3992df6",
+    "biome": "temperate",
+    "size": "large",
+    "settlement": "town",
+    "key": "r4-schoolhouse-temperate-large-01",
+    "building": "temperate Town Schoolhouse 01",
+    "displayName": "Town Teacher",
+    "placementContractSha256": "cf9c3cf21abe8eec6d6308202069790dbb1e7bd034017686abade7d6abc03d36",
+    "station": {
+      "extents": {
+        "x": 64,
+        "z": 65
+      },
+      "course": [
+        [
+          31.5,
+          2,
+          7.5
+        ],
+        [
+          31.5,
+          2,
+          8.5
+        ],
+        [
+          31.5,
+          2,
+          9.5
+        ],
+        [
+          31.5,
+          2,
+          10.5
+        ],
+        [
+          31.5,
+          2,
+          11.5
+        ],
+        [
+          31.5,
+          2,
+          12.5
+        ],
+        [
+          31.5,
+          2,
+          13.5
+        ],
+        [
+          31.5,
+          2,
+          14.5
+        ],
+        [
+          31.5,
+          2,
+          15.5
+        ],
+        [
+          30.5,
+          2,
+          15.5
+        ],
+        [
+          29.5,
+          2,
+          15.5
+        ],
+        [
+          28.5,
+          2,
+          15.5
+        ],
+        [
+          27.5,
+          2,
+          15.5
+        ],
+        [
+          26.5,
+          2,
+          15.5
+        ],
+        [
+          25.5,
+          2,
+          15.5
+        ],
+        [
+          24.5,
+          2,
+          15.5
+        ],
+        [
+          23.5,
+          2,
+          15.5
+        ],
+        [
+          22.5,
+          2,
+          15.5
+        ],
+        [
+          21.5,
+          2,
+          15.5
+        ],
+        [
+          20.5,
+          2,
+          15.5
+        ],
+        [
+          19.5,
+          2,
+          15.5
+        ],
+        [
+          18.5,
+          2,
+          15.5
+        ],
+        [
+          17.5,
+          2,
+          15.5
+        ],
+        [
+          16.5,
+          2,
+          15.5
+        ],
+        [
+          15.5,
+          2,
+          15.5
+        ],
+        [
+          14.5,
+          2,
+          15.5
+        ],
+        [
+          13.5,
+          2,
+          15.5
+        ],
+        [
+          12.5,
+          2,
+          15.5
+        ]
+      ],
+      "publicCell": [
+        12,
+        2,
+        15
+      ],
+      "entrance": {
+        "at": [
+          31,
+          2,
+          1
+        ],
+        "facing": "north"
+      },
+      "entry": [
+        [
+          31,
+          2,
+          1
+        ],
+        [
+          31,
+          2,
+          2
+        ],
+        [
+          31,
+          2,
+          3
+        ],
+        [
+          31,
+          2,
+          4
+        ],
+        [
+          31,
+          2,
+          5
+        ],
+        [
+          31,
+          2,
+          6
+        ],
+        [
+          31,
+          2,
+          7
+        ]
+      ],
+      "doorway": null,
+      "floorAsset": "live:wood"
+    }
+  },
+  "plot": {
+    "canonicalId": "r4:schoolhouse:temperate:large:01",
+    "sourceVersion": "f7782efb9a22bfcb5796df02b5a7c9fd800a9f7f0a67eada05b98a50e3992df6",
+    "origin": [
+      1875,
+      9,
+      -2062
+    ],
+    "turns": 0
+  },
+  "placementSha256": "9308ac504662e43ca34186623d44f49b54593cbfda8f3f2854c91309f6fe2852",
+  "pavingSha256": "cc6317dda09c862d6c16e17c608ed74546b69147e58b46d08c0f4844866d03c0",
+  "pairSha256": "f2e988cca34c8e63cbdb3eae969aed3c6c7a2ca767e734ae39958828c35613cc",
+  "version": "20261224-v1562351",
+  "manifestSha256": "51238f430bac560f6813840d6f1247071f8fafb47f0c13ef34cf00cba2dd6e2d",
+  "authority": "isolated-candidate-only",
+  "admitted": false,
+  "steps": [
+    {
+      "phase": "new visual-only frontage, no replay of worker proof",
+      "elapsedMs": 20331
+    }
+  ],
+  "errors": [],
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:63531",
+    "profileAbsentMs": 1798164969478,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798164969811,
+        "requests": [
+          {
+            "requestId": "D67FBF9A0CF3C0A4817E0C2637A70747",
+            "method": "GET",
+            "url": "http://127.0.0.1:63531/preboot",
+            "ms": 1798164969819
+          },
+          {
+            "requestId": "E9CA2D7CCF84BA082EC63A103E200D41",
+            "method": "GET",
+            "url": "http://127.0.0.1:63531/?alpha-preview",
+            "ms": 1798164978987
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "D67FBF9A0CF3C0A4817E0C2637A70747",
+            "url": "http://127.0.0.1:63531/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798164969832
+          },
+          {
+            "requestId": "E9CA2D7CCF84BA082EC63A103E200D41",
+            "url": "http://127.0.0.1:63531/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798164978990
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:63531/preboot",
+            "ms": 1798164969835
+          },
+          {
+            "url": "http://127.0.0.1:63531/?alpha-preview",
+            "ms": 1798164978993
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:63531/preboot",
+            "ms": 1798164969813
+          }
+        ]
+      }
+    ]
+  },
+  "warmOwners": {
+    "receipt": {
+      "placementSha256": "9308ac504662e43ca34186623d44f49b54593cbfda8f3f2854c91309f6fe2852",
+      "pavedStageSha256": "cc6317dda09c862d6c16e17c608ed74546b69147e58b46d08c0f4844866d03c0",
+      "plots": [
+        {
+          "canonicalId": "r4:schoolhouse:temperate:large:01",
+          "sourceVersion": "f7782efb9a22bfcb5796df02b5a7c9fd800a9f7f0a67eada05b98a50e3992df6",
+          "origin": [
+            1875,
+            9,
+            -2062
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "banks": {
+      "base": "e6a9e49d7f1926923c1c7db523433ed3083bcdb7b6d25e490646a4318206bcea",
+      "profile": "0ea9f92ef256038645acc8099f30bf01102dc2b3b9a9cfd891ec0cd478f5e22a",
+      "pack2": "fcaa5c35a61a54d1d21ca77acd47553cbc5d147141c830883fbe3f24f97e50d4",
+      "manual14": "6eeff30a2ed77cbc62bdc73a802988617b39f5b422af700872eecaebc8efc9ed",
+      "pack5": "2172d3cf879c17ef3dd6d724c4577fec0a7866111ac1da45b5bdc1f2ecca2e8a",
+      "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+    }
+  },
+  "cameraAttempts": [
+    {
+      "candidate": {
+        "at": [
+          1907,
+          8,
+          -2083
+        ],
+        "target": [
+          1907,
+          15,
+          -2060.5
+        ],
+        "blocked": 0,
+        "score": 20.329479494285977
+      },
+      "witness": {
+        "ready": true,
+        "reason": "capture-for-review",
+        "expected": [
+          "118,-129",
+          "119,-129"
+        ],
+        "offscreen": [],
+        "ineligible": [],
+        "missing": [],
+        "pending": [],
+        "notDrawn": [],
+        "aimError": {
+          "yaw": 3.469446951953614e-18,
+          "pitch": 0.0003855545863187815
+        },
+        "legal": true,
+        "aimed": true,
+        "fresh": true,
+        "healthy": true,
+        "frame": 85
+      }
+    }
+  ],
+  "camera": {
+    "at": [
+      1907,
+      8,
+      -2083
+    ],
+    "target": [
+      1907,
+      15,
+      -2060.5
+    ],
+    "blocked": 0,
+    "score": 20.329479494285977
+  },
+  "frontage": "138e9178cead070025f670d70e4665b483073210080eba890478da26e808ab09",
+  "witness": {
+    "ready": true,
+    "reason": "capture-for-review",
+    "expected": [
+      "118,-129",
+      "119,-129"
+    ],
+    "offscreen": [],
+    "ineligible": [],
+    "missing": [],
+    "pending": [],
+    "notDrawn": [],
+    "aimError": {
+      "yaw": 3.469446951953614e-18,
+      "pitch": 0.0003855545863187815
+    },
+    "legal": true,
+    "aimed": true,
+    "fresh": true,
+    "healthy": true,
+    "frame": 85
+  },
+  "occupancy": {
+    "count": 170,
+    "roof": 33,
+    "failures": [],
+    "ok": true
+  },
+  "interiorPose": {
+    "x": 1887.5,
+    "z": -2046.5,
+    "feet": 10.999990005400816,
+    "yaw": 0.8537845069879517,
+    "seed": 167826651,
+    "creative": false,
+    "onGround": true
+  },
+  "interior": "1a8e4774dd45b94125b176270236dfbc9c8821de8b0b274e7a8f6de39b27976e",
+  "streetAttempts": [
+    {
+      "stand": [
+        1906,
+        9,
+        -2066
+      ],
+      "aim": [
+        1906.5,
+        12.5,
+        -2060.5
+      ],
+      "anchorCount": 661,
+      "pose": {
+        "x": 1906.5,
+        "z": -2065.5,
+        "feet": 9.01,
+        "yaw": 0,
+        "seed": 167826651,
+        "creative": false,
+        "onGround": true
+      },
+      "occupancy": {
+        "count": 661,
+        "roof": 234,
+        "failures": [],
+        "ok": true
+      },
+      "witness": {
+        "ready": true,
+        "reason": "capture-for-review",
+        "expected": [
+          "118,-129",
+          "119,-129"
+        ],
+        "offscreen": [],
+        "ineligible": [],
+        "missing": [],
+        "pending": [],
+        "notDrawn": [],
+        "aimError": {
+          "yaw": 0,
+          "pitch": 0.0014245137207104517
+        },
+        "legal": true,
+        "aimed": true,
+        "fresh": true,
+        "healthy": true,
+        "frame": 127
+      },
+      "image": "c6c62a548a9c7328b976f66a8ddfac543a2629f143ac932557cf8867f8860202",
+      "classification": "actual-grounded-view"
+    }
+  ],
+  "streetApproach": {
+    "stand": [
+      1906,
+      9,
+      -2066
+    ],
+    "aim": [
+      1906.5,
+      12.5,
+      -2060.5
+    ],
+    "anchorCount": 661,
+    "pose": {
+      "x": 1906.5,
+      "z": -2065.5,
+      "feet": 9.01,
+      "yaw": 0,
+      "seed": 167826651,
+      "creative": false,
+      "onGround": true
+    },
+    "occupancy": {
+      "count": 661,
+      "roof": 234,
+      "failures": [],
+      "ok": true
+    },
+    "witness": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "118,-129",
+        "119,-129"
+      ],
+      "offscreen": [],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0,
+        "pitch": 0.0014245137207104517
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 127
+    },
+    "image": "c6c62a548a9c7328b976f66a8ddfac543a2629f143ac932557cf8867f8860202",
+    "classification": "actual-grounded-view"
+  },
+  "nearAttempts": [
+    {
+      "stand": [
+        1900,
+        11,
+        -2047
+      ],
+      "aim": [
+        1887.5,
+        12,
+        -2046.5
+      ],
+      "anchorCount": 1659,
+      "pose": {
+        "x": 1900.5,
+        "z": -2046.5,
+        "feet": 11.01,
+        "yaw": -1.5707963267948966,
+        "seed": 167826651,
+        "creative": false,
+        "onGround": true
+      },
+      "occupancy": {
+        "count": 1659,
+        "roof": 583,
+        "failures": [],
+        "ok": true
+      },
+      "witness": {
+        "ready": true,
+        "reason": "capture-for-review",
+        "expected": [
+          "118,-128",
+          "118,-129"
+        ],
+        "offscreen": [
+          "119,-128",
+          "119,-129"
+        ],
+        "ineligible": [],
+        "missing": [],
+        "pending": [],
+        "notDrawn": [],
+        "aimError": {
+          "yaw": 0,
+          "pitch": 0.0006245538936989621
+        },
+        "legal": true,
+        "aimed": true,
+        "fresh": true,
+        "healthy": true,
+        "frame": 147
+      },
+      "image": "bf91325c3f391f94cbb6c8eed65bbb798bb3b5b3badee6b6a4d6ff7cb4227b63",
+      "classification": "actual-grounded-view"
+    }
+  ],
+  "nearCorridor": {
+    "stand": [
+      1900,
+      11,
+      -2047
+    ],
+    "aim": [
+      1887.5,
+      12,
+      -2046.5
+    ],
+    "anchorCount": 1659,
+    "pose": {
+      "x": 1900.5,
+      "z": -2046.5,
+      "feet": 11.01,
+      "yaw": -1.5707963267948966,
+      "seed": 167826651,
+      "creative": false,
+      "onGround": true
+    },
+    "occupancy": {
+      "count": 1659,
+      "roof": 583,
+      "failures": [],
+      "ok": true
+    },
+    "witness": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "118,-128",
+        "118,-129"
+      ],
+      "offscreen": [
+        "119,-128",
+        "119,-129"
+      ],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0,
+        "pitch": 0.0006245538936989621
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 147
+    },
+    "image": "bf91325c3f391f94cbb6c8eed65bbb798bb3b5b3badee6b6a4d6ff7cb4227b63",
+    "classification": "actual-grounded-view"
+  },
+  "distanceControls": {
+    "recess": "catalog-390",
+    "corridor": "catalog-391",
+    "policy": "near evidence does not excuse player-visible streaming in ordinary street view"
+  },
+  "phase": "new visual-only frontage, no replay of worker proof",
+  "ok": true,
+  "elapsedMs": 20502
+}
