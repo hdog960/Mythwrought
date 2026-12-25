@@ -1547,7 +1547,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
               let signal;
               if(verified){
                 const production=await readOrdinaryProduction();
-                if(settlementClassForSite(location.scope.site)==='village'&&['r3:gatehouse:temperate:small:1','r3:gatehouse:mountain:small:1','r3:gatehouse:snow:small:1','r3:gatehouse:enchanted-forest:small:1','r3:gatehouse:mountain:small:2','r3:gatehouse:temperate:small:2'].some(id=>production.catalog.get(id)?.settlements?.includes('village'))){
+                if(settlementClassForSite(location.scope.site)==='village'&&['r3:gatehouse:temperate:small:1','r3:gatehouse:mountain:small:1','r3:gatehouse:snow:small:1','r3:gatehouse:enchanted-forest:small:1','r3:gatehouse:mountain:small:2','r3:gatehouse:temperate:small:2','r3:gatehouse:desert:small:1','r3:gatehouse:snow:small:2','r3:gatehouse:enchanted-forest:small:2'].some(id=>production.catalog.get(id)?.settlements?.includes('village'))){
                   const {openOrdinaryGatehouse,withOrdinaryGatehouseGuard}=await import('./civilization/ordinary-gatehouse.mjs');
                   const gatehouse=await openOrdinaryGatehouse(ports,location,production.catalog,localStorage);
                   owner=withOrdinaryGatehouseGuard(owner,location.scope,gatehouse);
@@ -6214,7 +6214,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       if(mode==='mine'&&target.hit&&pack5Builder.supportsLegacyCell(target.hit)){
         message('This block supports Pack 5 furniture. Remove furniture first.');return;
       }
-      if(mode==='place'&&target.adjacent&&pack5Builder.layer.cell(target.adjacent)){
+      // Opening or closing a leaf that already stands here needs no free space beside it, so a brick jamb must not block the tap.
+      const movesLeaf=mode==='place'&&target.hit&&pack2IsHinged(selected)&&world.getPack2State?.(...target.hit)?.id===selected;
+      if(mode==='place'&&!movesLeaf&&target.adjacent&&pack5Builder.layer.cell(target.adjacent)){
         message('Building space occupied by Pack 5 furniture');return;
       }
     }

@@ -1,9 +1,8 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {consecutiveVillageRoadStages,openVillagePlacementStage} from '../../src/civilization/placement-stage.mjs';
-import {snowSmallGatehouseGateSource,mountainSmallGatehouseGateSource,forestSmallGatehouseGateSource,temperateSmall2GatehouseGateSource,mountainSmall2GatehouseGateSource} from '../../src/civilization/original-gatehouse-gate.mjs';
+import {sharedGatehouseGateSources as sources} from '../../src/civilization/original-gatehouse-gate.mjs';
 const hash=b=>createHash('sha256').update(b).digest('hex');
-const sources=[snowSmallGatehouseGateSource,mountainSmallGatehouseGateSource,forestSmallGatehouseGateSource,temperateSmall2GatehouseGateSource,mountainSmall2GatehouseGateSource];
 export async function verifyReviewedOrdinaryGatehouseJobSite({entry,sites,readArtifact}){
  const source=sources.find(s=>s.canonicalId===entry.canonicalId);
  assert(source&&entry.sourceVersion===source.sourceVersion&&entry.role==='gatehouse-guard'&&entry.biome===entry.canonicalId.split(':')[2]);

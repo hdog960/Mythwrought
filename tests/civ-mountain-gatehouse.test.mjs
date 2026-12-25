@@ -67,13 +67,13 @@ function placedWorld() {
   return { blocks, get: (x, y, z) => blocks.has([x, y, z].join()) ? BLOCK.STONE : BLOCK.AIR };
 }
 
-test('the exact original is the uncataloged Alpha Mountain small gatehouse with one turn-0 contract', () => {
+test('the exact original is the cataloged Alpha Mountain small gatehouse with one turn-0 contract', () => {
   assert.equal(createHash('sha256').update(bytes).digest('hex'), version);
   assert.deepEqual([gatehouse.id, gatehouse.type, gatehouse.biome, gatehouse.size], ['r3:gatehouse:mountain:small:1', 'gatehouse', 'mountain', 'small']);
   assert.deepEqual([gateSource.canonicalId, gateSource.sourceVersion], [guardSource.canonicalId, guardSource.sourceVersion]);
   assert.equal(gateSource.sourceVersion, version);
   assert.deepEqual(alphaBuildingScope.originals.find(row => row[0] === gatehouse.id).slice(0, 3), [gatehouse.id, version, 'alpha']);
-  assert.equal(admissions.some(row => row.canonicalId === gatehouse.id), false, 'Not yet cataloged');
+  assert.equal(admissions.filter(row => row.canonicalId === gatehouse.id && row.sourceVersion === version).length, 1, 'Exact independently admitted Mountain gatehouse');
   assert.ok(admissions.some(row => row.canonicalId === temperateSmallGatehouseGateSource.canonicalId), 'The Temperate gatehouse is the admitted model');
   // Module originals have only their source pose: one turn-0 contract, which is also the native module contract.
   const placement = originalModulePlacement(gatehouse, version, 'mountain');
@@ -179,7 +179,8 @@ test('the Mountain guard walks between its gateway and guard room, holds each po
 
 test('only an ordinary Mountain Village with the exact candidate row opens the guard; Temperate stays as it was', async () => {
   assert.deepEqual([settlementClassForSite(site), settlementClassForSite(townSite)], ['village', 'town']);
-  assert.deepEqual(ordinaryGatehouseIds, ['r3:gatehouse:temperate:small:1', 'r3:gatehouse:mountain:small:1', 'r3:gatehouse:snow:small:1', 'r3:gatehouse:enchanted-forest:small:1', 'r3:gatehouse:temperate:small:2', 'r3:gatehouse:mountain:small:2']);
+  assert.deepEqual(ordinaryGatehouseIds, ['r3:gatehouse:temperate:small:1', 'r3:gatehouse:mountain:small:1', 'r3:gatehouse:snow:small:1', 'r3:gatehouse:enchanted-forest:small:1', 'r3:gatehouse:desert:small:1',
+    'r3:gatehouse:temperate:small:2', 'r3:gatehouse:mountain:small:2', 'r3:gatehouse:snow:small:2', 'r3:gatehouse:enchanted-forest:small:2']);
   assert.equal(hasApprovedOrdinaryGatehouse(catalogOf(), 'mountain'), true);
   assert.equal(hasApprovedOrdinaryGatehouse(catalogOf(), 'temperate'), false);
   assert.equal(hasApprovedOrdinaryGatehouse(catalogOf(gatehouse, { ...candidate, biome: 'temperate' }), 'mountain'), false);

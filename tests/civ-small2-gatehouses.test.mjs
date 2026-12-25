@@ -4,26 +4,31 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { gunzipSync } from 'node:zlib';
 import { alphaBuildingScope } from '../assets/civilization/alpha-1515-scope.mjs';
-import { deriveOriginalGatehouseGate, mountainSmall2GatehouseGateSource, openPlacedGatehouseGateActuator,
-  originalPlacedGatehouseGateGroups, temperateSmall2GatehouseGateSource } from '../src/civilization/original-gatehouse-gate.mjs';
+import { deriveOriginalGatehouseGate, desertSmallGatehouseGateSource, forestSmall2GatehouseGateSource, mountainSmall2GatehouseGateSource,
+  openPlacedGatehouseGateActuator, originalPlacedGatehouseGateGroups, sharedGatehouseGateSources, snowSmall2GatehouseGateSource,
+  temperateSmall2GatehouseGateSource, temperateSmallGatehouseGateSource } from '../src/civilization/original-gatehouse-gate.mjs';
 import { deriveGatehouseGuardPosts, inspectPlacedGatehouseGuard } from '../src/civilization/original-gatehouse-guard.mjs';
 import { hasApprovedOrdinaryGatehouse, ordinaryGatehouseIds } from '../src/civilization/ordinary-gatehouse.mjs';
+import { originalModuleStaticPlacements } from '../src/civilization/settlement-materializer.mjs';
 import { NATIVE_WALL_GATE_PANEL } from '../src/civilization/wall-gate-actuator.mjs';
 import { loadPack2LiveWorld, Pack2LiveWorld, savePack2LiveWorld } from '../src/pack2-world.mjs';
 import { VoxelWorld, BLOCK } from '../src/voxel.mjs';
 
 // Rebuilt from frozen Builder adcdef73 through its unified catalog (inspectBlueprint); bytes equal each version.
-const load = (biome, version) => { const bytes = gunzipSync(readFileSync(new URL('../docs/developer-checkpoints/evidence/2026-12-25/gatehouse-' +
-  biome + '-small-2/' + version + '.json.gz', import.meta.url))); assert.equal(createHash('sha256').update(bytes).digest('hex'), version); return JSON.parse(bytes); };
+const load = (biome, version, variant = 2) => { const bytes = gunzipSync(readFileSync(new URL('../docs/developer-checkpoints/evidence/2026-12-25/gatehouse-' +
+  biome + '-small-' + variant + '/' + version + '.json.gz', import.meta.url))); assert.equal(createHash('sha256').update(bytes).digest('hex'), version); return JSON.parse(bytes); };
 const rows = [
   { source: temperateSmall2GatehouseGateSource, biome: 'temperate', lanes: 7, guardCells: 8 },
   { source: mountainSmall2GatehouseGateSource, biome: 'mountain', lanes: 6, guardCells: 7 },
+  { source: desertSmallGatehouseGateSource, biome: 'desert', variant: 1, lanes: 6, guardCells: 7 },
+  { source: snowSmall2GatehouseGateSource, biome: 'snow', lanes: 4, guardCells: 5 },
+  { source: forestSmall2GatehouseGateSource, biome: 'enchanted-forest', lanes: 6, guardCells: 7 },
 ];
 const memory = () => { const map = new Map(); return { getItem: key => map.get(key) ?? null, setItem: (key, value) => map.set(key, value) }; };
 
 test('each exact small 2 gatehouse derives its own south gate on its own floor and its own guard walk', () => {
-  for (const { source, biome, lanes, guardCells } of rows) {
-    const g = load(biome, source.sourceVersion);
+  for (const { source, biome, variant, lanes, guardCells } of rows) {
+    const g = load(biome, source.sourceVersion, variant);
     assert.deepEqual(alphaBuildingScope.originals.find(row => row[0] === g.id).slice(0, 3), [g.id, source.sourceVersion, 'alpha']);
     const gate = deriveOriginalGatehouseGate(g, source.sourceVersion);
     assert.deepEqual([gate.openingId, gate.facing, gate.asset, gate.cells.length], ['south-gate', 'south', 'pack2:020', lanes * 4]);
@@ -54,17 +59,33 @@ test('the stock actuator closes, saves and reopens the placed Temperate small 2 
   // The Village table keeps one list per biome: either exact Temperate row approves the biome; the ids keep their order.
   assert.equal(hasApprovedOrdinaryGatehouse(catalog, 'temperate'), true);
   assert.equal(hasApprovedOrdinaryGatehouse(catalog, 'snow'), false);
-  assert.deepEqual(ordinaryGatehouseIds.slice(-2), ['r3:gatehouse:temperate:small:2', 'r3:gatehouse:mountain:small:2']);
+  assert.deepEqual(ordinaryGatehouseIds.slice(-4), ['r3:gatehouse:temperate:small:2', 'r3:gatehouse:mountain:small:2', 'r3:gatehouse:snow:small:2', 'r3:gatehouse:enchanted-forest:small:2']);
 });
 
 test('second source in a biome uses its source biome rather than its registry key', () => {
-  for (const {source,biome,guardCells} of rows) {
-    const g=load(biome,source.sourceVersion),posts=deriveGatehouseGuardPosts(g);
+  for (const {source,biome,variant,guardCells} of rows) {
+    const g=load(biome,source.sourceVersion,variant),posts=deriveGatehouseGuardPosts(g);
     const plot={canonicalId:g.id,sourceVersion:source.sourceVersion,origin:[300,150,300],turns:0};
     const world=new VoxelWorld(5);
     for(const [x,z] of posts.cells)world.set(300+x,150+posts.level-1,300+z,BLOCK.STONE);
     assert.equal(inspectPlacedGatehouseGuard(world,g,plot)?.course.length,guardCells);
-    assert.equal(inspectPlacedGatehouseGuard(world,{...g,biome:'snow'},plot),null);
+    assert.equal(inspectPlacedGatehouseGuard(world,{...g,biome:biome==='snow'?'desert':'snow'},plot),null);
     assert.equal(inspectPlacedGatehouseGuard(world,g,{...plot,sourceVersion:'0'.repeat(64)}),null);
   }
+});
+
+test('the survey and reviewer list, the Village table and the game loader name the same exact gatehouses', () => {
+  const shared = sharedGatehouseGateSources.map(({ canonicalId }) => canonicalId);
+  assert.equal(new Set(shared).size, shared.length);
+  assert.deepEqual([temperateSmallGatehouseGateSource.canonicalId, ...shared].sort(), [...ordinaryGatehouseIds].sort());
+  const loader = readFileSync(new URL('../src/main.mjs', import.meta.url), 'utf8').match(/=== *'village' *&& *\[((?:'r3:gatehouse:[^']+',?)+)\]\.some/)[1];
+  assert.deepEqual(loader.split(',').map(id => id.slice(1, -1)).sort(), [...ordinaryGatehouseIds].sort());
+  for (const { canonicalId, sourceVersion } of sharedGatehouseGateSources)
+    assert.deepEqual(alphaBuildingScope.originals.find(row => row[0] === canonicalId).slice(0, 3), [canonicalId, sourceVersion, 'alpha']);
+});
+
+test('the unapproved Desert gatehouse brick finish is not silently materialized by source registration', () => {
+  const {canonicalId,sourceVersion}=desertSmallGatehouseGateSource,g=load('desert',sourceVersion,1);
+  assert.equal(canonicalId,g.id);
+  assert.throws(()=>originalModuleStaticPlacements(g,sourceVersion), /Original module cell needs a verified material and orientation: pack5:080/);
 });

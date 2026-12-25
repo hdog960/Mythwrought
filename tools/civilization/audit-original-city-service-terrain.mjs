@@ -6,11 +6,13 @@ import {waterImmersion} from '../../src/physics.mjs';
 import {projectMountainMerchantFootprint} from '../../src/civilization/mountain-merchant-tree-projection.mjs';
 import {claimedColumns} from './plan-initial-prestige-frontage.mjs';
 import {hillRefusalOwner,nominateClearHillCenters} from './clear-hill-centers.mjs';
+import {sharedGatehouseGateSources} from '../../src/civilization/original-gatehouse-gate.mjs';
 import {generalStoreSources,prepareReviewedGeneralStore,reviewedGeneralStorePlacement} from '../../src/civilization/original-general-store.mjs';
 import {reviewedGeneralStoreStreet} from '../../src/civilization/ordinary-reviewed-general-store.mjs';
 import {customerCourse} from './reviewed-general-store.mjs';
 import {smallForgeCandidates} from '../../src/civilization/original-blacksmith-workplace.mjs';
 import {villageLumberyards} from '../../src/civilization/original-village-lumberyards.mjs';
+const registeredVillageGatehouse=(id,version,biome)=>sharedGatehouseGateSources.some(row=>row.canonicalId===id&&(version===undefined||row.sourceVersion===version&&id.split(':')[2]===biome));
 const registeredVillageCraft=(id,version,biome)=>[...smallForgeCandidates.filter(row=>row.classification==='village'),...villageLumberyards].some(row=>row.canonicalId===id&&(version===undefined||row.sourceVersion===version&&row.biome===biome));
 import {villageButchers} from '../../src/civilization/original-village-butchers.mjs';
 import {villageButcherStreet} from '../../src/civilization/ordinary-village-butcher.mjs';
@@ -204,7 +206,7 @@ assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && se
   (!(schoolCourses || civicCourse) || classification === 'city' && !(schoolCourses && civicCourse)) &&
   (!townTradeProbe || !moduleProbe && !serviceReport && !villageHomeOption &&
     ids.length === 1 && ids[0].startsWith('r2:') && terrainReachFlag) &&
-  (!moduleProbe || !serviceReport && !homeReport && ids.every(id => /^r3[ab]?:/.test(id))) && (!villageModuleProbe || !townModuleProbe && !institutionProbe && !townTradeProbe && ids.length===1 && (["r3:gatehouse:mountain:small:1","r3:gatehouse:snow:small:1","r3:gatehouse:enchanted-forest:small:1","r3:gatehouse:mountain:small:2","r3:gatehouse:temperate:small:2"].includes(ids[0]) || registeredVillageCraft(ids[0])) && terrainReachFlag && commonTurn===0) &&
+  (!moduleProbe || !serviceReport && !homeReport && ids.every(id => /^r3[ab]?:/.test(id))) && (!villageModuleProbe || !townModuleProbe && !institutionProbe && !townTradeProbe && ids.length===1 && (registeredVillageGatehouse(ids[0]) || registeredVillageCraft(ids[0])) && terrainReachFlag && commonTurn===0) &&
   (!institutionProbe || !townTradeProbe && !moduleProbe && !serviceReport && !homeReport && !(townInstitutionProbe && villageInstitutionProbe) &&
     ids.length === 1 && ids[0].startsWith('r4:') && terrainReachFlag) &&
   (!townShelterProbe || shelterReport && sourceStageFlag && terrainReachFlag && !townTradeProbe && !townModuleProbe &&
@@ -395,12 +397,29 @@ function prepareScopedAccess(world, storage, survey, candidate, expandedManual14
     }
     // Both opposite entrances must join one connected street network. Use
     // the stock physics-verified router around the building, never across it.
-    const connector=scanVillageConnection(world,site,courses[0].at(-1),courses[1].at(-1),(x,z)=>outsideSearch(x,z)||reserved(x,z)||water(x,z),{
-      bearingColumnAt:column,isCurrent:current,detourMargin:32,canUseStep:(_from,[x,y,z])=>legal(x,y-1,z)});
-    let joined=connector.next();while(!joined.done&&current())joined=connector.next();
-    const cross=joined.done&&joined.value;
-    if(!cross?.forward.ok||!cross.reverse.ok||!institutionRoadIntermediatesClear(cross.route,legal))return {ok:false,state:'gatehouse-street-network-no-connection',counts};
-    const links=[...courses,cross.route];
+    const join=(from,to)=>{
+      const search=scanVillageConnection(world,site,from,to,(x,z)=>outsideSearch(x,z)||reserved(x,z)||water(x,z),{
+        bearingColumnAt:column,isCurrent:current,detourMargin:32,canUseStep:(_from,[x,y,z])=>legal(x,y-1,z)});
+      let step=search.next();while(!step.done&&current())step=search.next();
+      const link=step.done&&step.value;
+      return link?.forward.ok&&link.reverse.ok&&institutionRoadIntermediatesClear(link.route,legal)?link.route:null;
+    };
+    const from=courses[0].at(-1),to=courses[1].at(-1),direct=join(from,to);let cross=direct&&[direct];
+    if(!cross){
+      // A wide building can hide its far gate beyond that router's 32-block limit. Keep the limit and go round the nearer end
+      // through one natural point beside it: each half is the same two-way search.
+      const {min:[minX,,minZ],max:[maxX,,maxZ]}=candidate.plan.bounds,z=Math.floor((minZ+maxZ)/2),gateX=(from[0]+to[0])/2;
+      const ends=gap=>gateX-minX<maxX-gateX?[minX-1-gap,maxX+gap]:[maxX+gap,minX-1-gap];
+      for(const x of [3,6,10,14].flatMap(ends)){
+        if(!current())break;
+        const ground=column(x,z);if(!ground||ground.water||!legal(x,ground.topY,z)){tally('no-ground-beside');continue;}
+        const beside=[x,ground.topY+1,z],first=join(from,beside),second=first&&join(beside,to);
+        if(second){cross=[first,second];break;}
+        tally('no-way-round');
+      }
+    }
+    if(!cross)return {ok:false,state:'gatehouse-street-network-no-connection',counts};
+    const links=[...courses,...cross];
     const {plan}=prepareSurveyedRoadPlacement({survey:{...survey,links},world,storage,retainNaturalApproaches:true,verifyNavigation:true,expandedManual14Store,retainPack3Owner:true,isReserved:(a,b)=>outsideSearch(a,b)||water(a,b)});
     return plan.ok?{...plan,institutionRoad:{course:courses[0],courses,network:links,counts,retainedStart:null}}:plan;
   }
@@ -533,7 +552,7 @@ for (const canonicalId of ids) {
   const tradeShop = ['bookshop', 'jeweler', 'tailor', 'butcher'].includes(entry?.category)||Boolean(generalSource);
   const classRole = representedSettlementFunctions(classification, [entry?.category])[0];
   const exactTownLookout=townModuleProbe&&entry?.category==='watchtower'&&requestedTurn===0&&lookoutSources.some(r=>r.canonicalId===canonicalId&&r.sourceVersion===source?.version&&r.biome===site.biome&&r.settlement===classification);
-  const exactVillageGatehouse=villageModuleProbe && entry?.category==="gatehouse" && requestedTurn===0 && ((canonicalId==="r3:gatehouse:mountain:small:1"&&source?.version==="39e1f0340320a89e1a3b143ac6959374a8318e99260844d49d0a8a59b1346026"&&site.biome==="mountain")||(canonicalId==="r3:gatehouse:snow:small:1"&&source?.version==="8c8335e721881202095d2db11e2caf9d5fd4d757b6198f11c5f06ba410c5cd55"&&site.biome==="snow")||(canonicalId==="r3:gatehouse:enchanted-forest:small:1"&&source?.version==="17049b054e307032349c88e7a715617c919778cdade5cd1aa62b60f8b08eff85"&&site.biome==="enchanted-forest")||(canonicalId==="r3:gatehouse:mountain:small:2"&&source?.version==="50e873146f84db6bcc8048bb98197f29f7d600ab895429797f3789e4d4dcb5f1"&&site.biome==="mountain")||(canonicalId==="r3:gatehouse:temperate:small:2"&&source?.version==="5590539233b02e012a3b837d0f30c5aabdef18937d80006814365f2740ef09ca"&&site.biome==="temperate"));
+  const exactVillageGatehouse=villageModuleProbe && entry?.category==="gatehouse" && requestedTurn===0 && registeredVillageGatehouse(canonicalId,source?.version??null,site.biome);
   const exactVillageCraft=villageModuleProbe&&['blacksmith','lumberyard'].includes(entry?.category)&&requestedTurn===0&&registeredVillageCraft(canonicalId,source?.version??null,site.biome);
   const role = exactVillageCraft ? 'craft' : exactVillageGatehouse ? 'gatehouse-guard' : exactTownLookout ? 'watchtower-lookout' : auxiliary ? 'auxiliary' : tradeShop ? 'commerce' : classRole ??
     ((townTradeProbe || institutionProbe) && isSettlementSizeEligible(classification, entry?.size) ?

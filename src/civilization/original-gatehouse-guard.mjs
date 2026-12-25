@@ -47,6 +47,23 @@ export const temperateSmall2GatehouseGuardSource = Object.freeze({
   sourceVersion: '5590539233b02e012a3b837d0f30c5aabdef18937d80006814365f2740ef09ca',
   turns: Object.freeze([0]),
 });
+// Builder adcdef73 unified catalog, Desert small gatehouse 1, Snow small gatehouse 2 and Forest small gatehouse 2: each authors its own
+// guard room, gateway and guard staffing feature.
+export const desertSmallGatehouseGuardSource = Object.freeze({
+  canonicalId: 'r3:gatehouse:desert:small:1',
+  sourceVersion: '05196ccf9f51d9a9d5e72946a432c482c92e05e81dd0cd2c604809b452fe8c65',
+  turns: Object.freeze([0]),
+});
+export const snowSmall2GatehouseGuardSource = Object.freeze({
+  canonicalId: 'r3:gatehouse:snow:small:2',
+  sourceVersion: '4699990bc024183b0c7360433e5546c80c36ed59268751e8fd8bbc9d6befd8a9',
+  turns: Object.freeze([0]),
+});
+export const forestSmall2GatehouseGuardSource = Object.freeze({
+  canonicalId: 'r3:gatehouse:enchanted-forest:small:2',
+  sourceVersion: 'a077fa6756d5974c125851698657c8cf52954413490fa884d32696c32dfebba5',
+  turns: Object.freeze([0]),
+});
 const guardSources = new Map([
   ['temperate', { source: temperateSmallGatehouseGuardSource, registryGeneration: 'civ-temperate-gatehouse-guard', habitat: 'meadow' }],
   ['mountain', { source: mountainSmallGatehouseGuardSource, registryGeneration: 'civ-mountain-gatehouse-guard', habitat: 'mountain' }],
@@ -54,6 +71,9 @@ const guardSources = new Map([
   ['enchanted-forest', { source: forestSmallGatehouseGuardSource, registryGeneration: 'civ-forest-gatehouse-guard', habitat: 'enchanted-forest' }],
   ['temperate-small-2', { source: temperateSmall2GatehouseGuardSource, registryGeneration: 'civ-temperate-small-2-gatehouse-guard', habitat: 'meadow' }],
   ['mountain-small-2', { source: mountainSmall2GatehouseGuardSource, registryGeneration: 'civ-mountain-small-2-gatehouse-guard', habitat: 'mountain' }],
+  ['desert', { source: desertSmallGatehouseGuardSource, registryGeneration: 'civ-desert-gatehouse-guard', habitat: 'desert' }],
+  ['snow-small-2', { source: snowSmall2GatehouseGuardSource, registryGeneration: 'civ-snow-small-2-gatehouse-guard', habitat: 'snow' }],
+  ['forest-small-2', { source: forestSmall2GatehouseGuardSource, registryGeneration: 'civ-forest-small-2-gatehouse-guard', habitat: 'enchanted-forest' }],
 ]);
 const guardFor = plot => [...guardSources].find(([, { source }]) => plot?.canonicalId === source.canonicalId);
 export const gatehouseGuardIntents = Object.freeze({ travel: Object.freeze(['walk-to-guard-room', 'return-to-gateway']),

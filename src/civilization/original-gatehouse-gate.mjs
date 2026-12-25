@@ -39,8 +39,25 @@ export const temperateSmall2GatehouseGateSource = Object.freeze({
   canonicalId: 'r3:gatehouse:temperate:small:2',
   sourceVersion: '5590539233b02e012a3b837d0f30c5aabdef18937d80006814365f2740ef09ca',
 });
-const gateSources = [temperateSmallGatehouseGateSource, mountainSmallGatehouseGateSource, snowSmallGatehouseGateSource,
-  forestSmallGatehouseGateSource, mountainSmall2GatehouseGateSource, temperateSmall2GatehouseGateSource];
+// Builder adcdef73 unified catalog: Desert small gatehouse 1, Snow small gatehouse 2 and Forest small gatehouse 2 each author their own
+// south movable gate, six, four and six lanes wide, and an open north archway.
+export const desertSmallGatehouseGateSource = Object.freeze({
+  canonicalId: 'r3:gatehouse:desert:small:1',
+  sourceVersion: '05196ccf9f51d9a9d5e72946a432c482c92e05e81dd0cd2c604809b452fe8c65',
+});
+export const snowSmall2GatehouseGateSource = Object.freeze({
+  canonicalId: 'r3:gatehouse:snow:small:2',
+  sourceVersion: '4699990bc024183b0c7360433e5546c80c36ed59268751e8fd8bbc9d6befd8a9',
+});
+export const forestSmall2GatehouseGateSource = Object.freeze({
+  canonicalId: 'r3:gatehouse:enchanted-forest:small:2',
+  sourceVersion: 'a077fa6756d5974c125851698657c8cf52954413490fa884d32696c32dfebba5',
+});
+/** Every exact Village gatehouse after the first Temperate one. The site survey and both job reviewers read this list. */
+export const sharedGatehouseGateSources = Object.freeze([mountainSmallGatehouseGateSource, snowSmallGatehouseGateSource,
+  forestSmallGatehouseGateSource, mountainSmall2GatehouseGateSource, temperateSmall2GatehouseGateSource,
+  desertSmallGatehouseGateSource, snowSmall2GatehouseGateSource, forestSmall2GatehouseGateSource]);
+const gateSources = [temperateSmallGatehouseGateSource, ...sharedGatehouseGateSources];
 const isGateSource = (canonicalId, sourceVersion) =>
   gateSources.some(source => source.canonicalId === canonicalId && source.sourceVersion === sourceVersion);
 const bearings = ['north', 'east', 'south', 'west'];
