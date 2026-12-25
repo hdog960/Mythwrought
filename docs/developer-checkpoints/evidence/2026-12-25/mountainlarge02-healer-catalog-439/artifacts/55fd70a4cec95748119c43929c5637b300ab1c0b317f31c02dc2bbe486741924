@@ -1,0 +1,249 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1417612859:-1:3",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r4:healers-house:mountain:large:02",
+    "sourceVersion": "0e50e37658abcc4e5608e7d36d30504c97c6b6bd647edc08f2e7ca78e36099b0",
+    "origin": [
+      -445,
+      18,
+      2802
+    ],
+    "turns": 0
+  },
+  "pairSha256": "19bb1de06edee0df47cf4ecde5b896b3592ea72a7da4217bc704bfa6e204fc3e",
+  "manifestSha256": "9f45914f92ce1110d99c750ade65bf35fa23688bd6ea96b15f4b62e68e41f914",
+  "candidateOnly": true,
+  "installed": true,
+  "admitted": false,
+  "errors": [],
+  "steps": [
+    {
+      "message": "the pinned build is installed for offline use",
+      "seconds": 3.788
+    },
+    {
+      "message": "the stock placement owner signed the exact healers-house and road; no wound yet",
+      "seconds": 20.131
+    },
+    {
+      "message": "the healer is walking the derived route to the treatment room",
+      "seconds": 21.425
+    },
+    {
+      "message": "a stock goblin wounded the patient on the road",
+      "seconds": 22.428
+    },
+    {
+      "message": "one cell from the healer there is no treatment",
+      "seconds": 30.83
+    },
+    {
+      "message": "the healer treated the patient once",
+      "seconds": 32.067
+    },
+    {
+      "message": "the patient walked back to the road and the healer finished the shift",
+      "seconds": 45.214
+    },
+    {
+      "message": "the normal Settings Save confirmed",
+      "seconds": 46.008
+    },
+    {
+      "message": "a separate offline browser recovered the same healer, workday and treatment",
+      "seconds": 65.231
+    }
+  ],
+  "warm": {
+    "startedMs": 1798184736813,
+    "commute": {
+      "id": "civ:surface-v1:1417612859:-1:3:mountain-large-healers-house-02:healer",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "walk-to-treatment",
+      "restored": false,
+      "actor": {
+        "id": "mob-ng0d2z-1",
+        "position": [
+          -425.5,
+          20,
+          2807.5613333333336
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    },
+    "goblinAttempts": [
+      {
+        "position": [
+          -420.5,
+          16.93017578125,
+          2798.5
+        ],
+        "landed": true
+      }
+    ],
+    "goblin": "mob-ng0d2z-2",
+    "walkedIn": 32,
+    "beside": {
+      "healer": {
+        "id": "civ:surface-v1:1417612859:-1:3:mountain-large-healers-house-02:healer",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-treatment",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            -435.4068262395143,
+            20,
+            2814.500005756315
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "treatment": null,
+      "pose": {
+        "x": -433.4307079120926,
+        "z": 2814.494017081418,
+        "feet": 20.000852927778052,
+        "yaw": -1.5068234287169695,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 93,
+      "offered": false
+    },
+    "aid": "Town Healer restored 7 health.",
+    "again": "Your health is already full.",
+    "healer": {
+      "id": "civ:surface-v1:1417612859:-1:3:mountain-large-healers-house-02:healer",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-treatment",
+      "restored": false,
+      "actor": {
+        "id": "mob-ng0d2z-1",
+        "position": [
+          -435.4068262395143,
+          20,
+          2814.500005756315
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "pose": {
+      "x": -434.42181280544156,
+      "z": 2814.499562525876,
+      "feet": 20.000852927778052,
+      "yaw": -1.5652011706938829,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    },
+    "health": 100,
+    "walkedOut": 32,
+    "returned": {
+      "id": "civ:surface-v1:1417612859:-1:3:mountain-large-healers-house-02:healer",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-waiting",
+      "restored": false,
+      "actor": {
+        "id": "mob-ng0d2z-1",
+        "position": [
+          -425.50000000554246,
+          20,
+          2807.5930392500086
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "journalSha256": "a36ada24332d2fb0088b6e01c0ba1b8646b05b32d4549af70317e33781cd9094",
+    "workdaySha256": "ad474cefe2a741946f4f75daca394e741d0d113eb215bd7c27c0fb8fb7eb17b8",
+    "receipt": {
+      "placementSha256": "250d8070395444ff729b1412b94fe7966221ddfb8e3bc1483ff7bf6a4893f6a6",
+      "pavedStageSha256": "42b4f1a3b7d726841a071ec6e71339b17beb39b0a224588190db77dd821481ab",
+      "plots": [
+        {
+          "canonicalId": "r4:healers-house:mountain:large:02",
+          "sourceVersion": "0e50e37658abcc4e5608e7d36d30504c97c6b6bd647edc08f2e7ca78e36099b0",
+          "origin": [
+            -445,
+            18,
+            2802
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "closedMs": 1798184782821
+  },
+  "saved": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "cold": {
+    "startedMs": 1798184782842,
+    "fromServiceWorker": true,
+    "healthBeforeTravel": 100,
+    "recoveryApproach": "source-authenticated grounded patient anchor after warm route proof",
+    "healthAfterTravel": 100,
+    "journalSha256": "a36ada24332d2fb0088b6e01c0ba1b8646b05b32d4549af70317e33781cd9094",
+    "workdaySha256": "ad474cefe2a741946f4f75daca394e741d0d113eb215bd7c27c0fb8fb7eb17b8",
+    "receipt": {
+      "placementSha256": "250d8070395444ff729b1412b94fe7966221ddfb8e3bc1483ff7bf6a4893f6a6",
+      "pavedStageSha256": "42b4f1a3b7d726841a071ec6e71339b17beb39b0a224588190db77dd821481ab",
+      "plots": [
+        {
+          "canonicalId": "r4:healers-house:mountain:large:02",
+          "sourceVersion": "0e50e37658abcc4e5608e7d36d30504c97c6b6bd647edc08f2e7ca78e36099b0",
+          "origin": [
+            -445,
+            18,
+            2802
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "healer": {
+      "id": "civ:surface-v1:1417612859:-1:3:mountain-large-healers-house-02:healer",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-treatment",
+      "restored": false,
+      "actor": {
+        "id": "mob-ng0d2z-5",
+        "position": [
+          -435.4068262395143,
+          20,
+          2814.500005756315
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "pose": {
+      "x": -434.5,
+      "z": 2814.5,
+      "feet": 20.001469247000003,
+      "yaw": 3.141592653589793,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    },
+    "health": 100,
+    "again": "Your health is already full.",
+    "postRecoveryJournal": "{\"version\":1,\"scope\":\"[\\\"world:1417612859\\\",\\\"mythwrought-world-ascension-v120\\\",\\\"civ:ordinary-mountain-town-player-health\\\"]\",\"revision\":5,\"state\":\"{\\\"settlement\\\":\\\"civ:surface-v1:1417612859:-1:3\\\",\\\"health\\\":{\\\"health\\\":100,\\\"healthMax\\\":100,\\\"healthRevision\\\":\\\"health:5\\\",\\\"lastActiveMs\\\":2230,\\\"cooldownUntilMs\\\":2930},\\\"healthPending\\\":null}\",\"receipts\":[{\"revision\":1,\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"ordinary-mountain-town:initialize-health\",\"sourceRevision\":\"legacy-player-health\",\"attemptId\":\"ordinary-mountain-town:initialize-health\",\"expectedRevision\":0,\"evidence\":\"100\"},\"claim\":\"ordinary-mountain-town-health-initialized\",\"outcome\":\"{\\\"health\\\":100,\\\"healthMax\\\":100,\\\"healthRevision\\\":\\\"health:1\\\",\\\"lastActiveMs\\\":0,\\\"cooldownUntilMs\\\":0}\"},{\"revision\":2,\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:reserve\",\"sourceRevision\":\"health:1\",\"attemptId\":\"health:reserve:1\",\"expectedRevision\":1,\"evidence\":\"{\\\"version\\\":1,\\\"kind\\\":\\\"damage\\\",\\\"request\\\":{\\\"actorId\\\":\\\"ordinary-player\\\",\\\"source\\\":\\\"health:event\\\",\\\"sourceRevision\\\":\\\"health:1\\\",\\\"attemptId\\\":\\\"ordinary-mountain-town:damage:1\\\",\\\"expectedRevision\\\":2,\\\"evidence\\\":\\\"{\\\\\\\"kind\\\\\\\":\\\\\\\"damage\\\\\\\",\\\\\\\"amount\\\\\\\":7,\\\\\\\"source\\\\\\\":\\\\\\\"mob-ng0d2z-2\\\\\\\",\\\\\\\"activeMs\\\\\\\":2230}\\\"}}\"},\"claim\":\"health-reserve:1\",\"outcome\":\"{\\\"version\\\":1,\\\"kind\\\":\\\"health-reservation\\\",\\\"pending\\\":{\\\"version\\\":1,\\\"kind\\\":\\\"damage\\\",\\\"request\\\":{\\\"actorId\\\":\\\"ordinary-player\\\",\\\"source\\\":\\\"health:event\\\",\\\"sourceRevision\\\":\\\"health:1\\\",\\\"attemptId\\\":\\\"ordinary-mountain-town:damage:1\\\",\\\"expectedRevision\\\":2,\\\"evidence\\\":\\\"{\\\\\\\"kind\\\\\\\":\\\\\\\"damage\\\\\\\",\\\\\\\"amount\\\\\\\":7,\\\\\\\"source\\\\\\\":\\\\\\\"mob-ng0d2z-2\\\\\\\",\\\\\\\"activeMs\\\\\\\":2230}\\\"}}}\"},{\"revision\":3,\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:1\",\"attemptId\":\"ordinary-mountain-town:damage:1\",\"expectedRevision\":2,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":7,\\\"source\\\":\\\"mob-ng0d2z-2\\\",\\\"activeMs\\\":2230}\"},\"claim\":\"ordinary-mountain-town-health:ordinary-mountain-town:damage:1\",\"outcome\":\"{\\\"version\\\":1,\\\"kind\\\":\\\"damage\\\",\\\"healthBefore\\\":100,\\\"healthAfter\\\":93,\\\"healthMax\\\":100,\\\"healthRevision\\\":\\\"health:3\\\",\\\"cooldownUntilMs\\\":2930,\\\"down\\\":false}\"},{\"revision\":4,\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:clear\",\"sourceRevision\":\"health:1\",\"attemptId\":\"health:clear:3\",\"expectedRevision\":3,\"evidence\":\"[\\\"ordinary-player\\\",\\\"health:event\\\",\\\"health:1\\\",\\\"ordinary-mountain-town:damage:1\\\",2,\\\"{\\\\\\\"kind\\\\\\\":\\\\\\\"damage\\\\\\\",\\\\\\\"amount\\\\\\\":7,\\\\\\\"source\\\\\\\":\\\\\\\"mob-ng0d2z-2\\\\\\\",\\\\\\\"activeMs\\\\\\\":2230}\\\"]\"},\"claim\":\"health-clear:3\",\"outcome\":\"{\\\"version\\\":1,\\\"kind\\\":\\\"health-clearance\\\",\\\"pending\\\":{\\\"version\\\":1,\\\"kind\\\":\\\"damage\\\",\\\"request\\\":{\\\"actorId\\\":\\\"ordinary-player\\\",\\\"source\\\":\\\"health:event\\\",\\\"sourceRevision\\\":\\\"health:1\\\",\\\"attemptId\\\":\\\"ordinary-mountain-town:damage:1\\\",\\\"expectedRevision\\\":2,\\\"evidence\\\":\\\"{\\\\\\\"kind\\\\\\\":\\\\\\\"damage\\\\\\\",\\\\\\\"amount\\\\\\\":7,\\\\\\\"source\\\\\\\":\\\\\\\"mob-ng0d2z-2\\\\\\\",\\\\\\\"activeMs\\\\\\\":2230}\\\"}}}\"},{\"revision\":5,\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"civ:village-healer-aid\",\"sourceRevision\":\"health:3\",\"attemptId\":\"5\",\"expectedRevision\":4,\"evidence\":\"{\\\"clinic\\\":\\\"r4:healers-house:mountain:large:02\\\",\\\"sourceVersion\\\":\\\"0e50e37658abcc4e5608e7d36d30504c97c6b6bd647edc08f2e7ca78e36099b0\\\",\\\"healerId\\\":\\\"civ:surface-v1:1417612859:-1:3:mountain-large-healers-house-02:healer\\\",\\\"registrationRevision\\\":1,\\\"placement\\\":\\\"250d8070395444ff729b1412b94fe7966221ddfb8e3bc1483ff7bf6a4893f6a6\\\",\\\"sourceRevision\\\":0,\\\"point\\\":[-435,20,2814]}\"},\"claim\":\"civ:village-healer-aid:5\",\"outcome\":\"{\\\"version\\\":1,\\\"kind\\\":\\\"heal\\\",\\\"healthBefore\\\":93,\\\"healthAfter\\\":100,\\\"healthMax\\\":100,\\\"healthRevision\\\":\\\"health:5\\\",\\\"cooldownUntilMs\\\":2930,\\\"down\\\":false}\"}]}",
+    "glError": 0,
+    "contextLost": false
+  },
+  "verified": true
+}
