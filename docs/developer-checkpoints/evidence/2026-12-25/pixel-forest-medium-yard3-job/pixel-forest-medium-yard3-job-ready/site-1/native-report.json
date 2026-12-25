@@ -1,0 +1,325 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:180:4:4",
+    "classification": "village",
+    "biome": "enchanted-forest",
+    "center": [
+      3415,
+      6,
+      3487
+    ],
+    "radius": 16,
+    "minY": 5,
+    "maxY": 8,
+    "bearingSamples": 23,
+    "surfaceMaterials": [
+      3,
+      403,
+      405
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 192,
+  "villageModuleProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r3:lumberyard:enchanted-forest:medium:3",
+      "sourceVersion": "2d4040939054ae8487c94addb4ab0b4a91c879f8375e80c0ca967098104c3975",
+      "role": "craft",
+      "state": "native-placement",
+      "centers": 0,
+      "attempts": 0,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {},
+      "mountedRefusals": [],
+      "institutionHillRefusals": [
+        {
+          "pose": {
+            "origin": [
+              3392,
+              7,
+              3465
+            ],
+            "turns": 0
+          },
+          "reason": "unknown-tree-provenance",
+          "at": [
+            3396,
+            10,
+            3506
+          ],
+          "owner": null
+        },
+        {
+          "pose": {
+            "origin": [
+              3376,
+              8,
+              3465
+            ],
+            "turns": 0
+          },
+          "reason": "unknown-tree-provenance",
+          "at": [
+            3396,
+            10,
+            3506
+          ],
+          "owner": null
+        },
+        {
+          "pose": {
+            "origin": [
+              3408,
+              7,
+              3465
+            ],
+            "turns": 0
+          },
+          "reason": "unknown-tree-provenance",
+          "at": [
+            3415,
+            8,
+            3496
+          ],
+          "owner": "legacy-landmark"
+        },
+        {
+          "pose": {
+            "origin": [
+              3392,
+              8,
+              3449
+            ],
+            "turns": 0
+          },
+          "reason": "protected-fill",
+          "at": [
+            3439,
+            7,
+            3476
+          ],
+          "owner": "beside archwood"
+        }
+      ],
+      "accepted": {
+        "origin": [
+          3376,
+          8,
+          3449
+        ],
+        "turns": 0,
+        "foundations": 0,
+        "stageSha256": "d46f6fcdbe2c70617aa4a84b05fc1a1f864cd2f544557533f6ead7f51884c982",
+        "mountedEntrances": [
+          {
+            "at": [
+              3397,
+              10,
+              3492
+            ],
+            "facing": "south",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "id": "west-storage",
+              "accessNode": "west"
+            },
+            {
+              "id": "open-cart-court",
+              "accessNode": "center"
+            },
+            {
+              "id": "east-industry",
+              "accessNode": "east"
+            }
+          ],
+          "courses": [
+            {
+              "from": "entry",
+              "to": "center",
+              "positions": 23,
+              "movementTicks": [
+                312,
+                312
+              ]
+            },
+            {
+              "from": "center",
+              "to": "west",
+              "positions": 14,
+              "movementTicks": [
+                187,
+                188
+              ]
+            },
+            {
+              "from": "center",
+              "to": "east",
+              "positions": 27,
+              "movementTicks": [
+                371,
+                371
+              ]
+            }
+          ]
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:180:4:4",
+            "seed": 180,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "village",
+          "plot": {
+            "canonicalId": "r3:lumberyard:enchanted-forest:medium:3",
+            "sourceVersion": "2d4040939054ae8487c94addb4ab0b4a91c879f8375e80c0ca967098104c3975",
+            "origin": [
+              3376,
+              8,
+              3449
+            ],
+            "turns": 0
+          },
+          "contractSha256": "2a7297f5db64722b2fcfda3ca6cdfeef8d58f9dd7beac098f55123a5836f0b3c",
+          "placementSha256": "d46f6fcdbe2c70617aa4a84b05fc1a1f864cd2f544557533f6ead7f51884c982",
+          "mountedImageSha256": "295511730d0525409169f198266f65ef0667c9523d4263cf57343b1a82fcdfd6",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                3397,
+                10,
+                3492
+              ],
+              "facing": "south"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": 3397,
+              "feet": 7,
+              "z": 3497
+            },
+            "approachRoadEnd": {
+              "x": 3397,
+              "feet": 7,
+              "z": 3497
+            },
+            "course": [
+              {
+                "x": 3397,
+                "feet": 7,
+                "z": 3497
+              },
+              {
+                "x": 3397.1,
+                "feet": 7,
+                "z": 3497
+              },
+              {
+                "x": 3397.1,
+                "feet": 7,
+                "z": 3496
+              },
+              {
+                "x": 3397.1,
+                "feet": 7,
+                "z": 3495
+              },
+              {
+                "x": 3397.1,
+                "feet": 8,
+                "z": 3494
+              },
+              {
+                "x": 3397.1,
+                "feet": 9,
+                "z": 3493
+              },
+              {
+                "x": 3397.1,
+                "feet": 10,
+                "z": 3492
+              },
+              {
+                "x": 3397,
+                "feet": 10,
+                "z": 3491
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 144,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "f4c278da454ccb10f5e08347d691ff4a95a2741c0d375a7dc313257048b2db9d"
+        },
+        "institutionRoad": {
+          "end": [
+            3393,
+            7,
+            3497
+          ],
+          "counts": {},
+          "course": [
+            [
+              3397,
+              7,
+              3497
+            ],
+            [
+              3396,
+              7,
+              3497
+            ],
+            [
+              3395,
+              7,
+              3497
+            ],
+            [
+              3394,
+              7,
+              3497
+            ],
+            [
+              3393,
+              7,
+              3497
+            ]
+          ],
+          "retainedStart": null
+        },
+        "pavedStageSha256": "f4c278da454ccb10f5e08347d691ff4a95a2741c0d375a7dc313257048b2db9d"
+      }
+    }
+  ],
+  "worldMilliseconds": 15452,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 69891
+}
