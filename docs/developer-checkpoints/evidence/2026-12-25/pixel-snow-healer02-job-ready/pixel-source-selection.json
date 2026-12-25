@@ -1,0 +1,124 @@
+{
+  "data": {
+    "source": "r4:healers-house:snow:medium:02",
+    "version": "df4116577de85d53d7a2f8f6137a7b0251c67001fa338e3052737b5ade8c7d34",
+    "waitingRoom": "waiting-0",
+    "treatmentRoom": "treatment-1",
+    "patient": [
+      11,
+      2,
+      12
+    ],
+    "course": [
+      [
+        12.5,
+        2,
+        5.5
+      ],
+      [
+        12.5,
+        2,
+        6.5
+      ],
+      [
+        12.5,
+        2,
+        7.5
+      ],
+      [
+        12.5,
+        2,
+        8.5
+      ],
+      [
+        12.5,
+        2,
+        9.5
+      ],
+      [
+        12.5,
+        2,
+        10.5
+      ],
+      [
+        12.5,
+        2,
+        11.5
+      ],
+      [
+        12.5,
+        2,
+        12.5
+      ],
+      [
+        11.5,
+        2,
+        12.5
+      ],
+      [
+        10.5,
+        2,
+        12.5
+      ]
+    ],
+    "sites": [
+      {
+        "id": "S1",
+        "seed": 1417612859,
+        "region": [
+          -1,
+          -4
+        ],
+        "center": [
+          -387,
+          -2706
+        ],
+        "donor": "DuetCivic-snow-medium-02-Site1-pair.json"
+      },
+      {
+        "id": "S2",
+        "seed": 167826651,
+        "region": [
+          4,
+          2
+        ],
+        "center": [
+          3453,
+          1918
+        ],
+        "donor": "DuetCivic-snow-medium-02-independent-Site1-pair.json"
+      }
+    ]
+  },
+  "answer": {
+    "source": "r4:healers-house:snow:medium:02",
+    "version": "df4116577de85d53d7a2f8f6137a7b0251c67001fa338e3052737b5ade8c7d34",
+    "waitingRoom": "waiting-0",
+    "treatmentRoom": "treatment-1",
+    "patient": [
+      11,
+      2,
+      12
+    ],
+    "siteOrder": [
+      "S1",
+      "S2"
+    ]
+  },
+  "chosen": {
+    "id": "S1",
+    "seed": 1417612859,
+    "region": [
+      -1,
+      -4
+    ],
+    "center": [
+      -387,
+      -2706
+    ],
+    "donor": "DuetCivic-snow-medium-02-Site1-pair.json"
+  },
+  "admitted": false,
+  "independentPixelCredit": false,
+  "startedUTC": "2026-12-24T23:56:14.654Z"
+}

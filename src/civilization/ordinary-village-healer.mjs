@@ -33,6 +33,113 @@ const freeze = value => Array.isArray(value) ? Object.freeze(value.map(freeze)) 
  * placement contract for the row; it stays null until the owner pins it, and every reader refuses null.
  */
 export const ordinaryVillageHealerSources = freeze([{
+  "canonicalId": "r4:healers-house:snow:medium:02",
+  "sourceVersion": "df4116577de85d53d7a2f8f6137a7b0251c67001fa338e3052737b5ade8c7d34",
+  "biome": "snow",
+  "size": "medium",
+  "key": "snow-medium-healers-house-02",
+  "building": "Snow Medium Village Healer's House 02",
+  "displayName": "Village Healer",
+  "placementContractSha256": "1b4d960881fa9be7a4ed3cca84a95a5b938cfbb5d84e183d320bc5ffe71ec5c9",
+  "station": {
+    "waitingRoom": "waiting-0",
+    "treatmentRoom": "treatment-1",
+    "level": 2,
+    "floor": 4,
+    "course": [
+      [
+        12.5,
+        2,
+        5.5
+      ],
+      [
+        12.5,
+        2,
+        6.5
+      ],
+      [
+        12.5,
+        2,
+        7.5
+      ],
+      [
+        12.5,
+        2,
+        8.5
+      ],
+      [
+        12.5,
+        2,
+        9.5
+      ],
+      [
+        12.5,
+        2,
+        10.5
+      ],
+      [
+        12.5,
+        2,
+        11.5
+      ],
+      [
+        12.5,
+        2,
+        12.5
+      ],
+      [
+        11.5,
+        2,
+        12.5
+      ],
+      [
+        10.5,
+        2,
+        12.5
+      ]
+    ],
+    "patient": [
+      11,
+      2,
+      12
+    ],
+    "extents": {
+      "x": 32,
+      "z": 29
+    },
+    "entrance": {
+      "at": [
+        12,
+        2,
+        1
+      ],
+      "facing": "north"
+    },
+    "entry": [
+      [
+        12,
+        1
+      ],
+      [
+        12,
+        2
+      ],
+      [
+        12,
+        3
+      ],
+      [
+        12,
+        4
+      ],
+      [
+        12,
+        5
+      ]
+    ],
+    "doorway": null
+  }
+},{
   "canonicalId": "r4:healers-house:enchanted-forest:small:02",
   "sourceVersion": "3dee72f13f8af4f7a96e80d9ef2f4bca3a3416f493196df0ade7a9cc911ca187",
   "biome": "enchanted-forest",

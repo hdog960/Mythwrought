@@ -1,0 +1,355 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1417612859,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1417612859:-1:-4",
+    "classification": "village",
+    "biome": "snow",
+    "center": [
+      -384,
+      10,
+      -2688
+    ],
+    "radius": 16,
+    "minY": 7,
+    "maxY": 10,
+    "bearingSamples": 24,
+    "surfaceMaterials": [
+      272
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 70,
+  "terrainCenter": [
+    -387,
+    -2706
+  ],
+  "villageInstitutionProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r4:healers-house:snow:medium:02",
+      "sourceVersion": "df4116577de85d53d7a2f8f6137a7b0251c67001fa338e3052737b5ade8c7d34",
+      "role": "optional-institution",
+      "state": "native-placement",
+      "centers": 0,
+      "attempts": 0,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {},
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          -403,
+          10,
+          -2720
+        ],
+        "turns": 0,
+        "foundations": 0,
+        "stageSha256": "73b07e6dbfbdc22f72dc9045d288df1404ced25141647d62acec54a63cf8a146",
+        "mountedEntrances": [
+          {
+            "at": [
+              -391,
+              12,
+              -2719
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "kind": "waiting",
+              "entranceToRoom": 5,
+              "forward": 5,
+              "reverse": 5
+            },
+            {
+              "kind": "treatment",
+              "entranceToRoom": 14,
+              "forward": 14,
+              "reverse": 14
+            },
+            {
+              "kind": "recovery",
+              "entranceToRoom": 23,
+              "forward": 23,
+              "reverse": 23
+            },
+            {
+              "kind": "dispensary",
+              "entranceToRoom": 21,
+              "forward": 21,
+              "reverse": 21
+            }
+          ],
+          "fixtures": [
+            {
+              "at": [
+                -388,
+                13,
+                -2717
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -380,
+                13,
+                -2715
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -381,
+                13,
+                -2714
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -384,
+                13,
+                -2713
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -400,
+                13,
+                -2711
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -401,
+                13,
+                -2708
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -400,
+                13,
+                -2705
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -399,
+                13,
+                -2703
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -389,
+                13,
+                -2702
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -378,
+                13,
+                -2702
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -391,
+                13,
+                -2701
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -394,
+                12,
+                -2710
+              ],
+              "id": 171
+            },
+            {
+              "at": [
+                -389,
+                12,
+                -2706
+              ],
+              "id": 172
+            }
+          ]
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:1417612859:-1:-4",
+            "seed": 1417612859,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "village",
+          "plot": {
+            "canonicalId": "r4:healers-house:snow:medium:02",
+            "sourceVersion": "df4116577de85d53d7a2f8f6137a7b0251c67001fa338e3052737b5ade8c7d34",
+            "origin": [
+              -403,
+              10,
+              -2720
+            ],
+            "turns": 0
+          },
+          "contractSha256": "1b4d960881fa9be7a4ed3cca84a95a5b938cfbb5d84e183d320bc5ffe71ec5c9",
+          "placementSha256": "73b07e6dbfbdc22f72dc9045d288df1404ced25141647d62acec54a63cf8a146",
+          "mountedImageSha256": "2ad75be291d8d811d214dc465f5737fdf3b3768409b1e942b66bd4f0a7f8f45a",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                -391,
+                12,
+                -2719
+              ],
+              "facing": "north"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": -391,
+              "feet": 11,
+              "z": -2724
+            },
+            "approachRoadEnd": {
+              "x": -391,
+              "feet": 11,
+              "z": -2724
+            },
+            "course": [
+              {
+                "x": -391,
+                "feet": 11,
+                "z": -2724
+              },
+              {
+                "x": -390.9,
+                "feet": 11,
+                "z": -2724
+              },
+              {
+                "x": -390.9,
+                "feet": 10,
+                "z": -2723
+              },
+              {
+                "x": -390.9,
+                "feet": 9,
+                "z": -2722
+              },
+              {
+                "x": -390.9,
+                "feet": 10,
+                "z": -2721
+              },
+              {
+                "x": -390.9,
+                "feet": 11,
+                "z": -2720
+              },
+              {
+                "x": -390.9,
+                "feet": 12,
+                "z": -2719
+              },
+              {
+                "x": -391,
+                "feet": 12,
+                "z": -2718
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 125,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 148,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "dc91947d5165c96b69879a3d4b65a7d476398e1e7b439075a5225708120ea72e"
+        },
+        "institutionRoad": {
+          "end": [
+            -395,
+            10,
+            -2724
+          ],
+          "counts": {},
+          "course": [
+            [
+              -391,
+              11,
+              -2724
+            ],
+            [
+              -392,
+              11,
+              -2724
+            ],
+            [
+              -393,
+              11,
+              -2724
+            ],
+            [
+              -394,
+              10,
+              -2724
+            ],
+            [
+              -395,
+              10,
+              -2724
+            ]
+          ],
+          "retainedStart": null
+        },
+        "pavedStageSha256": "dc91947d5165c96b69879a3d4b65a7d476398e1e7b439075a5225708120ea72e"
+      }
+    }
+  ],
+  "worldMilliseconds": 4029,
+  "sourcePlacementStage": {
+    "scope": {
+      "site": "civ:surface-v1:1417612859:-1:-4",
+      "seed": 1417612859,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "archiveSha256": "79f9f68559e9b23821ba8e22fec28e534f8b9c3b8c613ce47a0a968025840832",
+    "slot": "before"
+  },
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 14183
+}
