@@ -72,7 +72,7 @@ test('the exact original is the Alpha Snow large watchtower with one turn-0 modu
   assert.deepEqual([tower.id, tower.type, tower.biome, tower.size], [source.canonicalId, 'watchtower', 'snow', 'large']);
   assert.equal(source.sourceVersion, version);
   assert.deepEqual(alphaBuildingScope.originals.find(row => row[0] === tower.id).slice(0, 3), [tower.id, version, 'alpha']);
-  assert.equal(admissions.find(row => row.canonicalId === tower.id), undefined, 'Not cataloged: the pool row only');
+  assert.equal(admissions.find(row => row.canonicalId === tower.id)?.sourceVersion, version, 'Cataloged exact Snow large source');
   const placement = originalModulePlacement(tower, version, 'snow');
   assert.deepEqual([placement.dimensions, placement.orientations, placement.entrances, placement.foundations.length],
     [[24, 24, 30], [0], [{ at: [11, 2, 29], facing: 'south', road: true }], 720]);
@@ -193,3 +193,14 @@ test('only an ordinary Town with the exact Snow large candidate row opens the lo
   ]) assert.equal(await openPlacedWatchtowerLookout(ports, disposableReceipts(plots, at), plots, catalogOf(tower, entry)), null);
 });
 
+ 
+test('exact registered Snow Town watchtower may use natural hill without authorizing foreign structures', async()=>{
+ const {authorizeOrdinaryInstitutionHill}=await import('../src/civilization/ordinary-theater-hill.mjs');
+ const {originalModulePlacement:contractFor}=await import('../src/civilization/original-module-placement-contract.mjs');
+ const c=contractFor(tower,version,'snow'),s={id:'civ:surface-v1:-1828312652:0:-1',classification:'town',biome:'snow'};
+ assert.ok(await authorizeOrdinaryInstitutionHill(s,tower,c));
+ assert.equal(await authorizeOrdinaryInstitutionHill({...s,classification:'city'},tower,c),null);
+ assert.equal(await authorizeOrdinaryInstitutionHill({...s,biome:'mountain'},tower,c),null);
+ assert.equal(await authorizeOrdinaryInstitutionHill(s,tower,{...c,sourceVersion:'0'.repeat(64)}),null);
+ assert.equal(await authorizeOrdinaryInstitutionHill(s,{...tower,modules:[]},c),null);
+});

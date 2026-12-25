@@ -2,43 +2,43 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 447,
+  "priorProductionVersions": 448,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r3:watchtower:mountain:large:1",
-      "sourceVersion": "222c7e43698583b06cccb7cddf0b3485dfe0671a2756d6ec97a8857c097fd261",
+      "canonicalId": "r3:watchtower:snow:large:1",
+      "sourceVersion": "7451a2f5f4b827dce39c9e4cc2b1e5d50cde97fdeff1f7a63e8295548cffa5a5",
       "role": "watchtower-lookout",
-      "placementContractSha256": "5b31060449a0c7deb2c3b3ec18b5fbb751cc2a6818b9cf7393f3dc7d593f9ee2",
-      "prefabDependenciesSha256": "7a1a7a242b2cf71ecd9dd095cf6836b85a58bdb73cd47b40fd92862f959217c7",
+      "placementContractSha256": "23998f36e0cd75630f17e5ce1a44e93cb99a8d968dbb2df9428e9820d007fe27",
+      "prefabDependenciesSha256": "3b8800419638b224fbee74f56ba6daafb3b8afda4f657fd0a4f9e9ab4336b434",
       "source": {
         "path": "src/building-pool/roadmap-3b/legacy-watchtowers.mjs",
         "blob": "2d4e1c7161072717009023cda132208bc9ea2234"
       },
-      "biome": "mountain",
+      "biome": "snow",
       "classes": [
         "town"
       ],
-      "native": "sha256:fbb991347c95c4a1aeebe6c7f1a3d6007ae3e2e752e85bd77f29f72b7cf5fdbd#r3:watchtower:mountain:large:1",
-      "originalVisual": "sha256:fbb991347c95c4a1aeebe6c7f1a3d6007ae3e2e752e85bd77f29f72b7cf5fdbd#r3:watchtower:mountain:large:1",
-      "functional": "sha256:914e27ec859977f9328a4b032f3e8730f8fdf549bff48fd2b31e4c39572e9edf#r3:watchtower:mountain:large:1",
-      "placementReceipt": "sha256:62f753ea72f349cf1c1ca2d91fff9965af2401f287c48e90eb1d51d0706c7a08#r3:watchtower:mountain:large:1",
-      "prefabQualificationReceiptSha256": "387ad60b5a214b12e56cfa0e8e4c3654f570e9bc781e9e61703fe3912dc0fe92",
+      "native": "sha256:8d9f63ce838cf122f0fb4e5580a95e2a9ae83bb9b00f5b5a111cf2e4af275db2#r3:watchtower:snow:large:1",
+      "originalVisual": "sha256:8d9f63ce838cf122f0fb4e5580a95e2a9ae83bb9b00f5b5a111cf2e4af275db2#r3:watchtower:snow:large:1",
+      "functional": "sha256:b79430f93a13609359b4c3d0a5542c2be4bd5fd663b388b1f28c52e0bb2774b9#r3:watchtower:snow:large:1",
+      "placementReceipt": "sha256:8aa9b1f62a14a1e4dbe0a0ef805cf5d17f3587b5073b5c90cd6de1495a305e2c#r3:watchtower:snow:large:1",
+      "prefabQualificationReceiptSha256": "9ee03f0be5776a5728b12fe9fb386b2f7a1c7123ac549af1aeac801068f8c2aa",
       "siteQualificationReceiptsSha256": [
-        "62f753ea72f349cf1c1ca2d91fff9965af2401f287c48e90eb1d51d0706c7a08",
-        "90a7009866e81604a447db06426d4140beade3c5e87c9dd387c563ae104daab1"
+        "8aa9b1f62a14a1e4dbe0a0ef805cf5d17f3587b5073b5c90cd6de1495a305e2c",
+        "1e75bc623b9415f90248d73005b147f54d271ae54e56b5ec979508517a4597e6"
       ],
       "staffedJobEvidenceSha256": [
-        "914e27ec859977f9328a4b032f3e8730f8fdf549bff48fd2b31e4c39572e9edf",
-        "aebb343e08c588e5ac83e755a8a56316924eb58c115480a5baa1dca53d3cd373",
-        "affa143a89930e4d3b1747ab12c813f6deb5abbfd3cbe5df665614a9c119c843",
-        "909431c4bd09a576ec430932b31870044e89e68fe98da50ee19ff9dae5823aca",
-        "9e75aa55efa9951709d79083678f5c969f6cb3b163909daf87a9131c385b2886",
-        "26556c73750c0e7833c27ef13faf3aac4eb00a492e6d99b0cbeba7f13ed5c69d",
-        "67035200c6039a312fa46fb504a12198088957d6fa31a3ffc014058181388d55",
-        "affa143a89930e4d3b1747ab12c813f6deb5abbfd3cbe5df665614a9c119c843",
-        "9e46927c1a440c098778f6beb81c2ff74d0d3fe21f460ff654251a7bddef6813",
-        "e7525c7092d51b2b942aa8a58a12d997abfa88e5a5bba9264a2e4e6aeed0290e"
+        "b79430f93a13609359b4c3d0a5542c2be4bd5fd663b388b1f28c52e0bb2774b9",
+        "b5fe89c1f3877e609959a2069fe1f303f110cf46f5267aff11936077dc7f60f6",
+        "e6c0e3e86a3a30778216c512f640408b63ee164fdca46c727b2d7962426d182a",
+        "eab8bf2f47e9ba8627bba2c4f331830e7e9f0b9bf3ec4dfdc931878a1f8a4ec0",
+        "47ba8f31cb24a8da979c10e0f0b6e516bb5a6c346a5bd6e7fcae5093d1df0909",
+        "85610e32e58fac99fdcba7c271ac174e7fd5140aca34abe57bb29fbd773bfb71",
+        "232337ed131f80dec30f3665c6d445f45210d8828a1edefcbb40df68ec763361",
+        "e6c0e3e86a3a30778216c512f640408b63ee164fdca46c727b2d7962426d182a",
+        "2b8c52d0a170181c131f6a4a83ff3f0a565738da77a13d924c09d532719759dd",
+        "cd3fb25edb5ae425f08107588872bc75afe4cb21e29ad90c941a55f26c6a591e"
       ]
     }
   ]
