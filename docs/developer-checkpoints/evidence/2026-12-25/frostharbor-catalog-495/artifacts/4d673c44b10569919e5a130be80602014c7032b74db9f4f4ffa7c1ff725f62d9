@@ -1,0 +1,1354 @@
+{
+ "scope": {
+  "site": "civ:surface-v1:27051:2:9",
+  "seed": 27051,
+  "generator": "mythwrought-world-ascension-v120"
+ },
+ "plot": {
+  "canonicalId": "r1:inn:snow:large:002",
+  "sourceVersion": "5f39efb676405ffdefa3151ca45dc89b28f81bf72495dee26fcb6341e489bcbf",
+  "origin": [
+   1985,
+   9,
+   7285
+  ],
+  "turns": 0
+ },
+ "source": "r1:inn:snow:large:002",
+ "sourceVersion": "5f39efb676405ffdefa3151ca45dc89b28f81bf72495dee26fcb6341e489bcbf",
+ "pairSha256": "f84c985c411d62aa3a0a33d9d9e8401363e84f859076e92c5674e2a4c90eca79",
+ "manifestSha256": "b7e05b18ca3d32363c4bc62434cf6705364a910839af5e198772130af425601b",
+ "nativeSha256": "4ebda482c0374868f083dfb0b425b6e20f37d685aa5ca931089cb13e5f792e14",
+ "native": {
+  "workers": [
+   {
+    "contract": {
+     "key": "frostharbor",
+     "canonicalId": "r1:inn:snow:large:002",
+     "sourceVersion": "5f39efb676405ffdefa3151ca45dc89b28f81bf72495dee26fcb6341e489bcbf",
+     "turns": 0,
+     "settlement": "town",
+     "placementContractSha256": "f157f0d15bbb4d865e1b139161f33defe7d75d516d055924a724d47932e6496c",
+     "extents": {
+      "x": 95,
+      "z": 84
+     },
+     "label": "Frostharbor Three-Pier Aurora Inn",
+     "building": "Frostharbor Three-Pier Aurora Inn",
+     "displayName": "Frostharbor Three-Pier Aurora Inn Innkeeper",
+     "occupation": "innkeeper",
+     "floor": 4,
+     "publicCell": [
+      50,
+      1,
+      11
+     ],
+     "route": [
+      [
+       51,
+       1,
+       13
+      ],
+      [
+       50,
+       1,
+       13
+      ]
+     ],
+     "publicShift": 0,
+     "fixture": {
+      "at": [
+       50,
+       1,
+       12
+      ],
+      "asset": "pack4:059",
+      "orientation": 0,
+      "numericId": 172
+     },
+     "intents": {
+      "travel": [
+       "walk-to-guest-reception",
+       "walk-to-arrival-hall"
+      ],
+      "rest": [
+       "staff-guest-reception",
+       "attend-arrival-hall"
+      ]
+     },
+     "rooms": [
+      {
+       "id": "south-keelhouse-hearth",
+       "label": "South keelhouse room",
+       "bed": [
+        50,
+        1,
+        75
+       ],
+       "stance": [
+        49.5,
+        1,
+        75.5
+       ],
+       "variant": "wanderer-quilt",
+       "rotation": 0
+      },
+      {
+       "id": "southern-lantern-guest-wing",
+       "label": "Southern lantern guest wing",
+       "bed": [
+        29,
+        1,
+        68
+       ],
+       "stance": [
+        28.5,
+        1,
+        68.5
+       ],
+       "variant": "wanderer-quilt",
+       "rotation": 0
+      },
+      {
+       "id": "deep-snow-guest-suites",
+       "label": "Deep snow guest suite",
+       "bed": [
+        58,
+        1,
+        69
+       ],
+       "stance": [
+        57.5,
+        1,
+        69.5
+       ],
+       "variant": "wanderer-quilt",
+       "rotation": 0
+      },
+      {
+       "id": "east-steam-springs-lounge",
+       "label": "East steam springs lounge",
+       "bed": [
+        76,
+        1,
+        69
+       ],
+       "stance": [
+        75.5,
+        1,
+        69.5
+       ],
+       "variant": "wanderer-quilt",
+       "rotation": 0
+      }
+     ]
+    },
+    "route": [
+     [
+      2036.5,
+      10,
+      7298.5
+     ],
+     [
+      2035.5,
+      10,
+      7298.5
+     ]
+    ],
+    "publicCell": [
+     2035,
+     10,
+     7296
+    ]
+   }
+  ],
+  "rooms": {
+   "policy": {
+    "currencyRef": "adventure:coin",
+    "revision": "civ:lodging:v1",
+    "tariff": 120,
+    "bedAsset": "pack5:082",
+    "key": "frostharbor",
+    "canonicalId": "r1:inn:snow:large:002",
+    "sourceVersion": "5f39efb676405ffdefa3151ca45dc89b28f81bf72495dee26fcb6341e489bcbf",
+    "turns": 0,
+    "settlement": "town",
+    "placementContractSha256": "f157f0d15bbb4d865e1b139161f33defe7d75d516d055924a724d47932e6496c",
+    "extents": {
+     "x": 95,
+     "z": 84
+    },
+    "label": "Frostharbor Three-Pier Aurora Inn",
+    "building": "Frostharbor Three-Pier Aurora Inn",
+    "displayName": "Frostharbor Three-Pier Aurora Inn Innkeeper",
+    "occupation": "innkeeper",
+    "floor": 4,
+    "publicCell": [
+     50,
+     1,
+     11
+    ],
+    "route": [
+     [
+      51,
+      1,
+      13
+     ],
+     [
+      50,
+      1,
+      13
+     ]
+    ],
+    "publicShift": 0,
+    "fixture": {
+     "at": [
+      50,
+      1,
+      12
+     ],
+     "asset": "pack4:059",
+     "orientation": 0,
+     "numericId": 172
+    },
+    "intents": {
+     "travel": [
+      "walk-to-guest-reception",
+      "walk-to-arrival-hall"
+     ],
+     "rest": [
+      "staff-guest-reception",
+      "attend-arrival-hall"
+     ]
+    },
+    "rooms": [
+     {
+      "id": "south-keelhouse-hearth",
+      "label": "South keelhouse room",
+      "bed": [
+       50,
+       1,
+       75
+      ],
+      "stance": [
+       49.5,
+       1,
+       75.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+     },
+     {
+      "id": "southern-lantern-guest-wing",
+      "label": "Southern lantern guest wing",
+      "bed": [
+       29,
+       1,
+       68
+      ],
+      "stance": [
+       28.5,
+       1,
+       68.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+     },
+     {
+      "id": "deep-snow-guest-suites",
+      "label": "Deep snow guest suite",
+      "bed": [
+       58,
+       1,
+       69
+      ],
+      "stance": [
+       57.5,
+       1,
+       69.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+     },
+     {
+      "id": "east-steam-springs-lounge",
+      "label": "East steam springs lounge",
+      "bed": [
+       76,
+       1,
+       69
+      ],
+      "stance": [
+       75.5,
+       1,
+       69.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+     }
+    ]
+   },
+   "rooms": [
+    {
+     "id": "south-keelhouse-hearth",
+     "label": "South keelhouse room",
+     "bed": [
+      2035,
+      10,
+      7360
+     ],
+     "stance": [
+      2034.5,
+      10,
+      7360.5
+     ],
+     "variant": "wanderer-quilt",
+     "rotation": 0
+    },
+    {
+     "id": "southern-lantern-guest-wing",
+     "label": "Southern lantern guest wing",
+     "bed": [
+      2014,
+      10,
+      7353
+     ],
+     "stance": [
+      2013.5,
+      10,
+      7353.5
+     ],
+     "variant": "wanderer-quilt",
+     "rotation": 0
+    },
+    {
+     "id": "deep-snow-guest-suites",
+     "label": "Deep snow guest suite",
+     "bed": [
+      2043,
+      10,
+      7354
+     ],
+     "stance": [
+      2042.5,
+      10,
+      7354.5
+     ],
+     "variant": "wanderer-quilt",
+     "rotation": 0
+    },
+    {
+     "id": "east-steam-springs-lounge",
+     "label": "East steam springs lounge",
+     "bed": [
+      2061,
+      10,
+      7354
+     ],
+     "stance": [
+      2060.5,
+      10,
+      7354.5
+     ],
+     "variant": "wanderer-quilt",
+     "rotation": 0
+    }
+   ]
+  }
+ },
+ "role": {
+  "key": "frostharbor",
+  "canonicalId": "r1:inn:snow:large:002",
+  "sourceVersion": "5f39efb676405ffdefa3151ca45dc89b28f81bf72495dee26fcb6341e489bcbf",
+  "turns": 0,
+  "settlement": "town",
+  "placementContractSha256": "f157f0d15bbb4d865e1b139161f33defe7d75d516d055924a724d47932e6496c",
+  "extents": {
+   "x": 95,
+   "z": 84
+  },
+  "label": "Frostharbor Three-Pier Aurora Inn",
+  "building": "Frostharbor Three-Pier Aurora Inn",
+  "displayName": "Frostharbor Three-Pier Aurora Inn Innkeeper",
+  "occupation": "innkeeper",
+  "floor": 4,
+  "publicCell": [
+   50,
+   1,
+   11
+  ],
+  "route": [
+   [
+    51,
+    1,
+    13
+   ],
+   [
+    50,
+    1,
+    13
+   ]
+  ],
+  "publicShift": 0,
+  "fixture": {
+   "at": [
+    50,
+    1,
+    12
+   ],
+   "asset": "pack4:059",
+   "orientation": 0,
+   "numericId": 172
+  },
+  "intents": {
+   "travel": [
+    "walk-to-guest-reception",
+    "walk-to-arrival-hall"
+   ],
+   "rest": [
+    "staff-guest-reception",
+    "attend-arrival-hall"
+   ]
+  },
+  "rooms": [
+   {
+    "id": "south-keelhouse-hearth",
+    "label": "South keelhouse room",
+    "bed": [
+     50,
+     1,
+     75
+    ],
+    "stance": [
+     49.5,
+     1,
+     75.5
+    ],
+    "variant": "wanderer-quilt",
+    "rotation": 0
+   },
+   {
+    "id": "southern-lantern-guest-wing",
+    "label": "Southern lantern guest wing",
+    "bed": [
+     29,
+     1,
+     68
+    ],
+    "stance": [
+     28.5,
+     1,
+     68.5
+    ],
+    "variant": "wanderer-quilt",
+    "rotation": 0
+   },
+   {
+    "id": "deep-snow-guest-suites",
+    "label": "Deep snow guest suite",
+    "bed": [
+     58,
+     1,
+     69
+    ],
+    "stance": [
+     57.5,
+     1,
+     69.5
+    ],
+    "variant": "wanderer-quilt",
+    "rotation": 0
+   },
+   {
+    "id": "east-steam-springs-lounge",
+    "label": "East steam springs lounge",
+    "bed": [
+     76,
+     1,
+     69
+    ],
+    "stance": [
+     75.5,
+     1,
+     69.5
+    ],
+    "variant": "wanderer-quilt",
+    "rotation": 0
+   }
+  ]
+ },
+ "steps": [
+  {
+   "message": "exact sealed inn, paved street, desk and guest beds opened by the installed game",
+   "seconds": 24.917
+  },
+  {
+   "message": "the guest walked from the paved road through the front door toward the desk",
+   "seconds": 33.048
+  },
+  {
+   "message": "the innkeeper worked a whole shift and rented the south keelhouse room for 120 coins",
+   "seconds": 51.411
+  },
+  {
+   "message": "the guest walked on, was refused in the southern lantern guest wing, and rested once in the paid room",
+   "seconds": 80.319
+  },
+  {
+   "message": "the normal Settings Save kept the payment, the used stay and the innkeeper",
+   "seconds": 83.851
+  },
+  {
+   "message": "a separate offline start recovered the same innkeeper, payment, used stay, desk, beds and road",
+   "seconds": 93.78
+  }
+ ],
+ "errors": [],
+ "pictures": {
+  "exterior.png": {
+   "frame": 61,
+   "n": 4,
+   "reason": "capture-for-review",
+   "drawnInView": 2,
+   "pack5Pending": 0
+  },
+  "counter.png": {
+   "frame": 1449,
+   "n": 4,
+   "reason": "capture-for-review",
+   "drawnInView": 4,
+   "pack5Pending": 0
+  },
+  "interior.png": {
+   "frame": 2992,
+   "n": 4,
+   "reason": "capture-for-review",
+   "drawnInView": 4,
+   "pack5Pending": 0
+  },
+  "cold-counter.png": {
+   "frame": 52,
+   "n": 4,
+   "reason": "capture-for-review",
+   "drawnInView": 4,
+   "pack5Pending": 0
+  }
+ },
+ "candidateOnly": true,
+ "installed": true,
+ "admitted": false,
+ "warmOwners": {
+  "receipt": {
+   "placementSha256": "3025a219a7d3c3acdc8152b45a332fb51433f8801cd848b4e1d9781d1f242d74",
+   "pavedStageSha256": "d5456643b73582d023601ae06b848281cfa11aa1e6833a54698c4e46ffd34860",
+   "plots": [
+    {
+     "canonicalId": "r1:inn:snow:large:002",
+     "sourceVersion": "5f39efb676405ffdefa3151ca45dc89b28f81bf72495dee26fcb6341e489bcbf",
+     "origin": [
+      1985,
+      9,
+      7285
+     ],
+     "turns": 0
+    }
+   ]
+  },
+  "road": [
+   71,
+   71
+  ],
+  "desk": {
+   "at": [
+    2035,
+    10,
+    7297
+   ],
+   "numericId": 172,
+   "asset": "pack4:059",
+   "sourcePack": 4,
+   "orientation": 0,
+   "variant": null,
+   "supportAt": null,
+   "supports": [
+    [
+     2035,
+     9,
+     7297
+    ]
+   ],
+   "shape": {
+    "symbol": "pack4:059",
+    "sourcePack": 4,
+    "numericId": 172,
+    "orientation": 0,
+    "variant": null,
+    "visibleBoxes": [
+     [
+      0.085,
+      0.72,
+      0.095,
+      0.915,
+      0.79,
+      0.905
+     ],
+     [
+      0.09,
+      0.79,
+      0.1,
+      0.91,
+      0.816,
+      0.3
+     ],
+     [
+      0.09,
+      0.79,
+      0.7,
+      0.91,
+      0.816,
+      0.9
+     ],
+     [
+      0.1,
+      0.79,
+      0.31,
+      0.89,
+      0.816,
+      0.69
+     ],
+     [
+      0.09,
+      0.655,
+      0.09,
+      0.91,
+      0.723,
+      0.18
+     ],
+     [
+      0.09,
+      0.655,
+      0.82,
+      0.91,
+      0.723,
+      0.91
+     ],
+     [
+      0.09,
+      0.655,
+      0.18,
+      0.18,
+      0.723,
+      0.82
+     ],
+     [
+      0.82,
+      0.655,
+      0.18,
+      0.91,
+      0.723,
+      0.82
+     ],
+     [
+      0.15,
+      0,
+      0.15,
+      0.23,
+      0.72,
+      0.23
+     ],
+     [
+      0.135,
+      0.09,
+      0.135,
+      0.245,
+      0.155,
+      0.245
+     ],
+     [
+      0.15,
+      0,
+      0.77,
+      0.23,
+      0.72,
+      0.85
+     ],
+     [
+      0.135,
+      0.09,
+      0.755,
+      0.245,
+      0.155,
+      0.865
+     ],
+     [
+      0.77,
+      0,
+      0.15,
+      0.85,
+      0.72,
+      0.23
+     ],
+     [
+      0.755,
+      0.09,
+      0.135,
+      0.865,
+      0.155,
+      0.245
+     ],
+     [
+      0.77,
+      0,
+      0.77,
+      0.85,
+      0.72,
+      0.85
+     ],
+     [
+      0.755,
+      0.09,
+      0.755,
+      0.865,
+      0.155,
+      0.865
+     ],
+     [
+      0.23,
+      0.46,
+      0.2,
+      0.77,
+      0.51,
+      0.28
+     ],
+     [
+      0.23,
+      0.46,
+      0.72,
+      0.77,
+      0.51,
+      0.8
+     ],
+     [
+      0.47,
+      0.74,
+      0.46,
+      0.53,
+      0.835,
+      0.54
+     ]
+    ],
+    "selectionBoxes": [
+     [
+      0.085,
+      0.72,
+      0.095,
+      0.915,
+      0.79,
+      0.905
+     ],
+     [
+      0.09,
+      0.79,
+      0.1,
+      0.91,
+      0.816,
+      0.3
+     ],
+     [
+      0.09,
+      0.79,
+      0.7,
+      0.91,
+      0.816,
+      0.9
+     ],
+     [
+      0.1,
+      0.79,
+      0.31,
+      0.89,
+      0.816,
+      0.69
+     ],
+     [
+      0.09,
+      0.655,
+      0.09,
+      0.91,
+      0.723,
+      0.18
+     ],
+     [
+      0.09,
+      0.655,
+      0.82,
+      0.91,
+      0.723,
+      0.91
+     ],
+     [
+      0.09,
+      0.655,
+      0.18,
+      0.18,
+      0.723,
+      0.82
+     ],
+     [
+      0.82,
+      0.655,
+      0.18,
+      0.91,
+      0.723,
+      0.82
+     ],
+     [
+      0.15,
+      0,
+      0.15,
+      0.23,
+      0.72,
+      0.23
+     ],
+     [
+      0.135,
+      0.09,
+      0.135,
+      0.245,
+      0.155,
+      0.245
+     ],
+     [
+      0.15,
+      0,
+      0.77,
+      0.23,
+      0.72,
+      0.85
+     ],
+     [
+      0.135,
+      0.09,
+      0.755,
+      0.245,
+      0.155,
+      0.865
+     ],
+     [
+      0.77,
+      0,
+      0.15,
+      0.85,
+      0.72,
+      0.23
+     ],
+     [
+      0.755,
+      0.09,
+      0.135,
+      0.865,
+      0.155,
+      0.245
+     ],
+     [
+      0.77,
+      0,
+      0.77,
+      0.85,
+      0.72,
+      0.85
+     ],
+     [
+      0.755,
+      0.09,
+      0.755,
+      0.865,
+      0.155,
+      0.865
+     ],
+     [
+      0.23,
+      0.46,
+      0.2,
+      0.77,
+      0.51,
+      0.28
+     ],
+     [
+      0.23,
+      0.46,
+      0.72,
+      0.77,
+      0.51,
+      0.8
+     ],
+     [
+      0.47,
+      0.74,
+      0.46,
+      0.53,
+      0.835,
+      0.54
+     ]
+    ],
+    "collisionBoxes": [
+     [
+      0.085,
+      0.72,
+      0.095,
+      0.915,
+      0.79,
+      0.905
+     ],
+     [
+      0.09,
+      0.79,
+      0.1,
+      0.91,
+      0.816,
+      0.3
+     ],
+     [
+      0.09,
+      0.79,
+      0.7,
+      0.91,
+      0.816,
+      0.9
+     ],
+     [
+      0.1,
+      0.79,
+      0.31,
+      0.89,
+      0.816,
+      0.69
+     ],
+     [
+      0.09,
+      0.655,
+      0.09,
+      0.91,
+      0.723,
+      0.18
+     ],
+     [
+      0.09,
+      0.655,
+      0.82,
+      0.91,
+      0.723,
+      0.91
+     ],
+     [
+      0.09,
+      0.655,
+      0.18,
+      0.18,
+      0.723,
+      0.82
+     ],
+     [
+      0.82,
+      0.655,
+      0.18,
+      0.91,
+      0.723,
+      0.82
+     ],
+     [
+      0.15,
+      0,
+      0.15,
+      0.23,
+      0.72,
+      0.23
+     ],
+     [
+      0.135,
+      0.09,
+      0.135,
+      0.245,
+      0.155,
+      0.245
+     ],
+     [
+      0.15,
+      0,
+      0.77,
+      0.23,
+      0.72,
+      0.85
+     ],
+     [
+      0.135,
+      0.09,
+      0.755,
+      0.245,
+      0.155,
+      0.865
+     ],
+     [
+      0.77,
+      0,
+      0.15,
+      0.85,
+      0.72,
+      0.23
+     ],
+     [
+      0.755,
+      0.09,
+      0.135,
+      0.865,
+      0.155,
+      0.245
+     ],
+     [
+      0.77,
+      0,
+      0.77,
+      0.85,
+      0.72,
+      0.85
+     ],
+     [
+      0.755,
+      0.09,
+      0.755,
+      0.865,
+      0.155,
+      0.865
+     ],
+     [
+      0.23,
+      0.46,
+      0.2,
+      0.77,
+      0.51,
+      0.28
+     ],
+     [
+      0.23,
+      0.46,
+      0.72,
+      0.77,
+      0.51,
+      0.8
+     ]
+    ],
+    "occupiedOffsets": [
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "supportOffsets": [
+     [
+      0,
+      -1,
+      0
+     ]
+    ],
+    "supportPolicy": "floor",
+    "physical": true,
+    "builderResolvable": true,
+    "livePlaceable": false,
+    "saveWritten": false
+   }
+  },
+  "beds": [
+   {
+    "symbolicId": "pack5:082",
+    "anchor": [
+     2035,
+     10,
+     7360
+    ],
+    "rotation": 0,
+    "variant": "wanderer-quilt"
+   },
+   {
+    "symbolicId": "pack5:082",
+    "anchor": [
+     2014,
+     10,
+     7353
+    ],
+    "rotation": 0,
+    "variant": "wanderer-quilt"
+   },
+   {
+    "symbolicId": "pack5:082",
+    "anchor": [
+     2043,
+     10,
+     7354
+    ],
+    "rotation": 0,
+    "variant": "wanderer-quilt"
+   },
+   {
+    "symbolicId": "pack5:082",
+    "anchor": [
+     2061,
+     10,
+     7354
+    ],
+    "rotation": 0,
+    "variant": "wanderer-quilt"
+   }
+  ],
+  "banks": {
+   "base": "5b8de3d99d9ef13332d154e6b1327e5bd38aafbb7dc42c95aa6bd9817f225e63",
+   "profile": "27a808878a747f3082d73eda7968eaeb23ab5700189f8dd31df1b6e6b1ec691a",
+   "pack2": "9f9e25e867177148dd9687651e076399b02c9a9384d9094173a935de653c42b5",
+   "manual14": "e10d205d81cd0b64e345e85b93029c146c5e27070741165cf10c3b62cbb0cd2b",
+   "pack5": "b22e32b58e4b3f68713b61a946169e296f584d8642bd7758086a78a8ffe8da46",
+   "pack3": "e0c9c0afa32aebbe07f7eafef53bf403037e980c7556f1bd92b4da7dd9cd4418"
+  }
+ },
+ "exterior": "5b03abb0a2f45d5a0be71f75b852added82f8480c472ac90aa937cc65011082d",
+ "walkedIn": {
+  "stops": 12,
+  "reached": {
+   "x": 2038.5000053579704,
+   "z": 7296.499412586564,
+   "feet": 10.000600377025723,
+   "yaw": -0.0091210399188135,
+   "seed": 27051,
+   "creative": false,
+   "onGround": true
+  }
+ },
+ "shift": [
+  {
+   "intent": "staff-guest-reception",
+   "position": [
+    2035.6032376825679,
+    10,
+    7298.5
+   ],
+   "seconds": 23.595
+  },
+  {
+   "intent": "attend-arrival-hall",
+   "position": [
+    2036.3885381265802,
+    10,
+    7298.5
+   ],
+   "seconds": 28.965
+  },
+  {
+   "intent": "staff-guest-reception",
+   "position": [
+    2035.6057597677623,
+    10,
+    7298.5
+   ],
+   "seconds": 34.428
+  }
+ ],
+ "walkedToDesk": {
+  "stops": 2,
+  "reached": {
+   "x": 2035.5967415816929,
+   "z": 7296.500148539148,
+   "feet": 10.000600377025723,
+   "yaw": -1.5723317475329899,
+   "seed": 27051,
+   "creative": false,
+   "onGround": true
+  }
+ },
+ "innkeeper": {
+  "id": "civ:surface-v1:27051:2:9:frostharbor:innkeeper",
+  "registrationRevision": 1,
+  "placementRevision": 1,
+  "intent": "staff-guest-reception",
+  "restored": false,
+  "actor": {
+   "id": "mob-kvf-2",
+   "position": [
+    2035.6057597677623,
+    10,
+    7298.5
+   ],
+   "state": "idle",
+   "grounded": true
+  }
+ },
+ "publicStance": {
+  "x": 2035.5910243980447,
+  "z": 7296.5001397608585,
+  "feet": 10.000600377025723,
+  "yaw": -1.5723317475329899,
+  "seed": 27051,
+  "creative": false,
+  "onGround": true
+ },
+ "counterSha256": "68444c4256069d12d9ffd03c8c4f82795260eff135f334c851f1dd0daaaa0a6c",
+ "walkedToOther": {
+  "stops": 15,
+  "reached": {
+   "x": 2013.5897969829105,
+   "z": 7353.437074596067,
+   "feet": 10.000600377025723,
+   "yaw": -0.6391778292850521,
+   "seed": 27051,
+   "creative": false,
+   "onGround": true
+  }
+ },
+ "wrongRoomRefused": true,
+ "walkedToPaid": {
+  "stops": 6,
+  "reached": {
+   "x": 2034.500068370943,
+   "z": 7360.497817808281,
+   "feet": 10.000600377025723,
+   "yaw": -0.031262717977850386,
+   "seed": 27051,
+   "creative": false,
+   "onGround": true
+  }
+ },
+ "repeatRefused": true,
+ "interior": "3b4947734e736c6f64a9c3d89d1c08b84f309b98895bd69806c3f746684c0b77",
+ "saved": "World edits verified and saved",
+ "coldCounterSha256": "388c3b1419d2799f3409c87375f09b10c5681ad1ba87d5f07aebd37122670e90",
+ "cold": {
+  "originState": "ECONNREFUSED",
+  "ledgerSha256": "5fade7363a9ebaab5be7f53e8b959a9fea414413e21f032139eac9a5466f4781",
+  "workdaySha256": "f0e3c8b10ea106d4b887ac29d8b28f69a3ead82969d6fb58b3813edba226a539",
+  "sameWorker": true,
+  "exactOwners": true,
+  "offline": true,
+  "glError": 0,
+  "contextLost": false
+ },
+ "jobReady": true,
+ "verified": true,
+ "custody": {
+  "schema": "mythwrought.prestige-cold-custody.v1",
+  "origin": "http://127.0.0.1:65486",
+  "profileAbsentMs": 1798235799043,
+  "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+  "helperSha256": "0f43185ebcb56490edb87268216603bbe15a5410af28146244b759fc8d801906",
+  "launches": [
+   {
+    "label": "warm",
+    "startedMs": 1798235799493,
+    "requests": [
+     {
+      "requestId": "742F640B5BD37D03A6A9A646A645535C",
+      "method": "GET",
+      "url": "http://127.0.0.1:65486/preboot",
+      "ms": 1798235799501
+     },
+     {
+      "requestId": "5E3B253CC01B69BD2EBF4AA5970023F8",
+      "method": "GET",
+      "url": "http://127.0.0.1:65486/?alpha-preview",
+      "ms": 1798235813404
+     }
+    ],
+    "responses": [
+     {
+      "requestId": "742F640B5BD37D03A6A9A646A645535C",
+      "url": "http://127.0.0.1:65486/preboot",
+      "status": 200,
+      "serviceWorker": false,
+      "ms": 1798235799507
+     },
+     {
+      "requestId": "5E3B253CC01B69BD2EBF4AA5970023F8",
+      "url": "http://127.0.0.1:65486/?alpha-preview",
+      "status": 200,
+      "serviceWorker": true,
+      "ms": 1798235813412
+     }
+    ],
+    "visits": [
+     {
+      "url": "http://127.0.0.1:65486/preboot",
+      "ms": 1798235799508
+     },
+     {
+      "url": "http://127.0.0.1:65486/?alpha-preview",
+      "ms": 1798235813414
+     }
+    ],
+    "closedMs": 1798235882663,
+    "sessions": [
+     {
+      "name": "Session_13442709401832448",
+      "bytes": 19260,
+      "sha256": "835c5c5554396579f0e88b0a4da909a7a853b7331ffaa1b20808b297f7547d3b",
+      "createdMs": 1798235801820.9097,
+      "modifiedMs": 1798235882484.7285,
+      "visits": [
+       "http://127.0.0.1:65486/preboot",
+       "http://127.0.0.1:65486/?alpha-preview"
+      ]
+     }
+    ]
+   },
+   {
+    "label": "cold",
+    "startedMs": 1798235883107,
+    "requests": [
+     {
+      "requestId": "080499E749F80685A706DF315C165E9D",
+      "method": "GET",
+      "url": "http://127.0.0.1:65486/?alpha-preview",
+      "ms": 1798235883116
+     }
+    ],
+    "responses": [
+     {
+      "requestId": "080499E749F80685A706DF315C165E9D",
+      "url": "http://127.0.0.1:65486/?alpha-preview",
+      "status": 200,
+      "serviceWorker": true,
+      "ms": 1798235883136
+     }
+    ],
+    "visits": [
+     {
+      "url": "http://127.0.0.1:65486/?alpha-preview",
+      "ms": 1798235883138
+     }
+    ],
+    "closedMs": 1798235892586,
+    "sessions": [
+     {
+      "name": "Session_13442709401832448",
+      "bytes": 19260,
+      "sha256": "835c5c5554396579f0e88b0a4da909a7a853b7331ffaa1b20808b297f7547d3b",
+      "createdMs": 1798235801820.9097,
+      "modifiedMs": 1798235882484.7285,
+      "visits": [
+       "http://127.0.0.1:65486/preboot",
+       "http://127.0.0.1:65486/?alpha-preview"
+      ]
+     },
+     {
+      "name": "Session_13442709485472159",
+      "bytes": 10612,
+      "sha256": "c8a730317beb7c0c5471bfdf30d955b8bea867510dfa61fd21722e840b856123",
+      "createdMs": 1798235885471.504,
+      "modifiedMs": 1798235892414.5112,
+      "visits": [
+       "http://127.0.0.1:65486/?alpha-preview"
+      ]
+     }
+    ],
+    "historySha256": "5308e524dc8ef23ad3186bc06eb66358374234e463bf55a1deffdad93222b495"
+   }
+  ]
+ },
+ "wallSeconds": 93.78
+}

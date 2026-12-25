@@ -1,0 +1,36 @@
+{
+  "schema": "mythwrought.resume-handoff.v1",
+  "kind": "inn-catalog-paired",
+  "id": "r1:inn:snow:large:002",
+  "version": "5f39efb676405ffdefa3151ca45dc89b28f81bf72495dee26fcb6341e489bcbf",
+  "runtime": "D:/Mythwrought-Local-Workforce-DOT/inn-batch-review-2107",
+  "seal": "b7e05b18ca3d32363c4bc62434cf6705364a910839af5e198772130af425601b",
+  "manifest": "D:/Mythwrought-Local-Workforce-DOT/inn-batch-review-2107/nonblock-stage-assets.json",
+  "pairs": [
+    {
+      "pair": "D:/Mythwrought-Local-Workforce-DOT/claude-inn-batch-2107/frostharbor/evidence/frostharbor-inn-job-ready/site-1/native-pair.json",
+      "route": "D:/Mythwrought-Local-Workforce-DOT/claude-inn-batch-2107/frostharbor/evidence/frostharbor-inn-job-ready/site-1/native-report.json",
+      "pairPin": "422e5bbdedd80c213ceb5990abaa615762d7e22efd1991e1de0b295ecc424e2e",
+      "seed": -1828312652,
+      "site": "civ:surface-v1:-1828312652:-2:-9",
+      "out": "D:/Mythwrought-Local-Workforce-DOT/frostharbor-495-installed-1"
+    },
+    {
+      "pair": "D:/Mythwrought-Local-Workforce-DOT/claude-inn-batch-2107/frostharbor/evidence/frostharbor-inn-job-ready/site-2-distinct-seed/native-pair.json",
+      "route": "D:/Mythwrought-Local-Workforce-DOT/claude-inn-batch-2107/frostharbor/evidence/frostharbor-inn-job-ready/site-2-distinct-seed/native-report.json",
+      "pairPin": "4c762746be85d2377dafcc2718d5d105997df150606bcc2a36f465d44b60d465",
+      "seed": 27051,
+      "site": "civ:surface-v1:27051:2:9",
+      "out": "D:/Mythwrought-Local-Workforce-DOT/frostharbor-495-installed-2"
+    }
+  ],
+  "runner": "tests/frostharbor-495-runner-DOT.mjs",
+  "num": 495,
+  "n": "frostharbor",
+  "head": "8e5a5995772a5280414bbcfabcb4b930a5efdc15",
+  "classification": "town",
+  "contract": "f157f0d15bbb4d865e1b139161f33defe7d75d516d055924a724d47932e6496c",
+  "turns": 0,
+  "intrinsic": "D:/Mythwrought-Local-Workforce-DOT/frostharbor-current-intrinsic-2155.json",
+  "firstDispatch": "2026-12-25T21:56:11.681Z"
+}

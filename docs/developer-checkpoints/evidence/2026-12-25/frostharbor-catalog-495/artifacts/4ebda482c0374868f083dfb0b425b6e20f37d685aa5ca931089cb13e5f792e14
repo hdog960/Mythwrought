@@ -1,0 +1,325 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 27051,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:27051:2:9",
+    "classification": "town",
+    "biome": "snow",
+    "center": [
+      1945,
+      7,
+      7273
+    ],
+    "radius": 30,
+    "minY": 4,
+    "maxY": 11,
+    "bearingSamples": 20,
+    "surfaceMaterials": [
+      272,
+      276
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 160,
+  "terrainCenter": [
+    2032,
+    7327
+  ],
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r1:inn:snow:large:002",
+      "sourceVersion": "5f39efb676405ffdefa3151ca45dc89b28f81bf72495dee26fcb6341e489bcbf",
+      "role": "auxiliary",
+      "state": "native-placement",
+      "centers": 0,
+      "attempts": 0,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {},
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          1985,
+          9,
+          7285
+        ],
+        "turns": 0,
+        "foundations": 0,
+        "stageSha256": "3025a219a7d3c3acdc8152b45a332fb51433f8801cd848b4e1d9781d1f242d74",
+        "mountedEntrances": [
+          {
+            "at": [
+              2030,
+              10,
+              7286
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "occupation": "innkeeper",
+          "route": [
+            [
+              2036.5,
+              10,
+              7298.5
+            ],
+            [
+              2035.5,
+              10,
+              7298.5
+            ]
+          ],
+          "publicCell": [
+            2035,
+            10,
+            7296
+          ],
+          "reception": {
+            "fixture": {
+              "at": [
+                50,
+                1,
+                12
+              ],
+              "asset": "pack4:059",
+              "orientation": 0,
+              "numericId": 172
+            },
+            "publicCell": [
+              50,
+              1,
+              11
+            ],
+            "route": [
+              [
+                51,
+                1,
+                13
+              ],
+              [
+                50,
+                1,
+                13
+              ]
+            ],
+            "floor": 4,
+            "verifiedMovementTicks": [
+              32,
+              32
+            ]
+          },
+          "rooms": [
+            {
+              "room": "south-keelhouse-hearth",
+              "bed": [
+                2035,
+                10,
+                7360
+              ],
+              "stance": [
+                2034.5,
+                10,
+                7360.5
+              ],
+              "routePositions": 88
+            },
+            {
+              "room": "southern-lantern-guest-wing",
+              "bed": [
+                2014,
+                10,
+                7353
+              ],
+              "stance": [
+                2013.5,
+                10,
+                7353.5
+              ],
+              "routePositions": 96
+            },
+            {
+              "room": "deep-snow-guest-suites",
+              "bed": [
+                2043,
+                10,
+                7354
+              ],
+              "stance": [
+                2042.5,
+                10,
+                7354.5
+              ],
+              "routePositions": 98
+            },
+            {
+              "room": "east-steam-springs-lounge",
+              "bed": [
+                2061,
+                10,
+                7354
+              ],
+              "stance": [
+                2060.5,
+                10,
+                7354.5
+              ],
+              "routePositions": 118
+            }
+          ]
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:27051:2:9",
+            "seed": 27051,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "town",
+          "plot": {
+            "canonicalId": "r1:inn:snow:large:002",
+            "sourceVersion": "5f39efb676405ffdefa3151ca45dc89b28f81bf72495dee26fcb6341e489bcbf",
+            "origin": [
+              1985,
+              9,
+              7285
+            ],
+            "turns": 0
+          },
+          "contractSha256": "f157f0d15bbb4d865e1b139161f33defe7d75d516d055924a724d47932e6496c",
+          "placementSha256": "3025a219a7d3c3acdc8152b45a332fb51433f8801cd848b4e1d9781d1f242d74",
+          "mountedImageSha256": "ba73355301265ba3e71f4393cbff5de18bbda59271e651af4b0f073968f74e2d",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                2030,
+                10,
+                7286
+              ],
+              "facing": "north"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": 2030,
+              "feet": 7,
+              "z": 7281
+            },
+            "approachRoadEnd": {
+              "x": 2030,
+              "feet": 7,
+              "z": 7281
+            },
+            "course": [
+              {
+                "x": 2030,
+                "feet": 7,
+                "z": 7281
+              },
+              {
+                "x": 2030.1,
+                "feet": 7,
+                "z": 7281
+              },
+              {
+                "x": 2030.1,
+                "feet": 7,
+                "z": 7282
+              },
+              {
+                "x": 2030.1,
+                "feet": 8,
+                "z": 7283
+              },
+              {
+                "x": 2030.1,
+                "feet": 9,
+                "z": 7284
+              },
+              {
+                "x": 2030.1,
+                "feet": 10,
+                "z": 7285
+              },
+              {
+                "x": 2030.1,
+                "feet": 10,
+                "z": 7286
+              },
+              {
+                "x": 2030,
+                "feet": 10,
+                "z": 7287
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 149,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "d5456643b73582d023601ae06b848281cfa11aa1e6833a54698c4e46ffd34860"
+        },
+        "institutionRoad": {
+          "end": [
+            2026,
+            6,
+            7281
+          ],
+          "counts": {},
+          "course": [
+            [
+              2030,
+              7,
+              7281
+            ],
+            [
+              2029,
+              6,
+              7281
+            ],
+            [
+              2028,
+              6,
+              7281
+            ],
+            [
+              2027,
+              6,
+              7281
+            ],
+            [
+              2026,
+              6,
+              7281
+            ]
+          ],
+          "retainedStart": null
+        },
+        "pavedStageSha256": "d5456643b73582d023601ae06b848281cfa11aa1e6833a54698c4e46ffd34860"
+      }
+    }
+  ],
+  "hearthEvidenceSha256": "9b5c0e6cc4b88ab130da8c7c76ba640351b608ac700646150e706b328b66f6f2",
+  "worldMilliseconds": 4343,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 46467
+}
