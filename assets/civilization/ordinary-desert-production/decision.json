@@ -2,31 +2,43 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 495,
+  "priorProductionVersions": 496,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r2:theater:desert:large:02",
-      "sourceVersion": "99ad8c844665ba8393eedadbbd0b9d7fa64ec0af757f4bc3a2c4f7a6433eb83b",
-      "role": "passive-public-access",
-      "placementContractSha256": "6cdd72c72ea65a9d232053bf27d24eecb97c689e36a10ebd96e5fa6aee8fd322",
-      "prefabDependenciesSha256": "161252135fe84b0b83dd9f829e64bda78b595bf4c7f35d6ee613ce19fa78b7be",
-      "biome": "desert",
+      "canonicalId": "r3:watchtower:mountain:medium:2",
+      "sourceVersion": "df3592fe977143612ac64c14e53c42b8da78ab6ec519c7a0e4f124224a7e6bae",
+      "role": "watchtower-lookout",
+      "placementContractSha256": "e6cf4cde5bf1d23ff70b4ac3490abaea99c131b9a11292057ec9f057cd341767",
+      "prefabDependenciesSha256": "a5563b02163198dbc31e4624767bef8d1614b83772b126e88f3d1005722c0d3c",
+      "source": {
+        "path": "src/building-pool/roadmap-3b/m2-watchtower-variant2-medium-large.mjs",
+        "blob": "d8f50ee663bf94eb538eb31a341fbce615bb4174"
+      },
+      "biome": "mountain",
       "classes": [
         "town"
       ],
-      "source": {
-        "path": "src/building-pool/unified/regional-theaters.mjs",
-        "blob": "dd99905b16b71e13de18420ae1d8b2eb8a4736db"
-      },
-      "native": "sha256:c26217977003d88d5a4015725e7cb3999243edf7045b11d199dc576f6e458344#r2:theater:desert:large:02",
-      "originalVisual": "sha256:c26217977003d88d5a4015725e7cb3999243edf7045b11d199dc576f6e458344#r2:theater:desert:large:02",
-      "functional": "sha256:87efe79e230ce083507447d3b64405dfaef198f50b3583ba22760148eff91870#r2:theater:desert:large:02",
-      "placementReceipt": "sha256:9f6a29d2bc17e0beac53bb82680963efae12b5745ec351fea1e38964543357ad#r2:theater:desert:large:02",
-      "prefabQualificationReceiptSha256": "6b7efdba8e63da5e9fa52a0395f388ec0e0217eadc90024ffe6aa2ac04222a49",
+      "native": "sha256:18317612ec57ac33b78801e7db03009be47c69689959d43a7e6b6a6ee016d44c#r3:watchtower:mountain:medium:2",
+      "originalVisual": "sha256:18317612ec57ac33b78801e7db03009be47c69689959d43a7e6b6a6ee016d44c#r3:watchtower:mountain:medium:2",
+      "functional": "sha256:ff63671c1707516925f51632978582eb234d3f4e72df130ca7aa08a81dd16e08#r3:watchtower:mountain:medium:2",
+      "placementReceipt": "sha256:eacd71d727e544e6d693dfaa181bba2323314dbd1f564c3ad4ed2297d22b7051#r3:watchtower:mountain:medium:2",
+      "prefabQualificationReceiptSha256": "7c93aacd27453013b9351921d7ae40d8ea6f15178770c082d2da9ecd571beaf6",
       "siteQualificationReceiptsSha256": [
-        "9f6a29d2bc17e0beac53bb82680963efae12b5745ec351fea1e38964543357ad",
-        "dfecaa84484cbc8e31fce10d089a1cb79c84b05c6a9797a2b02a565bac5ebe35"
+        "eacd71d727e544e6d693dfaa181bba2323314dbd1f564c3ad4ed2297d22b7051",
+        "2517b06275bfd918fe2e86b94b0a82f515ccbe9da51bf8a3fc8e4262383f5228"
+      ],
+      "staffedJobEvidenceSha256": [
+        "ff63671c1707516925f51632978582eb234d3f4e72df130ca7aa08a81dd16e08",
+        "df9430ed2b9cd46f6257fc18f28feb856a1c87eb48c45d5aaf20bb7584aa2051",
+        "b2a371ab6954b4aa7376858bfdddd53b108acf51841f988f24b52853181fd314",
+        "4e0299c956ecb2fce7efd35c5a8365b60592d8a0ee5e7da19d448c661dff3419",
+        "6dcbfb13b29775f1083fa4c1464cfee60b2cbbcc92880affd03121660a1751c6",
+        "31de5cde78201fcf3d2ac03994e3048a3fc30d320a75a26eab7df330ac35ad29",
+        "509b9a75b006eceafc8f49f37fd3a563ca9329661bf048e4774ca90dc8f2e926",
+        "314db1f5e12fc1bed6ee56738c76c7eaba9b557e57b5068e1084ce9ce2517bbc",
+        "90d0d132ed566e7f54a0bf753818004069c4c56e39a956a8290bddd998f571a9",
+        "b27df4ff629cc1efa1c4d16c32e11f6b575ba55a072f47bda66101beea2fbcf4"
       ]
     }
   ]
