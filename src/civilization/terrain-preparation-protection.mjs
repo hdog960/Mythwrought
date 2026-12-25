@@ -68,6 +68,10 @@ function legacySourceAt(base, [x, y, z], action, allowOrdinaryCaveFill = false, 
       (generated === BLOCK.WOOD || generated === BLOCK.LEAVES) &&
       settlementBiomeAt(x,z,base.seed) === 'snow' &&
       (base.naturalAndLandmarkBlock(x,y,z) === BLOCK.AIR ||
+        // A source-proven winning Frostbound detail also masks an absent legacy leaf.
+        (action === 'cut' && (snowTreeCutNeighbor || snowHillCut) || action === 'fill' && snowHillFillNeighbor) &&
+        [271,273,274,281,283,306,370].includes(base.naturalAndLandmarkBlock(x,y,z)) &&
+        base.isNaturalSnowDetailAt?.(x,y,z,base.naturalAndLandmarkBlock(x,y,z))===true ||
         // A real Snow needle can win above a suppressed legacy grove's old claim.
         // Check the independent stock geology view with Snow ornament sources
         // omitted; a live grove (or named/cave geometry) must remain protected.
@@ -471,10 +475,10 @@ export function inspectSettlementSnowDetail(world,at,id,options) {
   const result=inspectNaturalCell(world,at,'cut',options,material=>material===id,undefined,true);
   if(!result.ok)return result;
   const [x,y,z]=at, ground=[x,y-1,z], head=[x,y+1,z];
-  const floor=inspectTerrainPreparationCell(world,ground,'cut',options);
+  const floor=inspectSnowHillCutCell(world,ground,options);
   if(!floor.ok)return floor;
   if(![272,276,279].includes(floor.material))return blocked('unverified-powder-floor',ground,floor.material);
-  const clear=inspectTerrainPreparationCell(world,head,'fill',options);
+  const clear=inspectSnowHillFillCell(world,head,options);
   if(!clear.ok)return clear;
   try{
     if(world.base?.isNaturalSnowDetailAt(x,y,z,id)===true)
