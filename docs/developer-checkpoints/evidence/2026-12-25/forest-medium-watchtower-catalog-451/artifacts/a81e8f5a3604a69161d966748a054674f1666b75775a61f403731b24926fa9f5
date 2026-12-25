@@ -1,0 +1,969 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 167826651,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:167826651:-3:-4",
+    "classification": "town",
+    "biome": "enchanted-forest",
+    "center": [
+      -1906,
+      8,
+      -2766
+    ],
+    "radius": 30,
+    "minY": 3,
+    "maxY": 9,
+    "bearingSamples": 21,
+    "surfaceMaterials": [
+      403,
+      404,
+      405
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 128,
+  "townModuleProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r3:watchtower:enchanted-forest:medium:1",
+      "sourceVersion": "f8c64cc518ebfee582f1e712125f0b6208ccb6481ca992a351014ef4baed2d59",
+      "role": "watchtower-lookout",
+      "state": "native-placement",
+      "centers": 0,
+      "attempts": 0,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {},
+      "mountedRefusals": [],
+      "institutionHillRefusals": [
+        {
+          "pose": {
+            "origin": [
+              -1917,
+              8,
+              -2778
+            ],
+            "turns": 0
+          },
+          "reason": "unknown-tree-provenance",
+          "at": [
+            -1897,
+            7,
+            -2776
+          ]
+        }
+      ],
+      "accepted": {
+        "origin": [
+          -1933,
+          7,
+          -2778
+        ],
+        "turns": 0,
+        "foundations": 0,
+        "stageSha256": "a082cbe92748a3a64e0071b9a5f3b0651a99f80f8eabd0bf9008bd5aa99d052d",
+        "mountedEntrances": [
+          {
+            "at": [
+              -1923,
+              9,
+              -2754
+            ],
+            "facing": "south",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "id": "entry-chamber",
+              "accessNode": "base"
+            },
+            {
+              "id": "observation-floor",
+              "accessNode": "platform"
+            }
+          ],
+          "courses": [
+            {
+              "from": "entry",
+              "to": "lookout",
+              "positions": 58,
+              "movementTicks": [
+                816,
+                939
+              ]
+            }
+          ],
+          "watchtowerLookout": {
+            "source": {
+              "canonicalId": "r3:watchtower:enchanted-forest:medium:1",
+              "sourceVersion": "f8c64cc518ebfee582f1e712125f0b6208ccb6481ca992a351014ef4baed2d59",
+              "biome": "enchanted-forest",
+              "settlement": "town",
+              "turns": [
+                0
+              ],
+              "registryGeneration": "civ-enchanted-forest-medium-watchtower-lookout"
+            },
+            "posts": {
+              "canonicalId": "r3:watchtower:enchanted-forest:medium:1",
+              "room": "entry-chamber",
+              "floor": "observation-floor",
+              "post": "base",
+              "watch": "lookout",
+              "nodes": [
+                "base",
+                "step-0",
+                "step-1",
+                "step-2",
+                "step-3",
+                "step-4",
+                "step-5",
+                "step-6",
+                "step-7",
+                "step-8",
+                "step-9",
+                "step-10",
+                "step-11",
+                "platform",
+                "lookout"
+              ],
+              "stairs": 11,
+              "corner": [
+                5,
+                13,
+                3
+              ],
+              "cells": [
+                [
+                  10,
+                  2,
+                  3
+                ],
+                [
+                  9,
+                  2,
+                  3
+                ],
+                [
+                  8,
+                  2,
+                  3
+                ],
+                [
+                  7,
+                  2,
+                  3
+                ],
+                [
+                  6,
+                  2,
+                  3
+                ],
+                [
+                  5,
+                  2,
+                  3
+                ],
+                [
+                  4,
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  3,
+                  4
+                ],
+                [
+                  3,
+                  4,
+                  5
+                ],
+                [
+                  3,
+                  5,
+                  6
+                ],
+                [
+                  3,
+                  6,
+                  7
+                ],
+                [
+                  3,
+                  7,
+                  8
+                ],
+                [
+                  3,
+                  8,
+                  9
+                ],
+                [
+                  3,
+                  9,
+                  10
+                ],
+                [
+                  3,
+                  10,
+                  11
+                ],
+                [
+                  3,
+                  11,
+                  12
+                ],
+                [
+                  3,
+                  12,
+                  13
+                ],
+                [
+                  3,
+                  13,
+                  14
+                ],
+                [
+                  4,
+                  13,
+                  14
+                ],
+                [
+                  5,
+                  13,
+                  14
+                ],
+                [
+                  5,
+                  13,
+                  13
+                ],
+                [
+                  5,
+                  13,
+                  12
+                ],
+                [
+                  5,
+                  13,
+                  11
+                ],
+                [
+                  5,
+                  13,
+                  10
+                ],
+                [
+                  5,
+                  13,
+                  9
+                ],
+                [
+                  5,
+                  13,
+                  8
+                ],
+                [
+                  5,
+                  13,
+                  7
+                ],
+                [
+                  5,
+                  13,
+                  6
+                ],
+                [
+                  5,
+                  13,
+                  5
+                ],
+                [
+                  5,
+                  13,
+                  4
+                ],
+                [
+                  5,
+                  13,
+                  3
+                ],
+                [
+                  6,
+                  13,
+                  3
+                ],
+                [
+                  7,
+                  13,
+                  3
+                ],
+                [
+                  8,
+                  13,
+                  3
+                ],
+                [
+                  9,
+                  13,
+                  3
+                ],
+                [
+                  10,
+                  13,
+                  3
+                ]
+              ]
+            },
+            "course": [
+              [
+                -1922.5,
+                9,
+                -2774.5
+              ],
+              [
+                -1923.5,
+                9,
+                -2774.5
+              ],
+              [
+                -1924.5,
+                9,
+                -2774.5
+              ],
+              [
+                -1925.5,
+                9,
+                -2774.5
+              ],
+              [
+                -1926.5,
+                9,
+                -2774.5
+              ],
+              [
+                -1927.5,
+                9,
+                -2774.5
+              ],
+              [
+                -1928.5,
+                9,
+                -2774.5
+              ],
+              [
+                -1929.5,
+                9,
+                -2774.5
+              ],
+              [
+                -1929.5,
+                10,
+                -2773.5
+              ],
+              [
+                -1929.5,
+                11,
+                -2772.5
+              ],
+              [
+                -1929.5,
+                12,
+                -2771.5
+              ],
+              [
+                -1929.5,
+                13,
+                -2770.5
+              ],
+              [
+                -1929.5,
+                14,
+                -2769.5
+              ],
+              [
+                -1929.5,
+                15,
+                -2768.5
+              ],
+              [
+                -1929.5,
+                16,
+                -2767.5
+              ],
+              [
+                -1929.5,
+                17,
+                -2766.5
+              ],
+              [
+                -1929.5,
+                18,
+                -2765.5
+              ],
+              [
+                -1929.5,
+                19,
+                -2764.5
+              ],
+              [
+                -1929.5,
+                20,
+                -2763.5
+              ],
+              [
+                -1928.5,
+                20,
+                -2763.5
+              ],
+              [
+                -1927.5,
+                20,
+                -2763.5
+              ],
+              [
+                -1927.5,
+                20,
+                -2764.5
+              ],
+              [
+                -1927.5,
+                20,
+                -2765.5
+              ],
+              [
+                -1927.5,
+                20,
+                -2766.5
+              ],
+              [
+                -1927.5,
+                20,
+                -2767.5
+              ],
+              [
+                -1927.5,
+                20,
+                -2768.5
+              ],
+              [
+                -1927.5,
+                20,
+                -2769.5
+              ],
+              [
+                -1927.5,
+                20,
+                -2770.5
+              ],
+              [
+                -1927.5,
+                20,
+                -2771.5
+              ],
+              [
+                -1927.5,
+                20,
+                -2772.5
+              ],
+              [
+                -1927.5,
+                20,
+                -2773.5
+              ],
+              [
+                -1927.5,
+                20,
+                -2774.5
+              ],
+              [
+                -1926.5,
+                20,
+                -2774.5
+              ],
+              [
+                -1925.5,
+                20,
+                -2774.5
+              ],
+              [
+                -1924.5,
+                20,
+                -2774.5
+              ],
+              [
+                -1923.5,
+                20,
+                -2774.5
+              ],
+              [
+                -1922.5,
+                20,
+                -2774.5
+              ]
+            ],
+            "playerCourse": [
+              {
+                "x": -1923,
+                "feet": 9,
+                "z": -2754
+              },
+              {
+                "x": -1923,
+                "feet": 9,
+                "z": -2755
+              },
+              {
+                "x": -1923,
+                "feet": 9,
+                "z": -2756
+              },
+              {
+                "x": -1923,
+                "feet": 9,
+                "z": -2757
+              },
+              {
+                "x": -1923,
+                "feet": 9,
+                "z": -2758
+              },
+              {
+                "x": -1923,
+                "feet": 9,
+                "z": -2759
+              },
+              {
+                "x": -1923,
+                "feet": 9,
+                "z": -2760
+              },
+              {
+                "x": -1923,
+                "feet": 9,
+                "z": -2761
+              },
+              {
+                "x": -1923,
+                "feet": 9,
+                "z": -2762
+              },
+              {
+                "x": -1923,
+                "feet": 9,
+                "z": -2763
+              },
+              {
+                "x": -1923,
+                "feet": 9,
+                "z": -2764
+              },
+              {
+                "x": -1923,
+                "feet": 9,
+                "z": -2765
+              },
+              {
+                "x": -1923,
+                "feet": 9,
+                "z": -2766
+              },
+              {
+                "x": -1923,
+                "feet": 9,
+                "z": -2767
+              },
+              {
+                "x": -1923,
+                "feet": 9,
+                "z": -2768
+              },
+              {
+                "x": -1923,
+                "feet": 9,
+                "z": -2769
+              },
+              {
+                "x": -1923,
+                "feet": 9,
+                "z": -2770
+              },
+              {
+                "x": -1923,
+                "feet": 9,
+                "z": -2771
+              },
+              {
+                "x": -1923,
+                "feet": 9,
+                "z": -2772
+              },
+              {
+                "x": -1923,
+                "feet": 9,
+                "z": -2773
+              },
+              {
+                "x": -1923,
+                "feet": 9,
+                "z": -2774
+              },
+              {
+                "x": -1923,
+                "feet": 9,
+                "z": -2775
+              },
+              {
+                "x": -1924,
+                "feet": 9,
+                "z": -2775
+              },
+              {
+                "x": -1925,
+                "feet": 9,
+                "z": -2775
+              },
+              {
+                "x": -1926,
+                "feet": 9,
+                "z": -2775
+              },
+              {
+                "x": -1927,
+                "feet": 9,
+                "z": -2775
+              },
+              {
+                "x": -1928,
+                "feet": 9,
+                "z": -2775
+              },
+              {
+                "x": -1929,
+                "feet": 9,
+                "z": -2775
+              },
+              {
+                "x": -1930,
+                "feet": 9,
+                "z": -2775
+              },
+              {
+                "x": -1930,
+                "feet": 10,
+                "z": -2774
+              },
+              {
+                "x": -1930,
+                "feet": 11,
+                "z": -2773
+              },
+              {
+                "x": -1930,
+                "feet": 12,
+                "z": -2772
+              },
+              {
+                "x": -1930,
+                "feet": 13,
+                "z": -2771
+              },
+              {
+                "x": -1930,
+                "feet": 14,
+                "z": -2770
+              },
+              {
+                "x": -1930,
+                "feet": 15,
+                "z": -2769
+              },
+              {
+                "x": -1930,
+                "feet": 16,
+                "z": -2768
+              },
+              {
+                "x": -1930,
+                "feet": 17,
+                "z": -2767
+              },
+              {
+                "x": -1930,
+                "feet": 18,
+                "z": -2766
+              },
+              {
+                "x": -1930,
+                "feet": 19,
+                "z": -2765
+              },
+              {
+                "x": -1930,
+                "feet": 20,
+                "z": -2764
+              },
+              {
+                "x": -1929,
+                "feet": 20,
+                "z": -2764
+              },
+              {
+                "x": -1928,
+                "feet": 20,
+                "z": -2764
+              },
+              {
+                "x": -1928,
+                "feet": 20,
+                "z": -2765
+              },
+              {
+                "x": -1928,
+                "feet": 20,
+                "z": -2766
+              },
+              {
+                "x": -1928,
+                "feet": 20,
+                "z": -2767
+              },
+              {
+                "x": -1928,
+                "feet": 20,
+                "z": -2768
+              },
+              {
+                "x": -1928,
+                "feet": 20,
+                "z": -2769
+              },
+              {
+                "x": -1928,
+                "feet": 20,
+                "z": -2770
+              },
+              {
+                "x": -1928,
+                "feet": 20,
+                "z": -2771
+              },
+              {
+                "x": -1928,
+                "feet": 20,
+                "z": -2772
+              },
+              {
+                "x": -1928,
+                "feet": 20,
+                "z": -2773
+              },
+              {
+                "x": -1928,
+                "feet": 20,
+                "z": -2774
+              },
+              {
+                "x": -1928,
+                "feet": 20,
+                "z": -2775
+              },
+              {
+                "x": -1927,
+                "feet": 20,
+                "z": -2775
+              },
+              {
+                "x": -1926,
+                "feet": 20,
+                "z": -2775
+              },
+              {
+                "x": -1925,
+                "feet": 20,
+                "z": -2775
+              },
+              {
+                "x": -1924,
+                "feet": 20,
+                "z": -2775
+              },
+              {
+                "x": -1923,
+                "feet": 20,
+                "z": -2775
+              }
+            ]
+          }
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:167826651:-3:-4",
+            "seed": 167826651,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "town",
+          "plot": {
+            "canonicalId": "r3:watchtower:enchanted-forest:medium:1",
+            "sourceVersion": "f8c64cc518ebfee582f1e712125f0b6208ccb6481ca992a351014ef4baed2d59",
+            "origin": [
+              -1933,
+              7,
+              -2778
+            ],
+            "turns": 0
+          },
+          "contractSha256": "e6ca0b79b1b1bb2a0f32316583bede230d7ab15430b7b172501f106fce5a563a",
+          "placementSha256": "a082cbe92748a3a64e0071b9a5f3b0651a99f80f8eabd0bf9008bd5aa99d052d",
+          "mountedImageSha256": "2cae66b9f137e64bfdf6980d81d1e8b9b90e41d7134544fdcad7221ccdcf07ec",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                -1923,
+                9,
+                -2754
+              ],
+              "facing": "south"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": -1923,
+              "feet": 8,
+              "z": -2749
+            },
+            "approachRoadEnd": {
+              "x": -1923,
+              "feet": 8,
+              "z": -2749
+            },
+            "course": [
+              {
+                "x": -1923,
+                "feet": 8,
+                "z": -2749
+              },
+              {
+                "x": -1922.9,
+                "feet": 8,
+                "z": -2749
+              },
+              {
+                "x": -1922.9,
+                "feet": 8,
+                "z": -2750
+              },
+              {
+                "x": -1922.9,
+                "feet": 8,
+                "z": -2751
+              },
+              {
+                "x": -1922.9,
+                "feet": 8,
+                "z": -2752
+              },
+              {
+                "x": -1922.9,
+                "feet": 8,
+                "z": -2753
+              },
+              {
+                "x": -1922.9,
+                "feet": 9,
+                "z": -2754
+              },
+              {
+                "x": -1923,
+                "feet": 9,
+                "z": -2755
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 106,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "19f503ebf85355d8278a093ab2bb113d08bcd10eb599371a4a9b22e89b93c976"
+        },
+        "institutionRoad": {
+          "end": [
+            -1927,
+            7,
+            -2749
+          ],
+          "counts": {},
+          "course": [
+            [
+              -1923,
+              8,
+              -2749
+            ],
+            [
+              -1924,
+              8,
+              -2749
+            ],
+            [
+              -1924,
+              8,
+              -2748
+            ],
+            [
+              -1925,
+              7,
+              -2748
+            ],
+            [
+              -1926,
+              7,
+              -2748
+            ],
+            [
+              -1927,
+              7,
+              -2748
+            ],
+            [
+              -1927,
+              7,
+              -2749
+            ]
+          ],
+          "retainedStart": null
+        },
+        "pavedStageSha256": "19f503ebf85355d8278a093ab2bb113d08bcd10eb599371a4a9b22e89b93c976"
+      }
+    }
+  ],
+  "worldMilliseconds": 9450,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 30311
+}

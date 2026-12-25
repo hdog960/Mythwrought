@@ -72,7 +72,7 @@ test('the exact original is the Alpha Forest medium watchtower with one turn-0 m
   assert.deepEqual([tower.id, tower.type, tower.biome, tower.size], [source.canonicalId, 'watchtower', 'enchanted-forest', 'medium']);
   assert.equal(source.sourceVersion, version);
   assert.deepEqual(alphaBuildingScope.originals.find(row => row[0] === tower.id).slice(0, 3), [tower.id, version, 'alpha']);
-  assert.equal(admissions.some(row => row.canonicalId === tower.id), false, 'Not cataloged: pool expansion only');
+  assert.equal(admissions.find(row => row.canonicalId === tower.id)?.sourceVersion, version, 'Cataloged exact Forest medium source');
   const placement = originalModulePlacement(tower, version, 'enchanted-forest');
   assert.deepEqual([placement.dimensions, placement.orientations, placement.entrances, placement.foundations.length],
     [[22, 22, 25], [0], [{ at: [10, 2, 24], facing: 'south', road: true }], 550]);

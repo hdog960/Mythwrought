@@ -2,14 +2,14 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 449,
+  "priorProductionVersions": 450,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r3:watchtower:enchanted-forest:large:1",
-      "sourceVersion": "32e6eae6bf6f512adba7dbd67a80e459a196094b8dcdad2b4ab1bd073283adce",
+      "canonicalId": "r3:watchtower:enchanted-forest:medium:1",
+      "sourceVersion": "f8c64cc518ebfee582f1e712125f0b6208ccb6481ca992a351014ef4baed2d59",
       "role": "watchtower-lookout",
-      "placementContractSha256": "e7f0fe00d06294562ac8ae3aa746b9019fc3acc0f8395a70aea1feafcecd1672",
+      "placementContractSha256": "e6ca0b79b1b1bb2a0f32316583bede230d7ab15430b7b172501f106fce5a563a",
       "prefabDependenciesSha256": "3b8800419638b224fbee74f56ba6daafb3b8afda4f657fd0a4f9e9ab4336b434",
       "source": {
         "path": "src/building-pool/roadmap-3b/legacy-watchtowers.mjs",
@@ -19,26 +19,26 @@
       "classes": [
         "town"
       ],
-      "native": "sha256:7fe4e6c6f2fb35409db4aa49f7a0b46713baf86f363104ba8ba0d4a8dddb328d#r3:watchtower:enchanted-forest:large:1",
-      "originalVisual": "sha256:7fe4e6c6f2fb35409db4aa49f7a0b46713baf86f363104ba8ba0d4a8dddb328d#r3:watchtower:enchanted-forest:large:1",
-      "functional": "sha256:c3862370bd5dd5e4e41f84fcdf3753a26061d418585a1a350013c87814f75722#r3:watchtower:enchanted-forest:large:1",
-      "placementReceipt": "sha256:869370f30f52cd69ecef38476b206fae551ba1bd5f3b9668ceadfa6f99b81bdd#r3:watchtower:enchanted-forest:large:1",
-      "prefabQualificationReceiptSha256": "c7b853e180921e50a9b65ea3135ad036fba8f5e4f44684d47f56d8bcd00bee26",
+      "native": "sha256:c2b321185c956ab626de7b54ee563541e5c7cfdea6ef526495e2bd6a941774d5#r3:watchtower:enchanted-forest:medium:1",
+      "originalVisual": "sha256:c2b321185c956ab626de7b54ee563541e5c7cfdea6ef526495e2bd6a941774d5#r3:watchtower:enchanted-forest:medium:1",
+      "functional": "sha256:95dc03f8722f1c9a3cf3dc56a67d20e2f929cdc69d92191cc80257cd6091d4d5#r3:watchtower:enchanted-forest:medium:1",
+      "placementReceipt": "sha256:199e0619213f7f44faba6e0ad556c230a587d099d83c64f48df97fbf5f677b6d#r3:watchtower:enchanted-forest:medium:1",
+      "prefabQualificationReceiptSha256": "83bc08994335c93ee15c808a711ea04a656a9577200f786e4579a74b2d6500bf",
       "siteQualificationReceiptsSha256": [
-        "869370f30f52cd69ecef38476b206fae551ba1bd5f3b9668ceadfa6f99b81bdd",
-        "78812f46bc94733c92cfd01d2f77c0690da3cdb50820f86ae50d90fd01451ba4"
+        "199e0619213f7f44faba6e0ad556c230a587d099d83c64f48df97fbf5f677b6d",
+        "d9177e9db0de57c0358e0cc3b4a635b1638d44c78ae3529e163680156c8a4c99"
       ],
       "staffedJobEvidenceSha256": [
-        "c3862370bd5dd5e4e41f84fcdf3753a26061d418585a1a350013c87814f75722",
-        "8b436909bc6b3209ff2286de6307d1673badabac35aec6b64c6247ac76d955eb",
-        "06d099409ddc1e06f50334495332f325d4256d79ed3702c034ec8be837f0b2f5",
-        "aab323590bd9dff642955f65b1dad3a37c3af36685d6090d107ae4f3375b1911",
-        "353b51963f73b06cfbceba78a419d011d5b624c5538a4206ea1c56c23c2676ed",
-        "6861a0205366451e53ae2dcb5e4a6c14c7cbbed806fc8d4b9e01393e31cc6083",
-        "83b368e31805e5568e492f926bc01c82c2e7157b44467cd7f16f94b697aa4ae1",
-        "7cc69c956bd7f47f0d578b69e0cf2f68d78123eae50acc88f52c346f95afdb6b",
-        "f88b5e8db7dc6d1bae4d746217df7abbaf249078ad1414284ab3faa8bb43a38e",
-        "af4553eac345d7d4b60002edd0743c2ad50337f413e3713bb3533043bca45b77"
+        "95dc03f8722f1c9a3cf3dc56a67d20e2f929cdc69d92191cc80257cd6091d4d5",
+        "a11a89f22b411605de06a3a6e5d913caef238d1b29e2412a4185f40f6525d90e",
+        "8f63db89fb7c511b50bbe28cd7163c145857e1dc919c026c01fe10c55f3dbe7d",
+        "e1890bc20a9de19fb926d9d14c1ab8e8e428d92174a88c7b10045fc232eb4292",
+        "4eb4a7ba3e41d6c0c9018b3f16ff6b75bd1dee9fc4dbe44ea49f52bad54a0654",
+        "acbacf4a2e46f171f8793c4f66436ccf821b2531e1dee57f5fc8d768240f332e",
+        "c0198c8fe5ca948e1b417590e8fe57b90eeaea323f592e9bb4e00493bb8eaad7",
+        "8f63db89fb7c511b50bbe28cd7163c145857e1dc919c026c01fe10c55f3dbe7d",
+        "1e60276994e0afcedd4684a93884dc85786841600681df2059d9834f7ccf2238",
+        "58f04528f53e37fb40aabaeffccc90785d3db5241e4ec756a59da676e4fd5adf"
       ]
     }
   ]
