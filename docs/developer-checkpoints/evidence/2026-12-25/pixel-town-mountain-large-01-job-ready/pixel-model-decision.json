@@ -1,0 +1,277 @@
+{
+  "schema": "mythwrought.pixel.autonomous-stock-job.v1",
+  "startedUTC": "2026-12-25T01:02:23.506Z",
+  "model": "mythwrought-local-qwen:9b-16k",
+  "modelMs": 6738,
+  "facts": {
+    "schema": "mythwrought.pixel.authenticated-clerk-receiver.v1",
+    "source": {
+      "canonicalId": "r4:civic-hall:mountain:large:01",
+      "sourceVersion": "952f13b247d863d107a42c01694bd65bd4086c26e7ccd7b462a8a121d7c01b3e",
+      "biome": "mountain",
+      "placementSha256": "7782964fe150ee5442a98c6a39b20d13abe3b1cdfb47ca1c202f49ea48b71acc"
+    },
+    "classification": "town",
+    "role": "municipal-clerk",
+    "receiverPresent": true,
+    "admitted": false,
+    "geometryUnchanged": true,
+    "requiresActualJobProof": true,
+    "doors": [
+      {
+        "at": [
+          16,
+          1,
+          18
+        ],
+        "closure": null,
+        "cells": []
+      },
+      {
+        "at": [
+          20,
+          1,
+          18
+        ],
+        "closure": null,
+        "cells": []
+      },
+      {
+        "at": [
+          16,
+          5,
+          18
+        ],
+        "closure": null,
+        "cells": []
+      },
+      {
+        "at": [
+          20,
+          5,
+          18
+        ],
+        "closure": null,
+        "cells": []
+      },
+      {
+        "at": [
+          16,
+          9,
+          18
+        ],
+        "closure": null,
+        "cells": [
+          {
+            "at": [
+              16,
+              11,
+              18
+            ],
+            "role": "beam",
+            "asset": "base:wood",
+            "facing": "east"
+          }
+        ]
+      },
+      {
+        "at": [
+          20,
+          9,
+          18
+        ],
+        "closure": null,
+        "cells": [
+          {
+            "at": [
+              20,
+              11,
+              18
+            ],
+            "role": "beam",
+            "asset": "base:wood",
+            "facing": "east"
+          }
+        ]
+      }
+    ],
+    "rooms": [
+      {
+        "kind": "meeting",
+        "access": [
+          3,
+          1,
+          10
+        ]
+      },
+      {
+        "kind": "administration",
+        "access": [
+          23,
+          1,
+          21
+        ]
+      },
+      {
+        "kind": "public-gallery",
+        "access": [
+          17,
+          5,
+          23
+        ]
+      },
+      {
+        "kind": "public-gallery",
+        "access": [
+          17,
+          9,
+          23
+        ]
+      }
+    ]
+  },
+  "available": [
+    {
+      "id": "S1",
+      "seed": 1518278573,
+      "region": [
+        0,
+        -4
+      ],
+      "center": [
+        263,
+        -2811
+      ],
+      "donor": "PixelMountainLargeLibrary01-Site1-pair-DOT.json"
+    },
+    {
+      "id": "S2",
+      "seed": 27051,
+      "region": [
+        10,
+        5
+      ],
+      "center": [
+        7998,
+        4208
+      ],
+      "donor": "PixelMountainLargeLibrary01B-Site1-pair-DOT.json"
+    },
+    {
+      "id": "S3",
+      "seed": 1417612859,
+      "region": [
+        3,
+        -1
+      ],
+      "center": [
+        2806,
+        -265
+      ],
+      "donor": "PixelMountainLargeLibrary02-Site1-pair-DOT.json"
+    }
+  ],
+  "answer": {
+    "decision": "try",
+    "repair": "none",
+    "primary": "S1",
+    "fallback": "S3",
+    "reason": "Source clearance is authenticated and compatible; only one genuine stock prospect (S1) exists for the canonicalId r4:civic-hall:mountain:large:01. Geometry remains unchanged. The missing row will be added exactly to the guarded stock-job tool without duplicates."
+  },
+  "head": "bd976d51eaa9f351307eca4c967f0413498a91a6",
+  "proofState": "autonomous-job-verified-awaiting-owner-review",
+  "steps": [
+    {
+      "kind": "native",
+      "site": {
+        "id": "S1",
+        "seed": 1518278573,
+        "region": [
+          0,
+          -4
+        ],
+        "center": [
+          263,
+          -2811
+        ],
+        "donor": "PixelMountainLargeLibrary01-Site1-pair-DOT.json"
+      },
+      "elapsedMs": 63397,
+      "status": 0,
+      "error": null,
+      "nativeSha": "5c59ccfd7f0a80c11afe9d71f132bf8829e65318ae5566260d2d4eaaf3061f41",
+      "companionSha": "d698ae52d39370be30defe41f6f352420570b082f2fb233f6565b3f29cf430ce"
+    },
+    {
+      "kind": "existing-authenticated-source-row",
+      "sha": "cc6ab30c1c78cf0600716c89c5602a9b4fa989888ee76563780b4214ddc473a7"
+    },
+    {
+      "kind": "route",
+      "pairPin": "fba4395737f3b8d272cf7a050079ac31f820396760107d4ca60c7340104fbb69",
+      "roleRoute": 32
+    },
+    {
+      "kind": "candidate-only",
+      "candidateResult": {
+        "candidateVersions": 1,
+        "geometryReads": 1,
+        "decisionSha256": "86981094f85c6f4e665d129955290c9484d9a27efe71058c778d81dbfe13fa17"
+      }
+    },
+    {
+      "kind": "actual-workday-save-cold-typed-proof",
+      "reportSha": "b639b8fe7ba6858ee6407b6ee4357fbc65621bbe8f5f67647649a1383a027373"
+    }
+  ],
+  "noExternalModelUsage": true,
+  "ownerVerificationPending": true,
+  "admitted": false,
+  "handoff": {
+    "schema": "mythwrought.resume-handoff.v1",
+    "kind": "job",
+    "id": "r4:civic-hall:mountain:large:01",
+    "version": "952f13b247d863d107a42c01694bd65bd4086c26e7ccd7b462a8a121d7c01b3e",
+    "seed": 1518278573,
+    "site": "civ:surface-v1:1518278573:0:-4",
+    "pair": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/DuetCivic-town-mountain-large-01-Site1-pair.json",
+    "route": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/DuetCivic-town-mountain-large-01-route-evidence.json",
+    "pairPin": "fba4395737f3b8d272cf7a050079ac31f820396760107d4ca60c7340104fbb69",
+    "manifest": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PixelAuto-town-mountain-large-01-1798160541938-sealed-manifest.json",
+    "seal": "8a980220c57c6650649564326acd8d42f07cd38505108eed6464a6a1fca65f84",
+    "out": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PJ-1798160541938",
+    "visual": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PV-1798160541938",
+    "next": "Pixel autonomous actual job; independently review complete evidence before publication"
+  },
+  "completedUTC": "2026-12-25T01:08:41.188Z",
+  "proofResult": {
+    "scope": {
+      "site": "civ:surface-v1:1518278573:0:-4",
+      "seed": 1518278573,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "plot": {
+      "canonicalId": "r4:civic-hall:mountain:large:01",
+      "sourceVersion": "952f13b247d863d107a42c01694bd65bd4086c26e7ccd7b462a8a121d7c01b3e",
+      "origin": [
+        204,
+        12,
+        -2829
+      ],
+      "turns": 0
+    },
+    "source": {
+      "canonicalId": "r4:civic-hall:mountain:large:01",
+      "sourceVersion": "952f13b247d863d107a42c01694bd65bd4086c26e7ccd7b462a8a121d7c01b3e",
+      "biome": "mountain",
+      "placementSha256": "7782964fe150ee5442a98c6a39b20d13abe3b1cdfb47ca1c202f49ea48b71acc"
+    },
+    "reportSha256": "b639b8fe7ba6858ee6407b6ee4357fbc65621bbe8f5f67647649a1383a027373",
+    "journalSha256": "20988648af987047ffa75a5c86cfedcd3d725660e9cb9b0d1f068e014e090e2e",
+    "pairSha256": "fba4395737f3b8d272cf7a050079ac31f820396760107d4ca60c7340104fbb69",
+    "manifestSha256": "8a980220c57c6650649564326acd8d42f07cd38505108eed6464a6a1fca65f84",
+    "verified": true,
+    "admitted": false
+  },
+  "visualSha": "1aa30cfc1e92cb10485ba144eff187943ad57a2f27e664fbf0a1b377c5a1255e"
+}
