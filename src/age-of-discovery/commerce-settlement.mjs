@@ -17,9 +17,10 @@ export const cinnabarProduceStockPolicy = 'adventure:ad6:cinnabar-produce-workda
 export const desertLumberyardStockPolicy = 'adventure:ad6:desert-lumberyard-workday-v1';
 // The exact Forest yard keeps the Desert yard's ware, founding lots and capacity under its own merchant id.
 export const forestLumberyardStockPolicy = 'adventure:ad6:forest-lumberyard-workday-v1';
-// Four exact small Village yards keep that same ware, founding lots and capacity, each under its own merchant id.
+// Five exact Village yards keep that same ware, founding lots and capacity, each under its own merchant id.
 const villageLumberyardPolicies = new Map([['r3:lumberyard:snow:small:1', 'snow-lumberyard-1'], ['r3:lumberyard:mountain:small:1', 'mountain-lumberyard-1'],
-  ['r3:lumberyard:mountain:small:2', 'mountain-lumberyard-2'], ['r3:lumberyard:temperate:small:2', 'temperate-lumberyard-2']]
+  ['r3:lumberyard:mountain:small:2', 'mountain-lumberyard-2'], ['r3:lumberyard:temperate:small:2', 'temperate-lumberyard-2'],
+  ['r3:lumberyard:snow:medium:1', 'snow-lumberyard-medium-1']]
   .map(([canonicalId, key]) => [canonicalId, 'adventure:ad6:' + key + '-workday-v1']));
 export const villageLumberyardStockPolicy = canonicalId => villageLumberyardPolicies.get(canonicalId);
 const blacksmithPolicies = new Map(['small', 'medium', 'large'].map(size =>

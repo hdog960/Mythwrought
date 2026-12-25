@@ -11,7 +11,7 @@ const line = (from, to) => Array.from({ length: Math.max(...from.map((value, axi
 /** Straight authored-floor legs through these corners, one cell at a time. */
 const course = (...corners) => corners.slice(1).reduce((cells, corner) => cells.concat(line(cells.at(-1), corner).slice(1)), [corners[0]]);
 
-// Exact small Village originals, each with its own cut timber on the west and its own freight stock on the east. The worker
+// Exact small and medium Village originals, each with its own cut timber on the west and its own freight stock on the east. The worker
 // carries between the two, as in the approved Desert and Forest yards. The original's idle machinery stays idle.
 const originals = [
   {
@@ -45,6 +45,14 @@ const originals = [
     placementContractSha256: 'c3e98562988b601e8de9f934cda95032e9085eb7622198550f763a6906fbf6ff',
     extents: { x: 29, z: 28 }, gate: [14, 2, 27], floor: 59,
     route: course([9, 2, 7], [14, 2, 7], [14, 2, 12], [21, 2, 12], [21, 2, 13]), publicCell: [20, 2, 13], fixtures: [timber([8, 2, 7]), planks([21, 2, 14])],
+  },
+  {
+    // From the frostproof stacked wood, across the freight spine, to the sled-cover bundles.
+    key: 'snow-lumberyard-medium-1', canonicalId: 'r3:lumberyard:snow:medium:1', biome: 'snow', building: 'Snow Lumberyard',
+    sourceVersion: '24911fd692f66cd8a887b99a1e349277dc240f484c4d3a7bc4ee4efad240a31e',
+    placementContractSha256: 'cfd8d527b219f964c567e7b366a518e867b97adcc5c0789205e9982110ec229a',
+    extents: { x: 36, z: 35 }, gate: [17, 2, 34], floor: slab,
+    route: course([12, 1.5, 10], [12, 1.5, 11], [27, 1.5, 11]), publicCell: [27, 1.5, 12], fixtures: [timber([11, 2, 10]), crate([28, 2, 11])],
   },
 ];
 export const villageLumberyards = Object.freeze(originals.map(yard => Object.freeze({ ...yard, turns: 0, publicShift: 0,
