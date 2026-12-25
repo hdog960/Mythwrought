@@ -1,0 +1,301 @@
+{
+  "schema": "mythwrought.installed-regional-stable-controlled-receipt.v1",
+  "animalOrigin": "stock-controlled-acceptance-fixture-not-natural",
+  "scope": {
+    "site": "civ:surface-v1:27051:-5:9",
+    "seed": 27051,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:stable:mountain:medium:002",
+    "sourceVersion": "9518c7a35382f4559b4179365f59852a6dbeadf578fcc32c0cc52cd5525e2344",
+    "origin": [
+      -3394,
+      12,
+      7385
+    ],
+    "turns": 0
+  },
+  "pairSha256": "0c09d6e64dddad515b9abe98883f6cc62c5a01a26fd182b2b280e93c8f5f4f7c",
+  "animalPlanSha256": "257a4d0bee7bc25a8f20e7a8e6d3f402afac9f928f1bac6a8f3a93f55c6cd803",
+  "manifestSha256": "ed43f59635e9fa7e52afe4c90fd16dcfe58724e812db03735d7afb1888ea68d6",
+  "release": "20261225-private-highpass-stable-429-a",
+  "expected": [
+    "cdfe00f77caba71d57cd6b496c480ce629421fc941ad03395e13e1b1ae77e143",
+    "c33f83401760e3274cd02db538e3aecbfe27f1ea2ecf3eab88302db7d57eb16c"
+  ],
+  "browserDependency": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "errors": [],
+  "elapsed": {
+    "installed": 16668,
+    "sheltered": 25328,
+    "saved": 27932,
+    "cold": 41990
+  },
+  "installed": true,
+  "browserCustody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:61610",
+    "profileAbsentMs": 1798171716475,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "0f43185ebcb56490edb87268216603bbe15a5410af28146244b759fc8d801906",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798171716951,
+        "requests": [
+          {
+            "requestId": "E9850D80EA03C68CC6F5280402A7C73F",
+            "method": "GET",
+            "url": "http://127.0.0.1:61610/preboot",
+            "ms": 1798171716961
+          },
+          {
+            "requestId": "BCE1BE854C27A54829FF4F0ACE88AD3D",
+            "method": "GET",
+            "url": "http://127.0.0.1:61610/?alpha-preview",
+            "ms": 1798171725404
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "E9850D80EA03C68CC6F5280402A7C73F",
+            "url": "http://127.0.0.1:61610/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798171716967
+          },
+          {
+            "requestId": "BCE1BE854C27A54829FF4F0ACE88AD3D",
+            "url": "http://127.0.0.1:61610/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798171725406
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:61610/preboot",
+            "ms": 1798171716971
+          },
+          {
+            "url": "http://127.0.0.1:61610/?alpha-preview",
+            "ms": 1798171725410
+          }
+        ],
+        "closedMs": 1798171744003,
+        "sessions": [
+          {
+            "name": "Session_13442645319267733",
+            "bytes": 16077,
+            "sha256": "2f57cf2637557730bb8370a6f90f3b0551b23b5ce7298addb562acfbf5b75908",
+            "createdMs": 1798171719267.02,
+            "modifiedMs": 1798171743369.1194,
+            "visits": [
+              "http://127.0.0.1:61610/preboot",
+              "http://127.0.0.1:61610/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798171744491,
+        "requests": [
+          {
+            "requestId": "8FF980CC5F8822F999376BC4D3F7F274",
+            "method": "GET",
+            "url": "http://127.0.0.1:61610/?alpha-preview",
+            "ms": 1798171744498
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "8FF980CC5F8822F999376BC4D3F7F274",
+            "url": "http://127.0.0.1:61610/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798171744514
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:61610/?alpha-preview",
+            "ms": 1798171744528
+          }
+        ],
+        "closedMs": 1798171758067,
+        "sessions": [
+          {
+            "name": "Session_13442645319267733",
+            "bytes": 16077,
+            "sha256": "2f57cf2637557730bb8370a6f90f3b0551b23b5ce7298addb562acfbf5b75908",
+            "createdMs": 1798171719267.02,
+            "modifiedMs": 1798171743369.1194,
+            "visits": [
+              "http://127.0.0.1:61610/preboot",
+              "http://127.0.0.1:61610/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442645346832421",
+            "bytes": 13395,
+            "sha256": "5a59020a4b0598e5e1d0beaa8ad60f592ca189f55302f91064c903d6b979db19",
+            "createdMs": 1798171746831.8025,
+            "modifiedMs": 1798171754654.4885,
+            "visits": [
+              "http://127.0.0.1:61610/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "e5dc0a70f1ced89dc0ebabcd766b5c9d3b6c480dc2c3cfb72bac477fcac16f00"
+      }
+    ]
+  },
+  "installedPair": {
+    "verified": true,
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "pair": [
+      "cdfe00f77caba71d57cd6b496c480ce629421fc941ad03395e13e1b1ae77e143",
+      "c33f83401760e3274cd02db538e3aecbfe27f1ea2ecf3eab88302db7d57eb16c"
+    ],
+    "faults": [],
+    "banks": {
+      "base": "feb29ec63056141579cf8b4915d70136985eeb8dfdf35c1cdc72725f8c4caec6",
+      "profile": "27a808878a747f3082d73eda7968eaeb23ab5700189f8dd31df1b6e6b1ec691a",
+      "pack2": "fd3f285187c9c5e7f142a1b941f9e3bf1c115f5440744fd484c5ef706c4745eb",
+      "manual14": "e821bee3687df03622fd275e74cf2b12c979d064248381dc0b14d1e3da2fa2cd",
+      "pack5": "d3821cd48e6388afa9de7fbad96acfb6b3f022bcc27595e66ee90de63e4746c3",
+      "pack3": "02b527469503ff532f98e38a5074b94e636eb0d4115aab4936649a0ba12fa4fd"
+    }
+  },
+  "animal": {
+    "id": "mob-kvf-2",
+    "position": [
+      -3391.5,
+      13,
+      7388.5
+    ]
+  },
+  "animalInPen": {
+    "position": [
+      -3391.5,
+      13,
+      7388.5
+    ],
+    "insideAuthoredPen": true
+  },
+  "warmStatus": "40 authored species · 1 present · 1 active · 0 companions · health 100/100 · Cow sheltered at Highpass Shelter Barn",
+  "warmRoster": {
+    "engine": {
+      "seed": 27051,
+      "next": 2,
+      "maxEntities": 32,
+      "maxActive": 8,
+      "entities": [
+        {
+          "id": "mob-kvf-2",
+          "species": "cow",
+          "origin": [
+            -3391.5,
+            13,
+            7388.5
+          ],
+          "position": [
+            -3391.5,
+            13,
+            7388.5
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "state": "idle",
+          "health": 31,
+          "homeChunk": null,
+          "important": false,
+          "juvenile": false,
+          "randomState": 1013881561
+        }
+      ]
+    },
+    "companions": {
+      "capacity": 2,
+      "slots": []
+    },
+    "tamed": [
+      [
+        "mob-kvf-2",
+        "player"
+      ]
+    ],
+    "stayingTames": [
+      "mob-kvf-2"
+    ]
+  },
+  "settingsSave": "World edits verified and saved",
+  "saved": {
+    "verified": true,
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "pair": [
+      "cdfe00f77caba71d57cd6b496c480ce629421fc941ad03395e13e1b1ae77e143",
+      "c33f83401760e3274cd02db538e3aecbfe27f1ea2ecf3eab88302db7d57eb16c"
+    ],
+    "faults": [],
+    "banks": {
+      "base": "feb29ec63056141579cf8b4915d70136985eeb8dfdf35c1cdc72725f8c4caec6",
+      "profile": "27a808878a747f3082d73eda7968eaeb23ab5700189f8dd31df1b6e6b1ec691a",
+      "pack2": "fd3f285187c9c5e7f142a1b941f9e3bf1c115f5440744fd484c5ef706c4745eb",
+      "manual14": "e821bee3687df03622fd275e74cf2b12c979d064248381dc0b14d1e3da2fa2cd",
+      "pack5": "d3821cd48e6388afa9de7fbad96acfb6b3f022bcc27595e66ee90de63e4746c3",
+      "pack3": "02b527469503ff532f98e38a5074b94e636eb0d4115aab4936649a0ba12fa4fd"
+    }
+  },
+  "originClosed": "ECONNREFUSED",
+  "cold": {
+    "verified": true,
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "pair": [
+      "cdfe00f77caba71d57cd6b496c480ce629421fc941ad03395e13e1b1ae77e143",
+      "c33f83401760e3274cd02db538e3aecbfe27f1ea2ecf3eab88302db7d57eb16c"
+    ],
+    "faults": [],
+    "banks": {
+      "base": "feb29ec63056141579cf8b4915d70136985eeb8dfdf35c1cdc72725f8c4caec6",
+      "profile": "27a808878a747f3082d73eda7968eaeb23ab5700189f8dd31df1b6e6b1ec691a",
+      "pack2": "fd3f285187c9c5e7f142a1b941f9e3bf1c115f5440744fd484c5ef706c4745eb",
+      "manual14": "e821bee3687df03622fd275e74cf2b12c979d064248381dc0b14d1e3da2fa2cd",
+      "pack5": "d3821cd48e6388afa9de7fbad96acfb6b3f022bcc27595e66ee90de63e4746c3",
+      "pack3": "02b527469503ff532f98e38a5074b94e636eb0d4115aab4936649a0ba12fa4fd"
+    }
+  },
+  "coldAnimal": {
+    "position": [
+      -3391.5,
+      13,
+      7388.5
+    ],
+    "insideAuthoredPen": true
+  },
+  "coldStatus": "40 authored species · 2 present · 2 active · 0 companions · health 100/100 · Cow sheltered at Highpass Shelter Barn",
+  "offlinePageReasserted": true
+}

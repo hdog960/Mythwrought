@@ -435,6 +435,7 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
     try {
       const doors=original.pairedDoorOverlay?await readPinnedHearthDoors(original,blueprint,load,overlays):undefined;
       const review=doors?{doorOverlays:{[canonicalId]:doors}}:{};
+      if(canonicalId==="r1:stable:mountain:medium:002"&&sourceVersion==="9518c7a35382f4559b4179365f59852a6dbeadf578fcc32c0cc52cd5525e2344"){const {fixtureOverlays}=await import('../../assets/civilization/ordinary-desert-production/service-receiving.mjs');const reviewed=fixtureOverlays[canonicalId];check(reviewed?.sourceVersion===sourceVersion,'changed-exact-stable-fixture-receiver');review.fixtureOverlays={[canonicalId]:reviewed};}
       if(canonicalId==="r1:stable:desert:small:001"&&sourceVersion==="a15699127943c77df57ce082540183d7dd000df38649a370c6c4a762c55972ad"){const {fixtureOverlays}=await import('../../assets/civilization/ordinary-desert-production/service-receiving.mjs');const reviewed=fixtureOverlays[canonicalId];check(reviewed?.sourceVersion===sourceVersion,'changed-exact-stable-fixture-receiver');review.fixtureOverlays={[canonicalId]:reviewed};}
       mounted=buildReviewedHearthOverlay(blueprint,sourceVersion,review,buildHearthsDoorSuccessor);
       report.pack5=inspectPack5SourceAdmissibility({...subject,blueprint,expectedPayloadSha256:payloadSha256,mountedOverlay:mounted,expectedOverlaySha256:hash(mounted)});

@@ -41,11 +41,15 @@ export function prepareHearthDoorFixtureInput(blueprint, overrides) {
 }
 
 const singleDividerSources=Object.freeze({
+ "r1:stable:enchanted-forest:large:003":"f688ba019f8ea9b54645457c85095142cb22deba5c5813e90e0dfb7c0e844d6c",
+ "r1:stable:mountain:medium:002":"9518c7a35382f4559b4179365f59852a6dbeadf578fcc32c0cc52cd5525e2344",
  'r1:stable:desert:medium:002':'7bb465fa62c3ab7c5b4c23497694a489b3c114df9c9689f71f90eb21b6b4ac6e',
  'r1:stable:snow:medium:002':'1a3a22744498f95c4abab5274138f97fd6f2c450d4542a7668248d5408376a0a',
  'r1:stable:enchanted-forest:small:001':'39bd556eab26ff32da3e1a3c405db1ed0544d914a6b79f8b9cedcf4682eefe7b'
 });
 const exactSingleLayouts=Object.freeze({
+ "r1:stable:enchanted-forest:large:003":{"pairs":[[[10,1,5],[10,1,6]],[[10,1,12],[10,1,13]],[[10,1,14],[10,1,15]],[[14,1,5],[14,1,6]],[[14,1,12],[14,1,13]],[[14,1,14],[14,1,15]]],"singles":[[10,1,7],[14,1,7]]},
+ "r1:stable:mountain:medium:002":{"pairs":[[[7,1,10],[7,1,11]],[[11,1,10],[11,1,11]]],"singles":[[7,1,5],[11,1,5]]},
  'r1:stable:desert:medium:002':{pairs:[[[7,1,8],[7,1,9]],[[11,1,8],[11,1,9]]],singles:[[7,1,10],[11,1,10]]},
  'r1:stable:snow:medium:002':{pairs:[[[7,1,5],[7,1,6]],[[11,1,5],[11,1,6]]],singles:[[7,1,7],[7,1,12],[11,1,7],[11,1,12]]},
  'r1:stable:enchanted-forest:small:001':{pairs:[],singles:[[4,1,9],[8,1,9]]}

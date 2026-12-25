@@ -33,6 +33,7 @@ import { UPPER_GPU_OWNERS, UPPER_RESIDENT_BYTES, UPPER_STAGE_BYTES, validateUppe
 import { ELDERWOOD_WORKERS } from '../../src/world-ascension/aetherwilds-workplace-actors.mjs';
 import { requireNewAlphaBuilding } from '../../src/civilization/alpha-building-scope.mjs';
 import { readPinnedHearthDoors } from './pinned-builder-sources.mjs';
+import { approvedStableDividerLayout,buildReviewedHearthOverlay } from '../../src/civilization/reviewed-hearth-overlay.mjs';
 import { nativeHearthOverlay } from './native-hearth-overlay.mjs';
 import { chooseNorthRoofOrigin } from './north-roof-budget.mjs';
 import { readOriginalGeometryTransfer } from './original-geometry-transfer.mjs';
@@ -238,7 +239,9 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
 
       check = 'materials-and-entrance';
       const pairedDoors=category==='lighthouse' && original.pairedDoorOverlay ? await readPinnedHearthDoors(original,blueprint,load) : undefined;
-      const { overlay, overrides } = nativeHearthOverlay(blueprint, { buildHearthsDoorSuccessor, auditM1PhysicalSources, pairedDoors });
+      const reviewedDividerLayout=category==='stable'?approvedStableDividerLayout(canonicalId,sourceVersion):null;
+      let { overlay, overrides } = nativeHearthOverlay(blueprint, { buildHearthsDoorSuccessor, auditM1PhysicalSources, pairedDoors,reviewedDividerLayout });
+      if(reviewedDividerLayout)overlay=buildReviewedHearthOverlay(blueprint,sourceVersion,{fixtureOverlays:{[canonicalId]:{sourceVersion,overrides,dividerPairs:reviewedDividerLayout.pairs,dividerSingles:reviewedDividerLayout.singles}}},buildHearthsDoorSuccessor);
       if (residentialTurn !== undefined) overlay.authoredRoofOrientations=true;
       if(pairedDoors) {
         assert.deepEqual(overlay.staticPlacements,blueprint.placements);
@@ -468,7 +471,7 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
         continue;
       }
       result.placement = placement ?? contract;
-      result.fixtureOverrides = overrides;
+      result.fixtureOverrides = overrides; if(reviewedDividerLayout){result.reviewedDividerPairs=reviewedDividerLayout.pairs;result.reviewedDividerSingles=reviewedDividerLayout.singles;}
       result.nativeOrigin = origin;
       result.turns = turns;
       if (geometryDirectory) await writeFile(resolve(geometryDirectory, sourceVersion + '.json.gz'), gzipSync(geometry), { flag: 'wx' });
@@ -541,3 +544,4 @@ function deriveNativeRooms(world, blueprint, overlay, plan, doorSource) {
     throw Error('Original bedroom has no verified player and resident route: ' + room.room);
   });
 }
+

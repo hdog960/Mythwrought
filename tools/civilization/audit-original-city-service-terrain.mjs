@@ -581,7 +581,7 @@ for (const canonicalId of ids) {
       contract = createPlacementContract(scopedService.placement);
       buildingOverlay = candidate => buildReviewedHearthOverlay(candidate, sourceVersion, {
         fixtureOverlays: { [canonicalId]: { sourceVersion, overrides: scopedService.fixtureOverrides,
-          ...(scopedService.reviewedDividerPairs && { dividerPairs: scopedService.reviewedDividerPairs }) } },
+          ...(scopedService.reviewedDividerPairs && { dividerPairs: scopedService.reviewedDividerPairs, ...(scopedService.reviewedDividerSingles && {dividerSingles:scopedService.reviewedDividerSingles}) }) } },
       }, buildHearthsDoorSuccessor);
     } else if (reviewedHome) {
       assert.ok(reviewedHome.state === 'native-compatible' && reviewedHome.nativeAccess.walkableCellsChecked > 0 && reviewedHome.rooms.length > 0);
@@ -1127,3 +1127,4 @@ await writeFile(output, JSON.stringify({ builderHead, builderTree, seed, generat
   ...(archivedSource && { sourcePlacementStage: { scope: archivedSource.scope, archiveSha256: archivedSource.sha256, slot: 'before' } }),
   saveUnchanged: true, productionQualified: false,
   milliseconds: Math.round(performance.now() - began) }, null, 2) + '\n', { flag: 'wx' });
+
