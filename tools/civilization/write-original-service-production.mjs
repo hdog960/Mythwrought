@@ -32,6 +32,7 @@ const approvedGardenCourtRows=new WeakSet();
 const approvedVillageHealerRows=new WeakSet();
 const approvedVillageCivicClerkRows=new WeakSet();
 const approvedReviewedGeneralStoreRows=new WeakSet();
+const approvedVillageButcherRows=new WeakSet();
 const approvedResidenceRows=new WeakMap();
 const rootlanternId='r1:stable:enchanted-forest:medium:002';
 const verifiedStableRows=new WeakMap();
@@ -86,6 +87,10 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
     const {generalStoreSources}=await import('../../src/civilization/original-general-store.mjs');
     for(const entry of entries)if(generalStoreSources.some(source=>source.canonicalId===entry.canonicalId))
       assert(approvedReviewedGeneralStoreRows.has(entry),'Reviewed general store requires typed actual two-site staffed purchase, sale and replenishment');
+  }
+  if(!candidateOnly){
+    const {villageButchers}=await import('../../src/civilization/original-village-butchers.mjs');
+    for(const entry of entries)if(villageButchers.some(s=>s.canonicalId===entry.canonicalId))assert(approvedVillageButcherRows.has(entry),'Village butcher requires exact typed two-site paid workday verification');
   }
   if(!candidateOnly){
     const {registeredLibrarySources}=await import('../../src/civilization/ordinary-registered-library.mjs');
@@ -350,6 +355,13 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
       const pins=await verifyReviewedGeneralStore({entry,prefab,sites,artifacts:review.reviewedGeneralStoreArtifacts,readArtifact:review.readStaffedArtifact});
       recordRole(row,pins);approvedReviewedGeneralStoreRows.add(row);
+    }
+    const {villageButchers}=await import('../../src/civilization/original-village-butchers.mjs');
+    if(villageButchers.some(s=>s.canonicalId===entry.canonicalId)){
+      const {verifyReviewedVillageButcher}=await import('./reviewed-village-butcher.mjs');
+      assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
+      const pins=await verifyReviewedVillageButcher({entry,prefab,sites,artifacts:review.reviewedVillageButcherArtifacts,readArtifact:review.readStaffedArtifact});
+      recordRole(row,pins);approvedVillageButcherRows.add(row);
     }
     if(entry.canonicalId===snowCivicHallId){
       const {verifyReviewedSnowCivicHall}=await import('./reviewed-snow-civic-hall.mjs');

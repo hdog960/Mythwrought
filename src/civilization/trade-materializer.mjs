@@ -56,6 +56,26 @@ export function tradeNativeMaterialOverrides(blueprint) {
   return new Map((blueprint.nativeMaterialOverrides ?? []).map(({ at, asset }) => [at.join(','), liveIds[asset]]));
 }
 
+// Owner approved matching solid oak for the six exact gap-wall originals on 2026-12-25.
+// The frozen Builder version, existing occupied wall cells, doors, windows, and workstations remain unchanged.
+const approvedSolidTradeWalls = new Map([
+  ['r2:butcher:desert:small:02', ['3124acd2086aab791731c5d5688a6f8effe132609c029492cdc211dd40c4e3c3', 775]],
+  ['r2:butcher:enchanted-forest:small:01', ['b0707d7096da5f4f9bdaa488ec7dbab735dfc29ce8582719bd178b8b8839a90f', 576]],
+  ['r2:butcher:temperate:small:01', ['b48ce634df9d13ff4124c9760803636050058b8fa4a277cf8a77df69aa0c40a0', 468]],
+  ['r2:butcher:mountain:small:01', ['cc0046f29ae967ada73acf71329d65242c080671a6c35ecbbe1fc54c199bb93b', 604]],
+  ['r2:butcher:snow:small:01', ['a6d7e9373144bf6dcb0c8f49275ebf2dfbdb8406c6bc3d0cc9b752020af0f4e5', 601]],
+  ['r2:bookshop:desert:small:01', ['af8d50ea600398032976077c2277593deb3ed2f04198912d715c1d3a5294374f', 559]],
+]);
+export function approvedSolidTradeWallCells(blueprint, sourceVersion) {
+  const approval=approvedSolidTradeWalls.get(blueprint.id);
+  if(!approval||approval[0]!==sourceVersion)return new Set();
+  const cells=blueprint.voxels.filter(v=>v.kind==='wall'&&v.material==='pack2:015');
+  const keys=new Set(cells.map(v=>[v.x,v.y,v.z].join(',')));
+  requirePlacement(cells.length===approval[1]&&keys.size===approval[1],'Approved log-wall original changed');
+  const openings=new Set(blueprint.openings.flatMap(o=>Array.from({length:o.type==='entrance'?(o.clearHeightCells??2):1},(_,dy)=>[o.x,o.y+dy,o.z].join(','))));
+  requirePlacement(![...keys].some(key=>openings.has(key)),'Approved wood fill overlaps an authored opening');
+  return keys;
+}
 // Rotate the assembly, never the local shape of a fixed square post. For an
 // original north-facing roof the existing authored sidecar rotates every part,
 // including collision. The free-building Pack 3 resolver stays north-only.
@@ -84,6 +104,7 @@ export function placeVillageTrade(world, { manual14, pack3, pack5, registerUpper
     registerUpperTradeCell?.(x, y, z);
   }
   const overrides = tradeNativeMaterialOverrides(blueprint);
+  const solidWalls = approvedSolidTradeWallCells(blueprint, plan.sourceVersion);
   const artisans = [], roofs = [], furnishings = [], structuralFloors = [];
   const general=generalStoreSources.some(s=>s.canonicalId===blueprint.id)?readPreparedGeneralStore(blueprint,plan.sourceVersion):null;
   requirePlacement(!generalStoreSources.some(s=>s.canonicalId===blueprint.id)||general,'Unverified reviewed general-store fixture source');
@@ -101,7 +122,8 @@ export function placeVillageTrade(world, { manual14, pack3, pack5, registerUpper
   const fixtureChoices = [...(choices ?? []),...(stageStairs ?? [])];
   const fixtures = new Map(fixtureChoices.map(choice => [choice.at.join(','), choice]));
   for (const voxel of blueprint.voxels) {
-    const { x, y, z, material, orientation = 0, physicalVariant } = voxel;
+    const { x, y, z, orientation = 0, physicalVariant } = voxel;
+    const material = solidWalls.has([x,y,z].join(','))?'pack2:013':voxel.material;
     const local = [x, y, z], key = local.join(','), at = orient(correctionMoves.get(key)??local), native = overrides.get(key);
     requirePlacement(world.get(...at) === BLOCK.AIR, 'Service voxel is occupied');
     registerUpperTradeCell?.(...at);
