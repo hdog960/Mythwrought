@@ -1,0 +1,111 @@
+From ae499680499ccd5694f7eccf0fe42308499d15a7 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 25 Dec 2026 09:39:10 +0000
+Subject: [PATCH 1/2] Stand gatehouse crossings on the authored gateway floor
+
+The native module placement check put every gateway crossing half a block
+down, which only matches half-slab gateway floors. The Forest small
+gatehouse authors a full pack2:013 floor, so feet landed inside it and the
+open-leaf crossing was refused on every site. Find feet on the mounted world
+the same way the stock gatehouse guard receiver does. Half-slab gateways
+resolve exactly as before; collision, the open leaf and the closed gate are
+unchanged.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ tools/civilization/original-module-placement.mjs | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/tools/civilization/original-module-placement.mjs b/tools/civilization/original-module-placement.mjs
+index 2e6b9e3f..dd200c63 100644
+--- a/tools/civilization/original-module-placement.mjs
++++ b/tools/civilization/original-module-placement.mjs
+@@ -57,9 +57,11 @@ export function verifyOriginalModuleNavigation(world, blueprint, plan) {
+     const atGate=doorway&&local.some(v=>v.map(Math.floor).join()===doorway.at.join());
+     let route;
+     if(atGate){
+-      // Original Gatehouse's public threshold and gateway floor are authored
+-      // half slabs. The open leaf stays in place; only a clear lane may count.
+-      const playerAt=([x,y,z])=>[plan.origin[0]+x,plan.origin[1]+y-.5,plan.origin[2]+z];
++      // The gateway floor is authored per source: a half slab (Desert, Snow, Mountain) or a full
++      // block (Forest pack2:013). Stand on whichever the mounted world holds, exactly as the stock
++      // gatehouse guard receiver does. The open leaf stays in place; only a clear lane may count.
++      const playerAt=([x,y,z])=>{const wx=plan.origin[0]+x,wz=plan.origin[2]+z,base=plan.origin[1]+y;
++        return [wx,[base,base-.5].find(h=>!collides(world,wx,h,wz)&&collides(world,wx,h-.002,wz))??base-.5,wz];};
+       const fitted=fitAuthoredWorkerDoorway(world,{local,doorway,turns:plan.turns,at,playerAt,check,certifiedEndpoint:true});
+       assert.ok(fitted,'Original Gatehouse open leaf blocks its authored crossing');
+       route=fitted.map(([x,feet,z])=>({x:x-.5,feet,z:z-.5}));
+-- 
+2.43.0
+
+
+From bd98b4586b63520bf0da4f08c4be289b445ded36 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 25 Dec 2026 09:55:17 +0000
+Subject: [PATCH 2/2] Test the Forest gatehouse gate at its native Village pair
+
+At civ:surface-v1:2131249359:-2:2, origin [-1201,9,1767], turn 0, the
+open south gate leaves a clear body lane on its full-block floor, the
+stock actuator closes it so no lane is clear, and reopening clears it.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ tests/civ-forest-gatehouse-pair-gate.test.mjs | 46 +++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 tests/civ-forest-gatehouse-pair-gate.test.mjs
+
+diff --git a/tests/civ-forest-gatehouse-pair-gate.test.mjs b/tests/civ-forest-gatehouse-pair-gate.test.mjs
+new file mode 100644
+index 00000000..c1b4b3cb
+--- /dev/null
++++ b/tests/civ-forest-gatehouse-pair-gate.test.mjs
+@@ -0,0 +1,46 @@
++import assert from 'node:assert/strict';
++import { readFileSync } from 'node:fs';
++import test from 'node:test';
++import { gunzipSync } from 'node:zlib';
++import { deriveOriginalGatehouseGate, openPlacedGatehouseGateActuator, originalPlacedGatehouseGateGroups } from '../src/civilization/original-gatehouse-gate.mjs';
++import { tradePlacementTransform } from '../src/civilization/trade-materializer.mjs';
++import { NATIVE_WALL_GATE_PANEL } from '../src/civilization/wall-gate-actuator.mjs';
++import { Pack2LiveWorld, savePack2LiveWorld } from '../src/pack2-world.mjs';
++import { BLOCK, VoxelWorld, collides } from '../src/voxel.mjs';
++
++// The exact Forest small gatehouse at its native Village pair: civ:surface-v1:2131249359:-2:2, origin [-1201,9,1767], turn 0.
++const version = '17049b054e307032349c88e7a715617c919778cdade5cd1aa62b60f8b08eff85';
++const gatehouse = JSON.parse(gunzipSync(readFileSync(new URL('../docs/developer-checkpoints/evidence/2026-12-24/gatehouse-enchanted-forest-small-1/' +
++  version + '.json.gz', import.meta.url))));
++const plot = Object.freeze({ canonicalId: gatehouse.id, sourceVersion: version, origin: [-1201, 9, 1767], turns: 0 });
++const memory = () => { const map = new Map(); return { getItem: key => map.get(key) ?? null, setItem: (key, value) => map.set(key, value) }; };
++const catalog = { get: id => id === gatehouse.id ? { category: 'gatehouse', biome: 'enchanted-forest', sourceVersion: version, settlements: ['village'], placement: { orientations: [0] } } : null,
++  loadBlueprint: async (id, { version: v }) => id === gatehouse.id && v === version ? structuredClone(gatehouse) : null };
++
++test('at the native pair the open Forest gate leaves its full-block floor crossable and the closed gate blocks every lane', async () => {
++  const at = tradePlacementTransform({ extents: { x: gatehouse.envelope.width, z: gatehouse.envelope.depth } }, plot);
++  const world = new Pack2LiveWorld(new VoxelWorld(5)), storage = memory();
++  // The authored gateway floor (pack2:013, a full block) under the four south-gate lanes.
++  const gate = deriveOriginalGatehouseGate(gatehouse, version);
++  const floor = gate.cells.filter(([, y]) => y === 2).map(([x, , z]) => at([x, 1, z]));
++  // This test world is not the real seed, so clear its natural ground above the floor to stand in for the mounted gateway's air.
++  for (const [x, y, z] of floor) { world.base.set(x, y, z, BLOCK.STONE); for (let h = 1; h <= 6; h++) world.base.set(x, y + h, z, BLOCK.AIR); }
++  const [group] = originalPlacedGatehouseGateGroups(gatehouse, plot);
++  for (const cell of group.cells) assert.equal(world.placePack2(...cell, NATIVE_WALL_GATE_PANEL, { rotation: 2, open: true }), true);
++  assert.equal(savePack2LiveWorld(storage, world).ok, true);
++  // Feet as the stock guard receiver and the fixed placement check find them: on top of the full floor, not half a block inside it.
++  for (const [x, y, z] of floor) {
++    assert.ok(collides(world, x + .25, y + .5, z + .5), 'the old half-slab feet are inside the full floor');
++    assert.ok(collides(world, x + .25, y + 1 - .002, z + .5), 'feet on the floor top are grounded');
++  }
++  // Every body position across the 4-wide gateway, sampled each tenth of a block, with the stock body collision.
++  const points = floor.flatMap(([x, y, z]) => Array.from({ length: 10 }, (_, i) => [x + .05 + i / 10, y + 1, z + .5]));
++  const clear = () => points.filter(([x, feet, z]) => !collides(world, x, feet, z));
++  assert.ok(clear().length > 0, 'the open leaf leaves a clear lane');
++  const actuator = await openPlacedGatehouseGateActuator({ world, storage, catalog, plots: [plot], settlement: 'village', isCurrent: () => true });
++  const io = { world, storage, isCurrent: () => true, rebuild: () => {}, occupants: [] };
++  assert.deepEqual(actuator.toggle(group.cells[0], io), { ok: true, open: false });
++  assert.equal(clear().length, 0, 'the closed gate blocks every lane');
++  assert.deepEqual(actuator.toggle(group.cells[0], io), { ok: true, open: true });
++  assert.ok(clear().length > 0, 'reopened, a lane is clear again');
++});
+-- 
+2.43.0
+

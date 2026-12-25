@@ -1,0 +1,4697 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:2131249359:-2:2",
+    "seed": 2131249359,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "pin": "f06f8e6560be0067c4a1b6171cd2846c21b8d00e0c60bff5b2ccdafaa49a8a44",
+  "version": "20261224-v1562406",
+  "manifest": "e7b3824a505b4cf4433300dd1fad127c21eb618598af9c74c8fe56466d6becd7",
+  "placementSha256": "fcd8bda0778b08883d05f2d3374255c7a64412b10244d4fa5d652756ad99bb70",
+  "pavingSha256": "b7ed3ecd3209112996e6be64ca5e913cf692972cbb4cafb32f875a479dfdb24f",
+  "plot": {
+    "canonicalId": "r3:gatehouse:enchanted-forest:small:1",
+    "sourceVersion": "17049b054e307032349c88e7a715617c919778cdade5cd1aa62b60f8b08eff85",
+    "origin": [
+      -1201,
+      9,
+      1767
+    ],
+    "turns": 0
+  },
+  "errors": [],
+  "steps": [
+    {
+      "phase": "same trial shell active",
+      "ms": 3696
+    },
+    {
+      "phase": "exact placed and paved saved banks",
+      "ms": 33548
+    },
+    {
+      "phase": "normal stock Place closed all 16 panels",
+      "ms": 36868
+    },
+    {
+      "phase": "same grounded guard staffing original room",
+      "ms": 39164
+    },
+    {
+      "phase": "same grounded guard watching gateway",
+      "ms": 101693
+    },
+    {
+      "phase": "normal Settings Save verified",
+      "ms": 103268
+    },
+    {
+      "phase": "cold reopened exact gate and native workday bytes",
+      "ms": 118440
+    },
+    {
+      "phase": "same guard restored offline",
+      "ms": 119865
+    },
+    {
+      "phase": "normal stock Place reopened all 16 panels with origin stopped",
+      "ms": 122548
+    },
+    {
+      "phase": "independent cold gate and guard complete",
+      "ms": 122741
+    }
+  ],
+  "officialBase": "e54765fd5ca35a1cbd780906d2098058911ee847",
+  "officialStage": "20261224-v1562406",
+  "firstAssigned": null,
+  "installedCandidateQA": true,
+  "naturallyDiscovered": false,
+  "approval": false,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:65186",
+    "profileAbsentMs": 1798193204710,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "0f43185ebcb56490edb87268216603bbe15a5410af28146244b759fc8d801906",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798193205126,
+        "requests": [
+          {
+            "requestId": "1078F6924A5CA347DCF47BC42B6D1955",
+            "method": "GET",
+            "url": "http://127.0.0.1:65186/preboot",
+            "ms": 1798193205136
+          },
+          {
+            "requestId": "B8CB534C6ABC53E492B66C49947EBBDE",
+            "method": "GET",
+            "url": "http://127.0.0.1:65186/?alpha-preview",
+            "ms": 1798193222935
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "1078F6924A5CA347DCF47BC42B6D1955",
+            "url": "http://127.0.0.1:65186/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798193205144
+          },
+          {
+            "requestId": "B8CB534C6ABC53E492B66C49947EBBDE",
+            "url": "http://127.0.0.1:65186/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798193222938
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:65186/preboot",
+            "ms": 1798193205145
+          },
+          {
+            "url": "http://127.0.0.1:65186/?alpha-preview",
+            "ms": 1798193222941
+          }
+        ],
+        "closedMs": 1798193308204,
+        "sessions": [
+          {
+            "name": "Session_13442666807482622",
+            "bytes": 12321,
+            "sha256": "125304e09d393a987e8f7d3a7e1dd55073a2aae0accfbaa2f1fec755bbf7eae1",
+            "createdMs": 1798193207481.9038,
+            "modifiedMs": 1798193307997.7134,
+            "visits": [
+              "http://127.0.0.1:65186/preboot",
+              "http://127.0.0.1:65186/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798193308714,
+        "requests": [
+          {
+            "requestId": "89AF235DE8DA3C75CDCD6DCA908A1876",
+            "method": "GET",
+            "url": "http://127.0.0.1:65186/?alpha-preview",
+            "ms": 1798193308724
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "89AF235DE8DA3C75CDCD6DCA908A1876",
+            "url": "http://127.0.0.1:65186/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798193308740
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:65186/?alpha-preview",
+            "ms": 1798193308743
+          }
+        ],
+        "closedMs": 1798193327401,
+        "sessions": [
+          {
+            "name": "Session_13442666807482622",
+            "bytes": 12321,
+            "sha256": "125304e09d393a987e8f7d3a7e1dd55073a2aae0accfbaa2f1fec755bbf7eae1",
+            "createdMs": 1798193207481.9038,
+            "modifiedMs": 1798193307997.7134,
+            "visits": [
+              "http://127.0.0.1:65186/preboot",
+              "http://127.0.0.1:65186/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442666911071205",
+            "bytes": 9623,
+            "sha256": "94131e839dbbec629033ec8fbec296a64b5f8f39aefec0e6f1860f4e843044f0",
+            "createdMs": 1798193311070.6562,
+            "modifiedMs": 1798193325380.1807,
+            "visits": [
+              "http://127.0.0.1:65186/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "adf67940088461783efc1a5f52a4a3e874078af106b090a6309e90c97dfb5c2f"
+      }
+    ]
+  },
+  "phase": "independent cold gate and guard complete",
+  "held": {
+    "receipts": {
+      "placementSha256": "fcd8bda0778b08883d05f2d3374255c7a64412b10244d4fa5d652756ad99bb70",
+      "pavedStageSha256": "b7ed3ecd3209112996e6be64ca5e913cf692972cbb4cafb32f875a479dfdb24f",
+      "plots": [
+        {
+          "canonicalId": "r3:gatehouse:enchanted-forest:small:1",
+          "sourceVersion": "17049b054e307032349c88e7a715617c919778cdade5cd1aa62b60f8b08eff85",
+          "origin": [
+            -1201,
+            9,
+            1767
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "open": true,
+    "owners": {
+      "base": "5d71845643a487bed694a0c2032d7b53357b43642e3eee8b976789af41c5cac8",
+      "profile": "0ceceb03035b442fde68a8ae498e53fd591bd7f15350df4b4c8f13377ed4b6bd",
+      "pack2": "92a30e82fe146b37e747c9b6304b0beaf6377e60a5cf19f9218229deff0ed777",
+      "manual14": "3783e77ab32c8e1a154c4a3eaa6f5dda2f1a4ad5420f58b63243fa8f86e39763",
+      "pack5": "8441822d50aa2554d7db1273baf7e347f1f5d2549e89c59cbdee5bbb7281f0fe",
+      "pack3": "a332379f19c66b35700b78f451c3d0b72b5676f557276dcf04bf5e0315b623b2"
+    }
+  },
+  "close": {
+    "pose": {
+      "x": -1167.5,
+      "z": 1799.5,
+      "feet": 11.001535642,
+      "yaw": 3.141592653589793,
+      "seed": 2131249359,
+      "creative": false,
+      "onGround": true
+    },
+    "aim": [
+      -1167.17,
+      11.54,
+      1801.5
+    ],
+    "open": false
+  },
+  "closed": {
+    "receipts": {
+      "placementSha256": "fcd8bda0778b08883d05f2d3374255c7a64412b10244d4fa5d652756ad99bb70",
+      "pavedStageSha256": "b7ed3ecd3209112996e6be64ca5e913cf692972cbb4cafb32f875a479dfdb24f",
+      "plots": [
+        {
+          "canonicalId": "r3:gatehouse:enchanted-forest:small:1",
+          "sourceVersion": "17049b054e307032349c88e7a715617c919778cdade5cd1aa62b60f8b08eff85",
+          "origin": [
+            -1201,
+            9,
+            1767
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "open": false,
+    "owners": {
+      "base": "5d71845643a487bed694a0c2032d7b53357b43642e3eee8b976789af41c5cac8",
+      "profile": "0ceceb03035b442fde68a8ae498e53fd591bd7f15350df4b4c8f13377ed4b6bd",
+      "pack2": "bdd2d6199eb9dd3b23ce39b8b09a6f1da12abedc8e28295f51cc222a02faa8ad",
+      "manual14": "3783e77ab32c8e1a154c4a3eaa6f5dda2f1a4ad5420f58b63243fa8f86e39763",
+      "pack5": "8441822d50aa2554d7db1273baf7e347f1f5d2549e89c59cbdee5bbb7281f0fe",
+      "pack3": "a332379f19c66b35700b78f451c3d0b72b5676f557276dcf04bf5e0315b623b2"
+    }
+  },
+  "guardObserver": {
+    "x": -1159.5,
+    "z": 1781.5,
+    "feet": 11.01,
+    "yaw": 0.16352661882095776,
+    "seed": 2131249359,
+    "creative": false,
+    "onGround": true
+  },
+  "defense": [],
+  "guardRoom": {
+    "id": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "staff-guard-room",
+    "restored": false,
+    "actor": {
+      "id": "mob-z8w2j3-1",
+      "position": [
+        -1163.5936376522714,
+        11,
+        1779.5
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "guardGateway": {
+    "id": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "watch-gateway",
+    "restored": false,
+    "actor": {
+      "id": "mob-z8w2j3-1",
+      "position": [
+        -1167.386127903701,
+        11,
+        1779.5
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "guardTrace": [
+    {
+      "ms": 41189,
+      "guard": {
+        "id": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-z8w2j3-1",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1159.5,
+        "z": 1781.5,
+        "feet": 11.001601743,
+        "yaw": 0.3217505543966422,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1159.5,
+          "y": 11.001601743,
+          "z": 1781.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "2131249359#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "frames": "292",
+      "roster": [
+        {
+          "id": "mob-z8w2j3-1",
+          "species": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-3",
+          "species": "hollowbound",
+          "position": [
+            -1159.566731825742,
+            11.000070493,
+            1794.692753529934
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-4",
+          "species": "zombie",
+          "position": [
+            -1171.5,
+            11.000070493,
+            1771.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 43196,
+      "guard": {
+        "id": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-z8w2j3-1",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1159.5,
+        "z": 1781.5,
+        "feet": 11.001601743,
+        "yaw": 0.3217505543966422,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1159.5,
+          "y": 11.001601743,
+          "z": 1781.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "2131249359#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "frames": "412",
+      "roster": [
+        {
+          "id": "mob-z8w2j3-1",
+          "species": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-3",
+          "species": "hollowbound",
+          "position": [
+            -1159.7422806748355,
+            11.000070493,
+            1793.9063841572229
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-4",
+          "species": "zombie",
+          "position": [
+            -1171.214630957223,
+            11.000070493,
+            1770.0426772802712
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 45195,
+      "guard": {
+        "id": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-z8w2j3-1",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1159.5,
+        "z": 1781.5,
+        "feet": 11.001601743,
+        "yaw": 0.3217505543966422,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1159.5,
+          "y": 11.001601743,
+          "z": 1781.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "2131249359#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "frames": "532",
+      "roster": [
+        {
+          "id": "mob-z8w2j3-1",
+          "species": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-3",
+          "species": "hollowbound",
+          "position": [
+            -1159.85174985134,
+            11.000070493,
+            1793.4988471170511
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-4",
+          "species": "zombie",
+          "position": [
+            -1170.9354859550617,
+            11.000070493,
+            1768.9993757573316
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 47192,
+      "guard": {
+        "id": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-z8w2j3-1",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1159.5,
+        "z": 1781.5,
+        "feet": 11.001601743,
+        "yaw": 0.3217505543966422,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1159.5,
+          "y": 11.001601743,
+          "z": 1781.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "2131249359#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "frames": "651",
+      "roster": [
+        {
+          "id": "mob-z8w2j3-1",
+          "species": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-3",
+          "species": "hollowbound",
+          "position": [
+            -1160.4162713446635,
+            11.000070493,
+            1793.8272291889718
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-4",
+          "species": "zombie",
+          "position": [
+            -1170.6627820800882,
+            11.000070493,
+            1769.9393673312704
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 49199,
+      "guard": {
+        "id": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-z8w2j3-1",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1159.5,
+        "z": 1781.5,
+        "feet": 11.001601743,
+        "yaw": 0.3217505543966422,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1159.5,
+          "y": 11.001601743,
+          "z": 1781.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "2131249359#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "frames": "772",
+      "roster": [
+        {
+          "id": "mob-z8w2j3-1",
+          "species": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-3",
+          "species": "hollowbound",
+          "position": [
+            -1161.6627597084585,
+            11.000070493,
+            1794.1820287928638
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-4",
+          "species": "zombie",
+          "position": [
+            -1170.0985671663532,
+            11.000070493,
+            1771.8841774842474
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-6",
+          "species": "cloudfinch",
+          "position": [
+            -1151.5,
+            12.57673715966664,
+            1783.5
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 51208,
+      "guard": {
+        "id": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-z8w2j3-1",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1159.5,
+        "z": 1781.5,
+        "feet": 11.001601743,
+        "yaw": 0.3217505543966422,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1159.5,
+          "y": 11.001601743,
+          "z": 1781.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "2131249359#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "frames": "892",
+      "roster": [
+        {
+          "id": "mob-z8w2j3-1",
+          "species": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-3",
+          "species": "hollowbound",
+          "position": [
+            -1162.1522408016315,
+            11.000070493,
+            1794.9458482083198
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-4",
+          "species": "zombie",
+          "position": [
+            -1170.004531347398,
+            11.000070493,
+            1772.2083125097436
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-6",
+          "species": "cloudfinch",
+          "position": [
+            -1153.7166916079213,
+            13.201531000959266,
+            1782.828165425032
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 53200,
+      "guard": {
+        "id": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-z8w2j3-1",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1159.5,
+        "z": 1781.5,
+        "feet": 11.001601743,
+        "yaw": 0.3217505543966422,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1159.5,
+          "y": 11.001601743,
+          "z": 1781.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "2131249359#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "frames": "1012",
+      "roster": [
+        {
+          "id": "mob-z8w2j3-1",
+          "species": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-3",
+          "species": "hollowbound",
+          "position": [
+            -1161.8091892843365,
+            11.000070493,
+            1795.9242499133895
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-4",
+          "species": "zombie",
+          "position": [
+            -1171.1582765978924,
+            11.000070493,
+            1772.9092917512082
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-6",
+          "species": "cloudfinch",
+          "position": [
+            -1151.5200427164386,
+            12.659693165216602,
+            1781.748292853791
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 55213,
+      "guard": {
+        "id": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-z8w2j3-1",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1159.5,
+        "z": 1781.5,
+        "feet": 11.001601743,
+        "yaw": 0.3217505543966422,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1159.5,
+          "y": 11.001601743,
+          "z": 1781.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "2131249359#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "frames": "1132",
+      "roster": [
+        {
+          "id": "mob-z8w2j3-1",
+          "species": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-3",
+          "species": "hollowbound",
+          "position": [
+            -1160.8310373327386,
+            11.000070493,
+            1795.3505123779335
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-4",
+          "species": "zombie",
+          "position": [
+            -1172.6004581610105,
+            11.000070493,
+            1773.7855158030354
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-6",
+          "species": "cloudfinch",
+          "position": [
+            -1151.501582229868,
+            11.716669338528662,
+            1783.3617151834214
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 57226,
+      "guard": {
+        "id": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-z8w2j3-1",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1159.5,
+        "z": 1781.5,
+        "feet": 11.001601743,
+        "yaw": 0.3217505543966422,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1159.5,
+          "y": 11.001601743,
+          "z": 1781.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "2131249359#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "frames": "1253",
+      "roster": [
+        {
+          "id": "mob-z8w2j3-1",
+          "species": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-3",
+          "species": "hollowbound",
+          "position": [
+            -1159.2659942101818,
+            11.000070493,
+            1794.432532321203
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-4",
+          "species": "zombie",
+          "position": [
+            -1171.4918223586465,
+            11.000070493,
+            1773.2883723049183
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-6",
+          "species": "cloudfinch",
+          "position": [
+            -1153.7219708431646,
+            13.199915279364488,
+            1783.5922032872859
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-c",
+          "species": "rabbit",
+          "position": [
+            -1153.5,
+            11.000070493,
+            1772.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 59228,
+      "guard": {
+        "id": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-z8w2j3-1",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1159.5,
+        "z": 1781.5,
+        "feet": 11.001601743,
+        "yaw": 0.3217505543966422,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1159.5,
+          "y": 11.001601743,
+          "z": 1781.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "2131249359#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "frames": "1373",
+      "roster": [
+        {
+          "id": "mob-z8w2j3-1",
+          "species": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-3",
+          "species": "hollowbound",
+          "position": [
+            -1159.9062269241404,
+            11.000070493,
+            1795.1638913793802
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-4",
+          "species": "zombie",
+          "position": [
+            -1169.798073216146,
+            11.000070493,
+            1772.528847516128
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-6",
+          "species": "cloudfinch",
+          "position": [
+            -1151.5265932116467,
+            13.201601742995388,
+            1781.1757881559608
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-c",
+          "species": "rabbit",
+          "position": [
+            -1152.1717402568374,
+            11.268070492999996,
+            1773.4292299845677
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-d",
+          "species": "cow",
+          "position": [
+            -1150.9050482222792,
+            11.000070493,
+            1780.3813541967434
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 61226,
+      "guard": {
+        "id": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-z8w2j3-1",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1159.5,
+        "z": 1781.5,
+        "feet": 11.001601743,
+        "yaw": 0.3217505543966422,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1159.5,
+          "y": 11.001601743,
+          "z": 1781.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "2131249359#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "frames": "1487",
+      "roster": [
+        {
+          "id": "mob-z8w2j3-1",
+          "species": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-3",
+          "species": "hollowbound",
+          "position": [
+            -1161.1226690806686,
+            11.000070493,
+            1796.5534735899166
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-4",
+          "species": "zombie",
+          "position": [
+            -1169.798073216146,
+            11.000070493,
+            1772.528847516128
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-6",
+          "species": "cloudfinch",
+          "position": [
+            -1151.5015822298676,
+            11.00000267196777,
+            1783.3617151833012
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-c",
+          "species": "rabbit",
+          "position": [
+            -1152.1717402568374,
+            11.227892715222213,
+            1773.4292299845677
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-d",
+          "species": "cow",
+          "position": [
+            -1149.6236136241114,
+            11.000070493,
+            1780.125809389729
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 63224,
+      "guard": {
+        "id": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-z8w2j3-1",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1159.5,
+        "z": 1781.5,
+        "feet": 11.001601743,
+        "yaw": 0.3217505543966422,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1159.5,
+          "y": 11.001601743,
+          "z": 1781.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "2131249359#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "frames": "1607",
+      "roster": [
+        {
+          "id": "mob-z8w2j3-1",
+          "species": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-3",
+          "species": "hollowbound",
+          "position": [
+            -1160.5046592833967,
+            11.000070493,
+            1795.9810212770824
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-4",
+          "species": "zombie",
+          "position": [
+            -1169.937561426532,
+            11.000070493,
+            1771.937578297275
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-6",
+          "species": "cloudfinch",
+          "position": [
+            -1152.9952435565397,
+            13.187710588240314,
+            1784.1985453958896
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-c",
+          "species": "rabbit",
+          "position": [
+            -1153.6095519467754,
+            11.4062927152222,
+            1773.5085870528508
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-d",
+          "species": "cow",
+          "position": [
+            -1151.0753826313507,
+            11.000070493,
+            1782.0117486118727
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 65230,
+      "guard": {
+        "id": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-z8w2j3-1",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1159.5,
+        "z": 1781.5,
+        "feet": 11.001601743,
+        "yaw": 0.3217505543966422,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1159.5,
+          "y": 11.001601743,
+          "z": 1781.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "2131249359#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "frames": "1727",
+      "roster": [
+        {
+          "id": "mob-z8w2j3-1",
+          "species": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-3",
+          "species": "hollowbound",
+          "position": [
+            -1159.0784828281537,
+            11.000070493,
+            1794.659977478233
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-4",
+          "species": "zombie",
+          "position": [
+            -1170.232036537343,
+            11.000070493,
+            1770.6893432796962
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-6",
+          "species": "cloudfinch",
+          "position": [
+            -1152.3422043351443,
+            13.201601742477738,
+            1781.333583782135
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-c",
+          "species": "rabbit",
+          "position": [
+            -1154.0854180210652,
+            11.00007049299997,
+            1774.0152706977221
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-d",
+          "species": "cow",
+          "position": [
+            -1151.6753229096066,
+            11.000070493,
+            1782.1983145413874
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 67219,
+      "guard": {
+        "id": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-z8w2j3-1",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1159.5,
+        "z": 1781.5,
+        "feet": 11.001601743,
+        "yaw": 0.3217505543966422,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1159.5,
+          "y": 11.001601743,
+          "z": 1781.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "2131249359#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "frames": "1847",
+      "roster": [
+        {
+          "id": "mob-z8w2j3-1",
+          "species": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-3",
+          "species": "hollowbound",
+          "position": [
+            -1159.6070325005483,
+            11.000070493,
+            1794.5778226388084
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-4",
+          "species": "zombie",
+          "position": [
+            -1171.431420363213,
+            11.000070493,
+            1771.7274509334254
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-6",
+          "species": "cloudfinch",
+          "position": [
+            -1151.5051306293235,
+            11.000002671769435,
+            1783.3618013366158
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-c",
+          "species": "rabbit",
+          "position": [
+            -1152.6168330529465,
+            11.124870492999962,
+            1773.8023678931463
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-d",
+          "species": "cow",
+          "position": [
+            -1153.3419638694622,
+            11.000070493,
+            1780.0656278894467
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 69233,
+      "guard": {
+        "id": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-z8w2j3-1",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1159.5,
+        "z": 1781.5,
+        "feet": 11.001601743,
+        "yaw": 0.3217505543966422,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1159.5,
+          "y": 11.001601743,
+          "z": 1781.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "2131249359#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "frames": "1963",
+      "roster": [
+        {
+          "id": "mob-z8w2j3-1",
+          "species": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-3",
+          "species": "hollowbound",
+          "position": [
+            -1161.4844858605095,
+            11.000070493,
+            1794.6588258558697
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-4",
+          "species": "zombie",
+          "position": [
+            -1172.5542477746615,
+            11.000070493,
+            1772.699296396491
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-6",
+          "species": "cloudfinch",
+          "position": [
+            -1152.0580129870302,
+            13.167523989063254,
+            1783.9186386161693
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-c",
+          "species": "rabbit",
+          "position": [
+            -1151.9062974906954,
+            11.422203826333288,
+            1772.368792218555
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-d",
+          "species": "cow",
+          "position": [
+            -1152.7072302525337,
+            11.000070493,
+            1780.8122959787195
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-f",
+          "species": "rabbit",
+          "position": [
+            -1170.0838951112414,
+            11.175092715222217,
+            1785.978190428705
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 71232,
+      "guard": {
+        "id": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-z8w2j3-1",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1159.5,
+        "z": 1781.5,
+        "feet": 11.001601743,
+        "yaw": 0.3217505543966422,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1159.5,
+          "y": 11.001601743,
+          "z": 1781.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "2131249359#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "frames": "2083",
+      "roster": [
+        {
+          "id": "mob-z8w2j3-1",
+          "species": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-3",
+          "species": "hollowbound",
+          "position": [
+            -1161.5358721086127,
+            11.000070493,
+            1794.5557685852625
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-4",
+          "species": "zombie",
+          "position": [
+            -1172.7975792493107,
+            11.000070493,
+            1771.4057339295205
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-6",
+          "species": "cloudfinch",
+          "position": [
+            -1153.0502322503303,
+            13.201601685184094,
+            1781.7681232970656
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-c",
+          "species": "rabbit",
+          "position": [
+            -1151.9062974906954,
+            11.000070492999946,
+            1772.368792218555
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-d",
+          "species": "cow",
+          "position": [
+            -1151.3470867876854,
+            11.000070493,
+            1782.4122990271612
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-f",
+          "species": "rabbit",
+          "position": [
+            -1170.4721038795092,
+            11.268070492999993,
+            1785.2786949303347
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-g",
+          "species": "hollowbound",
+          "position": [
+            -1151.492096810706,
+            11.000070493,
+            1796.2733377411241
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 73237,
+      "guard": {
+        "id": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-z8w2j3-1",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1159.5,
+        "z": 1781.5,
+        "feet": 11.001601743,
+        "yaw": 0.3217505543966422,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1159.5,
+          "y": 11.001601743,
+          "z": 1781.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "2131249359#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "frames": "2203",
+      "roster": [
+        {
+          "id": "mob-z8w2j3-1",
+          "species": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-3",
+          "species": "hollowbound",
+          "position": [
+            -1161.3675951176915,
+            11.000070493,
+            1795.2730870611965
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-4",
+          "species": "zombie",
+          "position": [
+            -1173.0471499925422,
+            11.000070493,
+            1770.079003194166
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-6",
+          "species": "cloudfinch",
+          "position": [
+            -1151.5225096388062,
+            11.57587600960324,
+            1782.8936802290402
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-c",
+          "species": "rabbit",
+          "position": [
+            -1152.0878110737497,
+            11.406292715222165,
+            1772.7252369115527
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-d",
+          "species": "cow",
+          "position": [
+            -1151.5185760766203,
+            11.000070493,
+            1782.6417224747856
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-f",
+          "species": "rabbit",
+          "position": [
+            -1170.9270040750569,
+            11.124870492999985,
+            1785.2553047023014
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-g",
+          "species": "hollowbound",
+          "position": [
+            -1151.4412905938152,
+            11.000070493,
+            1794.8162232197792
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 75255,
+      "guard": {
+        "id": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-z8w2j3-1",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1159.5,
+        "z": 1781.5,
+        "feet": 11.001601743,
+        "yaw": 0.3217505543966422,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1159.5,
+          "y": 11.001601743,
+          "z": 1781.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "2131249359#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "frames": "2324",
+      "roster": [
+        {
+          "id": "mob-z8w2j3-1",
+          "species": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-3",
+          "species": "hollowbound",
+          "position": [
+            -1161.0845906206132,
+            11.000070493,
+            1797.2291201423636
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-4",
+          "species": "zombie",
+          "position": [
+            -1172.5481094402612,
+            11.000070493,
+            1771.549110257335
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-6",
+          "species": "cloudfinch",
+          "position": [
+            -1151.5051306293244,
+            13.151129324610665,
+            1783.361801336593
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-c",
+          "species": "rabbit",
+          "position": [
+            -1153.3882924498514,
+            11.339270492999937,
+            1773.8886914428804
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-d",
+          "species": "cow",
+          "position": [
+            -1153.1021459481385,
+            11.000070493,
+            1781.2624812116135
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-f",
+          "species": "rabbit",
+          "position": [
+            -1170.6545325913305,
+            11.339270492999976,
+            1784.3714402482967
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-g",
+          "species": "hollowbound",
+          "position": [
+            -1151.2624397524455,
+            11.000070493,
+            1794.8924054784852
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 77268,
+      "guard": {
+        "id": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-z8w2j3-1",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1159.5,
+        "z": 1781.5,
+        "feet": 11.001601743,
+        "yaw": 0.3217505543966422,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1159.5,
+          "y": 11.001601743,
+          "z": 1781.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "2131249359#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "frames": "2444",
+      "roster": [
+        {
+          "id": "mob-z8w2j3-1",
+          "species": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-3",
+          "species": "hollowbound",
+          "position": [
+            -1160.841474057394,
+            11.000070493,
+            1796.9097513984
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-4",
+          "species": "zombie",
+          "position": [
+            -1172.2443456258293,
+            11.000070493,
+            1772.4439580349162
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-6",
+          "species": "cloudfinch",
+          "position": [
+            -1153.4712533670197,
+            13.20159936709189,
+            1782.269082360374
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-c",
+          "species": "rabbit",
+          "position": [
+            -1152.5160793187456,
+            11.000070492999924,
+            1773.746597081185
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-d",
+          "species": "cow",
+          "position": [
+            -1153.0488072805283,
+            11.000070493,
+            1780.771073541258
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-f",
+          "species": "rabbit",
+          "position": [
+            -1169.930699798569,
+            11.30913715966663,
+            1784.170996917924
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-g",
+          "species": "hollowbound",
+          "position": [
+            -1150.755695701898,
+            11.000070493,
+            1795.108255211484
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 79264,
+      "guard": {
+        "id": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-z8w2j3-1",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1159.5,
+        "z": 1781.5,
+        "feet": 11.001601743,
+        "yaw": 0.3217505543966422,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1159.5,
+          "y": 11.001601743,
+          "z": 1781.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "2131249359#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "frames": "2564",
+      "roster": [
+        {
+          "id": "mob-z8w2j3-1",
+          "species": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-3",
+          "species": "hollowbound",
+          "position": [
+            -1160.139338599644,
+            11.000070493,
+            1795.0969795432113
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-4",
+          "species": "zombie",
+          "position": [
+            -1173.6451440527815,
+            11.000070493,
+            1772.823286823102
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-6",
+          "species": "cloudfinch",
+          "position": [
+            -1151.5437506503952,
+            12.117784587399864,
+            1782.321532208699
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-c",
+          "species": "rabbit",
+          "position": [
+            -1152.036526192251,
+            11.000070492999923,
+            1773.2212492256588
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-d",
+          "species": "cow",
+          "position": [
+            -1150.5823795400183,
+            11.000070493,
+            1779.9072186275203
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-f",
+          "species": "rabbit",
+          "position": [
+            -1170.2268405960901,
+            11.406292715222175,
+            1785.41729006437
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-g",
+          "species": "hollowbound",
+          "position": [
+            -1151.6404377145611,
+            11.000070493,
+            1794.5079051377527
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 81256,
+      "guard": {
+        "id": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-z8w2j3-1",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1159.5,
+        "z": 1781.5,
+        "feet": 11.001601743,
+        "yaw": 0.3217505543966422,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1159.5,
+          "y": 11.001601743,
+          "z": 1781.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "2131249359#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "frames": "2683",
+      "roster": [
+        {
+          "id": "mob-z8w2j3-1",
+          "species": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-3",
+          "species": "hollowbound",
+          "position": [
+            -1159.68630100698,
+            11.000070493,
+            1794.458001688728
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-4",
+          "species": "zombie",
+          "position": [
+            -1173.1458106449302,
+            11.000070493,
+            1771.605427960051
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-6",
+          "species": "cloudfinch",
+          "position": [
+            -1151.5051306293244,
+            12.433336005122653,
+            1783.361801336593
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-c",
+          "species": "rabbit",
+          "position": [
+            -1154.896782383921,
+            11.000070492999914,
+            1772.191426659385
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-d",
+          "species": "cow",
+          "position": [
+            -1151.5943934280394,
+            11.000070493,
+            1780.4876830980652
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-f",
+          "species": "rabbit",
+          "position": [
+            -1169.8500635252697,
+            11.000070492999946,
+            1782.9660783152756
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-g",
+          "species": "hollowbound",
+          "position": [
+            -1152.0694035388826,
+            11.000070493,
+            1794.2168263141248
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 83268,
+      "guard": {
+        "id": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-z8w2j3-1",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1159.5,
+        "z": 1781.5,
+        "feet": 11.001601743,
+        "yaw": 0.3217505543966422,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1159.5,
+          "y": 11.001601743,
+          "z": 1781.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "2131249359#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "frames": "2798",
+      "roster": [
+        {
+          "id": "mob-z8w2j3-1",
+          "species": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-3",
+          "species": "hollowbound",
+          "position": [
+            -1158.9089547113115,
+            11.000070493,
+            1793.8219575891476
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-4",
+          "species": "zombie",
+          "position": [
+            -1172.9825149659157,
+            11.000070493,
+            1770.9403290402165
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-6",
+          "species": "cloudfinch",
+          "position": [
+            -1153.7662173021313,
+            13.201336643029885,
+            1783.0945488940836
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-c",
+          "species": "rabbit",
+          "position": [
+            -1154.3518272633764,
+            11.175092715222126,
+            1773.8615788660984
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-d",
+          "species": "cow",
+          "position": [
+            -1153.2136156488732,
+            11.000070493,
+            1781.4164262509355
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-f",
+          "species": "rabbit",
+          "position": [
+            -1169.5403095630206,
+            11.000070492999935,
+            1785.9098263484645
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-g",
+          "species": "hollowbound",
+          "position": [
+            -1152.0694035388826,
+            11.000070493,
+            1794.2168263141248
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 85271,
+      "guard": {
+        "id": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-z8w2j3-1",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1159.5,
+        "z": 1781.5,
+        "feet": 11.001601743,
+        "yaw": 0.3217505543966422,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1159.5,
+          "y": 11.001601743,
+          "z": 1781.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "2131249359#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "frames": "2917",
+      "roster": [
+        {
+          "id": "mob-z8w2j3-1",
+          "species": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-3",
+          "species": "hollowbound",
+          "position": [
+            -1159.2689669813699,
+            11.000070493,
+            1795.4678440388784
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-4",
+          "species": "zombie",
+          "position": [
+            -1173.5988153825322,
+            11.000070493,
+            1770.7873147355174
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-6",
+          "species": "cloudfinch",
+          "position": [
+            -1151.5707846651449,
+            12.807486413686787,
+            1781.5933438191737
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-c",
+          "species": "rabbit",
+          "position": [
+            -1154.3518272633764,
+            11.42220382633323,
+            1773.8615788660984
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-d",
+          "species": "cow",
+          "position": [
+            -1153.2107143823957,
+            11.000070493,
+            1779.5964285633963
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-f",
+          "species": "rabbit",
+          "position": [
+            -1169.2995136682846,
+            11.000070492999924,
+            1782.9596369753738
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-g",
+          "species": "hollowbound",
+          "position": [
+            -1152.6093932089152,
+            11.000070493,
+            1795.9829184397634
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 87270,
+      "guard": {
+        "id": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-z8w2j3-1",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1159.5,
+        "z": 1781.5,
+        "feet": 11.001601743,
+        "yaw": 0.3217505543966422,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1159.5,
+          "y": 11.001601743,
+          "z": 1781.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "2131249359#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "frames": "3037",
+      "roster": [
+        {
+          "id": "mob-z8w2j3-1",
+          "species": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-3",
+          "species": "hollowbound",
+          "position": [
+            -1159.5389761839144,
+            11.000070493,
+            1796.7022588761765
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-4",
+          "species": "zombie",
+          "position": [
+            -1173.1187387937537,
+            11.000070493,
+            1772.6850325013831
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-6",
+          "species": "cloudfinch",
+          "position": [
+            -1151.5051306293244,
+            11.430002671789337,
+            1783.361801336593
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-c",
+          "species": "rabbit",
+          "position": [
+            -1154.3518272633764,
+            11.000070492999896,
+            1773.8615788660984
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-d",
+          "species": "cow",
+          "position": [
+            -1152.4531088750157,
+            11.000070493,
+            1779.1734097288331
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-f",
+          "species": "rabbit",
+          "position": [
+            -1171.0579332813236,
+            11.00007049299992,
+            1784.5930262322502
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-g",
+          "species": "hollowbound",
+          "position": [
+            -1152.8746512924397,
+            11.000070493,
+            1796.8504724663928
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 89281,
+      "guard": {
+        "id": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-z8w2j3-1",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1159.5,
+        "z": 1781.5,
+        "feet": 11.001601743,
+        "yaw": 0.3217505543966422,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1159.5,
+          "y": 11.001601743,
+          "z": 1781.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "2131249359#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "frames": "3158",
+      "roster": [
+        {
+          "id": "mob-z8w2j3-1",
+          "species": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-3",
+          "species": "hollowbound",
+          "position": [
+            -1161.0291999262274,
+            11.000070493,
+            1796.679338190223
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-4",
+          "species": "zombie",
+          "position": [
+            -1173.2343373375154,
+            11.000070493,
+            1773.5889205139024
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-6",
+          "species": "cloudfinch",
+          "position": [
+            -1153.5548240414698,
+            13.19723864429292,
+            1783.9048055642559
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-c",
+          "species": "rabbit",
+          "position": [
+            -1155.0901659341355,
+            11.26807049299989,
+            1772.532949494432
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-d",
+          "species": "cow",
+          "position": [
+            -1150.715755361961,
+            11.000070493,
+            1778.63118950543
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-f",
+          "species": "rabbit",
+          "position": [
+            -1169.7630056753253,
+            11.000070492999916,
+            1786.01061661569
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-g",
+          "species": "hollowbound",
+          "position": [
+            -1152.486990796078,
+            11.000070493,
+            1796.2523059514822
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 91282,
+      "guard": {
+        "id": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-z8w2j3-1",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1159.5,
+        "z": 1781.5,
+        "feet": 11.001601743,
+        "yaw": 0.3217505543966422,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1159.5,
+          "y": 11.001601743,
+          "z": 1781.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "2131249359#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "frames": "3278",
+      "roster": [
+        {
+          "id": "mob-z8w2j3-1",
+          "species": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-3",
+          "species": "hollowbound",
+          "position": [
+            -1160.742536071918,
+            11.000070493,
+            1796.7491541309882
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-4",
+          "species": "zombie",
+          "position": [
+            -1173.6326824256419,
+            11.000070493,
+            1773.1769164788243
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-6",
+          "species": "cloudfinch",
+          "position": [
+            -1151.8238303167263,
+            13.201601742975578,
+            1781.1983045812667
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-c",
+          "species": "rabbit",
+          "position": [
+            -1154.259143377641,
+            11.000070492999882,
+            1773.9002100806351
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-d",
+          "species": "cow",
+          "position": [
+            -1151.1398606419293,
+            11.000070493,
+            1780.5447554728084
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-f",
+          "species": "rabbit",
+          "position": [
+            -1170.631356185285,
+            11.000070492999914,
+            1785.6012666531199
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-g",
+          "species": "hollowbound",
+          "position": [
+            -1151.42973489691,
+            11.000070493,
+            1794.6209427289982
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 93298,
+      "guard": {
+        "id": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-z8w2j3-1",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1159.5,
+        "z": 1781.5,
+        "feet": 11.001601743,
+        "yaw": 0.3217505543966422,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1159.5,
+          "y": 11.001601743,
+          "z": 1781.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "2131249359#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "frames": "3395",
+      "roster": [
+        {
+          "id": "mob-z8w2j3-1",
+          "species": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-3",
+          "species": "hollowbound",
+          "position": [
+            -1159.5866539996387,
+            11.000070493,
+            1796.9054410305544
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-4",
+          "species": "zombie",
+          "position": [
+            -1172.8401345019531,
+            11.000070493,
+            1772.7272006228068
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-6",
+          "species": "cloudfinch",
+          "position": [
+            -1151.5051306293244,
+            11.000002671789417,
+            1783.3618013365929
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-c",
+          "species": "rabbit",
+          "position": [
+            -1154.259143377641,
+            11.42220382633321,
+            1773.9002100806351
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-d",
+          "species": "cow",
+          "position": [
+            -1151.3822065161955,
+            11.000070493,
+            1781.6382217398818
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-f",
+          "species": "rabbit",
+          "position": [
+            -1170.7240744050143,
+            11.000070492999907,
+            1783.6034169761626
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-g",
+          "species": "hollowbound",
+          "position": [
+            -1151.3592511702989,
+            11.000070493,
+            1794.5121851808326
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 95308,
+      "guard": {
+        "id": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-z8w2j3-1",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1159.5,
+        "z": 1781.5,
+        "feet": 11.001601743,
+        "yaw": 0.3217505543966422,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1159.5,
+          "y": 11.001601743,
+          "z": 1781.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "2131249359#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "frames": "3511",
+      "roster": [
+        {
+          "id": "mob-z8w2j3-1",
+          "species": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-3",
+          "species": "hollowbound",
+          "position": [
+            -1160.965296638117,
+            11.000070493,
+            1796.2587074568498
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-4",
+          "species": "zombie",
+          "position": [
+            -1171.1082705205652,
+            11.000070493,
+            1771.7444881966917
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-6",
+          "species": "cloudfinch",
+          "position": [
+            -1152.6417780131937,
+            13.180829122756103,
+            1784.181994884891
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-c",
+          "species": "rabbit",
+          "position": [
+            -1152.6242741130789,
+            11.388692715222088,
+            1773.5134252725027
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-d",
+          "species": "cow",
+          "position": [
+            -1151.1982678649915,
+            11.000070493,
+            1779.0781544848396
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-f",
+          "species": "rabbit",
+          "position": [
+            -1170.4342720656198,
+            11.268070492999898,
+            1785.6631292386157
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-g",
+          "species": "hollowbound",
+          "position": [
+            -1151.5964718057376,
+            11.000070493,
+            1794.6817638649948
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 97308,
+      "guard": {
+        "id": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-z8w2j3-1",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1159.5,
+        "z": 1781.5,
+        "feet": 11.001601743,
+        "yaw": 0.3217505543966422,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1159.5,
+          "y": 11.001601743,
+          "z": 1781.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "2131249359#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "frames": "3628",
+      "roster": [
+        {
+          "id": "mob-z8w2j3-1",
+          "species": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-3",
+          "species": "hollowbound",
+          "position": [
+            -1160.2639995481884,
+            11.000070493,
+            1796.5946302927193
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-4",
+          "species": "zombie",
+          "position": [
+            -1170.9615023865492,
+            11.000070493,
+            1771.6612074826141
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-6",
+          "species": "cloudfinch",
+          "position": [
+            -1152.664548007402,
+            13.201601739123968,
+            1781.4884105571643
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-c",
+          "species": "rabbit",
+          "position": [
+            -1152.3128704436401,
+            11.060337159666526,
+            1773.4397519757156
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-d",
+          "species": "cow",
+          "position": [
+            -1151.566196619053,
+            11.000070493,
+            1778.850759504659
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-f",
+          "species": "rabbit",
+          "position": [
+            -1170.4342720656198,
+            11.368603826333224,
+            1785.6631292386157
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-g",
+          "species": "hollowbound",
+          "position": [
+            -1152.3081337120536,
+            11.000070493,
+            1795.1904999174797
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 99304,
+      "guard": {
+        "id": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-z8w2j3-1",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1159.5,
+        "z": 1781.5,
+        "feet": 11.001601743,
+        "yaw": 0.3217505543966422,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1159.5,
+          "y": 11.001601743,
+          "z": 1781.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "2131249359#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "frames": "3748",
+      "roster": [
+        {
+          "id": "mob-z8w2j3-1",
+          "species": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+          "position": [
+            -1163.5936376522714,
+            11,
+            1779.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-3",
+          "species": "hollowbound",
+          "position": [
+            -1158.7445225200097,
+            11.000070493,
+            1797.3224631037742
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-4",
+          "species": "zombie",
+          "position": [
+            -1172.3137063698034,
+            11.000070493,
+            1771.0473920480804
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-6",
+          "species": "cloudfinch",
+          "position": [
+            -1151.5027732290002,
+            11.231025096638145,
+            1783.2576234200758
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-c",
+          "species": "rabbit",
+          "position": [
+            -1151.9906736775415,
+            11.000070492999852,
+            1773.0839581535151
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-d",
+          "species": "cow",
+          "position": [
+            -1153.41250848693,
+            11.000070493,
+            1779.9458897545921
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-f",
+          "species": "rabbit",
+          "position": [
+            -1170.4342720656198,
+            11.000070492999889,
+            1785.6631292386157
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-g",
+          "species": "hollowbound",
+          "position": [
+            -1152.5761138327055,
+            11.000070493,
+            1794.5299921620847
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 101318,
+      "guard": {
+        "id": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-gateway",
+        "restored": false,
+        "actor": {
+          "id": "mob-z8w2j3-1",
+          "position": [
+            -1166.9677613995686,
+            11,
+            1779.5
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1159.5,
+        "z": 1781.5,
+        "feet": 11.001601743,
+        "yaw": 0.3217505543966422,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1159.5,
+          "y": 11.001601743,
+          "z": 1781.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "2131249359#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "frames": "3863",
+      "roster": [
+        {
+          "id": "mob-z8w2j3-1",
+          "species": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+          "position": [
+            -1166.9677613995686,
+            11,
+            1779.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-3",
+          "species": "hollowbound",
+          "position": [
+            -1159.6057667206446,
+            11.000070493,
+            1796.8056674121626
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-6",
+          "species": "cloudfinch",
+          "position": [
+            -1151.7307484313442,
+            13.15855618749967,
+            1783.6367601942984
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-c",
+          "species": "rabbit",
+          "position": [
+            -1152.160182204896,
+            11.000070492999848,
+            1773.4414713045876
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-d",
+          "species": "cow",
+          "position": [
+            -1152.0731027416753,
+            11.000070493,
+            1779.1858948535782
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-z8w2j3-f",
+          "species": "rabbit",
+          "position": [
+            -1170.86042304219,
+            11.000070492999878,
+            1783.654407210173
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-g",
+          "species": "hollowbound",
+          "position": [
+            -1152.6855917538094,
+            11.000070493,
+            1794.2601549228232
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-z8w2j3-h",
+          "species": "hollowbound",
+          "position": [
+            -1151.5972000000002,
+            11.000070493,
+            1779.5
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    }
+  ],
+  "saved": {
+    "receipts": {
+      "placementSha256": "fcd8bda0778b08883d05f2d3374255c7a64412b10244d4fa5d652756ad99bb70",
+      "pavedStageSha256": "b7ed3ecd3209112996e6be64ca5e913cf692972cbb4cafb32f875a479dfdb24f",
+      "plots": [
+        {
+          "canonicalId": "r3:gatehouse:enchanted-forest:small:1",
+          "sourceVersion": "17049b054e307032349c88e7a715617c919778cdade5cd1aa62b60f8b08eff85",
+          "origin": [
+            -1201,
+            9,
+            1767
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "open": false,
+    "owners": {
+      "base": "5d71845643a487bed694a0c2032d7b53357b43642e3eee8b976789af41c5cac8",
+      "profile": "0ceceb03035b442fde68a8ae498e53fd591bd7f15350df4b4c8f13377ed4b6bd",
+      "pack2": "bdd2d6199eb9dd3b23ce39b8b09a6f1da12abedc8e28295f51cc222a02faa8ad",
+      "manual14": "3783e77ab32c8e1a154c4a3eaa6f5dda2f1a4ad5420f58b63243fa8f86e39763",
+      "pack5": "8441822d50aa2554d7db1273baf7e347f1f5d2549e89c59cbdee5bbb7281f0fe",
+      "pack3": "a332379f19c66b35700b78f451c3d0b72b5676f557276dcf04bf5e0315b623b2"
+    }
+  },
+  "day": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"civ:surface-v1:2131249359:-2:2:gatehouse:guard\\\",\\\"placement\\\":\\\"fcd8bda0778b08883d05f2d3374255c7a64412b10244d4fa5d652756ad99bb70\\\",\\\"movement\\\":{\\\"shift\\\":1,\\\"waypoint\\\":3,\\\"wait\\\":0.2333333333333333,\\\"position\\\":[-1167.386127903701,11,1779.5]}}\",\"checksum\":\"ae2c76b5\"}",
+  "originClosed": "ECONNREFUSED",
+  "cold": {
+    "receipts": {
+      "placementSha256": "fcd8bda0778b08883d05f2d3374255c7a64412b10244d4fa5d652756ad99bb70",
+      "pavedStageSha256": "b7ed3ecd3209112996e6be64ca5e913cf692972cbb4cafb32f875a479dfdb24f",
+      "plots": [
+        {
+          "canonicalId": "r3:gatehouse:enchanted-forest:small:1",
+          "sourceVersion": "17049b054e307032349c88e7a715617c919778cdade5cd1aa62b60f8b08eff85",
+          "origin": [
+            -1201,
+            9,
+            1767
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "open": false,
+    "owners": {
+      "base": "5d71845643a487bed694a0c2032d7b53357b43642e3eee8b976789af41c5cac8",
+      "profile": "0ceceb03035b442fde68a8ae498e53fd591bd7f15350df4b4c8f13377ed4b6bd",
+      "pack2": "bdd2d6199eb9dd3b23ce39b8b09a6f1da12abedc8e28295f51cc222a02faa8ad",
+      "manual14": "3783e77ab32c8e1a154c4a3eaa6f5dda2f1a4ad5420f58b63243fa8f86e39763",
+      "pack5": "8441822d50aa2554d7db1273baf7e347f1f5d2549e89c59cbdee5bbb7281f0fe",
+      "pack3": "a332379f19c66b35700b78f451c3d0b72b5676f557276dcf04bf5e0315b623b2"
+    }
+  },
+  "coldBytesBeforeObserver": true,
+  "restored": {
+    "id": "civ:surface-v1:2131249359:-2:2:gatehouse:guard",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "watch-gateway",
+    "restored": true,
+    "actor": {
+      "id": "mob-z8w2j3-t",
+      "position": [
+        -1167.386127903701,
+        11,
+        1779.5
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "reopen": {
+    "pose": {
+      "x": -1167.5,
+      "z": 1799.5,
+      "feet": 11.001601742999998,
+      "yaw": 3.141592653589793,
+      "seed": 2131249359,
+      "creative": false,
+      "onGround": true
+    },
+    "aim": [
+      -1167.17,
+      11.54,
+      1801.5
+    ],
+    "open": true
+  },
+  "coldOpenedGate": {
+    "receipts": {
+      "placementSha256": "fcd8bda0778b08883d05f2d3374255c7a64412b10244d4fa5d652756ad99bb70",
+      "pavedStageSha256": "b7ed3ecd3209112996e6be64ca5e913cf692972cbb4cafb32f875a479dfdb24f",
+      "plots": [
+        {
+          "canonicalId": "r3:gatehouse:enchanted-forest:small:1",
+          "sourceVersion": "17049b054e307032349c88e7a715617c919778cdade5cd1aa62b60f8b08eff85",
+          "origin": [
+            -1201,
+            9,
+            1767
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "open": true,
+    "owners": {
+      "base": "5d71845643a487bed694a0c2032d7b53357b43642e3eee8b976789af41c5cac8",
+      "profile": "0ceceb03035b442fde68a8ae498e53fd591bd7f15350df4b4c8f13377ed4b6bd",
+      "pack2": "8f85d1f3382cae62b2e528ddf49ecc0d46930893b58554473ac67deaa3374c9d",
+      "manual14": "3783e77ab32c8e1a154c4a3eaa6f5dda2f1a4ad5420f58b63243fa8f86e39763",
+      "pack5": "8441822d50aa2554d7db1273baf7e347f1f5d2549e89c59cbdee5bbb7281f0fe",
+      "pack3": "a332379f19c66b35700b78f451c3d0b72b5676f557276dcf04bf5e0315b623b2"
+    }
+  },
+  "ok": true
+}
