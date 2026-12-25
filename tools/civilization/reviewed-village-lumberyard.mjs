@@ -8,12 +8,12 @@ const sha=b=>createHash('sha256').update(typeof b==='string'||Buffer.isBuffer(b)
 export async function verifyReviewedVillageLumberyard({entry,prefab,sites,artifacts,readArtifact}) {
   const row=villageLumberyards.find(r=>r.canonicalId===entry.canonicalId&&r.sourceVersion===entry.sourceVersion);
   assert(row&&entry.role===row.occupation&&entry.biome===row.biome&&sha(entry.placement)===row.placementContractSha256);
-  assert.deepEqual(entry.classes,['village']); assert.equal(prefab.subject.role,row.occupation); assert.equal(prefab.evidence.authoredRole.artifactSha256,row.sourceVersion);
+  assert.deepEqual(entry.classes,[row.classification]); assert.equal(prefab.subject.role,row.occupation); assert.equal(prefab.evidence.authoredRole.artifactSha256,row.sourceVersion);
   assert.equal(sites.length,2);assert.equal(artifacts.length,2);assert.equal(new Set(sites.map(s=>s.scope.seed)).size,2);
   const read=async pin=>{assert.match(pin??'',/^[0-9a-f]{64}$/);const b=Buffer.from(await readArtifact(pin));assert.equal(sha(b),pin);return b},open=async pin=>JSON.parse(await read(pin));
   const pins=[];
   for(const site of sites){const s=site.scope,e=site.evidence,a=artifacts.find(a=>a.site===s.site);assert(a);
-    assert.deepEqual([s.classification,s.biome,s.turns,s.placementAuthority,s.servicePath],['village',row.biome,0,'ordinary','ordinary']);
+    assert.deepEqual([s.classification,s.biome,s.turns,s.placementAuthority,s.servicePath],[row.classification,row.biome,0,'ordinary','ordinary']);
     assert.equal(e.bearing.artifactSha256,a.native);assert.equal(e.road.artifactSha256,a.native);assert.equal(e.gameplay.artifactSha256,a.report);assert.equal(e.settingsSave.artifactSha256,a.report);assert.equal(e.offlineRecovery.artifactSha256,a.report);assert.equal(s.runtimeDependenciesSha256,a.manifest);
     const pair=await open(a.pair),scope=villagePlacementStageScope(pair.placement),stage=openVillagePlacementStage(pair.placement,scope).stage,manifest=await open(a.manifest);
     assert.deepEqual([scope.site,scope.seed,scope.generator,stage.plots[0].origin,sha(pair.placement),sha(pair.paving),sha(stage.before)],[s.site,s.seed,s.generator,s.origin,s.placementSha256,s.pavingSha256,s.baselineSha256]);
