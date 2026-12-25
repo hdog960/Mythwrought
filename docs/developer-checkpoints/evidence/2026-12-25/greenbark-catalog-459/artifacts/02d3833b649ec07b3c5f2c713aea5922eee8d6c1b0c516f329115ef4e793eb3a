@@ -1,0 +1,114 @@
+{
+  "schema": "mythwrought.butchery-visual-sections.v1",
+  "source": "r2:butcher:enchanted-forest:small:01",
+  "version": "b0707d7096da5f4f9bdaa488ec7dbab735dfc29ce8582719bd178b8b8839a90f",
+  "scope": {
+    "site": "civ:surface-v1:1775983142:2:3",
+    "seed": 1775983142,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "priorReportSha256": "7eb1c8318d68fc1f6542df0d5af832415e55d2af03394c984ff5d5a8e5aa2066",
+  "pairSha256": "6c261a48e74dc3616dc29e4f0b36ecee62366c2f0fb86d19ef7605dd749a66ff",
+  "manifestSha256": "a67502c4f60836b09d453682a812b59382e3e9888f3bb85fc2c179d88c277888",
+  "visualOnly": true,
+  "regions": [
+    "119,164",
+    "119,165",
+    "119,166",
+    "120,164",
+    "120,165",
+    "120,166"
+  ],
+  "views": [
+    {
+      "label": "north",
+      "seat": [
+        1916,
+        10,
+        2626
+      ],
+      "target": [
+        1916.5,
+        13,
+        2637.5
+      ],
+      "sectionAxis": 2,
+      "sectionEnd": 0,
+      "witness": {
+        "ready": true,
+        "reason": "capture-for-review",
+        "expected": [
+          "119,164",
+          "119,165",
+          "120,164",
+          "120,165"
+        ],
+        "offscreen": [],
+        "ineligible": [],
+        "missing": [],
+        "pending": [],
+        "notDrawn": [],
+        "aimError": {
+          "yaw": 0,
+          "pitch": 0.0007505405952078215
+        },
+        "legal": true,
+        "aimed": true,
+        "fresh": true,
+        "healthy": true,
+        "frame": 35
+      },
+      "picture": "cfc4e6824ce13c33a96f5fa2350f7eaa7a722df2711e2a069ff3ef1f0d60e286"
+    },
+    {
+      "label": "south",
+      "seat": [
+        1916,
+        10,
+        2664
+      ],
+      "target": [
+        1916.5,
+        13,
+        2653.5
+      ],
+      "sectionAxis": 2,
+      "sectionEnd": 1,
+      "witness": {
+        "ready": true,
+        "reason": "capture-for-review",
+        "expected": [
+          "119,165",
+          "119,166",
+          "120,165",
+          "120,166"
+        ],
+        "offscreen": [],
+        "ineligible": [],
+        "missing": [],
+        "pending": [],
+        "notDrawn": [],
+        "aimError": {
+          "yaw": 0,
+          "pitch": 0.0008945582212360192
+        },
+        "legal": true,
+        "aimed": true,
+        "fresh": true,
+        "healthy": true,
+        "frame": 52
+      },
+      "picture": "ec3d80aacdb77409d62c38c1a85e65faca8833ef5d24b500c081106957a94e6f"
+    }
+  ],
+  "errors": [],
+  "covered": [
+    "119,164",
+    "119,165",
+    "119,166",
+    "120,164",
+    "120,165",
+    "120,166"
+  ],
+  "ok": true
+}
