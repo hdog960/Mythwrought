@@ -2,39 +2,37 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 419,
+  "priorProductionVersions": 420,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r4:healers-house:snow:large:02",
-      "sourceVersion": "d223511edbe2a27295a7df32da7827c7a7179615a8c4355a41eb438ca145dc8b",
-      "role": "healer",
-      "placementContractSha256": "85d2c0cefdc24f8b0d9c1c8f7c33da6c7b9a6a261c90be36df22b084260247de",
+      "canonicalId": "r4:civic-hall:mountain:large:01",
+      "sourceVersion": "952f13b247d863d107a42c01694bd65bd4086c26e7ccd7b462a8a121d7c01b3e",
+      "role": "municipal-clerk",
+      "placementContractSha256": "7782964fe150ee5442a98c6a39b20d13abe3b1cdfb47ca1c202f49ea48b71acc",
+      "prefabDependenciesSha256": "0dcacfa514c53c4c0baced1adc29082aa8c8ca6b9a4cc4a0ff4ea87af7b56998",
+      "biome": "mountain",
+      "source": {
+        "path": "src/building-pool/roadmap-4a/m1-blueprints.mjs",
+        "blob": "14ecb6fcfbe5cfeea97976670d14afb93bc6fe45"
+      },
       "classes": [
         "town"
       ],
-      "biome": "snow",
-      "source": {
-        "path": "src/building-pool/roadmap-4b/m2-variant02-expansion.mjs",
-        "blob": "ca346ebb4a5621a678d92a2b92a69a1c4a8fd9d5"
-      },
-      "prefabDependenciesSha256": "77caad1c79df7415b696b239498811fa0bb9aeb37f6aace88ca25c1549dc34e4",
-      "native": "sha256:86451c240673388b1eaffb865d0c627536c859201b47c556f3adfb912e0406c9#r4:healers-house:snow:large:02",
-      "originalVisual": "sha256:86451c240673388b1eaffb865d0c627536c859201b47c556f3adfb912e0406c9#r4:healers-house:snow:large:02",
-      "functional": "sha256:a75735487de8bc260b6649408b5bd6c33238955ef3352dac030d182b1fc3d30d#r4:healers-house:snow:large:02",
-      "placementReceipt": "sha256:1cba8ce1068bd2cb813c4b60972d6ed427422747e641a8c5b2719db90162e264#r4:healers-house:snow:large:02",
-      "prefabQualificationReceiptSha256": "55ebeb38f9f886092b6ab29b7073c088eed87cc065e54ad1e895f7432c8644a9",
+      "native": "sha256:fbe1a1ca79202c7e3d9589b274600203b8c439ae9166dd5e09fef01e353af5f0#r4:civic-hall:mountain:large:01",
+      "originalVisual": "sha256:fbe1a1ca79202c7e3d9589b274600203b8c439ae9166dd5e09fef01e353af5f0#r4:civic-hall:mountain:large:01",
+      "functional": "sha256:b639b8fe7ba6858ee6407b6ee4357fbc65621bbe8f5f67647649a1383a027373#r4:civic-hall:mountain:large:01",
+      "placementReceipt": "sha256:d3c2f1e967874135813fe30520cf4a229f5bb405066c9b8cf02ae6d0c1d54945#r4:civic-hall:mountain:large:01",
+      "prefabQualificationReceiptSha256": "f0ee2d2e94159ee5add3b18a47768945c38e34ad42bc3073cf33780f15ac8b8e",
       "siteQualificationReceiptsSha256": [
-        "1cba8ce1068bd2cb813c4b60972d6ed427422747e641a8c5b2719db90162e264",
-        "1d8a02c2cc3bfd84b4538bc62c8e945f39ea3126c5a9658c7cf8eeff05ae11cc"
+        "d3c2f1e967874135813fe30520cf4a229f5bb405066c9b8cf02ae6d0c1d54945",
+        "81be5426afb84d48a538d939aeecafb58a60d20229c6855f9f5ed27862bbd963"
       ],
       "staffedJobEvidenceSha256": [
-        "a75735487de8bc260b6649408b5bd6c33238955ef3352dac030d182b1fc3d30d",
-        "dcb261e64bead3a7fe48e50dc699436deecd66984f71d327fe2282b0a5e5aa12",
-        "c68fe59ef02abae882d4d65a11e0266c92e52378e4135c0fc8a96d0ad0f1e498",
-        "bcf43eeb3fda7e637aa53882382b5d79f738d170894bbce804a9ce565d6d21ac",
-        "d3561e2f8d0928fc1f4e9298759f8f4712a1d5e8c1821365b6fcc9ec9a06977a",
-        "b46b6e80aff79384fc45cb41460bd06f9e1fd220233b725ba456f4e16f5f2cc5"
+        "b639b8fe7ba6858ee6407b6ee4357fbc65621bbe8f5f67647649a1383a027373",
+        "20988648af987047ffa75a5c86cfedcd3d725660e9cb9b0d1f068e014e090e2e",
+        "19a2cb227876a1b06ba7a16bf93db53013fb9e582a0f612a783eca1038222b45",
+        "518c03886b3ce88c0e398b9aa2ab0c9b2f753740e7511eacbe0559567033f236"
       ]
     }
   ]
