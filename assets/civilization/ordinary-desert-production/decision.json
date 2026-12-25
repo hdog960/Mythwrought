@@ -2,51 +2,51 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 430,
+  "priorProductionVersions": 431,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r1:inn:temperate:medium:005",
-      "sourceVersion": "1ccddfac2b47d2090e600315c0eb57c1cebf319d2a7bb5965b7651ac2403a81d",
-      "role": "innkeeper",
-      "placementContractSha256": "440f91a0c6cbae4afcd01df0c85b9ec40613a4c3c04c015f6ad42591db120ad1",
-      "prefabDependenciesSha256": "7091e465ef194fbcc8e88b21b7c2579a376ac74f733db8efa89628470cedd985",
+      "canonicalId": "r1:stable:desert:small:002",
+      "sourceVersion": "d932ce5f03055dfe822b42013ee37066fc727f568e9e890a8dccaffe20f32f21",
+      "role": "owned animal shelter",
+      "placementContractSha256": "678c23e93da90c92d2bedd39d98272a42131bbbd6de51582eee049a46194e4c1",
+      "prefabDependenciesSha256": "4e34e0b023bf3d17b357a4e0328258b802c85f6432801cf380cda843c057a750",
       "source": {
-        "path": "src/building-pool/roadmap-1a/m3-hospitality-wave8.mjs",
-        "blob": "b726431561b00b72211a8d84fd59c27fbe6bda04"
+        "path": "src/building-pool/builder-6/session11-husbandry.mjs",
+        "blob": "7a56c925fb22133d4b54e970780fbead173f0bc9"
       },
-      "biome": "temperate",
+      "biome": "desert",
       "classes": [
         "village"
       ],
-      "native": "sha256:40c6093dfdd1e5a9abb63dad7720a2e587c58efe1507047271f5954fd6f428d2#r1:inn:temperate:medium:005",
-      "originalVisual": "sha256:40c6093dfdd1e5a9abb63dad7720a2e587c58efe1507047271f5954fd6f428d2#r1:inn:temperate:medium:005",
-      "functional": "sha256:ed183659141c1cdf00325f1feb93a9c6e842058f74aaa7e1ef67438d37b0ef2d#r1:inn:temperate:medium:005",
-      "placementReceipt": "sha256:9250be402c5959e3f919655e9efe9bc0e90b6e7228a653a85aebc268924c7af1#r1:inn:temperate:medium:005",
-      "prefabQualificationReceiptSha256": "cbf5f1782ecae28728b2eeb4f04daa0f6ad4323e05fcfa41cdce495588fa4279",
+      "native": "sha256:c388e8c6398460fe230e391262080bba08cb18aa180dd699e6499b5175e9762b#r1:stable:desert:small:002",
+      "originalVisual": "sha256:c388e8c6398460fe230e391262080bba08cb18aa180dd699e6499b5175e9762b#r1:stable:desert:small:002",
+      "functional": "sha256:1886bfa6a72a31092a564aa6e81e202b5bef2894729e1181426e4566ce3c5ef8#r1:stable:desert:small:002",
+      "placementReceipt": "sha256:8e162689e1ecf0e57155f02f1c64beaa81fff4d8357ab8f0a7bb0fe0cad51e08#r1:stable:desert:small:002",
+      "prefabQualificationReceiptSha256": "64bbdbf846cd71b8f9ffc8fe8c1b2381dc4e9440034527cd348e4d4f7368725f",
       "siteQualificationReceiptsSha256": [
-        "9250be402c5959e3f919655e9efe9bc0e90b6e7228a653a85aebc268924c7af1",
-        "afab518bb7f6b31f73790dfd27fabd8bdc5097310b59433829c92e0f9ad144f7"
+        "8e162689e1ecf0e57155f02f1c64beaa81fff4d8357ab8f0a7bb0fe0cad51e08",
+        "41b56274c796351067a1a86fbc47002d4fe597bbd0e74a53e3c4932e946dcf59"
       ],
-      "staffedJobEvidenceSha256": [
-        "ed183659141c1cdf00325f1feb93a9c6e842058f74aaa7e1ef67438d37b0ef2d",
-        "e48e3f3b5ff113601a7fae89e60222cd0a7d164b2d7fa0241401a0a702d8a183",
-        "1067aeab38f31be31b25b30210a54a9932574b3c043d5a5c32792a4c78a841a4",
-        "2814572851661d02f194354303e38b0f02d6f1722bddb54ecd161a0ce73573ce",
-        "17d80413c7b73f1ea5e4529c3e0fc40f8acf1c2a54d3a277d36057ec8c0a69dc",
-        "44588a7a988fb3d114d9839d5e125c1c8b8df46842ab612e8dcfb09d8d7abd9b",
-        "64f87b9af70bddf1c13c5668333de064a338076f2a58fbe1515c939ab6f3f422",
-        "7fb208838d19c86013da3c540ac66afff71eed1ea7fd373aae7c3db1290e44cd",
-        "87a9499a36b487d5b8c4b0a302610121c74b1551235ebb9ba68eaa9e1f9bbcc8",
-        "103959af994fb9f5c72b350c9a0e31b0127564c512bdeba53f44cdcd0f6456bb",
-        "81c1e78995816c329b1ebcc73281eb35fd84cb3a5d3d06d6062ca948cec675cb",
-        "1067aeab38f31be31b25b30210a54a9932574b3c043d5a5c32792a4c78a841a4",
-        "5d2e91cd95a1b04e51852d93912ff4c6d4b39b4c5ed23edc3c3e070768d6ec57",
-        "b0320e32b5cb78299e67ae7659c1c1c3876d812021c86ac7760c13a005b7432f",
-        "f9ffaecadd8315f057e63f3a1e3e6b827a168e47e24a5b2867fc457d2f227d89",
-        "f423b341440ae27e16fcb5dd555b00e15ebf4e85c6ede911fe119ed7f96d6f46",
-        "d0ae4950688aad904638c6bb772b93c13d99b84bb778aded6e0af2468f733949",
-        "82ba4405dcb5edd9fffae712e08e225f98b43ec14298039617dea98be4ff53db"
+      "stableEvidenceSha256": [
+        "62acdaad3e04af30f34efbe662b51eff4ff4bc286f2f4652f31aef009d1ebb85",
+        "1886bfa6a72a31092a564aa6e81e202b5bef2894729e1181426e4566ce3c5ef8",
+        "eb1cc39314f9abc177ea113b9dfffe23fc23818c307389f51d4c49b0d8b86401",
+        "512f8149f3ddbcef005b6ee21feb60f7f2198c0a5135323754784e10ab4a4192",
+        "4e9ba62647f866566a29e0791d3c8691fd635db388e369494853dfab6cac761e",
+        "c50b4fdba8f36fe2556095020e9524afd33faa5a7c310bc913fe7aea126ab570",
+        "26af3fad731e1afa499362d81effac4dbb316982ae11881c48b397af3f4906bb",
+        "a913c8fb249daa269fb9dbe6a17f080147df53924e5678ed5e923b3c283baf78",
+        "d6932afe0b28c0d60952ec6250a7bdca59f0c591a7f1209ef6c6fbb0218f2751",
+        "f68706437fb779d45f3598bf398d69dafc9bb2130ffb44b9f8bf516ec2ac2971",
+        "99171bd5ee8272dff4815422ae358f7ce2ec8923ac519a9ba5f73009376d630a",
+        "1af1b7485b97d8a33ee75a499676a510552f7bdd81f87fef90f0c2cedf54beac",
+        "cebb9476d201b0020537b616e8a804154b08311f5e0875353040e7b0cc552c81",
+        "4e9ba62647f866566a29e0791d3c8691fd635db388e369494853dfab6cac761e",
+        "eb59930b80d14eadae1d0ec9a392febbad987b2217edd8748bdcedcda6e9dcd3",
+        "feea6823aac696c5e24a965a1ef0ef134fab90ef9bfb3c733aa5eaa8b8c28b0b",
+        "0f607108d2666a3e6b7e3c3535cbf8b0419095267e8c9b8e51a971dff8422234",
+        "e09c3f90cdd365f123bd79ddf4bb95d8d4dd30c9a1b3835af3edaa1eae4e94f0"
       ]
     }
   ]

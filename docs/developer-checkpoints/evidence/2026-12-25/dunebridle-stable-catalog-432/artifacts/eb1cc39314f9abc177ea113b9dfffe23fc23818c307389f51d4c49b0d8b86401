@@ -1,0 +1,182 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1417612859,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1417612859:6:2",
+    "classification": "village",
+    "biome": "desert",
+    "center": [
+      4934,
+      10,
+      1959
+    ],
+    "radius": 16,
+    "minY": 6,
+    "maxY": 11,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      257,
+      258,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "terrainReach": 72,
+  "terrainCenter": [
+    5062,
+    1895
+  ],
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r1:stable:desert:small:002",
+      "sourceVersion": "d932ce5f03055dfe822b42013ee37066fc727f568e9e890a8dccaffe20f32f21",
+      "role": "auxiliary",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 4,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          5034,
+          12,
+          1859
+        ],
+        "turns": 0,
+        "foundations": 1451,
+        "stageSha256": "ec57db4975afc84eac945cd09bb2cc9c54df5400a591289b9d1c994f5fa284ea",
+        "mountedEntrances": [
+          {
+            "at": [
+              5059,
+              13,
+              1862
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "shelter": "cow",
+          "exactColdShelter": true
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:1417612859:6:2",
+            "seed": 1417612859,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "village",
+          "plot": {
+            "canonicalId": "r1:stable:desert:small:002",
+            "sourceVersion": "d932ce5f03055dfe822b42013ee37066fc727f568e9e890a8dccaffe20f32f21",
+            "origin": [
+              5034,
+              12,
+              1859
+            ],
+            "turns": 0
+          },
+          "contractSha256": "678c23e93da90c92d2bedd39d98272a42131bbbd6de51582eee049a46194e4c1",
+          "placementSha256": "ec57db4975afc84eac945cd09bb2cc9c54df5400a591289b9d1c994f5fa284ea",
+          "mountedImageSha256": "95226b1d78c439fa2c666b2d7e883481c94f2cc126f038491b2ba2046adc4e99",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                5059,
+                13,
+                1862
+              ],
+              "facing": "north"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": 5059,
+              "feet": 11,
+              "z": 1856
+            },
+            "approachRoadEnd": {
+              "x": 5059,
+              "feet": 11,
+              "z": 1856
+            },
+            "course": [
+              {
+                "x": 5059,
+                "feet": 11,
+                "z": 1856
+              },
+              {
+                "x": 5059.1,
+                "feet": 11,
+                "z": 1856
+              },
+              {
+                "x": 5059.1,
+                "feet": 11,
+                "z": 1857
+              },
+              {
+                "x": 5059.1,
+                "feet": 11,
+                "z": 1858
+              },
+              {
+                "x": 5059.1,
+                "feet": 11,
+                "z": 1859
+              },
+              {
+                "x": 5059.1,
+                "feet": 12,
+                "z": 1860
+              },
+              {
+                "x": 5059.1,
+                "feet": 13,
+                "z": 1862
+              },
+              {
+                "x": 5059,
+                "feet": 13,
+                "z": 1863
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 102,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 124,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "12c7e3bea065184534d8a41a9e5d59daa05e2b86e70189fade3f18b831c783f7"
+        },
+        "pavedStageSha256": "12c7e3bea065184534d8a41a9e5d59daa05e2b86e70189fade3f18b831c783f7"
+      }
+    }
+  ],
+  "worldMilliseconds": 5615,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 13448
+}
