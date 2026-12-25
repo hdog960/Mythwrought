@@ -17,6 +17,7 @@ import { readVillageCohortPlacements, villagePlacementReceiptReference, villageP
 import { VILLAGE_ROAD_PAVING_ID } from './village-road.mjs';
 
 const versions = new Map([
+  ["r4:schoolhouse:snow:large:01","e115ab05c050bd823294e1e63913793418b2bbaab5485b7aaf95a3f2e42a424a"],
   ["r4:schoolhouse:desert:medium:02","12bb9525eff083b537f219cbc92bcce9f1a4dbdc4203da03c5e49ef0b63832a5"],
   ["r4:schoolhouse:temperate:large:01","f7782efb9a22bfcb5796df02b5a7c9fd800a9f7f0a67eada05b98a50e3992df6"],
   ["r4:schoolhouse:enchanted-forest:large:01","397541cb68708068eaa4555734b54edd9bf691b65d3d373e74b54931e3ba0a99"],
@@ -39,6 +40,7 @@ const versions = new Map([
   ['r4:schoolhouse:desert:small:02', 'c3fda9217a84b479ecb9d289e970fb077f59393ae3692cbd4a617c21cd0f6b8e'],
 ]);
 const authored = new Map([
+  ["r4:schoolhouse:snow:large:01",{"digest":"b58fe741b46110a20ef7916aad716e216f06b0e557fb81d3a67b58e7ffea3b17","course":[[34.5,2,8.5],[34.5,2,9.5],[34.5,2,10.5],[34.5,2,11.5],[34.5,2,12.5],[34.5,2,13.5],[34.5,2,14.5],[34.5,2,15.5],[34.5,2,16.5],[33.5,2,16.5],[32.5,2,16.5],[31.5,2,16.5],[30.5,2,16.5],[29.5,2,16.5],[29.5,2,17.5],[28.5,2,17.5],[27.5,2,17.5],[26.5,2,17.5],[25.5,2,17.5],[24.5,2,17.5],[23.5,2,17.5],[22.5,2,17.5],[21.5,2,17.5],[20.5,2,17.5],[19.5,2,17.5],[18.5,2,17.5],[17.5,2,17.5],[16.5,2,17.5],[15.5,2,17.5],[14.5,2,17.5]],"doorway":{"kind":"door","at":[30,2,16],"facing":"east","plannedClosure":"pack2:020"},"settlement":"town"}],
   ["r4:schoolhouse:desert:medium:02",{"digest":"075e84316db0af43140cb0d1cf50f9a2d46568094b5bfeb51ae3da212fed4f4f","course":[[34.5,2,8.5],[34.5,2,9.5],[34.5,2,10.5],[34.5,2,11.5],[34.5,2,12.5],[34.5,2,13.5],[34.5,2,14.5],[34.5,2,15.5],[34.5,2,16.5],[34.5,2,17.5],[34.5,2,18.5],[33.5,2,18.5],[32.5,2,18.5],[31.5,2,18.5],[30.5,2,18.5],[29.5,2,18.5],[28.5,2,18.5],[27.5,2,18.5],[26.5,2,18.5],[25.5,2,18.5],[24.5,2,18.5],[23.5,2,18.5],[22.5,2,18.5],[21.5,2,18.5],[20.5,2,18.5],[19.5,2,18.5],[18.5,2,18.5],[17.5,2,18.5]],"doorway":{"kind":"door","at":[29,2,18],"facing":"east","plannedClosure":"pack2:020"},"settlement":"town"}],
   ["r4:schoolhouse:temperate:large:01",{"digest":"cf9c3cf21abe8eec6d6308202069790dbb1e7bd034017686abade7d6abc03d36","course":[[31.5,2,7.5],[31.5,2,8.5],[31.5,2,9.5],[31.5,2,10.5],[31.5,2,11.5],[31.5,2,12.5],[31.5,2,13.5],[31.5,2,14.5],[31.5,2,15.5],[30.5,2,15.5],[29.5,2,15.5],[28.5,2,15.5],[27.5,2,15.5],[26.5,2,15.5],[25.5,2,15.5],[24.5,2,15.5],[23.5,2,15.5],[22.5,2,15.5],[21.5,2,15.5],[20.5,2,15.5],[19.5,2,15.5],[18.5,2,15.5],[17.5,2,15.5],[16.5,2,15.5],[15.5,2,15.5],[14.5,2,15.5],[13.5,2,15.5],[12.5,2,15.5]],"doorway":null,"settlement":"town"}],
   ["r4:schoolhouse:enchanted-forest:large:01",{"digest":"e2ba8c6571a767e1782164ab403ed3c6093df1a3d6c7e59666de530b32d18914","course":[[28.5,2,6.5],[28.5,2,7.5],[28.5,2,8.5],[28.5,2,9.5],[28.5,2,10.5],[28.5,2,11.5],[28.5,2,12.5],[27.5,2,12.5],[26.5,2,12.5],[25.5,2,12.5],[24.5,2,12.5],[23.5,2,12.5],[22.5,2,12.5],[21.5,2,12.5],[20.5,2,12.5],[19.5,2,12.5],[18.5,2,12.5],[17.5,2,12.5],[16.5,2,12.5],[15.5,2,12.5],[14.5,2,12.5],[13.5,2,12.5],[12.5,2,12.5],[12.5,2,13.5],[11.5,2,13.5],[10.5,2,13.5]],"doorway":null,"settlement":"town"}],
@@ -285,6 +287,7 @@ const authored = new Map([
   ]
 ]);
 const nativeContracts = new Map([
+  ["r4:schoolhouse:snow:large:01","8dfff2f151503fe7bf2c042be74ea68a93a4d04c9b20ecb425820a48d6bdc6f0"],
   ["r4:schoolhouse:desert:medium:02","09a1d1c2037f6c149e82d01a8ba32085df0658a1419aff3e8acb35d56d9cbd00"],
   ["r4:schoolhouse:temperate:large:01","8353f9bde298c3687935554215144284bc7fe370dd4c796049f08b31bbd46494"],
   ["r4:schoolhouse:enchanted-forest:large:01","c3b4283e358eb676d92bd7c49d8eaacbbe38cf57a6b0ff658b68dfefaaead3b1"],

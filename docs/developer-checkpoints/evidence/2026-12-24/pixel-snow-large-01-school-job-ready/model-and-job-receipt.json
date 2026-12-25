@@ -1,0 +1,347 @@
+{
+  "schema": "mythwrought.pixel.autonomous-school-job.v1",
+  "head": "17dd277d3f9c6c499d90e4ead7884606b6805089",
+  "id": "r4:schoolhouse:snow:large:01",
+  "version": "e115ab05c050bd823294e1e63913793418b2bbaab5485b7aaf95a3f2e42a424a",
+  "row": {
+    "canonicalId": "r4:schoolhouse:snow:large:01",
+    "sourceVersion": "e115ab05c050bd823294e1e63913793418b2bbaab5485b7aaf95a3f2e42a424a",
+    "biome": "snow",
+    "size": "large",
+    "settlement": "town",
+    "key": "r4-schoolhouse-snow-large-01",
+    "building": "snow Town Schoolhouse 01",
+    "displayName": "Town Teacher",
+    "placementContractSha256": "b58fe741b46110a20ef7916aad716e216f06b0e557fb81d3a67b58e7ffea3b17",
+    "station": {
+      "extents": {
+        "x": 70,
+        "z": 72
+      },
+      "course": [
+        [
+          34.5,
+          2,
+          8.5
+        ],
+        [
+          34.5,
+          2,
+          9.5
+        ],
+        [
+          34.5,
+          2,
+          10.5
+        ],
+        [
+          34.5,
+          2,
+          11.5
+        ],
+        [
+          34.5,
+          2,
+          12.5
+        ],
+        [
+          34.5,
+          2,
+          13.5
+        ],
+        [
+          34.5,
+          2,
+          14.5
+        ],
+        [
+          34.5,
+          2,
+          15.5
+        ],
+        [
+          34.5,
+          2,
+          16.5
+        ],
+        [
+          33.5,
+          2,
+          16.5
+        ],
+        [
+          32.5,
+          2,
+          16.5
+        ],
+        [
+          31.5,
+          2,
+          16.5
+        ],
+        [
+          30.5,
+          2,
+          16.5
+        ],
+        [
+          29.5,
+          2,
+          16.5
+        ],
+        [
+          29.5,
+          2,
+          17.5
+        ],
+        [
+          28.5,
+          2,
+          17.5
+        ],
+        [
+          27.5,
+          2,
+          17.5
+        ],
+        [
+          26.5,
+          2,
+          17.5
+        ],
+        [
+          25.5,
+          2,
+          17.5
+        ],
+        [
+          24.5,
+          2,
+          17.5
+        ],
+        [
+          23.5,
+          2,
+          17.5
+        ],
+        [
+          22.5,
+          2,
+          17.5
+        ],
+        [
+          21.5,
+          2,
+          17.5
+        ],
+        [
+          20.5,
+          2,
+          17.5
+        ],
+        [
+          19.5,
+          2,
+          17.5
+        ],
+        [
+          18.5,
+          2,
+          17.5
+        ],
+        [
+          17.5,
+          2,
+          17.5
+        ],
+        [
+          16.5,
+          2,
+          17.5
+        ],
+        [
+          15.5,
+          2,
+          17.5
+        ],
+        [
+          14.5,
+          2,
+          17.5
+        ]
+      ],
+      "publicCell": [
+        14,
+        2,
+        17
+      ],
+      "entrance": {
+        "at": [
+          34,
+          2,
+          1
+        ],
+        "facing": "north"
+      },
+      "entry": [
+        [
+          34,
+          2,
+          1
+        ],
+        [
+          34,
+          2,
+          2
+        ],
+        [
+          34,
+          2,
+          3
+        ],
+        [
+          34,
+          2,
+          4
+        ],
+        [
+          34,
+          2,
+          5
+        ],
+        [
+          34,
+          2,
+          6
+        ],
+        [
+          34,
+          2,
+          7
+        ],
+        [
+          34,
+          2,
+          8
+        ]
+      ],
+      "doorway": {
+        "kind": "door",
+        "at": [
+          30,
+          2,
+          16
+        ],
+        "facing": "east",
+        "plannedClosure": "pack2:020"
+      },
+      "floorAsset": "live:wood"
+    }
+  },
+  "sourcePin": "e115ab05c050bd823294e1e63913793418b2bbaab5485b7aaf95a3f2e42a424a",
+  "startedUTC": "2026-12-25T02:30:12.309Z",
+  "steps": [
+    {
+      "kind": "native",
+      "site": {
+        "id": "S1",
+        "seed": 167826651,
+        "region": [
+          4,
+          7
+        ],
+        "center": [
+          3344,
+          5792
+        ],
+        "claims": {
+          "relief": 7,
+          "legacyLandmarks": 0,
+          "sampleWet": 0,
+          "sampleWrong": 0
+        }
+      },
+      "ms": 22903,
+      "status": 0,
+      "accepted": true,
+      "nativeSha256": "47e4d3a3bdaaaeb860a0a06467b23154511c2339388af2312f55107ab6c8bd49"
+    }
+  ],
+  "proofState": "autonomous-job-verified-awaiting-owner-review",
+  "admitted": false,
+  "ownerVerificationPending": true,
+  "sites": [
+    {
+      "id": "S1",
+      "seed": 167826651,
+      "region": [
+        4,
+        7
+      ],
+      "center": [
+        3344,
+        5792
+      ],
+      "claims": {
+        "relief": 7,
+        "legacyLandmarks": 0,
+        "sampleWet": 0,
+        "sampleWrong": 0
+      }
+    },
+    {
+      "id": "S2",
+      "seed": 167826651,
+      "region": [
+        -14,
+        -6
+      ],
+      "center": [
+        -10139,
+        -4256
+      ],
+      "claims": {
+        "relief": 7,
+        "legacyLandmarks": 0,
+        "sampleWet": 0,
+        "sampleWrong": 2
+      }
+    }
+  ],
+  "model": {
+    "name": "mythwrought-local-qwen:9b-16k",
+    "ms": 7891,
+    "answer": {
+      "decision": "try",
+      "primary": "S1",
+      "fallback": "S2",
+      "reason": "S1 is the canonical snow biome site matching the provided geometry; S2 serves as a distinct fallback with different region coordinates."
+    }
+  },
+  "handoff": {
+    "schema": "mythwrought.resume-handoff.v1",
+    "kind": "school-job",
+    "id": "r4:schoolhouse:snow:large:01",
+    "version": "e115ab05c050bd823294e1e63913793418b2bbaab5485b7aaf95a3f2e42a424a",
+    "seed": 167826651,
+    "site": "civ:surface-v1:167826651:4:7",
+    "pair": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PixelSnowLargeSchool01-Site1-pair-DOT.json",
+    "route": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PixelSnowLargeSchool01-typed-inputs-DOT.json",
+    "pairPin": "86c74e68cd1c546d204e8f92ed93f7b4d76733bee10f9a6f1270eec853095452",
+    "manifest": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PixelAutoSchool-SnowLargeSchool01-1798165811293-sealed-manifest.json",
+    "seal": "f8ab4636aeb98cebb77d4c58d82fe9f7fac5c8e72bb63c7bc543b019e75424ea",
+    "out": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/SJ-1798165811293",
+    "next": "Autonomous Pixel teacher job; actual live proof then owner review"
+  },
+  "native": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PixelAutoSchool-SnowLargeSchool01-1798165811293-S1.json",
+  "candidate": "D:/Mythwrought-Local-Workforce-DOT/PixelAutoSchool-SnowLargeSchool01-1798165811293-candidate",
+  "visual": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/SV-1798165811293",
+  "completedUTC": "2026-12-25T02:32:45.851Z",
+  "typedPins": [
+    "0c70cd3750b700bd4f6945a3629dafc5c667a56baa81f35fed981931951b0390",
+    "86c74e68cd1c546d204e8f92ed93f7b4d76733bee10f9a6f1270eec853095452",
+    "f8ab4636aeb98cebb77d4c58d82fe9f7fac5c8e72bb63c7bc543b019e75424ea",
+    "ecafddb5f52b7cc0a2b730d179a8fe58feeaf0d2e7f33a4f7acc59ef52a3c086",
+    "e84ce0f711bca12e4f6600386d85752bb1c82a97ee0039b61ea96bea25e37b8c"
+  ]
+}
