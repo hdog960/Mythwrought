@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {reviewedTheaterClosedPocket} from './reviewed-theater-circulation.mjs';
-import {openPendingTheater,theaterInputs,theaterTurnBasisLabel} from './paired-theater-frontage.mjs';
+import {openPendingTheater,theaterInputs,theaterTurnBasisLabel,theaterClass} from './paired-theater-frontage.mjs';
 import {exactCurrentBuild} from './compile-passive-admission-ticket.mjs';
 import {verifyTheaterFastSourceBound,flatTheaterAudience,theaterFastSourceChoices} from './theater-fast-route-complement.mjs';
 import {readPreparedInactiveTheaterFixtures} from '../../src/civilization/original-trade-shop-fixtures.mjs';
@@ -24,7 +24,8 @@ async function exactTheaterBuild(){
 
 
 // An original can name its one spectator target plainly. Only the exact sources listed here may, on the full route only.
-const plainAudiences=new Map([['r2:theater:snow:small:01','d3ee9f1d063f0d960004cf1540cab8bef16cceee9c9aa6c9beca8e6fc30fffa2']]);
+const plainAudiences=new Map([['r2:theater:snow:small:01','d3ee9f1d063f0d960004cf1540cab8bef16cceee9c9aa6c9beca8e6fc30fffa2'],
+ ['r2:theater:temperate:large:01','d577ac223b251b8aa2170cc0a68256b46244f929d34779e239eec95f33e1a7bd']]);
 function plainTheaterAudience(blueprint){
  const version=plainAudiences.get(blueprint.id);if(!version)return null;
  assert.equal(hash(blueprint),version,'Changed authenticated theater source');
@@ -100,7 +101,8 @@ export async function inspectOrdinaryPassiveTheaterSource(builder,request){
 function bindSlot(bytes,pin){
  assert(hex.test(pin)&&sha(bytes)===pin,'Changed exact theater request bytes');
  const request=JSON.parse(bytes),{site,seed,before,beforeSha256,siteSha256}=request;
- assert(site?.classification==='village'&&site.id.startsWith('civ:surface-v1:'+seed+':')&&Number.isSafeInteger(seed));
+ // The exact source decides which of the two it needs. theaterInputs refuses the other one.
+ assert(['village','town'].includes(site?.classification)&&site.id.startsWith('civ:surface-v1:'+seed+':')&&Number.isSafeInteger(seed));
  assert.equal(hash(site),siteSha256);assert.equal(hash(before),beforeSha256);
  assert.deepEqual(Object.keys(before).sort(),['base','manual14','pack2','pack3','pack5','profile']);
  assert.deepEqual(JSON.parse(before.base[0]),{schema:1,seed,edits:[]});
@@ -122,7 +124,7 @@ export async function compileOrdinaryTheaterTicket({builder,requests,movementPol
  const {canonicalId,sourceVersion,placementContractSha256,turnBasisSha256,sourceBlob,biome,evidenceSha256}=handle;
  return {schema:ordinaryTheaterTicketSchema,
   subject:{canonicalId,sourceVersion,placementContractSha256,...(sourceBlob?{sourceBlob,turnBasisSha256}:{evidenceSha256,...(turnBasisSha256&&{turnBasisSha256,turnBasis:theaterTurnBasisLabel(handle)})}),turnContracts:turns,
-   classification:'village',biome,role},build:await exactTheaterBuild(),
+   classification:theaterClass(handle),biome,role},build:await exactTheaterBuild(),
   obligations:{audience,inactiveFixtures:props,...(closedPocket&&{closedPocket}),...movementObligation(inspected,movementPolicy),receiptAuthority:'ordinary',roadBothWays:true,settingsSave:true,offlineRecovery:true},
   siteSlots:[a.slot,b.slot]};
 }
@@ -137,7 +139,7 @@ export async function verifyOrdinaryTheaterDispatch({builder,ticketBytes,ticketS
  const source=await inspectOrdinaryPassiveTheaterSource(builder,request);
  const h=source.handle;
  assert.deepEqual(ticket.subject,{canonicalId:h.canonicalId,sourceVersion:h.sourceVersion,placementContractSha256:h.placementContractSha256,
-  ...(h.sourceBlob?{sourceBlob:h.sourceBlob,turnBasisSha256:h.turnBasisSha256}:{evidenceSha256:h.evidenceSha256,...(h.turnBasisSha256&&{turnBasisSha256:h.turnBasisSha256,turnBasis:theaterTurnBasisLabel(h)})}),turnContracts:source.turns,classification:'village',biome:h.biome,role});
+  ...(h.sourceBlob?{sourceBlob:h.sourceBlob,turnBasisSha256:h.turnBasisSha256}:{evidenceSha256:h.evidenceSha256,...(h.turnBasisSha256&&{turnBasisSha256:h.turnBasisSha256,turnBasis:theaterTurnBasisLabel(h)})}),turnContracts:source.turns,classification:theaterClass(h),biome:h.biome,role});
  assert.deepEqual(ticket.obligations,{audience:source.audience,inactiveFixtures:source.props,...(source.closedPocket&&{closedPocket:source.closedPocket}),...movementObligation(source,ticket.obligations.movementPolicy),receiptAuthority:'ordinary',
   roadBothWays:true,settingsSave:true,offlineRecovery:true});
  return {ticket,slot,request,ticketSha256,slotIndex,source};

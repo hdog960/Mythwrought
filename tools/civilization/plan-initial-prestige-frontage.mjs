@@ -18,9 +18,9 @@ import {isOpenRecess,authoredBareRecessFacing} from './open-hearth-recess.mjs';
 import {contractTurn,orientPrestigeContract} from './prestige-turn.mjs';
 import {authoredCutDepth,clearOf,findHillWaysOut,findNaturalLane,meetsBrushRefusal} from './prestige-frontage-detour.mjs';
 import assert from 'node:assert/strict';
-import { prepareHearthVillagePlacement } from '../../src/civilization/village-plot.mjs';
+import { prepareHearthVillagePlacement, prepareHearthTownPlacement } from '../../src/civilization/village-plot.mjs';
 import { prepareSettlementMaterializer, mountSettlementConstruction } from '../../src/civilization/settlement-materializer.mjs';
-import { prepareVillageRoadPlacement } from '../../src/civilization/road-placement.mjs';
+import { prepareVillageRoadPlacement, prepareTownRoadPlacement } from '../../src/civilization/road-placement.mjs';
 import { consecutiveVillageRoadStages, openVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
 import { openM2World, planM2WorldChoice } from '../../src/manual-biomes/m2-runtime-bridge.mjs';
 import { previewInitialHill } from './preview-initial-prestige-grade.mjs';
@@ -255,7 +255,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
   if(forestTownCandidate&&!town || town&&(cityFirstRoad||pendingTheater||nativeUpperReview||stageVillageHill&&!reviewedResidentialTown))return refuse('unverified-forest-town-candidate');
   if (typeof buildHearthsDoorSuccessor !== 'function' || !world?.base?.edits || !world?.edits || !world?.manual14Layer || !world.pack3Runtime || !world.pack5Layer ||
       !storage || world.base.authoredTerrain || generator !== 'mythwrought-world-ascension-v120' ||
-      !Array.isArray(site?.center) || site.classification !== (town ? 'town' : cityFirstRoad ? 'city' : 'village') || cityFirstRoad && (site.biome !== 'desert' || pendingTheater) || hash(site) !== siteSha256)
+      !Array.isArray(site?.center) || site.classification !== (town ? 'town' : cityFirstRoad ? 'city' : pendingTheater?.classification ?? 'village') || cityFirstRoad && (site.biome !== 'desert' || pendingTheater) || hash(site) !== siteSha256)
     return refuse('unverified-initial-owners-or-site');
   const revision = createMobSourceRevision(world), epoch = revision();
   const read = () => readVillagePlacementSave(storage,seed,{includePack3:true});
@@ -978,8 +978,12 @@ async function planInitialTheater({handle,source,site,world,storage,before,grove
   const {theaterInputs,surveyPairedTheater,checkTheaterSupport,verifyMountedTheater,describePairedTheaterStageRefusal,theaterTurnBasisLabel}=await import('./paired-theater-frontage.mjs');
   const original=theaterInputs(handle,source,site);
   const {planBuildingPlacement,blueprint}=original;
-  const snow=site.biome==='snow' && !grove;
-  const forest=site.biome==='enchanted-forest' && !grove;
+  // Tree clearance, cave fill and hill support are stock Village owners. A Town lot has to stand without them.
+  const village=site.classification==='village';
+  const preparePlacement=village?prepareHearthVillagePlacement:prepareHearthTownPlacement;
+  const prepareRoadPlacement=village?prepareVillageRoadPlacement:prepareTownRoadPlacement;
+  const snow=village && site.biome==='snow' && !grove;
+  const forest=village && site.biome==='enchanted-forest' && !grove;
   const naturalTrees=forest||snow;
   const snowProbes=new Map();
   const forestProofs=new Map(), forestDenied=new Set();
@@ -1008,10 +1012,10 @@ async function planInitialTheater({handle,source,site,world,storage,before,grove
     return forestProofs.has(k);
   });
   const hillChoices=[];
-  const canTryHill=forest||site.biome==='mountain';
+  const canTryHill=forest||village && site.biome==='mountain';
   onPhase?.('paired-theater-stock-survey');
   let result=surveyPairedTheater({input:original,site,world:cleared,pavingWorld:world,reservedAt,blockedXZ,bounds,metrics,lotBudget,roadBiomeAllowed,roadReservedAt,
-    onFootingRefused:canTryHill?(pose,contract)=>addTheaterHillChoice(hillChoices,pose,contract,4*(2*(bounds.radius??48)+1)**2):undefined,repairBearing:(x,z)=>planPrestigeBearingGap(world,site,x,z,{reservedAt,view:cleared})});
+    onFootingRefused:canTryHill?(pose,contract)=>addTheaterHillChoice(hillChoices,pose,contract,4*(2*(bounds.radius??48)+1)**2):undefined,repairBearing:village?(x,z)=>planPrestigeBearingGap(world,site,x,z,{reservedAt,view:cleared}):undefined});
   let firstFailure;
   while(result.candidate){
     const {candidate,road,options,placement}=result;
@@ -1090,7 +1094,7 @@ async function planInitialTheater({handle,source,site,world,storage,before,grove
         assert(rawRoad?.isCurrent()&&rawRoad.cells.every(c=>!pavingProtection(world,c.at)),'retained-grove-raw-road-refused');
         assert.deepEqual(rawRoad.cells,road.cells,'retained-grove-changed-paving');
       }
-      const fresh=prepareHearthVillagePlacement(()=>exactWorld,site,placement,planBuildingPlacement,candidate,replay);
+      const fresh=preparePlacement(()=>exactWorld,site,placement,planBuildingPlacement,candidate,replay);
       assert(fresh.ok,fresh.reason);
       const stable=()=>currentSource() && !fresh.checkRevision();
       onPhase?.('theater-stock-materializer');
@@ -1098,7 +1102,7 @@ async function planInitialTheater({handle,source,site,world,storage,before,grove
         survey:{site,plots:[{candidate}],isCurrent:stable,
           ...(selectedGrove && {trees:{contacts:selectedContacts,reservedAt:selectedReservedAt,record:JSON.stringify(selectedGrove.record),before:JSON.stringify(before)}}),...(forestTrees && {trees:forestTrees}),...(ordinaryTheaterCave&&{ordinaryTheaterCave})},
         catalog:{get:id=>id===source.canonicalId?{sourceVersion:source.sourceVersion,placement}:null,loadBlueprint:async(id,o)=>id===source.canonicalId && o.version===source.sourceVersion &&
-          o.settlement==='village'?blueprint:null}});
+          o.settlement===site.classification?blueprint:null}});
       if(lotBudget.expired(lot)||lotBudget.overallExpired()){result=advanceTimedOut();continue;}
       const placed=materializer.stage(storage);
       assert(placed.ok,placed.state);
@@ -1116,7 +1120,7 @@ async function planInitialTheater({handle,source,site,world,storage,before,grove
       assert.deepEqual(stage.before,before);
       assert.deepEqual(stage.plots,[{canonicalId:source.canonicalId,sourceVersion:source.sourceVersion,origin:plan.origin,turns:plan.turns}]);
       onPhase?.('theater-stock-road');
-      const paved=prepareVillageRoadPlacement({getWorld:()=>loaded,storage:bank,site,plots:[plan],
+      const paved=prepareRoadPlacement({getWorld:()=>loaded,storage:bank,site,plots:[plan],
         routes:[road.route],retainNaturalApproaches:true,verifyNavigation:true,retainPack3Owner:true,reserved:selectedRoadReserved,roadBiomeAllowed:road.roadBiomeAllowed});
       assert(paved.ok,paved.state);
       assert(consecutiveVillageRoadStages(record,paved.record,scope));

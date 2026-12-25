@@ -8,7 +8,7 @@ import {openOrdinaryDesertProduction} from '../../src/civilization/ordinary-dese
 import {consecutiveVillageRoadStages,openVillagePlacementStage} from '../../src/civilization/placement-stage.mjs';
 import {describeProceduralSettlement} from '../../src/civilization/settlement-identity.mjs';
 import {tradePlacementTransform} from '../../src/civilization/trade-materializer.mjs';
-import {openPendingTheater,theaterInputs,pairedTheaterLinks} from '../../tools/civilization/paired-theater-frontage.mjs';
+import {openPendingTheater,theaterInputs,theaterTurnBasisLabel,pairedTheaterLinks} from '../../tools/civilization/paired-theater-frontage.mjs';
 import {recoverScopedSettlementFixture} from './civ-reviewed-offline-stage.mjs';
 
 const sha=b=>createHash('sha256').update(b).digest('hex');
@@ -30,7 +30,8 @@ export async function prepareOrdinaryTheaterInstall({builder,request,summary,pai
   assert.deepEqual([siteSha256,beforeSha256],[s.siteSha256,s.beforeSha256]);
   assert.deepEqual(scope,{seed,site:site.id,generator:'mythwrought-world-ascension-v120'},'different site');
   const identity=describeProceduralSettlement(site);
-  assert(identity?.classification==='village' && site.id.startsWith('civ:surface-v1:'+seed+':'));
+  // theaterInputs below holds the exact source to its own one of these.
+  assert(['village','town'].includes(identity?.classification) && site.id.startsWith('civ:surface-v1:'+seed+':'));
   assert(consecutiveVillageRoadStages(placement,paving,scope),'foreign or nonconsecutive stages');
   const P=openVillagePlacementStage(placement,scope).stage,R=openVillagePlacementStage(paving,scope).stage;
   assert.deepEqual(P.before,before);
@@ -51,7 +52,7 @@ export async function prepareOrdinaryTheaterInstall({builder,request,summary,pai
   const input=theaterInputs(handle,source,site);
   const contract=(input.placements??[input.placement]).find(c=>c.orientations.includes(plot.turns));
   assert(contract,'unsupported original turn');
-  if(input.placements)assert.deepEqual(s.selectedContract,{basis:'single-trade-constructor',
+  if(input.placements)assert.deepEqual(s.selectedContract,{basis:theaterTurnBasisLabel(handle),
     turns:plot.turns,turnBasisSha256:handle.turnBasisSha256,placementContractSha256:digest(contract)},'different rotation basis');
   else assert.equal(s.selectedContract,undefined);
   const at=tradePlacementTransform(input.blueprint,plot);

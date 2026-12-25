@@ -58,14 +58,14 @@ for(const [slotIndex,[requestFile,native,live]] of [[req1,native1,live1],[req2,n
  const custody={documentHistory,sessions,launcherSha256:sha(stockLauncher),executedLauncherSha256:expectedLauncher,reportSha256:sha(reportBytes)};
  checkColdCustody(report.browserCustody,custody);
  const visuals=Object.fromEntries(Object.entries(images).map(([k,b])=>[k,store(b)]));
- rows.push({scope:{...deposit.scope,biome:ticket.subject.biome,classification:'village',origin:deposit.plot.origin,turns:deposit.plot.turns,
+ rows.push({scope:{...deposit.scope,biome:ticket.subject.biome,classification:ticket.subject.classification,origin:deposit.plot.origin,turns:deposit.plot.turns,
   placementAuthority:'ordinary',servicePath:'ordinary',placementSha256:deposit.stages[0],pavingSha256:deposit.stages[1],
   baselineSha256:binding.slot.beforeSha256,runtimeDependenciesSha256:ticket.build.seal},visuals,audience:installed.audience,
   pair:store(pair),summary:store(summary),report:store(reportBytes),cold:store(custody),request:store(request),capturedDeposit:store(depositBytes),capturedObservation:store(observationBytes)});
 }
 const {canonicalId,sourceVersion,placementContractSha256}=ticket.subject;
 const subject={canonicalId,sourceVersion,role:'passive-public-access',placementContractSha256,prefabDependenciesSha256:hash(closure)};
-const entry={...subject,biome:ticket.subject.biome,classes:['village'],placement:authored.placement};
+const entry={...subject,biome:ticket.subject.biome,classes:[ticket.subject.classification],placement:authored.placement};
 const bound=await bindPendingWriterSources({root,builder,entries:[entry]});
 assert.equal(bound.approvalsSha256,ticket.build.approvals);
 const original=frozen.sources.get(canonicalId),sourcePayload=store(json(authored.blueprint));

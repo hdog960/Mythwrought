@@ -118,13 +118,16 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
         contacts:placement.foundations.length,turns:0,state:'source-bound-only',basis:'reviewed-original-stall-dividers',
         requires:['prefab-receipt','two-installed-stable-witnesses','owner-review']},retainedRefusal:'requires-stock-stable-receiver'};
     }
-    if(category==='theater' && fixture && ordinaryClasses.includes('village')){
+    // A Large theater has no Village weight. Its receiver is the same one, on an ordinary Town.
+    const largeTheater=category==='theater'&&!eligibleClasses.includes('village')&&eligibleClasses.includes('town');
+    const theaterSite={classification:largeTheater?'town':'village',biome},theaterClass=largeTheater?{settlement:'town'}:{};
+    if(category==='theater' && fixture && (ordinaryClasses.includes('village')||largeTheater)){
       const {hasArchivedAdjacentTheaterLeaves,openPendingTheater,theaterInputs}=await import('./paired-theater-frontage.mjs');
       if(hasArchivedAdjacentTheaterLeaves(blueprint,fixture.placement)){
         const placementContractSha256=hash(fixture.placement);
         const source={...subject,placementContractSha256};
         const reviewed=await openPendingTheater(builder,source);
-        const {placement,expectedNavigation}=theaterInputs(reviewed,source,{classification:'village',biome});
+        const {placement,expectedNavigation}=theaterInputs(reviewed,source,theaterSite);
         // Opt-in rotating request. The fixed initial request stays byte-identical, so a
         // running turn-0 proof keeps its ticket. The archived receipt transfers no site.
         let rotatingProof;
@@ -133,7 +136,7 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
           const {createTradeFixtureContract}=await load('tools/building-pool/fixture-placement-contracts.mjs');
           const {turnContracts,refusedTurns}=archivedTheaterTurnContracts(blueprint,fixture,createTradeFixtureContract);
           const rotatingSource={...source,turnContracts};
-          theaterInputs(await openPendingTheater(builder,rotatingSource),rotatingSource,{classification:'village',biome});
+          theaterInputs(await openPendingTheater(builder,rotatingSource),rotatingSource,theaterSite);
           rotatingProof={turnContracts,refusedTurns,rotatingRequest:{producer:'frozen-builder',source:rotatingSource}};
         } catch(error) { rotatingProof={rotatingRefusal:error.message}; }
         return {placement,readTransfer,report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,
@@ -143,12 +146,12 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
           basis:'archived-adjacent-trade-frontage',intrinsic:{builderEvidenceSha256:reviewed.evidenceSha256,
             preservedDoorPairs:2,reachedPositions:expectedNavigation,siteProofTransferred:false},
           state:'pending-source-derived',initialRequest:{producer:'frozen-builder',source},
-          ...rotatingProof,
+          ...rotatingProof,...theaterClass,
           receiver:'--pending-theater',requires:['prefab-receipt','site-evidence','owner-review']},
           retainedRefusal:'requires-initial-theater-receiver'};
       }
     }
-    if(category==='theater' && !fixture && ordinaryClasses.includes('village')) {
+    if(category==='theater' && !fixture && (ordinaryClasses.includes('village')||largeTheater)) {
       const {nativeTheaterContract}=await import('./paired-theater-frontage.mjs');
       const {createTradeFixtureContract}=await load('tools/building-pool/fixture-placement-contracts.mjs');
       const {traceTradeNavigation}=await load('tools/building-pool/trace-trade-navigation.mjs');
@@ -191,7 +194,7 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
         dimensions:placement.dimensions,contacts:placement.foundations.length,
         entrance:placement.entrances[0],...(placement.entrances.length>1&&{entrances:placement.entrances}),targets,voxels:blueprint.voxels.length,state:'pending-source-derived',
         ...(authorFeedback&&{authorFeedback}),
-        basis:placement.entrances.length===2?'derived-recessed-paired-trade-frontage':'single-trade-constructor',initialRequest:{producer:'frozen-builder',source:{...subject,placementContractSha256:contractSha256,turnContracts}},
+        basis:placement.entrances.length===2?'derived-recessed-paired-trade-frontage':'single-trade-constructor',initialRequest:{producer:'frozen-builder',source:{...subject,placementContractSha256:contractSha256,turnContracts}},...theaterClass,
         receiver:'--pending-theater',requires:['prefab-receipt','site-evidence','owner-review']},
         retainedRefusal:'requires-initial-theater-receiver'};
     }

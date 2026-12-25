@@ -16,7 +16,7 @@ import { buildReviewedHearthOverlay,prepareHearthDoorFixtureInput } from '../../
 import { mountSettlementConstruction } from '../../src/civilization/settlement-materializer.mjs';
 import { consecutiveVillageRoadStages } from '../../src/civilization/placement-stage.mjs';
 import { openM2World, planM2WorldChoice } from '../../src/manual-biomes/m2-runtime-bridge.mjs';
-import { discoverProceduralSettlementSite, mayHaveSettlementBiome, settlementClassAtRegion } from '../../src/civilization/site-discovery.mjs';
+import { discoverProceduralSettlementSite, mayHaveSettlementBiome, settlementBiomeAt, settlementClassAtRegion, settlementRegionAt } from '../../src/civilization/site-discovery.mjs';
 import { planInitialPrestigeFrontage, rankResidentialTurns } from './plan-initial-prestige-frontage.mjs';
 import { openPinnedBuilderSources, readPinnedBlueprint, authenticatePinnedBlueprint } from './pinned-builder-sources.mjs';
 import { assessIntrinsicReuse, builderIdentity, certifiedResidentialTurns } from './prefab-intrinsic-reuse.mjs';
@@ -86,11 +86,13 @@ if(theaterMode){
     !base.sourceVersion && !base.placement && !base.settlements.length,'requires the original pending roster row');
   theaterSetupMs=Math.round(performance.now()-start);
 }
+// A Large theater names a Town. Every other source here is still for an ordinary Village.
+const settlementClass=pendingTheater?.classification??'village';
 let world;
 if(discover){
   const {region,biome}=request;
   assert(!('site' in request)&&!('siteSha256' in request)&&Array.isArray(region)&&region.length===2&&region.every(Number.isSafeInteger));
-  assert.equal(settlementClassAtRegion(seed,...region),'village');
+  assert.equal(settlementClassAtRegion(seed,...region),settlementClass);
   assert(mayHaveSettlementBiome(seed,...region,biome,false));
   phase('discover-site');
   const stop=async (reason,observed)=>{
@@ -107,7 +109,7 @@ if(discover){
   if(!isDeepStrictEqual(readVillagePlacementSave(storage,seed,{includePack3:true}),before))
     await stop('changed-six-banks');
   if(!site)await stop(refusal?.reason??'no-stock-descriptor',refusal);
-  if(site.classification!=='village'||site.biome!==biome)await stop('wrong-descriptor-class-or-biome');
+  if(site.classification!==settlementClass||site.biome!==biome)await stop('wrong-descriptor-class-or-biome');
   siteSha256=sha(JSON.stringify(site));
   const bound=JSON.stringify({seed,before,beforeSha256,site,siteSha256,source,producer,bounds},null,2)+'\n';
   pin=sha(bound);
@@ -118,7 +120,13 @@ if(discover){
   await writeFile(join(destination,'request.json'),bound,{flag:'wx'});
   await writeFile(join(destination,'acquisition.json'),JSON.stringify(acquisition,null,2)+'\n',{flag:'wx'});
 }
-assert(stock.acceptsSite(site), 'Not a supported ordinary site class and biome');
+// Production does not schedule every biome's Towns yet, so a Town theater relies on the stock class and biome alone, like
+// the passive Town receiver. The planner still asks stock to rediscover this exact site before it reads a lot.
+const stockTown=site=>{
+  const [x,,z]=site.center,{regionX,regionZ}=settlementRegionAt(x,z)??{};
+  return site.classification==='town'&&settlementClassAtRegion(seed,regionX,regionZ)==='town'&&settlementBiomeAt(x,z,seed)===site.biome;
+};
+assert(stock.acceptsSite(site) || settlementClass==='town'&&stockTown(site), 'Not a supported ordinary site class and biome');
 assert(!stock.catalog.get(source.canonicalId)?.settlements.includes(site.classification), 'Already offered in this class');
 
 // A historical pack supplies source and contract only. Never inherit its site, staging or workers.

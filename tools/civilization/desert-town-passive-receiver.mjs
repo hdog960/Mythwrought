@@ -44,6 +44,21 @@ export const desertTownPassiveOriginals=Object.freeze([
   Object.freeze({...{"canonicalId":"r1:greenhouse:snow:large:004","category":"greenhouse","size":"large","turns":0,"biome":"snow","generated":false,"sourceVersion":"9e4cbfb9774688f9fd7756714a7c5bb4757b82fa4c15df0f7f0b8fb2233e4f42","placementContractSha256":"b0bd6d46a02b8ac7229621deea1c44e49dfdcc02d80e69313956647ca0da758c","passiveProgram":"Long north-south propagation gallery with four staggered winter growing wings, seed archive, potting hall and rear sheltered sorting room. Glazed wall openings only; no live crops, irrigation or climate system."},inert:Object.freeze([])}),
   Object.freeze({...{"canonicalId":"r1:greenhouse:snow:medium:002","category":"greenhouse","size":"medium","turns":0,"biome":"snow","generated":false,"sourceVersion":"1ab851027ee3237d854c775ba021c608aabdada12a6bd7e1c71bba48fe83abff","placementContractSha256":"ac25a3a274605cf13fed40e2f8f079a4cb3425a3b05766c084f46502d7f78ba3","passiveProgram":"Protected north intake and a long central seed hall, two offset sheltered growing wings and separate southern propagation and tool rooms. Dry inert planting beds; no crop simulation."},inert:Object.freeze([])}),
   Object.freeze({...{"canonicalId":"r1:greenhouse:temperate:large:004","category":"greenhouse","size":"large","turns":0,"biome":"temperate","generated":false,"sourceVersion":"78c579d5135769dccfa87d8f34c6e3a4ff5c1fef64bf1caae42549846053b22d","placementContractSha256":"e91466aef926083d3a83063ada826587de0401737f80f56577532605d520fe4e","passiveProgram":"three growing galleries around a long south-facing open garden, central propagation room, east potting room, west seed archive, separate north arrival and storage bays; inert dry soil beds only"},inert:Object.freeze([])}),
+  Object.freeze({canonicalId:'r1:greenhouse:desert:large:003',category:'greenhouse',size:'large',turns:0,biome:'desert',generated:true,
+    sourceVersion:'072ac3d8d49409484e8e2f9cfe833d0039b5bb29e418847abb03579418115938',
+    placementContractSha256:'896f254fb5c38eff2f4a39f9dcbdb8081045f47862ea418323bde20d8eb1c240',
+    passiveProgram:"asymmetric horseshoe around open shaded desert court; southern receiving and potting rooms, west propagation and seed annex, east specimen gallery; no plant or irrigation simulation",
+    inert:Object.freeze([])}),
+  Object.freeze({canonicalId:'r1:greenhouse:desert:small:004',category:'greenhouse',size:'small',turns:0,biome:'desert',generated:true,
+    sourceVersion:'bab1adf0685a91fc6bcbd509b0ad80bc95bf28ea1732d07893c5371f0802f632',
+    placementContractSha256:'36dee459aa7f66e569bfdfb886ac24a796f2e023cc1e7969bc922e96b4dd9bba',
+    passiveProgram:"Asymmetric sand-garden glasshouse with two open heat wells, separated seed wings, a curved public reed gallery and isolated cool nursery; growth is inert.",
+    inert:Object.freeze([])}),
+  Object.freeze({canonicalId:'r1:greenhouse:mountain:small:004',category:'greenhouse',size:'small',turns:0,biome:'mountain',generated:false,
+    sourceVersion:'35510e711ebf3d324ab58f614e6783d67d3ead0cdbda9d510716ef1faf79f76a',
+    placementContractSha256:'190dbd8b97dafecfcdcd92eebc437c275f8e093f4cfe9152f4c0f269401c2f62',
+    passiveProgram:"Narrow mountain glasshouse with switchback covered ridge-galleries, real absent-floor moss well, two unequal alpine nursery wings and a tall rear windbreak; growth/weather inactive.",
+    inert:Object.freeze([])}),
 ]);
 
 function ordinaryTown(site,biome){

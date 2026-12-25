@@ -13,10 +13,10 @@ import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five
 import { createMobSourceRevision } from '../../src/mobs/source-edit-epoch.mjs';
 import { settlementFootprintBounds } from '../../src/civilization/settlement-footprint-cuts.mjs';
 import { BLOCK, BODY_RADIUS, collides } from '../../src/voxel.mjs';
-import { surveyHearthVillagePlot, hearthPlotReservation } from '../../src/civilization/village-plot.mjs';
+import { surveyHearthVillagePlot, surveyHearthTownPlot, hearthPlotReservation } from '../../src/civilization/village-plot.mjs';
 import { inspectActualTheaterPaving } from './theater-paving-owner.mjs';
 import { chooseTheaterRoadOutlet } from './theater-road-outlet.mjs';
-import { prepareVillageRoad } from '../../src/civilization/village-road.mjs';
+import { prepareVillageRoad, prepareTownRoad } from '../../src/civilization/village-road.mjs';
 import { inspectTerrainPreparationCell } from '../../src/civilization/terrain-preparation-protection.mjs';
 import { endpointConflict } from '../../src/civilization/prestige-road-detour.mjs';
 import { readSettlementPlotBearing, settlementBiomeAt } from '../../src/civilization/site-discovery.mjs';
@@ -34,6 +34,13 @@ const digest = obj => hash(JSON.stringify(obj));
 const facing = ['north','east','south','west'];
 const directions = [[0,-1],[1,0],[0,1],[-1,0]];
 const sources = new WeakMap();
+const surveyPlot = {village:surveyHearthVillagePlot,town:surveyHearthTownPlot};
+const prepareRoad = {village:prepareVillageRoad,town:prepareTownRoad};
+
+// The one ordinary class this receiver serves for a size. Small and Medium originals keep their Village.
+// A Large original has no Village weight in the stock policy, so its first class is a Town.
+export const theaterSettlementClass = size => ['village','town'].find(c=>isSettlementSizeEligible(c,size)) ?? null;
+export const theaterClass = handle => handle?.classification ?? 'village';
 
 // The stock materializer already attaches measured byte requirements and the
 // actual section. Do not throw away that observation in paired-theater review.
@@ -181,7 +188,10 @@ export async function openPendingTheater(builder, source) {
   assert.equal(blueprint.category,entry.category);
   assert.equal(blueprint.biome,entry.biome);
   assert.equal(entry.sourceVersion,version);
-  assert(isSettlementSizeEligible('village',entry.size));
+  const classification=theaterSettlementClass(entry.size);
+  assert(classification,'no ordinary class for this theater size');
+  // Named only for a Town, so every existing Village handle, ticket and summary keeps its exact bytes.
+  const settlement=classification==='village'?{}:{classification};
   const load = name => import(pathToFileURL(resolve(builder,name)));
   const {createTradeFixtureContract} = await load('tools/building-pool/fixture-placement-contracts.mjs');
   const {planBuildingPlacement} = await load('src/building-pool/unified/placement.mjs');
@@ -199,7 +209,7 @@ export async function openPendingTheater(builder, source) {
     else assert.deepEqual(placement.orientations,[0]);
     const handle=Object.freeze({canonicalId:id,sourceVersion:version,placementContractSha256,
       ...(rotating?{turnBasisSha256:digest(turnContracts)}:{turns:0}),
-      biome:entry.biome,size:entry.size,sourceBlob:original.sourceBlob,targets:targets.length});
+      biome:entry.biome,size:entry.size,...settlement,sourceBlob:original.sourceBlob,targets:targets.length});
     sources.set(handle,{entry,placement,blueprint,planBuildingPlacement,traceTradeNavigation,targets,
       ...(rotating && {placements})});
     return handle;
@@ -233,14 +243,14 @@ export async function openPendingTheater(builder, source) {
     // The archived replay count is intrinsic interior circulation; mounted checks still
     // require it at every turn plus current support under every authored route target.
     const handle=Object.freeze({canonicalId:id,sourceVersion:version,placementContractSha256,
-      turnBasisSha256:digest(derived.turnContracts),archivedTurns:prior.turns,biome:entry.biome,size:entry.size,
+      turnBasisSha256:digest(derived.turnContracts),archivedTurns:prior.turns,biome:entry.biome,size:entry.size,...settlement,
       evidenceSha256:prior.evidenceSha256});
     sources.set(handle,{entry,placement,placements:derived.placements,blueprint,planBuildingPlacement,traceTradeNavigation,
       targets:readOriginalTradeRouteTargets(blueprint),expectedNavigation:row.replay.navigation.reachedPositions});
     return handle;
   }
   const handle = Object.freeze({canonicalId:id,sourceVersion:version,placementContractSha256,
-    turns:prior.turns,biome:entry.biome,size:entry.size,evidenceSha256:prior.evidenceSha256});
+    turns:prior.turns,biome:entry.biome,size:entry.size,...settlement,evidenceSha256:prior.evidenceSha256});
   sources.set(handle,{entry,placement,blueprint,planBuildingPlacement,traceTradeNavigation,
     expectedNavigation:row.replay.navigation.reachedPositions});
   return handle;
@@ -248,7 +258,7 @@ export async function openPendingTheater(builder, source) {
 
 export function theaterInputs(handle, source, site) {
   const data = sources.get(handle);
-  assert(data && site.classification==='village' && site.biome===handle.biome &&
+  assert(data && site.classification===theaterClass(handle) && site.biome===handle.biome &&
     handle.canonicalId===source.canonicalId && handle.sourceVersion===source.sourceVersion &&
     (data.placements ? Array.isArray(source.turnContracts) && digest(source.turnContracts)===handle.turnBasisSha256 :
       source.turnContracts===undefined) &&
@@ -484,7 +494,7 @@ export function pairedTheaterHardPreflight({placements,center,radius,reasonAt,ex
   return next();
   function next() {
     let road, skip=tried;
-    const result=surveyHearthVillagePlot(world,site,surveyContract,place,{
+    const result=surveyPlot[site.classification](world,site,surveyContract,place,{
       ...options,isReserved:surveyReserved,bearingColumnAt,radius,stride:1,
       ...(exactOrigin&&{screenPose:({origin})=>origin[1]===exactOrigin[1]||'outside-exact-pose'}),
       screenFoundation(x,z,turns){
@@ -530,7 +540,7 @@ export function pairedTheaterHardPreflight({placements,center,radius,reasonAt,ex
           const outside=[...columns].filter(k=>foreign(...k.split(',').map(Number)));
           if(outside.length*5>w*d+outside.length)return {reason:'outside-biome-road-budget'};
           const allowed=new Set(outside),approvedRoadBiome=(a,b)=>allowed.has(key(a,b))&&roadBiomeAllowed?.(a,b)===true;
-          const stock=prepareVillageRoad(world,{site,routes:[route],retainNaturalApproaches:true,reserved,roadBiomeAllowed:approvedRoadBiome});
+          const stock=prepareRoad[site.classification](world,{site,routes:[route],retainNaturalApproaches:true,reserved,roadBiomeAllowed:approvedRoadBiome});
           if(!stock?.cells.length)return {reason:'stock-road-no-paving'};
           if(!stock.isCurrent())return {reason:'stale-or-expired-road-search'};
           const protection=inspectActualTheaterPaving(world,pavingWorld,stock.cells);

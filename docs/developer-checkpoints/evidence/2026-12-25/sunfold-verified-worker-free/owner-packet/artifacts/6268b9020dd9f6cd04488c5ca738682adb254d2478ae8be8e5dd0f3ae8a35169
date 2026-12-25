@@ -1,0 +1,227 @@
+{
+  "ok": true,
+  "state": "detached-ordinary-theater",
+  "metrics": {
+    "poses": 14333,
+    "columns": 6873,
+    "bearingRequests": 29697,
+    "supported": 0,
+    "scored": 0,
+    "checks": 1,
+    "waterColumns": 7373,
+    "refusals": {
+      "plot-reserved": 13372,
+      "road": 12,
+      "entrance": 9,
+      "foundation-depth": 932,
+      "protected-outlet": 7
+    },
+    "staticClaims": {
+      "landmark": 259
+    },
+    "hardFootprintPreflight": {
+      "noRoom": false,
+      "turns": 1,
+      "poses": 9409,
+      "ms": 22
+    },
+    "footprintSpace": {
+      "afterStatic": {
+        "0": 2039,
+        "1": 2289,
+        "2": 2039,
+        "3": 2289
+      },
+      "deniedColumns": {
+        "noBearing": 1,
+        "water": 0,
+        "ownerOrBuffer": 0
+      },
+      "deniedColumnSamples": [
+        {
+          "at": [
+            4437,
+            -432
+          ],
+          "reason": "noBearing",
+          "biome": "desert",
+          "top": null
+        }
+      ],
+      "afterObservedColumns": {
+        "0": 1552,
+        "1": 1835,
+        "2": 1552,
+        "3": 1835
+      }
+    },
+    "maskRefusals": 13371,
+    "reservationReads": 6870,
+    "roadOutletRefusals": {}
+  },
+  "selectedContract": {
+    "basis": "archived-paired-trade-constructor",
+    "turnBasisSha256": "399e072e8ce32027dd9f14f3093bfefc74e9625a5a1f5ed749b72ee827d043b7",
+    "placementContractSha256": "6cdd72c72ea65a9d232053bf27d24eecb97c689e36a10ebd96e5fa6aee8fd322",
+    "turns": 1
+  },
+  "pose": {
+    "origin": [
+      4336,
+      13,
+      -469
+    ],
+    "turns": 1
+  },
+  "foundationCells": 1613,
+  "contacts": 1161,
+  "approaches": [
+    [
+      [
+        4375,
+        14,
+        -453
+      ],
+      [
+        4376,
+        13,
+        -453
+      ],
+      [
+        4377,
+        12,
+        -453
+      ],
+      [
+        4378,
+        12,
+        -453
+      ],
+      [
+        4379,
+        11,
+        -453
+      ]
+    ],
+    [
+      [
+        4375,
+        14,
+        -452
+      ],
+      [
+        4376,
+        13,
+        -452
+      ],
+      [
+        4377,
+        12,
+        -452
+      ],
+      [
+        4378,
+        12,
+        -452
+      ],
+      [
+        4379,
+        11,
+        -452
+      ]
+    ]
+  ],
+  "route": [
+    [
+      4382,
+      11,
+      -453
+    ],
+    [
+      4381,
+      11,
+      -453
+    ],
+    [
+      4380,
+      11,
+      -453
+    ],
+    [
+      4379,
+      11,
+      -453
+    ]
+  ],
+  "entrances": [
+    {
+      "door": {
+        "index": 0,
+        "at": [
+          4374,
+          15,
+          -453
+        ],
+        "facing": "east"
+      },
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "door": {
+        "index": 1,
+        "at": [
+          4374,
+          15,
+          -452
+        ],
+        "facing": "east"
+      },
+      "forward": true,
+      "reverse": true
+    }
+  ],
+  "pendingTheater": {
+    "canonicalId": "r2:theater:desert:large:02",
+    "sourceVersion": "99ad8c844665ba8393eedadbbd0b9d7fa64ec0af757f4bc3a2c4f7a6433eb83b",
+    "placementContractSha256": "6cdd72c72ea65a9d232053bf27d24eecb97c689e36a10ebd96e5fa6aee8fd322",
+    "turnBasisSha256": "399e072e8ce32027dd9f14f3093bfefc74e9625a5a1f5ed749b72ee827d043b7",
+    "archivedTurns": 1,
+    "biome": "desert",
+    "size": "large",
+    "classification": "town",
+    "evidenceSha256": "9c74b1cbc9afbf6781e53095ac937e5d99bc30eb59f77829be98e9f6f42dfbc9"
+  },
+  "theaterSetupMs": 598,
+  "ordinarySha256": "8e421678e31f9bafefa68f61bd0dcaa78c17c3fb4572c2139d74e0620231966d",
+  "inputSha256": "9d1b9e1aa4cb59fc93dbd496707c05aab8e6bd427244fe36458c6a3d8d562cc2",
+  "beforeSha256": "9df1828309c40753f95c2af334e9e8c353062d787fb90dd0f01b9352a426a244",
+  "source": {
+    "canonicalId": "r2:theater:desert:large:02",
+    "sourceVersion": "99ad8c844665ba8393eedadbbd0b9d7fa64ec0af757f4bc3a2c4f7a6433eb83b",
+    "placementContractSha256": "6cdd72c72ea65a9d232053bf27d24eecb97c689e36a10ebd96e5fa6aee8fd322",
+    "turnContracts": [
+      {
+        "turns": 1,
+        "placementContractSha256": "6cdd72c72ea65a9d232053bf27d24eecb97c689e36a10ebd96e5fa6aee8fd322"
+      },
+      {
+        "turns": 0,
+        "placementContractSha256": "0bf4f636c6050c5639e36c42b34fd569ee3a2f9ae33de2cc38c00710a97e14c4"
+      },
+      {
+        "turns": 2,
+        "placementContractSha256": "41791ffbebec5d7af6f76f99d201eba31778118386a51a42e64435a3de4f80a7"
+      },
+      {
+        "turns": 3,
+        "placementContractSha256": "ade30da79e1d9b2f5b4950fc44519a14086ed4e7a91d9a9a001d48a7a1b1ec00"
+      }
+    ]
+  },
+  "siteSha256": "dd58656c2b39fc83d34ed55e0958166c45e5bd9991dbc14568a3e2a8fb40b902",
+  "sourceUnchanged": true,
+  "milliseconds": 22053,
+  "authority": "detached-only",
+  "admitted": false
+}
