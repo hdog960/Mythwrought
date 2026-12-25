@@ -1,0 +1,959 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1518278573,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1518278573:1:1",
+    "classification": "village",
+    "biome": "temperate",
+    "center": [
+      1236,
+      8,
+      1206
+    ],
+    "radius": 16,
+    "minY": 4,
+    "maxY": 9,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      1
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 112,
+  "villageModuleProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r3:gatehouse:temperate:small:2",
+      "sourceVersion": "5590539233b02e012a3b837d0f30c5aabdef18937d80006814365f2740ef09ca",
+      "role": "gatehouse-guard",
+      "state": "native-placement",
+      "centers": 1,
+      "attempts": 289,
+      "indexedRefusals": 246,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "foundation-depth": 26,
+        "road": 32,
+        "plot-surface": 221,
+        "surface-rise": 10
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          1217,
+          8,
+          1149
+        ],
+        "turns": 0,
+        "foundations": 0,
+        "stageSha256": "302b0d672c8346ff7a5e0d8c852f9848ccc5fc4ed742a789a3b4837db0b96131",
+        "mountedEntrances": [
+          {
+            "at": [
+              1242,
+              10,
+              1179
+            ],
+            "facing": "south",
+            "road": true
+          },
+          {
+            "at": [
+              1242,
+              10,
+              1149
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "id": "through-gateway",
+              "accessNode": "south"
+            },
+            {
+              "id": "guard-room",
+              "accessNode": "guard"
+            },
+            {
+              "id": "upper-walkway",
+              "accessNode": "upper-lookout"
+            },
+            {
+              "id": "forward-sentry-deck",
+              "accessNode": "front-lookout"
+            }
+          ],
+          "courses": [
+            {
+              "from": "south",
+              "to": "north",
+              "positions": 31,
+              "movementTicks": [
+                425,
+                425
+              ]
+            },
+            {
+              "from": "south",
+              "to": "base-turn",
+              "positions": 26,
+              "movementTicks": [
+                355,
+                355
+              ]
+            },
+            {
+              "from": "base-turn",
+              "to": "base",
+              "positions": 12,
+              "movementTicks": [
+                157,
+                157
+              ]
+            },
+            {
+              "from": "base",
+              "to": "step-0",
+              "positions": 2,
+              "movementTicks": [
+                16,
+                20
+              ]
+            },
+            {
+              "from": "step-0",
+              "to": "step-1",
+              "positions": 2,
+              "movementTicks": [
+                16,
+                26
+              ]
+            },
+            {
+              "from": "step-1",
+              "to": "step-2",
+              "positions": 2,
+              "movementTicks": [
+                16,
+                26
+              ]
+            },
+            {
+              "from": "step-2",
+              "to": "step-3",
+              "positions": 2,
+              "movementTicks": [
+                16,
+                26
+              ]
+            },
+            {
+              "from": "step-3",
+              "to": "step-4",
+              "positions": 2,
+              "movementTicks": [
+                16,
+                26
+              ]
+            },
+            {
+              "from": "step-4",
+              "to": "step-5",
+              "positions": 2,
+              "movementTicks": [
+                16,
+                26
+              ]
+            },
+            {
+              "from": "step-5",
+              "to": "step-6",
+              "positions": 2,
+              "movementTicks": [
+                16,
+                26
+              ]
+            },
+            {
+              "from": "step-6",
+              "to": "step-7",
+              "positions": 2,
+              "movementTicks": [
+                16,
+                26
+              ]
+            },
+            {
+              "from": "step-7",
+              "to": "step-8",
+              "positions": 2,
+              "movementTicks": [
+                16,
+                26
+              ]
+            },
+            {
+              "from": "step-8",
+              "to": "landing",
+              "positions": 2,
+              "movementTicks": [
+                27,
+                16
+              ]
+            },
+            {
+              "from": "landing",
+              "to": "upper-turn",
+              "positions": 12,
+              "movementTicks": [
+                157,
+                157
+              ]
+            },
+            {
+              "from": "upper-turn",
+              "to": "upper-lookout",
+              "positions": 14,
+              "movementTicks": [
+                185,
+                185
+              ]
+            },
+            {
+              "from": "upper-lookout",
+              "to": "wing-lookout",
+              "positions": 28,
+              "movementTicks": [
+                383,
+                383
+              ]
+            },
+            {
+              "from": "upper-turn",
+              "to": "front-turn",
+              "positions": 14,
+              "movementTicks": [
+                185,
+                185
+              ]
+            },
+            {
+              "from": "front-turn",
+              "to": "front-lookout",
+              "positions": 21,
+              "movementTicks": [
+                284,
+                284
+              ]
+            },
+            {
+              "from": "south",
+              "to": "guard-turn",
+              "positions": 15,
+              "movementTicks": [
+                200,
+                200
+              ]
+            },
+            {
+              "from": "guard-turn",
+              "to": "guard",
+              "positions": 8,
+              "movementTicks": [
+                101,
+                101
+              ]
+            }
+          ]
+        },
+        "institutionRoad": {
+          "course": [
+            [
+              1242,
+              6,
+              1184
+            ],
+            [
+              1243,
+              6,
+              1184
+            ],
+            [
+              1244,
+              6,
+              1184
+            ],
+            [
+              1245,
+              6,
+              1184
+            ],
+            [
+              1246,
+              6,
+              1184
+            ]
+          ],
+          "courses": [
+            [
+              [
+                1242,
+                6,
+                1184
+              ],
+              [
+                1243,
+                6,
+                1184
+              ],
+              [
+                1244,
+                6,
+                1184
+              ],
+              [
+                1245,
+                6,
+                1184
+              ],
+              [
+                1246,
+                6,
+                1184
+              ]
+            ],
+            [
+              [
+                1242,
+                7,
+                1144
+              ],
+              [
+                1242,
+                7,
+                1143
+              ],
+              [
+                1242,
+                7,
+                1142
+              ],
+              [
+                1242,
+                7,
+                1141
+              ],
+              [
+                1242,
+                8,
+                1140
+              ]
+            ]
+          ],
+          "network": [
+            [
+              [
+                1242,
+                6,
+                1184
+              ],
+              [
+                1243,
+                6,
+                1184
+              ],
+              [
+                1244,
+                6,
+                1184
+              ],
+              [
+                1245,
+                6,
+                1184
+              ],
+              [
+                1246,
+                6,
+                1184
+              ]
+            ],
+            [
+              [
+                1242,
+                7,
+                1144
+              ],
+              [
+                1242,
+                7,
+                1143
+              ],
+              [
+                1242,
+                7,
+                1142
+              ],
+              [
+                1242,
+                7,
+                1141
+              ],
+              [
+                1242,
+                8,
+                1140
+              ]
+            ],
+            [
+              [
+                1246,
+                6,
+                1184
+              ],
+              [
+                1245,
+                6,
+                1184
+              ],
+              [
+                1244,
+                6,
+                1184
+              ],
+              [
+                1243,
+                6,
+                1184
+              ],
+              [
+                1243,
+                6,
+                1185
+              ],
+              [
+                1242,
+                6,
+                1185
+              ],
+              [
+                1241,
+                6,
+                1185
+              ],
+              [
+                1241,
+                6,
+                1184
+              ],
+              [
+                1241,
+                6,
+                1183
+              ],
+              [
+                1241,
+                6,
+                1182
+              ],
+              [
+                1240,
+                6,
+                1182
+              ],
+              [
+                1240,
+                7,
+                1181
+              ],
+              [
+                1239,
+                7,
+                1181
+              ],
+              [
+                1238,
+                7,
+                1181
+              ],
+              [
+                1237,
+                7,
+                1181
+              ],
+              [
+                1236,
+                7,
+                1181
+              ],
+              [
+                1235,
+                8,
+                1181
+              ],
+              [
+                1234,
+                8,
+                1181
+              ],
+              [
+                1233,
+                8,
+                1181
+              ],
+              [
+                1232,
+                8,
+                1181
+              ],
+              [
+                1231,
+                8,
+                1181
+              ],
+              [
+                1230,
+                9,
+                1181
+              ],
+              [
+                1229,
+                9,
+                1181
+              ],
+              [
+                1228,
+                9,
+                1181
+              ],
+              [
+                1227,
+                9,
+                1181
+              ],
+              [
+                1226,
+                9,
+                1181
+              ],
+              [
+                1225,
+                9,
+                1181
+              ],
+              [
+                1224,
+                9,
+                1181
+              ],
+              [
+                1223,
+                9,
+                1181
+              ],
+              [
+                1222,
+                9,
+                1181
+              ],
+              [
+                1221,
+                9,
+                1181
+              ],
+              [
+                1220,
+                9,
+                1181
+              ],
+              [
+                1219,
+                9,
+                1181
+              ],
+              [
+                1218,
+                9,
+                1181
+              ],
+              [
+                1217,
+                9,
+                1181
+              ],
+              [
+                1216,
+                9,
+                1181
+              ],
+              [
+                1215,
+                9,
+                1181
+              ],
+              [
+                1215,
+                9,
+                1180
+              ],
+              [
+                1215,
+                9,
+                1179
+              ],
+              [
+                1215,
+                9,
+                1178
+              ],
+              [
+                1215,
+                9,
+                1177
+              ],
+              [
+                1215,
+                9,
+                1176
+              ],
+              [
+                1215,
+                9,
+                1175
+              ],
+              [
+                1215,
+                9,
+                1174
+              ],
+              [
+                1215,
+                9,
+                1173
+              ],
+              [
+                1215,
+                9,
+                1172
+              ],
+              [
+                1215,
+                9,
+                1171
+              ],
+              [
+                1215,
+                9,
+                1170
+              ],
+              [
+                1215,
+                9,
+                1169
+              ],
+              [
+                1215,
+                9,
+                1168
+              ],
+              [
+                1215,
+                9,
+                1167
+              ],
+              [
+                1215,
+                9,
+                1166
+              ],
+              [
+                1215,
+                9,
+                1165
+              ],
+              [
+                1215,
+                9,
+                1164
+              ],
+              [
+                1215,
+                9,
+                1163
+              ],
+              [
+                1215,
+                8,
+                1162
+              ],
+              [
+                1215,
+                8,
+                1161
+              ],
+              [
+                1215,
+                8,
+                1160
+              ],
+              [
+                1215,
+                8,
+                1159
+              ],
+              [
+                1215,
+                8,
+                1158
+              ],
+              [
+                1215,
+                8,
+                1157
+              ],
+              [
+                1215,
+                8,
+                1156
+              ],
+              [
+                1215,
+                8,
+                1155
+              ],
+              [
+                1215,
+                8,
+                1154
+              ],
+              [
+                1215,
+                8,
+                1153
+              ],
+              [
+                1215,
+                8,
+                1152
+              ],
+              [
+                1215,
+                9,
+                1151
+              ],
+              [
+                1215,
+                9,
+                1150
+              ],
+              [
+                1215,
+                9,
+                1149
+              ],
+              [
+                1215,
+                9,
+                1148
+              ],
+              [
+                1215,
+                9,
+                1147
+              ],
+              [
+                1216,
+                9,
+                1147
+              ],
+              [
+                1217,
+                9,
+                1147
+              ],
+              [
+                1218,
+                9,
+                1147
+              ],
+              [
+                1219,
+                9,
+                1147
+              ],
+              [
+                1220,
+                9,
+                1147
+              ],
+              [
+                1221,
+                9,
+                1147
+              ],
+              [
+                1222,
+                9,
+                1147
+              ],
+              [
+                1223,
+                9,
+                1147
+              ],
+              [
+                1224,
+                9,
+                1147
+              ],
+              [
+                1225,
+                9,
+                1147
+              ],
+              [
+                1226,
+                9,
+                1147
+              ],
+              [
+                1227,
+                9,
+                1147
+              ],
+              [
+                1228,
+                9,
+                1147
+              ],
+              [
+                1229,
+                9,
+                1147
+              ],
+              [
+                1230,
+                9,
+                1147
+              ],
+              [
+                1231,
+                9,
+                1147
+              ],
+              [
+                1232,
+                9,
+                1147
+              ],
+              [
+                1233,
+                9,
+                1147
+              ],
+              [
+                1234,
+                9,
+                1147
+              ],
+              [
+                1235,
+                8,
+                1147
+              ],
+              [
+                1236,
+                8,
+                1147
+              ],
+              [
+                1237,
+                8,
+                1147
+              ],
+              [
+                1238,
+                8,
+                1147
+              ],
+              [
+                1239,
+                8,
+                1147
+              ],
+              [
+                1240,
+                8,
+                1147
+              ],
+              [
+                1241,
+                7,
+                1147
+              ],
+              [
+                1241,
+                7,
+                1146
+              ],
+              [
+                1241,
+                7,
+                1145
+              ],
+              [
+                1241,
+                7,
+                1144
+              ],
+              [
+                1241,
+                7,
+                1143
+              ],
+              [
+                1242,
+                7,
+                1143
+              ],
+              [
+                1242,
+                7,
+                1142
+              ],
+              [
+                1242,
+                7,
+                1141
+              ],
+              [
+                1242,
+                8,
+                1140
+              ]
+            ]
+          ],
+          "counts": {
+            "reserved-or-no-bearing": 1
+          },
+          "retainedStart": null
+        },
+        "pavedStageSha256": "dc46151f4614af12e108685ef0aab7f51288d2ff0ae797fb569a64cfc3bb2b81"
+      }
+    }
+  ],
+  "worldMilliseconds": 20759,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 42261
+}

@@ -1,0 +1,6225 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1417612859:2:-2",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "pin": "e49f1af55179ef12aac3f65a6419f5ef15c8902b2d6b9ed18cf9ff556e3beff1",
+  "version": "20261224-v1562434",
+  "manifest": "65940b62bf0c82de207e83228d6ac6b31403a965811766772008c0c4b439e4d3",
+  "placementSha256": "1a95e735244aa46038dd0d8fe1799c4bb6e0c628ebcbe793c754a5e969be664c",
+  "pavingSha256": "e1c54fe2bcc6852b9c710e7e262b4994ac5e32d00cdd0e1186ad9d22ea0de111",
+  "plot": {
+    "canonicalId": "r3:gatehouse:temperate:small:2",
+    "sourceVersion": "5590539233b02e012a3b837d0f30c5aabdef18937d80006814365f2740ef09ca",
+    "origin": [
+      1874,
+      10,
+      -1163
+    ],
+    "turns": 0
+  },
+  "errors": [],
+  "steps": [
+    {
+      "phase": "same trial shell active",
+      "ms": 5023
+    },
+    {
+      "phase": "exact placed and paved saved banks",
+      "ms": 19364
+    },
+    {
+      "phase": "early tap before the gate service: Closed Carved timber door panel · saved",
+      "ms": 23582
+    },
+    {
+      "phase": "normal stock Place closed all 28 panels",
+      "ms": 24990
+    },
+    {
+      "phase": "same grounded guard staffing original room",
+      "ms": 27879
+    },
+    {
+      "phase": "same grounded guard watching gateway",
+      "ms": 121869
+    },
+    {
+      "phase": "normal Settings Save verified",
+      "ms": 125904
+    },
+    {
+      "phase": "cold reopened exact gate and native workday bytes",
+      "ms": 134290
+    },
+    {
+      "phase": "same guard restored offline",
+      "ms": 142098
+    },
+    {
+      "phase": "normal stock Place reopened all 28 panels with origin stopped",
+      "ms": 148791
+    },
+    {
+      "phase": "independent cold gate and guard complete",
+      "ms": 148922
+    }
+  ],
+  "officialBase": "abd5bd854b99257fd5911ff4bd195440c6f376ed",
+  "officialStage": "20261225-alpha-khasim-catalog-a",
+  "firstAssigned": null,
+  "installedCandidateQA": true,
+  "naturallyDiscovered": false,
+  "approval": false,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:39007",
+    "profileAbsentMs": 1798207623917,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "0f43185ebcb56490edb87268216603bbe15a5410af28146244b759fc8d801906",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798207624555,
+        "requests": [
+          {
+            "requestId": "8451ECC81A43C376A1FAE3330247EC60",
+            "method": "GET",
+            "url": "http://127.0.0.1:39007/preboot",
+            "ms": 1798207624571
+          },
+          {
+            "requestId": "D2F5DDDA0EF35C3DE8EC7F4D08368B1F",
+            "method": "GET",
+            "url": "http://127.0.0.1:39007/?alpha-preview",
+            "ms": 1798207635529
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "8451ECC81A43C376A1FAE3330247EC60",
+            "url": "http://127.0.0.1:39007/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798207624583
+          },
+          {
+            "requestId": "D2F5DDDA0EF35C3DE8EC7F4D08368B1F",
+            "url": "http://127.0.0.1:39007/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798207635535
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:39007/preboot",
+            "ms": 1798207624596
+          },
+          {
+            "url": "http://127.0.0.1:39007/?alpha-preview",
+            "ms": 1798207635543
+          }
+        ],
+        "closedMs": 1798207749963,
+        "sessions": [
+          {
+            "name": "Session_13442681226772612",
+            "bytes": 16039,
+            "sha256": "6bbf48e32fe91db18a0ab1d138c5afad255a4037f7fe628e614117649eba06ca",
+            "createdMs": 1798207626770.4722,
+            "modifiedMs": 1798207749864.3936,
+            "visits": [
+              "http://127.0.0.1:39007/preboot",
+              "http://127.0.0.1:39007/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798207750271,
+        "requests": [
+          {
+            "requestId": "DCECE353401C7C625F1315F0D5E38895",
+            "method": "GET",
+            "url": "http://127.0.0.1:39007/?alpha-preview",
+            "ms": 1798207750285
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "DCECE353401C7C625F1315F0D5E38895",
+            "url": "http://127.0.0.1:39007/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798207750307
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:39007/?alpha-preview",
+            "ms": 1798207750318
+          }
+        ],
+        "closedMs": 1798207772728,
+        "sessions": [
+          {
+            "name": "Session_13442681226772612",
+            "bytes": 16039,
+            "sha256": "6bbf48e32fe91db18a0ab1d138c5afad255a4037f7fe628e614117649eba06ca",
+            "createdMs": 1798207626770.4722,
+            "modifiedMs": 1798207749864.3936,
+            "visits": [
+              "http://127.0.0.1:39007/preboot",
+              "http://127.0.0.1:39007/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442681352597965",
+            "bytes": 13341,
+            "sha256": "714f8ec87c78804b0ca9a539d032aa49425f76c8f7261957761817ad2d2d1661",
+            "createdMs": 1798207752592.3936,
+            "modifiedMs": 1798207760404.393,
+            "visits": [
+              "http://127.0.0.1:39007/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "fde71bdef9b5fdbf2135c13d53815d59593a2445e399c3c3dedd7d765ffad26f"
+      }
+    ]
+  },
+  "phase": "independent cold gate and guard complete",
+  "held": {
+    "receipts": {
+      "placementSha256": "1a95e735244aa46038dd0d8fe1799c4bb6e0c628ebcbe793c754a5e969be664c",
+      "pavedStageSha256": "e1c54fe2bcc6852b9c710e7e262b4994ac5e32d00cdd0e1186ad9d22ea0de111",
+      "plots": [
+        {
+          "canonicalId": "r3:gatehouse:temperate:small:2",
+          "sourceVersion": "5590539233b02e012a3b837d0f30c5aabdef18937d80006814365f2740ef09ca",
+          "origin": [
+            1874,
+            10,
+            -1163
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "open": true,
+    "owners": {
+      "base": "6bc314d199e4e48d86ed9640bf05cb68e3dd35321827d6303cb1f11bcac4a154",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "1a401559c3f0d5baa774b0ced09e3907c565e60c22780174e505dd98301d4b2c",
+      "manual14": "e90419bfb2dfe2e91b3c9ddf4dbd15844d47df138f0b31464d841310e76aa394",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "d0479587f8678c0f069eddab194f02591b79f456b4f1e0d6632b3d5b01d05b6a",
+      "constructionFence": "8c6eb88c98f75394176a8067d0f3907bffa2f387560eaf71e47633aafc18693e"
+    }
+  },
+  "earlyTap": {
+    "status": "Closed Carved timber door panel · saved",
+    "panels": [
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "gateServiceOpen": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+  "close": {
+    "pose": {
+      "x": 1899.5,
+      "z": -1133.5,
+      "feet": 11.50000007631993,
+      "yaw": 3.141592653589793,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    },
+    "aim": [
+      1899.83,
+      12.54,
+      -1132.5
+    ],
+    "open": false
+  },
+  "closed": {
+    "receipts": {
+      "placementSha256": "1a95e735244aa46038dd0d8fe1799c4bb6e0c628ebcbe793c754a5e969be664c",
+      "pavedStageSha256": "e1c54fe2bcc6852b9c710e7e262b4994ac5e32d00cdd0e1186ad9d22ea0de111",
+      "plots": [
+        {
+          "canonicalId": "r3:gatehouse:temperate:small:2",
+          "sourceVersion": "5590539233b02e012a3b837d0f30c5aabdef18937d80006814365f2740ef09ca",
+          "origin": [
+            1874,
+            10,
+            -1163
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "open": false,
+    "owners": {
+      "base": "6bc314d199e4e48d86ed9640bf05cb68e3dd35321827d6303cb1f11bcac4a154",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "5889e4123cb5f91552d3f86a08c5286a104ce08ec145aee9761461b5d251b0de",
+      "manual14": "e90419bfb2dfe2e91b3c9ddf4dbd15844d47df138f0b31464d841310e76aa394",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "d0479587f8678c0f069eddab194f02591b79f456b4f1e0d6632b3d5b01d05b6a",
+      "constructionFence": "8c6eb88c98f75394176a8067d0f3907bffa2f387560eaf71e47633aafc18693e"
+    }
+  },
+  "guardObserver": {
+    "x": 1906.5,
+    "z": -1144.5,
+    "feet": 11.500000536184405,
+    "yaw": 0.31874756042057883,
+    "seed": 1417612859,
+    "creative": false,
+    "onGround": true
+  },
+  "defense": [],
+  "guardRoom": {
+    "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "staff-guard-room",
+    "restored": false,
+    "actor": {
+      "id": "mob-ng0d2z-1",
+      "position": [
+        1906.4070598487435,
+        11.5,
+        -1146.5
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "guardGateway": {
+    "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "watch-gateway",
+    "restored": false,
+    "actor": {
+      "id": "mob-ng0d2z-1",
+      "position": [
+        1899.6132042583176,
+        11.5,
+        -1146.5
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "guardTrace": [
+    {
+      "ms": 29917,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "295",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1893.8993368981555,
+            11.50000007631993,
+            -1143.0402381491056
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-3",
+          "species": "sheep",
+          "position": [
+            1921.7564347974076,
+            10.000000536184405,
+            -1152.8763143516962
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 32148,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "337",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1895.445332553451,
+            11.50000007631993,
+            -1143.3257848897263
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-3",
+          "species": "sheep",
+          "position": [
+            1921.8930678497309,
+            10.000000536184405,
+            -1153.0726175864115
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 33915,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "374",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1894.5000145183076,
+            11.50000007631993,
+            -1146.8888160102658
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-3",
+          "species": "sheep",
+          "position": [
+            1920.8102923392553,
+            10.000000536184405,
+            -1152.8787176278781
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "duskhorn",
+          "position": [
+            1890.5,
+            11.500000536184405,
+            -1139.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 35929,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "417",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1893.7560054575142,
+            11.50000007631993,
+            -1149.1017154030837
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-3",
+          "species": "sheep",
+          "position": [
+            1920.6626411332813,
+            10.000000536184405,
+            -1152.8522767244417
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "duskhorn",
+          "position": [
+            1890.5,
+            11.500000536184405,
+            -1139.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 37894,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "455",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1893.2669692097693,
+            11.50000007631993,
+            -1150.151712536081
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-3",
+          "species": "sheep",
+          "position": [
+            1920.6626411332813,
+            10.000000536184405,
+            -1152.8522767244417
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "duskhorn",
+          "position": [
+            1890.5,
+            11.500000536184405,
+            -1139.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "cow",
+          "position": [
+            1920.5,
+            11.500000536184405,
+            -1143.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 39936,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "490",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1893.499995801114,
+            11.50000007631993,
+            -1146.2037658376973
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-3",
+          "species": "sheep",
+          "position": [
+            1920.8651276623555,
+            10.000000536184405,
+            -1153.0192358377965
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "duskhorn",
+          "position": [
+            1890.5,
+            11.500000536184405,
+            -1139.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "cow",
+          "position": [
+            1920.7549993739494,
+            11.500000536184405,
+            -1143.3843482845537
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 41906,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "529",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1891.7977290751487,
+            11.50000007631993,
+            -1144.3079615670817
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-3",
+          "species": "sheep",
+          "position": [
+            1920.2749237242283,
+            10.000000536184405,
+            -1152.5564623387495
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "duskhorn",
+          "position": [
+            1890.5,
+            11.500000536184405,
+            -1139.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "cow",
+          "position": [
+            1922.2424957219878,
+            11.500000536184405,
+            -1142.7097132777837
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 43925,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "569",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1895.7201834677098,
+            11.50000007631993,
+            -1145.765060517152
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-3",
+          "species": "sheep",
+          "position": [
+            1920.6938613648322,
+            10.000000536184405,
+            -1152.9128206602247
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "duskhorn",
+          "position": [
+            1890.5,
+            11.500000536184405,
+            -1139.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "cow",
+          "position": [
+            1922.1473143475155,
+            11.500000536184405,
+            -1143.1187860169791
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 45932,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "607",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1894.135708331839,
+            11.50000007631993,
+            -1145.50140870562
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-3",
+          "species": "sheep",
+          "position": [
+            1920.9846736033014,
+            10.000000536184405,
+            -1152.8391440563662
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "duskhorn",
+          "position": [
+            1890.5,
+            11.500000536184405,
+            -1139.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "cow",
+          "position": [
+            1921.7348617248022,
+            11.500000536184405,
+            -1144.8914345534931
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 47901,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "648",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1891.2009805975872,
+            11.50000007631993,
+            -1143.1190743324526
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "duskhorn",
+          "position": [
+            1890.5,
+            11.500000536184405,
+            -1139.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "cow",
+          "position": [
+            1921.6819831834287,
+            11.500000536184405,
+            -1145.1186971863806
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 49900,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "688",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1891.0470187800952,
+            11.50000007631993,
+            -1145.4787799075334
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "duskhorn",
+          "position": [
+            1890.5,
+            11.500000536184405,
+            -1139.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "cow",
+          "position": [
+            1922.5475630482076,
+            11.500000536184405,
+            -1143.6788459795941
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 51913,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "731",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1889.3337390181873,
+            11.50000007631993,
+            -1147.3412039599425
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "duskhorn",
+          "position": [
+            1890.5,
+            11.500000536184405,
+            -1139.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "cow",
+          "position": [
+            1922.2692054355837,
+            11.500000536184405,
+            -1143.3042864819533
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 53906,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "774",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1893.3487779204015,
+            11.50000007631993,
+            -1146.500001767621
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "duskhorn",
+          "position": [
+            1890.5,
+            11.500000536184405,
+            -1139.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "cow",
+          "position": [
+            1921.0444319400383,
+            11.500000536184405,
+            -1141.6562246923338
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 55901,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "813",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1896.331923608961,
+            11.50000007631993,
+            -1146.4554274130032
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "duskhorn",
+          "position": [
+            1890.5,
+            11.500000536184405,
+            -1139.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "cow",
+          "position": [
+            1920.960924656251,
+            11.500000536184405,
+            -1141.5438568430416
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "chicken",
+          "position": [
+            1891.6925128041617,
+            11.572800536184406,
+            -1148.0277301404562
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 58107,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "852",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1895.6015705445998,
+            11.50000007631993,
+            -1148.709120400268
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "duskhorn",
+          "position": [
+            1890.5,
+            11.500000536184405,
+            -1139.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "cow",
+          "position": [
+            1919.1982225068982,
+            11.500000536184405,
+            -1141.9969364526626
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "chicken",
+          "position": [
+            1892.1417093472046,
+            11.500000536184405,
+            -1146.9257671348541
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 59896,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "886",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1894.3870659868971,
+            11.50000007631993,
+            -1145.5679085491813
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "duskhorn",
+          "position": [
+            1890.5,
+            11.500000536184405,
+            -1139.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "cow",
+          "position": [
+            1919.062630033871,
+            11.500000536184405,
+            -1142.0317887303256
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "chicken",
+          "position": [
+            1892.1417093472046,
+            11.660533869517739,
+            -1146.9257671348541
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 61945,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "925",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1892.760841100293,
+            11.50000007631993,
+            -1143.7350781588036
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "duskhorn",
+          "position": [
+            1890.5,
+            11.500000536184405,
+            -1139.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "cow",
+          "position": [
+            1918.6633545561474,
+            11.500000536184405,
+            -1142.3739374055126
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "chicken",
+          "position": [
+            1892.2917792527714,
+            11.646222758406628,
+            -1147.1660935820487
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 63934,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "966",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1889.0780490896136,
+            11.50000007631993,
+            -1145.4682783713752
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "duskhorn",
+          "position": [
+            1890.5,
+            11.500000536184405,
+            -1139.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "cow",
+          "position": [
+            1919.6875750553172,
+            11.500000536184405,
+            -1142.93258172902
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "chicken",
+          "position": [
+            1893.0507559433556,
+            11.623822758406629,
+            -1148.4330795786404
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 65889,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "1007",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1891.4633594407214,
+            11.50000007631993,
+            -1143.044498970043
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "duskhorn",
+          "position": [
+            1890.5,
+            11.500000536184405,
+            -1139.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "cow",
+          "position": [
+            1921.3672966739557,
+            11.500000536184405,
+            -1143.848758419576
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "chicken",
+          "position": [
+            1891.4631677218476,
+            11.660533869517739,
+            -1146.895658478572
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 67934,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "1048",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1891.269881260739,
+            11.50000007631993,
+            -1143.2869415237694
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "duskhorn",
+          "position": [
+            1890.5,
+            11.500000536184405,
+            -1139.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "cow",
+          "position": [
+            1921.5721407737897,
+            11.500000536184405,
+            -1143.9604872842779
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "chicken",
+          "position": [
+            1891.0242808260539,
+            11.572800536184406,
+            -1148.7134258709275
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 69923,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "1087",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1890.167661071579,
+            11.50000007631993,
+            -1144.4533159232724
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "duskhorn",
+          "position": [
+            1890.5,
+            11.500000536184405,
+            -1139.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "cow",
+          "position": [
+            1922.5772713644274,
+            11.500000536184405,
+            -1143.9792649387207
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "chicken",
+          "position": [
+            1890.835041649334,
+            11.610133869517739,
+            -1149.5423294238815
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 71912,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "1128",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1890.4999987902447,
+            11.50000007631993,
+            -1149.1263765813142
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "duskhorn",
+          "position": [
+            1890.5,
+            11.500000536184405,
+            -1139.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "cow",
+          "position": [
+            1922.3700024415896,
+            11.500000536184405,
+            -1144.5494263527687
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "chicken",
+          "position": [
+            1891.4804177863741,
+            11.572800536184406,
+            -1147.1926839003622
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 73904,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "1166",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1890.501508917097,
+            11.50000007631993,
+            -1147.33508317142
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "duskhorn",
+          "position": [
+            1890.5,
+            11.500000536184405,
+            -1139.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "cow",
+          "position": [
+            1922.3700024415896,
+            11.500000536184405,
+            -1144.5494263527687
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "chicken",
+          "position": [
+            1890.5011720014272,
+            11.646222758406628,
+            -1147.1378376065882
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 75913,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "1206",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1890.6575000021062,
+            11.50000007631993,
+            -1143.4603648551779
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "duskhorn",
+          "position": [
+            1890.5,
+            11.500000536184405,
+            -1139.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "cow",
+          "position": [
+            1920.448844566228,
+            11.500000536184405,
+            -1144.1611578658374
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "chicken",
+          "position": [
+            1892.0528407305778,
+            11.552267202851072,
+            -1147.9613677716397
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-d",
+          "species": "deer",
+          "position": [
+            1917.5,
+            11.500000536184405,
+            -1143.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 77945,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "1246",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1889.7800734843604,
+            11.50000007631993,
+            -1144.180434180307
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "duskhorn",
+          "position": [
+            1890.5,
+            11.500000536184405,
+            -1139.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "cow",
+          "position": [
+            1919.3510400660214,
+            11.500000536184405,
+            -1143.9392901590204
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "chicken",
+          "position": [
+            1893.1279342824391,
+            11.552267202851072,
+            -1148.1233008605666
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-d",
+          "species": "deer",
+          "position": [
+            1915.306022311579,
+            11.500000536184405,
+            -1143.2486078485554
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 79906,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "1286",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1890.9359093563744,
+            11.50000007631993,
+            -1143.5709465350637
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "duskhorn",
+          "position": [
+            1890.5,
+            11.500000536184405,
+            -1139.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "cow",
+          "position": [
+            1920.2755205601986,
+            11.500000536184405,
+            -1143.8110445860198
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "chicken",
+          "position": [
+            1893.0564913453327,
+            11.623822758406629,
+            -1148.1518228869738
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-d",
+          "species": "deer",
+          "position": [
+            1915.306022311579,
+            11.500000536184405,
+            -1143.2486078485554
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 81956,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "1323",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1891.503180725696,
+            11.50000007631993,
+            -1143.4258782850577
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "duskhorn",
+          "position": [
+            1890.5,
+            11.500000536184405,
+            -1139.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "cow",
+          "position": [
+            1922.0320334991354,
+            11.500000536184405,
+            -1143.5673779973217
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "chicken",
+          "position": [
+            1891.6340327794037,
+            11.500000536184405,
+            -1149.7684416028935
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-d",
+          "species": "deer",
+          "position": [
+            1916.797764615913,
+            11.500000536184405,
+            -1142.5023463522343
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 83930,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "1362",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1891.5000000022296,
+            11.50000007631993,
+            -1148.0361210574954
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "duskhorn",
+          "position": [
+            1890.5,
+            11.500000536184405,
+            -1139.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "cow",
+          "position": [
+            1922.4018256968063,
+            11.500000536184405,
+            -1143.5160797681224
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "chicken",
+          "position": [
+            1891.3212619375056,
+            11.646222758406628,
+            -1148.8773219795664
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-d",
+          "species": "deer",
+          "position": [
+            1920.2372092059372,
+            11.500000536184405,
+            -1142.5000003747346
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 85918,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "1401",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1891.2361067516217,
+            11.50000007631993,
+            -1149.807064014514
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "duskhorn",
+          "position": [
+            1890.5,
+            11.500000536184405,
+            -1139.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "cow",
+          "position": [
+            1920.8458048903683,
+            11.500000536184405,
+            -1143.2057406615804
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "chicken",
+          "position": [
+            1891.2391130790538,
+            11.500000536184405,
+            -1146.952407433542
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-d",
+          "species": "deer",
+          "position": [
+            1920.2372092059372,
+            11.500000536184405,
+            -1142.5000003747346
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 87913,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "1439",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1890.5000751076996,
+            11.50000007631993,
+            -1147.3033392674367
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "duskhorn",
+          "position": [
+            1890.5,
+            11.500000536184405,
+            -1139.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "cow",
+          "position": [
+            1919.381314719603,
+            11.500000536184405,
+            -1142.9136567965993
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "chicken",
+          "position": [
+            1891.3814081353203,
+            11.660533869517739,
+            -1148.0767723927108
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-d",
+          "species": "deer",
+          "position": [
+            1918.9043512853946,
+            11.500000536184405,
+            -1144.0333493917774
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-e",
+          "species": "cow",
+          "position": [
+            1896.5,
+            11.500000536184405,
+            -1150.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 89928,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "1478",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1889.4463790466302,
+            11.50000007631993,
+            -1144.6504725252946
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "duskhorn",
+          "position": [
+            1890.5,
+            11.500000536184405,
+            -1139.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "cow",
+          "position": [
+            1919.7994562179813,
+            11.500000536184405,
+            -1142.7064480489248
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "chicken",
+          "position": [
+            1891.6304244837906,
+            11.500000536184405,
+            -1150.0444110712563
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-d",
+          "species": "deer",
+          "position": [
+            1918.4407485304232,
+            11.500000536184405,
+            -1144.566688180314
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-e",
+          "species": "cow",
+          "position": [
+            1895.5667963387523,
+            11.500000536184405,
+            -1150.4844424377384
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 91919,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "1513",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1891.4433347006498,
+            11.50000007631993,
+            -1145.941772392844
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "duskhorn",
+          "position": [
+            1890.5,
+            11.500000536184405,
+            -1139.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "cow",
+          "position": [
+            1921.3047656121428,
+            11.500000536184405,
+            -1141.9604965572976
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "chicken",
+          "position": [
+            1890.7705821165982,
+            11.646222758406628,
+            -1148.64397701425
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-d",
+          "species": "deer",
+          "position": [
+            1918.1103466656928,
+            11.500000536184405,
+            -1143.7474736873014
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-e",
+          "species": "cow",
+          "position": [
+            1894.5869324944422,
+            11.500000536184405,
+            -1150.4681069973628
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 93916,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "1553",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1893.8708862155422,
+            11.50000007631993,
+            -1148.4062459801912
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "duskhorn",
+          "position": [
+            1890.5,
+            11.500000536184405,
+            -1139.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "cow",
+          "position": [
+            1921.5556505111697,
+            11.500000536184405,
+            -1141.8361713086933
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "chicken",
+          "position": [
+            1890.177587380604,
+            11.500000536184405,
+            -1147.6781604232094
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-d",
+          "species": "deer",
+          "position": [
+            1916.9208999526604,
+            11.500000536184405,
+            -1140.798301512456
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-e",
+          "species": "cow",
+          "position": [
+            1894.9291298827736,
+            11.500000536184405,
+            -1151.235245151425
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 95929,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "1597",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1895.3632501165753,
+            11.50000007631993,
+            -1144.8538144279034
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "duskhorn",
+          "position": [
+            1890.5,
+            11.500000536184405,
+            -1139.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "cow",
+          "position": [
+            1920.7780686280219,
+            11.500000536184405,
+            -1143.6353284488605
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "chicken",
+          "position": [
+            1891.7655330081038,
+            11.572800536184406,
+            -1149.374128129826
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-d",
+          "species": "deer",
+          "position": [
+            1916.9208999526604,
+            11.500000536184405,
+            -1140.798301512456
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-e",
+          "species": "cow",
+          "position": [
+            1895.3473711351787,
+            11.500000536184405,
+            -1152.1728584508344
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 97906,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "1639",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1895.6271276906018,
+            11.50000007631993,
+            -1147.096586939973
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "duskhorn",
+          "position": [
+            1890.5,
+            11.500000536184405,
+            -1139.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "cow",
+          "position": [
+            1920.333736123366,
+            11.500000536184405,
+            -1144.6634182432417
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "chicken",
+          "position": [
+            1892.3656202993075,
+            11.646222758406628,
+            -1149.6215801370902
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-d",
+          "species": "deer",
+          "position": [
+            1918.1159779071158,
+            11.500000536184405,
+            -1143.6496505722052
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-e",
+          "species": "cow",
+          "position": [
+            1895.3473711351787,
+            11.500000536184405,
+            -1152.1728584508344
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 99919,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "1676",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1895.303199860507,
+            11.50000007631993,
+            -1147.557568898843
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "duskhorn",
+          "position": [
+            1890.5,
+            11.500000536184405,
+            -1139.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "cow",
+          "position": [
+            1919.532287248971,
+            11.500000536184405,
+            -1144.2841327577428
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "chicken",
+          "position": [
+            1893.0963629727362,
+            11.500000536184405,
+            -1148.2773646985431
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-d",
+          "species": "deer",
+          "position": [
+            1918.4915738356567,
+            11.500000536184405,
+            -1144.5457888481264
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-e",
+          "species": "cow",
+          "position": [
+            1895.237962288736,
+            11.500000536184405,
+            -1150.9176175558985
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 101930,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "1721",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1891.83441376187,
+            11.50000007631993,
+            -1145.5354477781632
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "duskhorn",
+          "position": [
+            1890.5,
+            11.500000536184405,
+            -1139.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "cow",
+          "position": [
+            1918.5621122957552,
+            11.500000536184405,
+            -1143.8249976963493
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "chicken",
+          "position": [
+            1891.4153436423933,
+            11.646222758406628,
+            -1150.1188003129814
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-d",
+          "species": "deer",
+          "position": [
+            1917.9668654107827,
+            11.500000536184405,
+            -1145.7624671412118
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-e",
+          "species": "cow",
+          "position": [
+            1895.0799272883203,
+            11.500000536184405,
+            -1149.1044918187688
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 103916,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "1766",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1891.6406873346727,
+            11.50000007631993,
+            -1144.4611052703187
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "duskhorn",
+          "position": [
+            1890.5,
+            11.500000536184405,
+            -1139.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "cow",
+          "position": [
+            1919.5718796580575,
+            11.500000536184405,
+            -1142.7890371186827
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "chicken",
+          "position": [
+            1892.1361236360765,
+            11.653067202851073,
+            -1148.2710754114273
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-d",
+          "species": "deer",
+          "position": [
+            1917.8969042874664,
+            11.500000536184405,
+            -1145.9246909136232
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-e",
+          "species": "cow",
+          "position": [
+            1895.0799272883203,
+            11.500000536184405,
+            -1149.1044918187688
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 105927,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "1806",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1891.426279861861,
+            11.50000007631993,
+            -1143.7175294903482
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "duskhorn",
+          "position": [
+            1890.5,
+            11.500000536184405,
+            -1139.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "cow",
+          "position": [
+            1920.7119395832362,
+            11.500000536184405,
+            -1141.619404208414
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "chicken",
+          "position": [
+            1892.5684023507713,
+            11.572800536184406,
+            -1147.1629256950728
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-d",
+          "species": "deer",
+          "position": [
+            1916.784528268256,
+            11.500000536184405,
+            -1143.814988424669
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-e",
+          "species": "cow",
+          "position": [
+            1895.0799272883203,
+            11.500000536184405,
+            -1149.1044918187688
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 107905,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "1846",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1891.4999999356855,
+            11.50000007631993,
+            -1148.466060519026
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "duskhorn",
+          "position": [
+            1890.5,
+            11.500000536184405,
+            -1139.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "cow",
+          "position": [
+            1920.897963615136,
+            11.500000536184405,
+            -1141.9959610561214
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "chicken",
+          "position": [
+            1892.5684023507713,
+            11.653067202851073,
+            -1147.1629256950728
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-d",
+          "species": "deer",
+          "position": [
+            1916.1253424790925,
+            11.500000536184405,
+            -1142.564794357147
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-e",
+          "species": "cow",
+          "position": [
+            1895.9359704564392,
+            11.500000536184405,
+            -1148.7326031184446
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-j",
+          "species": "pig",
+          "position": [
+            1914.5,
+            11.500000536184405,
+            -1147.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 109974,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "1884",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1892.4740718835642,
+            11.50000007631993,
+            -1149.4086719160116
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "duskhorn",
+          "position": [
+            1890.5,
+            11.500000536184405,
+            -1139.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "cow",
+          "position": [
+            1921.704067753368,
+            11.500000536184405,
+            -1143.627707396187
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "chicken",
+          "position": [
+            1891.949744740741,
+            11.653067202851073,
+            -1147.239130721132
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-d",
+          "species": "deer",
+          "position": [
+            1916.6280596515285,
+            11.500000536184405,
+            -1142.3969389296576
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-e",
+          "species": "cow",
+          "position": [
+            1896.6208049909344,
+            11.500000536184405,
+            -1148.4350921581852
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-j",
+          "species": "pig",
+          "position": [
+            1913.5958333333317,
+            11.500000536184405,
+            -1147.5
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 111903,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "1922",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1892.4999996400975,
+            11.50000007631993,
+            -1144.8756658460718
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "duskhorn",
+          "position": [
+            1890.5,
+            11.500000536184405,
+            -1139.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "cow",
+          "position": [
+            1922.0761158171674,
+            11.500000536184405,
+            -1144.3808210916018
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "chicken",
+          "position": [
+            1890.2624967133859,
+            11.500000536184405,
+            -1147.446962610386
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-d",
+          "species": "deer",
+          "position": [
+            1919.3930040999262,
+            11.500000536184405,
+            -1141.4737340784704
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-e",
+          "species": "cow",
+          "position": [
+            1896.6184668318472,
+            11.500000536184405,
+            -1149.5550897175606
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-j",
+          "species": "pig",
+          "position": [
+            1912.5675064625952,
+            11.500000536184405,
+            -1147.0827896051578
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 113956,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "1958",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1906.4070598487435,
+            11.5,
+            -1146.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1892.7051005012058,
+            11.50000007631993,
+            -1143.0148798711944
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "duskhorn",
+          "position": [
+            1890.5,
+            11.500000536184405,
+            -1139.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "cow",
+          "position": [
+            1921.6407833015548,
+            11.500000536184405,
+            -1143.555232385304
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "chicken",
+          "position": [
+            1892.1883238040234,
+            11.623822758406629,
+            -1147.5038349360343
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-d",
+          "species": "deer",
+          "position": [
+            1919.3930040999262,
+            11.500000536184405,
+            -1141.4737340784704
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-e",
+          "species": "cow",
+          "position": [
+            1896.6148621699233,
+            11.500000536184405,
+            -1151.2817526215977
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-j",
+          "species": "pig",
+          "position": [
+            1912.6645022916123,
+            11.500000536184405,
+            -1147.1837440956642
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 115949,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-gateway",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1905.3732681617957,
+            11.5,
+            -1146.5
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "1994",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1905.3732681617957,
+            11.5,
+            -1146.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1892.500000294644,
+            11.50000007631993,
+            -1147.2620772026908
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "duskhorn",
+          "position": [
+            1890.5,
+            11.500000536184405,
+            -1139.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "cow",
+          "position": [
+            1920.813651521893,
+            11.500000536184405,
+            -1141.986613843338
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "chicken",
+          "position": [
+            1892.565495702938,
+            11.610133869517739,
+            -1148.2764999986175
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-d",
+          "species": "deer",
+          "position": [
+            1917.397319039792,
+            11.500000536184405,
+            -1141.8544053082878
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-e",
+          "species": "cow",
+          "position": [
+            1896.6143750534475,
+            11.500000536184405,
+            -1151.5150854464675
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-j",
+          "species": "pig",
+          "position": [
+            1913.585962667274,
+            11.500000536184405,
+            -1148.1428117554717
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 117941,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-gateway",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1903.3390170190828,
+            11.5,
+            -1146.5
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "2027",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1903.3390170190828,
+            11.5,
+            -1146.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1892.6800000000144,
+            11.50000007631993,
+            -1149.9564551047833
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "duskhorn",
+          "position": [
+            1890.5,
+            11.500000536184405,
+            -1139.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "cow",
+          "position": [
+            1920.6395185156484,
+            11.500000536184405,
+            -1141.656378360819
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "chicken",
+          "position": [
+            1892.0034618586392,
+            11.500000536184405,
+            -1150.0005347243787
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-d",
+          "species": "deer",
+          "position": [
+            1916.9634744615018,
+            11.500000536184405,
+            -1141.9371599234664
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-e",
+          "species": "cow",
+          "position": [
+            1896.044883315455,
+            11.500000536184405,
+            -1150.3390510344973
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-j",
+          "species": "pig",
+          "position": [
+            1914.1679376413763,
+            11.500000536184405,
+            -1148.7485386985081
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 119958,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-gateway",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1901.225233716984,
+            11.5,
+            -1146.5
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 1906.5,
+        "z": -1144.5,
+        "feet": 11.500000536184405,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1906.5,
+          "y": 11.500000536184405,
+          "z": -1144.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "2060",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+          "position": [
+            1901.225233716984,
+            11.5,
+            -1146.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "horse",
+          "position": [
+            1891.5006268213288,
+            11.50000007631993,
+            -1147.6970658895523
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "duskhorn",
+          "position": [
+            1890.5,
+            11.500000536184405,
+            -1139.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "cow",
+          "position": [
+            1920.3034557832061,
+            11.500000536184405,
+            -1142.6264846871077
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "chicken",
+          "position": [
+            1891.787345019431,
+            11.500000536184405,
+            -1148.6578160227114
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-d",
+          "species": "deer",
+          "position": [
+            1916.7978296269075,
+            11.500000536184405,
+            -1142.3465878575603
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-e",
+          "species": "cow",
+          "position": [
+            1895.3736966242477,
+            11.500000536184405,
+            -1148.953010477538
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-j",
+          "species": "pig",
+          "position": [
+            1913.7743051885916,
+            11.500000536184405,
+            -1148.6020685919518
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    }
+  ],
+  "saved": {
+    "receipts": {
+      "placementSha256": "1a95e735244aa46038dd0d8fe1799c4bb6e0c628ebcbe793c754a5e969be664c",
+      "pavedStageSha256": "e1c54fe2bcc6852b9c710e7e262b4994ac5e32d00cdd0e1186ad9d22ea0de111",
+      "plots": [
+        {
+          "canonicalId": "r3:gatehouse:temperate:small:2",
+          "sourceVersion": "5590539233b02e012a3b837d0f30c5aabdef18937d80006814365f2740ef09ca",
+          "origin": [
+            1874,
+            10,
+            -1163
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "open": false,
+    "owners": {
+      "base": "6bc314d199e4e48d86ed9640bf05cb68e3dd35321827d6303cb1f11bcac4a154",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "5889e4123cb5f91552d3f86a08c5286a104ce08ec145aee9761461b5d251b0de",
+      "manual14": "e90419bfb2dfe2e91b3c9ddf4dbd15844d47df138f0b31464d841310e76aa394",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "d0479587f8678c0f069eddab194f02591b79f456b4f1e0d6632b3d5b01d05b6a",
+      "constructionFence": "8c6eb88c98f75394176a8067d0f3907bffa2f387560eaf71e47633aafc18693e"
+    }
+  },
+  "day": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"civ:surface-v1:1417612859:2:-2:gatehouse:guard\\\",\\\"placement\\\":\\\"1a95e735244aa46038dd0d8fe1799c4bb6e0c628ebcbe793c754a5e969be664c\\\",\\\"movement\\\":{\\\"shift\\\":1,\\\"waypoint\\\":6,\\\"wait\\\":0.7,\\\"position\\\":[1899.6132042583176,11.5,-1146.5]}}\",\"checksum\":\"b171caad\"}",
+  "originClosed": "ECONNREFUSED",
+  "cold": {
+    "receipts": {
+      "placementSha256": "1a95e735244aa46038dd0d8fe1799c4bb6e0c628ebcbe793c754a5e969be664c",
+      "pavedStageSha256": "e1c54fe2bcc6852b9c710e7e262b4994ac5e32d00cdd0e1186ad9d22ea0de111",
+      "plots": [
+        {
+          "canonicalId": "r3:gatehouse:temperate:small:2",
+          "sourceVersion": "5590539233b02e012a3b837d0f30c5aabdef18937d80006814365f2740ef09ca",
+          "origin": [
+            1874,
+            10,
+            -1163
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "open": false,
+    "owners": {
+      "base": "6bc314d199e4e48d86ed9640bf05cb68e3dd35321827d6303cb1f11bcac4a154",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "5889e4123cb5f91552d3f86a08c5286a104ce08ec145aee9761461b5d251b0de",
+      "manual14": "e90419bfb2dfe2e91b3c9ddf4dbd15844d47df138f0b31464d841310e76aa394",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "d0479587f8678c0f069eddab194f02591b79f456b4f1e0d6632b3d5b01d05b6a",
+      "constructionFence": "8c6eb88c98f75394176a8067d0f3907bffa2f387560eaf71e47633aafc18693e"
+    }
+  },
+  "coldBytesBeforeObserver": true,
+  "restored": {
+    "id": "civ:surface-v1:1417612859:2:-2:gatehouse:guard",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "watch-gateway",
+    "restored": true,
+    "actor": {
+      "id": "mob-ng0d2z-l",
+      "position": [
+        1899.6132042583176,
+        11.5,
+        -1146.5
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "reopen": {
+    "pose": {
+      "x": 1899.5,
+      "z": -1133.5,
+      "feet": 11.50000101675987,
+      "yaw": 3.141592653589793,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    },
+    "aim": [
+      1899.83,
+      12.54,
+      -1132.5
+    ],
+    "open": true
+  },
+  "coldOpenedGate": {
+    "receipts": {
+      "placementSha256": "1a95e735244aa46038dd0d8fe1799c4bb6e0c628ebcbe793c754a5e969be664c",
+      "pavedStageSha256": "e1c54fe2bcc6852b9c710e7e262b4994ac5e32d00cdd0e1186ad9d22ea0de111",
+      "plots": [
+        {
+          "canonicalId": "r3:gatehouse:temperate:small:2",
+          "sourceVersion": "5590539233b02e012a3b837d0f30c5aabdef18937d80006814365f2740ef09ca",
+          "origin": [
+            1874,
+            10,
+            -1163
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "open": true,
+    "owners": {
+      "base": "6bc314d199e4e48d86ed9640bf05cb68e3dd35321827d6303cb1f11bcac4a154",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "f5764f83df8227ea386be1b4d40f2b70a5063dbc262627bd044a6cedc5f3c443",
+      "manual14": "e90419bfb2dfe2e91b3c9ddf4dbd15844d47df138f0b31464d841310e76aa394",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "d0479587f8678c0f069eddab194f02591b79f456b4f1e0d6632b3d5b01d05b6a",
+      "constructionFence": "8c6eb88c98f75394176a8067d0f3907bffa2f387560eaf71e47633aafc18693e"
+    }
+  },
+  "ok": true
+}
