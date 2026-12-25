@@ -9,12 +9,16 @@ import {saveFingerprint} from '../../src/persistence.mjs';
 import {routePosition} from '../../src/civilization/workplace-citizen.mjs';
 const sha=b=>createHash('sha256').update(b).digest('hex'),hash=v=>sha(JSON.stringify(v));
 export const registeredInnFor=({canonicalId,sourceVersion})=>originalRegionalInns.find(r=>r.canonicalId===canonicalId&&r.sourceVersion===sourceVersion);
-export async function verifyReviewedRegisteredInn({entry,prefab,sites,readArtifact,expectedPayloadSha256=entry.sourceVersion}){
- const role=registeredInnFor(entry);assert(role&&typeof readArtifact==='function');assert.equal(entry.role,'innkeeper');assert(entry.classes.length===1&&['village','town'].includes(entry.classes[0]));const classification=entry.classes[0];assert.equal(prefab.evidence.authoredRole.artifactSha256,expectedPayloadSha256);assert(sites.length===2&&new Set(sites.map(s=>s.scope.seed)).size===2);
+/** Catalog admission still takes two installed sites with different seeds. */
+export const verifyReviewedRegisteredInn=args=>verifyInnSites(args,2);
+/** The same checks for one installed site: job readiness only. It approves no catalog entry. */
+export const verifyReviewedRegisteredInnJob=args=>verifyInnSites(args,1);
+async function verifyInnSites({entry,prefab,sites,readArtifact,expectedPayloadSha256=entry.sourceVersion},siteCount){
+ const role=registeredInnFor(entry);assert(role&&typeof readArtifact==='function');assert.equal(entry.role,'innkeeper');assert(entry.classes.length===1&&['village','town'].includes(entry.classes[0]));const classification=entry.classes[0];assert.equal(prefab.evidence.authoredRole.artifactSha256,expectedPayloadSha256);assert(sites.length===siteCount&&new Set(sites.map(s=>s.scope.seed)).size===siteCount);
  const bytes=async p=>{assert.match(p??'',/^[a-f0-9]{64}$/);const b=await readArtifact(p);assert(b&&sha(b)===p);return Buffer.from(b);},json=async p=>JSON.parse(await bytes(p)),pins=[];
  const bp=await json(expectedPayloadSha256),basis=await json(prefab.evidence.structure.artifactSha256);
  assert.equal(bp.id,entry.canonicalId);assert.equal(bp.category,'inn');if(classification==='town')assert(bp.size==='large'&&bp.biome===entry.biome&&entry.canonicalId.startsWith('r1:inn:')); const beds=bp.placements.filter(p=>p.role==='furnishing'&&p.asset==='pack5:082');assert.equal(beds.length,role.rooms.length);for(const room of role.rooms)assert(beds.some(b=>b.at.join()===room.bed.join()&&b.room===room.id&&b.variant===room.variant));assert(bp.placements.some(p=>p.at.join()===role.fixture.at.join()&&p.asset===role.fixture.asset&&p.role==='furnishing'));
- assert(basis.siteArtifacts?.length===2);
+ assert(basis.siteArtifacts?.length===siteCount);
  for(const {scope:s,evidence:e}of sites){
   const a=basis.siteArtifacts.find(x=>x.site===s.site);assert(a);const pairPin=e.bearing.artifactSha256,reportPin=e.gameplay.artifactSha256,manifestPin=s.runtimeDependenciesSha256;assert.equal(e.road.artifactSha256,pairPin);assert.equal(e.settingsSave.artifactSha256,reportPin);assert.equal(e.offlineRecovery.artifactSha256,a.cold??reportPin);
   const [pair,r,manifest,n,booked,ledger,dayBytes]=await Promise.all([json(pairPin),json(reportPin),json(manifestPin),json(a.native),json(a.booked),json(a.ledger),bytes(a.workday)]);

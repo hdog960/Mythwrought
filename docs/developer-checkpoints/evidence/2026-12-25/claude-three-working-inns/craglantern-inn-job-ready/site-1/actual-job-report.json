@@ -1,0 +1,1355 @@
+{
+ "scope": {
+  "site": "civ:surface-v1:167826651:0:-1",
+  "seed": 167826651,
+  "generator": "mythwrought-world-ascension-v120"
+ },
+ "plot": {
+  "canonicalId": "r1:inn:mountain:medium:005",
+  "sourceVersion": "13634116394110ed09817e325a8559c64e508609cf0ebca5b7ee82f954544d45",
+  "origin": [
+   361,
+   14,
+   -284
+  ],
+  "turns": 0
+ },
+ "source": "r1:inn:mountain:medium:005",
+ "sourceVersion": "13634116394110ed09817e325a8559c64e508609cf0ebca5b7ee82f954544d45",
+ "pairSha256": "b819b099003fd320f030d1b5446fa4f84f9d6610f9a830344de79a24b758f88b",
+ "manifestSha256": "1d37430fa7319a711b7631f89e5e633e6dc3050f289df360c0e9f6b87637bab4",
+ "nativeSha256": "097062e00e1a051bdeba202a5246452cda67f06b51a567f291d7f5b1d8064f63",
+ "native": {
+  "workers": [
+   {
+    "contract": {
+     "key": "craglantern",
+     "canonicalId": "r1:inn:mountain:medium:005",
+     "sourceVersion": "13634116394110ed09817e325a8559c64e508609cf0ebca5b7ee82f954544d45",
+     "turns": 0,
+     "settlement": "village",
+     "placementContractSha256": "149e7725259509308f2af228fb7e7e8037d1bef2c817aad0a73531fc289da1fe",
+     "extents": {
+      "x": 65,
+      "z": 48
+     },
+     "label": "Craglantern Four-Guest Wayfarers Inn",
+     "building": "Craglantern Four-Guest Wayfarers Inn",
+     "displayName": "Craglantern Four-Guest Wayfarers Inn Innkeeper",
+     "occupation": "innkeeper",
+     "floor": 3,
+     "publicCell": [
+      18,
+      1,
+      5
+     ],
+     "route": [
+      [
+       19,
+       1,
+       7
+      ],
+      [
+       18,
+       1,
+       7
+      ]
+     ],
+     "publicShift": 0,
+     "fixture": {
+      "at": [
+       18,
+       1,
+       6
+      ],
+      "asset": "pack4:059",
+      "orientation": 0,
+      "numericId": 172
+     },
+     "intents": {
+      "travel": [
+       "walk-to-guest-reception",
+       "walk-to-arrival-hall"
+      ],
+      "rest": [
+       "staff-guest-reception",
+       "attend-arrival-hall"
+      ]
+     },
+     "rooms": [
+      {
+       "id": "guest-west",
+       "label": "West guest room",
+       "bed": [
+        22,
+        1,
+        38
+       ],
+       "stance": [
+        21.5,
+        1,
+        38.5
+       ],
+       "variant": "wanderer-quilt",
+       "rotation": 0
+      },
+      {
+       "id": "guest-midwest",
+       "label": "Midwest guest room",
+       "bed": [
+        31,
+        1,
+        38
+       ],
+       "stance": [
+        30.5,
+        1,
+        38.5
+       ],
+       "variant": "moonwatch-canopy",
+       "rotation": 0
+      },
+      {
+       "id": "guest-mideast",
+       "label": "Mideast guest room",
+       "bed": [
+        41,
+        1,
+        38
+       ],
+       "stance": [
+        40.5,
+        1,
+        38.5
+       ],
+       "variant": "wanderer-quilt",
+       "rotation": 0
+      },
+      {
+       "id": "guest-east",
+       "label": "East guest room",
+       "bed": [
+        52,
+        1,
+        38
+       ],
+       "stance": [
+        51.5,
+        1,
+        38.5
+       ],
+       "variant": "moonwatch-canopy",
+       "rotation": 0
+      }
+     ]
+    },
+    "route": [
+     [
+      380.5,
+      15,
+      -276.5
+     ],
+     [
+      379.5,
+      15,
+      -276.5
+     ]
+    ],
+    "publicCell": [
+     379,
+     15,
+     -279
+    ]
+   }
+  ],
+  "rooms": {
+   "policy": {
+    "currencyRef": "adventure:coin",
+    "revision": "civ:lodging:v1",
+    "tariff": 120,
+    "bedAsset": "pack5:082",
+    "key": "craglantern",
+    "canonicalId": "r1:inn:mountain:medium:005",
+    "sourceVersion": "13634116394110ed09817e325a8559c64e508609cf0ebca5b7ee82f954544d45",
+    "turns": 0,
+    "settlement": "village",
+    "placementContractSha256": "149e7725259509308f2af228fb7e7e8037d1bef2c817aad0a73531fc289da1fe",
+    "extents": {
+     "x": 65,
+     "z": 48
+    },
+    "label": "Craglantern Four-Guest Wayfarers Inn",
+    "building": "Craglantern Four-Guest Wayfarers Inn",
+    "displayName": "Craglantern Four-Guest Wayfarers Inn Innkeeper",
+    "occupation": "innkeeper",
+    "floor": 3,
+    "publicCell": [
+     18,
+     1,
+     5
+    ],
+    "route": [
+     [
+      19,
+      1,
+      7
+     ],
+     [
+      18,
+      1,
+      7
+     ]
+    ],
+    "publicShift": 0,
+    "fixture": {
+     "at": [
+      18,
+      1,
+      6
+     ],
+     "asset": "pack4:059",
+     "orientation": 0,
+     "numericId": 172
+    },
+    "intents": {
+     "travel": [
+      "walk-to-guest-reception",
+      "walk-to-arrival-hall"
+     ],
+     "rest": [
+      "staff-guest-reception",
+      "attend-arrival-hall"
+     ]
+    },
+    "rooms": [
+     {
+      "id": "guest-west",
+      "label": "West guest room",
+      "bed": [
+       22,
+       1,
+       38
+      ],
+      "stance": [
+       21.5,
+       1,
+       38.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+     },
+     {
+      "id": "guest-midwest",
+      "label": "Midwest guest room",
+      "bed": [
+       31,
+       1,
+       38
+      ],
+      "stance": [
+       30.5,
+       1,
+       38.5
+      ],
+      "variant": "moonwatch-canopy",
+      "rotation": 0
+     },
+     {
+      "id": "guest-mideast",
+      "label": "Mideast guest room",
+      "bed": [
+       41,
+       1,
+       38
+      ],
+      "stance": [
+       40.5,
+       1,
+       38.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+     },
+     {
+      "id": "guest-east",
+      "label": "East guest room",
+      "bed": [
+       52,
+       1,
+       38
+      ],
+      "stance": [
+       51.5,
+       1,
+       38.5
+      ],
+      "variant": "moonwatch-canopy",
+      "rotation": 0
+     }
+    ]
+   },
+   "rooms": [
+    {
+     "id": "guest-west",
+     "label": "West guest room",
+     "bed": [
+      383,
+      15,
+      -246
+     ],
+     "stance": [
+      382.5,
+      15,
+      -245.5
+     ],
+     "variant": "wanderer-quilt",
+     "rotation": 0
+    },
+    {
+     "id": "guest-midwest",
+     "label": "Midwest guest room",
+     "bed": [
+      392,
+      15,
+      -246
+     ],
+     "stance": [
+      391.5,
+      15,
+      -245.5
+     ],
+     "variant": "moonwatch-canopy",
+     "rotation": 0
+    },
+    {
+     "id": "guest-mideast",
+     "label": "Mideast guest room",
+     "bed": [
+      402,
+      15,
+      -246
+     ],
+     "stance": [
+      401.5,
+      15,
+      -245.5
+     ],
+     "variant": "wanderer-quilt",
+     "rotation": 0
+    },
+    {
+     "id": "guest-east",
+     "label": "East guest room",
+     "bed": [
+      413,
+      15,
+      -246
+     ],
+     "stance": [
+      412.5,
+      15,
+      -245.5
+     ],
+     "variant": "moonwatch-canopy",
+     "rotation": 0
+    }
+   ]
+  }
+ },
+ "role": {
+  "key": "craglantern",
+  "canonicalId": "r1:inn:mountain:medium:005",
+  "sourceVersion": "13634116394110ed09817e325a8559c64e508609cf0ebca5b7ee82f954544d45",
+  "turns": 0,
+  "settlement": "village",
+  "placementContractSha256": "149e7725259509308f2af228fb7e7e8037d1bef2c817aad0a73531fc289da1fe",
+  "extents": {
+   "x": 65,
+   "z": 48
+  },
+  "label": "Craglantern Four-Guest Wayfarers Inn",
+  "building": "Craglantern Four-Guest Wayfarers Inn",
+  "displayName": "Craglantern Four-Guest Wayfarers Inn Innkeeper",
+  "occupation": "innkeeper",
+  "floor": 3,
+  "publicCell": [
+   18,
+   1,
+   5
+  ],
+  "route": [
+   [
+    19,
+    1,
+    7
+   ],
+   [
+    18,
+    1,
+    7
+   ]
+  ],
+  "publicShift": 0,
+  "fixture": {
+   "at": [
+    18,
+    1,
+    6
+   ],
+   "asset": "pack4:059",
+   "orientation": 0,
+   "numericId": 172
+  },
+  "intents": {
+   "travel": [
+    "walk-to-guest-reception",
+    "walk-to-arrival-hall"
+   ],
+   "rest": [
+    "staff-guest-reception",
+    "attend-arrival-hall"
+   ]
+  },
+  "rooms": [
+   {
+    "id": "guest-west",
+    "label": "West guest room",
+    "bed": [
+     22,
+     1,
+     38
+    ],
+    "stance": [
+     21.5,
+     1,
+     38.5
+    ],
+    "variant": "wanderer-quilt",
+    "rotation": 0
+   },
+   {
+    "id": "guest-midwest",
+    "label": "Midwest guest room",
+    "bed": [
+     31,
+     1,
+     38
+    ],
+    "stance": [
+     30.5,
+     1,
+     38.5
+    ],
+    "variant": "moonwatch-canopy",
+    "rotation": 0
+   },
+   {
+    "id": "guest-mideast",
+    "label": "Mideast guest room",
+    "bed": [
+     41,
+     1,
+     38
+    ],
+    "stance": [
+     40.5,
+     1,
+     38.5
+    ],
+    "variant": "wanderer-quilt",
+    "rotation": 0
+   },
+   {
+    "id": "guest-east",
+    "label": "East guest room",
+    "bed": [
+     52,
+     1,
+     38
+    ],
+    "stance": [
+     51.5,
+     1,
+     38.5
+    ],
+    "variant": "moonwatch-canopy",
+    "rotation": 0
+   }
+  ]
+ },
+ "steps": [
+  {
+   "message": "exact sealed inn, paved street, desk and guest beds opened by the installed game",
+   "seconds": 27.167
+  },
+  {
+   "message": "the guest walked from the paved road through the front door toward the desk",
+   "seconds": 42.227
+  },
+  {
+   "message": "the innkeeper worked a whole shift and rented the west guest room for 120 coins",
+   "seconds": 60.482
+  },
+  {
+   "message": "the guest walked on, was refused in the midwest guest room, and rested once in the paid room",
+   "seconds": 101.115
+  },
+  {
+   "message": "the normal Settings Save kept the payment, the used stay and the innkeeper",
+   "seconds": 108.393
+  },
+  {
+   "message": "a separate offline start recovered the same innkeeper, payment, used stay, desk, beds and road",
+   "seconds": 132.575
+  }
+ ],
+ "errors": [],
+ "pictures": {
+  "exterior.png": {
+   "frame": 93,
+   "n": 4,
+   "reason": "capture-for-review",
+   "drawnInView": 4,
+   "pack5Pending": 0
+  },
+  "counter.png": {
+   "frame": 373,
+   "n": 4,
+   "reason": "capture-for-review",
+   "drawnInView": 8,
+   "pack5Pending": 0
+  },
+  "interior.png": {
+   "frame": 936,
+   "n": 4,
+   "reason": "capture-for-review",
+   "drawnInView": 2,
+   "pack5Pending": 0
+  },
+  "cold-counter.png": {
+   "frame": 211,
+   "n": 4,
+   "reason": "capture-for-review",
+   "drawnInView": 8,
+   "pack5Pending": 0
+  }
+ },
+ "candidateOnly": true,
+ "installed": true,
+ "admitted": false,
+ "warmOwners": {
+  "receipt": {
+   "placementSha256": "d92cc325f11a7cea244ecd9751c5ec0f1a8c15df946e4bc69934d9984316da72",
+   "pavedStageSha256": "99957c10ca75451cd67f0723d990546d201263e0e49f1099c4bb446160008f49",
+   "plots": [
+    {
+     "canonicalId": "r1:inn:mountain:medium:005",
+     "sourceVersion": "13634116394110ed09817e325a8559c64e508609cf0ebca5b7ee82f954544d45",
+     "origin": [
+      361,
+      14,
+      -284
+     ],
+     "turns": 0
+    }
+   ]
+  },
+  "road": [
+   71,
+   71,
+   71
+  ],
+  "desk": {
+   "at": [
+    379,
+    15,
+    -278
+   ],
+   "numericId": 172,
+   "asset": "pack4:059",
+   "sourcePack": 4,
+   "orientation": 0,
+   "variant": null,
+   "supportAt": null,
+   "supports": [
+    [
+     379,
+     14,
+     -278
+    ]
+   ],
+   "shape": {
+    "symbol": "pack4:059",
+    "sourcePack": 4,
+    "numericId": 172,
+    "orientation": 0,
+    "variant": null,
+    "visibleBoxes": [
+     [
+      0.085,
+      0.72,
+      0.095,
+      0.915,
+      0.79,
+      0.905
+     ],
+     [
+      0.09,
+      0.79,
+      0.1,
+      0.91,
+      0.816,
+      0.3
+     ],
+     [
+      0.09,
+      0.79,
+      0.7,
+      0.91,
+      0.816,
+      0.9
+     ],
+     [
+      0.1,
+      0.79,
+      0.31,
+      0.89,
+      0.816,
+      0.69
+     ],
+     [
+      0.09,
+      0.655,
+      0.09,
+      0.91,
+      0.723,
+      0.18
+     ],
+     [
+      0.09,
+      0.655,
+      0.82,
+      0.91,
+      0.723,
+      0.91
+     ],
+     [
+      0.09,
+      0.655,
+      0.18,
+      0.18,
+      0.723,
+      0.82
+     ],
+     [
+      0.82,
+      0.655,
+      0.18,
+      0.91,
+      0.723,
+      0.82
+     ],
+     [
+      0.15,
+      0,
+      0.15,
+      0.23,
+      0.72,
+      0.23
+     ],
+     [
+      0.135,
+      0.09,
+      0.135,
+      0.245,
+      0.155,
+      0.245
+     ],
+     [
+      0.15,
+      0,
+      0.77,
+      0.23,
+      0.72,
+      0.85
+     ],
+     [
+      0.135,
+      0.09,
+      0.755,
+      0.245,
+      0.155,
+      0.865
+     ],
+     [
+      0.77,
+      0,
+      0.15,
+      0.85,
+      0.72,
+      0.23
+     ],
+     [
+      0.755,
+      0.09,
+      0.135,
+      0.865,
+      0.155,
+      0.245
+     ],
+     [
+      0.77,
+      0,
+      0.77,
+      0.85,
+      0.72,
+      0.85
+     ],
+     [
+      0.755,
+      0.09,
+      0.755,
+      0.865,
+      0.155,
+      0.865
+     ],
+     [
+      0.23,
+      0.46,
+      0.2,
+      0.77,
+      0.51,
+      0.28
+     ],
+     [
+      0.23,
+      0.46,
+      0.72,
+      0.77,
+      0.51,
+      0.8
+     ],
+     [
+      0.47,
+      0.74,
+      0.46,
+      0.53,
+      0.835,
+      0.54
+     ]
+    ],
+    "selectionBoxes": [
+     [
+      0.085,
+      0.72,
+      0.095,
+      0.915,
+      0.79,
+      0.905
+     ],
+     [
+      0.09,
+      0.79,
+      0.1,
+      0.91,
+      0.816,
+      0.3
+     ],
+     [
+      0.09,
+      0.79,
+      0.7,
+      0.91,
+      0.816,
+      0.9
+     ],
+     [
+      0.1,
+      0.79,
+      0.31,
+      0.89,
+      0.816,
+      0.69
+     ],
+     [
+      0.09,
+      0.655,
+      0.09,
+      0.91,
+      0.723,
+      0.18
+     ],
+     [
+      0.09,
+      0.655,
+      0.82,
+      0.91,
+      0.723,
+      0.91
+     ],
+     [
+      0.09,
+      0.655,
+      0.18,
+      0.18,
+      0.723,
+      0.82
+     ],
+     [
+      0.82,
+      0.655,
+      0.18,
+      0.91,
+      0.723,
+      0.82
+     ],
+     [
+      0.15,
+      0,
+      0.15,
+      0.23,
+      0.72,
+      0.23
+     ],
+     [
+      0.135,
+      0.09,
+      0.135,
+      0.245,
+      0.155,
+      0.245
+     ],
+     [
+      0.15,
+      0,
+      0.77,
+      0.23,
+      0.72,
+      0.85
+     ],
+     [
+      0.135,
+      0.09,
+      0.755,
+      0.245,
+      0.155,
+      0.865
+     ],
+     [
+      0.77,
+      0,
+      0.15,
+      0.85,
+      0.72,
+      0.23
+     ],
+     [
+      0.755,
+      0.09,
+      0.135,
+      0.865,
+      0.155,
+      0.245
+     ],
+     [
+      0.77,
+      0,
+      0.77,
+      0.85,
+      0.72,
+      0.85
+     ],
+     [
+      0.755,
+      0.09,
+      0.755,
+      0.865,
+      0.155,
+      0.865
+     ],
+     [
+      0.23,
+      0.46,
+      0.2,
+      0.77,
+      0.51,
+      0.28
+     ],
+     [
+      0.23,
+      0.46,
+      0.72,
+      0.77,
+      0.51,
+      0.8
+     ],
+     [
+      0.47,
+      0.74,
+      0.46,
+      0.53,
+      0.835,
+      0.54
+     ]
+    ],
+    "collisionBoxes": [
+     [
+      0.085,
+      0.72,
+      0.095,
+      0.915,
+      0.79,
+      0.905
+     ],
+     [
+      0.09,
+      0.79,
+      0.1,
+      0.91,
+      0.816,
+      0.3
+     ],
+     [
+      0.09,
+      0.79,
+      0.7,
+      0.91,
+      0.816,
+      0.9
+     ],
+     [
+      0.1,
+      0.79,
+      0.31,
+      0.89,
+      0.816,
+      0.69
+     ],
+     [
+      0.09,
+      0.655,
+      0.09,
+      0.91,
+      0.723,
+      0.18
+     ],
+     [
+      0.09,
+      0.655,
+      0.82,
+      0.91,
+      0.723,
+      0.91
+     ],
+     [
+      0.09,
+      0.655,
+      0.18,
+      0.18,
+      0.723,
+      0.82
+     ],
+     [
+      0.82,
+      0.655,
+      0.18,
+      0.91,
+      0.723,
+      0.82
+     ],
+     [
+      0.15,
+      0,
+      0.15,
+      0.23,
+      0.72,
+      0.23
+     ],
+     [
+      0.135,
+      0.09,
+      0.135,
+      0.245,
+      0.155,
+      0.245
+     ],
+     [
+      0.15,
+      0,
+      0.77,
+      0.23,
+      0.72,
+      0.85
+     ],
+     [
+      0.135,
+      0.09,
+      0.755,
+      0.245,
+      0.155,
+      0.865
+     ],
+     [
+      0.77,
+      0,
+      0.15,
+      0.85,
+      0.72,
+      0.23
+     ],
+     [
+      0.755,
+      0.09,
+      0.135,
+      0.865,
+      0.155,
+      0.245
+     ],
+     [
+      0.77,
+      0,
+      0.77,
+      0.85,
+      0.72,
+      0.85
+     ],
+     [
+      0.755,
+      0.09,
+      0.755,
+      0.865,
+      0.155,
+      0.865
+     ],
+     [
+      0.23,
+      0.46,
+      0.2,
+      0.77,
+      0.51,
+      0.28
+     ],
+     [
+      0.23,
+      0.46,
+      0.72,
+      0.77,
+      0.51,
+      0.8
+     ]
+    ],
+    "occupiedOffsets": [
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "supportOffsets": [
+     [
+      0,
+      -1,
+      0
+     ]
+    ],
+    "supportPolicy": "floor",
+    "physical": true,
+    "builderResolvable": true,
+    "livePlaceable": false,
+    "saveWritten": false
+   }
+  },
+  "beds": [
+   {
+    "symbolicId": "pack5:082",
+    "anchor": [
+     383,
+     15,
+     -246
+    ],
+    "rotation": 0,
+    "variant": "wanderer-quilt"
+   },
+   {
+    "symbolicId": "pack5:082",
+    "anchor": [
+     392,
+     15,
+     -246
+    ],
+    "rotation": 0,
+    "variant": "moonwatch-canopy"
+   },
+   {
+    "symbolicId": "pack5:082",
+    "anchor": [
+     402,
+     15,
+     -246
+    ],
+    "rotation": 0,
+    "variant": "wanderer-quilt"
+   },
+   {
+    "symbolicId": "pack5:082",
+    "anchor": [
+     413,
+     15,
+     -246
+    ],
+    "rotation": 0,
+    "variant": "moonwatch-canopy"
+   }
+  ],
+  "banks": {
+   "base": "4fdcd25e655a47f88b1aa9d71b6864925d81db915eb39bd3b5e64feb5c1a6407",
+   "profile": "0ea9f92ef256038645acc8099f30bf01102dc2b3b9a9cfd891ec0cd478f5e22a",
+   "pack2": "939a200e27645dca53e6ef3b9745eee5676f67f31ce65668d901630114ded53b",
+   "manual14": "cfe8d637438b7bd7d6265af3fd8ce2f375063d585f1225b00bbadbc4079e11ec",
+   "pack5": "c4fc42003092769215896fe7ec181c405bd346f876742a6e19157964474d339c",
+   "pack3": "d63f783c147278ec22d9e52f845cac897a56fda2d7eefb8ad9af21e97bf5af3f"
+  }
+ },
+ "exterior": "957d7afdbd9f110d4620b20dc604b103072f4b9a07baa307c376cacb7cc384fd",
+ "walkedIn": {
+  "stops": 11,
+  "reached": {
+   "x": 382.4999403114756,
+   "z": -278.50076494812043,
+   "feet": 15.000627506971362,
+   "yaw": 0.07073583095109896,
+   "seed": 167826651,
+   "creative": false,
+   "onGround": true
+  }
+ },
+ "shift": [
+  {
+   "intent": "staff-guest-reception",
+   "position": [
+    379.5979911111112,
+    15,
+    -276.5
+   ],
+   "seconds": 26.438
+  },
+  {
+   "intent": "attend-arrival-hall",
+   "position": [
+    380.38490050370365,
+    15,
+    -276.5
+   ],
+   "seconds": 30.663
+  },
+  {
+   "intent": "staff-guest-reception",
+   "position": [
+    379.60323768256796,
+    15,
+    -276.5
+   ],
+   "seconds": 35.967
+  }
+ ],
+ "walkedToDesk": {
+  "stops": 2,
+  "reached": {
+   "x": 379.5964534692216,
+   "z": -278.49991912772504,
+   "feet": 15.000627506971362,
+   "yaw": -1.5716347855530415,
+   "seed": 167826651,
+   "creative": false,
+   "onGround": true
+  }
+ },
+ "innkeeper": {
+  "id": "civ:surface-v1:167826651:0:-1:craglantern:innkeeper",
+  "registrationRevision": 1,
+  "placementRevision": 1,
+  "intent": "staff-guest-reception",
+  "restored": false,
+  "actor": {
+   "id": "mob-2rx3vf-1",
+   "position": [
+    379.60323768256796,
+    15,
+    -276.5
+   ],
+   "state": "idle",
+   "grounded": true
+  }
+ },
+ "publicStance": {
+  "x": 379.5931647843593,
+  "z": -278.4999218851523,
+  "feet": 15.000627506971362,
+  "yaw": -1.5716347855530415,
+  "seed": 167826651,
+  "creative": false,
+  "onGround": true
+ },
+ "counterSha256": "5ab9b20d067be632cc6559a73c315d1646eedc614eea0d282cf52227609d2a68",
+ "walkedToOther": {
+  "stops": 12,
+  "reached": {
+   "x": 391.5084187100531,
+   "z": -245.41910457419482,
+   "feet": 15.000627506971362,
+   "yaw": -3.0403727579910043,
+   "seed": 167826651,
+   "creative": false,
+   "onGround": true
+  }
+ },
+ "wrongRoomRefused": true,
+ "walkedToPaid": {
+  "stops": 5,
+  "reached": {
+   "x": 382.49048699481557,
+   "z": -245.41271415588724,
+   "feet": 15.000627506971362,
+   "yaw": 3.035256837373646,
+   "seed": 167826651,
+   "creative": false,
+   "onGround": true
+  }
+ },
+ "repeatRefused": true,
+ "interior": "bde71cdcd6cbc32b8b37c7f791b821dde302fbd1f1c7050b8485c8f47eba4915",
+ "saved": "World edits verified and saved",
+ "coldCounterSha256": "a81198808585e9364f3e296e07ef0bb9c8239a920c88434d99600cab7a56292d",
+ "cold": {
+  "originState": "ECONNREFUSED",
+  "ledgerSha256": "d116f30548da7fc3c2958ba9b95faa5721a092e82cf6b92d23bbc24bec035a41",
+  "workdaySha256": "f11bb4a89d2f052fcb987a4eefeaf3fb3576d34f6eb86076dfee27a5a6703a62",
+  "sameWorker": true,
+  "exactOwners": true,
+  "offline": true,
+  "glError": 0,
+  "contextLost": false
+ },
+ "jobReady": true,
+ "verified": true,
+ "custody": {
+  "schema": "mythwrought.prestige-cold-custody.v1",
+  "origin": "http://127.0.0.1:39077",
+  "profileAbsentMs": 1798207407335,
+  "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+  "helperSha256": "0f43185ebcb56490edb87268216603bbe15a5410af28146244b759fc8d801906",
+  "launches": [
+   {
+    "label": "warm",
+    "startedMs": 1798207407687,
+    "requests": [
+     {
+      "requestId": "4AD0209A82A742DC7F424FFCF57E0514",
+      "method": "GET",
+      "url": "http://127.0.0.1:39077/preboot",
+      "ms": 1798207407700
+     },
+     {
+      "requestId": "F20D85817109608EDDDF02B2D3D2C203",
+      "method": "GET",
+      "url": "http://127.0.0.1:39077/?alpha-preview",
+      "ms": 1798207422979
+     }
+    ],
+    "responses": [
+     {
+      "requestId": "4AD0209A82A742DC7F424FFCF57E0514",
+      "url": "http://127.0.0.1:39077/preboot",
+      "status": 200,
+      "serviceWorker": false,
+      "ms": 1798207407708
+     },
+     {
+      "requestId": "F20D85817109608EDDDF02B2D3D2C203",
+      "url": "http://127.0.0.1:39077/?alpha-preview",
+      "status": 200,
+      "serviceWorker": true,
+      "ms": 1798207422983
+     }
+    ],
+    "visits": [
+     {
+      "url": "http://127.0.0.1:39077/preboot",
+      "ms": 1798207407714
+     },
+     {
+      "url": "http://127.0.0.1:39077/?alpha-preview",
+      "ms": 1798207422992
+     }
+    ],
+    "closedMs": 1798207515512,
+    "sessions": [
+     {
+      "name": "Session_13442681009988871",
+      "bytes": 22970,
+      "sha256": "66a9e744b8035c41307f7b82a479dafa6153582c964787adb69f0122241fa710",
+      "createdMs": 1798207409988.77,
+      "modifiedMs": 1798207515404.3464,
+      "visits": [
+       "http://127.0.0.1:39077/preboot",
+       "http://127.0.0.1:39077/?alpha-preview"
+      ]
+     }
+    ]
+   },
+   {
+    "label": "cold",
+    "startedMs": 1798207515799,
+    "requests": [
+     {
+      "requestId": "FBB65D7F1334EB973126B9B0A0EB0910",
+      "method": "GET",
+      "url": "http://127.0.0.1:39077/?alpha-preview",
+      "ms": 1798207515816
+     }
+    ],
+    "responses": [
+     {
+      "requestId": "FBB65D7F1334EB973126B9B0A0EB0910",
+      "url": "http://127.0.0.1:39077/?alpha-preview",
+      "status": 200,
+      "serviceWorker": true,
+      "ms": 1798207515836
+     }
+    ],
+    "visits": [
+     {
+      "url": "http://127.0.0.1:39077/?alpha-preview",
+      "ms": 1798207515847
+     }
+    ],
+    "closedMs": 1798207539690,
+    "sessions": [
+     {
+      "name": "Session_13442681009988871",
+      "bytes": 22970,
+      "sha256": "66a9e744b8035c41307f7b82a479dafa6153582c964787adb69f0122241fa710",
+      "createdMs": 1798207409988.77,
+      "modifiedMs": 1798207515404.3464,
+      "visits": [
+       "http://127.0.0.1:39077/preboot",
+       "http://127.0.0.1:39077/?alpha-preview"
+      ]
+     },
+     {
+      "name": "Session_13442681118115969",
+      "bytes": 14303,
+      "sha256": "f447993648b1f9ddfaf9f525bd304bcf4ff336dae301d8a2cd1e0b822f8dfdc9",
+      "createdMs": 1798207518112.3464,
+      "modifiedMs": 1798207539596.3472,
+      "visits": [
+       "http://127.0.0.1:39077/?alpha-preview"
+      ]
+     }
+    ],
+    "historySha256": "0148133c69823b3ab2620fdb79d1efd4090e4d7f033971b1e4534be63b664c79"
+   }
+  ]
+ },
+ "wallSeconds": 132.575
+}
