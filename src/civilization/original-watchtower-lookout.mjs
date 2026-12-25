@@ -26,7 +26,10 @@ export const snowSmallWatchtowerLookoutSource = Object.freeze({
 });
 export const forestSmallWatchtowerLookoutSource=Object.freeze({canonicalId:'r3:watchtower:enchanted-forest:small:1',sourceVersion:'71ad9f31bdbfed9f91a03be64d6d1814845dd853c11559e3672916ff7d2adb39',biome:'enchanted-forest',settlement:'town',turns:Object.freeze([0])});
 export const mountainSmallWatchtowerLookoutSource=Object.freeze({canonicalId:'r3:watchtower:mountain:small:1',sourceVersion:'cec8e1d8ac1c102a6d46e81f56f35cdc9a1f7f010d27fcb68ad39e3d3bedd13c',biome:'mountain',settlement:'town',turns:Object.freeze([0])});
-export const lookoutSources = Object.freeze([desertSmallWatchtowerLookoutSource, snowSmallWatchtowerLookoutSource, forestSmallWatchtowerLookoutSource, mountainSmallWatchtowerLookoutSource]);
+// Same Builder blob 2d4e1c71, createLegacyWatchtowerBlueprint('desert', 'medium'): base post, twelve-step stair, and one
+// level turn on the full observation floor to the lookout. Its own registry leaves Desert small saves unchanged.
+export const desertMediumWatchtowerLookoutSource=Object.freeze({canonicalId:'r3:watchtower:desert:medium:1',sourceVersion:'257abbc4be031ddc0ad4e12a8a1eb447e81f00147b7edea454d01fc4b1f7f595',biome:'desert',settlement:'town',turns:Object.freeze([0]),registryGeneration:'civ-desert-medium-watchtower-lookout'});
+export const lookoutSources = Object.freeze([desertSmallWatchtowerLookoutSource, snowSmallWatchtowerLookoutSource, forestSmallWatchtowerLookoutSource, mountainSmallWatchtowerLookoutSource, desertMediumWatchtowerLookoutSource]);
 export const watchtowerLookoutIds = Object.freeze(lookoutSources.map(({ canonicalId }) => canonicalId));
 const sourceFor = plot => lookoutSources.find(source => source.canonicalId === plot?.canonicalId);
 export const watchtowerLookoutIntents = Object.freeze({ travel: Object.freeze(['climb-to-lookout', 'descend-to-entry-chamber']),
@@ -101,8 +104,8 @@ export function deriveWatchtowerLookoutPosts(blueprint) {
         // A clearance-box gap is not a collision: the original observation floor's own
         // occupied support and two clear body cells prove a level internal corner.
         // Never infer stairs, outside paths, unsupported cells, or a second turn.
-        if(!turns.length&&[forestSmallWatchtowerLookoutSource.canonicalId,mountainSmallWatchtowerLookoutSource.canonicalId].includes(blueprint.id)&&a.kind==='observation'&&b.kind==='observation'&&inside(floor,a)&&inside(floor,b)){
-          const physical=(p,q)=>Array.from({length:Math.abs(q.x-p.x)+Math.abs(q.z-p.z)+1},(_,i)=>({x:p.x+Math.sign(q.x-p.x)*i,y:p.y,z:p.z+Math.sign(q.z-p.z)*i})).every(k=>(cleared(k)||k.x===7&&k.y===11&&k.z===3)&&inside(floor,k)&&solid.has([k.x,k.y-1,k.z].join())&&![0,1].some(up=>solid.has([k.x,k.y+up,k.z].join())));
+        if(!turns.length&&[forestSmallWatchtowerLookoutSource.canonicalId,mountainSmallWatchtowerLookoutSource.canonicalId,desertMediumWatchtowerLookoutSource.canonicalId].includes(blueprint.id)&&a.kind==='observation'&&b.kind==='observation'&&inside(floor,a)&&inside(floor,b)){
+          const physical=(p,q)=>Array.from({length:Math.abs(q.x-p.x)+Math.abs(q.z-p.z)+1},(_,i)=>({x:p.x+Math.sign(q.x-p.x)*i,y:p.y,z:p.z+Math.sign(q.z-p.z)*i})).every(k=>(cleared(k)||k.x===7&&k.y===11&&k.z===3||blueprint.id===desertMediumWatchtowerLookoutSource.canonicalId&&k.y===13&&k.z===3&&(k.x===7||k.x===8))&&inside(floor,k)&&solid.has([k.x,k.y-1,k.z].join())&&![0,1].some(up=>solid.has([k.x,k.y+up,k.z].join())));
           turns=corners.filter(c=>physical(a,c)&&physical(c,b)).slice(0,1);
         }
         if (turns.length !== 1 || corner) { reasons.push('no-single-authored-turn:' + a.id + '-' + b.id); continue; }
@@ -180,7 +183,7 @@ export async function openPlacedWatchtowerLookout(ports, { scope, placement, pla
   const id = scope.site + ':watchtower:lookout';
   const citizen = await openWorkplaceCitizen({ ...ports, scope: { worldId: 'world:' + scope.seed, profileId: scope.generator },
     placement: { scope, digest: placementSha256 }, placementReceipt: placement, reference: placement?.request?.evidence,
-    isCurrent: current, participates, scopeToSite: true, registryGeneration: 'civ-' + source.biome + '-watchtower-lookout', workplace: id,
+    isCurrent: current, participates, scopeToSite: true, registryGeneration: source.registryGeneration ?? 'civ-' + source.biome + '-watchtower-lookout', workplace: id,
     displayName, appearance, biome: source.biome, workplaceSeconds, stepHeight,
     assignment: { id, occupation: 'watchtower-lookout', home: chamber, lookout, placement: placementSha256 },
     shifts: [course.slice(1), course.slice(0, -1).reverse()], intents: watchtowerLookoutIntents });
