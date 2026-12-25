@@ -1,0 +1,236 @@
+{
+  "ok": true,
+  "state": "detached-ordinary-theater",
+  "metrics": {
+    "poses": 45,
+    "columns": 1379,
+    "bearingRequests": 2764,
+    "supported": 0,
+    "scored": 0,
+    "checks": 1,
+    "waterColumns": 1721,
+    "refusals": {
+      "plot-reserved": 44
+    },
+    "staticClaims": {
+      "landmark": 171
+    },
+    "hardFootprintPreflight": {
+      "noRoom": false,
+      "turns": 1,
+      "poses": 9409,
+      "ms": 19
+    },
+    "forestTheaterTrees": {
+      "sourceProofs": 15,
+      "denied": 0
+    },
+    "footprintSpace": {
+      "afterStatic": {
+        "0": 2485,
+        "1": 2453,
+        "2": 2485,
+        "3": 2453
+      },
+      "deniedColumns": {
+        "noBearing": 2,
+        "water": 0,
+        "ownerOrBuffer": 0
+      },
+      "deniedColumnSamples": [
+        {
+          "at": [
+            -403,
+            1156
+          ],
+          "reason": "noBearing",
+          "biome": "enchanted-forest",
+          "top": null
+        },
+        {
+          "at": [
+            -402,
+            1156
+          ],
+          "reason": "noBearing",
+          "biome": "enchanted-forest",
+          "top": null
+        }
+      ],
+      "afterObservedColumns": {
+        "0": 2267,
+        "1": 2218,
+        "2": 2267,
+        "3": 2218
+      }
+    },
+    "maskRefusals": 42,
+    "reservationReads": 1376,
+    "roadOutletRefusals": {}
+  },
+  "selectedContract": {
+    "basis": "archived-paired-trade-constructor",
+    "turnBasisSha256": "0a7cf92b463b7321a304b74bc4f5ed5d47df9bb042386a637b98423ae4449c30",
+    "placementContractSha256": "ed060be03eb4a59ea55fcaa6b1fcc8d50f2315967a21d3541554c4a6c124ed4c",
+    "turns": 2
+  },
+  "pose": {
+    "origin": [
+      -400,
+      10,
+      1139
+    ],
+    "turns": 2
+  },
+  "foundationCells": 1742,
+  "contacts": 679,
+  "approaches": [
+    [
+      [
+        -390,
+        11,
+        1172
+      ],
+      [
+        -390,
+        10,
+        1173
+      ],
+      [
+        -390,
+        9,
+        1174
+      ],
+      [
+        -390,
+        8,
+        1175
+      ],
+      [
+        -390,
+        8,
+        1176
+      ]
+    ],
+    [
+      [
+        -391,
+        11,
+        1172
+      ],
+      [
+        -391,
+        10,
+        1173
+      ],
+      [
+        -391,
+        9,
+        1174
+      ],
+      [
+        -391,
+        8,
+        1175
+      ],
+      [
+        -391,
+        8,
+        1176
+      ]
+    ]
+  ],
+  "route": [
+    [
+      -390,
+      9,
+      1179
+    ],
+    [
+      -390,
+      9,
+      1178
+    ],
+    [
+      -390,
+      8,
+      1177
+    ],
+    [
+      -390,
+      8,
+      1176
+    ]
+  ],
+  "entrances": [
+    {
+      "door": {
+        "index": 0,
+        "at": [
+          -390,
+          12,
+          1171
+        ],
+        "facing": "south"
+      },
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "door": {
+        "index": 1,
+        "at": [
+          -391,
+          12,
+          1171
+        ],
+        "facing": "south"
+      },
+      "forward": true,
+      "reverse": true
+    }
+  ],
+  "pendingTheater": {
+    "canonicalId": "r2:temple:enchanted-forest:small:02",
+    "sourceVersion": "8fb763fa9872be197a1b013be5afc8d7e80a86b0377d99a071a73800842aa553",
+    "placementContractSha256": "ed060be03eb4a59ea55fcaa6b1fcc8d50f2315967a21d3541554c4a6c124ed4c",
+    "turnBasisSha256": "0a7cf92b463b7321a304b74bc4f5ed5d47df9bb042386a637b98423ae4449c30",
+    "archivedTurns": 2,
+    "biome": "enchanted-forest",
+    "size": "small",
+    "category": "temple",
+    "evidenceSha256": "2b3797ac4cc824accb62965c9005f400361cd6f59afcd613d19e74c052e97da9"
+  },
+  "theaterSetupMs": 668,
+  "ordinarySha256": "483c070e7bd472943968e4a5a70a7ca75d56c33c85c95f834dede7ecd35fee53",
+  "inputSha256": "ddd4a8f0acaa34d8452bb6947f83ee5d91d4f986521db319bb0323b32aac5170",
+  "beforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+  "source": {
+    "canonicalId": "r2:temple:enchanted-forest:small:02",
+    "sourceVersion": "8fb763fa9872be197a1b013be5afc8d7e80a86b0377d99a071a73800842aa553",
+    "placementContractSha256": "ed060be03eb4a59ea55fcaa6b1fcc8d50f2315967a21d3541554c4a6c124ed4c",
+    "turnContracts": [
+      {
+        "turns": 2,
+        "placementContractSha256": "ed060be03eb4a59ea55fcaa6b1fcc8d50f2315967a21d3541554c4a6c124ed4c"
+      },
+      {
+        "turns": 0,
+        "placementContractSha256": "28a3907622c2f0ed27bcb2a44c244a3feae4828df56810771c56e56a39ed258e"
+      },
+      {
+        "turns": 1,
+        "placementContractSha256": "ff070992479c8c44e9bb266e9ed606b08ddac5a8113fb76c5cb88a76d26e36fe"
+      },
+      {
+        "turns": 3,
+        "placementContractSha256": "686e1d2400c5c72e3afe0960f7f1cea0ec3a19954a4a8129d1464f45ac504226"
+      }
+    ]
+  },
+  "siteSha256": "dd9b095e5987fb5fb0fe81ebfc2e2b84f4a505d1fbfe344b76f180df668c3bc6",
+  "sourceUnchanged": true,
+  "milliseconds": 14916,
+  "authority": "detached-only",
+  "admitted": false
+}

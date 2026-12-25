@@ -24,7 +24,7 @@ const closurePaths = ['src/age-of-divinity/covenants.mjs', 'src/age-of-integrati
   'src/civilization/site-discovery.mjs', 'src/civilization/terrain-preparation-protection.mjs', 'src/civilization/trade-materializer.mjs', 'src/civilization/village-connection.mjs',
   'src/civilization/village-plot.mjs', 'src/civilization/village-road.mjs', 'src/main.mjs', 'src/voxel.mjs', 'src/world-height.mjs', 'tests/civ-village-temple-browser.mjs',
   'tools/civilization/derived-trade-contract.mjs', 'tools/civilization/paired-theater-frontage.mjs', 'tools/civilization/plan-initial-prestige-frontage.mjs',
-  'tools/civilization/prepare-initial-prestige-worker.mjs', 'tools/civilization/reviewed-village-temple.mjs'].sort();
+  'tools/civilization/prepare-initial-prestige-worker.mjs', 'tools/civilization/reviewed-village-temple.mjs', 'tools/civilization/village-temple-fast-route.mjs', 'tools/civilization/native-lighthouse-route-replay.mjs', 'src/physics.mjs', 'tests/helpers/aetherwilds-stock-walk.mjs'].sort();
 const closure = await Promise.all(closurePaths.map(async path => {
   const pin = sha(await readFile(path));
   if (path.startsWith('src/')) assert.equal(assets['./' + path], pin, 'The visits were played on another ' + path);

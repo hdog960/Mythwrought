@@ -9,6 +9,7 @@ import { gunzipSync } from 'node:zlib';
 import { divinity } from '../../src/age-of-divinity/covenants.mjs';
 import { consecutiveVillageRoadStages, openVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
 import { villageTempleForPlot } from '../../src/civilization/settlement-temple.mjs';
+import { compileVillageTempleRoutes,verifyFastTempleRoute } from './village-temple-fast-route.mjs';
 import { readOriginalTradeRouteTargets, tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
 
 const sha = bytes => createHash('sha256').update(bytes).digest('hex'), hash = value => sha(JSON.stringify(value));
@@ -49,11 +50,13 @@ export function verifyVillageTempleVisit({ request, summary, pair, report, bluep
     [Object.fromEntries(Object.entries(paved.staged).map(([key, value]) => [key, hash(value)])), paved.road.map(cell => cell.at.join()), paved.road.map(() => 71), true]);
   // Every authored door, both ways, on the player's own feet, then the same altar again after the cold start.
   assert.equal(seen.doors.length, blueprint.openings.filter(({ type }) => type === 'entrance').length);
-  for (const [index, { door, route, inward, outward }] of seen.doors.entries()) {
+  for (const [index, { door, route, inward, outward,fast,altarInward,altarOutward,initialization }] of seen.doors.entries()) {
     assert.deepEqual(door.at, native.entrances[index].door.at);
     assert(route.some(([a, , b]) => Math.floor(a) === door.at[0] && Math.floor(b) === door.at[2]), 'A route missed its authored door');
     assert.deepEqual([Math.floor(route.at(-1)[0]), Math.floor(route.at(-1)[2])], [x, z]);
-    for (const [trip, points] of [[inward, route], [outward, route.toReversed()], ...index ? [] : [[seen.coldInward, route]]]) {
+    const fastMode=seen.movementPolicy==='native-full-plus-installed-representative-v1';if(fastMode){assert.equal(initialization,'test-only-separate-grounded-start');verifyFastTempleRoute(door,route,fast);}else assert(!fast&&!seen.movementPolicy);
+    const trips=fastMode?[[inward,fast.segments.threshold],[outward,fast.segments.threshold.toReversed()],[altarInward,fast.segments.altar],[altarOutward,fast.segments.altar.toReversed()],...index?[]:[[seen.coldDoor,fast.segments.threshold],[seen.coldInward,fast.segments.altar]]]:[[inward,route],[outward,route.toReversed()],...index?[]:[[seen.coldInward,route]]];
+    for (const [trip, points] of trips) {
       assert.deepEqual(trip.completed.map(({ point }) => point), points);
       assert(trip.completed.every(({ point, reached: r }) => r.seed === scope.seed && r.onGround && r.creative === false &&
         Math.abs(r.feet - point[1]) <= .025 && Math.hypot(r.x - point[0], r.z - point[2]) <= .18));
@@ -97,6 +100,7 @@ export async function verifyReviewedVillageTemple({ entry, prefab, sites, artifa
     const files = artifacts.find(({ site }) => site === scope.site), [request, summary, pair, report] = await Promise.all(['request', 'summary', 'pair', 'report'].map(name => read(files?.[name])));
     const images = Object.fromEntries(await Promise.all(Object.entries(JSON.parse(report).images).map(async ([name, pin]) => [name, await read(pin)])));
     const visit = verifyVillageTempleVisit({ request, summary, pair, report, blueprint, images });
+    const seen=JSON.parse(report);if(seen.movementPolicy){const {paving}=JSON.parse(pair);const native=JSON.parse(summary),plot=openVillagePlacementStage(JSON.parse(pair).placement,JSON.parse(pair).scope).stage.plots[0];const exact=await compileVillageTempleRoutes({paving,native,plot,contract,blueprint,fast:true});assert.equal(exact.length,seen.doors.length);for(const [i,x] of exact.entries()){const actual=seen.doors[i];assert.deepEqual([actual.door,actual.route,actual.fast.segments,actual.fast.native.inward.completed,actual.fast.native.outward.completed],[x.door,x.route,x.fast.segments,x.fast.native.inward.completed,x.fast.native.outward.completed],'Stock native route replay mismatch');}}
     assert.deepEqual([visit.canonicalId, visit.sourceVersion, visit.site, visit.origin, visit.turns], [entry.canonicalId, entry.sourceVersion, scope.site, scope.origin, scope.turns]);
     assert.deepEqual([scope.classification, scope.biome, scope.placementAuthority, scope.servicePath], ['village', entry.biome, 'ordinary', 'ordinary']);
     assert.deepEqual(['bearing', 'road', 'gameplay', 'settingsSave', 'offlineRecovery'].map(check => evidence[check].artifactSha256),

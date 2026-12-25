@@ -55,10 +55,11 @@ test('the altar never opens without a current world', async () => {
 });
 
 test('the shared entrance receiver binds the three owner-approved exact temples and retains specific closed-source gaps', { skip: !builder }, async () => {
-  const frozen = await openPinnedBuilderSources(builder), sources = await openPendingPrestigeSources(builder, await openProduction());
+  const frozen = await openPinnedBuilderSources(builder), production=await openProduction(), sources = await openPendingPrestigeSources(builder, production);
   for (const row of villageTempleServices) {
     const { canonicalId, sourceVersion, placementContractSha256 } = row, biome = canonicalId.split(':')[2];
     const { report, placement } = await sources.inspect(canonicalId);
+    if(report.reason==='occupied-production-row'){assert.equal(report.state,'refused');const installed=production.catalog.get(canonicalId);assert.equal(installed.sourceVersion,sourceVersion);assert.equal(hash(installed.placement),placementContractSha256);const {blueprint}=await frozen.inherited.inspectPlacementSource(canonicalId,sourceVersion);verifyVillageTempleSource(blueprint,row);continue;}
     assert.deepEqual([report.state, report.contractSha256, hash(placement), report.requires[1], report.admitted],
       ['pending-source-derived', placementContractSha256, placementContractSha256, 'two-installed-self-service-altars', false]);
     const { source } = report.rotatingRequest ?? report.initialRequest, handle = await openPendingTheater(builder, source);

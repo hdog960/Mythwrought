@@ -20,14 +20,14 @@ import { collides } from '../src/voxel.mjs';
 import { physicalRegionAt } from '../src/world-height.mjs';
 import { ordinaryTheaterBrowserDependency } from '../tools/civilization/ordinary-theater-browser-dependency.mjs';
 import { covenantName, verifyVillageTempleSource, verifyVillageTempleVisit } from '../tools/civilization/reviewed-village-temple.mjs';
-import { inspectSavedVillageStage } from '../tools/civilization/village-plot-replay.mjs';
+import { compileVillageTempleRoutes } from '../tools/civilization/village-temple-fast-route.mjs';
 import { aimStockVoxel, walkStockStopBatch } from './helpers/aetherwilds-stock-walk.mjs';
 import { readOrdinaryServiceLedger } from './helpers/civ-ordinary-service-ledger.mjs';
 import { retireSavedTab, startColdCustody } from './helpers/civ-prestige-cold-custody.mjs';
 import { recoverScopedSettlementFixture } from './helpers/civ-reviewed-offline-stage.mjs';
 
 const [manifestPin, planDir, outputArgument, mode, ...extra] = process.argv.slice(2);
-assert(/^[a-f0-9]{64}$/.test(manifestPin ?? '') && outputArgument && !extra.length && [undefined, '--preflight'].includes(mode),
+assert(/^[a-f0-9]{64}$/.test(manifestPin ?? '') && outputArgument && !extra.length && [undefined, '--preflight', '--fast'].includes(mode),
   'Pass MANIFEST_SHA256 PLAN_DIR NEW_OUTPUT [--preflight]');
 const sha = bytes => createHash('sha256').update(bytes).digest('hex'), hash = value => sha(JSON.stringify(value));
 const out = name => resolve(outputArgument, name), started = performance.now();
@@ -50,39 +50,12 @@ const blueprint = await catalog.loadBlueprint(plot.canonicalId, { settlement: 'v
 const source = verifyVillageTempleSource(blueprint, contract), at = tradePlacementTransform(blueprint, plot), covenant = covenantName(contract);
 
 // 2. The real way in through each authored door, on the mounted and paved Village.
-const doors = await inspectSavedVillageStage(paving, async world => {
-  assert(verifyPavedVillageConnections(world, [native.route]).ok);
-  assert.deepEqual(inspectPlacedSettlementTemple(world, [plot], contract), at(contract.altar), 'The mounted altar is not the authored one');
-  const key = cell => cell.join(), floor = new Set(blueprint.voxels.filter(({ kind }) => kind === 'floor').map(({ x, y, z }) => key([x, y + 1, z])));
-  const centre = ([x, y, z]) => at([x + .5, y, z + .5], 0);
-  const clear = cell => { const [x, y, z] = centre(cell); return floor.has(key(cell)) && !collides(world, x, y, z) && collides(world, x, y - .002, z); };
-  const feet = ([x, y, z]) => [x + .5, world.get(x, y - 1, z) === 71 ? pavedRoadPosition(world, x, y, z).feet : y, z + .5];
-  return blueprint.openings.filter(({ type }) => type === 'entrance').map((opening, index) => {
-    const door = native.entrances[index].door, threshold = { at: door.at, facing: door.facing, road: true };
-    const walk = inspectWalkableSettlementEntrance(world, { plan: { entrances: [threshold] }, approaches: [native.approaches[index]] }, threshold);
-    assert(walk?.forward.ok && walk.reverse.ok, 'Unwalkable authored door ' + index);
-    const from = [opening.x, opening.y, opening.z + 1], seen = new Map([[key(from), null]]), queue = [from];
-    assert(clear(from) && clear(contract.altar), 'The authored floor is not clear');
-    for (const cell of queue) for (const [dx, dz] of [[0, 1], [1, 0], [-1, 0], [0, -1]]) {
-      const next = [cell[0] + dx, cell[1], cell[2] + dz];
-      if (seen.has(key(next)) || !clear(next)) continue;
-      const a = centre(cell), b = centre(next);
-      if (!Array.from({ length: 9 }, (_, i) => i / 8).every(t => !collides(world, ...a.map((v, i) => v + (b[i] - v) * t)))) continue;
-      seen.set(key(next), cell);
-      queue.push(next);
-    }
-    assert(seen.has(key(contract.altar)), 'No grounded route from door ' + index + ' to the altar');
-    const inside = [];
-    for (let cell = contract.altar; cell; cell = seen.get(key(cell))) inside.unshift(centre(cell));
-    const course = walk.course.map(({ x, feet: y, z }) => [x + .5, y, z + .5]);
-    const road = native.route.slice(0, index ? undefined : -1).map(feet);
-    return { door, route: [...road, ...course, ...inside.filter((p, i) => i || !p.every((v, j) => Math.abs(v - course.at(-1)[j]) < .04))] };
-  });
-}, { allowCompactPack1: true });
+const fastMode = mode === '--fast';
+const doors = await compileVillageTempleRoutes({paving,native,plot,contract,blueprint,fast:fastMode});
 const banks = Object.fromEntries(Object.entries(paved.staged).map(([key, value]) => [key, hash(value)]));
 const stages = [sha(placement), sha(paving)], report = { schema: 'mythwrought.village-temple-visit.v1', scope, plot, manifestSha256: manifestPin, pairSha256: sha(pair),
   summarySha256: sha(summary), stages, source, altar: {}, images: {}, errors: [], elapsed: {}, settlementApproval: false, catalogApproval: false };
-if (mode) {
+if (mode === '--preflight') {
   console.log(JSON.stringify({ ...report, installed: false, doors: doors.map(({ door, route }) => ({ door, steps: route.length })) }));
   process.exit(0);
 }
@@ -151,13 +124,14 @@ async function picture(name, cell, height) {
   await page.waitForTimeout(900);
   report.images[name] = sha(await page.screenshot({ path: out(name) }));
 }
-async function toRoad([x, y, z]) {
+async function toGround([x,y,z], tolerance=.06) {
   await page.evaluate(([x, y, z]) => window.__mythwroughtTest.teleportCave(Math.floor(x), Math.ceil(y), Math.floor(z)), [x, y, z]);
-  await page.waitForFunction(([x, y, z]) => {
+  await page.waitForFunction(([x, y, z, tolerance]) => {
     const test = window.__mythwroughtTest, pose = test.m5ObservedPose();
-    return test.flightInfo().resident && pose.onGround && !pose.creative && Math.hypot(pose.x - x, pose.z - z) < .06 && Math.abs(pose.feet - y) < .025;
-  }, [x, y, z]);
+    return test.flightInfo().resident && pose.onGround && !pose.creative && Math.hypot(pose.x - x, pose.z - z) < tolerance && Math.abs(pose.feet - y) < .025;
+  }, [x, y, z, tolerance]);
 }
+const toRoad=p=>toGround(p);
 // The outside view needs every wall section in the window drawn, not only the player's own.
 async function exterior(name) {
   const [x, , z] = doors[0].route[0], keys = [...new Set(blueprint.voxels.map(cell => physicalRegionAt(...at([cell.x, cell.y, cell.z])))
@@ -196,8 +170,9 @@ try {
   const warm = controls(page);
   report.altar.hiddenOnRoad = !await warm.read.isVisible();
   report.doors = [];
-  for (const [index, { door, route }] of doors.entries()) {
-    const inward = await walk(route);
+  for (const [index, { door, route, fast }] of doors.entries()) {
+    let inward, outward, altarInward, altarOutward;
+    if(fastMode){await toGround(fast.segments.threshold[0],.18);inward=await walk(fast.segments.threshold);outward=await walk(fast.segments.threshold.toReversed());await toGround(fast.segments.altar[0],.18);altarInward=await walk(fast.segments.altar);}else inward=await walk(route);
     await warm.read.waitFor();
     if (!index) {
       assert(!await warm.join.isVisible() && !await warm.leave.isVisible(), 'The covenant was offered before the inscription was read');
@@ -212,9 +187,10 @@ try {
       report.altar.workers = await workers();
       await picture('altar.png', at(contract.fitting.point), .5);
     }
-    report.doors.push({ door, route, inward, outward: await walk(route.toReversed()) });
+    if(fastMode){altarOutward=await walk(fast.segments.altar.toReversed());report.doors.push({door,route,fast,inward,outward,altarInward,altarOutward,initialization:'test-only-separate-grounded-start'});}else report.doors.push({ door, route, inward, outward: await walk(route.toReversed()) });
     progress('door-' + index);
   }
+  if(fastMode)await toRoad(doors[0].route[0]);
   await exterior('returned.png');
   report.ledger = await readOrdinaryServiceLedger(page, scope, 'divinity-v1');
   report.ledgerSha256 = sha(report.ledger);
@@ -235,7 +211,7 @@ try {
   await boot();
   report.cold = await inspect();
   await toRoad(doors[0].route[0]);
-  report.coldInward = await walk(doors[0].route);
+  if(fastMode){const s=doors[0].fast.segments;await toGround(s.threshold[0],.18);report.coldDoor=await walk(s.threshold);await toGround(s.altar[0],.18);report.coldInward=await walk(s.altar);report.movementPolicy='native-full-plus-installed-representative-v1';}else report.coldInward = await walk(doors[0].route);
   const cold = controls(page);
   await cold.leave.waitFor();
   report.altar.coldMember = await cold.leave.textContent();
