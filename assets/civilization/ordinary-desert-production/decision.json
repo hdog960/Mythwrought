@@ -2,37 +2,41 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 472,
+  "priorProductionVersions": 473,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r3:gatehouse:mountain:small:1",
-      "sourceVersion": "39e1f0340320a89e1a3b143ac6959374a8318e99260844d49d0a8a59b1346026",
-      "biome": "mountain",
+      "canonicalId": "r2:jeweler:desert:small:01",
+      "sourceVersion": "13e74b527eb2f8eb783c7501bec0621264343dfb6fda4617482abbd6c5042935",
+      "biome": "desert",
       "source": {
-        "path": "src/building-pool/master-builder/session30-gatehouses.mjs",
-        "blob": "06c2ed79d2771134acd33799569de71da7030e71"
+        "path": "src/building-pool/roadmap-2b/m1-specialty-courts.mjs",
+        "blob": "1ef444752a5fe1823964b9573e03f6b7a73bfbf8"
       },
-      "role": "gatehouse-guard",
-      "placementContractSha256": "25a98d54a635fc94a95ee15f3f4cfb09f0b7612533d8e1eb3da68cbe3c8759de",
-      "prefabDependenciesSha256": "f9ad02dd16424624fe6c51132e1021f3bc8cbf21491b477780766a80e8489582",
+      "role": "jeweler",
+      "placementContractSha256": "365f90b167e2dd505ed7594b7e8f8b1bddcd8038175f0937bc90b0ba61eb3428",
+      "prefabDependenciesSha256": "9c78557b902661ac88699ad5b84ac2e14a27944b5801f12c7b8d539d6ae46da4",
       "classes": [
         "village"
       ],
-      "native": "sha256:9e3071d20e4780a1a7c3e50a97af7a45fcab95b4bf269a7f8e0e30a320c690bb#r3:gatehouse:mountain:small:1",
-      "originalVisual": "sha256:9e3071d20e4780a1a7c3e50a97af7a45fcab95b4bf269a7f8e0e30a320c690bb#r3:gatehouse:mountain:small:1",
-      "functional": "sha256:b3d5007bf793e24af9c6560b41c21bab9aa9260ad4512e6ed8754ca98d239101#r3:gatehouse:mountain:small:1",
-      "placementReceipt": "sha256:8c2c5c6a96f1405b6234f352a66fadf7a626460638f0fef967c46be6ab955adf#r3:gatehouse:mountain:small:1",
-      "prefabQualificationReceiptSha256": "edc391e2939a84866eca64dc28f19c3b0891835628b5cdcb852bdb35ae149222",
+      "native": "sha256:217807312c853e9b2e66f98d0744c222a054467e2a43932db5857e49361f3148#r2:jeweler:desert:small:01",
+      "originalVisual": "sha256:217807312c853e9b2e66f98d0744c222a054467e2a43932db5857e49361f3148#r2:jeweler:desert:small:01",
+      "functional": "sha256:89b20a83bfe84739d24a0fbf4ae4fe23ab3fe3d4886d7fc620b3908a6ba6537a#r2:jeweler:desert:small:01",
+      "placementReceipt": "sha256:088580a81cdc86d61f889df154cdefde1b482ed00fb2f4d44fc3d9d36e6e6885#r2:jeweler:desert:small:01",
+      "prefabQualificationReceiptSha256": "031d6acd04b9fd4db279c3063013b243f02c8b09d16e62f3fd24b4a107877215",
       "siteQualificationReceiptsSha256": [
-        "8c2c5c6a96f1405b6234f352a66fadf7a626460638f0fef967c46be6ab955adf",
-        "35517e9dd8f2516562089e68636228bfcc8fe48d507d67b9bdbf8391c4f41b7f"
+        "088580a81cdc86d61f889df154cdefde1b482ed00fb2f4d44fc3d9d36e6e6885",
+        "8d2ec3f91c9c951b9df5e724751745ff0e96435b2c6d8cd36854e4899054495e"
       ],
       "staffedJobEvidenceSha256": [
-        "73f51fcbb396b69df1873a96190d37f5b5dcc28d27c3089088295a17cdcc2713",
-        "b3d5007bf793e24af9c6560b41c21bab9aa9260ad4512e6ed8754ca98d239101",
-        "e2de8595842c4313d6227d0b4b113c1a3966201c91c7389511f2c95ea277a324",
-        "cdd2be5b30dbfc9662d31adeee91d585369aab63b0c5fe01b94af3683fb09a58"
+        "89b20a83bfe84739d24a0fbf4ae4fe23ab3fe3d4886d7fc620b3908a6ba6537a",
+        "e07e42a71b698625cd9294fdd20990f58f4f477e41a1e97ecb66e0aeed4b6e71",
+        "ae571a61757e6285b1ea65979510de0649fed84cf81826086198d3bfe9f26146",
+        "6582db4c23c32eaa6f1cee795e2c7d13d7aeb9981bb77c595a9623bdf8489ea9",
+        "64c98e6f790170639676831d2fbb796cef7c5fec2bbb8f4380a9327328be345a",
+        "aa89c282dae231f948314b4c8687f4c8a16c81becf393e479a665c0f738262b6",
+        "85fb2418426ed8c618090bbce8b332cfa64439806ad5c0d29aac628408098c33",
+        "c1dee2ca94c1fe097f423d5dc2cb2086ff5f5851abc3e96a75a958f367f17f0b"
       ]
     }
   ]

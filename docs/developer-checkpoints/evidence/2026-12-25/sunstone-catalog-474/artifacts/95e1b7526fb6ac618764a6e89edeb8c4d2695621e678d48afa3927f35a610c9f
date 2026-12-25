@@ -1,0 +1,245 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1417612859,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1417612859:9:13",
+    "classification": "village",
+    "biome": "desert",
+    "center": [
+      7313,
+      10,
+      10277
+    ],
+    "radius": 16,
+    "minY": 6,
+    "maxY": 12,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      257,
+      258,
+      260
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 96,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r2:jeweler:desert:small:01",
+      "sourceVersion": "13e74b527eb2f8eb783c7501bec0621264343dfb6fda4617482abbd6c5042935",
+      "role": "commerce",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 4,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          7302,
+          14,
+          10314
+        ],
+        "turns": 0,
+        "foundations": 578,
+        "stageSha256": "2fe3d2d7e53c40032849fb39f53b91d74efbe7ef991b948790e616454d7afb16",
+        "mountedEntrances": [
+          {
+            "at": [
+              7313,
+              16,
+              10314
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "role": "jeweler",
+          "nativeWorkday": {
+            "route": [
+              [
+                7307.5,
+                16,
+                10329.5
+              ],
+              [
+                7308.5,
+                16,
+                10329.5
+              ],
+              [
+                7308.5,
+                16,
+                10328.5
+              ],
+              [
+                7308.5,
+                16,
+                10327.5
+              ],
+              [
+                7308.5,
+                16,
+                10326.5
+              ],
+              [
+                7308.5,
+                16,
+                10325.5
+              ],
+              [
+                7309.5,
+                16,
+                10325.5
+              ],
+              [
+                7310.5,
+                16,
+                10325.5
+              ],
+              [
+                7311.5,
+                16,
+                10325.5
+              ],
+              [
+                7312.5,
+                16,
+                10325.5
+              ],
+              [
+                7313.5,
+                16,
+                10325.5
+              ]
+            ],
+            "publicCell": [
+              7313,
+              16,
+              10323
+            ],
+            "fixtures": [
+              {
+                "at": [
+                  11,
+                  2,
+                  10
+                ],
+                "asset": "pack5:086",
+                "variant": "ledger-service",
+                "orientation": 2,
+                "authoredUse": "service-counter"
+              },
+              {
+                "at": [
+                  3,
+                  2,
+                  4
+                ],
+                "asset": "pack5:087",
+                "variant": "stepped-market-tray",
+                "orientation": 3,
+                "authoredUse": "display-shelves"
+              },
+              {
+                "at": [
+                  17,
+                  2,
+                  4
+                ],
+                "asset": "pack5:087",
+                "variant": "stepped-market-tray",
+                "orientation": 1,
+                "authoredUse": "display-shelves"
+              },
+              {
+                "at": [
+                  6,
+                  2,
+                  7
+                ],
+                "asset": "pack5:087",
+                "variant": "stepped-market-tray",
+                "orientation": 3,
+                "authoredUse": "display-shelves"
+              },
+              {
+                "at": [
+                  19,
+                  2,
+                  7
+                ],
+                "asset": "pack5:087",
+                "variant": "stepped-market-tray",
+                "orientation": 1,
+                "authoredUse": "display-shelves"
+              },
+              {
+                "at": [
+                  4,
+                  2,
+                  15
+                ],
+                "asset": "pack4:059",
+                "numericId": 172,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  7,
+                  2,
+                  18
+                ],
+                "asset": "pack4:059",
+                "numericId": 172,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  2,
+                  2,
+                  19
+                ],
+                "asset": "pack4:035",
+                "numericId": 165,
+                "orientation": 0
+              }
+            ],
+            "sourceOwnedUpper": [],
+            "lanternMoves": [],
+            "lanternSupports": []
+          },
+          "publicCourse": {
+            "forward": {
+              "ok": true,
+              "frames": 115,
+              "reached": 9,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 115,
+              "reached": 9,
+              "reason": null
+            }
+          }
+        },
+        "pavedStageSha256": "dc4499f49765c8a7b1bb17ae22ec0f0d7777f1b3e186aa507c0d9f308648bcc7"
+      }
+    }
+  ],
+  "worldMilliseconds": 3997,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 8849
+}

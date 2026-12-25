@@ -1,0 +1,682 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1417612859:9:13",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:jeweler:desert:small:01",
+    "sourceVersion": "13e74b527eb2f8eb783c7501bec0621264343dfb6fda4617482abbd6c5042935",
+    "origin": [
+      7302,
+      14,
+      10314
+    ],
+    "turns": 0
+  },
+  "pairSha256": "5004d2a75cf170f94dea9ff7ecfd742d57858e3253f0112512171c689e39dafe",
+  "manifestSha256": "84580a75439b1235bb10400b404bc83240c3226e36b150fd39ba224a5f943ee4",
+  "reportPin": "95e1b7526fb6ac618764a6e89edeb8c4d2695621e678d48afa3927f35a610c9f",
+  "candidateOnly": true,
+  "installed": true,
+  "admitted": false,
+  "errors": [],
+  "steps": [
+    {
+      "message": "exact sealed store, paved street and saved owners opened by the installed game",
+      "seconds": 19.395
+    },
+    {
+      "message": "the whole shop front drew from a standing place outside",
+      "seconds": 44.807
+    },
+    {
+      "message": "the customer walked from the paved road through the door to the counter",
+      "seconds": 48.735
+    },
+    {
+      "message": "the clerk finished a real shift and traded Desert Bead Strand: buy 120, sell 80, buy 120",
+      "seconds": 51.389
+    },
+    {
+      "message": "the next finished workday restocked 1, leaving 1 on the shelf",
+      "seconds": 70.293
+    },
+    {
+      "message": "the normal Settings Save kept the paid and restocked records",
+      "seconds": 71.129
+    },
+    {
+      "message": "a separate offline start recovered the same clerk, workday, ledger, fixtures and road",
+      "seconds": 80.083
+    }
+  ],
+  "trades": [
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "6571a21c-8c25-40ce-ab6f-11d8166cf2d3",
+        "quoteId": "6571a21c-8c25-40ce-ab6f-11d8166cf2d3",
+        "merchantId": "r2:jeweler:desert:small:01",
+        "itemId": "artifice:material:desert-bead-strand",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "quote": "Commerce\nClose\nBuy Desert Bead Strand\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "3b94b01fc10c7b083e45c95270deda18b05e1b7b0e27b5b5dda85b7d42d2f91a",
+      "worker": {
+        "id": "civ:surface-v1:1417612859:9:13:sunstone:jeweler",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-jewelry-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            7313.416325604775,
+            16,
+            10325.500000512802
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "147b1443-fb53-4d11-93f9-abc30aebc90a",
+        "quoteId": "147b1443-fb53-4d11-93f9-abc30aebc90a",
+        "merchantId": "r2:jeweler:desert:small:01",
+        "itemId": "artifice:material:desert-bead-strand",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      },
+      "quote": "Commerce\nClose\nSell Desert Bead Strand\nReview offer\n\n80 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "413db1ac2e42747048eef0808b74e423369a85513121992ff5c50d1165fbed6c",
+      "worker": {
+        "id": "civ:surface-v1:1417612859:9:13:sunstone:jeweler",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-jewelry-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            7313.416325604775,
+            16,
+            10325.500000512802
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "ff40e2d0-2aaf-4283-8585-a8568a7c18df",
+        "quoteId": "ff40e2d0-2aaf-4283-8585-a8568a7c18df",
+        "merchantId": "r2:jeweler:desert:small:01",
+        "itemId": "artifice:material:desert-bead-strand",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "quote": "Commerce\nClose\nBuy Desert Bead Strand\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "04bf5f8b2292534fb8e4006c38d9c916decd727f4481c23ebda39800be7ed571",
+      "worker": {
+        "id": "civ:surface-v1:1417612859:9:13:sunstone:jeweler",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-jewelry-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            7313.416325604775,
+            16,
+            10325.500000512802
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    }
+  ],
+  "refills": [
+    {
+      "merchantId": "r2:jeweler:desert:small:01",
+      "cycle": 2,
+      "priorCycle": 1,
+      "stock": 1,
+      "worker": {
+        "id": "civ:surface-v1:1417612859:9:13:sunstone:jeweler",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-jewelry-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            7313.416325604775,
+            16,
+            10325.500000512802
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "ledgerSha256": "aa89c282dae231f948314b4c8687f4c8a16c81becf393e479a665c0f738262b6"
+    }
+  ],
+  "held": {
+    "receipt": {
+      "placementSha256": "2fe3d2d7e53c40032849fb39f53b91d74efbe7ef991b948790e616454d7afb16",
+      "pavedStageSha256": "dc4499f49765c8a7b1bb17ae22ec0f0d7777f1b3e186aa507c0d9f308648bcc7",
+      "plots": [
+        {
+          "canonicalId": "r2:jeweler:desert:small:01",
+          "sourceVersion": "13e74b527eb2f8eb783c7501bec0621264343dfb6fda4617482abbd6c5042935",
+          "origin": [
+            7302,
+            14,
+            10314
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "physical": [
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          7313,
+          16,
+          10324
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 2,
+        "anchor": [
+          7313,
+          16,
+          10324
+        ]
+      },
+      {
+        "at": [
+          7305,
+          16,
+          10318
+        ],
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 3,
+        "anchor": [
+          7305,
+          16,
+          10318
+        ]
+      },
+      {
+        "at": [
+          7319,
+          16,
+          10318
+        ],
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 1,
+        "anchor": [
+          7319,
+          16,
+          10318
+        ]
+      },
+      {
+        "at": [
+          7308,
+          16,
+          10321
+        ],
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 3,
+        "anchor": [
+          7308,
+          16,
+          10321
+        ]
+      },
+      {
+        "at": [
+          7321,
+          16,
+          10321
+        ],
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 1,
+        "anchor": [
+          7321,
+          16,
+          10321
+        ]
+      },
+      {
+        "at": [
+          7306,
+          16,
+          10329
+        ],
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          7309,
+          16,
+          10332
+        ],
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          7304,
+          16,
+          10333
+        ],
+        "numericId": 165,
+        "orientation": 0
+      }
+    ],
+    "owners": {
+      "base": "8ba43d4a140d411cbf048ed59bf6771f68576a22b703638143efad714ad4bed0",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "7a6e2373136029c2e82fe95913917149bbedad14ca38feb7ebc2dd4e0ef9048b",
+      "manual14": "45b2aa2acaaba8ba0cc4592c8ca0fb86e4b710db5cca650861010336676877eb",
+      "pack5": "a7c3a6fc4a59cc2fe6a3a5053cc445280dbb581080509c1883e640171f0b58f5",
+      "pack3": "4a7aa00db54c94052149187e1199c1f541d91feb3587adc743c4172402fa5530"
+    }
+  },
+  "storageWarm": [],
+  "frontage": {
+    "candidate": {
+      "at": [
+        7313,
+        11,
+        10304
+      ],
+      "clear": 8,
+      "score": 790
+    },
+    "target": [
+      7313.5,
+      17.8,
+      10314.5
+    ],
+    "witness": {
+      "frame": 1333,
+      "missing": [],
+      "pending": [],
+      "faults": [],
+      "pose": {
+        "x": 7313.5,
+        "z": 10304.5,
+        "feet": 11.001601743,
+        "yaw": 0,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "ready": true,
+      "n": 4,
+      "reason": "capture-for-review",
+      "drawnInView": 12
+    },
+    "required": [
+      "456,644",
+      "456,645",
+      "456,646",
+      "457,644",
+      "457,645",
+      "457,646",
+      "sky:456,644,0",
+      "sky:456,645,0",
+      "sky:456,646,0",
+      "sky:457,644,0",
+      "sky:457,645,0",
+      "sky:457,646,0"
+    ],
+    "sha256": "887ba6cd0bec800c54d858d1aa211ddd5d152d5a3e6f1475717ac7de929f4e44"
+  },
+  "walkedIn": 16,
+  "warm": {
+    "startedMs": 1798213225930,
+    "workers": [
+      {
+        "p": {
+          "x": 7313.499999999967,
+          "z": 10323.377215536517,
+          "feet": 16.000600360552834,
+          "yaw": 2.6999080759149025e-10,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        },
+        "w": {
+          "id": "civ:surface-v1:1417612859:9:13:sunstone:jeweler",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-jewelry-counter",
+          "restored": false,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-ng0d2z-1",
+            "position": [
+              7313.416325604775,
+              16,
+              10325.500000512802
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        }
+      }
+    ],
+    "ledgerSha256": "aa89c282dae231f948314b4c8687f4c8a16c81becf393e479a665c0f738262b6",
+    "workdaySha256": [
+      "190624c230a39d5865d26fe2fe79e371a4d1e4bf536eef934fedd15f5bb03985"
+    ],
+    "closedMs": 1798213296363
+  },
+  "counterSha256": "60c2d81cbc1049f40ae3b92f9ee8078f8d72827038dcb5855576510843b016e9",
+  "restockMovement": {
+    "walk": {
+      "completed": [
+        {
+          "point": [
+            7312.5,
+            16,
+            10323.5
+          ],
+          "reached": {
+            "x": 7312.58643334988,
+            "z": 10323.489387327507,
+            "feet": 16.000600360552834,
+            "yaw": -1.4486233751176496,
+            "seed": 1417612859,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            7311.5,
+            16,
+            10323.5
+          ],
+          "reached": {
+            "x": 7311.520902274302,
+            "z": 10323.502481772903,
+            "feet": 16.000600360552834,
+            "yaw": -1.6109945503210377,
+            "seed": 1417612859,
+            "creative": false,
+            "onGround": true
+          }
+        }
+      ]
+    },
+    "off": {
+      "p": {
+        "x": 7311.515704836568,
+        "z": 10323.502319653242,
+        "feet": 16.000600360552834,
+        "yaw": -1.6109945503210377,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1417612859:9:13:sunstone:jeweler",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-sales-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            7307.723283605875,
+            16,
+            10329.491809362216
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "available": false
+    },
+    "back": {
+      "completed": [
+        {
+          "point": [
+            7312.5,
+            16,
+            10323.5
+          ],
+          "reached": {
+            "x": 7312.451050543216,
+            "z": 10323.500115357436,
+            "feet": 16.000600360552834,
+            "yaw": 1.5731529867029388,
+            "seed": 1417612859,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            7313.5,
+            16,
+            10323.5
+          ],
+          "reached": {
+            "x": 7313.370573757761,
+            "z": 10323.499993303294,
+            "feet": 16.000600360552834,
+            "yaw": 1.5707486812448594,
+            "seed": 1417612859,
+            "creative": false,
+            "onGround": true
+          }
+        }
+      ]
+    }
+  },
+  "saved": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "cold": {
+    "startedMs": 1798213296883,
+    "fromServiceWorker": true,
+    "workers": [
+      {
+        "p": {
+          "x": 7313.5,
+          "z": 10323.5,
+          "feet": 16.001469247000003,
+          "yaw": 3.141592653589793,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        },
+        "w": {
+          "id": "civ:surface-v1:1417612859:9:13:sunstone:jeweler",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-jewelry-counter",
+          "restored": true,
+          "completedCycles": 2,
+          "actor": {
+            "id": "mob-ng0d2z-6",
+            "position": [
+              7313.416325604775,
+              16,
+              10325.500000512802
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        }
+      }
+    ],
+    "ledgerSha256": "aa89c282dae231f948314b4c8687f4c8a16c81becf393e479a665c0f738262b6",
+    "workdaySha256": [
+      "190624c230a39d5865d26fe2fe79e371a4d1e4bf536eef934fedd15f5bb03985"
+    ],
+    "glError": 0,
+    "contextLost": false
+  },
+  "storageCold": [],
+  "coldCounterSha256": "6c9962e409242c0fb6b86c17376297d60070a9ed5ff4120ce2d895ab617e2219",
+  "verified": true,
+  "jobReady": true,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:57729",
+    "profileAbsentMs": 1798213225480,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "0f43185ebcb56490edb87268216603bbe15a5410af28146244b759fc8d801906",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798213225930,
+        "requests": [
+          {
+            "requestId": "ABB1EE6A81D66A9D08CA6E000EE8F902",
+            "method": "GET",
+            "url": "http://127.0.0.1:57729/preboot",
+            "ms": 1798213225939
+          },
+          {
+            "requestId": "917040CD49759AE3A5F70D9607D5CF52",
+            "method": "GET",
+            "url": "http://127.0.0.1:57729/?alpha-preview",
+            "ms": 1798213236513
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "ABB1EE6A81D66A9D08CA6E000EE8F902",
+            "url": "http://127.0.0.1:57729/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798213225945
+          },
+          {
+            "requestId": "917040CD49759AE3A5F70D9607D5CF52",
+            "url": "http://127.0.0.1:57729/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798213236519
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:57729/preboot",
+            "ms": 1798213225947
+          },
+          {
+            "url": "http://127.0.0.1:57729/?alpha-preview",
+            "ms": 1798213236524
+          }
+        ],
+        "closedMs": 1798213296363,
+        "sessions": [
+          {
+            "name": "Session_13442686828270928",
+            "bytes": 16065,
+            "sha256": "6b245faf0562933f2879f85d5431caccf2bce72894df739c8e269fa73354bd90",
+            "createdMs": 1798213228269.354,
+            "modifiedMs": 1798213296174.354,
+            "visits": [
+              "http://127.0.0.1:57729/preboot",
+              "http://127.0.0.1:57729/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798213296883,
+        "requests": [
+          {
+            "requestId": "70BE54926B6A161C82833CEBBF6D56D0",
+            "method": "GET",
+            "url": "http://127.0.0.1:57729/?alpha-preview",
+            "ms": 1798213296892
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "70BE54926B6A161C82833CEBBF6D56D0",
+            "url": "http://127.0.0.1:57729/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798213296907
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:57729/?alpha-preview",
+            "ms": 1798213296910
+          }
+        ],
+        "closedMs": 1798213305310,
+        "sessions": [
+          {
+            "name": "Session_13442686828270928",
+            "bytes": 16065,
+            "sha256": "6b245faf0562933f2879f85d5431caccf2bce72894df739c8e269fa73354bd90",
+            "createdMs": 1798213228269.354,
+            "modifiedMs": 1798213296174.354,
+            "visits": [
+              "http://127.0.0.1:57729/preboot",
+              "http://127.0.0.1:57729/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442686899253219",
+            "bytes": 10612,
+            "sha256": "9f93a94985df7ff36626f4283a93a60c2a9c9fd5572defd0a3450ce3e47fa95a",
+            "createdMs": 1798213299252.6775,
+            "modifiedMs": 1798213305132.3125,
+            "visits": [
+              "http://127.0.0.1:57729/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "d9f44c444f4e6eaa6b4daff7ac448f6b95abde278fe0b2e5463ad4fb97b55b31"
+      }
+    ]
+  },
+  "wallSeconds": 80.083
+}
