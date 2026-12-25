@@ -8,6 +8,7 @@ import {rederiveOrdinaryMerchantHill,rederiveOrdinaryInstitutionHill,rederiveOrd
 import { generatedTreeClearanceView, planGeneratedTreeClearance } from './prestige-generated-trees.mjs';
 import { rederivePrestigeBearingGaps } from './prestige-bearing-gap.mjs';
 import { frostwardExactCityHillDimensions } from './frostward-temple.mjs';
+import { villageTempleForPlot } from './settlement-temple.mjs';
 import { fourWindsExactCityHillDimensions } from './original-four-winds-market.mjs';
 import { verifySnowCityServiceBearing } from './snow-city-service-bearing.mjs';
 import { MANUAL14_EXPANDED_MAX_ROWS } from '../builder-assets/manual14-expanded-documents.mjs';
@@ -484,6 +485,9 @@ export function applyPreparedSettlementTerrain(world,site,candidates,protection)
   return commitPreparedSettlementTerrain(world,planPreparedSettlementTerrain(world,site,candidates,protection));
 }
 
+// Tree, cave and hill preparation were reviewed for ordinary theaters. Only an exact registered self-service temple shares them.
+const sharesTheaterTerrain=(blueprint,plan)=>blueprint?.category==='theater'||blueprint?.category==='temple'&&Boolean(villageTempleForPlot(plan));
+
 export async function prepareSettlementMaterializer({ world, survey, catalog, buildHearthsDoorSuccessor, priorSave }) {
   const { site, trees, snowCityBearing, ordinaryTheaterCave, ordinaryTheaterHill, ordinaryInstitutionHill, ordinaryMerchantHill } = survey;
   const requireCurrent = () => {
@@ -586,7 +590,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
   if(['ordinary-forest-theater','ordinary-snow-theater'].includes(trees?.kind)||ordinaryTheaterCave){
     const {blueprint,plan,approaches}=positioned[0]??{}, contract=plan&&catalog.get?.(plan.canonicalId)?.placement;
     const edge=contract?.setbacks, basis=approaches?.[0]?.at(-1), direction=plan&&[[0,-1],[1,0],[0,1],[-1,0]][plan.turns];
-    if(trees?.kind==='ordinary-forest-theater'&&site.biome!=='enchanted-forest'||trees?.kind==='ordinary-snow-theater'&&site.biome!=='snow'||site.classification!=='village'||blueprint?.category!=='theater'||
+    if(trees?.kind==='ordinary-forest-theater'&&site.biome!=='enchanted-forest'||trees?.kind==='ordinary-snow-theater'&&site.biome!=='snow'||site.classification!=='village'||!sharesTheaterTerrain(blueprint,plan)||
       contract?.sourceVersion!==plan?.sourceVersion||!Number.isInteger(edge)||edge<0||edge>8||!basis||!direction)
       throw new SettlementLayoutRefusal('Unverified ordinary theater terrain preparation');
     const lanes=new Set([...approaches.flat(),...Array.from({length:3},(_,i)=>[basis[0]+direction[0]*(i+1),0,basis[2]+direction[1]*(i+1)])].map(([x,,z])=>x+','+z));
@@ -600,7 +604,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
       ordinaryTheaterCave.fills.some(f=>!inScope(f?.at))))throw new SettlementLayoutRefusal('Unrelated theater cave preparation');
   }
   if(ordinaryTheaterHill&&(hillside||trees||ordinaryTheaterCave||snowCityBearing||priorSave||positioned.length!==1||
-      positioned[0].blueprint?.category!=='theater'||!['enchanted-forest','mountain'].includes(site.biome)||site.classification!=='village'))
+      !sharesTheaterTerrain(positioned[0].blueprint,positioned[0].plan)||!['enchanted-forest','mountain'].includes(site.biome)||site.classification!=='village'))
     throw new SettlementLayoutRefusal('Unrelated ordinary theater hill');
   if(trees?.kind==='ordinary-mountain-merchant'){
     const {blueprint,plan}=positioned[0]??{},contract=plan&&catalog.get?.(plan.canonicalId)?.placement;

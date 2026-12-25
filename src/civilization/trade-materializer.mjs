@@ -11,6 +11,9 @@ import { requireFittedConstruction, withVerifiedClearance } from './settlement-f
 const liveIds = { 'live:stone': BLOCK.STONE, 'live:wood': BLOCK.WOOD };
 const templeAltarVariants = Object.freeze({ 'ceremonial-stone-altar': 'runesworn-stone-altar',
   'sunwell-altar': 'sunspire-reliquary-plinth' });
+/** The one stock look of an authored temple altar role. An unlisted role has none and stays a creator choice. */
+export const stockTempleAltarVariant = (blueprint, { material, kind, role }) => blueprint.category === 'temple' &&
+  material === 'pack5:093' && kind === 'fixture' && Object.hasOwn(templeAltarVariants, role) ? templeAltarVariants[role] : undefined;
 
 function requirePlacement(ok, reason) {
   if (!ok) throw Error(reason);
@@ -139,8 +142,7 @@ export function placeVillageTrade(world, { manual14, pack3, pack5, registerUpper
       requirePlacement(world.set(...at, block.blockId, yaw), 'Original regional voxel was refused');
       continue;
     }
-    const altarVariant = blueprint.category === 'temple' && material === 'pack5:093' && voxel.kind === 'fixture' &&
-      Object.hasOwn(templeAltarVariants, voxel.role) ? templeAltarVariants[voxel.role] : undefined;
+    const altarVariant = stockTempleAltarVariant(blueprint, voxel);
     const variant = fixture?.variant ?? physicalVariant ?? altarVariant;
     if (!variant && material.startsWith('pack5:'))
       requirePlacement(false, 'Missing original ' + material + ' variant and clear approach at ' + key + ' for ' + (voxel.role ?? voxel.kind));

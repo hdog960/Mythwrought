@@ -1,6 +1,7 @@
-// PENDING CANDIDATE ONLY. Prepares one detached build for installed job runs of registered Village shops and Village or Town inns. It approves nothing; never commit or publish the result.
+// PENDING CANDIDATE ONLY. Prepares one detached build for installed runs of registered Village shops, Village or Town inns and self-service Village temples. It approves nothing; never commit or publish the result.
 //   node tools/civilization/prepare-general-store-candidate.mjs BUILDER NEW_OUTPUT NATIVE_REPORT...
-// Run from the root of a detached checkout. Each native report must hold one accepted placement of a registered shop or inn that the catalog does not carry yet.
+// Run from the root of a detached checkout. Each native report must hold one accepted placement of a registered shop, inn or temple that the catalog does not carry yet.
+// A temple's report is the summary.json of its pending receiver.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -8,7 +9,9 @@ import { cp, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { generalStoreSources } from '../../src/civilization/original-general-store.mjs';
 import { originalRegionalInns } from '../../src/civilization/original-regional-inns.mjs';
+import { villageTempleServices } from '../../src/civilization/settlement-temple.mjs';
 import { bindPendingWriterSources } from './prestige-qualification-flow.mjs';
+import { villageTempleRole } from './reviewed-village-temple.mjs';
 import { openOriginalServiceProduction, writeOriginalServiceProduction } from './write-original-service-production.mjs';
 
 const [builder, output, ...reports] = process.argv.slice(2), sha = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -16,12 +19,14 @@ assert.ok(output && reports.length, 'Pass BUILDER NEW_OUTPUT NATIVE_REPORT...');
 const production = 'assets/civilization/ordinary-desert-production';
 // Only an inn that names its settlement and pins its own placement contract can be prepared here.
 const registered = [...generalStoreSources, ...originalRegionalInns.filter(inn => ['village', 'town'].includes(inn.settlement) && inn.placementContractSha256)
-  .map(inn => ({ ...inn, biome: inn.canonicalId.split(':')[2], placementSha256: inn.placementContractSha256 }))];
+  .map(inn => ({ ...inn, biome: inn.canonicalId.split(':')[2], placementSha256: inn.placementContractSha256 })),
+  ...villageTempleServices.map(temple => ({ ...temple, biome: temple.canonicalId.split(':')[2], placementSha256: temple.placementContractSha256, occupation: villageTempleRole(temple) }))];
 const natives = await Promise.all(reports.map(async path => {
-  const bytes = await readFile(path), { saveUnchanged, results: [row] } = JSON.parse(bytes);
+  const bytes = await readFile(path), report = JSON.parse(bytes), pending = report.state === 'detached-ordinary-theater' && report.ok && !report.admitted;
+  const { saveUnchanged, results: [row] } = pending ? { saveUnchanged: report.sourceUnchanged, results: [{ ...report.source, state: 'native-placement' }] } : report;
   assert.ok(saveUnchanged && row.state === 'native-placement', 'Not an accepted native placement: ' + path);
   const source = registered.find(candidate => candidate.canonicalId === row.canonicalId && candidate.sourceVersion === row.sourceVersion);
-  assert.ok(source, 'Not a registered shop or inn: ' + row.canonicalId);
+  assert.ok(source, 'Not a registered shop, inn or temple: ' + row.canonicalId);
   return { source, evidence: 'sha256:' + sha(bytes) + '#' + row.canonicalId };
 }));
 

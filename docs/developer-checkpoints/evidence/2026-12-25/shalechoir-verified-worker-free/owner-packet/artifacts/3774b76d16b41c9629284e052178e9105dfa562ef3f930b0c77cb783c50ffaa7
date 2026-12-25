@@ -1,0 +1,87 @@
+{
+  "seed": 167826651,
+  "before": {
+    "base": [
+      "{\"schema\":1,\"seed\":167826651,\"edits\":[]}",
+      "{\"version\":1,\"seed\":167826651,\"checksum\":\"afaada1d\",\"raw\":\"{\\\"schema\\\":1,\\\"seed\\\":167826651,\\\"edits\\\":[]}\"}",
+      null
+    ],
+    "profile": [
+      "{\"version\":1,\"checksum\":\"c8aa1b74\",\"raw\":\"{\\\"kind\\\":\\\"mythwrought-generation-profile\\\",\\\"version\\\":1,\\\"generator\\\":\\\"mythwrought-world-ascension-v120\\\",\\\"seed\\\":167826651}\"}",
+      "{\"version\":1,\"checksum\":\"c8aa1b74\",\"raw\":\"{\\\"kind\\\":\\\"mythwrought-generation-profile\\\",\\\"version\\\":1,\\\"generator\\\":\\\"mythwrought-world-ascension-v120\\\",\\\"seed\\\":167826651}\"}"
+    ],
+    "pack2": [
+      null,
+      null,
+      null
+    ],
+    "manual14": [
+      null,
+      null
+    ],
+    "pack5": [
+      null,
+      null,
+      null
+    ],
+    "pack3": [
+      null,
+      null
+    ]
+  },
+  "beforeSha256": "2ec20cccf6c3f549d9547f5db2c0fdad001456de357892b34929962f7fce8265",
+  "site": {
+    "id": "civ:surface-v1:167826651:0:-1",
+    "classification": "village",
+    "biome": "mountain",
+    "center": [
+      384,
+      17,
+      -264
+    ],
+    "radius": 16,
+    "minY": 11,
+    "maxY": 17,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      401,
+      402,
+      502,
+      504,
+      505,
+      506
+    ],
+    "waterSamples": 0
+  },
+  "siteSha256": "d5ee8c89205dfcbf67f3280f5c6db63019d31bd2dc30f86f2d01d68df5508de3",
+  "source": {
+    "canonicalId": "r2:temple:mountain:small:03",
+    "sourceVersion": "bef45c59303fd285f72e913d577876f8817ac07a7f90f3f8d69f9c781eb4bdd8",
+    "placementContractSha256": "d3eca62ea8126780991c67527d3e3e03894e2900c55876b83c3a8b8b57b79e44",
+    "turnContracts": [
+      {
+        "turns": 0,
+        "placementContractSha256": "d3eca62ea8126780991c67527d3e3e03894e2900c55876b83c3a8b8b57b79e44"
+      },
+      {
+        "turns": 1,
+        "placementContractSha256": "05a56f3eccf978ebb7059c00b23521d71a5c7f0e3cdd749cebdaa531062ec8d1"
+      },
+      {
+        "turns": 2,
+        "placementContractSha256": "8005210ba5b4ecfbd9c07e50e1bf9f40579d19954c130bb6688978cdcc429cbb"
+      },
+      {
+        "turns": 3,
+        "placementContractSha256": "fc08d55870f7a4887c03df99b0187166671ac11a1f2487d27776f1b721fde1ce"
+      }
+    ]
+  },
+  "producer": "frozen-builder",
+  "bounds": {
+    "radius": 48,
+    "maxColumns": 40960,
+    "targetScores": 64,
+    "maxChecks": 64
+  }
+}

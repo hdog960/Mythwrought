@@ -3,8 +3,15 @@ import assert from 'node:assert/strict';
 const nativeCellLimit = 3000;
 const supportDepth = 4;
 
+// Public r2 originals that share one ordinary entrance receiver. Neither family needs a worker to be visited.
+export const publicTradeCategories = Object.freeze(['theater', 'temple']);
+
 export function hasSingleTheaterEntrance(blueprint) {
-  if (blueprint.category !== 'theater') return false;
+  return blueprint.category === 'theater' && hasSinglePublicEntrance(blueprint);
+}
+
+export function hasSinglePublicEntrance(blueprint) {
+  if (!publicTradeCategories.includes(blueprint.category)) return false;
   const doors = blueprint.openings.filter(o => o.type === 'entrance');
   if (doors.length !== 1) return false;
   const [door] = doors;

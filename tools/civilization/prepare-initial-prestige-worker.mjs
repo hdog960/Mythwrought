@@ -82,7 +82,7 @@ if(theaterMode){
   const {openPendingTheater}=await import('./paired-theater-frontage.mjs');
   pendingTheater=await openPendingTheater(builder,source);
   const base=stock.catalog.get(source.canonicalId);
-  assert(base && base.category==='theater' && base.size===pendingTheater.size && base.biome===pendingTheater.biome &&
+  assert(base && base.category===(pendingTheater.category??'theater') && base.size===pendingTheater.size && base.biome===pendingTheater.biome &&
     !base.sourceVersion && !base.placement && !base.settlements.length,'requires the original pending roster row');
   theaterSetupMs=Math.round(performance.now()-start);
 }

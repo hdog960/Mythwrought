@@ -24,9 +24,9 @@ import { pins } from '../../assets/civilization/ordinary-desert-production/catal
 import { requireNewAlphaBuilding } from '../../src/civilization/alpha-building-scope.mjs';
 import { isSettlementSizeEligible } from '../../src/civilization/settlement-catalog-offer.mjs';
 import { prepareReviewedInactiveTheaterFixtures, readPreparedInactiveTheaterFixtures } from '../../src/civilization/original-trade-shop-fixtures.mjs';
-import { orientedTradeShape, readOriginalTradeRouteTargets, tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
+import { orientedTradeShape, readOriginalTradeRouteTargets, stockTempleAltarVariant, tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
 import { inspectWalkableSettlementEntrance, verifyPavedVillageConnections } from '../../src/civilization/village-connection.mjs';
-import { createDerivedTradeContract, hasSingleTheaterEntrance } from './derived-trade-contract.mjs';
+import { createDerivedTradeContract, hasSinglePublicEntrance, hasSingleTheaterEntrance, publicTradeCategories } from './derived-trade-contract.mjs';
 import { openPinnedBuilderSources, authenticatePinnedBlueprint } from './pinned-builder-sources.mjs';
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -78,7 +78,7 @@ function checkRecess(blueprint, targets, traceTradeNavigation) {
 // Adjacent leaves are distinct doors in one north frontage. Keep their order
 // and stock road participation; never turn the secondary leaf into a prop.
 export function hasArchivedAdjacentTheaterLeaves(blueprint,placement) {
-  const doors=blueprint?.category==='theater'&&blueprint.openings?.filter(o=>o.type==='entrance');
+  const doors=publicTradeCategories.includes(blueprint?.category)&&blueprint.openings?.filter(o=>o.type==='entrance');
   return !!(doors?.length===2&&doors.every(d=>d.doorSymbol==='pack2:020'&&d.y===2&&d.z===1&&d.clearHeightCells>=2)&&
     Math.abs(doors[0].x-doors[1].x)===1&&placement?.entrances?.length===2&&
     placement.entrances.every((d,i)=>d.road===true&&d.facing==='north'&&
@@ -98,7 +98,7 @@ export function nativeTheaterContract(blueprint,original,createTradeFixtureContr
   return deriveTheaterContract(blueprint,original,createTradeFixtureContract,traceTradeNavigation,paired);
 }
 function deriveTheaterContract(blueprint,original,createTradeFixtureContract,traceTradeNavigation,paired) {
-  assert(paired||hasSingleTheaterEntrance(blueprint),'invalid or obstructed original Y2 north theater entrance');
+  assert(paired||hasSinglePublicEntrance(blueprint),'invalid or obstructed original Y2 north theater entrance');
   assert(!blueprint.nativeMaterialOverrides?.length && blueprint.voxels.length===original.placements);
   const placements=[],turnContracts=[],refusedTurns=[];
   assert(blueprint.routeTargets?.length,'missing original route targets');
@@ -111,7 +111,7 @@ function deriveTheaterContract(blueprint,original,createTradeFixtureContract,tra
   const prepared=new Map([...(readPreparedInactiveTheaterFixtures(blueprint,original.version)??[]),...(stageStairs??[])].map(row=>[row.at.join(','),row]));
   for(const voxel of blueprint.voxels) {
     const {material,x,y,z}=voxel, reviewed=prepared.get([x,y,z].join(','));
-    const orientation=reviewed?.orientation??voxel.orientation??0, physicalVariant=reviewed?.variant??voxel.physicalVariant;
+    const orientation=reviewed?.orientation??voxel.orientation??0, physicalVariant=reviewed?.variant??voxel.physicalVariant??stockTempleAltarVariant(blueprint,voxel);
     if(material.startsWith('pack5:'))assert(physicalVariant,'missing physical variant');
     const k=JSON.stringify([material,orientation,physicalVariant]);
     const row=assets.get(k)??{material,orientation,physicalVariant,count:0};
@@ -184,14 +184,14 @@ export async function openPendingTheater(builder, source) {
   assert.equal(original?.version,version);
   const {entry,fixture,blueprint} = await frozen.inherited.inspectPlacementSource(id,version);
   assert.equal(authenticatePinnedBlueprint(blueprint,original),version);
-  assert.equal(entry.category,'theater');
+  assert(publicTradeCategories.includes(entry.category),'not a public theater or temple');
   assert.equal(blueprint.category,entry.category);
   assert.equal(blueprint.biome,entry.biome);
   assert.equal(entry.sourceVersion,version);
   const classification=theaterSettlementClass(entry.size);
   assert(classification,'no ordinary class for this theater size');
   // Named only for a Town, so every existing Village handle, ticket and summary keeps its exact bytes.
-  const settlement=classification==='village'?{}:{classification};
+  const settlement={...(entry.category!=='theater'&&{category:entry.category}),...(classification!=='village'&&{classification})};
   const load = name => import(pathToFileURL(resolve(builder,name)));
   const {createTradeFixtureContract} = await load('tools/building-pool/fixture-placement-contracts.mjs');
   const {planBuildingPlacement} = await load('src/building-pool/unified/placement.mjs');
@@ -636,3 +636,4 @@ export function summarizeEmptyParcelMask({placement,center,radius,offsets,causeA
   }
   return {overlappingCounts:counts,approachClaim,witness,waterAndBearingChecked:false};
 }
+

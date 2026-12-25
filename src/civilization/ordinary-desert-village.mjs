@@ -43,7 +43,7 @@ import { inspectCombinedVillagePlacement } from './service-placement.mjs';
 import { settlementClassForSite } from './settlement-identity.mjs';
 import { settlementRegionAt } from './site-discovery.mjs';
 import { VILLAGE_ROAD_PAVING_ID } from './village-road.mjs';
-import { openOriginalDesertTemple, openOriginalTemperateVillageTemple } from './settlement-temple.mjs';
+import { openOriginalDesertTemple, openOriginalTemperateVillageTemple, openVillageTemple, villageTempleForPlot } from './settlement-temple.mjs';
 import { openSnowVillageWorkplaces } from './snow-village-workplaces.mjs';
 import { hasOrdinarySunshale } from './sunshale-citizen.mjs';
 import { openPlacedSunspireSchool, sunspireSchoolId } from './sunspire-school.mjs';
@@ -238,7 +238,25 @@ export async function openOrdinarySettlement(ports, scope, options = {}) {
   const withLookout=await attachDesertWatchtowerLookout(ports,scope,options,withForge);
   const withGrain=await attachRegisteredTownGrain(ports,scope,options,withLookout);
   const withBaths=await attachRegisteredTownBaths(ports,scope,options,withGrain);
-  return attachRegisteredTownStable(ports,scope,options,withBaths);
+  const withStable=await attachRegisteredTownStable(ports,scope,options,withBaths);
+  return attachVillageTemple(ports,scope,options,withStable);
+}
+
+// An exact registered temple adds its self-service altar to whatever the Village already opened. It adds no worker, and a refusal costs only the altar.
+async function attachVillageTemple(ports,scope,{catalog,readCatalog},settlement){
+  if(settlement?.temple||settlementClassForSite(scope?.site)!=='village')return settlement;
+  const world=ports.getWorld(),isCurrent=()=>ports.isCurrent()&&ports.getWorld()===world;
+  if(world?.seed!==scope.seed||!isCurrent())return settlement;
+  const {receipt:placement,paving,placementSha256,pavedStageSha256}=await inspectCombinedVillagePlacement({indexedDB:ports.indexedDB,identity:scope,isCurrent,includePaving:true});
+  const plots=paving&&isCurrent()?readVillageCohortPlacements(placement.request.evidence,placement.outcome):null;
+  if(!plots?.some(villageTempleForPlot))return settlement;
+  const temple=await openVillageTemple({...ports,isCurrent},{scope,placement,paving,placementSha256,pavedStageSha256},
+    catalog??await Promise.resolve().then(readCatalog).catch(()=>null)).catch(()=>null);
+  if(!temple||!isCurrent())return settlement;
+  const descriptors=settlement?Object.getOwnPropertyDescriptors(settlement):Object.getOwnPropertyDescriptors({site:scope.site,citizens:[],isCurrent,isTradeAvailable:()=>false});
+  const observe=settlement?.observe;
+  return Object.freeze(Object.defineProperties({}, {...descriptors,temple:{enumerable:true,value:temple},
+    observe:{enumerable:true,value:()=>observe?.()??temple.read()}}));
 }
 
 // Source-bound Snow and Mountain Town bath attendants: exact rows, the shared Village owner, every other role kept.

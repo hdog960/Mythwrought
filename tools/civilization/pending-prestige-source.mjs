@@ -15,6 +15,7 @@ import { isHearthLiveMaterial, resolveHearthCell } from '../../src/civilization/
 import { authenticatePinnedBlueprint, openPinnedBuilderSources, readPinnedHearthDoors, readPinnedBlueprint, standardDoorsMatchPinned } from './pinned-builder-sources.mjs';
 import { inspectPack5SourceAdmissibility } from './prestige-pack5-source-precheck.mjs';
 import { isTwoDoorOriginal, twoDoorContract } from './two-door-plan.mjs';
+import { publicTradeCategories } from './derived-trade-contract.mjs';
 
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const hash=value=>sha(JSON.stringify(value));
@@ -118,10 +119,13 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
         contacts:placement.foundations.length,turns:0,state:'source-bound-only',basis:'reviewed-original-stall-dividers',
         requires:['prefab-receipt','two-installed-stable-witnesses','owner-review']},retainedRefusal:'requires-stock-stable-receiver'};
     }
-    // A Large theater has no Village weight. Its receiver is the same one, on an ordinary Town.
-    const largeTheater=category==='theater'&&!eligibleClasses.includes('village')&&eligibleClasses.includes('town');
+    // Theaters and temples of the r2 family share one entrance receiver. A Large one has no Village weight, so it uses a Town.
+    const publicTrade=publicTradeCategories.includes(category),publicNext=category==='temple'?
+      {requires:['prefab-receipt','two-installed-self-service-altars','owner-review'],retained:'requires-self-service-altar-proof'}:
+      {requires:['prefab-receipt','site-evidence','owner-review'],retained:'requires-initial-theater-receiver'};
+    const largeTheater=publicTrade&&!eligibleClasses.includes('village')&&eligibleClasses.includes('town');
     const theaterSite={classification:largeTheater?'town':'village',biome},theaterClass=largeTheater?{settlement:'town'}:{};
-    if(category==='theater' && fixture && (ordinaryClasses.includes('village')||largeTheater)){
+    if(publicTrade && fixture && (ordinaryClasses.includes('village')||largeTheater)){
       const {hasArchivedAdjacentTheaterLeaves,openPendingTheater,theaterInputs}=await import('./paired-theater-frontage.mjs');
       if(hasArchivedAdjacentTheaterLeaves(blueprint,fixture.placement)){
         const placementContractSha256=hash(fixture.placement);
@@ -147,11 +151,11 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
             preservedDoorPairs:2,reachedPositions:expectedNavigation,siteProofTransferred:false},
           state:'pending-source-derived',initialRequest:{producer:'frozen-builder',source},
           ...rotatingProof,...theaterClass,
-          receiver:'--pending-theater',requires:['prefab-receipt','site-evidence','owner-review']},
-          retainedRefusal:'requires-initial-theater-receiver'};
+          receiver:'--pending-theater',requires:publicNext.requires},
+          retainedRefusal:publicNext.retained};
       }
     }
-    if(category==='theater' && !fixture && (ordinaryClasses.includes('village')||largeTheater)) {
+    if(publicTrade && !fixture && (ordinaryClasses.includes('village')||largeTheater)) {
       const {nativeTheaterContract}=await import('./paired-theater-frontage.mjs');
       const {createTradeFixtureContract}=await load('tools/building-pool/fixture-placement-contracts.mjs');
       const {traceTradeNavigation}=await load('tools/building-pool/trace-trade-navigation.mjs');
@@ -162,7 +166,15 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
       const {prepareAuthoredStageStairs,readPreparedAuthoredStageStairs,requiresAuthoredStageStairs}=await import('../../src/civilization/authored-stage-stair-receiving.mjs');
       if(requiresAuthoredStageStairs(blueprint))
         check(await prepareAuthoredStageStairs(blueprint,sourceVersion),'unverified-authored-stage-stairs');
-      const {placement,targets,turnContracts,refusedTurns}=nativeTheaterContract(blueprint,original,createTradeFixtureContract,traceTradeNavigation);
+      let bound;
+      try{bound=nativeTheaterContract(blueprint,original,createTradeFixtureContract,traceTradeNavigation);}
+      catch(error){
+        // A temple whose source leaves a target or an altar look open stays closed and names that exact gap.
+        if(category!=='temple')throw error;
+        return {report:{...subject,sourcePath:original.sourcePath,sourceBlob:original.sourceBlob,category,biome,size,eligibleClasses,ordinaryClasses,
+          state:'refused',reason:'requires-different-entrance-receiver',detail:error.message.slice(0,200),outside:[]}};
+      }
+      const {placement,targets,turnContracts,refusedTurns}=bound;
       // Symbolic stage stairs do not declare a traversable upper route. Keep
       // the actual authored targets intact and expose the ambiguity to authors.
       const symbolic=blueprint.voxels.filter(v=>v.shapeRotationStatus==='unresolved-symbolic'&&
@@ -195,8 +207,8 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
         entrance:placement.entrances[0],...(placement.entrances.length>1&&{entrances:placement.entrances}),targets,voxels:blueprint.voxels.length,state:'pending-source-derived',
         ...(authorFeedback&&{authorFeedback}),
         basis:placement.entrances.length===2?'derived-recessed-paired-trade-frontage':'single-trade-constructor',initialRequest:{producer:'frozen-builder',source:{...subject,placementContractSha256:contractSha256,turnContracts}},...theaterClass,
-        receiver:'--pending-theater',requires:['prefab-receipt','site-evidence','owner-review']},
-        retainedRefusal:'requires-initial-theater-receiver'};
+        receiver:'--pending-theater',requires:publicNext.requires},
+        retainedRefusal:publicNext.retained};
     }
     // Exact creator-reviewed small general stores: source-owned fixture choices
     // and declared role only. Native placement, paid workday and owner review
@@ -548,3 +560,4 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
     return item;
   }};
 }
+

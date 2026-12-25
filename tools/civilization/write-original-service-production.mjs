@@ -34,6 +34,7 @@ const approvedVillageHealerRows=new WeakSet();
 const approvedVillageCivicClerkRows=new WeakSet();
 const approvedReviewedGeneralStoreRows=new WeakSet();
 const approvedVillageButcherRows=new WeakSet();
+const approvedVillageTempleRows=new WeakSet();
 const approvedResidenceRows=new WeakMap();
 const rootlanternId='r1:stable:enchanted-forest:medium:002';
 const verifiedStableRows=new WeakMap();
@@ -88,6 +89,10 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
     const {generalStoreSources}=await import('../../src/civilization/original-general-store.mjs');
     for(const entry of entries)if(generalStoreSources.some(source=>source.canonicalId===entry.canonicalId))
       assert(approvedReviewedGeneralStoreRows.has(entry),'Reviewed general store requires typed actual two-site staffed purchase, sale and replenishment');
+  }
+  if(!candidateOnly){
+    const {villageTempleServices}=await import('../../src/civilization/settlement-temple.mjs');
+    for(const entry of entries)if(villageTempleServices.some(s=>s.canonicalId===entry.canonicalId))assert(approvedVillageTempleRows.has(entry),'Village temple requires exact typed two-world self-service altar verification');
   }
   if(!candidateOnly){
     const {villageButchers}=await import('../../src/civilization/original-village-butchers.mjs');
@@ -366,6 +371,13 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
       const pins=await verifyReviewedVillageButcher({entry,prefab,sites,artifacts:review.reviewedVillageButcherArtifacts,readArtifact:review.readStaffedArtifact});
       recordRole(row,pins);approvedVillageButcherRows.add(row);
+    }
+    const {villageTempleServices}=await import('../../src/civilization/settlement-temple.mjs');
+    if(villageTempleServices.some(s=>s.canonicalId===entry.canonicalId)){
+      const {verifyReviewedVillageTemple}=await import('./reviewed-village-temple.mjs');
+      assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
+      const pins=await verifyReviewedVillageTemple({entry,prefab,sites,artifacts:review.reviewedVillageTempleArtifacts,readArtifact:review.readStaffedArtifact});
+      recordRole(row,pins);approvedVillageTempleRows.add(row);
     }
     if(entry.canonicalId===snowCivicHallId){
       const {verifyReviewedSnowCivicHall}=await import('./reviewed-snow-civic-hall.mjs');

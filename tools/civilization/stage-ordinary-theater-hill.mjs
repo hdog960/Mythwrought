@@ -1,4 +1,5 @@
 // Developer-only stock detached ordinary theater hill: actual six-bank stages, no approval.
+import {publicTradeCategories} from './derived-trade-contract.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {prepareOrdinaryTheaterHill,ordinaryTheaterHillDoorLanes} from '../../src/civilization/ordinary-theater-hill.mjs';
@@ -21,7 +22,7 @@ export async function stageOrdinaryTheaterHill({world,site,before,source,handle,
  const fresh=()=>current()&&!lotBudget.overallExpired()&&!lotBudget.expired(lot);
  if(!fresh()||site.classification!=='village'||!['enchanted-forest','mountain'].includes(site.biome)||scope.generator!=='mythwrought-world-ascension-v120'||
    contract.orientations.length!==1||contract.orientations[0]!==pose.turns||
-   !choices.includes(contract)||!course||input.blueprint.category!=='theater'||
+   !choices.includes(contract)||!course||!publicTradeCategories.includes(input.blueprint.category)||
    basis!==hash(contract)||!input.placements&&handle.turns!==pose.turns)return fail('invalid-ordinary-theater-hill');
  const probes=[...forestProofs.values()].filter(([a,b,c])=>a>=x-1&&a<x+width+1&&c>=z-1&&c<z+depth+1||course.has([a,c].join(',')));
  const planned=prepareOrdinaryTheaterHill(world,{scope,before:js(before),beforeSha256,site,pose,contract,probes,reservedAt,current:fresh});

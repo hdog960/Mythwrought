@@ -30,6 +30,20 @@ node tools/civilization/prepare-prefab-review-packet.mjs manifest.json "--bind-p
 
 For a new pending-only batch of up to six, omit the placement from the prefab manifest and the reviewed entry. Start with the unchanged catalog returned by `openOriginalServiceProduction`. The guarded writer builds bounded geometry records and payloads on a copy after receipt verification. A conflicting or already prepared source must stay on its existing path. With the same pinned Builder, pass **pendingBuilder** to both `preparePrefabReviewPacket` and `writeQualifiedOriginalServiceProduction` from the game root. Both reopen the source. If supplied, a placement must have the identical JSON digest. Keep the pinned payload, role, dependency closure and actual seven assertions, including renderer scope. The guarded writer still requires the owner's independently opened prefab and site receipts, expected scopes, current catalog baseline and any necessary receiving data. No source report can replace those inputs. Existing admitted or historical controls use the original path without this option.
 
+## Self-service Village temples
+
+The r2 temples use the same entrance receiver as the r2 theaters, so `--pending-theater` plans both. A temple in `villageTempleServices` has one authored altar room, one authored standing target in it and no authored job. The player reads and joins at that altar alone. Nothing here adds a worker, a site or a catalog row.
+
+```powershell
+node tools/civilization/prepare-initial-prestige.mjs REQUEST.json REQUEST_SHA256 NEW_PLAN_DIR --pending-theater $env:BUILDER
+# In a separate detached copy only. This lays pending rows over that copy and reseals it.
+node tools/civilization/prepare-general-store-candidate.mjs $env:BUILDER NEW_OUTPUT PLAN_DIR/summary.json
+node tests/civ-village-temple-browser.mjs MANIFEST_SHA256 PLAN_DIR NEW_OUTPUT
+node tools/civilization/reviewed-village-temple.mjs EVIDENCE_DIR
+```
+
+`PLAN_DIR` also needs the bound `request.json`. The last command re-checks a finished visit from its files alone. A temple still needs two visits on different worlds and the owner review.
+
 ## Reading the report
 
 * An optional **entranceClearance** records the verified temple threshold and side lane X coordinates in local blocks at turn zero. Its `site` is always `null`. It leaves refusals intact and supplies no exterior footing, placement or gameplay evidence.
