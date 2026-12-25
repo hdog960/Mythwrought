@@ -180,13 +180,12 @@ export function verifyVillageHealerTreatment({ report, journal, received }) {
   assert.ok(Number.isInteger(hits) && hits > 0, 'A real wound must come before the treatment');
   assert.deepEqual(sources, [namespace + ':initialize-health', ...Array(hits).fill(['health:reserve', 'health:event', 'health:clear']).flat(), villageHealerAidSource],
     'Only real hits and exactly one treatment');
-  let health = 100;
-  for (const { request, outcome } of receipts.slice(0,aidIndex).filter(row => row.request.source === 'health:event')) {
-    const wound = JSON.parse(request.evidence), result = JSON.parse(outcome);
-    assert.deepEqual([wound.kind, wound.amount, wound.source, result.kind, result.healthBefore, result.healthAfter], ['damage', 7, warm.goblin, 'damage', health, health - 7],
-      'Every wound must be a seven-point hit from the same stock goblin');
-    health -= 7;
-  }
+  // Authenticate the controlled initial stock goblin wound. Later genuine
+  // enemies or environmental damage are not a failed healer job; all must
+  // still be exact canonical damage-only transactions, never fabricated aid.
+  const firstWound=JSON.parse(receipts[2].request.evidence);
+  assert.deepEqual([firstWound.kind,firstWound.amount,firstWound.source],['damage',7,warm.goblin]);
+  const {health}=verifyHealerDamageSuffix(receipts.slice(1,aidIndex),100,receipts[0].revision);
   const { request, outcome } = receipts[aidIndex], healed = JSON.parse(outcome), { sourceRevision, ...treatment } = JSON.parse(request.evidence);
   assert.deepEqual([healed.kind, healed.healthBefore, healed.healthAfter], ['heal', health, 100], 'The treatment must restore full health');
   assert.ok(Number.isSafeInteger(sourceRevision));

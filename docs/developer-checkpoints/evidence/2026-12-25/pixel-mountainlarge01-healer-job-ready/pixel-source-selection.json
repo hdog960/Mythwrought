@@ -1,0 +1,213 @@
+{
+  "schema": "mythwrought.pixel.autonomous-healer-job.v1",
+  "id": "r4:healers-house:mountain:large:01",
+  "version": "cdce808a76ad3a38ee258cda73afc339c70621efce157e431a6ef85e6bb108c6",
+  "key": "mountainlarge01",
+  "head": "2371762f83bcd7ab5957891764e27ad5ea433625",
+  "startedUTC": "2026-12-25T06:57:24.525Z",
+  "steps": [
+    {
+      "siteId": "S1",
+      "status": 0,
+      "ms": 63427
+    }
+  ],
+  "admitted": false,
+  "independentPixelCredit": false,
+  "status": "held-unverified",
+  "model": {
+    "name": "mythwrought-local-qwen:9b-16k",
+    "answer": {
+      "source": "r4:healers-house:mountain:large:01",
+      "version": "cdce808a76ad3a38ee258cda73afc339c70621efce157e431a6ef85e6bb108c6",
+      "waitingRoom": "waiting-0",
+      "treatmentRoom": "treatment-1",
+      "patient": [
+        9,
+        2,
+        13
+      ],
+      "siteOrder": [
+        "S1",
+        "S2",
+        "S3"
+      ]
+    },
+    "card": {
+      "source": "r4:healers-house:mountain:large:01",
+      "version": "cdce808a76ad3a38ee258cda73afc339c70621efce157e431a6ef85e6bb108c6",
+      "waitingRoom": "waiting-0",
+      "treatmentRoom": "treatment-1",
+      "patient": [
+        9,
+        2,
+        13
+      ],
+      "course": [
+        [
+          18.5,
+          2,
+          5.5
+        ],
+        [
+          18.5,
+          2,
+          6.5
+        ],
+        [
+          18.5,
+          2,
+          7.5
+        ],
+        [
+          18.5,
+          2,
+          8.5
+        ],
+        [
+          18.5,
+          2,
+          9.5
+        ],
+        [
+          18.5,
+          2,
+          10.5
+        ],
+        [
+          18.5,
+          2,
+          11.5
+        ],
+        [
+          18.5,
+          2,
+          12.5
+        ],
+        [
+          17.5,
+          2,
+          12.5
+        ],
+        [
+          17.5,
+          2,
+          13.5
+        ],
+        [
+          16.5,
+          2,
+          13.5
+        ],
+        [
+          15.5,
+          2,
+          13.5
+        ],
+        [
+          14.5,
+          2,
+          13.5
+        ],
+        [
+          13.5,
+          2,
+          13.5
+        ],
+        [
+          12.5,
+          2,
+          13.5
+        ],
+        [
+          11.5,
+          2,
+          13.5
+        ],
+        [
+          10.5,
+          2,
+          13.5
+        ],
+        [
+          9.5,
+          2,
+          13.5
+        ],
+        [
+          8.5,
+          2,
+          13.5
+        ]
+      ],
+      "sites": [
+        {
+          "id": "S1",
+          "seed": 1518278573,
+          "region": [
+            0,
+            -4
+          ],
+          "center": [
+            264,
+            -2810
+          ]
+        },
+        {
+          "id": "S2",
+          "seed": 27051,
+          "region": [
+            10,
+            5
+          ],
+          "center": [
+            7999,
+            4209
+          ]
+        },
+        {
+          "id": "S3",
+          "seed": 1417612859,
+          "region": [
+            3,
+            -1
+          ],
+          "center": [
+            2807,
+            -264
+          ]
+        }
+      ]
+    }
+  },
+  "recoveredFrom": "D:/Mythwrought-Local-Workforce-DOT/evidence/PixelAutoHealer-mountainlarge01-1798159082363.json",
+  "native": {
+    "native": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/mountainlarge01-healer-4204-S1.json",
+    "pairPath": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/mountainlarge01-healer-4371-pair.json",
+    "pin": "17d6b7fb908693c2e75b4869313f361e1116a2d8bc6a246d422ff012c2eec9d9",
+    "scope": {
+      "site": "civ:surface-v1:1518278573:0:-4",
+      "seed": 1518278573,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "rowPath": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/mountainlarge01-healer-4371-row.json"
+  },
+  "handoff": {
+    "schema": "mythwrought.resume-handoff.v1",
+    "kind": "healer-job",
+    "id": "r4:healers-house:mountain:large:01",
+    "version": "cdce808a76ad3a38ee258cda73afc339c70621efce157e431a6ef85e6bb108c6",
+    "site": "civ:surface-v1:1518278573:0:-4",
+    "seed": 1518278573,
+    "pair": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/mountainlarge01-healer-4371-pair.json",
+    "pairPin": "17d6b7fb908693c2e75b4869313f361e1116a2d8bc6a246d422ff012c2eec9d9",
+    "route": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/mountainlarge01-healer-4371-row.json",
+    "runtime": "D:/Mythwrought-Local-Workforce-DOT/mountainlarge01-healer-4371-stage",
+    "out": "D:/Mythwrought-Local-Workforce-DOT/mountainlarge01-healer-4371-stage/PJ4371",
+    "manifest": "D:/Mythwrought-Local-Workforce-DOT/mountainlarge01-healer-4371-stage/nonblock-stage-assets.json",
+    "seal": "fe9bad5dd47b27b4e5e2fa3a59f9a38c65831a76915b98a0e7f5dcf67757fe5f",
+    "firstDispatch": null,
+    "next": "autonomous exact healer job, independent owner review only"
+  },
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n    at must (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/pixel-autonomous-healer-job-DOT.mjs:2:5848)\n    at file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/pixel-autonomous-healer-job-DOT.mjs:9:2242"
+}
