@@ -1,0 +1,262 @@
+{
+  "schema": "mythwrought.pixel.autonomous-stock-job.v1",
+  "startedUTC": "2026-12-25T06:45:50.328Z",
+  "model": "mythwrought-local-qwen:9b-16k",
+  "modelMs": 8418,
+  "facts": {
+    "schema": "mythwrought.pixel.authenticated-clerk-receiver.v1",
+    "source": {
+      "canonicalId": "r4:civic-hall:snow:large:05",
+      "sourceVersion": "f3d89c0f27ebb074b574f83da381a0e436993c747aa5bb6482a7e9d45cdeb13a",
+      "biome": "snow",
+      "placementSha256": "7f23a920606c1563c482c12e9c86cc7190d420b2ffa9328517ba69afa348fe9e"
+    },
+    "classification": "town",
+    "role": "municipal-clerk",
+    "receiverPresent": false,
+    "admitted": false,
+    "geometryUnchanged": true,
+    "requiresActualJobProof": true,
+    "doors": [
+      {
+        "at": [
+          51,
+          1,
+          25
+        ],
+        "closure": null,
+        "cells": [
+          {
+            "at": [
+              51,
+              3,
+              25
+            ],
+            "role": "beam",
+            "asset": "base:wood",
+            "facing": "north"
+          }
+        ]
+      },
+      {
+        "at": [
+          26,
+          1,
+          47
+        ],
+        "closure": null,
+        "cells": [
+          {
+            "at": [
+              26,
+              3,
+              47
+            ],
+            "role": "beam",
+            "asset": "base:wood",
+            "facing": "north"
+          }
+        ]
+      }
+    ],
+    "rooms": [
+      {
+        "kind": "meeting",
+        "access": [
+          33,
+          1,
+          17
+        ]
+      },
+      {
+        "kind": "administration",
+        "access": [
+          8,
+          1,
+          30
+        ]
+      },
+      {
+        "kind": "registry",
+        "access": [
+          64,
+          1,
+          31
+        ]
+      },
+      {
+        "kind": "public-hearing",
+        "access": [
+          60,
+          1,
+          55
+        ]
+      },
+      {
+        "kind": "records",
+        "access": [
+          78,
+          1,
+          50
+        ]
+      },
+      {
+        "kind": "civic-archive",
+        "access": [
+          9,
+          1,
+          52
+        ]
+      }
+    ]
+  },
+  "available": [
+    {
+      "id": "S1",
+      "seed": 1417612859,
+      "region": [
+        18,
+        -5
+      ],
+      "center": [
+        14414,
+        -3454
+      ],
+      "rank": {
+        "hard": 0,
+        "trees": 0,
+        "relief": 7,
+        "wrong": 0,
+        "wet": 0
+      }
+    },
+    {
+      "id": "S2",
+      "seed": 1417612859,
+      "region": [
+        18,
+        -5
+      ],
+      "center": [
+        14174,
+        -3342
+      ],
+      "rank": {
+        "hard": 0,
+        "trees": 71,
+        "relief": 9,
+        "wrong": 4,
+        "wet": 0
+      }
+    }
+  ],
+  "answer": {
+    "decision": "try",
+    "repair": "none",
+    "primary": "S1",
+    "fallback": "S2",
+    "reason": "Source clearance is authenticated and compatible; no geometry change required. The missing receiver row will be added exactly to the guarded stock-job tool using the canonical source facts. Site S1 is ranked higher (relief:7 vs relief:9 but hard/trees/wrong metrics favor S1 for this civic-snow context) and serves as primary; S2 is fallback. No new site invented."
+  },
+  "head": "bec4129f9d80d0f2af427b393dea0fc40323c3cb",
+  "proofState": "supervised-job-verified-awaiting-owner-review",
+  "steps": [
+    {
+      "kind": "native",
+      "site": {
+        "id": "S1",
+        "seed": 1417612859,
+        "region": [
+          18,
+          -5
+        ],
+        "center": [
+          14414,
+          -3454
+        ],
+        "rank": {
+          "hard": 0,
+          "trees": 0,
+          "relief": 7,
+          "wrong": 0,
+          "wet": 0
+        }
+      },
+      "nativeSha": "d61d9210457c4b9defe076f323188736fdabf3ba9e3bbaba9bd34cf5d24ad678",
+      "companionSha": "4d9d831ca8beedc5528d5850ec0c4b97883e3ab094079ee06ff1833f73592206",
+      "actual": true
+    },
+    {
+      "kind": "exact-source-row",
+      "sha": "5974c0c890db79d35cc3b22dbe9cb877a6b94e3f7513a23155213adbe24ccddc"
+    },
+    {
+      "kind": "route",
+      "pairPin": "2d6a854d01abf60f23f9c77d9c697a4c1703a9f44b55bde1d9101d8ca812705c",
+      "roleRoute": 39
+    },
+    {
+      "kind": "candidate-only",
+      "candidateResult": {
+        "candidateVersions": 1,
+        "geometryReads": 1,
+        "decisionSha256": "7327e25429b0177db4d6b2f89bb96f838ec10ced23b1e6a1fa7befc4a097a2a1"
+      }
+    },
+    {
+      "kind": "actual-workday-save-cold-typed-proof",
+      "reportSha": "6c31ee17dc1e68e63e7a419b1a5744e42e5485d354855c6a11e3c63e838a923b"
+    }
+  ],
+  "noExternalModelUsage": true,
+  "ownerVerificationPending": true,
+  "admitted": false,
+  "independentPixelCredit": false,
+  "supervisedReason": "Dot fixed shared snow clearance and reran original model-selected real native lot",
+  "handoff": {
+    "schema": "mythwrought.resume-handoff.v1",
+    "kind": "job",
+    "id": "r4:civic-hall:snow:large:05",
+    "version": "f3d89c0f27ebb074b574f83da381a0e436993c747aa5bb6482a7e9d45cdeb13a",
+    "seed": 1417612859,
+    "site": "civ:surface-v1:1417612859:18:-5",
+    "pair": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/DuetCivic-town-snow-large-05-Site1-pair.json",
+    "route": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/DuetCivic-town-snow-large-05-route-evidence.json",
+    "pairPin": "2d6a854d01abf60f23f9c77d9c697a4c1703a9f44b55bde1d9101d8ca812705c",
+    "manifest": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PixelAuto-town-snow-large-05-1798181148698-sealed-manifest.json",
+    "seal": "3bb9f1c252ff89dd6d48589fa08d8513345622919eb0147ca057d36fae6d41d2",
+    "out": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PJ-1798181148698",
+    "visual": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PV-1798181148698",
+    "next": "Pixel autonomous actual job; independently review complete evidence before publication"
+  },
+  "completedUTC": "2026-12-25T06:51:19.556Z",
+  "proofResult": {
+    "scope": {
+      "site": "civ:surface-v1:1417612859:18:-5",
+      "seed": 1417612859,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "plot": {
+      "canonicalId": "r4:civic-hall:snow:large:05",
+      "sourceVersion": "f3d89c0f27ebb074b574f83da381a0e436993c747aa5bb6482a7e9d45cdeb13a",
+      "origin": [
+        14388,
+        9,
+        -3488
+      ],
+      "turns": 0
+    },
+    "source": {
+      "canonicalId": "r4:civic-hall:snow:large:05",
+      "sourceVersion": "f3d89c0f27ebb074b574f83da381a0e436993c747aa5bb6482a7e9d45cdeb13a",
+      "biome": "snow",
+      "placementSha256": "7f23a920606c1563c482c12e9c86cc7190d420b2ffa9328517ba69afa348fe9e"
+    },
+    "reportSha256": "6c31ee17dc1e68e63e7a419b1a5744e42e5485d354855c6a11e3c63e838a923b",
+    "journalSha256": "5ded83cd2cdda4e148f9cf9e8b86fb468104a4dc1e58c49a1a94b02d15cd0972",
+    "pairSha256": "2d6a854d01abf60f23f9c77d9c697a4c1703a9f44b55bde1d9101d8ca812705c",
+    "manifestSha256": "3bb9f1c252ff89dd6d48589fa08d8513345622919eb0147ca057d36fae6d41d2",
+    "verified": true,
+    "admitted": false
+  },
+  "visualSha": "a4e40ed71e4e75881f75aaf129b34d44a5fb40f339582c7d98d213ae8cae2dca"
+}
