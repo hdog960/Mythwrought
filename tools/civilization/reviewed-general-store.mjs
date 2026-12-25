@@ -6,7 +6,7 @@ import {physicalRegionAt} from '../../src/world-height.mjs';
 const sha=x=>createHash('sha256').update(x).digest('hex'),hash=x=>sha(JSON.stringify(x)),pin=/^[a-f0-9]{64}$/;
 const baseCanonical=raw=>{const v=JSON.parse(raw);return {...v,edits:[...v.edits].sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2]||a[3]-b[3])};};
 export async function verifyReviewedGeneralStore({entry,prefab,sites,artifacts,readArtifact}){
- const source=generalStoreSources.find(s=>s.canonicalId===entry.canonicalId&&s.sourceVersion===entry.sourceVersion);assert(source);const occupation=source.occupation??'shopkeeper';assert.deepEqual([entry.biome,entry.role,entry.classes],[source.biome,occupation,['village']]);assert.equal(hash(entry.placement),source.placementSha256);
+ const source=generalStoreSources.find(s=>s.canonicalId===entry.canonicalId&&s.sourceVersion===entry.sourceVersion);assert(source);if(source.category==='tailor'){const {verifyReviewedTailor}=await import('./reviewed-tailor.mjs');return verifyReviewedTailor({entry,prefab,sites,artifacts,readArtifact});}const occupation=source.occupation??'shopkeeper';assert.deepEqual([entry.biome,entry.role,entry.classes],[source.biome,occupation,['village']]);assert.equal(hash(entry.placement),source.placementSha256);
  assert.equal(prefab.subject.role,occupation);assert.equal(prefab.evidence.authoredRole.artifactSha256,source.sourceVersion);
  assert(sites.length===2&&new Set(sites.map(s=>s.scope.seed)).size===2&&artifacts?.length===2);
  const result=await verifyStoreSites({source,sites,artifacts,readArtifact});
