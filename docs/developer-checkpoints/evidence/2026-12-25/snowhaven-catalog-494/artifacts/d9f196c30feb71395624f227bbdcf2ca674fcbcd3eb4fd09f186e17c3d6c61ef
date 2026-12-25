@@ -1,0 +1,791 @@
+{
+ "scope": {
+  "site": "civ:surface-v1:27051:2:9",
+  "seed": 27051,
+  "generator": "mythwrought-world-ascension-v120"
+ },
+ "plot": {
+  "canonicalId": "r1:inn:snow:large:003",
+  "sourceVersion": "6fe9b5b76699ef6a99d51f480d2fb9cebc0235ed5e42049102b55f0bfa79be19",
+  "origin": [
+   1927,
+   8,
+   7251
+  ],
+  "turns": 3
+ },
+ "source": "r1:inn:snow:large:003",
+ "sourceVersion": "6fe9b5b76699ef6a99d51f480d2fb9cebc0235ed5e42049102b55f0bfa79be19",
+ "pairSha256": "33bdbf2868016f0c96781f5342be00a588709d55b8d1615176b0c0820f2333b9",
+ "manifestSha256": "89c4894b3cbb3b1607879ed78943ae3b7f8e6e61937de4bdb8512df6f4caadd3",
+ "nativeSha256": "c3696daddb4278aa51bf7c81b296b7b1d513f9792f6e4615c7448c9a1c779ef3",
+ "native": {
+  "workers": [
+   {
+    "contract": {
+     "key": "snowhaven",
+     "canonicalId": "r1:inn:snow:large:003",
+     "sourceVersion": "6fe9b5b76699ef6a99d51f480d2fb9cebc0235ed5e42049102b55f0bfa79be19",
+     "turns": 3,
+     "settlement": "town",
+     "placementContractSha256": "4a776a1be309ab0c897b95cb54c0eb43d75f417e8c6b9afcd5c763ca46608b9a",
+     "extents": {
+      "x": 44,
+      "z": 36
+     },
+     "label": "Snowhaven Driftcourt Inn",
+     "building": "Snowhaven Driftcourt Inn",
+     "displayName": "Snowhaven Driftcourt Inn Innkeeper",
+     "occupation": "innkeeper",
+     "floor": 4,
+     "publicCell": [
+      19,
+      1,
+      4
+     ],
+     "route": [
+      [
+       20,
+       1,
+       6
+      ],
+      [
+       19,
+       1,
+       6
+      ]
+     ],
+     "publicShift": 0,
+     "fixture": {
+      "at": [
+       19,
+       1,
+       5
+      ],
+      "asset": "pack5:086",
+      "orientation": 0,
+      "variant": "ledger-service"
+     },
+     "intents": {
+      "travel": [
+       "walk-to-guest-reception",
+       "walk-to-arrival-hall"
+      ],
+      "rest": [
+       "staff-guest-reception",
+       "attend-arrival-hall"
+      ]
+     },
+     "rooms": [
+      {
+       "id": "west-guest",
+       "label": "West guest room",
+       "bed": [
+        18,
+        1,
+        30
+       ],
+       "stance": [
+        17.5,
+        1,
+        30.5
+       ],
+       "variant": "wanderer-quilt",
+       "rotation": 0
+      },
+      {
+       "id": "mid-guest",
+       "label": "Middle guest room",
+       "bed": [
+        27,
+        1,
+        29
+       ],
+       "stance": [
+        26.5,
+        1,
+        29.5
+       ],
+       "variant": "wanderer-quilt",
+       "rotation": 0
+      },
+      {
+       "id": "east-guest",
+       "label": "East guest room",
+       "bed": [
+        37,
+        1,
+        29
+       ],
+       "stance": [
+        36.5,
+        1,
+        29.5
+       ],
+       "variant": "wanderer-quilt",
+       "rotation": 0
+      }
+     ]
+    },
+    "route": [
+     [
+      1933.5,
+      9,
+      7274.5
+     ],
+     [
+      1933.5,
+      9,
+      7275.5
+     ]
+    ],
+    "publicCell": [
+     1931,
+     9,
+     7275
+    ]
+   }
+  ],
+  "rooms": {
+   "policy": {
+    "currencyRef": "adventure:coin",
+    "revision": "civ:lodging:v1",
+    "tariff": 120,
+    "bedAsset": "pack5:082",
+    "key": "snowhaven",
+    "canonicalId": "r1:inn:snow:large:003",
+    "sourceVersion": "6fe9b5b76699ef6a99d51f480d2fb9cebc0235ed5e42049102b55f0bfa79be19",
+    "turns": 3,
+    "settlement": "town",
+    "placementContractSha256": "4a776a1be309ab0c897b95cb54c0eb43d75f417e8c6b9afcd5c763ca46608b9a",
+    "extents": {
+     "x": 44,
+     "z": 36
+    },
+    "label": "Snowhaven Driftcourt Inn",
+    "building": "Snowhaven Driftcourt Inn",
+    "displayName": "Snowhaven Driftcourt Inn Innkeeper",
+    "occupation": "innkeeper",
+    "floor": 4,
+    "publicCell": [
+     19,
+     1,
+     4
+    ],
+    "route": [
+     [
+      20,
+      1,
+      6
+     ],
+     [
+      19,
+      1,
+      6
+     ]
+    ],
+    "publicShift": 0,
+    "fixture": {
+     "at": [
+      19,
+      1,
+      5
+     ],
+     "asset": "pack5:086",
+     "orientation": 0,
+     "variant": "ledger-service"
+    },
+    "intents": {
+     "travel": [
+      "walk-to-guest-reception",
+      "walk-to-arrival-hall"
+     ],
+     "rest": [
+      "staff-guest-reception",
+      "attend-arrival-hall"
+     ]
+    },
+    "rooms": [
+     {
+      "id": "west-guest",
+      "label": "West guest room",
+      "bed": [
+       18,
+       1,
+       30
+      ],
+      "stance": [
+       17.5,
+       1,
+       30.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+     },
+     {
+      "id": "mid-guest",
+      "label": "Middle guest room",
+      "bed": [
+       27,
+       1,
+       29
+      ],
+      "stance": [
+       26.5,
+       1,
+       29.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+     },
+     {
+      "id": "east-guest",
+      "label": "East guest room",
+      "bed": [
+       37,
+       1,
+       29
+      ],
+      "stance": [
+       36.5,
+       1,
+       29.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+     }
+    ]
+   },
+   "rooms": [
+    {
+     "id": "west-guest",
+     "label": "West guest room",
+     "bed": [
+      1957,
+      9,
+      7276
+     ],
+     "stance": [
+      1957.5,
+      9,
+      7277.5
+     ],
+     "variant": "wanderer-quilt",
+     "rotation": 3
+    },
+    {
+     "id": "mid-guest",
+     "label": "Middle guest room",
+     "bed": [
+      1956,
+      9,
+      7267
+     ],
+     "stance": [
+      1956.5,
+      9,
+      7268.5
+     ],
+     "variant": "wanderer-quilt",
+     "rotation": 3
+    },
+    {
+     "id": "east-guest",
+     "label": "East guest room",
+     "bed": [
+      1956,
+      9,
+      7257
+     ],
+     "stance": [
+      1956.5,
+      9,
+      7258.5
+     ],
+     "variant": "wanderer-quilt",
+     "rotation": 3
+    }
+   ]
+  }
+ },
+ "role": {
+  "key": "snowhaven",
+  "canonicalId": "r1:inn:snow:large:003",
+  "sourceVersion": "6fe9b5b76699ef6a99d51f480d2fb9cebc0235ed5e42049102b55f0bfa79be19",
+  "turns": 3,
+  "settlement": "town",
+  "placementContractSha256": "4a776a1be309ab0c897b95cb54c0eb43d75f417e8c6b9afcd5c763ca46608b9a",
+  "extents": {
+   "x": 44,
+   "z": 36
+  },
+  "label": "Snowhaven Driftcourt Inn",
+  "building": "Snowhaven Driftcourt Inn",
+  "displayName": "Snowhaven Driftcourt Inn Innkeeper",
+  "occupation": "innkeeper",
+  "floor": 4,
+  "publicCell": [
+   19,
+   1,
+   4
+  ],
+  "route": [
+   [
+    20,
+    1,
+    6
+   ],
+   [
+    19,
+    1,
+    6
+   ]
+  ],
+  "publicShift": 0,
+  "fixture": {
+   "at": [
+    19,
+    1,
+    5
+   ],
+   "asset": "pack5:086",
+   "orientation": 0,
+   "variant": "ledger-service"
+  },
+  "intents": {
+   "travel": [
+    "walk-to-guest-reception",
+    "walk-to-arrival-hall"
+   ],
+   "rest": [
+    "staff-guest-reception",
+    "attend-arrival-hall"
+   ]
+  },
+  "rooms": [
+   {
+    "id": "west-guest",
+    "label": "West guest room",
+    "bed": [
+     18,
+     1,
+     30
+    ],
+    "stance": [
+     17.5,
+     1,
+     30.5
+    ],
+    "variant": "wanderer-quilt",
+    "rotation": 0
+   },
+   {
+    "id": "mid-guest",
+    "label": "Middle guest room",
+    "bed": [
+     27,
+     1,
+     29
+    ],
+    "stance": [
+     26.5,
+     1,
+     29.5
+    ],
+    "variant": "wanderer-quilt",
+    "rotation": 0
+   },
+   {
+    "id": "east-guest",
+    "label": "East guest room",
+    "bed": [
+     37,
+     1,
+     29
+    ],
+    "stance": [
+     36.5,
+     1,
+     29.5
+    ],
+    "variant": "wanderer-quilt",
+    "rotation": 0
+   }
+  ]
+ },
+ "steps": [
+  {
+   "message": "exact sealed inn, paved street, desk and guest beds opened by the installed game",
+   "seconds": 20.688
+  },
+  {
+   "message": "the guest walked from the paved road through the front door toward the desk",
+   "seconds": 25.922
+  },
+  {
+   "message": "the innkeeper worked a whole shift and rented the west guest room for 120 coins",
+   "seconds": 35.526
+  },
+  {
+   "message": "the guest walked on, was refused in the middle guest room, and rested once in the paid room",
+   "seconds": 49.419
+  },
+  {
+   "message": "the normal Settings Save kept the payment, the used stay and the innkeeper",
+   "seconds": 55.956
+  },
+  {
+   "message": "a separate offline start recovered the same innkeeper, payment, used stay, desk, beds and road",
+   "seconds": 66.387
+  }
+ ],
+ "errors": [],
+ "pictures": {
+  "exterior.png": {
+   "frame": 47,
+   "n": 4,
+   "reason": "capture-for-review",
+   "drawnInView": 2,
+   "pack5Pending": 0
+  },
+  "counter.png": {
+   "frame": 760,
+   "n": 4,
+   "reason": "capture-for-review",
+   "drawnInView": 3,
+   "pack5Pending": 0
+  },
+  "interior.png": {
+   "frame": 1564,
+   "n": 4,
+   "reason": "capture-for-review",
+   "drawnInView": 4,
+   "pack5Pending": 0
+  },
+  "cold-counter.png": {
+   "frame": 74,
+   "n": 4,
+   "reason": "capture-for-review",
+   "drawnInView": 3,
+   "pack5Pending": 0
+  }
+ },
+ "candidateOnly": true,
+ "installed": true,
+ "admitted": false,
+ "warmOwners": {
+  "receipt": {
+   "placementSha256": "87bf02e6848d77a6414e5c8be5f28303b1a4684ef7c27c1d3eda2a6e6af6988b",
+   "pavedStageSha256": "1b4e2a4ba71966d9c29a22228c9a9272fbdd3fc824c56bc8267cab840bcd8432",
+   "plots": [
+    {
+     "canonicalId": "r1:inn:snow:large:003",
+     "sourceVersion": "6fe9b5b76699ef6a99d51f480d2fb9cebc0235ed5e42049102b55f0bfa79be19",
+     "origin": [
+      1927,
+      8,
+      7251
+     ],
+     "turns": 3
+    }
+   ]
+  },
+  "road": [
+   71,
+   71,
+   71
+  ],
+  "desk": {
+   "symbolicId": "pack5:086",
+   "anchor": [
+    1932,
+    9,
+    7275
+   ],
+   "rotation": 3,
+   "variant": "ledger-service"
+  },
+  "beds": [
+   {
+    "symbolicId": "pack5:082",
+    "anchor": [
+     1957,
+     9,
+     7276
+    ],
+    "rotation": 3,
+    "variant": "wanderer-quilt"
+   },
+   {
+    "symbolicId": "pack5:082",
+    "anchor": [
+     1956,
+     9,
+     7267
+    ],
+    "rotation": 3,
+    "variant": "wanderer-quilt"
+   },
+   {
+    "symbolicId": "pack5:082",
+    "anchor": [
+     1956,
+     9,
+     7257
+    ],
+    "rotation": 3,
+    "variant": "wanderer-quilt"
+   }
+  ],
+  "banks": {
+   "base": "e76e275d2d5cc06e89de636f06921720066249f9f0cc8c343846def38b317309",
+   "profile": "27a808878a747f3082d73eda7968eaeb23ab5700189f8dd31df1b6e6b1ec691a",
+   "pack2": "a66df10b813b9b270961f65878dab0a49935074c11cad171839dfa65280a8daf",
+   "manual14": "d1a5a5f8f2a3fe966ae465e74135be9d54a4e7136626662baeb5c46aa80173f8",
+   "pack5": "5b4cb76aabc5bc4a7bb7945bdc9ecaf0092917398dc27bcd0cc87a87c43f1f1b",
+   "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+  }
+ },
+ "exterior": "4a7e1271d2e4028bc436f6cffa5118f26ccc7f52ad31bf7a8e47229970ef9bfe",
+ "walkedIn": {
+  "stops": 11,
+  "reached": {
+   "x": 1931.505453294091,
+   "z": 7272.603904073737,
+   "feet": 9.000626787391976,
+   "yaw": -3.089179850189988,
+   "seed": 27051,
+   "creative": false,
+   "onGround": true
+  }
+ },
+ "shift": [
+  {
+   "intent": "staff-guest-reception",
+   "position": [
+    1933.5,
+    9,
+    7275.4020088888865
+   ],
+   "seconds": 14.403
+  },
+  {
+   "intent": "attend-arrival-hall",
+   "position": [
+    1933.5,
+    9,
+    7274.615099496296
+   ],
+   "seconds": 16.209
+  },
+  {
+   "intent": "staff-guest-reception",
+   "position": [
+    1933.5,
+    9,
+    7275.39676231743
+   ],
+   "seconds": 21.676
+  }
+ ],
+ "walkedToDesk": {
+  "stops": 2,
+  "reached": {
+   "x": 1931.5001257869544,
+   "z": 7275.429414955307,
+   "feet": 9.000626787391976,
+   "yaw": -0.0017820605157760634,
+   "seed": 27051,
+   "creative": false,
+   "onGround": true
+  }
+ },
+ "innkeeper": {
+  "id": "civ:surface-v1:27051:2:9:snowhaven:innkeeper",
+  "registrationRevision": 1,
+  "placementRevision": 1,
+  "intent": "staff-guest-reception",
+  "restored": false,
+  "actor": {
+   "id": "mob-kvf-1",
+   "position": [
+    1933.5,
+    9,
+    7275.39676231743
+   ],
+   "state": "idle",
+   "grounded": true
+  }
+ },
+ "publicStance": {
+  "x": 1931.5001257869544,
+  "z": 7275.429414955307,
+  "feet": 9.000626787391976,
+  "yaw": -0.0017820605157760634,
+  "seed": 27051,
+  "creative": false,
+  "onGround": true
+ },
+ "counterSha256": "99684cab127386e3d4b25ef3af66f8b6d8b10c975e016e189dd88e1af0526261",
+ "walkedToOther": {
+  "stops": 10,
+  "reached": {
+   "x": 1956.4574025305246,
+   "z": 7268.408301412975,
+   "feet": 9.000626787391976,
+   "yaw": 0.8141075239627004,
+   "seed": 27051,
+   "creative": false,
+   "onGround": true
+  }
+ },
+ "wrongRoomRefused": true,
+ "walkedToPaid": {
+  "stops": 8,
+  "reached": {
+   "x": 1957.3759997591644,
+   "z": 7277.536557284546,
+   "feet": 9.000626787391976,
+   "yaw": 1.814648978087693,
+   "seed": 27051,
+   "creative": false,
+   "onGround": true
+  }
+ },
+ "repeatRefused": true,
+ "interior": "f11dc3dc2958b718fae1ca2e66b7d32433351d231414309e41dfa463c0d62bee",
+ "saved": "World edits verified and saved",
+ "coldCounterSha256": "7b70983acf3e39050be7c233246f05a47c0334abb983032344d9d32bb481ecb5",
+ "cold": {
+  "originState": "ECONNREFUSED",
+  "ledgerSha256": "5233a08acac02e61a1270d08e954ed7e97afccb78ad6698560fef4f64fc62f62",
+  "workdaySha256": "5b82eefd1f96daab887716b758eec6cbab69ad30e17ca337716b794328c7c24f",
+  "sameWorker": true,
+  "exactOwners": true,
+  "offline": true,
+  "glError": 0,
+  "contextLost": false
+ },
+ "jobReady": true,
+ "verified": true,
+ "custody": {
+  "schema": "mythwrought.prestige-cold-custody.v1",
+  "origin": "http://127.0.0.1:54219",
+  "profileAbsentMs": 1798235473242,
+  "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+  "helperSha256": "0f43185ebcb56490edb87268216603bbe15a5410af28146244b759fc8d801906",
+  "launches": [
+   {
+    "label": "warm",
+    "startedMs": 1798235473687,
+    "requests": [
+     {
+      "requestId": "320C840BD062B55D4CBAC4A1555EB2DB",
+      "method": "GET",
+      "url": "http://127.0.0.1:54219/preboot",
+      "ms": 1798235473695
+     },
+     {
+      "requestId": "58A4C428E1F1DB24D49DDC4F870626E3",
+      "method": "GET",
+      "url": "http://127.0.0.1:54219/?alpha-preview",
+      "ms": 1798235484578
+     }
+    ],
+    "responses": [
+     {
+      "requestId": "320C840BD062B55D4CBAC4A1555EB2DB",
+      "url": "http://127.0.0.1:54219/preboot",
+      "status": 200,
+      "serviceWorker": false,
+      "ms": 1798235473703
+     },
+     {
+      "requestId": "58A4C428E1F1DB24D49DDC4F870626E3",
+      "url": "http://127.0.0.1:54219/?alpha-preview",
+      "status": 200,
+      "serviceWorker": true,
+      "ms": 1798235484581
+     }
+    ],
+    "visits": [
+     {
+      "url": "http://127.0.0.1:54219/preboot",
+      "ms": 1798235473704
+     },
+     {
+      "url": "http://127.0.0.1:54219/?alpha-preview",
+      "ms": 1798235484583
+     }
+    ],
+    "closedMs": 1798235529008,
+    "sessions": [
+     {
+      "name": "Session_13442709076023243",
+      "bytes": 19236,
+      "sha256": "405c0c4fd79751ed1a0fd58059045db7f28584c8c8751f82ed7f428ced06a25f",
+      "createdMs": 1798235476015.2896,
+      "modifiedMs": 1798235528797.5925,
+      "visits": [
+       "http://127.0.0.1:54219/preboot",
+       "http://127.0.0.1:54219/?alpha-preview"
+      ]
+     }
+    ]
+   },
+   {
+    "label": "cold",
+    "startedMs": 1798235529481,
+    "requests": [
+     {
+      "requestId": "229D85107E90FF66FCA0FB544ED8E469",
+      "method": "GET",
+      "url": "http://127.0.0.1:54219/?alpha-preview",
+      "ms": 1798235529489
+     }
+    ],
+    "responses": [
+     {
+      "requestId": "229D85107E90FF66FCA0FB544ED8E469",
+      "url": "http://127.0.0.1:54219/?alpha-preview",
+      "status": 200,
+      "serviceWorker": true,
+      "ms": 1798235529508
+     }
+    ],
+    "visits": [
+     {
+      "url": "http://127.0.0.1:54219/?alpha-preview",
+      "ms": 1798235529510
+     }
+    ],
+    "closedMs": 1798235539435,
+    "sessions": [
+     {
+      "name": "Session_13442709076023243",
+      "bytes": 19236,
+      "sha256": "405c0c4fd79751ed1a0fd58059045db7f28584c8c8751f82ed7f428ced06a25f",
+      "createdMs": 1798235476015.2896,
+      "modifiedMs": 1798235528797.5925,
+      "visits": [
+       "http://127.0.0.1:54219/preboot",
+       "http://127.0.0.1:54219/?alpha-preview"
+      ]
+     },
+     {
+      "name": "Session_13442709131836861",
+      "bytes": 10612,
+      "sha256": "bea69d0c2085504934a91ce0f8cd5164524621728076ba48d30e45b61e12ec5f",
+      "createdMs": 1798235531836.261,
+      "modifiedMs": 1798235539255.3965,
+      "visits": [
+       "http://127.0.0.1:54219/?alpha-preview"
+      ]
+     }
+    ],
+    "historySha256": "46758e5c8c41c37ab8670efc435c5342a5912d08407b76b149f67c90c7526b2e"
+   }
+  ]
+ },
+ "wallSeconds": 66.387
+}
