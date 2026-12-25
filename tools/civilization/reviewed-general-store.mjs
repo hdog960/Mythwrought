@@ -1,26 +1,33 @@
 import assert from 'node:assert/strict';import {createHash} from 'node:crypto';
-import {generalStoreSources,prepareReviewedGeneralStore} from '../../src/civilization/original-general-store.mjs';
+import {generalStoreSources,prepareReviewedGeneralStore,reviewedShopCategory} from '../../src/civilization/original-general-store.mjs';
 import {villagePlacementStageScope,openVillagePlacementStage,consecutiveVillageRoadStages} from '../../src/civilization/placement-stage.mjs';
 import {checkKnownColdCustody} from '../../tests/helpers/civ-prestige-known-cold-custody.mjs';
 import {physicalRegionAt} from '../../src/world-height.mjs';
 const sha=x=>createHash('sha256').update(x).digest('hex'),hash=x=>sha(JSON.stringify(x)),pin=/^[a-f0-9]{64}$/;
 const baseCanonical=raw=>{const v=JSON.parse(raw);return {...v,edits:[...v.edits].sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2]||a[3]-b[3])};};
 export async function verifyReviewedGeneralStore({entry,prefab,sites,artifacts,readArtifact}){
- const source=generalStoreSources.find(s=>s.canonicalId===entry.canonicalId&&s.sourceVersion===entry.sourceVersion);assert(source);assert.deepEqual([entry.biome,entry.role,entry.classes],[source.biome,'shopkeeper',['village']]);assert.equal(hash(entry.placement),source.placementSha256);
- assert.equal(prefab.subject.role,'shopkeeper');assert.equal(prefab.evidence.authoredRole.artifactSha256,source.sourceVersion);
+ const source=generalStoreSources.find(s=>s.canonicalId===entry.canonicalId&&s.sourceVersion===entry.sourceVersion);assert(source);const occupation=source.occupation??'shopkeeper';assert.deepEqual([entry.biome,entry.role,entry.classes],[source.biome,occupation,['village']]);assert.equal(hash(entry.placement),source.placementSha256);
+ assert.equal(prefab.subject.role,occupation);assert.equal(prefab.evidence.authoredRole.artifactSha256,source.sourceVersion);
  assert(sites.length===2&&new Set(sites.map(s=>s.scope.seed)).size===2&&artifacts?.length===2);
  const result=await verifyStoreSites({source,sites,artifacts,readArtifact});
  assert(result.length===8||source.paired&&["cragberry-east-gate","maplebrook-crossway"].includes(source.key)&&result.length===12);return result;
 }
 /** The same checks for one installed site: job readiness only. It approves no catalog entry; that still takes both sites above. */
 export async function verifyReviewedGeneralStoreJob({canonicalId,sourceVersion,site,artifact,readArtifact}){
- const source=generalStoreSources.find(s=>s.canonicalId===canonicalId&&s.sourceVersion===sourceVersion);assert(source);
+ const source=generalStoreSources.find(s=>s.canonicalId===canonicalId&&s.sourceVersion===sourceVersion);assert(source&&canonicalId.split(':')[1]===reviewedShopCategory(source));
  return verifyStoreSites({source,sites:[site],artifacts:[artifact],readArtifact});
 }
-/** The wing one standing customer can see whole: a compact store counts in full, Dunequill by its west reception front. */
-export const storefrontRows=(source,bp)=>source.key==='dunequill-split-souk'?bp.voxels.filter(p=>p.x<=Math.floor(source.extents.x/3)):bp.voxels;
-// Original goods stands beyond the counter and shelves, checked in the warm and the cold world.
-const storageRoles={'maplebrook-crossway':['storage'],'dunequill-split-souk':['display-table','display-crate','dispatch-crate'],'sunveil-exchange':[undefined]};
+/** The wing one standing customer can see whole: a compact shop counts in full, a long one by its west entrance front. */
+export const storefrontRows=(source,bp)=>['dunequill-split-souk','sunquill'].includes(source.key)?bp.voxels.filter(p=>p.x<=Math.floor(source.extents.x/3)):bp.voxels;
+/** A single-door shop's authored walk from just inside the door to its public counter cell. */
+export const customerCourse=source=>source.key==='miragescript'?[...Array.from({length:12},(_,z)=>[10,2,z+1]),[11,2,12]]:
+ ['highcrag-exchange','sunveil-exchange'].includes(source.key)?[[6,2,1],[7,2,1],[8,2,1],[8,2,2]]:[[6,2,1],[6,2,2],[6,2,3],[6,2,4]];
+// Original goods stands, seats and tables beyond the counter and shelves, checked in the warm and the cold world.
+const stands={'pack4:057':170,'pack4:058':171,'pack4:059':172};
+const storageRoles={'maplebrook-crossway':['storage'],'dunequill-split-souk':['display-table','display-crate','dispatch-crate'],'sunveil-exchange':[undefined],
+ miragescript:['protected-manuscript-stock','shaded-reader-seat'],sunquill:['reading-table','reading-bench','archive-stock']};
+const storageCounts={'sunveil-exchange':4,miragescript:5};
+export const storageStands=(source,bp)=>storageRoles[source.key]?bp.voxels.filter(v=>Object.hasOwn(stands,v.material)&&storageRoles[source.key].includes(v.role)):[];
 async function verifyStoreSites({source,sites,artifacts,readArtifact}){
  const read=async k=>{assert.match(k??'',pin);const b=await readArtifact(k);assert(b&&sha(b)===k,'wrong merchant evidence '+k);return Buffer.from(b);},open=async k=>JSON.parse(await read(k));
  const bp=await open(source.sourceVersion),prepared=await prepareReviewedGeneralStore(bp,source.sourceVersion);assert(prepared);const role=prepared.role,result=[];
@@ -50,8 +57,8 @@ async function verifyStoreSites({source,sites,artifacts,readArtifact}){
   // Exact source storage is part of the original shopkeeper contract, not a
   // generic visual claim. Retain physical contacts in warm and cold receipts.
   if(storageRoles[source.key]){
-    const storage=bp.voxels.filter(v=>['pack4:057','pack4:059'].includes(v.material)&&storageRoles[source.key].includes(v.role)).map(v=>({at:offset([v.x,v.y,v.z]),numericId:v.material==='pack4:057'?170:172,orientation:0}));
-    assert.equal(storage.length,source.key==='sunveil-exchange'?4:3);assert.deepEqual(r.storageWarm,storage);assert.deepEqual(r.storageCold,storage);
+    const storage=storageStands(source,bp).map(v=>({at:offset([v.x,v.y,v.z]),numericId:stands[v.material],orientation:0}));
+    assert.equal(storage.length,storageCounts[source.key]??3);assert.deepEqual(r.storageWarm,storage);assert.deepEqual(r.storageCold,storage);
   }
   function worker(w){assert.equal(w.id,workerId);assert.deepEqual([w.registrationRevision,w.placementRevision,w.intent,w.actor?.grounded],[1,1,role.intents.rest[0],true]);assert(w.completedCycles>=1&&Math.hypot(w.actor.position[0]-station[0],w.actor.position[2]-station[2])<=.18&&Math.abs(w.actor.position[1]-station[1])<=.025);}
   function customer(p){assert(p.onGround&&!p.creative&&p.seed===scope.seed&&Math.floor(p.x)===counter[0]&&Math.floor(p.z)===counter[2]&&Math.abs(p.feet-counter[1])<=.025);}
@@ -61,9 +68,11 @@ async function verifyStoreSites({source,sites,artifacts,readArtifact}){
   const trades=receipts.filter(x=>x.request.source==='civ:commerce:action').map(x=>JSON.parse(x.outcome)),restocks=receipts.filter(x=>x.request.source==='civ:commerce:restock').map(x=>JSON.parse(x.outcome));
   assert.deepEqual(trades.map(t=>[t.kind,t.merchantId,t.itemId,t.side,t.quantity,t.totalUnits]),[['adventure-trade',source.canonicalId,source.itemId,'buy',1,120],['adventure-trade',source.canonicalId,source.itemId,'sell',1,80],['adventure-trade',source.canonicalId,source.itemId,'buy',1,120]]);
   assert.deepEqual(r.trades.map(t=>t.actual),trades);for(const t of r.trades)worker(t.worker);
-  assert.equal(restocks.length,2);assert.deepEqual(restocks.map(t=>[t.kind,t.merchantId,t.itemId,t.quantity]),[['adventure-merchant-restock',source.canonicalId,source.itemId,8],['adventure-merchant-restock',source.canonicalId,source.itemId,1]]);
-  const refill=r.refills[0],movement=r.restockMovement;assert.equal(r.refills.length,1);worker(refill.worker);assert.deepEqual([refill.merchantId,refill.priorCycle,refill.cycle,refill.stock,refill.worker.completedCycles],[source.canonicalId,restocks[0].cycle,restocks[1].cycle,8,restocks[1].cycle]);assert(refill.cycle>refill.priorCycle);
-  assert.deepEqual([state.merchantAccount.wallet,state.merchantAccount.funds,state.merchantAccount.stock,state.merchantAccount.revision,state.merchantAccount.lastSupplyCycle,state.inventory.stock],[840,1160,8,5,refill.cycle,{[source.itemId]:1}]);
+  // A daily shop fills to eight and is topped back up; a workday shop receives one lot for each finished workday.
+  assert.equal(restocks.length,2);const daily=source.dailyTopUp??true,[c1,c2]=restocks.map(t=>t.cycle),left=daily?8:c2-1;
+  assert.deepEqual(restocks.map(t=>[t.kind,t.merchantId,t.itemId,t.quantity]),[['adventure-merchant-restock',source.canonicalId,source.itemId,daily?8:c1],['adventure-merchant-restock',source.canonicalId,source.itemId,daily?1:c2-c1]]);
+  const refill=r.refills[0],movement=r.restockMovement;assert.equal(r.refills.length,1);worker(refill.worker);assert.deepEqual([refill.merchantId,refill.priorCycle,refill.cycle,refill.stock,refill.worker.completedCycles],[source.canonicalId,c1,c2,left,c2]);assert(refill.cycle>refill.priorCycle);
+  assert.deepEqual([state.merchantAccount.wallet,state.merchantAccount.funds,state.merchantAccount.stock,state.merchantAccount.revision,state.merchantAccount.lastSupplyCycle,state.inventory.stock],[840,1160,left,5,refill.cycle,{[source.itemId]:1}]);
   assert(movement.walk.completed.length===2&&movement.back.completed.length===2&&movement.off.available===false&&movement.off.w.id===workerId&&movement.off.w.completedCycles>=refill.cycle&&movement.off.p.onGround&&!movement.off.p.creative);
   const departure=movement.walk.completed.at(-1).reached;assert(Math.floor(departure.x)!==counter[0]&&departure.onGround&&!departure.creative);customer(movement.back.completed.at(-1).reached);
   assert.deepEqual([r.saved,r.originClosed,r.warm.ledgerSha256,r.cold.ledgerSha256,r.cold.fromServiceWorker,r.cold.glError,r.cold.contextLost],[ 'World edits verified and saved','ECONNREFUSED',a.ledgerSha256,a.ledgerSha256,true,0,false]);assert(r.cold.startedMs>r.warm.closedMs);

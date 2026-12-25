@@ -50,13 +50,17 @@ export const reviewedGeneralStoreWares=Object.freeze([
  Object.freeze({canonicalId:'r2:general-store:desert:small:01',policy:'adventure:ad6:sunveil-exchange-daily-v1',item:sunbarterWesternProduceWare.item,capacity:8,dailyTopUp:true}),
  Object.freeze({canonicalId:'r2:general-store:desert:small:02',policy:'adventure:ad6:dunequill-split-souk-daily-v1',item:sunbarterWesternProduceWare.item,capacity:8,dailyTopUp:true})
 ]);
-// Each original shop or stall owns its workday stock. Both bookshops have travel shelves.
+// Each original shop or stall owns its workday stock. Every Desert bookshop sells the travel volume.
 export const originalShopWares = Object.freeze([
   Object.freeze({ canonicalId: 'r2:bookshop:desert:medium:04', policy: 'adventure:ad6:ochreprint-workday-v1',
     item: desertTravelVolume, capacity: 8 }),
   Object.freeze({ canonicalId: 'r2:jeweler:desert:medium:04', policy: 'adventure:ad6:ochrefacet-workday-v1',
     item: Object.freeze({ id: 'artifice:material:desert-bead-strand', name: 'Desert Bead Strand', stackMax: 16 }), capacity: 8 }),
   Object.freeze({ canonicalId: 'r2:bookshop:desert:large:03', policy: 'adventure:ad6:duneleaf-workday-v1',
+    item: desertTravelVolume, capacity: 8 }),
+  Object.freeze({ canonicalId: 'r2:bookshop:desert:small:01', policy: 'adventure:ad6:miragescript-workday-v1',
+    item: desertTravelVolume, capacity: 8 }),
+  Object.freeze({ canonicalId: 'r2:bookshop:desert:small:04', policy: 'adventure:ad6:sunquill-workday-v1',
     item: desertTravelVolume, capacity: 8 }),
   Object.freeze({ canonicalId: 'r2:jeweler:desert:large:03', policy: 'adventure:ad6:brassscarab-workday-v1',
     item: Object.freeze({ id: 'artifice:material:desert-scarab-ornament', name: 'Desert Scarab Ornament', stackMax: 16 }), capacity: 8 }),

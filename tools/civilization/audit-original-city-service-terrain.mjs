@@ -7,6 +7,7 @@ import {projectMountainMerchantFootprint} from '../../src/civilization/mountain-
 import {claimedColumns} from './plan-initial-prestige-frontage.mjs';
 import {generalStoreSources,prepareReviewedGeneralStore,reviewedGeneralStorePlacement} from '../../src/civilization/original-general-store.mjs';
 import {reviewedGeneralStoreStreet} from '../../src/civilization/ordinary-reviewed-general-store.mjs';
+import {customerCourse} from './reviewed-general-store.mjs';
 import {institutionRoadIntermediatesClear,hasAdjacentPavedFrontage} from './rank-local-road-outlets.mjs';
 import {civicVillageStreet} from '../../src/civilization/original-civic-hall.mjs';
 import {prepareOrdinaryInstitutionHill,prepareOrdinaryMerchantHill,chooseMerchantHillBase,ordinaryTheaterHillDoorLanes,supportsOrdinaryInstitutionHillSite,supportsOrdinaryInstitutionHillBiome,readOrdinaryInstitutionHillTreeProbe,readOrdinaryInstitutionHillTreeProbes,ordinaryInstitutionHillCenters} from '../../src/civilization/ordinary-theater-hill.mjs';
@@ -998,7 +999,7 @@ for (const canonicalId of ids) {
         const workplaceRefusals=[],[workday]=inspectVillageWorkplaces(cold,[plot],[general.role],{onRefusal:r=>workplaceRefusals.push(r)});
         if(!workday?.publicCell){await writeFile(output+'.'+canonicalId.replaceAll(':','-')+'.unaccepted-merchant-workplace-diagnostic.json',JSON.stringify({authority:false,scope:stage.scope,plot,placement:stage.record,workplaceRefusals})+'\n',{flag:'wx'});}
         assert(workday?.publicCell,JSON.stringify({reason:'Mounted merchant workplace and exact fixtures/route refused',workplaceRefusals}));
-        const transform=tradePlacementTransform(blueprint,plan),locals=generalSource.paired?.publicCourses.map(c=>c.route)??[['highcrag-exchange','sunveil-exchange'].includes(generalSource.key)?[[6,2,1],[7,2,1],[8,2,1],[8,2,2]]:[[6,2,1],[6,2,2],[6,2,3],[6,2,4]]];
+        const transform=tradePlacementTransform(blueprint,plan),locals=generalSource.paired?.publicCourses.map(c=>c.route)??[customerCourse(generalSource)];
         const publicCourses=locals.map(local=>{
           let course=local.map(at=>{const [x,feet,z]=transform(at);return {x,feet,z};});
           if(generalSource.paired){
@@ -1009,7 +1010,7 @@ for (const canonicalId of ids) {
           const forward=traverseRetainedDescent(cold,course),reverse=traverseRetainedDescent(cold,course.toReversed());assert(forward.ok&&reverse.ok,JSON.stringify({reason:'Mounted public source corridor refused',forward,reverse}));return{forward,reverse,...(generalSource.paired&&{course})};
         });
         if(generalSource.paired)assert(plan.entrances.every(e=>hasWalkableSettlementEntrance(cold,candidate,e)),'Both exact original paired leaves must have real access');
-        interiors={role:'shopkeeper',nativeWorkday:{route:workday.route,publicCell:workday.publicCell,fixtures:general.role.fixtures,sourceOwnedUpper:general.skip,lanternMoves:general.moves,lanternSupports:general.supports},publicCourse:publicCourses[0],...(generalSource.paired&&{pairedPublicCourses:publicCourses})};
+        interiors={role:general.role.occupation,nativeWorkday:{route:workday.route,publicCell:workday.publicCell,fixtures:general.role.fixtures,sourceOwnedUpper:general.skip,lanternMoves:general.moves,lanternSupports:general.supports},publicCourse:publicCourses[0],...(generalSource.paired&&{pairedPublicCourses:publicCourses})};
       } else if (isOriginalModuleBlueprint(blueprint)) interiors = verifyOriginalModuleNavigation(cold, blueprint, plan);
       else if (Array.isArray(blueprint.voxels)) {
         const at = tradePlacementTransform(blueprint, plan);

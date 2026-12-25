@@ -11,7 +11,7 @@ import {openVillageWorkplaces} from './desert-village-workplaces.mjs';
 import {deliveryStockForPolicy} from '../age-of-discovery/commerce-settlement.mjs';
 import {redwashTerms} from './redwash-stock-commerce.mjs';
 import {openWorkdaySettlementCommerce} from './stock-settlement-commerce.mjs';
-import {generalStoreSources,prepareReviewedGeneralStore} from './original-general-store.mjs';
+import {generalStoreSources,prepareReviewedGeneralStore,reviewedShopCategory} from './original-general-store.mjs';
 const hash=async value=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(value)))),n=>n.toString(16).padStart(2,'0')).join('');
 const validPin=v=>/^[a-f0-9]{64}$/.test(v??'');
 export const reviewedGeneralStoreSourceForPlot=plot=>generalStoreSources.find(s=>s.canonicalId===plot?.canonicalId&&s.sourceVersion===plot.sourceVersion&&plot.turns===0);
@@ -22,7 +22,7 @@ export function reviewedGeneralStoreStreet(world,scope,plot,roads){
  if(source.paired)return pairedReviewedStoreStreet(world,scope,plot,roads,source);
  const [seed,rx,rz]=scope.site.split(':').slice(2).map(Number),inside=(x,z)=>settlementRegionContains(rx,rz,x,z);
  if(seed!==scope.seed)return false;
- const [sx,sy,sz]=plot.origin.map((n,i)=>n+[6,2,0][i]),start=[sx,sy,sz];if(!inside(sx,sz))return false;
+ const [sx,sy,sz]=plot.origin.map((n,i)=>n+(source.entrance??[6,2,0])[i]),start=[sx,sy,sz];if(!inside(sx,sz))return false;
  const pavers=new Map(),key=p=>p.join(','),dirs=[[1,0],[-1,0],[0,1],[0,-1]];
  for(const row of roads){if(typeof row!=='string'||!/^[-]?\d+,[-]?\d+,[-]?\d+$/.test(row))return false;
   const [x,y,z]=row.split(',').map(Number);if(![x,y,z].every(Number.isSafeInteger)||!inside(x,z))return false;
@@ -52,7 +52,7 @@ export async function readReviewedGeneralStore(world,receipts,roads,catalog,isCu
  const plots=readVillageCohortPlacements(ref,placement.outcome),matches=plots?.filter(candidateSource)??[];if(matches.length!==1)return null;
  const plot=matches[0],source=candidateSource(plot),entry=catalog?.get(plot.canonicalId);
  if(!plots.every(p=>p.canonicalId.split(':')[2]===source.biome)||entry?.canonicalId!==source.canonicalId||entry.sourceVersion!==source.sourceVersion||
-    entry.category!=='general-store'||entry.biome!==source.biome||entry.size!=='small'||!entry.settlements?.includes('village')||await hash(entry.placement)!==source.placementSha256||!isCurrent())return null;
+    entry.category!==reviewedShopCategory(source)||entry.biome!==source.biome||entry.size!=='small'||!entry.settlements?.includes('village')||await hash(entry.placement)!==source.placementSha256||!isCurrent())return null;
  const blueprint=await catalog.loadBlueprint(plot.canonicalId,{settlement:'village',version:plot.sourceVersion}),proof=await prepareReviewedGeneralStore(blueprint,plot.sourceVersion);
  if(!proof||!isCurrent()||!reviewedGeneralStoreStreet(world,scope,plot,roads))return null;
  return {source,plot,role:proof.role};
@@ -65,7 +65,7 @@ export async function openReviewedGeneralStore(ports,receipts,{roads,catalog}){
  const [worker]=await openVillageWorkplaces({...ports,isCurrent},receipts,{biome:source.biome,contracts:[role]});
  if(!worker||!isCurrent())return null;
  const delivery=deliveryStockForPolicy(source.stockPolicyRevision);
- if(delivery?.canonicalId!==source.canonicalId||delivery.itemId!==source.itemId||delivery.capacity!==8||delivery.dailyTopUp!==true)return null;
+ if(delivery?.canonicalId!==source.canonicalId||delivery.itemId!==source.itemId||delivery.capacity!==8||(delivery.dailyTopUp===true)!==(source.dailyTopUp??true))return null;
  const venue=await openWorkdaySettlementCommerce({...ports,isCurrent},receipts,worker,{label:source.building,terms:{...redwashTerms,itemId:delivery.itemId,merchantId:source.canonicalId,
    placementVersion:source.sourceVersion,catalogRevision:'civ:'+source.key+':wares-v1',valuationRevision:'adventure:ad5:'+source.key+'-v1',
    stockPolicyRevision:source.stockPolicyRevision,stockCapacity:8,stock:0}});

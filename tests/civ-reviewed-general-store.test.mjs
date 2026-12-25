@@ -4,12 +4,13 @@ import {generalStoreSources,prepareReviewedGeneralStore} from '../src/civilizati
 import {readReviewedGeneralStore} from '../src/civilization/ordinary-reviewed-general-store.mjs';
 import {reviewedGeneralStoreWares} from '../src/civilization/original-shop-wares.mjs';
 import {deliveryStockForPolicy,merchantRestockQuantity} from '../src/age-of-discovery/commerce-settlement.mjs';
+import {matchesServiceFloor} from '../src/civilization/grounded-service-visit.mjs';
 import {priceQuote} from '../src/age-of-discovery/commerce-quote.mjs';
 import {redwashTerms} from '../src/civilization/redwash-stock-commerce.mjs';
 import {reviewedCurioStackDescriptor,getShopFixture,shopBoxMesh} from '../src/block-packs/pack-5/shop-workshop.mjs';
 import {pack5FloorSupports} from '../src/block-packs/pack-5/fixture.mjs';
 test('exact approved daily goods buy120 sell80 and stock8 only after a new completed shift; no generic source claims',async()=>{
- for(const s of generalStoreSources){const d=deliveryStockForPolicy(s.stockPolicyRevision),ware=reviewedGeneralStoreWares.find(w=>w.canonicalId===s.canonicalId);
+ for(const s of generalStoreSources.filter(s=>!s.category)){const d=deliveryStockForPolicy(s.stockPolicyRevision),ware=reviewedGeneralStoreWares.find(w=>w.canonicalId===s.canonicalId);
   assert.deepEqual(d,{canonicalId:s.canonicalId,itemId:s.itemId,capacity:8,dailyTopUp:true});assert.equal(ware.item.id,s.itemId);
   const terms={...redwashTerms,itemId:d.itemId,merchantId:s.canonicalId,stockCapacity:8,stockPolicyRevision:s.stockPolicyRevision,stock:7,revision:0,quantity:1};
   assert.equal(priceQuote({...terms,side:'buy'},()=>true).unitUnits,120);
@@ -21,6 +22,21 @@ test('exact approved daily goods buy120 sell80 and stock8 only after a new compl
   assert.equal(await prepareReviewedGeneralStore({id:s.canonicalId,category:'general-store',biome:s.biome,size:'small'},s.sourceVersion),null);
  }
  assert.equal(await readReviewedGeneralStore({},null,[],null,()=>false),null);
+});
+test('Desert bookshops keep the existing bookseller stock: one travel volume for each finished workday, never a daily top-up',async()=>{
+ const shops=generalStoreSources.filter(s=>s.category);assert.deepEqual(shops.map(s=>[s.canonicalId,s.category,s.occupation]),[['r2:bookshop:desert:small:01','bookshop','bookseller'],['r2:bookshop:desert:small:04','bookshop','bookseller']]);
+ const existing=deliveryStockForPolicy('adventure:ad6:ochreprint-workday-v1');
+ for(const s of shops){const d=deliveryStockForPolicy(s.stockPolicyRevision);assert.deepEqual(d,{...existing,canonicalId:s.canonicalId});assert.equal(d.itemId,s.itemId);
+  const terms={...redwashTerms,itemId:d.itemId,merchantId:s.canonicalId,stockCapacity:8,stockPolicyRevision:s.stockPolicyRevision,stock:1,revision:0,quantity:1};
+  assert.deepEqual(['buy','sell'].map(side=>priceQuote({...terms,side},()=>true).unitUnits),[120,80]);
+  assert.deepEqual([[0,0,0],[0,0,1],[0,1,2],[3,7,8],[0,8,9]].map(row=>merchantRestockQuantity(terms,...row)),[0,1,1,1,0]);
+  assert.equal(await prepareReviewedGeneralStore({id:s.canonicalId,category:'general-store',biome:s.biome,size:'small'},s.sourceVersion),null);
+ }
+});
+test('a shop floor may join its two authored materials, and still refuses any other',()=>{
+ let floor=59;const world={get:()=>floor},either=[59,{asset:'pack1:005',variant:'lower'}];
+ assert(matchesServiceFloor(world,[1,2,1],either));floor=4;assert(!matchesServiceFloor(world,[1,2,1],either));
+ world.manual14Layer={get:()=>({asset:'pack1:005',variant:'lower'})};assert(matchesServiceFloor(world,[1,2,1],either));assert(!matchesServiceFloor(world,[1,2,1],59));
 });
 test('mixed Festival counter and Curio upper retain both original geometries and real contact at four rotations',()=>{
  const d=reviewedCurioStackDescriptor(true);assert.equal(d.symbolicId,'pack5:086');assert.equal(d.variant,'festival-curio-stack');

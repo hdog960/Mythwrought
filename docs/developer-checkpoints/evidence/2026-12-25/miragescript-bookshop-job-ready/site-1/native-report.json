@@ -1,0 +1,247 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 27193,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:27193:1:0",
+    "classification": "village",
+    "biome": "desert",
+    "center": [
+      1188,
+      10,
+      443
+    ],
+    "radius": 16,
+    "minY": 7,
+    "maxY": 9,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      257,
+      258,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 64,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r2:bookshop:desert:small:01",
+      "sourceVersion": "af8d50ea600398032976077c2277593deb3ed2f04198912d715c1d3a5294374f",
+      "role": "commerce",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 4,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          1163,
+          11,
+          414
+        ],
+        "turns": 0,
+        "foundations": 877,
+        "stageSha256": "6cc0a0170c8e59959fa3122ab2cbd5cc27c80de44456314dd83e1226fd96e2e5",
+        "mountedEntrances": [
+          {
+            "at": [
+              1173,
+              13,
+              414
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "role": "bookseller",
+          "nativeWorkday": {
+            "route": [
+              [
+                1169.5,
+                13,
+                433.5
+              ],
+              [
+                1170.5,
+                13,
+                433.5
+              ],
+              [
+                1171.5,
+                13,
+                433.5
+              ],
+              [
+                1172.5,
+                13,
+                433.5
+              ],
+              [
+                1173.5,
+                13,
+                433.5
+              ],
+              [
+                1173.5,
+                13,
+                432.5
+              ],
+              [
+                1173.5,
+                13,
+                431.5
+              ],
+              [
+                1173.5,
+                13,
+                430.5
+              ],
+              [
+                1173.5,
+                13,
+                429.5
+              ],
+              [
+                1173.5,
+                13,
+                428.5
+              ],
+              [
+                1174.5,
+                13,
+                428.5
+              ]
+            ],
+            "publicCell": [
+              1174,
+              13,
+              426
+            ],
+            "fixtures": [
+              {
+                "at": [
+                  11,
+                  2,
+                  13
+                ],
+                "asset": "pack5:086",
+                "variant": "ledger-service",
+                "orientation": 2,
+                "authoredUse": "service-counter"
+              },
+              {
+                "at": [
+                  11,
+                  2,
+                  4
+                ],
+                "asset": "pack5:087",
+                "variant": "curio-arcade",
+                "orientation": 1,
+                "authoredUse": "display-shelves"
+              },
+              {
+                "at": [
+                  3,
+                  2,
+                  5
+                ],
+                "asset": "pack5:087",
+                "variant": "curio-arcade",
+                "orientation": 3,
+                "authoredUse": "display-shelves"
+              },
+              {
+                "at": [
+                  7,
+                  2,
+                  5
+                ],
+                "asset": "pack5:087",
+                "variant": "curio-arcade",
+                "orientation": 3,
+                "authoredUse": "display-shelves"
+              },
+              {
+                "at": [
+                  3,
+                  2,
+                  9
+                ],
+                "asset": "pack5:087",
+                "variant": "curio-arcade",
+                "orientation": 3,
+                "authoredUse": "display-shelves"
+              },
+              {
+                "at": [
+                  4,
+                  2,
+                  12
+                ],
+                "asset": "pack5:087",
+                "variant": "curio-arcade",
+                "orientation": 3,
+                "authoredUse": "display-shelves"
+              },
+              {
+                "at": [
+                  12,
+                  2,
+                  12
+                ],
+                "asset": "pack5:087",
+                "variant": "curio-arcade",
+                "orientation": 1,
+                "authoredUse": "display-shelves"
+              },
+              {
+                "at": [
+                  18,
+                  2,
+                  19
+                ],
+                "asset": "pack4:035",
+                "numericId": 165,
+                "orientation": 0
+              }
+            ],
+            "sourceOwnedUpper": [],
+            "lanternMoves": [],
+            "lanternSupports": []
+          },
+          "publicCourse": {
+            "forward": {
+              "ok": true,
+              "frames": 173,
+              "reached": 13,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 173,
+              "reached": 13,
+              "reason": null
+            }
+          }
+        },
+        "pavedStageSha256": "9b8e95bcf5267513d9327b10d419f5c775d6d91b88704cb7f9cdf80c9a184fef"
+      }
+    }
+  ],
+  "worldMilliseconds": 11194,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 20146
+}

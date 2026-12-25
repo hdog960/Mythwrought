@@ -1,0 +1,247 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1467945716,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1467945716:4:-2",
+    "classification": "village",
+    "biome": "desert",
+    "center": [
+      3428,
+      9,
+      -1248
+    ],
+    "radius": 16,
+    "minY": 5,
+    "maxY": 9,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      257,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 64,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r2:bookshop:desert:small:01",
+      "sourceVersion": "af8d50ea600398032976077c2277593deb3ed2f04198912d715c1d3a5294374f",
+      "role": "commerce",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 25,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "road": 21,
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          3445,
+          11,
+          -1232
+        ],
+        "turns": 0,
+        "foundations": 798,
+        "stageSha256": "71f43c679fa299cbceeb4a805f32f6ee9f3a4269673aafc21bc5c5b3ad6805c9",
+        "mountedEntrances": [
+          {
+            "at": [
+              3455,
+              13,
+              -1232
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "role": "bookseller",
+          "nativeWorkday": {
+            "route": [
+              [
+                3451.5,
+                13,
+                -1212.5
+              ],
+              [
+                3452.5,
+                13,
+                -1212.5
+              ],
+              [
+                3453.5,
+                13,
+                -1212.5
+              ],
+              [
+                3454.5,
+                13,
+                -1212.5
+              ],
+              [
+                3455.5,
+                13,
+                -1212.5
+              ],
+              [
+                3455.5,
+                13,
+                -1213.5
+              ],
+              [
+                3455.5,
+                13,
+                -1214.5
+              ],
+              [
+                3455.5,
+                13,
+                -1215.5
+              ],
+              [
+                3455.5,
+                13,
+                -1216.5
+              ],
+              [
+                3455.5,
+                13,
+                -1217.5
+              ],
+              [
+                3456.5,
+                13,
+                -1217.5
+              ]
+            ],
+            "publicCell": [
+              3456,
+              13,
+              -1220
+            ],
+            "fixtures": [
+              {
+                "at": [
+                  11,
+                  2,
+                  13
+                ],
+                "asset": "pack5:086",
+                "variant": "ledger-service",
+                "orientation": 2,
+                "authoredUse": "service-counter"
+              },
+              {
+                "at": [
+                  11,
+                  2,
+                  4
+                ],
+                "asset": "pack5:087",
+                "variant": "curio-arcade",
+                "orientation": 1,
+                "authoredUse": "display-shelves"
+              },
+              {
+                "at": [
+                  3,
+                  2,
+                  5
+                ],
+                "asset": "pack5:087",
+                "variant": "curio-arcade",
+                "orientation": 3,
+                "authoredUse": "display-shelves"
+              },
+              {
+                "at": [
+                  7,
+                  2,
+                  5
+                ],
+                "asset": "pack5:087",
+                "variant": "curio-arcade",
+                "orientation": 3,
+                "authoredUse": "display-shelves"
+              },
+              {
+                "at": [
+                  3,
+                  2,
+                  9
+                ],
+                "asset": "pack5:087",
+                "variant": "curio-arcade",
+                "orientation": 3,
+                "authoredUse": "display-shelves"
+              },
+              {
+                "at": [
+                  4,
+                  2,
+                  12
+                ],
+                "asset": "pack5:087",
+                "variant": "curio-arcade",
+                "orientation": 3,
+                "authoredUse": "display-shelves"
+              },
+              {
+                "at": [
+                  12,
+                  2,
+                  12
+                ],
+                "asset": "pack5:087",
+                "variant": "curio-arcade",
+                "orientation": 1,
+                "authoredUse": "display-shelves"
+              },
+              {
+                "at": [
+                  18,
+                  2,
+                  19
+                ],
+                "asset": "pack4:035",
+                "numericId": 165,
+                "orientation": 0
+              }
+            ],
+            "sourceOwnedUpper": [],
+            "lanternMoves": [],
+            "lanternSupports": []
+          },
+          "publicCourse": {
+            "forward": {
+              "ok": true,
+              "frames": 173,
+              "reached": 13,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 173,
+              "reached": 13,
+              "reason": null
+            }
+          }
+        },
+        "pavedStageSha256": "4ab8febbad54d988c504a5d867c72a9f9d59a0dcf7cf967cf003ce6e6033ee19"
+      }
+    }
+  ],
+  "worldMilliseconds": 11506,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 22505
+}

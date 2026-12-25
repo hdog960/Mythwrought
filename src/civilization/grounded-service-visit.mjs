@@ -2,6 +2,8 @@ import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
 import { collides } from '../voxel.mjs';
 
 export function matchesServiceFloor(world, [x, feet, z], floor) {
+  // An authored room may join two floor materials; every point still stands on one of them.
+  if (Array.isArray(floor)) return floor.some(material => matchesServiceFloor(world, [x, feet, z], material));
   const at = [Math.floor(x), Math.ceil(feet) - 1, Math.floor(z)];
   if (typeof floor === 'number') return world.get(...at) === floor;
   if(floor?.asset==='pack5:081'&&floor.variant==='moonwoven-glaze-sandstone-backed')

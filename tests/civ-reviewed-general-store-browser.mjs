@@ -1,9 +1,9 @@
-// One real shopkeeper's day at a registered small general store, in a detached build that its owner has already prepared.
+// One real shopkeeper's or bookseller's day at a registered small shop, in a detached build that its owner has already prepared.
 //   CHROMIUM_EXECUTABLE_PATH=... node tests/civ-reviewed-general-store-browser.mjs MANIFEST_SHA256 PAIR NATIVE_REPORT NEW_OUTPUT [--preflight]
 // Run it from the root of that build. It must already carry a Village row for the store under its pinned placement contract, and the pair must already
 // hold the signed placement and road. This runner adds neither: when one is missing it stops before opening a browser.
 // The customer walks in from the paved road and trades with the clerk (buy, sell, buy), steps aside while the clerk finishes the next workday, and finds the
-// shelf topped up once. After the normal Settings Save the server stops, and a separate offline browser start must recover the same clerk and records.
+// shelf restocked once. After the normal Settings Save the server stops, and a separate offline browser start must recover the same clerk and records.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -12,7 +12,7 @@ import { createServer } from 'node:http';
 import { extname, resolve } from 'node:path';
 import { originalShopWares } from '../src/civilization/original-shop-wares.mjs';
 import { openOrdinaryDesertProduction } from '../src/civilization/ordinary-desert-production.mjs';
-import { generalStoreSources, prepareReviewedGeneralStore } from '../src/civilization/original-general-store.mjs';
+import { generalStoreSources, prepareReviewedGeneralStore, reviewedShopCategory } from '../src/civilization/original-general-store.mjs';
 import { draftVillagePlacementStorage } from '../src/civilization/placement-save-repair.mjs';
 import { consecutiveVillageRoadStages, openVillagePlacementStage, villagePlacementStageScope } from '../src/civilization/placement-stage.mjs';
 import { describeProceduralSettlement } from '../src/civilization/settlement-identity.mjs';
@@ -22,7 +22,7 @@ import { openM2World, planM2WorldChoice } from '../src/manual-biomes/m2-runtime-
 import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { collides } from '../src/voxel.mjs';
 import { physicalRegionAt } from '../src/world-height.mjs';
-import { storefrontRows, verifyReviewedGeneralStoreJob } from '../tools/civilization/reviewed-general-store.mjs';
+import { customerCourse, storageStands, storefrontRows, verifyReviewedGeneralStoreJob } from '../tools/civilization/reviewed-general-store.mjs';
 import { walkStockStopBatch } from './helpers/aetherwilds-stock-walk.mjs';
 import { readOrdinaryPlacementReceipts, readOrdinaryServiceLedger } from './helpers/civ-ordinary-service-ledger.mjs';
 import { readDocumentHistory, retireSavedTab, startColdCustody } from './helpers/civ-prestige-cold-custody.mjs';
@@ -59,7 +59,7 @@ const { role } = await prepareReviewedGeneralStore(blueprint, plot.sourceVersion
 const at = local => local.map((value, axis) => value + plot.origin[axis]), centre = ([x, feet, z]) => [x + .5, feet, z + .5];
 const counter = at(role.publicCell), station = centre(at(role.route.at(-1))), workerId = scope.site + ':' + role.key + ':' + role.occupation;
 const workdayKey = 'mythwrought-civ-' + scope.site + ':' + role.key + '-workday-v1:' + scope.seed;
-const storageCells = blueprint.voxels.filter(row => ['pack4:057', 'pack4:059'].includes(row.material)).map(row => at([row.x, row.y, row.z]));
+const storageCells = storageStands(source, blueprint).map(row => at([row.x, row.y, row.z]));
 const rows = storefrontRows(source, blueprint).map(row => ({ at: at([row.x, row.y, row.z]) })), regions = [...new Set(rows.map(row => physicalRegionAt(...row.at).key))].sort();
 const bank = draftVillagePlacementStorage(scope.seed, paved.staged), { world } = openM2World(bank, planM2WorldChoice(String(scope.seed)));
 mountSettlementConstruction(world, bank, { allowCompactPack1: true, includePack3: true });
@@ -87,8 +87,7 @@ const settle = ([x, feet, z]) => {
   return assert.fail('No ground under the customer at ' + [x, feet, z]);
 };
 // The native report's own doorway-fitted course where it has one; otherwise the authored cells, passing the open leaf inside the same doorway cell.
-const lateral = dx ? 2 : 0, authored = [door.at, ...(accepted.interiors.publicCourse.course ? [] : ['highcrag-exchange', 'sunveil-exchange'].includes(source.key) ? [[6, 2, 1], [7, 2, 1], [8, 2, 1], [8, 2, 2]] :
-  [[6, 2, 1], [6, 2, 2], [6, 2, 3], [6, 2, 4]]).map(at)].map(centre);
+const lateral = dx ? 2 : 0, authored = [door.at, ...customerCourse(source).map(at)].map(centre);
 const course = accepted.interiors.publicCourse.course?.map(({ x, feet, z }) => [x + .5, feet, z + .5]) ?? authored, steps = outside.map(centre).map(settle);
 const shifted = (point, shift) => point.map((value, axis) => axis === lateral ? value + shift : value), shifts = Array.from({ length: 21 }, (_, index) => (index - 10) / 40);
 const passes = shift => shift !== undefined && [steps.at(-1), course[0], course[1]].every(point => !collides(world, ...shifted(point, shift)));
@@ -98,8 +97,11 @@ if (course === authored) {
   for (const index of [0, 1]) course[index] = shifted(course[index], shift);
 }
 steps[steps.length - 1] = shifted(steps.at(-1), course[0][lateral] - door.at[lateral] - .5);
-const walkIn = [...steps, ...course], aside = [1, 2].map(step => [counter[0] + (source.paired ? step : -step), counter[1], counter[2]]);
-assert.ok(aside.every(stands) && course.at(-1).map(Math.floor).join() === counter.join());
+const walkIn = [...steps, ...course], [x0, y0, z0] = counter;
+// Two clear cells away from the counter, never into the doorway, so the clerk can finish the workday.
+const aside = [[[-1, 0], [-2, 0]], [[1, 0], [2, 0]], [[0, -1], [-1, -1]], [[0, 1], [-1, 1]], [[0, -1], [1, -1]], [[0, 1], [1, 1]]].map(pair => pair.map(([ax, az]) => [x0 + ax, y0, z0 + az]))
+  .find(pair => pair.every(cell => stands(cell) && cell.join() !== door.at.join()));
+assert.ok(aside && course.at(-1).map(Math.floor).join() === counter.join());
 // A standing place in front of the door with a clear view of the shop front.
 const target = [door.at[0] + .5, door.at[1] + 1.8, door.at[2] + .5], front = [];
 for (let reach = 8; reach <= 15; reach++) for (let side = -6; side <= 6; side++) {
@@ -130,7 +132,7 @@ await mkdir(out('.'));
 const server = createServer(async (request, response) => {
   try {
     const { pathname } = new URL(request.url, 'http://localhost');
-    if (pathname === '/preboot') return response.writeHead(200, { 'content-type': 'text/html' }).end('<!doctype html><title>General store job</title>');
+    if (pathname === '/preboot') return response.writeHead(200, { 'content-type': 'text/html' }).end('<!doctype html><title>Village shop job</title>');
     const name = '.' + pathname, body = await readFile(pathname === '/' ? 'index.html' : name);
     assert.ok(Object.hasOwn(assets, name) && sha(body) === assets[name]);
     response.writeHead(200, { 'content-type': pathname === '/' ? 'text/html' : types[extname(name)] ?? 'application/octet-stream', 'cache-control': 'no-store' }).end(body);
@@ -188,11 +190,12 @@ async function held() {
     owners: { base: sha(base(read.banks.base[0])), ...Object.fromEntries(Object.entries(read.banks).filter(([owner]) => owner !== 'base' && !unused.includes(owner)).map(([owner, bytes]) => [owner, sha(bytes)])) } } };
 }
 /** The clerk serving a grounded customer at the authored counter. */
-const serving = cycles => wait(({ site, id, intent, station, counter, cycles }) => {
-  const game = window.__mythwroughtTest, w = game?.ordinaryVillageWorkday('shopkeeper', site), p = game?.m5ObservedPose();
+const serving = cycles => wait(({ site, job, id, intent, station, counter, cycles }) => {
+  const game = window.__mythwroughtTest, w = game?.ordinaryVillageWorkday(job, site), p = game?.m5ObservedPose();
   return w?.id === id && w.actor?.grounded && w.intent === intent && w.completedCycles >= cycles && Math.hypot(w.actor.position[0] - station[0], w.actor.position[2] - station[2]) <= .18 &&
     p.onGround && !p.creative && Math.floor(p.x) === counter[0] && Math.floor(p.z) === counter[2] && game.ordinaryVillageAcceptance(site).tradeAvailable && { p, w };
-}, { site: scope.site, id: workerId, intent: role.intents.rest[0], station, counter, cycles }, 900000);
+}, { site: scope.site, job: role.occupation, id: workerId, intent: role.intents.rest[0], station, counter, cycles }, 900000);
+const clerk = () => page.evaluate(([job, site]) => window.__mythwroughtTest.ordinaryVillageWorkday(job, site), [role.occupation, scope.site]);
 const walk = async (stops, pitch = 0) => {
   const result = await walkStockStopBatch(page, stops, pitch);
   assert.ok(!result.blocked, 'The customer could not walk on: ' + JSON.stringify(result.blocked));
@@ -218,7 +221,7 @@ async function trade(side, units) {
   ledger = await readOrdinaryServiceLedger(page, scope);
   const actual = JSON.parse(JSON.parse(ledger).receipts.filter(row => row.request.source === 'civ:commerce:action').at(-1).outcome);
   assert.deepEqual([actual.merchantId, actual.itemId, actual.side, actual.quantity, actual.totalUnits], [plot.canonicalId, ware.id, side.toLowerCase(), 1, units]);
-  report.trades.push({ actual, quote, ledgerSha256: sha(ledger), worker: await page.evaluate(site => window.__mythwroughtTest.ordinaryVillageWorkday('shopkeeper', site), scope.site) });
+  report.trades.push({ actual, quote, ledgerSha256: sha(ledger), worker: await clerk() });
 }
 async function shopFront() {
   const [view] = front;
@@ -274,10 +277,10 @@ try {
   step('the clerk finished a real shift and traded ' + ware.name + ': buy 120, sell 80, buy 120');
   const { completedCycles: priorCycle } = report.trades.at(-1).worker;
   report.restockMovement = { walk: await walk(aside.map(centre)) };
-  report.restockMovement.off = await wait(({ site, prior }) => {
-    const game = window.__mythwroughtTest, w = game.ordinaryVillageWorkday('shopkeeper', site);
+  report.restockMovement.off = await wait(({ site, job, prior }) => {
+    const game = window.__mythwroughtTest, w = game.ordinaryVillageWorkday(job, site);
     return w?.completedCycles > prior && w.actor?.grounded && { p: game.m5ObservedPose(), w, available: game.ordinaryVillageAcceptance(site).tradeAvailable };
-  }, { site: scope.site, prior: priorCycle }, 900000);
+  }, { site: scope.site, job: role.occupation, prior: priorCycle }, 900000);
   report.restockMovement.back = await walk([centre(aside[0]), centre(counter)]);
   await serving(priorCycle + 1);
   await openTrade();
@@ -287,11 +290,11 @@ try {
     const { receipts, state } = JSON.parse(ledger), last = receipts.at(-1);
     if (last.request.source === 'civ:commerce:restock') { restock = JSON.parse(last.outcome); account = JSON.parse(state).merchantAccount; }
   }
-  assert.ok(restock, 'No daily top-up arrived');
+  assert.ok(restock, 'No restock arrived after the next workday');
   await panel().getByRole('button', { name: 'Close', exact: true }).tap();
   report.refills.push({ merchantId: restock.merchantId, cycle: restock.cycle, priorCycle, stock: account.stock,
-    worker: await page.evaluate(site => window.__mythwroughtTest.ordinaryVillageWorkday('shopkeeper', site), scope.site), ledgerSha256: sha(ledger) });
-  step('the next finished workday topped the shelf back up to ' + account.stock);
+    worker: await clerk(), ledgerSha256: sha(ledger) });
+  step('the next finished workday restocked ' + restock.quantity + ', leaving ' + account.stock + ' on the shelf');
 
   await page.locator('#menu').tap();
   if (await page.locator('#advancedMenu').getAttribute('open') === null) await page.locator('#advancedMenu summary').first().tap();
@@ -338,8 +341,8 @@ try {
 } catch (error) {
   report.failure = String(error?.stack ?? error);
   if (page && !page.isClosed()) {
-    report.failureState = await page.evaluate(site => ({ pose: window.__mythwroughtTest?.m5ObservedPose(), clerk: window.__mythwroughtTest?.ordinaryVillageWorkday('shopkeeper', site), status: document.querySelector('#status')?.textContent,
-      dialog: document.querySelector('dialog.stock-commerce-dialog')?.innerText }), scope.site).catch(() => null);
+    report.failureState = await page.evaluate(([job, site]) => ({ pose: window.__mythwroughtTest?.m5ObservedPose(), clerk: window.__mythwroughtTest?.ordinaryVillageWorkday(job, site), status: document.querySelector('#status')?.textContent,
+      dialog: document.querySelector('dialog.stock-commerce-dialog')?.innerText }), [role.occupation, scope.site]).catch(() => null);
     await page.screenshot({ path: out('failure.png') }).catch(() => {});
   }
   throw error;
@@ -362,7 +365,7 @@ await verifyReviewedGeneralStoreJob({ canonicalId: plot.canonicalId, sourceVersi
   site: { scope: { ...scope, classification: 'village', biome: source.biome, turns: 0, placementAuthority: 'ordinary', servicePath: 'ordinary', origin: plot.origin,
     placementSha256: sha(placement), pavingSha256: sha(paving), runtimeDependenciesSha256: manifestSha256 },
   evidence: { bearing: evidence(sha(nativeBytes)), road: evidence(sha(nativeBytes)), gameplay: evidence(pin('report')), settingsSave: evidence(pin('report')), offlineRecovery: evidence(pin('report')) } } });
-const receipt = { schema: 'mythwrought.verified-general-store-job-site.v1', source: plot.canonicalId, version: plot.sourceVersion, contract: source.placementSha256, role: 'shopkeeper', ware: ware.id, scope,
+const receipt = { schema: 'mythwrought.verified-' + reviewedShopCategory(source) + '-job-site.v1', source: plot.canonicalId, version: plot.sourceVersion, contract: source.placementSha256, role: role.occupation, ware: ware.id, scope,
   pins: { pair: sha(pairBytes), native: sha(nativeBytes), manifest: manifestSha256, report: pin('report'), ledger: pin('ledger'), workdays: pin('workdays'), coldAudit: pin('coldAudit'), front: pin('front'), counter: pin('counter'), coldCounter: pin('coldCounter') },
   installedFunctional: true, ordinarySitesVerified: 1, catalogSitesRequired: 2, admitted: false };
 await writeFile(out('job-ready-receipt.json'), JSON.stringify(receipt, null, 2) + '\n');
