@@ -1,0 +1,334 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 167826651,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:167826651:9:8",
+    "classification": "village",
+    "biome": "mountain",
+    "center": [
+      7372,
+      12,
+      6527
+    ],
+    "radius": 16,
+    "minY": 10,
+    "maxY": 16,
+    "bearingSamples": 23,
+    "surfaceMaterials": [
+      502,
+      503,
+      504,
+      505
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 128,
+  "terrainCenter": [
+    7363,
+    6475
+  ],
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r1:bathhouse:mountain:medium:001",
+      "sourceVersion": "89d47ab71697f03c0d70252868aca837b37019b525b030cde303c6670a92baf9",
+      "role": "auxiliary",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 3937,
+      "indexedRefusals": 3937,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "foundation-depth": 996,
+        "plot-surface": 2872,
+        "surface-rise": 69
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          7346,
+          15,
+          6455
+        ],
+        "turns": 0,
+        "foundations": 0,
+        "stageSha256": "97e7ec5c8ba30ffaf1ef9e948dd8fea163f4c961789a3a7adab283e5801f4d0b",
+        "mountedEntrances": [
+          {
+            "at": [
+              7363,
+              16,
+              6456
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "occupation": "bath-attendant",
+          "route": [
+            [
+              7362.5,
+              16,
+              6485.5
+            ],
+            [
+              7361.5,
+              16,
+              6485.5
+            ],
+            [
+              7360.5,
+              16,
+              6485.5
+            ],
+            [
+              7359.5,
+              16,
+              6485.5
+            ],
+            [
+              7358.5,
+              16,
+              6485.5
+            ],
+            [
+              7358.5,
+              16,
+              6484.5
+            ],
+            [
+              7357.5,
+              16,
+              6484.5
+            ],
+            [
+              7356.5,
+              16,
+              6484.5
+            ],
+            [
+              7355.5,
+              16,
+              6484.5
+            ],
+            [
+              7354.5,
+              16,
+              6484.5
+            ],
+            [
+              7353.5,
+              16,
+              6484.5
+            ],
+            [
+              7353.5,
+              16,
+              6483.5
+            ],
+            [
+              7353.5,
+              16,
+              6482.5
+            ],
+            [
+              7353.5,
+              16,
+              6481.5
+            ],
+            [
+              7353.5,
+              16,
+              6480.5
+            ],
+            [
+              7353.5,
+              16,
+              6479.5
+            ],
+            [
+              7353.5,
+              16,
+              6478.5
+            ],
+            [
+              7353.5,
+              16,
+              6477.5
+            ],
+            [
+              7353.5,
+              16,
+              6476.5
+            ],
+            [
+              7353.5,
+              16,
+              6475.5
+            ],
+            [
+              7353.5,
+              16,
+              6474.5
+            ]
+          ],
+          "publicCell": [
+            7352,
+            16,
+            6474
+          ]
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:167826651:9:8",
+            "seed": 167826651,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "village",
+          "plot": {
+            "canonicalId": "r1:bathhouse:mountain:medium:001",
+            "sourceVersion": "89d47ab71697f03c0d70252868aca837b37019b525b030cde303c6670a92baf9",
+            "origin": [
+              7346,
+              15,
+              6455
+            ],
+            "turns": 0
+          },
+          "contractSha256": "55894fcdafbf6b4947978648653d3cec6918d025452d77d90e2c2ce7fd075b82",
+          "placementSha256": "97e7ec5c8ba30ffaf1ef9e948dd8fea163f4c961789a3a7adab283e5801f4d0b",
+          "mountedImageSha256": "d00bdbb68024675de4676cd54628d4fa8668b39ed71812bd919b610808df8420",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                7363,
+                16,
+                6456
+              ],
+              "facing": "north"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": 7363,
+              "feet": 17,
+              "z": 6451
+            },
+            "approachRoadEnd": {
+              "x": 7363,
+              "feet": 17,
+              "z": 6451
+            },
+            "course": [
+              {
+                "x": 7363,
+                "feet": 17,
+                "z": 6451
+              },
+              {
+                "x": 7363.1,
+                "feet": 17,
+                "z": 6451
+              },
+              {
+                "x": 7363.1,
+                "feet": 17,
+                "z": 6452
+              },
+              {
+                "x": 7363.1,
+                "feet": 16,
+                "z": 6453
+              },
+              {
+                "x": 7363.1,
+                "feet": 15,
+                "z": 6454
+              },
+              {
+                "x": 7363.1,
+                "feet": 15,
+                "z": 6455
+              },
+              {
+                "x": 7363.1,
+                "feet": 16,
+                "z": 6456
+              },
+              {
+                "x": 7363,
+                "feet": 16,
+                "z": 6457
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 125,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 106,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "25d0c5d749b17b0d01f48da40e65dd2fe7fc127d36dabd2e2fcd68caf1d474f8"
+        },
+        "institutionRoad": {
+          "end": [
+            7359,
+            17,
+            6451
+          ],
+          "counts": {},
+          "course": [
+            [
+              7363,
+              17,
+              6451
+            ],
+            [
+              7362,
+              17,
+              6451
+            ],
+            [
+              7361,
+              17,
+              6451
+            ],
+            [
+              7360,
+              17,
+              6451
+            ],
+            [
+              7359,
+              17,
+              6451
+            ]
+          ],
+          "retainedStart": null
+        },
+        "pavedStageSha256": "25d0c5d749b17b0d01f48da40e65dd2fe7fc127d36dabd2e2fcd68caf1d474f8"
+      }
+    }
+  ],
+  "hearthEvidenceSha256": "579cdacb1e3383504b3c0ee7d5bda400570ff199bda21ed9792491b144b072a8",
+  "worldMilliseconds": 9814,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 26890
+}

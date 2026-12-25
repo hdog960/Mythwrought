@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261225-alpha-forest-medium-watchtower-catalog';
-const ASSET_RELEASE='20261225-alpha-forest-medium-watchtower-catalog';
+const CACHE_NAME=CACHE_PREFIX+'20261225-alpha-stonefall-job-ready-pristine-brush';
+const ASSET_RELEASE='20261225-alpha-stonefall-job-ready-pristine-brush';
 const SOURCE_ASSETS=[
   "./src/civilization/ordinary-village-butcher.mjs",
   "./src/civilization/original-village-butchers.mjs",
@@ -867,6 +867,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/cloverstead-publican.mjs",
   "./src/civilization/original-regional-inns.mjs",
   "./src/civilization/original-screeledge-bath.mjs",
+  "./src/civilization/original-stonefall-bath.mjs",
   "./src/civilization/original-sunbarter-market.mjs",
   "./src/civilization/original-forest-bathhouses.mjs",
   "./src/civilization/original-thornmere-bath.mjs",

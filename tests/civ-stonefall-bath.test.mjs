@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+import {gunzipSync} from 'node:zlib';
+import {originalStonefallBath as role} from '../src/civilization/original-stonefall-bath.mjs';
+import {deriveStonefallBathRoles} from '../tools/civilization/original-service-workday.mjs';
+import {authorizeOrdinaryInstitutionHill} from '../src/civilization/ordinary-theater-hill.mjs';
+import {verifyReviewedRegisteredBathJobSite} from '../tools/civilization/reviewed-registered-bath-job.mjs';
+import {openVillagePlacementStage} from '../src/civilization/placement-stage.mjs';
+const e=new URL('../docs/developer-checkpoints/evidence/2026-12-25/stonefall-thermarium-job-ready/',import.meta.url),read=n=>readFileSync(new URL(n,e)),sha=b=>createHash('sha256').update(b).digest('hex'),hash=x=>sha(JSON.stringify(x)),native=JSON.parse(read('native.json')),report=JSON.parse(read('report.json')),stock=JSON.parse(read('stock-native-workday.json')).results[0],bp=JSON.parse(read('source.json')),pair=JSON.parse(read('pair.json'));
+test('Stonefall role is native source-bound and only its original Village hill is authorized',async()=>{
+ assert.equal(sha(read('source.json')),role.sourceVersion);assert.equal(hash(stock.placement),role.placementContractSha256);
+ assert.deepEqual(deriveStonefallBathRoles(bp),{staff:'rear-stone-cross-chamber',visitor:'west-step-well-gallery',occupation:'bath-attendant'});
+ const missing=structuredClone(bp);missing.placements=missing.placements.filter(x=>x.purpose!=='stone-cloak-bench');assert.equal(deriveStonefallBathRoles(missing),undefined);
+ const site={id:report.scope.site,classification:'village',biome:'mountain'};assert.ok(await authorizeOrdinaryInstitutionHill(site,bp,stock.placement));for(const changed of [{...site,biome:'snow'},{...site,classification:'town'}])assert.equal(await authorizeOrdinaryInstitutionHill(changed,bp,stock.placement),null);
+ assert.equal(await authorizeOrdinaryInstitutionHill(site,bp,{...stock.placement,maxFoundationDepth:999}),null);
+ assert.equal(await authorizeOrdinaryInstitutionHill(site,missing,stock.placement),null);
+ assert.deepEqual(role.routeOffset,stock.workday.nativeBinding.routeOffset);assert.deepEqual(role.publicCell,stock.workday.nativeBinding.publicCell);
+});
+test('real formerly blocked hill now has exact installed one-site bath workday, visit and cold recovery, not catalog approval',async()=>{
+ const old=JSON.parse(read('prior-refusal.json'));assert(old.results[0].mountedRefusals.some(r=>r.reason.includes('saved-edit')&&r.reason.includes('7363,16,6453')));
+ assert.equal(native.results[0].state,'native-placement');assert.equal(native.productionQualified,false);assert.deepEqual(native.results[0].accepted.origin,[7346,15,6455]);
+ assert(!JSON.parse(gunzipSync(readFileSync(new URL('../assets/civilization/ordinary-desert-production/production-approvals.json.gz',import.meta.url)))).admissions.some(a=>a.canonicalId===role.canonicalId));
+ const store=new Map(),put=b=>{const h=sha(b);store.set(h,b);return h;};for(const f of ['source.json','native.json','pair.json','report.json','private-manifest.json','facade.png','interior.png','exterior.png'])put(read(f));
+ const basis=put(Buffer.from(JSON.stringify({native:[sha(read('native.json'))]}))),pairPin=sha(read('pair.json')),reportPin=sha(read('report.json')),manifest=sha(read('private-manifest.json')),p=openVillagePlacementStage(pair.placement,report.scope).stage;
+ const scope={...report.scope,biome:'mountain',classification:'village',turns:0,origin:report.plot.origin,placementAuthority:'ordinary',servicePath:'ordinary',placementSha256:sha(pair.placement),pavingSha256:sha(pair.paving),baselineSha256:hash(p.before),runtimeDependenciesSha256:manifest};
+ const ev=Object.fromEntries(Object.entries({bearing:pairPin,road:pairPin,gameplay:reportPin,settingsSave:reportPin,offlineRecovery:reportPin}).map(([k,artifactSha256])=>[k,{artifactSha256}]));
+ const params={entry:{canonicalId:role.canonicalId,sourceVersion:role.sourceVersion,role:'bath-attendant',classes:['village'],biome:'mountain',placement:stock.placement},prefab:{evidence:{authoredRole:{artifactSha256:role.sourceVersion},structure:{artifactSha256:basis}}},sites:[{scope,evidence:ev}],readArtifact:async pin=>{assert(store.has(pin));return store.get(pin);}};
+ assert.equal((await verifyReviewedRegisteredBathJobSite(params)).length,6);await assert.rejects(verifyReviewedRegisteredBathJobSite({...params,sites:[{scope:{...scope,seed:123},evidence:ev}]}));
+});

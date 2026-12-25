@@ -422,7 +422,7 @@ function requireOverlayCapacity(layers, added) {
 }
 
 /** Check all source cells before writing the existing detached placement draft. */
-export function applyPreparedSettlementTerrain(world, site, candidates, protection) {
+function planPreparedSettlementTerrain(world, site, candidates, protection) {
   const pending = new Map();
   let fillCount = 0, footprintCutCount = 0, preparedFoundationAir;
   function stage({ at, material }, action, permitted, checked) {
@@ -431,8 +431,8 @@ export function applyPreparedSettlementTerrain(world, site, candidates, protecti
       throw new SettlementLayoutRefusal('Settlement terrain preparation extent changed');
     const observed = checked ?? inspectTerrainPreparationCell(world, at, action, protection);
     if (!observed.ok || observed.material !== material)
-      throw new SettlementLayoutRefusal('Settlement terrain preparation source changed: ' + (observed.reason ?? 'material'));
-    pending.set(key, { at, value: action === 'cut' ? BLOCK.AIR : BLOCK.STONE });
+      throw new SettlementLayoutRefusal('Settlement terrain preparation source changed: ' + (observed.reason ?? 'material')+' '+JSON.stringify({at,action,material,actual:world.get(...at),saved:world.edits.get(key)}));
+    pending.set(key, { at, material, value: action === 'cut' ? BLOCK.AIR : BLOCK.STONE });
   }
   for (const { plan, approaches, entranceCuts = [], footingFills = [], footprintCuts = [],
     footprintBounds, footprintSource, footprintVegetation = false, totalFoundationCells, footingBudget } of candidates) {
@@ -468,10 +468,15 @@ export function applyPreparedSettlementTerrain(world, site, candidates, protecti
       stage(fill, 'fill', plan.foundation.some(row => row.x === x && row.z === z && row.fromY - 1 === y));
     }
   }
-  for (const { at, value } of pending.values()) {
-    if (!world.set(...at, value)) throw new SettlementLayoutRefusal('Settlement terrain preparation write was refused');
-  }
+  return {pending,preparedFoundationAir};
+}
+function commitPreparedSettlementTerrain(world, {pending,preparedFoundationAir}) {
+  for (const {at,material} of pending.values()) if(world.get(...at)!==material)throw new SettlementLayoutRefusal('Settlement terrain preparation target changed after pristine proof');
+  for (const {at,value} of pending.values()) if(!world.set(...at,value))throw new SettlementLayoutRefusal('Settlement terrain preparation write was refused');
   return preparedFoundationAir;
+}
+export function applyPreparedSettlementTerrain(world,site,candidates,protection) {
+  return commitPreparedSettlementTerrain(world,planPreparedSettlementTerrain(world,site,candidates,protection));
 }
 
 export async function prepareSettlementMaterializer({ world, survey, catalog, buildHearthsDoorSuccessor, priorSave }) {
@@ -559,7 +564,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
       const overlay = institution ? originalInstitutionPlacement(blueprint, plan.sourceVersion).overlay :
         buildHearthsDoorSuccessor(blueprint);
       const house = { plan, overlay, approach: approaches[0], approachFill, ...housePositions(overlay, plan) };
-      if (ordinaryInstitutionHill && (institution || ['stable','inn','farm-barn'].includes(blueprint.category))) institutionHillBlueprint = blueprint;
+      if (ordinaryInstitutionHill && (institution || ['stable','inn','farm-barn','bathhouse'].includes(blueprint.category))) institutionHillBlueprint = blueprint;
       if (planned.hillside) hillsideHearth = house;
       positioned.push(house);
     } else {
@@ -675,6 +680,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
             throw new SettlementLayoutRefusal('Snow City bearing write refused');
         }
       }
+      const pristineTerrainPreparation=ordinaryInstitutionHill&&terrainCandidates.length?planPreparedSettlementTerrain(candidateWorld,site,terrainCandidates,layers.pack3===null?{knownEmptyOwners:['pack3']}:undefined):null;
       if(ordinaryTheaterHill||ordinaryInstitutionHill||ordinaryMerchantHill){
         const bank=detachedDrafts.get(candidateWorld), plan=positioned[0].plan;
         const replay=ordinaryMerchantHill?rederiveOrdinaryMerchantHill:ordinaryInstitutionHill?rederiveOrdinaryInstitutionHill:rederiveOrdinaryTheaterHill;
@@ -718,7 +724,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
         }
         if(candidateWorld.edits.size!==size+cave.fills.length)throw new SettlementLayoutRefusal('Unexpected theater cave edits');
       }
-      const otherAir = applyPreparedSettlementTerrain(candidateWorld, site, terrainCandidates,
+      const otherAir = pristineTerrainPreparation?commitPreparedSettlementTerrain(candidateWorld,pristineTerrainPreparation):applyPreparedSettlementTerrain(candidateWorld, site, terrainCandidates,
         layers.pack3 === null ? { knownEmptyOwners: ['pack3'] } : undefined);
       if(otherAir){preparedFoundationAir??=new Set();for(const key of otherAir)preparedFoundationAir.add(key);}
       if (trees && !autoNatural) removeGrove(candidateWorld, proof.record.cells, trees.before, [], new Set(), cleared);

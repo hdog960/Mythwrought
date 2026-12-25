@@ -1,0 +1,198 @@
+{
+  "card": {
+    "id": "r1:bathhouse:mountain:medium:001",
+    "title": "Stonefall Switchback Thermarium",
+    "sourceVersion": "89d47ab71697f03c0d70252868aca837b37019b525b030cde303c6670a92baf9",
+    "rooms": [
+      {
+        "id": "front-stone-dry-vestibule",
+        "min": [
+          2,
+          1,
+          2
+        ],
+        "max": [
+          31,
+          5,
+          10
+        ]
+      },
+      {
+        "id": "west-step-well-gallery",
+        "min": [
+          2,
+          1,
+          11
+        ],
+        "max": [
+          11,
+          5,
+          29
+        ]
+      },
+      {
+        "id": "east-heated-ledger",
+        "min": [
+          23,
+          1,
+          11
+        ],
+        "max": [
+          31,
+          5,
+          29
+        ]
+      },
+      {
+        "id": "rear-stone-cross-chamber",
+        "min": [
+          13,
+          1,
+          25
+        ],
+        "max": [
+          21,
+          5,
+          36
+        ]
+      }
+    ],
+    "portals": [
+      {
+        "from": "outside",
+        "to": "front-stone-dry-vestibule",
+        "at": [
+          17,
+          1,
+          1
+        ],
+        "passable": true,
+        "opening": "two-high-authored-opening"
+      },
+      {
+        "from": "front-stone-dry-vestibule",
+        "to": "west-step-well-gallery",
+        "at": [
+          6,
+          1,
+          10
+        ],
+        "passable": true,
+        "opening": "two-high-authored-opening"
+      },
+      {
+        "from": "front-stone-dry-vestibule",
+        "to": "east-heated-ledger",
+        "at": [
+          27,
+          1,
+          10
+        ],
+        "passable": true,
+        "opening": "two-high-authored-opening"
+      },
+      {
+        "from": "west-step-well-gallery",
+        "to": "rear-stone-cross-chamber",
+        "at": [
+          12,
+          1,
+          26
+        ],
+        "passable": true,
+        "opening": "two-high-authored-opening"
+      },
+      {
+        "from": "rear-stone-cross-chamber",
+        "to": "east-heated-ledger",
+        "at": [
+          22,
+          1,
+          26
+        ],
+        "passable": true,
+        "opening": "two-high-authored-opening"
+      }
+    ],
+    "fixtures": [
+      {
+        "id": 0,
+        "at": [
+          8,
+          1,
+          5
+        ],
+        "asset": "live:wood",
+        "purpose": "dry-thermal-guide",
+        "room": "front-stone-dry-vestibule"
+      },
+      {
+        "id": 1,
+        "at": [
+          25,
+          1,
+          5
+        ],
+        "asset": "live:wood",
+        "purpose": "carved-basin-plan",
+        "room": "front-stone-dry-vestibule"
+      },
+      {
+        "id": 2,
+        "at": [
+          6,
+          1,
+          21
+        ],
+        "asset": "live:wood",
+        "purpose": "inactive-water-gate",
+        "room": "west-step-well-gallery"
+      },
+      {
+        "id": 3,
+        "at": [
+          27,
+          1,
+          22
+        ],
+        "asset": "live:wood",
+        "purpose": "winter-ledger",
+        "room": "east-heated-ledger"
+      },
+      {
+        "id": 4,
+        "at": [
+          17,
+          1,
+          32
+        ],
+        "asset": "live:wood",
+        "purpose": "stone-cloak-bench",
+        "room": "rear-stone-cross-chamber"
+      },
+      {
+        "id": 5,
+        "at": [
+          15,
+          1,
+          5
+        ],
+        "asset": "pack1:006",
+        "purpose": "mountain-carved-tile-sample",
+        "room": "front-stone-dry-vestibule"
+      }
+    ]
+  },
+  "answer": {
+    "staff": "rear-stone-cross-chamber",
+    "visitor": "west-step-well-gallery",
+    "staffFixture": 4,
+    "visitorFixture": 2,
+    "activity": "bath-attendant"
+  },
+  "valid": true,
+  "elapsedMs": 8504,
+  "authority": false,
+  "jobReady": false,
+  "admitted": false
+}

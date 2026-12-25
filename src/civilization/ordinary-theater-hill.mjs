@@ -7,7 +7,8 @@ import {originalRegionalStableShelters} from './original-stable-shelters.mjs';
 import {originalRegionalInns} from './original-regional-inns.mjs';
 import {originalSnowTownGrainBarns} from './original-snow-hearth-workplaces.mjs';
 import {villageButchers} from './original-village-butchers.mjs';
-const exactHearthHillPolicies=()=>[...originalRegionalStableShelters,...originalRegionalInns,...originalSnowTownGrainBarns,...villageButchers].filter(p=>p.placementContractSha256);
+import {originalStonefallBath} from './original-stonefall-bath.mjs';
+const exactHearthHillPolicies=()=>[originalStonefallBath,...originalRegionalStableShelters,...originalRegionalInns,...originalSnowTownGrainBarns,...villageButchers].filter(p=>p.placementContractSha256);
 import {originalInstitutionPlacement} from './original-institution.mjs';
 import {allowsNewAlphaBuilding} from './alpha-building-scope.mjs';
 import {planSnowTreeClearance} from './prestige-snow-bearing.mjs';
@@ -284,7 +285,7 @@ export async function authorizeOrdinaryInstitutionHill(site,blueprint,contract){
  const serialized=js(blueprint), expectedContract=js(contract);
  try{
   const source=JSON.parse(serialized), exactStable=exactHearthHillPolicies().find(p=>p.placementContractSha256&&p.canonicalId===contract.canonicalId&&p.sourceVersion===contract.sourceVersion&&(p.settlement??'village')===site.classification&&p.canonicalId.split(':')[2]===site.biome);
-  if(exactStable){const digest=async s=>[...new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');return source.id===contract.canonicalId&&['stable','inn','farm-barn','butcher'].includes(source.category)&&source.category===exactStable.canonicalId.split(':')[1]&&allowsNewAlphaBuilding(contract)&&await digest(serialized)===contract.sourceVersion&&await digest(expectedContract)===exactStable.placementContractSha256&&serialized===js(blueprint)&&expectedContract===js(contract)?{source:serialized,contract:expectedContract}:null;}
+  if(exactStable){const digest=async s=>[...new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');return source.id===contract.canonicalId&&['stable','inn','farm-barn','butcher','bathhouse'].includes(source.category)&&source.category===exactStable.canonicalId.split(':')[1]&&allowsNewAlphaBuilding(contract)&&await digest(serialized)===contract.sourceVersion&&await digest(expectedContract)===exactStable.placementContractSha256&&serialized===js(blueprint)&&expectedContract===js(contract)?{source:serialized,contract:expectedContract}:null;}
   const gate=deriveOriginalGatehouseGate(source,contract.sourceVersion);
   const lookout=lookoutSources.find(s=>s.canonicalId===source.id&&s.sourceVersion===contract.sourceVersion&&s.biome===site.biome&&s.settlement===site.classification);
   const original=gate||lookout?originalModulePlacement(source,contract.sourceVersion,site.biome):originalInstitutionPlacement(source,contract.sourceVersion).placement;

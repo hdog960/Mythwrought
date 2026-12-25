@@ -24,6 +24,7 @@ import { originalRegionalGrainBarns } from './original-grain-barns.mjs';
 import {regionalLivestockFeedBarns} from './rimecroft-feed-stock.mjs';
 import {openSiteLivestockFeed} from './rimecroft-feed-live.mjs';
 import { originalRegionalInns } from './original-regional-inns.mjs';
+import {originalStonefallBath} from './original-stonefall-bath.mjs';
 import { originalScreeledgeBath } from './original-screeledge-bath.mjs';
 import { hasOriginalSunbarterMarket, openOriginalSunbarterMarketStaff } from './original-sunbarter-market.mjs';
 import { readVillageCohortPlacements } from './placement-stage.mjs';
@@ -507,7 +508,7 @@ async function openOrdinarySettlementRoles(ports, scope, { catalog, readCatalog,
   const originalBarns = [...originalRegionalGrainBarns,...regionalLivestockFeedBarns,...(biome === 'enchanted-forest' ? originalFiberBarns : [])]
     .filter(contract => contract.canonicalId.split(':')[2] === biome);
   const originalInns = originalRegionalInns.filter(contract => contract.canonicalId.split(':')[2] === biome);
-  const originalBaths = biome === 'mountain' ? [originalScreeledgeBath, originalStoneveinBath, originalCragsteamBath] :
+  const originalBaths = biome === 'mountain' ? [originalScreeledgeBath, originalStoneveinBath, originalCragsteamBath, originalStonefallBath] :
     biome === 'enchanted-forest' ? originalForestBathhouses : biome === 'temperate' ? [originalThimblebrookBath, originalWrenstepBath, originalWistermereBath] : [];
   if (!['desert', 'snow'].includes(biome) && !originalBarns.length && !originalInns.length && !originalBaths.length) return null;
   const easternTown = desertTown && scope.site === 'civ:surface-v1:-1247:2:3' &&
