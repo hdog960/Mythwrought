@@ -435,6 +435,7 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
     try {
       const doors=original.pairedDoorOverlay?await readPinnedHearthDoors(original,blueprint,load,overlays):undefined;
       const review=doors?{doorOverlays:{[canonicalId]:doors}}:{};
+      if(canonicalId==="r1:stable:desert:small:001"&&sourceVersion==="a15699127943c77df57ce082540183d7dd000df38649a370c6c4a762c55972ad"){const {fixtureOverlays}=await import('../../assets/civilization/ordinary-desert-production/service-receiving.mjs');const reviewed=fixtureOverlays[canonicalId];check(reviewed?.sourceVersion===sourceVersion,'changed-exact-stable-fixture-receiver');review.fixtureOverlays={[canonicalId]:reviewed};}
       mounted=buildReviewedHearthOverlay(blueprint,sourceVersion,review,buildHearthsDoorSuccessor);
       report.pack5=inspectPack5SourceAdmissibility({...subject,blueprint,expectedPayloadSha256:payloadSha256,mountedOverlay:mounted,expectedOverlaySha256:hash(mounted)});
       if(report.pack5.state==='refused' && report.pack5.issues.some(i=>i.kind==='missing-variant')){
