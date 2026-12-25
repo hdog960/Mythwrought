@@ -7,6 +7,8 @@ import { join } from 'node:path';
 import { WATER_CANDIDATE_ID, waterCell } from '../../src/block-packs/pack-2/water.mjs';
 import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
 import { createManual14SavedBridge } from '../../src/builder-assets/manual14-layer.mjs';
+import {openManual14ExpandedStore} from '../../src/builder-assets/manual14-expanded-store.mjs';
+import {openManual14ConstructionWorldStorage} from '../../src/civilization/manual14-construction-world-storage.mjs';
 import { meshManual14Chunk } from '../../src/builder-assets/manual14-mesh.mjs';
 import { pack3OverlayKey } from '../../src/builder-assets/pack3-live.mjs';
 import { PACK3_RUNTIME_CHUNK_VERTEX_LIMIT } from '../../src/builder-assets/pack3-runtime.mjs';
@@ -111,7 +113,7 @@ export function probeNaturalTradeEntrance(world, source, candidate) {
 
 export function storageForVillageImage(seed, image, storage = memoryStorage()) {
   storage.setItem(SELECTED_SEED_KEY, String(seed));
-  const groups = villagePlacementSaveKeys(seed, { includePack3: Object.hasOwn(image, 'pack3') });
+  const groups = villagePlacementSaveKeys(seed, { includePack3: Object.hasOwn(image, 'pack3'), includeConstructionFence: Object.hasOwn(image, 'constructionFence') });
   for (const [owner, keys] of Object.entries(groups)) keys.forEach((key, index) => {
     if (image[owner][index] !== null) storage.setItem(key, image[owner][index]);
   });
@@ -327,11 +329,11 @@ function inspectOasisShore(world, shore, arrival, waterCells) {
     occluder, unloadedAirborneTurnedWorldSwapAndRevertedEditRefused: true };
 }
 
-export async function inspectSavedVillageStage(record, inspect, { allowCompactPack1 = false } = {}) {
+export async function inspectSavedVillageStage(record, inspect, { allowCompactPack1 = false, resolveManual14Source } = {}) {
   const scope = villagePlacementStageScope(record);
   const { stage } = openVillagePlacementStage(record, scope);
   assert.ok(stage, 'Invalid settlement stage');
-  return inspectVillageImage(stage, inspect, { allowCompactPack1 });
+  return inspectVillageImage(stage, inspect, { allowCompactPack1, resolveManual14Source });
 }
 
 export function inspectSavedVillage(extensionFixture, inspect) {
@@ -341,9 +343,20 @@ export function inspectSavedVillage(extensionFixture, inspect) {
   return inspectVillageImage(stage, inspect);
 }
 
+async function inspectExpandedVillageImage(stage,inspect,storage,{resolveManual14Source,...options}){
+  const {seed,generator,staged}=stage;
+  const expanded=await openManual14ExpandedStore(storage,{seed,generator,resolveSource:resolveManual14Source,hasWriteAuthority:()=>false});
+  assert.equal(expanded.state,'current',expanded.reason??'Expanded construction image must verify');
+  const port=openManual14ConstructionWorldStorage(storage,{seed,generator,constructionFence:staged.constructionFence[0],manual14:staged.manual14});
+  const reopened=openM2World(port,planM2WorldChoice(String(seed)));assert.equal(reopened.source,'primary');
+  mountConstruction(reopened.world,port,{...options,includePack3:Object.hasOwn(staged,'pack3'),expandedManual14Store:expanded});
+  const value=await inspect(reopened.world,staged);
+  assert.deepEqual(readVillagePlacementSave(storage,seed,{includePack3:Object.hasOwn(staged,'pack3'),includeConstructionFence:true}),staged);return value;
+}
 function inspectVillageImage(stage, inspect, constructionOptions = {}) {
   const { seed, staged } = stage;
   const storage = storageForVillageImage(seed, staged);
+  if(staged.constructionFence) return inspectExpandedVillageImage(stage,inspect,storage,constructionOptions);
   const { world } = openM2World(storage, planM2WorldChoice(String(seed)));
   mountConstruction(world, storage, constructionOptions);
   const result = inspect(world, staged);

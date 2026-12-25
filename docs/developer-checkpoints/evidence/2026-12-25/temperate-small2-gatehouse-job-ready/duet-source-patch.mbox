@@ -1,0 +1,971 @@
+From 5cf9871fb2ef709ec771a2d3d3637d0ef39b8bc7 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 25 Dec 2026 10:57:55 +0000
+Subject: [PATCH 1/3] Register Mountain small gatehouse 2 guard and gate (no
+ site yet)
+
+r3:gatehouse:mountain:small:2 @ 50e87314 authors its own guard room,
+through gateway and a south "future movable gate" six lanes wide over its
+own floor. The stock guard and gate derivations accept it unchanged (7-cell
+guard walk, 24 native panels). The Village gatehouse table now allows more
+than one exact source per biome, keeping the existing id order.
+Not job-ready: no native Village pair yet.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ src/civilization/ordinary-gatehouse.mjs       | 21 +++++++++++--------
+ src/civilization/original-gatehouse-gate.mjs  |  8 ++++++-
+ src/civilization/original-gatehouse-guard.mjs |  7 +++++++
+ src/main.mjs                                  |  2 +-
+ tests/civ-forest-gatehouse.test.mjs           |  2 +-
+ tests/civ-mountain-gatehouse.test.mjs         |  2 +-
+ tests/civ-snow-gatehouse.test.mjs             |  2 +-
+ .../audit-original-city-service-terrain.mjs   |  4 ++--
+ 8 files changed, 32 insertions(+), 16 deletions(-)
+
+diff --git a/src/civilization/ordinary-gatehouse.mjs b/src/civilization/ordinary-gatehouse.mjs
+index ae29aae0c..8c1ec09c0 100644
+--- a/src/civilization/ordinary-gatehouse.mjs
++++ b/src/civilization/ordinary-gatehouse.mjs
+@@ -2,17 +2,19 @@ import {inspectCombinedVillagePlacement} from './service-placement.mjs';
+ import {readVillageCohortPlacements} from './placement-stage.mjs';
+ import {VILLAGE_ROAD_PAVING_ID} from './village-road.mjs';
+ import {settlementClassForSite} from './settlement-identity.mjs';
+-import {forestSmallGatehouseGateSource,mountainSmallGatehouseGateSource,openPlacedGatehouseGateActuator,snowSmallGatehouseGateSource,temperateSmallGatehouseGateSource} from './original-gatehouse-gate.mjs';
++import {forestSmallGatehouseGateSource,mountainSmall2GatehouseGateSource,mountainSmallGatehouseGateSource,openPlacedGatehouseGateActuator,snowSmallGatehouseGateSource,temperateSmallGatehouseGateSource} from './original-gatehouse-gate.mjs';
+ import {openPlacedGatehouseGuard} from './original-gatehouse-guard.mjs';
+ 
+-// Exact Village gatehouses by biome; each opens only in a Village of its own biome.
+-const villageGatehouses=Object.freeze({temperate:temperateSmallGatehouseGateSource,mountain:mountainSmallGatehouseGateSource,snow:snowSmallGatehouseGateSource,'enchanted-forest':forestSmallGatehouseGateSource});
+-export const ordinaryGatehouseIds=Object.freeze(Object.values(villageGatehouses).map(({canonicalId})=>canonicalId));
++// Exact Village gatehouses by biome; each opens only in a Village of its own biome. A biome may hold more than one exact source.
++const villageGatehouses=Object.freeze({temperate:[temperateSmallGatehouseGateSource],mountain:[mountainSmallGatehouseGateSource,mountainSmall2GatehouseGateSource],snow:[snowSmallGatehouseGateSource],'enchanted-forest':[forestSmallGatehouseGateSource]});
++export const ordinaryGatehouseIds=Object.freeze([...Object.values(villageGatehouses).map(([first])=>first),
++  ...Object.values(villageGatehouses).flatMap(rest=>rest.slice(1))].map(({canonicalId})=>canonicalId));
++const approvedSource=(catalog,biome,source)=>{const entry=catalog?.get(source.canonicalId);
++  return entry?.sourceVersion===source.sourceVersion&&entry.category==='gatehouse'&&entry.biome===biome&&
++    entry.settlements?.includes('village')&&entry.placement?.orientations?.includes(0);};
+ 
+ export function hasApprovedOrdinaryGatehouse(catalog,biome='temperate') {
+-  const source=villageGatehouses[biome],entry=source&&catalog?.get(source.canonicalId);
+-  return Boolean(source)&&entry?.sourceVersion===source.sourceVersion&&entry.category==='gatehouse'&&entry.biome===biome&&
+-    entry.settlements?.includes('village')&&entry.placement?.orientations?.includes(0);
++  return (villageGatehouses[biome]??[]).some(source=>approvedSource(catalog,biome,source));
+ }
+ 
+ /** Optional service of one already approved exact ordinary Temperate Village
+@@ -26,8 +28,9 @@ export async function openOrdinaryGatehouse(ports,location,catalog,gateSave) {
+   const placed=await inspectCombinedVillagePlacement({indexedDB:ports.indexedDB,identity:scope,isCurrent,includePaving:true});
+   if(!isCurrent()||!placed.paving||placed.placementSha256!==placementSha256||placed.pavedStageSha256!==pavedStageSha256)return null;
+   const plots=readVillageCohortPlacements(placed.receipt.request.evidence,placed.receipt.outcome);
+-  const biome=plots?.[0]?.canonicalId.split(':')[2],source=villageGatehouses[biome];
+-  if(!plots||!source||!hasApprovedOrdinaryGatehouse(catalog,biome)||plots.some(({canonicalId})=>canonicalId.split(':')[2]!==biome))return null;
++  const biome=plots?.[0]?.canonicalId.split(':')[2];
++  const source=(villageGatehouses[biome]??[]).find(s=>approvedSource(catalog,biome,s)&&plots.some(p=>p.canonicalId===s.canonicalId));
++  if(!plots||!source||plots.some(({canonicalId})=>canonicalId.split(':')[2]!==biome))return null;
+   const matches=plots.filter(p=>p.canonicalId===source.canonicalId);
+   if(matches.length!==1||matches[0].sourceVersion!==source.sourceVersion||matches[0].turns!==0)return null;
+   const cells=roads.map(key=>typeof key==='string'&&/^-?\d+,-?\d+,-?\d+$/.test(key)?key.split(',').map(Number):[]);
+diff --git a/src/civilization/original-gatehouse-gate.mjs b/src/civilization/original-gatehouse-gate.mjs
+index 05455abf2..d1ffa59fe 100644
+--- a/src/civilization/original-gatehouse-gate.mjs
++++ b/src/civilization/original-gatehouse-gate.mjs
+@@ -27,8 +27,14 @@ export const forestSmallGatehouseGateSource = Object.freeze({
+   canonicalId: 'r3:gatehouse:enchanted-forest:small:1',
+   sourceVersion: '17049b054e307032349c88e7a715617c919778cdade5cd1aa62b60f8b08eff85',
+ });
++// Builder adcdef73 unified catalog, inspectBlueprint('r3:gatehouse:mountain:small:2'): a second Mountain small gatehouse with its own south
++// movable gate, six lanes wide, and an open north archway.
++export const mountainSmall2GatehouseGateSource = Object.freeze({
++  canonicalId: 'r3:gatehouse:mountain:small:2',
++  sourceVersion: '50e873146f84db6bcc8048bb98197f29f7d600ab895429797f3789e4d4dcb5f1',
++});
+ const gateSources = [temperateSmallGatehouseGateSource, mountainSmallGatehouseGateSource, snowSmallGatehouseGateSource,
+-  forestSmallGatehouseGateSource];
++  forestSmallGatehouseGateSource, mountainSmall2GatehouseGateSource];
+ const isGateSource = (canonicalId, sourceVersion) =>
+   gateSources.some(source => source.canonicalId === canonicalId && source.sourceVersion === sourceVersion);
+ const bearings = ['north', 'east', 'south', 'west'];
+diff --git a/src/civilization/original-gatehouse-guard.mjs b/src/civilization/original-gatehouse-guard.mjs
+index b6f849762..3bd73f64d 100644
+--- a/src/civilization/original-gatehouse-guard.mjs
++++ b/src/civilization/original-gatehouse-guard.mjs
+@@ -35,11 +35,18 @@ export const forestSmallGatehouseGuardSource = Object.freeze({
+   sourceVersion: '17049b054e307032349c88e7a715617c919778cdade5cd1aa62b60f8b08eff85',
+   turns: Object.freeze([0]),
+ });
++// Builder adcdef73 unified catalog, Mountain small gatehouse 2: its own guard room, gateway and guard staffing feature.
++export const mountainSmall2GatehouseGuardSource = Object.freeze({
++  canonicalId: 'r3:gatehouse:mountain:small:2',
++  sourceVersion: '50e873146f84db6bcc8048bb98197f29f7d600ab895429797f3789e4d4dcb5f1',
++  turns: Object.freeze([0]),
++});
+ const guardSources = new Map([
+   ['temperate', { source: temperateSmallGatehouseGuardSource, registryGeneration: 'civ-temperate-gatehouse-guard', habitat: 'meadow' }],
+   ['mountain', { source: mountainSmallGatehouseGuardSource, registryGeneration: 'civ-mountain-gatehouse-guard', habitat: 'mountain' }],
+   ['snow', { source: snowSmallGatehouseGuardSource, registryGeneration: 'civ-snow-gatehouse-guard', habitat: 'snow' }],
+   ['enchanted-forest', { source: forestSmallGatehouseGuardSource, registryGeneration: 'civ-forest-gatehouse-guard', habitat: 'enchanted-forest' }],
++  ['mountain-small-2', { source: mountainSmall2GatehouseGuardSource, registryGeneration: 'civ-mountain-small-2-gatehouse-guard', habitat: 'mountain' }],
+ ]);
+ const guardFor = plot => [...guardSources].find(([, { source }]) => plot?.canonicalId === source.canonicalId);
+ export const gatehouseGuardIntents = Object.freeze({ travel: Object.freeze(['walk-to-guard-room', 'return-to-gateway']),
+diff --git a/src/main.mjs b/src/main.mjs
+index 133ca0b3f..f5f30f539 100644
+--- a/src/main.mjs
++++ b/src/main.mjs
+@@ -1547,7 +1547,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
+               let signal;
+               if(verified){
+                 const production=await readOrdinaryProduction();
+-                if(settlementClassForSite(location.scope.site)==='village'&&['r3:gatehouse:temperate:small:1','r3:gatehouse:mountain:small:1','r3:gatehouse:snow:small:1','r3:gatehouse:enchanted-forest:small:1'].some(id=>production.catalog.get(id)?.settlements?.includes('village'))){
++                if(settlementClassForSite(location.scope.site)==='village'&&['r3:gatehouse:temperate:small:1','r3:gatehouse:mountain:small:1','r3:gatehouse:snow:small:1','r3:gatehouse:enchanted-forest:small:1','r3:gatehouse:mountain:small:2'].some(id=>production.catalog.get(id)?.settlements?.includes('village'))){
+                   const {openOrdinaryGatehouse,withOrdinaryGatehouseGuard}=await import('./civilization/ordinary-gatehouse.mjs');
+                   const gatehouse=await openOrdinaryGatehouse(ports,location,production.catalog,localStorage);
+                   owner=withOrdinaryGatehouseGuard(owner,location.scope,gatehouse);
+diff --git a/tests/civ-forest-gatehouse.test.mjs b/tests/civ-forest-gatehouse.test.mjs
+index 3cf85e11a..f1cf109c5 100644
+--- a/tests/civ-forest-gatehouse.test.mjs
++++ b/tests/civ-forest-gatehouse.test.mjs
+@@ -184,7 +184,7 @@ test('the Forest guard walks between its gateway and guard room, holds each post
+ 
+ test('only an ordinary Forest Village with the exact candidate row opens the guard; the other gatehouses stay as they were', async () => {
+   assert.deepEqual([settlementClassForSite(site), settlementClassForSite(townSite)], ['village', 'town']);
+-  assert.deepEqual(ordinaryGatehouseIds, ['r3:gatehouse:temperate:small:1', 'r3:gatehouse:mountain:small:1', 'r3:gatehouse:snow:small:1', 'r3:gatehouse:enchanted-forest:small:1']);
++  assert.deepEqual(ordinaryGatehouseIds, ['r3:gatehouse:temperate:small:1', 'r3:gatehouse:mountain:small:1', 'r3:gatehouse:snow:small:1', 'r3:gatehouse:enchanted-forest:small:1', 'r3:gatehouse:mountain:small:2']);
+   assert.equal(hasApprovedOrdinaryGatehouse(catalogOf(), 'enchanted-forest'), true);
+   assert.equal(hasApprovedOrdinaryGatehouse(catalogOf(), 'snow'), false);
+   assert.equal(hasApprovedOrdinaryGatehouse(catalogOf(), 'temperate'), false);
+diff --git a/tests/civ-mountain-gatehouse.test.mjs b/tests/civ-mountain-gatehouse.test.mjs
+index 6288c950e..ed9744b02 100644
+--- a/tests/civ-mountain-gatehouse.test.mjs
++++ b/tests/civ-mountain-gatehouse.test.mjs
+@@ -179,7 +179,7 @@ test('the Mountain guard walks between its gateway and guard room, holds each po
+ 
+ test('only an ordinary Mountain Village with the exact candidate row opens the guard; Temperate stays as it was', async () => {
+   assert.deepEqual([settlementClassForSite(site), settlementClassForSite(townSite)], ['village', 'town']);
+-  assert.deepEqual(ordinaryGatehouseIds, ['r3:gatehouse:temperate:small:1', 'r3:gatehouse:mountain:small:1', 'r3:gatehouse:snow:small:1', 'r3:gatehouse:enchanted-forest:small:1']);
++  assert.deepEqual(ordinaryGatehouseIds, ['r3:gatehouse:temperate:small:1', 'r3:gatehouse:mountain:small:1', 'r3:gatehouse:snow:small:1', 'r3:gatehouse:enchanted-forest:small:1', 'r3:gatehouse:mountain:small:2']);
+   assert.equal(hasApprovedOrdinaryGatehouse(catalogOf(), 'mountain'), true);
+   assert.equal(hasApprovedOrdinaryGatehouse(catalogOf(), 'temperate'), false);
+   assert.equal(hasApprovedOrdinaryGatehouse(catalogOf(gatehouse, { ...candidate, biome: 'temperate' }), 'mountain'), false);
+diff --git a/tests/civ-snow-gatehouse.test.mjs b/tests/civ-snow-gatehouse.test.mjs
+index fce59b0a3..0954e39fb 100644
+--- a/tests/civ-snow-gatehouse.test.mjs
++++ b/tests/civ-snow-gatehouse.test.mjs
+@@ -179,7 +179,7 @@ test('the Snow guard walks between its gateway and guard room, holds each post,
+ 
+ test('only an ordinary Snow Village with the exact candidate row opens the guard; Temperate and Mountain stay as they were', async () => {
+   assert.deepEqual([settlementClassForSite(site), settlementClassForSite(townSite)], ['village', 'town']);
+-  assert.deepEqual(ordinaryGatehouseIds, ['r3:gatehouse:temperate:small:1', 'r3:gatehouse:mountain:small:1', 'r3:gatehouse:snow:small:1', 'r3:gatehouse:enchanted-forest:small:1']);
++  assert.deepEqual(ordinaryGatehouseIds, ['r3:gatehouse:temperate:small:1', 'r3:gatehouse:mountain:small:1', 'r3:gatehouse:snow:small:1', 'r3:gatehouse:enchanted-forest:small:1', 'r3:gatehouse:mountain:small:2']);
+   assert.equal(hasApprovedOrdinaryGatehouse(catalogOf(), 'snow'), true);
+   assert.equal(hasApprovedOrdinaryGatehouse(catalogOf(), 'mountain'), false);
+   assert.equal(hasApprovedOrdinaryGatehouse(catalogOf(), 'temperate'), false);
+diff --git a/tools/civilization/audit-original-city-service-terrain.mjs b/tools/civilization/audit-original-city-service-terrain.mjs
+index b97442351..1dfb754d8 100644
+--- a/tools/civilization/audit-original-city-service-terrain.mjs
++++ b/tools/civilization/audit-original-city-service-terrain.mjs
+@@ -198,7 +198,7 @@ assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && se
+   (!(schoolCourses || civicCourse) || classification === 'city' && !(schoolCourses && civicCourse)) &&
+   (!townTradeProbe || !moduleProbe && !serviceReport && !villageHomeOption &&
+     ids.length === 1 && ids[0].startsWith('r2:') && terrainReachFlag) &&
+-  (!moduleProbe || !serviceReport && !homeReport && ids.every(id => /^r3[ab]?:/.test(id))) && (!villageModuleProbe || !townModuleProbe && !institutionProbe && !townTradeProbe && ids.length===1 && ["r3:gatehouse:mountain:small:1","r3:gatehouse:snow:small:1","r3:gatehouse:enchanted-forest:small:1"].includes(ids[0]) && terrainReachFlag && commonTurn===0) &&
++  (!moduleProbe || !serviceReport && !homeReport && ids.every(id => /^r3[ab]?:/.test(id))) && (!villageModuleProbe || !townModuleProbe && !institutionProbe && !townTradeProbe && ids.length===1 && ["r3:gatehouse:mountain:small:1","r3:gatehouse:snow:small:1","r3:gatehouse:enchanted-forest:small:1","r3:gatehouse:mountain:small:2"].includes(ids[0]) && terrainReachFlag && commonTurn===0) &&
+   (!institutionProbe || !townTradeProbe && !moduleProbe && !serviceReport && !homeReport && !(townInstitutionProbe && villageInstitutionProbe) &&
+     ids.length === 1 && ids[0].startsWith('r4:') && terrainReachFlag) &&
+   (!townShelterProbe || shelterReport && sourceStageFlag && terrainReachFlag && !townTradeProbe && !townModuleProbe &&
+@@ -527,7 +527,7 @@ for (const canonicalId of ids) {
+   const tradeShop = ['bookshop', 'jeweler', 'tailor', 'butcher'].includes(entry?.category)||Boolean(generalSource);
+   const classRole = representedSettlementFunctions(classification, [entry?.category])[0];
+   const exactTownLookout=townModuleProbe&&entry?.category==='watchtower'&&requestedTurn===0&&lookoutSources.some(r=>r.canonicalId===canonicalId&&r.sourceVersion===source?.version&&r.biome===site.biome&&r.settlement===classification);
+-  const exactVillageGatehouse=villageModuleProbe && entry?.category==="gatehouse" && requestedTurn===0 && ((canonicalId==="r3:gatehouse:mountain:small:1"&&source?.version==="39e1f0340320a89e1a3b143ac6959374a8318e99260844d49d0a8a59b1346026"&&site.biome==="mountain")||(canonicalId==="r3:gatehouse:snow:small:1"&&source?.version==="8c8335e721881202095d2db11e2caf9d5fd4d757b6198f11c5f06ba410c5cd55"&&site.biome==="snow")||(canonicalId==="r3:gatehouse:enchanted-forest:small:1"&&source?.version==="17049b054e307032349c88e7a715617c919778cdade5cd1aa62b60f8b08eff85"&&site.biome==="enchanted-forest"));
++  const exactVillageGatehouse=villageModuleProbe && entry?.category==="gatehouse" && requestedTurn===0 && ((canonicalId==="r3:gatehouse:mountain:small:1"&&source?.version==="39e1f0340320a89e1a3b143ac6959374a8318e99260844d49d0a8a59b1346026"&&site.biome==="mountain")||(canonicalId==="r3:gatehouse:snow:small:1"&&source?.version==="8c8335e721881202095d2db11e2caf9d5fd4d757b6198f11c5f06ba410c5cd55"&&site.biome==="snow")||(canonicalId==="r3:gatehouse:enchanted-forest:small:1"&&source?.version==="17049b054e307032349c88e7a715617c919778cdade5cd1aa62b60f8b08eff85"&&site.biome==="enchanted-forest")||(canonicalId==="r3:gatehouse:mountain:small:2"&&source?.version==="50e873146f84db6bcc8048bb98197f29f7d600ab895429797f3789e4d4dcb5f1"&&site.biome==="mountain"));
+   const role = exactVillageGatehouse ? 'gatehouse-guard' : exactTownLookout ? 'watchtower-lookout' : auxiliary ? 'auxiliary' : tradeShop ? 'commerce' : classRole ??
+     ((townTradeProbe || institutionProbe) && isSettlementSizeEligible(classification, entry?.size) ?
+       townTradeProbe ? 'optional-trade' : 'optional-institution' : undefined);
+-- 
+2.43.0
+
+
+From 938123176782eb4ab5fab16111ecee6310a880ee Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 25 Dec 2026 11:04:01 +0000
+Subject: [PATCH 2/3] Register Temperate small gatehouse 2 guard and gate
+
+r3:gatehouse:temperate:small:2 @ 55905392 authors its own guard room,
+through gateway and a south "future movable gate" seven lanes wide over its
+own floor; the stock derivations accept it unchanged (8-cell guard walk,
+28 native panels). It joins the Temperate Village list after the admitted
+small 1.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ src/civilization/ordinary-gatehouse.mjs                   | 4 ++--
+ src/civilization/original-gatehouse-gate.mjs              | 8 +++++++-
+ src/civilization/original-gatehouse-guard.mjs             | 7 +++++++
+ src/main.mjs                                              | 2 +-
+ .../civilization/audit-original-city-service-terrain.mjs  | 4 ++--
+ 5 files changed, 19 insertions(+), 6 deletions(-)
+
+diff --git a/src/civilization/ordinary-gatehouse.mjs b/src/civilization/ordinary-gatehouse.mjs
+index 8c1ec09c0..8d40ac8ac 100644
+--- a/src/civilization/ordinary-gatehouse.mjs
++++ b/src/civilization/ordinary-gatehouse.mjs
+@@ -2,11 +2,11 @@ import {inspectCombinedVillagePlacement} from './service-placement.mjs';
+ import {readVillageCohortPlacements} from './placement-stage.mjs';
+ import {VILLAGE_ROAD_PAVING_ID} from './village-road.mjs';
+ import {settlementClassForSite} from './settlement-identity.mjs';
+-import {forestSmallGatehouseGateSource,mountainSmall2GatehouseGateSource,mountainSmallGatehouseGateSource,openPlacedGatehouseGateActuator,snowSmallGatehouseGateSource,temperateSmallGatehouseGateSource} from './original-gatehouse-gate.mjs';
++import {forestSmallGatehouseGateSource,mountainSmall2GatehouseGateSource,mountainSmallGatehouseGateSource,openPlacedGatehouseGateActuator,snowSmallGatehouseGateSource,temperateSmall2GatehouseGateSource,temperateSmallGatehouseGateSource} from './original-gatehouse-gate.mjs';
+ import {openPlacedGatehouseGuard} from './original-gatehouse-guard.mjs';
+ 
+ // Exact Village gatehouses by biome; each opens only in a Village of its own biome. A biome may hold more than one exact source.
+-const villageGatehouses=Object.freeze({temperate:[temperateSmallGatehouseGateSource],mountain:[mountainSmallGatehouseGateSource,mountainSmall2GatehouseGateSource],snow:[snowSmallGatehouseGateSource],'enchanted-forest':[forestSmallGatehouseGateSource]});
++const villageGatehouses=Object.freeze({temperate:[temperateSmallGatehouseGateSource,temperateSmall2GatehouseGateSource],mountain:[mountainSmallGatehouseGateSource,mountainSmall2GatehouseGateSource],snow:[snowSmallGatehouseGateSource],'enchanted-forest':[forestSmallGatehouseGateSource]});
+ export const ordinaryGatehouseIds=Object.freeze([...Object.values(villageGatehouses).map(([first])=>first),
+   ...Object.values(villageGatehouses).flatMap(rest=>rest.slice(1))].map(({canonicalId})=>canonicalId));
+ const approvedSource=(catalog,biome,source)=>{const entry=catalog?.get(source.canonicalId);
+diff --git a/src/civilization/original-gatehouse-gate.mjs b/src/civilization/original-gatehouse-gate.mjs
+index d1ffa59fe..f43fe100e 100644
+--- a/src/civilization/original-gatehouse-gate.mjs
++++ b/src/civilization/original-gatehouse-gate.mjs
+@@ -33,8 +33,14 @@ export const mountainSmall2GatehouseGateSource = Object.freeze({
+   canonicalId: 'r3:gatehouse:mountain:small:2',
+   sourceVersion: '50e873146f84db6bcc8048bb98197f29f7d600ab895429797f3789e4d4dcb5f1',
+ });
++// Builder adcdef73 unified catalog, inspectBlueprint('r3:gatehouse:temperate:small:2'): a second Temperate small gatehouse with its own south
++// movable gate, seven lanes wide, and an open north archway.
++export const temperateSmall2GatehouseGateSource = Object.freeze({
++  canonicalId: 'r3:gatehouse:temperate:small:2',
++  sourceVersion: '5590539233b02e012a3b837d0f30c5aabdef18937d80006814365f2740ef09ca',
++});
+ const gateSources = [temperateSmallGatehouseGateSource, mountainSmallGatehouseGateSource, snowSmallGatehouseGateSource,
+-  forestSmallGatehouseGateSource, mountainSmall2GatehouseGateSource];
++  forestSmallGatehouseGateSource, mountainSmall2GatehouseGateSource, temperateSmall2GatehouseGateSource];
+ const isGateSource = (canonicalId, sourceVersion) =>
+   gateSources.some(source => source.canonicalId === canonicalId && source.sourceVersion === sourceVersion);
+ const bearings = ['north', 'east', 'south', 'west'];
+diff --git a/src/civilization/original-gatehouse-guard.mjs b/src/civilization/original-gatehouse-guard.mjs
+index 3bd73f64d..a5ceb2328 100644
+--- a/src/civilization/original-gatehouse-guard.mjs
++++ b/src/civilization/original-gatehouse-guard.mjs
+@@ -41,11 +41,18 @@ export const mountainSmall2GatehouseGuardSource = Object.freeze({
+   sourceVersion: '50e873146f84db6bcc8048bb98197f29f7d600ab895429797f3789e4d4dcb5f1',
+   turns: Object.freeze([0]),
+ });
++// Builder adcdef73 unified catalog, Temperate small gatehouse 2: its own guard room, gateway and guard staffing feature.
++export const temperateSmall2GatehouseGuardSource = Object.freeze({
++  canonicalId: 'r3:gatehouse:temperate:small:2',
++  sourceVersion: '5590539233b02e012a3b837d0f30c5aabdef18937d80006814365f2740ef09ca',
++  turns: Object.freeze([0]),
++});
+ const guardSources = new Map([
+   ['temperate', { source: temperateSmallGatehouseGuardSource, registryGeneration: 'civ-temperate-gatehouse-guard', habitat: 'meadow' }],
+   ['mountain', { source: mountainSmallGatehouseGuardSource, registryGeneration: 'civ-mountain-gatehouse-guard', habitat: 'mountain' }],
+   ['snow', { source: snowSmallGatehouseGuardSource, registryGeneration: 'civ-snow-gatehouse-guard', habitat: 'snow' }],
+   ['enchanted-forest', { source: forestSmallGatehouseGuardSource, registryGeneration: 'civ-forest-gatehouse-guard', habitat: 'enchanted-forest' }],
++  ['temperate-small-2', { source: temperateSmall2GatehouseGuardSource, registryGeneration: 'civ-temperate-small-2-gatehouse-guard', habitat: 'meadow' }],
+   ['mountain-small-2', { source: mountainSmall2GatehouseGuardSource, registryGeneration: 'civ-mountain-small-2-gatehouse-guard', habitat: 'mountain' }],
+ ]);
+ const guardFor = plot => [...guardSources].find(([, { source }]) => plot?.canonicalId === source.canonicalId);
+diff --git a/src/main.mjs b/src/main.mjs
+index f5f30f539..6e219f9db 100644
+--- a/src/main.mjs
++++ b/src/main.mjs
+@@ -1547,7 +1547,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
+               let signal;
+               if(verified){
+                 const production=await readOrdinaryProduction();
+-                if(settlementClassForSite(location.scope.site)==='village'&&['r3:gatehouse:temperate:small:1','r3:gatehouse:mountain:small:1','r3:gatehouse:snow:small:1','r3:gatehouse:enchanted-forest:small:1','r3:gatehouse:mountain:small:2'].some(id=>production.catalog.get(id)?.settlements?.includes('village'))){
++                if(settlementClassForSite(location.scope.site)==='village'&&['r3:gatehouse:temperate:small:1','r3:gatehouse:mountain:small:1','r3:gatehouse:snow:small:1','r3:gatehouse:enchanted-forest:small:1','r3:gatehouse:mountain:small:2','r3:gatehouse:temperate:small:2'].some(id=>production.catalog.get(id)?.settlements?.includes('village'))){
+                   const {openOrdinaryGatehouse,withOrdinaryGatehouseGuard}=await import('./civilization/ordinary-gatehouse.mjs');
+                   const gatehouse=await openOrdinaryGatehouse(ports,location,production.catalog,localStorage);
+                   owner=withOrdinaryGatehouseGuard(owner,location.scope,gatehouse);
+diff --git a/tools/civilization/audit-original-city-service-terrain.mjs b/tools/civilization/audit-original-city-service-terrain.mjs
+index 1dfb754d8..309314663 100644
+--- a/tools/civilization/audit-original-city-service-terrain.mjs
++++ b/tools/civilization/audit-original-city-service-terrain.mjs
+@@ -198,7 +198,7 @@ assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && se
+   (!(schoolCourses || civicCourse) || classification === 'city' && !(schoolCourses && civicCourse)) &&
+   (!townTradeProbe || !moduleProbe && !serviceReport && !villageHomeOption &&
+     ids.length === 1 && ids[0].startsWith('r2:') && terrainReachFlag) &&
+-  (!moduleProbe || !serviceReport && !homeReport && ids.every(id => /^r3[ab]?:/.test(id))) && (!villageModuleProbe || !townModuleProbe && !institutionProbe && !townTradeProbe && ids.length===1 && ["r3:gatehouse:mountain:small:1","r3:gatehouse:snow:small:1","r3:gatehouse:enchanted-forest:small:1","r3:gatehouse:mountain:small:2"].includes(ids[0]) && terrainReachFlag && commonTurn===0) &&
++  (!moduleProbe || !serviceReport && !homeReport && ids.every(id => /^r3[ab]?:/.test(id))) && (!villageModuleProbe || !townModuleProbe && !institutionProbe && !townTradeProbe && ids.length===1 && ["r3:gatehouse:mountain:small:1","r3:gatehouse:snow:small:1","r3:gatehouse:enchanted-forest:small:1","r3:gatehouse:mountain:small:2","r3:gatehouse:temperate:small:2"].includes(ids[0]) && terrainReachFlag && commonTurn===0) &&
+   (!institutionProbe || !townTradeProbe && !moduleProbe && !serviceReport && !homeReport && !(townInstitutionProbe && villageInstitutionProbe) &&
+     ids.length === 1 && ids[0].startsWith('r4:') && terrainReachFlag) &&
+   (!townShelterProbe || shelterReport && sourceStageFlag && terrainReachFlag && !townTradeProbe && !townModuleProbe &&
+@@ -527,7 +527,7 @@ for (const canonicalId of ids) {
+   const tradeShop = ['bookshop', 'jeweler', 'tailor', 'butcher'].includes(entry?.category)||Boolean(generalSource);
+   const classRole = representedSettlementFunctions(classification, [entry?.category])[0];
+   const exactTownLookout=townModuleProbe&&entry?.category==='watchtower'&&requestedTurn===0&&lookoutSources.some(r=>r.canonicalId===canonicalId&&r.sourceVersion===source?.version&&r.biome===site.biome&&r.settlement===classification);
+-  const exactVillageGatehouse=villageModuleProbe && entry?.category==="gatehouse" && requestedTurn===0 && ((canonicalId==="r3:gatehouse:mountain:small:1"&&source?.version==="39e1f0340320a89e1a3b143ac6959374a8318e99260844d49d0a8a59b1346026"&&site.biome==="mountain")||(canonicalId==="r3:gatehouse:snow:small:1"&&source?.version==="8c8335e721881202095d2db11e2caf9d5fd4d757b6198f11c5f06ba410c5cd55"&&site.biome==="snow")||(canonicalId==="r3:gatehouse:enchanted-forest:small:1"&&source?.version==="17049b054e307032349c88e7a715617c919778cdade5cd1aa62b60f8b08eff85"&&site.biome==="enchanted-forest")||(canonicalId==="r3:gatehouse:mountain:small:2"&&source?.version==="50e873146f84db6bcc8048bb98197f29f7d600ab895429797f3789e4d4dcb5f1"&&site.biome==="mountain"));
++  const exactVillageGatehouse=villageModuleProbe && entry?.category==="gatehouse" && requestedTurn===0 && ((canonicalId==="r3:gatehouse:mountain:small:1"&&source?.version==="39e1f0340320a89e1a3b143ac6959374a8318e99260844d49d0a8a59b1346026"&&site.biome==="mountain")||(canonicalId==="r3:gatehouse:snow:small:1"&&source?.version==="8c8335e721881202095d2db11e2caf9d5fd4d757b6198f11c5f06ba410c5cd55"&&site.biome==="snow")||(canonicalId==="r3:gatehouse:enchanted-forest:small:1"&&source?.version==="17049b054e307032349c88e7a715617c919778cdade5cd1aa62b60f8b08eff85"&&site.biome==="enchanted-forest")||(canonicalId==="r3:gatehouse:mountain:small:2"&&source?.version==="50e873146f84db6bcc8048bb98197f29f7d600ab895429797f3789e4d4dcb5f1"&&site.biome==="mountain")||(canonicalId==="r3:gatehouse:temperate:small:2"&&source?.version==="5590539233b02e012a3b837d0f30c5aabdef18937d80006814365f2740ef09ca"&&site.biome==="temperate"));
+   const role = exactVillageGatehouse ? 'gatehouse-guard' : exactTownLookout ? 'watchtower-lookout' : auxiliary ? 'auxiliary' : tradeShop ? 'commerce' : classRole ??
+     ((townTradeProbe || institutionProbe) && isSettlementSizeEligible(classification, entry?.size) ?
+       townTradeProbe ? 'optional-trade' : 'optional-institution' : undefined);
+-- 
+2.43.0
+
+
+From 14e3d8dbe437389b35d37daecb4dd1ea049d7d58 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 25 Dec 2026 11:04:46 +0000
+Subject: [PATCH 3/3] Test the Temperate and Mountain small 2 gatehouse gates
+ and guards
+
+Exact bytes and Alpha rows; each south gate stands on its own floor
+(7 and 6 lanes, 28 and 24 native panels) and each guard walk is the
+source's own; the stock actuator closes, saves and reopens the Temperate
+gate at its native pair origin and refuses a Town.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ ...29f7d600ab895429797f3789e4d4dcb5f1.json.gz | Bin 0 -> 33011 bytes
+ ...aabdef18937d80006814365f2740ef09ca.json.gz | Bin 0 -> 20071 bytes
+ tests/civ-forest-gatehouse.test.mjs           |   2 +-
+ tests/civ-mountain-gatehouse.test.mjs         |   2 +-
+ tests/civ-small2-gatehouses.test.mjs          |  58 ++++++++++++++++++
+ tests/civ-snow-gatehouse.test.mjs             |   2 +-
+ 6 files changed, 61 insertions(+), 3 deletions(-)
+ create mode 100644 docs/developer-checkpoints/evidence/2026-12-25/gatehouse-mountain-small-2/50e873146f84db6bcc8048bb98197f29f7d600ab895429797f3789e4d4dcb5f1.json.gz
+ create mode 100644 docs/developer-checkpoints/evidence/2026-12-25/gatehouse-temperate-small-2/5590539233b02e012a3b837d0f30c5aabdef18937d80006814365f2740ef09ca.json.gz
+ create mode 100644 tests/civ-small2-gatehouses.test.mjs
+
+diff --git a/docs/developer-checkpoints/evidence/2026-12-25/gatehouse-mountain-small-2/50e873146f84db6bcc8048bb98197f29f7d600ab895429797f3789e4d4dcb5f1.json.gz b/docs/developer-checkpoints/evidence/2026-12-25/gatehouse-mountain-small-2/50e873146f84db6bcc8048bb98197f29f7d600ab895429797f3789e4d4dcb5f1.json.gz
+new file mode 100644
+index 0000000000000000000000000000000000000000..831f1052bc68ca18eb7c7ceb56494e691b34049b
+GIT binary patch
+literal 33011
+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
+V+j9h06qq29__k%HRhHzy{{hXGcXt2)
+
+literal 0
+HcmV?d00001
+
+diff --git a/docs/developer-checkpoints/evidence/2026-12-25/gatehouse-temperate-small-2/5590539233b02e012a3b837d0f30c5aabdef18937d80006814365f2740ef09ca.json.gz b/docs/developer-checkpoints/evidence/2026-12-25/gatehouse-temperate-small-2/5590539233b02e012a3b837d0f30c5aabdef18937d80006814365f2740ef09ca.json.gz
+new file mode 100644
+index 0000000000000000000000000000000000000000..02444768c492dee05f69178f4c1dd64210188d02
+GIT binary patch
+literal 20071
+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
+E0*(&*)Bpeg
+
+literal 0
+HcmV?d00001
+
+diff --git a/tests/civ-forest-gatehouse.test.mjs b/tests/civ-forest-gatehouse.test.mjs
+index f1cf109c5..13a63e615 100644
+--- a/tests/civ-forest-gatehouse.test.mjs
++++ b/tests/civ-forest-gatehouse.test.mjs
+@@ -184,7 +184,7 @@ test('the Forest guard walks between its gateway and guard room, holds each post
+ 
+ test('only an ordinary Forest Village with the exact candidate row opens the guard; the other gatehouses stay as they were', async () => {
+   assert.deepEqual([settlementClassForSite(site), settlementClassForSite(townSite)], ['village', 'town']);
+-  assert.deepEqual(ordinaryGatehouseIds, ['r3:gatehouse:temperate:small:1', 'r3:gatehouse:mountain:small:1', 'r3:gatehouse:snow:small:1', 'r3:gatehouse:enchanted-forest:small:1', 'r3:gatehouse:mountain:small:2']);
++  assert.deepEqual(ordinaryGatehouseIds, ['r3:gatehouse:temperate:small:1', 'r3:gatehouse:mountain:small:1', 'r3:gatehouse:snow:small:1', 'r3:gatehouse:enchanted-forest:small:1', 'r3:gatehouse:temperate:small:2', 'r3:gatehouse:mountain:small:2']);
+   assert.equal(hasApprovedOrdinaryGatehouse(catalogOf(), 'enchanted-forest'), true);
+   assert.equal(hasApprovedOrdinaryGatehouse(catalogOf(), 'snow'), false);
+   assert.equal(hasApprovedOrdinaryGatehouse(catalogOf(), 'temperate'), false);
+diff --git a/tests/civ-mountain-gatehouse.test.mjs b/tests/civ-mountain-gatehouse.test.mjs
+index ed9744b02..05180fd99 100644
+--- a/tests/civ-mountain-gatehouse.test.mjs
++++ b/tests/civ-mountain-gatehouse.test.mjs
+@@ -179,7 +179,7 @@ test('the Mountain guard walks between its gateway and guard room, holds each po
+ 
+ test('only an ordinary Mountain Village with the exact candidate row opens the guard; Temperate stays as it was', async () => {
+   assert.deepEqual([settlementClassForSite(site), settlementClassForSite(townSite)], ['village', 'town']);
+-  assert.deepEqual(ordinaryGatehouseIds, ['r3:gatehouse:temperate:small:1', 'r3:gatehouse:mountain:small:1', 'r3:gatehouse:snow:small:1', 'r3:gatehouse:enchanted-forest:small:1', 'r3:gatehouse:mountain:small:2']);
++  assert.deepEqual(ordinaryGatehouseIds, ['r3:gatehouse:temperate:small:1', 'r3:gatehouse:mountain:small:1', 'r3:gatehouse:snow:small:1', 'r3:gatehouse:enchanted-forest:small:1', 'r3:gatehouse:temperate:small:2', 'r3:gatehouse:mountain:small:2']);
+   assert.equal(hasApprovedOrdinaryGatehouse(catalogOf(), 'mountain'), true);
+   assert.equal(hasApprovedOrdinaryGatehouse(catalogOf(), 'temperate'), false);
+   assert.equal(hasApprovedOrdinaryGatehouse(catalogOf(gatehouse, { ...candidate, biome: 'temperate' }), 'mountain'), false);
+diff --git a/tests/civ-small2-gatehouses.test.mjs b/tests/civ-small2-gatehouses.test.mjs
+new file mode 100644
+index 000000000..0ccc08b5b
+--- /dev/null
++++ b/tests/civ-small2-gatehouses.test.mjs
+@@ -0,0 +1,58 @@
++import assert from 'node:assert/strict';
++import { createHash } from 'node:crypto';
++import { readFileSync } from 'node:fs';
++import test from 'node:test';
++import { gunzipSync } from 'node:zlib';
++import { alphaBuildingScope } from '../assets/civilization/alpha-1515-scope.mjs';
++import { deriveOriginalGatehouseGate, mountainSmall2GatehouseGateSource, openPlacedGatehouseGateActuator,
++  originalPlacedGatehouseGateGroups, temperateSmall2GatehouseGateSource } from '../src/civilization/original-gatehouse-gate.mjs';
++import { deriveGatehouseGuardPosts } from '../src/civilization/original-gatehouse-guard.mjs';
++import { hasApprovedOrdinaryGatehouse, ordinaryGatehouseIds } from '../src/civilization/ordinary-gatehouse.mjs';
++import { NATIVE_WALL_GATE_PANEL } from '../src/civilization/wall-gate-actuator.mjs';
++import { loadPack2LiveWorld, Pack2LiveWorld, savePack2LiveWorld } from '../src/pack2-world.mjs';
++import { VoxelWorld } from '../src/voxel.mjs';
++
++// Rebuilt from frozen Builder adcdef73 through its unified catalog (inspectBlueprint); bytes equal each version.
++const load = (biome, version) => { const bytes = gunzipSync(readFileSync(new URL('../docs/developer-checkpoints/evidence/2026-12-25/gatehouse-' +
++  biome + '-small-2/' + version + '.json.gz', import.meta.url))); assert.equal(createHash('sha256').update(bytes).digest('hex'), version); return JSON.parse(bytes); };
++const rows = [
++  { source: temperateSmall2GatehouseGateSource, biome: 'temperate', lanes: 7, guardCells: 8 },
++  { source: mountainSmall2GatehouseGateSource, biome: 'mountain', lanes: 6, guardCells: 7 },
++];
++const memory = () => { const map = new Map(); return { getItem: key => map.get(key) ?? null, setItem: (key, value) => map.set(key, value) }; };
++
++test('each exact small 2 gatehouse derives its own south gate on its own floor and its own guard walk', () => {
++  for (const { source, biome, lanes, guardCells } of rows) {
++    const g = load(biome, source.sourceVersion);
++    assert.deepEqual(alphaBuildingScope.originals.find(row => row[0] === g.id).slice(0, 3), [g.id, source.sourceVersion, 'alpha']);
++    const gate = deriveOriginalGatehouseGate(g, source.sourceVersion);
++    assert.deepEqual([gate.openingId, gate.facing, gate.asset, gate.cells.length], ['south-gate', 'south', 'pack2:020', lanes * 4]);
++    const cells = new Set(g.modules.flatMap(({ cells: c }) => c.map(([x, y, z]) => [x, y, z].join())));
++    assert.ok(gate.cells.filter(([, y]) => y === 2).every(([x, , z]) => cells.has([x, 1, z].join())), 'every lane stands on an authored floor cell');
++    assert.ok(gate.cells.every(cell => !cells.has(cell.join())));
++    assert.equal(deriveOriginalGatehouseGate(g, '0'.repeat(64)), null);
++    const posts = deriveGatehouseGuardPosts(g);
++    assert.deepEqual([posts.room, posts.gateway, posts.cells.length], ['guard-room', 'through-gateway', guardCells]);
++  }
++});
++
++test('the stock actuator closes, saves and reopens the placed Temperate small 2 gate at its native pair', async () => {
++  const g = load('temperate', temperateSmall2GatehouseGateSource.sourceVersion);
++  const plot = { canonicalId: g.id, sourceVersion: temperateSmall2GatehouseGateSource.sourceVersion, origin: [-2751, 150, 2668], turns: 0 };
++  const world = new Pack2LiveWorld(new VoxelWorld(5)), storage = memory();
++  const [group] = originalPlacedGatehouseGateGroups(g, plot);
++  for (const cell of group.cells) assert.equal(world.placePack2(...cell, NATIVE_WALL_GATE_PANEL, { rotation: 2, open: true }), true);
++  assert.equal(savePack2LiveWorld(storage, world).ok, true);
++  const entry = { category: 'gatehouse', biome: 'temperate', sourceVersion: plot.sourceVersion, settlements: ['village'], placement: { orientations: [0] } };
++  const catalog = { get: id => id === g.id ? entry : null, loadBlueprint: async (id, { version }) => id === g.id && version === plot.sourceVersion ? structuredClone(g) : null };
++  const gate = await openPlacedGatehouseGateActuator({ world, storage, catalog, plots: [plot], settlement: 'village', isCurrent: () => true });
++  const io = { world, storage, isCurrent: () => true, rebuild: () => {}, occupants: [] };
++  assert.deepEqual(gate.toggle(group.cells[3], io), { ok: true, open: false });
++  assert.ok(group.cells.every(cell => loadPack2LiveWorld(storage, world.base).world.getPack2State(...cell)?.open === false));
++  assert.deepEqual(gate.toggle(group.cells[3], io), { ok: true, open: true });
++  assert.equal(await openPlacedGatehouseGateActuator({ world, storage, catalog, plots: [plot], settlement: 'town', isCurrent: () => true }), null);
++  // The Village table keeps one list per biome: either exact Temperate row approves the biome; the ids keep their order.
++  assert.equal(hasApprovedOrdinaryGatehouse(catalog, 'temperate'), true);
++  assert.equal(hasApprovedOrdinaryGatehouse(catalog, 'snow'), false);
++  assert.deepEqual(ordinaryGatehouseIds.slice(-2), ['r3:gatehouse:temperate:small:2', 'r3:gatehouse:mountain:small:2']);
++});
+diff --git a/tests/civ-snow-gatehouse.test.mjs b/tests/civ-snow-gatehouse.test.mjs
+index 0954e39fb..c983507e1 100644
+--- a/tests/civ-snow-gatehouse.test.mjs
++++ b/tests/civ-snow-gatehouse.test.mjs
+@@ -179,7 +179,7 @@ test('the Snow guard walks between its gateway and guard room, holds each post,
+ 
+ test('only an ordinary Snow Village with the exact candidate row opens the guard; Temperate and Mountain stay as they were', async () => {
+   assert.deepEqual([settlementClassForSite(site), settlementClassForSite(townSite)], ['village', 'town']);
+-  assert.deepEqual(ordinaryGatehouseIds, ['r3:gatehouse:temperate:small:1', 'r3:gatehouse:mountain:small:1', 'r3:gatehouse:snow:small:1', 'r3:gatehouse:enchanted-forest:small:1', 'r3:gatehouse:mountain:small:2']);
++  assert.deepEqual(ordinaryGatehouseIds, ['r3:gatehouse:temperate:small:1', 'r3:gatehouse:mountain:small:1', 'r3:gatehouse:snow:small:1', 'r3:gatehouse:enchanted-forest:small:1', 'r3:gatehouse:temperate:small:2', 'r3:gatehouse:mountain:small:2']);
+   assert.equal(hasApprovedOrdinaryGatehouse(catalogOf(), 'snow'), true);
+   assert.equal(hasApprovedOrdinaryGatehouse(catalogOf(), 'mountain'), false);
+   assert.equal(hasApprovedOrdinaryGatehouse(catalogOf(), 'temperate'), false);
+-- 
+2.43.0
+

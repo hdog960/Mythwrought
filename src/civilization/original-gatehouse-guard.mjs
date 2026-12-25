@@ -137,7 +137,7 @@ const isExactPlot = plot => {
 
 /** The placed course from the gateway watch point to the guard room, checked on the actual world. Null refuses. */
 export function inspectPlacedGatehouseGuard(world, blueprint, plot) {
-  if (!isExactPlot(plot) || blueprint?.id !== plot.canonicalId || blueprint.biome !== guardFor(plot)[0]) return null;
+  if (!isExactPlot(plot) || blueprint?.id !== plot.canonicalId || blueprint.biome !== guardFor(plot)[1].source.canonicalId.split(':')[2]) return null;
   let posts;
   try { posts = deriveGatehouseGuardPosts(blueprint); } catch { return null; }
   const at = tradePlacementTransform({ extents: { x: blueprint.envelope.width, z: blueprint.envelope.depth } }, plot);

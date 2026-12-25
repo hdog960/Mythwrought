@@ -6,11 +6,11 @@ import { gunzipSync } from 'node:zlib';
 import { alphaBuildingScope } from '../assets/civilization/alpha-1515-scope.mjs';
 import { deriveOriginalGatehouseGate, mountainSmall2GatehouseGateSource, openPlacedGatehouseGateActuator,
   originalPlacedGatehouseGateGroups, temperateSmall2GatehouseGateSource } from '../src/civilization/original-gatehouse-gate.mjs';
-import { deriveGatehouseGuardPosts } from '../src/civilization/original-gatehouse-guard.mjs';
+import { deriveGatehouseGuardPosts, inspectPlacedGatehouseGuard } from '../src/civilization/original-gatehouse-guard.mjs';
 import { hasApprovedOrdinaryGatehouse, ordinaryGatehouseIds } from '../src/civilization/ordinary-gatehouse.mjs';
 import { NATIVE_WALL_GATE_PANEL } from '../src/civilization/wall-gate-actuator.mjs';
 import { loadPack2LiveWorld, Pack2LiveWorld, savePack2LiveWorld } from '../src/pack2-world.mjs';
-import { VoxelWorld } from '../src/voxel.mjs';
+import { VoxelWorld, BLOCK } from '../src/voxel.mjs';
 
 // Rebuilt from frozen Builder adcdef73 through its unified catalog (inspectBlueprint); bytes equal each version.
 const load = (biome, version) => { const bytes = gunzipSync(readFileSync(new URL('../docs/developer-checkpoints/evidence/2026-12-25/gatehouse-' +
@@ -55,4 +55,16 @@ test('the stock actuator closes, saves and reopens the placed Temperate small 2 
   assert.equal(hasApprovedOrdinaryGatehouse(catalog, 'temperate'), true);
   assert.equal(hasApprovedOrdinaryGatehouse(catalog, 'snow'), false);
   assert.deepEqual(ordinaryGatehouseIds.slice(-2), ['r3:gatehouse:temperate:small:2', 'r3:gatehouse:mountain:small:2']);
+});
+
+test('second source in a biome uses its source biome rather than its registry key', () => {
+  for (const {source,biome,guardCells} of rows) {
+    const g=load(biome,source.sourceVersion),posts=deriveGatehouseGuardPosts(g);
+    const plot={canonicalId:g.id,sourceVersion:source.sourceVersion,origin:[300,150,300],turns:0};
+    const world=new VoxelWorld(5);
+    for(const [x,z] of posts.cells)world.set(300+x,150+posts.level-1,300+z,BLOCK.STONE);
+    assert.equal(inspectPlacedGatehouseGuard(world,g,plot)?.course.length,guardCells);
+    assert.equal(inspectPlacedGatehouseGuard(world,{...g,biome:'snow'},plot),null);
+    assert.equal(inspectPlacedGatehouseGuard(world,g,{...plot,sourceVersion:'0'.repeat(64)}),null);
+  }
 });
