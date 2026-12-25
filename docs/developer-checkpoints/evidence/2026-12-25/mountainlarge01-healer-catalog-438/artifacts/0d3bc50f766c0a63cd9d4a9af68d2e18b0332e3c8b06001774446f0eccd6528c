@@ -1,0 +1,249 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:27051:10:5",
+    "seed": 27051,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r4:healers-house:mountain:large:01",
+    "sourceVersion": "cdce808a76ad3a38ee258cda73afc339c70621efce157e431a6ef85e6bb108c6",
+    "origin": [
+      7980,
+      16,
+      4192
+    ],
+    "turns": 0
+  },
+  "pairSha256": "4e44fa1c2e92a7a3f222c39f7ebabd4f420bcac496b82e8ef6a67ab7fb3ce2ac",
+  "manifestSha256": "fe9bad5dd47b27b4e5e2fa3a59f9a38c65831a76915b98a0e7f5dcf67757fe5f",
+  "candidateOnly": true,
+  "installed": true,
+  "admitted": false,
+  "errors": [],
+  "steps": [
+    {
+      "message": "the pinned build is installed for offline use",
+      "seconds": 3.816
+    },
+    {
+      "message": "the stock placement owner signed the exact healers-house and road; no wound yet",
+      "seconds": 20.367
+    },
+    {
+      "message": "the healer is walking the derived route to the treatment room",
+      "seconds": 20.956
+    },
+    {
+      "message": "a stock goblin wounded the patient on the road",
+      "seconds": 22.093
+    },
+    {
+      "message": "one cell from the healer there is no treatment",
+      "seconds": 31.025
+    },
+    {
+      "message": "the healer treated the patient once",
+      "seconds": 32.428
+    },
+    {
+      "message": "the patient walked back to the road and the healer finished the shift",
+      "seconds": 46.942
+    },
+    {
+      "message": "the normal Settings Save confirmed",
+      "seconds": 47.998
+    },
+    {
+      "message": "a separate offline browser recovered the same healer, workday and treatment",
+      "seconds": 71.041
+    }
+  ],
+  "warm": {
+    "startedMs": 1798183852543,
+    "commute": {
+      "id": "civ:surface-v1:27051:10:5:mountain-large-healers-house-01:healer",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "walk-to-treatment",
+      "restored": false,
+      "actor": {
+        "id": "mob-kvf-1",
+        "position": [
+          7998.5,
+          18,
+          4197.683999999999
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    },
+    "goblinAttempts": [
+      {
+        "position": [
+          7995.5,
+          17.93017578125,
+          4188.5
+        ],
+        "landed": true
+      }
+    ],
+    "goblin": "mob-kvf-2",
+    "walkedIn": 31,
+    "beside": {
+      "healer": {
+        "id": "civ:surface-v1:27051:10:5:mountain-large-healers-house-01:healer",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-treatment",
+        "restored": false,
+        "actor": {
+          "id": "mob-kvf-1",
+          "position": [
+            7988.613444103977,
+            18,
+            4205.500000564606
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "treatment": null,
+      "pose": {
+        "x": 7990.630236758386,
+        "z": 4205.500014246503,
+        "feet": 18.000770669463837,
+        "yaw": -1.5708818092942647,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 93,
+      "offered": false
+    },
+    "aid": "Town Healer restored 7 health.",
+    "again": "Your health is already full.",
+    "healer": {
+      "id": "civ:surface-v1:27051:10:5:mountain-large-healers-house-01:healer",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-treatment",
+      "restored": false,
+      "actor": {
+        "id": "mob-kvf-1",
+        "position": [
+          7988.613444103977,
+          18,
+          4205.500000564606
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "pose": {
+      "x": 7989.6336863124725,
+      "z": 4205.500001339504,
+      "feet": 18.000770669463837,
+      "yaw": -1.5708063817973452,
+      "seed": 27051,
+      "creative": false,
+      "onGround": true
+    },
+    "health": 100,
+    "walkedOut": 31,
+    "returned": {
+      "id": "civ:surface-v1:27051:10:5:mountain-large-healers-house-01:healer",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-waiting",
+      "restored": false,
+      "actor": {
+        "id": "mob-kvf-1",
+        "position": [
+          7998.499999993942,
+          18,
+          4197.59322647953
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "journalSha256": "2f50e557d1c3fa7f5bf6124987da7dc8b9f21c3fbfa9204d444899d98105c43e",
+    "workdaySha256": "9c3d45473ff49b2de64f31837a7f139337246686748ad536a9affe79fd75b291",
+    "receipt": {
+      "placementSha256": "63d1764405a1758d51ddb64f877d0bbe2b2630effecfadc2bb88ba93a725931a",
+      "pavedStageSha256": "19227c2a9dd8f77266d175a5bedf65cc590c0b39065743ea1a0d8bb128865b21",
+      "plots": [
+        {
+          "canonicalId": "r4:healers-house:mountain:large:01",
+          "sourceVersion": "cdce808a76ad3a38ee258cda73afc339c70621efce157e431a6ef85e6bb108c6",
+          "origin": [
+            7980,
+            16,
+            4192
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "closedMs": 1798183900541
+  },
+  "saved": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "cold": {
+    "startedMs": 1798183900560,
+    "fromServiceWorker": true,
+    "healthBeforeTravel": 100,
+    "recoveryApproach": "source-authenticated grounded patient anchor after warm route proof",
+    "healthAfterTravel": 100,
+    "journalSha256": "2f50e557d1c3fa7f5bf6124987da7dc8b9f21c3fbfa9204d444899d98105c43e",
+    "workdaySha256": "9c3d45473ff49b2de64f31837a7f139337246686748ad536a9affe79fd75b291",
+    "receipt": {
+      "placementSha256": "63d1764405a1758d51ddb64f877d0bbe2b2630effecfadc2bb88ba93a725931a",
+      "pavedStageSha256": "19227c2a9dd8f77266d175a5bedf65cc590c0b39065743ea1a0d8bb128865b21",
+      "plots": [
+        {
+          "canonicalId": "r4:healers-house:mountain:large:01",
+          "sourceVersion": "cdce808a76ad3a38ee258cda73afc339c70621efce157e431a6ef85e6bb108c6",
+          "origin": [
+            7980,
+            16,
+            4192
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "healer": {
+      "id": "civ:surface-v1:27051:10:5:mountain-large-healers-house-01:healer",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-treatment",
+      "restored": true,
+      "actor": {
+        "id": "mob-kvf-7",
+        "position": [
+          7988.583212803119,
+          18,
+          4205.500000434857
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "pose": {
+      "x": 7989.5,
+      "z": 4205.5,
+      "feet": 18.001601743000002,
+      "yaw": 3.141592653589793,
+      "seed": 27051,
+      "creative": false,
+      "onGround": true
+    },
+    "health": 48,
+    "again": "not-requested-canonical-damage",
+    "postRecoveryJournal": "{\"version\":1,\"scope\":\"[\\\"world:27051\\\",\\\"mythwrought-world-ascension-v120\\\",\\\"civ:ordinary-mountain-town-player-health\\\"]\",\"revision\":17,\"state\":\"{\\\"settlement\\\":\\\"civ:surface-v1:27051:10:5\\\",\\\"health\\\":{\\\"health\\\":48,\\\"healthMax\\\":100,\\\"healthRevision\\\":\\\"health:16\\\",\\\"lastActiveMs\\\":13844,\\\"cooldownUntilMs\\\":14544},\\\"healthPending\\\":null}\",\"receipts\":[{\"revision\":1,\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"ordinary-mountain-town:initialize-health\",\"sourceRevision\":\"legacy-player-health\",\"attemptId\":\"ordinary-mountain-town:initialize-health\",\"expectedRevision\":0,\"evidence\":\"100\"},\"claim\":\"ordinary-mountain-town-health-initialized\",\"outcome\":\"{\\\"health\\\":100,\\\"healthMax\\\":100,\\\"healthRevision\\\":\\\"health:1\\\",\\\"lastActiveMs\\\":0,\\\"cooldownUntilMs\\\":0}\"},{\"revision\":2,\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:reserve\",\"sourceRevision\":\"health:1\",\"attemptId\":\"health:reserve:1\",\"expectedRevision\":1,\"evidence\":\"{\\\"version\\\":1,\\\"kind\\\":\\\"damage\\\",\\\"request\\\":{\\\"actorId\\\":\\\"ordinary-player\\\",\\\"source\\\":\\\"health:event\\\",\\\"sourceRevision\\\":\\\"health:1\\\",\\\"attemptId\\\":\\\"ordinary-mountain-town:damage:1\\\",\\\"expectedRevision\\\":2,\\\"evidence\\\":\\\"{\\\\\\\"kind\\\\\\\":\\\\\\\"damage\\\\\\\",\\\\\\\"amount\\\\\\\":7,\\\\\\\"source\\\\\\\":\\\\\\\"mob-kvf-2\\\\\\\",\\\\\\\"activeMs\\\\\\\":1667}\\\"}}\"},\"claim\":\"health-reserve:1\",\"outcome\":\"{\\\"version\\\":1,\\\"kind\\\":\\\"health-reservation\\\",\\\"pending\\\":{\\\"version\\\":1,\\\"kind\\\":\\\"damage\\\",\\\"request\\\":{\\\"actorId\\\":\\\"ordinary-player\\\",\\\"source\\\":\\\"health:event\\\",\\\"sourceRevision\\\":\\\"health:1\\\",\\\"attemptId\\\":\\\"ordinary-mountain-town:damage:1\\\",\\\"expectedRevision\\\":2,\\\"evidence\\\":\\\"{\\\\\\\"kind\\\\\\\":\\\\\\\"damage\\\\\\\",\\\\\\\"amount\\\\\\\":7,\\\\\\\"source\\\\\\\":\\\\\\\"mob-kvf-2\\\\\\\",\\\\\\\"activeMs\\\\\\\":1667}\\\"}}}\"},{\"revision\":3,\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:1\",\"attemptId\":\"ordinary-mountain-town:damage:1\",\"expectedRevision\":2,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":7,\\\"source\\\":\\\"mob-kvf-2\\\",\\\"activeMs\\\":1667}\"},\"claim\":\"ordinary-mountain-town-health:ordinary-mountain-town:damage:1\",\"outcome\":\"{\\\"version\\\":1,\\\"kind\\\":\\\"damage\\\",\\\"healthBefore\\\":100,\\\"healthAfter\\\":93,\\\"healthMax\\\":100,\\\"healthRevision\\\":\\\"health:3\\\",\\\"cooldownUntilMs\\\":2367,\\\"down\\\":false}\"},{\"revision\":4,\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:clear\",\"sourceRevision\":\"health:1\",\"attemptId\":\"health:clear:3\",\"expectedRevision\":3,\"evidence\":\"[\\\"ordinary-player\\\",\\\"health:event\\\",\\\"health:1\\\",\\\"ordinary-mountain-town:damage:1\\\",2,\\\"{\\\\\\\"kind\\\\\\\":\\\\\\\"damage\\\\\\\",\\\\\\\"amount\\\\\\\":7,\\\\\\\"source\\\\\\\":\\\\\\\"mob-kvf-2\\\\\\\",\\\\\\\"activeMs\\\\\\\":1667}\\\"]\"},\"claim\":\"health-clear:3\",\"outcome\":\"{\\\"version\\\":1,\\\"kind\\\":\\\"health-clearance\\\",\\\"pending\\\":{\\\"version\\\":1,\\\"kind\\\":\\\"damage\\\",\\\"request\\\":{\\\"actorId\\\":\\\"ordinary-player\\\",\\\"source\\\":\\\"health:event\\\",\\\"sourceRevision\\\":\\\"health:1\\\",\\\"attemptId\\\":\\\"ordinary-mountain-town:damage:1\\\",\\\"expectedRevision\\\":2,\\\"evidence\\\":\\\"{\\\\\\\"kind\\\\\\\":\\\\\\\"damage\\\\\\\",\\\\\\\"amount\\\\\\\":7,\\\\\\\"source\\\\\\\":\\\\\\\"mob-kvf-2\\\\\\\",\\\\\\\"activeMs\\\\\\\":1667}\\\"}}}\"},{\"revision\":5,\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"civ:village-healer-aid\",\"sourceRevision\":\"health:3\",\"attemptId\":\"5\",\"expectedRevision\":4,\"evidence\":\"{\\\"clinic\\\":\\\"r4:healers-house:mountain:large:01\\\",\\\"sourceVersion\\\":\\\"cdce808a76ad3a38ee258cda73afc339c70621efce157e431a6ef85e6bb108c6\\\",\\\"healerId\\\":\\\"civ:surface-v1:27051:10:5:mountain-large-healers-house-01:healer\\\",\\\"registrationRevision\\\":1,\\\"placement\\\":\\\"63d1764405a1758d51ddb64f877d0bbe2b2630effecfadc2bb88ba93a725931a\\\",\\\"sourceRevision\\\":0,\\\"point\\\":[7989,18,4205]}\"},\"claim\":\"civ:village-healer-aid:5\",\"outcome\":\"{\\\"version\\\":1,\\\"kind\\\":\\\"heal\\\",\\\"healthBefore\\\":93,\\\"healthAfter\\\":100,\\\"healthMax\\\":100,\\\"healthRevision\\\":\\\"health:5\\\",\\\"cooldownUntilMs\\\":2367,\\\"down\\\":false}\"},{\"revision\":6,\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:reserve\",\"sourceRevision\":\"health:5\",\"attemptId\":\"health:reserve:5\",\"expectedRevision\":5,\"evidence\":\"{\\\"version\\\":1,\\\"kind\\\":\\\"damage\\\",\\\"request\\\":{\\\"actorId\\\":\\\"ordinary-player\\\",\\\"source\\\":\\\"health:event\\\",\\\"sourceRevision\\\":\\\"health:5\\\",\\\"attemptId\\\":\\\"ordinary-mountain-town:damage:5\\\",\\\"expectedRevision\\\":6,\\\"evidence\\\":\\\"{\\\\\\\"kind\\\\\\\":\\\\\\\"damage\\\\\\\",\\\\\\\"amount\\\\\\\":13,\\\\\\\"source\\\\\\\":\\\\\\\"mob-kvf-5\\\\\\\",\\\\\\\"activeMs\\\\\\\":5344}\\\"}}\"},\"claim\":\"health-reserve:5\",\"outcome\":\"{\\\"version\\\":1,\\\"kind\\\":\\\"health-reservation\\\",\\\"pending\\\":{\\\"version\\\":1,\\\"kind\\\":\\\"damage\\\",\\\"request\\\":{\\\"actorId\\\":\\\"ordinary-player\\\",\\\"source\\\":\\\"health:event\\\",\\\"sourceRevision\\\":\\\"health:5\\\",\\\"attemptId\\\":\\\"ordinary-mountain-town:damage:5\\\",\\\"expectedRevision\\\":6,\\\"evidence\\\":\\\"{\\\\\\\"kind\\\\\\\":\\\\\\\"damage\\\\\\\",\\\\\\\"amount\\\\\\\":13,\\\\\\\"source\\\\\\\":\\\\\\\"mob-kvf-5\\\\\\\",\\\\\\\"activeMs\\\\\\\":5344}\\\"}}}\"},{\"revision\":7,\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:5\",\"attemptId\":\"ordinary-mountain-town:damage:5\",\"expectedRevision\":6,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":13,\\\"source\\\":\\\"mob-kvf-5\\\",\\\"activeMs\\\":5344}\"},\"claim\":\"ordinary-mountain-town-health:ordinary-mountain-town:damage:5\",\"outcome\":\"{\\\"version\\\":1,\\\"kind\\\":\\\"damage\\\",\\\"healthBefore\\\":100,\\\"healthAfter\\\":87,\\\"healthMax\\\":100,\\\"healthRevision\\\":\\\"health:7\\\",\\\"cooldownUntilMs\\\":6044,\\\"down\\\":false}\"},{\"revision\":8,\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:clear\",\"sourceRevision\":\"health:5\",\"attemptId\":\"health:clear:7\",\"expectedRevision\":7,\"evidence\":\"[\\\"ordinary-player\\\",\\\"health:event\\\",\\\"health:5\\\",\\\"ordinary-mountain-town:damage:5\\\",6,\\\"{\\\\\\\"kind\\\\\\\":\\\\\\\"damage\\\\\\\",\\\\\\\"amount\\\\\\\":13,\\\\\\\"source\\\\\\\":\\\\\\\"mob-kvf-5\\\\\\\",\\\\\\\"activeMs\\\\\\\":5344}\\\"]\"},\"claim\":\"health-clear:7\",\"outcome\":\"{\\\"version\\\":1,\\\"kind\\\":\\\"health-clearance\\\",\\\"pending\\\":{\\\"version\\\":1,\\\"kind\\\":\\\"damage\\\",\\\"request\\\":{\\\"actorId\\\":\\\"ordinary-player\\\",\\\"source\\\":\\\"health:event\\\",\\\"sourceRevision\\\":\\\"health:5\\\",\\\"attemptId\\\":\\\"ordinary-mountain-town:damage:5\\\",\\\"expectedRevision\\\":6,\\\"evidence\\\":\\\"{\\\\\\\"kind\\\\\\\":\\\\\\\"damage\\\\\\\",\\\\\\\"amount\\\\\\\":13,\\\\\\\"source\\\\\\\":\\\\\\\"mob-kvf-5\\\\\\\",\\\\\\\"activeMs\\\\\\\":5344}\\\"}}}\"},{\"revision\":9,\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:reserve\",\"sourceRevision\":\"health:7\",\"attemptId\":\"health:reserve:8\",\"expectedRevision\":8,\"evidence\":\"{\\\"version\\\":1,\\\"kind\\\":\\\"damage\\\",\\\"request\\\":{\\\"actorId\\\":\\\"ordinary-player\\\",\\\"source\\\":\\\"health:event\\\",\\\"sourceRevision\\\":\\\"health:7\\\",\\\"attemptId\\\":\\\"ordinary-mountain-town:damage:8\\\",\\\"expectedRevision\\\":9,\\\"evidence\\\":\\\"{\\\\\\\"kind\\\\\\\":\\\\\\\"damage\\\\\\\",\\\\\\\"amount\\\\\\\":13,\\\\\\\"source\\\\\\\":\\\\\\\"mob-kvf-5\\\\\\\",\\\\\\\"activeMs\\\\\\\":8178}\\\"}}\"},\"claim\":\"health-reserve:8\",\"outcome\":\"{\\\"version\\\":1,\\\"kind\\\":\\\"health-reservation\\\",\\\"pending\\\":{\\\"version\\\":1,\\\"kind\\\":\\\"damage\\\",\\\"request\\\":{\\\"actorId\\\":\\\"ordinary-player\\\",\\\"source\\\":\\\"health:event\\\",\\\"sourceRevision\\\":\\\"health:7\\\",\\\"attemptId\\\":\\\"ordinary-mountain-town:damage:8\\\",\\\"expectedRevision\\\":9,\\\"evidence\\\":\\\"{\\\\\\\"kind\\\\\\\":\\\\\\\"damage\\\\\\\",\\\\\\\"amount\\\\\\\":13,\\\\\\\"source\\\\\\\":\\\\\\\"mob-kvf-5\\\\\\\",\\\\\\\"activeMs\\\\\\\":8178}\\\"}}}\"},{\"revision\":10,\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:7\",\"attemptId\":\"ordinary-mountain-town:damage:8\",\"expectedRevision\":9,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":13,\\\"source\\\":\\\"mob-kvf-5\\\",\\\"activeMs\\\":8178}\"},\"claim\":\"ordinary-mountain-town-health:ordinary-mountain-town:damage:8\",\"outcome\":\"{\\\"version\\\":1,\\\"kind\\\":\\\"damage\\\",\\\"healthBefore\\\":87,\\\"healthAfter\\\":74,\\\"healthMax\\\":100,\\\"healthRevision\\\":\\\"health:10\\\",\\\"cooldownUntilMs\\\":8878,\\\"down\\\":false}\"},{\"revision\":11,\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:clear\",\"sourceRevision\":\"health:7\",\"attemptId\":\"health:clear:10\",\"expectedRevision\":10,\"evidence\":\"[\\\"ordinary-player\\\",\\\"health:event\\\",\\\"health:7\\\",\\\"ordinary-mountain-town:damage:8\\\",9,\\\"{\\\\\\\"kind\\\\\\\":\\\\\\\"damage\\\\\\\",\\\\\\\"amount\\\\\\\":13,\\\\\\\"source\\\\\\\":\\\\\\\"mob-kvf-5\\\\\\\",\\\\\\\"activeMs\\\\\\\":8178}\\\"]\"},\"claim\":\"health-clear:10\",\"outcome\":\"{\\\"version\\\":1,\\\"kind\\\":\\\"health-clearance\\\",\\\"pending\\\":{\\\"version\\\":1,\\\"kind\\\":\\\"damage\\\",\\\"request\\\":{\\\"actorId\\\":\\\"ordinary-player\\\",\\\"source\\\":\\\"health:event\\\",\\\"sourceRevision\\\":\\\"health:7\\\",\\\"attemptId\\\":\\\"ordinary-mountain-town:damage:8\\\",\\\"expectedRevision\\\":9,\\\"evidence\\\":\\\"{\\\\\\\"kind\\\\\\\":\\\\\\\"damage\\\\\\\",\\\\\\\"amount\\\\\\\":13,\\\\\\\"source\\\\\\\":\\\\\\\"mob-kvf-5\\\\\\\",\\\\\\\"activeMs\\\\\\\":8178}\\\"}}}\"},{\"revision\":12,\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:reserve\",\"sourceRevision\":\"health:10\",\"attemptId\":\"health:reserve:11\",\"expectedRevision\":11,\"evidence\":\"{\\\"version\\\":1,\\\"kind\\\":\\\"damage\\\",\\\"request\\\":{\\\"actorId\\\":\\\"ordinary-player\\\",\\\"source\\\":\\\"health:event\\\",\\\"sourceRevision\\\":\\\"health:10\\\",\\\"attemptId\\\":\\\"ordinary-mountain-town:damage:11\\\",\\\"expectedRevision\\\":12,\\\"evidence\\\":\\\"{\\\\\\\"kind\\\\\\\":\\\\\\\"damage\\\\\\\",\\\\\\\"amount\\\\\\\":13,\\\\\\\"source\\\\\\\":\\\\\\\"mob-kvf-5\\\\\\\",\\\\\\\"activeMs\\\\\\\":11011}\\\"}}\"},\"claim\":\"health-reserve:11\",\"outcome\":\"{\\\"version\\\":1,\\\"kind\\\":\\\"health-reservation\\\",\\\"pending\\\":{\\\"version\\\":1,\\\"kind\\\":\\\"damage\\\",\\\"request\\\":{\\\"actorId\\\":\\\"ordinary-player\\\",\\\"source\\\":\\\"health:event\\\",\\\"sourceRevision\\\":\\\"health:10\\\",\\\"attemptId\\\":\\\"ordinary-mountain-town:damage:11\\\",\\\"expectedRevision\\\":12,\\\"evidence\\\":\\\"{\\\\\\\"kind\\\\\\\":\\\\\\\"damage\\\\\\\",\\\\\\\"amount\\\\\\\":13,\\\\\\\"source\\\\\\\":\\\\\\\"mob-kvf-5\\\\\\\",\\\\\\\"activeMs\\\\\\\":11011}\\\"}}}\"},{\"revision\":13,\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:10\",\"attemptId\":\"ordinary-mountain-town:damage:11\",\"expectedRevision\":12,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":13,\\\"source\\\":\\\"mob-kvf-5\\\",\\\"activeMs\\\":11011}\"},\"claim\":\"ordinary-mountain-town-health:ordinary-mountain-town:damage:11\",\"outcome\":\"{\\\"version\\\":1,\\\"kind\\\":\\\"damage\\\",\\\"healthBefore\\\":74,\\\"healthAfter\\\":61,\\\"healthMax\\\":100,\\\"healthRevision\\\":\\\"health:13\\\",\\\"cooldownUntilMs\\\":11711,\\\"down\\\":false}\"},{\"revision\":14,\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:clear\",\"sourceRevision\":\"health:10\",\"attemptId\":\"health:clear:13\",\"expectedRevision\":13,\"evidence\":\"[\\\"ordinary-player\\\",\\\"health:event\\\",\\\"health:10\\\",\\\"ordinary-mountain-town:damage:11\\\",12,\\\"{\\\\\\\"kind\\\\\\\":\\\\\\\"damage\\\\\\\",\\\\\\\"amount\\\\\\\":13,\\\\\\\"source\\\\\\\":\\\\\\\"mob-kvf-5\\\\\\\",\\\\\\\"activeMs\\\\\\\":11011}\\\"]\"},\"claim\":\"health-clear:13\",\"outcome\":\"{\\\"version\\\":1,\\\"kind\\\":\\\"health-clearance\\\",\\\"pending\\\":{\\\"version\\\":1,\\\"kind\\\":\\\"damage\\\",\\\"request\\\":{\\\"actorId\\\":\\\"ordinary-player\\\",\\\"source\\\":\\\"health:event\\\",\\\"sourceRevision\\\":\\\"health:10\\\",\\\"attemptId\\\":\\\"ordinary-mountain-town:damage:11\\\",\\\"expectedRevision\\\":12,\\\"evidence\\\":\\\"{\\\\\\\"kind\\\\\\\":\\\\\\\"damage\\\\\\\",\\\\\\\"amount\\\\\\\":13,\\\\\\\"source\\\\\\\":\\\\\\\"mob-kvf-5\\\\\\\",\\\\\\\"activeMs\\\\\\\":11011}\\\"}}}\"},{\"revision\":15,\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:reserve\",\"sourceRevision\":\"health:13\",\"attemptId\":\"health:reserve:14\",\"expectedRevision\":14,\"evidence\":\"{\\\"version\\\":1,\\\"kind\\\":\\\"damage\\\",\\\"request\\\":{\\\"actorId\\\":\\\"ordinary-player\\\",\\\"source\\\":\\\"health:event\\\",\\\"sourceRevision\\\":\\\"health:13\\\",\\\"attemptId\\\":\\\"ordinary-mountain-town:damage:14\\\",\\\"expectedRevision\\\":15,\\\"evidence\\\":\\\"{\\\\\\\"kind\\\\\\\":\\\\\\\"damage\\\\\\\",\\\\\\\"amount\\\\\\\":13,\\\\\\\"source\\\\\\\":\\\\\\\"mob-kvf-5\\\\\\\",\\\\\\\"activeMs\\\\\\\":13844}\\\"}}\"},\"claim\":\"health-reserve:14\",\"outcome\":\"{\\\"version\\\":1,\\\"kind\\\":\\\"health-reservation\\\",\\\"pending\\\":{\\\"version\\\":1,\\\"kind\\\":\\\"damage\\\",\\\"request\\\":{\\\"actorId\\\":\\\"ordinary-player\\\",\\\"source\\\":\\\"health:event\\\",\\\"sourceRevision\\\":\\\"health:13\\\",\\\"attemptId\\\":\\\"ordinary-mountain-town:damage:14\\\",\\\"expectedRevision\\\":15,\\\"evidence\\\":\\\"{\\\\\\\"kind\\\\\\\":\\\\\\\"damage\\\\\\\",\\\\\\\"amount\\\\\\\":13,\\\\\\\"source\\\\\\\":\\\\\\\"mob-kvf-5\\\\\\\",\\\\\\\"activeMs\\\\\\\":13844}\\\"}}}\"},{\"revision\":16,\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:13\",\"attemptId\":\"ordinary-mountain-town:damage:14\",\"expectedRevision\":15,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":13,\\\"source\\\":\\\"mob-kvf-5\\\",\\\"activeMs\\\":13844}\"},\"claim\":\"ordinary-mountain-town-health:ordinary-mountain-town:damage:14\",\"outcome\":\"{\\\"version\\\":1,\\\"kind\\\":\\\"damage\\\",\\\"healthBefore\\\":61,\\\"healthAfter\\\":48,\\\"healthMax\\\":100,\\\"healthRevision\\\":\\\"health:16\\\",\\\"cooldownUntilMs\\\":14544,\\\"down\\\":false}\"},{\"revision\":17,\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:clear\",\"sourceRevision\":\"health:13\",\"attemptId\":\"health:clear:16\",\"expectedRevision\":16,\"evidence\":\"[\\\"ordinary-player\\\",\\\"health:event\\\",\\\"health:13\\\",\\\"ordinary-mountain-town:damage:14\\\",15,\\\"{\\\\\\\"kind\\\\\\\":\\\\\\\"damage\\\\\\\",\\\\\\\"amount\\\\\\\":13,\\\\\\\"source\\\\\\\":\\\\\\\"mob-kvf-5\\\\\\\",\\\\\\\"activeMs\\\\\\\":13844}\\\"]\"},\"claim\":\"health-clear:16\",\"outcome\":\"{\\\"version\\\":1,\\\"kind\\\":\\\"health-clearance\\\",\\\"pending\\\":{\\\"version\\\":1,\\\"kind\\\":\\\"damage\\\",\\\"request\\\":{\\\"actorId\\\":\\\"ordinary-player\\\",\\\"source\\\":\\\"health:event\\\",\\\"sourceRevision\\\":\\\"health:13\\\",\\\"attemptId\\\":\\\"ordinary-mountain-town:damage:14\\\",\\\"expectedRevision\\\":15,\\\"evidence\\\":\\\"{\\\\\\\"kind\\\\\\\":\\\\\\\"damage\\\\\\\",\\\\\\\"amount\\\\\\\":13,\\\\\\\"source\\\\\\\":\\\\\\\"mob-kvf-5\\\\\\\",\\\\\\\"activeMs\\\\\\\":13844}\\\"}}}\"}]}",
+    "glError": 0,
+    "contextLost": false
+  },
+  "verified": true
+}
