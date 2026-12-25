@@ -1,0 +1,538 @@
+{
+  "schema": "mythwrought.village-yard-job.v1",
+  "scope": {
+    "site": "civ:surface-v1:180:-3:1",
+    "seed": 180,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3:lumberyard:enchanted-forest:medium:3",
+    "sourceVersion": "2d4040939054ae8487c94addb4ab0b4a91c879f8375e80c0ca967098104c3975",
+    "origin": [
+      -1930,
+      9,
+      1046
+    ],
+    "turns": 0
+  },
+  "expected": [
+    "a564cae314a8899572919b9fad5e88cf410d4f186559c799046a1e8ed0b30de2",
+    "ee951cfa39335aae0d936b84a3a1cf08afa48c93da7b1480fb4110d01a1f5057"
+  ],
+  "pairSha256": "8c27ad41725f423b78f764b1e6cebaab591ae29f16cbe5646d210b63a1a9835c",
+  "nativeSha256": "769adeda87fb379f1c0f142c128e75b54bbfb6241f8d66cb6d29fd33f3cd0cd2",
+  "manifestSha256": "853cc037be301471da4c02d407dc5965a19f4dfbc979cff0a3aca17226a6a840",
+  "candidateOnly": true,
+  "admitted": false,
+  "installed": true,
+  "errors": [],
+  "steps": [
+    {
+      "message": "exact sealed yard, paved street and saved owners opened by the installed game; nothing delivered or sold yet",
+      "seconds": 40.127
+    },
+    {
+      "message": "the whole yard front drew from a standing place outside",
+      "seconds": 46.392
+    },
+    {
+      "message": "the customer walked from the paved road through the gate to the worker",
+      "seconds": 61.204
+    },
+    {
+      "message": "the worker finished a real shift, delivered one lot, and traded: buy 120, sell 80",
+      "seconds": 99.144
+    },
+    {
+      "message": "the next finished shift delivered one more: 2 on the shelf after 2 deliveries",
+      "seconds": 135.907
+    },
+    {
+      "message": "the normal Settings Save kept the paid and delivered records",
+      "seconds": 137.392
+    },
+    {
+      "message": "a separate offline start recovered the same worker, workday, ledger, yard and road",
+      "seconds": 154.134
+    }
+  ],
+  "trades": [
+    {
+      "side": "buy",
+      "units": 120,
+      "quote": "Commerce\nClose\nBuy Splitwood Slat\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "d86a8958-40a6-4fcc-8cd8-a8a5ef8ba646",
+        "quoteId": "d86a8958-40a6-4fcc-8cd8-a8a5ef8ba646",
+        "merchantId": "r3:lumberyard:enchanted-forest:medium:3",
+        "itemId": "artifice:material:splitwood-slat",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "worker": {
+        "id": "civ:surface-v1:180:-3:1:enchanted-forest-lumberyard-medium-3:lumber-worker",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "load-freight-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            -1896.500737968488,
+            11,
+            1056.5868091220007
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "side": "sell",
+      "units": 80,
+      "quote": "Commerce\nClose\nSell Splitwood Slat\nReview offer\n\n80 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "9f92d6d5-707d-4079-9239-3b0fe405ba90",
+        "quoteId": "9f92d6d5-707d-4079-9239-3b0fe405ba90",
+        "merchantId": "r3:lumberyard:enchanted-forest:medium:3",
+        "itemId": "artifice:material:splitwood-slat",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      },
+      "worker": {
+        "id": "civ:surface-v1:180:-3:1:enchanted-forest-lumberyard-medium-3:lumber-worker",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "load-freight-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            -1896.500737968488,
+            11,
+            1056.5868091220007
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    }
+  ],
+  "frontage": {
+    "view": {
+      "at": [
+        -1910,
+        14,
+        1102
+      ],
+      "clear": 8,
+      "score": 796
+    },
+    "target": [
+      -1908,
+      13.4,
+      1089.5
+    ],
+    "required": [
+      "-118,67",
+      "-119,67",
+      "-119,68",
+      "-120,67",
+      "-120,68",
+      "-121,67",
+      "sky:-118,67,0",
+      "sky:-119,67,0",
+      "sky:-120,67,0",
+      "sky:-121,67,0"
+    ],
+    "witness": {
+      "frame": 97,
+      "missing": [],
+      "pending": [],
+      "faults": [],
+      "pose": {
+        "x": -1909.5,
+        "z": 1102.5,
+        "feet": 14.001601743,
+        "yaw": 3.026716048172894,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "ready": true,
+      "n": 4,
+      "reason": "capture-for-review",
+      "drawnInView": 10
+    },
+    "sha256": "a394aa914b1ddf3279d03694ff078126f7f092b01697da39ad555c5169dabad2"
+  },
+  "walkedIn": 51,
+  "defense": [
+    {
+      "ms": 65282,
+      "event": "observed-hit",
+      "from": 100,
+      "health": 94,
+      "attacker": {
+        "id": "mob-50-a",
+        "species": "giant-spider",
+        "d": 1.76
+      },
+      "nearest": {
+        "id": "mob-50-a",
+        "species": "giant-spider",
+        "d": 1.76,
+        "clear": true
+      }
+    },
+    {
+      "ms": 65748,
+      "event": "swing",
+      "id": "mob-50-a",
+      "species": "giant-spider",
+      "d": 1.76,
+      "before": 24,
+      "after": 16,
+      "status": "Hit Giant Spider · 16 health",
+      "hit": true
+    },
+    {
+      "ms": 66678,
+      "event": "swing",
+      "id": "mob-50-a",
+      "species": "giant-spider",
+      "d": 1.76,
+      "before": 16,
+      "after": 8,
+      "status": "Hit Giant Spider · 8 health",
+      "hit": true
+    },
+    {
+      "ms": 66907,
+      "event": "observed-hit",
+      "from": 94,
+      "health": 88,
+      "attacker": {
+        "id": "mob-50-a",
+        "species": "giant-spider",
+        "d": 1.67
+      },
+      "nearest": {
+        "id": "mob-50-a",
+        "species": "giant-spider",
+        "d": 1.67,
+        "clear": true
+      }
+    },
+    {
+      "ms": 67542,
+      "event": "swing",
+      "id": "mob-50-a",
+      "species": "giant-spider",
+      "d": 1.67,
+      "before": 8,
+      "after": 0,
+      "status": "Hit Giant Spider · 0 health",
+      "hit": true
+    },
+    {
+      "ms": 67797,
+      "event": "attacker-gone",
+      "id": "mob-50-a"
+    }
+  ],
+  "warm": {
+    "serving": {
+      "p": {
+        "x": -1897.5940100097705,
+        "z": 1056.4717192114485,
+        "feet": 11.000626719461142,
+        "yaw": 0.6870883614236439,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:180:-3:1:enchanted-forest-lumberyard-medium-3:lumber-worker",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "load-freight-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            -1896.500737968488,
+            11,
+            1056.5868091220007
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    "startedMs": 1798236838766,
+    "closedMs": 1798236975517
+  },
+  "workerSha256": "63df1209cd2f21b80e8a3e7e0922959393b5420cf79782824b3a76e18f284e27",
+  "nextShift": {
+    "prior": 1,
+    "away": 2,
+    "off": {
+      "p": {
+        "x": -1898.5316964934427,
+        "z": 1057.4162883353472,
+        "feet": 11.000626719461142,
+        "yaw": 0.3066126870408601,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:180:-3:1:enchanted-forest-lumberyard-medium-3:lumber-worker",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "carry-timber-to-freight",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            -1917.2027604267025,
+            11,
+            1061.4999999999998
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "available": false
+    }
+  },
+  "restock": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3:lumberyard:enchanted-forest:medium:3",
+      "itemId": "artifice:material:splitwood-slat",
+      "cycle": 1,
+      "quantity": 1
+    },
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3:lumberyard:enchanted-forest:medium:3",
+      "itemId": "artifice:material:splitwood-slat",
+      "cycle": 2,
+      "quantity": 1
+    }
+  ],
+  "firstPaid": {
+    "receipts": [
+      {
+        "kind": "adventure-trade",
+        "pendingRevision": "d86a8958-40a6-4fcc-8cd8-a8a5ef8ba646",
+        "quoteId": "d86a8958-40a6-4fcc-8cd8-a8a5ef8ba646",
+        "merchantId": "r3:lumberyard:enchanted-forest:medium:3",
+        "itemId": "artifice:material:splitwood-slat",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      {
+        "kind": "adventure-trade",
+        "pendingRevision": "9f92d6d5-707d-4079-9239-3b0fe405ba90",
+        "quoteId": "9f92d6d5-707d-4079-9239-3b0fe405ba90",
+        "merchantId": "r3:lumberyard:enchanted-forest:medium:3",
+        "itemId": "artifice:material:splitwood-slat",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      }
+    ]
+  },
+  "account": {
+    "wallet": 960,
+    "funds": 1040,
+    "stock": 2,
+    "revision": 4,
+    "lastSupplyCycle": 2
+  },
+  "settingsSave": "World edits verified and saved",
+  "saved": {
+    "ledgerSha256": "ab3086a8b89cb42274892c3dc7ab4062574997f412ae842312eefed08ce1fa63",
+    "workdaySha256": "87978f51d7ff8d33f87e10d23af27a8575e516b353ed19914526f51f54dfa6ce",
+    "cycle": 2,
+    "ownership": [
+      "a564cae314a8899572919b9fad5e88cf410d4f186559c799046a1e8ed0b30de2",
+      "ee951cfa39335aae0d936b84a3a1cf08afa48c93da7b1480fb4110d01a1f5057"
+    ]
+  },
+  "originClosed": "ECONNREFUSED",
+  "coldWorkerSha256": "0731d7736dcdf17a7a7b83269b4c6c438e2cf029cec697bafba1887c41a0b449",
+  "cold": {
+    "exactLedger": true,
+    "exactWorkday": true,
+    "fromServiceWorker": true,
+    "restored": {
+      "id": "civ:surface-v1:180:-3:1:enchanted-forest-lumberyard-medium-3:lumber-worker",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "load-freight-stock",
+      "restored": true,
+      "completedCycles": 2,
+      "actor": {
+        "id": "mob-50-z",
+        "position": [
+          -1896.500737968488,
+          11,
+          1056.5868091220007
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "customer": {
+      "x": -1897.5,
+      "z": 1056.5,
+      "feet": 11.001535642,
+      "yaw": 3.141592653589793,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    "glError": 0,
+    "contextLost": false,
+    "startedMs": 1798236975954
+  },
+  "verified": true,
+  "jobReady": true,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:55394",
+    "profileAbsentMs": 1798236838333,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "0f43185ebcb56490edb87268216603bbe15a5410af28146244b759fc8d801906",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798236838766,
+        "requests": [
+          {
+            "requestId": "B3EC4201E41438FBABAE07E46178841F",
+            "method": "GET",
+            "url": "http://127.0.0.1:55394/preboot",
+            "ms": 1798236838775
+          },
+          {
+            "requestId": "20F3D1CD2384D91D09D043DDB11699D5",
+            "method": "GET",
+            "url": "http://127.0.0.1:55394/?alpha-preview",
+            "ms": 1798236859751
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "B3EC4201E41438FBABAE07E46178841F",
+            "url": "http://127.0.0.1:55394/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798236838781
+          },
+          {
+            "requestId": "20F3D1CD2384D91D09D043DDB11699D5",
+            "url": "http://127.0.0.1:55394/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798236859758
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:55394/preboot",
+            "ms": 1798236838783
+          },
+          {
+            "url": "http://127.0.0.1:55394/?alpha-preview",
+            "ms": 1798236859761
+          }
+        ],
+        "closedMs": 1798236975514,
+        "sessions": [
+          {
+            "name": "Session_13442710441106215",
+            "bytes": 12293,
+            "sha256": "8c154032a810dea39e4626ebd3a8aee23f499d624b25abfb9d548a34601973eb",
+            "createdMs": 1798236841102.785,
+            "modifiedMs": 1798236975331.0378,
+            "visits": [
+              "http://127.0.0.1:55394/preboot",
+              "http://127.0.0.1:55394/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798236975954,
+        "requests": [
+          {
+            "requestId": "DB3BA39A1D237F96DDAB6B40B1629BC2",
+            "method": "GET",
+            "url": "http://127.0.0.1:55394/?alpha-preview",
+            "ms": 1798236975961
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "DB3BA39A1D237F96DDAB6B40B1629BC2",
+            "url": "http://127.0.0.1:55394/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798236975978
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:55394/?alpha-preview",
+            "ms": 1798236975980
+          }
+        ],
+        "closedMs": 1798236992254,
+        "sessions": [
+          {
+            "name": "Session_13442710441106215",
+            "bytes": 12293,
+            "sha256": "8c154032a810dea39e4626ebd3a8aee23f499d624b25abfb9d548a34601973eb",
+            "createdMs": 1798236841102.785,
+            "modifiedMs": 1798236975331.0378,
+            "visits": [
+              "http://127.0.0.1:55394/preboot",
+              "http://127.0.0.1:55394/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442710578319925",
+            "bytes": 10612,
+            "sha256": "9d9034775d0abe3334e798adde09b3528106ac976519aaedd4122df466fb30fb",
+            "createdMs": 1798236978319.4077,
+            "modifiedMs": 1798236992085.9949,
+            "visits": [
+              "http://127.0.0.1:55394/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "c4862e03cec0385b1c2b270380ac91f2b810b8d6bef54a7249672fc7bff4bd93"
+      }
+    ]
+  },
+  "wallSeconds": 154.135
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "mythwrought.resume-handoff.v1",
+  "kind": "lumberyard-catalog-paired",
+  "id": "r3:lumberyard:enchanted-forest:medium:3",
+  "version": "2d4040939054ae8487c94addb4ab0b4a91c879f8375e80c0ca967098104c3975",
+  "runtime": "D:/Mythwrought-Local-Workforce-DOT/yard-batch-review-2053",
+  "seal": "853cc037be301471da4c02d407dc5965a19f4dfbc979cff0a3aca17226a6a840",
+  "manifest": "D:/Mythwrought-Local-Workforce-DOT/yard-batch-review-2053/nonblock-stage-assets.json",
+  "pairs": [
+    {
+      "pair": "D:/Mythwrought-Local-Workforce-DOT/forest-medium-yard3-rescue-evidence/site-1/native-pair.json",
+      "route": "D:/Mythwrought-Local-Workforce-DOT/forest-medium-yard3-rescue-evidence/site-1/native-report.json",
+      "pairPin": "8c27ad41725f423b78f764b1e6cebaab591ae29f16cbe5646d210b63a1a9835c",
+      "seed": 180,
+      "site": "civ:surface-v1:180:-3:1",
+      "out": "D:/Mythwrought-Local-Workforce-DOT/forest-medium-yard3-rescue-499-installed-1"
+    },
+    {
+      "pair": "D:/Mythwrought-Local-Workforce-DOT/forest-medium-yard3-rescue-evidence/site-2-distinct-seed/native-pair.json",
+      "route": "D:/Mythwrought-Local-Workforce-DOT/forest-medium-yard3-rescue-evidence/site-2-distinct-seed/native-report.json",
+      "pairPin": "55ad812b4c4d8505616aa3a9fde3bcc2c20f2badce6a55cc5cf4c6cc82a36c28",
+      "seed": 27051,
+      "site": "civ:surface-v1:27051:-3:-1",
+      "out": "D:/Mythwrought-Local-Workforce-DOT/forest-medium-yard3-rescue-499-installed-2"
+    }
+  ],
+  "runner": "forest-medium-yard3-rescue-499-runner-DOT.mjs",
+  "num": 499,
+  "n": "forest-medium-yard3-rescue",
+  "head": "d210caea64f52c530e89884f5558dda1c616212e",
+  "classification": "village",
+  "contract": "2a7297f5db64722b2fcfda3ca6cdfeef8d58f9dd7beac098f55123a5836f0b3c",
+  "retryReason": "Previously three actual hostile-creature returns to spawn; current stock defense integration now checks normal attacks and bounded safe waits. Preserve original assignment time.",
+  "firstDispatch": "2026-12-25T16:52:44.738Z"
+}
