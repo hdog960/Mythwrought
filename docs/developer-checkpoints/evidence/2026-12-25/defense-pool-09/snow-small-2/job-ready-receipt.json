@@ -1,0 +1,101 @@
+{
+  "schema": "mythwrought.business-defense-job-ready.v1",
+  "id": "r3:gatehouse:snow:small:2",
+  "version": "4699990bc024183b0c7360433e5546c80c36ed59268751e8fd8bbc9d6befd8a9",
+  "title": "Frosthearth Three-Bastion Gatehouse",
+  "role": "gatehouse-guard",
+  "scope": {
+    "site": "civ:surface-v1:167826651:11:8",
+    "seed": 167826651,
+    "generator": "mythwrought-world-ascension-v120",
+    "region": [
+      11,
+      8
+    ],
+    "biome": "snow",
+    "classification": "village",
+    "name": "Winterbrook",
+    "origin": [
+      8799,
+      8,
+      6473
+    ],
+    "turns": 0
+  },
+  "worker": {
+    "id": "civ:surface-v1:167826651:11:8:gatehouse:guard",
+    "room": "guard-room",
+    "gateway": "through-gateway",
+    "courseCells": 5,
+    "duties": [
+      "staff-guard-room",
+      "watch-gateway"
+    ],
+    "workdaySha256": "df46cfa6f93b44e3cfa83003b7201ba1964cfbd7a18efccd6a511494d7263616"
+  },
+  "fixture": {
+    "openingId": "south-gate",
+    "asset": "pack2:020",
+    "rotation": 2,
+    "panels": 16,
+    "entrances": [
+      {
+        "at": [
+          8827,
+          10,
+          6510
+        ],
+        "facing": "south",
+        "road": true
+      },
+      {
+        "at": [
+          8827,
+          10,
+          6473
+        ],
+        "facing": "north",
+        "road": true
+      }
+    ],
+    "pavers": 122
+  },
+  "job": "The same grounded guard staffed the guard room and watched the gateway. Stock Place closed the grouped gate. Settings Save preserved the closed gate and workday. The guard restored and Place reopened the full gate offline with the origin stopped.",
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "cataloged": false,
+  "agent": "Business Pool 09 Defense",
+  "sourceHead": "c164b129146402885f78ed0dd5f2d0c346171995",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "alphaScopeSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+  "reportSha256": "49f63ed05ec537c5af92a982ae502eccb6760a5c5becea36ceef06fe9a5470d5",
+  "nativePairSha256": "f39dcd6bdcd90a63493d12130bb14e43f09fc88ff0d78b630572909c0cd3f6fd",
+  "manifestSha256": "f5ee82d15d79c00f154dcd6177be562f5a49980c23062874c735235032792b30",
+  "nativeReportSha256": "9c472f9b37d3c82cd42c7e8f7d2a156d0f45bfc7696be32cfcbade31df497139",
+  "runnerSha256": "ef5d6b20aefd5ec57db945bf454c1f862ec4d1630d9b5f6e4ebacd54feea101d",
+  "warmup": {
+    "sourceSha256": "a40707f0f3a1bbf30d522a76a498571b11ca8710af90a2818701e6c32c6c5fbc",
+    "method": "Installed offline native fixed steps, then createLiveMobSession.saveCitizen",
+    "steps": 1656,
+    "dt": 0.03333333333333333,
+    "postSeconds": 53,
+    "workdaySha256": "7b27e20b5ae5f3a90dc860261c704efdd9fb69eab658352dcf2040ad17398e16",
+    "restoredBeforeGateDuty": true,
+    "placementAndPavingRechecked": true,
+    "traceVerified": true
+  },
+  "placementSha256": "db97f0bc65dcc9e3b0d971eb1eec9fe51ca36f09b9016dd5b29a8c2b37e91706",
+  "pavingSha256": "9908c08c851b809564110a497341b4fa5bbdee73b788c3b23635754a8d2e3524",
+  "stage": "20261225-v46721763232543",
+  "screenshots": {
+    "closed.png": "2176428ca9dec59d7c30491be9a8827a81b0f1ba6d601341969eb40e17eacb3e",
+    "gatehouse-exterior.png": "5e25a0d58366df3ba73cfe766aa311bbcfd632390b90dcc9302b05028330ed55",
+    "offline-open.png": "9cf7ac99f90d7498486d1484314c124069572957fbe0a5f3f71cebfd050008ec",
+    "settings.png": "64225b98d8d191da1fa2001171289650605d16ea2f662560d18910f4e6cd2136",
+    "staffed.png": "6ec242759b15ff0d3bdfe5ef6f7f6e726d37c8d99355b7c8f539e6a76d6a316e",
+    "watch.png": "e3b8ba1f16862673c2c494eaf2f41cafc8d71c4d642d663dab7c8f72c77c0d34"
+  }
+}
