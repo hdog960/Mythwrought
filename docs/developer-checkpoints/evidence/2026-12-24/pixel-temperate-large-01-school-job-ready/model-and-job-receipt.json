@@ -1,0 +1,323 @@
+{
+  "schema": "mythwrought.pixel.autonomous-school-job.v1",
+  "head": "ce90a23de829d75ba57215b95ab80f3ee2e68471",
+  "id": "r4:schoolhouse:temperate:large:01",
+  "version": "f7782efb9a22bfcb5796df02b5a7c9fd800a9f7f0a67eada05b98a50e3992df6",
+  "row": {
+    "canonicalId": "r4:schoolhouse:temperate:large:01",
+    "sourceVersion": "f7782efb9a22bfcb5796df02b5a7c9fd800a9f7f0a67eada05b98a50e3992df6",
+    "biome": "temperate",
+    "size": "large",
+    "settlement": "town",
+    "key": "r4-schoolhouse-temperate-large-01",
+    "building": "temperate Town Schoolhouse 01",
+    "displayName": "Town Teacher",
+    "placementContractSha256": "cf9c3cf21abe8eec6d6308202069790dbb1e7bd034017686abade7d6abc03d36",
+    "station": {
+      "extents": {
+        "x": 64,
+        "z": 65
+      },
+      "course": [
+        [
+          31.5,
+          2,
+          7.5
+        ],
+        [
+          31.5,
+          2,
+          8.5
+        ],
+        [
+          31.5,
+          2,
+          9.5
+        ],
+        [
+          31.5,
+          2,
+          10.5
+        ],
+        [
+          31.5,
+          2,
+          11.5
+        ],
+        [
+          31.5,
+          2,
+          12.5
+        ],
+        [
+          31.5,
+          2,
+          13.5
+        ],
+        [
+          31.5,
+          2,
+          14.5
+        ],
+        [
+          31.5,
+          2,
+          15.5
+        ],
+        [
+          30.5,
+          2,
+          15.5
+        ],
+        [
+          29.5,
+          2,
+          15.5
+        ],
+        [
+          28.5,
+          2,
+          15.5
+        ],
+        [
+          27.5,
+          2,
+          15.5
+        ],
+        [
+          26.5,
+          2,
+          15.5
+        ],
+        [
+          25.5,
+          2,
+          15.5
+        ],
+        [
+          24.5,
+          2,
+          15.5
+        ],
+        [
+          23.5,
+          2,
+          15.5
+        ],
+        [
+          22.5,
+          2,
+          15.5
+        ],
+        [
+          21.5,
+          2,
+          15.5
+        ],
+        [
+          20.5,
+          2,
+          15.5
+        ],
+        [
+          19.5,
+          2,
+          15.5
+        ],
+        [
+          18.5,
+          2,
+          15.5
+        ],
+        [
+          17.5,
+          2,
+          15.5
+        ],
+        [
+          16.5,
+          2,
+          15.5
+        ],
+        [
+          15.5,
+          2,
+          15.5
+        ],
+        [
+          14.5,
+          2,
+          15.5
+        ],
+        [
+          13.5,
+          2,
+          15.5
+        ],
+        [
+          12.5,
+          2,
+          15.5
+        ]
+      ],
+      "publicCell": [
+        12,
+        2,
+        15
+      ],
+      "entrance": {
+        "at": [
+          31,
+          2,
+          1
+        ],
+        "facing": "north"
+      },
+      "entry": [
+        [
+          31,
+          2,
+          1
+        ],
+        [
+          31,
+          2,
+          2
+        ],
+        [
+          31,
+          2,
+          3
+        ],
+        [
+          31,
+          2,
+          4
+        ],
+        [
+          31,
+          2,
+          5
+        ],
+        [
+          31,
+          2,
+          6
+        ],
+        [
+          31,
+          2,
+          7
+        ]
+      ],
+      "doorway": null,
+      "floorAsset": "live:wood"
+    }
+  },
+  "sourcePin": "f7782efb9a22bfcb5796df02b5a7c9fd800a9f7f0a67eada05b98a50e3992df6",
+  "startedUTC": "2026-12-25T02:08:29.738Z",
+  "steps": [
+    {
+      "kind": "native",
+      "site": {
+        "id": "S1",
+        "seed": 1775983142,
+        "region": [
+          4,
+          -2
+        ],
+        "center": [
+          3318,
+          -1188
+        ],
+        "claims": {
+          "sampleWet": 0,
+          "relief": 5,
+          "sampleWrong": 0,
+          "legacyLandmarks": 0
+        }
+      },
+      "ms": 19075,
+      "status": 0,
+      "accepted": true,
+      "nativeSha256": "961cd540c6e7711b66475175a59e3f81ca23ed4260fa2b583bc3c13f0c0b5e8f"
+    }
+  ],
+  "proofState": "autonomous-job-verified-awaiting-owner-review",
+  "admitted": false,
+  "ownerVerificationPending": true,
+  "sites": [
+    {
+      "id": "S1",
+      "seed": 1775983142,
+      "region": [
+        4,
+        -2
+      ],
+      "center": [
+        3318,
+        -1188
+      ],
+      "claims": {
+        "sampleWet": 0,
+        "relief": 5,
+        "sampleWrong": 0,
+        "legacyLandmarks": 0
+      }
+    },
+    {
+      "id": "S2",
+      "seed": 1775983142,
+      "region": [
+        0,
+        -4
+      ],
+      "center": [
+        358,
+        -2474
+      ],
+      "claims": {
+        "sampleWet": 0,
+        "relief": 7,
+        "sampleWrong": 0,
+        "legacyLandmarks": 0
+      }
+    }
+  ],
+  "model": {
+    "name": "mythwrought-local-qwen:9b-16k",
+    "ms": 7823,
+    "answer": {
+      "decision": "try",
+      "primary": "S1",
+      "fallback": "S2",
+      "reason": "Both sites are valid; S1 is primary due to lower region index, S2 serves as fallback."
+    }
+  },
+  "handoff": {
+    "schema": "mythwrought.resume-handoff.v1",
+    "kind": "school-job",
+    "id": "r4:schoolhouse:temperate:large:01",
+    "version": "f7782efb9a22bfcb5796df02b5a7c9fd800a9f7f0a67eada05b98a50e3992df6",
+    "seed": 1775983142,
+    "site": "civ:surface-v1:1775983142:4:-2",
+    "pair": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PixelTemperateLargeSchool01-Site1-pair-DOT.json",
+    "route": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PixelTemperateLargeSchool01-typed-inputs-DOT.json",
+    "pairPin": "6f4c9726d660a64a6e33fac5bc050cd29e7179714338977929fa2a038d973f1c",
+    "manifest": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PixelAutoSchool-TemperateLargeSchool01-1798164429942-sealed-manifest.json",
+    "seal": "21c011bbede4b5e45bb43e07ebbf8b5d808c2735e8999df823d785a149ad1f32",
+    "out": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/SJ-1798164429942",
+    "next": "Autonomous Pixel teacher job; actual live proof then owner review"
+  },
+  "native": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PixelAutoSchool-TemperateLargeSchool01-1798164429942-S1.json",
+  "candidate": "D:/Mythwrought-Local-Workforce-DOT/PixelAutoSchool-TemperateLargeSchool01-1798164429942-candidate",
+  "visual": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/SV-1798164429942",
+  "completedUTC": "2026-12-25T02:10:34.677Z",
+  "typedPins": [
+    "1954e45185e19290d1d1a271523b62d202233e812c1e3f183e28c8e21ba6f89b",
+    "6f4c9726d660a64a6e33fac5bc050cd29e7179714338977929fa2a038d973f1c",
+    "21c011bbede4b5e45bb43e07ebbf8b5d808c2735e8999df823d785a149ad1f32",
+    "25e3e333c61cc7b00af0ae2b08321533e7d7aefb9b456bea957add12cc38e172",
+    "056c090d757048f18458dfb538659a967b76c972980032ddac042427c69b9e1f"
+  ]
+}
