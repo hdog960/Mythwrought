@@ -334,6 +334,24 @@ export function deriveBriarloopBathRoles(blueprint) {
   return passage('outside',staff)&&passage(staff,visitor)&&fittings(staff,'reed-waterless-heat-ledger')===1&&fittings(staff,'terrace-bath-map')===1&&
     fittings(visitor,'silent-steam-generator')===1?{visitor,staff,occupation:'bath-attendant'}:undefined;
 }
+export function deriveCliffstepBathRoles(blueprint) {
+  if(blueprint.id!=='r1:bathhouse:mountain:large:001'||blueprint.biome!=='mountain'||blueprint.category!=='bathhouse')return undefined;
+  const staff='arrival-locker-hall',visitor='right-wet-washing-room';
+  const inside=(at,id)=>{const r=blueprint.rooms.find(c=>c.id===id);return r&&at.every((v,i)=>v>=r.min[i]&&v<r.max[i]);};
+  const fittings=(room,purpose)=>blueprint.placements.filter(c=>c.role==='furnishing'&&c.purpose===purpose&&inside(c.at,room)).length;
+  const passage=(from,to)=>blueprint.portals.filter(p=>p.from===from&&p.to===to&&p.passable).length===1;
+  return passage('outside',staff)&&passage(staff,visitor)&&fittings(staff,'dressing-cubbies')===2&&fittings(staff,'traveler-towel-room')===1&&
+    fittings(visitor,'dry-sauna-bench')===1?{visitor,staff,occupation:'bath-attendant'}:undefined;
+}
+export function deriveFrostspireBathRoles(blueprint) {
+  if(blueprint.id!=='r1:bathhouse:snow:large:001'||blueprint.biome!=='snow'||blueprint.category!=='bathhouse')return undefined;
+  const staff='insulated-snowlock-entry',visitor='east-private-wash-suite';
+  const inside=(at,id)=>{const r=blueprint.rooms.find(c=>c.id===id);return r&&at.every((v,i)=>v>=r.min[i]&&v<r.max[i]);};
+  const fittings=(room,purpose)=>blueprint.placements.filter(c=>c.role==='furnishing'&&c.purpose===purpose&&inside(c.at,room)).length;
+  const passage=(from,to)=>blueprint.portals.filter(p=>p.from===from&&p.to===to&&p.passable).length===1;
+  return passage('outside',staff)&&passage(staff,visitor)&&fittings(staff,'frost-lock-drying-bench')===1&&fittings(staff,'winter-towel-cabinet')===1&&
+    fittings(visitor,'right-empty-winter-pool-rim')>0?{visitor,staff,occupation:'bath-attendant'}:undefined;
+}
 export function deriveWillowcrownBathRoles(blueprint) {
   if(blueprint.id!=='r1:bathhouse:temperate:large:001'||blueprint.biome!=='temperate'||blueprint.category!=='bathhouse')return undefined;
   const staff='front-ticketing-hall',visitor='eastern-private-washing';
@@ -399,7 +417,7 @@ export function verifyAuthoredHearthWorkday(world, blueprint, plan, overlay, doo
   const derived = !barn && !baths && !originalSnow &&
     (deriveDesertHearthRoles(blueprint) ?? deriveSnowHearthRoles(blueprint) ??
       deriveMountainBarnRoles(blueprint) ?? deriveForestBathRoles(blueprint) ?? deriveScreeledgeBathRoles(blueprint) ??
-      deriveCragsteamBathRoles(blueprint) ?? deriveStonefallBathRoles(blueprint) ?? deriveWistermereBathRoles(blueprint) ?? deriveWillowcrownBathRoles(blueprint) ?? deriveBriarloopBathRoles(blueprint) ?? deriveArrivalThreshingBarnRoles(blueprint) ?? deriveBriarfordGrainRoles(blueprint) ?? deriveAuthoredSimpleGrainRoles(blueprint) ?? deriveOakfurrowGrainRoles(blueprint));
+      deriveCragsteamBathRoles(blueprint) ?? deriveStonefallBathRoles(blueprint) ?? deriveWistermereBathRoles(blueprint) ?? deriveWillowcrownBathRoles(blueprint) ?? deriveBriarloopBathRoles(blueprint) ?? deriveFrostspireBathRoles(blueprint) ?? deriveCliffstepBathRoles(blueprint) ?? deriveArrivalThreshingBarnRoles(blueprint) ?? deriveBriarfordGrainRoles(blueprint) ?? deriveAuthoredSimpleGrainRoles(blueprint) ?? deriveOakfurrowGrainRoles(blueprint));
   const roles = barn ? { ...barn, occupation: 'barn-worker' } : baths ? { ...baths, occupation: 'bath-attendant' } :
     originalSnow ?? derived;
   if (!roles) return undefined;

@@ -3,6 +3,7 @@ import { originalStoneveinBath } from './original-stonevein-bath.mjs';
 import { originalCragsteamBath } from './original-cragsteam-bath.mjs';
 import { originalThimblebrookBath, originalWrenstepBath, originalWistermereBath } from './original-temperate-bathhouse.mjs';
 import { mayHoldTemperateTownBath, openTemperateTownBaths } from './temperate-town-baths.mjs';
+import { mayHoldRegionalTownBath, openRegionalTownBaths, withRegionalTownBaths } from './ordinary-town-baths.mjs';
 import { originalDesertHearthWorkplaces } from '../../assets/civilization/ordinary-desert-production/hearth-workplaces.mjs';
 import { WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR } from '../environment-ground.mjs';
 import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
@@ -234,7 +235,24 @@ export async function openOrdinarySettlement(ports, scope, options = {}) {
   const withForge=await attachSmallForge(ports,scope,options,withButcher);
   const withLookout=await attachDesertWatchtowerLookout(ports,scope,options,withForge);
   const withGrain=await attachRegisteredTownGrain(ports,scope,options,withLookout);
-  return attachRegisteredTownStable(ports,scope,options,withGrain);
+  const withBaths=await attachRegisteredTownBaths(ports,scope,options,withGrain);
+  return attachRegisteredTownStable(ports,scope,options,withBaths);
+}
+
+// Source-bound Snow and Mountain Town bath attendants: exact rows, the shared Village owner, every other role kept.
+async function attachRegisteredTownBaths(ports,scope,{catalog,readCatalog,roads},settlement){
+  if(settlementClassForSite(scope?.site)!=='town'||!roads?.length)return settlement;
+  const world=ports.getWorld(),isCurrent=()=>ports.isCurrent()&&ports.getWorld()===world;
+  if(world?.seed!==scope.seed||world.base?.generationProfile?.generator!==scope.generator||!isCurrent())return settlement;
+  const {receipt:placement,paving,placementSha256,pavedStageSha256}=await inspectCombinedVillagePlacement({indexedDB:ports.indexedDB,identity:scope,isCurrent,includePaving:true});
+  const plots=paving&&isCurrent()?readVillageCohortPlacements(placement.request.evidence,placement.outcome):null;
+  const biome=plots?.[0]?.canonicalId.split(':')[2];
+  if(!plots?.length||!mayHoldRegionalTownBath(plots,biome))return settlement;
+  const actual=catalog??await Promise.resolve().then(readCatalog).catch(()=>null);
+  if(!isCurrent())return settlement;
+  const activePorts={...ports,isCurrent};
+  const baths=await openRegionalTownBaths(activePorts,{scope,placement,paving,placementSha256,pavedStageSha256},plots,actual,biome);
+  return isCurrent()?withRegionalTownBaths(settlement,baths,{site:scope.site,isCurrent,canTrade:activePorts.canTrade}):settlement;
 }
 
 // An exact placed Desert or Snow Town watchtower adds its lookout to whatever the Town already opened; a refusal costs only the lookout.
