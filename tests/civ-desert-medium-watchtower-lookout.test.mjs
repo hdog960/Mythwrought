@@ -72,7 +72,7 @@ test('the exact original is the Alpha Desert medium watchtower with one turn-0 m
   assert.deepEqual([tower.id, tower.type, tower.biome, tower.size], [source.canonicalId, 'watchtower', 'desert', 'medium']);
   assert.equal(source.sourceVersion, version);
   assert.deepEqual(alphaBuildingScope.originals.find(row => row[0] === tower.id).slice(0, 3), [tower.id, version, 'alpha']);
-  assert.equal(admissions.some(row => row.canonicalId === tower.id), false, 'Not cataloged: pool expansion only');
+  assert.equal(admissions.find(row => row.canonicalId === tower.id)?.sourceVersion, source.sourceVersion, 'Exact Desert medium source was admitted at #441');
   const placement = originalModulePlacement(tower, version, 'desert');
   assert.deepEqual([placement.dimensions, placement.orientations, placement.entrances, placement.foundations.length],
     [[21, 22, 23], [0], [{ at: [9, 2, 22], facing: 'south', road: true }], 483]);
@@ -174,7 +174,7 @@ test('the lookout climbs to the lookout, holds each post, and resumes after Save
 
 test('only an ordinary Town with the exact Desert medium candidate row opens the lookout', async () => {
   assert.deepEqual([settlementClassForSite(site), settlementClassForSite(villageSite)], ['town', 'village']);
-  assert.deepEqual(watchtowerLookoutIds, [desertSmallWatchtowerLookoutSource.canonicalId, 'r3:watchtower:snow:small:1', 'r3:watchtower:enchanted-forest:small:1', 'r3:watchtower:mountain:small:1', source.canonicalId]);
+  assert.deepEqual(watchtowerLookoutIds, [desertSmallWatchtowerLookoutSource.canonicalId, 'r3:watchtower:snow:small:1', 'r3:watchtower:enchanted-forest:small:1', 'r3:watchtower:mountain:small:1', source.canonicalId, 'r3:watchtower:snow:medium:1', 'r3:watchtower:enchanted-forest:medium:1', 'r3:watchtower:mountain:medium:1']);
   const ports = { isCurrent: () => true, getWorld() { throw Error('world read past the gate'); } };
   for (const [plots, entry, at] of [
     [[{ ...plot, sourceVersion: '0'.repeat(64) }], { ...candidate, sourceVersion: '0'.repeat(64) }, scope],
@@ -190,3 +190,4 @@ test('only an ordinary Town with the exact Desert medium candidate row opens the
     [[], candidate, scope],
   ]) assert.equal(await openPlacedWatchtowerLookout(ports, disposableReceipts(plots, at), plots, catalogOf(tower, entry)), null);
 });
+

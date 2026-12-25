@@ -29,7 +29,17 @@ export const mountainSmallWatchtowerLookoutSource=Object.freeze({canonicalId:'r3
 // Same Builder blob 2d4e1c71, createLegacyWatchtowerBlueprint('desert', 'medium'): base post, twelve-step stair, and one
 // level turn on the full observation floor to the lookout. Its own registry leaves Desert small saves unchanged.
 export const desertMediumWatchtowerLookoutSource=Object.freeze({canonicalId:'r3:watchtower:desert:medium:1',sourceVersion:'257abbc4be031ddc0ad4e12a8a1eb447e81f00147b7edea454d01fc4b1f7f595',biome:'desert',settlement:'town',turns:Object.freeze([0]),registryGeneration:'civ-desert-medium-watchtower-lookout'});
-export const lookoutSources = Object.freeze([desertSmallWatchtowerLookoutSource, snowSmallWatchtowerLookoutSource, forestSmallWatchtowerLookoutSource, mountainSmallWatchtowerLookoutSource, desertMediumWatchtowerLookoutSource]);
+// Same blob, createLegacyWatchtowerBlueprint('snow', 'medium'): the same posts, stair, platform turn and two open turn cells.
+export const snowMediumWatchtowerLookoutSource=Object.freeze({canonicalId:'r3:watchtower:snow:medium:1',sourceVersion:'d86e872ade0496d22ea69bff8b21d9ea0b8fac076f3a83e5c6d660dade300358',biome:'snow',settlement:'town',turns:Object.freeze([0]),registryGeneration:'civ-snow-medium-watchtower-lookout'});
+// Same blob, Forest and Mountain medium: the lookout sits one cell further east, so three open turn cells.
+export const forestMediumWatchtowerLookoutSource=Object.freeze({canonicalId:'r3:watchtower:enchanted-forest:medium:1',sourceVersion:'f8c64cc518ebfee582f1e712125f0b6208ccb6481ca992a351014ef4baed2d59',biome:'enchanted-forest',settlement:'town',turns:Object.freeze([0]),registryGeneration:'civ-enchanted-forest-medium-watchtower-lookout'});
+export const mountainMediumWatchtowerLookoutSource=Object.freeze({canonicalId:'r3:watchtower:mountain:medium:1',sourceVersion:'8564013248aa78d827e9f966c76d32eac23488115c6240a49e3733917264b6c5',biome:'mountain',settlement:'town',turns:Object.freeze([0]),registryGeneration:'civ-mountain-medium-watchtower-lookout'});
+// Each medium tower's observation-floor cells on its authored platform turn that its clearance boxes leave uncovered.
+const twoTurnCells=[[7,13,3],[8,13,3]],threeTurnCells=[[7,13,3],[8,13,3],[9,13,3]];
+const mediumPlatformTurnCells=new Map([[desertMediumWatchtowerLookoutSource.canonicalId,twoTurnCells],[snowMediumWatchtowerLookoutSource.canonicalId,twoTurnCells],
+  [forestMediumWatchtowerLookoutSource.canonicalId,threeTurnCells],[mountainMediumWatchtowerLookoutSource.canonicalId,threeTurnCells]]);
+const mediumPlatformTurnIds=[...mediumPlatformTurnCells.keys()];
+export const lookoutSources = Object.freeze([desertSmallWatchtowerLookoutSource, snowSmallWatchtowerLookoutSource, forestSmallWatchtowerLookoutSource, mountainSmallWatchtowerLookoutSource, desertMediumWatchtowerLookoutSource, snowMediumWatchtowerLookoutSource, forestMediumWatchtowerLookoutSource, mountainMediumWatchtowerLookoutSource]);
 export const watchtowerLookoutIds = Object.freeze(lookoutSources.map(({ canonicalId }) => canonicalId));
 const sourceFor = plot => lookoutSources.find(source => source.canonicalId === plot?.canonicalId);
 export const watchtowerLookoutIntents = Object.freeze({ travel: Object.freeze(['climb-to-lookout', 'descend-to-entry-chamber']),
@@ -104,8 +114,8 @@ export function deriveWatchtowerLookoutPosts(blueprint) {
         // A clearance-box gap is not a collision: the original observation floor's own
         // occupied support and two clear body cells prove a level internal corner.
         // Never infer stairs, outside paths, unsupported cells, or a second turn.
-        if(!turns.length&&[forestSmallWatchtowerLookoutSource.canonicalId,mountainSmallWatchtowerLookoutSource.canonicalId,desertMediumWatchtowerLookoutSource.canonicalId].includes(blueprint.id)&&a.kind==='observation'&&b.kind==='observation'&&inside(floor,a)&&inside(floor,b)){
-          const physical=(p,q)=>Array.from({length:Math.abs(q.x-p.x)+Math.abs(q.z-p.z)+1},(_,i)=>({x:p.x+Math.sign(q.x-p.x)*i,y:p.y,z:p.z+Math.sign(q.z-p.z)*i})).every(k=>(cleared(k)||k.x===7&&k.y===11&&k.z===3||blueprint.id===desertMediumWatchtowerLookoutSource.canonicalId&&k.y===13&&k.z===3&&(k.x===7||k.x===8))&&inside(floor,k)&&solid.has([k.x,k.y-1,k.z].join())&&![0,1].some(up=>solid.has([k.x,k.y+up,k.z].join())));
+        if(!turns.length&&[forestSmallWatchtowerLookoutSource.canonicalId,mountainSmallWatchtowerLookoutSource.canonicalId,...mediumPlatformTurnIds].includes(blueprint.id)&&a.kind==='observation'&&b.kind==='observation'&&inside(floor,a)&&inside(floor,b)){
+          const physical=(p,q)=>Array.from({length:Math.abs(q.x-p.x)+Math.abs(q.z-p.z)+1},(_,i)=>({x:p.x+Math.sign(q.x-p.x)*i,y:p.y,z:p.z+Math.sign(q.z-p.z)*i})).every(k=>(cleared(k)||k.x===7&&k.y===11&&k.z===3||mediumPlatformTurnCells.get(blueprint.id)?.some(([x,y,z])=>k.x===x&&k.y===y&&k.z===z))&&inside(floor,k)&&solid.has([k.x,k.y-1,k.z].join())&&![0,1].some(up=>solid.has([k.x,k.y+up,k.z].join())));
           turns=corners.filter(c=>physical(a,c)&&physical(c,b)).slice(0,1);
         }
         if (turns.length !== 1 || corner) { reasons.push('no-single-authored-turn:' + a.id + '-' + b.id); continue; }
