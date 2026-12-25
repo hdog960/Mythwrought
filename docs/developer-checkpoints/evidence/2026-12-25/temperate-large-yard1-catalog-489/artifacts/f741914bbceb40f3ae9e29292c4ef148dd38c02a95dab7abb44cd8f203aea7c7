@@ -1,0 +1,464 @@
+{
+  "schema": "mythwrought.village-yard-job.v1",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:7:-9",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3:lumberyard:temperate:large:1",
+    "sourceVersion": "1e507be6393b5fb82f5fc1c0873b715c76e36e5f7eb2b8c70d225c1b5ba24f4f",
+    "origin": [
+      5819,
+      11,
+      -6673
+    ],
+    "turns": 0
+  },
+  "expected": [
+    "81bb0d36e240cf4600d73b42d67d93e26c3cd8e4980ac4e4bc0367394ec47bfc",
+    "68d410b6539e47073b6d406e1c71c2fc217e2c8de6371ba64842dfbaa52487a1"
+  ],
+  "pairSha256": "9e83af211e3e0863ab49659686006899600399b8fae1ed6d56c93bbdfbddd1eb",
+  "nativeSha256": "b18a06c6f645326eed6438be452ce49628e8384b9003a500e6ceae3a6e79d7a6",
+  "manifestSha256": "d89f2859121a5d08fbdd926d6420d543aeead480206fcb0fc2f7ac34b1524682",
+  "candidateOnly": true,
+  "admitted": false,
+  "installed": true,
+  "errors": [],
+  "steps": [
+    {
+      "message": "exact sealed yard, paved street and saved owners opened by the installed game; nothing delivered or sold yet",
+      "seconds": 23.878
+    },
+    {
+      "message": "the whole yard front drew from a standing place outside",
+      "seconds": 29.062
+    },
+    {
+      "message": "the customer walked from the paved road through the gate to the worker",
+      "seconds": 41.2
+    },
+    {
+      "message": "the worker finished a real shift, delivered one lot, and traded: buy 120, sell 80",
+      "seconds": 71.472
+    },
+    {
+      "message": "the next finished shift delivered one more: 2 on the shelf after 2 deliveries",
+      "seconds": 99.528
+    },
+    {
+      "message": "the normal Settings Save kept the paid and delivered records",
+      "seconds": 100.651
+    },
+    {
+      "message": "a separate offline start recovered the same worker, workday, ledger, yard and road",
+      "seconds": 112.705
+    }
+  ],
+  "trades": [
+    {
+      "side": "buy",
+      "units": 120,
+      "quote": "Commerce\nClose\nBuy Splitwood Slat\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "178462a0-21a0-46d4-853b-5c2ffc05ad55",
+        "quoteId": "178462a0-21a0-46d4-853b-5c2ffc05ad55",
+        "merchantId": "r3:lumberyard:temperate:large:1",
+        "itemId": "artifice:material:splitwood-slat",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "worker": {
+        "id": "civ:surface-v1:1417612859:7:-9:temperate-lumberyard-large-1:lumber-worker",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "load-freight-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            5851.407109227719,
+            13,
+            -6662.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "side": "sell",
+      "units": 80,
+      "quote": "Commerce\nClose\nSell Splitwood Slat\nReview offer\n\n80 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "ac8f2e6a-6a54-414d-9b75-7e3243338d3c",
+        "quoteId": "ac8f2e6a-6a54-414d-9b75-7e3243338d3c",
+        "merchantId": "r3:lumberyard:temperate:large:1",
+        "itemId": "artifice:material:splitwood-slat",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      },
+      "worker": {
+        "id": "civ:surface-v1:1417612859:7:-9:temperate-lumberyard-large-1:lumber-worker",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "load-freight-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            5851.407109227719,
+            13,
+            -6662.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    }
+  ],
+  "frontage": {
+    "view": {
+      "at": [
+        5843,
+        7,
+        -6616
+      ],
+      "clear": 8,
+      "score": 800
+    },
+    "target": [
+      5844,
+      15.4,
+      -6628.5
+    ],
+    "required": [
+      "363,-415",
+      "363,-416",
+      "364,-415",
+      "364,-416",
+      "365,-415",
+      "365,-416",
+      "366,-415",
+      "366,-416",
+      "sky:365,-415,0",
+      "sky:366,-415,0"
+    ],
+    "witness": {
+      "frame": 89,
+      "missing": [],
+      "pending": [],
+      "faults": [],
+      "pose": {
+        "x": 5843.5,
+        "z": -6615.5,
+        "feet": 7.0017514625,
+        "yaw": 3.1031500635686053,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "ready": true,
+      "n": 4,
+      "reason": "capture-for-review",
+      "drawnInView": 10
+    },
+    "sha256": "d3886372525263288051ae3566c7d986b6b159c71133ee2d6d009301dc6d2213"
+  },
+  "walkedIn": 48,
+  "warm": {
+    "serving": {
+      "p": {
+        "x": 5851.426306943151,
+        "z": -6661.49999999998,
+        "feet": 13.000788189625005,
+        "yaw": 1.5707963270668468,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1417612859:7:-9:temperate-lumberyard-large-1:lumber-worker",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "load-freight-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            5851.407109227719,
+            13,
+            -6662.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    "startedMs": 1798233061847,
+    "closedMs": 1798233161840
+  },
+  "workerSha256": "7612fce9175fd5f1af01b5b59249b164136979c2700b8e87ab1cd180b36b6076",
+  "nextShift": {
+    "prior": 1,
+    "away": 2,
+    "off": {
+      "p": {
+        "x": 5851.502844816391,
+        "z": -6659.587430776828,
+        "feet": 13.000788189625005,
+        "yaw": -0.02542153842074574,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1417612859:7:-9:temperate-lumberyard-large-1:lumber-worker",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "carry-timber-to-freight",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            5833.718746912226,
+            13,
+            -6662.5
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "available": false
+    }
+  },
+  "restock": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3:lumberyard:temperate:large:1",
+      "itemId": "artifice:material:splitwood-slat",
+      "cycle": 1,
+      "quantity": 1
+    },
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3:lumberyard:temperate:large:1",
+      "itemId": "artifice:material:splitwood-slat",
+      "cycle": 2,
+      "quantity": 1
+    }
+  ],
+  "firstPaid": {
+    "receipts": [
+      {
+        "kind": "adventure-trade",
+        "pendingRevision": "178462a0-21a0-46d4-853b-5c2ffc05ad55",
+        "quoteId": "178462a0-21a0-46d4-853b-5c2ffc05ad55",
+        "merchantId": "r3:lumberyard:temperate:large:1",
+        "itemId": "artifice:material:splitwood-slat",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      {
+        "kind": "adventure-trade",
+        "pendingRevision": "ac8f2e6a-6a54-414d-9b75-7e3243338d3c",
+        "quoteId": "ac8f2e6a-6a54-414d-9b75-7e3243338d3c",
+        "merchantId": "r3:lumberyard:temperate:large:1",
+        "itemId": "artifice:material:splitwood-slat",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      }
+    ]
+  },
+  "account": {
+    "wallet": 960,
+    "funds": 1040,
+    "stock": 2,
+    "revision": 4,
+    "lastSupplyCycle": 2
+  },
+  "settingsSave": "World edits verified and saved",
+  "saved": {
+    "ledgerSha256": "23f191aae771dafbedaf33767bffcc5d6c6d48c990359efa66eef142c5c54b05",
+    "workdaySha256": "56053b3cda0815f14328ff87de5d91bc2deb3776a46c21941ce94e80036a9d9a",
+    "cycle": 2,
+    "ownership": [
+      "81bb0d36e240cf4600d73b42d67d93e26c3cd8e4980ac4e4bc0367394ec47bfc",
+      "68d410b6539e47073b6d406e1c71c2fc217e2c8de6371ba64842dfbaa52487a1"
+    ]
+  },
+  "originClosed": "ECONNREFUSED",
+  "coldWorkerSha256": "9f91cf4d785b632f355f7ff3fad9beb547d8fcab3badf6424d0fcdf5528ccb4a",
+  "cold": {
+    "exactLedger": true,
+    "exactWorkday": true,
+    "fromServiceWorker": true,
+    "restored": {
+      "id": "civ:surface-v1:1417612859:7:-9:temperate-lumberyard-large-1:lumber-worker",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "load-freight-stock",
+      "restored": true,
+      "completedCycles": 2,
+      "actor": {
+        "id": "mob-ng0d2z-p",
+        "position": [
+          5851.406668415258,
+          13,
+          -6662.5
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "customer": {
+      "x": 5851.5,
+      "z": -6661.5,
+      "feet": 13.001800634,
+      "yaw": 3.141592653589793,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    },
+    "glError": 0,
+    "contextLost": false,
+    "startedMs": 1798233162313
+  },
+  "verified": true,
+  "jobReady": true,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:51811",
+    "profileAbsentMs": 1798233061393,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "0f43185ebcb56490edb87268216603bbe15a5410af28146244b759fc8d801906",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798233061847,
+        "requests": [
+          {
+            "requestId": "53F8CE8EFEACE73CFAB546E57CF481C7",
+            "method": "GET",
+            "url": "http://127.0.0.1:51811/preboot",
+            "ms": 1798233061857
+          },
+          {
+            "requestId": "73AD7E3FE280A71276B05FDFB6F75869",
+            "method": "GET",
+            "url": "http://127.0.0.1:51811/?alpha-preview",
+            "ms": 1798233074510
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "53F8CE8EFEACE73CFAB546E57CF481C7",
+            "url": "http://127.0.0.1:51811/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798233061863
+          },
+          {
+            "requestId": "73AD7E3FE280A71276B05FDFB6F75869",
+            "url": "http://127.0.0.1:51811/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798233074515
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:51811/preboot",
+            "ms": 1798233061864
+          },
+          {
+            "url": "http://127.0.0.1:51811/?alpha-preview",
+            "ms": 1798233074519
+          }
+        ],
+        "closedMs": 1798233161840,
+        "sessions": [
+          {
+            "name": "Session_13442706664184342",
+            "bytes": 12293,
+            "sha256": "ec8dbd3340f124e82d4f8a9f94c359dad52b960b037f93945e1f25a2c5f0d54e",
+            "createdMs": 1798233064169.9993,
+            "modifiedMs": 1798233161566.088,
+            "visits": [
+              "http://127.0.0.1:51811/preboot",
+              "http://127.0.0.1:51811/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798233162313,
+        "requests": [
+          {
+            "requestId": "C934BED0686DB470C2F7FAF80CA20845",
+            "method": "GET",
+            "url": "http://127.0.0.1:51811/?alpha-preview",
+            "ms": 1798233162320
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "C934BED0686DB470C2F7FAF80CA20845",
+            "url": "http://127.0.0.1:51811/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798233162341
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:51811/?alpha-preview",
+            "ms": 1798233162343
+          }
+        ],
+        "closedMs": 1798233173881,
+        "sessions": [
+          {
+            "name": "Session_13442706664184342",
+            "bytes": 12293,
+            "sha256": "ec8dbd3340f124e82d4f8a9f94c359dad52b960b037f93945e1f25a2c5f0d54e",
+            "createdMs": 1798233064169.9993,
+            "modifiedMs": 1798233161566.088,
+            "visits": [
+              "http://127.0.0.1:51811/preboot",
+              "http://127.0.0.1:51811/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442706764666782",
+            "bytes": 10612,
+            "sha256": "0372b913fc2b4679d99c8ef3c4ce2bf6983f4650fb493bc6e286f89e387b989b",
+            "createdMs": 1798233164665.8809,
+            "modifiedMs": 1798233173698.8047,
+            "visits": [
+              "http://127.0.0.1:51811/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "3723fd294ea7bed24a077b1458e4e6a34c3b2d6e75a2faffe315a2457790e2af"
+      }
+    ]
+  },
+  "wallSeconds": 112.705
+}
