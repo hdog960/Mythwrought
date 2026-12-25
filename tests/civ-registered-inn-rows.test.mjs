@@ -8,7 +8,7 @@ import { verifyReviewedRegisteredInn, verifyReviewedRegisteredInnJob } from '../
 test('each inn that pins its contract keeps the approved lodging terms, real authored beds and one exact version and turn', () => {
   const inns = originalRegionalInns.filter(inn => inn.placementContractSha256);
   assert.deepEqual(inns.map(inn => [inn.canonicalId, inn.settlement]).sort(), [['r1:inn:desert:large:004', 'town'], ['r1:inn:enchanted-forest:medium:003', 'village'],
-    ['r1:inn:mountain:medium:005', 'village'], ['r1:inn:temperate:medium:005', 'village']]);
+    ['r1:inn:mountain:medium:005', 'village'], ['r1:inn:snow:large:002', 'town'], ['r1:inn:snow:large:003', 'town'], ['r1:inn:temperate:medium:005', 'village']]);
   for (const inn of inns) {
     const policy = readLodgingPolicy(inn);
     assert.deepEqual([policy.tariff, policy.currencyRef, policy.bedAsset, policy.rooms], [120, 'adventure:coin', 'pack5:082', inn.rooms]);

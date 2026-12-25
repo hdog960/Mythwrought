@@ -31,7 +31,7 @@ const pending = await bindPendingWriterSources({ root: process.cwd(), builder: r
 const { builderHead, builderTree } = pending, stock = await openOriginalServiceProduction(production, { builderHead, builderTree });
 const { catalog, geometry, payloads } = pending.prepareTransfer(stock), notYet = 'sha256:' + '0'.repeat(64) + '#pending-installed-run';
 const result = await writeOriginalServiceProduction({ output: resolve(output), builderHead, builderTree, catalog, packet: stock.packet, geometry, payloads, candidateOnly: true,
-  entries: pending.bound.map((entry, index) => ({ ...entry, role: natives[index].source.occupation ?? natives[index].source.worker?.occupation ?? 'shopkeeper', classes: [natives[index].source.settlement ?? 'village'], turns: 0, native: natives[index].evidence, functional: notYet, originalVisual: notYet })) });
+  entries: pending.bound.map((entry, index) => ({ ...entry, role: natives[index].source.occupation ?? natives[index].source.worker?.occupation ?? 'shopkeeper', classes: [natives[index].source.settlement ?? 'village'], turns: natives[index].source.turns ?? 0, native: natives[index].evidence, functional: notYet, originalVisual: notYet })) });
 const { status } = JSON.parse(await readFile(resolve(output, 'decision.json')));
 assert.equal(status, 'pending-canonical-review');
 

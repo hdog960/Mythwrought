@@ -509,6 +509,8 @@ export function validInnSconceReceiving(blueprint,index,patch,derivedPatch){
     // interior partition. Exact independent native derivation is mandatory;
     // a decorative or partial collision box cannot provide wall backing.
     if(p.role!=='partition'||JSON.stringify(patch)!==JSON.stringify(derivedPatch))return false;
+    // Plain wood and stone are the game's own whole blocks, not pack pieces, so the authored cell itself must say it is full.
+    if(['live:wood','live:stone','live:deepstone'].includes(p.asset))return p.occupancy?.kind==='full-cell'&&JSON.stringify(p.occupancy.bounds)==='[0,0,0,1,1,1]';
     try{
       const physical=resolveManualFivePackAsset(p.asset,{orientation:p.orientation??'north',variant:p.variant??null});
       return physical.physical===true&&physical.collisionBoxes.some(b=>b.length===6&&b.every((v,i)=>v===[0,0,0,1,1,1][i]));

@@ -38,7 +38,7 @@ import { openFrostfoldFrostmug } from './reviewed-frostfold-frostmug.mjs';
 import { authorizeOrdinaryWhitehook, frostfoldWhitehookPaversIntact, includesWhitehookProvision,
   matchesFrostfoldWhitehookReceipts } from './reviewed-frostfold-whitehook.mjs';
 import { openRedwashStockCommerce } from './redwash-stock-commerce.mjs';
-import { isForestTownInnPlot, openForestTownLodging, openMountainTownLodging, isTemperateTownInnPlot, openTemperateTownLodging } from './regional-town-services.mjs';
+import { isForestTownInnPlot, openForestTownLodging, openMountainTownLodging, isTemperateTownInnPlot, openTemperateTownLodging, isSnowTownInnPlot, openSnowTownLodging } from './regional-town-services.mjs';
 import { inspectCombinedVillagePlacement } from './service-placement.mjs';
 import { settlementClassForSite } from './settlement-identity.mjs';
 import { settlementRegionAt } from './site-discovery.mjs';
@@ -516,6 +516,13 @@ async function openOrdinarySettlementRoles(ports, scope, { catalog, readCatalog,
     if (!isCurrent()) return null;
     const bathAuthorized = authorizesElderwillowTownService(world, receipts, sourceCatalog, roads);
     return openForestSettlementServices(activePorts, receipts, plots, classification, { bathAuthorized, catalog: sourceCatalog });
+  }
+  // A Snow Town opens its registered inn here; its bath, lookout and forge still attach to the same settlement afterwards.
+  if (biome === 'snow' && classification === 'town') {
+    if (!plots.some(isSnowTownInnPlot)) return null;
+    const inn = await openSnowTownLodging(activePorts, receipts, plots, catalog ?? await Promise.resolve().then(readCatalog).catch(() => null)).catch(() => null);
+    return inn && isCurrent() ? Object.freeze({ site: scope.site, citizens: [inn.citizen], isCurrent, observe: () => null,
+      readLodgingOffer: inn.lodging.readOffer, readGuestRest: inn.lodging.readRest, isTradeAvailable: () => false }) : null;
   }
   const desertTown = classification === 'town' && biome === 'desert';
   if (desertTown && scope.site === 'civ:surface-v1:180:3:3' &&

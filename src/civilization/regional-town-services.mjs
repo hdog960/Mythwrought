@@ -8,13 +8,18 @@ const mountainInns = originalRegionalInns.filter(({ canonicalId }) => canonicalI
 // (2026-12-13 regional lodging native record). Elmguard is Town-admitted too but has no native reception record.
 const forestTownInns = originalRegionalInns.filter(({ key }) => key === 'hawthorn');
 const temperateTownInns=originalRegionalInns.filter(({key})=>key==='willowbrook');
-const townInns = Object.freeze({ mountain: mountainInns, 'enchanted-forest': forestTownInns,temperate:temperateTownInns });
+// A Snow Town receives any registered Snow inn that names Town as its settlement, at the one version and turn its row pins.
+const snowTownInns = originalRegionalInns.filter(({ canonicalId, settlement }) => canonicalId.startsWith('r1:inn:snow:') && settlement === 'town');
+const townInns = Object.freeze({ mountain: mountainInns, 'enchanted-forest': forestTownInns,temperate:temperateTownInns, snow: snowTownInns });
 
 /** Exact Hawthorn source, version and its single admitted orientation. */
 export const isForestTownInnPlot = plot => forestTownInns.some(({ canonicalId, sourceVersion, turns }) =>
   plot?.canonicalId === canonicalId && plot.sourceVersion === sourceVersion && plot.turns === turns);
 
 export const isTemperateTownInnPlot=plot=>temperateTownInns.some(({canonicalId,sourceVersion,turns})=>plot?.canonicalId===canonicalId&&plot.sourceVersion===sourceVersion&&plot.turns===turns);
+/** An exact registered Snow Town inn at its one pinned version and turn. */
+export const isSnowTownInnPlot = plot => snowTownInns.some(({ canonicalId, sourceVersion, turns }) =>
+  plot?.canonicalId === canonicalId && plot.sourceVersion === sourceVersion && plot.turns === turns);
 function inspectTownLodging(world, plots, catalog, surveyedPlots, biome) {
   const inns = townInns[biome];
   const eligible = plots.filter(plot => {
@@ -70,3 +75,13 @@ export function openForestTownLodging(ports, receipts, plots, catalog) {
 
 export function inspectTemperateTownLodging(world,plots,catalog,surveyedPlots){return inspectTownLodging(world,plots.filter(isTemperateTownInnPlot),catalog,surveyedPlots,'temperate');}
 export function openTemperateTownLodging(ports,receipts,plots,catalog){return openTownLodging(ports,receipts,plots,catalog,'temperate',inspectTemperateTownLodging);}
+
+/** Inspect a registered Snow Town inn on the caller's verified terrain and placement. */
+export function inspectSnowTownLodging(world, plots, catalog, surveyedPlots) {
+  return inspectTownLodging(world, plots.filter(isSnowTownInnPlot), catalog, surveyedPlots, 'snow');
+}
+
+/** The same innkeeper and paid lodging owners, for a registered Snow inn in a Snow Town only. */
+export function openSnowTownLodging(ports, receipts, plots, catalog) {
+  return openTownLodging(ports, receipts, plots, catalog, 'snow', inspectSnowTownLodging);
+}

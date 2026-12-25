@@ -12,7 +12,7 @@ import { orientFoundationContact } from '../../src/civilization/settlement-found
 import { isSettlementSizeEligible } from '../../src/civilization/settlement-catalog-offer.mjs';
 import { buildReviewedHearthOverlay } from '../../src/civilization/reviewed-hearth-overlay.mjs';
 import { isHearthLiveMaterial, resolveHearthCell } from '../../src/civilization/hearth-materializer.mjs';
-import { authenticatePinnedBlueprint, openPinnedBuilderSources, readPinnedHearthDoors, readPinnedBlueprint } from './pinned-builder-sources.mjs';
+import { authenticatePinnedBlueprint, openPinnedBuilderSources, readPinnedHearthDoors, readPinnedBlueprint, standardDoorsMatchPinned } from './pinned-builder-sources.mjs';
 import { inspectPack5SourceAdmissibility } from './prestige-pack5-source-precheck.mjs';
 import { isTwoDoorOriginal, twoDoorContract } from './two-door-plan.mjs';
 
@@ -462,7 +462,7 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
       basis:registeredStablePlacement?'registered-hearth-intrinsic':fixture?'frozen-fixture':paired?'two-door-intrinsic':deep?'open-recess-intrinsic':'standard-intrinsic-constructor',witness};
     let mounted;
     try {
-      const doors=original.pairedDoorOverlay?await readPinnedHearthDoors(original,blueprint,load,overlays):undefined;
+      const doors=original.pairedDoorOverlay&&!standardDoorsMatchPinned(original,blueprint,buildHearthsDoorSuccessor)?await readPinnedHearthDoors(original,blueprint,load,overlays):undefined;
       const review=doors?{doorOverlays:{[canonicalId]:doors}}:{};
       if(canonicalId==="r1:stable:enchanted-forest:large:003"&&sourceVersion==="f688ba019f8ea9b54645457c85095142cb22deba5c5813e90e0dfb7c0e844d6c"){const {fixtureOverlays}=await import('../../assets/civilization/ordinary-desert-production/service-receiving.mjs');const reviewed=fixtureOverlays[canonicalId];check(reviewed?.sourceVersion===sourceVersion,'changed-exact-stable-fixture-receiver');review.fixtureOverlays={[canonicalId]:reviewed};}
       if(canonicalId==="r1:stable:mountain:medium:002"&&sourceVersion==="9518c7a35382f4559b4179365f59852a6dbeadf578fcc32c0cc52cd5525e2344"){const {fixtureOverlays}=await import('../../assets/civilization/ordinary-desert-production/service-receiving.mjs');const reviewed=fixtureOverlays[canonicalId];check(reviewed?.sourceVersion===sourceVersion,'changed-exact-stable-fixture-receiver');review.fixtureOverlays={[canonicalId]:reviewed};}

@@ -31,7 +31,15 @@ const singularDoorFamilies=new Map([
   ['src/building-pool/unified/regional-service-furnishing-repairs.mjs',new Set([
     'buildOchreshadeFurnishingRepairOverlay','buildReedglassFurnishingRepairOverlay',
   ])],
-]);export async function readPinnedHearthDoors(original,blueprint,load,cache=new Map()) {
+]);
+/** A family without its own producer may have paired its doors with the game's standard door builder.
+ * That counts only when the builder reproduces the pinned door record exactly; the ordinary path then mounts them. */
+export function standardDoorsMatchPinned({sourcePath,pairedDoorOverlay:paired},blueprint,buildHearthsDoorSuccessor) {
+  if(!paired||doorFamilies.has(sourcePath)||singularDoorFamilies.has(sourcePath)||!blueprint.placements.some(cell=>cell.role==='door'))return false;
+  const {doors}=buildHearthsDoorSuccessor(blueprint);
+  return doors.length===paired.doorCount&&createHash('sha256').update(JSON.stringify(doors)).digest('hex')===paired.version;
+}
+export async function readPinnedHearthDoors(original,blueprint,load,cache=new Map()) {
   const {canonicalId:id,sourcePath,pairedDoorOverlay:paired}=original;
   const singular=singularDoorFamilies.get(sourcePath);
   const exporter=doorFamilies.get(sourcePath)??(singular?.has(paired?.sourceExport)?paired.sourceExport:undefined);

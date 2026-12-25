@@ -2,7 +2,8 @@ import { createHash } from 'node:crypto';
 import { resolveHearthCell } from '../../src/civilization/hearth-materializer.mjs';
 
 const digest=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
-const maxRows=32768,maxDisplayedIssues=32;
+// Bounds the work only. The largest ordinary building in the frozen source has 50,218 cells.
+const maxRows=65536,maxDisplayedIssues=32;
 const xyz=at=>Array.isArray(at)&&at.length===3&&at.every(Number.isSafeInteger);
 function observe(rows) {
   const issues=[];

@@ -20,6 +20,7 @@ import { draftVillagePlacementStorage } from '../src/civilization/placement-save
 import { consecutiveVillageRoadStages, openVillagePlacementStage, villagePlacementStageScope } from '../src/civilization/placement-stage.mjs';
 import { describeProceduralSettlement } from '../src/civilization/settlement-identity.mjs';
 import { mountSettlementConstruction } from '../src/civilization/settlement-materializer.mjs';
+import { tradePlacementTransform } from '../src/civilization/trade-materializer.mjs';
 import { verifyPavedVillageConnections } from '../src/civilization/village-connection.mjs';
 import { inspectVillageGuestRooms } from '../src/civilization/village-lodging.mjs';
 import { openM2World, planM2WorldChoice } from '../src/manual-biomes/m2-runtime-bridge.mjs';
@@ -61,8 +62,9 @@ const inspected = await inspectSavedVillageStage(paving, world => ({ workers: in
 assert.ok(inspected.workers.length === 1 && inspected.rooms?.rooms.length === role.rooms.length, 'The placed desk or a guest bed is missing');
 
 // 2. The guest's real way in, to the desk, to another guest room and to the paid bed, on the stock collision of the placed inn.
-assert.equal(plot.turns, 0, 'This runner reads inns placed at their authored turn');
-const at = local => local.map((value, axis) => value + plot.origin[axis]), centre = ([x, feet, z]) => [x + .5, feet, z + .5];
+// Source cells and exact points, moved the way the game itself turns this placement.
+const turned = tradePlacementTransform(role, plot), at = cell => turned(cell), spot = point => turned(point, 0);
+const centre = ([x, feet, z]) => [x + .5, feet, z + .5];
 const desk = centre(at(role.publicCell)), station = centre(at(role.route.at(-1))), [paid, other] = role.rooms, workerId = scope.site + ':' + role.key + ':innkeeper';
 const workdayKey = 'mythwrought-civ-' + scope.site + ':' + role.key + '-workday-v1:' + scope.seed;
 const bank = draftVillagePlacementStorage(scope.seed, paved.staged), { world } = openM2World(bank, planM2WorldChoice(String(scope.seed)));
@@ -111,12 +113,13 @@ const through = [steps.at(-1), centre(door.at), hall].map(([x, feet, z]) => [x +
 // The innkeeper stays at the desk while a guest stands there, so the guest first waits a few clear steps away.
 const waiting = [[3, 0], [-3, 0], [0, -3], [2, -2], [-2, -2], [4, 0], [-4, 0]].map(([ax, az]) => [desk[0] + ax, desk[1], desk[2] + az]).find(point => clear(point, desk));
 assert.ok(waiting, 'No clear place to wait near the desk');
-const walkIn = [...steps.slice(0, -1), ...through, ...insideWalk(hall, waiting)], toDesk = insideWalk(waiting, desk), toOther = insideWalk(desk, at(other.stance)), toPaid = insideWalk(at(other.stance), at(paid.stance));
+const walkIn = [...steps.slice(0, -1), ...through, ...insideWalk(hall, waiting)], toDesk = insideWalk(waiting, desk), toOther = insideWalk(desk, spot(other.stance)), toPaid = insideWalk(spot(other.stance), spot(paid.stance));
 // Each picture waits only for the part of the inn that stands around its subject; the game does not load the far wings from there.
 const cells = blueprint.placements.map(row => ({ at: at(row.at) }));
 const around = ([x, , z], across = 8, deep = 8) => cells.filter(({ at: [cx, , cz] }) => Math.abs(dx ? cz + .5 - z : cx + .5 - x) <= across && Math.abs(dx ? cx + .5 - x : cz + .5 - z) <= deep);
 // A standing place in front of the door with a clear view of the entrance wing.
-const inside = ([x, , z]) => x >= plot.origin[0] && z >= plot.origin[2] && x < plot.origin[0] + role.extents.x && z < plot.origin[2] + role.extents.z;
+const [wide, deep] = plot.turns % 2 ? [role.extents.z, role.extents.x] : [role.extents.x, role.extents.z];
+const inside = ([x, , z]) => x >= plot.origin[0] && z >= plot.origin[2] && x < plot.origin[0] + wide && z < plot.origin[2] + deep;
 const target = [door.at[0] + .5, door.at[1] + 1.8, door.at[2] + .5], front = [];
 for (let reach = 7; reach <= 14; reach++) for (let side = -7; side <= 7; side++) {
   const x = door.at[0] + dx * reach - dz * side, z = door.at[2] + dz * reach + dx * side;
@@ -245,7 +248,7 @@ async function picture(name, point, rows = around(point)) {
 const rest = () => page.getByRole('button', { name: 'Rest in rented room', exact: true });
 const statusIs = text => wait(text => document.querySelector('#status')?.textContent === text && text, text, 60000);
 const purse = bytes => { const state = JSON.parse(JSON.parse(bytes).state); assert.equal(state.merchantOffer, undefined); return state; };
-const bedside = ([x, y, z]) => [x + 1, y + .6, z];
+const bedside = ([x, y, z]) => [x + .5, y + .6, z + .5];
 
 try {
   // 4. Warm: the signed pair only, through the game's own recovery path.
@@ -322,7 +325,7 @@ try {
   assert.equal(await page.evaluate(() => globalThis.savedInnWorkday), workday, 'The offline start found a different saved workday');
   assert.deepEqual(await owners(), report.warmOwners);
   assert.equal(await readOrdinaryServiceLedger(page, scope), ledger, 'The offline start recovered a different ledger');
-  await stand(at(paid.stance));
+  await stand(spot(paid.stance));
   assert.ok(!await rest().isVisible());
   await stand(desk);
   const recovered = await serving();
