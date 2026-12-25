@@ -1,0 +1,119 @@
+{
+  "key": "willowbrook",
+  "canonicalId": "r1:inn:temperate:large:001",
+  "sourceVersion": "8907d637bff7bcc1b1352e6554a693c6be01d21a9b4cf4a459defe46061366b1",
+  "turns": 0,
+  "extents": {
+    "x": 54,
+    "z": 48
+  },
+  "label": "Willowbrook Grand Lodging Court",
+  "building": "Willowbrook Grand Lodging Court",
+  "displayName": "Willowbrook Grand Lodging Court Innkeeper",
+  "occupation": "innkeeper",
+  "floor": 3,
+  "publicCell": [
+    24,
+    1,
+    4
+  ],
+  "route": [
+    [
+      25,
+      1,
+      6
+    ],
+    [
+      24,
+      1,
+      6
+    ]
+  ],
+  "publicShift": 0,
+  "fixture": {
+    "at": [
+      24,
+      1,
+      5
+    ],
+    "asset": "pack4:059",
+    "orientation": 0,
+    "numericId": 172
+  },
+  "intents": {
+    "travel": [
+      "walk-to-guest-reception",
+      "walk-to-arrival-hall"
+    ],
+    "rest": [
+      "staff-guest-reception",
+      "attend-arrival-hall"
+    ]
+  },
+  "rooms": [
+    {
+      "id": "west-guest-one",
+      "label": "west guest one",
+      "bed": [
+        7,
+        1,
+        24
+      ],
+      "stance": [
+        6.5,
+        1,
+        24.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+    },
+    {
+      "id": "west-guest-two",
+      "label": "west guest two",
+      "bed": [
+        7,
+        1,
+        36
+      ],
+      "stance": [
+        6.5,
+        1,
+        36.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+    },
+    {
+      "id": "east-guest-one",
+      "label": "east guest one",
+      "bed": [
+        46,
+        1,
+        24
+      ],
+      "stance": [
+        45.5,
+        1,
+        24.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+    },
+    {
+      "id": "east-guest-two",
+      "label": "east guest two",
+      "bed": [
+        46,
+        1,
+        37
+      ],
+      "stance": [
+        45.5,
+        1,
+        37.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+    }
+  ]
+}

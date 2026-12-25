@@ -33,7 +33,7 @@ import { openFrostfoldFrostmug } from './reviewed-frostfold-frostmug.mjs';
 import { authorizeOrdinaryWhitehook, frostfoldWhitehookPaversIntact, includesWhitehookProvision,
   matchesFrostfoldWhitehookReceipts } from './reviewed-frostfold-whitehook.mjs';
 import { openRedwashStockCommerce } from './redwash-stock-commerce.mjs';
-import { isForestTownInnPlot, openForestTownLodging, openMountainTownLodging } from './regional-town-services.mjs';
+import { isForestTownInnPlot, openForestTownLodging, openMountainTownLodging, isTemperateTownInnPlot, openTemperateTownLodging } from './regional-town-services.mjs';
 import { inspectCombinedVillagePlacement } from './service-placement.mjs';
 import { settlementClassForSite } from './settlement-identity.mjs';
 import { settlementRegionAt } from './site-discovery.mjs';
@@ -320,15 +320,15 @@ async function openOrdinarySettlementRoles(ports, scope, { catalog, readCatalog,
   if(classification==='town'&&biome==='temperate'){
     const [{includesOrdinaryAthenaeum,openOrdinaryAthenaeum},{includesOrdinaryGardenCourt,openOrdinaryGardenCourt}]=await Promise.all([
       import('./ordinary-athenaeum-librarian.mjs'),import('./ordinary-garden-court-healer.mjs')]);
-    const hasLibrary=includesOrdinaryAthenaeum(plots),hasInfirmary=includesOrdinaryGardenCourt(plots);
-    if(!hasLibrary&&!hasInfirmary)return null;
+    const hasLibrary=includesOrdinaryAthenaeum(plots),hasInfirmary=includesOrdinaryGardenCourt(plots),hasInn=plots.some(isTemperateTownInnPlot);
+    if(!hasLibrary&&!hasInfirmary&&!hasInn)return null;
     const source={roads,catalog:catalog??await Promise.resolve().then(readCatalog).catch(()=>null)};
     // Each role stands alone: an infirmary that cannot open never costs the Town its librarian.
-    const [library,clinic]=await Promise.all([hasLibrary?openOrdinaryAthenaeum(activePorts,receipts,source):null,
-      hasInfirmary?openOrdinaryGardenCourt(activePorts,receipts,source).catch(()=>null):null]);
+    const [library,clinic,inn]=await Promise.all([hasLibrary?openOrdinaryAthenaeum(activePorts,receipts,source):null,
+      hasInfirmary?openOrdinaryGardenCourt(activePorts,receipts,source).catch(()=>null):null,hasInn?openTemperateTownLodging(activePorts,receipts,plots,source.catalog).catch(()=>null):null]);
     const roles=[library,clinic].filter(Boolean);
-    return roles.length&&isCurrent()?Object.freeze({site:scope.site,citizens:roles.map(role=>role.citizen),isCurrent,
-      observe:()=>roles.reduce((visit,role)=>visit??role.observe(),null),...(clinic&&{clinic}),isTradeAvailable:()=>false}):null;
+    return (roles.length||inn)&&isCurrent()?Object.freeze({site:scope.site,citizens:[...roles.map(role=>role.citizen),...inn?[inn.citizen]:[]],isCurrent,
+      observe:()=>roles.reduce((visit,role)=>visit??role.observe(),null),...(clinic&&{clinic}),...(inn&&{readLodgingOffer:inn.lodging.readOffer,readGuestRest:inn.lodging.readRest}),isTradeAvailable:()=>false}):null;
   }
   if (classification === 'village' && biome === 'temperate' && scope.site === 'civ:surface-v1:180:4:-2' &&
       scope.generator === 'mythwrought-world-ascension-v120' &&
@@ -590,4 +590,3 @@ async function openOrdinarySettlementRoles(ports, scope, { catalog, readCatalog,
     readAnimalShelter: openOrdinaryDesertAnimalShelter({world,receipts,plots,isCurrent,classification}),
     readLodgingOffer: lodging?.readOffer, readGuestRest: lodging?.readRest, observe, isCurrent });
 }
-

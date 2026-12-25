@@ -7,12 +7,14 @@ const mountainInns = originalRegionalInns.filter(({ canonicalId }) => canonicalI
 // Hawthorn is the one Town-admitted Forest inn whose reception and both guest rooms passed native placement
 // (2026-12-13 regional lodging native record). Elmguard is Town-admitted too but has no native reception record.
 const forestTownInns = originalRegionalInns.filter(({ key }) => key === 'hawthorn');
-const townInns = Object.freeze({ mountain: mountainInns, 'enchanted-forest': forestTownInns });
+const temperateTownInns=originalRegionalInns.filter(({key})=>key==='willowbrook');
+const townInns = Object.freeze({ mountain: mountainInns, 'enchanted-forest': forestTownInns,temperate:temperateTownInns });
 
 /** Exact Hawthorn source, version and its single admitted orientation. */
 export const isForestTownInnPlot = plot => forestTownInns.some(({ canonicalId, sourceVersion, turns }) =>
   plot?.canonicalId === canonicalId && plot.sourceVersion === sourceVersion && plot.turns === turns);
 
+export const isTemperateTownInnPlot=plot=>temperateTownInns.some(({canonicalId,sourceVersion,turns})=>plot?.canonicalId===canonicalId&&plot.sourceVersion===sourceVersion&&plot.turns===turns);
 function inspectTownLodging(world, plots, catalog, surveyedPlots, biome) {
   const inns = townInns[biome];
   const eligible = plots.filter(plot => {
@@ -65,3 +67,6 @@ export function openMountainTownLodging(ports, receipts, plots, catalog) {
 export function openForestTownLodging(ports, receipts, plots, catalog) {
   return openTownLodging(ports, receipts, plots, catalog, 'enchanted-forest', inspectForestTownLodging);
 }
+
+export function inspectTemperateTownLodging(world,plots,catalog,surveyedPlots){return inspectTownLodging(world,plots.filter(isTemperateTownInnPlot),catalog,surveyedPlots,'temperate');}
+export function openTemperateTownLodging(ports,receipts,plots,catalog){return openTownLodging(ports,receipts,plots,catalog,'temperate',inspectTemperateTownLodging);}
