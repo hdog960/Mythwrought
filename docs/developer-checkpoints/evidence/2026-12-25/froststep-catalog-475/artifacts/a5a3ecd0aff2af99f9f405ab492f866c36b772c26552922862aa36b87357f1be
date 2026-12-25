@@ -1,0 +1,251 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1417612859,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1417612859:6:-7",
+    "classification": "village",
+    "biome": "snow",
+    "center": [
+      4994,
+      11,
+      -5086
+    ],
+    "radius": 16,
+    "minY": 7,
+    "maxY": 10,
+    "bearingSamples": 23,
+    "surfaceMaterials": [
+      276
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 64,
+  "terrainCenter": [
+    4860,
+    -5092
+  ],
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r2:tailor:snow:small:02",
+      "sourceVersion": "b33d728349301b2226c27f0dbb7652588ae1d8ec6a7422b2b9f63718309d57c3",
+      "role": "commerce",
+      "state": "native-placement",
+      "centers": 1,
+      "attempts": 289,
+      "indexedRefusals": 225,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "road": 20,
+        "plot-surface": 224,
+        "entrance": 6,
+        "unconnected-plot": 2,
+        "foundation-depth": 2,
+        "surface-rise": 1,
+        "plot-reserved": 34
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          4847,
+          9,
+          -5145
+        ],
+        "turns": 0,
+        "foundations": 1491,
+        "stageSha256": "40ea51db951043fd5941dffd372c0850f8ff220bd9a20697f54f9dbd20e2302d",
+        "mountedEntrances": [
+          {
+            "at": [
+              4856,
+              11,
+              -5145
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "role": "tailor",
+          "nativeWorkday": {
+            "route": [
+              [
+                4856.5,
+                11,
+                -5124.5
+              ],
+              [
+                4856.5,
+                11,
+                -5125.5
+              ],
+              [
+                4856.5,
+                11,
+                -5126.5
+              ],
+              [
+                4856.5,
+                11,
+                -5127.5
+              ],
+              [
+                4856.5,
+                11,
+                -5128.5
+              ],
+              [
+                4856.5,
+                11,
+                -5129.5
+              ],
+              [
+                4856.5,
+                11,
+                -5130.5
+              ],
+              [
+                4856.5,
+                11,
+                -5131.5
+              ],
+              [
+                4856.5,
+                11,
+                -5132.5
+              ],
+              [
+                4856.5,
+                11,
+                -5133.5
+              ],
+              [
+                4856.5,
+                11,
+                -5134.5
+              ]
+            ],
+            "publicCell": [
+              4856,
+              11,
+              -5137
+            ],
+            "fixtures": [
+              {
+                "at": [
+                  9,
+                  2,
+                  9
+                ],
+                "asset": "pack5:086",
+                "variant": "ledger-service",
+                "orientation": 2,
+                "authoredUse": "service-counter"
+              },
+              {
+                "at": [
+                  7,
+                  2,
+                  7
+                ],
+                "asset": "pack5:087",
+                "variant": "stepped-market-tray",
+                "orientation": 3,
+                "authoredUse": "display-shelves"
+              },
+              {
+                "at": [
+                  26,
+                  2,
+                  7
+                ],
+                "asset": "pack5:087",
+                "variant": "stepped-market-tray",
+                "orientation": 1,
+                "authoredUse": "display-shelves"
+              },
+              {
+                "at": [
+                  8,
+                  2,
+                  20
+                ],
+                "asset": "pack4:059",
+                "numericId": 172,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  23,
+                  2,
+                  25
+                ],
+                "asset": "pack4:059",
+                "numericId": 172,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  11,
+                  2,
+                  34
+                ],
+                "asset": "pack4:057",
+                "numericId": 170,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  27,
+                  2,
+                  34
+                ],
+                "asset": "pack4:057",
+                "numericId": 170,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  30,
+                  2,
+                  35
+                ],
+                "asset": "pack4:035",
+                "numericId": 165,
+                "orientation": 0
+              }
+            ],
+            "sourceOwnedUpper": [],
+            "lanternMoves": [],
+            "lanternSupports": []
+          },
+          "publicCourse": {
+            "forward": {
+              "ok": true,
+              "frames": 101,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 101,
+              "reached": 8,
+              "reason": null
+            }
+          }
+        },
+        "pavedStageSha256": "3d29b70596789740088c9265576b4052401547919937ac69531fe98eee782486"
+      }
+    }
+  ],
+  "worldMilliseconds": 4607,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 10264
+}
