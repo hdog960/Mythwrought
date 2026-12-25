@@ -1,0 +1,538 @@
+{
+  "schema": "mythwrought.village-butcher-installed-job.v1",
+  "canonicalId": "r2:butcher:mountain:small:01",
+  "sourceVersion": "cc0046f29ae967ada73acf71329d65242c080671a6c35ecbbe1fc54c199bb93b",
+  "placementContractSha256": "073d7c0d52b881c1233000707edf43ddb79e7439225b03e5ed546120e6373f16",
+  "scope": {
+    "site": "civ:surface-v1:1518278573:-1:0",
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "settlement": "Granitestead",
+  "plot": {
+    "canonicalId": "r2:butcher:mountain:small:01",
+    "sourceVersion": "cc0046f29ae967ada73acf71329d65242c080671a6c35ecbbe1fc54c199bb93b",
+    "origin": [
+      -299,
+      17,
+      381
+    ],
+    "turns": 0
+  },
+  "pairSha256": "a6024f25f3f25dfab2479ae59710625f806ed67d11b65f4faab824344b217b82",
+  "nativeReportSha256": "4ac9f27f90414502967188efa8cac3feabe509e81eda788d481fda61c6cf0284",
+  "manifestSha256": "b81685b460166b86af2e2ba352d2d7ec9eae72a0bb5a97446e7b7ffbd0ee20ec",
+  "candidateOnly": true,
+  "admitted": false,
+  "verified": true,
+  "steps": [
+    {
+      "phase": "exact site, paved road and all six owner banks open offline from the installed build",
+      "seconds": 56.1
+    },
+    {
+      "phase": "shop front seen from natural ground, not every section drawn: camera-selection",
+      "seconds": 62.5
+    },
+    {
+      "phase": "customer walked from the paved street through the north door to the counter",
+      "seconds": 84.9
+    },
+    {
+      "phase": "butcher back at the authored counter after shift 1",
+      "seconds": 85.4
+    },
+    {
+      "phase": "bought at 120, sold back at 80 and bought again at 120 coins",
+      "seconds": 87.5
+    },
+    {
+      "phase": "normal Settings Save kept the paid ledger, the bought item and the workday",
+      "seconds": 89.4
+    },
+    {
+      "phase": "cold offline reopen kept the same butcher, stock, ledger, road and building",
+      "seconds": 114.9
+    }
+  ],
+  "errors": [],
+  "trades": [
+    {
+      "quote": "120 coins",
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "ac4daf44-560e-4c21-b9b7-3ba8a0aa2c30",
+        "quoteId": "ac4daf44-560e-4c21-b9b7-3ba8a0aa2c30",
+        "merchantId": "r2:butcher:mountain:small:01",
+        "itemId": "artifice:material:salted-provisions",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "worker": {
+        "id": "civ:surface-v1:1518278573:-1:0:stonechill:butcher",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-provisioning-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-2",
+          "position": [
+            -293.5,
+            19,
+            388.61315680187715
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "customer": {
+        "x": -291.41497227683334,
+        "z": 388.5000000650714,
+        "feet": 19.00080662490195,
+        "yaw": -1.5707963580293833,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "quote": "80 coins",
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "14b2702e-7c54-421b-ba9c-4148f769d43c",
+        "quoteId": "14b2702e-7c54-421b-ba9c-4148f769d43c",
+        "merchantId": "r2:butcher:mountain:small:01",
+        "itemId": "artifice:material:salted-provisions",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      },
+      "worker": {
+        "id": "civ:surface-v1:1518278573:-1:0:stonechill:butcher",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-provisioning-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-2",
+          "position": [
+            -293.5,
+            19,
+            388.61315680187715
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "customer": {
+        "x": -291.41497227683334,
+        "z": 388.5000000650714,
+        "feet": 19.00080662490195,
+        "yaw": -1.5707963580293833,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "quote": "120 coins",
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "bf0af77a-2471-48aa-9eb1-53a0b7f875b2",
+        "quoteId": "bf0af77a-2471-48aa-9eb1-53a0b7f875b2",
+        "merchantId": "r2:butcher:mountain:small:01",
+        "itemId": "artifice:material:salted-provisions",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "worker": {
+        "id": "civ:surface-v1:1518278573:-1:0:stonechill:butcher",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-provisioning-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-2",
+          "position": [
+            -293.5,
+            19,
+            388.61315680187715
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "customer": {
+        "x": -291.41497227683334,
+        "z": 388.5000000650714,
+        "feet": 19.00080662490195,
+        "yaw": -1.5707963580293833,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      }
+    }
+  ],
+  "browser": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "held": {
+    "receipt": {
+      "placementSha256": "65e6cce1499eb0dda2bb76f05986a6d9cd6130e48bfbe506d0df4e2e1656b580",
+      "pavedStageSha256": "7bbd10df214789c74a0abc215bcd724fe89748ed2452c2b55afb0e684218acd4",
+      "plots": [
+        {
+          "canonicalId": "r2:butcher:mountain:small:01",
+          "sourceVersion": "cc0046f29ae967ada73acf71329d65242c080671a6c35ecbbe1fc54c199bb93b",
+          "origin": [
+            -299,
+            17,
+            381
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 3
+      },
+      {
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 1
+      },
+      {
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 3
+      },
+      {
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 1
+      },
+      {
+        "numericId": 170,
+        "orientation": 0
+      }
+    ],
+    "banks": {
+      "base": "995879bc3d082d903863a413758991a476fdbbeaddea74326d77577c192df66a",
+      "profile": "3251de0364efce7bc3113da8bb56c88bc386fc9007f35816747bc685905c0501",
+      "pack2": "3c1b64f37e70e8f2f042eedf6552ce86d83273d062506929f64a697c89944c34",
+      "manual14": "049cb6671c8450d40e17b4e44d37bf3b1df8b1bc7a1c487c76864002572f729e",
+      "pack5": "1f5dd05b0e25622da1d7ea1390e1d7abdd3c5701a1082ac3e40a27322b80a97d",
+      "pack3": "5b82914d1e7f8d4942d9edc6020c6a951dfd7866fcea5f812030128ee780b9f3"
+    }
+  },
+  "front": {
+    "ready": false,
+    "reason": "camera-selection",
+    "expected": [
+      "-18,23",
+      "-18,24",
+      "-19,23",
+      "-19,24",
+      "sky:-18,23,0",
+      "sky:-18,24,0",
+      "sky:-19,23,0",
+      "sky:-19,24,0"
+    ],
+    "offscreen": [],
+    "ineligible": [
+      "-18,25",
+      "-19,25",
+      "sky:-18,25,0",
+      "sky:-19,25,0"
+    ],
+    "missing": [],
+    "pending": [],
+    "notDrawn": [],
+    "aimError": {
+      "yaw": 0,
+      "pitch": 5.551115123125783e-17
+    },
+    "legal": true,
+    "aimed": true,
+    "fresh": true,
+    "healthy": true,
+    "frame": 201,
+    "from": [
+      -287,
+      8,
+      359
+    ]
+  },
+  "customerWalk": {
+    "from": [
+      -286,
+      16,
+      376
+    ],
+    "stops": 19,
+    "completed": 19,
+    "blocked": null,
+    "arrived": {
+      "x": -291.4099867253503,
+      "z": 388.5000000688869,
+      "feet": 19.00080662490195,
+      "yaw": -1.570797092092154,
+      "seed": 1518278573,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "firstShift": {
+    "id": "civ:surface-v1:1518278573:-1:0:stonechill:butcher",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "staff-provisioning-counter",
+    "restored": false,
+    "completedCycles": 1,
+    "actor": {
+      "id": "mob-p3xz8t-2",
+      "position": [
+        -293.5,
+        19,
+        388.61315680187715
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "surroundings": {
+    "health": 100,
+    "creatures": [
+      {
+        "species": "sheep",
+        "position": [
+          -295.60895071106387,
+          19.00004099990195,
+          399.39618872834313
+        ],
+        "distance": 11.7
+      },
+      {
+        "species": "frosthorn",
+        "position": [
+          -283.9399427598164,
+          19.00004099990195,
+          387.3606827616652
+        ],
+        "distance": 7.6
+      },
+      {
+        "species": "sheep",
+        "position": [
+          -286.5,
+          19.00004099990195,
+          382.5
+        ],
+        "distance": 7.8
+      }
+    ]
+  },
+  "saved": "World edits verified and saved",
+  "restocks": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r2:butcher:mountain:small:01",
+      "itemId": "artifice:material:salted-provisions",
+      "cycle": 1,
+      "quantity": 1
+    }
+  ],
+  "account": {
+    "wallet": 840,
+    "funds": 1160,
+    "stock": 0,
+    "revision": 4,
+    "lastSupplyCycle": 1
+  },
+  "inventory": {
+    "artifice:material:salted-provisions": 1
+  },
+  "warm": {
+    "ledgerSha256": "071dece609dc89cd2558ff00e286037f62ff5f96eb214c8197a7cbe9d38170f5",
+    "workdaySha256": "18123ab72a60c5f7d231f3c293af2f92425b93832ada9118cd707d1530ab5946",
+    "completedCycles": 1
+  },
+  "cold": {
+    "origin": "ECONNREFUSED",
+    "fromServiceWorker": true,
+    "ledgerSha256": "071dece609dc89cd2558ff00e286037f62ff5f96eb214c8197a7cbe9d38170f5",
+    "workdaySha256": "18123ab72a60c5f7d231f3c293af2f92425b93832ada9118cd707d1530ab5946",
+    "exactOwners": true,
+    "worker": {
+      "id": "civ:surface-v1:1518278573:-1:0:stonechill:butcher",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-provisioning-counter",
+      "restored": true,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-p3xz8t-9",
+        "position": [
+          -293.5,
+          19,
+          388.61315680187715
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "customer": {
+      "x": -291.5,
+      "z": 388.5,
+      "feet": 19.001535642,
+      "yaw": 3.141592653589793,
+      "seed": 1518278573,
+      "creative": false,
+      "onGround": true
+    },
+    "glError": 0,
+    "contextLost": false
+  },
+  "jobReady": true,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:61894",
+    "profileAbsentMs": 1798192618341,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "0f43185ebcb56490edb87268216603bbe15a5410af28146244b759fc8d801906",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798192619128,
+        "requests": [
+          {
+            "requestId": "732F08CC3ABB48B38864E86221D478A6",
+            "method": "GET",
+            "url": "http://127.0.0.1:61894/preboot",
+            "ms": 1798192619139
+          },
+          {
+            "requestId": "FD77FE029A72C98A656E634E6593142E",
+            "method": "GET",
+            "url": "http://127.0.0.1:61894/?alpha-preview",
+            "ms": 1798192649622
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "732F08CC3ABB48B38864E86221D478A6",
+            "url": "http://127.0.0.1:61894/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798192619144
+          },
+          {
+            "requestId": "FD77FE029A72C98A656E634E6593142E",
+            "url": "http://127.0.0.1:61894/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798192649625
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:61894/preboot",
+            "ms": 1798192619146
+          },
+          {
+            "url": "http://127.0.0.1:61894/?alpha-preview",
+            "ms": 1798192649629
+          }
+        ],
+        "closedMs": 1798192707923,
+        "sessions": [
+          {
+            "name": "Session_13442666221473151",
+            "bytes": 12305,
+            "sha256": "40262c35b463eef847670b95bf97ef3a2b227391b307b7a2457f6c17920a4a28",
+            "createdMs": 1798192621473.2732,
+            "modifiedMs": 1798192707740.05,
+            "visits": [
+              "http://127.0.0.1:61894/preboot",
+              "http://127.0.0.1:61894/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798192708330,
+        "requests": [
+          {
+            "requestId": "2AD10D0505C25701A506F90D34A773BB",
+            "method": "GET",
+            "url": "http://127.0.0.1:61894/?alpha-preview",
+            "ms": 1798192708340
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "2AD10D0505C25701A506F90D34A773BB",
+            "url": "http://127.0.0.1:61894/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798192708359
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:61894/?alpha-preview",
+            "ms": 1798192708362
+          }
+        ],
+        "closedMs": 1798192733471,
+        "sessions": [
+          {
+            "name": "Session_13442666221473151",
+            "bytes": 12305,
+            "sha256": "40262c35b463eef847670b95bf97ef3a2b227391b307b7a2457f6c17920a4a28",
+            "createdMs": 1798192621473.2732,
+            "modifiedMs": 1798192707740.05,
+            "visits": [
+              "http://127.0.0.1:61894/preboot",
+              "http://127.0.0.1:61894/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442666310706638",
+            "bytes": 10612,
+            "sha256": "da07adf0f949ddab74ada5bc2b4d12c0d0539c5f749131ea94939a3ca2dacc60",
+            "createdMs": 1798192710706.1394,
+            "modifiedMs": 1798192733316.3137,
+            "visits": [
+              "http://127.0.0.1:61894/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "df388d84e8663fd97061ca2e031b860a96371ff2a49c40e9454ddc48cb55a3a0"
+      }
+    ]
+  },
+  "wallSeconds": 115.2
+}
