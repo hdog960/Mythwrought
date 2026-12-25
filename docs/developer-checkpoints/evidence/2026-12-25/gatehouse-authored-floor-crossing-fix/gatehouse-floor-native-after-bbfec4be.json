@@ -1,0 +1,65 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1417612859,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1417612859:-15:3",
+    "classification": "village",
+    "biome": "enchanted-forest",
+    "center": [
+      -11223,
+      7,
+      2547
+    ],
+    "radius": 16,
+    "minY": 6,
+    "maxY": 10,
+    "bearingSamples": 21,
+    "surfaceMaterials": [
+      403,
+      405
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 70,
+  "terrainCenter": [
+    -11264,
+    2688
+  ],
+  "villageModuleProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r3:gatehouse:enchanted-forest:small:1",
+      "sourceVersion": "17049b054e307032349c88e7a715617c919778cdade5cd1aa62b60f8b08eff85",
+      "role": "gatehouse-guard",
+      "state": "exception",
+      "centers": 0,
+      "attempts": 0,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {},
+      "mountedRefusals": [
+        {
+          "origin": [
+            -11295,
+            11,
+            2671
+          ],
+          "turns": 0,
+          "type": "AssertionError",
+          "reason": "{\"state\":\"gatehouse-street-network-no-connection\",\"counts\":{\"reserved-or-no-bearing\":1}}"
+        }
+      ]
+    }
+  ],
+  "worldMilliseconds": 3311,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 16184
+}

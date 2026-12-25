@@ -57,9 +57,11 @@ export function verifyOriginalModuleNavigation(world, blueprint, plan) {
     const atGate=doorway&&local.some(v=>v.map(Math.floor).join()===doorway.at.join());
     let route;
     if(atGate){
-      // Original Gatehouse's public threshold and gateway floor are authored
-      // half slabs. The open leaf stays in place; only a clear lane may count.
-      const playerAt=([x,y,z])=>[plan.origin[0]+x,plan.origin[1]+y-.5,plan.origin[2]+z];
+      // The gateway floor is authored per source: a half slab (Desert, Snow, Mountain) or a full
+      // block (Forest pack2:013). Stand on whichever the mounted world holds, exactly as the stock
+      // gatehouse guard receiver does. The open leaf stays in place; only a clear lane may count.
+      const playerAt=([x,y,z])=>{const wx=plan.origin[0]+x,wz=plan.origin[2]+z,base=plan.origin[1]+y;
+        return [wx,[base,base-.5].find(h=>!collides(world,wx,h,wz)&&collides(world,wx,h-.002,wz))??base-.5,wz];};
       const fitted=fitAuthoredWorkerDoorway(world,{local,doorway,turns:plan.turns,at,playerAt,check,certifiedEndpoint:true});
       assert.ok(fitted,'Original Gatehouse open leaf blocks its authored crossing');
       route=fitted.map(([x,feet,z])=>({x:x-.5,feet,z:z-.5}));

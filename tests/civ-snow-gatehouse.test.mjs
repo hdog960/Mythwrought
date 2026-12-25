@@ -67,13 +67,13 @@ function placedWorld() {
   return { blocks, get: (x, y, z) => blocks.has([x, y, z].join()) ? BLOCK.STONE : BLOCK.AIR };
 }
 
-test('the exact original is the uncataloged Alpha Snow small gatehouse with one turn-0 contract', () => {
+test('the exact original is the cataloged Alpha Snow small gatehouse with one turn-0 contract', () => {
   assert.equal(createHash('sha256').update(bytes).digest('hex'), version);
   assert.deepEqual([gatehouse.id, gatehouse.type, gatehouse.biome, gatehouse.size], ['r3:gatehouse:snow:small:1', 'gatehouse', 'snow', 'small']);
   assert.deepEqual([gateSource.canonicalId, gateSource.sourceVersion], [guardSource.canonicalId, guardSource.sourceVersion]);
   assert.equal(gateSource.sourceVersion, version);
   assert.deepEqual(alphaBuildingScope.originals.find(row => row[0] === gatehouse.id).slice(0, 3), [gatehouse.id, version, 'alpha']);
-  assert.equal(admissions.some(row => row.canonicalId === gatehouse.id), false, 'Not yet cataloged');
+  assert.equal(admissions.filter(row => row.canonicalId === gatehouse.id && row.sourceVersion === version).length, 1, 'Exact independently admitted Snow gatehouse');
   assert.ok(admissions.some(row => row.canonicalId === temperateSmallGatehouseGateSource.canonicalId), 'The Temperate gatehouse is the admitted model');
   // Module originals have only their source pose: one turn-0 contract, which is also the native module contract.
   const placement = originalModulePlacement(gatehouse, version, 'snow');
