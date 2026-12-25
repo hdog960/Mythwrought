@@ -1,0 +1,821 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:17666723:-2:5",
+    "seed": 17666723,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:bookshop:desert:small:01",
+    "sourceVersion": "af8d50ea600398032976077c2277593deb3ed2f04198912d715c1d3a5294374f",
+    "origin": [
+      -1168,
+      11,
+      4230
+    ],
+    "turns": 0
+  },
+  "pairSha256": "c16c97f11bb78a8419bd1f79546ecbce704fe041a757488fda1e788ae9b4809c",
+  "manifestSha256": "8495768051d0214dafc8f21fa643b30fd605be07ec1def95ea1e5dcb42259aa0",
+  "reportPin": "cad5cb96f3d10445d9e9c78d5a72732c14597ab6ca654b064d80f08806558e97",
+  "candidateOnly": true,
+  "installed": true,
+  "admitted": false,
+  "errors": [],
+  "steps": [
+    {
+      "message": "exact sealed store, paved street and saved owners opened by the installed game",
+      "seconds": 32.843
+    },
+    {
+      "message": "the whole shop front drew from a standing place outside",
+      "seconds": 35.916
+    },
+    {
+      "message": "the customer walked from the paved road through the door to the counter",
+      "seconds": 41.008
+    },
+    {
+      "message": "the clerk finished a real shift and traded Desert Travel Volume: buy 120, sell 80, buy 120",
+      "seconds": 62.632
+    },
+    {
+      "message": "the next finished workday restocked 1, leaving 1 on the shelf",
+      "seconds": 81.716
+    },
+    {
+      "message": "the normal Settings Save kept the paid and restocked records",
+      "seconds": 82.527
+    },
+    {
+      "message": "a separate offline start recovered the same clerk, workday, ledger, fixtures and road",
+      "seconds": 99.843
+    }
+  ],
+  "trades": [
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "437b10c6-a84c-4c98-a07d-77807357e3e7",
+        "quoteId": "437b10c6-a84c-4c98-a07d-77807357e3e7",
+        "merchantId": "r2:bookshop:desert:small:01",
+        "itemId": "artifice:material:desert-travel-volume",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "quote": "Commerce\nClose\nBuy Desert Travel Volume\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "1afc2cd113d3bec082f680ccf2b9968673339a1b77e82b980b4d13d2a900e6b4",
+      "worker": {
+        "id": "civ:surface-v1:17666723:-2:5:miragescript:bookseller",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-bookshop-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-ainqb-1",
+          "position": [
+            -1156.6000693885667,
+            13,
+            4244.508382582224
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "1b7ce8a8-a5ab-42df-a174-8a0cfdf8a23d",
+        "quoteId": "1b7ce8a8-a5ab-42df-a174-8a0cfdf8a23d",
+        "merchantId": "r2:bookshop:desert:small:01",
+        "itemId": "artifice:material:desert-travel-volume",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      },
+      "quote": "Commerce\nClose\nSell Desert Travel Volume\nReview offer\n\n80 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "da100d999b6fd79ecdc58cca340221a658ff7527b97a6b35350e7ef6bb4e771b",
+      "worker": {
+        "id": "civ:surface-v1:17666723:-2:5:miragescript:bookseller",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-bookshop-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-ainqb-1",
+          "position": [
+            -1156.6000693885667,
+            13,
+            4244.508382582224
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "95526462-e66f-44cc-ac4c-9509a0bf225f",
+        "quoteId": "95526462-e66f-44cc-ac4c-9509a0bf225f",
+        "merchantId": "r2:bookshop:desert:small:01",
+        "itemId": "artifice:material:desert-travel-volume",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "quote": "Commerce\nClose\nBuy Desert Travel Volume\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "d11ccdcb0276ef810c2a583603e325276fed5fed491b709d97a9131618f535dd",
+      "worker": {
+        "id": "civ:surface-v1:17666723:-2:5:miragescript:bookseller",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-bookshop-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-ainqb-1",
+          "position": [
+            -1156.6000693885667,
+            13,
+            4244.508382582224
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    }
+  ],
+  "refills": [
+    {
+      "merchantId": "r2:bookshop:desert:small:01",
+      "cycle": 2,
+      "priorCycle": 1,
+      "stock": 1,
+      "worker": {
+        "id": "civ:surface-v1:17666723:-2:5:miragescript:bookseller",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-bookshop-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-ainqb-1",
+          "position": [
+            -1156.6000693885667,
+            13,
+            4244.508382582224
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "ledgerSha256": "22616c4d5aeff614b3e12df83379b43884caaef6ddd35ba38bf1bc45db800697"
+    }
+  ],
+  "held": {
+    "receipt": {
+      "placementSha256": "2e1e6a94aae60106f2484ecae7c6000d2f50f3c973fcb93b83d79fa30cea7041",
+      "pavedStageSha256": "31113cca3abc93283eed08afd22a728249ab25470f71d732790d9e5197fec150",
+      "plots": [
+        {
+          "canonicalId": "r2:bookshop:desert:small:01",
+          "sourceVersion": "af8d50ea600398032976077c2277593deb3ed2f04198912d715c1d3a5294374f",
+          "origin": [
+            -1168,
+            11,
+            4230
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "physical": [
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          -1157,
+          13,
+          4243
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 2,
+        "anchor": [
+          -1157,
+          13,
+          4243
+        ]
+      },
+      {
+        "at": [
+          -1157,
+          13,
+          4234
+        ],
+        "asset": "pack5:087",
+        "variant": "curio-arcade",
+        "orientation": 1,
+        "anchor": [
+          -1157,
+          13,
+          4234
+        ]
+      },
+      {
+        "at": [
+          -1165,
+          13,
+          4235
+        ],
+        "asset": "pack5:087",
+        "variant": "curio-arcade",
+        "orientation": 3,
+        "anchor": [
+          -1165,
+          13,
+          4235
+        ]
+      },
+      {
+        "at": [
+          -1161,
+          13,
+          4235
+        ],
+        "asset": "pack5:087",
+        "variant": "curio-arcade",
+        "orientation": 3,
+        "anchor": [
+          -1161,
+          13,
+          4235
+        ]
+      },
+      {
+        "at": [
+          -1165,
+          13,
+          4239
+        ],
+        "asset": "pack5:087",
+        "variant": "curio-arcade",
+        "orientation": 3,
+        "anchor": [
+          -1165,
+          13,
+          4239
+        ]
+      },
+      {
+        "at": [
+          -1164,
+          13,
+          4242
+        ],
+        "asset": "pack5:087",
+        "variant": "curio-arcade",
+        "orientation": 3,
+        "anchor": [
+          -1164,
+          13,
+          4242
+        ]
+      },
+      {
+        "at": [
+          -1156,
+          13,
+          4242
+        ],
+        "asset": "pack5:087",
+        "variant": "curio-arcade",
+        "orientation": 1,
+        "anchor": [
+          -1156,
+          13,
+          4242
+        ]
+      },
+      {
+        "at": [
+          -1150,
+          13,
+          4249
+        ],
+        "numericId": 165,
+        "orientation": 0
+      }
+    ],
+    "owners": {
+      "base": "b1f199277022caa789d6861ccfce1464c7f33548ab9029837f26362148bb60a6",
+      "profile": "b1dbd1e159c69ff4db510b745b05975871520b90f57e658e4fc68d24580bd0e6",
+      "pack2": "a32d451f8503d124a5f352a8c9183757e0ef8dc32996dd8024875620913277e1",
+      "manual14": "730c905737cbd99e6f660e3544f934a22a8cf5d3104cf4a81f46d55a6b788d50",
+      "pack5": "a6c6c05db6afeaed53a4ffc95ba6f08a9f7074f8723d0c6c324de8a4bfa45460",
+      "pack3": "2b74919996fda5b2eb1992275f18e12c6314800bef4b0802cc5582eaef8b0e1d"
+    }
+  },
+  "storageWarm": [
+    {
+      "at": [
+        -1152,
+        13,
+        4237
+      ],
+      "numericId": 171,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1151,
+        13,
+        4241
+      ],
+      "numericId": 171,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1165,
+        13,
+        4248
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1162,
+        13,
+        4250
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1153,
+        13,
+        4250
+      ],
+      "numericId": 170,
+      "orientation": 0
+    }
+  ],
+  "frontage": {
+    "candidate": {
+      "at": [
+        -1158,
+        10,
+        4218
+      ],
+      "clear": 8,
+      "score": 800
+    },
+    "target": [
+      -1157.5,
+      14.8,
+      4230.5
+    ],
+    "required": [
+      "-72,264",
+      "-72,265",
+      "-73,264",
+      "-73,265"
+    ],
+    "witness": {
+      "frame": 98,
+      "missing": [],
+      "pending": [],
+      "faults": [],
+      "pose": {
+        "x": -1157.5,
+        "z": 4218.5,
+        "feet": 9.999990052316285,
+        "yaw": 0,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      },
+      "pack5Pending": 0,
+      "ready": true,
+      "n": 4,
+      "reason": "capture-for-review",
+      "drawnInView": 4
+    },
+    "sha256": "887f301508b52f0608a4402922bcd84d64f3e4e36467d721af71f2b900075155"
+  },
+  "walkedIn": 20,
+  "warm": {
+    "startedMs": 1798208315211,
+    "workers": [
+      {
+        "p": {
+          "x": -1156.5814678813592,
+          "z": 4242.524307983359,
+          "feet": 13.000828838437503,
+          "yaw": 1.8074032507777467,
+          "seed": 17666723,
+          "creative": false,
+          "onGround": true
+        },
+        "w": {
+          "id": "civ:surface-v1:17666723:-2:5:miragescript:bookseller",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-bookshop-counter",
+          "restored": false,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-ainqb-1",
+            "position": [
+              -1156.6000693885667,
+              13,
+              4244.508382582224
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        }
+      }
+    ],
+    "ledgerSha256": "22616c4d5aeff614b3e12df83379b43884caaef6ddd35ba38bf1bc45db800697",
+    "workdaySha256": [
+      "22c1857bb80229a89284215f40dd0a52710fa6ca0e1f2f126ceb4f9287055c37"
+    ],
+    "closedMs": 1798208396999
+  },
+  "pictures": {
+    "counter.png": {
+      "frame": 1568,
+      "missing": [],
+      "pending": [],
+      "faults": [],
+      "pose": {
+        "x": -1156.5814678813592,
+        "z": 4242.524307983359,
+        "feet": 13.000828838437503,
+        "yaw": 0.041211764540277925,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      },
+      "pack5Pending": 0,
+      "ready": true,
+      "n": 4,
+      "reason": "capture-for-review",
+      "drawnInView": 4
+    },
+    "cold-counter.png": {
+      "frame": 64,
+      "missing": [],
+      "pending": [],
+      "faults": [],
+      "pose": {
+        "x": -1156.5,
+        "z": 4242.5,
+        "feet": 13.001601743,
+        "yaw": 0,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      },
+      "pack5Pending": 0,
+      "ready": true,
+      "n": 4,
+      "reason": "capture-for-review",
+      "drawnInView": 4
+    }
+  },
+  "counterSha256": "fc4e0985e3790674bf81384517b0fef42b4626003cc20da2dde94795cb61cfc7",
+  "restockMovement": {
+    "walk": {
+      "completed": [
+        {
+          "point": [
+            -1157.5,
+            13,
+            4242.5
+          ],
+          "reached": {
+            "x": -1157.3619766582478,
+            "z": 4242.503652642109,
+            "feet": 13.000828838437503,
+            "yaw": -1.5972540963490631,
+            "seed": 17666723,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -1158.5,
+            13,
+            4242.5
+          ],
+          "reached": {
+            "x": -1158.421472860539,
+            "z": 4242.499328202237,
+            "feet": 13.000828838437503,
+            "yaw": -1.5643088264773435,
+            "seed": 17666723,
+            "creative": false,
+            "onGround": true
+          }
+        }
+      ]
+    },
+    "off": {
+      "p": {
+        "x": -1158.427077809397,
+        "z": 4242.499352798682,
+        "feet": 13.000828838437503,
+        "yaw": -1.5643088264773435,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:17666723:-2:5:miragescript:bookseller",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-sales-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-ainqb-1",
+          "position": [
+            -1161.283358823512,
+            13,
+            4249.499994896288
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "available": false
+    },
+    "back": {
+      "completed": [
+        {
+          "point": [
+            -1157.5,
+            13,
+            4242.5
+          ],
+          "reached": {
+            "x": -1157.5765158538757,
+            "z": 4242.499946583598,
+            "feet": 13.000828838437503,
+            "yaw": 1.5700982179591947,
+            "seed": 17666723,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -1156.5,
+            13,
+            4242.5
+          ],
+          "reached": {
+            "x": -1156.5867249811872,
+            "z": 4242.499999056754,
+            "feet": 13.000828838437503,
+            "yaw": 1.5707854490856785,
+            "seed": 17666723,
+            "creative": false,
+            "onGround": true
+          }
+        }
+      ]
+    }
+  },
+  "saved": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "cold": {
+    "startedMs": 1798208397386,
+    "fromServiceWorker": true,
+    "workers": [
+      {
+        "p": {
+          "x": -1156.5,
+          "z": 4242.5,
+          "feet": 13.001601743,
+          "yaw": 3.141592653589793,
+          "seed": 17666723,
+          "creative": false,
+          "onGround": true
+        },
+        "w": {
+          "id": "civ:surface-v1:17666723:-2:5:miragescript:bookseller",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-bookshop-counter",
+          "restored": true,
+          "completedCycles": 2,
+          "actor": {
+            "id": "mob-ainqb-4",
+            "position": [
+              -1156.6000693885667,
+              13,
+              4244.508382582224
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        }
+      }
+    ],
+    "ledgerSha256": "22616c4d5aeff614b3e12df83379b43884caaef6ddd35ba38bf1bc45db800697",
+    "workdaySha256": [
+      "22c1857bb80229a89284215f40dd0a52710fa6ca0e1f2f126ceb4f9287055c37"
+    ],
+    "glError": 0,
+    "contextLost": false
+  },
+  "storageCold": [
+    {
+      "at": [
+        -1152,
+        13,
+        4237
+      ],
+      "numericId": 171,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1151,
+        13,
+        4241
+      ],
+      "numericId": 171,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1165,
+        13,
+        4248
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1162,
+        13,
+        4250
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1153,
+        13,
+        4250
+      ],
+      "numericId": 170,
+      "orientation": 0
+    }
+  ],
+  "coldCounterSha256": "695006e4d276c225bd487efdeaf1a7ce04f3d1fe6da40e7f7ba469d1261cd0ce",
+  "verified": true,
+  "jobReady": true,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:61373",
+    "profileAbsentMs": 1798208314757,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "0f43185ebcb56490edb87268216603bbe15a5410af28146244b759fc8d801906",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798208315211,
+        "requests": [
+          {
+            "requestId": "C9280C7108A96F6E20B9E291D53DCC9F",
+            "method": "GET",
+            "url": "http://127.0.0.1:61373/preboot",
+            "ms": 1798208315232
+          },
+          {
+            "requestId": "DE4E14AEB4995A7005E4060D1CE6876C",
+            "method": "GET",
+            "url": "http://127.0.0.1:61373/?alpha-preview",
+            "ms": 1798208331607
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "C9280C7108A96F6E20B9E291D53DCC9F",
+            "url": "http://127.0.0.1:61373/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798208315234
+          },
+          {
+            "requestId": "DE4E14AEB4995A7005E4060D1CE6876C",
+            "url": "http://127.0.0.1:61373/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798208331609
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:61373/preboot",
+            "ms": 1798208315236
+          },
+          {
+            "url": "http://127.0.0.1:61373/?alpha-preview",
+            "ms": 1798208331613
+          }
+        ],
+        "closedMs": 1798208396998,
+        "sessions": [
+          {
+            "name": "Session_13442681917548001",
+            "bytes": 12293,
+            "sha256": "95e668c1b9fc7515d17b28e355d6d74b3c0afeeb94d766ef96621cd21ade4ada",
+            "createdMs": 1798208317533.993,
+            "modifiedMs": 1798208396826.1013,
+            "visits": [
+              "http://127.0.0.1:61373/preboot",
+              "http://127.0.0.1:61373/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798208397386,
+        "requests": [
+          {
+            "requestId": "AC118087F28023ECED19721FAB16DAC1",
+            "method": "GET",
+            "url": "http://127.0.0.1:61373/?alpha-preview",
+            "ms": 1798208397396
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "AC118087F28023ECED19721FAB16DAC1",
+            "url": "http://127.0.0.1:61373/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798208397413
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:61373/?alpha-preview",
+            "ms": 1798208397416
+          }
+        ],
+        "closedMs": 1798208414309,
+        "sessions": [
+          {
+            "name": "Session_13442681917548001",
+            "bytes": 12293,
+            "sha256": "95e668c1b9fc7515d17b28e355d6d74b3c0afeeb94d766ef96621cd21ade4ada",
+            "createdMs": 1798208317533.993,
+            "modifiedMs": 1798208396826.1013,
+            "visits": [
+              "http://127.0.0.1:61373/preboot",
+              "http://127.0.0.1:61373/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442681999735390",
+            "bytes": 10612,
+            "sha256": "a399c88fb3d01bf3b431533bc27c6baf53ca43117f7f6ed22d9bdfea1e7dd84c",
+            "createdMs": 1798208399734.6667,
+            "modifiedMs": 1798208414136.364,
+            "visits": [
+              "http://127.0.0.1:61373/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "fba02ed53d0fcf207ec2b8048c6af62e2a3c8eae53cd22af260f01b19c580476"
+      }
+    ]
+  },
+  "wallSeconds": 99.843
+}
