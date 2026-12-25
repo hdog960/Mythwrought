@@ -5,7 +5,7 @@ import {priceQuote} from './commerce-quote.mjs';
 import {recipes as artificeRecipes} from '../age-of-artifice/cp/craft.mjs';
 import {originalRegionalGrainBarns} from '../civilization/original-grain-barns.mjs';
 import {originalFiberBarns} from '../civilization/original-fiber-barns.mjs';
-import {originalSnowHearthWorkplaces} from '../civilization/original-snow-hearth-workplaces.mjs';
+import {originalSnowHearthWorkplaces,originalSnowTownGrainBarns} from '../civilization/original-snow-hearth-workplaces.mjs';
 import {originalShopWares} from '../civilization/original-shop-wares.mjs';
 import {cinnabarProduceStall, originalStallMerchantId} from '../civilization/market-stall-identity.mjs';
 
@@ -30,7 +30,7 @@ export const saltwindDeliveryLots = 8;
 const grainBarns = new Map([
   [saltwindGrainStockPolicy, 'r1:farm-barn:desert:medium:001'],
   [snowrootGrainStockPolicy, 'r1:farm-barn:snow:small:001'],
-  ...[...originalDesertHearthWorkplaces, ...originalSnowHearthWorkplaces].filter(({ stockPolicyRevision }) => stockPolicyRevision)
+  ...[...originalDesertHearthWorkplaces, ...originalSnowHearthWorkplaces,...originalSnowTownGrainBarns].filter(({ stockPolicyRevision }) => stockPolicyRevision)
     .map(({ stockPolicyRevision, canonicalId }) => [stockPolicyRevision, canonicalId]),
   ...originalRegionalGrainBarns.map(({ stockPolicyRevision, canonicalId }) => [stockPolicyRevision, canonicalId]),
 ]);

@@ -1,3 +1,4 @@
+import {originalSnowTownGrainBarns} from './original-snow-hearth-workplaces.mjs';
 import { originalStoneveinBath } from './original-stonevein-bath.mjs';
 import { originalCragsteamBath } from './original-cragsteam-bath.mjs';
 import { originalThimblebrookBath, originalWrenstepBath, originalWistermereBath } from './original-temperate-bathhouse.mjs';
@@ -192,6 +193,32 @@ async function attachRegisteredTownStable(ports,scope,{catalog,readCatalog,roads
   if(!settlement)return Object.freeze({site:scope.site,citizens:[],isCurrent,readAnimalShelter,isTradeAvailable:()=>false});
   return Object.freeze(Object.defineProperties({}, {...Object.getOwnPropertyDescriptors(settlement),readAnimalShelter:{enumerable:true,value:readAnimalShelter}}));
 }
+// Source-bound Town grain reception: retain other installed roles and real paving.
+async function attachRegisteredTownGrain(ports,scope,{catalog,readCatalog,roads},settlement){
+  if(settlementClassForSite(scope?.site)!=='town'||!roads?.length)return settlement;
+  const world=ports.getWorld(),isCurrent=()=>ports.isCurrent()&&ports.getWorld()===world&&roads.every(cell=>typeof cell==='string'&&world.get(...cell.split(',').map(Number))===VILLAGE_ROAD_PAVING_ID);
+  if(world?.seed!==scope.seed||world.base?.generationProfile?.generator!==scope.generator||!isCurrent())return settlement;
+  const {receipt:placement,paving,placementSha256,pavedStageSha256}=await inspectCombinedVillagePlacement({indexedDB:ports.indexedDB,identity:scope,isCurrent,includePaving:true});
+  const plots=paving&&isCurrent()?readVillageCohortPlacements(placement.request.evidence,placement.outcome):null;
+  if(!plots?.length)return settlement;
+  const actual=catalog??await Promise.resolve().then(readCatalog).catch(()=>null);
+  const digest=async value=>[...new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(value))))].map(x=>x.toString(16).padStart(2,'0')).join('');
+  const authorized=[];
+  for(const policy of originalSnowTownGrainBarns){
+    const plot=plots.find(p=>p.canonicalId===policy.canonicalId&&p.sourceVersion===policy.sourceVersion&&p.turns===policy.turns);
+    if(!plot)continue;
+    const row=actual?.get?.(plot.canonicalId),[x,,z]=plot.origin,region=settlementRegionAt(x,z);
+    if(row?.sourceVersion===plot.sourceVersion&&row.settlements?.includes('town')&&row.category==='farm-barn'&&row.placement&&await digest(row.placement)===policy.placementContractSha256&&region&&scope.site==='civ:surface-v1:'+ [scope.seed,region.regionX,region.regionZ].join(':'))authorized.push(policy);
+  }
+  if(!authorized.length||!isCurrent())return settlement;
+  const receipts={scope,placement,paving,placementSha256,pavedStageSha256},activePorts={...ports,isCurrent};
+  const workplaces=await openVillageWorkplaces(activePorts,receipts,{biome:'snow',contracts:authorized});
+  const live=(await Promise.all(workplaces.map(async barn=>{const policy=authorized.find(p=>p.canonicalId===barn.canonicalId);const venue=await openBarnStockCommerce(activePorts,receipts,barn,{label:policy.building,catalogRevision:'civ:'+policy.key+':wares-v1',valuationRevision:'adventure:ad5:'+policy.key+'-v1',stockPolicyRevision:policy.stockPolicyRevision});return venue?{barn,venue}:null;}))).filter(Boolean);
+  if(!live.length||!isCurrent())return settlement;
+  const trade=routeStockSettlementVenues([...(settlement?.isTradeAvailable&&settlement?.openCommerce?[settlement]:[]),...live.map(x=>x.venue)]);
+  return Object.freeze(Object.defineProperties({}, {...(settlement?Object.getOwnPropertyDescriptors(settlement):{}),site:{enumerable:true,value:scope.site},isCurrent:{enumerable:true,value:isCurrent},citizens:{enumerable:true,value:Object.freeze([...(settlement?.citizens??[]),...live.map(x=>x.barn.citizen)])},observe:{enumerable:true,value:()=>settlement?.observe?.()??live.reduce((v,x)=>v??x.barn.observe?.(),null)},commerce:{enumerable:true,get:()=>trade.commerce},commerceLabel:{enumerable:true,get:()=>trade.commerceLabel},openCommerce:{enumerable:true,value:trade.openCommerce},isTradeAvailable:{enumerable:true,value:trade.isTradeAvailable}}));
+}
+
 /** Attach an actual generated settlement to the existing actor and trade owners. */
 export async function openOrdinarySettlement(ports, scope, options = {}) {
   const settlement = await openOrdinarySettlementRoles(ports, scope, options);
@@ -201,7 +228,8 @@ export async function openOrdinarySettlement(ports, scope, options = {}) {
   const withStore=await attachReviewedGeneralStore(ports,scope,options,withInstitutions);
   const withForge=await attachSmallForge(ports,scope,options,withStore);
   const withLookout=await attachDesertWatchtowerLookout(ports,scope,options,withForge);
-  return attachRegisteredTownStable(ports,scope,options,withLookout);
+  const withGrain=await attachRegisteredTownGrain(ports,scope,options,withLookout);
+  return attachRegisteredTownStable(ports,scope,options,withGrain);
 }
 
 // An exact placed Desert or Snow Town watchtower adds its lookout to whatever the Town already opened; a refusal costs only the lookout.

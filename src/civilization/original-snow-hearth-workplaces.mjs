@@ -70,3 +70,6 @@ export const originalSnowHearthWorkplaces = [
     stockPolicyRevision: "adventure:ad6:r1-farm-barn-snow-small-003-grain-v1",
   },
 ];
+
+// Exact large grain originals receive Town service without entering the Village roster.
+export const originalSnowTownGrainBarns=Object.freeze([Object.freeze({"key":"r1-farm-barn-snow-large-001","canonicalId":"r1:farm-barn:snow:large:001","sourceVersion":"3059802936e36c189b0183569e2ddd3a12befdcf5498b13bbf3fbff3ce310efd","turns":0,"extents":{"x":31,"z":35},"building":"Whitebarrow Deep-Winter Granary","displayName":"Whitebarrow Deep-Winter Granary Barn Worker","occupation":"barn-worker","appearance":"aw:seed-trader","routeOffset":[[6.5,1,17.5],[7.5,1,17.5],[8.5,1,17.5],[9.5,1,17.5],[10.5,1,17.5],[10.5,1,16.5],[10.5,1,15.5],[10.5,1,14.5],[11.5,1,14.5],[12.5,1,14.5],[13.5,1,14.5],[14.5,1,14.5],[15.5,1,14.5],[15.5,1,13.5],[15.5,1,12.5],[15.5,1,11.5],[15.5,1,10.5],[15.5,1,9.5],[16.5,1,9.5],[16.5,1,8.5],[16.5,1,7.5],[16.5,1,6.5],[16.5,1,5.5]],"publicCell":[15,1,5],"floor":3,"publicShift":0,"intents":{"travel":["walk-to-grain-reception","return-to-grain-store"],"rest":["attend-grain-reception","work-in-grain-store"]},"stockPolicyRevision":"adventure:ad6:r1-farm-barn-snow-large-001-grain-v1","settlement":"town","placementContractSha256":"e77858a5f8cf8eee07f5cd1c8995417876e196aad81b77efdd1e73bc5d5fd7a5"})]);

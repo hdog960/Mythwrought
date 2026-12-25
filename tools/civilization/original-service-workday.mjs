@@ -235,6 +235,9 @@ function deriveSnowHearthRoles(blueprint) {
   if (blueprint.biome !== 'snow') return undefined;
   const arrival = blueprint.portals.find(portal => portal.from === 'outside' && portal.passable)?.to;
   const hasRoom = pattern => blueprint.rooms.find(({ id }) => pattern.test(id))?.id;
+  if(blueprint.category==='farm-barn'&&arrival==='triple-sled-unload-gallery'&&blueprint.portals.filter(p=>p.from==='outside'&&p.to===arrival&&p.passable&&p.opening==='triple-separated-sled-doors').length===3){
+    const grain=hasRoom(/^west-grain-cold-vault$/);if(grain&&blueprint.portals.some(p=>p.from===arrival&&p.to===grain&&p.passable))return {visitor:arrival,staff:grain,occupation:'barn-worker',activity:'grain handling'};
+  }
   if (blueprint.category === 'farm-barn' && /(?:unloading|hay-loading|hay-forecourt|loading-hall)$/.test(arrival ?? '')) {
     const grain = hasRoom(/(?:winter-grain-store|logistics-and-grain|grain-crossing)$/);
     const feed = hasRoom(/(?:frosted-feed-store|feed-and-hay-archive|feed-vault)$/);

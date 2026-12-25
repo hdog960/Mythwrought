@@ -99,7 +99,8 @@ function openPortalPlacement(blueprint, sourceVersion, turns, createPlacementCon
     const authoredLighthouseOpening=blueprint.category==='lighthouse' && viaUnobstructedAperture(opening);
     // Two cells side by side and three high. The name alone is not enough: `whole` checks both cells below.
     const paired = opening === 'three-high paired aperture';
-    assert.ok(passable && (opening === 'two-high-physical-opening' || walkway || paired || authoredLighthouseOpening), 'Expected a passable original open exterior portal');
+    const tripleSled = blueprint.category==='farm-barn'&&opening==='triple-separated-sled-doors'&&blueprint.portals.filter(p=>p.from==='outside'&&p.passable&&p.opening===opening).length===3;
+    assert.ok(passable && (opening === 'two-high-physical-opening' || walkway || paired || authoredLighthouseOpening || tripleSled), 'Expected a passable original open exterior portal');
     if (authoredLighthouseOpening) assert(!occupied.has(at.join(',')) && !occupied.has([x,y+1,z].join(',')), 'Authored open lighthouse aperture is blocked');
     const grounded = (px, pz) => blueprint.placements.some(cell => cell.at[0] === px && cell.at[1] === y - 1 && cell.at[2] === pz &&
       ['floor', 'foundation'].includes(cell.role) && cell.occupancy?.kind === 'full-cell');
@@ -133,7 +134,7 @@ function openPortalPlacement(blueprint, sourceVersion, turns, createPlacementCon
     const whole = ([dx, dz]) => [[x, z], [x + Math.abs(dz), z + Math.abs(dx)]].every(([cx, cz]) => grounded(cx, cz) &&
       walk.has([cx, y, cz].join(',')) && [0, 1, 2].every(up => !occupied.has([cx, y + up, cz].join(','))) && clearance([dx, dz], cx, cz));
     let facings = Object.entries(facingSteps).filter(([, step]) => paired ? whole(step) : clearance(step));
-    if (!facings.length && opening === 'two-high-physical-opening')
+    if (!facings.length && (opening === 'two-high-physical-opening'||tripleSled))
       facings = Object.entries(facingSteps).filter(([, step]) => porch(step));
     assert.equal(facings.length, 1, 'Cannot uniquely face the original exterior portal at ' + at.join(','));
     return { at, facing: facings[0][0], road: true };

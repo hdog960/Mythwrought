@@ -399,13 +399,14 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
     // Registered stable shelter policies authenticate the same source-local contract as the intrinsic receiver.
     // They do not admit a site: the owner still requires two installed animal receipts.
     let registeredStablePlacement;
-    if(!fixture&&category==='stable'){
+    if(!fixture&&['stable','farm-barn'].includes(category)){
       const {originalRegionalStableShelters}=await import('../../src/civilization/original-stable-shelters.mjs');
-      const policy=originalRegionalStableShelters.find(p=>p.canonicalId===canonicalId&&p.sourceVersion===sourceVersion&&p.turns===0&&p.placementContractSha256);
+      const {originalSnowTownGrainBarns}=await import('../../src/civilization/original-snow-hearth-workplaces.mjs');
+      const policy=[...originalRegionalStableShelters,...originalSnowTownGrainBarns].find(p=>p.canonicalId===canonicalId&&p.sourceVersion===sourceVersion&&p.turns===0&&p.placementContractSha256);
       if(policy){
         const {intrinsicHearthContract}=await import('./qualify-residential-building-family.mjs');
         registeredStablePlacement=intrinsicHearthContract(blueprint,sourceVersion,0,createHearthFixtureContract,createPlacementContract);
-        check(hash(registeredStablePlacement)===policy.placementContractSha256&&ordinaryClasses.includes(policy.settlement??'village'),'changed-registered-stable-entrance-contract');
+        check(hash(registeredStablePlacement)===policy.placementContractSha256&&(category==='farm-barn'?eligibleClasses.includes(policy.settlement):ordinaryClasses.includes(policy.settlement??'village')),'changed-registered-hearth-entrance-contract');
       }
     }
     const portals=blueprint.portals?.filter(p=>p.from==='outside');
@@ -442,7 +443,7 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
     const report={...subject,sourcePath:original.sourcePath,sourceBlob:original.sourceBlob,category,biome,size,
       eligibleClasses,ordinaryClasses,contractSha256,turns,contacts,dimensions:placement.dimensions,
       entrance:placement.entrances[0],...(paired&&{entrances:placement.entrances,receiver:'--pending-intrinsic'}),
-      basis:registeredStablePlacement?'registered-stable-intrinsic':fixture?'frozen-fixture':paired?'two-door-intrinsic':deep?'open-recess-intrinsic':'standard-intrinsic-constructor',witness};
+      basis:registeredStablePlacement?'registered-hearth-intrinsic':fixture?'frozen-fixture':paired?'two-door-intrinsic':deep?'open-recess-intrinsic':'standard-intrinsic-constructor',witness};
     let mounted;
     try {
       const doors=original.pairedDoorOverlay?await readPinnedHearthDoors(original,blueprint,load,overlays):undefined;

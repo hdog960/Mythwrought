@@ -1,0 +1,356 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 167826651,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:167826651:10:12",
+    "classification": "town",
+    "biome": "snow",
+    "center": [
+      8033,
+      6,
+      9620
+    ],
+    "radius": 30,
+    "minY": 4,
+    "maxY": 11,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      272,
+      276
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 70,
+  "terrainCenter": [
+    8065,
+    9876
+  ],
+  "archiveReads": 0,
+  "transferReads": 1,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r1:farm-barn:snow:large:001",
+      "sourceVersion": "3059802936e36c189b0183569e2ddd3a12befdcf5498b13bbf3fbff3ce310efd",
+      "role": "auxiliary",
+      "state": "native-placement",
+      "centers": 0,
+      "attempts": 0,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {},
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          8050,
+          8,
+          9859
+        ],
+        "turns": 0,
+        "foundations": 0,
+        "stageSha256": "d0ba74ef3eb1811574a709e94a1dbc3e2a9efeb54b6d835e89855c7fb2109265",
+        "mountedEntrances": [
+          {
+            "at": [
+              8058,
+              9,
+              9860
+            ],
+            "facing": "north",
+            "road": true
+          },
+          {
+            "at": [
+              8065,
+              9,
+              9860
+            ],
+            "facing": "north",
+            "road": true
+          },
+          {
+            "at": [
+              8073,
+              9,
+              9860
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "occupation": "barn-worker",
+          "route": [
+            [
+              8056.5,
+              9,
+              9876.5
+            ],
+            [
+              8057.5,
+              9,
+              9876.5
+            ],
+            [
+              8058.5,
+              9,
+              9876.5
+            ],
+            [
+              8059.5,
+              9,
+              9876.5
+            ],
+            [
+              8060.5,
+              9,
+              9876.5
+            ],
+            [
+              8060.5,
+              9,
+              9875.5
+            ],
+            [
+              8060.5,
+              9,
+              9874.5
+            ],
+            [
+              8060.5,
+              9,
+              9873.5
+            ],
+            [
+              8061.5,
+              9,
+              9873.5
+            ],
+            [
+              8062.5,
+              9,
+              9873.5
+            ],
+            [
+              8063.5,
+              9,
+              9873.5
+            ],
+            [
+              8064.5,
+              9,
+              9873.5
+            ],
+            [
+              8065.5,
+              9,
+              9873.5
+            ],
+            [
+              8065.5,
+              9,
+              9872.5
+            ],
+            [
+              8065.5,
+              9,
+              9871.5
+            ],
+            [
+              8065.5,
+              9,
+              9870.5
+            ],
+            [
+              8065.5,
+              9,
+              9869.5
+            ],
+            [
+              8065.5,
+              9,
+              9868.5
+            ],
+            [
+              8066.5,
+              9,
+              9868.5
+            ],
+            [
+              8066.5,
+              9,
+              9867.5
+            ],
+            [
+              8066.5,
+              9,
+              9866.5
+            ],
+            [
+              8066.5,
+              9,
+              9865.5
+            ],
+            [
+              8066.5,
+              9,
+              9864.5
+            ]
+          ],
+          "publicCell": [
+            8065,
+            9,
+            9864
+          ]
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:167826651:10:12",
+            "seed": 167826651,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "town",
+          "plot": {
+            "canonicalId": "r1:farm-barn:snow:large:001",
+            "sourceVersion": "3059802936e36c189b0183569e2ddd3a12befdcf5498b13bbf3fbff3ce310efd",
+            "origin": [
+              8050,
+              8,
+              9859
+            ],
+            "turns": 0
+          },
+          "contractSha256": "e77858a5f8cf8eee07f5cd1c8995417876e196aad81b77efdd1e73bc5d5fd7a5",
+          "placementSha256": "d0ba74ef3eb1811574a709e94a1dbc3e2a9efeb54b6d835e89855c7fb2109265",
+          "mountedImageSha256": "684ae9f05655e463a1e26def9cdf869fb170f055acf40d8dbf1d3f300b498078",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                8058,
+                9,
+                9860
+              ],
+              "facing": "north"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": 8058,
+              "feet": 6,
+              "z": 9855
+            },
+            "approachRoadEnd": {
+              "x": 8058,
+              "feet": 6,
+              "z": 9855
+            },
+            "course": [
+              {
+                "x": 8058,
+                "feet": 6,
+                "z": 9855
+              },
+              {
+                "x": 8058.1,
+                "feet": 6,
+                "z": 9855
+              },
+              {
+                "x": 8058.1,
+                "feet": 6,
+                "z": 9856
+              },
+              {
+                "x": 8058.1,
+                "feet": 7,
+                "z": 9857
+              },
+              {
+                "x": 8058.1,
+                "feet": 8,
+                "z": 9858
+              },
+              {
+                "x": 8058.1,
+                "feet": 9,
+                "z": 9859
+              },
+              {
+                "x": 8058.1,
+                "feet": 9,
+                "z": 9860
+              },
+              {
+                "x": 8058,
+                "feet": 9,
+                "z": 9861
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 144,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "12715233cfc2e9577a2394ccfcad03b312ae4f3a190140333c885a679b67998d"
+        },
+        "institutionRoad": {
+          "end": [
+            8054,
+            6,
+            9855
+          ],
+          "counts": {},
+          "course": [
+            [
+              8058,
+              6,
+              9855
+            ],
+            [
+              8057,
+              6,
+              9855
+            ],
+            [
+              8056,
+              6,
+              9855
+            ],
+            [
+              8055,
+              6,
+              9855
+            ],
+            [
+              8054,
+              6,
+              9855
+            ]
+          ],
+          "retainedStart": null
+        },
+        "pavedStageSha256": "12715233cfc2e9577a2394ccfcad03b312ae4f3a190140333c885a679b67998d"
+      }
+    }
+  ],
+  "hearthEvidenceSha256": "508945f60a19011c4d75a0eb148c4dc69d87040fa83b03911ec7eb2d896ceb08",
+  "worldMilliseconds": 9082,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 19658
+}

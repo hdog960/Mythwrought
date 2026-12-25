@@ -5,7 +5,8 @@ import {verifyPavedVillageConnections} from './village-connection.mjs';
 import {PHYSICAL_MAX_Y} from '../world-height.mjs';
 import {originalRegionalStableShelters} from './original-stable-shelters.mjs';
 import {originalRegionalInns} from './original-regional-inns.mjs';
-const exactHearthHillPolicies=()=>[...originalRegionalStableShelters,...originalRegionalInns].filter(p=>p.placementContractSha256);
+import {originalSnowTownGrainBarns} from './original-snow-hearth-workplaces.mjs';
+const exactHearthHillPolicies=()=>[...originalRegionalStableShelters,...originalRegionalInns,...originalSnowTownGrainBarns].filter(p=>p.placementContractSha256);
 import {originalInstitutionPlacement} from './original-institution.mjs';
 import {allowsNewAlphaBuilding} from './alpha-building-scope.mjs';
 import {planSnowTreeClearance} from './prestige-snow-bearing.mjs';
@@ -171,10 +172,11 @@ function derive(world,input){
 // contribute hill clearance probes. Both five-step road approaches remain verified.
 export function ordinaryTheaterHillDoorLanes(contract,pose){
  const doors=contract?.entrances,origin=pose?.origin,[w,,d]=contract?.dimensions??[];
- if(!Array.isArray(doors)||![1,2].includes(doors.length)||!Array.isArray(origin)||origin.length!==3||!origin.every(Number.isSafeInteger)||
+ const stockBarn=Array.isArray(doors)&&doors.length>=2&&doors.length<=8&&contract?.canonicalId?.includes(':farm-barn:')&&exactHearthHillPolicies().some(p=>p.canonicalId===contract.canonicalId&&p.sourceVersion===contract.sourceVersion)&&doors.every(q=>q.road===true&&q.facing==='north'&&q.at?.[1]===1&&q.at?.[2]===1)&&new Set(doors.map(q=>q.at[0])).size===doors.length;
+ if(!Array.isArray(doors)||(![1,2].includes(doors.length)&&!stockBarn)||!Array.isArray(origin)||origin.length!==3||!origin.every(Number.isSafeInteger)||
     !Number.isSafeInteger(w)||!Number.isSafeInteger(d)||!contract.orientations?.includes(pose.turns)||
     !doors.every(q=>Array.isArray(q.at)&&q.at.length===3&&q.at.every(Number.isSafeInteger)))return null;
- if(doors.length===2){const [a,b]=doors.map(q=>q.at);
+ if(doors.length===2&&!stockBarn){const [a,b]=doors.map(q=>q.at);
   const adjacent=a[1]===b[1]&&a[2]===b[2]&&Math.abs(a[0]-b[0])===1&&doors.every(q=>!q.facing||q.facing==='north');
   const opposite=contract.canonicalId?.startsWith('r3:gatehouse:')&&doors.every(q=>q.road===true)&&a[1]===b[1]&&a[0]===b[0]&&
    doors.some(q=>q.at[2]===0&&q.facing==='north')&&doors.some(q=>q.at[2]===d-1&&q.facing==='south');
@@ -279,7 +281,7 @@ export async function authorizeOrdinaryInstitutionHill(site,blueprint,contract){
  const serialized=js(blueprint), expectedContract=js(contract);
  try{
   const source=JSON.parse(serialized), exactStable=exactHearthHillPolicies().find(p=>p.placementContractSha256&&p.canonicalId===contract.canonicalId&&p.sourceVersion===contract.sourceVersion&&(p.settlement??'village')===site.classification&&p.canonicalId.split(':')[2]===site.biome);
-  if(exactStable){const digest=async s=>[...new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');return source.id===contract.canonicalId&&['stable','inn'].includes(source.category)&&source.category===exactStable.canonicalId.split(':')[1]&&allowsNewAlphaBuilding(contract)&&await digest(serialized)===contract.sourceVersion&&await digest(expectedContract)===exactStable.placementContractSha256&&serialized===js(blueprint)&&expectedContract===js(contract)?{source:serialized,contract:expectedContract}:null;}
+  if(exactStable){const digest=async s=>[...new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');return source.id===contract.canonicalId&&['stable','inn','farm-barn'].includes(source.category)&&source.category===exactStable.canonicalId.split(':')[1]&&allowsNewAlphaBuilding(contract)&&await digest(serialized)===contract.sourceVersion&&await digest(expectedContract)===exactStable.placementContractSha256&&serialized===js(blueprint)&&expectedContract===js(contract)?{source:serialized,contract:expectedContract}:null;}
   const gate=deriveOriginalGatehouseGate(source,contract.sourceVersion);
   const original=gate?originalModulePlacement(source,contract.sourceVersion,site.biome):originalInstitutionPlacement(source,contract.sourceVersion).placement;
   if(Object.keys(original).some(k=>k!=='orientations'&&js(original[k])!==js(contract[k]))||

@@ -559,7 +559,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
       const overlay = institution ? originalInstitutionPlacement(blueprint, plan.sourceVersion).overlay :
         buildHearthsDoorSuccessor(blueprint);
       const house = { plan, overlay, approach: approaches[0], approachFill, ...housePositions(overlay, plan) };
-      if (ordinaryInstitutionHill && (institution || ['stable','inn'].includes(blueprint.category))) institutionHillBlueprint = blueprint;
+      if (ordinaryInstitutionHill && (institution || ['stable','inn','farm-barn'].includes(blueprint.category))) institutionHillBlueprint = blueprint;
       if (planned.hillside) hillsideHearth = house;
       positioned.push(house);
     } else {
