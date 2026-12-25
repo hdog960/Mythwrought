@@ -2,6 +2,7 @@ import {originalSnowTownGrainBarns} from './original-snow-hearth-workplaces.mjs'
 import { originalStoneveinBath } from './original-stonevein-bath.mjs';
 import { originalCragsteamBath } from './original-cragsteam-bath.mjs';
 import { originalThimblebrookBath, originalWrenstepBath, originalWistermereBath } from './original-temperate-bathhouse.mjs';
+import { mayHoldTemperateTownBath, openTemperateTownBaths } from './temperate-town-baths.mjs';
 import { originalDesertHearthWorkplaces } from '../../assets/civilization/ordinary-desert-production/hearth-workplaces.mjs';
 import { WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR } from '../environment-ground.mjs';
 import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
@@ -376,15 +377,16 @@ async function openOrdinarySettlementRoles(ports, scope, { catalog, readCatalog,
   if(classification==='town'&&biome==='temperate'){
     const [{includesOrdinaryAthenaeum,openOrdinaryAthenaeum},{includesOrdinaryGardenCourt,openOrdinaryGardenCourt}]=await Promise.all([
       import('./ordinary-athenaeum-librarian.mjs'),import('./ordinary-garden-court-healer.mjs')]);
-    const hasLibrary=includesOrdinaryAthenaeum(plots),hasInfirmary=includesOrdinaryGardenCourt(plots),hasInn=plots.some(isTemperateTownInnPlot);
-    if(!hasLibrary&&!hasInfirmary&&!hasInn)return null;
+    const hasLibrary=includesOrdinaryAthenaeum(plots),hasInfirmary=includesOrdinaryGardenCourt(plots),hasInn=plots.some(isTemperateTownInnPlot),mayBath=mayHoldTemperateTownBath(plots);
+    if(!hasLibrary&&!hasInfirmary&&!hasInn&&!mayBath)return null;
     const source={roads,catalog:catalog??await Promise.resolve().then(readCatalog).catch(()=>null)};
     // Each role stands alone: an infirmary that cannot open never costs the Town its librarian.
-    const [library,clinic,inn]=await Promise.all([hasLibrary?openOrdinaryAthenaeum(activePorts,receipts,source):null,
-      hasInfirmary?openOrdinaryGardenCourt(activePorts,receipts,source).catch(()=>null):null,hasInn?openTemperateTownLodging(activePorts,receipts,plots,source.catalog).catch(()=>null):null]);
-    const roles=[library,clinic].filter(Boolean);
+    const [library,clinic,inn,baths]=await Promise.all([hasLibrary?openOrdinaryAthenaeum(activePorts,receipts,source):null,
+      hasInfirmary?openOrdinaryGardenCourt(activePorts,receipts,source).catch(()=>null):null,hasInn?openTemperateTownLodging(activePorts,receipts,plots,source.catalog).catch(()=>null):null,
+      mayBath?openTemperateTownBaths(activePorts,receipts,plots,source.catalog).catch(()=>[]):[]]);
+    const roles=[library,clinic,...baths].filter(Boolean);
     return (roles.length||inn)&&isCurrent()?Object.freeze({site:scope.site,citizens:[...roles.map(role=>role.citizen),...inn?[inn.citizen]:[]],isCurrent,
-      observe:()=>roles.reduce((visit,role)=>visit??role.observe(),null),...(clinic&&{clinic}),...(inn&&{readLodgingOffer:inn.lodging.readOffer,readGuestRest:inn.lodging.readRest}),isTradeAvailable:()=>false}):null;
+      observe:()=>[library,clinic].filter(Boolean).reduce((visit,role)=>visit??role.observe(),null),...(baths.length&&{readWarmRoom:()=>activePorts.canTrade?.()===true?baths.reduce((visit,bath)=>visit??bath.observe(),null):null}),...(clinic&&{clinic}),...(inn&&{readLodgingOffer:inn.lodging.readOffer,readGuestRest:inn.lodging.readRest}),isTradeAvailable:()=>false}):null;
   }
   if (classification === 'village' && biome === 'temperate' && scope.site === 'civ:surface-v1:180:4:-2' &&
       scope.generator === 'mythwrought-world-ascension-v120' &&
