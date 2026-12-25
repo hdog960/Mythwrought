@@ -1,0 +1,32 @@
+{
+  "agent": "Gizmo",
+  "id": "r3:watchtower:enchanted-forest:small:2",
+  "sourceVersion": "d6f014912ecac8cb8d050fb6fac82edd88d5aefbb54ff9f396c4e9813a1c2d6d",
+  "decision": {
+    "id": "r3:watchtower:enchanted-forest:small:2",
+    "post": "base",
+    "lookout": "lookout",
+    "role": "watchtower-lookout",
+    "classification": "town",
+    "next": "native-then-installed"
+  },
+  "accepted": true,
+  "actualSourceRouteStops": 40,
+  "elapsedMs": 8694,
+  "telemetry": {
+    "initial": {
+      "freeVramMiB": 16125,
+      "gpuPct": 0,
+      "tempC": 53,
+      "freeRamMiB": 5738
+    },
+    "peaks": {
+      "minFreeRam": 4767,
+      "minFreeVram": 9964,
+      "maxTemp": 57
+    }
+  },
+  "model": "mythwrought-local-qwen:9b-16k",
+  "jobReady": false,
+  "authority": false
+}
