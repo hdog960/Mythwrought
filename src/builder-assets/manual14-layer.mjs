@@ -16,7 +16,7 @@ import {OPEN_FLUE_MASONRY,PACK4_CIVIC_IDS} from '../block-packs/pack-4/hearth-ci
 
 export const MANUAL14_FORMAT='mythwrought.manual-block-packs-1-and-4.v1';
 export const MANUAL14_MAX_CELLS=2048;
-export const MANUAL14_EXPANDED_MAX_CELLS=3*MANUAL14_MAX_CELLS;
+export const MANUAL14_EXPANDED_MAX_CELLS=4*MANUAL14_MAX_CELLS;
 export const MANUAL14_STORAGE_PREFIX='mythwrought.manual14.seed.';
 const choices=new Map(MANUAL_FIVE_PACK_CATALOG.filter(x=>x.pack===1||x.pack===4)
   .map(x=>[x.numericId,x]));

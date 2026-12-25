@@ -54,3 +54,13 @@ test('the view list is bounded and labels are distinct', () => {
  assert.throws(()=>qualifyVisualViews(rows,[westView()],{maxViews:MAX_VIEWS+1}),/Bounded/);
  assert.throws(()=>sourceOwnerKeys([{at:[0,9999,0]}]),/outside/);
 });
+
+test('explicit stitched coverage accepts only a complete union of genuinely drawn owners', () => {
+ const wide=view('wide',[9,5,-14],[10,7,2],{select:[west]});
+ const stitched=qualifyVisualViews(rows,[wide,eastView()],{coverageMode:'complete-union'});
+ assert.equal(stitched.ok,true);assert.deepEqual(stitched.covered,[west,east]);
+ assert.equal(qualifyVisualViews(rows,[wide],{coverageMode:'complete-union'}).ok,false);
+ const missing=view('wide',[9,5,-14],[10,7,2],{select:[west],extra:{drawn:[]}});
+ assert.equal(qualifyVisualViews(rows,[missing,eastView()],{coverageMode:'complete-union'}).ok,false);
+ assert.equal(qualifyVisualViews(rows,[wide,eastView({review:{accepted:false}})],{coverageMode:'complete-union'}).ok,false);
+});

@@ -25,7 +25,7 @@ export function sourceOwnerKeys(rows){
  * here, so a caller cannot submit a pre-judged result. A view with any visible owner outside stock selection fails the
  * whole qualification even when another view covers that owner: ineligible owners are never dropped.
  */
-export function qualifyVisualViews(rows,views,{maxViews=MAX_VIEWS}={}){
+export function qualifyVisualViews(rows,views,{maxViews=MAX_VIEWS,coverageMode="strict"}={}){
  const owners=sourceOwnerKeys(rows);
  if(!Number.isSafeInteger(maxViews)||maxViews<1||maxViews>MAX_VIEWS)throw Error('Bounded view count required');
  if(!Array.isArray(views)||!views.length)return {ok:false,reason:'no-views',owners,covered:[],uncovered:owners,views:[]};
@@ -37,7 +37,7 @@ export function qualifyVisualViews(rows,views,{maxViews=MAX_VIEWS}={}){
   if(!int(v.seat)||!vec(v.target)){failure??='view-pose';judged.push({label:v.label,reason:'view-pose'});continue;}
   const witness=visualFrameHandoff(rows,v.frame,{target:v.target,priorFrame:v.priorFrame});
   const reviewed=v.review?.accepted===true&&typeof v.imageSha256==='string'&&/^[0-9a-f]{64}$/.test(v.imageSha256);
-  const reason=!witness.ready?witness.reason:!reviewed?'actual-image-not-accepted':'view-ready';
+  const valid=witness.ready||(coverageMode==='complete-union'&&witness.reason==='camera-selection'&&witness.legal&&witness.aimed&&witness.fresh&&witness.healthy&&witness.expected.length>0&&!witness.missing.length&&!witness.pending.length&&!witness.notDrawn.length);const reason=!valid?witness.reason:!reviewed?'actual-image-not-accepted':'view-ready';
   if(reason!=='view-ready')failure??=reason;else for(const k of witness.expected)covered.add(k);
   judged.push({label:v.label,seat:v.seat,target:v.target,reason,expected:witness.expected??[],ineligible:witness.ineligible??[],
    offscreen:witness.offscreen??[],frame:witness.frame??null});
@@ -83,7 +83,7 @@ function groundedSeat(world,x,z,yMin,yMax){
  * column, so a view can leave part of the source offscreen for another view. Greedy cover keeps only predictions with
  * no visible ineligible owner. Returns the planned views and any owners no candidate could cover.
  */
-export function planSourceRelativeViews(world,rows,{maxViews=MAX_VIEWS,aspect=16/9,distances=[4,8,12,18,26],bearings=16,band=[-10,14]}={}){
+export function planSourceRelativeViews(world,rows,{maxViews=MAX_VIEWS,aspect=16/9,distances=[4,8,12,18,26],bearings=16,band=[-10,14],coverageMode="strict"}={}){
  const owners=sourceOwnerKeys(rows),lo=[0,1,2].map(i=>Math.min(...rows.map(r=>r.at[i]))),hi=[0,1,2].map(i=>Math.max(...rows.map(r=>r.at[i]))+1);
  const centroid=list=>[0,1,2].map(i=>list.reduce((n,r)=>n+r.at[i]+.5,0)/list.length);
  const columns=new Map();for(const r of rows){const k=Math.floor(r.at[0]/16)+','+Math.floor(r.at[2]/16);columns.set(k,[...(columns.get(k)??[]),r]);}
@@ -94,13 +94,13 @@ export function planSourceRelativeViews(world,rows,{maxViews=MAX_VIEWS,aspect=16
   const seat=groundedSeat(world,x,z,lo[1]+band[0],lo[1]+band[1]);
   if(!seat||seen.has(seat.join()))continue;seen.add(seat.join());
   for(const [name,target] of targets){const p=predictStockView(world,rows,{seat,target,aspect});
-   if(p.visible.length&&!p.ineligible.length)candidates.push({label:name+'@'+seat.join(','),...p});}
+   const countable=p.visible.filter(k=>!p.ineligible.includes(k));if(countable.length&&(coverageMode==='complete-union'||!p.ineligible.length))candidates.push({label:name+'@'+seat.join(','),...p,countable});}
  }
  const views=[],covered=new Set();
  while(views.length<maxViews){
   let best=null,gain=0;
-  for(const c of candidates){const g=c.visible.filter(k=>!covered.has(k)).length;if(g>gain){best=c;gain=g;}}
-  if(!best)break;views.push(best);for(const k of best.visible)covered.add(k);
+  for(const c of candidates){const g=c.countable.filter(k=>!covered.has(k)).length;if(g>gain){best=c;gain=g;}}
+  if(!best)break;views.push(best);for(const k of best.countable)covered.add(k);
   if(covered.size===owners.length)break;
  }
  return {owners,views,uncovered:owners.filter(k=>!covered.has(k)),candidates:candidates.length};
@@ -133,3 +133,4 @@ export async function capturePrestigeVisualViews(page,{rows,views,reviewImage,sc
  }
  return {occupancy,captured,...qualifyVisualViews(rows,captured,{maxViews})};
 }
+

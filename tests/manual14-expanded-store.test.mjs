@@ -7,7 +7,7 @@ import {
   prepareManual14Expansion, readManual14ConstructionFence,
 } from '../src/builder-assets/manual14-expanded-store.mjs';
 import { decodeManual14ExpandedDocument, encodeManual14ExpandedDocument } from '../src/builder-assets/manual14-expanded-documents.mjs';
-import { createManual14ExpandedBridge, createManual14SavedBridge, MANUAL14_FORMAT } from '../src/builder-assets/manual14-layer.mjs';
+import { createManual14ExpandedBridge, createManual14SavedBridge, MANUAL14_FORMAT, MANUAL14_EXPANDED_MAX_CELLS } from '../src/builder-assets/manual14-layer.mjs';
 import { manual14ChunkKey } from '../src/builder-assets/manual14-mesh.mjs';
 import { openManual14ConstructionWorldStorage } from '../src/civilization/manual14-construction-world-storage.mjs';
 import { loadFourRegionWorld } from '../src/manual-biomes/profile-storage.mjs';
@@ -248,7 +248,7 @@ test('the exact original Carpenter and 2,048 v1 rows read cold with sparse edit 
   const owner = await openManual14ExpandedStore(storage, options);
   const before = owner.view;
   await assert.rejects(owner.prepare({ sources: [
-    source, { ...source, origin: [0, 20, 0] }, { ...source, origin: [16, 20, 0] },
+    source, { ...source, origin: [0, 20, 0] }, { ...source, origin: [16, 20, 0] }, { ...source, origin: [32, 20, 0] },
   ], pages: before.pages }), /source directory row budget/i);
   const outOfPage = { key: '0,0,0', changes: [{ at: originalBrick, row: row(originalBrick) }] };
   assert.throws(() => owner.prepareEdits([outOfPage]), /outside its exact page/);
@@ -374,9 +374,9 @@ test('a lost rollback disables the obsolete mount even if its exact pair later r
   assert.equal((await openManual14ExpandedStore(storage, auth)).writable, true);
 });
 
-test('the 6,144-row directory boundary accepts a lawful replacement and refuses a new logical row', async t => {
+test('the expanded directory boundary accepts a lawful replacement and refuses a new logical row', async t => {
   const storage = await migrated({ legacy: [] });
-  const diagnosticRows = Array.from({ length: 6144 }, (_, i) => row([3200 + Math.floor(i / 16), 25, 3200 + i % 16]));
+  const diagnosticRows = Array.from({ length: MANUAL14_EXPANDED_MAX_CELLS }, (_, i) => row([3200 + Math.floor(i / 16), 25, 3200 + i % 16]));
   const diagnosticRecipe = new TextEncoder().encode('Native Manual 1/4 directory size control');
   const source = { canonicalId: 'r3:probe:directory-limit', sourceVersion: '1'.repeat(64),
     origin: diagnosticRows[0].at, turns: 0, count: diagnosticRows.length,
@@ -385,11 +385,11 @@ test('the 6,144-row directory boundary accepts a lawful replacement and refuses 
   const store = await openManual14ExpandedStore(storage, { ...auth,
     resolveSource: () => ({ recipeBytes: diagnosticRecipe, rows: diagnosticRows }) });
   const full = await store.prepare({ sources: [source], pages: [] });
-  assert.equal(full.count, 6144);
-  assert.deepEqual(store.publish(full), { ok: true, revision: 1, count: 6144 });
+  assert.equal(full.count, MANUAL14_EXPANDED_MAX_CELLS);
+  assert.deepEqual(store.publish(full), { ok: true, revision: 1, count: MANUAL14_EXPANDED_MAX_CELLS });
   assert.throws(() => store.prepareEdits(edits([loose.at, loose])), /logical row budget exceeded/);
   const replacement = store.prepareEdits(edits([diagnosticRows[0].at, null], [loose.at, loose]));
-  assert.deepEqual(store.publish(replacement), { ok: true, revision: 2, count: 6144 });
+  assert.deepEqual(store.publish(replacement), { ok: true, revision: 2, count: MANUAL14_EXPANDED_MAX_CELLS });
   assert.deepEqual(store.readRow(loose.at), loose);
   t.diagnostic(JSON.stringify({ logicalRows: store.view.count, pages: store.directory.size,
     primaryUnits: storage.getItem(keys.primary).length, previousGoodUnits: storage.getItem(keys.previousGood).length }));
