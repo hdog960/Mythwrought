@@ -1,0 +1,279 @@
+{
+  "schema": "mythwrought.pixel.autonomous-healer-job.v1",
+  "id": "r4:healers-house:enchanted-forest:large:02",
+  "version": "cae7cddeb2a687571ad25bffb3921a09cb043438c06f4871b1645b41b7d9afe2",
+  "key": "forestlarge02",
+  "head": "8bd2997b255b47ed27954ea2437370fd3a4570f6",
+  "startedUTC": "2026-12-25T00:44:47.611Z",
+  "steps": [
+    {
+      "siteId": "S1",
+      "status": 0,
+      "ms": 30815
+    }
+  ],
+  "admitted": false,
+  "independentPixelCredit": true,
+  "status": "autonomous-job-verified-awaiting-owner-review",
+  "model": {
+    "name": "mythwrought-local-qwen:9b-16k",
+    "answer": {
+      "source": "r4:healers-house:enchanted-forest:large:02",
+      "version": "cae7cddeb2a687571ad25bffb3921a09cb043438c06f4871b1645b41b7d9afe2",
+      "waitingRoom": "waiting-0",
+      "treatmentRoom": "treatment-1",
+      "patient": [
+        11,
+        2,
+        27
+      ],
+      "siteOrder": [
+        "S1",
+        "S2",
+        "S3"
+      ]
+    },
+    "card": {
+      "source": "r4:healers-house:enchanted-forest:large:02",
+      "version": "cae7cddeb2a687571ad25bffb3921a09cb043438c06f4871b1645b41b7d9afe2",
+      "waitingRoom": "waiting-0",
+      "treatmentRoom": "treatment-1",
+      "patient": [
+        11,
+        2,
+        27
+      ],
+      "course": [
+        [
+          19.5,
+          2,
+          5.5
+        ],
+        [
+          19.5,
+          2,
+          6.5
+        ],
+        [
+          19.5,
+          2,
+          7.5
+        ],
+        [
+          19.5,
+          2,
+          8.5
+        ],
+        [
+          19.5,
+          2,
+          9.5
+        ],
+        [
+          19.5,
+          2,
+          10.5
+        ],
+        [
+          19.5,
+          2,
+          11.5
+        ],
+        [
+          19.5,
+          2,
+          12.5
+        ],
+        [
+          19.5,
+          2,
+          13.5
+        ],
+        [
+          19.5,
+          2,
+          14.5
+        ],
+        [
+          19.5,
+          2,
+          15.5
+        ],
+        [
+          19.5,
+          2,
+          16.5
+        ],
+        [
+          19.5,
+          2,
+          17.5
+        ],
+        [
+          18.5,
+          2,
+          17.5
+        ],
+        [
+          18.5,
+          2,
+          18.5
+        ],
+        [
+          18.5,
+          2,
+          19.5
+        ],
+        [
+          18.5,
+          2,
+          20.5
+        ],
+        [
+          18.5,
+          2,
+          21.5
+        ],
+        [
+          18.5,
+          2,
+          22.5
+        ],
+        [
+          18.5,
+          2,
+          23.5
+        ],
+        [
+          18.5,
+          2,
+          24.5
+        ],
+        [
+          17.5,
+          2,
+          24.5
+        ],
+        [
+          16.5,
+          2,
+          24.5
+        ],
+        [
+          15.5,
+          2,
+          24.5
+        ],
+        [
+          14.5,
+          2,
+          24.5
+        ],
+        [
+          14.5,
+          2,
+          25.5
+        ],
+        [
+          14.5,
+          2,
+          26.5
+        ],
+        [
+          14.5,
+          2,
+          27.5
+        ],
+        [
+          13.5,
+          2,
+          27.5
+        ],
+        [
+          12.5,
+          2,
+          27.5
+        ],
+        [
+          11.5,
+          2,
+          27.5
+        ],
+        [
+          10.5,
+          2,
+          27.5
+        ]
+      ],
+      "sites": [
+        {
+          "id": "S1",
+          "seed": 1417612859,
+          "region": [
+            6,
+            -5
+          ],
+          "center": [
+            5116,
+            -3579
+          ]
+        },
+        {
+          "id": "S2",
+          "seed": 167826651,
+          "region": [
+            -3,
+            -8
+          ],
+          "center": [
+            -1827,
+            -5816
+          ]
+        },
+        {
+          "id": "S3",
+          "seed": 1417612859,
+          "region": [
+            -7,
+            2
+          ],
+          "center": [
+            -4989,
+            1926
+          ]
+        }
+      ]
+    }
+  },
+  "native": {
+    "native": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/forestlarge02-healer-4205-S1.json",
+    "pairPath": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/forestlarge02-healer-4205-pair.json",
+    "pin": "043ee5ef1f03b1c6dcc2605427e27c030b97744d29b79f034ffcf53b40ef6edf",
+    "scope": {
+      "site": "civ:surface-v1:1417612859:6:-5",
+      "seed": 1417612859,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "rowPath": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/forestlarge02-healer-4205-row.json"
+  },
+  "handoff": {
+    "schema": "mythwrought.resume-handoff.v1",
+    "kind": "healer-job",
+    "id": "r4:healers-house:enchanted-forest:large:02",
+    "version": "cae7cddeb2a687571ad25bffb3921a09cb043438c06f4871b1645b41b7d9afe2",
+    "site": "civ:surface-v1:1417612859:6:-5",
+    "seed": 1417612859,
+    "pair": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/forestlarge02-healer-4205-pair.json",
+    "pairPin": "043ee5ef1f03b1c6dcc2605427e27c030b97744d29b79f034ffcf53b40ef6edf",
+    "route": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/forestlarge02-healer-4205-row.json",
+    "runtime": "D:/Mythwrought-Local-Workforce-DOT/forestlarge02-healer-4205-stage",
+    "out": "D:/Mythwrought-Local-Workforce-DOT/forestlarge02-healer-4205-stage/PJ4205",
+    "manifest": "D:/Mythwrought-Local-Workforce-DOT/forestlarge02-healer-4205-stage/nonblock-stage-assets.json",
+    "seal": "b076e8172627f1df4644809ba6b3c38db887548bb3c8941d66351aea942edb3a",
+    "firstDispatch": null,
+    "next": "autonomous exact healer job, independent owner review only"
+  },
+  "completedUTC": "2026-12-25T00:47:15.286Z",
+  "reportSha256": "5c755b9c741b35758979f7dc1838f0f24e3a582b5604d138f17e4bd4cea7c615",
+  "journalSha256": "4ff4b19fd56e4b73aeae0a8d3845ce06b7ece2cfbb3362bcee6b142fde860833"
+}
