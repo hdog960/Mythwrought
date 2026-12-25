@@ -5,6 +5,7 @@ import {fitAuthoredWorkerDoorways} from '../../src/civilization/worker-doorway-c
 import {waterImmersion} from '../../src/physics.mjs';
 import {projectMountainMerchantFootprint} from '../../src/civilization/mountain-merchant-tree-projection.mjs';
 import {claimedColumns} from './plan-initial-prestige-frontage.mjs';
+import {hillRefusalOwner,nominateClearHillCenters} from './clear-hill-centers.mjs';
 import {generalStoreSources,prepareReviewedGeneralStore,reviewedGeneralStorePlacement} from '../../src/civilization/original-general-store.mjs';
 import {reviewedGeneralStoreStreet} from '../../src/civilization/ordinary-reviewed-general-store.mjs';
 import {customerCourse} from './reviewed-general-store.mjs';
@@ -823,17 +824,21 @@ for (const canonicalId of ids) {
     const scope={site:site.id,seed,generator}, deadline=performance.now()+90000;
     const current=()=>performance.now()<deadline&&snapshot()===before;
     const reservedAt=(x,y,z)=>outsideSearch(x,z)||Boolean(settlementCellProtected(world,x,y,z));
-    for(const center of ((institutionProbe&&institution||exactStableHill||exactInnHill||exactGrainHill||exactBathHill||exactButcherHill||exactTownLookout)?ordinaryInstitutionHillCenters(surveySite.center,centers,{outsideSearch}):(terrainCenterFlag?[surveySite.center,...centers.filter(c=>c[0]!==surveySite.center[0]||c[2]!==surveySite.center[2])]:centers.length?centers:[surveySite.center]).slice(0,2))){
+    // A wide gatehouse has two opposite road gates. After the stock two centres, try ground that touches no landmark and meets both gates,
+    // and keep a few raised poses: the street that joins both gates is only checked after a real mount.
+    const hillCandidates=exactVillageGatehouse?3:1;
+    const clearHillCenters=exactVillageGatehouse&&terrain?nominateClearHillCenters(world,contract,terrain,{isReserved:outsideSearch})?.centers??[]:[];
+    for(const center of [...((institutionProbe&&institution||exactStableHill||exactInnHill||exactGrainHill||exactBathHill||exactButcherHill||exactTownLookout)?ordinaryInstitutionHillCenters(surveySite.center,centers,{outsideSearch}):(terrainCenterFlag?[surveySite.center,...centers.filter(c=>c[0]!==surveySite.center[0]||c[2]!==surveySite.center[2])]:centers.length?centers:[surveySite.center]).slice(0,2)),...clearHillCenters]){
       if(!current())break;
       for(const turns of contract.orientations.slice(0,4)){
-        if(!current()||promising.length)break;
+        if(!current()||promising.length>=hillCandidates)break;
         const [w,d]=turns%2?[depth,width]:[width,depth], [cx,,cz]=center;
         const ground=bearing(cx,cz);
         if(!ground||ground.water)continue;
         const x0=cx-Math.floor(w/2),z0=cz-Math.floor(d/2);
         const selection=chooseInstitutionHillBase(terrain,{x:x0,z:z0,width:w,depth:d,preferredBaseY:ground.topY+1,permitSparse:supportsOrdinaryInstitutionHillBiome(site.biome)});
         if(!selection){institutionHillRefusals.push({pose:{origin:[x0,ground.topY+1,z0],turns},reason:'no-authorized-bearing-base'});continue;}
-        const pose={origin:[x0,selection.baseY,z0],turns};
+        const pose={origin:[x0,selection.baseY,z0],turns},held=promising.length;
         console.log(JSON.stringify({institutionHillHeightPick:{pose,selection}}));
         const [x,,z]=pose.origin, lanes=ordinaryTheaterHillDoorLanes(contract,pose), probes=[];
         if(!lanes)continue;
@@ -846,7 +851,7 @@ for (const canonicalId of ids) {
           probes.push(...readOrdinaryInstitutionHillTreeProbes(world,site.biome,contract,pose,a,c));
         }
         const merchant=villageGeneralStoreProbe&&generalSource?.biome==="temperate"; const proof=await (merchant?prepareOrdinaryMerchantHill:prepareOrdinaryInstitutionHill)(world,{scope,before:serialized,beforeSha256,site,pose,contract,blueprint,probes,reservedAt,current,autoExteriorRamp:turns===0&&!merchant});
-        if(!proof.ok){institutionHillRefusals.push({pose,reason:proof.reason,at:proof.at});continue;}
+        if(!proof.ok){institutionHillRefusals.push({pose,reason:proof.reason,at:proof.at,owner:hillRefusalOwner(world,proof.at)});continue;}
         if(exactVillageGatehouse||process.env.MW_INSTITUTION_ROAD_TRACE==="1")console.log(JSON.stringify({gatehouseApproaches:inspectExactTradePlotApproaches(proof.view,site,contract,pose,{isReserved:outsideSearch,onApproachRefusal:row=>console.log(JSON.stringify({gatehouseApproachRefusal:row,pose}))})}));
         const scan=scanHearthPlot(proof.view,site,contract,planBuildingPlacement,classification,{
           centers:[[cx,pose.origin[1],cz]],radius:1,stride:1,tradeApproach:true,isReserved:outsideSearch,screenPose:screenMaterialBudget,
@@ -858,9 +863,9 @@ for (const canonicalId of ids) {
           },
         });
         let step;do{step=scan.next();}while(!step.done&&current());
-        if(!promising.length)institutionHillRefusals.push({pose,reason:'no-projected-native-fit',refusals:step.done?step.value.refusals:null});
+        if(promising.length===held)institutionHillRefusals.push({pose,reason:'no-projected-native-fit',refusals:step.done?step.value.refusals:null});
       }
-      if(promising.length)break;
+      if(promising.length>=hillCandidates)break;
     }
   }
   // This is the one exact previously admitted tree-projection footprint, not a new search.

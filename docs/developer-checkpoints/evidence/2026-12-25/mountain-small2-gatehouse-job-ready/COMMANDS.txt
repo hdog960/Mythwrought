@@ -1,0 +1,15 @@
+All commands ran on commit 533f19b9606b003f05c40b1e20f058bb3772f6f3 with the frozen Builder adcdef7351e4c18a0129c50624cad4f7889e828b.
+SURVEY = node tools/civilization/audit-original-city-service-terrain.mjs BUILDER OUT.json SEED mythwrought-world-ascension-v120 RX,RZ r3:gatehouse:mountain:small:2 --village-module-probe --terrain-reach=112 --turn=0
+
+refused/before-*   SURVEY on the unchanged commit, 167826651 9,8 and 1417612859 0,6
+refused/after-*    SURVEY with the patch, same two Villages
+survey/unaided-*   SURVEY with the patch, 1518278573 -1,0 and 1417612859 -2,0, no place given by hand
+site-1518278573_-1_0/native.json   SURVEY on the unchanged commit plus --terrain-center=-260,392
+site-1417612859_-2_0/native.json   SURVEY on the unchanged commit plus --terrain-center=-1284,578
+pair.json          the survey's own {placement, paving} output, byte for byte
+
+Private build (never pushed): inputs/make-private-build.mjs mountain-gatehouse-2 r3:gatehouse:mountain:small:2=<pair of 1518278573 -1,0>
+  stock writer, candidateOnly, 455 -> 456 entries, version 20261224-v1562431, seal d6a51b85ebc4bc9fc929975f2e4658d699bceb1efbdc0e9e22199b193dadafd2
+Run inputs: inputs/make-installed-setup.mjs; runs: inputs/actual-runner.mjs PAIR PAIR_SHA256 OUT --visual
+  Linux Chrome, software graphics, 640x360 (CHROMIUM_EXECUTABLE_PATH, PRESTIGE_NATIVE_GPU=0)
+Checker: inputs/run-one-site-checker.mjs, which calls tools/civilization/reviewed-ordinary-gatehouse-one-site-job.mjs from the patch

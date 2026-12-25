@@ -1,0 +1,7697 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1518278573:-1:0",
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "pin": "2e5a0733cb294d8f4dad7798d3ad2a0c7adca642a52e6ac189265e5e41851d49",
+  "version": "20261224-v1562431",
+  "manifest": "d6a51b85ebc4bc9fc929975f2e4658d699bceb1efbdc0e9e22199b193dadafd2",
+  "placementSha256": "be32e51379ed00a40e47b2553304e5506abcfd62ba902f866832b31b2c77d970",
+  "pavingSha256": "6a72d96cc8d54cf926296c751ccf27735cea18a574273ed83926fd18efec0bd4",
+  "plot": {
+    "canonicalId": "r3:gatehouse:mountain:small:2",
+    "sourceVersion": "50e873146f84db6bcc8048bb98197f29f7d600ab895429797f3789e4d4dcb5f1",
+    "origin": [
+      -282,
+      17,
+      360
+    ],
+    "turns": 0
+  },
+  "errors": [],
+  "steps": [
+    {
+      "phase": "same trial shell active",
+      "ms": 4246
+    },
+    {
+      "phase": "exact placed and paved saved banks",
+      "ms": 44164
+    },
+    {
+      "phase": "normal stock Place closed all 24 panels",
+      "ms": 48332
+    },
+    {
+      "phase": "same grounded guard staffing original room",
+      "ms": 56412
+    },
+    {
+      "phase": "same grounded guard watching gateway",
+      "ms": 162145
+    },
+    {
+      "phase": "normal Settings Save verified",
+      "ms": 167692
+    },
+    {
+      "phase": "cold reopened exact gate and native workday bytes",
+      "ms": 188214
+    },
+    {
+      "phase": "same guard restored offline",
+      "ms": 194031
+    },
+    {
+      "phase": "normal stock Place reopened all 24 panels with origin stopped",
+      "ms": 200221
+    },
+    {
+      "phase": "one exact cold exterior visual",
+      "ms": 202767
+    },
+    {
+      "phase": "independent cold gate and guard complete",
+      "ms": 202859
+    }
+  ],
+  "officialBase": "533f19b9606b003f05c40b1e20f058bb3772f6f3",
+  "officialStage": "20261225-alpha-frostspire-ready-a",
+  "firstAssigned": null,
+  "installedCandidateQA": true,
+  "naturallyDiscovered": false,
+  "approval": false,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:37961",
+    "profileAbsentMs": 1798204545657,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "0f43185ebcb56490edb87268216603bbe15a5410af28146244b759fc8d801906",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798204546476,
+        "requests": [
+          {
+            "requestId": "A21E7B209D2EA91B3FE6EDF6D75C4D54",
+            "method": "GET",
+            "url": "http://127.0.0.1:37961/preboot",
+            "ms": 1798204546488
+          },
+          {
+            "requestId": "1C5D189EE58E27C4DC5B89160397BE27",
+            "method": "GET",
+            "url": "http://127.0.0.1:37961/?alpha-preview",
+            "ms": 1798204569366
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "A21E7B209D2EA91B3FE6EDF6D75C4D54",
+            "url": "http://127.0.0.1:37961/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798204546496
+          },
+          {
+            "requestId": "1C5D189EE58E27C4DC5B89160397BE27",
+            "url": "http://127.0.0.1:37961/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798204569369
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:37961/preboot",
+            "ms": 1798204546506
+          },
+          {
+            "url": "http://127.0.0.1:37961/?alpha-preview",
+            "ms": 1798204569378
+          }
+        ],
+        "closedMs": 1798204713452,
+        "sessions": [
+          {
+            "name": "Session_13442678148665388",
+            "bytes": 16039,
+            "sha256": "4c851cf3183b9f70198936cb647c2d2e68d02aea24bded067733e1473b8fca75",
+            "createdMs": 1798204548663.4348,
+            "modifiedMs": 1798204713347.0151,
+            "visits": [
+              "http://127.0.0.1:37961/preboot",
+              "http://127.0.0.1:37961/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798204713668,
+        "requests": [
+          {
+            "requestId": "2B23D390DAA455C187E51C1D3F0FAD8E",
+            "method": "GET",
+            "url": "http://127.0.0.1:37961/?alpha-preview",
+            "ms": 1798204713679
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "2B23D390DAA455C187E51C1D3F0FAD8E",
+            "url": "http://127.0.0.1:37961/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798204713697
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:37961/?alpha-preview",
+            "ms": 1798204713701
+          }
+        ],
+        "closedMs": 1798204748431,
+        "sessions": [
+          {
+            "name": "Session_13442678148665388",
+            "bytes": 16039,
+            "sha256": "4c851cf3183b9f70198936cb647c2d2e68d02aea24bded067733e1473b8fca75",
+            "createdMs": 1798204548663.4348,
+            "modifiedMs": 1798204713347.0151,
+            "visits": [
+              "http://127.0.0.1:37961/preboot",
+              "http://127.0.0.1:37961/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442678316050772",
+            "bytes": 13341,
+            "sha256": "67e1336c8991c7175b2c1f2938048596cde9ce22fac3f36fb17cfaa1935c58b2",
+            "createdMs": 1798204716047.015,
+            "modifiedMs": 1798204736651.0142,
+            "visits": [
+              "http://127.0.0.1:37961/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "3198ba06421276adfa9fc96c335d7ff73c2d3089ee3c3d4b12c601b6d02b41d9"
+      }
+    ]
+  },
+  "phase": "independent cold gate and guard complete",
+  "held": {
+    "receipts": {
+      "placementSha256": "be32e51379ed00a40e47b2553304e5506abcfd62ba902f866832b31b2c77d970",
+      "pavedStageSha256": "6a72d96cc8d54cf926296c751ccf27735cea18a574273ed83926fd18efec0bd4",
+      "plots": [
+        {
+          "canonicalId": "r3:gatehouse:mountain:small:2",
+          "sourceVersion": "50e873146f84db6bcc8048bb98197f29f7d600ab895429797f3789e4d4dcb5f1",
+          "origin": [
+            -282,
+            17,
+            360
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "open": true,
+    "owners": {
+      "base": "b04678370748c8ee73ddd6cf33b37ee833ae30c7d077602447593bad943340b6",
+      "profile": "3251de0364efce7bc3113da8bb56c88bc386fc9007f35816747bc685905c0501",
+      "pack2": "f1c26bfdc43ff5b1abf062edf7bee257b6c748288b3a83789773dbd330e144d3",
+      "manual14": "123c917ac43a47bfa8d1e07214290a187ee02aceba26884eedbcce691890fe4b",
+      "pack5": "a51f5d465a696661782557b82c25610c06b3cecda229fa67d7caaa2b50e2dc9e",
+      "pack3": "ea92732f7141fd7853556bac1040bcb3e990648b9a9b06d87c2c9520d7abaadc",
+      "constructionFence": "31e8fc09ea7e3a54cc6b040042ec26a455c53fca3e5d00bf6a7e32e65a7482ec"
+    }
+  },
+  "close": {
+    "pose": {
+      "x": -261.5,
+      "z": 423.5,
+      "feet": 18.500000831827798,
+      "yaw": 3.141592653589793,
+      "seed": 1518278573,
+      "creative": false,
+      "onGround": true
+    },
+    "aim": [
+      -261.17,
+      19.54,
+      424.5
+    ],
+    "open": false
+  },
+  "closed": {
+    "receipts": {
+      "placementSha256": "be32e51379ed00a40e47b2553304e5506abcfd62ba902f866832b31b2c77d970",
+      "pavedStageSha256": "6a72d96cc8d54cf926296c751ccf27735cea18a574273ed83926fd18efec0bd4",
+      "plots": [
+        {
+          "canonicalId": "r3:gatehouse:mountain:small:2",
+          "sourceVersion": "50e873146f84db6bcc8048bb98197f29f7d600ab895429797f3789e4d4dcb5f1",
+          "origin": [
+            -282,
+            17,
+            360
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "open": false,
+    "owners": {
+      "base": "b04678370748c8ee73ddd6cf33b37ee833ae30c7d077602447593bad943340b6",
+      "profile": "3251de0364efce7bc3113da8bb56c88bc386fc9007f35816747bc685905c0501",
+      "pack2": "fd8a278019bc6df50290cbfc455146099c3ce74846efc528aa0b00bd5eb3939e",
+      "manual14": "123c917ac43a47bfa8d1e07214290a187ee02aceba26884eedbcce691890fe4b",
+      "pack5": "a51f5d465a696661782557b82c25610c06b3cecda229fa67d7caaa2b50e2dc9e",
+      "pack3": "ea92732f7141fd7853556bac1040bcb3e990648b9a9b06d87c2c9520d7abaadc",
+      "constructionFence": "31e8fc09ea7e3a54cc6b040042ec26a455c53fca3e5d00bf6a7e32e65a7482ec"
+    }
+  },
+  "guardObserver": {
+    "x": -255.5,
+    "z": 391.5,
+    "feet": 18.500000081129983,
+    "yaw": 0.31874756042063007,
+    "seed": 1518278573,
+    "creative": false,
+    "onGround": true
+  },
+  "defense": [
+    {
+      "ms": 94197,
+      "event": "observed-hit",
+      "from": 100,
+      "health": 93,
+      "attacker": {
+        "id": "mob-p3xz8t-6",
+        "species": "harpy",
+        "d": 1.18
+      },
+      "nearest": {
+        "id": "mob-p3xz8t-6",
+        "species": "harpy",
+        "d": 1.18,
+        "clear": true
+      }
+    },
+    {
+      "ms": 95238,
+      "event": "swing",
+      "id": "mob-p3xz8t-6",
+      "species": "harpy",
+      "d": 1.18,
+      "before": 28,
+      "after": 20,
+      "status": "Hit Harpy · 20 health",
+      "hit": true
+    },
+    {
+      "ms": 96918,
+      "event": "swing",
+      "id": "mob-p3xz8t-6",
+      "species": "harpy",
+      "d": 1.18,
+      "before": 20,
+      "after": 12,
+      "status": "Hit Harpy · 12 health",
+      "hit": true
+    },
+    {
+      "ms": 97257,
+      "event": "observed-hit",
+      "from": 93,
+      "health": 86,
+      "attacker": {
+        "id": "mob-p3xz8t-6",
+        "species": "harpy",
+        "d": 1.18
+      },
+      "nearest": {
+        "id": "mob-p3xz8t-6",
+        "species": "harpy",
+        "d": 1.18,
+        "clear": true
+      }
+    },
+    {
+      "ms": 98591,
+      "event": "swing",
+      "id": "mob-p3xz8t-6",
+      "species": "harpy",
+      "d": 1.18,
+      "before": 12,
+      "after": 4,
+      "status": "Hit Harpy · 4 health",
+      "hit": true
+    },
+    {
+      "ms": 100131,
+      "event": "swing",
+      "id": "mob-p3xz8t-6",
+      "species": "harpy",
+      "d": 1.18,
+      "before": 4,
+      "after": 0,
+      "status": "Hit Harpy · 0 health",
+      "hit": true
+    },
+    {
+      "ms": 100468,
+      "event": "observed-hit",
+      "from": 86,
+      "health": 79,
+      "attacker": null,
+      "nearest": {
+        "id": "mob-p3xz8t-5",
+        "species": "stoneclaw",
+        "d": 9.9,
+        "clear": false
+      }
+    },
+    {
+      "ms": 100468,
+      "event": "attacker-gone",
+      "id": "mob-p3xz8t-6"
+    },
+    {
+      "ms": 122143,
+      "event": "observed-hit",
+      "from": 79,
+      "health": 72,
+      "attacker": {
+        "id": "mob-p3xz8t-e",
+        "species": "harpy",
+        "d": 1.31
+      },
+      "nearest": {
+        "id": "mob-p3xz8t-e",
+        "species": "harpy",
+        "d": 1.31,
+        "clear": true
+      }
+    },
+    {
+      "ms": 123090,
+      "event": "swing",
+      "id": "mob-p3xz8t-e",
+      "species": "harpy",
+      "d": 1.31,
+      "before": 28,
+      "after": 20,
+      "status": "Hit Harpy · 20 health",
+      "hit": true
+    },
+    {
+      "ms": 124644,
+      "event": "swing",
+      "id": "mob-p3xz8t-e",
+      "species": "harpy",
+      "d": 1.31,
+      "before": 20,
+      "after": 12,
+      "status": "Hit Harpy · 12 health",
+      "hit": true
+    },
+    {
+      "ms": 124967,
+      "event": "observed-hit",
+      "from": 72,
+      "health": 65,
+      "attacker": {
+        "id": "mob-p3xz8t-e",
+        "species": "harpy",
+        "d": 1.31
+      },
+      "nearest": {
+        "id": "mob-p3xz8t-e",
+        "species": "harpy",
+        "d": 1.31,
+        "clear": true
+      }
+    },
+    {
+      "ms": 126194,
+      "event": "swing",
+      "id": "mob-p3xz8t-e",
+      "species": "harpy",
+      "d": 1.31,
+      "before": 12,
+      "after": 4,
+      "status": "Hit Harpy · 4 health",
+      "hit": true
+    },
+    {
+      "ms": 127666,
+      "event": "swing",
+      "id": "mob-p3xz8t-e",
+      "species": "harpy",
+      "d": 1.31,
+      "before": 4,
+      "after": 0,
+      "status": "Hit Harpy · 0 health",
+      "hit": true
+    },
+    {
+      "ms": 127991,
+      "event": "observed-hit",
+      "from": 65,
+      "health": 58,
+      "attacker": null,
+      "nearest": {
+        "id": "mob-p3xz8t-5",
+        "species": "stoneclaw",
+        "d": 11.65,
+        "clear": false
+      }
+    },
+    {
+      "ms": 127991,
+      "event": "attacker-gone",
+      "id": "mob-p3xz8t-e"
+    }
+  ],
+  "guardRoom": {
+    "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "staff-guard-room",
+    "restored": false,
+    "actor": {
+      "id": "mob-p3xz8t-1",
+      "position": [
+        -255.61333888713634,
+        18.5,
+        389.5
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "guardGateway": {
+    "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "watch-gateway",
+    "restored": false,
+    "actor": {
+      "id": "mob-p3xz8t-1",
+      "position": [
+        -261.38631576482425,
+        18.5,
+        389.5
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "guardTrace": [
+    {
+      "ms": 58453,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": 0.3217505543966422,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "292",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-2",
+          "species": "horse",
+          "position": [
+            -257.2725602578697,
+            18.500000081129983,
+            409.21910269241823
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 60435,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": 0.3217505543966422,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "322",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-2",
+          "species": "horse",
+          "position": [
+            -256.6171963212798,
+            18.500000081129983,
+            408.1834372388058
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 62470,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": 0.3217505543966422,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "352",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-2",
+          "species": "horse",
+          "position": [
+            -256.4500283525299,
+            18.500000081129983,
+            408.48343723880555
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -270.5,
+            18.500000081129983,
+            388.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 64441,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": 0.3217505543966422,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "381",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-2",
+          "species": "horse",
+          "position": [
+            -257.829938939485,
+            18.500000081129983,
+            408.9278355276707
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -270.5,
+            18.500000081129983,
+            388.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 66433,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": 0.3217505543966422,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "409",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -270.5,
+            18.500000081129983,
+            388.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -252.5,
+            18.500000081129983,
+            400.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-6",
+          "species": "harpy",
+          "position": [
+            -260.5,
+            18.500000081129983,
+            400.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 68443,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": 0.3217505543966422,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "439",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -270.5,
+            18.500000081129983,
+            388.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -252.38076545073042,
+            18.500000081129983,
+            401.30601178808934
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-6",
+          "species": "harpy",
+          "position": [
+            -260.36097539229297,
+            18.624386955746147,
+            400.666433361665
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 70477,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": 0.3217505543966422,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "469",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -270.5,
+            18.500000081129983,
+            388.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -252.33683693257842,
+            18.500000081129983,
+            401.60296349949067
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-6",
+          "species": "harpy",
+          "position": [
+            -259.09565546145825,
+            19.756482878776247,
+            402.1812115951285
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 72420,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": 0.3217505543966422,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "498",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -270.5,
+            18.500000081129983,
+            388.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -252.04974683948888,
+            18.500000081129983,
+            400.79477330556347
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-6",
+          "species": "harpy",
+          "position": [
+            -259.09565546145825,
+            19.756482878776247,
+            402.1812115951285
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 74463,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": 0.3217505543966422,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "527",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -270.5,
+            18.500000081129983,
+            388.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -251.61911169985456,
+            18.500000081129983,
+            399.5824880146719
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-6",
+          "species": "harpy",
+          "position": [
+            -259.09565546145825,
+            19.538705100998463,
+            402.1812115951285
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 76459,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": 0.3217505543966422,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "557",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -270.5,
+            18.500000081129983,
+            388.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -251.26024908349262,
+            18.500000081129983,
+            398.57225027226184
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-6",
+          "species": "harpy",
+          "position": [
+            -259.1684640377516,
+            18.536209716629575,
+            402.1628969644802
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 78460,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": 0.3217505543966422,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "587",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -270.3500109516814,
+            18.500000081129983,
+            388.49818743704566
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -251.22982286295002,
+            18.500000081129983,
+            398.6972505426755
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-6",
+          "species": "harpy",
+          "position": [
+            -261.4255299028458,
+            19.65733446352107,
+            401.59514341438046
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 80451,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": 0.3217505543966422,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "617",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -269.0501058662534,
+            18.500000081129983,
+            388.4824785581082
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -250.90527651049538,
+            18.500000081129983,
+            400.03058676042093
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-6",
+          "species": "harpy",
+          "position": [
+            -261.638083473739,
+            19.76291360148691,
+            401.5416766342003
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 82422,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": 0.3217505543966422,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "647",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -269.0501058662534,
+            18.500000081129983,
+            388.4824785581082
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -250.7632874812964,
+            18.500000081129983,
+            400.61392135568457
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-6",
+          "species": "harpy",
+          "position": [
+            -261.638083473739,
+            19.545135823709128,
+            401.5416766342003
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 84422,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": 0.3217505543966422,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "677",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -269.0501058662534,
+            18.500000081129983,
+            388.4824785581082
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -251.3630266767924,
+            18.500000081129983,
+            400.64136278112284
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-6",
+          "species": "harpy",
+          "position": [
+            -261.59871266302696,
+            18.52292193335179,
+            401.4718849381671
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 86429,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": 0.3217505543966422,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "707",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -269.0501058662534,
+            18.500000081129983,
+            388.4824785581082
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -252.6910206096764,
+            18.500000081129983,
+            400.7021259374513
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-6",
+          "species": "harpy",
+          "position": [
+            -260.3782175309532,
+            19.23220767342017,
+            399.3083423611368
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 88445,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": 0.3217505543966422,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "737",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -269.0501058662534,
+            18.500000081129983,
+            388.4824785581082
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -254.0618530565244,
+            18.500000081129983,
+            400.76484919559675
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-6",
+          "species": "harpy",
+          "position": [
+            -259.31855676889586,
+            19.730259742351375,
+            397.6121912640809
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 90440,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": 0.3217505543966422,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "767",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -269.0501058662534,
+            18.500000081129983,
+            388.4824785581082
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -254.1046915704884,
+            18.500000081129983,
+            400.76680929741383
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-6",
+          "species": "harpy",
+          "position": [
+            -257.9498282845718,
+            19.748088734461927,
+            395.42132943038365
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 92460,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": 0.3217505543966422,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "797",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -269.3928722210291,
+            18.500000081129983,
+            389.58020859141976
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -253.0473024132381,
+            18.500000081129983,
+            400.2950627631073
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-6",
+          "species": "harpy",
+          "position": [
+            -256.55255255776035,
+            19.593937341485617,
+            393.1847733156515
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 94469,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": -0.8929634888745296,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 93,
+      "frames": "827",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -269.43758087599997,
+            18.500000081129983,
+            389.7233907696778
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -251.83326301046924,
+            18.500000081129983,
+            399.75342785334806
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-6",
+          "species": "harpy",
+          "position": [
+            -256.4146545201476,
+            19.397764708378848,
+            392.2363730783107
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 96450,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": -0.8929634888745296,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 93,
+      "frames": "861",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -269.43758087599997,
+            18.500000081129983,
+            389.7233907696778
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -251.71577532633032,
+            18.500000081129983,
+            399.70101157175856
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-6",
+          "species": "harpy",
+          "position": [
+            -256.4146545201476,
+            19.37598693060107,
+            392.2363730783107
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 98477,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": -0.8929634888745296,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 86,
+      "frames": "896",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -269.43758087599997,
+            18.500000081129983,
+            389.7233907696778
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -252.86349301062162,
+            18.500000081129983,
+            400.6002364147618
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-6",
+          "species": "harpy",
+          "position": [
+            -256.4146545201476,
+            19.37598693060107,
+            392.2363730783107
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 100469,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": -0.8929634888745296,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 79,
+      "frames": "931",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -269.43758087599997,
+            18.500000081129983,
+            389.7233907696778
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -253.60613386516306,
+            18.500000081129983,
+            401.182087783764
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 102438,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": -0.8929634888745296,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 79,
+      "frames": "966",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -269.43758087599997,
+            18.500000081129983,
+            389.7233907696778
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -252.90101896800084,
+            18.500000081129983,
+            400.9969438341521
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-b",
+          "species": "frosthorn",
+          "position": [
+            -250.5,
+            18.500000081129983,
+            387.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 104459,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": -0.8929634888745296,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 79,
+      "frames": "1001",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -270.0302427590218,
+            18.500000081129983,
+            390.065537020607
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -251.36635713300072,
+            18.500000081129983,
+            400.593983473232
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-b",
+          "species": "frosthorn",
+          "position": [
+            -250.36730860263168,
+            18.500000081129983,
+            388.6809018181775
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-c",
+          "species": "cloudfinch",
+          "position": [
+            -263.5,
+            19.216666747796637,
+            389.5
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 106449,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": -0.8929634888745296,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 79,
+      "frames": "1036",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -270.0302427590218,
+            18.500000081129983,
+            390.065537020607
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -249.87317264489306,
+            18.500000081129983,
+            400.2019139328771
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-b",
+          "species": "frosthorn",
+          "position": [
+            -250.24038639645306,
+            18.500000081129983,
+            389.81046007904297
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-c",
+          "species": "cloudfinch",
+          "position": [
+            -263.33735596288113,
+            20.67140161637386,
+            388.51921369376225
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 108482,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": -0.8929634888745296,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 79,
+      "frames": "1071",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -270.0302427590218,
+            18.500000081129983,
+            390.065537020607
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -249.87239805660036,
+            18.500000081129983,
+            400.17752253009473
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-b",
+          "species": "frosthorn",
+          "position": [
+            -251.32131213806375,
+            18.500000081129983,
+            388.7728655923092
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-c",
+          "species": "cloudfinch",
+          "position": [
+            -263.32216881384085,
+            20.692481589198454,
+            388.63439886826245
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 110451,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": -0.8929634888745296,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 79,
+      "frames": "1105",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -270.0302427590218,
+            18.500000081129983,
+            390.065537020607
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -251.33769736617037,
+            18.500000081129983,
+            399.6915015702845
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-b",
+          "species": "frosthorn",
+          "position": [
+            -251.32131213806375,
+            18.500000081129983,
+            388.7728655923092
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-c",
+          "species": "cloudfinch",
+          "position": [
+            -263.2942252461333,
+            20.697013196617224,
+            390.38929842344
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 112450,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": -0.8929634888745296,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 79,
+      "frames": "1140",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -269.9254147286758,
+            18.500000081129983,
+            390.0584118934067
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -252.84369943433956,
+            18.500000081129983,
+            399.19198002825726
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-b",
+          "species": "frosthorn",
+          "position": [
+            -251.32131213806375,
+            18.500000081129983,
+            388.7728655923092
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-c",
+          "species": "cloudfinch",
+          "position": [
+            -263.4291741101428,
+            19.229766855038484,
+            390.00545987115805
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 114436,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": -0.8929634888745296,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 79,
+      "frames": "1175",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -269.9254147286758,
+            18.500000081129983,
+            390.0584118934067
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -253.45424081332706,
+            18.500000081129983,
+            398.989471295003
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-b",
+          "species": "frosthorn",
+          "position": [
+            -251.32131213806375,
+            18.500000081129983,
+            388.7728655923092
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-c",
+          "species": "cloudfinch",
+          "position": [
+            -263.49006314841046,
+            18.500006953561925,
+            389.5709158717848
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-e",
+          "species": "harpy",
+          "position": [
+            -252.5,
+            18.500000081129983,
+            395.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 116452,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": -0.8929634888745296,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 79,
+      "frames": "1210",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -269.9254147286758,
+            18.500000081129983,
+            390.0584118934067
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -252.59732835425555,
+            18.500000081129983,
+            399.47785803154727
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-b",
+          "species": "frosthorn",
+          "position": [
+            -251.32131213806375,
+            18.500000081129983,
+            388.7728655923092
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-c",
+          "species": "cloudfinch",
+          "position": [
+            -263.48475957893544,
+            20.657409518319696,
+            389.2129597695598
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-e",
+          "species": "harpy",
+          "position": [
+            -252.5,
+            18.500000081129983,
+            395.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 118476,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": -0.8929634888745296,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 79,
+      "frames": "1245",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -269.9254147286758,
+            18.500000081129983,
+            390.0584118934067
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -251.21881700705356,
+            18.500000081129983,
+            400.26352365120545
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-b",
+          "species": "frosthorn",
+          "position": [
+            -251.32131213806375,
+            18.500000081129983,
+            388.7728655923092
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-c",
+          "species": "cloudfinch",
+          "position": [
+            -263.3468126349951,
+            20.689916025719082,
+            388.2857808650499
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-e",
+          "species": "harpy",
+          "position": [
+            -252.24319195818327,
+            19.278085358792445,
+            395.58504364144005
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 120429,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": -0.8929634888745296,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 79,
+      "frames": "1279",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -269.2220844175162,
+            18.500000081129983,
+            389.4968725150863
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -250.06384804047897,
+            18.500000081129983,
+            400.9217840352438
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-b",
+          "species": "frosthorn",
+          "position": [
+            -251.32131213806375,
+            18.500000081129983,
+            388.7728655923092
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-c",
+          "species": "cloudfinch",
+          "position": [
+            -263.31051401023194,
+            20.696106990189346,
+            389.94180551727356
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-e",
+          "species": "harpy",
+          "position": [
+            -254.05067490118452,
+            19.509092604544243,
+            393.31790151684595
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 122443,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": 0.7970487634895329,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 72,
+      "frames": "1314",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -269.2220844175162,
+            18.500000081129983,
+            389.4968725150863
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -250.06384804047897,
+            18.500000081129983,
+            400.9217840352438
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-b",
+          "species": "frosthorn",
+          "position": [
+            -251.32131213806375,
+            18.500000081129983,
+            388.7728655923092
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-c",
+          "species": "cloudfinch",
+          "position": [
+            -263.37814070812516,
+            19.818659112037015,
+            390.41952318545395
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-e",
+          "species": "harpy",
+          "position": [
+            -254.5631945564189,
+            19.295096883495866,
+            392.41522717584644
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 124535,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": 0.7970487634895329,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 72,
+      "frames": "1353",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -269.6577309186884,
+            18.500000081129983,
+            389.7422541077462
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -250.49349940723275,
+            18.500000081129983,
+            401.20500279000163
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-b",
+          "species": "frosthorn",
+          "position": [
+            -251.32131213806375,
+            18.500000081129983,
+            388.7728655923092
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-c",
+          "species": "cloudfinch",
+          "position": [
+            -263.49035522630606,
+            18.500069805943802,
+            389.5727773228743
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-e",
+          "species": "harpy",
+          "position": [
+            -254.5631945564189,
+            19.273319105718087,
+            392.41522717584644
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 126459,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": 0.7970487634895329,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 65,
+      "frames": "1389",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -270.22407137021224,
+            18.500000081129983,
+            390.06125017820364
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -251.85406206861873,
+            18.500000081129983,
+            402.1018621800685
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-b",
+          "species": "frosthorn",
+          "position": [
+            -251.32131213806375,
+            18.500000081129983,
+            388.7728655923092
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-c",
+          "species": "cloudfinch",
+          "position": [
+            -263.4930819378859,
+            20.651451151775834,
+            389.50117807789667
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-e",
+          "species": "harpy",
+          "position": [
+            -254.5631945564189,
+            19.25154132794031,
+            392.41522717584644
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-g",
+          "species": "harpy",
+          "position": [
+            -244.5,
+            17.000000081129983,
+            396.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 128467,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": 0.7970487634895329,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 58,
+      "frames": "1427",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -269.8319744906876,
+            18.500000081129983,
+            389.98212978217884
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -253.28623329113017,
+            18.500000081129983,
+            403.0459246959288
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-b",
+          "species": "frosthorn",
+          "position": [
+            -251.32131213806375,
+            18.500000081129983,
+            388.7728655923092
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-c",
+          "species": "cloudfinch",
+          "position": [
+            -263.3663915135761,
+            20.68987709034938,
+            388.15095156949445
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-g",
+          "species": "harpy",
+          "position": [
+            -244.6270496009738,
+            17.56807956402426,
+            395.30044930170334
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-h",
+          "species": "cloudfinch",
+          "position": [
+            -271.5,
+            18.500000081129983,
+            391.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 130470,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": 0.7970487634895329,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 58,
+      "frames": "1465",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -269.8319744906876,
+            18.500000081129983,
+            389.98212978217884
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -253.45291238691962,
+            18.500000081129983,
+            402.9586413311578
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-b",
+          "species": "frosthorn",
+          "position": [
+            -251.32131213806375,
+            18.500000081129983,
+            388.7728655923092
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-c",
+          "species": "cloudfinch",
+          "position": [
+            -263.2947665147369,
+            20.69640936876333,
+            390.06416500267335
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-g",
+          "species": "harpy",
+          "position": [
+            -244.78144267909119,
+            18.25842049628558,
+            393.8427326048459
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-h",
+          "species": "cloudfinch",
+          "position": [
+            -271.34715880279157,
+            20.662725864038794,
+            391.4901417025104
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 132445,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": 0.7970487634895329,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 58,
+      "frames": "1503",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -269.3381542890399,
+            18.500000081129983,
+            389.66568281061507
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -253.8128181287929,
+            18.500000081129983,
+            402.65370778007224
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-b",
+          "species": "frosthorn",
+          "position": [
+            -251.32131213806375,
+            18.500000081129983,
+            388.7728655923092
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-c",
+          "species": "cloudfinch",
+          "position": [
+            -263.43117568937214,
+            19.325021557877005,
+            390.043911731552
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-g",
+          "species": "harpy",
+          "position": [
+            -244.78144267909119,
+            17.931753829618906,
+            393.8427326048459
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-h",
+          "species": "cloudfinch",
+          "position": [
+            -269.40231022944295,
+            20.69868928598509,
+            390.78694922273115
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 134436,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": 0.7970487634895329,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 58,
+      "frames": "1539",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -269.3381542890399,
+            18.500000081129983,
+            389.66568281061507
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -253.5175761817929,
+            18.500000081129983,
+            401.327726634717
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-b",
+          "species": "frosthorn",
+          "position": [
+            -251.32131213806375,
+            18.500000081129983,
+            388.7728655923092
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-c",
+          "species": "cloudfinch",
+          "position": [
+            -263.4928499551094,
+            18.500054147579114,
+            389.5565060988133
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-g",
+          "species": "harpy",
+          "position": [
+            -244.78144267909119,
+            17.000052006702234,
+            393.8427326048459
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-h",
+          "species": "cloudfinch",
+          "position": [
+            -269.7063539575363,
+            20.700000076656238,
+            392.9783432026189
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 136482,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": 0.7970487634895329,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 58,
+      "frames": "1578",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -269.4398792707362,
+            18.500000081129983,
+            389.77716146924394
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -253.50021565737947,
+            18.500000081129983,
+            399.57202565576114
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-b",
+          "species": "frosthorn",
+          "position": [
+            -251.32131213806375,
+            18.500000081129983,
+            388.7728655923092
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-c",
+          "species": "cloudfinch",
+          "position": [
+            -263.4588845209875,
+            20.661967717127396,
+            388.9855370081749
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-g",
+          "species": "harpy",
+          "position": [
+            -245.15153326255296,
+            17.972482111292454,
+            393.8901810118844
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-h",
+          "species": "cloudfinch",
+          "position": [
+            -271.04846640888593,
+            19.320596426438627,
+            392.2401205967845
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 138440,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": 0.7970487634895329,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 58,
+      "frames": "1616",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -269.4398792707362,
+            18.500000081129983,
+            389.77716146924394
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -253.50006037571526,
+            18.500000081129983,
+            398.8001256713797
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-b",
+          "species": "frosthorn",
+          "position": [
+            -251.32131213806375,
+            18.500000081129983,
+            388.7728655923092
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-c",
+          "species": "cloudfinch",
+          "position": [
+            -263.37613383939737,
+            20.691541456494466,
+            388.4692203295372
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-g",
+          "species": "harpy",
+          "position": [
+            -246.36926378229555,
+            18.129194094310158,
+            393.64846766488705
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-h",
+          "species": "cloudfinch",
+          "position": [
+            -271.42797521935915,
+            18.93002703266161,
+            391.61805771415516
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 140439,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": 0.7970487634895329,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 58,
+      "frames": "1654",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -269.900497803122,
+            18.500000081129983,
+            390.0547668574476
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -253.04242112433047,
+            18.500000081129983,
+            399.8168444050378
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-b",
+          "species": "frosthorn",
+          "position": [
+            -251.32131213806375,
+            18.500000081129983,
+            388.7728655923092
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-c",
+          "species": "cloudfinch",
+          "position": [
+            -263.3056948730906,
+            20.69696157774449,
+            390.40055203964084
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-g",
+          "species": "harpy",
+          "position": [
+            -244.77805971556074,
+            17.0503304818912,
+            396.0758243017795
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-h",
+          "species": "cloudfinch",
+          "position": [
+            -271.13733387833247,
+            20.669823557770545,
+            391.4558080416973
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 142445,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": 0.7970487634895329,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 58,
+      "frames": "1692",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -269.900497803122,
+            18.500000081129983,
+            390.0547668574476
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -252.33836073758454,
+            18.500000081129983,
+            401.38102707220406
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-b",
+          "species": "frosthorn",
+          "position": [
+            -251.32131213806375,
+            18.500000081129983,
+            388.7728655923092
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-c",
+          "species": "cloudfinch",
+          "position": [
+            -263.46370158747817,
+            18.972769424543497,
+            389.81555921713385
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-g",
+          "species": "harpy",
+          "position": [
+            -244.99945321343188,
+            17.199220776464877,
+            396.13049115299197
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-h",
+          "species": "cloudfinch",
+          "position": [
+            -269.2144437346478,
+            20.6998300537694,
+            391.1799615738749
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 144475,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": 0.7970487634895329,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 58,
+      "frames": "1730",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -269.9915190550654,
+            18.500000081129983,
+            390.09618100593167
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -252.09193960222345,
+            18.500000081129983,
+            401.92849100571226
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-b",
+          "species": "frosthorn",
+          "position": [
+            -251.32131213806375,
+            18.500000081129983,
+            388.7728655923092
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-c",
+          "species": "cloudfinch",
+          "position": [
+            -263.49315000276283,
+            19.001692192889365,
+            389.55955025620545
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-g",
+          "species": "harpy",
+          "position": [
+            -245.59988027364665,
+            18.216029999818396,
+            396.0974472129912
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-h",
+          "species": "cloudfinch",
+          "position": [
+            -270.0454571368931,
+            20.70000008089972,
+            393.31300105251603
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 146435,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": 0.7970487634895329,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 58,
+      "frames": "1767",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -269.7631227052216,
+            18.500000081129983,
+            389.9945158259673
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -250.9930672768239,
+            18.500000081129983,
+            401.2594903611155
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-b",
+          "species": "frosthorn",
+          "position": [
+            -251.32131213806375,
+            18.500000081129983,
+            388.7728655923092
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-c",
+          "species": "cloudfinch",
+          "position": [
+            -263.33809268375853,
+            20.670896424524635,
+            388.57697520489245
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-g",
+          "species": "harpy",
+          "position": [
+            -244.89565620197675,
+            17.000015514678328,
+            396.3551910506815
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-h",
+          "species": "cloudfinch",
+          "position": [
+            -271.2111130410084,
+            19.025009930003296,
+            391.97352221987995
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 148444,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": 0.7970487634895329,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 58,
+      "frames": "1805",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -269.7631227052216,
+            18.500000081129983,
+            389.9945158259673
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -250.73666373423052,
+            18.500000081129983,
+            401.1033902107096
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-b",
+          "species": "frosthorn",
+          "position": [
+            -251.32131213806375,
+            18.500000081129983,
+            388.7728655923092
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-c",
+          "species": "cloudfinch",
+          "position": [
+            -263.331467979108,
+            20.6929191480292,
+            388.7934191830722
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-g",
+          "species": "harpy",
+          "position": [
+            -244.08921103746263,
+            17.462802055184603,
+            397.3108335530517
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-h",
+          "species": "cloudfinch",
+          "position": [
+            -271.4279752185919,
+            19.431693700590973,
+            391.61805771537
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 150461,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": 0.7970487634895329,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 58,
+      "frames": "1843",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -269.46896394447134,
+            18.500000081129983,
+            389.8228469715555
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -252.24900045249282,
+            18.500000081129983,
+            401.7102882018958
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-b",
+          "species": "frosthorn",
+          "position": [
+            -251.32131213806375,
+            18.500000081129983,
+            388.7728655923092
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-c",
+          "species": "cloudfinch",
+          "position": [
+            -263.3667753827413,
+            20.69760304156731,
+            390.7458640429329
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-g",
+          "species": "harpy",
+          "position": [
+            -242.6876059394027,
+            18.267127014932903,
+            398.9717442537203
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-h",
+          "species": "cloudfinch",
+          "position": [
+            -270.91711720147333,
+            20.67669582871775,
+            391.25227537416004
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 152478,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": 0.7970487634895329,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 58,
+      "frames": "1882",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -269.3152790354516,
+            18.500000081129983,
+            389.7016718297065
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -252.60718546471284,
+            18.500000081129983,
+            401.85402719980857
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-b",
+          "species": "frosthorn",
+          "position": [
+            -251.32131213806375,
+            18.500000081129983,
+            388.7728655923092
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-c",
+          "species": "cloudfinch",
+          "position": [
+            -263.49315363462523,
+            18.53163447241013,
+            389.5596208599722
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-g",
+          "species": "harpy",
+          "position": [
+            -242.6876059394027,
+            17.809793681599558,
+            398.9717442537203
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-h",
+          "species": "cloudfinch",
+          "position": [
+            -269.183128751346,
+            20.69998868233455,
+            391.6693484520188
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 154452,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": 0.7970487634895329,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 58,
+      "frames": "1920",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -269.73622851826025,
+            18.500000081129983,
+            389.9714894216519
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -252.55636701637488,
+            18.500000081129983,
+            401.78493735670816
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-b",
+          "species": "frosthorn",
+          "position": [
+            -251.32131213806375,
+            18.500000081129983,
+            388.7728655923092
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-c",
+          "species": "cloudfinch",
+          "position": [
+            -263.49315363462523,
+            19.57507370852122,
+            389.5596208599722
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-g",
+          "species": "harpy",
+          "position": [
+            -243.25073396540103,
+            17.648001944270085,
+            399.29317137925517
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-h",
+          "species": "cloudfinch",
+          "position": [
+            -270.35188077818515,
+            20.502942416136765,
+            393.27763445320534
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 156461,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": 0.7970487634895329,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 58,
+      "frames": "1959",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -255.61333888713634,
+            18.5,
+            389.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -269.4840252598999,
+            18.500000081129983,
+            389.80902813454617
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -251.51458882544662,
+            18.500000081129983,
+            400.36859557314966
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-b",
+          "species": "frosthorn",
+          "position": [
+            -251.32131213806375,
+            18.500000081129983,
+            388.7728655923092
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-c",
+          "species": "cloudfinch",
+          "position": [
+            -263.28249109880824,
+            20.67877453341197,
+            387.94241741679053
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-g",
+          "species": "harpy",
+          "position": [
+            -243.7723947386505,
+            18.24824577820074,
+            399.5909294646434
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-h",
+          "species": "cloudfinch",
+          "position": [
+            -271.4249691268304,
+            18.50002703281445,
+            391.6161703964766
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 158475,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-gateway",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -257.3155416284143,
+            18.5,
+            389.5
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": 0.7970487634895329,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 58,
+      "frames": "1998",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -257.3155416284143,
+            18.5,
+            389.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -269.4840252598999,
+            18.500000081129983,
+            389.80902813454617
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -250.75231210037717,
+            18.500000081129983,
+            399.33224792664345
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-b",
+          "species": "frosthorn",
+          "position": [
+            -251.32131213806375,
+            18.500000081129983,
+            388.7728655923092
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-c",
+          "species": "cloudfinch",
+          "position": [
+            -263.3563312777175,
+            20.694718048163253,
+            389.28621298846184
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-g",
+          "species": "harpy",
+          "position": [
+            -243.7723947386505,
+            18.182912444867405,
+            399.5909294646434
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-h",
+          "species": "cloudfinch",
+          "position": [
+            -271.4249691268304,
+            20.22002703281442,
+            391.6161703964766
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 160477,
+      "guard": {
+        "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-gateway",
+        "restored": false,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -259.7119928450156,
+            18.5,
+            389.5
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -255.5,
+        "z": 391.5,
+        "feet": 18.500000081129983,
+        "yaw": 0.7970487634895329,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -255.5,
+          "y": 18.500000081129983,
+          "z": 391.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 58,
+      "frames": "2037",
+      "roster": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+          "position": [
+            -259.7119928450156,
+            18.5,
+            389.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-3",
+          "species": "sheep",
+          "position": [
+            -269.4840252598999,
+            18.500000081129983,
+            389.80902813454617
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-4",
+          "species": "gargoyle",
+          "position": [
+            -258.5,
+            18.500000081129983,
+            379.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-5",
+          "species": "stoneclaw",
+          "position": [
+            -251.1679013314034,
+            18.500000081129983,
+            398.7862950512353
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-b",
+          "species": "frosthorn",
+          "position": [
+            -251.32131213806375,
+            18.500000081129983,
+            388.7728655923092
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-p3xz8t-c",
+          "species": "cloudfinch",
+          "position": [
+            -263.36341753305527,
+            20.281512927925103,
+            390.68944937373783
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-g",
+          "species": "harpy",
+          "position": [
+            -244.22381362294576,
+            17.253978095019704,
+            399.32256184194654
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-p3xz8t-h",
+          "species": "cloudfinch",
+          "position": [
+            -270.4011525970804,
+            20.687195939064946,
+            390.66331123435924
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    }
+  ],
+  "saved": {
+    "receipts": {
+      "placementSha256": "be32e51379ed00a40e47b2553304e5506abcfd62ba902f866832b31b2c77d970",
+      "pavedStageSha256": "6a72d96cc8d54cf926296c751ccf27735cea18a574273ed83926fd18efec0bd4",
+      "plots": [
+        {
+          "canonicalId": "r3:gatehouse:mountain:small:2",
+          "sourceVersion": "50e873146f84db6bcc8048bb98197f29f7d600ab895429797f3789e4d4dcb5f1",
+          "origin": [
+            -282,
+            17,
+            360
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "open": false,
+    "owners": {
+      "base": "b04678370748c8ee73ddd6cf33b37ee833ae30c7d077602447593bad943340b6",
+      "profile": "3251de0364efce7bc3113da8bb56c88bc386fc9007f35816747bc685905c0501",
+      "pack2": "fd8a278019bc6df50290cbfc455146099c3ce74846efc528aa0b00bd5eb3939e",
+      "manual14": "123c917ac43a47bfa8d1e07214290a187ee02aceba26884eedbcce691890fe4b",
+      "pack5": "a51f5d465a696661782557b82c25610c06b3cecda229fa67d7caaa2b50e2dc9e",
+      "pack3": "ea92732f7141fd7853556bac1040bcb3e990648b9a9b06d87c2c9520d7abaadc",
+      "constructionFence": "31e8fc09ea7e3a54cc6b040042ec26a455c53fca3e5d00bf6a7e32e65a7482ec"
+    }
+  },
+  "day": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"civ:surface-v1:1518278573:-1:0:gatehouse:guard\\\",\\\"placement\\\":\\\"be32e51379ed00a40e47b2553304e5506abcfd62ba902f866832b31b2c77d970\\\",\\\"movement\\\":{\\\"shift\\\":1,\\\"waypoint\\\":5,\\\"wait\\\":0.6,\\\"position\\\":[-261.38631576482425,18.5,389.5]}}\",\"checksum\":\"8c677192\"}",
+  "originClosed": "ECONNREFUSED",
+  "cold": {
+    "receipts": {
+      "placementSha256": "be32e51379ed00a40e47b2553304e5506abcfd62ba902f866832b31b2c77d970",
+      "pavedStageSha256": "6a72d96cc8d54cf926296c751ccf27735cea18a574273ed83926fd18efec0bd4",
+      "plots": [
+        {
+          "canonicalId": "r3:gatehouse:mountain:small:2",
+          "sourceVersion": "50e873146f84db6bcc8048bb98197f29f7d600ab895429797f3789e4d4dcb5f1",
+          "origin": [
+            -282,
+            17,
+            360
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "open": false,
+    "owners": {
+      "base": "b04678370748c8ee73ddd6cf33b37ee833ae30c7d077602447593bad943340b6",
+      "profile": "3251de0364efce7bc3113da8bb56c88bc386fc9007f35816747bc685905c0501",
+      "pack2": "fd8a278019bc6df50290cbfc455146099c3ce74846efc528aa0b00bd5eb3939e",
+      "manual14": "123c917ac43a47bfa8d1e07214290a187ee02aceba26884eedbcce691890fe4b",
+      "pack5": "a51f5d465a696661782557b82c25610c06b3cecda229fa67d7caaa2b50e2dc9e",
+      "pack3": "ea92732f7141fd7853556bac1040bcb3e990648b9a9b06d87c2c9520d7abaadc",
+      "constructionFence": "31e8fc09ea7e3a54cc6b040042ec26a455c53fca3e5d00bf6a7e32e65a7482ec"
+    }
+  },
+  "coldBytesBeforeObserver": true,
+  "restored": {
+    "id": "civ:surface-v1:1518278573:-1:0:gatehouse:guard",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "watch-gateway",
+    "restored": true,
+    "actor": {
+      "id": "mob-p3xz8t-t",
+      "position": [
+        -261.38631576482425,
+        18.5,
+        389.5
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "reopen": {
+    "pose": {
+      "x": -261.5,
+      "z": 423.5,
+      "feet": 18.500000605972925,
+      "yaw": 3.141592653589793,
+      "seed": 1518278573,
+      "creative": false,
+      "onGround": true
+    },
+    "aim": [
+      -261.17,
+      19.54,
+      424.5
+    ],
+    "open": true
+  },
+  "coldOpenedGate": {
+    "receipts": {
+      "placementSha256": "be32e51379ed00a40e47b2553304e5506abcfd62ba902f866832b31b2c77d970",
+      "pavedStageSha256": "6a72d96cc8d54cf926296c751ccf27735cea18a574273ed83926fd18efec0bd4",
+      "plots": [
+        {
+          "canonicalId": "r3:gatehouse:mountain:small:2",
+          "sourceVersion": "50e873146f84db6bcc8048bb98197f29f7d600ab895429797f3789e4d4dcb5f1",
+          "origin": [
+            -282,
+            17,
+            360
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "open": true,
+    "owners": {
+      "base": "b04678370748c8ee73ddd6cf33b37ee833ae30c7d077602447593bad943340b6",
+      "profile": "3251de0364efce7bc3113da8bb56c88bc386fc9007f35816747bc685905c0501",
+      "pack2": "11b071e43aa425e1ab615ed60b3688fea5f8e28e4fedb5100e6272b3644ce5b6",
+      "manual14": "123c917ac43a47bfa8d1e07214290a187ee02aceba26884eedbcce691890fe4b",
+      "pack5": "a51f5d465a696661782557b82c25610c06b3cecda229fa67d7caaa2b50e2dc9e",
+      "pack3": "ea92732f7141fd7853556bac1040bcb3e990648b9a9b06d87c2c9520d7abaadc",
+      "constructionFence": "31e8fc09ea7e3a54cc6b040042ec26a455c53fca3e5d00bf6a7e32e65a7482ec"
+    }
+  },
+  "visual": {
+    "camera": [
+      -273.5,
+      17,
+      450.5
+    ],
+    "pose": {
+      "x": -273.5,
+      "z": 450.5,
+      "feet": 17.001601743000002,
+      "yaw": 0.31874756042063007,
+      "seed": 1518278573,
+      "creative": false,
+      "onGround": true
+    },
+    "target": [
+      -259.5,
+      27,
+      424.5
+    ],
+    "frame": {
+      "frames": 266,
+      "yaw": 2.6245607010982517,
+      "pitch": 0.2960826116635384
+    },
+    "pngSha256": "ca53391ccce7709201f253fc34211d7426b857bd4b2f7e7b54824aaf069c8d47",
+    "controlledCamera": true
+  },
+  "ok": true
+}

@@ -1,0 +1,7206 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1417612859:-2:0",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "pin": "2e93a77c0770c10fc0fc5dc59b55779eff4f1121c78398a46c72d58226a5b2bc",
+  "version": "20261224-v1562431",
+  "manifest": "d6a51b85ebc4bc9fc929975f2e4658d699bceb1efbdc0e9e22199b193dadafd2",
+  "placementSha256": "0d3edf66e16f9e9c20cc72da001e1ed2d7dea8e9deb58b34cba00b21e067f1c9",
+  "pavingSha256": "8469e231eef7b1db4a03a26c011c776a29a3ed7519275e378edc02c044691b99",
+  "plot": {
+    "canonicalId": "r3:gatehouse:mountain:small:2",
+    "sourceVersion": "50e873146f84db6bcc8048bb98197f29f7d600ab895429797f3789e4d4dcb5f1",
+    "origin": [
+      -1306,
+      8,
+      546
+    ],
+    "turns": 0
+  },
+  "errors": [],
+  "steps": [
+    {
+      "phase": "same trial shell active",
+      "ms": 3831
+    },
+    {
+      "phase": "exact placed and paved saved banks",
+      "ms": 15337
+    },
+    {
+      "phase": "normal stock Place closed all 24 panels",
+      "ms": 19097
+    },
+    {
+      "phase": "same grounded guard staffing original room",
+      "ms": 26496
+    },
+    {
+      "phase": "same grounded guard watching gateway",
+      "ms": 132226
+    },
+    {
+      "phase": "normal Settings Save verified",
+      "ms": 136053
+    },
+    {
+      "phase": "cold reopened exact gate and native workday bytes",
+      "ms": 145212
+    },
+    {
+      "phase": "same guard restored offline",
+      "ms": 150419
+    },
+    {
+      "phase": "normal stock Place reopened all 24 panels with origin stopped",
+      "ms": 156637
+    },
+    {
+      "phase": "one exact cold exterior visual",
+      "ms": 158559
+    },
+    {
+      "phase": "independent cold gate and guard complete",
+      "ms": 158709
+    }
+  ],
+  "officialBase": "533f19b9606b003f05c40b1e20f058bb3772f6f3",
+  "officialStage": "20261225-alpha-frostspire-ready-a",
+  "firstAssigned": null,
+  "installedCandidateQA": true,
+  "naturallyDiscovered": false,
+  "approval": false,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:34951",
+    "profileAbsentMs": 1798204767619,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "0f43185ebcb56490edb87268216603bbe15a5410af28146244b759fc8d801906",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798204767838,
+        "requests": [
+          {
+            "requestId": "C4518E43450DBFA14AFB487BEABFCA2C",
+            "method": "GET",
+            "url": "http://127.0.0.1:34951/preboot",
+            "ms": 1798204767856
+          },
+          {
+            "requestId": "D9AE2565DF54B50078D078396E4B3A0A",
+            "method": "GET",
+            "url": "http://127.0.0.1:34951/?alpha-preview",
+            "ms": 1798204776683
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "C4518E43450DBFA14AFB487BEABFCA2C",
+            "url": "http://127.0.0.1:34951/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798204767857
+          },
+          {
+            "requestId": "D9AE2565DF54B50078D078396E4B3A0A",
+            "url": "http://127.0.0.1:34951/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798204776690
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:34951/preboot",
+            "ms": 1798204767862
+          },
+          {
+            "url": "http://127.0.0.1:34951/?alpha-preview",
+            "ms": 1798204776699
+          }
+        ],
+        "closedMs": 1798204903832,
+        "sessions": [
+          {
+            "name": "Session_13442678370222839",
+            "bytes": 16039,
+            "sha256": "cf27a7e9055d18c00b26c7c2aa32376ace2b33cfceed5ada1c424ec7bd405384",
+            "createdMs": 1798204770221.0972,
+            "modifiedMs": 1798204903679.0066,
+            "visits": [
+              "http://127.0.0.1:34951/preboot",
+              "http://127.0.0.1:34951/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798204904174,
+        "requests": [
+          {
+            "requestId": "3B9773F0B6640974C4369D0F1B456762",
+            "method": "GET",
+            "url": "http://127.0.0.1:34951/?alpha-preview",
+            "ms": 1798204904187
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "3B9773F0B6640974C4369D0F1B456762",
+            "url": "http://127.0.0.1:34951/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798204904210
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:34951/?alpha-preview",
+            "ms": 1798204904218
+          }
+        ],
+        "closedMs": 1798204926213,
+        "sessions": [
+          {
+            "name": "Session_13442678370222839",
+            "bytes": 16039,
+            "sha256": "cf27a7e9055d18c00b26c7c2aa32376ace2b33cfceed5ada1c424ec7bd405384",
+            "createdMs": 1798204770221.0972,
+            "modifiedMs": 1798204903679.0066,
+            "visits": [
+              "http://127.0.0.1:34951/preboot",
+              "http://127.0.0.1:34951/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442678506467122",
+            "bytes": 13341,
+            "sha256": "41dd5850c442d6cf653253368068edc6811343ffa7661c0399d475856d5d09d7",
+            "createdMs": 1798204906463.0063,
+            "modifiedMs": 1798204915255.006,
+            "visits": [
+              "http://127.0.0.1:34951/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "df2ed0cefaac9e3cd8cb8697cd6a1d2787bbcd50ee46a7b9b0b122e3abb14438"
+      }
+    ]
+  },
+  "phase": "independent cold gate and guard complete",
+  "held": {
+    "receipts": {
+      "placementSha256": "0d3edf66e16f9e9c20cc72da001e1ed2d7dea8e9deb58b34cba00b21e067f1c9",
+      "pavedStageSha256": "8469e231eef7b1db4a03a26c011c776a29a3ed7519275e378edc02c044691b99",
+      "plots": [
+        {
+          "canonicalId": "r3:gatehouse:mountain:small:2",
+          "sourceVersion": "50e873146f84db6bcc8048bb98197f29f7d600ab895429797f3789e4d4dcb5f1",
+          "origin": [
+            -1306,
+            8,
+            546
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "open": true,
+    "owners": {
+      "base": "e5a79df65a7fdef879568ef61ef6fd9ab81b00bb6437587cb3cb727ceabb4672",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "e17462ed80970feeffeedbc2e1ce85657c5207aeb2ad873acdbe6e30bd2cdf29",
+      "manual14": "54fdbc263ffcaf6341257a4f90edfbe4fa6ceba1cee14567cc8263cc4f37972e",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "0db96619cd553ccfb493a7761a02527ce00461854f1a2311eabdc752e74fc61b",
+      "constructionFence": "8c6eb88c98f75394176a8067d0f3907bffa2f387560eaf71e47633aafc18693e"
+    }
+  },
+  "close": {
+    "pose": {
+      "x": -1285.5,
+      "z": 609.5,
+      "feet": 9.500000020856948,
+      "yaw": 3.141592653589793,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    },
+    "aim": [
+      -1285.17,
+      10.54,
+      610.5
+    ],
+    "open": false
+  },
+  "closed": {
+    "receipts": {
+      "placementSha256": "0d3edf66e16f9e9c20cc72da001e1ed2d7dea8e9deb58b34cba00b21e067f1c9",
+      "pavedStageSha256": "8469e231eef7b1db4a03a26c011c776a29a3ed7519275e378edc02c044691b99",
+      "plots": [
+        {
+          "canonicalId": "r3:gatehouse:mountain:small:2",
+          "sourceVersion": "50e873146f84db6bcc8048bb98197f29f7d600ab895429797f3789e4d4dcb5f1",
+          "origin": [
+            -1306,
+            8,
+            546
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "open": false,
+    "owners": {
+      "base": "e5a79df65a7fdef879568ef61ef6fd9ab81b00bb6437587cb3cb727ceabb4672",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "9bbda9df593746a256c891e2761ca027f010fd6b10d41c80f015dcd3c05d052e",
+      "manual14": "54fdbc263ffcaf6341257a4f90edfbe4fa6ceba1cee14567cc8263cc4f37972e",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "0db96619cd553ccfb493a7761a02527ce00461854f1a2311eabdc752e74fc61b",
+      "constructionFence": "8c6eb88c98f75394176a8067d0f3907bffa2f387560eaf71e47633aafc18693e"
+    }
+  },
+  "guardObserver": {
+    "x": -1279.5,
+    "z": 577.5,
+    "feet": 9.500000074374203,
+    "yaw": 0.31874756042057883,
+    "seed": 1417612859,
+    "creative": false,
+    "onGround": true
+  },
+  "defense": [
+    {
+      "ms": 77996,
+      "event": "observed-hit",
+      "from": 100,
+      "health": 93,
+      "attacker": {
+        "id": "mob-ng0d2z-4",
+        "species": "harpy",
+        "d": 1.26
+      },
+      "nearest": {
+        "id": "mob-ng0d2z-4",
+        "species": "harpy",
+        "d": 1.26,
+        "clear": true
+      }
+    },
+    {
+      "ms": 78820,
+      "event": "swing",
+      "id": "mob-ng0d2z-4",
+      "species": "harpy",
+      "d": 1.26,
+      "before": 28,
+      "after": 20,
+      "status": "Hit Harpy · 20 health",
+      "hit": true
+    },
+    {
+      "ms": 80252,
+      "event": "swing",
+      "id": "mob-ng0d2z-4",
+      "species": "harpy",
+      "d": 1.26,
+      "before": 20,
+      "after": 12,
+      "status": "Hit Harpy · 12 health",
+      "hit": true
+    },
+    {
+      "ms": 80571,
+      "event": "observed-hit",
+      "from": 93,
+      "health": 86,
+      "attacker": {
+        "id": "mob-ng0d2z-4",
+        "species": "harpy",
+        "d": 1.26
+      },
+      "nearest": {
+        "id": "mob-ng0d2z-4",
+        "species": "harpy",
+        "d": 1.26,
+        "clear": true
+      }
+    },
+    {
+      "ms": 81666,
+      "event": "swing",
+      "id": "mob-ng0d2z-4",
+      "species": "harpy",
+      "d": 1.26,
+      "before": 12,
+      "after": 4,
+      "status": "Hit Harpy · 4 health",
+      "hit": true
+    },
+    {
+      "ms": 83081,
+      "event": "swing",
+      "id": "mob-ng0d2z-4",
+      "species": "harpy",
+      "d": 1.26,
+      "before": 4,
+      "after": 0,
+      "status": "Hit Harpy · 0 health",
+      "hit": true
+    },
+    {
+      "ms": 83395,
+      "event": "observed-hit",
+      "from": 86,
+      "health": 79,
+      "attacker": null,
+      "nearest": {
+        "id": "mob-ng0d2z-6",
+        "species": "harpy",
+        "d": 13.19,
+        "clear": true
+      }
+    },
+    {
+      "ms": 83395,
+      "event": "attacker-gone",
+      "id": "mob-ng0d2z-4"
+    }
+  ],
+  "guardRoom": {
+    "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "staff-guard-room",
+    "restored": false,
+    "actor": {
+      "id": "mob-ng0d2z-2",
+      "position": [
+        -1279.6133388871365,
+        9.5,
+        575.5
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "guardGateway": {
+    "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "watch-gateway",
+    "restored": false,
+    "actor": {
+      "id": "mob-ng0d2z-2",
+      "position": [
+        -1285.3863157648243,
+        9.5,
+        575.5
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "guardTrace": [
+    {
+      "ms": 28550,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "262",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 30523,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "288",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 32531,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "315",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 34536,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "339",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-4",
+          "species": "harpy",
+          "position": [
+            -1268.5,
+            10.721728469435927,
+            577.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 36550,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "368",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-4",
+          "species": "harpy",
+          "position": [
+            -1268.5,
+            9.500046177769264,
+            577.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "harpy",
+          "position": [
+            -1284.5,
+            9.500000074374203,
+            562.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 38571,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "390",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-4",
+          "species": "harpy",
+          "position": [
+            -1268.5,
+            9.500046177769264,
+            577.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "harpy",
+          "position": [
+            -1284.5,
+            9.500000074374203,
+            562.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 40562,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "413",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-4",
+          "species": "harpy",
+          "position": [
+            -1268.5,
+            9.500046177769264,
+            577.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "harpy",
+          "position": [
+            -1283.029017542137,
+            10.173518968520405,
+            563.1671453423933
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 42527,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "440",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-4",
+          "species": "harpy",
+          "position": [
+            -1267.5764344482886,
+            9.879900924470373,
+            577.5523167573756
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "harpy",
+          "position": [
+            -1281.7447083973095,
+            10.761565733006918,
+            563.749627383277
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 44516,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "466",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-4",
+          "species": "harpy",
+          "position": [
+            -1265.5129054492643,
+            10.728613053006548,
+            577.6692084558389
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "harpy",
+          "position": [
+            -1281.7447083973095,
+            10.761565733006918,
+            563.749627383277
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 46570,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "496",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-4",
+          "species": "harpy",
+          "position": [
+            -1265.4249842811614,
+            10.764774290265269,
+            577.6741888824166
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "harpy",
+          "position": [
+            -1281.7447083973095,
+            9.500039040298589,
+            563.749627383277
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 48568,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "525",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-4",
+          "species": "harpy",
+          "position": [
+            -1265.4249842811614,
+            9.566996512487494,
+            577.6741888824166
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "harpy",
+          "position": [
+            -1282.2023951128872,
+            10.151652806907189,
+            563.1447122077765
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 50564,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "554",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-4",
+          "species": "harpy",
+          "position": [
+            -1265.4249842811614,
+            9.500030909188883,
+            577.6741888824166
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "harpy",
+          "position": [
+            -1282.6243659472443,
+            10.752417468446222,
+            562.5870019823457
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "emberwing",
+          "position": [
+            -1284.5,
+            9.500000074374203,
+            583.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 52535,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "582",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-4",
+          "species": "harpy",
+          "position": [
+            -1265.4249842811614,
+            9.500030909188883,
+            577.6741888824166
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "harpy",
+          "position": [
+            -1282.6243659472443,
+            10.752417468446222,
+            562.5870019823457
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "emberwing",
+          "position": [
+            -1284.5,
+            11.18000007437421,
+            583.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "mountain-goat",
+          "position": [
+            -1287.4176666666667,
+            10.1000000743742,
+            571.5
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 54563,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "611",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-4",
+          "species": "harpy",
+          "position": [
+            -1267.2242885494063,
+            10.177197433454884,
+            575.9486278838427
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "harpy",
+          "position": [
+            -1282.6243659472443,
+            9.500014473654558,
+            562.5870019823457
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "emberwing",
+          "position": [
+            -1283.061460837414,
+            11.9276640939957,
+            583.7395327115548
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "mountain-goat",
+          "position": [
+            -1287.4176666666667,
+            12.16666674104086,
+            571.5
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 56565,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "640",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-4",
+          "species": "harpy",
+          "position": [
+            -1268.7962400615668,
+            10.768799954824388,
+            574.4411017422631
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "harpy",
+          "position": [
+            -1282.6243659472443,
+            9.500014473654558,
+            562.5870019823457
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "emberwing",
+          "position": [
+            -1283.9383938346466,
+            11.996139758740691,
+            585.3401089606123
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "mountain-goat",
+          "position": [
+            -1287.4176666666667,
+            14.166666741040853,
+            571.5
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 58552,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "669",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-4",
+          "species": "harpy",
+          "position": [
+            -1268.7962400615668,
+            10.74702217704661,
+            574.4411017422631
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "harpy",
+          "position": [
+            -1282.4996734704148,
+            9.637937314648667,
+            562.4198820369345
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "emberwing",
+          "position": [
+            -1285.687941054371,
+            11.99952791984176,
+            584.7085719546134
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "mountain-goat",
+          "position": [
+            -1287.4176666666667,
+            16.233333407707526,
+            571.5
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 60560,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "698",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-4",
+          "species": "harpy",
+          "position": [
+            -1268.7962400615668,
+            9.50002109197717,
+            574.4411017422631
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "harpy",
+          "position": [
+            -1281.4904920256795,
+            10.75419689562144,
+            561.0673196992384
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "emberwing",
+          "position": [
+            -1285.2476180592232,
+            11.058231663048291,
+            583.6824403586377
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "mountain-goat",
+          "position": [
+            -1287.4176666666667,
+            18.233333407707626,
+            571.5
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 62570,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "727",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-4",
+          "species": "harpy",
+          "position": [
+            -1268.7962400615668,
+            9.50002109197717,
+            574.4411017422631
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "harpy",
+          "position": [
+            -1281.4904920256795,
+            10.75419689562144,
+            561.0673196992384
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "emberwing",
+          "position": [
+            -1284.5441336082406,
+            9.50006789764259,
+            583.5107698726857
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "mountain-goat",
+          "position": [
+            -1287.4176666666667,
+            20.02994799104105,
+            571.5
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 64570,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "756",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-4",
+          "species": "harpy",
+          "position": [
+            -1268.7867476933918,
+            9.50007516271056,
+            574.4205751607299
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "harpy",
+          "position": [
+            -1281.4904920256795,
+            10.623530228954772,
+            561.0673196992384
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "emberwing",
+          "position": [
+            -1284.5441336082406,
+            10.550067897642593,
+            583.5107698726857
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "mountain-goat",
+          "position": [
+            -1287.4176666666667,
+            20.02994799104105,
+            571.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-a",
+          "species": "cloudfinch",
+          "position": [
+            -1271.5,
+            9.643333407707534,
+            591.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-b",
+          "species": "emberwing",
+          "position": [
+            -1284.5,
+            9.500000074374203,
+            587.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 66563,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "785",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-4",
+          "species": "harpy",
+          "position": [
+            -1268.7867476933918,
+            9.50007516271056,
+            574.4205751607299
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "harpy",
+          "position": [
+            -1281.4904920256795,
+            9.50003934353811,
+            561.0673196992384
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "emberwing",
+          "position": [
+            -1283.6677475274555,
+            11.849818993347268,
+            583.3705000119024
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "mountain-goat",
+          "position": [
+            -1287.4176666666667,
+            20.02994799104105,
+            571.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-a",
+          "species": "cloudfinch",
+          "position": [
+            -1271.5,
+            11.649941691770078,
+            591.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-b",
+          "species": "emberwing",
+          "position": [
+            -1284.5,
+            10.620000074374207,
+            587.5
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 68521,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "813",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-4",
+          "species": "harpy",
+          "position": [
+            -1269.009583352845,
+            10.211414463030836,
+            574.6328717749345
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "harpy",
+          "position": [
+            -1282.4992499739753,
+            10.744556438134195,
+            561.0743958555088
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "emberwing",
+          "position": [
+            -1283.339279180563,
+            11.98951503152746,
+            584.9942688943474
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "mountain-goat",
+          "position": [
+            -1287.4176666666667,
+            20.02994799104105,
+            571.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-b",
+          "species": "emberwing",
+          "position": [
+            -1283.8627726518944,
+            11.860382097467527,
+            588.2056472128837
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 70522,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "842",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-4",
+          "species": "harpy",
+          "position": [
+            -1271.2588305237553,
+            10.464256453295684,
+            575.2476119006865
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "harpy",
+          "position": [
+            -1282.4992499739753,
+            10.744556438134195,
+            561.0743958555088
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "emberwing",
+          "position": [
+            -1285.30246635178,
+            11.99923338402522,
+            585.2216511996445
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "mountain-goat",
+          "position": [
+            -1287.4176666666667,
+            20.02994799104105,
+            571.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-b",
+          "species": "emberwing",
+          "position": [
+            -1285.1327723523216,
+            11.991007644272269,
+            589.2948530975823
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 72557,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "871",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-4",
+          "species": "harpy",
+          "position": [
+            -1272.980468226481,
+            10.53913003125509,
+            576.4282705523192
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "harpy",
+          "position": [
+            -1282.4992499739753,
+            10.744556438134195,
+            561.0743958555088
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "emberwing",
+          "position": [
+            -1285.5232411056893,
+            11.685559257123053,
+            583.8286457996467
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "mountain-goat",
+          "position": [
+            -1287.4176666666667,
+            20.02994799104105,
+            571.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-b",
+          "species": "emberwing",
+          "position": [
+            -1285.688034976688,
+            11.997360723179355,
+            587.782020132391
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 74520,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "900",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-4",
+          "species": "harpy",
+          "position": [
+            -1275.4457210023045,
+            10.630211041830654,
+            576.8335272620948
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "harpy",
+          "position": [
+            -1282.4992499739753,
+            9.500048951155032,
+            561.0743958555088
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "emberwing",
+          "position": [
+            -1284.6409585200263,
+            9.80107592650494,
+            583.5452732257074
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "mountain-goat",
+          "position": [
+            -1287.4176666666667,
+            20.02994799104105,
+            571.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-b",
+          "species": "emberwing",
+          "position": [
+            -1285.3791371519537,
+            11.648530574555112,
+            586.3895355598402
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 76548,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 0.3217505543966422,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "930",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-4",
+          "species": "harpy",
+          "position": [
+            -1278.0252407610722,
+            10.357928007476879,
+            577.2575680340988
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "harpy",
+          "position": [
+            -1282.2205107072161,
+            10.753336019318308,
+            562.4960009395254
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "emberwing",
+          "position": [
+            -1284.5425812106212,
+            9.92003026916434,
+            583.5136762840515
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "mountain-goat",
+          "position": [
+            -1287.4176666666667,
+            20.02994799104105,
+            571.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-b",
+          "species": "emberwing",
+          "position": [
+            -1284.6138866676474,
+            9.778328636034097,
+            587.3561463426381
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 78541,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 1.733726608170612,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 93,
+      "frames": "962",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-4",
+          "species": "harpy",
+          "position": [
+            -1278.260208376629,
+            10.281781621080366,
+            577.2961937700554
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "harpy",
+          "position": [
+            -1282.2205107072161,
+            10.753336019318308,
+            562.4960009395254
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "emberwing",
+          "position": [
+            -1284.0813443691761,
+            11.799519055128483,
+            583.3654646101331
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "mountain-goat",
+          "position": [
+            -1287.4176666666667,
+            20.02994799104105,
+            571.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-b",
+          "species": "emberwing",
+          "position": [
+            -1284.5475621289124,
+            10.20002279212346,
+            587.4399228519254
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-e",
+          "species": "horse",
+          "position": [
+            -1283.4775,
+            9.500000074374203,
+            589.51
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 80526,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 1.733726608170612,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 86,
+      "frames": "1005",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-4",
+          "species": "harpy",
+          "position": [
+            -1278.260208376629,
+            10.260003843302588,
+            577.2961937700554
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "harpy",
+          "position": [
+            -1282.2205107072161,
+            9.500055745880811,
+            562.4960009395254
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "emberwing",
+          "position": [
+            -1283.875716583685,
+            11.995570647351744,
+            585.3177018755906
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "mountain-goat",
+          "position": [
+            -1287.4176666666667,
+            20.02994799104105,
+            571.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-b",
+          "species": "emberwing",
+          "position": [
+            -1283.899281161158,
+            11.922732502985966,
+            588.761173955153
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-e",
+          "species": "horse",
+          "position": [
+            -1283.6916745759208,
+            9.500000074374203,
+            588.4958920574584
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 82535,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 1.733726608170612,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 79,
+      "frames": "1049",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-4",
+          "species": "harpy",
+          "position": [
+            -1278.260208376629,
+            10.23822606552481,
+            577.2961937700554
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "harpy",
+          "position": [
+            -1282.6668301321931,
+            10.411701703849932,
+            564.121827415298
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "emberwing",
+          "position": [
+            -1285.6537523891707,
+            11.999636107935553,
+            583.9438442879224
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "mountain-goat",
+          "position": [
+            -1287.4176666666667,
+            20.02994799104105,
+            571.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-b",
+          "species": "emberwing",
+          "position": [
+            -1285.6460267984048,
+            11.996656926112495,
+            588.1579728785212
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-e",
+          "species": "horse",
+          "position": [
+            -1284.022976799622,
+            9.500000074374203,
+            586.5332411497029
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 84535,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 1.733726608170612,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 79,
+      "frames": "1094",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "harpy",
+          "position": [
+            -1282.8383550671463,
+            10.762056191894136,
+            564.746648484912
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "emberwing",
+          "position": [
+            -1284.5425973442536,
+            9.500082513011288,
+            583.516387041193
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "mountain-goat",
+          "position": [
+            -1287.4176666666667,
+            20.02994799104105,
+            571.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-b",
+          "species": "emberwing",
+          "position": [
+            -1285.1398736203782,
+            11.064688139292407,
+            586.6878497002126
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-e",
+          "species": "horse",
+          "position": [
+            -1280.7669604439184,
+            9.500000074374203,
+            586.8883865501839
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 86535,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 1.733726608170612,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 79,
+      "frames": "1138",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "harpy",
+          "position": [
+            -1282.8383550671463,
+            9.500003131998305,
+            564.746648484912
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "emberwing",
+          "position": [
+            -1284.5425973442536,
+            11.600082513011296,
+            583.516387041193
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "mountain-goat",
+          "position": [
+            -1287.4176666666667,
+            20.02994799104105,
+            571.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-b",
+          "species": "emberwing",
+          "position": [
+            -1284.5345676159916,
+            9.570019206956877,
+            587.4561255554279
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-e",
+          "species": "horse",
+          "position": [
+            -1280.5001153576604,
+            9.500000074374203,
+            588.5784242223867
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 88529,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 1.733726608170612,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 79,
+      "frames": "1183",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "harpy",
+          "position": [
+            -1282.8383550671463,
+            9.500003131998305,
+            564.746648484912
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "emberwing",
+          "position": [
+            -1283.3920418066527,
+            11.990575802392794,
+            585.0424336465812
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "mountain-goat",
+          "position": [
+            -1287.4176666666667,
+            20.02994799104105,
+            571.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-b",
+          "species": "emberwing",
+          "position": [
+            -1283.8750015522514,
+            11.8654988701771,
+            588.2293554849927
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-e",
+          "species": "horse",
+          "position": [
+            -1281.2254714959904,
+            9.500000074374203,
+            592.5237450672657
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-f",
+          "species": "horse",
+          "position": [
+            -1291.2299999999996,
+            9.500000074374203,
+            578.6199999999999
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 90609,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 1.733726608170612,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 79,
+      "frames": "1226",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "harpy",
+          "position": [
+            -1282.956029000328,
+            10.766819228087467,
+            561.4137667213689
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "emberwing",
+          "position": [
+            -1285.6250978716648,
+            11.999559495763407,
+            584.5051176331563
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "mountain-goat",
+          "position": [
+            -1287.4176666666667,
+            20.02994799104105,
+            571.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-b",
+          "species": "emberwing",
+          "position": [
+            -1285.6741475322794,
+            11.995794727946915,
+            588.6926276769555
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-e",
+          "species": "horse",
+          "position": [
+            -1282.3677936661784,
+            9.500000074374203,
+            593.2270752789364
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-f",
+          "species": "horse",
+          "position": [
+            -1287.722606161154,
+            9.500000074374203,
+            577.9016965805388
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-g",
+          "species": "sheep",
+          "position": [
+            -1278.5,
+            9.500000074374203,
+            563.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 92554,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 1.733726608170612,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 79,
+      "frames": "1267",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "harpy",
+          "position": [
+            -1282.956029000328,
+            10.766819228087467,
+            561.4137667213689
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "emberwing",
+          "position": [
+            -1284.6981079830102,
+            9.929099043865278,
+            583.576189888583
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "mountain-goat",
+          "position": [
+            -1287.4176666666667,
+            20.02994799104105,
+            571.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-b",
+          "species": "emberwing",
+          "position": [
+            -1285.4610519237135,
+            11.764516431016782,
+            586.3789792182263
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-e",
+          "species": "horse",
+          "position": [
+            -1282.4999999897223,
+            9.500000074374203,
+            588.5303114715459
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-f",
+          "species": "horse",
+          "position": [
+            -1287.6186497806857,
+            9.500000074374203,
+            580.4515736884109
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-g",
+          "species": "sheep",
+          "position": [
+            -1278.5,
+            9.500000074374203,
+            563.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 94558,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 1.733726608170612,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 79,
+      "frames": "1309",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "harpy",
+          "position": [
+            -1283.317470544713,
+            9.664802826332126,
+            561.2879865071958
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "emberwing",
+          "position": [
+            -1284.5426317666142,
+            10.550028896888445,
+            583.516395652003
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "mountain-goat",
+          "position": [
+            -1287.4176666666667,
+            20.02994799104105,
+            571.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-b",
+          "species": "emberwing",
+          "position": [
+            -1284.5469414604634,
+            9.500079364658184,
+            587.4452450472157
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-e",
+          "species": "horse",
+          "position": [
+            -1282.63890838113,
+            9.500000074374203,
+            586.7030957561856
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-f",
+          "species": "horse",
+          "position": [
+            -1292.4722163830488,
+            9.500000074374203,
+            580.6132777271598
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-g",
+          "species": "sheep",
+          "position": [
+            -1278.5826007640094,
+            9.500000074374203,
+            564.8975611306082
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 96562,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 1.733726608170612,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 79,
+      "frames": "1350",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "harpy",
+          "position": [
+            -1285.723166509162,
+            10.761511446520494,
+            560.4508139177573
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "emberwing",
+          "position": [
+            -1283.0007797695187,
+            11.942618295814698,
+            583.9239518706601
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "mountain-goat",
+          "position": [
+            -1287.4176666666667,
+            20.02994799104105,
+            571.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-b",
+          "species": "emberwing",
+          "position": [
+            -1284.5469414604634,
+            11.530079364658192,
+            587.4452450472157
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-e",
+          "species": "horse",
+          "position": [
+            -1282.499999489397,
+            9.500000074374203,
+            590.3764165231564
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-f",
+          "species": "horse",
+          "position": [
+            -1294.226321167866,
+            9.500000074374203,
+            580.9373285646232
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-g",
+          "species": "sheep",
+          "position": [
+            -1278.0761343484357,
+            9.500000074374203,
+            563.4326407334892
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 98527,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 1.733726608170612,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 79,
+      "frames": "1390",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "emberwing",
+          "position": [
+            -1284.9777477367197,
+            11.99887601487522,
+            585.3491802908667
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "mountain-goat",
+          "position": [
+            -1287.4176666666667,
+            20.02994799104105,
+            571.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-b",
+          "species": "emberwing",
+          "position": [
+            -1284.7842019060658,
+            11.983665551216708,
+            589.3291522078196
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-e",
+          "species": "horse",
+          "position": [
+            -1282.4482843777164,
+            9.500000074374203,
+            593.4655835235831
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-f",
+          "species": "horse",
+          "position": [
+            -1293.075734291579,
+            9.500000074374203,
+            581.8593837724625
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-g",
+          "species": "sheep",
+          "position": [
+            -1277.6840313170223,
+            9.500000074374203,
+            562.2985088131389
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-h",
+          "species": "gargoyle",
+          "position": [
+            -1282.5,
+            9.500000074374203,
+            565.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 100531,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 1.733726608170612,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 79,
+      "frames": "1429",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "emberwing",
+          "position": [
+            -1285.3643663475555,
+            11.372201885189408,
+            583.832423586211
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "mountain-goat",
+          "position": [
+            -1287.4176666666667,
+            20.02994799104105,
+            571.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-b",
+          "species": "emberwing",
+          "position": [
+            -1285.6817842774617,
+            11.997347868452849,
+            587.527252598725
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-e",
+          "species": "horse",
+          "position": [
+            -1282.4999969926525,
+            9.500000074374203,
+            589.4345517141728
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-f",
+          "species": "horse",
+          "position": [
+            -1295.1412231004938,
+            9.500000074374203,
+            578.1027300172548
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-g",
+          "species": "sheep",
+          "position": [
+            -1277.9348505492583,
+            9.500000074374203,
+            561.9761856696144
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-h",
+          "species": "gargoyle",
+          "position": [
+            -1282.5,
+            9.500000074374203,
+            565.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 102543,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 1.733726608170612,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 79,
+      "frames": "1469",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "emberwing",
+          "position": [
+            -1284.5426319390667,
+            9.500029036232517,
+            583.5163956661568
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "mountain-goat",
+          "position": [
+            -1287.4176666666667,
+            20.02994799104105,
+            571.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-b",
+          "species": "emberwing",
+          "position": [
+            -1284.988399164551,
+            10.650666002837696,
+            586.9298196931893
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-e",
+          "species": "horse",
+          "position": [
+            -1282.7056232520372,
+            9.500000074374203,
+            586.6266548300271
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-f",
+          "species": "horse",
+          "position": [
+            -1292.2457774480044,
+            9.500000074374203,
+            577.500166245474
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-g",
+          "species": "sheep",
+          "position": [
+            -1278.192848749587,
+            9.500000074374203,
+            563.605890222173
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-h",
+          "species": "gargoyle",
+          "position": [
+            -1282.5,
+            9.500000074374203,
+            565.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 104549,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 1.733726608170612,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 79,
+      "frames": "1511",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "emberwing",
+          "position": [
+            -1284.4158199107255,
+            11.757032718723915,
+            583.4596358158101
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "mountain-goat",
+          "position": [
+            -1287.4176666666667,
+            20.02994799104105,
+            571.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-b",
+          "species": "emberwing",
+          "position": [
+            -1284.5470745593618,
+            9.850031654224916,
+            587.4450429307664
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-e",
+          "species": "horse",
+          "position": [
+            -1281.7831232520357,
+            9.500000074374203,
+            587.0366548300267
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-f",
+          "species": "horse",
+          "position": [
+            -1288.4199709232175,
+            9.500000074374203,
+            576.860329186489
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-g",
+          "species": "sheep",
+          "position": [
+            -1278.4039381862206,
+            9.500000074374203,
+            564.9392848560846
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-h",
+          "species": "gargoyle",
+          "position": [
+            -1282.5,
+            9.500000074374203,
+            565.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 106518,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 1.733726608170612,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 79,
+      "frames": "1550",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "emberwing",
+          "position": [
+            -1283.3396012261096,
+            11.989597256966508,
+            584.9960764737687
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "mountain-goat",
+          "position": [
+            -1287.4176666666667,
+            20.02994799104105,
+            571.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-b",
+          "species": "emberwing",
+          "position": [
+            -1283.9074029728479,
+            11.856590012572608,
+            588.1515615544404
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-e",
+          "species": "horse",
+          "position": [
+            -1280.9281232520343,
+            9.500000074374203,
+            587.4166548300263
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-f",
+          "species": "horse",
+          "position": [
+            -1288.4999932146288,
+            9.500000074374203,
+            580.2620693991871
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-g",
+          "species": "sheep",
+          "position": [
+            -1278.4039381862206,
+            9.500000074374203,
+            564.9392848560846
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-h",
+          "species": "gargoyle",
+          "position": [
+            -1282.5,
+            9.500000074374203,
+            565.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 108559,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 1.733726608170612,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 79,
+      "frames": "1591",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "emberwing",
+          "position": [
+            -1285.6898969946853,
+            11.999500988821216,
+            584.7289654093825
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "mountain-goat",
+          "position": [
+            -1287.4176666666667,
+            20.02994799104105,
+            571.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-b",
+          "species": "emberwing",
+          "position": [
+            -1285.6586480000024,
+            11.995147788872034,
+            588.9338892410481
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-e",
+          "species": "horse",
+          "position": [
+            -1280.4500861426586,
+            9.500000074374203,
+            587.816654830026
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-f",
+          "species": "horse",
+          "position": [
+            -1290.5949585745784,
+            9.500000074374203,
+            582.3825859891263
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-g",
+          "species": "sheep",
+          "position": [
+            -1278.1964592768638,
+            9.500000074374203,
+            564.1666578424673
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-h",
+          "species": "gargoyle",
+          "position": [
+            -1282.5,
+            9.500000074374203,
+            565.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 110536,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 1.733726608170612,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 79,
+      "frames": "1629",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "emberwing",
+          "position": [
+            -1284.871914877417,
+            10.30556093900961,
+            583.6430334209173
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "mountain-goat",
+          "position": [
+            -1287.4176666666667,
+            20.02994799104105,
+            571.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-b",
+          "species": "emberwing",
+          "position": [
+            -1285.6262904255502,
+            11.99888199897986,
+            586.3852617389362
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-e",
+          "species": "horse",
+          "position": [
+            -1281.4762324893532,
+            9.500000074374203,
+            586.4441285090513
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-f",
+          "species": "horse",
+          "position": [
+            -1290.4999847950662,
+            9.500000074374203,
+            579.0904770772866
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-g",
+          "species": "sheep",
+          "position": [
+            -1277.703696867141,
+            9.500000074374203,
+            562.3316686851264
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-h",
+          "species": "gargoyle",
+          "position": [
+            -1282.5,
+            9.500000074374203,
+            565.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 112563,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 1.733726608170612,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 79,
+      "frames": "1671",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "emberwing",
+          "position": [
+            -1284.5426319399223,
+            10.130029036986834,
+            583.5163956662606
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "mountain-goat",
+          "position": [
+            -1287.4176666666667,
+            20.02994799104105,
+            571.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-b",
+          "species": "emberwing",
+          "position": [
+            -1284.5470759164468,
+            9.546001187944501,
+            587.4450403640697
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-e",
+          "species": "horse",
+          "position": [
+            -1284.8444368250034,
+            9.500000074374203,
+            586.2723603981965
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-f",
+          "species": "horse",
+          "position": [
+            -1292.009809075248,
+            9.500000074374203,
+            576.6030191031718
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-g",
+          "species": "sheep",
+          "position": [
+            -1277.0652073499487,
+            9.500000074374203,
+            562.8927668373572
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-h",
+          "species": "gargoyle",
+          "position": [
+            -1282.5,
+            9.500000074374203,
+            565.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 114533,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 1.733726608170612,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 79,
+      "frames": "1709",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "emberwing",
+          "position": [
+            -1283.4045075902748,
+            11.882026279307858,
+            583.4641568000384
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "mountain-goat",
+          "position": [
+            -1287.4176666666667,
+            20.02994799104105,
+            571.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-b",
+          "species": "emberwing",
+          "position": [
+            -1284.5470759164468,
+            10.900033068329153,
+            587.4450403640697
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-e",
+          "species": "horse",
+          "position": [
+            -1284.5000044868857,
+            9.500000074374203,
+            590.3670869090299
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-f",
+          "species": "horse",
+          "position": [
+            -1291.500017618148,
+            9.500000074374203,
+            580.2515320913442
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-g",
+          "species": "sheep",
+          "position": [
+            -1277.0756599310114,
+            9.500000074374203,
+            563.5426827884997
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-h",
+          "species": "gargoyle",
+          "position": [
+            -1282.5,
+            9.500000074374203,
+            565.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 116546,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 1.733726608170612,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 79,
+      "frames": "1751",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "emberwing",
+          "position": [
+            -1284.424398827654,
+            11.997822690508379,
+            585.4200281930533
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "mountain-goat",
+          "position": [
+            -1287.4176666666667,
+            20.02994799104105,
+            571.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-b",
+          "species": "emberwing",
+          "position": [
+            -1284.250004502778,
+            11.963287772436368,
+            589.1858176984073
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-e",
+          "species": "horse",
+          "position": [
+            -1283.2921034761266,
+            9.500000074374203,
+            592.9556802470277
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-f",
+          "species": "horse",
+          "position": [
+            -1290.1535827059706,
+            9.500000074374203,
+            582.1290696313522
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-g",
+          "species": "sheep",
+          "position": [
+            -1277.086112512074,
+            9.500000074374203,
+            564.1925987396423
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-h",
+          "species": "gargoyle",
+          "position": [
+            -1282.5,
+            9.500000074374203,
+            565.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 118551,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 1.733726608170612,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 79,
+      "frames": "1785",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "emberwing",
+          "position": [
+            -1285.6182022320113,
+            11.999625247410805,
+            584.0791618355153
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "mountain-goat",
+          "position": [
+            -1287.4176666666667,
+            20.02994799104105,
+            571.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-b",
+          "species": "emberwing",
+          "position": [
+            -1285.6037784073146,
+            11.996564597292435,
+            588.291621849161
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-e",
+          "species": "horse",
+          "position": [
+            -1282.5424624582388,
+            9.500000074374203,
+            593.172572111564
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-f",
+          "species": "horse",
+          "position": [
+            -1292.5746186538709,
+            9.500000074374203,
+            581.8531838812735
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-g",
+          "species": "sheep",
+          "position": [
+            -1277.086112512074,
+            9.500000074374203,
+            564.1925987396423
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-h",
+          "species": "gargoyle",
+          "position": [
+            -1282.5,
+            9.500000074374203,
+            565.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 120558,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 1.733726608170612,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 79,
+      "frames": "1822",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "emberwing",
+          "position": [
+            -1284.5822375384394,
+            9.67812508789458,
+            583.5316274426334
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "mountain-goat",
+          "position": [
+            -1287.4176666666667,
+            20.02994799104105,
+            571.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-b",
+          "species": "emberwing",
+          "position": [
+            -1285.361648107812,
+            11.530044091666916,
+            586.4940530115374
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-e",
+          "species": "horse",
+          "position": [
+            -1282.50000035019,
+            9.500000074374203,
+            588.7537172249929
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-f",
+          "species": "horse",
+          "position": [
+            -1291.964729924934,
+            9.500000074374203,
+            580.5445805889035
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-g",
+          "species": "sheep",
+          "position": [
+            -1277.086112512074,
+            9.500000074374203,
+            564.1925987396423
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-h",
+          "species": "gargoyle",
+          "position": [
+            -1282.5,
+            9.500000074374203,
+            565.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 122525,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 1.733726608170612,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 79,
+      "frames": "1862",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "emberwing",
+          "position": [
+            -1284.542631939927,
+            10.690029036990797,
+            583.5163956662611
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "mountain-goat",
+          "position": [
+            -1287.4176666666667,
+            20.02994799104105,
+            571.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-b",
+          "species": "emberwing",
+          "position": [
+            -1284.5470759318664,
+            9.5000330849746,
+            587.4450403343767
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-e",
+          "species": "horse",
+          "position": [
+            -1282.842185130266,
+            9.500000074374203,
+            586.6597511086075
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-f",
+          "species": "horse",
+          "position": [
+            -1288.9471174277032,
+            9.500000074374203,
+            578.5473961574428
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-g",
+          "species": "sheep",
+          "position": [
+            -1277.3958750582797,
+            9.500000074374203,
+            562.4702320060545
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-h",
+          "species": "gargoyle",
+          "position": [
+            -1282.5,
+            9.500000074374203,
+            565.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 124557,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 1.733726608170612,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 79,
+      "frames": "1902",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "emberwing",
+          "position": [
+            -1283.0007798748832,
+            11.942618317575402,
+            583.9239518356216
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "mountain-goat",
+          "position": [
+            -1287.4176666666667,
+            20.02994799104105,
+            571.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-b",
+          "species": "emberwing",
+          "position": [
+            -1284.5470759318664,
+            11.530033084974608,
+            587.4450403343767
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-e",
+          "species": "horse",
+          "position": [
+            -1281.9871851302646,
+            9.500000074374203,
+            587.0397511086071
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-f",
+          "species": "horse",
+          "position": [
+            -1290.232090673674,
+            9.500000074374203,
+            578.4965028535548
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-g",
+          "species": "sheep",
+          "position": [
+            -1277.4047254167428,
+            9.500000074374203,
+            562.421021527952
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-h",
+          "species": "gargoyle",
+          "position": [
+            -1282.5,
+            9.500000074374203,
+            565.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 126538,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 1.733726608170612,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 79,
+      "frames": "1942",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1279.6133388871365,
+            9.5,
+            575.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "emberwing",
+          "position": [
+            -1284.977747746301,
+            11.998876015265786,
+            585.3491802891089
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "mountain-goat",
+          "position": [
+            -1287.4176666666667,
+            20.02994799104105,
+            571.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-b",
+          "species": "emberwing",
+          "position": [
+            -1284.7841813811294,
+            11.98365665326036,
+            589.3290872499338
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-e",
+          "species": "horse",
+          "position": [
+            -1284.470451146747,
+            9.500000074374203,
+            585.8341661684101
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-f",
+          "species": "horse",
+          "position": [
+            -1292.488109722383,
+            9.500000074374203,
+            581.3898306323151
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-g",
+          "species": "sheep",
+          "position": [
+            -1278.0635868306792,
+            9.500000074374203,
+            561.9672576717178
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-h",
+          "species": "gargoyle",
+          "position": [
+            -1282.5,
+            9.500000074374203,
+            565.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 128643,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-gateway",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1281.1928749617477,
+            9.5,
+            575.5
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 1.733726608170612,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 79,
+      "frames": "1983",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1281.1928749617477,
+            9.5,
+            575.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "emberwing",
+          "position": [
+            -1285.3177826470467,
+            11.245911797787754,
+            583.7625331420594
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "mountain-goat",
+          "position": [
+            -1287.4176666666667,
+            20.02994799104105,
+            571.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-b",
+          "species": "emberwing",
+          "position": [
+            -1285.7193372130096,
+            11.997493733017844,
+            587.3206381471175
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-e",
+          "species": "horse",
+          "position": [
+            -1283.5079123605638,
+            9.500000074374203,
+            587.4634221431713
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-f",
+          "species": "horse",
+          "position": [
+            -1292.8970950997937,
+            9.500000074374203,
+            581.5817368078397
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-g",
+          "species": "sheep",
+          "position": [
+            -1278.0635868306792,
+            9.500000074374203,
+            561.9672576717178
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-h",
+          "species": "gargoyle",
+          "position": [
+            -1282.5,
+            9.500000074374203,
+            565.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 130547,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-gateway",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1283.773326178349,
+            9.5,
+            575.5
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -1279.5,
+        "z": 577.5,
+        "feet": 9.500000074374203,
+        "yaw": 1.733726608170612,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1279.5,
+          "y": 9.500000074374203,
+          "z": 577.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 79,
+      "frames": "2024",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+          "position": [
+            -1283.773326178349,
+            9.5,
+            575.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "emberwing",
+          "position": [
+            -1284.5426476847292,
+            9.500006311469843,
+            583.5136912059872
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "mountain-goat",
+          "position": [
+            -1287.4176666666667,
+            20.02994799104105,
+            571.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-b",
+          "species": "emberwing",
+          "position": [
+            -1284.888865841771,
+            10.416168483334182,
+            587.0460113939087
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-e",
+          "species": "horse",
+          "position": [
+            -1283.5000000014243,
+            9.500000074374203,
+            592.2631143745291
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-f",
+          "species": "horse",
+          "position": [
+            -1290.399060688328,
+            9.500000074374203,
+            578.597207863095
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-g",
+          "species": "sheep",
+          "position": [
+            -1276.984457366588,
+            9.500000074374203,
+            563.4699151841718
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-h",
+          "species": "gargoyle",
+          "position": [
+            -1282.5,
+            9.500000074374203,
+            565.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    }
+  ],
+  "saved": {
+    "receipts": {
+      "placementSha256": "0d3edf66e16f9e9c20cc72da001e1ed2d7dea8e9deb58b34cba00b21e067f1c9",
+      "pavedStageSha256": "8469e231eef7b1db4a03a26c011c776a29a3ed7519275e378edc02c044691b99",
+      "plots": [
+        {
+          "canonicalId": "r3:gatehouse:mountain:small:2",
+          "sourceVersion": "50e873146f84db6bcc8048bb98197f29f7d600ab895429797f3789e4d4dcb5f1",
+          "origin": [
+            -1306,
+            8,
+            546
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "open": false,
+    "owners": {
+      "base": "e5a79df65a7fdef879568ef61ef6fd9ab81b00bb6437587cb3cb727ceabb4672",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "9bbda9df593746a256c891e2761ca027f010fd6b10d41c80f015dcd3c05d052e",
+      "manual14": "54fdbc263ffcaf6341257a4f90edfbe4fa6ceba1cee14567cc8263cc4f37972e",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "0db96619cd553ccfb493a7761a02527ce00461854f1a2311eabdc752e74fc61b",
+      "constructionFence": "8c6eb88c98f75394176a8067d0f3907bffa2f387560eaf71e47633aafc18693e"
+    }
+  },
+  "day": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"civ:surface-v1:1417612859:-2:0:gatehouse:guard\\\",\\\"placement\\\":\\\"0d3edf66e16f9e9c20cc72da001e1ed2d7dea8e9deb58b34cba00b21e067f1c9\\\",\\\"movement\\\":{\\\"shift\\\":1,\\\"waypoint\\\":5,\\\"wait\\\":0.7,\\\"position\\\":[-1285.3863157648243,9.5,575.5]}}\",\"checksum\":\"95fd01c2\"}",
+  "originClosed": "ECONNREFUSED",
+  "cold": {
+    "receipts": {
+      "placementSha256": "0d3edf66e16f9e9c20cc72da001e1ed2d7dea8e9deb58b34cba00b21e067f1c9",
+      "pavedStageSha256": "8469e231eef7b1db4a03a26c011c776a29a3ed7519275e378edc02c044691b99",
+      "plots": [
+        {
+          "canonicalId": "r3:gatehouse:mountain:small:2",
+          "sourceVersion": "50e873146f84db6bcc8048bb98197f29f7d600ab895429797f3789e4d4dcb5f1",
+          "origin": [
+            -1306,
+            8,
+            546
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "open": false,
+    "owners": {
+      "base": "e5a79df65a7fdef879568ef61ef6fd9ab81b00bb6437587cb3cb727ceabb4672",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "9bbda9df593746a256c891e2761ca027f010fd6b10d41c80f015dcd3c05d052e",
+      "manual14": "54fdbc263ffcaf6341257a4f90edfbe4fa6ceba1cee14567cc8263cc4f37972e",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "0db96619cd553ccfb493a7761a02527ce00461854f1a2311eabdc752e74fc61b",
+      "constructionFence": "8c6eb88c98f75394176a8067d0f3907bffa2f387560eaf71e47633aafc18693e"
+    }
+  },
+  "coldBytesBeforeObserver": true,
+  "restored": {
+    "id": "civ:surface-v1:1417612859:-2:0:gatehouse:guard",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "watch-gateway",
+    "restored": true,
+    "actor": {
+      "id": "mob-ng0d2z-u",
+      "position": [
+        -1285.3863157648243,
+        9.5,
+        575.5
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "reopen": {
+    "pose": {
+      "x": -1285.5,
+      "z": 609.5,
+      "feet": 9.50000101675987,
+      "yaw": 3.141592653589793,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    },
+    "aim": [
+      -1285.17,
+      10.54,
+      610.5
+    ],
+    "open": true
+  },
+  "coldOpenedGate": {
+    "receipts": {
+      "placementSha256": "0d3edf66e16f9e9c20cc72da001e1ed2d7dea8e9deb58b34cba00b21e067f1c9",
+      "pavedStageSha256": "8469e231eef7b1db4a03a26c011c776a29a3ed7519275e378edc02c044691b99",
+      "plots": [
+        {
+          "canonicalId": "r3:gatehouse:mountain:small:2",
+          "sourceVersion": "50e873146f84db6bcc8048bb98197f29f7d600ab895429797f3789e4d4dcb5f1",
+          "origin": [
+            -1306,
+            8,
+            546
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "open": true,
+    "owners": {
+      "base": "e5a79df65a7fdef879568ef61ef6fd9ab81b00bb6437587cb3cb727ceabb4672",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "dabb56e663d5626a0d9c2c2cbe5d6d6c788cd93f687aa88236cae4a783473157",
+      "manual14": "54fdbc263ffcaf6341257a4f90edfbe4fa6ceba1cee14567cc8263cc4f37972e",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "0db96619cd553ccfb493a7761a02527ce00461854f1a2311eabdc752e74fc61b",
+      "constructionFence": "8c6eb88c98f75394176a8067d0f3907bffa2f387560eaf71e47633aafc18693e"
+    }
+  },
+  "visual": {
+    "camera": [
+      -1297.5,
+      11,
+      636.5
+    ],
+    "pose": {
+      "x": -1297.5,
+      "z": 636.5,
+      "feet": 11.001601742999998,
+      "yaw": 0.31874756042057883,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    },
+    "target": [
+      -1283.5,
+      18,
+      610.5
+    ],
+    "frame": {
+      "frames": 183,
+      "yaw": 2.6245607010982517,
+      "pitch": 0.20006696964205775
+    },
+    "pngSha256": "1817e4aa73a57d5ad3cb91342a98d308f06d61407633459be62c7858b3df9f98",
+    "controlledCamera": true
+  },
+  "ok": true
+}
