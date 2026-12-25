@@ -3,9 +3,10 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261225-alpha-watchtower2-job-receiver-a';
-const ASSET_RELEASE='20261225-alpha-watchtower2-job-receiver-a';
+const CACHE_NAME=CACHE_PREFIX+'20261225-alpha-desert-small-watchtower2-catalog-a';
+const ASSET_RELEASE='20261225-alpha-desert-small-watchtower2-catalog-a';
 const SOURCE_ASSETS=[
+  "./assets/civilization/ordinary-desert-production/services/1867f4ddc93c72539cad3dee3778827e8ea0cf0a0ad2a9349dd8b71da28fed62.json.gz",
   "./src/civilization/reviewed-watchtower-variant2-surfaces.mjs",
   "./assets/civilization/ordinary-desert-production/services/d86e872ade0496d22ea69bff8b21d9ea0b8fac076f3a83e5c6d660dade300358.json.gz",
   "./src/civilization/ordinary-village-butcher.mjs",

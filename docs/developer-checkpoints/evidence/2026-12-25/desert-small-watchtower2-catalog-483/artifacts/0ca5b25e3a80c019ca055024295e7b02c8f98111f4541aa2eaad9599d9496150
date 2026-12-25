@@ -1,0 +1,358 @@
+{
+  "source": "r3:watchtower:desert:small:2",
+  "sourceVersion": "1867f4ddc93c72539cad3dee3778827e8ea0cf0a0ad2a9349dd8b71da28fed62",
+  "scope": {
+    "site": "civ:surface-v1:27051:5:0",
+    "seed": 27051,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3:watchtower:desert:small:2",
+    "sourceVersion": "1867f4ddc93c72539cad3dee3778827e8ea0cf0a0ad2a9349dd8b71da28fed62",
+    "origin": [
+      4159,
+      8,
+      230
+    ],
+    "turns": 0
+  },
+  "manifestSha256": "b1645f5db5304273dba5794b379f0390676534a808e38b6ea5be58b7064bbf73",
+  "pairSha256": "804ff0465d0b560e10db35a19f62575cf0c75736ffd4c7f3ba81c1447ccacd40",
+  "candidateOnly": true,
+  "admitted": false,
+  "errors": [],
+  "steps": [],
+  "expectedCourse": [
+    [
+      4170.5,
+      9.5,
+      234.5
+    ],
+    [
+      4169.5,
+      9.5,
+      234.5
+    ],
+    [
+      4168.5,
+      9.5,
+      234.5
+    ],
+    [
+      4167.5,
+      9.5,
+      234.5
+    ],
+    [
+      4166.5,
+      9.5,
+      234.5
+    ],
+    [
+      4165.5,
+      9.5,
+      234.5
+    ],
+    [
+      4164.5,
+      9.5,
+      234.5
+    ],
+    [
+      4163.5,
+      9.5,
+      234.5
+    ],
+    [
+      4163.5,
+      10,
+      235.5
+    ],
+    [
+      4163.5,
+      11,
+      236.5
+    ],
+    [
+      4163.5,
+      12,
+      237.5
+    ],
+    [
+      4163.5,
+      13,
+      238.5
+    ],
+    [
+      4163.5,
+      14,
+      239.5
+    ],
+    [
+      4163.5,
+      15,
+      240.5
+    ],
+    [
+      4163.5,
+      16,
+      241.5
+    ],
+    [
+      4163.5,
+      17,
+      242.5
+    ],
+    [
+      4163.5,
+      18,
+      243.5
+    ],
+    [
+      4163.5,
+      19,
+      244.5
+    ],
+    [
+      4164.5,
+      19,
+      244.5
+    ],
+    [
+      4165.5,
+      18.5,
+      244.5
+    ],
+    [
+      4166.5,
+      18.5,
+      244.5
+    ],
+    [
+      4167.5,
+      18.5,
+      244.5
+    ],
+    [
+      4168.5,
+      18.5,
+      244.5
+    ],
+    [
+      4169.5,
+      18.5,
+      244.5
+    ],
+    [
+      4170.5,
+      18.5,
+      244.5
+    ],
+    [
+      4170.5,
+      18.5,
+      243.5
+    ],
+    [
+      4170.5,
+      18.5,
+      242.5
+    ],
+    [
+      4170.5,
+      18.5,
+      241.5
+    ],
+    [
+      4170.5,
+      18.5,
+      240.5
+    ],
+    [
+      4170.5,
+      18.5,
+      239.5
+    ],
+    [
+      4170.5,
+      18.5,
+      238.5
+    ],
+    [
+      4170.5,
+      18.5,
+      237.5
+    ],
+    [
+      4170.5,
+      18.5,
+      236.5
+    ],
+    [
+      4170.5,
+      18.5,
+      235.5
+    ],
+    [
+      4170.5,
+      18.5,
+      234.5
+    ],
+    [
+      4170.5,
+      18.5,
+      233.5
+    ]
+  ],
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:60355",
+    "profileAbsentMs": 1798222495673,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "0f43185ebcb56490edb87268216603bbe15a5410af28146244b759fc8d801906",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798222496125,
+        "requests": [
+          {
+            "requestId": "66B886253332233D69BBCD18CB2DBB56",
+            "method": "GET",
+            "url": "http://127.0.0.1:60355/preboot",
+            "ms": 1798222496136
+          },
+          {
+            "requestId": "539BE51561090BE8F57F84B2E4424301",
+            "method": "GET",
+            "url": "http://127.0.0.1:60355/?alpha-preview",
+            "ms": 1798222505407
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "66B886253332233D69BBCD18CB2DBB56",
+            "url": "http://127.0.0.1:60355/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798222496148
+          },
+          {
+            "requestId": "539BE51561090BE8F57F84B2E4424301",
+            "url": "http://127.0.0.1:60355/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798222505412
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:60355/preboot",
+            "ms": 1798222496151
+          },
+          {
+            "url": "http://127.0.0.1:60355/?alpha-preview",
+            "ms": 1798222505417
+          }
+        ],
+        "closedMs": 1798222515856,
+        "sessions": [
+          {
+            "name": "Session_13442696098482176",
+            "bytes": 12309,
+            "sha256": "980458da4c92d3ae12af72142505351c9187d18089cc1478519addfe2e23d270",
+            "createdMs": 1798222498469.6582,
+            "modifiedMs": 1798222515678.9602,
+            "visits": [
+              "http://127.0.0.1:60355/preboot",
+              "http://127.0.0.1:60355/?alpha-preview"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "<meta name=\"apple-mobile-web-app-capable\" content=\"yes\"> is deprecated. Please include <meta name=\"mobile-web-app-capable\" content=\"yes\">"
+  ],
+  "warmOwners": {
+    "receipt": {
+      "placementSha256": "43b5b61c009e4d4134566c357cdd59baeba5403cc7386d5dc19a8b628d503014",
+      "pavedStageSha256": "1ab2418183fd56549b0e3a192224ffdc3b72d829d503f8f56acc73bbb640352d",
+      "plots": [
+        {
+          "canonicalId": "r3:watchtower:desert:small:2",
+          "sourceVersion": "1867f4ddc93c72539cad3dee3778827e8ea0cf0a0ad2a9349dd8b71da28fed62",
+          "origin": [
+            4159,
+            8,
+            230
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "banks": {
+      "base": "84d876e77f0616e58822e3f0c9e499f395e11adce2add5a6b2b7dd020193707c",
+      "profile": "27a808878a747f3082d73eda7968eaeb23ab5700189f8dd31df1b6e6b1ec691a",
+      "pack2": "b42b9df76f18c3ba22294d8f867493489a7646ea28288bc8f8ac22ef3ca40c8a",
+      "manual14": "797b275c622fa1e80ef315b5e746f42c7974c0dc1b1e43e01549ba3241a963de",
+      "pack5": "3be5f4a157f800dbe19fa0c3db2adafafaf432184260a66b281c6a576607a10a",
+      "pack3": "39c5497f143f7ad2427b8f7961584fa3ff984ba354fe4740ee37334fb3ca8bf2"
+    }
+  },
+  "views": [
+    {
+      "seat": [
+        4170,
+        19,
+        236
+      ],
+      "target": [
+        4172,
+        28,
+        243.5
+      ],
+      "witness": {
+        "ready": true,
+        "reason": "capture-for-review",
+        "expected": [
+          "260,14",
+          "260,15",
+          "sky:260,14,0",
+          "sky:260,15,0"
+        ],
+        "offscreen": [
+          "259,14",
+          "259,15",
+          "259,16",
+          "260,16",
+          "261,14",
+          "261,15"
+        ],
+        "ineligible": [],
+        "missing": [],
+        "pending": [],
+        "notDrawn": [],
+        "aimError": {
+          "yaw": 0,
+          "pitch": 0.033059603694868496
+        },
+        "legal": true,
+        "aimed": true,
+        "fresh": true,
+        "healthy": true,
+        "frame": 69
+      },
+      "filename": "observation-0.png",
+      "pin": "51c08788ff1b011bb86acf5123303d658e0f4d95b36e1f31b417623535d7fd7b"
+    }
+  ],
+  "ok": true,
+  "elapsedMs": 20189
+}
