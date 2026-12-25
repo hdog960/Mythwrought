@@ -134,6 +134,8 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
     assert.ok(approvedSnowForgeRows.has(entry),'Snow Forge requires the typed two-site worker and stock owner writer');
   for(const entry of entries)if(entry.canonicalId===snowSmallForgeId&&!candidateOnly)
     assert.ok(approvedSnowSmallForgeRows.has(entry),'Snow Small Forge requires genuine typed two-site workday and stock owner review');
+  for(const entry of entries)if(registeredMountainForgeIds.has(entry.canonicalId)&&!candidateOnly)
+    assert.ok(approvedRegisteredMountainForgeRows.has(entry),'Registered Mountain Forge requires genuine typed two-site workday and stock owner review');
   for(const entry of entries)if(entry.canonicalId===temperateSmallForgeId&&!candidateOnly)
     assert.ok(approvedTemperateSmallForgeRows.has(entry),'Temperate Small Forge requires genuine typed two-site workday and stock owner review');
   for(const entry of entries)if(entry.canonicalId===barracksId&&!candidateOnly)
@@ -244,6 +246,7 @@ const approvedSnowForgeRows=new WeakSet();
 const snowForgeId='r3:blacksmith:snow:medium:1';
 const temperateSmallForgeId='r3:blacksmith:temperate:small:1',approvedTemperateSmallForgeRows=new WeakSet();
 const snowSmallForgeId='r3:blacksmith:snow:small:1',approvedSnowSmallForgeRows=new WeakSet();
+const registeredMountainForgeIds=new Set(['r3:blacksmith:mountain:small:1','r3:blacksmith:mountain:medium:1']),approvedRegisteredMountainForgeRows=new WeakSet();
 const snowLibraryId='r4:library:snow:medium:01';
 const approvedSnowCivicHallRows=new WeakSet();
 const approvedBarracksRows=new WeakSet();
@@ -392,6 +395,12 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       const artifacts=review.snowSmallForgeArtifacts;assert(artifacts?.length===2&&new Set(artifacts.map(a=>a.report)).size===2);
       const pins=sites.flatMap((site,i)=>verifySnowSmallForgeJob({entry,site,artifacts:artifacts[i],readArtifact:review.readStaffedArtifact}));
       recordRole(row,pins);row.functional='sha256:'+artifacts[0].report+'#'+entry.canonicalId;approvedSnowSmallForgeRows.add(row);
+    }
+    if(registeredMountainForgeIds.has(entry.canonicalId)){
+      const {verifyReviewedRegisteredMountainForge}=await import('./reviewed-registered-mountain-forge.mjs');
+      assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
+      const pins=await verifyReviewedRegisteredMountainForge({entry,prefab,sites,artifacts:review.reviewedRegisteredMountainForgeArtifacts,readArtifact:review.readStaffedArtifact});
+      recordRole(row,pins); approvedRegisteredMountainForgeRows.add(row);row.functional='sha256:'+pins[0]+'#'+entry.canonicalId;
     }
     if(entry.canonicalId===temperateSmallForgeId){
       const {verifyReviewedTemperateSmallForge}=await import('./reviewed-temperate-small-forge-job.mjs');
