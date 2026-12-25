@@ -1547,7 +1547,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
               let signal;
               if(verified){
                 const production=await readOrdinaryProduction();
-                if(settlementClassForSite(location.scope.site)==='village'&&['r3:gatehouse:temperate:small:1','r3:gatehouse:mountain:small:1','r3:gatehouse:snow:small:1','r3:gatehouse:enchanted-forest:small:1'].some(id=>production.catalog.get(id)?.settlements?.includes('village'))){
+                if(settlementClassForSite(location.scope.site)==='village'&&['r3:gatehouse:temperate:small:1','r3:gatehouse:mountain:small:1','r3:gatehouse:snow:small:1','r3:gatehouse:enchanted-forest:small:1','r3:gatehouse:mountain:small:2'].some(id=>production.catalog.get(id)?.settlements?.includes('village'))){
                   const {openOrdinaryGatehouse,withOrdinaryGatehouseGuard}=await import('./civilization/ordinary-gatehouse.mjs');
                   const gatehouse=await openOrdinaryGatehouse(ports,location,production.catalog,localStorage);
                   owner=withOrdinaryGatehouseGuard(owner,location.scope,gatehouse);

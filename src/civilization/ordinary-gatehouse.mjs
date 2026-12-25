@@ -2,17 +2,19 @@ import {inspectCombinedVillagePlacement} from './service-placement.mjs';
 import {readVillageCohortPlacements} from './placement-stage.mjs';
 import {VILLAGE_ROAD_PAVING_ID} from './village-road.mjs';
 import {settlementClassForSite} from './settlement-identity.mjs';
-import {forestSmallGatehouseGateSource,mountainSmallGatehouseGateSource,openPlacedGatehouseGateActuator,snowSmallGatehouseGateSource,temperateSmallGatehouseGateSource} from './original-gatehouse-gate.mjs';
+import {forestSmallGatehouseGateSource,mountainSmall2GatehouseGateSource,mountainSmallGatehouseGateSource,openPlacedGatehouseGateActuator,snowSmallGatehouseGateSource,temperateSmallGatehouseGateSource} from './original-gatehouse-gate.mjs';
 import {openPlacedGatehouseGuard} from './original-gatehouse-guard.mjs';
 
-// Exact Village gatehouses by biome; each opens only in a Village of its own biome.
-const villageGatehouses=Object.freeze({temperate:temperateSmallGatehouseGateSource,mountain:mountainSmallGatehouseGateSource,snow:snowSmallGatehouseGateSource,'enchanted-forest':forestSmallGatehouseGateSource});
-export const ordinaryGatehouseIds=Object.freeze(Object.values(villageGatehouses).map(({canonicalId})=>canonicalId));
+// Exact Village gatehouses by biome; each opens only in a Village of its own biome. A biome may hold more than one exact source.
+const villageGatehouses=Object.freeze({temperate:[temperateSmallGatehouseGateSource],mountain:[mountainSmallGatehouseGateSource,mountainSmall2GatehouseGateSource],snow:[snowSmallGatehouseGateSource],'enchanted-forest':[forestSmallGatehouseGateSource]});
+export const ordinaryGatehouseIds=Object.freeze([...Object.values(villageGatehouses).map(([first])=>first),
+  ...Object.values(villageGatehouses).flatMap(rest=>rest.slice(1))].map(({canonicalId})=>canonicalId));
+const approvedSource=(catalog,biome,source)=>{const entry=catalog?.get(source.canonicalId);
+  return entry?.sourceVersion===source.sourceVersion&&entry.category==='gatehouse'&&entry.biome===biome&&
+    entry.settlements?.includes('village')&&entry.placement?.orientations?.includes(0);};
 
 export function hasApprovedOrdinaryGatehouse(catalog,biome='temperate') {
-  const source=villageGatehouses[biome],entry=source&&catalog?.get(source.canonicalId);
-  return Boolean(source)&&entry?.sourceVersion===source.sourceVersion&&entry.category==='gatehouse'&&entry.biome===biome&&
-    entry.settlements?.includes('village')&&entry.placement?.orientations?.includes(0);
+  return (villageGatehouses[biome]??[]).some(source=>approvedSource(catalog,biome,source));
 }
 
 /** Optional service of one already approved exact ordinary Temperate Village
@@ -26,8 +28,9 @@ export async function openOrdinaryGatehouse(ports,location,catalog,gateSave) {
   const placed=await inspectCombinedVillagePlacement({indexedDB:ports.indexedDB,identity:scope,isCurrent,includePaving:true});
   if(!isCurrent()||!placed.paving||placed.placementSha256!==placementSha256||placed.pavedStageSha256!==pavedStageSha256)return null;
   const plots=readVillageCohortPlacements(placed.receipt.request.evidence,placed.receipt.outcome);
-  const biome=plots?.[0]?.canonicalId.split(':')[2],source=villageGatehouses[biome];
-  if(!plots||!source||!hasApprovedOrdinaryGatehouse(catalog,biome)||plots.some(({canonicalId})=>canonicalId.split(':')[2]!==biome))return null;
+  const biome=plots?.[0]?.canonicalId.split(':')[2];
+  const source=(villageGatehouses[biome]??[]).find(s=>approvedSource(catalog,biome,s)&&plots.some(p=>p.canonicalId===s.canonicalId));
+  if(!plots||!source||plots.some(({canonicalId})=>canonicalId.split(':')[2]!==biome))return null;
   const matches=plots.filter(p=>p.canonicalId===source.canonicalId);
   if(matches.length!==1||matches[0].sourceVersion!==source.sourceVersion||matches[0].turns!==0)return null;
   const cells=roads.map(key=>typeof key==='string'&&/^-?\d+,-?\d+,-?\d+$/.test(key)?key.split(',').map(Number):[]);

@@ -35,11 +35,18 @@ export const forestSmallGatehouseGuardSource = Object.freeze({
   sourceVersion: '17049b054e307032349c88e7a715617c919778cdade5cd1aa62b60f8b08eff85',
   turns: Object.freeze([0]),
 });
+// Builder adcdef73 unified catalog, Mountain small gatehouse 2: its own guard room, gateway and guard staffing feature.
+export const mountainSmall2GatehouseGuardSource = Object.freeze({
+  canonicalId: 'r3:gatehouse:mountain:small:2',
+  sourceVersion: '50e873146f84db6bcc8048bb98197f29f7d600ab895429797f3789e4d4dcb5f1',
+  turns: Object.freeze([0]),
+});
 const guardSources = new Map([
   ['temperate', { source: temperateSmallGatehouseGuardSource, registryGeneration: 'civ-temperate-gatehouse-guard', habitat: 'meadow' }],
   ['mountain', { source: mountainSmallGatehouseGuardSource, registryGeneration: 'civ-mountain-gatehouse-guard', habitat: 'mountain' }],
   ['snow', { source: snowSmallGatehouseGuardSource, registryGeneration: 'civ-snow-gatehouse-guard', habitat: 'snow' }],
   ['enchanted-forest', { source: forestSmallGatehouseGuardSource, registryGeneration: 'civ-forest-gatehouse-guard', habitat: 'enchanted-forest' }],
+  ['mountain-small-2', { source: mountainSmall2GatehouseGuardSource, registryGeneration: 'civ-mountain-small-2-gatehouse-guard', habitat: 'mountain' }],
 ]);
 const guardFor = plot => [...guardSources].find(([, { source }]) => plot?.canonicalId === source.canonicalId);
 export const gatehouseGuardIntents = Object.freeze({ travel: Object.freeze(['walk-to-guard-room', 'return-to-gateway']),

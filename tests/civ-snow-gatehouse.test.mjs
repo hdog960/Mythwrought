@@ -179,7 +179,7 @@ test('the Snow guard walks between its gateway and guard room, holds each post, 
 
 test('only an ordinary Snow Village with the exact candidate row opens the guard; Temperate and Mountain stay as they were', async () => {
   assert.deepEqual([settlementClassForSite(site), settlementClassForSite(townSite)], ['village', 'town']);
-  assert.deepEqual(ordinaryGatehouseIds, ['r3:gatehouse:temperate:small:1', 'r3:gatehouse:mountain:small:1', 'r3:gatehouse:snow:small:1', 'r3:gatehouse:enchanted-forest:small:1']);
+  assert.deepEqual(ordinaryGatehouseIds, ['r3:gatehouse:temperate:small:1', 'r3:gatehouse:mountain:small:1', 'r3:gatehouse:snow:small:1', 'r3:gatehouse:enchanted-forest:small:1', 'r3:gatehouse:mountain:small:2']);
   assert.equal(hasApprovedOrdinaryGatehouse(catalogOf(), 'snow'), true);
   assert.equal(hasApprovedOrdinaryGatehouse(catalogOf(), 'mountain'), false);
   assert.equal(hasApprovedOrdinaryGatehouse(catalogOf(), 'temperate'), false);

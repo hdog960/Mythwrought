@@ -27,8 +27,14 @@ export const forestSmallGatehouseGateSource = Object.freeze({
   canonicalId: 'r3:gatehouse:enchanted-forest:small:1',
   sourceVersion: '17049b054e307032349c88e7a715617c919778cdade5cd1aa62b60f8b08eff85',
 });
+// Builder adcdef73 unified catalog, inspectBlueprint('r3:gatehouse:mountain:small:2'): a second Mountain small gatehouse with its own south
+// movable gate, six lanes wide, and an open north archway.
+export const mountainSmall2GatehouseGateSource = Object.freeze({
+  canonicalId: 'r3:gatehouse:mountain:small:2',
+  sourceVersion: '50e873146f84db6bcc8048bb98197f29f7d600ab895429797f3789e4d4dcb5f1',
+});
 const gateSources = [temperateSmallGatehouseGateSource, mountainSmallGatehouseGateSource, snowSmallGatehouseGateSource,
-  forestSmallGatehouseGateSource];
+  forestSmallGatehouseGateSource, mountainSmall2GatehouseGateSource];
 const isGateSource = (canonicalId, sourceVersion) =>
   gateSources.some(source => source.canonicalId === canonicalId && source.sourceVersion === sourceVersion);
 const bearings = ['north', 'east', 'south', 'west'];
