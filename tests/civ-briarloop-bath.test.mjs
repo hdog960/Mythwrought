@@ -37,7 +37,7 @@ function mounted({ missing = null } = {}) {
 test('the exact Alpha Briarloop bath derives its attendant from its own arrival vault and raised bath', () => {
   assert.equal(sha(bytes), version);
   assert.deepEqual(alphaBuildingScope.originals.find(r => r[0] === blueprint.id).slice(0, 3), [blueprint.id, version, 'alpha']);
-  assert.equal(admissions.find(r => r.canonicalId === blueprint.id), undefined, 'not cataloged');
+  assert.equal(admissions.find(r => r.canonicalId === blueprint.id)?.sourceVersion, version, 'exact original cataloged');
   assert.deepEqual(deriveBriarloopBathRoles(blueprint), { visitor: 'east-grand-raised-bath', staff: 'north-arrival-vault', occupation: 'bath-attendant' });
   assert.equal(deriveBriarloopBathRoles({ ...blueprint, id: 'r1:bathhouse:temperate:large:001' }), undefined);
   assert.equal(deriveBriarloopBathRoles({ ...blueprint, placements: blueprint.placements.filter(c => c.purpose !== 'terrace-bath-map') }), undefined);
