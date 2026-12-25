@@ -87,8 +87,24 @@ async function openBrowser() {
     }, { site: scope.site, intent, offered }, 600000),
     /** The real button, and what the game says back. */
     async ask(answer) {
-      await aid.tap({ timeout: 240000 });
-      return wait(answer => { const text = document.querySelector('#status')?.textContent; return text?.includes(answer) && text; }, answer);
+      if (answer !== 'already full') {
+        await aid.tap({ timeout: 15000 });
+        return wait(answer => { const text = document.querySelector('#status')?.textContent; return text?.includes(answer) && text; }, answer, 15000);
+      }
+      // Full-health requests are idempotent; the click can be lost during cold UI settling.
+      // Retry bounded real input only while health and the authentic ledger remain unchanged.
+      const before = await this.read(), failures = [];
+      for (let attempt = 0; attempt < 3; attempt++) {
+        assert.equal(await page.evaluate(() => window.__mythwroughtTest.mobStatus().health), 100);
+        assert.equal((await this.read()).bytes, before.bytes);
+        try {
+          await aid.tap({ timeout: 3000 });
+          const answerText = await wait(answer => { const text = document.querySelector('#status')?.textContent; return text?.includes(answer) && text; }, answer, 3000);
+          assert.equal((await this.read()).bytes, before.bytes);
+          return answerText;
+        } catch (error) { failures.push({ reason: error.message, status: await page.locator('#status').textContent() }); }
+      }
+      throw new Error('Full-health request did not return authentic refusal: ' + JSON.stringify(failures));
     },
     read: async () => {
       const [, , generation] = villageHealerHealthRecord(scope, source.biome, source.settlement ?? 'village'), bytes = await readOrdinaryServiceLedger(page, scope, generation);
@@ -185,7 +201,11 @@ try {
   const { bytes: reopened, ...recovered } = await cold.read();
   assert.equal(reopened, journal, 'The offline browser recovered a different health record');
   await cold.closeHelp();
-  await cold.stand(approach.at(-1));
+  report.cold.healthBeforeTravel = await cold.page.evaluate(() => window.__mythwroughtTest.mobStatus().health);
+  await cold.stand(approach[0]);
+  report.cold.walkedIn = 1 + await cold.walk(approach.slice(1));
+  report.cold.healthAfterTravel = await cold.page.evaluate(() => window.__mythwroughtTest.mobStatus().health);
+  await record();
   const met = await cold.meet(intents.rest[0], true);
   await cold.aid.waitFor({ timeout: 240000 });
   await cold.picture('ward-offline.png', [met.healer.actor.position[0], met.healer.actor.position[1] + 1.5, met.healer.actor.position[2]]);
