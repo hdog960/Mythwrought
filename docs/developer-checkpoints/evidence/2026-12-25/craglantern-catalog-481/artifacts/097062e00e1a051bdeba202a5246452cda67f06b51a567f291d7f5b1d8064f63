@@ -1,0 +1,245 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 167826651,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:167826651:0:-1",
+    "classification": "village",
+    "biome": "mountain",
+    "center": [
+      384,
+      17,
+      -264
+    ],
+    "radius": 16,
+    "minY": 11,
+    "maxY": 17,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      401,
+      402,
+      502,
+      504,
+      505,
+      506
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "terrainReach": 96,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r1:inn:mountain:medium:005",
+      "sourceVersion": "13634116394110ed09817e325a8559c64e508609cf0ebca5b7ee82f954544d45",
+      "role": "auxiliary",
+      "state": "native-placement",
+      "centers": 4,
+      "attempts": 844,
+      "indexedRefusals": 844,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "foundation-depth": 205,
+        "plot-surface": 638,
+        "surface-rise": 1
+      },
+      "mountedRefusals": [],
+      "institutionHillRefusals": [
+        {
+          "pose": {
+            "origin": [
+              352,
+              16,
+              -288
+            ],
+            "turns": 0
+          },
+          "reason": "not-source-owned-mountain-tree",
+          "at": [
+            405,
+            14,
+            -289
+          ]
+        }
+      ],
+      "accepted": {
+        "origin": [
+          361,
+          14,
+          -284
+        ],
+        "turns": 0,
+        "foundations": 0,
+        "stageSha256": "d92cc325f11a7cea244ecd9751c5ec0f1a8c15df946e4bc69934d9984316da72",
+        "mountedEntrances": [
+          {
+            "at": [
+              383,
+              15,
+              -283
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "occupation": "innkeeper",
+          "route": [
+            [
+              380.5,
+              15,
+              -276.5
+            ],
+            [
+              379.5,
+              15,
+              -276.5
+            ]
+          ],
+          "publicCell": [
+            379,
+            15,
+            -279
+          ],
+          "reception": {
+            "fixture": {
+              "at": [
+                18,
+                1,
+                6
+              ],
+              "asset": "pack4:059",
+              "orientation": 0,
+              "numericId": 172
+            },
+            "publicCell": [
+              18,
+              1,
+              5
+            ],
+            "route": [
+              [
+                19,
+                1,
+                7
+              ],
+              [
+                18,
+                1,
+                7
+              ]
+            ],
+            "floor": 3,
+            "verifiedMovementTicks": [
+              32,
+              32
+            ]
+          },
+          "rooms": [
+            {
+              "room": "guest-west",
+              "bed": [
+                383,
+                15,
+                -246
+              ],
+              "stance": [
+                382.5,
+                15,
+                -245.5
+              ],
+              "routePositions": 48
+            },
+            {
+              "room": "guest-midwest",
+              "bed": [
+                392,
+                15,
+                -246
+              ],
+              "stance": [
+                391.5,
+                15,
+                -245.5
+              ],
+              "routePositions": 57
+            },
+            {
+              "room": "guest-mideast",
+              "bed": [
+                402,
+                15,
+                -246
+              ],
+              "stance": [
+                401.5,
+                15,
+                -245.5
+              ],
+              "routePositions": 65
+            },
+            {
+              "room": "guest-east",
+              "bed": [
+                413,
+                15,
+                -246
+              ],
+              "stance": [
+                412.5,
+                15,
+                -245.5
+              ],
+              "routePositions": 80
+            }
+          ]
+        },
+        "institutionRoad": {
+          "end": [
+            379,
+            17,
+            -288
+          ],
+          "counts": {},
+          "course": [
+            [
+              383,
+              17,
+              -288
+            ],
+            [
+              382,
+              17,
+              -288
+            ],
+            [
+              381,
+              17,
+              -288
+            ],
+            [
+              380,
+              17,
+              -288
+            ],
+            [
+              379,
+              17,
+              -288
+            ]
+          ],
+          "retainedStart": null
+        },
+        "pavedStageSha256": "99957c10ca75451cd67f0723d990546d201263e0e49f1099c4bb446160008f49"
+      }
+    }
+  ],
+  "hearthEvidenceSha256": "6f91e3d47371254b07b486410d6900b595def7011fad563456a1f49efcf2f63e",
+  "worldMilliseconds": 9619,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 29376
+}
