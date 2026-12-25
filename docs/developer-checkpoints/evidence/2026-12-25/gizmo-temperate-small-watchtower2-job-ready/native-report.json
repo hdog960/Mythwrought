@@ -1,0 +1,843 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1417612859,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1417612859:8:13",
+    "classification": "town",
+    "biome": "temperate",
+    "center": [
+      6570,
+      5,
+      10356
+    ],
+    "radius": 30,
+    "minY": 3,
+    "maxY": 7,
+    "bearingSamples": 23,
+    "surfaceMaterials": [
+      1
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 96,
+  "townModuleProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r3:watchtower:temperate:small:2",
+      "sourceVersion": "8532e25c3bddfde459f6daf934a8ffc4f96c54c6eb925f6bcc188292ef365786",
+      "role": "watchtower-lookout",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 5,
+      "indexedRefusals": 1,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "unconnected-plot": 3,
+        "plot-surface": 1
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          6585,
+          8,
+          10313
+        ],
+        "turns": 0,
+        "foundations": 1340,
+        "stageSha256": "86706d1e4a6a430860d2c665224d51b8ac4e75fb762c384285f224846f13893b",
+        "mountedEntrances": [
+          {
+            "at": [
+              6595,
+              10,
+              10341
+            ],
+            "facing": "south",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "id": "ground-guard",
+              "accessNode": "base"
+            },
+            {
+              "id": "stair-chamber",
+              "accessNode": "step-0"
+            },
+            {
+              "id": "upper-terrace",
+              "accessNode": "lookout"
+            }
+          ],
+          "courses": [
+            {
+              "from": "entry",
+              "to": "lookout",
+              "positions": 56,
+              "movementTicks": [
+                800,
+                883
+              ]
+            }
+          ],
+          "watchtowerLookout": {
+            "source": {
+              "canonicalId": "r3:watchtower:temperate:small:2",
+              "sourceVersion": "8532e25c3bddfde459f6daf934a8ffc4f96c54c6eb925f6bcc188292ef365786",
+              "biome": "temperate",
+              "settlement": "town",
+              "turns": [
+                0
+              ],
+              "registryGeneration": "civ-temperate-small-2-watchtower-lookout"
+            },
+            "posts": {
+              "canonicalId": "r3:watchtower:temperate:small:2",
+              "room": "ground-guard",
+              "floor": "upper-terrace",
+              "post": "base",
+              "watch": "lookout",
+              "nodes": [
+                "base",
+                "step-0",
+                "step-1",
+                "step-2",
+                "step-3",
+                "step-4",
+                "step-5",
+                "step-6",
+                "step-7",
+                "step-8",
+                "landing",
+                "lookout"
+              ],
+              "stairs": 8,
+              "corner": null,
+              "cells": [
+                [
+                  10,
+                  2,
+                  4
+                ],
+                [
+                  9,
+                  2,
+                  4
+                ],
+                [
+                  8,
+                  2,
+                  4
+                ],
+                [
+                  7,
+                  2,
+                  4
+                ],
+                [
+                  6,
+                  2,
+                  4
+                ],
+                [
+                  5,
+                  2,
+                  4
+                ],
+                [
+                  4,
+                  2,
+                  4
+                ],
+                [
+                  4,
+                  2,
+                  5
+                ],
+                [
+                  4,
+                  3,
+                  6
+                ],
+                [
+                  4,
+                  4,
+                  7
+                ],
+                [
+                  4,
+                  5,
+                  8
+                ],
+                [
+                  4,
+                  6,
+                  9
+                ],
+                [
+                  4,
+                  7,
+                  10
+                ],
+                [
+                  4,
+                  8,
+                  11
+                ],
+                [
+                  4,
+                  9,
+                  12
+                ],
+                [
+                  4,
+                  10,
+                  13
+                ],
+                [
+                  5,
+                  10,
+                  13
+                ],
+                [
+                  6,
+                  10,
+                  13
+                ],
+                [
+                  7,
+                  10,
+                  13
+                ],
+                [
+                  8,
+                  10,
+                  13
+                ],
+                [
+                  9,
+                  10,
+                  13
+                ],
+                [
+                  10,
+                  10,
+                  13
+                ],
+                [
+                  10,
+                  10,
+                  12
+                ],
+                [
+                  10,
+                  10,
+                  11
+                ],
+                [
+                  10,
+                  10,
+                  10
+                ],
+                [
+                  10,
+                  10,
+                  9
+                ],
+                [
+                  10,
+                  10,
+                  8
+                ],
+                [
+                  10,
+                  10,
+                  7
+                ],
+                [
+                  10,
+                  10,
+                  6
+                ],
+                [
+                  10,
+                  10,
+                  5
+                ],
+                [
+                  10,
+                  10,
+                  4
+                ],
+                [
+                  10,
+                  10,
+                  3
+                ]
+              ]
+            },
+            "course": [
+              [
+                6595.5,
+                9.5,
+                10317.5
+              ],
+              [
+                6594.5,
+                9.5,
+                10317.5
+              ],
+              [
+                6593.5,
+                9.5,
+                10317.5
+              ],
+              [
+                6592.5,
+                9.5,
+                10317.5
+              ],
+              [
+                6591.5,
+                9.5,
+                10317.5
+              ],
+              [
+                6590.5,
+                9.5,
+                10317.5
+              ],
+              [
+                6589.5,
+                9.5,
+                10317.5
+              ],
+              [
+                6589.5,
+                10,
+                10318.5
+              ],
+              [
+                6589.5,
+                11,
+                10319.5
+              ],
+              [
+                6589.5,
+                12,
+                10320.5
+              ],
+              [
+                6589.5,
+                13,
+                10321.5
+              ],
+              [
+                6589.5,
+                14,
+                10322.5
+              ],
+              [
+                6589.5,
+                15,
+                10323.5
+              ],
+              [
+                6589.5,
+                16,
+                10324.5
+              ],
+              [
+                6589.5,
+                17,
+                10325.5
+              ],
+              [
+                6589.5,
+                18,
+                10326.5
+              ],
+              [
+                6590.5,
+                18,
+                10326.5
+              ],
+              [
+                6591.5,
+                17.5,
+                10326.5
+              ],
+              [
+                6592.5,
+                17.5,
+                10326.5
+              ],
+              [
+                6593.5,
+                17.5,
+                10326.5
+              ],
+              [
+                6594.5,
+                17.5,
+                10326.5
+              ],
+              [
+                6595.5,
+                17.5,
+                10326.5
+              ],
+              [
+                6595.5,
+                17.5,
+                10325.5
+              ],
+              [
+                6595.5,
+                17.5,
+                10324.5
+              ],
+              [
+                6595.5,
+                17.5,
+                10323.5
+              ],
+              [
+                6595.5,
+                17.5,
+                10322.5
+              ],
+              [
+                6595.5,
+                17.5,
+                10321.5
+              ],
+              [
+                6595.5,
+                17.5,
+                10320.5
+              ],
+              [
+                6595.5,
+                17.5,
+                10319.5
+              ],
+              [
+                6595.5,
+                17.5,
+                10318.5
+              ],
+              [
+                6595.5,
+                17.5,
+                10317.5
+              ],
+              [
+                6595.5,
+                17.5,
+                10316.5
+              ]
+            ],
+            "playerCourse": [
+              {
+                "x": 6595,
+                "feet": 9.5,
+                "z": 10341
+              },
+              {
+                "x": 6595,
+                "feet": 9.5,
+                "z": 10340
+              },
+              {
+                "x": 6595,
+                "feet": 9.5,
+                "z": 10339
+              },
+              {
+                "x": 6595,
+                "feet": 9.5,
+                "z": 10338
+              },
+              {
+                "x": 6595,
+                "feet": 9.5,
+                "z": 10337
+              },
+              {
+                "x": 6595,
+                "feet": 9.5,
+                "z": 10336
+              },
+              {
+                "x": 6595,
+                "feet": 9.5,
+                "z": 10335
+              },
+              {
+                "x": 6595,
+                "feet": 9.5,
+                "z": 10334
+              },
+              {
+                "x": 6595,
+                "feet": 9.5,
+                "z": 10333
+              },
+              {
+                "x": 6595,
+                "feet": 9.5,
+                "z": 10332
+              },
+              {
+                "x": 6595,
+                "feet": 9.5,
+                "z": 10331
+              },
+              {
+                "x": 6595,
+                "feet": 9.5,
+                "z": 10330
+              },
+              {
+                "x": 6595,
+                "feet": 9.5,
+                "z": 10329
+              },
+              {
+                "x": 6595,
+                "feet": 9.5,
+                "z": 10328
+              },
+              {
+                "x": 6595,
+                "feet": 9.5,
+                "z": 10327
+              },
+              {
+                "x": 6595,
+                "feet": 9.5,
+                "z": 10326
+              },
+              {
+                "x": 6595,
+                "feet": 9.5,
+                "z": 10325
+              },
+              {
+                "x": 6595,
+                "feet": 9.5,
+                "z": 10324
+              },
+              {
+                "x": 6595,
+                "feet": 9.5,
+                "z": 10323
+              },
+              {
+                "x": 6595,
+                "feet": 9.5,
+                "z": 10322
+              },
+              {
+                "x": 6595,
+                "feet": 9.5,
+                "z": 10321
+              },
+              {
+                "x": 6595,
+                "feet": 9.5,
+                "z": 10320
+              },
+              {
+                "x": 6595,
+                "feet": 9.5,
+                "z": 10319
+              },
+              {
+                "x": 6595,
+                "feet": 9.5,
+                "z": 10318
+              },
+              {
+                "x": 6595,
+                "feet": 9.5,
+                "z": 10317
+              },
+              {
+                "x": 6594,
+                "feet": 9.5,
+                "z": 10317
+              },
+              {
+                "x": 6593,
+                "feet": 9.5,
+                "z": 10317
+              },
+              {
+                "x": 6592,
+                "feet": 9.5,
+                "z": 10317
+              },
+              {
+                "x": 6591,
+                "feet": 9.5,
+                "z": 10317
+              },
+              {
+                "x": 6590,
+                "feet": 9.5,
+                "z": 10317
+              },
+              {
+                "x": 6589,
+                "feet": 9.5,
+                "z": 10317
+              },
+              {
+                "x": 6589,
+                "feet": 10,
+                "z": 10318
+              },
+              {
+                "x": 6589,
+                "feet": 11,
+                "z": 10319
+              },
+              {
+                "x": 6589,
+                "feet": 12,
+                "z": 10320
+              },
+              {
+                "x": 6589,
+                "feet": 13,
+                "z": 10321
+              },
+              {
+                "x": 6589,
+                "feet": 14,
+                "z": 10322
+              },
+              {
+                "x": 6589,
+                "feet": 15,
+                "z": 10323
+              },
+              {
+                "x": 6589,
+                "feet": 16,
+                "z": 10324
+              },
+              {
+                "x": 6589,
+                "feet": 17,
+                "z": 10325
+              },
+              {
+                "x": 6589,
+                "feet": 18,
+                "z": 10326
+              },
+              {
+                "x": 6590,
+                "feet": 18,
+                "z": 10326
+              },
+              {
+                "x": 6591,
+                "feet": 17.5,
+                "z": 10326
+              },
+              {
+                "x": 6592,
+                "feet": 17.5,
+                "z": 10326
+              },
+              {
+                "x": 6593,
+                "feet": 17.5,
+                "z": 10326
+              },
+              {
+                "x": 6594,
+                "feet": 17.5,
+                "z": 10326
+              },
+              {
+                "x": 6595,
+                "feet": 17.5,
+                "z": 10326
+              },
+              {
+                "x": 6595,
+                "feet": 17.5,
+                "z": 10325
+              },
+              {
+                "x": 6595,
+                "feet": 17.5,
+                "z": 10324
+              },
+              {
+                "x": 6595,
+                "feet": 17.5,
+                "z": 10323
+              },
+              {
+                "x": 6595,
+                "feet": 17.5,
+                "z": 10322
+              },
+              {
+                "x": 6595,
+                "feet": 17.5,
+                "z": 10321
+              },
+              {
+                "x": 6595,
+                "feet": 17.5,
+                "z": 10320
+              },
+              {
+                "x": 6595,
+                "feet": 17.5,
+                "z": 10319
+              },
+              {
+                "x": 6595,
+                "feet": 17.5,
+                "z": 10318
+              },
+              {
+                "x": 6595,
+                "feet": 17.5,
+                "z": 10317
+              },
+              {
+                "x": 6595,
+                "feet": 17.5,
+                "z": 10316
+              }
+            ]
+          }
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:1417612859:8:13",
+            "seed": 1417612859,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "town",
+          "plot": {
+            "canonicalId": "r3:watchtower:temperate:small:2",
+            "sourceVersion": "8532e25c3bddfde459f6daf934a8ffc4f96c54c6eb925f6bcc188292ef365786",
+            "origin": [
+              6585,
+              8,
+              10313
+            ],
+            "turns": 0
+          },
+          "contractSha256": "34ac722d0e78ff3cb252623c0fed978aa8d0cf54780aadbe0acf211f08c08317",
+          "placementSha256": "86706d1e4a6a430860d2c665224d51b8ac4e75fb762c384285f224846f13893b",
+          "mountedImageSha256": "675f348e68a274831a9d1fbf0ea8660bbffbde42de1accdee0e6f396c2e478de",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                6595,
+                10,
+                10341
+              ],
+              "facing": "south"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": 6595,
+              "feet": 7,
+              "z": 10346
+            },
+            "approachRoadEnd": {
+              "x": 6595,
+              "feet": 7,
+              "z": 10346
+            },
+            "course": [
+              {
+                "x": 6595,
+                "feet": 7,
+                "z": 10346
+              },
+              {
+                "x": 6595.1,
+                "feet": 7,
+                "z": 10346
+              },
+              {
+                "x": 6595.1,
+                "feet": 7,
+                "z": 10345
+              },
+              {
+                "x": 6595.1,
+                "feet": 7,
+                "z": 10344
+              },
+              {
+                "x": 6595.1,
+                "feet": 8,
+                "z": 10343
+              },
+              {
+                "x": 6595.1,
+                "feet": 9,
+                "z": 10342
+              },
+              {
+                "x": 6595.1,
+                "feet": 9.5,
+                "z": 10341
+              },
+              {
+                "x": 6595,
+                "feet": 9.5,
+                "z": 10340
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 139,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "9cb4a454f4219be3ed6d635ab1890fa69752e9c578247efffb78833cb0079054"
+        },
+        "pavedStageSha256": "9cb4a454f4219be3ed6d635ab1890fa69752e9c578247efffb78833cb0079054"
+      }
+    }
+  ],
+  "worldMilliseconds": 5077,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 11100
+}
