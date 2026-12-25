@@ -1,0 +1,124 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:180:4:-2",
+    "classification": "village",
+    "biome": "temperate",
+    "center": [
+      3398,
+      7,
+      -1084
+    ],
+    "radius": 16,
+    "minY": 5,
+    "maxY": 8,
+    "bearingSamples": 24,
+    "surfaceMaterials": [
+      1
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 112,
+  "villageModuleProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r3:lumberyard:temperate:small:1",
+      "sourceVersion": "07aaec83cf51726a04843e8712fc7bce6b9ddc815d1b047be8693603ef80ae85",
+      "role": "craft",
+      "state": "exception",
+      "centers": 16,
+      "attempts": 4,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [
+        {
+          "origin": [
+            3429,
+            7,
+            -1050
+          ],
+          "turns": 0,
+          "type": "Error",
+          "reason": "Indexed upper terrain exceeds the staging budget",
+          "sectionKey": "215,-65",
+          "renderBudget": {
+            "phase": "indexed-staging",
+            "bytes": 2585004,
+            "cap": 2097152,
+            "subphase": "dense-attributes"
+          },
+          "stack": "Error: Indexed upper terrain exceeds the staging budget\n    at Object.validateUpperFurnishings (file:///D:/Mythwrought-Local-Workforce-DOT/approved-solid-wood-457-stage/src/civilization/settlement-materializer.mjs:365:23)\n    at place (file:///D:/Mythwrought-Local-Workforce-DOT/approved-solid-wood-457-stage/src/civilization/settlement-materializer.mjs:739:12)\n    at saveNative (file:///D:/Mythwrought-Local-Workforce-DOT/approved-solid-wood-457-stage/src/civilization/settlement-materializer.mjs:753:5)\n    at stage (file:///D:/Mythwrought-Local-Workforce-DOT/approved-solid-wood-457-stage/src/civilization/settlement-materializer.mjs:787:22)\n    at Object.stageForWorld (file:///D:/Mythwrought-Local-Workforce-DOT/approved-solid-wood-457-stage/src/civilization/settlement-materializer.mjs:911:12)\n    at file:///D:/Mythwrought-Local-Workforce-DOT/approved-solid-wood-457-stage/tools/civilization/audit-original-city-service-terrain-yardbudget-trace-DOT.mjs:910:34"
+        },
+        {
+          "origin": [
+            3429,
+            7,
+            -1051
+          ],
+          "turns": 0,
+          "type": "Error",
+          "reason": "Indexed upper terrain exceeds the staging budget",
+          "sectionKey": "215,-65",
+          "renderBudget": {
+            "phase": "indexed-staging",
+            "bytes": 2469684,
+            "cap": 2097152,
+            "subphase": "dense-attributes"
+          },
+          "stack": "Error: Indexed upper terrain exceeds the staging budget\n    at Object.validateUpperFurnishings (file:///D:/Mythwrought-Local-Workforce-DOT/approved-solid-wood-457-stage/src/civilization/settlement-materializer.mjs:365:23)\n    at place (file:///D:/Mythwrought-Local-Workforce-DOT/approved-solid-wood-457-stage/src/civilization/settlement-materializer.mjs:739:12)\n    at saveNative (file:///D:/Mythwrought-Local-Workforce-DOT/approved-solid-wood-457-stage/src/civilization/settlement-materializer.mjs:753:5)\n    at stage (file:///D:/Mythwrought-Local-Workforce-DOT/approved-solid-wood-457-stage/src/civilization/settlement-materializer.mjs:787:22)\n    at Object.stageForWorld (file:///D:/Mythwrought-Local-Workforce-DOT/approved-solid-wood-457-stage/src/civilization/settlement-materializer.mjs:911:12)\n    at file:///D:/Mythwrought-Local-Workforce-DOT/approved-solid-wood-457-stage/tools/civilization/audit-original-city-service-terrain-yardbudget-trace-DOT.mjs:910:34"
+        },
+        {
+          "origin": [
+            3428,
+            7,
+            -1050
+          ],
+          "turns": 0,
+          "type": "Error",
+          "reason": "Indexed upper terrain exceeds the staging budget",
+          "sectionKey": "215,-65",
+          "renderBudget": {
+            "phase": "indexed-staging",
+            "bytes": 2567604,
+            "cap": 2097152,
+            "subphase": "dense-attributes"
+          },
+          "stack": "Error: Indexed upper terrain exceeds the staging budget\n    at Object.validateUpperFurnishings (file:///D:/Mythwrought-Local-Workforce-DOT/approved-solid-wood-457-stage/src/civilization/settlement-materializer.mjs:365:23)\n    at place (file:///D:/Mythwrought-Local-Workforce-DOT/approved-solid-wood-457-stage/src/civilization/settlement-materializer.mjs:739:12)\n    at saveNative (file:///D:/Mythwrought-Local-Workforce-DOT/approved-solid-wood-457-stage/src/civilization/settlement-materializer.mjs:753:5)\n    at stage (file:///D:/Mythwrought-Local-Workforce-DOT/approved-solid-wood-457-stage/src/civilization/settlement-materializer.mjs:787:22)\n    at Object.stageForWorld (file:///D:/Mythwrought-Local-Workforce-DOT/approved-solid-wood-457-stage/src/civilization/settlement-materializer.mjs:911:12)\n    at file:///D:/Mythwrought-Local-Workforce-DOT/approved-solid-wood-457-stage/tools/civilization/audit-original-city-service-terrain-yardbudget-trace-DOT.mjs:910:34"
+        },
+        {
+          "origin": [
+            3430,
+            7,
+            -1050
+          ],
+          "turns": 0,
+          "type": "Error",
+          "reason": "Indexed upper terrain exceeds the staging budget",
+          "sectionKey": "215,-65",
+          "renderBudget": {
+            "phase": "indexed-staging",
+            "bytes": 2756040,
+            "cap": 2097152,
+            "subphase": "dense-attributes"
+          },
+          "stack": "Error: Indexed upper terrain exceeds the staging budget\n    at Object.validateUpperFurnishings (file:///D:/Mythwrought-Local-Workforce-DOT/approved-solid-wood-457-stage/src/civilization/settlement-materializer.mjs:365:23)\n    at place (file:///D:/Mythwrought-Local-Workforce-DOT/approved-solid-wood-457-stage/src/civilization/settlement-materializer.mjs:739:12)\n    at saveNative (file:///D:/Mythwrought-Local-Workforce-DOT/approved-solid-wood-457-stage/src/civilization/settlement-materializer.mjs:753:5)\n    at stage (file:///D:/Mythwrought-Local-Workforce-DOT/approved-solid-wood-457-stage/src/civilization/settlement-materializer.mjs:787:22)\n    at Object.stageForWorld (file:///D:/Mythwrought-Local-Workforce-DOT/approved-solid-wood-457-stage/src/civilization/settlement-materializer.mjs:911:12)\n    at file:///D:/Mythwrought-Local-Workforce-DOT/approved-solid-wood-457-stage/tools/civilization/audit-original-city-service-terrain-yardbudget-trace-DOT.mjs:910:34"
+        }
+      ]
+    }
+  ],
+  "worldMilliseconds": 12596,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 17659
+}

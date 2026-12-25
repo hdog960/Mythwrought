@@ -150,7 +150,10 @@ export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, 
   // only an authenticated ground styled roof can use the existing 1.5MiB
   // styled owner ceiling. Aggregate/index/actual device upload guards stay intact.
   const authoredGround=section===0&&reuseSurfaceSource&&roof?.hasOnlyAuthoredIndexedRoof?.(cx,cz,section)===true;
-  const cpuLimit=(section>0&&reuseSurfaceSource)||authoredGround?UPPER_CPU_COMPOSITION_BYTES:UPPER_STAGE_BYTES;
+  // The stock indexed-fitting packet also owns exact placed cells on ground.
+  // Allow only the existing transient CPU scratch, not a larger retained/upload budget.
+  const authoredGroundFittings=section===0&&reuseSurfaceSource&&!!indexedFittings;
+  const cpuLimit=(section>0&&reuseSurfaceSource)||authoredGround||authoredGroundFittings?UPPER_CPU_COMPOSITION_BYTES:UPPER_STAGE_BYTES;
   const packedSources = packedOpaque ? [packedOpaque.vertices.buffer, packedOpaque.indices.buffer] : [];
   const roofNeedsIndex = roof?.chunkNeedsIndex(cx, cz, section);
   if (original.indices && (!reuseSurfaceSource || section <= 0 || !fittings.length || indexedFittings || packedOpaque || roofNeedsIndex))
