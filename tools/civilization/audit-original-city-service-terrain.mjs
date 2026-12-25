@@ -88,8 +88,9 @@ assert.ok(!reservedLotsOption || Array.isArray(reservedLots) && reservedLots.len
 const forestBathsOnly = selection.some(value => value.startsWith('--forest-baths='));
 const forestOption = selection.find(value => /^--forest-(baths|services)=/.test(value));
 const forestReport = forestOption && JSON.parse(await readFile(forestOption.slice(forestOption.indexOf('=') + 1)));
-const hearthOption = selection.find(value => /^--(?:desert-services|hearth-workplaces|city-hearth-workplaces)=/.test(value));
+const hearthOption = selection.find(value => /^--(?:desert-services|hearth-workplaces|city-hearth-workplaces|town-hearth-workplaces)=/.test(value));
 const cityHearth = hearthOption?.startsWith('--city-hearth-workplaces=');
+const townHearth=hearthOption?.startsWith('--town-hearth-workplaces=')===true;
 const hearthReportPath = hearthOption?.slice(hearthOption.indexOf('=') + 1);
 const hearthBytes = hearthReportPath && await readFile(hearthReportPath);
 const hearthReport = hearthBytes && JSON.parse(hearthReportPath.endsWith('.gz') ? gunzipSync(hearthBytes) : hearthBytes);
@@ -139,7 +140,7 @@ if(storeBank?.roadRetry){const {path,sha256,origin}=storeBank.roadRetry,raw=awai
  const old=JSON.parse(raw),row=old.results.find(r=>r.canonicalId===storeBank.source.canonicalId&&r.sourceVersion===storeBank.source.sourceVersion);
  assert.deepEqual(old.site,storeBank.site);assert.equal(old.saveUnchanged,true);assert.equal(row.state,'exception');assert.equal(row.attempts,1);
  assert.deepEqual(row.mountedRefusals,[{origin,turns:0,type:'AssertionError',reason:'Cold stock merchant entrance/road refused'}]);}
-const classification = villageInstitutionProbe || villageGeneralStoreProbe || villageModuleProbe ? 'village' : townTradeProbe || townModuleProbe || townInstitutionProbe || townShelterProbe ? 'town' :
+const classification = villageInstitutionProbe || villageGeneralStoreProbe || villageModuleProbe ? 'village' : townTradeProbe || townModuleProbe || townInstitutionProbe || townShelterProbe || townHearth ? 'town' :
   !cityHearth && (serviceReport || villageHomeOption) ? 'village' : 'city';
 const siteOption = selection.find(value => value.startsWith(forestReport ? '--forest-clearing=' :
   '--' + classification + '-site='));
@@ -203,7 +204,7 @@ assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && se
   (!minBaseYFlag || ids.length === 1 && Number.isSafeInteger(minBaseY) && minBaseY >= 4 && minBaseY <= (maxBaseY ?? 22)) &&
   (!(wideCityOption || authoredTradeOption) || classification === 'city') &&
   (!boundedFooting || wideCityOption && ids.length === 1) &&
-  (!paveWorkplaces || hearthReport && (classification === 'village' || cityHearth)) &&
+  (!paveWorkplaces || hearthReport && (classification === 'village' || cityHearth || townHearth)) && (!townHearth || ids.length===1&&ids[0].startsWith('r1:inn:mountain:')&&terrainReachFlag&&commonTurn===0) &&
   [homeOption, villageHomeOption, forestOption, hearthOption, shelterOption].filter(Boolean).length <= 1 &&
   (!retainedOption || !priorOption && (retainedWorkplace ? hearthReport : shelterReport)) &&
   (!retryModuleBatch || classification === 'city' && ids.length === 1 && !wideSurvey && !terrainReachFlag) &&

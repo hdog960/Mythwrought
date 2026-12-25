@@ -1,0 +1,119 @@
+{
+  "key": "ridgewarden",
+  "canonicalId": "r1:inn:mountain:large:001",
+  "sourceVersion": "bdb4ebdf72c5055d7bdc6772275ea4f48bb1bb6632a25ad98a4464b8ab084f3e",
+  "turns": 0,
+  "extents": {
+    "x": 25,
+    "z": 22
+  },
+  "label": "Ridgewarden Resthouse",
+  "building": "Ridgewarden Resthouse",
+  "displayName": "Ridgewarden Resthouse Innkeeper",
+  "occupation": "innkeeper",
+  "floor": 3,
+  "publicCell": [
+    11,
+    1,
+    3
+  ],
+  "route": [
+    [
+      12,
+      1,
+      5
+    ],
+    [
+      11,
+      1,
+      5
+    ]
+  ],
+  "publicShift": 0,
+  "fixture": {
+    "at": [
+      11,
+      1,
+      4
+    ],
+    "asset": "pack4:059",
+    "orientation": 0,
+    "numericId": 172
+  },
+  "intents": {
+    "travel": [
+      "walk-to-guest-reception",
+      "walk-to-arrival-hall"
+    ],
+    "rest": [
+      "staff-guest-reception",
+      "attend-arrival-hall"
+    ]
+  },
+  "rooms": [
+    {
+      "id": "west-front",
+      "label": "west front",
+      "bed": [
+        4,
+        1,
+        6
+      ],
+      "stance": [
+        3.5,
+        1,
+        6.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+    },
+    {
+      "id": "east-front",
+      "label": "east front",
+      "bed": [
+        19,
+        1,
+        6
+      ],
+      "stance": [
+        18.5,
+        1,
+        6.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+    },
+    {
+      "id": "west-back",
+      "label": "west back",
+      "bed": [
+        4,
+        1,
+        16
+      ],
+      "stance": [
+        3.5,
+        1,
+        16.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+    },
+    {
+      "id": "east-back",
+      "label": "east back",
+      "bed": [
+        19,
+        1,
+        16
+      ],
+      "stance": [
+        18.5,
+        1,
+        16.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+    }
+  ]
+}
