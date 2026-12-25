@@ -24,7 +24,7 @@ test('exact approved daily goods buy120 sell80 and stock8 only after a new compl
  assert.equal(await readReviewedGeneralStore({},null,[],null,()=>false),null);
 });
 test('Desert bookshops keep the existing bookseller stock: one travel volume for each finished workday, never a daily top-up',async()=>{
- const shops=generalStoreSources.filter(s=>s.category);assert.deepEqual(shops.map(s=>[s.canonicalId,s.category,s.occupation]),[['r2:bookshop:desert:small:01','bookshop','bookseller'],['r2:bookshop:desert:small:04','bookshop','bookseller']]);
+ const shops=generalStoreSources.filter(s=>s.category==='bookshop');assert.deepEqual(shops.map(s=>[s.canonicalId,s.category,s.occupation]),[['r2:bookshop:desert:small:01','bookshop','bookseller'],['r2:bookshop:desert:small:04','bookshop','bookseller']]);
  const existing=deliveryStockForPolicy('adventure:ad6:ochreprint-workday-v1');
  for(const s of shops){const d=deliveryStockForPolicy(s.stockPolicyRevision);assert.deepEqual(d,{...existing,canonicalId:s.canonicalId});assert.equal(d.itemId,s.itemId);
   const terms={...redwashTerms,itemId:d.itemId,merchantId:s.canonicalId,stockCapacity:8,stockPolicyRevision:s.stockPolicyRevision,stock:1,revision:0,quantity:1};

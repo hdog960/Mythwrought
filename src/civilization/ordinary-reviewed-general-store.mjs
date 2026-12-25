@@ -65,7 +65,7 @@ export async function openReviewedGeneralStore(ports,receipts,{roads,catalog}){
  const [worker]=await openVillageWorkplaces({...ports,isCurrent},receipts,{biome:source.biome,contracts:[role]});
  if(!worker||!isCurrent())return null;
  const delivery=deliveryStockForPolicy(source.stockPolicyRevision);
- if(delivery?.canonicalId!==source.canonicalId||delivery.itemId!==source.itemId||delivery.capacity!==8||(delivery.dailyTopUp===true)!==(source.dailyTopUp??true))return null;
+ if(delivery?.canonicalId!==source.canonicalId||delivery.itemId!==source.itemId||delivery.capacity!==8||(delivery.dailyTopUp===true)!==(source.dailyTopUp??!source.finiteDelivery))return null;
  const venue=await openWorkdaySettlementCommerce({...ports,isCurrent},receipts,worker,{label:source.building,terms:{...redwashTerms,itemId:delivery.itemId,merchantId:source.canonicalId,
    placementVersion:source.sourceVersion,catalogRevision:'civ:'+source.key+':wares-v1',valuationRevision:'adventure:ad5:'+source.key+'-v1',
    stockPolicyRevision:source.stockPolicyRevision,stockCapacity:8,stock:0}});

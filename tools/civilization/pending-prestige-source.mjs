@@ -198,7 +198,7 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
     // Exact creator-reviewed small general stores: source-owned fixture choices
     // and declared role only. Native placement, paid workday and owner review
     // remain independent; no candidate approval can be inferred here.
-    if(['general-store','bookshop'].includes(category)&&!fixture&&ordinaryClasses.includes('village')){
+    if(['general-store','bookshop','tailor'].includes(category)&&!fixture&&ordinaryClasses.includes('village')){
       const {generalStoreSources,prepareReviewedGeneralStore,reviewedGeneralStorePlacement}=await import('../../src/civilization/original-general-store.mjs');
       const source=generalStoreSources.find(s=>s.canonicalId===canonicalId);
       if(source){

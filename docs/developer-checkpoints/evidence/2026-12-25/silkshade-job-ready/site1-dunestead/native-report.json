@@ -1,0 +1,566 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 167826651,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:167826651:-4:0",
+    "classification": "village",
+    "biome": "desert",
+    "center": [
+      -2701,
+      12,
+      402
+    ],
+    "radius": 16,
+    "minY": 8,
+    "maxY": 12,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      257,
+      258,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 48,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r2:tailor:desert:small:03",
+      "sourceVersion": "0ce64d70469ee9e91fa46ce10917c7cbf31e6a18687252b97f840f0559bf8c51",
+      "role": "commerce",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 4,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          -2733,
+          13,
+          380
+        ],
+        "turns": 0,
+        "foundations": 669,
+        "stageSha256": "940c76577b4d28819719bd306005056b5198e96a6429be43b268d73bdaa3250b",
+        "mountedEntrances": [
+          {
+            "at": [
+              -2719,
+              15,
+              383
+            ],
+            "facing": "north",
+            "road": true
+          },
+          {
+            "at": [
+              -2718,
+              15,
+              383
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "role": "tailor",
+          "nativeWorkday": {
+            "route": [
+              [
+                -2723.5,
+                15,
+                394.5
+              ],
+              [
+                -2724.5,
+                15,
+                394.5
+              ],
+              [
+                -2724.5,
+                15,
+                393.5
+              ],
+              [
+                -2724.5,
+                15,
+                392.5
+              ],
+              [
+                -2724.5,
+                15,
+                391.5
+              ],
+              [
+                -2724.5,
+                15,
+                390.5
+              ],
+              [
+                -2724.5,
+                15,
+                389.5
+              ],
+              [
+                -2724.5,
+                15,
+                388.5
+              ],
+              [
+                -2725.5,
+                15,
+                388.5
+              ],
+              [
+                -2726.5,
+                15,
+                388.5
+              ],
+              [
+                -2727.5,
+                15,
+                388.5
+              ],
+              [
+                -2727.5,
+                15,
+                387.5
+              ],
+              [
+                -2727.5,
+                15,
+                386.5
+              ]
+            ],
+            "publicCell": [
+              -2726,
+              15,
+              386
+            ],
+            "fixtures": [
+              {
+                "at": [
+                  6,
+                  2,
+                  6
+                ],
+                "asset": "pack5:086",
+                "variant": "ledger-service",
+                "orientation": 3,
+                "authoredUse": "service-counter"
+              },
+              {
+                "at": [
+                  17,
+                  2,
+                  8
+                ],
+                "asset": "pack5:087",
+                "variant": "stepped-market-tray",
+                "orientation": 1,
+                "authoredUse": "garment-display"
+              },
+              {
+                "at": [
+                  25,
+                  2,
+                  33
+                ],
+                "asset": "pack5:087",
+                "variant": "stepped-market-tray",
+                "orientation": 3,
+                "authoredUse": "cloth-display"
+              },
+              {
+                "at": [
+                  10,
+                  2,
+                  14
+                ],
+                "asset": "pack4:059",
+                "numericId": 172,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  20,
+                  2,
+                  25
+                ],
+                "asset": "pack4:058",
+                "numericId": 171,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  32,
+                  2,
+                  35
+                ],
+                "asset": "pack4:057",
+                "numericId": 170,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  12,
+                  2,
+                  5
+                ],
+                "asset": "pack4:035",
+                "numericId": 165,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  6,
+                  2,
+                  22
+                ],
+                "asset": "pack4:035",
+                "numericId": 165,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  15,
+                  2,
+                  25
+                ],
+                "asset": "pack4:035",
+                "numericId": 165,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  30,
+                  2,
+                  30
+                ],
+                "asset": "pack4:035",
+                "numericId": 165,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  14,
+                  2,
+                  3
+                ],
+                "asset": "pack2:020",
+                "numericId": 67,
+                "orientation": 0,
+                "pack2": true,
+                "open": true
+              },
+              {
+                "at": [
+                  14,
+                  3,
+                  3
+                ],
+                "asset": "pack2:020",
+                "numericId": 67,
+                "orientation": 0,
+                "pack2": true,
+                "open": true
+              },
+              {
+                "at": [
+                  15,
+                  2,
+                  3
+                ],
+                "asset": "pack2:020",
+                "numericId": 67,
+                "orientation": 0,
+                "pack2": true,
+                "open": true
+              },
+              {
+                "at": [
+                  15,
+                  3,
+                  3
+                ],
+                "asset": "pack2:020",
+                "numericId": 67,
+                "orientation": 0,
+                "pack2": true,
+                "open": true
+              }
+            ],
+            "sourceOwnedUpper": [],
+            "lanternMoves": [],
+            "lanternSupports": []
+          },
+          "publicCourse": {
+            "forward": {
+              "ok": true,
+              "frames": 175,
+              "reached": 13,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 176,
+              "reached": 13,
+              "reason": null
+            },
+            "course": [
+              {
+                "x": -2718.925,
+                "feet": 15,
+                "z": 383
+              },
+              {
+                "x": -2718.925,
+                "feet": 15,
+                "z": 384
+              },
+              {
+                "x": -2718.925,
+                "feet": 15,
+                "z": 385
+              },
+              {
+                "x": -2719,
+                "feet": 15,
+                "z": 386
+              },
+              {
+                "x": -2719,
+                "feet": 15,
+                "z": 387
+              },
+              {
+                "x": -2720,
+                "feet": 15,
+                "z": 387
+              },
+              {
+                "x": -2721,
+                "feet": 15,
+                "z": 387
+              },
+              {
+                "x": -2722,
+                "feet": 15,
+                "z": 387
+              },
+              {
+                "x": -2723,
+                "feet": 15,
+                "z": 387
+              },
+              {
+                "x": -2724,
+                "feet": 15,
+                "z": 387
+              },
+              {
+                "x": -2725,
+                "feet": 15,
+                "z": 387
+              },
+              {
+                "x": -2726,
+                "feet": 15,
+                "z": 387
+              },
+              {
+                "x": -2726,
+                "feet": 15,
+                "z": 386
+              }
+            ]
+          },
+          "pairedPublicCourses": [
+            {
+              "forward": {
+                "ok": true,
+                "frames": 175,
+                "reached": 13,
+                "reason": null
+              },
+              "reverse": {
+                "ok": true,
+                "frames": 176,
+                "reached": 13,
+                "reason": null
+              },
+              "course": [
+                {
+                  "x": -2718.925,
+                  "feet": 15,
+                  "z": 383
+                },
+                {
+                  "x": -2718.925,
+                  "feet": 15,
+                  "z": 384
+                },
+                {
+                  "x": -2718.925,
+                  "feet": 15,
+                  "z": 385
+                },
+                {
+                  "x": -2719,
+                  "feet": 15,
+                  "z": 386
+                },
+                {
+                  "x": -2719,
+                  "feet": 15,
+                  "z": 387
+                },
+                {
+                  "x": -2720,
+                  "feet": 15,
+                  "z": 387
+                },
+                {
+                  "x": -2721,
+                  "feet": 15,
+                  "z": 387
+                },
+                {
+                  "x": -2722,
+                  "feet": 15,
+                  "z": 387
+                },
+                {
+                  "x": -2723,
+                  "feet": 15,
+                  "z": 387
+                },
+                {
+                  "x": -2724,
+                  "feet": 15,
+                  "z": 387
+                },
+                {
+                  "x": -2725,
+                  "feet": 15,
+                  "z": 387
+                },
+                {
+                  "x": -2726,
+                  "feet": 15,
+                  "z": 387
+                },
+                {
+                  "x": -2726,
+                  "feet": 15,
+                  "z": 386
+                }
+              ]
+            },
+            {
+              "forward": {
+                "ok": true,
+                "frames": 189,
+                "reached": 14,
+                "reason": null
+              },
+              "reverse": {
+                "ok": true,
+                "frames": 190,
+                "reached": 14,
+                "reason": null
+              },
+              "course": [
+                {
+                  "x": -2717.925,
+                  "feet": 15,
+                  "z": 383
+                },
+                {
+                  "x": -2717.925,
+                  "feet": 15,
+                  "z": 384
+                },
+                {
+                  "x": -2717.925,
+                  "feet": 15,
+                  "z": 385
+                },
+                {
+                  "x": -2718,
+                  "feet": 15,
+                  "z": 386
+                },
+                {
+                  "x": -2718,
+                  "feet": 15,
+                  "z": 387
+                },
+                {
+                  "x": -2719,
+                  "feet": 15,
+                  "z": 387
+                },
+                {
+                  "x": -2720,
+                  "feet": 15,
+                  "z": 387
+                },
+                {
+                  "x": -2721,
+                  "feet": 15,
+                  "z": 387
+                },
+                {
+                  "x": -2722,
+                  "feet": 15,
+                  "z": 387
+                },
+                {
+                  "x": -2723,
+                  "feet": 15,
+                  "z": 387
+                },
+                {
+                  "x": -2724,
+                  "feet": 15,
+                  "z": 387
+                },
+                {
+                  "x": -2725,
+                  "feet": 15,
+                  "z": 387
+                },
+                {
+                  "x": -2726,
+                  "feet": 15,
+                  "z": 387
+                },
+                {
+                  "x": -2726,
+                  "feet": 15,
+                  "z": 386
+                }
+              ]
+            }
+          ]
+        },
+        "pavedStageSha256": "d9fabc23bae3fc55730cfc3bf23d6ec2c0e2a4283b6f530245354a0acfc87086"
+      }
+    }
+  ],
+  "worldMilliseconds": 6774,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 10299
+}

@@ -1,0 +1,65 @@
+{
+  "source": "r2:tailor:desert:small:03",
+  "version": "0ce64d70469ee9e91fa46ce10917c7cbf31e6a18687252b97f840f0559bf8c51",
+  "building": "Silkshade Bent-Ribbon Drapery",
+  "role": "tailor",
+  "ware": {
+    "item": "artifice:material:sandhem-finished-robe",
+    "policy": "adventure:ad6:silkshade-workday-v1",
+    "buy": 120,
+    "sell": 80,
+    "capacity": 8,
+    "rule": "one per completed workday, eight in all"
+  },
+  "placementContractSha256": "c085a0fb907ea15cca4484818f8298fc9a79917f18fea7caf49e8c0478a355ae",
+  "manifestSha256": "e656317aeb33b624b8867fb65cf1f5af49bc763d1078e1938857593d59bebc7a",
+  "verifiedFunctional": true,
+  "admitted": false,
+  "candidateOnly": true,
+  "ordinarySitesVerified": 2,
+  "catalogSitesRequired": 2,
+  "sites": [
+    {
+      "scope": {
+        "site": "civ:surface-v1:167826651:-4:0",
+        "seed": 167826651,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "origin": [
+        -2733,
+        13,
+        380
+      ],
+      "settlement": "Dunestead",
+      "reportSha256": "1dd44e96855b011ba2d36dda58e138b8f04f4009360d229bb469e950a8881eb0",
+      "nativeReportSha256": "2045dc6b6f48e10e6d25e522e57a2a8c2c45902b049283d4ae8303b727b21721",
+      "pairSha256": "c57429a1b0a0761ee538e60310523c7f9be8008b0149158fd5208024267f1886",
+      "placementSha256": "940c76577b4d28819719bd306005056b5198e96a6429be43b268d73bdaa3250b",
+      "pavingSha256": "d9fabc23bae3fc55730cfc3bf23d6ec2c0e2a4283b6f530245354a0acfc87086",
+      "ledgerSha256": "6741c50f1666d3d7ad7b9f76fea8f8b1e85ffd7ecd21c0f7198f98631b91e9d4",
+      "workdaySha256": "22f632194e0ff5e60ce940725ea56327613e04a2ee85db7e9b6a2d16387afbb4",
+      "wallSeconds": 141
+    },
+    {
+      "scope": {
+        "site": "civ:surface-v1:1417612859:9:-11",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "origin": [
+        7276,
+        12,
+        -8172
+      ],
+      "settlement": "Ochrehollow",
+      "reportSha256": "6a05c08e4eb1caed00e0608a04910056fce696473515bf49fed19259d33bf858",
+      "nativeReportSha256": "a9c828b7a15b16541037531df20a9c8ba1c279a25d1281cf57b35ba28bd6e89f",
+      "pairSha256": "8184a82646dab40a30655fd04733bb26fae5be2603a5ae3330406140629f1612",
+      "placementSha256": "45d42ddbd80af5b38929f3cd753e2ae9bb21ee51d18522215c83c27f18680da1",
+      "pavingSha256": "14c2f856ba972183be84185fe9c613db449883c624dac2abea53e4850a84aa6f",
+      "ledgerSha256": "5e49bed7cc54df507ec37da765c01a02090d75ea46bada8a9a8c7edd01f6ad20",
+      "workdaySha256": "0fa2dfff2aa0c2d4c5c3ecbf34805ae4872db946144abf7932cdb03557fef185",
+      "wallSeconds": 153
+    }
+  ]
+}

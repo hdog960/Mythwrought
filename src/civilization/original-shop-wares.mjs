@@ -50,6 +50,12 @@ export const reviewedGeneralStoreWares=Object.freeze([
  Object.freeze({canonicalId:'r2:general-store:desert:small:01',policy:'adventure:ad6:sunveil-exchange-daily-v1',item:sunbarterWesternProduceWare.item,capacity:8,dailyTopUp:true}),
  Object.freeze({canonicalId:'r2:general-store:desert:small:02',policy:'adventure:ad6:dunequill-split-souk-daily-v1',item:sunbarterWesternProduceWare.item,capacity:8,dailyTopUp:true})
 ]);
+// Sandhem's robe is the one approved tailor's ware. A smaller desert tailor sells that same item on Sandhem's
+// finite rule (one robe per completed workday, eight in all) under its own merchant policy.
+const sandhemFinishedRobe = Object.freeze({ id: 'artifice:material:sandhem-finished-robe', name: 'Sandhem Finished Robe', stackMax: 16 });
+export const reviewedTailorWares = Object.freeze([
+  Object.freeze({ canonicalId: 'r2:tailor:desert:small:03', policy: 'adventure:ad6:silkshade-workday-v1', item: sandhemFinishedRobe, capacity: 8 }),
+]);
 // Each original shop or stall owns its workday stock. Every Desert bookshop sells the travel volume.
 export const originalShopWares = Object.freeze([
   Object.freeze({ canonicalId: 'r2:bookshop:desert:medium:04', policy: 'adventure:ad6:ochreprint-workday-v1',
@@ -67,11 +73,12 @@ export const originalShopWares = Object.freeze([
   Object.freeze({ canonicalId: 'r2:butcher:desert:large:03', policy: 'adventure:ad6:carmineford-workday-v1',
     item: Object.freeze({ id: 'artifice:material:salted-provisions', name: 'Salted Provisions', stackMax: 16 }), capacity: 8 }),
   Object.freeze({ canonicalId: 'r2:tailor:desert:large:03', policy: 'adventure:ad6:sandhem-workday-v1',
-    item: Object.freeze({ id: 'artifice:material:sandhem-finished-robe', name: 'Sandhem Finished Robe', stackMax: 16 }), capacity: 8 }),
+    item: sandhemFinishedRobe, capacity: 8 }),
   sunbarterWesternProduceWare,
   switchbackCliffOreWare,
   switchbackCliffWoolWare,
   switchbackMountainProvisionsWare,
   ...fourWindsWares,
   ...reviewedGeneralStoreWares,
+  ...reviewedTailorWares,
 ]);
