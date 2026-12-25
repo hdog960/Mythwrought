@@ -28,3 +28,12 @@ test('actual full backed floor supports genuine Manual14 bench; ordinary thin/wr
  assert(recovered.layer.get(bench));assert.deepEqual(reopened.snapshot(),saves[0]);world.manual14Layer=recovered.layer;
  assert.equal(reopened.remove(floor),false);idBelow=1;assert.equal(reopened.structuralFloorBackingAt(floor),false);
 });
+test('a floor-standing shop fixture rests on the backed floor only, holds it in place, and restores after it',()=>{
+ let idBelow=stone;const world={seed:61,get(x,y,z){return x>=4&&x<=5&&y===0&&z===4?idBelow:0;}},layer=createPack5ConstructionLayer(world),shelf=['pack5:087',bench,3,'curio-arcade-stack'];
+ assert(!layer.place(...shelf).ok);assert(layer.place(id,floor,0,'moonwoven-glaze').ok===false);
+ idBelow=1;assert(layer.place(id,floor,0,'moonwoven-glaze').ok);assert(!layer.place(...shelf).ok);assert(layer.remove(floor));
+ idBelow=stone;assert(layer.place(id,floor,0,variant).ok);assert(layer.place(...shelf).ok);assert.equal(layer.remove(floor),false);
+ const saved=layer.snapshot(),reopened=createPack5ConstructionLayer(world);assert(reopened.restore(saved));assert.deepEqual(reopened.snapshot(),saved);
+ assert(reopened.remove(bench));assert(reopened.remove(floor));
+ idBelow=1;assert.throws(()=>createPack5ConstructionLayer(world).restore(saved),/Missing world attachment/);
+});

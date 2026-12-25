@@ -117,7 +117,9 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
   const supportsFor=(into,descriptor,anchor,rotation,parts)=>{
     const need=attachmentCells(descriptor,anchor,rotation,parts);
     if(need.some(cell=>world.ownsForgottenDepthsConstructionCell?.(...cell)))return false;
-    const supported=cell=>isSandstoneFloor(descriptor.symbolicId,descriptor.variant)?withinHost(cell)&&actualWindSandstone(world,cell):supportSolid(cell);
+    // The reviewed backed floor is a full real cube over its own sandstone, so a floor-standing fixture may rest on it.
+    const supported=cell=>isSandstoneFloor(descriptor.symbolicId,descriptor.variant)?withinHost(cell)&&actualWindSandstone(world,cell):
+      supportSolid(cell)||descriptor.attachment==='floor'&&structuralFloorBackingAt(into,world,cell);
     for(const cell of need)into.setSupport(cell,supported(cell));
     return need.every(supported);
   };
@@ -182,6 +184,7 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
     remove(cell){
       const record=fixture.cell(cell);if(!record)return false;
       if((firedBrickBackingAt(fixture,cell)||structuralFloorBackingAt(fixture,world,cell))&&world.manual14Layer?.supportsLegacyCell?.(cell))return false;
+      if(structuralFloorBackingAt(fixture,world,cell)&&api.supportsLegacyCell(cell))return false;
       const prior=record.anchor[1]>=UPPER_MIN_Y?record:null;
       const removed=fixture.remove(cell);
       if(removed)fixtureChanged();
@@ -327,7 +330,9 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
             backing:cell=>firedBrickBackingAt(replacement,cell)||structuralFloorBackingAt(replacement,world,cell)});
           world.manual14Layer=restoredManual14.layer;
         }
-        for(const row of snapshot.entries)if(!mountManual14||!coupledBackingRow(row))placeRow(row);
+        const mountedFirst=row=>mountManual14?coupledBackingRow(row):isSandstoneFloor(row?.[3],row?.[5]);
+        if(!mountManual14)for(const row of snapshot.entries)if(mountedFirst(row))placeRow(row);
+        for(const row of snapshot.entries)if(!mountedFirst(row))placeRow(row);
         for(const row of readRows())if((row.symbolicId===PACK5_FIRED_BRICK||isSandstoneFloor(row.symbolicId,row.variant))&&
           world.manual14Layer?.supportsLegacyCell?.(row.anchor)&&!firedBrickBackingAt(replacement,row.anchor)&&!structuralFloorBackingAt(replacement,world,row.anchor))
           throw Error('The saved masonry supports a mounted Pack 1/4 object');

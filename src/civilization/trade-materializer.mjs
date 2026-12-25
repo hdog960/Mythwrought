@@ -94,6 +94,7 @@ export function placeVillageTrade(world, { manual14, pack3, pack5, registerUpper
     requirePlacement(world.set(...at,BLOCK.WOOD),'Original lantern wood support refused');registerUpperTradeCell?.(...at);}
   const sunveilFloor=readPreparedSunveilStructuralFloor(blueprint,plan.sourceVersion);
   requirePlacement(!requiresSunveilStaging(blueprint)||sunveilFloor,'Unverified Sunveil structural-floor ordering');
+  const structuralFloor=sunveilFloor??(general?.structuralFloor&&new Set(general.structuralFloor.map(at=>at.join(','))));
   const choices = general?general.choices:blueprint.category === 'butcher' ? readOriginalButcherFixtures(blueprint) :
     blueprint.category === 'market-square' ? readOriginalMarketFixtures(blueprint, cell => cell.physicalVariant === undefined) :
     blueprint.category === 'theater' ? readPreparedInactiveTheaterFixtures(blueprint, plan.sourceVersion) : null;
@@ -132,7 +133,7 @@ export function placeVillageTrade(world, { manual14, pack3, pack5, registerUpper
     else {
       requirePlacement(shape.sourcePack === 5, 'Unknown service material owner for ' + material);
       const row={ at, material, orientation:shape.orientation, variant:shape.variant };
-      if(sunveilFloor?.has(key)){
+      if(structuralFloor?.has(key)){
         requirePlacement(material==='pack5:081'&&variant==='moonwoven-glaze-sandstone-backed','Foreign Sunveil structural floor');
         structuralFloors.push(row);
       }else furnishings.push(row);
@@ -142,8 +143,8 @@ export function placeVillageTrade(world, { manual14, pack3, pack5, registerUpper
     requirePlacement(pack3, 'Trade roof requires its Pack 3 construction owner');
     requireFittedConstruction(pack3.placeMany(withVerifiedClearance(roofs, cleared), { allowAuthoredRoofs: roofs.some(row => row.authoredRoof), allowCleared: Boolean(cleared?.size) }));
   }
-  if(sunveilFloor){
-    requirePlacement(structuralFloors.length===sunveilFloor.size,'Missing authenticated Sunveil structural floor');
+  if(structuralFloor){
+    requirePlacement(structuralFloors.length===structuralFloor.size,'Missing authenticated Sunveil structural floor');
     for(const {at,material,orientation,variant} of structuralFloors){
       const placed=pack5.layer.place(material,at,orientation,variant);
       requirePlacement(placed.ok,placed.reason);

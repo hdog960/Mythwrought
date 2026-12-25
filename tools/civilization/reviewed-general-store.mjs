@@ -9,6 +9,19 @@ export async function verifyReviewedGeneralStore({entry,prefab,sites,artifacts,r
  const source=generalStoreSources.find(s=>s.canonicalId===entry.canonicalId&&s.sourceVersion===entry.sourceVersion);assert(source);assert.deepEqual([entry.biome,entry.role,entry.classes],[source.biome,'shopkeeper',['village']]);assert.equal(hash(entry.placement),source.placementSha256);
  assert.equal(prefab.subject.role,'shopkeeper');assert.equal(prefab.evidence.authoredRole.artifactSha256,source.sourceVersion);
  assert(sites.length===2&&new Set(sites.map(s=>s.scope.seed)).size===2&&artifacts?.length===2);
+ const result=await verifyStoreSites({source,sites,artifacts,readArtifact});
+ assert(result.length===8||source.paired&&["cragberry-east-gate","maplebrook-crossway"].includes(source.key)&&result.length===12);return result;
+}
+/** The same checks for one installed site: job readiness only. It approves no catalog entry; that still takes both sites above. */
+export async function verifyReviewedGeneralStoreJob({canonicalId,sourceVersion,site,artifact,readArtifact}){
+ const source=generalStoreSources.find(s=>s.canonicalId===canonicalId&&s.sourceVersion===sourceVersion);assert(source);
+ return verifyStoreSites({source,sites:[site],artifacts:[artifact],readArtifact});
+}
+/** The wing one standing customer can see whole: a compact store counts in full, Dunequill by its west reception front. */
+export const storefrontRows=(source,bp)=>source.key==='dunequill-split-souk'?bp.voxels.filter(p=>p.x<=Math.floor(source.extents.x/3)):bp.voxels;
+// Original goods stands beyond the counter and shelves, checked in the warm and the cold world.
+const storageRoles={'maplebrook-crossway':['storage'],'dunequill-split-souk':['display-table','display-crate','dispatch-crate'],'sunveil-exchange':[undefined]};
+async function verifyStoreSites({source,sites,artifacts,readArtifact}){
  const read=async k=>{assert.match(k??'',pin);const b=await readArtifact(k);assert(b&&sha(b)===k,'wrong merchant evidence '+k);return Buffer.from(b);},open=async k=>JSON.parse(await read(k));
  const bp=await open(source.sourceVersion),prepared=await prepareReviewedGeneralStore(bp,source.sourceVersion);assert(prepared);const role=prepared.role,result=[];
  for(const site of sites){
@@ -36,9 +49,9 @@ export async function verifyReviewedGeneralStore({entry,prefab,sites,artifacts,r
   assert.deepEqual(r.held,{receipt:{placementSha256:s.placementSha256,pavedStageSha256:s.pavingSha256,plots:[plot]},physical:R.road.map(()=>71),fixtures,owners:{base:hash(baseCanonical(R.staged.base[0])),...Object.fromEntries(Object.entries(R.staged).filter(([k])=>k!=='base').map(([k,v])=>[k,hash(v)]))}});
   // Exact source storage is part of the original shopkeeper contract, not a
   // generic visual claim. Retain physical contacts in warm and cold receipts.
-  if(source.key==='maplebrook-crossway'){
-    const storage=bp.voxels.filter(v=>v.kind==='fixture'&&v.role==='storage'&&v.material==='pack4:057').map(v=>({at:offset([v.x,v.y,v.z]),numericId:170,orientation:0}));
-    assert.equal(storage.length,3);assert.deepEqual(r.storageWarm,storage);assert.deepEqual(r.storageCold,storage);
+  if(storageRoles[source.key]){
+    const storage=bp.voxels.filter(v=>['pack4:057','pack4:059'].includes(v.material)&&storageRoles[source.key].includes(v.role)).map(v=>({at:offset([v.x,v.y,v.z]),numericId:v.material==='pack4:057'?170:172,orientation:0}));
+    assert.equal(storage.length,source.key==='sunveil-exchange'?4:3);assert.deepEqual(r.storageWarm,storage);assert.deepEqual(r.storageCold,storage);
   }
   function worker(w){assert.equal(w.id,workerId);assert.deepEqual([w.registrationRevision,w.placementRevision,w.intent,w.actor?.grounded],[1,1,role.intents.rest[0],true]);assert(w.completedCycles>=1&&Math.hypot(w.actor.position[0]-station[0],w.actor.position[2]-station[2])<=.18&&Math.abs(w.actor.position[1]-station[1])<=.025);}
   function customer(p){assert(p.onGround&&!p.creative&&p.seed===scope.seed&&Math.floor(p.x)===counter[0]&&Math.floor(p.z)===counter[2]&&Math.abs(p.feet-counter[1])<=.025);}
@@ -67,7 +80,7 @@ export async function verifyReviewedGeneralStore({entry,prefab,sites,artifacts,r
     assert([view.ineligible,view.missing,view.pending,view.notDrawn].every(a=>Array.isArray(a)&&a.length===0));assert.deepEqual([...new Set([...view.expected,...view.offscreen])].sort(),keys);
     result.push(a.facadeReportSha256,a.frontSha256);
   }else{
-    const front=r.frontage;assert.equal(front.sha256,a.frontSha256);const keys=[...new Set(bp.voxels.map(v=>physicalRegionAt(plot.origin[0]+v.x,plot.origin[1]+v.y,plot.origin[2]+v.z).key))].sort();assert.deepEqual(front.required,keys);assert(front.witness.ready&&front.witness.n>=4&&!front.witness.missing.length&&!front.witness.pending.length&&!front.witness.faults.length);
+    const front=r.frontage;assert.equal(front.sha256,a.frontSha256);const keys=[...new Set(storefrontRows(source,bp).map(v=>physicalRegionAt(plot.origin[0]+v.x,plot.origin[1]+v.y,plot.origin[2]+v.z).key))].sort();assert.deepEqual(front.required,keys);assert(front.witness.ready&&front.witness.n>=4&&!front.witness.missing.length&&!front.witness.pending.length&&!front.witness.faults.length);
   }
   await read(a.frontSha256);await read(a.counterSha256);await read(a.coldCounterSha256);
   const audit=await open(a.coldAuditSha256);
@@ -82,5 +95,5 @@ export async function verifyReviewedGeneralStore({entry,prefab,sites,artifacts,r
   }else checkKnownColdCustody(r.custody,audit);
   result.push(reportPin,a.ledgerSha256,a.workdaysSha256,a.coldAuditSha256);
  }
- assert.equal(new Set(result).size,result.length);assert(result.length===8||source.paired&&["cragberry-east-gate","maplebrook-crossway"].includes(source.key)&&result.length===12);return result;
+ assert.equal(new Set(result).size,result.length);return result;
 }

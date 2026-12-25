@@ -1,0 +1,395 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1467945716,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1467945716:4:-2",
+    "classification": "village",
+    "biome": "desert",
+    "center": [
+      3428,
+      9,
+      -1248
+    ],
+    "radius": 16,
+    "minY": 5,
+    "maxY": 9,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      257,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 64,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r2:general-store:desert:small:01",
+      "sourceVersion": "7662f505a67824e74f2f6791c9ad0e51476e2b41388965496142e71817de49db",
+      "role": "commerce",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 4,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          3423,
+          9,
+          -1233
+        ],
+        "turns": 0,
+        "foundations": 196,
+        "stageSha256": "d88b38b6bcdf73786a6403891ecc0e259629de7b2abfe5ebb0d85f45e1fb5f92",
+        "mountedEntrances": [
+          {
+            "at": [
+              3429,
+              11,
+              -1233
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "role": "shopkeeper",
+          "nativeWorkday": {
+            "route": [
+              [
+                3430.5,
+                11,
+                -1221.5
+              ],
+              [
+                3430.5,
+                11,
+                -1222.5
+              ],
+              [
+                3431.5,
+                11,
+                -1222.5
+              ],
+              [
+                3431.5,
+                11,
+                -1223.5
+              ],
+              [
+                3431.5,
+                11,
+                -1224.5
+              ],
+              [
+                3431.5,
+                11,
+                -1225.5
+              ],
+              [
+                3431.5,
+                11,
+                -1226.5
+              ],
+              [
+                3431.5,
+                11,
+                -1227.5
+              ],
+              [
+                3431.5,
+                11,
+                -1228.5
+              ]
+            ],
+            "publicCell": [
+              3431,
+              11,
+              -1231
+            ],
+            "fixtures": [
+              {
+                "at": [
+                  8,
+                  2,
+                  3
+                ],
+                "asset": "pack5:086",
+                "variant": "festival-fascia",
+                "orientation": 2,
+                "authoredUse": "service-counter"
+              },
+              {
+                "at": [
+                  9,
+                  2,
+                  3
+                ],
+                "asset": "pack5:086",
+                "variant": "festival-curio-stack",
+                "orientation": 2,
+                "authoredUse": "service-counter"
+              },
+              {
+                "at": [
+                  2,
+                  2,
+                  3
+                ],
+                "asset": "pack5:087",
+                "variant": "curio-arcade-stack",
+                "orientation": 3,
+                "authoredUse": "display-shelves"
+              },
+              {
+                "at": [
+                  2,
+                  2,
+                  5
+                ],
+                "asset": "pack5:087",
+                "variant": "curio-arcade-stack",
+                "orientation": 3,
+                "authoredUse": "display-shelves"
+              },
+              {
+                "at": [
+                  9,
+                  2,
+                  5
+                ],
+                "asset": "pack5:087",
+                "variant": "curio-arcade-stack",
+                "orientation": 1,
+                "authoredUse": "display-shelves"
+              },
+              {
+                "at": [
+                  2,
+                  2,
+                  7
+                ],
+                "asset": "pack5:087",
+                "variant": "curio-arcade-stack",
+                "orientation": 3,
+                "authoredUse": "display-shelves"
+              },
+              {
+                "at": [
+                  9,
+                  2,
+                  7
+                ],
+                "asset": "pack5:087",
+                "variant": "curio-arcade-stack",
+                "orientation": 1,
+                "authoredUse": "display-shelves"
+              },
+              {
+                "at": [
+                  2,
+                  2,
+                  11
+                ],
+                "asset": "pack4:037",
+                "numericId": 167,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  9,
+                  2,
+                  11
+                ],
+                "asset": "pack4:037",
+                "numericId": 167,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  2,
+                  4,
+                  3
+                ],
+                "block": 4,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  2,
+                  5,
+                  3
+                ],
+                "asset": "pack4:037",
+                "numericId": 167,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  9,
+                  4,
+                  3
+                ],
+                "block": 4,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  9,
+                  5,
+                  3
+                ],
+                "asset": "pack4:037",
+                "numericId": 167,
+                "orientation": 0
+              }
+            ],
+            "sourceOwnedUpper": [
+              [
+                9,
+                3,
+                3
+              ],
+              [
+                2,
+                3,
+                3
+              ],
+              [
+                2,
+                3,
+                5
+              ],
+              [
+                9,
+                3,
+                5
+              ],
+              [
+                2,
+                3,
+                7
+              ],
+              [
+                9,
+                3,
+                7
+              ]
+            ],
+            "lanternMoves": [
+              {
+                "from": [
+                  2,
+                  5,
+                  11
+                ],
+                "to": [
+                  2,
+                  2,
+                  11
+                ],
+                "asset": "pack4:037",
+                "reason": "creator-approved-move-to-authored-solid-floor"
+              },
+              {
+                "from": [
+                  9,
+                  5,
+                  11
+                ],
+                "to": [
+                  9,
+                  2,
+                  11
+                ],
+                "asset": "pack4:037",
+                "reason": "creator-approved-move-to-authored-solid-floor"
+              }
+            ],
+            "lanternSupports": [
+              {
+                "at": [
+                  2,
+                  4,
+                  3
+                ],
+                "lantern": [
+                  2,
+                  5,
+                  3
+                ],
+                "lower": [
+                  2,
+                  3,
+                  3
+                ],
+                "fixtureAnchor": [
+                  2,
+                  2,
+                  3
+                ],
+                "variant": "curio-arcade-stack",
+                "asset": "live:wood",
+                "reason": "creator-approved-solid-wood-under-original-lantern"
+              },
+              {
+                "at": [
+                  9,
+                  4,
+                  3
+                ],
+                "lantern": [
+                  9,
+                  5,
+                  3
+                ],
+                "lower": [
+                  9,
+                  3,
+                  3
+                ],
+                "fixtureAnchor": [
+                  9,
+                  2,
+                  3
+                ],
+                "variant": "festival-curio-stack",
+                "asset": "live:wood",
+                "reason": "creator-approved-solid-wood-under-original-lantern"
+              }
+            ]
+          },
+          "publicCourse": {
+            "forward": {
+              "ok": true,
+              "frames": 46,
+              "reached": 4,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 46,
+              "reached": 4,
+              "reason": null
+            }
+          }
+        },
+        "pavedStageSha256": "894b7e87e4c955b102f9e5c70fa8c8011afdf13d2d5f3ed4f7708fe7781f9bc8"
+      }
+    }
+  ],
+  "worldMilliseconds": 6929,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 10197
+}

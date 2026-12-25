@@ -998,7 +998,7 @@ for (const canonicalId of ids) {
         const workplaceRefusals=[],[workday]=inspectVillageWorkplaces(cold,[plot],[general.role],{onRefusal:r=>workplaceRefusals.push(r)});
         if(!workday?.publicCell){await writeFile(output+'.'+canonicalId.replaceAll(':','-')+'.unaccepted-merchant-workplace-diagnostic.json',JSON.stringify({authority:false,scope:stage.scope,plot,placement:stage.record,workplaceRefusals})+'\n',{flag:'wx'});}
         assert(workday?.publicCell,JSON.stringify({reason:'Mounted merchant workplace and exact fixtures/route refused',workplaceRefusals}));
-        const transform=tradePlacementTransform(blueprint,plan),locals=generalSource.paired?.publicCourses.map(c=>c.route)??[generalSource.key==='highcrag-exchange'?[[6,2,1],[7,2,1],[8,2,1],[8,2,2]]:[[6,2,1],[6,2,2],[6,2,3],[6,2,4]]];
+        const transform=tradePlacementTransform(blueprint,plan),locals=generalSource.paired?.publicCourses.map(c=>c.route)??[['highcrag-exchange','sunveil-exchange'].includes(generalSource.key)?[[6,2,1],[7,2,1],[8,2,1],[8,2,2]]:[[6,2,1],[6,2,2],[6,2,3],[6,2,4]]];
         const publicCourses=locals.map(local=>{
           let course=local.map(at=>{const [x,feet,z]=transform(at);return {x,feet,z};});
           if(generalSource.paired){
