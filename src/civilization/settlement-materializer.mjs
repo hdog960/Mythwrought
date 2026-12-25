@@ -564,6 +564,8 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
       positioned.push(house);
     } else {
       const orient = tradePlacementTransform(blueprint, plan);
+      // The hill proof itself binds the exact registered butcher source and contract before any terrain is read.
+      if (ordinaryInstitutionHill && blueprint.category === 'butcher') institutionHillBlueprint = blueprint;
       positioned.push({ blueprint, plan, approaches, orient, candidate: planned });
     }
   }

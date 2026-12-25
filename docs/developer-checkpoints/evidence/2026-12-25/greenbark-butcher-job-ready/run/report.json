@@ -1,0 +1,518 @@
+{
+  "schema": "mythwrought.village-butcher-installed-job.v1",
+  "canonicalId": "r2:butcher:enchanted-forest:small:01",
+  "sourceVersion": "b0707d7096da5f4f9bdaa488ec7dbab735dfc29ce8582719bd178b8b8839a90f",
+  "placementContractSha256": "71ecda77c670b54a451e4af5e1b4daa3f10c1e8a40310ca36b376960fb3276a5",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:-1:1",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "settlement": "Pearfield",
+  "plot": {
+    "canonicalId": "r2:butcher:enchanted-forest:small:01",
+    "sourceVersion": "b0707d7096da5f4f9bdaa488ec7dbab735dfc29ce8582719bd178b8b8839a90f",
+    "origin": [
+      -397,
+      7,
+      1145
+    ],
+    "turns": 0
+  },
+  "pairSha256": "85b3d55ab938885fd2b73bd74150a5b4c24e832b41c9eb0b43057c8329d8d43a",
+  "nativeReportSha256": "2a05a12d4b80780ff54fb5e723358a124d6da9e58d51f68fef29283841d62d80",
+  "manifestSha256": "51ada8ae16bfcfa8d6b1cfa39527c280ae0de28f97992eaa2358e1e40c94253d",
+  "candidateOnly": true,
+  "admitted": false,
+  "verified": true,
+  "steps": [
+    {
+      "phase": "exact site, paved road and all six owner banks open offline from the installed build",
+      "seconds": 18.1
+    },
+    {
+      "phase": "every visible section of the shop front drawn from natural ground",
+      "seconds": 22.5
+    },
+    {
+      "phase": "customer walked from the paved street through the north door to the counter",
+      "seconds": 57.1
+    },
+    {
+      "phase": "butcher back at the authored counter after shift 1",
+      "seconds": 57.8
+    },
+    {
+      "phase": "bought at 120, sold back at 80 and bought again at 120 coins",
+      "seconds": 67.5
+    },
+    {
+      "phase": "normal Settings Save kept the paid ledger, the bought item and the workday",
+      "seconds": 69.9
+    },
+    {
+      "phase": "cold offline reopen kept the same butcher, stock, ledger, road and building",
+      "seconds": 84.5
+    }
+  ],
+  "errors": [],
+  "trades": [
+    {
+      "quote": "120 coins",
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "2bb6e6bb-b590-4018-8a34-915253324600",
+        "quoteId": "2bb6e6bb-b590-4018-8a34-915253324600",
+        "merchantId": "r2:butcher:enchanted-forest:small:01",
+        "itemId": "artifice:material:salted-provisions",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "worker": {
+        "id": "civ:surface-v1:1417612859:-1:1:greenbark:butcher",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-provisioning-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            -377.5,
+            9,
+            1149.6141640291798
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "customer": {
+        "x": -379.55190349866444,
+        "z": 1149.5000141381997,
+        "feet": 9.000753536167142,
+        "yaw": 1.570803217079815,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "quote": "80 coins",
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "90856b28-dbc6-4cc9-8992-760487cb8d18",
+        "quoteId": "90856b28-dbc6-4cc9-8992-760487cb8d18",
+        "merchantId": "r2:butcher:enchanted-forest:small:01",
+        "itemId": "artifice:material:salted-provisions",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      },
+      "worker": {
+        "id": "civ:surface-v1:1417612859:-1:1:greenbark:butcher",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-provisioning-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            -377.5,
+            9,
+            1149.6141640291798
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "customer": {
+        "x": -379.55190349866444,
+        "z": 1149.5000141381997,
+        "feet": 9.000753536167142,
+        "yaw": 1.570803217079815,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "quote": "120 coins",
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "7e7b5b8a-c37d-4b6c-8832-b496a99618ea",
+        "quoteId": "7e7b5b8a-c37d-4b6c-8832-b496a99618ea",
+        "merchantId": "r2:butcher:enchanted-forest:small:01",
+        "itemId": "artifice:material:salted-provisions",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "worker": {
+        "id": "civ:surface-v1:1417612859:-1:1:greenbark:butcher",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-provisioning-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            -377.5,
+            9,
+            1149.6141640291798
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "customer": {
+        "x": -379.55190349866444,
+        "z": 1149.5000141381997,
+        "feet": 9.000753536167142,
+        "yaw": 1.570803217079815,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      }
+    }
+  ],
+  "browser": {
+    "version": "1.63.0",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "8bc2ddebe8d9b051b9ecb87d62c6c63877e59d08617f32c3215681ca8bb70998",
+    "executableSha256": "467d2b683eea924bbd6518cf14af145446da1f56593ba57edb3b471baf40c2b3"
+  },
+  "held": {
+    "receipt": {
+      "placementSha256": "36370a35e6ea82a3bba6c98a6dfd76ec9ec955648371f260b996514d5730e985",
+      "pavedStageSha256": "82ef7a0bc7e9c209d068c9cc055a2bd02e8bb393b18a16786fc8f8723cadd088",
+      "plots": [
+        {
+          "canonicalId": "r2:butcher:enchanted-forest:small:01",
+          "sourceVersion": "b0707d7096da5f4f9bdaa488ec7dbab735dfc29ce8582719bd178b8b8839a90f",
+          "origin": [
+            -397,
+            7,
+            1145
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 3
+      },
+      {
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 3
+      },
+      {
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 1
+      },
+      {
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 1
+      },
+      {
+        "numericId": 172,
+        "orientation": 0
+      }
+    ],
+    "banks": {
+      "base": "57f60a59e747779bf3c10cb2d577aaed3e6397ed732069c3c50327e77d3530aa",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "9ee6ce8fad34c418c229d9de3f852a1df0345266fa83dc779f324bf6e6328b4b",
+      "manual14": "7e675b7f185b26cca7ac48e8b3eb80a6ae6c3b61ee91b73564f7bf097ab729d2",
+      "pack5": "7c3765c6f4eaa8e35fedfbd9f61d1ca96267f9b40c06e2514fec814e4e9a4cbe",
+      "pack3": "d8ff92ca02843075135dcc3050bfb3c472aeafeb2ab4f15fe7e83cd810db08fa"
+    }
+  },
+  "front": {
+    "ready": true,
+    "reason": "capture-for-review",
+    "expected": [
+      "-24,71",
+      "-24,72",
+      "-25,71",
+      "-25,72"
+    ],
+    "offscreen": [],
+    "ineligible": [],
+    "missing": [],
+    "pending": [],
+    "notDrawn": [],
+    "aimError": {
+      "yaw": 0,
+      "pitch": 3.122502256758253e-17
+    },
+    "legal": true,
+    "aimed": true,
+    "fresh": true,
+    "healthy": true,
+    "frame": 82,
+    "from": [
+      -385,
+      9,
+      1123
+    ]
+  },
+  "customerWalk": {
+    "from": [
+      -386,
+      8,
+      1140
+    ],
+    "stops": 16,
+    "completed": 16,
+    "blocked": null,
+    "arrived": {
+      "x": -379.55190349866444,
+      "z": 1149.5000141381997,
+      "feet": 9.000753536167142,
+      "yaw": 1.570823531648842,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "firstShift": {
+    "id": "civ:surface-v1:1417612859:-1:1:greenbark:butcher",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "staff-provisioning-counter",
+    "restored": false,
+    "completedCycles": 1,
+    "actor": {
+      "id": "mob-ng0d2z-1",
+      "position": [
+        -377.5,
+        9,
+        1149.6141640291798
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "surroundings": {
+    "health": 100,
+    "creatures": [
+      {
+        "species": "moonmoth",
+        "position": [
+          -380.07730460724855,
+          9.49998262617886,
+          1144.8088591871579
+        ],
+        "distance": 4.7
+      },
+      {
+        "species": "cloudfinch",
+        "position": [
+          -369.25463873855585,
+          10.200058456614753,
+          1159.0244373929183
+        ],
+        "distance": 14
+      }
+    ]
+  },
+  "saved": "World edits verified and saved",
+  "restocks": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r2:butcher:enchanted-forest:small:01",
+      "itemId": "artifice:material:salted-provisions",
+      "cycle": 1,
+      "quantity": 1
+    }
+  ],
+  "account": {
+    "wallet": 840,
+    "funds": 1160,
+    "stock": 0,
+    "revision": 4,
+    "lastSupplyCycle": 1
+  },
+  "inventory": {
+    "artifice:material:salted-provisions": 1
+  },
+  "warm": {
+    "ledgerSha256": "198abb5c16ff8550bd9673dfe0e57ae3303613d928a74addc837c88079c6ed9e",
+    "workdaySha256": "0235829c196f33faa67282b954a60e76a9290f295e529df387fae719773d226a",
+    "completedCycles": 1
+  },
+  "cold": {
+    "origin": "ECONNREFUSED",
+    "fromServiceWorker": true,
+    "ledgerSha256": "198abb5c16ff8550bd9673dfe0e57ae3303613d928a74addc837c88079c6ed9e",
+    "workdaySha256": "0235829c196f33faa67282b954a60e76a9290f295e529df387fae719773d226a",
+    "exactOwners": true,
+    "worker": {
+      "id": "civ:surface-v1:1417612859:-1:1:greenbark:butcher",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-provisioning-counter",
+      "restored": true,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-ng0d2z-d",
+        "position": [
+          -377.5,
+          9,
+          1149.6141640291798
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "customer": {
+      "x": -379.5,
+      "z": 1149.5,
+      "feet": 9.001535642,
+      "yaw": 3.141592653589793,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    },
+    "glError": 0,
+    "contextLost": false
+  },
+  "jobReady": true,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:41335",
+    "profileAbsentMs": 1798188225563,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "0f43185ebcb56490edb87268216603bbe15a5410af28146244b759fc8d801906",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798188226220,
+        "requests": [
+          {
+            "requestId": "1167F8B9D1935F8DC608818C5441E638",
+            "method": "GET",
+            "url": "http://127.0.0.1:41335/preboot",
+            "ms": 1798188226242
+          },
+          {
+            "requestId": "059EDE15AB740C1CAC456879B8BFA55A",
+            "method": "GET",
+            "url": "http://127.0.0.1:41335/?alpha-preview",
+            "ms": 1798188237121
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "1167F8B9D1935F8DC608818C5441E638",
+            "url": "http://127.0.0.1:41335/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798188226251
+          },
+          {
+            "requestId": "059EDE15AB740C1CAC456879B8BFA55A",
+            "url": "http://127.0.0.1:41335/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798188237125
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:41335/preboot",
+            "ms": 1798188226262
+          },
+          {
+            "url": "http://127.0.0.1:41335/?alpha-preview",
+            "ms": 1798188237135
+          }
+        ],
+        "closedMs": 1798188295624,
+        "sessions": [
+          {
+            "name": "Session_13442661828463190",
+            "bytes": 16023,
+            "sha256": "4cf533bca2d9564d0434cd0601049dcc82b64cb030bde3b1cddccef60263a512",
+            "createdMs": 1798188228462.3486,
+            "modifiedMs": 1798188295525.1929,
+            "visits": [
+              "http://127.0.0.1:41335/preboot",
+              "http://127.0.0.1:41335/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798188295891,
+        "requests": [
+          {
+            "requestId": "09F785E77447219013545D6116531F45",
+            "method": "GET",
+            "url": "http://127.0.0.1:41335/?alpha-preview",
+            "ms": 1798188295908
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "09F785E77447219013545D6116531F45",
+            "url": "http://127.0.0.1:41335/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798188295937
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:41335/?alpha-preview",
+            "ms": 1798188295944
+          }
+        ],
+        "closedMs": 1798188310270,
+        "sessions": [
+          {
+            "name": "Session_13442661828463190",
+            "bytes": 16023,
+            "sha256": "4cf533bca2d9564d0434cd0601049dcc82b64cb030bde3b1cddccef60263a512",
+            "createdMs": 1798188228462.3486,
+            "modifiedMs": 1798188295525.1929,
+            "visits": [
+              "http://127.0.0.1:41335/preboot",
+              "http://127.0.0.1:41335/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442661898235008",
+            "bytes": 14303,
+            "sha256": "8532477cef6916dd29a4fd2785ee526b33edc78a474cf653d2f979bf14987a87",
+            "createdMs": 1798188298229.1929,
+            "modifiedMs": 1798188310173.1921,
+            "visits": [
+              "http://127.0.0.1:41335/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "3677fe11748b9094e7a754f11e6967cb7bdce50e45548e657b231bf7827fa588"
+      }
+    ]
+  },
+  "wallSeconds": 84.7
+}

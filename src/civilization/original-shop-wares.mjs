@@ -6,6 +6,7 @@ import { fourWindsEastWinterwearStall, fourWindsEastWoolStall, fourWindsWestCoal
 const desertTravelVolume = Object.freeze({
   id: 'artifice:material:desert-travel-volume', name: 'Desert Travel Volume', stackMax: 16,
 });
+const saltedProvisions = Object.freeze({ id: 'artifice:material:salted-provisions', name: 'Salted Provisions', stackMax: 16 });
 
 // The frozen western tray names dried produce and leaves individual crops unspecified.
 export const sunbarterWesternProduceWare = Object.freeze({ canonicalId: sunbarterWesternProduceStall.canonicalId,
@@ -57,6 +58,15 @@ export const reviewedTailorWares = Object.freeze([
   Object.freeze({ canonicalId: 'r2:tailor:desert:small:03', policy: 'adventure:ad6:silkshade-workday-v1', item: sandhemFinishedRobe, capacity: 8 }),
 ]);
 // Each original shop or stall owns its workday stock. Every Desert bookshop sells the travel volume.
+// Small Village butchers sell Carmineford's approved Salted Provisions on its exact supply: one lot per completed
+// workday, eight in all. Each shop keeps its own merchant id and policy revision, so no two shops share stock.
+export const villageButcherWares = Object.freeze([['r2:butcher:desert:small:02', 'khasim'],
+  ['r2:butcher:enchanted-forest:small:01', 'greenbark'], ['r2:butcher:temperate:small:01', 'stonefield'],
+  ['r2:butcher:mountain:small:01', 'stonechill'], ['r2:butcher:snow:small:01', 'whiteiron'],
+].map(([canonicalId, key]) => Object.freeze({ canonicalId, policy: 'adventure:ad6:' + key + '-workday-v1', item: saltedProvisions,
+  capacity: 8 })));
+
+// Each original shop or stall owns its workday stock. Both bookshops have travel shelves.
 export const originalShopWares = Object.freeze([
   Object.freeze({ canonicalId: 'r2:bookshop:desert:medium:04', policy: 'adventure:ad6:ochreprint-workday-v1',
     item: desertTravelVolume, capacity: 8 }),
@@ -71,7 +81,7 @@ export const originalShopWares = Object.freeze([
   Object.freeze({ canonicalId: 'r2:jeweler:desert:large:03', policy: 'adventure:ad6:brassscarab-workday-v1',
     item: Object.freeze({ id: 'artifice:material:desert-scarab-ornament', name: 'Desert Scarab Ornament', stackMax: 16 }), capacity: 8 }),
   Object.freeze({ canonicalId: 'r2:butcher:desert:large:03', policy: 'adventure:ad6:carmineford-workday-v1',
-    item: Object.freeze({ id: 'artifice:material:salted-provisions', name: 'Salted Provisions', stackMax: 16 }), capacity: 8 }),
+    item: saltedProvisions, capacity: 8 }),
   Object.freeze({ canonicalId: 'r2:tailor:desert:large:03', policy: 'adventure:ad6:sandhem-workday-v1',
     item: sandhemFinishedRobe, capacity: 8 }),
   sunbarterWesternProduceWare,
@@ -81,4 +91,5 @@ export const originalShopWares = Object.freeze([
   ...fourWindsWares,
   ...reviewedGeneralStoreWares,
   ...reviewedTailorWares,
+  ...villageButcherWares,
 ]);

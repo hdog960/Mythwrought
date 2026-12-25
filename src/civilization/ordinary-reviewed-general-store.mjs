@@ -18,11 +18,15 @@ export const reviewedGeneralStoreSourceForPlot=plot=>generalStoreSources.find(s=
 const candidateSource=reviewedGeneralStoreSourceForPlot;
 /** Stock bidirectional physics, exact north entrance and live paved receiver. */
 export function reviewedGeneralStoreStreet(world,scope,plot,roads){
- const source=candidateSource(plot);if(!Array.isArray(roads)||!roads.length||roads.length>4096||!source)return false;
- if(source.paired)return pairedReviewedStoreStreet(world,scope,plot,roads,source);
+ const source=candidateSource(plot);if(!source)return false;
+ return source.paired?pairedReviewedStoreStreet(world,scope,plot,roads,source):northThresholdStreet(world,scope,plot,roads,source.entrance??[6,2,0]);
+}
+/** The same live check for any exact original at turn zero whose one north threshold its registry row declares. */
+export function northThresholdStreet(world,scope,plot,roads,threshold){
+ if(!Array.isArray(roads)||!roads.length||roads.length>4096)return false;
  const [seed,rx,rz]=scope.site.split(':').slice(2).map(Number),inside=(x,z)=>settlementRegionContains(rx,rz,x,z);
  if(seed!==scope.seed)return false;
- const [sx,sy,sz]=plot.origin.map((n,i)=>n+(source.entrance??[6,2,0])[i]),start=[sx,sy,sz];if(!inside(sx,sz))return false;
+ const [sx,sy,sz]=plot.origin.map((n,i)=>n+threshold[i]),start=[sx,sy,sz];if(!inside(sx,sz))return false;
  const pavers=new Map(),key=p=>p.join(','),dirs=[[1,0],[-1,0],[0,1],[0,-1]];
  for(const row of roads){if(typeof row!=='string'||!/^[-]?\d+,[-]?\d+,[-]?\d+$/.test(row))return false;
   const [x,y,z]=row.split(',').map(Number);if(![x,y,z].every(Number.isSafeInteger)||!inside(x,z))return false;
@@ -43,13 +47,17 @@ export function reviewedGeneralStoreStreet(world,scope,plot,roads){
  }
  return false;
 }
-export async function readReviewedGeneralStore(world,receipts,roads,catalog,isCurrent){
+/** Plots of one current ordinary Village whose exact placement and road receipts are both committed, or null. */
+export function readCommittedVillagePlots(world,receipts,isCurrent){
  const {scope,placement,paving,placementSha256:placed,pavedStageSha256:paved}=receipts??{};
  if(!isCurrent()||scope?.generator!==generator||scope.seed!==world?.seed||world.base?.generationProfile?.generator!==generator||settlementClassForSite(scope.site)!=='village'||!validPin(placed)||!validPin(paved)||placed===paved)return null;
  const ref=villagePlacementReceiptReference(scope,placed,'placement'),road=villagePlacementReceiptReference(scope,paved,'road');
  if(placement?.revision!==1||placement.claim!==scope.site||placement.request?.source!=='civ:placement'||placement.request.evidence!==ref||
     paving?.revision!==2||paving.claim!==scope.site+':road'||paving.request?.source!=='civ:road'||paving.request.expectedRevision!==1||paving.request.evidence!==road||paving.outcome!==road)return null;
- const plots=readVillageCohortPlacements(ref,placement.outcome),matches=plots?.filter(candidateSource)??[];if(matches.length!==1)return null;
+ return readVillageCohortPlacements(ref,placement.outcome);
+}
+export async function readReviewedGeneralStore(world,receipts,roads,catalog,isCurrent){
+ const {scope}=receipts??{},plots=readCommittedVillagePlots(world,receipts,isCurrent),matches=plots?.filter(candidateSource)??[];if(matches.length!==1)return null;
  const plot=matches[0],source=candidateSource(plot),entry=catalog?.get(plot.canonicalId);
  if(!plots.every(p=>p.canonicalId.split(':')[2]===source.biome)||entry?.canonicalId!==source.canonicalId||entry.sourceVersion!==source.sourceVersion||
     entry.category!==reviewedShopCategory(source)||entry.biome!==source.biome||entry.size!=='small'||!entry.settlements?.includes('village')||await hash(entry.placement)!==source.placementSha256||!isCurrent())return null;

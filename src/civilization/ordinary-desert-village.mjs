@@ -225,8 +225,11 @@ export async function openOrdinarySettlement(ports, scope, options = {}) {
   if (!['village','town'].includes(settlementClassForSite(scope?.site))) return settlement;
   const withHealer=await attachOrdinaryVillageHealer(ports,scope,options,settlement);
   const withInstitutions=await attachRegisteredLibraries(ports,scope,options,withHealer);
-  const withStore=await attachReviewedGeneralStore(ports,scope,options,withInstitutions);
-  const withForge=await attachSmallForge(ports,scope,options,withStore);
+  const withStore=await attachVillageMerchant(ports,scope,options,withInstitutions,()=>import('./ordinary-reviewed-general-store.mjs')
+    .then(m=>({owns:m.reviewedGeneralStoreSourceForPlot,open:m.openReviewedGeneralStore})));
+  const withButcher=await attachVillageMerchant(ports,scope,options,withStore,()=>import('./ordinary-village-butcher.mjs')
+    .then(m=>({owns:m.villageButcherForPlot,open:m.openVillageButcher})));
+  const withForge=await attachSmallForge(ports,scope,options,withButcher);
   const withLookout=await attachDesertWatchtowerLookout(ports,scope,options,withForge);
   const withGrain=await attachRegisteredTownGrain(ports,scope,options,withLookout);
   return attachRegisteredTownStable(ports,scope,options,withGrain);
@@ -274,17 +277,18 @@ async function attachSmallForge(ports,scope,{catalog,readCatalog,roads},settleme
     openCommerce:{enumerable:true,value:trade.openCommerce},isTradeAvailable:{enumerable:true,value:trade.isTradeAvailable}}));
 }
 
-async function attachReviewedGeneralStore(ports,scope,{catalog,readCatalog,roads},settlement){
+// An exact placed Village merchant adds its counter to whatever the Village already opened; a refusal costs only that counter.
+async function attachVillageMerchant(ports,scope,{catalog,readCatalog,roads},settlement,load){
   if(settlementClassForSite(scope?.site)!=='village')return settlement;
   const world=ports.getWorld(),isCurrent=()=>ports.isCurrent()&&ports.getWorld()===world;
   if(world?.seed!==scope.seed||!isCurrent())return settlement;
   const {receipt:placement,paving,placementSha256,pavedStageSha256}=await inspectCombinedVillagePlacement({indexedDB:ports.indexedDB,identity:scope,isCurrent,includePaving:true});
   const plots=paving&&isCurrent()?readVillageCohortPlacements(placement.request.evidence,placement.outcome):null;
   if(!plots?.length)return settlement;
-  const receiver=await import('./ordinary-reviewed-general-store.mjs').catch(()=>null);
-  if(!receiver||!isCurrent()||!plots.some(receiver.reviewedGeneralStoreSourceForPlot))return settlement;
+  const receiver=await load().catch(()=>null);
+  if(!receiver||!isCurrent()||!plots.some(receiver.owns))return settlement;
   const actualCatalog=catalog??await Promise.resolve().then(readCatalog).catch(()=>null);
-  const store=await receiver.openReviewedGeneralStore({...ports,isCurrent},{scope,placement,paving,placementSha256,pavedStageSha256},{roads,catalog:actualCatalog}).catch(()=>null);
+  const store=await receiver.open({...ports,isCurrent},{scope,placement,paving,placementSha256,pavedStageSha256},{roads,catalog:actualCatalog}).catch(()=>null);
   if(!store||!isCurrent())return settlement;
   const previous=settlement?.observe,trade=routeStockSettlementVenues([...(settlement?.isTradeAvailable&&settlement?.openCommerce?[settlement]:[]),store.venue]);
   const descriptors=settlement?Object.getOwnPropertyDescriptors(settlement):{};

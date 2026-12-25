@@ -216,6 +216,21 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
           requires:['prefab-receipt','two-installed-village-merchant-jobs','owner-review']},retainedRefusal:'requires-general-store-native-receiver'};
       }
     }
+    // Exact registered small Village butchers. The stock trade constructor and stock butcher fixture choice own every
+    // cell; this binds the source only. A real placement, workday and trade stay independent.
+    if(category==='butcher'&&!fixture&&ordinaryClasses.includes('village')){
+      const {villageButcherForPlot}=await import('../../src/civilization/original-village-butchers.mjs');
+      const source=villageButcherForPlot({canonicalId,sourceVersion,turns:0});
+      if(source){
+        const {villageButcherPlacement}=await import('./village-butcher-source.mjs');
+        const {createTradeFixtureContract}=await load('tools/building-pool/fixture-placement-contracts.mjs');
+        const placement=villageButcherPlacement(blueprint,source,createTradeFixtureContract);
+        return {placement,readTransfer,report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,sourcePath:original.sourcePath,sourceBlob:original.sourceBlob,
+          contractSha256:hash(placement),dimensions:placement.dimensions,contacts:placement.foundations.length,entrances:placement.entrances,turns:0,
+          state:'source-bound-only',basis:'registered-village-butcher',
+          requires:['prefab-receipt','two-installed-village-butcher-jobs','owner-review']},retainedRefusal:'requires-village-butcher-native-receiver'};
+      }
+    }
     // Module plans have openings, not Hearth portals. Derive the *same bytes* as native
     // placement, including Builder's contract ordering. No navigation or site grant here.
     if(!fixture && /^r3:/.test(canonicalId) && Array.isArray(blueprint.modules)){
