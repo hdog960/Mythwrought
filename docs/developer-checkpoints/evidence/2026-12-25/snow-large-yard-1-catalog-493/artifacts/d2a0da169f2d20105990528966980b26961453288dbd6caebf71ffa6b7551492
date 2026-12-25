@@ -1,0 +1,311 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 2131249359,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:2131249359:-1:-1",
+    "classification": "town",
+    "biome": "snow",
+    "center": [
+      -471,
+      6,
+      -367
+    ],
+    "radius": 30,
+    "minY": 5,
+    "maxY": 12,
+    "bearingSamples": 24,
+    "surfaceMaterials": [
+      3,
+      272,
+      276,
+      279
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 64,
+  "terrainCenter": [
+    -457,
+    -356
+  ],
+  "townModuleProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r3:lumberyard:snow:large:1",
+      "sourceVersion": "c42b52c1f3853bec0f3bc06b824f00f138fc54a90eb085d7b0a4ac1a139514ce",
+      "role": "craft",
+      "state": "native-placement",
+      "centers": 0,
+      "attempts": 0,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {},
+      "mountedRefusals": [],
+      "institutionHillRefusals": [
+        {
+          "pose": {
+            "origin": [
+              -479,
+              10,
+              -375
+            ],
+            "turns": 0
+          },
+          "reason": "no-projected-native-fit",
+          "refusals": {
+            "road": 1,
+            "different-hill-pose": 8
+          }
+        },
+        {
+          "pose": {
+            "origin": [
+              -495,
+              12,
+              -375
+            ],
+            "turns": 0
+          },
+          "reason": "district-feature",
+          "at": [
+            -494,
+            12,
+            -354
+          ],
+          "owner": "court"
+        },
+        {
+          "pose": {
+            "origin": [
+              -463,
+              10,
+              -375
+            ],
+            "turns": 0
+          },
+          "reason": "unattributed-snow-needle",
+          "at": [
+            -432,
+            14,
+            -336
+          ],
+          "owner": "archwood"
+        }
+      ],
+      "accepted": {
+        "origin": [
+          -479,
+          10,
+          -391
+        ],
+        "turns": 0,
+        "foundations": 0,
+        "stageSha256": "8eac354183def554bf292e40572a0585df761f498ce7f6c9419a5ff70cc44f4f",
+        "mountedEntrances": [
+          {
+            "at": [
+              -458,
+              12,
+              -353
+            ],
+            "facing": "south",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "id": "western-worksite",
+              "accessNode": "west"
+            },
+            {
+              "id": "covered-and-open-main-court",
+              "accessNode": "spine"
+            },
+            {
+              "id": "eastern-freight-worksite",
+              "accessNode": "east"
+            }
+          ],
+          "courses": [
+            {
+              "from": "entry",
+              "to": "spine",
+              "positions": 25,
+              "movementTicks": [
+                341,
+                341
+              ]
+            },
+            {
+              "from": "spine",
+              "to": "west",
+              "positions": 12,
+              "movementTicks": [
+                159,
+                160
+              ]
+            },
+            {
+              "from": "spine",
+              "to": "east",
+              "positions": 21,
+              "movementTicks": [
+                286,
+                286
+              ]
+            }
+          ]
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:2131249359:-1:-1",
+            "seed": 2131249359,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "town",
+          "plot": {
+            "canonicalId": "r3:lumberyard:snow:large:1",
+            "sourceVersion": "c42b52c1f3853bec0f3bc06b824f00f138fc54a90eb085d7b0a4ac1a139514ce",
+            "origin": [
+              -479,
+              10,
+              -391
+            ],
+            "turns": 0
+          },
+          "contractSha256": "53227c3c709250a2afcf07dd6e56112421dde1894c11e924fc228bc5ea593c51",
+          "placementSha256": "8eac354183def554bf292e40572a0585df761f498ce7f6c9419a5ff70cc44f4f",
+          "mountedImageSha256": "af54b96a416d36205bae8498dc46a30ca818436f4470236fc12ef4ebad3dff4e",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                -458,
+                12,
+                -353
+              ],
+              "facing": "south"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": -458,
+              "feet": 10,
+              "z": -348
+            },
+            "approachRoadEnd": {
+              "x": -458,
+              "feet": 10,
+              "z": -348
+            },
+            "course": [
+              {
+                "x": -458,
+                "feet": 10,
+                "z": -348
+              },
+              {
+                "x": -457.9,
+                "feet": 10,
+                "z": -348
+              },
+              {
+                "x": -457.9,
+                "feet": 10,
+                "z": -349
+              },
+              {
+                "x": -457.9,
+                "feet": 10,
+                "z": -350
+              },
+              {
+                "x": -457.9,
+                "feet": 10,
+                "z": -351
+              },
+              {
+                "x": -457.9,
+                "feet": 11,
+                "z": -352
+              },
+              {
+                "x": -457.9,
+                "feet": 12,
+                "z": -353
+              },
+              {
+                "x": -458,
+                "feet": 12,
+                "z": -354
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 125,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "e2685e23f5e656a06c05623e58aefc1f7b71c0fa43105cf60fee347f17ca45cc"
+        },
+        "institutionRoad": {
+          "end": [
+            -462,
+            11,
+            -348
+          ],
+          "counts": {},
+          "course": [
+            [
+              -458,
+              10,
+              -348
+            ],
+            [
+              -459,
+              10,
+              -348
+            ],
+            [
+              -460,
+              10,
+              -348
+            ],
+            [
+              -461,
+              11,
+              -348
+            ],
+            [
+              -462,
+              11,
+              -348
+            ]
+          ],
+          "retainedStart": null
+        },
+        "pavedStageSha256": "e2685e23f5e656a06c05623e58aefc1f7b71c0fa43105cf60fee347f17ca45cc"
+      }
+    }
+  ],
+  "worldMilliseconds": 7848,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 22553
+}

@@ -1,0 +1,723 @@
+{
+  "schema": "mythwrought.village-yard-job.v1",
+  "scope": {
+    "site": "civ:surface-v1:2131249359:-1:-1",
+    "seed": 2131249359,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3:lumberyard:snow:large:1",
+    "sourceVersion": "c42b52c1f3853bec0f3bc06b824f00f138fc54a90eb085d7b0a4ac1a139514ce",
+    "origin": [
+      -479,
+      10,
+      -391
+    ],
+    "turns": 0
+  },
+  "expected": [
+    "8eac354183def554bf292e40572a0585df761f498ce7f6c9419a5ff70cc44f4f",
+    "e2685e23f5e656a06c05623e58aefc1f7b71c0fa43105cf60fee347f17ca45cc"
+  ],
+  "pairSha256": "66eba6cbaed2d4325c2d9c35423837ba2cce6f5408b21f83b766adec0dd5167c",
+  "nativeSha256": "d2a0da169f2d20105990528966980b26961453288dbd6caebf71ffa6b7551492",
+  "manifestSha256": "25b2e5bf3c67b576f0e86f59d6060bc80500be4551577e98877f7fa460e1544f",
+  "candidateOnly": true,
+  "admitted": false,
+  "installed": true,
+  "errors": [],
+  "steps": [
+    {
+      "message": "exact sealed yard, paved street and saved owners opened by the installed game; nothing delivered or sold yet",
+      "seconds": 30.531
+    },
+    {
+      "message": "the whole yard front drew from a standing place outside",
+      "seconds": 32.372
+    },
+    {
+      "message": "the customer walked from the paved road through the gate to the worker",
+      "seconds": 45.568
+    },
+    {
+      "message": "the worker finished a real shift, delivered one lot, and traded: buy 120, sell 80",
+      "seconds": 71.553
+    },
+    {
+      "message": "the next finished shift delivered one more: 2 on the shelf after 2 deliveries",
+      "seconds": 97.938
+    },
+    {
+      "message": "the normal Settings Save kept the paid and delivered records",
+      "seconds": 98.921
+    },
+    {
+      "message": "a separate offline start recovered the same worker, workday, ledger, yard and road",
+      "seconds": 112.276
+    }
+  ],
+  "trades": [
+    {
+      "side": "buy",
+      "units": 120,
+      "quote": "Commerce\nClose\nBuy Splitwood Slat\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "e425d9ce-d55d-4feb-827d-afdeccbd58a7",
+        "quoteId": "e425d9ce-d55d-4feb-827d-afdeccbd58a7",
+        "merchantId": "r3:lumberyard:snow:large:1",
+        "itemId": "artifice:material:splitwood-slat",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "worker": {
+        "id": "civ:surface-v1:2131249359:-1:-1:snow-lumberyard-large-1:lumber-worker",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "load-freight-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-z8w2j3-1",
+          "position": [
+            -447.61987174940305,
+            12,
+            -380.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "side": "sell",
+      "units": 80,
+      "quote": "Commerce\nClose\nSell Splitwood Slat\nReview offer\n\n80 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "0a585c4f-6f0c-422d-a442-7d6c51bf152d",
+        "quoteId": "0a585c4f-6f0c-422d-a442-7d6c51bf152d",
+        "merchantId": "r3:lumberyard:snow:large:1",
+        "itemId": "artifice:material:splitwood-slat",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      },
+      "worker": {
+        "id": "civ:surface-v1:2131249359:-1:-1:snow-lumberyard-large-1:lumber-worker",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "load-freight-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-z8w2j3-1",
+          "position": [
+            -447.61987174940305,
+            12,
+            -380.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    }
+  ],
+  "frontage": {
+    "view": {
+      "at": [
+        -458,
+        9,
+        -340
+      ],
+      "clear": 8,
+      "score": 800
+    },
+    "target": [
+      -457,
+      14.4,
+      -352.5
+    ],
+    "required": [
+      "-28,-23",
+      "-29,-23",
+      "-30,-23"
+    ],
+    "witness": {
+      "frame": 40,
+      "missing": [],
+      "pending": [],
+      "faults": [],
+      "pose": {
+        "x": -457.5,
+        "z": -339.5,
+        "feet": 9.001535642,
+        "yaw": 3.1031500635686053,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "ready": true,
+      "n": 4,
+      "reason": "capture-for-review",
+      "drawnInView": 3
+    },
+    "sha256": "6f45af1d833fe8f696def65fad90c97eb4cd9e2f50cda011f74ed8dbd25d816f"
+  },
+  "walkedIn": 44,
+  "defense": [
+    {
+      "ms": 50353,
+      "event": "observed-hit",
+      "from": 100,
+      "health": 92,
+      "attacker": {
+        "id": "mob-z8w2j3-4",
+        "species": "wraith",
+        "d": 1.45
+      },
+      "nearest": {
+        "id": "mob-z8w2j3-4",
+        "species": "wraith",
+        "d": 1.45,
+        "clear": true
+      }
+    },
+    {
+      "ms": 50983,
+      "event": "swing",
+      "id": "mob-z8w2j3-4",
+      "species": "wraith",
+      "d": 1.45,
+      "before": 26,
+      "after": 18,
+      "status": "Hit Wraith · 18 health",
+      "hit": true
+    },
+    {
+      "ms": 51792,
+      "event": "swing",
+      "id": "mob-z8w2j3-4",
+      "species": "wraith",
+      "d": 1.45,
+      "before": 18,
+      "after": 10,
+      "status": "Hit Wraith · 10 health",
+      "hit": true
+    },
+    {
+      "ms": 52566,
+      "event": "swing",
+      "id": "mob-z8w2j3-4",
+      "species": "wraith",
+      "d": 1.45,
+      "before": 10,
+      "after": 2,
+      "status": "Hit Wraith · 2 health",
+      "hit": true
+    },
+    {
+      "ms": 52790,
+      "event": "observed-hit",
+      "from": 92,
+      "health": 84,
+      "attacker": {
+        "id": "mob-z8w2j3-4",
+        "species": "wraith",
+        "d": 1.45
+      },
+      "nearest": {
+        "id": "mob-z8w2j3-4",
+        "species": "wraith",
+        "d": 1.45,
+        "clear": true
+      }
+    },
+    {
+      "ms": 53353,
+      "event": "swing",
+      "id": "mob-z8w2j3-4",
+      "species": "wraith",
+      "d": 1.45,
+      "before": 2,
+      "after": 0,
+      "status": "Hit Wraith · 0 health",
+      "hit": true
+    },
+    {
+      "ms": 53575,
+      "event": "attacker-gone",
+      "id": "mob-z8w2j3-4"
+    },
+    {
+      "ms": 76530,
+      "event": "observed-hit",
+      "from": 84,
+      "health": 76,
+      "attacker": {
+        "id": "mob-z8w2j3-a",
+        "species": "wraith",
+        "d": 1.45
+      },
+      "nearest": {
+        "id": "mob-z8w2j3-a",
+        "species": "wraith",
+        "d": 1.45,
+        "clear": true
+      }
+    },
+    {
+      "ms": 76644,
+      "event": "swing",
+      "id": "mob-z8w2j3-a",
+      "species": "wraith",
+      "d": 1.45,
+      "before": 26,
+      "after": 18,
+      "status": "Hit Wraith · 18 health",
+      "hit": true
+    },
+    {
+      "ms": 77432,
+      "event": "swing",
+      "id": "mob-z8w2j3-a",
+      "species": "wraith",
+      "d": 1.45,
+      "before": 18,
+      "after": 10,
+      "status": "Hit Wraith · 10 health",
+      "hit": true
+    },
+    {
+      "ms": 78083,
+      "event": "observed-hit",
+      "from": 76,
+      "health": 68,
+      "attacker": {
+        "id": "mob-z8w2j3-b",
+        "species": "wraith",
+        "d": 1.44
+      },
+      "nearest": {
+        "id": "mob-z8w2j3-b",
+        "species": "wraith",
+        "d": 1.44,
+        "clear": true
+      }
+    },
+    {
+      "ms": 78232,
+      "event": "swing",
+      "id": "mob-z8w2j3-a",
+      "species": "wraith",
+      "d": 1.46,
+      "before": 10,
+      "after": 2,
+      "status": "Hit Wraith · 2 health",
+      "hit": true
+    },
+    {
+      "ms": 79042,
+      "event": "swing",
+      "id": "mob-z8w2j3-a",
+      "species": "wraith",
+      "d": 1.46,
+      "before": 2,
+      "after": 0,
+      "status": "Hit Wraith · 0 health",
+      "hit": true
+    },
+    {
+      "ms": 79263,
+      "event": "attacker-gone",
+      "id": "mob-z8w2j3-a"
+    },
+    {
+      "ms": 79471,
+      "event": "attacker-gone",
+      "id": "mob-z8w2j3-b"
+    },
+    {
+      "ms": 79709,
+      "event": "attacker-gone",
+      "id": "mob-z8w2j3-b"
+    },
+    {
+      "ms": 79929,
+      "event": "attacker-gone",
+      "id": "mob-z8w2j3-b"
+    },
+    {
+      "ms": 80140,
+      "event": "observed-hit",
+      "from": 68,
+      "health": 60,
+      "attacker": {
+        "id": "mob-z8w2j3-b",
+        "species": "wraith",
+        "d": 1.44
+      },
+      "nearest": {
+        "id": "mob-z8w2j3-b",
+        "species": "wraith",
+        "d": 1.44,
+        "clear": true
+      }
+    },
+    {
+      "ms": 80268,
+      "event": "swing",
+      "id": "mob-z8w2j3-b",
+      "species": "wraith",
+      "d": 1.44,
+      "before": 26,
+      "after": 18,
+      "status": "Hit Wraith · 18 health",
+      "hit": true
+    },
+    {
+      "ms": 81092,
+      "event": "swing",
+      "id": "mob-z8w2j3-b",
+      "species": "wraith",
+      "d": 1.44,
+      "before": 18,
+      "after": 10,
+      "status": "Hit Wraith · 10 health",
+      "hit": true
+    },
+    {
+      "ms": 81898,
+      "event": "swing",
+      "id": "mob-z8w2j3-b",
+      "species": "wraith",
+      "d": 1.44,
+      "before": 10,
+      "after": 2,
+      "status": "Hit Wraith · 2 health",
+      "hit": true
+    },
+    {
+      "ms": 82130,
+      "event": "observed-hit",
+      "from": 60,
+      "health": 52,
+      "attacker": {
+        "id": "mob-z8w2j3-b",
+        "species": "wraith",
+        "d": 1.44
+      },
+      "nearest": {
+        "id": "mob-z8w2j3-b",
+        "species": "wraith",
+        "d": 1.44,
+        "clear": true
+      }
+    },
+    {
+      "ms": 82676,
+      "event": "swing",
+      "id": "mob-z8w2j3-b",
+      "species": "wraith",
+      "d": 1.44,
+      "before": 2,
+      "after": 0,
+      "status": "Hit Wraith · 0 health",
+      "hit": true
+    },
+    {
+      "ms": 82890,
+      "event": "attacker-gone",
+      "id": "mob-z8w2j3-b"
+    }
+  ],
+  "warm": {
+    "serving": {
+      "p": {
+        "x": -447.51005850523165,
+        "z": -379.5,
+        "feet": 12.000770892483086,
+        "yaw": -1.071833467481142,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:2131249359:-1:-1:snow-lumberyard-large-1:lumber-worker",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "load-freight-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-z8w2j3-1",
+          "position": [
+            -447.61987174940305,
+            12,
+            -380.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    "startedMs": 1798234492562,
+    "closedMs": 1798234590794
+  },
+  "workerSha256": "8cbd0c8d5207fece4241a74033a40308bffc723b61a856620a067ebc41234825",
+  "nextShift": {
+    "prior": 1,
+    "away": 2,
+    "off": {
+      "p": {
+        "x": -447.4996288597037,
+        "z": -377.5841762961144,
+        "feet": 12.000770892483086,
+        "yaw": -0.7054207333945013,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:2131249359:-1:-1:snow-lumberyard-large-1:lumber-worker",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "carry-timber-to-freight",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-z8w2j3-1",
+          "position": [
+            -463.2574615839303,
+            12,
+            -380.5
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "available": false
+    }
+  },
+  "restock": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3:lumberyard:snow:large:1",
+      "itemId": "artifice:material:splitwood-slat",
+      "cycle": 1,
+      "quantity": 1
+    },
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3:lumberyard:snow:large:1",
+      "itemId": "artifice:material:splitwood-slat",
+      "cycle": 2,
+      "quantity": 1
+    }
+  ],
+  "firstPaid": {
+    "receipts": [
+      {
+        "kind": "adventure-trade",
+        "pendingRevision": "e425d9ce-d55d-4feb-827d-afdeccbd58a7",
+        "quoteId": "e425d9ce-d55d-4feb-827d-afdeccbd58a7",
+        "merchantId": "r3:lumberyard:snow:large:1",
+        "itemId": "artifice:material:splitwood-slat",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      {
+        "kind": "adventure-trade",
+        "pendingRevision": "0a585c4f-6f0c-422d-a442-7d6c51bf152d",
+        "quoteId": "0a585c4f-6f0c-422d-a442-7d6c51bf152d",
+        "merchantId": "r3:lumberyard:snow:large:1",
+        "itemId": "artifice:material:splitwood-slat",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      }
+    ]
+  },
+  "account": {
+    "wallet": 960,
+    "funds": 1040,
+    "stock": 2,
+    "revision": 4,
+    "lastSupplyCycle": 2
+  },
+  "settingsSave": "World edits verified and saved",
+  "saved": {
+    "ledgerSha256": "b9491974631e0349dafd350e93b04479c922f7de5cb673e232e5e664c7c20364",
+    "workdaySha256": "27acc98ae42261d68f77ee8a8b8a884db02f795bfd6665d3c57d6ef35ee0faf4",
+    "cycle": 2,
+    "ownership": [
+      "8eac354183def554bf292e40572a0585df761f498ce7f6c9419a5ff70cc44f4f",
+      "e2685e23f5e656a06c05623e58aefc1f7b71c0fa43105cf60fee347f17ca45cc"
+    ]
+  },
+  "originClosed": "ECONNREFUSED",
+  "coldWorkerSha256": "4a1e2af89a354e938df990ce2e984b77669b4cced97acd23f4b0e9bf4911d58f",
+  "cold": {
+    "exactLedger": true,
+    "exactWorkday": true,
+    "fromServiceWorker": true,
+    "restored": {
+      "id": "civ:surface-v1:2131249359:-1:-1:snow-lumberyard-large-1:lumber-worker",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "load-freight-stock",
+      "restored": true,
+      "completedCycles": 2,
+      "actor": {
+        "id": "mob-z8w2j3-i",
+        "position": [
+          -447.61987174940305,
+          12,
+          -380.5
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "customer": {
+      "x": -447.5,
+      "z": -379.5,
+      "feet": 12.001601743,
+      "yaw": 3.141592653589793,
+      "seed": 2131249359,
+      "creative": false,
+      "onGround": true
+    },
+    "glError": 0,
+    "contextLost": false,
+    "startedMs": 1798234591263
+  },
+  "verified": true,
+  "jobReady": true,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:49654",
+    "profileAbsentMs": 1798234492127,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "0f43185ebcb56490edb87268216603bbe15a5410af28146244b759fc8d801906",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798234492562,
+        "requests": [
+          {
+            "requestId": "9BF181D086CE4CB0E27331A663A9E53A",
+            "method": "GET",
+            "url": "http://127.0.0.1:49654/preboot",
+            "ms": 1798234492571
+          },
+          {
+            "requestId": "E26D647D18473E7238A08DD3F7DD2367",
+            "method": "GET",
+            "url": "http://127.0.0.1:49654/?alpha-preview",
+            "ms": 1798234509642
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "9BF181D086CE4CB0E27331A663A9E53A",
+            "url": "http://127.0.0.1:49654/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798234492584
+          },
+          {
+            "requestId": "E26D647D18473E7238A08DD3F7DD2367",
+            "url": "http://127.0.0.1:49654/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798234509647
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:49654/preboot",
+            "ms": 1798234492586
+          },
+          {
+            "url": "http://127.0.0.1:49654/?alpha-preview",
+            "ms": 1798234509652
+          }
+        ],
+        "closedMs": 1798234590793,
+        "sessions": [
+          {
+            "name": "Session_13442708094910157",
+            "bytes": 12293,
+            "sha256": "146166783c877014a6d2d33c7051f9034336b5b381b2c343445ac090111d83be",
+            "createdMs": 1798234494910.0986,
+            "modifiedMs": 1798234590611.9219,
+            "visits": [
+              "http://127.0.0.1:49654/preboot",
+              "http://127.0.0.1:49654/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798234591263,
+        "requests": [
+          {
+            "requestId": "CE00D1175F69B8A8739E35EC8E5C5FD4",
+            "method": "GET",
+            "url": "http://127.0.0.1:49654/?alpha-preview",
+            "ms": 1798234591269
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "CE00D1175F69B8A8739E35EC8E5C5FD4",
+            "url": "http://127.0.0.1:49654/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798234591286
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:49654/?alpha-preview",
+            "ms": 1798234591288
+          }
+        ],
+        "closedMs": 1798234604144,
+        "sessions": [
+          {
+            "name": "Session_13442708094910157",
+            "bytes": 12293,
+            "sha256": "146166783c877014a6d2d33c7051f9034336b5b381b2c343445ac090111d83be",
+            "createdMs": 1798234494910.0986,
+            "modifiedMs": 1798234590611.9219,
+            "visits": [
+              "http://127.0.0.1:49654/preboot",
+              "http://127.0.0.1:49654/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442708193632311",
+            "bytes": 10612,
+            "sha256": "c327bda1047ed9d864e116d482034d61fb5652f0dee1a05d8b99b3107bef0511",
+            "createdMs": 1798234593631.666,
+            "modifiedMs": 1798234603992.6553,
+            "visits": [
+              "http://127.0.0.1:49654/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "6ab83de1581be8486eea4d6cdedd993d3e7da52eea329ffdad50f4a19a9029f7"
+      }
+    ]
+  },
+  "wallSeconds": 112.276
+}

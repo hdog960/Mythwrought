@@ -1,0 +1,35 @@
+{
+  "schema": "mythwrought.resume-handoff.v1",
+  "kind": "lumberyard-catalog-paired",
+  "id": "r3:lumberyard:snow:large:1",
+  "version": "c42b52c1f3853bec0f3bc06b824f00f138fc54a90eb085d7b0a4ac1a139514ce",
+  "runtime": "D:/Mythwrought-Local-Workforce-DOT/yard-batch-review-2053",
+  "seal": "25b2e5bf3c67b576f0e86f59d6060bc80500be4551577e98877f7fa460e1544f",
+  "manifest": "D:/Mythwrought-Local-Workforce-DOT/yard-batch-review-2053/nonblock-stage-assets.json",
+  "pairs": [
+    {
+      "out": "D:/Mythwrought-Local-Workforce-DOT/snow-large-yard-1-493-installed-defense",
+      "route": "D:/Mythwrought-Local-Workforce-DOT/claude-yard-batch-2052/snow-large-yard-1/evidence/snow-large-yard-1-job-ready/site-2-native-only/native-report.json",
+      "pairPin": "66eba6cbaed2d4325c2d9c35423837ba2cce6f5408b21f83b766adec0dd5167c",
+      "seed": 2131249359,
+      "site": "civ:surface-v1:2131249359:-1:-1",
+      "pair": "D:/Mythwrought-Local-Workforce-DOT/claude-yard-batch-2052/snow-large-yard-1/evidence/snow-large-yard-1-job-ready/site-2-native-only/native-pair.json"
+    },
+    {
+      "pair": "D:/Mythwrought-Local-Workforce-DOT/claude-yard-batch-2052/snow-large-yard-1/evidence/snow-large-yard-1-job-ready/site-2-distinct-seed/native-pair.json",
+      "route": "D:/Mythwrought-Local-Workforce-DOT/claude-yard-batch-2052/snow-large-yard-1/evidence/snow-large-yard-1-job-ready/site-2-distinct-seed/native-report.json",
+      "pairPin": "615e59adc450c6cfa7e9d4b9321446ce350c92ffa4f98f5d81189b494b6cab74",
+      "seed": -1828312652,
+      "site": "civ:surface-v1:-1828312652:0:-1",
+      "out": "D:/Mythwrought-Local-Workforce-DOT/snow-large-yard-1-493-installed-2"
+    }
+  ],
+  "runner": "snow-large-yard-1-493-stock-defense-DOT.mjs",
+  "num": 493,
+  "n": "snow-large-yard-1",
+  "head": "3a443249f35e553fbdfbabf9a9b5c923ff538c91",
+  "classification": "town",
+  "contract": "53227c3c709250a2afcf07dd6e56112421dde1894c11e924fc228bc5ea593c51",
+  "firstDispatch": "2026-12-25T21:27:55.867Z",
+  "retryReason": "Two first-site attempts stopped after hostile creature attacks; health 12/100 in actual screenshots. Preserved first dispatch, second site passed, reran alternate using legitimate stock defense."
+}
