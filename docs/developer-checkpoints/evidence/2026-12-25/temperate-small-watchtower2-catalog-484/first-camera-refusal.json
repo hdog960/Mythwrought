@@ -1,0 +1,373 @@
+{
+  "source": "r3:watchtower:temperate:small:2",
+  "sourceVersion": "8532e25c3bddfde459f6daf934a8ffc4f96c54c6eb925f6bcc188292ef365786",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:1:-4",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3:watchtower:temperate:small:2",
+    "sourceVersion": "8532e25c3bddfde459f6daf934a8ffc4f96c54c6eb925f6bcc188292ef365786",
+    "origin": [
+      1215,
+      8,
+      -2641
+    ],
+    "turns": 0
+  },
+  "manifestSha256": "62e552890ee2a45654548c76bd4cfb6bf20497e40c0e87d0a16e9b80624acec5",
+  "pairSha256": "aade417a4a6624c7bace6db5c7ecfd5826b760394c9283e9fdbf44efd8048d6a",
+  "candidateOnly": true,
+  "admitted": false,
+  "errors": [],
+  "steps": [
+    {
+      "phase": "exact site banks and road loaded",
+      "elapsedMs": 22693
+    }
+  ],
+  "expectedCourse": [
+    [
+      1225.5,
+      9.5,
+      -2636.5
+    ],
+    [
+      1224.5,
+      9.5,
+      -2636.5
+    ],
+    [
+      1223.5,
+      9.5,
+      -2636.5
+    ],
+    [
+      1222.5,
+      9.5,
+      -2636.5
+    ],
+    [
+      1221.5,
+      9.5,
+      -2636.5
+    ],
+    [
+      1220.5,
+      9.5,
+      -2636.5
+    ],
+    [
+      1219.5,
+      9.5,
+      -2636.5
+    ],
+    [
+      1219.5,
+      10,
+      -2635.5
+    ],
+    [
+      1219.5,
+      11,
+      -2634.5
+    ],
+    [
+      1219.5,
+      12,
+      -2633.5
+    ],
+    [
+      1219.5,
+      13,
+      -2632.5
+    ],
+    [
+      1219.5,
+      14,
+      -2631.5
+    ],
+    [
+      1219.5,
+      15,
+      -2630.5
+    ],
+    [
+      1219.5,
+      16,
+      -2629.5
+    ],
+    [
+      1219.5,
+      17,
+      -2628.5
+    ],
+    [
+      1219.5,
+      18,
+      -2627.5
+    ],
+    [
+      1220.5,
+      18,
+      -2627.5
+    ],
+    [
+      1221.5,
+      17.5,
+      -2627.5
+    ],
+    [
+      1222.5,
+      17.5,
+      -2627.5
+    ],
+    [
+      1223.5,
+      17.5,
+      -2627.5
+    ],
+    [
+      1224.5,
+      17.5,
+      -2627.5
+    ],
+    [
+      1225.5,
+      17.5,
+      -2627.5
+    ],
+    [
+      1225.5,
+      17.5,
+      -2628.5
+    ],
+    [
+      1225.5,
+      17.5,
+      -2629.5
+    ],
+    [
+      1225.5,
+      17.5,
+      -2630.5
+    ],
+    [
+      1225.5,
+      17.5,
+      -2631.5
+    ],
+    [
+      1225.5,
+      17.5,
+      -2632.5
+    ],
+    [
+      1225.5,
+      17.5,
+      -2633.5
+    ],
+    [
+      1225.5,
+      17.5,
+      -2634.5
+    ],
+    [
+      1225.5,
+      17.5,
+      -2635.5
+    ],
+    [
+      1225.5,
+      17.5,
+      -2636.5
+    ],
+    [
+      1225.5,
+      17.5,
+      -2637.5
+    ]
+  ],
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:54880",
+    "profileAbsentMs": 1798222689695,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "0f43185ebcb56490edb87268216603bbe15a5410af28146244b759fc8d801906",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798222690105,
+        "requests": [
+          {
+            "requestId": "64DE91A86F4CD0652704B5924055CB3B",
+            "method": "GET",
+            "url": "http://127.0.0.1:54880/preboot",
+            "ms": 1798222690116
+          },
+          {
+            "requestId": "2E6B919F3146D5354131B7EF269F9AA3",
+            "method": "GET",
+            "url": "http://127.0.0.1:54880/?alpha-preview",
+            "ms": 1798222701431
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "64DE91A86F4CD0652704B5924055CB3B",
+            "url": "http://127.0.0.1:54880/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798222690127
+          },
+          {
+            "requestId": "2E6B919F3146D5354131B7EF269F9AA3",
+            "url": "http://127.0.0.1:54880/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798222701434
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:54880/preboot",
+            "ms": 1798222690129
+          },
+          {
+            "url": "http://127.0.0.1:54880/?alpha-preview",
+            "ms": 1798222701438
+          }
+        ]
+      }
+    ]
+  },
+  "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "<meta name=\"apple-mobile-web-app-capable\" content=\"yes\"> is deprecated. Please include <meta name=\"mobile-web-app-capable\" content=\"yes\">"
+  ],
+  "warmOwners": {
+    "receipt": {
+      "placementSha256": "dfe67d40d4131f11ed89c25dda15db6ff49e15ee2531541176c81bffe53f391c",
+      "pavedStageSha256": "c765cc11cb8e58b069d7b371dca8ee4b83afd049716ed77b7c5616b7726e71e4",
+      "plots": [
+        {
+          "canonicalId": "r3:watchtower:temperate:small:2",
+          "sourceVersion": "8532e25c3bddfde459f6daf934a8ffc4f96c54c6eb925f6bcc188292ef365786",
+          "origin": [
+            1215,
+            8,
+            -2641
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "banks": {
+      "base": "c804da960a5dc8200827c96b5baf7aa82cd772706147c73817b3038e809a7ddc",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "e436dbc70ea9eb3731b3559268e6fd273bfee18503575808543ecc3cbdf3beab",
+      "manual14": "edffd6815c3a0c36ef1862a394d0dcba734e29ef9655d10cfe3342f55ea4a6ed",
+      "pack5": "3f381e6b75581baf12c01dff56e06cb544b0b2bc019c959cb49d8ec3fb4aad91",
+      "pack3": "68ed7db274930170319545cee17fe8deefc8ba25510c6c2165c3e4bb9343128e"
+    }
+  },
+  "phase": "exact site banks and road loaded",
+  "cameraAttempts": [
+    {
+      "seat": [
+        1227,
+        7,
+        -2589
+      ],
+      "witness": {
+        "ready": false,
+        "reason": "camera-selection",
+        "expected": [
+          "76,-164",
+          "77,-164"
+        ],
+        "offscreen": [],
+        "ineligible": [
+          "75,-165",
+          "76,-165",
+          "76,-166",
+          "77,-165",
+          "sky:76,-165,0"
+        ],
+        "missing": [],
+        "pending": [],
+        "notDrawn": [],
+        "aimError": {
+          "yaw": 0,
+          "pitch": 0.0002040640583718667
+        },
+        "legal": true,
+        "aimed": true,
+        "fresh": true,
+        "healthy": true,
+        "frame": 702
+      },
+      "faults": []
+    },
+    {
+      "seat": [
+        1225,
+        6,
+        -2608
+      ],
+      "witness": {
+        "ready": false,
+        "reason": "camera-selection",
+        "expected": [
+          "75,-165",
+          "76,-164",
+          "76,-165",
+          "77,-164",
+          "77,-165",
+          "sky:76,-165,0"
+        ],
+        "offscreen": [],
+        "ineligible": [
+          "76,-166"
+        ],
+        "missing": [],
+        "pending": [],
+        "notDrawn": [],
+        "aimError": {
+          "yaw": 0,
+          "pitch": 0.0003139059859840198
+        },
+        "legal": true,
+        "aimed": true,
+        "fresh": true,
+        "healthy": true,
+        "frame": 1414
+      },
+      "faults": []
+    }
+  ],
+  "ok": false,
+  "error": "[{\"seat\":[1227,7,-2589],\"witness\":{\"ready\":false,\"reason\":\"camera-selection\",\"expected\":[\"76,-164\",\"77,-164\"],\"offscreen\":[],\"ineligible\":[\"75,-165\",\"76,-165\",\"76,-166\",\"77,-165\",\"sky:76,-165,0\"],\"missing\":[],\"pending\":[],\"notDrawn\":[],\"aimError\":{\"yaw\":0,\"pitch\":0.0002040640583718667},\"legal\":true,\"aimed\":true,\"fresh\":true,\"healthy\":true,\"frame\":702},\"faults\":[]},{\"seat\":[1225,6,-2608],\"witness\":{\"ready\":false,\"reason\":\"camera-selection\",\"expected\":[\"75,-165\",\"76,-164\",\"76,-165\",\"77,-164\",\"77,-165\",\"sky:76,-165,0\"],\"offscreen\":[],\"ineligible\":[\"76,-166\"],\"missing\":[],\"pending\":[],\"notDrawn\":[],\"aimError\":{\"yaw\":0,\"pitch\":0.0003139059859840198},\"legal\":true,\"aimed\":true,\"fresh\":true,\"healthy\":true,\"frame\":1414},\"faults\":[]}]",
+  "observedIntents": [
+    {
+      "actor": {
+        "id": "civ:surface-v1:1417612859:1:-4:watchtower:lookout",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "climb-to-lookout",
+        "restored": false
+      },
+      "duty": null,
+      "elapsedMs": 23553
+    }
+  ],
+  "elapsedMs": 47274
+}
