@@ -5,15 +5,17 @@ import { collides } from '../../src/voxel.mjs';
 import { deriveOriginalGatehouseGate } from '../../src/civilization/original-gatehouse-gate.mjs';
 import { fitAuthoredWorkerDoorway } from '../../src/civilization/worker-doorway-course.mjs';
 import { forestLumberyardWorkday } from '../../src/civilization/original-forest-lumberyard.mjs';
+import { villageLumberyards } from '../../src/civilization/original-village-lumberyards.mjs';
 import { lookoutSources, inspectPlacedWatchtowerLookout } from '../../src/civilization/original-watchtower-lookout.mjs';
 
 export {originalModulePlacement} from '../../src/civilization/original-module-placement-contract.mjs';
 
-// The Forest yard's side lanes leave its spine at a right angle. Its Builder clears each lane as a box, so a link may turn
-// only where both of its legs stay inside those boxes. Every other original keeps straight links only.
+// The Forest yard's side lanes and the registered Village yards' leave the spine at a right angle. The Builder clears each
+// lane as a box, so a link may turn only where both of its legs stay inside those boxes. Every other original keeps
+// straight links only.
 function authoredCorner(blueprint, plan, a, b) {
-  const { canonicalId, sourceVersion } = forestLumberyardWorkday;
-  if (blueprint.id !== canonicalId || plan.sourceVersion !== sourceVersion || a.y !== b.y) return null;
+  if (a.y !== b.y || ![forestLumberyardWorkday, ...villageLumberyards].some(({ canonicalId, sourceVersion }) =>
+    blueprint.id === canonicalId && plan.sourceVersion === sourceVersion)) return null;
   const cleared = (x, z) => blueprint.clearances.some(lane => a.y === lane.y && x >= lane.x && x < lane.x + lane.width &&
     z >= lane.z && z < lane.z + lane.depth);
   const open = (from, to) => Array.from({ length: Math.abs(to.x - from.x) + Math.abs(to.z - from.z) + 1 }, (_, i) =>

@@ -1,0 +1,10 @@
+// Mounted smithy course and road custody for one placed small forge, read from the signed pair. Run from the build root: PAIR SOURCE_JSON BUILDER
+import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {createHash} from 'node:crypto';import {resolve} from 'node:path';import {pathToFileURL} from 'node:url';
+const [pairFile,sourceFile,builder]=process.argv.slice(2),r=p=>import(pathToFileURL(resolve(p))),hash=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
+const {inspectSavedVillageStage}=await r('tools/civilization/village-plot-replay.mjs'),{openVillagePlacementStage,villagePlacementStageScope,consecutiveVillageRoadStages}=await r('src/civilization/placement-stage.mjs');
+const {inspectOriginalBlacksmithWorkplace,registeredForgePavedApproach,snowForgePavedApproach,smallForgeCandidates}=await r('src/civilization/original-blacksmith-workplace.mjs'),{originalModulePlacement}=await r('src/civilization/original-module-placement-contract.mjs'),{createPlacementContract}=await r(builder+'/src/building-pool/unified/placement.mjs');
+const pair=JSON.parse(readFileSync(pairFile)),b=JSON.parse(readFileSync(sourceFile)),scope=villagePlacementStageScope(pair.placement);assert(consecutiveVillageRoadStages(pair.placement,pair.paving,scope));
+const stage=openVillagePlacementStage(pair.paving,scope).stage,[plot]=stage.plots,wanted=smallForgeCandidates.find(c=>c.canonicalId===plot.canonicalId),roads=stage.road.map(x=>x.at.join()),contract=createPlacementContract(originalModulePlacement(b,plot.sourceVersion,b.biome));
+assert.equal(hash(b),wanted.sourceVersion);assert.equal(hash(contract),wanted.placementContractSha256);
+const out=await inspectSavedVillageStage(pair.paving,w=>({route:inspectOriginalBlacksmithWorkplace(w,b,plot),road:registeredForgePavedApproach(w,scope,plot,contract,roads),noRoad:registeredForgePavedApproach(w,scope,plot,contract,[]),otherForge:snowForgePavedApproach(w,scope,plot,contract,roads)}),{allowCompactPack1:true});
+console.log(JSON.stringify({scope,plot,pavers:roads.length,...out}));

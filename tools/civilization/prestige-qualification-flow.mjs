@@ -65,7 +65,7 @@ function parseWork(work) {
   check(Array.isArray(candidates)&&candidates.length>=1&&candidates.length<=6,'Expected 1 to 6 candidates');
   for(const c of candidates){
     check(exactKeys(c,['canonicalId','sourceVersion','contractSha256','priority','control','source','intrinsic','proofRefs','pendingRetainedQa','pendingRetainedStage'])&&
-      /^r[1-3]:[a-z0-9:-]{1,100}$/.test(c.canonicalId??'')&&digest.test(c.sourceVersion??'')&&digest.test(c.contractSha256??'')&&
+      /^(?:r[1-3]|r3a):[a-z0-9:-]{1,100}$/.test(c.canonicalId??'')&&digest.test(c.sourceVersion??'')&&digest.test(c.contractSha256??'')&&
       [undefined,true,false].includes(c.control)&&[undefined,'stock','reviewed-eastern-desert-source-only','frozen-builder-pending'].includes(c.source),
     'Invalid exact original candidate');
     if(c.source==='frozen-builder-pending')check(work.builder && !c.control,'Expected pinned Builder and a pending original');
@@ -158,7 +158,7 @@ async function pendingBatch({root,builder,ids,geometryDirectory},transfers) {
   const {registeredLibrarySources}=await import('../../src/civilization/ordinary-registered-library.mjs');
   const {villageCivicHallSources,townCivicHallSources}=await import('../../src/civilization/original-civic-hall.mjs');
   const started=performance.now();
-  check(ids.length>0 && ids.length<=6 && ids.length===new Set(ids).size && ids.every(id=>/^r[1-3]:[a-z0-9:-]{1,100}$/.test(id) || id==='r4:civic-hall:snow:medium:01' || id==='r4:library:snow:medium:01' || id==='r4:library:temperate:medium:01' || id==='r4:healers-house:snow:medium:01' || id==='r4:healers-house:temperate:medium:01' || isRegisteredSchoolId(id) || ordinaryVillageHealerSources.some(source=>source.canonicalId===id) || registeredLibrarySources.some(source=>source.canonicalId===id) || [...villageCivicHallSources,...townCivicHallSources].some(source=>source.canonicalId===id)),
+  check(ids.length>0 && ids.length<=6 && ids.length===new Set(ids).size && ids.every(id=>/^(?:r[1-3]|r3a):[a-z0-9:-]{1,100}$/.test(id) || id==='r4:civic-hall:snow:medium:01' || id==='r4:library:snow:medium:01' || id==='r4:library:temperate:medium:01' || id==='r4:healers-house:snow:medium:01' || id==='r4:healers-house:temperate:medium:01' || isRegisteredSchoolId(id) || ordinaryVillageHealerSources.some(source=>source.canonicalId===id) || registeredLibrarySources.some(source=>source.canonicalId===id) || [...villageCivicHallSources,...townCivicHallSources].some(source=>source.canonicalId===id)),
     'Expected 1 to 6 distinct original IDs');
   const {openPendingPrestigeSources}=await import('./pending-prestige-source.mjs');
   root=await realpath(root);

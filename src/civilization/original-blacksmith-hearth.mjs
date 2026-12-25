@@ -14,6 +14,7 @@ const originalHearths = new Map([
   ["r3:blacksmith:snow:small:1", "ad509fff5a7509c92ea4d39707a5cb59ce89f9adfe5fba9833427fc1da8a9bcc"],
   ['r3:blacksmith:temperate:small:1', '5286d94566be0da942364102b5b42b937f212f347eda4baa52a080c06e3f8dd9'],
   ['r3:blacksmith:mountain:small:1', '0d8bafbe2b478072e40ab02afec10face0278b9b2088ed9eb139f693a9f98798'],
+  ['r3:blacksmith:mountain:medium:1', '67b8c49fc7a09aa84a7451b7a207dd49d54c537763af78e30006e58b6205bec5'],
   ['r3:blacksmith:desert:small:1', '0b2d65cc23c3045dc02b445046d416c82ea754823b2e784d01511c4e4ffa18ea'],
   ['r3:blacksmith:desert:medium:1', 'b613ecfcafdd6a8a65f4843c416fd7d3b5d63e782ae767ef66c89e02aef7ef2d'],
   ['r3:blacksmith:desert:large:1', '8ed5be2c79cc6979830ac7bc2791a8a536d6eb2c032fbe91394895e154e8715c'],

@@ -10,7 +10,8 @@ import {generalStoreSources,prepareReviewedGeneralStore,reviewedGeneralStorePlac
 import {reviewedGeneralStoreStreet} from '../../src/civilization/ordinary-reviewed-general-store.mjs';
 import {customerCourse} from './reviewed-general-store.mjs';
 import {smallForgeCandidates} from '../../src/civilization/original-blacksmith-workplace.mjs';
-const registeredVillageForge=(id,version,biome)=>smallForgeCandidates.some(row=>row.canonicalId===id&&row.classification==='village'&&(version===undefined||row.sourceVersion===version&&row.biome===biome));
+import {villageLumberyards} from '../../src/civilization/original-village-lumberyards.mjs';
+const registeredVillageCraft=(id,version,biome)=>[...smallForgeCandidates.filter(row=>row.classification==='village'),...villageLumberyards].some(row=>row.canonicalId===id&&(version===undefined||row.sourceVersion===version&&row.biome===biome));
 import {villageButchers} from '../../src/civilization/original-village-butchers.mjs';
 import {villageButcherStreet} from '../../src/civilization/ordinary-village-butcher.mjs';
 import {villageButcherPlacement} from './village-butcher-source.mjs';
@@ -201,7 +202,7 @@ assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && se
   (!(schoolCourses || civicCourse) || classification === 'city' && !(schoolCourses && civicCourse)) &&
   (!townTradeProbe || !moduleProbe && !serviceReport && !villageHomeOption &&
     ids.length === 1 && ids[0].startsWith('r2:') && terrainReachFlag) &&
-  (!moduleProbe || !serviceReport && !homeReport && ids.every(id => /^r3[ab]?:/.test(id))) && (!villageModuleProbe || !townModuleProbe && !institutionProbe && !townTradeProbe && ids.length===1 && (["r3:gatehouse:mountain:small:1","r3:gatehouse:snow:small:1","r3:gatehouse:enchanted-forest:small:1","r3:gatehouse:mountain:small:2","r3:gatehouse:temperate:small:2"].includes(ids[0]) || registeredVillageForge(ids[0])) && terrainReachFlag && commonTurn===0) &&
+  (!moduleProbe || !serviceReport && !homeReport && ids.every(id => /^r3[ab]?:/.test(id))) && (!villageModuleProbe || !townModuleProbe && !institutionProbe && !townTradeProbe && ids.length===1 && (["r3:gatehouse:mountain:small:1","r3:gatehouse:snow:small:1","r3:gatehouse:enchanted-forest:small:1","r3:gatehouse:mountain:small:2","r3:gatehouse:temperate:small:2"].includes(ids[0]) || registeredVillageCraft(ids[0])) && terrainReachFlag && commonTurn===0) &&
   (!institutionProbe || !townTradeProbe && !moduleProbe && !serviceReport && !homeReport && !(townInstitutionProbe && villageInstitutionProbe) &&
     ids.length === 1 && ids[0].startsWith('r4:') && terrainReachFlag) &&
   (!townShelterProbe || shelterReport && sourceStageFlag && terrainReachFlag && !townTradeProbe && !townModuleProbe &&
@@ -531,14 +532,14 @@ for (const canonicalId of ids) {
   const classRole = representedSettlementFunctions(classification, [entry?.category])[0];
   const exactTownLookout=townModuleProbe&&entry?.category==='watchtower'&&requestedTurn===0&&lookoutSources.some(r=>r.canonicalId===canonicalId&&r.sourceVersion===source?.version&&r.biome===site.biome&&r.settlement===classification);
   const exactVillageGatehouse=villageModuleProbe && entry?.category==="gatehouse" && requestedTurn===0 && ((canonicalId==="r3:gatehouse:mountain:small:1"&&source?.version==="39e1f0340320a89e1a3b143ac6959374a8318e99260844d49d0a8a59b1346026"&&site.biome==="mountain")||(canonicalId==="r3:gatehouse:snow:small:1"&&source?.version==="8c8335e721881202095d2db11e2caf9d5fd4d757b6198f11c5f06ba410c5cd55"&&site.biome==="snow")||(canonicalId==="r3:gatehouse:enchanted-forest:small:1"&&source?.version==="17049b054e307032349c88e7a715617c919778cdade5cd1aa62b60f8b08eff85"&&site.biome==="enchanted-forest")||(canonicalId==="r3:gatehouse:mountain:small:2"&&source?.version==="50e873146f84db6bcc8048bb98197f29f7d600ab895429797f3789e4d4dcb5f1"&&site.biome==="mountain")||(canonicalId==="r3:gatehouse:temperate:small:2"&&source?.version==="5590539233b02e012a3b837d0f30c5aabdef18937d80006814365f2740ef09ca"&&site.biome==="temperate"));
-  const exactVillageForge=villageModuleProbe&&entry?.category==='blacksmith'&&requestedTurn===0&&registeredVillageForge(canonicalId,source?.version??null,site.biome);
-  const role = exactVillageForge ? 'craft' : exactVillageGatehouse ? 'gatehouse-guard' : exactTownLookout ? 'watchtower-lookout' : auxiliary ? 'auxiliary' : tradeShop ? 'commerce' : classRole ??
+  const exactVillageCraft=villageModuleProbe&&['blacksmith','lumberyard'].includes(entry?.category)&&requestedTurn===0&&registeredVillageCraft(canonicalId,source?.version??null,site.biome);
+  const role = exactVillageCraft ? 'craft' : exactVillageGatehouse ? 'gatehouse-guard' : exactTownLookout ? 'watchtower-lookout' : auxiliary ? 'auxiliary' : tradeShop ? 'commerce' : classRole ??
     ((townTradeProbe || institutionProbe) && isSettlementSizeEligible(classification, entry?.size) ?
       townTradeProbe ? 'optional-trade' : 'optional-institution' : undefined);
   const reviewedHome = role === 'housing' && homeReport?.results.find(row => row.canonicalId === canonicalId && row.sourceVersion === source?.version);
   if (!source || entry?.biome !== site.biome || !(serviceReport ? eligibleScopedService :
     villageHomeOption ? reviewedHome && ['small', 'medium'].includes(entry.size) :
-      moduleProbe ? (townModuleProbe&&(role === 'craft' || exactTownLookout)||exactVillageGatehouse||exactVillageForge) && isSettlementSizeEligible(classification, entry.size) :
+      moduleProbe ? (townModuleProbe&&(role === 'craft' || exactTownLookout)||exactVillageGatehouse||exactVillageCraft) && isSettlementSizeEligible(classification, entry.size) :
         (villageInstitutionProbe || villageGeneralStoreProbe ? isSettlementSizeEligible(classification, entry.size) : ['medium', 'large'].includes(entry.size)) && role)) {
     const result = { canonicalId, state: 'catalog-scope-refusal', biome: entry?.biome, size: entry?.size };
     results.push(result);

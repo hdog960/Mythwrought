@@ -22,7 +22,10 @@ export function reviewedGeneralStoreStreet(world,scope,plot,roads){
  return source.paired?pairedReviewedStoreStreet(world,scope,plot,roads,source):northThresholdStreet(world,scope,plot,roads,source.entrance??[6,2,0]);
 }
 /** The same live check for any exact original at turn zero whose one north threshold its registry row declares. */
-export function northThresholdStreet(world,scope,plot,roads,threshold){
+export const northThresholdStreet=(world,scope,plot,roads,threshold)=>thresholdStreet(world,scope,plot,roads,threshold,'north');
+/** That check for a north door or a south gate. The street may only lie outside the threshold's own side. */
+export function thresholdStreet(world,scope,plot,roads,threshold,facing){
+ const out={north:-1,south:1}[facing];if(!out)return false;
  if(!Array.isArray(roads)||!roads.length||roads.length>4096)return false;
  const [seed,rx,rz]=scope.site.split(':').slice(2).map(Number),inside=(x,z)=>settlementRegionContains(rx,rz,x,z);
  if(seed!==scope.seed)return false;
@@ -34,14 +37,14 @@ export function northThresholdStreet(world,scope,plot,roads,threshold){
  // Source receipt binds the north threshold; use the stock mounted entrance
  // walker (real slab top and lateral leaf clearance) rather than a guessed
  // integer-height centered doorway. Every exterior course remains two-way.
- const entrance={at:start,facing:'north'},walk=approach=>hasWalkableSettlementEntrance(world,{plan:{entrances:[entrance]},approaches:[approach]},entrance);
+ const entrance={at:start,facing},walk=approach=>hasWalkableSettlementEntrance(world,{plan:{entrances:[entrance]},approaches:[approach]},entrance);
  const queue=[],seen=new Set();
- for(const h of [sy,sy-1,sy+1]){const pt=[sx,h,sz-1];if(walk([pt])){queue.push([pt]);seen.add(key(pt));}}
+ for(const h of [sy,sy-1,sy+1]){const pt=[sx,h,sz+out];if(walk([pt])){queue.push([pt]);seen.add(key(pt));}}
  for(const path of queue){const [x,y,z]=path.at(-1),paver=pavers.get(x+','+z);
   if(paver&&paver[1]===y)for(const [dx,dz] of dirs){const n=pavers.get((x+dx)+','+(z+dz));if(n&&walk(path.concat([n])))return true;}
   if(path.length>=12)continue;
   for(const [dx,dz] of dirs)for(const h of [y,y+1,y-1]){const nx=x+dx,nz=z+dz,n=[nx,h,nz];
-   if(seen.has(key(n))||nz>=sz||Math.abs(nx-sx)+Math.abs(nz-sz)>10||!inside(nx,nz))continue;
+   if(seen.has(key(n))||(nz-sz)*out<=0||Math.abs(nx-sx)+Math.abs(nz-sz)>10||!inside(nx,nz))continue;
    if(!pavers.has(nx+','+nz)&&(collides(world,nx+.5,h,nz+.5)||!collides(world,nx+.5,h-.002,nz+.5)))continue;
    if(!verifyPavedVillageConnections(world,[[path.at(-1),n]]).ok)continue;seen.add(key(n));queue.push(path.concat([n]));}
  }

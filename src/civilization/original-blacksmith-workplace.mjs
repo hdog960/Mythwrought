@@ -181,7 +181,8 @@ const staged = (scope,pin,receipt,kind) => {
 export const snowSmallForgeCandidate=Object.freeze({canonicalId:'r3:blacksmith:snow:small:1',sourceVersion:'ad509fff5a7509c92ea4d39707a5cb59ce89f9adfe5fba9833427fc1da8a9bcc',biome:'snow',classification:'town',turns:0,placementContractSha256:'9615f2e932355d297ca4a8bb992bdb4c591e1c42604c36ea253e6fa6649d82ed'});
 // One more exact Village forge of the same authored family. It names its own authored south entrance.
 export const mountainSmallForgeCandidate=Object.freeze({canonicalId:'r3:blacksmith:mountain:small:1',sourceVersion:'0d8bafbe2b478072e40ab02afec10face0278b9b2088ed9eb139f693a9f98798',biome:'mountain',classification:'village',turns:0,entrance:Object.freeze([8,2,18]),placementContractSha256:'ce17d79bcfaa144bbac356d2101c158b6f5248e611f2931204b581a29d753cfd'});
-export const smallForgeCandidates=Object.freeze([temperateSmallForgeCandidate,snowSmallForgeCandidate,mountainSmallForgeCandidate]);
+export const mountainMediumForgeCandidate=Object.freeze({canonicalId:'r3:blacksmith:mountain:medium:1',sourceVersion:'67b8c49fc7a09aa84a7451b7a207dd49d54c537763af78e30006e58b6205bec5',biome:'mountain',size:'medium',classification:'village',turns:0,entrance:Object.freeze([10,2,22]),placementContractSha256:'121f47759c9eb8db64efc3843ee300198c29c3d8488580716c5af09533d029fe'});
+export const smallForgeCandidates=Object.freeze([temperateSmallForgeCandidate,snowSmallForgeCandidate,mountainSmallForgeCandidate,mountainMediumForgeCandidate]);
 const registeredSmallForge=canonicalId=>smallForgeCandidates.find(row=>row.canonicalId===canonicalId);
 export const readTemperateSmallForgeCustody=(args)=>readSmallForgeCustody(args,temperateSmallForgeCandidate);
 export const readSnowSmallForgeCustody=(args)=>readSmallForgeCustody(args,snowSmallForgeCandidate);
@@ -201,7 +202,7 @@ async function readSmallForgeCustody({world,receipts,catalog,roads,isCurrent}={}
   if(plot.sourceVersion!==wanted.sourceVersion||plot.turns!==wanted.turns||
     !settlementRegionContains(rx,rz,plot.origin[0],plot.origin[2])||
     entry?.canonicalId!==wanted.canonicalId||entry.sourceVersion!==wanted.sourceVersion||
-    entry.category!=='blacksmith'||entry.biome!==wanted.biome||entry.size!=='small'||
+    entry.category!=='blacksmith'||entry.biome!==wanted.biome||entry.size!==(wanted.size??'small')||
     !entry.settlements?.includes(wanted.classification)||!entry.placement||
     await hashSource(entry.placement)!==wanted.placementContractSha256||!isCurrent())return null;
   const blueprint=await catalog?.inspectBlueprint?.(wanted.canonicalId,wanted.sourceVersion);

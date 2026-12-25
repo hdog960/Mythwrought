@@ -232,7 +232,9 @@ export async function openOrdinarySettlement(ports, scope, options = {}) {
     .then(m=>({owns:m.reviewedGeneralStoreSourceForPlot,open:m.openReviewedGeneralStore})));
   const withButcher=await attachVillageMerchant(ports,scope,options,withStore,()=>import('./ordinary-village-butcher.mjs')
     .then(m=>({owns:m.villageButcherForPlot,open:m.openVillageButcher})));
-  const withForge=await attachSmallForge(ports,scope,options,withButcher);
+  const withYard=await attachVillageMerchant(ports,scope,options,withButcher,()=>import('./ordinary-village-lumberyard.mjs')
+    .then(m=>({owns:m.villageLumberyardForPlot,open:m.openVillageLumberyard})));
+  const withForge=await attachSmallForge(ports,scope,options,withYard);
   const withLookout=await attachDesertWatchtowerLookout(ports,scope,options,withForge);
   const withGrain=await attachRegisteredTownGrain(ports,scope,options,withLookout);
   const withBaths=await attachRegisteredTownBaths(ports,scope,options,withGrain);
@@ -282,7 +284,7 @@ async function attachSmallForge(ports,scope,{catalog,readCatalog,roads},settleme
   if(world?.seed!==scope.seed||!isCurrent())return settlement;
   const {receipt:placement,paving,placementSha256,pavedStageSha256}=await inspectCombinedVillagePlacement({indexedDB:ports.indexedDB,identity:scope,isCurrent,includePaving:true});
   const plots=paving&&isCurrent()?readVillageCohortPlacements(placement.request.evidence,placement.outcome):null;
-  const wanted=(classification==='village'?['r3:blacksmith:temperate:small:1','r3:blacksmith:mountain:small:1']:['r3:blacksmith:snow:small:1'])
+  const wanted=(classification==='village'?['r3:blacksmith:temperate:small:1','r3:blacksmith:mountain:small:1','r3:blacksmith:mountain:medium:1']:['r3:blacksmith:snow:small:1'])
     .find(id=>plots?.some(plot=>plot.canonicalId===id));
   if(!wanted)return settlement;
   const {openPlacedRegisteredSmallForge:openForge}=await import('./original-blacksmith-workplace.mjs');

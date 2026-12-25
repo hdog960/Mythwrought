@@ -233,7 +233,7 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
     }
     // Module plans have openings, not Hearth portals. Derive the *same bytes* as native
     // placement, including Builder's contract ordering. No navigation or site grant here.
-    if(!fixture && /^r3:/.test(canonicalId) && Array.isArray(blueprint.modules)){
+    if(!fixture && /^r3a?:/.test(canonicalId) && Array.isArray(blueprint.modules)){
       const {originalModulePlacement}=await import('./original-module-placement.mjs');
       const {isOriginalModuleBlueprint,originalModuleStaticPlacements}=await import('../../src/civilization/settlement-materializer.mjs');
       check(isOriginalModuleBlueprint(blueprint) && !original.pairedDoorOverlay,'unsupported-module-source');

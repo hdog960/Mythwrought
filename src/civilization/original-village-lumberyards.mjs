@@ -1,0 +1,55 @@
+import { villageLumberyardStockPolicy } from '../age-of-discovery/commerce-settlement.mjs';
+import { BLOCK } from '../voxel.mjs';
+
+// Lower half slabs put the feet at 1.5; the other authored yard floors are whole blocks.
+const slab = Object.freeze({ asset: 'pack1:007', variant: 'lower' });
+const timber = at => ({ at, block: BLOCK.WOOD });
+const crate = at => ({ at, numericId: 170, orientation: 0 });
+const planks = at => ({ at, pack2: true, numericId: 59, orientation: 0 });
+const line = (from, to) => Array.from({ length: Math.max(...from.map((value, axis) => Math.abs(to[axis] - value))) + 1 },
+  (_, step) => from.map((value, axis) => value + step * Math.sign(to[axis] - value)));
+/** Straight authored-floor legs through these corners, one cell at a time. */
+const course = (...corners) => corners.slice(1).reduce((cells, corner) => cells.concat(line(cells.at(-1), corner).slice(1)), [corners[0]]);
+
+// Exact small Village originals, each with its own cut timber on the west and its own freight stock on the east. The worker
+// carries between the two, as in the approved Desert and Forest yards. The original's idle machinery stays idle.
+const originals = [
+  {
+    // From the frozen log racks, over the hall boards and the stone court, to the winter freight crates.
+    key: 'snow-lumberyard-1', canonicalId: 'r3:lumberyard:snow:small:1', biome: 'snow', building: 'Snow Lumberyard',
+    sourceVersion: 'dfb1fcb76b6d3c18da8d3b4466b11064db46e3e75be13df2f5e35c7a874dd42f',
+    placementContractSha256: 'aeb6f3b5664c4d5099dd1aa126c14e3e7bcae750adb31ab076df254013f193d0',
+    extents: { x: 27, z: 26 }, gate: [12, 2, 25], floor: [59, BLOCK.STONE],
+    route: course([9, 2, 5], [17, 2, 5]), publicCell: [17, 2, 6], fixtures: [timber([8, 2, 5]), crate([18, 2, 5])],
+  },
+  {
+    // From the rough rock lumber, across the freight spine, to the granite-ridge crates.
+    key: 'mountain-lumberyard-1', canonicalId: 'r3:lumberyard:mountain:small:1', biome: 'mountain', building: 'Mountain Lumberyard',
+    sourceVersion: 'f9b3ff6b141135280cfcd170e6607f4a35a44b29b6e527ce03c449e30a0af06c',
+    placementContractSha256: '28cdbdc4dfbcc904a5359ee557e74fdf15009dc2b366fdc1e1ade23833d325ef',
+    extents: { x: 29, z: 30 }, gate: [13, 2, 29], floor: slab,
+    route: course([8, 1.5, 8], [22, 1.5, 8]), publicCell: [22, 1.5, 9], fixtures: [timber([7, 2, 8]), crate([23, 2, 8])],
+  },
+  {
+    // From the rock-timber beam pile, round the open court, to the cliff-wrapped logs.
+    key: 'mountain-lumberyard-2', canonicalId: 'r3:lumberyard:mountain:small:2', biome: 'mountain', building: 'Mountain Lumberyard',
+    sourceVersion: '8ce3fd5c8b2ae31ef9d8e7564a63c5b993d86fec7c57e2295045163f27610c46',
+    placementContractSha256: '02374f25202bb50d61d12111ab9aa0ce290509f61f239a28e8c01dec68744a7f',
+    extents: { x: 29, z: 32 }, gate: [13, 2, 31], floor: slab,
+    route: course([8, 1.5, 10], [20, 1.5, 10], [20, 1.5, 8]), publicCell: [19, 1.5, 8], fixtures: [timber([7, 2, 10]), crate([21, 2, 8])],
+  },
+  {
+    // From the staggered raft logs, through the open cart court, to the dovetail planks.
+    key: 'temperate-lumberyard-2', canonicalId: 'r3:lumberyard:temperate:small:2', biome: 'temperate', building: 'Temperate Lumberyard',
+    sourceVersion: '80f99e9e9a5aa98499b3276c2dcff827328e3d14b27b6f53b62a0e02b65ab1d0',
+    placementContractSha256: 'c3e98562988b601e8de9f934cda95032e9085eb7622198550f763a6906fbf6ff',
+    extents: { x: 29, z: 28 }, gate: [14, 2, 27], floor: 59,
+    route: course([9, 2, 7], [14, 2, 7], [14, 2, 12], [21, 2, 12], [21, 2, 13]), publicCell: [20, 2, 13], fixtures: [timber([8, 2, 7]), planks([21, 2, 14])],
+  },
+];
+export const villageLumberyards = Object.freeze(originals.map(yard => Object.freeze({ ...yard, turns: 0, publicShift: 0,
+  displayName: 'Lumberyard Worker', occupation: 'lumber-worker', registryGeneration: 'civ-' + yard.key + '-worker-v1',
+  intents: { travel: ['carry-timber-to-freight', 'return-to-log-racks'], rest: ['load-freight-stock', 'sort-log-racks'] },
+  stockPolicyRevision: villageLumberyardStockPolicy(yard.canonicalId) })));
+export const villageLumberyardForPlot = plot => plot?.turns === 0 ? villageLumberyards.find(({ canonicalId, sourceVersion }) =>
+  canonicalId === plot.canonicalId && sourceVersion === plot.sourceVersion) : undefined;

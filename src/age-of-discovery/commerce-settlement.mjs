@@ -17,6 +17,11 @@ export const cinnabarProduceStockPolicy = 'adventure:ad6:cinnabar-produce-workda
 export const desertLumberyardStockPolicy = 'adventure:ad6:desert-lumberyard-workday-v1';
 // The exact Forest yard keeps the Desert yard's ware, founding lots and capacity under its own merchant id.
 export const forestLumberyardStockPolicy = 'adventure:ad6:forest-lumberyard-workday-v1';
+// Four exact small Village yards keep that same ware, founding lots and capacity, each under its own merchant id.
+const villageLumberyardPolicies = new Map([['r3:lumberyard:snow:small:1', 'snow-lumberyard-1'], ['r3:lumberyard:mountain:small:1', 'mountain-lumberyard-1'],
+  ['r3:lumberyard:mountain:small:2', 'mountain-lumberyard-2'], ['r3:lumberyard:temperate:small:2', 'temperate-lumberyard-2']]
+  .map(([canonicalId, key]) => [canonicalId, 'adventure:ad6:' + key + '-workday-v1']));
+export const villageLumberyardStockPolicy = canonicalId => villageLumberyardPolicies.get(canonicalId);
 const blacksmithPolicies = new Map(['small', 'medium', 'large'].map(size =>
   ['r3:blacksmith:desert:' + size + ':1', 'adventure:ad6:desert-blacksmith-' + size + '-workday-v1']));
 export const desertBlacksmithStockPolicy = canonicalId => blacksmithPolicies.get(canonicalId);
@@ -26,8 +31,9 @@ export const snowBlacksmithStockPolicy = canonicalId => snowBlacksmithPolicies.g
 // Exact original approved Temperate forge: same finite recipe delivery, own merchant identity.
 const temperateBlacksmithPolicies = new Map([['r3:blacksmith:temperate:small:1', 'adventure:ad6:temperate-blacksmith-small-workday-v1']]);
 export const temperateBlacksmithStockPolicy = canonicalId => temperateBlacksmithPolicies.get(canonicalId);
-// The exact small Mountain forge of the same authored family: same finite recipe delivery, own merchant identity.
-const mountainBlacksmithPolicies = new Map([['r3:blacksmith:mountain:small:1', 'adventure:ad6:mountain-blacksmith-small-workday-v1']]);
+// The exact small and medium Mountain forges of the same authored family: same finite recipe delivery, own merchant identities.
+const mountainBlacksmithPolicies = new Map(['small', 'medium'].map(size =>
+  ['r3:blacksmith:mountain:' + size + ':1', 'adventure:ad6:mountain-blacksmith-' + size + '-workday-v1']));
 export const mountainBlacksmithStockPolicy = canonicalId => mountainBlacksmithPolicies.get(canonicalId);
 export const saltwindDeliveryLots = 8;
 const grainBarns = new Map([
@@ -58,7 +64,8 @@ const blacksmithDeliveries = [...blacksmithPolicies, ...snowBlacksmithPolicies, 
 const staffedDeliveries = new Map([
   [cinnabarProduceStockPolicy, cinnabarDelivery],
   ...[[desertLumberyardStockPolicy, 'r3:lumberyard:desert:small:1'],
-    [forestLumberyardStockPolicy, 'r3:lumberyard:enchanted-forest:small:1']].map(([policy, canonicalId]) =>
+    [forestLumberyardStockPolicy, 'r3:lumberyard:enchanted-forest:small:1'],
+    ...Array.from(villageLumberyardPolicies, ([canonicalId, policy]) => [policy, canonicalId])].map(([policy, canonicalId]) =>
     [policy, Object.freeze({ canonicalId, itemId: 'artifice:material:splitwood-slat', capacity: 8 })]),
   ...blacksmithDeliveries,
   ...originalShopWares.map(({ canonicalId, policy, item, capacity, stall, dailyTopUp }) => {
