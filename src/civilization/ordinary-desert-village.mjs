@@ -211,8 +211,8 @@ async function attachDesertWatchtowerLookout(ports,scope,{catalog,readCatalog},s
   if(world?.seed!==scope.seed||!isCurrent())return settlement;
   const {receipt:placement,paving,placementSha256}=await inspectCombinedVillagePlacement({indexedDB:ports.indexedDB,identity:scope,isCurrent,includePaving:true});
   const plots=paving&&isCurrent()?readVillageCohortPlacements(placement.request.evidence,placement.outcome):null;
-  if(!plots?.some(plot=>['r3:watchtower:desert:small:1','r3:watchtower:snow:small:1'].includes(plot.canonicalId)))return settlement;
-  const {openPlacedWatchtowerLookout}=await import('./original-watchtower-lookout.mjs');
+  const {openPlacedWatchtowerLookout,watchtowerLookoutIds}=await import('./original-watchtower-lookout.mjs');
+  if(!plots?.some(plot=>watchtowerLookoutIds.includes(plot.canonicalId)))return settlement;
   const actualCatalog=catalog??await Promise.resolve().then(readCatalog).catch(()=>null);
   const lookout=await openPlacedWatchtowerLookout({...ports,isCurrent},{scope,placement,placementSha256},plots,actualCatalog).catch(()=>null);
   if(!lookout||!isCurrent())return settlement;

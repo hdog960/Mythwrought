@@ -275,6 +275,19 @@ export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, 
     const fitted = combineTerrainVertices(roofVertices?.length ? combineTerrainVertices(original, roofVertices) : original, fittings);
     return { vertices: furniture ? combineTerrainVertices(fitted, furniture) : fitted };
   }
+  // Plain authored roof overlays have no Manual 1/4 fittings to trigger the
+  // existing upper compactor. Charge their exact triangles before combining,
+  // then use the same source-preserving bounded indexed upload when necessary.
+  if(section>0&&reuseSurfaceSource&&roof?.size()){
+    const roofVertices=roof.chunkMesh(cx,cz,section,{maxVertices:PACK3_MAX_ADDED_VERTICES_PER_CHUNK});
+    if(roofVertices.length%9||roofVertices.length/9>PACK3_MAX_ADDED_VERTICES_PER_CHUNK)
+      throw new RangeError('Pack 3 GPU chunk vertex budget');
+    const parts=[original,roofVertices,fittings,furniture].filter(Boolean);
+    if(roofVertices.length&&parts.reduce((total,part)=>total+part.byteLength,0)>UPPER_SECTION_BYTES)
+      return indexUpperSpans(parts,null,null,countTerrainSources(parts),reuseSurfaceSource,cpuLimit);
+    const combined=combineTerrainVertices(combineTerrainVertices(original,roofVertices),fittings);
+    return {vertices:furniture?combineTerrainVertices(combined,furniture):combined};
+  }
   const roofAndTerrain = roof ? combinePack3ChunkMesh(original, roof, cx, cz, section) : original;
   const combined = combineTerrainVertices(roofAndTerrain, fittings);
   return { vertices: furniture ? combineTerrainVertices(combined, furniture) : combined };

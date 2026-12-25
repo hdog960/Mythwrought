@@ -1,3 +1,4 @@
+import {lookoutSources} from '../../src/civilization/original-watchtower-lookout.mjs';
 import {chooseInstitutionHillBase} from '../../src/civilization/institution-hill-base-pick.mjs';
 import {inspectRegisteredSchool} from "../../src/civilization/ordinary-registered-school.mjs";
 import {fitAuthoredWorkerDoorways} from '../../src/civilization/worker-doorway-course.mjs';
@@ -519,7 +520,7 @@ for (const canonicalId of ids) {
   const generalSource=villageGeneralStoreProbe&&generalStoreSources.find(s=>s.canonicalId===canonicalId);
   const tradeShop = ['bookshop', 'jeweler', 'tailor', 'butcher'].includes(entry?.category)||Boolean(generalSource);
   const classRole = representedSettlementFunctions(classification, [entry?.category])[0];
-  const exactTownLookout = townModuleProbe && entry?.category==='watchtower' && requestedTurn===0 && ((canonicalId==='r3:watchtower:desert:small:1'&&source?.version==='878153b009a3f815f4ed002f87629ed28b47ca2e9fb618b9d603019cf09d42b8'&&site.biome==='desert')||(canonicalId==='r3:watchtower:snow:small:1'&&source?.version==='16aa45cfd6cc9350bc40826f70c9907d072d25edbca2ac2bbceb2b8d94a6c3f6'&&site.biome==='snow'));
+  const exactTownLookout=townModuleProbe&&entry?.category==='watchtower'&&requestedTurn===0&&lookoutSources.some(r=>r.canonicalId===canonicalId&&r.sourceVersion===source?.version&&r.biome===site.biome&&r.settlement===classification);
   const exactVillageGatehouse=villageModuleProbe && entry?.category==="gatehouse" && requestedTurn===0 && ((canonicalId==="r3:gatehouse:mountain:small:1"&&source?.version==="39e1f0340320a89e1a3b143ac6959374a8318e99260844d49d0a8a59b1346026"&&site.biome==="mountain")||(canonicalId==="r3:gatehouse:snow:small:1"&&source?.version==="8c8335e721881202095d2db11e2caf9d5fd4d757b6198f11c5f06ba410c5cd55"&&site.biome==="snow")||(canonicalId==="r3:gatehouse:enchanted-forest:small:1"&&source?.version==="17049b054e307032349c88e7a715617c919778cdade5cd1aa62b60f8b08eff85"&&site.biome==="enchanted-forest"));
   const role = exactVillageGatehouse ? 'gatehouse-guard' : exactTownLookout ? 'watchtower-lookout' : auxiliary ? 'auxiliary' : tradeShop ? 'commerce' : classRole ??
     ((townTradeProbe || institutionProbe) && isSettlementSizeEligible(classification, entry?.size) ?

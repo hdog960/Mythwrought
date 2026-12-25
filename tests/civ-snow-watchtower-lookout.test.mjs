@@ -67,12 +67,12 @@ function mountedWorld(blueprint = tower) {
       z1 > q[2] + e && z0 < q[5] - e) };
 }
 
-test('the exact original is the uncataloged Alpha Snow small watchtower with one turn-0 module contract and no hinges', () => {
+test('the exact original is the cataloged Alpha Snow small watchtower with one turn-0 module contract and no hinges', () => {
   assert.equal(createHash('sha256').update(bytes).digest('hex'), version);
   assert.deepEqual([tower.id, tower.type, tower.biome, tower.size], [source.canonicalId, 'watchtower', 'snow', 'small']);
   assert.equal(source.sourceVersion, version);
   assert.deepEqual(alphaBuildingScope.originals.find(row => row[0] === tower.id).slice(0, 3), [tower.id, version, 'alpha']);
-  assert.equal(admissions.some(row => row.canonicalId === tower.id), false, 'Not yet cataloged');
+  assert.equal(admissions.some(row => row.canonicalId === tower.id && row.sourceVersion === version), true, 'Official catalog source');
   // Module originals have only their source pose: the native module contract is the exact turn-0 placement contract.
   const placement = originalModulePlacement(tower, version, 'snow');
   assert.deepEqual([placement.dimensions, placement.orientations, placement.entrances, placement.foundations.length],
@@ -189,7 +189,7 @@ test('the lookout climbs to the lookout, holds each post, and resumes after Save
 
 test('only an ordinary Town with the exact Snow candidate row opens the lookout, and the Desert source is untouched', async () => {
   assert.deepEqual([settlementClassForSite(site), settlementClassForSite(villageSite)], ['town', 'village']);
-  assert.deepEqual(watchtowerLookoutIds, [desertSmallWatchtowerLookoutSource.canonicalId, source.canonicalId]);
+  assert.deepEqual(watchtowerLookoutIds, [desertSmallWatchtowerLookoutSource.canonicalId, source.canonicalId, 'r3:watchtower:enchanted-forest:small:1', 'r3:watchtower:mountain:small:1']);
   const ports = { isCurrent: () => true, getWorld() { throw Error('world read past the gate'); } };
   for (const [plots, entry, at] of [
     [[{ ...plot, sourceVersion: '0'.repeat(64) }], { ...candidate, sourceVersion: '0'.repeat(64) }, scope],

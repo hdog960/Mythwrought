@@ -115,3 +115,15 @@ test('plain upper fittings reuse owned terrain before allocation and preserve ev
  assert.throws(()=>prepareOwnedUpperSource(tooLarge,500),/staging budget/);
  assert.equal(tooLarge.byteLength,2160000);
 });
+
+test('plain authored upper Pack 3 roof compacts an overflowing base even without manual fittings',()=>{
+ const raw=triangles(14604),roofVertices=triangles(1562),empty=new Float32Array();
+ for(const [span,style] of [[raw,4],[roofVertices,19]])for(let i=0;i<span.length;i+=9){span[i]+=Math.floor(i/54)*2;span[i+2]=-0;span[i+8]=style;}
+ const expected=new Uint32Array(raw.length+roofVertices.length);expected.set(new Uint32Array(raw.buffer));expected.set(new Uint32Array(roofVertices.buffer),raw.length);
+ let calls=0;const roof={size:()=>1,chunkNeedsIndex:()=>false,chunkMesh(){calls++;return roofVertices;}};
+ const m=composeTerrainMesh(raw,roof,empty,null,257,-505,1,null,null,{reuseSurfaceSource:true});
+ assert.ok(validateUpperSectionGeometry(m.vertices,empty,m.indices,null,null,false,m.styledOpaque,undefined,'sky:257,-505,0')<=UPPER_STAGE_BYTES);
+ assert.equal(calls,1);assert.equal(m.indices.length,expected.length/9);
+ const dense=new Uint32Array(m.vertices.buffer),s=m.styledOpaque,pos=s&&new Uint32Array(s.positions.buffer,s.positions.byteOffset,s.positions.length),tex=s&&new Uint32Array(s.texels.buffer);
+ for(const [i,j] of m.indices.entries())for(let k=0;k<9;k++)assert.equal(s?(k<3?pos[3*j+k]:tex[8*s.styleIds[j]+k-3]):dense[9*j+k],expected[9*i+k]);
+});

@@ -5,7 +5,7 @@ import { collides } from '../../src/voxel.mjs';
 import { deriveOriginalGatehouseGate } from '../../src/civilization/original-gatehouse-gate.mjs';
 import { fitAuthoredWorkerDoorway } from '../../src/civilization/worker-doorway-course.mjs';
 import { forestLumberyardWorkday } from '../../src/civilization/original-forest-lumberyard.mjs';
-import { desertSmallWatchtowerLookoutSource, snowSmallWatchtowerLookoutSource, inspectPlacedWatchtowerLookout } from '../../src/civilization/original-watchtower-lookout.mjs';
+import { lookoutSources, inspectPlacedWatchtowerLookout } from '../../src/civilization/original-watchtower-lookout.mjs';
 
 export {originalModulePlacement} from '../../src/civilization/original-module-placement-contract.mjs';
 
@@ -22,7 +22,7 @@ function authoredCorner(blueprint, plan, a, b) {
 }
 
 export function verifyOriginalModuleNavigation(world, blueprint, plan) {
-  const lookoutSource=[desertSmallWatchtowerLookoutSource,snowSmallWatchtowerLookoutSource].find(s=>blueprint.id===s.canonicalId&&plan.sourceVersion===s.sourceVersion&&plan.turns===0);
+  const lookoutSource=lookoutSources.find(s=>blueprint.id===s.canonicalId&&plan.sourceVersion===s.sourceVersion&&plan.turns===0);
   if(lookoutSource){
     const placed=inspectPlacedWatchtowerLookout(world,blueprint,plan);assert(placed,'Original Watchtower exact stair or lookout not grounded');
     const nodes=new Map(blueprint.navigation.nodes.map(n=>[n.id,n])),entry=nodes.get(blueprint.navigation.entry),base=nodes.get(placed.posts.post);
