@@ -1,0 +1,219 @@
+{
+  "schema": "mythwrought.pixel.autonomous-healer-job.v1",
+  "id": "r4:healers-house:enchanted-forest:large:01",
+  "version": "9c5fb789f71986e560c6706f86c4cf1dbf25a2dd7d9a22be8643cd270a576f98",
+  "key": "forestlarge01",
+  "head": "5cc79b5843745cad4350f549b81dfa2870deb78d",
+  "startedUTC": "2026-12-25T00:22:44.211Z",
+  "steps": [
+    {
+      "siteId": "S1",
+      "status": 0,
+      "ms": 19952
+    }
+  ],
+  "admitted": false,
+  "independentPixelCredit": true,
+  "status": "autonomous-job-verified-awaiting-owner-review",
+  "model": {
+    "name": "mythwrought-local-qwen:9b-16k",
+    "answer": {
+      "source": "r4:healers-house:enchanted-forest:large:01",
+      "version": "9c5fb789f71986e560c6706f86c4cf1dbf25a2dd7d9a22be8643cd270a576f98",
+      "waitingRoom": "waiting-0",
+      "treatmentRoom": "treatment-1",
+      "patient": [
+        9,
+        2,
+        17
+      ],
+      "siteOrder": [
+        "S1",
+        "S2",
+        "S3"
+      ]
+    },
+    "card": {
+      "source": "r4:healers-house:enchanted-forest:large:01",
+      "version": "9c5fb789f71986e560c6706f86c4cf1dbf25a2dd7d9a22be8643cd270a576f98",
+      "waitingRoom": "waiting-0",
+      "treatmentRoom": "treatment-1",
+      "patient": [
+        9,
+        2,
+        17
+      ],
+      "course": [
+        [
+          17.5,
+          2,
+          7.5
+        ],
+        [
+          17.5,
+          2,
+          8.5
+        ],
+        [
+          17.5,
+          2,
+          9.5
+        ],
+        [
+          16.5,
+          2,
+          9.5
+        ],
+        [
+          15.5,
+          2,
+          9.5
+        ],
+        [
+          14.5,
+          2,
+          9.5
+        ],
+        [
+          13.5,
+          2,
+          9.5
+        ],
+        [
+          12.5,
+          2,
+          9.5
+        ],
+        [
+          11.5,
+          2,
+          9.5
+        ],
+        [
+          10.5,
+          2,
+          9.5
+        ],
+        [
+          10.5,
+          2,
+          10.5
+        ],
+        [
+          10.5,
+          2,
+          11.5
+        ],
+        [
+          10.5,
+          2,
+          12.5
+        ],
+        [
+          10.5,
+          2,
+          13.5
+        ],
+        [
+          10.5,
+          2,
+          14.5
+        ],
+        [
+          10.5,
+          2,
+          15.5
+        ],
+        [
+          10.5,
+          2,
+          16.5
+        ],
+        [
+          10.5,
+          2,
+          17.5
+        ],
+        [
+          9.5,
+          2,
+          17.5
+        ],
+        [
+          8.5,
+          2,
+          17.5
+        ]
+      ],
+      "sites": [
+        {
+          "id": "S1",
+          "seed": 1417612859,
+          "region": [
+            -7,
+            2
+          ],
+          "center": [
+            -4991,
+            1924
+          ]
+        },
+        {
+          "id": "S2",
+          "seed": 167826651,
+          "region": [
+            -3,
+            -4
+          ],
+          "center": [
+            -1919,
+            -2684
+          ]
+        },
+        {
+          "id": "S3",
+          "seed": 1417612859,
+          "region": [
+            6,
+            -5
+          ],
+          "center": [
+            5114,
+            -3581
+          ]
+        }
+      ]
+    }
+  },
+  "native": {
+    "native": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/forestlarge01-healer-4202-S1.json",
+    "pairPath": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/forestlarge01-healer-4202-pair.json",
+    "pin": "8eb7a18b668720ecd21c12a384e9a90fc005fd4515a3e54efe4d2b976623913e",
+    "scope": {
+      "site": "civ:surface-v1:1417612859:-7:2",
+      "seed": 1417612859,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "rowPath": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/forestlarge01-healer-4202-row.json"
+  },
+  "handoff": {
+    "schema": "mythwrought.resume-handoff.v1",
+    "kind": "healer-job",
+    "id": "r4:healers-house:enchanted-forest:large:01",
+    "version": "9c5fb789f71986e560c6706f86c4cf1dbf25a2dd7d9a22be8643cd270a576f98",
+    "site": "civ:surface-v1:1417612859:-7:2",
+    "seed": 1417612859,
+    "pair": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/forestlarge01-healer-4202-pair.json",
+    "pairPin": "8eb7a18b668720ecd21c12a384e9a90fc005fd4515a3e54efe4d2b976623913e",
+    "route": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/forestlarge01-healer-4202-row.json",
+    "runtime": "D:/Mythwrought-Local-Workforce-DOT/forestlarge01-healer-4202-stage",
+    "out": "D:/Mythwrought-Local-Workforce-DOT/forestlarge01-healer-4202-stage/PJ4202",
+    "manifest": "D:/Mythwrought-Local-Workforce-DOT/forestlarge01-healer-4202-stage/nonblock-stage-assets.json",
+    "seal": "7133021806e5302e1755238b50b73cceae44d8ab4dfc20972b75eb222998eb1e",
+    "firstDispatch": null,
+    "next": "autonomous exact healer job, independent owner review only"
+  },
+  "completedUTC": "2026-12-25T00:24:31.383Z",
+  "reportSha256": "854f88d36a6ad41c7ae521651a6cad2670df139c043901c0dfe7840a8ed55de6",
+  "journalSha256": "2a40f5c9b6d8674c65019a93949e34c345aff48656df568e9ffaf1e5cc6aa63c"
+}
