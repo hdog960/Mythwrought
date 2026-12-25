@@ -1,0 +1,1236 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1775983142,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1775983142:2:-8",
+    "classification": "village",
+    "biome": "mountain",
+    "center": [
+      1800,
+      11,
+      -5640
+    ],
+    "radius": 16,
+    "minY": 6,
+    "maxY": 16,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      3,
+      400,
+      502
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 112,
+  "villageModuleProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r3:gatehouse:mountain:small:2",
+      "sourceVersion": "50e873146f84db6bcc8048bb98197f29f7d600ab895429797f3789e4d4dcb5f1",
+      "role": "gatehouse-guard",
+      "state": "native-placement",
+      "centers": 3,
+      "attempts": 686,
+      "indexedRefusals": 601,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "foundation-depth": 119,
+        "plot-surface": 482,
+        "plot-reserved": 85
+      },
+      "mountedRefusals": [],
+      "institutionHillRefusals": [
+        {
+          "pose": {
+            "origin": [
+              1777,
+              13,
+              -5725
+            ],
+            "turns": 0
+          },
+          "reason": "district-feature",
+          "at": [
+            1822,
+            13,
+            -5677
+          ],
+          "owner": "court"
+        },
+        {
+          "pose": {
+            "origin": [
+              1777,
+              10,
+              -5737
+            ],
+            "turns": 0
+          },
+          "reason": "no-authorized-bearing-base"
+        },
+        {
+          "pose": {
+            "origin": [
+              1780,
+              13,
+              -5638
+            ],
+            "turns": 0
+          },
+          "reason": "protected-fill",
+          "at": [
+            1825,
+            10,
+            -5587
+          ],
+          "owner": null
+        },
+        {
+          "pose": {
+            "origin": [
+              1774,
+              13,
+              -5724
+            ],
+            "turns": 0
+          },
+          "reason": "no-projected-native-fit",
+          "refusals": {
+            "plot-surface": 1,
+            "different-hill-pose": 8
+          }
+        },
+        {
+          "pose": {
+            "origin": [
+              1780,
+              13,
+              -5628
+            ],
+            "turns": 0
+          },
+          "reason": "protected-fill",
+          "at": [
+            1825,
+            10,
+            -5587
+          ],
+          "owner": null
+        },
+        {
+          "pose": {
+            "origin": [
+              1782,
+              13,
+              -5618
+            ],
+            "turns": 0
+          },
+          "reason": "no-projected-native-fit",
+          "refusals": {
+            "road": 1,
+            "different-hill-pose": 8
+          }
+        },
+        {
+          "pose": {
+            "origin": [
+              1766,
+              12,
+              -5678
+            ],
+            "turns": 0
+          },
+          "reason": "no-projected-native-fit",
+          "refusals": {
+            "plot-surface": 1,
+            "different-hill-pose": 8
+          }
+        }
+      ],
+      "accepted": {
+        "origin": [
+          1778,
+          13,
+          -5648
+        ],
+        "turns": 0,
+        "foundations": 0,
+        "stageSha256": "8ddb473a152e8f7fbdb0ef0f475cf457110feedf0b4e7b1ecbb8136813f37c56",
+        "mountedEntrances": [
+          {
+            "at": [
+              1798,
+              15,
+              -5584
+            ],
+            "facing": "south",
+            "road": true
+          },
+          {
+            "at": [
+              1798,
+              15,
+              -5648
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "id": "through-gateway",
+              "accessNode": "south"
+            },
+            {
+              "id": "guard-room",
+              "accessNode": "guard"
+            },
+            {
+              "id": "upper-walkway",
+              "accessNode": "upper-lookout"
+            },
+            {
+              "id": "forward-sentry-deck",
+              "accessNode": "front-lookout"
+            }
+          ],
+          "courses": [
+            {
+              "from": "south",
+              "to": "north",
+              "positions": 65,
+              "movementTicks": [
+                905,
+                905
+              ]
+            },
+            {
+              "from": "south",
+              "to": "base-turn",
+              "positions": 51,
+              "movementTicks": [
+                708,
+                708
+              ]
+            },
+            {
+              "from": "base-turn",
+              "to": "base",
+              "positions": 9,
+              "movementTicks": [
+                115,
+                115
+              ]
+            },
+            {
+              "from": "base",
+              "to": "step-0",
+              "positions": 2,
+              "movementTicks": [
+                16,
+                20
+              ]
+            },
+            {
+              "from": "step-0",
+              "to": "step-1",
+              "positions": 2,
+              "movementTicks": [
+                16,
+                26
+              ]
+            },
+            {
+              "from": "step-1",
+              "to": "step-2",
+              "positions": 2,
+              "movementTicks": [
+                16,
+                26
+              ]
+            },
+            {
+              "from": "step-2",
+              "to": "step-3",
+              "positions": 2,
+              "movementTicks": [
+                16,
+                26
+              ]
+            },
+            {
+              "from": "step-3",
+              "to": "step-4",
+              "positions": 2,
+              "movementTicks": [
+                16,
+                26
+              ]
+            },
+            {
+              "from": "step-4",
+              "to": "step-5",
+              "positions": 2,
+              "movementTicks": [
+                16,
+                26
+              ]
+            },
+            {
+              "from": "step-5",
+              "to": "step-6",
+              "positions": 2,
+              "movementTicks": [
+                16,
+                26
+              ]
+            },
+            {
+              "from": "step-6",
+              "to": "step-7",
+              "positions": 2,
+              "movementTicks": [
+                16,
+                26
+              ]
+            },
+            {
+              "from": "step-7",
+              "to": "step-8",
+              "positions": 2,
+              "movementTicks": [
+                16,
+                26
+              ]
+            },
+            {
+              "from": "step-8",
+              "to": "step-9",
+              "positions": 2,
+              "movementTicks": [
+                16,
+                26
+              ]
+            },
+            {
+              "from": "step-9",
+              "to": "step-10",
+              "positions": 2,
+              "movementTicks": [
+                16,
+                26
+              ]
+            },
+            {
+              "from": "step-10",
+              "to": "step-11",
+              "positions": 2,
+              "movementTicks": [
+                16,
+                26
+              ]
+            },
+            {
+              "from": "step-11",
+              "to": "step-12",
+              "positions": 2,
+              "movementTicks": [
+                16,
+                26
+              ]
+            },
+            {
+              "from": "step-12",
+              "to": "landing",
+              "positions": 2,
+              "movementTicks": [
+                27,
+                16
+              ]
+            },
+            {
+              "from": "landing",
+              "to": "upper-turn",
+              "positions": 9,
+              "movementTicks": [
+                115,
+                115
+              ]
+            },
+            {
+              "from": "upper-turn",
+              "to": "upper-lookout",
+              "positions": 35,
+              "movementTicks": [
+                482,
+                482
+              ]
+            },
+            {
+              "from": "upper-lookout",
+              "to": "wing-lookout",
+              "positions": 21,
+              "movementTicks": [
+                284,
+                284
+              ]
+            },
+            {
+              "from": "upper-turn",
+              "to": "front-turn",
+              "positions": 27,
+              "movementTicks": [
+                369,
+                369
+              ]
+            },
+            {
+              "from": "front-turn",
+              "to": "front-lookout",
+              "positions": 18,
+              "movementTicks": [
+                242,
+                242
+              ]
+            },
+            {
+              "from": "south",
+              "to": "guard-turn",
+              "positions": 36,
+              "movementTicks": [
+                496,
+                496
+              ]
+            },
+            {
+              "from": "guard-turn",
+              "to": "guard",
+              "positions": 7,
+              "movementTicks": [
+                87,
+                87
+              ]
+            }
+          ]
+        },
+        "institutionRoad": {
+          "course": [
+            [
+              1798,
+              11,
+              -5579
+            ],
+            [
+              1798,
+              10,
+              -5578
+            ],
+            [
+              1798,
+              10,
+              -5577
+            ],
+            [
+              1798,
+              9,
+              -5576
+            ],
+            [
+              1798,
+              9,
+              -5575
+            ]
+          ],
+          "courses": [
+            [
+              [
+                1798,
+                11,
+                -5579
+              ],
+              [
+                1798,
+                10,
+                -5578
+              ],
+              [
+                1798,
+                10,
+                -5577
+              ],
+              [
+                1798,
+                9,
+                -5576
+              ],
+              [
+                1798,
+                9,
+                -5575
+              ]
+            ],
+            [
+              [
+                1798,
+                11,
+                -5653
+              ],
+              [
+                1798,
+                12,
+                -5654
+              ],
+              [
+                1798,
+                12,
+                -5655
+              ],
+              [
+                1798,
+                12,
+                -5656
+              ],
+              [
+                1798,
+                13,
+                -5657
+              ]
+            ]
+          ],
+          "network": [
+            [
+              [
+                1798,
+                11,
+                -5579
+              ],
+              [
+                1798,
+                10,
+                -5578
+              ],
+              [
+                1798,
+                10,
+                -5577
+              ],
+              [
+                1798,
+                9,
+                -5576
+              ],
+              [
+                1798,
+                9,
+                -5575
+              ]
+            ],
+            [
+              [
+                1798,
+                11,
+                -5653
+              ],
+              [
+                1798,
+                12,
+                -5654
+              ],
+              [
+                1798,
+                12,
+                -5655
+              ],
+              [
+                1798,
+                12,
+                -5656
+              ],
+              [
+                1798,
+                13,
+                -5657
+              ]
+            ],
+            [
+              [
+                1798,
+                9,
+                -5575
+              ],
+              [
+                1798,
+                9,
+                -5576
+              ],
+              [
+                1798,
+                10,
+                -5577
+              ],
+              [
+                1798,
+                10,
+                -5578
+              ],
+              [
+                1797,
+                10,
+                -5578
+              ],
+              [
+                1797,
+                11,
+                -5579
+              ],
+              [
+                1797,
+                11,
+                -5580
+              ],
+              [
+                1796,
+                11,
+                -5580
+              ],
+              [
+                1795,
+                11,
+                -5580
+              ],
+              [
+                1794,
+                11,
+                -5580
+              ],
+              [
+                1793,
+                11,
+                -5580
+              ],
+              [
+                1792,
+                11,
+                -5580
+              ],
+              [
+                1791,
+                11,
+                -5580
+              ],
+              [
+                1790,
+                11,
+                -5580
+              ],
+              [
+                1789,
+                10,
+                -5580
+              ],
+              [
+                1788,
+                10,
+                -5580
+              ],
+              [
+                1787,
+                10,
+                -5580
+              ],
+              [
+                1786,
+                10,
+                -5580
+              ],
+              [
+                1785,
+                9,
+                -5580
+              ],
+              [
+                1784,
+                9,
+                -5580
+              ],
+              [
+                1783,
+                9,
+                -5580
+              ],
+              [
+                1782,
+                8,
+                -5580
+              ],
+              [
+                1781,
+                8,
+                -5580
+              ],
+              [
+                1780,
+                8,
+                -5580
+              ],
+              [
+                1779,
+                7,
+                -5580
+              ],
+              [
+                1778,
+                7,
+                -5580
+              ],
+              [
+                1777,
+                7,
+                -5580
+              ],
+              [
+                1776,
+                7,
+                -5580
+              ],
+              [
+                1775,
+                7,
+                -5580
+              ],
+              [
+                1774,
+                7,
+                -5580
+              ],
+              [
+                1774,
+                7,
+                -5581
+              ],
+              [
+                1774,
+                7,
+                -5582
+              ],
+              [
+                1774,
+                7,
+                -5583
+              ],
+              [
+                1774,
+                8,
+                -5584
+              ],
+              [
+                1774,
+                8,
+                -5585
+              ],
+              [
+                1774,
+                8,
+                -5586
+              ],
+              [
+                1774,
+                8,
+                -5587
+              ],
+              [
+                1774,
+                8,
+                -5588
+              ],
+              [
+                1774,
+                9,
+                -5589
+              ],
+              [
+                1774,
+                9,
+                -5590
+              ],
+              [
+                1774,
+                9,
+                -5591
+              ],
+              [
+                1774,
+                9,
+                -5592
+              ],
+              [
+                1774,
+                10,
+                -5593
+              ],
+              [
+                1774,
+                10,
+                -5594
+              ],
+              [
+                1774,
+                10,
+                -5595
+              ],
+              [
+                1774,
+                10,
+                -5596
+              ],
+              [
+                1774,
+                11,
+                -5597
+              ],
+              [
+                1774,
+                11,
+                -5598
+              ],
+              [
+                1774,
+                11,
+                -5599
+              ],
+              [
+                1774,
+                11,
+                -5600
+              ],
+              [
+                1774,
+                11,
+                -5601
+              ],
+              [
+                1774,
+                10,
+                -5602
+              ],
+              [
+                1774,
+                10,
+                -5603
+              ],
+              [
+                1774,
+                10,
+                -5604
+              ],
+              [
+                1774,
+                10,
+                -5605
+              ],
+              [
+                1774,
+                9,
+                -5606
+              ],
+              [
+                1774,
+                9,
+                -5607
+              ],
+              [
+                1774,
+                9,
+                -5608
+              ],
+              [
+                1774,
+                9,
+                -5609
+              ],
+              [
+                1774,
+                8,
+                -5610
+              ],
+              [
+                1774,
+                8,
+                -5611
+              ],
+              [
+                1774,
+                8,
+                -5612
+              ],
+              [
+                1774,
+                8,
+                -5613
+              ],
+              [
+                1774,
+                8,
+                -5614
+              ],
+              [
+                1774,
+                8,
+                -5615
+              ],
+              [
+                1774,
+                8,
+                -5616
+              ],
+              [
+                1774,
+                8,
+                -5617
+              ],
+              [
+                1774,
+                8,
+                -5618
+              ],
+              [
+                1774,
+                8,
+                -5619
+              ],
+              [
+                1774,
+                8,
+                -5620
+              ],
+              [
+                1774,
+                8,
+                -5621
+              ],
+              [
+                1774,
+                8,
+                -5622
+              ],
+              [
+                1774,
+                8,
+                -5623
+              ],
+              [
+                1774,
+                8,
+                -5624
+              ],
+              [
+                1774,
+                8,
+                -5625
+              ],
+              [
+                1774,
+                8,
+                -5626
+              ],
+              [
+                1774,
+                8,
+                -5627
+              ],
+              [
+                1774,
+                8,
+                -5628
+              ],
+              [
+                1774,
+                8,
+                -5629
+              ],
+              [
+                1774,
+                8,
+                -5630
+              ],
+              [
+                1774,
+                8,
+                -5631
+              ],
+              [
+                1774,
+                8,
+                -5632
+              ],
+              [
+                1774,
+                8,
+                -5633
+              ],
+              [
+                1774,
+                8,
+                -5634
+              ],
+              [
+                1774,
+                8,
+                -5635
+              ],
+              [
+                1774,
+                8,
+                -5636
+              ],
+              [
+                1774,
+                9,
+                -5637
+              ],
+              [
+                1775,
+                9,
+                -5637
+              ],
+              [
+                1775,
+                9,
+                -5638
+              ],
+              [
+                1775,
+                9,
+                -5639
+              ],
+              [
+                1775,
+                9,
+                -5640
+              ],
+              [
+                1775,
+                10,
+                -5641
+              ],
+              [
+                1775,
+                10,
+                -5642
+              ],
+              [
+                1775,
+                10,
+                -5643
+              ],
+              [
+                1775,
+                10,
+                -5644
+              ],
+              [
+                1775,
+                10,
+                -5645
+              ],
+              [
+                1775,
+                10,
+                -5646
+              ],
+              [
+                1775,
+                10,
+                -5647
+              ],
+              [
+                1775,
+                10,
+                -5648
+              ],
+              [
+                1775,
+                9,
+                -5649
+              ],
+              [
+                1775,
+                9,
+                -5650
+              ],
+              [
+                1775,
+                9,
+                -5651
+              ],
+              [
+                1776,
+                9,
+                -5651
+              ],
+              [
+                1776,
+                9,
+                -5652
+              ],
+              [
+                1777,
+                8,
+                -5652
+              ],
+              [
+                1778,
+                8,
+                -5652
+              ],
+              [
+                1779,
+                9,
+                -5652
+              ],
+              [
+                1780,
+                8,
+                -5652
+              ],
+              [
+                1781,
+                8,
+                -5652
+              ],
+              [
+                1782,
+                9,
+                -5652
+              ],
+              [
+                1783,
+                9,
+                -5652
+              ],
+              [
+                1784,
+                9,
+                -5652
+              ],
+              [
+                1785,
+                9,
+                -5652
+              ],
+              [
+                1786,
+                10,
+                -5652
+              ],
+              [
+                1787,
+                10,
+                -5652
+              ],
+              [
+                1788,
+                11,
+                -5652
+              ],
+              [
+                1789,
+                11,
+                -5652
+              ],
+              [
+                1790,
+                11,
+                -5652
+              ],
+              [
+                1791,
+                11,
+                -5652
+              ],
+              [
+                1792,
+                11,
+                -5652
+              ],
+              [
+                1793,
+                12,
+                -5652
+              ],
+              [
+                1794,
+                12,
+                -5652
+              ],
+              [
+                1795,
+                12,
+                -5652
+              ],
+              [
+                1796,
+                11,
+                -5652
+              ],
+              [
+                1797,
+                11,
+                -5652
+              ],
+              [
+                1797,
+                12,
+                -5653
+              ],
+              [
+                1797,
+                12,
+                -5654
+              ],
+              [
+                1798,
+                12,
+                -5654
+              ],
+              [
+                1798,
+                12,
+                -5655
+              ],
+              [
+                1798,
+                12,
+                -5656
+              ],
+              [
+                1798,
+                13,
+                -5657
+              ]
+            ]
+          ],
+          "counts": {
+            "reserved-or-no-bearing": 1,
+            "no-verified-two-way-route": 1
+          },
+          "retainedStart": null
+        },
+        "pavedStageSha256": "b5adc1ea5d8e357dd4bb528c1dfe2ca8c47d81e6bde81b44c5c3203ce5e77f3c"
+      }
+    }
+  ],
+  "worldMilliseconds": 4147,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 52527
+}

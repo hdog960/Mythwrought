@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {consecutiveVillageRoadStages,openVillagePlacementStage} from '../../src/civilization/placement-stage.mjs';
-import {snowSmallGatehouseGateSource,mountainSmallGatehouseGateSource,forestSmallGatehouseGateSource} from '../../src/civilization/original-gatehouse-gate.mjs';
+import {snowSmallGatehouseGateSource,mountainSmallGatehouseGateSource,forestSmallGatehouseGateSource,temperateSmall2GatehouseGateSource,mountainSmall2GatehouseGateSource} from '../../src/civilization/original-gatehouse-gate.mjs';
 const hash=b=>createHash('sha256').update(b).digest('hex');
-const sources=[snowSmallGatehouseGateSource,mountainSmallGatehouseGateSource,forestSmallGatehouseGateSource];
+const sources=[snowSmallGatehouseGateSource,mountainSmallGatehouseGateSource,forestSmallGatehouseGateSource,temperateSmall2GatehouseGateSource,mountainSmall2GatehouseGateSource];
 export async function verifyReviewedOrdinaryGatehouse({entry,sites,readArtifact}){
  const source=sources.find(s=>s.canonicalId===entry.canonicalId);
  assert(source&&entry.sourceVersion===source.sourceVersion&&entry.role==='gatehouse-guard'&&entry.biome===entry.canonicalId.split(':')[2]);
- assert.deepEqual(entry.classes,['village']);assert.equal(sites.length,2);
+ assert.deepEqual(entry.classes,['village']);assert.equal(sites.length,2);assert.equal(new Set(sites.map(s=>s.scope.seed)).size,2);
  const read=async pin=>{const b=await readArtifact(pin);assert(b);assert.equal(hash(b),pin);return JSON.parse(b);};
  const seen=new Set(),pins=[];
  for(const {scope:q,evidence:e} of sites){
