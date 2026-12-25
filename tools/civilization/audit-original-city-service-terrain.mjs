@@ -820,7 +820,7 @@ for (const canonicalId of ids) {
   const exactGrainHill=Boolean(scopedService?.workday?.nativeBinding?.occupation==='barn-worker'&&blueprint.category==='farm-barn'&&supportsOrdinaryInstitutionHillSite(site,contract));
   const exactBathHill=Boolean(scopedService?.workday?.nativeBinding?.occupation==='bath-attendant'&&blueprint.category==='bathhouse'&&supportsOrdinaryInstitutionHillSite(site,contract));
   const exactButcherHill=Boolean(butcherSource&&supportsOrdinaryInstitutionHillSite(site,contract));
-  if (!promising.length && ((institutionProbe && institution)||exactStableHill||exactInnHill||exactGrainHill||exactBathHill||exactButcherHill||exactTownLookout||exactVillageGatehouse||(villageGeneralStoreProbe && generalSource?.biome==="temperate")) && !fixedPose && !retainedWorld &&
+  if (!promising.length && ((institutionProbe && institution)||exactStableHill||exactInnHill||exactGrainHill||exactBathHill||exactButcherHill||exactTownLookout||exactVillageCraft||exactVillageGatehouse||(villageGeneralStoreProbe && generalSource?.biome==="temperate")) && !fixedPose && !retainedWorld &&
       generator === 'mythwrought-world-ascension-v120' && supportsOrdinaryInstitutionHillBiome(site.biome)) {
     if(!world.pack3Runtime)mountSettlementConstruction(world,storage,{allowCompactPack1:true,includePack3:true});
     const image=readVillagePlacementSave(storage,seed,{allowCompactPack1:true,includePack3:true});
@@ -832,7 +832,7 @@ for (const canonicalId of ids) {
     // and keep a few raised poses: the street that joins both gates is only checked after a real mount.
     const hillCandidates=exactVillageGatehouse?3:1;
     const clearHillCenters=exactVillageGatehouse&&terrain?nominateClearHillCenters(world,contract,terrain,{isReserved:outsideSearch})?.centers??[]:[];
-    for(const center of [...((institutionProbe&&institution||exactStableHill||exactInnHill||exactGrainHill||exactBathHill||exactButcherHill||exactTownLookout)?ordinaryInstitutionHillCenters(surveySite.center,centers,{outsideSearch}):(terrainCenterFlag?[surveySite.center,...centers.filter(c=>c[0]!==surveySite.center[0]||c[2]!==surveySite.center[2])]:centers.length?centers:[surveySite.center]).slice(0,2)),...clearHillCenters]){
+    for(const center of [...((institutionProbe&&institution||exactStableHill||exactInnHill||exactGrainHill||exactBathHill||exactButcherHill||exactTownLookout||exactVillageCraft)?ordinaryInstitutionHillCenters(surveySite.center,centers,{outsideSearch}):(terrainCenterFlag?[surveySite.center,...centers.filter(c=>c[0]!==surveySite.center[0]||c[2]!==surveySite.center[2])]:centers.length?centers:[surveySite.center]).slice(0,2)),...clearHillCenters]){
       if(!current())break;
       for(const turns of contract.orientations.slice(0,4)){
         if(!current()||promising.length>=hillCandidates)break;
@@ -1068,7 +1068,7 @@ for (const canonicalId of ids) {
             const entrances=plan.entrances.map(e=>({facing:e.facing,at:e.at,ok:hasWalkableSettlementEntrance(reopened.world,candidate,e)})),network=verifyPavedVillageConnections(reopened.world,scopedRoad.institutionRoad.network);
             assert(entrances.every(e=>e.ok)&&scopedRoad.institutionRoad.courses.length===2&&network.ok,JSON.stringify({state:'cold-gatehouse-access',entrances,network}));
             verifyOriginalModuleNavigation(reopened.world,blueprint,plan);
-          }else if(exactTownLookout){verifyOriginalModuleNavigation(reopened.world,blueprint,plan);}else if(exactInnHill){const plot={canonicalId,sourceVersion,origin:plan.origin,turns:plan.turns};const [desk]=inspectVillageWorkplaces(reopened.world,[plot],[inn]);const rooms=inspectVillageGuestRooms(reopened.world,plot);assert(desk?.publicCell&&rooms?.rooms.length===inn.rooms.length,'Cold exact inn job or guest rooms lost after hill and road');}else if(exactStableHill){assert(inspectRegionalStableShelter(reopened.world,[{canonicalId,sourceVersion,origin:plan.origin,turns:plan.turns}]),'Cold exact stable pens lost after hill and road');}else if(exactGrainHill){assert(inspectVillageWorkplaces(reopened.world,[{canonicalId,sourceVersion,origin:plan.origin,turns:plan.turns}],[scopedService.workday.nativeBinding]).length===1,'Cold exact grain workday lost after hill and road');}else if(exactBathHill){assert(inspectVillageWorkplaces(reopened.world,[{canonicalId,sourceVersion,origin:plan.origin,turns:plan.turns}],[scopedService.workday.nativeBinding]).length===1,'Cold exact bath workday lost after hill and road');}else if(!hill.merchant&&!butcherSource)verifyOriginalInstitution(reopened.world,blueprint,institution,plan,hearthsDoorCrossing);
+          }else if(exactTownLookout||exactVillageCraft){verifyOriginalModuleNavigation(reopened.world,blueprint,plan);}else if(exactInnHill){const plot={canonicalId,sourceVersion,origin:plan.origin,turns:plan.turns};const [desk]=inspectVillageWorkplaces(reopened.world,[plot],[inn]);const rooms=inspectVillageGuestRooms(reopened.world,plot);assert(desk?.publicCell&&rooms?.rooms.length===inn.rooms.length,'Cold exact inn job or guest rooms lost after hill and road');}else if(exactStableHill){assert(inspectRegionalStableShelter(reopened.world,[{canonicalId,sourceVersion,origin:plan.origin,turns:plan.turns}]),'Cold exact stable pens lost after hill and road');}else if(exactGrainHill){assert(inspectVillageWorkplaces(reopened.world,[{canonicalId,sourceVersion,origin:plan.origin,turns:plan.turns}],[scopedService.workday.nativeBinding]).length===1,'Cold exact grain workday lost after hill and road');}else if(exactBathHill){assert(inspectVillageWorkplaces(reopened.world,[{canonicalId,sourceVersion,origin:plan.origin,turns:plan.turns}],[scopedService.workday.nativeBinding]).length===1,'Cold exact bath workday lost after hill and road');}else if(!hill.merchant&&!butcherSource)verifyOriginalInstitution(reopened.world,blueprint,institution,plan,hearthsDoorCrossing);
           assert.ok(hill.current(),'Institution hill deadline or source changed');
         }
         if(villageInstitutionProbe&&canonicalId==='r4:schoolhouse:temperate:medium:01'){
@@ -1123,7 +1123,7 @@ for (const canonicalId of ids) {
     } catch (error) {
       if(capturedMerchantPlacement)await writeFile(output+'.'+canonicalId.replaceAll(':','-')+'.unaccepted-mounted-stage.json',JSON.stringify({authority:false,...capturedMerchantPlacement,refusal:error.message})+'\n',{flag:'wx'});
       mountedRefusals.push({ origin: plan.origin, turns: plan.turns, type: error.name, reason: error.message,
-        ...(error.sectionKey && { sectionKey: error.sectionKey }) });
+        ...(error.sectionKey && { sectionKey: error.sectionKey }), stack:error.stack, ...(error.renderBudget&&{renderBudget:error.renderBudget}) });
     }
   }
   const result = { canonicalId, sourceVersion, ...producer, role, ...(authoredTrade && { authoredTrade: authoredTrade.evidence }),

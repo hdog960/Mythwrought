@@ -1,0 +1,299 @@
+{
+  "schema": "mythwrought.village-yard-job.v1",
+  "scope": {
+    "site": "civ:surface-v1:180:-4:-2",
+    "seed": 180,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3:lumberyard:snow:medium:1",
+    "sourceVersion": "24911fd692f66cd8a887b99a1e349277dc240f484c4d3a7bc4ee4efad240a31e",
+    "origin": [
+      -2642,
+      9,
+      -1180
+    ],
+    "turns": 0
+  },
+  "expected": [
+    "1f1be426fbde5e60365c5fa6b03eb897d3cc522b3d4b5e47669b83904d7caa24",
+    "4efb29694bd3eb5427d3a53e49d0aa5f15517fcba07d0c4bda45fd010a855d14"
+  ],
+  "pairSha256": "626a13b89846e6b0a1d31e8c80b77d137f9034d43dcfddeb1d599eed6fe801cc",
+  "nativeSha256": "d8aba8349416a395b901057311c7734b622720bdf1b6a1403ec1a2683fb080fe",
+  "manifestSha256": "1aef630ffe669e7c0f572e8e5b52aa7a8530a170ce75176f662300a4170a9f5b",
+  "candidateOnly": true,
+  "admitted": false,
+  "installed": false,
+  "errors": [],
+  "steps": [
+    {
+      "message": "exact sealed yard, paved street and saved owners opened by the installed game; nothing delivered or sold yet",
+      "seconds": 30.34
+    },
+    {
+      "message": "the whole yard front drew from a standing place outside",
+      "seconds": 33.401
+    },
+    {
+      "message": "the customer walked from the paved road through the gate to the worker",
+      "seconds": 43.255
+    },
+    {
+      "message": "the worker finished a real shift, delivered one lot, and traded: buy 120, sell 80",
+      "seconds": 72.084
+    }
+  ],
+  "trades": [
+    {
+      "side": "buy",
+      "units": 120,
+      "quote": "Commerce\nClose\nBuy Splitwood Slat\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "c42c5dbd-b19f-4894-aff7-c7021f232074",
+        "quoteId": "c42c5dbd-b19f-4894-aff7-c7021f232074",
+        "merchantId": "r3:lumberyard:snow:medium:1",
+        "itemId": "artifice:material:splitwood-slat",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "worker": {
+        "id": "civ:surface-v1:180:-4:-2:snow-lumberyard-medium-1:lumber-worker",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "load-freight-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-4",
+          "position": [
+            -2614.5928921339996,
+            10.5,
+            -1168.5000000000002
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "side": "sell",
+      "units": 80,
+      "quote": "Commerce\nClose\nSell Splitwood Slat\nReview offer\n\n80 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "19edabb6-eeb7-441e-b3bb-ce637572ab91",
+        "quoteId": "19edabb6-eeb7-441e-b3bb-ce637572ab91",
+        "merchantId": "r3:lumberyard:snow:medium:1",
+        "itemId": "artifice:material:splitwood-slat",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      },
+      "worker": {
+        "id": "civ:surface-v1:180:-4:-2:snow-lumberyard-medium-1:lumber-worker",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "load-freight-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-4",
+          "position": [
+            -2614.5928921339996,
+            10.5,
+            -1168.5000000000002
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    }
+  ],
+  "frontage": {
+    "view": {
+      "at": [
+        -2625,
+        11,
+        -1133
+      ],
+      "clear": 8,
+      "score": 800
+    },
+    "target": [
+      -2624,
+      13.4,
+      -1145.5
+    ],
+    "required": [
+      "-163,-72",
+      "-163,-73",
+      "-164,-72",
+      "-164,-73",
+      "-165,-72",
+      "-165,-73",
+      "-166,-72",
+      "-166,-73",
+      "sky:-164,-73,0"
+    ],
+    "witness": {
+      "frame": 102,
+      "missing": [],
+      "pending": [],
+      "faults": [],
+      "pose": {
+        "x": -2624.5,
+        "z": -1132.5,
+        "feet": 11.001535642,
+        "yaw": 3.1031500635686053,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "ready": true,
+      "n": 4,
+      "reason": "capture-for-review",
+      "drawnInView": 9
+    },
+    "sha256": "3faa6d71081a8621ac2d106593c6a9b3f0c2a56a25966b9435a27c75860c12c7"
+  },
+  "walkedIn": 39,
+  "warm": {
+    "serving": {
+      "p": {
+        "x": -2614.5800637532416,
+        "z": -1167.4999999999875,
+        "feet": 10.500702218670517,
+        "yaw": 1.5707963269520746,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:180:-4:-2:snow-lumberyard-medium-1:lumber-worker",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "load-freight-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-4",
+          "position": [
+            -2614.5928921339996,
+            10.5,
+            -1168.5000000000002
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    }
+  },
+  "workerSha256": "a1b764d9fe61b13b682549baaf40c195d7658f0d767f812f86eb2da2052db257",
+  "nextShift": {
+    "prior": 1,
+    "away": 2
+  },
+  "failure": "AssertionError [ERR_ASSERTION]: Second genuine shift did not complete in 90s\n    at file:///D:/Mythwrought-Local-Workforce-DOT/approved-solid-wood-457-stage/snow-yard-installed-479-cycle-trace-DOT.mjs:81:816",
+  "failureState": {
+    "pose": {
+      "x": 0.5,
+      "z": 0.5,
+      "feet": 3,
+      "yaw": 3.141592653589793,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    "worker": {
+      "id": "civ:surface-v1:180:-4:-2:snow-lumberyard-medium-1:lumber-worker",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "sort-log-racks",
+      "restored": false,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-50-4",
+        "position": [
+          -2629.4884757223554,
+          10.5,
+          -1169.3982283130738
+        ],
+        "state": "dormant",
+        "grounded": true
+      }
+    },
+    "venue": {
+      "site": {
+        "site": "civ:surface-v1:180:-4:-2",
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "name": "Iceacre",
+      "phase": "reopened",
+      "citizens": [
+        "civ:surface-v1:180:-4:-2:snow-lumberyard-medium-1:lumber-worker"
+      ],
+      "tradeAvailable": false
+    }
+  },
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:60733",
+    "profileAbsentMs": 1798216178156,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "0f43185ebcb56490edb87268216603bbe15a5410af28146244b759fc8d801906",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798216178590,
+        "requests": [
+          {
+            "requestId": "DDD23027E68C35DD5579CE1978B02066",
+            "method": "GET",
+            "url": "http://127.0.0.1:60733/preboot",
+            "ms": 1798216178600
+          },
+          {
+            "requestId": "1123603F1403F77B0CD37FBD36354FD2",
+            "method": "GET",
+            "url": "http://127.0.0.1:60733/?alpha-preview",
+            "ms": 1798216193684
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "DDD23027E68C35DD5579CE1978B02066",
+            "url": "http://127.0.0.1:60733/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798216178614
+          },
+          {
+            "requestId": "1123603F1403F77B0CD37FBD36354FD2",
+            "url": "http://127.0.0.1:60733/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798216193687
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:60733/preboot",
+            "ms": 1798216178616
+          },
+          {
+            "url": "http://127.0.0.1:60733/?alpha-preview",
+            "ms": 1798216193690
+          }
+        ]
+      }
+    ]
+  },
+  "wallSeconds": 163.787
+}

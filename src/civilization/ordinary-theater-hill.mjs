@@ -1,3 +1,5 @@
+import {villageLumberyards} from './original-village-lumberyards.mjs';
+import {smallForgeCandidates} from './original-blacksmith-workplace.mjs';
 import {prepareReviewedGeneralStore,generalStoreSources} from './original-general-store.mjs';
 import {mountainMerchantContactInScope} from './mountain-merchant-tree-projection.mjs';
 import {readSettlementPlotBearing,settlementCellProtected} from './site-discovery.mjs';
@@ -295,7 +297,8 @@ export async function authorizeOrdinaryInstitutionHill(site,blueprint,contract){
   if(exactStable){const digest=async s=>[...new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');return source.id===contract.canonicalId&&['stable','inn','farm-barn','butcher','bathhouse'].includes(source.category)&&source.category===exactStable.canonicalId.split(':')[1]&&allowsNewAlphaBuilding(contract)&&await digest(serialized)===contract.sourceVersion&&await digest(expectedContract)===exactStable.placementContractSha256&&serialized===js(blueprint)&&expectedContract===js(contract)?{source:serialized,contract:expectedContract}:null;}
   const gate=deriveOriginalGatehouseGate(source,contract.sourceVersion);
   const lookout=lookoutSources.find(s=>s.canonicalId===source.id&&s.sourceVersion===contract.sourceVersion&&s.biome===site.biome&&s.settlement===site.classification);
-  const original=gate||lookout?originalModulePlacement(source,contract.sourceVersion,site.biome):originalInstitutionPlacement(source,contract.sourceVersion).placement;
+  const craft=site.classification==='village'&&allowsNewAlphaBuilding(contract)&&[...villageLumberyards,...smallForgeCandidates.filter(r=>r.classification==='village')].some(r=>r.canonicalId===source.id&&r.sourceVersion===contract.sourceVersion&&r.biome===site.biome);
+  const original=gate||lookout||craft?originalModulePlacement(source,contract.sourceVersion,site.biome):originalInstitutionPlacement(source,contract.sourceVersion).placement;
   if(Object.keys(original).some(k=>k!=='orientations'&&js(original[k])!==js(contract[k]))||
      !Array.isArray(contract.orientations)||!contract.orientations.length||
      js(contract.orientations)!==js(original.orientations.filter(turn=>contract.orientations.includes(turn))))return null;

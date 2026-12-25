@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261225-alpha-temperate-yard1-catalog-a';
-const ASSET_RELEASE='20261225-alpha-temperate-yard1-catalog-a';
+const CACHE_NAME=CACHE_PREFIX+'20261225-alpha-forest-medium-yard1-job-a';
+const ASSET_RELEASE='20261225-alpha-forest-medium-yard1-job-a';
 const SOURCE_ASSETS=[
   "./src/civilization/ordinary-village-butcher.mjs",
   "./src/civilization/ordinary-village-lumberyard.mjs",

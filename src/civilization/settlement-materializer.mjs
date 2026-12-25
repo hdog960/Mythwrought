@@ -1,3 +1,5 @@
+import {villageLumberyards} from './original-village-lumberyards.mjs';
+import {smallForgeCandidates} from './original-blacksmith-workplace.mjs';
 import {mountainMerchantContactInScope} from './mountain-merchant-tree-projection.mjs';
 import {prepareReviewedGeneralStore,generalStoreSources} from './original-general-store.mjs';
 import {planSnowTreeClearance} from './prestige-snow-bearing.mjs';
@@ -558,7 +560,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
       positioned.push({ plan, approach: approaches[0], approachFill, ...plot });
     } else if (isOriginalModuleBlueprint(blueprint)) {
       const plot = originalModulePlot(blueprint, plan);
-      if (ordinaryInstitutionHill && ['gatehouse','watchtower'].includes(blueprint.type)) institutionHillBlueprint=blueprint;
+      if (ordinaryInstitutionHill && (['gatehouse','watchtower'].includes(blueprint.type)||site.classification==='village'&&[...villageLumberyards,...smallForgeCandidates.filter(r=>r.classification==='village')].some(r=>r.canonicalId===plan.canonicalId&&r.sourceVersion===plan.sourceVersion&&r.biome===site.biome))) institutionHillBlueprint=blueprint;
       positioned.push({ plan, approach: approaches[0], approachFill, ...plot });
     } else if (institution || Array.isArray(blueprint.placements) && Array.isArray(blueprint.walkable)) {
       const overlay = institution ? originalInstitutionPlacement(blueprint, plan.sourceVersion).overlay :
