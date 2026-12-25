@@ -14,7 +14,8 @@ const exactTownBathHillPolicies = Object.freeze([
  Object.freeze({...originalWillowcrownBath,settlement:'town',placementContractSha256:'ac7cdd4ab511ea77f9d6decdb9dec79fdb57f884db634d752020bea0e57b3522'}),
  Object.freeze({...originalBriarloopBath,settlement:'town',placementContractSha256:'46c4884920a570b87ca9986277891681e6a133a362f57ea31fcb158b539ae2b3'})
 ]);
-const exactHearthHillPolicies=()=>[originalStonefallBath,...exactTownBathHillPolicies,...originalRegionalStableShelters,...originalRegionalInns,...originalSnowTownGrainBarns,...villageButchers].filter(p=>p.placementContractSha256);
+import {originalFrostspireBath} from './original-frostspire-bath.mjs';
+const exactHearthHillPolicies=()=>[originalStonefallBath,originalFrostspireBath,...exactTownBathHillPolicies,...originalRegionalStableShelters,...originalRegionalInns,...originalSnowTownGrainBarns,...villageButchers].filter(p=>p.placementContractSha256);
 import {originalInstitutionPlacement} from './original-institution.mjs';
 import {allowsNewAlphaBuilding} from './alpha-building-scope.mjs';
 import {planSnowTreeClearance} from './prestige-snow-bearing.mjs';

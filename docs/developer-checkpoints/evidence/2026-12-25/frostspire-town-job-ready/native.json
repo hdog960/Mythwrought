@@ -1,0 +1,342 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 2131249359,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:2131249359:9:-4",
+    "classification": "town",
+    "biome": "snow",
+    "center": [
+      7248,
+      10,
+      -2651
+    ],
+    "radius": 30,
+    "minY": 3,
+    "maxY": 10,
+    "bearingSamples": 22,
+    "surfaceMaterials": [
+      272,
+      279
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 192,
+  "terrainCenter": [
+    7424,
+    -2688
+  ],
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r1:bathhouse:snow:large:001",
+      "sourceVersion": "b0370576dc6b0f9c61b91bcb2ca49217d4e59165576e434404e171b2815110d1",
+      "role": "auxiliary",
+      "state": "native-placement",
+      "centers": 3,
+      "attempts": 782,
+      "indexedRefusals": 782,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "surface-rise": 94,
+        "plot-surface": 644,
+        "foundation-depth": 44
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          7408,
+          10,
+          -2703
+        ],
+        "turns": 0,
+        "foundations": 0,
+        "stageSha256": "cebf1746fd6a4dd5bef47e424043915895949c06f5787f1ec31932af95bf642d",
+        "mountedEntrances": [
+          {
+            "at": [
+              7424,
+              11,
+              -2702
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "occupation": "bath-attendant",
+          "route": [
+            [
+              7423.5,
+              11,
+              -2697.5
+            ],
+            [
+              7423.5,
+              11,
+              -2696.5
+            ],
+            [
+              7424.5,
+              11,
+              -2696.5
+            ],
+            [
+              7425.5,
+              11,
+              -2696.5
+            ],
+            [
+              7426.5,
+              11,
+              -2696.5
+            ],
+            [
+              7427.5,
+              11,
+              -2696.5
+            ],
+            [
+              7428.5,
+              11,
+              -2696.5
+            ],
+            [
+              7429.5,
+              11,
+              -2696.5
+            ],
+            [
+              7430.5,
+              11,
+              -2696.5
+            ],
+            [
+              7431.5,
+              11,
+              -2696.5
+            ],
+            [
+              7432.5,
+              11,
+              -2696.5
+            ],
+            [
+              7433.5,
+              11,
+              -2696.5
+            ],
+            [
+              7434.5,
+              11,
+              -2696.5
+            ],
+            [
+              7434.5,
+              11,
+              -2695.5
+            ],
+            [
+              7434.5,
+              11,
+              -2694.5
+            ],
+            [
+              7434.5,
+              11,
+              -2693.5
+            ],
+            [
+              7434.5,
+              11,
+              -2692.5
+            ],
+            [
+              7434.5,
+              11,
+              -2691.5
+            ],
+            [
+              7434.5,
+              11,
+              -2690.5
+            ],
+            [
+              7434.5,
+              11,
+              -2689.5
+            ],
+            [
+              7434.5,
+              11,
+              -2688.5
+            ],
+            [
+              7434.5,
+              11,
+              -2687.5
+            ],
+            [
+              7434.5,
+              11,
+              -2686.5
+            ]
+          ],
+          "publicCell": [
+            7433,
+            11,
+            -2687
+          ]
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:2131249359:9:-4",
+            "seed": 2131249359,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "town",
+          "plot": {
+            "canonicalId": "r1:bathhouse:snow:large:001",
+            "sourceVersion": "b0370576dc6b0f9c61b91bcb2ca49217d4e59165576e434404e171b2815110d1",
+            "origin": [
+              7408,
+              10,
+              -2703
+            ],
+            "turns": 0
+          },
+          "contractSha256": "a5769f424c38e3f09198970aa9043a6b0bdf05de63d758bc54640f372e6ad7da",
+          "placementSha256": "cebf1746fd6a4dd5bef47e424043915895949c06f5787f1ec31932af95bf642d",
+          "mountedImageSha256": "f02ccd6c84711466177545f00590fde8ea3eb63b2b23561c0aa3df93444973ff",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                7424,
+                11,
+                -2702
+              ],
+              "facing": "north"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": 7424,
+              "feet": 10,
+              "z": -2707
+            },
+            "approachRoadEnd": {
+              "x": 7424,
+              "feet": 10,
+              "z": -2707
+            },
+            "course": [
+              {
+                "x": 7424,
+                "feet": 10,
+                "z": -2707
+              },
+              {
+                "x": 7424.1,
+                "feet": 10,
+                "z": -2707
+              },
+              {
+                "x": 7424.1,
+                "feet": 10,
+                "z": -2706
+              },
+              {
+                "x": 7424.1,
+                "feet": 10,
+                "z": -2705
+              },
+              {
+                "x": 7424.1,
+                "feet": 10,
+                "z": -2704
+              },
+              {
+                "x": 7424.1,
+                "feet": 11,
+                "z": -2703
+              },
+              {
+                "x": 7424.1,
+                "feet": 11,
+                "z": -2702
+              },
+              {
+                "x": 7424,
+                "feet": 11,
+                "z": -2701
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 106,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "4a3190debbbdee830f9a93f0fd3648b32f989179547b9af6fa99baa8ebca4db6"
+        },
+        "institutionRoad": {
+          "end": [
+            7420,
+            9,
+            -2707
+          ],
+          "counts": {},
+          "course": [
+            [
+              7424,
+              10,
+              -2707
+            ],
+            [
+              7423,
+              10,
+              -2707
+            ],
+            [
+              7422,
+              10,
+              -2707
+            ],
+            [
+              7421,
+              9,
+              -2707
+            ],
+            [
+              7420,
+              9,
+              -2707
+            ]
+          ],
+          "retainedStart": null
+        },
+        "pavedStageSha256": "4a3190debbbdee830f9a93f0fd3648b32f989179547b9af6fa99baa8ebca4db6"
+      }
+    }
+  ],
+  "hearthEvidenceSha256": "c77f51c090ae3400775d61ad2eb8870556949ab6bafea2ea0949d4808563a5e8",
+  "worldMilliseconds": 11365,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 46483
+}
