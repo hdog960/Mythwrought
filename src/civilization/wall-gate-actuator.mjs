@@ -5,15 +5,17 @@ import { originalPlacedWallGateGroups } from './original-wall-gate-assemblies.mj
 export const NATIVE_WALL_GATE_PANEL = 67;
 const panelState = (rotation, open) => pack2NormalizeState(NATIVE_WALL_GATE_PANEL, { rotation, open });
 
-function readGroupOpen(world, { cells, rotation }) {
-  const first = world.getPack2State(...cells[0]);
-  if (first?.id !== NATIVE_WALL_GATE_PANEL || typeof first.open !== 'boolean') return null;
-  const expected = panelState(rotation, first.open);
-  return cells.every(cell => {
+/** Each panel's own open flag, or null when any cell is not this exact original gate panel. */
+function readPanels(world, { cells, rotation }) {
+  const flags = [];
+  for (const cell of cells) {
     const state = world.getPack2State(...cell);
-    return state?.id === expected.id && state.rotation === expected.rotation &&
-      state.variant === expected.variant && state.open === expected.open;
-  }) ? expected.open : null;
+    if (state?.id !== NATIVE_WALL_GATE_PANEL || typeof state.open !== 'boolean') return null;
+    const expected = panelState(rotation, state.open);
+    if (state.rotation !== expected.rotation || state.variant !== expected.variant) return null;
+    flags.push(state.open);
+  }
+  return flags;
 }
 
 /** Open the native actuator only for grouped panels and the host's verified world authority. */
@@ -37,8 +39,11 @@ export function openWallGateActuator(assemblies, verifyAuthority) {
     const group = byCell.get(cell?.join(','));
     const canWrite = () => isCurrent() === true && verifyAuthority(world, storage) === true;
     if (!group || !canWrite()) return refuse('The original wall gate authority is unavailable');
-    const open = readGroupOpen(world, group);
-    if (open === null) return refuse('The original gate panels no longer agree');
+    const panels = readPanels(world, group);
+    if (!panels) return refuse('The original gate panels no longer agree');
+    // A tap made before this service opens moves one leaf as an ordinary door. Any open leaf counts as an open gate,
+    // so the next tap closes every panel together instead of leaving the gate refused for good.
+    const open = panels.includes(true);
     const next = panelState(group.rotation, !open);
     const { cells } = group;
     if (open && occupants.some(body => cells.some(at => pack2BodyIntersects(next.id, next, at, body))))
@@ -50,7 +55,8 @@ export function openWallGateActuator(assemblies, verifyAuthority) {
       expectedGeneration = readPack2SaveGeneration(storage, world.seed);
       saved = loadPack2LiveWorld({ getItem: key => expectedGeneration.get(key) ?? null }, world.base).world;
     } catch { return refuse('The saved city gate could not be verified'); }
-    if (readGroupOpen(saved, group) !== open) return refuse('The saved city gate differs from the live gate');
+    const savedPanels = readPanels(saved, group);
+    if (!savedPanels || savedPanels.some((flag, i) => flag !== panels[i])) return refuse('The saved city gate differs from the live gate');
     if (cells.some(at => !saved.updatePack2State(...at, next))) return refuse('The original city gate could not be staged');
 
     const changed = [];
@@ -67,8 +73,8 @@ export function openWallGateActuator(assemblies, verifyAuthority) {
       }
       return { ok: true, open: next.open };
     } catch (error) {
-      const previous = panelState(group.rotation, open);
-      for (const at of changed) if (!world.updatePack2State(...at, previous)) requiresRecovery = true;
+      for (const [i, at] of changed.entries())
+        if (!world.updatePack2State(...at, panelState(group.rotation, panels[i]))) requiresRecovery = true;
       if (changed.length) try { rebuild(cells); } catch { requiresRecovery = true; }
       return { ok: false, reason: error.message, requiresRecovery };
     }
