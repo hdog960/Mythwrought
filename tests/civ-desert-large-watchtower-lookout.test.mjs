@@ -72,7 +72,7 @@ test('the exact original is the Alpha Desert large watchtower with one turn-0 mo
   assert.deepEqual([tower.id, tower.type, tower.biome, tower.size], [source.canonicalId, 'watchtower', 'desert', 'large']);
   assert.equal(source.sourceVersion, version);
   assert.deepEqual(alphaBuildingScope.originals.find(row => row[0] === tower.id).slice(0, 3), [tower.id, version, 'alpha']);
-  assert.equal(admissions.find(row => row.canonicalId === tower.id), undefined, 'Not cataloged: the pool row only');
+  assert.equal(admissions.find(row => row.canonicalId === tower.id)?.sourceVersion, 'f5e0bdbabbb09bbaa475fac509b94c4727d274f31486739d88aa178c8e2feda1', 'Exact source already cataloged');
   const placement = originalModulePlacement(tower, version, 'desert');
   assert.deepEqual([placement.dimensions, placement.orientations, placement.entrances, placement.foundations.length],
     [[25, 24, 27], [0], [{ at: [11, 2, 26], facing: 'south', road: true }], 675]);
@@ -174,7 +174,7 @@ test('the lookout climbs to the lookout, holds each post, and resumes after Save
 
 test('only an ordinary Town with the exact Desert large candidate row opens the lookout', async () => {
   assert.deepEqual([settlementClassForSite(site), settlementClassForSite(villageSite)], ['town', 'village']);
-  assert.deepEqual(watchtowerLookoutIds, [desertSmallWatchtowerLookoutSource.canonicalId, 'r3:watchtower:snow:small:1', 'r3:watchtower:enchanted-forest:small:1', 'r3:watchtower:mountain:small:1', 'r3:watchtower:desert:medium:1', 'r3:watchtower:snow:medium:1', 'r3:watchtower:enchanted-forest:medium:1', 'r3:watchtower:mountain:medium:1', source.canonicalId]);
+  assert.deepEqual(watchtowerLookoutIds, [desertSmallWatchtowerLookoutSource.canonicalId, 'r3:watchtower:snow:small:1', 'r3:watchtower:enchanted-forest:small:1', 'r3:watchtower:mountain:small:1', 'r3:watchtower:desert:medium:1', 'r3:watchtower:snow:medium:1', 'r3:watchtower:enchanted-forest:medium:1', 'r3:watchtower:mountain:medium:1', source.canonicalId, 'r3:watchtower:mountain:large:1', 'r3:watchtower:enchanted-forest:large:1', 'r3:watchtower:snow:large:1']);
   const ports = { isCurrent: () => true, getWorld() { throw Error('world read past the gate'); } };
   for (const [plots, entry, at] of [
     [[{ ...plot, sourceVersion: '0'.repeat(64) }], { ...candidate, sourceVersion: '0'.repeat(64) }, scope],

@@ -37,13 +37,19 @@ export const mountainMediumWatchtowerLookoutSource=Object.freeze({canonicalId:'r
 // Same blob, createLegacyWatchtowerBlueprint('desert', 'large'): base post, fourteen-step stair, a full observation floor and
 // one level turn at its west edge to the lookout; four turn cells its clearance boxes leave uncovered. Its own registry.
 export const desertLargeWatchtowerLookoutSource=Object.freeze({canonicalId:'r3:watchtower:desert:large:1',sourceVersion:'f5e0bdbabbb09bbaa475fac509b94c4727d274f31486739d88aa178c8e2feda1',biome:'desert',settlement:'town',turns:Object.freeze([0]),registryGeneration:'civ-desert-large-watchtower-lookout'});
+// Same blob, Mountain and Forest large: the same posts, stair and platform turn; the lookout one cell further east, so five turn cells.
+export const mountainLargeWatchtowerLookoutSource=Object.freeze({canonicalId:'r3:watchtower:mountain:large:1',sourceVersion:'222c7e43698583b06cccb7cddf0b3485dfe0671a2756d6ec97a8857c097fd261',biome:'mountain',settlement:'town',turns:Object.freeze([0]),registryGeneration:'civ-mountain-large-watchtower-lookout'});
+export const forestLargeWatchtowerLookoutSource=Object.freeze({canonicalId:'r3:watchtower:enchanted-forest:large:1',sourceVersion:'32e6eae6bf6f512adba7dbd67a80e459a196094b8dcdad2b4ab1bd073283adce',biome:'enchanted-forest',settlement:'town',turns:Object.freeze([0]),registryGeneration:'civ-enchanted-forest-large-watchtower-lookout'});
+// Same blob, createLegacyWatchtowerBlueprint('snow', 'large'): the Desert large layout (base [11,2,3], four turn cells).
+export const snowLargeWatchtowerLookoutSource=Object.freeze({canonicalId:'r3:watchtower:snow:large:1',sourceVersion:'7451a2f5f4b827dce39c9e4cc2b1e5d50cde97fdeff1f7a63e8295548cffa5a5',biome:'snow',settlement:'town',turns:Object.freeze([0]),registryGeneration:'civ-snow-large-watchtower-lookout'});
 // Each medium tower's observation-floor cells on its authored platform turn that its clearance boxes leave uncovered.
 const twoTurnCells=[[7,13,3],[8,13,3]],threeTurnCells=[[7,13,3],[8,13,3],[9,13,3]];
 const mediumPlatformTurnCells=new Map([[desertMediumWatchtowerLookoutSource.canonicalId,twoTurnCells],[snowMediumWatchtowerLookoutSource.canonicalId,twoTurnCells],
   [forestMediumWatchtowerLookoutSource.canonicalId,threeTurnCells],[mountainMediumWatchtowerLookoutSource.canonicalId,threeTurnCells],
-  [desertLargeWatchtowerLookoutSource.canonicalId,[[7,15,3],[8,15,3],[9,15,3],[10,15,3]]]]);
+  ...[desertLargeWatchtowerLookoutSource,snowLargeWatchtowerLookoutSource].map(({canonicalId})=>[canonicalId,[[7,15,3],[8,15,3],[9,15,3],[10,15,3]]]),
+  ...[mountainLargeWatchtowerLookoutSource,forestLargeWatchtowerLookoutSource].map(({canonicalId})=>[canonicalId,[[7,15,3],[8,15,3],[9,15,3],[10,15,3],[11,15,3]]])]);
 const mediumPlatformTurnIds=[...mediumPlatformTurnCells.keys()];
-export const lookoutSources = Object.freeze([desertSmallWatchtowerLookoutSource, snowSmallWatchtowerLookoutSource, forestSmallWatchtowerLookoutSource, mountainSmallWatchtowerLookoutSource, desertMediumWatchtowerLookoutSource, snowMediumWatchtowerLookoutSource, forestMediumWatchtowerLookoutSource, mountainMediumWatchtowerLookoutSource, desertLargeWatchtowerLookoutSource]);
+export const lookoutSources = Object.freeze([desertSmallWatchtowerLookoutSource, snowSmallWatchtowerLookoutSource, forestSmallWatchtowerLookoutSource, mountainSmallWatchtowerLookoutSource, desertMediumWatchtowerLookoutSource, snowMediumWatchtowerLookoutSource, forestMediumWatchtowerLookoutSource, mountainMediumWatchtowerLookoutSource, desertLargeWatchtowerLookoutSource, mountainLargeWatchtowerLookoutSource, forestLargeWatchtowerLookoutSource, snowLargeWatchtowerLookoutSource]);
 export const watchtowerLookoutIds = Object.freeze(lookoutSources.map(({ canonicalId }) => canonicalId));
 const sourceFor = plot => lookoutSources.find(source => source.canonicalId === plot?.canonicalId);
 export const watchtowerLookoutIntents = Object.freeze({ travel: Object.freeze(['climb-to-lookout', 'descend-to-entry-chamber']),
