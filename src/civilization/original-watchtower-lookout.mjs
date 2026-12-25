@@ -9,6 +9,7 @@ import { collides } from '../voxel.mjs';
 import { settlementClassForSite } from './settlement-identity.mjs';
 import { tradePlacementTransform } from './trade-materializer.mjs';
 import { openWorkplaceCitizen } from './workplace-citizen.mjs';
+import { reviewedVariant2WatchtowerSources } from './reviewed-watchtower-variant2-surfaces.mjs';
 
 // Builder adcdef73, roadmap-3b/legacy-watchtowers.mjs blob 2d4e1c71, createLegacyWatchtowerBlueprint('desert', 'small').
 // Module originals are placed only in their source pose, so turn 0 is the only placement.
@@ -49,7 +50,8 @@ const mediumPlatformTurnCells=new Map([[desertMediumWatchtowerLookoutSource.cano
   ...[desertLargeWatchtowerLookoutSource,snowLargeWatchtowerLookoutSource].map(({canonicalId})=>[canonicalId,[[7,15,3],[8,15,3],[9,15,3],[10,15,3]]]),
   ...[mountainLargeWatchtowerLookoutSource,forestLargeWatchtowerLookoutSource].map(({canonicalId})=>[canonicalId,[[7,15,3],[8,15,3],[9,15,3],[10,15,3],[11,15,3]]])]);
 const mediumPlatformTurnIds=[...mediumPlatformTurnCells.keys()];
-export const lookoutSources = Object.freeze([desertSmallWatchtowerLookoutSource, snowSmallWatchtowerLookoutSource, forestSmallWatchtowerLookoutSource, mountainSmallWatchtowerLookoutSource, desertMediumWatchtowerLookoutSource, snowMediumWatchtowerLookoutSource, forestMediumWatchtowerLookoutSource, mountainMediumWatchtowerLookoutSource, desertLargeWatchtowerLookoutSource, mountainLargeWatchtowerLookoutSource, forestLargeWatchtowerLookoutSource, snowLargeWatchtowerLookoutSource]);
+const variant2LookoutSources=reviewedVariant2WatchtowerSources.map(({canonicalId,sourceVersion})=>{const [, ,biome,size]=canonicalId.split(':');return Object.freeze({canonicalId,sourceVersion,biome,settlement:'town',turns:Object.freeze([0]),registryGeneration:'civ-'+biome+'-'+size+'-2-watchtower-lookout'});});
+export const lookoutSources = Object.freeze([desertSmallWatchtowerLookoutSource, snowSmallWatchtowerLookoutSource, forestSmallWatchtowerLookoutSource, mountainSmallWatchtowerLookoutSource, desertMediumWatchtowerLookoutSource, snowMediumWatchtowerLookoutSource, forestMediumWatchtowerLookoutSource, mountainMediumWatchtowerLookoutSource, desertLargeWatchtowerLookoutSource, mountainLargeWatchtowerLookoutSource, forestLargeWatchtowerLookoutSource, snowLargeWatchtowerLookoutSource,...variant2LookoutSources]);
 export const watchtowerLookoutIds = Object.freeze(lookoutSources.map(({ canonicalId }) => canonicalId));
 const sourceFor = plot => lookoutSources.find(source => source.canonicalId === plot?.canonicalId);
 export const watchtowerLookoutIntents = Object.freeze({ travel: Object.freeze(['climb-to-lookout', 'descend-to-entry-chamber']),
@@ -74,8 +76,35 @@ function nodePath(navigation, from, to) {
   return path;
 }
 
+// The exact approved second-series towers name their observation-space access node
+// as the lookout itself. Use the original graph, bounded physically supported level
+// paths inside authored spaces, and authored one-cell stairs; never fabricate a path.
+function deriveVariant2WatchtowerPosts(p) {
+ const refuse=reason=>{const e=new Error('Watchtower lookout refused: '+reason);e.reasons=[reason];throw e};
+ const src=variant2LookoutSources.find(x=>x.canonicalId===p.id);
+ if(!src||p.type!=='watchtower'||p.biome!==src.biome||p.architecture?.observationAccess!==true)refuse('wrong-variant2-source');
+ const rooms=p.spaces.filter(x=>x.kind==='guard-access'),floors=p.spaces.filter(x=>x.kind==='observation');
+ if(rooms.length!==1||floors.length!==1)refuse('ambiguous-original-spaces');
+ const room=rooms[0],floor=floors[0],nodes=new Map(p.navigation.nodes.map(n=>[n.id,n])),edges=p.navigation.edges,post=nodes.get(room.accessNode),watch=nodes.get(floor.accessNode);
+ const a=n=>[n.x,n.y,n.z],within=([x,y,z],sp)=>x>=sp.bounds.x&&x<sp.bounds.x+sp.bounds.width&&y>=sp.bounds.y&&y<sp.bounds.y+sp.bounds.height&&z>=sp.bounds.z&&z<sp.bounds.z+sp.bounds.depth;
+ const solid=new Set(p.modules.flatMap(m=>m.cells??[]).map(([x,y,z])=>[x,y,z].join())),physical=([x,y,z])=>solid.has([x,y-1,z].join())&&!solid.has([x,y,z].join())&&!solid.has([x,y+1,z].join());
+ const clear=([x,y,z])=>p.clearances.some(b=>x>=b.x&&x<b.x+b.width&&y>=b.y&&y<b.y+b.height&&z>=b.z&&z<b.z+b.depth);
+ if(post?.id!=='base'||watch?.id!=='lookout'||watch.kind!=='observation'||edges.filter(e=>e.from===watch.id||e.to===watch.id).length!==1||!within(a(post),room)||!within(a(watch),floor)||!physical(a(post))||!physical(a(watch)))refuse('named-original-post-or-lookout-missing');
+ const ids=nodePath(p.navigation,post.id,watch.id);if(!ids||ids.includes(p.navigation.entry))refuse('lookout-not-reachable');
+ function level(aNode,bNode){
+  const start=a(aNode),goal=a(bNode),bound=Math.abs(goal[0]-start[0])+Math.abs(goal[2]-start[2])+6,q=[[start]],seen=new Set([start.join()]);
+  for(let i=0;i<q.length;i++){const path=q[i],last=path.at(-1);if(last.join()===goal.join())return path;for(const [dx,dz]of [[-1,0],[1,0],[0,-1],[0,1]]){const n=[last[0]+dx,last[1],last[2]+dz];if(!seen.has(n.join())&&physical(n)&&(clear(n)||p.spaces.some(sp=>within(n,sp)))&&Math.abs(n[0]-start[0])+Math.abs(n[2]-start[2])<=bound){seen.add(n.join());q.push([...path,n]);}}}
+  return null;
+ }
+ const cells=[a(post)];let stairs=0;
+ for(let i=1;i<ids.length;i++){const x=nodes.get(ids[i-1]),y=nodes.get(ids[i]),e=edges.find(e=>e.from===x.id&&e.to===y.id||e.from===y.id&&e.to===x.id);if(!e)refuse('original-edge-missing');if(e.kind==='stair'){if(Math.abs(y.y-x.y)!==1||Math.abs(y.x-x.x)+Math.abs(y.z-x.z)!==1||!physical(a(y)))refuse('unsupported-original-stair');cells.push(a(y));stairs++;}else if(e.kind==='level'&&x.y===y.y){const path=level(x,y);if(!path)refuse('no-supported-original-level-route');cells.push(...path.slice(1));}else refuse('unsupported-edge');}
+ if(!stairs||cells.some(c=>!physical(c)))refuse('route-blocked-or-no-stair');
+ return Object.freeze({canonicalId:p.id,room:room.id,floor:floor.id,post:post.id,watch:watch.id,nodes:Object.freeze(ids),stairs,corner:null,cells:Object.freeze(cells.map(c=>Object.freeze(c)))});
+}
+
 /** The lookout's two authored posts and the cell walk between them, in building cells. Throws with every reason. */
 export function deriveWatchtowerLookoutPosts(blueprint) {
+  if(variant2LookoutSources.some(x=>x.canonicalId===blueprint?.id))return deriveVariant2WatchtowerPosts(blueprint);
   const reasons = [];
   if (blueprint?.type !== 'watchtower') reasons.push('not-a-watchtower');
   if (blueprint?.architecture?.observationAccess !== true) reasons.push('no-authored-observation-access');

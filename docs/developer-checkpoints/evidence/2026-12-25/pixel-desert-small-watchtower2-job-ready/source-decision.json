@@ -1,0 +1,32 @@
+{
+  "agent": "Pixel",
+  "id": "r3:watchtower:desert:small:2",
+  "sourceVersion": "1867f4ddc93c72539cad3dee3778827e8ea0cf0a0ad2a9349dd8b71da28fed62",
+  "decision": {
+    "id": "r3:watchtower:desert:small:2",
+    "post": "base",
+    "lookout": "lookout",
+    "role": "watchtower-lookout",
+    "classification": "town",
+    "next": "native-then-installed"
+  },
+  "accepted": true,
+  "actualSourceRouteStops": 36,
+  "elapsedMs": 1549,
+  "telemetry": {
+    "initial": {
+      "freeVramMiB": 9698,
+      "gpuPct": 0,
+      "tempC": 52,
+      "freeRamMiB": 5545
+    },
+    "peaks": {
+      "minFreeRam": 5545,
+      "minFreeVram": 9698,
+      "maxTemp": 52
+    }
+  },
+  "model": "mythwrought-local-qwen:9b-16k",
+  "jobReady": false,
+  "authority": false
+}

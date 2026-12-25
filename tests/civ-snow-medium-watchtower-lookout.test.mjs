@@ -72,7 +72,7 @@ test('the exact original is the Alpha Snow medium watchtower with one turn-0 mod
   assert.deepEqual([tower.id, tower.type, tower.biome, tower.size], [source.canonicalId, 'watchtower', 'snow', 'medium']);
   assert.equal(source.sourceVersion, version);
   assert.deepEqual(alphaBuildingScope.originals.find(row => row[0] === tower.id).slice(0, 3), [tower.id, version, 'alpha']);
-  assert.equal(admissions.some(row => row.canonicalId === tower.id), false, 'Not cataloged: pool expansion only');
+  assert.equal(admissions.find(row => row.canonicalId === tower.id)?.sourceVersion, version, 'Authenticated historical catalog admission');
   const placement = originalModulePlacement(tower, version, 'snow');
   assert.deepEqual([placement.dimensions, placement.orientations, placement.entrances, placement.foundations.length],
     [[20, 22, 26], [0], [{ at: [9, 2, 25], facing: 'south', road: true }], 520]);
@@ -177,7 +177,7 @@ test('the lookout climbs to the lookout, holds each post, and resumes after Save
 
 test('only an ordinary Town with the exact Snow medium candidate row opens the lookout', async () => {
   assert.deepEqual([settlementClassForSite(site), settlementClassForSite(villageSite)], ['town', 'village']);
-  assert.deepEqual(watchtowerLookoutIds, [desertSmallWatchtowerLookoutSource.canonicalId, 'r3:watchtower:snow:small:1', 'r3:watchtower:enchanted-forest:small:1', 'r3:watchtower:mountain:small:1', 'r3:watchtower:desert:medium:1', source.canonicalId, 'r3:watchtower:enchanted-forest:medium:1', 'r3:watchtower:mountain:medium:1', 'r3:watchtower:desert:large:1', 'r3:watchtower:mountain:large:1', 'r3:watchtower:enchanted-forest:large:1', 'r3:watchtower:snow:large:1']);
+  assert.deepEqual(watchtowerLookoutIds.filter(id=>id.endsWith(':1')), [desertSmallWatchtowerLookoutSource.canonicalId, 'r3:watchtower:snow:small:1', 'r3:watchtower:enchanted-forest:small:1', 'r3:watchtower:mountain:small:1', 'r3:watchtower:desert:medium:1', source.canonicalId, 'r3:watchtower:enchanted-forest:medium:1', 'r3:watchtower:mountain:medium:1', 'r3:watchtower:desert:large:1', 'r3:watchtower:mountain:large:1', 'r3:watchtower:enchanted-forest:large:1', 'r3:watchtower:snow:large:1']);
   const ports = { isCurrent: () => true, getWorld() { throw Error('world read past the gate'); } };
   for (const [plots, entry, at] of [
     [[{ ...plot, sourceVersion: '0'.repeat(64) }], { ...candidate, sourceVersion: '0'.repeat(64) }, scope],
@@ -193,3 +193,4 @@ test('only an ordinary Town with the exact Snow medium candidate row opens the l
     [[], candidate, scope],
   ]) assert.equal(await openPlacedWatchtowerLookout(ports, disposableReceipts(plots, at), plots, catalogOf(tower, entry)), null);
 });
+

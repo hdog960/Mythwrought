@@ -49,6 +49,7 @@ import { verifyPavedVillageConnections } from './village-connection.mjs';
 import { prepareCityRoadPlacement, prepareTownRoadPlacement, prepareVillageRoadPlacement } from './road-placement.mjs';
 
 import { resolvePack5BlueprintPhysical } from '../pack5-integration/blueprint-handoff.mjs';
+import {reviewedVariant2WatchtowerSurfaceBindings} from './reviewed-watchtower-variant2-surfaces.mjs';
 
 export const hearthUsesPack3 = ({ overlay }) => overlay.staticPlacements.some(cell => cell.asset.startsWith('pack3:'));
 
@@ -167,12 +168,14 @@ function declaredModuleWallTrim(blueprint,sourceVersion){
 
 export function originalModuleStaticPlacements(blueprint, sourceVersion) {
   const { width, height, depth } = blueprint.envelope;
-  const trimBindings=blueprint.modules.some(({cells})=>cells.some(row=>row[3]===moduleWallTrim))?
+  const watchtowerSurfaces=reviewedVariant2WatchtowerSurfaceBindings(blueprint,sourceVersion);
+  const trimBindings=!watchtowerSurfaces&&blueprint.modules.some(({cells})=>cells.some(row=>row[3]===moduleWallTrim))?
     declaredModuleWallTrim(blueprint,sourceVersion):null;
   const brickVersion = desertLumberyardBrickVersions.get(blueprint.id);
   const receivesBrick = brickVersion !== undefined && brickVersion === sourceVersion;
   const staticPlacements = blueprint.modules.flatMap(({ role, cells }) => cells.map(([x, y, z, asset, authored, ...extra]) => {
     const cell = [x, y, z];
+    const watchtowerSurface=watchtowerSurfaces?.get(cell.join());if(watchtowerSurface){if(asset!==watchtowerSurface.asset||role!==watchtowerSurface.role||authored!==undefined||extra.length||![x,y,z].every(Number.isSafeInteger)||x<0||x>=width||y<0||y>=height||z<0||z>=depth)throw Error('Approved lookout surface outside its exact source slot');return {at:cell,...watchtowerSurface};}
     const brick = receivesBrick && asset === PACK5_FIRED_BRICK && authored === undefined &&
       (role === 'wall' || role === 'source finished stock reserve');
     const anvil = blueprint.type === 'blacksmith' && asset === 'pack5:088' && blueprint.features?.some(feature =>
