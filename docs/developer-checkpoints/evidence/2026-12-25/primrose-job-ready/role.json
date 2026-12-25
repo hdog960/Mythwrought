@@ -1,0 +1,105 @@
+{
+  "key": "primrose",
+  "canonicalId": "r1:inn:temperate:medium:005",
+  "sourceVersion": "1ccddfac2b47d2090e600315c0eb57c1cebf319d2a7bb5965b7651ac2403a81d",
+  "turns": 0,
+  "settlement": "village",
+  "placementContractSha256": "440f91a0c6cbae4afcd01df0c85b9ec40613a4c3c04c015f6ad42591db120ad1",
+  "extents": {
+    "x": 61,
+    "z": 56
+  },
+  "label": "Primrose Twin Orchard Guesthouse",
+  "building": "Primrose Twin Orchard Guesthouse",
+  "displayName": "Primrose Twin Orchard Guesthouse Innkeeper",
+  "occupation": "innkeeper",
+  "floor": 3,
+  "publicCell": [
+    54,
+    1,
+    4
+  ],
+  "route": [
+    [
+      55,
+      1,
+      6
+    ],
+    [
+      54,
+      1,
+      6
+    ]
+  ],
+  "publicShift": 0,
+  "fixture": {
+    "at": [
+      54,
+      1,
+      5
+    ],
+    "asset": "pack4:059",
+    "orientation": 0,
+    "numericId": 172
+  },
+  "intents": {
+    "travel": [
+      "walk-to-guest-reception",
+      "walk-to-arrival-hall"
+    ],
+    "rest": [
+      "staff-guest-reception",
+      "attend-arrival-hall"
+    ]
+  },
+  "rooms": [
+    {
+      "id": "west-public",
+      "label": "west public",
+      "bed": [
+        6,
+        1,
+        5
+      ],
+      "stance": [
+        5.5,
+        1,
+        5.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+    },
+    {
+      "id": "west-rear",
+      "label": "west rear",
+      "bed": [
+        6,
+        1,
+        42
+      ],
+      "stance": [
+        5.5,
+        1,
+        42.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+    },
+    {
+      "id": "east-rear",
+      "label": "east rear",
+      "bed": [
+        54,
+        1,
+        42
+      ],
+      "stance": [
+        53.5,
+        1,
+        42.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+    }
+  ]
+}

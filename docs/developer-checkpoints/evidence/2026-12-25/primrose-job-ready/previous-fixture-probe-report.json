@@ -1,0 +1,502 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:2131249359:-2:1",
+    "seed": 2131249359,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:inn:temperate:medium:005",
+    "sourceVersion": "1ccddfac2b47d2090e600315c0eb57c1cebf319d2a7bb5965b7651ac2403a81d",
+    "origin": [
+      -1210,
+      9,
+      1188
+    ],
+    "turns": 0
+  },
+  "source": "r1:inn:temperate:medium:005",
+  "sourceVersion": "1ccddfac2b47d2090e600315c0eb57c1cebf319d2a7bb5965b7651ac2403a81d",
+  "pairSha256": "e48e3f3b5ff113601a7fae89e60222cd0a7d164b2d7fa0241401a0a702d8a183",
+  "manifestSha256": "1067aeab38f31be31b25b30210a54a9932574b3c043d5a5c32792a4c78a841a4",
+  "native": {
+    "workers": [
+      {
+        "contract": {
+          "key": "primrose",
+          "canonicalId": "r1:inn:temperate:medium:005",
+          "sourceVersion": "1ccddfac2b47d2090e600315c0eb57c1cebf319d2a7bb5965b7651ac2403a81d",
+          "turns": 0,
+          "settlement": "village",
+          "placementContractSha256": "440f91a0c6cbae4afcd01df0c85b9ec40613a4c3c04c015f6ad42591db120ad1",
+          "extents": {
+            "x": 61,
+            "z": 56
+          },
+          "label": "Primrose Twin Orchard Guesthouse",
+          "building": "Primrose Twin Orchard Guesthouse",
+          "displayName": "Primrose Twin Orchard Guesthouse Innkeeper",
+          "occupation": "innkeeper",
+          "floor": 3,
+          "publicCell": [
+            54,
+            1,
+            4
+          ],
+          "route": [
+            [
+              55,
+              1,
+              6
+            ],
+            [
+              54,
+              1,
+              6
+            ]
+          ],
+          "publicShift": 0,
+          "fixture": {
+            "at": [
+              54,
+              1,
+              5
+            ],
+            "asset": "pack4:059",
+            "orientation": 0,
+            "numericId": 172
+          },
+          "intents": {
+            "travel": [
+              "walk-to-guest-reception",
+              "walk-to-arrival-hall"
+            ],
+            "rest": [
+              "staff-guest-reception",
+              "attend-arrival-hall"
+            ]
+          },
+          "rooms": [
+            {
+              "id": "west-public",
+              "label": "west public",
+              "bed": [
+                6,
+                1,
+                5
+              ],
+              "stance": [
+                5.5,
+                1,
+                5.5
+              ],
+              "variant": "wanderer-quilt",
+              "rotation": 0
+            },
+            {
+              "id": "west-rear",
+              "label": "west rear",
+              "bed": [
+                6,
+                1,
+                42
+              ],
+              "stance": [
+                5.5,
+                1,
+                42.5
+              ],
+              "variant": "wanderer-quilt",
+              "rotation": 0
+            },
+            {
+              "id": "east-rear",
+              "label": "east rear",
+              "bed": [
+                54,
+                1,
+                42
+              ],
+              "stance": [
+                53.5,
+                1,
+                42.5
+              ],
+              "variant": "wanderer-quilt",
+              "rotation": 0
+            }
+          ]
+        },
+        "route": [
+          [
+            -1154.5,
+            10,
+            1194.5
+          ],
+          [
+            -1155.5,
+            10,
+            1194.5
+          ]
+        ],
+        "publicCell": [
+          -1156,
+          10,
+          1192
+        ]
+      }
+    ],
+    "rooms": {
+      "policy": {
+        "currencyRef": "adventure:coin",
+        "revision": "civ:lodging:v1",
+        "tariff": 120,
+        "bedAsset": "pack5:082",
+        "key": "primrose",
+        "canonicalId": "r1:inn:temperate:medium:005",
+        "sourceVersion": "1ccddfac2b47d2090e600315c0eb57c1cebf319d2a7bb5965b7651ac2403a81d",
+        "turns": 0,
+        "settlement": "village",
+        "placementContractSha256": "440f91a0c6cbae4afcd01df0c85b9ec40613a4c3c04c015f6ad42591db120ad1",
+        "extents": {
+          "x": 61,
+          "z": 56
+        },
+        "label": "Primrose Twin Orchard Guesthouse",
+        "building": "Primrose Twin Orchard Guesthouse",
+        "displayName": "Primrose Twin Orchard Guesthouse Innkeeper",
+        "occupation": "innkeeper",
+        "floor": 3,
+        "publicCell": [
+          54,
+          1,
+          4
+        ],
+        "route": [
+          [
+            55,
+            1,
+            6
+          ],
+          [
+            54,
+            1,
+            6
+          ]
+        ],
+        "publicShift": 0,
+        "fixture": {
+          "at": [
+            54,
+            1,
+            5
+          ],
+          "asset": "pack4:059",
+          "orientation": 0,
+          "numericId": 172
+        },
+        "intents": {
+          "travel": [
+            "walk-to-guest-reception",
+            "walk-to-arrival-hall"
+          ],
+          "rest": [
+            "staff-guest-reception",
+            "attend-arrival-hall"
+          ]
+        },
+        "rooms": [
+          {
+            "id": "west-public",
+            "label": "west public",
+            "bed": [
+              6,
+              1,
+              5
+            ],
+            "stance": [
+              5.5,
+              1,
+              5.5
+            ],
+            "variant": "wanderer-quilt",
+            "rotation": 0
+          },
+          {
+            "id": "west-rear",
+            "label": "west rear",
+            "bed": [
+              6,
+              1,
+              42
+            ],
+            "stance": [
+              5.5,
+              1,
+              42.5
+            ],
+            "variant": "wanderer-quilt",
+            "rotation": 0
+          },
+          {
+            "id": "east-rear",
+            "label": "east rear",
+            "bed": [
+              54,
+              1,
+              42
+            ],
+            "stance": [
+              53.5,
+              1,
+              42.5
+            ],
+            "variant": "wanderer-quilt",
+            "rotation": 0
+          }
+        ]
+      },
+      "rooms": [
+        {
+          "id": "west-public",
+          "label": "west public",
+          "bed": [
+            -1204,
+            10,
+            1193
+          ],
+          "stance": [
+            -1204.5,
+            10,
+            1193.5
+          ],
+          "variant": "wanderer-quilt",
+          "rotation": 0
+        },
+        {
+          "id": "west-rear",
+          "label": "west rear",
+          "bed": [
+            -1204,
+            10,
+            1230
+          ],
+          "stance": [
+            -1204.5,
+            10,
+            1230.5
+          ],
+          "variant": "wanderer-quilt",
+          "rotation": 0
+        },
+        {
+          "id": "east-rear",
+          "label": "east rear",
+          "bed": [
+            -1156,
+            10,
+            1230
+          ],
+          "stance": [
+            -1156.5,
+            10,
+            1230.5
+          ],
+          "variant": "wanderer-quilt",
+          "rotation": 0
+        }
+      ]
+    }
+  },
+  "role": {
+    "key": "primrose",
+    "canonicalId": "r1:inn:temperate:medium:005",
+    "sourceVersion": "1ccddfac2b47d2090e600315c0eb57c1cebf319d2a7bb5965b7651ac2403a81d",
+    "turns": 0,
+    "settlement": "village",
+    "placementContractSha256": "440f91a0c6cbae4afcd01df0c85b9ec40613a4c3c04c015f6ad42591db120ad1",
+    "extents": {
+      "x": 61,
+      "z": 56
+    },
+    "label": "Primrose Twin Orchard Guesthouse",
+    "building": "Primrose Twin Orchard Guesthouse",
+    "displayName": "Primrose Twin Orchard Guesthouse Innkeeper",
+    "occupation": "innkeeper",
+    "floor": 3,
+    "publicCell": [
+      54,
+      1,
+      4
+    ],
+    "route": [
+      [
+        55,
+        1,
+        6
+      ],
+      [
+        54,
+        1,
+        6
+      ]
+    ],
+    "publicShift": 0,
+    "fixture": {
+      "at": [
+        54,
+        1,
+        5
+      ],
+      "asset": "pack4:059",
+      "orientation": 0,
+      "numericId": 172
+    },
+    "intents": {
+      "travel": [
+        "walk-to-guest-reception",
+        "walk-to-arrival-hall"
+      ],
+      "rest": [
+        "staff-guest-reception",
+        "attend-arrival-hall"
+      ]
+    },
+    "rooms": [
+      {
+        "id": "west-public",
+        "label": "west public",
+        "bed": [
+          6,
+          1,
+          5
+        ],
+        "stance": [
+          5.5,
+          1,
+          5.5
+        ],
+        "variant": "wanderer-quilt",
+        "rotation": 0
+      },
+      {
+        "id": "west-rear",
+        "label": "west rear",
+        "bed": [
+          6,
+          1,
+          42
+        ],
+        "stance": [
+          5.5,
+          1,
+          42.5
+        ],
+        "variant": "wanderer-quilt",
+        "rotation": 0
+      },
+      {
+        "id": "east-rear",
+        "label": "east rear",
+        "bed": [
+          54,
+          1,
+          42
+        ],
+        "stance": [
+          53.5,
+          1,
+          42.5
+        ],
+        "variant": "wanderer-quilt",
+        "rotation": 0
+      }
+    ]
+  },
+  "steps": [],
+  "errors": [],
+  "candidateOnly": true,
+  "admitted": false,
+  "failure": "TypeError: Cannot read properties of null (reading 'numericId')\n    at owners (file:///D:/Mythwrought-Local-Workforce-DOT/primrose-431-isolated/run-primrose-installed-431-DOT.mjs:10:1411)\n    at runNextTicks (node:internal/process/task_queues:65:5)\n    at process.processImmediate (node:internal/timers:541:9)\n    at async file:///D:/Mythwrought-Local-Workforce-DOT/primrose-431-isolated/run-primrose-installed-431-DOT.mjs:13:425",
+  "failureState": {
+    "pose": {
+      "x": 0.5,
+      "z": 0.5,
+      "feet": 9,
+      "yaw": 3.141592653589793,
+      "seed": 2131249359,
+      "creative": false,
+      "onGround": true
+    },
+    "status": "Move, look, mine and place · ☰ for help",
+    "workday": null,
+    "dialogs": []
+  },
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:54907",
+    "profileAbsentMs": 1798172929819,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "0f43185ebcb56490edb87268216603bbe15a5410af28146244b759fc8d801906",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798172930346,
+        "requests": [
+          {
+            "requestId": "07DB7E29E8B79E08DC365782002A4860",
+            "method": "GET",
+            "url": "http://127.0.0.1:54907/preboot",
+            "ms": 1798172930355
+          },
+          {
+            "requestId": "9846D8E71A8A4172D4552B73F7A21CC7",
+            "method": "GET",
+            "url": "http://127.0.0.1:54907/?alpha-preview",
+            "ms": 1798172946120
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "07DB7E29E8B79E08DC365782002A4860",
+            "url": "http://127.0.0.1:54907/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798172930363
+          },
+          {
+            "requestId": "9846D8E71A8A4172D4552B73F7A21CC7",
+            "url": "http://127.0.0.1:54907/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798172946123
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:54907/preboot",
+            "ms": 1798172930365
+          },
+          {
+            "url": "http://127.0.0.1:54907/?alpha-preview",
+            "ms": 1798172946128
+          }
+        ],
+        "closedMs": 1798172960683,
+        "sessions": [
+          {
+            "name": "Session_13442646532689324",
+            "bytes": 11116,
+            "sha256": "2306153f846c00800d00a8fde1a89a79fdb5731dce5b4819dd9d7fd8f758753b",
+            "createdMs": 1798172932680.1682,
+            "modifiedMs": 1798172960484.24,
+            "visits": [
+              "http://127.0.0.1:54907/preboot",
+              "http://127.0.0.1:54907/?alpha-preview"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "wallSeconds": 30.8755993
+}
