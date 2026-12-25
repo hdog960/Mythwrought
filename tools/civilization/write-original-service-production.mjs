@@ -20,6 +20,7 @@ const forestFiberBarnId='r1:farm-barn:enchanted-forest:large:001';
 const approvedForestFiberBarnRows=new WeakSet();
 const forestLumberyardId='r3:lumberyard:enchanted-forest:small:1';
 const approvedForestLumberyardRows=new WeakSet();
+const approvedVillageLumberyardRows=new WeakSet();
 const fourWindsMarketId='r2:market-square:snow:medium:01';
 const approvedFourWindsMarketRows=new WeakSet();
 const athenaeumLibraryId='r4:library:temperate:medium:01';
@@ -116,7 +117,7 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
   for(const entry of entries)if(entry.canonicalId===forestFiberBarnId&&!candidateOnly)
     assert.ok(approvedForestFiberBarnRows.has(entry),'Briarhall requires the typed two-site Forest Town barn owner writer');
   for(const entry of entries)if((entry.canonicalId===forestLumberyardId||entry.role==='lumber-worker')&&!candidateOnly)
-    assert.ok(approvedForestLumberyardRows.has(entry),'Forest Lumberyard requires the typed two-site Forest Town sale owner writer');
+    assert.ok(approvedForestLumberyardRows.has(entry)||approvedVillageLumberyardRows.has(entry),'Lumberyard requires the typed two-site paid worker owner writer');
   for (const entry of entries) if (Object.hasOwn(entry, 'alphaSingleSitePolicySha256'))
     assert.ok(approvedAlphaRows.has(entry) && approvedAlphaRows.get(entry) === entry.alphaSingleSitePolicySha256 && !candidateOnly && !candidateReceiving,
       'Alpha single-site shortcut requires the typed owner writer');
@@ -457,7 +458,13 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       recordRole(row,jobPins);
       row.functional='sha256:'+jobPins[0]+'#'+entry.canonicalId;
     }
-    if(entry.canonicalId===forestLumberyardId||entry.role==='lumber-worker'){
+    const {villageLumberyards}=await import('../../src/civilization/original-village-lumberyards.mjs');
+    if(villageLumberyards.some(source=>source.canonicalId===entry.canonicalId)){
+      const {verifyReviewedVillageLumberyard}=await import('./reviewed-village-lumberyard.mjs');
+      assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
+      const pins=await verifyReviewedVillageLumberyard({entry,prefab,sites,artifacts:review.reviewedVillageLumberyardArtifacts,readArtifact:review.readStaffedArtifact});
+      recordRole(row,pins);approvedVillageLumberyardRows.add(row);row.functional='sha256:'+pins[0]+'#'+entry.canonicalId;
+    }else if(entry.canonicalId===forestLumberyardId||entry.role==='lumber-worker'){
       const {verifyReviewedForestLumberyard}=await import('./reviewed-forest-lumberyard-job.mjs');
       const jobPins=await verifyReviewedForestLumberyard({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
       approvedForestLumberyardRows.add(row);
