@@ -316,17 +316,27 @@ function readMountainAlternate(world, regionX, regionZ) {
         settlementBiomeAt(...primarySettlementCenter(seed, regionX, regionZ), seed) !== 'mountain') return null;
   }
 
+  // A Mountain Town with no strict original descriptor may use a fully dry
+  // bounded broader descriptor, exactly as the stock Village brush fallback.
+  // Never relabel the primary biome or change any previously valid descriptor.
+  const townFallback = classification === 'town' && base.generationProfile?.generator === WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR &&
+    settlementBiomeAt(...primarySettlementCenter(seed, regionX, regionZ), seed) === 'mountain';
   let reliefFallback = null;
   for (const [x, z] of mountainSettlementCenters(regionX, regionZ)) {
     if (settlementBiomeAt(x, z, seed) !== 'mountain') continue;
-    const candidate = readSettlementSite(world, seed, regionX, regionZ, classification, x, z, undefined, village);
+    const candidate = readSettlementSite(world, seed, regionX, regionZ, classification, x, z, undefined, village || townFallback);
     // Keep every previously valid primary and strict alternate unchanged.
     // On a previously refused v120 Mountain Village only, a fully dry broader
     // descriptor may be tried by the normal lot brush. The region-wide relief
     // is not the relief of a single local building pad. Never weaken plot,
     // footing, cut/fill, road, ownership or biome checks in the actual planner.
     if (!candidate || village && (candidate.bearingSamples !== 25 || candidate.waterSamples !== 0)) continue;
-    if (!village || candidate.maxY-candidate.minY <= siteLimits.village.relief+2) return candidate;
+    const measured=candidate.maxY-candidate.minY;
+    if (village && measured <= siteLimits.village.relief+2 || !village && (!townFallback || measured <= siteLimits.town.relief+2)) return candidate;
+    // Existing strict Town descriptors keep their original 19-bearing rule. Only
+    // the newly authorized fallback must be 25/25 dry and within a 17-block
+    // regional relief envelope. Exact lot/road/ownership checks remain unchanged.
+    if(townFallback && (candidate.bearingSamples!==25 || candidate.waterSamples!==0 || measured>17))continue;
     if (!reliefFallback || candidate.maxY-candidate.minY < reliefFallback.maxY-reliefFallback.minY) reliefFallback=candidate;
   }
   return reliefFallback;

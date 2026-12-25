@@ -2,47 +2,37 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 434,
+  "priorProductionVersions": 435,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r1:farm-barn:snow:large:001",
-      "sourceVersion": "3059802936e36c189b0183569e2ddd3a12befdcf5498b13bbf3fbff3ce310efd",
-      "biome": "snow",
+      "canonicalId": "r4:civic-hall:mountain:large:02",
+      "sourceVersion": "26f5530be0d13e3122c4e9f93da6a8e4f178146ada3ca733dc0d45495aec548d",
+      "role": "municipal-clerk",
+      "placementContractSha256": "ca2005639d0beda943533d63a2c50a37e885448234fb7a13a33cc41ad41a228d",
+      "prefabDependenciesSha256": "299525c10a1704a39b9b47a0b9086573bdaa458687274629c04125c0fce9176d",
+      "biome": "mountain",
       "source": {
-        "path": "src/building-pool/roadmap-1b/m2-next-regions.mjs",
-        "blob": "d318f16bb801398a0d25a740d154ce243d5bd587"
+        "path": "src/building-pool/roadmap-4a/m2-tranche.mjs",
+        "blob": "3fb675eef7ed022c986739ae6e97bed0f9d60658"
       },
-      "role": "barn-worker",
-      "placementContractSha256": "e77858a5f8cf8eee07f5cd1c8995417876e196aad81b77efdd1e73bc5d5fd7a5",
-      "prefabDependenciesSha256": "203bc3ee5cddc4b0ef248c5a00a623edcae7c2f7a7e2c9687421d6761837b00a",
       "classes": [
         "town"
       ],
-      "native": "sha256:8d0a5ff581eba22bfe9ebbe4d71571a8c7062aac7eede4c8b35134fa02347b07#r1:farm-barn:snow:large:001",
-      "originalVisual": "sha256:8d0a5ff581eba22bfe9ebbe4d71571a8c7062aac7eede4c8b35134fa02347b07#r1:farm-barn:snow:large:001",
-      "functional": "sha256:834fe80920f9caab560224f7c84e291c3f62a81483b7ff36682a0e305476d1ec#r1:farm-barn:snow:large:001",
-      "placementReceipt": "sha256:1cb76d94fd86afe0de387dc0580ed8d7c8cdb8c945abebba8de9e60d49f00427#r1:farm-barn:snow:large:001",
-      "prefabQualificationReceiptSha256": "3ae1e8ea68f839aedc4fa4ad9d01399b8976b7de01dcc11039c38f8c873b2808",
+      "native": "sha256:e7d1db69b619e76a4594001845b4e1f493339108921139102485bf9050bdc606#r4:civic-hall:mountain:large:02",
+      "originalVisual": "sha256:e7d1db69b619e76a4594001845b4e1f493339108921139102485bf9050bdc606#r4:civic-hall:mountain:large:02",
+      "functional": "sha256:ace8b83824d2b61e9a3c39504c8cfe7915556bde37f570acd36b86e48507d016#r4:civic-hall:mountain:large:02",
+      "placementReceipt": "sha256:1b1738765461749e1f28f34bb631077e346c21fb8de6bae6bbdbe9aa398e8c8e#r4:civic-hall:mountain:large:02",
+      "prefabQualificationReceiptSha256": "07c128d474d27e70816d67b0af765f0798f83236007aa162e741c1064abb747a",
       "siteQualificationReceiptsSha256": [
-        "1cb76d94fd86afe0de387dc0580ed8d7c8cdb8c945abebba8de9e60d49f00427",
-        "cfbbe374b86b6e8264d3e6d9e17da867fde920fbcc6a56162d276ebc351f636c"
+        "1b1738765461749e1f28f34bb631077e346c21fb8de6bae6bbdbe9aa398e8c8e",
+        "cf5612793d0206125143817f2a97e93a4a01eabde23030eec033e63938ef8e06"
       ],
       "staffedJobEvidenceSha256": [
-        "834fe80920f9caab560224f7c84e291c3f62a81483b7ff36682a0e305476d1ec",
-        "af6c7d6adb1e6a7ada8d660e3309ba86331dc9547cca1863b9f25cf6b946c33b",
-        "70a2162d5327f7785953575b7ddb1dfb10f6b440d5fe1d7dddf1fc4812f04629",
-        "bfad653365bbfac9e8e7595eb4d7a343d044496a2e07216c269e88c3eb131fe3",
-        "8d1cbd11c2ae035562b0e591a48b3dc8f244c78e64511ab4c9d5a3f06aae7815",
-        "76e6b09c6b5bdbc56fdf77cfae9bf12f8d26eae686ea7b906e55480fcf0a82e2",
-        "70a2162d5327f7785953575b7ddb1dfb10f6b440d5fe1d7dddf1fc4812f04629",
-        "edf240be58885c54bbb31a65c6240efd98ada6bfc461474aa5ccf0373c6692f2",
-        "78d163bb47493e50cbe15d1959714baa779a1b55f840636f2fa5e850795b66b0",
-        "70a2162d5327f7785953575b7ddb1dfb10f6b440d5fe1d7dddf1fc4812f04629",
-        "32f561126df6f407975d3f5e646f45bc2a5b5deb3d2b33c1ac8f81609a65d389",
-        "79d7697b716c45a8b0c6833e5ad7e65c9ca2f03c107dd37c3c06ffef2f46778f",
-        "e99736c3b65764f32574368a136acdacb1119c8105bd95c9505b620994a0aa0f",
-        "70a2162d5327f7785953575b7ddb1dfb10f6b440d5fe1d7dddf1fc4812f04629"
+        "ace8b83824d2b61e9a3c39504c8cfe7915556bde37f570acd36b86e48507d016",
+        "fc501597ae853621a56fdedfbb4b36e4a582c6f99f48d6bd4f1ef290b2b85a0a",
+        "2a9508ad2cbb1bde50e30088685d807c6d8765370b423610a25eb007ce41bc1f",
+        "ffc23239614422b4bc09953cfd9a553f1782fd11d69ca9edbddb597786cb9996"
       ]
     }
   ]
