@@ -1,0 +1,75 @@
+{
+  "schema": "mythwrought.business-pool-10.public-access.v1",
+  "id": "r4:castle-palace:snow:small:01",
+  "version": "d360691bd1f52d11141982a62fbbd643791e0131037a017045df8f88893734ff",
+  "workerFree": true,
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "admitted": false,
+  "agent": "Business Pool 10",
+  "job": "Public access through the original unobstructed gate. No staffed service, trade, price, restocking or operable door authored.",
+  "role": {
+    "kind": "passive-public-access",
+    "worker": false,
+    "priceCoins": null,
+    "rooms": [
+      "receiving-hall",
+      "great-chamber",
+      "east-wing"
+    ],
+    "fixtures": [],
+    "gate": [
+      -250,
+      12,
+      1908
+    ]
+  },
+  "base": "c164b129146402885f78ed0dd5f2d0c346171995",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "scope": {
+    "site": "civ:surface-v1:2131249359:-1:2",
+    "seed": 2131249359,
+    "generator": "mythwrought-world-ascension-v120",
+    "biome": "snow",
+    "classification": "village",
+    "origin": [
+      -262,
+      11,
+      1902
+    ],
+    "turns": 0,
+    "placementAuthority": "ordinary",
+    "servicePath": "ordinary",
+    "placementSha256": "399c7b930355200ca3c85f1df253b16e77e768df7aeb68977174fd07de773e1d",
+    "pavingSha256": "7005b016323f59bbca02874b276be553e405fa51f539564dfaa12c1e3fdb71e1",
+    "baselineSha256": "9df1828309c40753f95c2af334e9e8c353062d787fb90dd0f01b9352a426a244",
+    "runtimeDependenciesSha256": "2fd1436c8e4a9374fcf60cc831b9eb130f50d7f850a5e0d516857792a779bc63"
+  },
+  "reportSha256": "8f649ba158c30e57f11a01230b91516eca752355f1d26803b3c6b5487930179e",
+  "nativePairSha256": "3380a1497f15e5ef5944d3e76d4f8feae2f87e9b2b5e16c6bc40ed7b040e7d88",
+  "nativeReportSha256": "bad34ffe632016b3d55c792facf5f1431f0c830adde4187dcac7092ea42a0733",
+  "manifestSha256": "2fd1436c8e4a9374fcf60cc831b9eb130f50d7f850a5e0d516857792a779bc63",
+  "alphaScopeSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+  "pavedWalkSha256": "7df9df21b1783d583e3f0f48b036e219f23f8ecf9de3be2566c8742c72aad11c",
+  "auditSha256": "e9b4e82abf71f226b200285a2a535482c3fdc970f984dd8a1013d40debf7369b",
+  "installed": {
+    "walk": "paved road through gate and back",
+    "positioning": "Controlled initial road view, optional separate gate start, and cold receiving hall. Stock W input for both crossings.",
+    "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+    "preset": "Economy requested in outer storage. Isolated app retains default Balanced.",
+    "stockSave": "World edits verified and saved",
+    "cold": "ECONNREFUSED"
+  },
+  "settlementName": "Iceacre",
+  "gateFixtures": [],
+  "runnerSha256": "38027879f51c208b0a311fd48636217d46adf40158cd6ee39576077dd9c2343a",
+  "screenshots": {
+    "exterior.png": "2000cf27ee479998e5a7f56e8dac56b4c7aa73ca2d5fe9aa9591a3ee6ad02399",
+    "interior.png": "b0f38d6f3129e2be3877731e313d002594ea3bb2b696f8fcfae7bbd130820f8b",
+    "settings-save.png": "744aac7f4737def811b416c761c7088ff275c5a1471e0d419c3b2a34515d7b85",
+    "cold-hall.png": "18eaff51bc94826f141f94be7f07ad825d89dd222e11989ef360596500f8ad8b"
+  },
+  "pavedWalkFrames": 503,
+  "physicalCells": 1735,
+  "secondSiteRequired": true
+}

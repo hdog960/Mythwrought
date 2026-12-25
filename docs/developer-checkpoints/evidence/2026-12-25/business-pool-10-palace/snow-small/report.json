@@ -1,0 +1,1128 @@
+{
+  "schema": "mythwrought.palace-public-access.v1",
+  "scope": {
+    "site": "civ:surface-v1:2131249359:-1:2",
+    "seed": 2131249359,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r4:castle-palace:snow:small:01",
+    "sourceVersion": "d360691bd1f52d11141982a62fbbd643791e0131037a017045df8f88893734ff",
+    "origin": [
+      -262,
+      11,
+      1902
+    ],
+    "turns": 0
+  },
+  "record": {
+    "slot": "roadmap-4a/castle-palace/snow/small/1",
+    "canonicalId": "r4:castle-palace:snow:small:01",
+    "sourcePath": "src/building-pool/roadmap-4a/m1-blueprints.mjs",
+    "sourceRef": "cfbe984a0c8ba69eb4dc2b247dd5a26866e77f05",
+    "sourceBlob": "14ecb6fcfbe5cfeea97976670d14afb93bc6fe45",
+    "sourceExport": "buildM1",
+    "sourceSelection": "args",
+    "sourceArguments": [
+      "castle-palace",
+      "snow",
+      "small"
+    ],
+    "title": null,
+    "dimensions": [
+      25,
+      19,
+      23
+    ],
+    "placements": 1735,
+    "navigation": 435,
+    "rooms": 3,
+    "version": "d360691bd1f52d11141982a62fbbd643791e0131037a017045df8f88893734ff"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "site": {
+    "id": "civ:surface-v1:2131249359:-1:2",
+    "classification": "village",
+    "biome": "snow",
+    "center": [
+      -264,
+      10,
+      1920
+    ],
+    "radius": 16,
+    "minY": 4,
+    "maxY": 10,
+    "bearingSamples": 24,
+    "surfaceMaterials": [
+      1,
+      272,
+      279
+    ],
+    "waterSamples": 0
+  },
+  "role": {
+    "kind": "passive-public-access",
+    "worker": false,
+    "priceCoins": null,
+    "rooms": [
+      "receiving-hall",
+      "great-chamber",
+      "east-wing"
+    ],
+    "fixtures": [],
+    "gate": [
+      -250,
+      12,
+      1908
+    ]
+  },
+  "pairSha256": "3380a1497f15e5ef5944d3e76d4f8feae2f87e9b2b5e16c6bc40ed7b040e7d88",
+  "nativeReportSha256": "bad34ffe632016b3d55c792facf5f1431f0c830adde4187dcac7092ea42a0733",
+  "manifestSha256": "2fd1436c8e4a9374fcf60cc831b9eb130f50d7f850a5e0d516857792a779bc63",
+  "runnerSha256": "38027879f51c208b0a311fd48636217d46adf40158cd6ee39576077dd9c2343a",
+  "contractSha256": "8a0e74c4a03ac7f8ed61fed053f5e64f9a056158550facf3593e6a37545e53ad",
+  "expected": [
+    "399c7b930355200ca3c85f1df253b16e77e768df7aeb68977174fd07de773e1d",
+    "7005b016323f59bbca02874b276be553e405fa51f539564dfaa12c1e3fdb71e1"
+  ],
+  "beforeSha256": "9df1828309c40753f95c2af334e9e8c353062d787fb90dd0f01b9352a426a244",
+  "expectedBanks": {
+    "base": "bf9d48d074b9bb393342e339048ee379c6c6cdf0c001c3a26c242479d3d6e7c7",
+    "profile": "0ceceb03035b442fde68a8ae498e53fd591bd7f15350df4b4c8f13377ed4b6bd",
+    "pack2": "b4526759ad4259746339268c0e94fcdb05194df871bc2552947abf60a1196fc7",
+    "manual14": "0503c3a5ccc9f441ef62b49bf5fba3fb8ea64f636281e6234ca226001dfe9d84",
+    "pack5": "8441822d50aa2554d7db1273baf7e347f1f5d2549e89c59cbdee5bbb7281f0fe",
+    "pack3": "43845095aac9ab552ccff638d40031a5ce186dfc00768e7605e0ba26d0b6ae54"
+  },
+  "browserDependency": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "ce1ff960ce428a4a88b1b1c38516bdf1954a57fc24036161b7a0d8d0f8aec511"
+  },
+  "errors": [],
+  "elapsed": {
+    "installed": 71528,
+    "warm": 136700,
+    "road": 139925,
+    "occupancy": 140821,
+    "exterior": 154882,
+    "interior": 171832,
+    "returned": 189134,
+    "saved": 195210,
+    "cold": 328545
+  },
+  "admitted": false,
+  "verified": true,
+  "browserCustody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:38219",
+    "profileAbsentMs": 1798240272359,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798240276948,
+        "requests": [
+          {
+            "requestId": "1C46BCB4C089690D652258994876C634",
+            "method": "GET",
+            "url": "http://127.0.0.1:38219/preboot",
+            "ms": 1798240277042
+          },
+          {
+            "requestId": "8A9E47FF0719EC1C1CDA4BBDF3AC23BF",
+            "method": "GET",
+            "url": "http://127.0.0.1:38219/?alpha-preview",
+            "ms": 1798240343886
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "1C46BCB4C089690D652258994876C634",
+            "url": "http://127.0.0.1:38219/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798240277087
+          },
+          {
+            "requestId": "8A9E47FF0719EC1C1CDA4BBDF3AC23BF",
+            "url": "http://127.0.0.1:38219/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798240343895
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:38219/preboot",
+            "ms": 1798240277991
+          },
+          {
+            "url": "http://127.0.0.1:38219/?alpha-preview",
+            "ms": 1798240343917
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:38219/preboot",
+            "ms": 1798240276991
+          },
+          {
+            "url": "http://127.0.0.1:38219/?alpha-preview",
+            "ms": 1798240343869
+          }
+        ],
+        "closedMs": 1798240467521,
+        "sessions": [
+          {
+            "name": "Session_13442713877264309",
+            "bytes": 18264,
+            "sha256": "4c06fdab32b98268a92a5f6d1eb47a031a92baecd32f17e4397e5e7b9e141ab1",
+            "createdMs": 1798240277257.4094,
+            "modifiedMs": 1798240466801.9036,
+            "visits": [
+              "http://127.0.0.1:38219/preboot",
+              "http://127.0.0.1:38219/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798240469981,
+        "requests": [
+          {
+            "requestId": "DABDEDFF5966C8BFC6B0E082A653D0DA",
+            "method": "GET",
+            "url": "http://127.0.0.1:38219/?alpha-preview",
+            "ms": 1798240470062
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "DABDEDFF5966C8BFC6B0E082A653D0DA",
+            "url": "http://127.0.0.1:38219/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798240470185
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:38219/?alpha-preview",
+            "ms": 1798240470226
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:38219/?alpha-preview",
+            "ms": 1798240470037
+          }
+        ],
+        "closedMs": 1798240600835,
+        "sessions": [
+          {
+            "name": "Session_13442713877264309",
+            "bytes": 18264,
+            "sha256": "4c06fdab32b98268a92a5f6d1eb47a031a92baecd32f17e4397e5e7b9e141ab1",
+            "createdMs": 1798240277257.4094,
+            "modifiedMs": 1798240466801.9036,
+            "visits": [
+              "http://127.0.0.1:38219/preboot",
+              "http://127.0.0.1:38219/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442714071221599",
+            "bytes": 17444,
+            "sha256": "4eff0083dc5d1ae95f17407bdce7e942e5f058035a5e38e0b57911152647d5a3",
+            "createdMs": 1798240471217.7327,
+            "modifiedMs": 1798240526375.5486,
+            "visits": [
+              "http://127.0.0.1:38219/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "6cc95b06b146e98756dc9051e296ed0d579f4f127fff304af4ecd72b0cd3fff9"
+      }
+    ]
+  },
+  "worker": {
+    "release": "20261225-alpha-ferncorona-catalog-a",
+    "count": 1920
+  },
+  "renderPreset": "economy",
+  "warmBoot": {
+    "offline": true,
+    "fromServiceWorker": true,
+    "documentSha256": "410ddc4ebf75fb98febbd2efeb004d709d61e5204d8ea55c4557533a72dd79c8",
+    "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)"
+  },
+  "before": {
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "expected": [
+      "399c7b930355200ca3c85f1df253b16e77e768df7aeb68977174fd07de773e1d",
+      "7005b016323f59bbca02874b276be553e405fa51f539564dfaa12c1e3fdb71e1"
+    ],
+    "name": "Iceacre",
+    "roads": [
+      "-250,6,1896",
+      "-250,6,1895",
+      "-250,6,1894",
+      "-250,6,1893",
+      "-250,6,1892"
+    ],
+    "blocks": [
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "faults": [],
+    "features": [],
+    "banks": {
+      "base": "bf9d48d074b9bb393342e339048ee379c6c6cdf0c001c3a26c242479d3d6e7c7",
+      "profile": "0ceceb03035b442fde68a8ae498e53fd591bd7f15350df4b4c8f13377ed4b6bd",
+      "pack2": "b4526759ad4259746339268c0e94fcdb05194df871bc2552947abf60a1196fc7",
+      "manual14": "0503c3a5ccc9f441ef62b49bf5fba3fb8ea64f636281e6234ca226001dfe9d84",
+      "pack5": "8441822d50aa2554d7db1273baf7e347f1f5d2549e89c59cbdee5bbb7281f0fe",
+      "pack3": "43845095aac9ab552ccff638d40031a5ce186dfc00768e7605e0ba26d0b6ae54"
+    }
+  },
+  "road": [
+    -249.5,
+    6.929990154903213,
+    1896.5
+  ],
+  "sourceCells": {
+    "count": 1735,
+    "roof": 351,
+    "failures": [],
+    "ok": true,
+    "idsSha256": "e932fcad7bdc9d17bcbab302d90d220ef74ab6c9037068f21f76c60891d0b431"
+  },
+  "exterior": {
+    "sha256": "2000cf27ee479998e5a7f56e8dac56b4c7aa73ca2d5fe9aa9591a3ee6ad02399",
+    "witness": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "-15,119",
+        "-16,118",
+        "-16,119",
+        "-16,120",
+        "-17,119",
+        "-17,120",
+        "sky:-16,119,0",
+        "sky:-16,120,0",
+        "sky:-17,119,0"
+      ],
+      "offscreen": [],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0,
+        "pitch": 0
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 75,
+      "pose": {
+        "x": -249.5,
+        "z": 1896.5,
+        "feet": 6.929990154903213,
+        "onGround": true,
+        "creative": false
+      },
+      "camera": {
+        "eye": [
+          -249.5,
+          8.479990154903213,
+          1896.5
+        ],
+        "forward": [
+          0,
+          0.5049445138816103,
+          0.8631518046675591
+        ],
+        "right": [
+          -1,
+          0,
+          0
+        ],
+        "up": [
+          0,
+          0.8631518046675591,
+          -0.5049445138816103
+        ],
+        "aspect": 1.36,
+        "tan": 0.7265425280053609
+      },
+      "drawn": [
+        "-16,118",
+        "-17,118",
+        "-15,118",
+        "-16,119",
+        "-17,119",
+        "-15,119",
+        "-16,120",
+        "-18,119",
+        "-14,119",
+        "-17,120",
+        "-15,120",
+        "sky:-16,119,0",
+        "sky:-17,119,0",
+        "sky:-16,120,0"
+      ]
+    }
+  },
+  "forward": [
+    {
+      "point": [
+        -249.5,
+        7,
+        1897.5
+      ],
+      "reached": {
+        "x": -249.5,
+        "z": 1897.4784172735017,
+        "feet": 7.000519451778213,
+        "yaw": 0,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        -249.4,
+        7,
+        1897.5
+      ],
+      "reached": {
+        "x": -249.45339132797636,
+        "z": 1897.5889607908255,
+        "feet": 7.000519451778213,
+        "yaw": 1.3582295871226235,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        -249.4,
+        8,
+        1898.5
+      ],
+      "reached": {
+        "x": -249.3769844179002,
+        "z": 1898.4011762199455,
+        "feet": 8.000663006465713,
+        "yaw": -0.14018652421149916,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        -249.4,
+        9,
+        1899.5
+      ],
+      "reached": {
+        "x": -249.40207350429282,
+        "z": 1899.3620419133601,
+        "feet": 9.000806561153214,
+        "yaw": 0.007028068202466413,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        -249.4,
+        10,
+        1900.5
+      ],
+      "reached": {
+        "x": -249.4002043662751,
+        "z": 1900.4032400164215,
+        "feet": 10.000950115840714,
+        "yaw": 0.0020337374883529374,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        -249.4,
+        11,
+        1901.5
+      ],
+      "reached": {
+        "x": -249.39999938161105,
+        "z": 1901.4444890422333,
+        "feet": 11.000600506465714,
+        "yaw": -0.000011139946401143115,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        -249.4,
+        12,
+        1902.5
+      ],
+      "reached": {
+        "x": -249.39999994939149,
+        "z": 1902.4075390315263,
+        "feet": 12.000744061153215,
+        "yaw": -5.473495423373637e-7,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        -249.5,
+        12,
+        1903.5
+      ],
+      "reached": {
+        "x": -249.49098583872967,
+        "z": 1903.4437319860142,
+        "feet": 12.000744061153215,
+        "yaw": -0.13183251576347407,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        -249.5,
+        12,
+        1904.5
+      ],
+      "reached": {
+        "x": -249.50602256862757,
+        "z": 1904.4054107845623,
+        "feet": 12.000744061153215,
+        "yaw": 0.04168370186406886,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        -249.5,
+        12,
+        1905.5
+      ],
+      "reached": {
+        "x": -249.49896801199924,
+        "z": 1905.3615054426382,
+        "feet": 12.000744061153215,
+        "yaw": -0.004566356768003082,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        -249.5,
+        12,
+        1906.5
+      ],
+      "reached": {
+        "x": -249.49999135715942,
+        "z": 1906.3951014221882,
+        "feet": 12.000744061153215,
+        "yaw": -0.00029055033860399243,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        -249.5,
+        12,
+        1907.5
+      ],
+      "reached": {
+        "x": -249.4999995425768,
+        "z": 1907.4291263618463,
+        "feet": 12.000744061153215,
+        "yaw": -0.000006454066533503781,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        -249.5,
+        12,
+        1908.5
+      ],
+      "reached": {
+        "x": -249.49999998798572,
+        "z": 1908.470376361155,
+        "feet": 12.000744061153215,
+        "yaw": -4.0556300282206477e-7,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        -249.5,
+        12,
+        1909.5
+      ],
+      "reached": {
+        "x": -249.49999999860256,
+        "z": 1909.3628763611473,
+        "feet": 12.000744061153215,
+        "yaw": -1.0191399955532112e-8,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        -249.5,
+        12,
+        1910.5
+      ],
+      "reached": {
+        "x": -249.49999999988503,
+        "z": 1910.4041263611493,
+        "feet": 12.000744061153215,
+        "yaw": -1.1986853665116896e-9,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      }
+    }
+  ],
+  "interior": {
+    "sha256": "b0f38d6f3129e2be3877731e313d002594ea3bb2b696f8fcfae7bbd130820f8b",
+    "witness": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "-16,119",
+        "-16,120",
+        "-17,119",
+        "-17,120",
+        "sky:-16,119,0",
+        "sky:-16,120,0",
+        "sky:-17,119,0"
+      ],
+      "offscreen": [
+        "-15,119",
+        "-16,118"
+      ],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0.0012655288493015338,
+        "pitch": 0.000015403869424623212
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 185,
+      "pose": {
+        "x": -249.49999999988896,
+        "z": 1910.4074150516255,
+        "feet": 12.000744061153215,
+        "onGround": true,
+        "creative": false
+      },
+      "camera": {
+        "eye": [
+          -249.49999999988896,
+          13.550744061153216,
+          1910.4074150516255
+        ],
+        "forward": [
+          -0.8767618256860275,
+          -0.022245227848429406,
+          0.480410086132333
+        ],
+        "right": [
+          -0.480528995770475,
+          0,
+          -0.8769788390969413
+        ],
+        "up": [
+          -0.01950859409396257,
+          0.9997525443018245,
+          0.010689476998691187
+        ],
+        "aspect": 1.36,
+        "tan": 0.7265425280053609
+      },
+      "drawn": [
+        "-17,118",
+        "-16,119",
+        "-17,119",
+        "-18,118",
+        "-16,120",
+        "-18,119",
+        "-17,120",
+        "sky:-16,119,0",
+        "sky:-17,119,0",
+        "sky:-16,120,0",
+        "-16,121",
+        "-18,120",
+        "-17,121"
+      ]
+    }
+  },
+  "reverse": [
+    {
+      "point": [
+        -249.5,
+        12,
+        1909.5
+      ],
+      "reached": {
+        "x": -249.49999999999267,
+        "z": 1909.583466915635,
+        "feet": 12.000744061153215,
+        "yaw": -3.1415926534996097,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        -249.5,
+        12,
+        1908.5
+      ],
+      "reached": {
+        "x": -249.49999999999966,
+        "z": 1908.5445725427812,
+        "feet": 12.000744061153215,
+        "yaw": -3.1415926535833236,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        -249.5,
+        12,
+        1907.5
+      ],
+      "reached": {
+        "x": -249.5,
+        "z": 1907.5105734501067,
+        "feet": 12.000744061153215,
+        "yaw": -3.1415926535892327,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        -249.5,
+        12,
+        1906.5
+      ],
+      "reached": {
+        "x": -249.5,
+        "z": 1906.6180737373356,
+        "feet": 12.000744061153215,
+        "yaw": 3.141592653589793,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        -249.5,
+        12,
+        1905.5
+      ],
+      "reached": {
+        "x": -249.5,
+        "z": 1905.584048743428,
+        "feet": 12.000744061153215,
+        "yaw": 3.141592653589793,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        -249.5,
+        12,
+        1904.5
+      ],
+      "reached": {
+        "x": -249.5,
+        "z": 1904.5427987434969,
+        "feet": 12.000744061153215,
+        "yaw": 3.141592653589793,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        -249.5,
+        12,
+        1903.5
+      ],
+      "reached": {
+        "x": -249.5,
+        "z": 1903.5232237434977,
+        "feet": 12.000744061153215,
+        "yaw": 3.141592653589793,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        -249.4,
+        12,
+        1902.5
+      ],
+      "reached": {
+        "x": -249.4034764415967,
+        "z": 1902.5095005083135,
+        "feet": 12.000744061153215,
+        "yaw": 2.9937786677937788,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        -249.4,
+        11,
+        1901.5
+      ],
+      "reached": {
+        "x": -249.3921241565524,
+        "z": 1901.5903177768205,
+        "feet": 11.001327811153214,
+        "yaw": 0.22642292569596068,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        -249.4,
+        10,
+        1900.5
+      ],
+      "reached": {
+        "x": -249.39963133672757,
+        "z": 1900.5120675637822,
+        "feet": 9.999990106989491,
+        "yaw": -3.1230844988285704,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        -249.4,
+        9,
+        1899.5
+      ],
+      "reached": {
+        "x": -249.400344378605,
+        "z": 1899.5494251637504,
+        "feet": 8.999990519309321,
+        "yaw": 3.1368286821196025,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        -249.4,
+        8,
+        1898.5
+      ],
+      "reached": {
+        "x": -249.40000176497614,
+        "z": 1898.4586205906785,
+        "feet": 7.999990088600416,
+        "yaw": 0.000039433935739183594,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        -249.4,
+        7,
+        1897.5
+      ],
+      "reached": {
+        "x": -249.40000000351972,
+        "z": 1897.5771265158764,
+        "feet": 6.999990455835065,
+        "yaw": -3.141592618230147,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        -249.5,
+        7,
+        1897.5
+      ],
+      "reached": {
+        "x": -249.4377566452024,
+        "z": 1897.5541513026672,
+        "feet": 6.999990455835065,
+        "yaw": -2.22776882490428,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        -249.5,
+        6.929990154903213,
+        1896.5
+      ],
+      "reached": {
+        "x": -249.49343143400353,
+        "z": 1896.3756901661097,
+        "feet": 6.929990063970289,
+        "yaw": 2.8343642111101945,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      }
+    }
+  ],
+  "settingsSave": "World edits verified and saved",
+  "saveImage": "744aac7f4737def811b416c761c7088ff275c5a1471e0d419c3b2a34515d7b85",
+  "saved": {
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "expected": [
+      "399c7b930355200ca3c85f1df253b16e77e768df7aeb68977174fd07de773e1d",
+      "7005b016323f59bbca02874b276be553e405fa51f539564dfaa12c1e3fdb71e1"
+    ],
+    "name": "Iceacre",
+    "roads": [
+      "-250,6,1896",
+      "-250,6,1895",
+      "-250,6,1894",
+      "-250,6,1893",
+      "-250,6,1892"
+    ],
+    "blocks": [
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "faults": [],
+    "features": [],
+    "banks": {
+      "base": "bf9d48d074b9bb393342e339048ee379c6c6cdf0c001c3a26c242479d3d6e7c7",
+      "profile": "0ceceb03035b442fde68a8ae498e53fd591bd7f15350df4b4c8f13377ed4b6bd",
+      "pack2": "b4526759ad4259746339268c0e94fcdb05194df871bc2552947abf60a1196fc7",
+      "manual14": "0503c3a5ccc9f441ef62b49bf5fba3fb8ea64f636281e6234ca226001dfe9d84",
+      "pack5": "8441822d50aa2554d7db1273baf7e347f1f5d2549e89c59cbdee5bbb7281f0fe",
+      "pack3": "43845095aac9ab552ccff638d40031a5ce186dfc00768e7605e0ba26d0b6ae54"
+    }
+  },
+  "originClosed": "ECONNREFUSED",
+  "coldBoot": {
+    "offline": true,
+    "fromServiceWorker": true,
+    "documentSha256": "410ddc4ebf75fb98febbd2efeb004d709d61e5204d8ea55c4557533a72dd79c8",
+    "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)"
+  },
+  "cold": {
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "expected": [
+      "399c7b930355200ca3c85f1df253b16e77e768df7aeb68977174fd07de773e1d",
+      "7005b016323f59bbca02874b276be553e405fa51f539564dfaa12c1e3fdb71e1"
+    ],
+    "name": "Iceacre",
+    "roads": [
+      "-250,6,1896",
+      "-250,6,1895",
+      "-250,6,1894",
+      "-250,6,1893",
+      "-250,6,1892"
+    ],
+    "blocks": [
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "faults": [],
+    "features": [],
+    "banks": {
+      "base": "bf9d48d074b9bb393342e339048ee379c6c6cdf0c001c3a26c242479d3d6e7c7",
+      "profile": "0ceceb03035b442fde68a8ae498e53fd591bd7f15350df4b4c8f13377ed4b6bd",
+      "pack2": "b4526759ad4259746339268c0e94fcdb05194df871bc2552947abf60a1196fc7",
+      "manual14": "0503c3a5ccc9f441ef62b49bf5fba3fb8ea64f636281e6234ca226001dfe9d84",
+      "pack5": "8441822d50aa2554d7db1273baf7e347f1f5d2549e89c59cbdee5bbb7281f0fe",
+      "pack3": "43845095aac9ab552ccff638d40031a5ce186dfc00768e7605e0ba26d0b6ae54"
+    }
+  },
+  "coldHall": [
+    -250.5,
+    12.000996249999998,
+    1919.5
+  ],
+  "coldCells": {
+    "count": 1735,
+    "roof": 351,
+    "failures": [],
+    "ok": true,
+    "idsSha256": "e932fcad7bdc9d17bcbab302d90d220ef74ab6c9037068f21f76c60891d0b431"
+  },
+  "reopened": {
+    "sha256": "18eaff51bc94826f141f94be7f07ad825d89dd222e11989ef360596500f8ad8b",
+    "witness": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "-15,119",
+        "-16,118",
+        "-16,119",
+        "-16,120",
+        "-17,119",
+        "sky:-16,119,0",
+        "sky:-17,119,0"
+      ],
+      "offscreen": [
+        "-17,120",
+        "sky:-16,120,0"
+      ],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0,
+        "pitch": 8.326672684688674e-17
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 75,
+      "pose": {
+        "x": -250.5,
+        "z": 1919.5,
+        "feet": 12.000996249999998,
+        "onGround": true,
+        "creative": false
+      },
+      "camera": {
+        "eye": [
+          -250.5,
+          13.550996249999999,
+          1919.5
+        ],
+        "forward": [
+          0.1240322533797919,
+          -0.006325179801419006,
+          -0.9922580270383358
+        ],
+        "right": [
+          0.9922778767136676,
+          0,
+          0.12403473458920838
+        ],
+        "up": [
+          0.0007845419978980282,
+          0.9999799958501568,
+          -0.006276335983184229
+        ],
+        "aspect": 1.36,
+        "tan": 0.7265425280053609
+      },
+      "drawn": [
+        "-16,119",
+        "-16,118",
+        "-17,119",
+        "-15,119",
+        "-16,120",
+        "-17,118",
+        "-15,118",
+        "-16,117",
+        "-17,117",
+        "-15,117",
+        "-18,118",
+        "-14,118",
+        "-18,117",
+        "sky:-16,119,0",
+        "sky:-17,119,0"
+      ]
+    }
+  }
+}

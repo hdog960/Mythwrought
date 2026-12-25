@@ -1,0 +1,117 @@
+{
+  "schema": "mythwrought.business-pool-10.public-access.v1",
+  "id": "r4:castle-palace:enchanted-forest:medium:01",
+  "version": "48fc9e30df38a6d103f9ca4dce2387cd2f71673e12ea5b908e297fd4e07c86ba",
+  "workerFree": true,
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "admitted": false,
+  "agent": "Business Pool 10",
+  "job": "Public access through the original unobstructed gate. No staffed service, trade, price, restocking or operable door authored.",
+  "role": {
+    "kind": "passive-public-access",
+    "worker": false,
+    "priceCoins": null,
+    "rooms": [
+      "receiving-hall",
+      "great-chamber",
+      "east-wing"
+    ],
+    "fixtures": [
+      {
+        "at": [
+          14,
+          1,
+          4
+        ],
+        "role": "fixture",
+        "asset": "biome130:096",
+        "facing": "north"
+      },
+      {
+        "at": [
+          22,
+          1,
+          4
+        ],
+        "role": "fixture",
+        "asset": "biome130:096",
+        "facing": "north"
+      }
+    ],
+    "gate": [
+      299,
+      11,
+      1081
+    ]
+  },
+  "base": "c164b129146402885f78ed0dd5f2d0c346171995",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "scope": {
+    "site": "civ:surface-v1:167826651:0:1",
+    "seed": 167826651,
+    "generator": "mythwrought-world-ascension-v120",
+    "biome": "enchanted-forest",
+    "classification": "village",
+    "origin": [
+      281,
+      10,
+      1076
+    ],
+    "turns": 0,
+    "placementAuthority": "ordinary",
+    "servicePath": "ordinary",
+    "placementSha256": "be0501742d11d4071732c3bae313f3144c1251c3ae418e9c9a28ae0cfd7ac88b",
+    "pavingSha256": "6b55c6c5683eef41ff345bd62ef2d8b1d84153893efb7d90a7d98040acd58398",
+    "baselineSha256": "2ec20cccf6c3f549d9547f5db2c0fdad001456de357892b34929962f7fce8265",
+    "runtimeDependenciesSha256": "2fd1436c8e4a9374fcf60cc831b9eb130f50d7f850a5e0d516857792a779bc63"
+  },
+  "reportSha256": "632cc2e12206944aa092648dbf2b4706c8067c4d08e326fce80a5a5b811d51dc",
+  "nativePairSha256": "a90fed8eff91f1553604197a276dfe3df670a0fd2b39ef90dd5670f4668a55b5",
+  "nativeReportSha256": "48b897f082bce68e9c7bba7757c1cad250b956ebc6d17ffc9d8c9d896f5db0f1",
+  "manifestSha256": "2fd1436c8e4a9374fcf60cc831b9eb130f50d7f850a5e0d516857792a779bc63",
+  "alphaScopeSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+  "pavedWalkSha256": "709a99df053e60fbd78a34a6e1a73d9e4630d7d83af45484f7657ae1d69653db",
+  "auditSha256": "4fec98810b314f3cc850253fc35101b25d3887207c1fe310bc96fc7ef46e354b",
+  "installed": {
+    "walk": "apron through gate and back",
+    "positioning": "Controlled initial road view, optional separate gate start, and cold receiving hall. Stock W input for both crossings.",
+    "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+    "preset": "Economy verified at scene",
+    "stockSave": "World edits verified and saved",
+    "cold": "ECONNREFUSED"
+  },
+  "settlementName": "Moonacre",
+  "gateFixtures": [
+    {
+      "at": [
+        295,
+        11,
+        1080
+      ],
+      "role": "fixture",
+      "manual": false,
+      "id": 351
+    },
+    {
+      "at": [
+        303,
+        11,
+        1080
+      ],
+      "role": "fixture",
+      "manual": false,
+      "id": 351
+    }
+  ],
+  "runnerSha256": "388c7916f2ae6b05ff6226d00544a4fca80bfef7dfdba0e83abb49bbdc88a9e7",
+  "screenshots": {
+    "exterior.png": "122672af57a2784e27d06087df124e7e0308f84931eff332761fe30005dcfc41",
+    "interior.png": "8ced598425c05066554c370611e30529c4f53688e8b52d5c5873fc40671b0e89",
+    "settings-save.png": "7f925c93ed75362032ac331e31f9d58098089d414ef7bedaab24876ea04ec999",
+    "cold-hall.png": "0c02225c70d849f52e607d5ea4656572cbd1e8ef3493ab211cb1cfecae376e67"
+  },
+  "pavedWalkFrames": 402,
+  "physicalCells": 6058,
+  "secondSiteRequired": true
+}

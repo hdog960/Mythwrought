@@ -1,0 +1,75 @@
+{
+  "schema": "mythwrought.business-pool-10.public-access.v1",
+  "id": "r4:castle-palace:desert:small:01",
+  "version": "c2e542f1f51f1b2adb3926ff0e57ff20a4b37ef5e452a4b9bea32c4e9b0bd095",
+  "workerFree": true,
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "admitted": false,
+  "agent": "Business Pool 10",
+  "job": "Public access through the original unobstructed gate. No staffed service, trade, price, restocking or operable door authored.",
+  "role": {
+    "kind": "passive-public-access",
+    "worker": false,
+    "priceCoins": null,
+    "rooms": [
+      "receiving-hall",
+      "great-chamber",
+      "east-wing"
+    ],
+    "fixtures": [],
+    "gate": [
+      -1972,
+      13,
+      403
+    ]
+  },
+  "base": "c164b129146402885f78ed0dd5f2d0c346171995",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "scope": {
+    "site": "civ:surface-v1:1775983142:-3:0",
+    "seed": 1775983142,
+    "generator": "mythwrought-world-ascension-v120",
+    "biome": "desert",
+    "classification": "village",
+    "origin": [
+      -1984,
+      12,
+      398
+    ],
+    "turns": 0,
+    "placementAuthority": "ordinary",
+    "servicePath": "ordinary",
+    "placementSha256": "eeeb31331bf14334aa0ecd6d54f9a6c1e038bdbf0686d7586593aeb6e1a23d25",
+    "pavingSha256": "459730dde13418e485c7cec73df004634ff8a02da090537b46f7befd2761ba02",
+    "baselineSha256": "769e557ebeb81cc5e8a4be4a9241be2d69459a1da4d7e8b9a1596bcd82fb61dd",
+    "runtimeDependenciesSha256": "2fd1436c8e4a9374fcf60cc831b9eb130f50d7f850a5e0d516857792a779bc63"
+  },
+  "reportSha256": "5dd078a5ad2d707bdbabc890ecaf44d4ed7ad5225b5ca137cbef49ca8067fe17",
+  "nativePairSha256": "4249af06d01435fd60637bbd175baa9b8ee07741e95657056e720bdb3cf1ad4d",
+  "nativeReportSha256": "bba22022be5eac5056a3c224b1b11718e64add3d2190bbb555c7d821b2d90b1b",
+  "manifestSha256": "2fd1436c8e4a9374fcf60cc831b9eb130f50d7f850a5e0d516857792a779bc63",
+  "alphaScopeSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+  "pavedWalkSha256": "63500117a014b2f49a2a8d23c4761b01c9fab8a15edbbdea0ac6d6e3f009dec6",
+  "auditSha256": "e4b1cae9ca31f864b42a360aef8d57cc75e24b2aabbcd2e10f36b100cdfc9082",
+  "installed": {
+    "walk": "apron through gate and back",
+    "positioning": "Controlled initial road view, optional separate gate start, and cold receiving hall. Stock W input for both crossings.",
+    "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+    "preset": "Economy verified at scene",
+    "stockSave": "World edits verified and saved",
+    "cold": "ECONNREFUSED"
+  },
+  "settlementName": "Sunfield",
+  "gateFixtures": [],
+  "runnerSha256": "388c7916f2ae6b05ff6226d00544a4fca80bfef7dfdba0e83abb49bbdc88a9e7",
+  "screenshots": {
+    "exterior.png": "b7b998ebed3bd5e9b75f5654144242731b4de8b0f1caca565660f9495ee00a50",
+    "interior.png": "c80c1d7b2ff4f58dcdad1fe53b8c9c7bff618d9bd1f50c9b9550aa42123d68ea",
+    "settings-save.png": "802d180d625e90bd867b817848b1c321b64116a09a70cf2fc034f2b2dbc0e635",
+    "cold-hall.png": "5332413ce3214e9bb4e7c9db7e7cbd6d2a1faa3289e92716f84dd940d45f926a"
+  },
+  "pavedWalkFrames": 417,
+  "physicalCells": 2031,
+  "secondSiteRequired": true
+}

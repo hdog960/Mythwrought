@@ -1,0 +1,117 @@
+{
+  "schema": "mythwrought.business-pool-10.public-access.v1",
+  "id": "r4:castle-palace:mountain:small:01",
+  "version": "6d347356773f095027d51d85c0303d58448e87bfc73705217cb1acd91abe078d",
+  "workerFree": true,
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "admitted": false,
+  "agent": "Business Pool 10",
+  "job": "Public access through the original unobstructed gate. No staffed service, trade, price, restocking or operable door authored.",
+  "role": {
+    "kind": "passive-public-access",
+    "worker": false,
+    "priceCoins": null,
+    "rooms": [
+      "receiving-hall",
+      "great-chamber",
+      "east-wing"
+    ],
+    "fixtures": [
+      {
+        "at": [
+          9,
+          1,
+          4
+        ],
+        "role": "fixture",
+        "asset": "biome130:098",
+        "facing": "north"
+      },
+      {
+        "at": [
+          17,
+          1,
+          4
+        ],
+        "role": "fixture",
+        "asset": "biome130:098",
+        "facing": "north"
+      }
+    ],
+    "gate": [
+      400,
+      19,
+      2679
+    ]
+  },
+  "base": "c164b129146402885f78ed0dd5f2d0c346171995",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "scope": {
+    "site": "civ:surface-v1:1775983142:0:3",
+    "seed": 1775983142,
+    "generator": "mythwrought-world-ascension-v120",
+    "biome": "mountain",
+    "classification": "village",
+    "origin": [
+      387,
+      18,
+      2674
+    ],
+    "turns": 0,
+    "placementAuthority": "ordinary",
+    "servicePath": "ordinary",
+    "placementSha256": "a187533f128493d7c054465111d4d49420ca023815f0808020a9083c305e9e04",
+    "pavingSha256": "c78e614b9700ff4d4722b82c19cd48ce0953e76740864df0d5993ed1ef4dc77f",
+    "baselineSha256": "769e557ebeb81cc5e8a4be4a9241be2d69459a1da4d7e8b9a1596bcd82fb61dd",
+    "runtimeDependenciesSha256": "2fd1436c8e4a9374fcf60cc831b9eb130f50d7f850a5e0d516857792a779bc63"
+  },
+  "reportSha256": "b37426edd7263c13edad6df5bd99b31540dff272316e2dade4cb279e97f3a13c",
+  "nativePairSha256": "7431b51271cd0309307bb129cf785bd295309cefb02dbd6ab063e44b8a9f3479",
+  "nativeReportSha256": "b867d95dd0202dee67dd56e35d1c4a755b83a72dbdfa9c1e2662c85b67ac6b38",
+  "manifestSha256": "2fd1436c8e4a9374fcf60cc831b9eb130f50d7f850a5e0d516857792a779bc63",
+  "alphaScopeSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+  "pavedWalkSha256": "d351852cfabcc8bc03cf858bcba563184f4af8bcc13493647594d5fef4774dec",
+  "auditSha256": "3c9b92c0a6750489581c898ddaa1f89f0cc64ceaea1d0aa90bab7f855313375a",
+  "installed": {
+    "walk": "apron through gate and back",
+    "positioning": "Controlled initial road view, optional separate gate start, and cold receiving hall. Stock W input for both crossings.",
+    "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+    "preset": "Economy verified at scene",
+    "stockSave": "World edits verified and saved",
+    "cold": "ECONNREFUSED"
+  },
+  "settlementName": "Stonebrook",
+  "gateFixtures": [
+    {
+      "at": [
+        396,
+        19,
+        2678
+      ],
+      "role": "fixture",
+      "manual": false,
+      "id": 353
+    },
+    {
+      "at": [
+        404,
+        19,
+        2678
+      ],
+      "role": "fixture",
+      "manual": false,
+      "id": 353
+    }
+  ],
+  "runnerSha256": "388c7916f2ae6b05ff6226d00544a4fca80bfef7dfdba0e83abb49bbdc88a9e7",
+  "screenshots": {
+    "exterior.png": "6c823c5b71ebec30258ab11726cc5e38d4c8a229e6cb1a787e9c241360ef8908",
+    "interior.png": "c94d13c1153c74d926e501bb3b2cc478be66d91c42fcf0a00d07991a536b1b6a",
+    "settings-save.png": "b4fad9e95f54199b013408614112cc4ae4e1a08f835fc46fdb86d652835eeaa1",
+    "cold-hall.png": "8fb032ece2af2e9ec24642127bbb90cc712042147db1fa9b9578de687e21763a"
+  },
+  "pavedWalkFrames": 459,
+  "physicalCells": 2714,
+  "secondSiteRequired": true
+}

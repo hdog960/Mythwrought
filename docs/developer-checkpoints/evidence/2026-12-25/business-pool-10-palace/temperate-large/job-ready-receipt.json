@@ -1,0 +1,118 @@
+{
+  "schema": "mythwrought.business-pool-10.public-access.v1",
+  "id": "r4:castle-palace:temperate:large:01",
+  "version": "4061adf3a058be3df17d05aa44d3c111bfd8ab6b52e2b72ae02f8c24e3b35eb5",
+  "workerFree": true,
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "admitted": false,
+  "agent": "Business Pool 10",
+  "job": "Public access through the original unobstructed gate. No staffed service, trade, price, restocking or operable door authored.",
+  "role": {
+    "kind": "passive-public-access",
+    "worker": false,
+    "priceCoins": null,
+    "rooms": [
+      "receiving-hall",
+      "great-chamber",
+      "east-wing",
+      "upper-ambassadorial-gallery-1"
+    ],
+    "fixtures": [
+      {
+        "at": [
+          16,
+          1,
+          4
+        ],
+        "role": "fixture",
+        "asset": "pack2:015",
+        "facing": "north"
+      },
+      {
+        "at": [
+          24,
+          1,
+          4
+        ],
+        "role": "fixture",
+        "asset": "pack2:015",
+        "facing": "north"
+      }
+    ],
+    "gate": [
+      365,
+      12,
+      1890
+    ]
+  },
+  "base": "c164b129146402885f78ed0dd5f2d0c346171995",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:0:2",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120",
+    "biome": "temperate",
+    "classification": "town",
+    "origin": [
+      345,
+      11,
+      1885
+    ],
+    "turns": 0,
+    "placementAuthority": "ordinary",
+    "servicePath": "ordinary",
+    "placementSha256": "32768a268e408dffc04fb263e07989885324919533b2fe58ac7ca33abc5ff9eb",
+    "pavingSha256": "8209ea8209cba77c052ab95732f9e48d6fce573cbb26b8b3a3a51aa97b9ff24d",
+    "baselineSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+    "runtimeDependenciesSha256": "2fd1436c8e4a9374fcf60cc831b9eb130f50d7f850a5e0d516857792a779bc63"
+  },
+  "reportSha256": "a726ad20e2543fa2476fb6af4158ecfcc32dd45b718a42edd489f6430c745fc8",
+  "nativePairSha256": "0ac30af17402fdcff23320c16b7f7178bbadf6c0e1c5271e7d56a1f5d7b193c9",
+  "nativeReportSha256": "b16656b84cf2ff15963d16485fc8d2996ce004a7aba4096d7b8717c50cb32279",
+  "manifestSha256": "2fd1436c8e4a9374fcf60cc831b9eb130f50d7f850a5e0d516857792a779bc63",
+  "alphaScopeSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+  "pavedWalkSha256": "cc1887fd89f707cb7301b63b005062c13216b538b37c597f268e367bb1b4de6e",
+  "auditSha256": "f949dd515759a6c0ad249e9ee4b02f61a4bd368c4755d9887a1bcf63e9387636",
+  "installed": {
+    "walk": "apron through gate and back",
+    "positioning": "Controlled initial road view, optional separate gate start, and cold receiving hall. Stock W input for both crossings.",
+    "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+    "preset": "Economy verified at scene",
+    "stockSave": "World edits verified and saved",
+    "cold": "ECONNREFUSED"
+  },
+  "settlementName": "Hazelspan",
+  "gateFixtures": [
+    {
+      "at": [
+        361,
+        12,
+        1889
+      ],
+      "role": "fixture",
+      "manual": false,
+      "id": 61
+    },
+    {
+      "at": [
+        369,
+        12,
+        1889
+      ],
+      "role": "fixture",
+      "manual": false,
+      "id": 61
+    }
+  ],
+  "runnerSha256": "388c7916f2ae6b05ff6226d00544a4fca80bfef7dfdba0e83abb49bbdc88a9e7",
+  "screenshots": {
+    "exterior.png": "1f90bca23302d47e4b29fe6b94003d756029b795e3a62d533ac1cfee1f68e093",
+    "interior.png": "38dcd02c373d54d15f813e307b1765d6c41b94ef6b49b9aa70e14f17b913be9c",
+    "settings-save.png": "67544c8e3309e6f0531392314dc8ef1e83e8021c41dc82faa7586fef3b0b20ca",
+    "cold-hall.png": "e8275ba428bcc575d4a8cb3301f1592b6650f1715f8153fb5566ee5cd2b7a2eb"
+  },
+  "pavedWalkFrames": 436,
+  "physicalCells": 9288,
+  "secondSiteRequired": true
+}

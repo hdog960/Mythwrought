@@ -1,0 +1,233 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 2131249359,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:2131249359:-1:2",
+    "classification": "village",
+    "biome": "snow",
+    "center": [
+      -264,
+      10,
+      1920
+    ],
+    "radius": 16,
+    "minY": 4,
+    "maxY": 10,
+    "bearingSamples": 24,
+    "surfaceMaterials": [
+      1,
+      272,
+      279
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 40,
+  "terrainCenter": [
+    -264,
+    1920
+  ],
+  "villageInstitutionProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r4:castle-palace:snow:small:01",
+      "sourceVersion": "d360691bd1f52d11141982a62fbbd643791e0131037a017045df8f88893734ff",
+      "role": "optional-institution",
+      "state": "native-placement",
+      "centers": 7,
+      "attempts": 5,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "unconnected-plot": 3,
+        "road": 1
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          -262,
+          11,
+          1902
+        ],
+        "turns": 0,
+        "foundations": 376,
+        "stageSha256": "399c7b930355200ca3c85f1df253b16e77e768df7aeb68977174fd07de773e1d",
+        "mountedEntrances": [
+          {
+            "at": [
+              -250,
+              12,
+              1902
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "kind": "entrance-hall",
+              "entranceToRoom": 13,
+              "steps": 1,
+              "forward": 195,
+              "reverse": 192
+            },
+            {
+              "kind": "grand-chamber",
+              "entranceToRoom": 20,
+              "steps": 1,
+              "forward": 296,
+              "reverse": 293
+            },
+            {
+              "kind": "tower-or-wing",
+              "entranceToRoom": 12,
+              "steps": 4,
+              "forward": 164,
+              "reverse": 244
+            }
+          ],
+          "fixtures": [
+            {
+              "at": [
+                -260,
+                13,
+                1911
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -240,
+                13,
+                1911
+              ],
+              "id": 159
+            }
+          ]
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:2131249359:-1:2",
+            "seed": 2131249359,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "village",
+          "plot": {
+            "canonicalId": "r4:castle-palace:snow:small:01",
+            "sourceVersion": "d360691bd1f52d11141982a62fbbd643791e0131037a017045df8f88893734ff",
+            "origin": [
+              -262,
+              11,
+              1902
+            ],
+            "turns": 0
+          },
+          "contractSha256": "8a0e74c4a03ac7f8ed61fed053f5e64f9a056158550facf3593e6a37545e53ad",
+          "placementSha256": "399c7b930355200ca3c85f1df253b16e77e768df7aeb68977174fd07de773e1d",
+          "mountedImageSha256": "68453358595f6a6ccb19b1a204d8fad7216280a6387ec1db337918922244d6ae",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                -250,
+                12,
+                1902
+              ],
+              "facing": "north"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": -250,
+              "feet": 7,
+              "z": 1897
+            },
+            "approachRoadEnd": {
+              "x": -250,
+              "feet": 7,
+              "z": 1897
+            },
+            "course": [
+              {
+                "x": -250,
+                "feet": 7,
+                "z": 1897
+              },
+              {
+                "x": -249.9,
+                "feet": 7,
+                "z": 1897
+              },
+              {
+                "x": -249.9,
+                "feet": 8,
+                "z": 1898
+              },
+              {
+                "x": -249.9,
+                "feet": 9,
+                "z": 1899
+              },
+              {
+                "x": -249.9,
+                "feet": 10,
+                "z": 1900
+              },
+              {
+                "x": -249.9,
+                "feet": 11,
+                "z": 1901
+              },
+              {
+                "x": -249.9,
+                "feet": 12,
+                "z": 1902
+              },
+              {
+                "x": -250,
+                "feet": 12,
+                "z": 1903
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 180,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "7005b016323f59bbca02874b276be553e405fa51f539564dfaa12c1e3fdb71e1"
+        },
+        "pavedStageSha256": "7005b016323f59bbca02874b276be553e405fa51f539564dfaa12c1e3fdb71e1"
+      }
+    }
+  ],
+  "worldMilliseconds": 19942,
+  "sourcePlacementStage": {
+    "scope": {
+      "site": "civ:surface-v1:2131249359:-1:2",
+      "seed": 2131249359,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "archiveSha256": "f0f7364687a414bd6c8e93ccd5a675796d7095093934d612320847029b331b41",
+    "slot": "before"
+  },
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 29113
+}

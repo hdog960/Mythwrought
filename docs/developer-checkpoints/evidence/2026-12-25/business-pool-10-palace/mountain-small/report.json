@@ -1,0 +1,1102 @@
+{
+  "schema": "mythwrought.palace-public-access.v1",
+  "scope": {
+    "site": "civ:surface-v1:1775983142:0:3",
+    "seed": 1775983142,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r4:castle-palace:mountain:small:01",
+    "sourceVersion": "6d347356773f095027d51d85c0303d58448e87bfc73705217cb1acd91abe078d",
+    "origin": [
+      387,
+      18,
+      2674
+    ],
+    "turns": 0
+  },
+  "record": {
+    "slot": "roadmap-4a/castle-palace/mountain/small/1",
+    "canonicalId": "r4:castle-palace:mountain:small:01",
+    "sourcePath": "src/building-pool/roadmap-4/m1-blueprints.mjs",
+    "sourceRef": "564330635f18e10215a3bf93901923fbf5af528d",
+    "sourceBlob": "14ecb6fcfbe5cfeea97976670d14afb93bc6fe45",
+    "sourceExport": "buildM1",
+    "sourceSelection": "args",
+    "sourceArguments": [
+      "castle-palace",
+      "mountain",
+      "small"
+    ],
+    "title": null,
+    "dimensions": [
+      27,
+      18,
+      27
+    ],
+    "placements": 2714,
+    "navigation": 630,
+    "rooms": 3,
+    "version": "6d347356773f095027d51d85c0303d58448e87bfc73705217cb1acd91abe078d"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "site": {
+    "id": "civ:surface-v1:1775983142:0:3",
+    "classification": "village",
+    "biome": "mountain",
+    "center": [
+      384,
+      16,
+      2688
+    ],
+    "radius": 16,
+    "minY": 7,
+    "maxY": 17,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      401,
+      402,
+      503,
+      504,
+      505,
+      506
+    ],
+    "waterSamples": 0
+  },
+  "role": {
+    "kind": "passive-public-access",
+    "worker": false,
+    "priceCoins": null,
+    "rooms": [
+      "receiving-hall",
+      "great-chamber",
+      "east-wing"
+    ],
+    "fixtures": [
+      {
+        "at": [
+          9,
+          1,
+          4
+        ],
+        "role": "fixture",
+        "asset": "biome130:098",
+        "facing": "north"
+      },
+      {
+        "at": [
+          17,
+          1,
+          4
+        ],
+        "role": "fixture",
+        "asset": "biome130:098",
+        "facing": "north"
+      }
+    ],
+    "gate": [
+      400,
+      19,
+      2679
+    ]
+  },
+  "pairSha256": "7431b51271cd0309307bb129cf785bd295309cefb02dbd6ab063e44b8a9f3479",
+  "nativeReportSha256": "b867d95dd0202dee67dd56e35d1c4a755b83a72dbdfa9c1e2662c85b67ac6b38",
+  "manifestSha256": "2fd1436c8e4a9374fcf60cc831b9eb130f50d7f850a5e0d516857792a779bc63",
+  "runnerSha256": "388c7916f2ae6b05ff6226d00544a4fca80bfef7dfdba0e83abb49bbdc88a9e7",
+  "contractSha256": "8ed3ed63215833ff86ea3cacc680d3834cc8320f4a294cfe4c8619ad29d1fac7",
+  "expected": [
+    "a187533f128493d7c054465111d4d49420ca023815f0808020a9083c305e9e04",
+    "c78e614b9700ff4d4722b82c19cd48ce0953e76740864df0d5993ed1ef4dc77f"
+  ],
+  "beforeSha256": "769e557ebeb81cc5e8a4be4a9241be2d69459a1da4d7e8b9a1596bcd82fb61dd",
+  "expectedBanks": {
+    "base": "9b9e21987cb232d5698053ba5c9f77820b9a6f8b42e47a65703cfecd8c6228a4",
+    "profile": "9c2a7bc482cf8c54fc095616581596243484ded8db1b325a5d3de72d84e72472",
+    "pack2": "66b7ab8a92860058b188c1a5c3290f5dcac340e3d0942d704438658e2db5de3a",
+    "manual14": "00336a816c25e8c92441746c7d62434e53a9270e5a8de1b4ef3484653b6209df",
+    "pack5": "3bf97010b0e9554be03c777ca326eb61175fde45816ff109257691b5d5f74b18",
+    "pack3": "5635ba62fd273ad50bf82636e6bac004dd071cd29eb7340e37d65e6372bd98ee"
+  },
+  "browserDependency": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "ce1ff960ce428a4a88b1b1c38516bdf1954a57fc24036161b7a0d8d0f8aec511"
+  },
+  "errors": [],
+  "elapsed": {
+    "installed": 42508,
+    "warm": 68303,
+    "road": 73898,
+    "occupancy": 74943,
+    "exterior": 80903,
+    "interior": 83441,
+    "returned": 84412,
+    "saved": 89579,
+    "cold": 190073
+  },
+  "admitted": false,
+  "verified": true,
+  "browserCustody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:35839",
+    "profileAbsentMs": 1798240592210,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798240594922,
+        "requests": [
+          {
+            "requestId": "69191E109409D5B56FEAEFA1793F269C",
+            "method": "GET",
+            "url": "http://127.0.0.1:35839/preboot",
+            "ms": 1798240594985
+          },
+          {
+            "requestId": "F29B5CC37469878DBC7F5701D65D8101",
+            "method": "GET",
+            "url": "http://127.0.0.1:35839/?alpha-preview",
+            "ms": 1798240634699
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "69191E109409D5B56FEAEFA1793F269C",
+            "url": "http://127.0.0.1:35839/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798240595031
+          },
+          {
+            "requestId": "F29B5CC37469878DBC7F5701D65D8101",
+            "url": "http://127.0.0.1:35839/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798240634709
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:35839/preboot",
+            "ms": 1798240595398
+          },
+          {
+            "url": "http://127.0.0.1:35839/?alpha-preview",
+            "ms": 1798240634728
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:35839/preboot",
+            "ms": 1798240594950
+          },
+          {
+            "url": "http://127.0.0.1:35839/?alpha-preview",
+            "ms": 1798240634685
+          }
+        ],
+        "closedMs": 1798240681714,
+        "sessions": [
+          {
+            "name": "Session_13442714195984699",
+            "bytes": 16834,
+            "sha256": "9b860d3a7463a78f2fd637ddcb74ffb6a519c0d4cd7921e0d73e7f75e64f9ba3",
+            "createdMs": 1798240595980.8342,
+            "modifiedMs": 1798240681345.5828,
+            "visits": [
+              "http://127.0.0.1:35839/preboot",
+              "http://127.0.0.1:35839/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798240684181,
+        "requests": [
+          {
+            "requestId": "EE0908D8B926A753A564D4AA6B68A5CD",
+            "method": "GET",
+            "url": "http://127.0.0.1:35839/?alpha-preview",
+            "ms": 1798240684379
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "EE0908D8B926A753A564D4AA6B68A5CD",
+            "url": "http://127.0.0.1:35839/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798240684534
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:35839/?alpha-preview",
+            "ms": 1798240684567
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:35839/?alpha-preview",
+            "ms": 1798240684320
+          }
+        ],
+        "closedMs": 1798240782134,
+        "sessions": [
+          {
+            "name": "Session_13442714195984699",
+            "bytes": 16834,
+            "sha256": "9b860d3a7463a78f2fd637ddcb74ffb6a519c0d4cd7921e0d73e7f75e64f9ba3",
+            "createdMs": 1798240595980.8342,
+            "modifiedMs": 1798240681345.5828,
+            "visits": [
+              "http://127.0.0.1:35839/preboot",
+              "http://127.0.0.1:35839/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442714285562572",
+            "bytes": 24614,
+            "sha256": "16bb344af1723504018384df152bf696417bad3d2e7aeca84be0da89e3ee3f92",
+            "createdMs": 1798240685557.4233,
+            "modifiedMs": 1798240717940.1968,
+            "visits": [
+              "http://127.0.0.1:35839/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "900742ff9eddde5475a5011712e0a4c2949d9c7cec07d9d9f4399fe2e9faad5f"
+      }
+    ]
+  },
+  "worker": {
+    "release": "20261225-alpha-ferncorona-catalog-a",
+    "count": 1920
+  },
+  "renderPreset": "economy",
+  "warmBoot": {
+    "offline": true,
+    "fromServiceWorker": true,
+    "documentSha256": "410ddc4ebf75fb98febbd2efeb004d709d61e5204d8ea55c4557533a72dd79c8",
+    "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)"
+  },
+  "before": {
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "expected": [
+      "a187533f128493d7c054465111d4d49420ca023815f0808020a9083c305e9e04",
+      "c78e614b9700ff4d4722b82c19cd48ce0953e76740864df0d5993ed1ef4dc77f"
+    ],
+    "name": "Stonebrook",
+    "roads": [
+      "401,16,2669",
+      "402,16,2669",
+      "403,16,2669",
+      "403,16,2668",
+      "403,16,2667",
+      "403,16,2666",
+      "404,16,2666",
+      "404,16,2665",
+      "405,16,2665",
+      "405,16,2664",
+      "405,16,2663",
+      "406,16,2663",
+      "406,16,2662",
+      "407,16,2662",
+      "408,16,2662",
+      "409,16,2662",
+      "410,16,2662",
+      "411,16,2662",
+      "412,16,2662",
+      "413,16,2662",
+      "414,16,2662",
+      "415,16,2662",
+      "416,16,2662",
+      "417,16,2662",
+      "418,16,2662",
+      "419,16,2662",
+      "420,17,2662",
+      "421,17,2662",
+      "421,17,2663",
+      "421,17,2664",
+      "421,17,2665",
+      "421,17,2666",
+      "421,17,2667",
+      "421,17,2668",
+      "421,17,2669",
+      "421,17,2670",
+      "420,16,2670",
+      "419,16,2670",
+      "418,15,2670",
+      "417,15,2670",
+      "417,16,2671",
+      "416,17,2671",
+      "416,16,2672",
+      "415,16,2672",
+      "415,15,2671",
+      "414,15,2671",
+      "413,14,2671",
+      "413,14,2670",
+      "412,14,2670",
+      "411,13,2670",
+      "410,13,2670"
+    ],
+    "blocks": [
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "faults": [],
+    "features": [
+      {
+        "at": [
+          396,
+          19,
+          2678
+        ],
+        "role": "fixture",
+        "manual": false,
+        "id": 353
+      },
+      {
+        "at": [
+          404,
+          19,
+          2678
+        ],
+        "role": "fixture",
+        "manual": false,
+        "id": 353
+      }
+    ],
+    "banks": {
+      "base": "9b9e21987cb232d5698053ba5c9f77820b9a6f8b42e47a65703cfecd8c6228a4",
+      "profile": "9c2a7bc482cf8c54fc095616581596243484ded8db1b325a5d3de72d84e72472",
+      "pack2": "66b7ab8a92860058b188c1a5c3290f5dcac340e3d0942d704438658e2db5de3a",
+      "manual14": "00336a816c25e8c92441746c7d62434e53a9270e5a8de1b4ef3484653b6209df",
+      "pack5": "3bf97010b0e9554be03c777ca326eb61175fde45816ff109257691b5d5f74b18",
+      "pack3": "5635ba62fd273ad50bf82636e6bac004dd071cd29eb7340e37d65e6372bd98ee"
+    }
+  },
+  "road": [
+    401.5,
+    16.929990098667147,
+    2669.5
+  ],
+  "sourceCells": {
+    "count": 2714,
+    "roof": 519,
+    "failures": [],
+    "ok": true,
+    "idsSha256": "85939b1e0baea65b6228350acf7d9c225e438da9b6dee76e5bc41d205cd84ae1"
+  },
+  "exteriorApproach": [],
+  "exterior": {
+    "sha256": "6c823c5b71ebec30258ab11726cc5e38d4c8a229e6cb1a787e9c241360ef8908",
+    "witness": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "24,167",
+        "24,168",
+        "25,167",
+        "25,168",
+        "sky:24,167,0",
+        "sky:24,168,0",
+        "sky:25,167,0",
+        "sky:25,168,0"
+      ],
+      "offscreen": [],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 1.3877787807814457e-17,
+        "pitch": 5.551115123125783e-17
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 68,
+      "pose": {
+        "x": 401.5,
+        "z": 2669.5,
+        "feet": 16.929990098667147,
+        "onGround": true,
+        "creative": false
+      },
+      "camera": {
+        "eye": [
+          401.5,
+          18.479990098667148,
+          2669.5
+        ],
+        "forward": [
+          -0.09238669467024896,
+          0.37139542732581593,
+          0.9238669467024896
+        ],
+        "right": [
+          -0.9950371902099892,
+          0,
+          -0.09950371902099892
+        ],
+        "up": [
+          0.03695522624631181,
+          0.9284747904824743,
+          -0.3695522624631181
+        ],
+        "aspect": 1.3651685393258426,
+        "tan": 0.7265425280053609
+      },
+      "drawn": [
+        "25,166",
+        "24,166",
+        "25,167",
+        "24,167",
+        "26,167",
+        "25,168",
+        "24,168",
+        "sky:25,167,0",
+        "sky:24,167,0",
+        "sky:25,168,0",
+        "sky:24,168,0"
+      ]
+    }
+  },
+  "gateStart": [
+    400.5,
+    19.01,
+    2678.5
+  ],
+  "forward": [
+    {
+      "point": [
+        400.5,
+        19,
+        2679.5
+      ],
+      "reached": {
+        "x": 400.5,
+        "z": 2679.381803836757,
+        "feet": 19.000996250000004,
+        "yaw": 0,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        400.5,
+        19,
+        2680.5
+      ],
+      "reached": {
+        "x": 400.5,
+        "z": 2680.4849382845487,
+        "feet": 19.000996250000004,
+        "yaw": 0,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        400.5,
+        19,
+        2681.5
+      ],
+      "reached": {
+        "x": 400.5,
+        "z": 2681.498547909927,
+        "feet": 19.000996250000004,
+        "yaw": 0,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      }
+    }
+  ],
+  "interior": {
+    "sha256": "c94d13c1153c74d926e501bb3b2cc478be66d91c42fcf0a00d07991a536b1b6a",
+    "witness": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "24,167",
+        "24,168",
+        "25,167",
+        "25,168",
+        "sky:24,167,0",
+        "sky:24,168,0",
+        "sky:25,167,0",
+        "sky:25,168,0"
+      ],
+      "offscreen": [],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0.0013155187346414188,
+        "pitch": 0.000014990890663233586
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 105,
+      "pose": {
+        "x": 400.5,
+        "z": 2681.5018364540874,
+        "feet": 19.000996250000004,
+        "onGround": true,
+        "creative": false
+      },
+      "camera": {
+        "eye": [
+          400.5,
+          20.550996250000004,
+          2681.5018364540874
+        ],
+        "forward": [
+          -0.8939350448263724,
+          -0.022793667514865067,
+          0.44761655951550017
+        ],
+        "right": [
+          -0.44773288472309525,
+          0,
+          -0.8941673579020515
+        ],
+        "up": [
+          -0.02038135345866472,
+          0.9997401906101514,
+          0.010205474509849643
+        ],
+        "aspect": 1.3651685393258426,
+        "tan": 0.7265425280053609
+      },
+      "drawn": [
+        "24,166",
+        "25,167",
+        "24,167",
+        "23,166",
+        "25,168",
+        "24,168",
+        "sky:25,167,0",
+        "sky:24,167,0",
+        "sky:25,168,0",
+        "sky:24,168,0",
+        "23,167"
+      ]
+    }
+  },
+  "reverse": [
+    {
+      "point": [
+        400.5,
+        19,
+        2680.5
+      ],
+      "reached": {
+        "x": 400.5,
+        "z": 2680.621512694224,
+        "feet": 19.000996250000004,
+        "yaw": 3.141592653589793,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        400.5,
+        19,
+        2679.5
+      ],
+      "reached": {
+        "x": 400.5,
+        "z": 2679.610567405415,
+        "feet": 19.000996250000004,
+        "yaw": 3.141592653589793,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        400.5,
+        19.01,
+        2678.5
+      ],
+      "reached": {
+        "x": 400.5,
+        "z": 2678.596964853574,
+        "feet": 19.000996250000004,
+        "yaw": 3.141592653589793,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      }
+    }
+  ],
+  "settingsSave": "World edits verified and saved",
+  "statusAfterClosingMenu": "World edits verified and saved",
+  "saveImage": "b4fad9e95f54199b013408614112cc4ae4e1a08f835fc46fdb86d652835eeaa1",
+  "saved": {
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "expected": [
+      "a187533f128493d7c054465111d4d49420ca023815f0808020a9083c305e9e04",
+      "c78e614b9700ff4d4722b82c19cd48ce0953e76740864df0d5993ed1ef4dc77f"
+    ],
+    "name": "Stonebrook",
+    "roads": [
+      "401,16,2669",
+      "402,16,2669",
+      "403,16,2669",
+      "403,16,2668",
+      "403,16,2667",
+      "403,16,2666",
+      "404,16,2666",
+      "404,16,2665",
+      "405,16,2665",
+      "405,16,2664",
+      "405,16,2663",
+      "406,16,2663",
+      "406,16,2662",
+      "407,16,2662",
+      "408,16,2662",
+      "409,16,2662",
+      "410,16,2662",
+      "411,16,2662",
+      "412,16,2662",
+      "413,16,2662",
+      "414,16,2662",
+      "415,16,2662",
+      "416,16,2662",
+      "417,16,2662",
+      "418,16,2662",
+      "419,16,2662",
+      "420,17,2662",
+      "421,17,2662",
+      "421,17,2663",
+      "421,17,2664",
+      "421,17,2665",
+      "421,17,2666",
+      "421,17,2667",
+      "421,17,2668",
+      "421,17,2669",
+      "421,17,2670",
+      "420,16,2670",
+      "419,16,2670",
+      "418,15,2670",
+      "417,15,2670",
+      "417,16,2671",
+      "416,17,2671",
+      "416,16,2672",
+      "415,16,2672",
+      "415,15,2671",
+      "414,15,2671",
+      "413,14,2671",
+      "413,14,2670",
+      "412,14,2670",
+      "411,13,2670",
+      "410,13,2670"
+    ],
+    "blocks": [
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "faults": [],
+    "features": [
+      {
+        "at": [
+          396,
+          19,
+          2678
+        ],
+        "role": "fixture",
+        "manual": false,
+        "id": 353
+      },
+      {
+        "at": [
+          404,
+          19,
+          2678
+        ],
+        "role": "fixture",
+        "manual": false,
+        "id": 353
+      }
+    ],
+    "banks": {
+      "base": "9b9e21987cb232d5698053ba5c9f77820b9a6f8b42e47a65703cfecd8c6228a4",
+      "profile": "9c2a7bc482cf8c54fc095616581596243484ded8db1b325a5d3de72d84e72472",
+      "pack2": "66b7ab8a92860058b188c1a5c3290f5dcac340e3d0942d704438658e2db5de3a",
+      "manual14": "00336a816c25e8c92441746c7d62434e53a9270e5a8de1b4ef3484653b6209df",
+      "pack5": "3bf97010b0e9554be03c777ca326eb61175fde45816ff109257691b5d5f74b18",
+      "pack3": "5635ba62fd273ad50bf82636e6bac004dd071cd29eb7340e37d65e6372bd98ee"
+    }
+  },
+  "originClosed": "ECONNREFUSED",
+  "coldBoot": {
+    "offline": true,
+    "fromServiceWorker": true,
+    "documentSha256": "410ddc4ebf75fb98febbd2efeb004d709d61e5204d8ea55c4557533a72dd79c8",
+    "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)"
+  },
+  "cold": {
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "expected": [
+      "a187533f128493d7c054465111d4d49420ca023815f0808020a9083c305e9e04",
+      "c78e614b9700ff4d4722b82c19cd48ce0953e76740864df0d5993ed1ef4dc77f"
+    ],
+    "name": "Stonebrook",
+    "roads": [
+      "401,16,2669",
+      "402,16,2669",
+      "403,16,2669",
+      "403,16,2668",
+      "403,16,2667",
+      "403,16,2666",
+      "404,16,2666",
+      "404,16,2665",
+      "405,16,2665",
+      "405,16,2664",
+      "405,16,2663",
+      "406,16,2663",
+      "406,16,2662",
+      "407,16,2662",
+      "408,16,2662",
+      "409,16,2662",
+      "410,16,2662",
+      "411,16,2662",
+      "412,16,2662",
+      "413,16,2662",
+      "414,16,2662",
+      "415,16,2662",
+      "416,16,2662",
+      "417,16,2662",
+      "418,16,2662",
+      "419,16,2662",
+      "420,17,2662",
+      "421,17,2662",
+      "421,17,2663",
+      "421,17,2664",
+      "421,17,2665",
+      "421,17,2666",
+      "421,17,2667",
+      "421,17,2668",
+      "421,17,2669",
+      "421,17,2670",
+      "420,16,2670",
+      "419,16,2670",
+      "418,15,2670",
+      "417,15,2670",
+      "417,16,2671",
+      "416,17,2671",
+      "416,16,2672",
+      "415,16,2672",
+      "415,15,2671",
+      "414,15,2671",
+      "413,14,2671",
+      "413,14,2670",
+      "412,14,2670",
+      "411,13,2670",
+      "410,13,2670"
+    ],
+    "blocks": [
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "faults": [],
+    "features": [
+      {
+        "at": [
+          396,
+          19,
+          2678
+        ],
+        "role": "fixture",
+        "manual": false,
+        "id": 353
+      },
+      {
+        "at": [
+          404,
+          19,
+          2678
+        ],
+        "role": "fixture",
+        "manual": false,
+        "id": 353
+      }
+    ],
+    "banks": {
+      "base": "9b9e21987cb232d5698053ba5c9f77820b9a6f8b42e47a65703cfecd8c6228a4",
+      "profile": "9c2a7bc482cf8c54fc095616581596243484ded8db1b325a5d3de72d84e72472",
+      "pack2": "66b7ab8a92860058b188c1a5c3290f5dcac340e3d0942d704438658e2db5de3a",
+      "manual14": "00336a816c25e8c92441746c7d62434e53a9270e5a8de1b4ef3484653b6209df",
+      "pack5": "3bf97010b0e9554be03c777ca326eb61175fde45816ff109257691b5d5f74b18",
+      "pack3": "5635ba62fd273ad50bf82636e6bac004dd071cd29eb7340e37d65e6372bd98ee"
+    }
+  },
+  "coldHall": [
+    399.5,
+    19.000996250000004,
+    2692.5
+  ],
+  "coldCells": {
+    "count": 2714,
+    "roof": 519,
+    "failures": [],
+    "ok": true,
+    "idsSha256": "85939b1e0baea65b6228350acf7d9c225e438da9b6dee76e5bc41d205cd84ae1"
+  },
+  "reopened": {
+    "sha256": "8fb032ece2af2e9ec24642127bbb90cc712042147db1fa9b9578de687e21763a",
+    "witness": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "24,167",
+        "24,168",
+        "25,167",
+        "25,168",
+        "sky:24,167,0",
+        "sky:24,168,0",
+        "sky:25,167,0",
+        "sky:25,168,0"
+      ],
+      "offscreen": [],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0,
+        "pitch": 6.591949208711867e-17
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 66,
+      "pose": {
+        "x": 399.5,
+        "z": 2692.5,
+        "feet": 19.000996250000004,
+        "onGround": true,
+        "creative": false
+      },
+      "camera": {
+        "eye": [
+          399.5,
+          20.550996250000004,
+          2692.5
+        ],
+        "forward": [
+          0.09950243800061646,
+          -0.005074251203889301,
+          -0.9950243800061652
+        ],
+        "right": [
+          0.9950371902099892,
+          0,
+          0.09950371902099886
+        ],
+        "up": [
+          0.0005049068660337662,
+          0.9999871259044888,
+          -0.005049068660337665
+        ],
+        "aspect": 1.3651685393258426,
+        "tan": 0.7265425280053609
+      },
+      "drawn": [
+        "24,168",
+        "sky:24,168,0",
+        "24,167",
+        "25,168",
+        "23,167",
+        "25,167",
+        "24,166",
+        "25,166",
+        "26,167",
+        "26,166",
+        "sky:24,167,0",
+        "sky:25,168,0",
+        "sky:25,167,0"
+      ]
+    }
+  }
+}

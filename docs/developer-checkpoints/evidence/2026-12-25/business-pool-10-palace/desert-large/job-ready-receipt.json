@@ -1,0 +1,76 @@
+{
+  "schema": "mythwrought.business-pool-10.public-access.v1",
+  "id": "r4:castle-palace:desert:large:01",
+  "version": "d64d5e994cbd43f02916d3404af095b8ce71fa3614cd391aefd28981aa94a5c1",
+  "workerFree": true,
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "admitted": false,
+  "agent": "Business Pool 10",
+  "job": "Public access through the original unobstructed gate. No staffed service, trade, price, restocking or operable door authored.",
+  "role": {
+    "kind": "passive-public-access",
+    "worker": false,
+    "priceCoins": null,
+    "rooms": [
+      "receiving-hall",
+      "great-chamber",
+      "east-wing",
+      "upper-ambassadorial-gallery-1"
+    ],
+    "fixtures": [],
+    "gate": [
+      4043,
+      13,
+      -1804
+    ]
+  },
+  "base": "c164b129146402885f78ed0dd5f2d0c346171995",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "scope": {
+    "site": "civ:surface-v1:27193:5:-3",
+    "seed": 27193,
+    "generator": "mythwrought-world-ascension-v120",
+    "biome": "desert",
+    "classification": "town",
+    "origin": [
+      4021,
+      12,
+      -1810
+    ],
+    "turns": 0,
+    "placementAuthority": "ordinary",
+    "servicePath": "ordinary",
+    "placementSha256": "8fd2e82760046213ddfc22968583b987899c0ceec65776521a0d18d65c450e39",
+    "pavingSha256": "1f8d37312f4b79ecfb02bb98fe338f1cdc611a4ceb8db8c55bccb3b9688c85e4",
+    "baselineSha256": "a5e59a8c71e90b441b4a6f2c33032cb21b06fbe8ccf6dc3e4b2eba4343c5f293",
+    "runtimeDependenciesSha256": "2fd1436c8e4a9374fcf60cc831b9eb130f50d7f850a5e0d516857792a779bc63"
+  },
+  "reportSha256": "ed5ea9fbd3df58b1530045044631c2de660f71fb6cfb909edcfcf0f3e97b7d0e",
+  "nativePairSha256": "d73d016e6ec258400b3f72a44b19ee0195d658245b8a35d113ee55a3d9423009",
+  "nativeReportSha256": "10d19f9e8f9d710929b89c6f82148ff92ba8ac77d3a45eb9cbdf1a07d0a63022",
+  "manifestSha256": "2fd1436c8e4a9374fcf60cc831b9eb130f50d7f850a5e0d516857792a779bc63",
+  "alphaScopeSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+  "pavedWalkSha256": "4d54911e4a06128873d2c3eb0db765ad1d16faf4819f83d63725b5d6c1809fd8",
+  "auditSha256": "5b63379336efe76176b6de6ab491848721b91c971e8a02dd59fc0e8ab7d6c968",
+  "installed": {
+    "walk": "apron through gate and back",
+    "positioning": "Controlled initial road view, optional separate gate start, and cold receiving hall. Stock W input for both crossings.",
+    "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+    "preset": "Economy verified at scene",
+    "stockSave": "World edits verified and saved",
+    "cold": "ECONNREFUSED"
+  },
+  "settlementName": "Saffronbridge",
+  "gateFixtures": [],
+  "runnerSha256": "388c7916f2ae6b05ff6226d00544a4fca80bfef7dfdba0e83abb49bbdc88a9e7",
+  "screenshots": {
+    "exterior.png": "e56d8bf2237dc5504522b6cd69ab459cfb6bbf701a8bec12cf44077d59575f11",
+    "interior.png": "548b3dce903553bd3469cf1b62677ea41df2ec144a1559a33d48399cc7b2f16a",
+    "settings-save.png": "21b35183e0ba65098437b078962cfb511ad1c11062968f2bca485ecae3325f70",
+    "cold-hall.png": "bfdf2e8c092718d70574a1386be10372e04afeaaaf2f61d0d784dfef2d96c018"
+  },
+  "pavedWalkFrames": 445,
+  "physicalCells": 7921,
+  "secondSiteRequired": true
+}
