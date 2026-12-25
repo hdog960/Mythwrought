@@ -349,7 +349,7 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
         sourcePath:original.sourcePath,sourceBlob:original.sourceBlob,contractSha256:hash(placement),
         dimensions:placement.dimensions,contacts:placement.foundations.length,turns:0,
         cells:overlay.staticPlacements.length,state:'source-bound-only',basis:'frozen-original-institution',
-        requires:['prefab-receipt','two-installed-village-teacher-jobs','owner-review']},retainedRefusal:'requires-institution-placement-receiver'};
+        requires:['prefab-receipt','two-installed-'+registeredSchool.settlement+'-teacher-jobs','owner-review']},retainedRefusal:'requires-institution-placement-receiver'};
     }
     // The exact frozen Garden-Court Town infirmary source; no authority or job admission is implied.
     if(!fixture && canonicalId==='r4:healers-house:temperate:medium:01') {
