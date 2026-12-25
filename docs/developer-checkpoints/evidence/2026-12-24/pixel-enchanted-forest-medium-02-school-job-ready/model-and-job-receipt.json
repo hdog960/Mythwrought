@@ -1,0 +1,365 @@
+{
+  "schema": "mythwrought.pixel.autonomous-school-job.v1",
+  "head": "b463149916bba1a3082a7c2310f0bd8fc7806950",
+  "id": "r4:schoolhouse:enchanted-forest:medium:02",
+  "version": "2600d424c25f1361b588c07634cb254d0cc6a7375432e33d7b913e69845d2005",
+  "row": {
+    "canonicalId": "r4:schoolhouse:enchanted-forest:medium:02",
+    "sourceVersion": "2600d424c25f1361b588c07634cb254d0cc6a7375432e33d7b913e69845d2005",
+    "biome": "enchanted-forest",
+    "size": "medium",
+    "settlement": "village",
+    "key": "r4-schoolhouse-enchanted-forest-medium-02",
+    "building": "Lunarbough Rainroot Field Conservatory",
+    "displayName": "Village Teacher",
+    "placementContractSha256": "f35db4448995eef4451f3e85ad2316db4038f007ede27e831314337bb2c18167",
+    "station": {
+      "extents": {
+        "x": 70,
+        "z": 69
+      },
+      "course": [
+        [
+          32.5,
+          2,
+          9.5
+        ],
+        [
+          32.5,
+          2,
+          10.5
+        ],
+        [
+          32.5,
+          2,
+          11.5
+        ],
+        [
+          32.5,
+          2,
+          12.5
+        ],
+        [
+          32.5,
+          2,
+          13.5
+        ],
+        [
+          32.5,
+          2,
+          14.5
+        ],
+        [
+          32.5,
+          2,
+          15.5
+        ],
+        [
+          32.5,
+          2,
+          16.5
+        ],
+        [
+          32.5,
+          2,
+          17.5
+        ],
+        [
+          32.5,
+          2,
+          18.5
+        ],
+        [
+          32.5,
+          2,
+          19.5
+        ],
+        [
+          31.5,
+          2,
+          19.5
+        ],
+        [
+          30.5,
+          2,
+          19.5
+        ],
+        [
+          29.5,
+          2,
+          19.5
+        ],
+        [
+          28.5,
+          2,
+          19.5
+        ],
+        [
+          27.5,
+          2,
+          19.5
+        ],
+        [
+          26.5,
+          2,
+          19.5
+        ],
+        [
+          25.5,
+          2,
+          19.5
+        ],
+        [
+          24.5,
+          2,
+          19.5
+        ],
+        [
+          23.5,
+          2,
+          19.5
+        ],
+        [
+          22.5,
+          2,
+          19.5
+        ],
+        [
+          21.5,
+          2,
+          19.5
+        ],
+        [
+          20.5,
+          2,
+          19.5
+        ],
+        [
+          19.5,
+          2,
+          19.5
+        ],
+        [
+          18.5,
+          2,
+          19.5
+        ],
+        [
+          17.5,
+          2,
+          19.5
+        ],
+        [
+          16.5,
+          2,
+          19.5
+        ],
+        [
+          15.5,
+          2,
+          19.5
+        ]
+      ],
+      "publicCell": [
+        15,
+        2,
+        19
+      ],
+      "entrance": {
+        "at": [
+          32,
+          2,
+          1
+        ],
+        "facing": "north"
+      },
+      "entry": [
+        [
+          32,
+          2,
+          1
+        ],
+        [
+          32,
+          2,
+          2
+        ],
+        [
+          32,
+          2,
+          3
+        ],
+        [
+          32,
+          2,
+          4
+        ],
+        [
+          32,
+          2,
+          5
+        ],
+        [
+          32,
+          2,
+          6
+        ],
+        [
+          32,
+          2,
+          7
+        ],
+        [
+          32,
+          2,
+          8
+        ],
+        [
+          32,
+          2,
+          9
+        ]
+      ],
+      "doorway": {
+        "kind": "door",
+        "at": [
+          28,
+          2,
+          19
+        ],
+        "facing": "east",
+        "plannedClosure": "pack2:020"
+      },
+      "floorAsset": "live:wood"
+    }
+  },
+  "sourcePin": "2600d424c25f1361b588c07634cb254d0cc6a7375432e33d7b913e69845d2005",
+  "startedUTC": "2026-12-25T01:20:42.976Z",
+  "steps": [
+    {
+      "kind": "native",
+      "site": {
+        "id": "S1",
+        "seed": 1417612859,
+        "region": [
+          0,
+          5
+        ],
+        "center": [
+          330,
+          4258
+        ]
+      },
+      "ms": 10343,
+      "status": 0
+    },
+    {
+      "kind": "native",
+      "site": {
+        "id": "S2",
+        "seed": 1417612859,
+        "region": [
+          -5,
+          -3
+        ],
+        "center": [
+          -3469,
+          -1935
+        ]
+      },
+      "ms": 59923,
+      "status": 0,
+      "accepted": true,
+      "nativeSha256": "02f516056527b2d450ab772d2bbac133778183099ffbdffbf4820c727ce6f067"
+    }
+  ],
+  "proofState": "autonomous-job-verified-awaiting-owner-review",
+  "admitted": false,
+  "ownerVerificationPending": true,
+  "sites": [
+    {
+      "id": "S1",
+      "seed": 1417612859,
+      "region": [
+        0,
+        5
+      ],
+      "center": [
+        330,
+        4258
+      ]
+    },
+    {
+      "id": "S2",
+      "seed": 1417612859,
+      "region": [
+        -5,
+        -3
+      ],
+      "center": [
+        -3469,
+        -1935
+      ]
+    },
+    {
+      "id": "S3",
+      "seed": 1417612859,
+      "region": [
+        -1,
+        6
+      ],
+      "center": [
+        -437,
+        5075
+      ]
+    },
+    {
+      "id": "S4",
+      "seed": 1417612859,
+      "region": [
+        7,
+        -1
+      ],
+      "center": [
+        5725,
+        -337
+      ]
+    }
+  ],
+  "model": {
+    "name": "mythwrought-local-qwen:9b-16k",
+    "ms": 7785,
+    "answer": {
+      "decision": "try",
+      "primary": "S1",
+      "fallback": "S2",
+      "reason": "S1 is the canonical site matching the provided seed and region; S2 serves as a distinct fallback with different coordinates."
+    }
+  },
+  "handoff": {
+    "schema": "mythwrought.resume-handoff.v1",
+    "kind": "school-job",
+    "id": "r4:schoolhouse:enchanted-forest:medium:02",
+    "version": "2600d424c25f1361b588c07634cb254d0cc6a7375432e33d7b913e69845d2005",
+    "seed": 1417612859,
+    "site": "civ:surface-v1:1417612859:-5:-3",
+    "pair": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PixelForestMediumSchool02-Site1-pair-DOT.json",
+    "route": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PixelForestMediumSchool02-typed-inputs-DOT.json",
+    "pairPin": "b182030ecbd860010b505d1e4e83b627deed35208cd92c82dae7537d21546a8c",
+    "manifest": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PixelAutoSchool-ForestMediumSchool02-1798161641937-sealed-manifest.json",
+    "seal": "a253efacc6f5b9a6939b9320e1acea5655ee82e21316d78b3af7cec6a2412931",
+    "out": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/SJ-1798161641937",
+    "next": "Autonomous Pixel teacher job; actual live proof then owner review"
+  },
+  "native": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/PixelAutoSchool-ForestMediumSchool02-1798161641937-S2.json",
+  "candidate": "D:/Mythwrought-Local-Workforce-DOT/PixelAutoSchool-ForestMediumSchool02-1798161641937-candidate",
+  "visual": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/SV-1798161641937",
+  "completedUTC": "2026-12-25T01:24:02.112Z",
+  "typedPins": [
+    "856df34975dcf9f8a69a0ee41ccd3e04b810cf3fbb19e9f280c1b3065996c43b",
+    "b182030ecbd860010b505d1e4e83b627deed35208cd92c82dae7537d21546a8c",
+    "a253efacc6f5b9a6939b9320e1acea5655ee82e21316d78b3af7cec6a2412931",
+    "edaf87b885109ed841b4030675c91f7d5300b98f930feb0467ab81c348935378",
+    "e27ccc8a6751a63520124e0d98b85c4a3ae85812552e1ca7dced32a5e17fb035"
+  ]
+}
