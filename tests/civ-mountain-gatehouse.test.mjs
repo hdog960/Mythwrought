@@ -179,7 +179,7 @@ test('the Mountain guard walks between its gateway and guard room, holds each po
 
 test('only an ordinary Mountain Village with the exact candidate row opens the guard; Temperate stays as it was', async () => {
   assert.deepEqual([settlementClassForSite(site), settlementClassForSite(townSite)], ['village', 'town']);
-  assert.deepEqual(ordinaryGatehouseIds, ['r3:gatehouse:temperate:small:1', 'r3:gatehouse:mountain:small:1', 'r3:gatehouse:snow:small:1', 'r3:gatehouse:enchanted-forest:small:1', 'r3:gatehouse:mountain:small:2']);
+  assert.deepEqual(ordinaryGatehouseIds, ['r3:gatehouse:temperate:small:1', 'r3:gatehouse:mountain:small:1', 'r3:gatehouse:snow:small:1', 'r3:gatehouse:enchanted-forest:small:1', 'r3:gatehouse:temperate:small:2', 'r3:gatehouse:mountain:small:2']);
   assert.equal(hasApprovedOrdinaryGatehouse(catalogOf(), 'mountain'), true);
   assert.equal(hasApprovedOrdinaryGatehouse(catalogOf(), 'temperate'), false);
   assert.equal(hasApprovedOrdinaryGatehouse(catalogOf(gatehouse, { ...candidate, biome: 'temperate' }), 'mountain'), false);
