@@ -1,0 +1,134 @@
+{
+  "schema": "mythwrought.butchery-visual-sections.v1",
+  "source": "r2:butcher:mountain:small:01",
+  "version": "cc0046f29ae967ada73acf71329d65242c080671a6c35ecbbe1fc54c199bb93b",
+  "scope": {
+    "site": "civ:surface-v1:1518278573:-1:0",
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "priorReportSha256": "8d1042a48887c659f2e84415925800d17c908341d2280cb6151d9d0e3fd5174c",
+  "pairSha256": "1dbb78172ae44d6aa6812f56ffeed9a1a55d62bca598cded087e13b4a78480f0",
+  "manifestSha256": "a67502c4f60836b09d453682a812b59382e3e9888f3bb85fc2c179d88c277888",
+  "visualOnly": true,
+  "regions": [
+    "-18,23",
+    "-18,24",
+    "-18,25",
+    "-19,23",
+    "-19,24",
+    "-19,25",
+    "sky:-18,23,0",
+    "sky:-18,24,0",
+    "sky:-18,25,0",
+    "sky:-19,23,0",
+    "sky:-19,24,0",
+    "sky:-19,25,0"
+  ],
+  "views": [
+    {
+      "label": "north",
+      "seat": [
+        -287,
+        17,
+        373
+      ],
+      "target": [
+        -286.5,
+        22.5,
+        384.5
+      ],
+      "sectionAxis": 2,
+      "sectionEnd": 0,
+      "witness": {
+        "ready": true,
+        "reason": "capture-for-review",
+        "expected": [
+          "-18,23",
+          "-18,24",
+          "-19,23",
+          "-19,24",
+          "sky:-18,23,0",
+          "sky:-18,24,0",
+          "sky:-19,23,0",
+          "sky:-19,24,0"
+        ],
+        "offscreen": [],
+        "ineligible": [],
+        "missing": [],
+        "pending": [],
+        "notDrawn": [],
+        "aimError": {
+          "yaw": 0,
+          "pitch": 0.0006925424450587857
+        },
+        "legal": true,
+        "aimed": true,
+        "fresh": true,
+        "healthy": true,
+        "frame": 66
+      },
+      "picture": "bf5017ecc4fe47f8148e7f8a4615601e546e5e7153479cee1850c67ea37cedc6"
+    },
+    {
+      "label": "south",
+      "seat": [
+        -287,
+        19,
+        413
+      ],
+      "target": [
+        -286.5,
+        22.5,
+        402.5
+      ],
+      "sectionAxis": 2,
+      "sectionEnd": 1,
+      "witness": {
+        "ready": true,
+        "reason": "capture-for-review",
+        "expected": [
+          "-18,24",
+          "-18,25",
+          "-19,24",
+          "-19,25",
+          "sky:-18,24,0",
+          "sky:-18,25,0",
+          "sky:-19,24,0",
+          "sky:-19,25,0"
+        ],
+        "offscreen": [],
+        "ineligible": [],
+        "missing": [],
+        "pending": [],
+        "notDrawn": [],
+        "aimError": {
+          "yaw": 0,
+          "pitch": 0.0007461765119303186
+        },
+        "legal": true,
+        "aimed": true,
+        "fresh": true,
+        "healthy": true,
+        "frame": 83
+      },
+      "picture": "14841d65d186fb392638f81384c56f0ea8787f0bed74780d6b9bf3947110d252"
+    }
+  ],
+  "errors": [],
+  "covered": [
+    "-18,23",
+    "-18,24",
+    "-18,25",
+    "-19,23",
+    "-19,24",
+    "-19,25",
+    "sky:-18,23,0",
+    "sky:-18,24,0",
+    "sky:-18,25,0",
+    "sky:-19,23,0",
+    "sky:-19,24,0",
+    "sky:-19,25,0"
+  ],
+  "ok": true
+}
