@@ -8,7 +8,7 @@ import {generalStoreSources,prepareReviewedGeneralStore,reviewedGeneralStorePlac
 import {reviewedGeneralStoreStreet} from '../../src/civilization/ordinary-reviewed-general-store.mjs';
 import {institutionRoadIntermediatesClear,hasAdjacentPavedFrontage} from './rank-local-road-outlets.mjs';
 import {civicVillageStreet} from '../../src/civilization/original-civic-hall.mjs';
-import {prepareOrdinaryInstitutionHill,prepareOrdinaryMerchantHill,chooseMerchantHillBase,ordinaryTheaterHillDoorLanes,supportsOrdinaryInstitutionHillBiome,readOrdinaryInstitutionHillTreeProbe,readOrdinaryInstitutionHillTreeProbes,ordinaryInstitutionHillCenters} from '../../src/civilization/ordinary-theater-hill.mjs';
+import {prepareOrdinaryInstitutionHill,prepareOrdinaryMerchantHill,chooseMerchantHillBase,ordinaryTheaterHillDoorLanes,supportsOrdinaryInstitutionHillSite,supportsOrdinaryInstitutionHillBiome,readOrdinaryInstitutionHillTreeProbe,readOrdinaryInstitutionHillTreeProbes,ordinaryInstitutionHillCenters} from '../../src/civilization/ordinary-theater-hill.mjs';
 import {readVillagePlacementSave,draftVillagePlacementStorage} from '../../src/civilization/placement-save-repair.mjs';
 import {openManual14ConstructionWorldStorage} from '../../src/civilization/manual14-construction-world-storage.mjs';
 import {openManual14ExpandedStore} from '../../src/builder-assets/manual14-expanded-store.mjs';
@@ -799,7 +799,8 @@ for (const canonicalId of ids) {
   }
   const mountedRefusals = [];
   const institutionHillRefusals = [], hillProofs = new WeakMap();let merchantHillMeasurement;
-  if (!promising.length && ((institutionProbe && institution)||exactVillageGatehouse||(villageGeneralStoreProbe && generalSource?.biome==="temperate")) && !fixedPose && !retainedWorld &&
+  const exactStableHill=Boolean(scopedService?.shelter?.liveCoverage&&blueprint.category==='stable'&&supportsOrdinaryInstitutionHillSite(site,contract));
+  if (!promising.length && ((institutionProbe && institution)||exactStableHill||exactVillageGatehouse||(villageGeneralStoreProbe && generalSource?.biome==="temperate")) && !fixedPose && !retainedWorld &&
       generator === 'mythwrought-world-ascension-v120' && supportsOrdinaryInstitutionHillBiome(site.biome)) {
     if(!world.pack3Runtime)mountSettlementConstruction(world,storage,{allowCompactPack1:true,includePack3:true});
     const image=readVillagePlacementSave(storage,seed,{allowCompactPack1:true,includePack3:true});
@@ -807,7 +808,7 @@ for (const canonicalId of ids) {
     const scope={site:site.id,seed,generator}, deadline=performance.now()+90000;
     const current=()=>performance.now()<deadline&&snapshot()===before;
     const reservedAt=(x,y,z)=>outsideSearch(x,z)||Boolean(settlementCellProtected(world,x,y,z));
-    for(const center of (institutionProbe&&institution?ordinaryInstitutionHillCenters(surveySite.center,centers,{outsideSearch}):(terrainCenterFlag?[surveySite.center,...centers.filter(c=>c[0]!==surveySite.center[0]||c[2]!==surveySite.center[2])]:centers.length?centers:[surveySite.center]).slice(0,2))){
+    for(const center of ((institutionProbe&&institution||exactStableHill)?ordinaryInstitutionHillCenters(surveySite.center,centers,{outsideSearch}):(terrainCenterFlag?[surveySite.center,...centers.filter(c=>c[0]!==surveySite.center[0]||c[2]!==surveySite.center[2])]:centers.length?centers:[surveySite.center]).slice(0,2))){
       if(!current())break;
       for(const turns of contract.orientations.slice(0,4)){
         if(!current()||promising.length)break;
@@ -1043,7 +1044,7 @@ for (const canonicalId of ids) {
             const entrances=plan.entrances.map(e=>({facing:e.facing,at:e.at,ok:hasWalkableSettlementEntrance(reopened.world,candidate,e)})),network=verifyPavedVillageConnections(reopened.world,scopedRoad.institutionRoad.network);
             assert(entrances.every(e=>e.ok)&&scopedRoad.institutionRoad.courses.length===2&&network.ok,JSON.stringify({state:'cold-gatehouse-access',entrances,network}));
             verifyOriginalModuleNavigation(reopened.world,blueprint,plan);
-          }else if(!hill.merchant)verifyOriginalInstitution(reopened.world,blueprint,institution,plan,hearthsDoorCrossing);
+          }else if(exactStableHill){assert(inspectRegionalStableShelter(reopened.world,[{canonicalId,sourceVersion,origin:plan.origin,turns:plan.turns}]),'Cold exact stable pens lost after hill and road');}else if(!hill.merchant)verifyOriginalInstitution(reopened.world,blueprint,institution,plan,hearthsDoorCrossing);
           assert.ok(hill.current(),'Institution hill deadline or source changed');
         }
         if(villageInstitutionProbe&&canonicalId==='r4:schoolhouse:temperate:medium:01'){
@@ -1127,4 +1128,6 @@ await writeFile(output, JSON.stringify({ builderHead, builderTree, seed, generat
   ...(archivedSource && { sourcePlacementStage: { scope: archivedSource.scope, archiveSha256: archivedSource.sha256, slot: 'before' } }),
   saveUnchanged: true, productionQualified: false,
   milliseconds: Math.round(performance.now() - began) }, null, 2) + '\n', { flag: 'wx' });
+
+
 

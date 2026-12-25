@@ -1,0 +1,127 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1417612859:-5:11",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "pairSha256": "a814633af130e77cb8daf730714da4403ad4ff71f30f250259a88750adffc1c0",
+  "manifestSha256": "da9b6897fa2c2934ce72292ce15f5e9516f3f28b801d724f90f360b8a5ba8f40",
+  "priorReportSha256": "336ef0cdde38a5c61283cb0d7a29b7baad5f47b649cac241ec0dc31f40e86d5f",
+  "visualOnly": true,
+  "errors": [],
+  "frames": [
+    {
+      "pose": {
+        "x": -3727.5,
+        "z": 8822.5,
+        "feet": 5.01,
+        "yaw": 0,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "witness": {
+        "ready": false,
+        "reason": "aim",
+        "expected": [
+          "-233,551",
+          "-233,552",
+          "-234,551",
+          "-234,552"
+        ],
+        "offscreen": [],
+        "ineligible": [],
+        "missing": [],
+        "pending": [],
+        "notDrawn": [],
+        "aimError": {
+          "yaw": 0.06656816377582381,
+          "pitch": 0.07539344689848393
+        },
+        "legal": true,
+        "aimed": false,
+        "fresh": true,
+        "healthy": true,
+        "frame": 25
+      },
+      "file": "facade-0.png",
+      "pin": "50214ca32ce187ca88dc60914c86f54a24cd39ea280a25edc59603fd4bbdbcdc"
+    },
+    {
+      "pose": {
+        "x": -3727.5,
+        "z": 8806.5,
+        "feet": 6.01,
+        "yaw": 0,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "witness": {
+        "ready": true,
+        "reason": "capture-for-review",
+        "expected": [
+          "-233,551",
+          "-233,552",
+          "-234,551",
+          "-234,552"
+        ],
+        "offscreen": [],
+        "ineligible": [],
+        "missing": [],
+        "pending": [],
+        "notDrawn": [],
+        "aimError": {
+          "yaw": 0.021273386024061203,
+          "pitch": 0.018103411118364682
+        },
+        "legal": true,
+        "aimed": true,
+        "fresh": true,
+        "healthy": true,
+        "frame": 49
+      },
+      "file": "facade-1.png",
+      "pin": "5feef0ad3fe0860e686f2f616545eaea8ce95a8e667d1bf151fe4e541cb68e44"
+    },
+    {
+      "pose": {
+        "x": -3731.5,
+        "z": 8810.5,
+        "feet": 15.001535642,
+        "yaw": 0.19739555984988075,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "witness": {
+        "ready": false,
+        "reason": "camera-selection",
+        "expected": [
+          "-233,551",
+          "-234,551",
+          "-234,552"
+        ],
+        "offscreen": [],
+        "ineligible": [
+          "-233,552"
+        ],
+        "missing": [],
+        "pending": [],
+        "notDrawn": [],
+        "aimError": {
+          "yaw": 0.01979939256639285,
+          "pitch": 0.030562414972556795
+        },
+        "legal": true,
+        "aimed": true,
+        "fresh": true,
+        "healthy": true,
+        "frame": 66
+      },
+      "file": "facade-2.png",
+      "pin": "ee648840835481c9392f589307d6483012de9802da1566b0e64533b45692163b"
+    }
+  ],
+  "ok": true
+}

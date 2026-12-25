@@ -98,6 +98,13 @@ function walkSettlementEntrance(world, { plan, approaches }, requiredEntrance, i
       if (index > 0&&!separateGateRoads) route.push(roadPose(terrain, approach.at(-1)));
       route.push(...approach.toReversed().map(point => {
         const step = roadPose(terrain, point);
+        // A raised authored front threshold can occupy the last planned approach.
+        // Read its actual supported top, never change terrain or guess new route cells.
+        // Both stock journeys below still must pass the exact door and all surrounding steps.
+        if(point===approach[0]&&point[1]===y-1&&point[0]===x-ix&&point[2]===z-iz){
+          const bx=point[0]+.5,bz=point[2]+.5;
+          if(collides(terrain,bx,step.feet,bz)&&!collides(terrain,bx,y,bz)&&collides(terrain,bx,y-.002,bz))step.feet=y;
+        }
         if (point[lateral] === entry[lateral]) {
           if (lateral === 2) step.z += offset;
           else step.x += offset;

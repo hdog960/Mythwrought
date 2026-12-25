@@ -7,6 +7,7 @@ import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated
 import { openBarnStockCommerce } from './barn-stock-commerce.mjs';
 import { openOrdinaryVillageResidents } from './desert-village-residents.mjs';
 import { openDesertVillageWorkplaces, openVillageWorkplaces } from './desert-village-workplaces.mjs';
+import { originalRegionalStableShelters } from './original-stable-shelters.mjs';
 import { openPlacedIcetrailShelter, openRegionalAnimalShelter, openStandaloneStableShelter } from './icetrail-animal-shelter.mjs';
 import { openCinnabarProduceMarket } from './original-cinnabar-produce.mjs';
 import { hasOriginalBlacksmithHearth } from './original-blacksmith-hearth.mjs';
@@ -170,6 +171,27 @@ export async function openForestSettlementServices(ports, receipts, plots, class
   return Object.freeze(owner);
 }
 
+// Unstaffed registered Town shelters retain the actual stock receipt and catalog source.
+// They introduce no worker, commerce or population and preserve any existing Town roles.
+async function attachRegisteredTownStable(ports,scope,{catalog,readCatalog,roads},settlement){
+  if(settlementClassForSite(scope?.site)!=='town'||!roads?.length)return settlement;
+  const world=ports.getWorld(),isCurrent=()=>ports.isCurrent()&&ports.getWorld()===world;
+  if(world?.seed!==scope.seed||world.base?.generationProfile?.generator!==scope.generator||!isCurrent())return settlement;
+  const intake=await inspectCombinedVillagePlacement({indexedDB:ports.indexedDB,identity:scope,isCurrent,includePaving:true});
+  if(!intake.paving||!isCurrent())return settlement;
+  const plots=readVillageCohortPlacements(intake.receipt.request.evidence,intake.receipt.outcome)??[];
+  const matches=plots.flatMap(plot=>{const policy=originalRegionalStableShelters.find(p=>p.settlement==='town'&&p.canonicalId===plot.canonicalId&&p.sourceVersion===plot.sourceVersion&&p.turns===plot.turns);return policy?[{plot,policy}]:[]});
+  if(!matches.length)return settlement;
+  const c=catalog??await Promise.resolve().then(readCatalog).catch(()=>null);
+  const authorized=matches.filter(({plot})=>{const row=c?.get?.(plot.canonicalId);const [x,,z]=plot.origin,region=settlementRegionAt(x,z);return row?.sourceVersion===plot.sourceVersion&&row.settlements?.includes('town')&&region&&scope.site==='civ:surface-v1:'+ [scope.seed,region.regionX,region.regionZ].join(':');});
+  const paved=()=>isCurrent()&&roads.every(cell=>typeof cell==='string'&&world.get(...cell.split(',').map(Number))===VILLAGE_ROAD_PAVING_ID);
+  if(!authorized.length||!paved())return settlement;
+  const readers=authorized.map(({plot,policy})=>openStandaloneStableShelter(world,plot,paved,policy)).filter(Boolean);
+  if(!readers.length)return settlement;
+  const previous=settlement?.readAnimalShelter,readAnimalShelter=(mob,query)=>previous?.(mob,query)??readers.reduce((v,read)=>v??read(mob,query),null);
+  if(!settlement)return Object.freeze({site:scope.site,citizens:[],isCurrent,readAnimalShelter,isTradeAvailable:()=>false});
+  return Object.freeze(Object.defineProperties({}, {...Object.getOwnPropertyDescriptors(settlement),readAnimalShelter:{enumerable:true,value:readAnimalShelter}}));
+}
 /** Attach an actual generated settlement to the existing actor and trade owners. */
 export async function openOrdinarySettlement(ports, scope, options = {}) {
   const settlement = await openOrdinarySettlementRoles(ports, scope, options);
@@ -178,7 +200,8 @@ export async function openOrdinarySettlement(ports, scope, options = {}) {
   const withInstitutions=await attachRegisteredLibraries(ports,scope,options,withHealer);
   const withStore=await attachReviewedGeneralStore(ports,scope,options,withInstitutions);
   const withForge=await attachSmallForge(ports,scope,options,withStore);
-  return attachDesertWatchtowerLookout(ports,scope,options,withForge);
+  const withLookout=await attachDesertWatchtowerLookout(ports,scope,options,withForge);
+  return attachRegisteredTownStable(ports,scope,options,withLookout);
 }
 
 // An exact placed Desert or Snow Town watchtower adds its lookout to whatever the Town already opened; a refusal costs only the lookout.

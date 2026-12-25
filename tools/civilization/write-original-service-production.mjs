@@ -37,7 +37,7 @@ const rootlanternId='r1:stable:enchanted-forest:medium:002';
 const verifiedStableRows=new WeakMap();
 const sandwayId='r1:stable:desert:medium:002';
 const ochreshadeId='r1:stable:desert:medium:001',approvedOchreshadeRows=new WeakSet();
-const registeredStableIds=new Set(['r1:stable:desert:small:001','r1:stable:mountain:medium:002']),approvedRegisteredStableRows=new WeakSet();
+const registeredStableIds=new Set(['r1:stable:desert:small:001','r1:stable:mountain:medium:002','r1:stable:enchanted-forest:large:003']),approvedRegisteredStableRows=new WeakSet();
 const duneshadeFourBayId='r1:stable:desert:small:004',approvedDuneshadeFourBayRows=new WeakSet();
 const brambleclaspId='r1:stable:enchanted-forest:medium:005',approvedBrambleclaspRows=new WeakSet();
 const hoarcurveId='r1:stable:snow:small:002';

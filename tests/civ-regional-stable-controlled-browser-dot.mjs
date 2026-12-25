@@ -37,14 +37,14 @@ const pair = JSON.parse(pairFile.endsWith('.gz') ? gunzipSync(pairBytes) : pairB
 const { scope: explicitScope, placement, paving, ...extra } = pair; const scope=explicitScope??villagePlacementStageScope(placement);
 assert.ok((explicitScope&&extra.planBytes&&extra.proposal)||(!explicitScope&&Object.keys(extra).length===0), 'expected full Prestige or exact native plain pair');
 assert.equal(scope.generator, 'mythwrought-world-ascension-v120');
-assert.equal(settlementClassForSite(scope.site), 'village');
+const classification=settlementClassForSite(scope.site);assert(['village','town'].includes(classification));
 assert.ok(consecutiveVillageRoadStages(placement, paving, scope), 'foreign or nonconsecutive stages');
 const P = openVillagePlacementStage(placement, scope).stage, R = openVillagePlacementStage(paving, scope).stage;
 assert.deepEqual(R.plots, P.plots, 'paving changed the initial roster');
 const stable = P.plots.find(plot => originalRegionalStableShelters.some(p => p.canonicalId === plot.canonicalId &&
   p.sourceVersion === plot.sourceVersion && p.turns === plot.turns));
 assert.ok(stable, 'no exact registered stable in the initial roster');
-const policy = originalRegionalStableShelters.find(p => p.canonicalId === stable.canonicalId);
+const policy = originalRegionalStableShelters.find(p => p.canonicalId === stable.canonicalId);assert.equal(classification,policy.settlement??'village');
 const expected = [sha(placement), sha(paving)];
 let nativeVisual;
 if(nativeFile){
@@ -80,7 +80,7 @@ assert.equal(plan.species,'cow');
 assert.ok(penColumns.has(Math.floor(plan.fixturePosition[0])+','+Math.floor(plan.fixturePosition[2])) && plan.fixturePosition[1]===floorY+1);
 assert.ok(Math.hypot(...plan.stance.map((v,i)=>v-plan.fixturePosition[i]))<1.95);
 const label = species.displayName + ' sheltered at ' + policy.label;
-const settlementName = describeProceduralSettlement({ id: scope.site, biome: stable.canonicalId.split(':')[2], classification: 'village' })?.name;
+const settlementName = describeProceduralSettlement({ id: scope.site, biome: stable.canonicalId.split(':')[2], classification })?.name;
 assert.ok(settlementName, 'no stock settlement name for this site');
 
 const { chromium, executablePath, identity: browserDependency } = ordinaryTheaterBrowserDependency();

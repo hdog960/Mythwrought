@@ -1,0 +1,301 @@
+{
+  "schema": "mythwrought.installed-regional-stable-controlled-receipt.v1",
+  "animalOrigin": "stock-controlled-acceptance-fixture-not-natural",
+  "scope": {
+    "site": "civ:surface-v1:167826651:-11:-4",
+    "seed": 167826651,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:stable:enchanted-forest:large:003",
+    "sourceVersion": "f688ba019f8ea9b54645457c85095142cb22deba5c5813e90e0dfb7c0e844d6c",
+    "origin": [
+      -8241,
+      9,
+      -2569
+    ],
+    "turns": 0
+  },
+  "pairSha256": "e11c72d1361df80a118e22bdef106da45a0d5646933554a8c4b7d4b29f302a29",
+  "animalPlanSha256": "d2017cb43b72063ae1aa653a8e55be8ca05d4ae79d656a1a2bf82d711fd377ef",
+  "manifestSha256": "da9b6897fa2c2934ce72292ce15f5e9516f3f28b801d724f90f360b8a5ba8f40",
+  "release": "20261225-private-faelight-stable-430-a",
+  "expected": [
+    "f4a39716a9f6cde00c48c5e14aa693a1b49452da26ab17fb6cbfb4da63f343b4",
+    "79466c20da0c3e10959bcb83df2fcaf3f10feef3a27bbd56d429aa5a7a862bf1"
+  ],
+  "browserDependency": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "errors": [],
+  "elapsed": {
+    "installed": 25232,
+    "sheltered": 36995,
+    "saved": 39741,
+    "cold": 57755
+  },
+  "installed": true,
+  "browserCustody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:50247",
+    "profileAbsentMs": 1798172457073,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "0f43185ebcb56490edb87268216603bbe15a5410af28146244b759fc8d801906",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798172457579,
+        "requests": [
+          {
+            "requestId": "757AAA35C14CC27B54B9EB0D4ABED4FA",
+            "method": "GET",
+            "url": "http://127.0.0.1:50247/preboot",
+            "ms": 1798172457589
+          },
+          {
+            "requestId": "E332440BADFE9B3D510133ECEE8B8117",
+            "method": "GET",
+            "url": "http://127.0.0.1:50247/?alpha-preview",
+            "ms": 1798172471215
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "757AAA35C14CC27B54B9EB0D4ABED4FA",
+            "url": "http://127.0.0.1:50247/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798172457595
+          },
+          {
+            "requestId": "E332440BADFE9B3D510133ECEE8B8117",
+            "url": "http://127.0.0.1:50247/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798172471217
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:50247/preboot",
+            "ms": 1798172457597
+          },
+          {
+            "url": "http://127.0.0.1:50247/?alpha-preview",
+            "ms": 1798172471223
+          }
+        ],
+        "closedMs": 1798172496437,
+        "sessions": [
+          {
+            "name": "Session_13442646059918037",
+            "bytes": 16077,
+            "sha256": "5b772c0c3ca1b3cb5a6fa7cb562a285e5adfc135974698a7df8f038fc01659bb",
+            "createdMs": 1798172459917.4524,
+            "modifiedMs": 1798172495495.457,
+            "visits": [
+              "http://127.0.0.1:50247/preboot",
+              "http://127.0.0.1:50247/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798172496929,
+        "requests": [
+          {
+            "requestId": "A73E19DA9E1A2D56AA25D110B8AD3E9F",
+            "method": "GET",
+            "url": "http://127.0.0.1:50247/?alpha-preview",
+            "ms": 1798172496937
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "A73E19DA9E1A2D56AA25D110B8AD3E9F",
+            "url": "http://127.0.0.1:50247/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798172496954
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:50247/?alpha-preview",
+            "ms": 1798172496965
+          }
+        ],
+        "closedMs": 1798172514446,
+        "sessions": [
+          {
+            "name": "Session_13442646059918037",
+            "bytes": 16077,
+            "sha256": "5b772c0c3ca1b3cb5a6fa7cb562a285e5adfc135974698a7df8f038fc01659bb",
+            "createdMs": 1798172459917.4524,
+            "modifiedMs": 1798172495495.457,
+            "visits": [
+              "http://127.0.0.1:50247/preboot",
+              "http://127.0.0.1:50247/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442646099278793",
+            "bytes": 13395,
+            "sha256": "01a58ed1e6f822709ef64434109041da6eb54bbf884d6c6c78dd7075126fb997",
+            "createdMs": 1798172499278.21,
+            "modifiedMs": 1798172510500.7966,
+            "visits": [
+              "http://127.0.0.1:50247/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "9f61eb9f426bd27ce7a027d06402b82abf79ee32f32b5798de895a8a3cf55f3b"
+      }
+    ]
+  },
+  "installedPair": {
+    "verified": true,
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "pair": [
+      "f4a39716a9f6cde00c48c5e14aa693a1b49452da26ab17fb6cbfb4da63f343b4",
+      "79466c20da0c3e10959bcb83df2fcaf3f10feef3a27bbd56d429aa5a7a862bf1"
+    ],
+    "faults": [],
+    "banks": {
+      "base": "5fe9d3081701b9b5b2d98e4d02a8252aca62d0b50cb569664f5471d82b0b2371",
+      "profile": "0ea9f92ef256038645acc8099f30bf01102dc2b3b9a9cfd891ec0cd478f5e22a",
+      "pack2": "7d14751e52b97cc27ceee4c3ba644c32d382a683778cd598fd9bd15b62142c1a",
+      "manual14": "fed9964fe1cca37c8855c7e0dccfd0e43f5330ac07e42b76d2898ad17a163f59",
+      "pack5": "12f60a5f2a3c79d27812e7277ab59d3916fadbf8d9f303797581e6408b813117",
+      "pack3": "ab59e4d0c845c981f58c818bfd92389a86c14677ea3d5d24e7b493df50114390"
+    }
+  },
+  "animal": {
+    "id": "mob-2rx3vf-3",
+    "position": [
+      -8238.5,
+      10,
+      -2565.5
+    ]
+  },
+  "animalInPen": {
+    "position": [
+      -8238.5,
+      10,
+      -2565.5
+    ],
+    "insideAuthoredPen": true
+  },
+  "warmStatus": "40 authored species · 1 present · 1 active · 0 companions · health 100/100 · Cow sheltered at Faelight Sanctuary Stable",
+  "warmRoster": {
+    "engine": {
+      "seed": 167826651,
+      "next": 3,
+      "maxEntities": 32,
+      "maxActive": 8,
+      "entities": [
+        {
+          "id": "mob-2rx3vf-3",
+          "species": "cow",
+          "origin": [
+            -8238.5,
+            10,
+            -2565.5
+          ],
+          "position": [
+            -8238.5,
+            10,
+            -2565.5
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "state": "idle",
+          "health": 31,
+          "homeChunk": null,
+          "important": false,
+          "juvenile": false,
+          "randomState": 3500587504
+        }
+      ]
+    },
+    "companions": {
+      "capacity": 2,
+      "slots": []
+    },
+    "tamed": [
+      [
+        "mob-2rx3vf-3",
+        "player"
+      ]
+    ],
+    "stayingTames": [
+      "mob-2rx3vf-3"
+    ]
+  },
+  "settingsSave": "World edits verified and saved",
+  "saved": {
+    "verified": true,
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "pair": [
+      "f4a39716a9f6cde00c48c5e14aa693a1b49452da26ab17fb6cbfb4da63f343b4",
+      "79466c20da0c3e10959bcb83df2fcaf3f10feef3a27bbd56d429aa5a7a862bf1"
+    ],
+    "faults": [],
+    "banks": {
+      "base": "5fe9d3081701b9b5b2d98e4d02a8252aca62d0b50cb569664f5471d82b0b2371",
+      "profile": "0ea9f92ef256038645acc8099f30bf01102dc2b3b9a9cfd891ec0cd478f5e22a",
+      "pack2": "7d14751e52b97cc27ceee4c3ba644c32d382a683778cd598fd9bd15b62142c1a",
+      "manual14": "fed9964fe1cca37c8855c7e0dccfd0e43f5330ac07e42b76d2898ad17a163f59",
+      "pack5": "12f60a5f2a3c79d27812e7277ab59d3916fadbf8d9f303797581e6408b813117",
+      "pack3": "ab59e4d0c845c981f58c818bfd92389a86c14677ea3d5d24e7b493df50114390"
+    }
+  },
+  "originClosed": "ECONNREFUSED",
+  "cold": {
+    "verified": true,
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "pair": [
+      "f4a39716a9f6cde00c48c5e14aa693a1b49452da26ab17fb6cbfb4da63f343b4",
+      "79466c20da0c3e10959bcb83df2fcaf3f10feef3a27bbd56d429aa5a7a862bf1"
+    ],
+    "faults": [],
+    "banks": {
+      "base": "5fe9d3081701b9b5b2d98e4d02a8252aca62d0b50cb569664f5471d82b0b2371",
+      "profile": "0ea9f92ef256038645acc8099f30bf01102dc2b3b9a9cfd891ec0cd478f5e22a",
+      "pack2": "7d14751e52b97cc27ceee4c3ba644c32d382a683778cd598fd9bd15b62142c1a",
+      "manual14": "fed9964fe1cca37c8855c7e0dccfd0e43f5330ac07e42b76d2898ad17a163f59",
+      "pack5": "12f60a5f2a3c79d27812e7277ab59d3916fadbf8d9f303797581e6408b813117",
+      "pack3": "ab59e4d0c845c981f58c818bfd92389a86c14677ea3d5d24e7b493df50114390"
+    }
+  },
+  "coldAnimal": {
+    "position": [
+      -8238.5,
+      10,
+      -2565.5
+    ],
+    "insideAuthoredPen": true
+  },
+  "coldStatus": "40 authored species · 1 present · 1 active · 0 companions · health 100/100 · Cow sheltered at Faelight Sanctuary Stable",
+  "offlinePageReasserted": true
+}
