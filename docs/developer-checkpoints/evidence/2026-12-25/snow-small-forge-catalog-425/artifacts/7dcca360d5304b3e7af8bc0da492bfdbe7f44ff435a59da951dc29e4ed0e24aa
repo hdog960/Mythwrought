@@ -1,0 +1,2694 @@
+{
+  "schema": "mythwrought.private-snow-small-forge-job-v1",
+  "scope": {
+    "site": "civ:surface-v1:27051:2:9",
+    "seed": 27051,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3:blacksmith:snow:small:1",
+    "sourceVersion": "ad509fff5a7509c92ea4d39707a5cb59ce89f9adfe5fba9833427fc1da8a9bcc",
+    "origin": [
+      1900,
+      9,
+      7298
+    ],
+    "turns": 0
+  },
+  "expected": [
+    "cf6e5c5415ee897c02b19de5321b4f565e02a639e2cd10e4c8029f53f687559b",
+    "2fd031b8d7a26fd7739413c15acf809c1284be82391a25f7a944e42a9f63abf3"
+  ],
+  "pairSha256": "cc0744c6433d86eab8b4481f81bb7245c18371ef54dd89555fd70ca4e1853baf",
+  "manifestSha256": "4870d1c136f1ae93b3b93bf6e3974f80b753eec744d1f19245ed0123e656a64f",
+  "release": "20261225-private-snow-small-forge-425-a",
+  "candidateOnly": true,
+  "admitted": false,
+  "installed": true,
+  "errors": [],
+  "trades": [
+    {
+      "side": "buy",
+      "coins": 120
+    },
+    {
+      "side": "sell",
+      "coins": 80
+    }
+  ],
+  "cycles": [
+    {
+      "id": "civ:surface-v1:27051:2:9:blacksmith",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "work-at-anvil",
+      "restored": false,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-kvf-1",
+        "position": [
+          1910.4057136853262,
+          10.5,
+          7310.500008506388
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    }
+  ],
+  "elapsed": {
+    "observedActor": 49198,
+    "firstGenuineDelivery": 50535,
+    "buy-quote-pending": 51471,
+    "buy-quote-quote": 51683,
+    "buy-trade-pending": 52581,
+    "buy-trade-committed": 52788,
+    "paidBuy": 52789,
+    "sell-quote-pending": 53057,
+    "sell-quote-quote": 53270,
+    "sell-trade-pending": 54043,
+    "sell-trade-committed": 54263,
+    "paidSell": 54264,
+    "firstPaid": 54701,
+    "actualFirstPaid": 54705,
+    "saved": 57195,
+    "verified": 67041
+  },
+  "browserDependency": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "actorSamples": [
+    {
+      "ms": 108,
+      "actor": {
+        "id": "civ:surface-v1:27051:2:9:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-kvf-1",
+          "position": [
+            1906.5,
+            10.5,
+            7304.814543468673
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:27051:2:9",
+          "seed": 27051,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Wintercross",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:27051:2:9:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": 1911.5,
+        "z": 7311.5,
+        "feet": 10.500000518761105,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1911.5,
+          "y": 10.500000518761105,
+          "z": 7311.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "27051#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 5
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 43,
+        "simulationUpperSeconds": 1.147399999997023,
+        "last": 8888,
+        "first": 7.200000002980232,
+        "visible": 43,
+        "elapsedMs": 8991.59999999404,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 1245,
+      "actor": {
+        "id": "civ:surface-v1:27051:2:9:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-kvf-1",
+          "position": [
+            1906.5,
+            10.5,
+            7306.784530451241
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:27051:2:9",
+          "seed": 27051,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Wintercross",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:27051:2:9:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": 1911.5,
+        "z": 7311.5,
+        "feet": 10.500000518761105,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1911.5,
+          "y": 10.500000518761105,
+          "z": 7311.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "27051#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 8
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 51,
+        "simulationUpperSeconds": 1.3906999999970218,
+        "last": 10004.7,
+        "first": 7.200000002980232,
+        "visible": 51,
+        "elapsedMs": 10128.20000000298,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 2468,
+      "actor": {
+        "id": "civ:surface-v1:27051:2:9:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-kvf-1",
+          "position": [
+            1906.5,
+            10.5,
+            7308.529726515406
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:27051:2:9",
+          "seed": 27051,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Wintercross",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:27051:2:9:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": 1911.5,
+        "z": 7311.5,
+        "feet": 10.500000518761105,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1911.5,
+          "y": 10.500000518761105,
+          "z": 7311.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "27051#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 11
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 59,
+        "simulationUpperSeconds": 1.6156999999970176,
+        "last": 10938,
+        "first": 7.200000002980232,
+        "visible": 59,
+        "elapsedMs": 11355.79999999702,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 3746,
+      "actor": {
+        "id": "civ:surface-v1:27051:2:9:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-kvf-1",
+          "position": [
+            1906.5,
+            10.5,
+            7310.8332366962
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:27051:2:9",
+          "seed": 27051,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Wintercross",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:27051:2:9:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": 1911.5,
+        "z": 7311.5,
+        "feet": 10.500000518761105,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1911.5,
+          "y": 10.500000518761105,
+          "z": 7311.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "27051#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 14
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 68,
+        "simulationUpperSeconds": 1.892699999997017,
+        "last": 12221.3,
+        "first": 7.200000002980232,
+        "visible": 68,
+        "elapsedMs": 12633.29999999702,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 4873,
+      "actor": {
+        "id": "civ:surface-v1:27051:2:9:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-kvf-1",
+          "position": [
+            1907.294386467653,
+            10.5,
+            7310.517726922122
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:27051:2:9",
+          "seed": 27051,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Wintercross",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:27051:2:9:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": 1911.5,
+        "z": 7311.5,
+        "feet": 10.500000518761105,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1911.5,
+          "y": 10.500000518761105,
+          "z": 7311.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "27051#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 17
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 77,
+        "simulationUpperSeconds": 2.1527999999970193,
+        "last": 13471.3,
+        "first": 7.200000002980232,
+        "visible": 77,
+        "elapsedMs": 13760.70000000298,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 6126,
+      "actor": {
+        "id": "civ:surface-v1:27051:2:9:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-kvf-1",
+          "position": [
+            1909.5684672060934,
+            10.5,
+            7310.500060390491
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:27051:2:9",
+          "seed": 27051,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Wintercross",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:27051:2:9:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": 1911.5,
+        "z": 7311.5,
+        "feet": 10.500000518761105,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1911.5,
+          "y": 10.500000518761105,
+          "z": 7311.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "27051#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 20
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 86,
+        "simulationUpperSeconds": 2.412799999997018,
+        "last": 14721.3,
+        "first": 7.200000002980232,
+        "visible": 86,
+        "elapsedMs": 15013,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 7393,
+      "actor": {
+        "id": "civ:surface-v1:27051:2:9:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "work-at-anvil",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-kvf-1",
+          "position": [
+            1910.4060052126388,
+            10.5,
+            7310.500006093604
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:27051:2:9",
+          "seed": 27051,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Wintercross",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:27051:2:9:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": 1911.5,
+        "z": 7311.5,
+        "feet": 10.500000518761105,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1911.5,
+          "y": 10.500000518761105,
+          "z": 7311.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "27051#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 23
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 95,
+        "simulationUpperSeconds": 2.6727999999970176,
+        "last": 15988,
+        "first": 7.200000002980232,
+        "visible": 95,
+        "elapsedMs": 16280.09999999404,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 8510,
+      "actor": {
+        "id": "civ:surface-v1:27051:2:9:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "work-at-anvil",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-kvf-1",
+          "position": [
+            1910.4060052126388,
+            10.5,
+            7310.500006093604
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:27051:2:9",
+          "seed": 27051,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Wintercross",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:27051:2:9:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": 1911.5,
+        "z": 7311.5,
+        "feet": 10.500000518761105,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1911.5,
+          "y": 10.500000518761105,
+          "z": 7311.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "27051#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 104,
+        "simulationUpperSeconds": 2.9326999999970162,
+        "last": 17254.6,
+        "first": 7.200000002980232,
+        "visible": 104,
+        "elapsedMs": 17396.59999999404,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 9739,
+      "actor": {
+        "id": "civ:surface-v1:27051:2:9:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "work-at-anvil",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-kvf-1",
+          "position": [
+            1910.4060052126388,
+            10.5,
+            7310.500006093604
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:27051:2:9",
+          "seed": 27051,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Wintercross",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:27051:2:9:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": 1911.5,
+        "z": 7311.5,
+        "feet": 10.500000518761105,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1911.5,
+          "y": 10.500000518761105,
+          "z": 7311.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "27051#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 112,
+        "simulationUpperSeconds": 3.1761999999970207,
+        "last": 18371.4,
+        "first": 7.200000002980232,
+        "visible": 112,
+        "elapsedMs": 18622.59999999404,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 10776,
+      "actor": {
+        "id": "civ:surface-v1:27051:2:9:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "work-at-anvil",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-kvf-1",
+          "position": [
+            1910.4060052126388,
+            10.5,
+            7310.500006093604
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:27051:2:9",
+          "seed": 27051,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Wintercross",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:27051:2:9:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": 1911.5,
+        "z": 7311.5,
+        "feet": 10.500000518761105,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1911.5,
+          "y": 10.500000518761105,
+          "z": 7311.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "27051#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 120,
+        "simulationUpperSeconds": 3.419599999997023,
+        "last": 19504.7,
+        "first": 7.200000002980232,
+        "visible": 120,
+        "elapsedMs": 19659.20000000298,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 11879,
+      "actor": {
+        "id": "civ:surface-v1:27051:2:9:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-kvf-1",
+          "position": [
+            1909.7926718793192,
+            10.5,
+            7310.500001968451
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:27051:2:9",
+          "seed": 27051,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Wintercross",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:27051:2:9:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": 1911.5,
+        "z": 7311.5,
+        "feet": 10.500000518761105,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1911.5,
+          "y": 10.500000518761105,
+          "z": 7311.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "27051#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 127,
+        "simulationUpperSeconds": 3.6463999999970267,
+        "last": 20504.7,
+        "first": 7.200000002980232,
+        "visible": 127,
+        "elapsedMs": 20765.29999999702,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 12996,
+      "actor": {
+        "id": "civ:surface-v1:27051:2:9:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-kvf-1",
+          "position": [
+            1907.6214154534855,
+            10.5,
+            7310.500000007478
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:27051:2:9",
+          "seed": 27051,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Wintercross",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:27051:2:9:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": 1911.5,
+        "z": 7311.5,
+        "feet": 10.500000518761105,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1911.5,
+          "y": 10.500000518761105,
+          "z": 7311.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "27051#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 136,
+        "simulationUpperSeconds": 3.941399999997028,
+        "last": 21738,
+        "first": 7.200000002980232,
+        "visible": 136,
+        "elapsedMs": 21882.90000000596,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 14255,
+      "actor": {
+        "id": "civ:surface-v1:27051:2:9:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-kvf-1",
+          "position": [
+            1906.510006767233,
+            10.5,
+            7311.275532348918
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:27051:2:9",
+          "seed": 27051,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Wintercross",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:27051:2:9:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": 1911.5,
+        "z": 7311.5,
+        "feet": 10.500000518761105,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1911.5,
+          "y": 10.500000518761105,
+          "z": 7311.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "27051#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 144,
+        "simulationUpperSeconds": 4.202999999997028,
+        "last": 22871.4,
+        "first": 7.200000002980232,
+        "visible": 144,
+        "elapsedMs": 23138.29999999702,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 15273,
+      "actor": {
+        "id": "civ:surface-v1:27051:2:9:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-kvf-1",
+          "position": [
+            1906.5000529550805,
+            10.5,
+            7308.979200753029
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:27051:2:9",
+          "seed": 27051,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Wintercross",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:27051:2:9:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": 1911.5,
+        "z": 7311.5,
+        "feet": 10.500000518761105,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1911.5,
+          "y": 10.500000518761105,
+          "z": 7311.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "27051#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 152,
+        "simulationUpperSeconds": 4.46469999999703,
+        "last": 24138,
+        "first": 7.200000002980232,
+        "visible": 152,
+        "elapsedMs": 24155.90000000596,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 16408,
+      "actor": {
+        "id": "civ:surface-v1:27051:2:9:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-kvf-1",
+          "position": [
+            1906.5000006891592,
+            10.5,
+            7307.166627965846
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:27051:2:9",
+          "seed": 27051,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Wintercross",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:27051:2:9:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": 1911.5,
+        "z": 7311.5,
+        "feet": 10.500000518761105,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1911.5,
+          "y": 10.500000518761105,
+          "z": 7311.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "27051#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 160,
+        "simulationUpperSeconds": 4.7080999999970325,
+        "last": 25154.7,
+        "first": 7.200000002980232,
+        "visible": 160,
+        "elapsedMs": 25291.79999999702,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 17652,
+      "actor": {
+        "id": "civ:surface-v1:27051:2:9:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-kvf-1",
+          "position": [
+            1906.5000000051482,
+            10.5,
+            7305.123446675809
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:27051:2:9",
+          "seed": 27051,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Wintercross",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:27051:2:9:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": 1911.5,
+        "z": 7311.5,
+        "feet": 10.500000518761105,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1911.5,
+          "y": 10.500000518761105,
+          "z": 7311.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "27051#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 168,
+        "simulationUpperSeconds": 4.951399999997033,
+        "last": 26271.3,
+        "first": 7.200000002980232,
+        "visible": 168,
+        "elapsedMs": 26539.59999999404,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 18792,
+      "actor": {
+        "id": "civ:surface-v1:27051:2:9:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-kvf-1",
+          "position": [
+            1906.5000000000155,
+            10.5,
+            7302.785979882535
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:27051:2:9",
+          "seed": 27051,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Wintercross",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:27051:2:9:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": 1911.5,
+        "z": 7311.5,
+        "feet": 10.500000518761105,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1911.5,
+          "y": 10.500000518761105,
+          "z": 7311.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "27051#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 177,
+        "simulationUpperSeconds": 5.248099999997035,
+        "last": 27538,
+        "first": 7.200000002980232,
+        "visible": 177,
+        "elapsedMs": 27678.09999999404,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 19899,
+      "actor": {
+        "id": "civ:surface-v1:27051:2:9:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "sort-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-kvf-1",
+          "position": [
+            1906.5000000000005,
+            10.5,
+            7301.592888046595
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:27051:2:9",
+          "seed": 27051,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Wintercross",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:27051:2:9:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": 1911.5,
+        "z": 7311.5,
+        "feet": 10.500000518761105,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1911.5,
+          "y": 10.500000518761105,
+          "z": 7311.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "27051#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 184,
+        "simulationUpperSeconds": 5.474799999997037,
+        "last": 28638,
+        "first": 7.200000002980232,
+        "visible": 184,
+        "elapsedMs": 28782.90000000596,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 20942,
+      "actor": {
+        "id": "civ:surface-v1:27051:2:9:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "sort-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-kvf-1",
+          "position": [
+            1906.5000000000005,
+            10.5,
+            7301.592888046595
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:27051:2:9",
+          "seed": 27051,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Wintercross",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:27051:2:9:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": 1911.5,
+        "z": 7311.5,
+        "feet": 10.500000518761105,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1911.5,
+          "y": 10.500000518761105,
+          "z": 7311.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "27051#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 192,
+        "simulationUpperSeconds": 5.718099999997038,
+        "last": 29671.4,
+        "first": 7.200000002980232,
+        "visible": 192,
+        "elapsedMs": 29828.70000000298,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 22117,
+      "actor": {
+        "id": "civ:surface-v1:27051:2:9:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "sort-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-kvf-1",
+          "position": [
+            1906.5000000000005,
+            10.5,
+            7301.592888046595
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:27051:2:9",
+          "seed": 27051,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Wintercross",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:27051:2:9:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": 1911.5,
+        "z": 7311.5,
+        "feet": 10.500000518761105,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1911.5,
+          "y": 10.500000518761105,
+          "z": 7311.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "27051#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 199,
+        "simulationUpperSeconds": 5.94479999999704,
+        "last": 30721.4,
+        "first": 7.200000002980232,
+        "visible": 199,
+        "elapsedMs": 30998.20000000298,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 23183,
+      "actor": {
+        "id": "civ:surface-v1:27051:2:9:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "sort-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-kvf-1",
+          "position": [
+            1906.5000000000005,
+            10.5,
+            7301.592888046595
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:27051:2:9",
+          "seed": 27051,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Wintercross",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:27051:2:9:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": 1911.5,
+        "z": 7311.5,
+        "feet": 10.500000518761105,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1911.5,
+          "y": 10.500000518761105,
+          "z": 7311.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "27051#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 206,
+        "simulationUpperSeconds": 6.18809999999704,
+        "last": 31904.6,
+        "first": 7.200000002980232,
+        "visible": 206,
+        "elapsedMs": 32062,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 24204,
+      "actor": {
+        "id": "civ:surface-v1:27051:2:9:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "sort-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-kvf-1",
+          "position": [
+            1906.5000000000005,
+            10.5,
+            7301.592888046595
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:27051:2:9",
+          "seed": 27051,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Wintercross",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:27051:2:9:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": 1911.5,
+        "z": 7311.5,
+        "feet": 10.500000518761105,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1911.5,
+          "y": 10.500000518761105,
+          "z": 7311.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "27051#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 213,
+        "simulationUpperSeconds": 6.414799999997042,
+        "last": 32938,
+        "first": 7.200000002980232,
+        "visible": 213,
+        "elapsedMs": 33086.90000000596,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 25274,
+      "actor": {
+        "id": "civ:surface-v1:27051:2:9:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-kvf-1",
+          "position": [
+            1906.5000000000002,
+            10.5,
+            7303.056029045635
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:27051:2:9",
+          "seed": 27051,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Wintercross",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:27051:2:9:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": 1911.5,
+        "z": 7311.5,
+        "feet": 10.500000518761105,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1911.5,
+          "y": 10.500000518761105,
+          "z": 7311.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "27051#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 221,
+        "simulationUpperSeconds": 6.6764999999970405,
+        "last": 34021.3,
+        "first": 7.200000002980232,
+        "visible": 221,
+        "elapsedMs": 34157.20000000298,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 26380,
+      "actor": {
+        "id": "civ:surface-v1:27051:2:9:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-kvf-1",
+          "position": [
+            1906.5000000000002,
+            10.5,
+            7304.967641299492
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:27051:2:9",
+          "seed": 27051,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Wintercross",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:27051:2:9:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": 1911.5,
+        "z": 7311.5,
+        "feet": 10.500000518761105,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1911.5,
+          "y": 10.500000518761105,
+          "z": 7311.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "27051#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 228,
+        "simulationUpperSeconds": 6.903099999997047,
+        "last": 35121.3,
+        "first": 7.200000002980232,
+        "visible": 228,
+        "elapsedMs": 35263.20000000298,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 27516,
+      "actor": {
+        "id": "civ:surface-v1:27051:2:9:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-kvf-1",
+          "position": [
+            1906.5000000000002,
+            10.5,
+            7307.081430167317
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:27051:2:9",
+          "seed": 27051,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Wintercross",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:27051:2:9:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": 1911.5,
+        "z": 7311.5,
+        "feet": 10.500000518761105,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1911.5,
+          "y": 10.500000518761105,
+          "z": 7311.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "27051#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 237,
+        "simulationUpperSeconds": 7.181499999997043,
+        "last": 36254.7,
+        "first": 7.200000002980232,
+        "visible": 237,
+        "elapsedMs": 36398.20000000298,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 28787,
+      "actor": {
+        "id": "civ:surface-v1:27051:2:9:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-kvf-1",
+          "position": [
+            1906.5000000000002,
+            10.5,
+            7309.122794814334
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:27051:2:9",
+          "seed": 27051,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Wintercross",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:27051:2:9:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": 1911.5,
+        "z": 7311.5,
+        "feet": 10.500000518761105,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1911.5,
+          "y": 10.500000518761105,
+          "z": 7311.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "27051#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 245,
+        "simulationUpperSeconds": 7.42479999999704,
+        "last": 37404.6,
+        "first": 7.200000002980232,
+        "visible": 245,
+        "elapsedMs": 37669.79999999702,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 29929,
+      "actor": {
+        "id": "civ:surface-v1:27051:2:9:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-kvf-1",
+          "position": [
+            1906.5000000000002,
+            10.5,
+            7311.403924784207
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:27051:2:9",
+          "seed": 27051,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Wintercross",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:27051:2:9:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": 1911.5,
+        "z": 7311.5,
+        "feet": 10.500000518761105,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1911.5,
+          "y": 10.500000518761105,
+          "z": 7311.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "27051#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 254,
+        "simulationUpperSeconds": 7.70319999999705,
+        "last": 38671.4,
+        "first": 7.200000002980232,
+        "visible": 254,
+        "elapsedMs": 38812.40000000596,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 31063,
+      "actor": {
+        "id": "civ:surface-v1:27051:2:9:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-kvf-1",
+          "position": [
+            1907.7659930286454,
+            10.5,
+            7310.507908972037
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:27051:2:9",
+          "seed": 27051,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Wintercross",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:27051:2:9:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": 1911.5,
+        "z": 7311.5,
+        "feet": 10.500000518761105,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1911.5,
+          "y": 10.500000518761105,
+          "z": 7311.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "27051#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 262,
+        "simulationUpperSeconds": 7.96479999999705,
+        "last": 39804.7,
+        "first": 7.200000002980232,
+        "visible": 262,
+        "elapsedMs": 39949.70000000298,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 32345,
+      "actor": {
+        "id": "civ:surface-v1:27051:2:9:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-kvf-1",
+          "position": [
+            1909.8745274228372,
+            10.5,
+            7310.500056429322
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:27051:2:9",
+          "seed": 27051,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Wintercross",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:27051:2:9:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": 1911.5,
+        "z": 7311.5,
+        "feet": 10.500000518761105,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1911.5,
+          "y": 10.500000518761105,
+          "z": 7311.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "27051#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 270,
+        "simulationUpperSeconds": 8.224699999997052,
+        "last": 40954.7,
+        "first": 7.200000002980232,
+        "visible": 270,
+        "elapsedMs": 41227.29999999702,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 33425,
+      "actor": {
+        "id": "civ:surface-v1:27051:2:9:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "work-at-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-kvf-1",
+          "position": [
+            1910.4057136853262,
+            10.5,
+            7310.500008506388
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:27051:2:9",
+          "seed": 27051,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Wintercross",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:27051:2:9:blacksmith"
+        ],
+        "tradeAvailable": true
+      },
+      "pose": {
+        "x": 1911.5,
+        "z": 7311.5,
+        "feet": 10.500000518761105,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 1911.5,
+          "y": 10.500000518761105,
+          "z": 7311.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "27051#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 277,
+        "simulationUpperSeconds": 8.451399999997049,
+        "last": 42054.7,
+        "first": 7.200000002980232,
+        "visible": 277,
+        "elapsedMs": 42312.70000000298,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    }
+  ],
+  "launches": [
+    {
+      "label": "warm",
+      "startedMs": 1798167117155,
+      "url": "http://127.0.0.1:53237/?alpha-preview",
+      "serviceWorker": true,
+      "closedMs": 1798167174340
+    },
+    {
+      "label": "cold",
+      "startedMs": 1798167174348,
+      "url": "http://127.0.0.1:53237/?alpha-preview",
+      "serviceWorker": true,
+      "closedMs": 1798167184201
+    }
+  ],
+  "commerceStatuses": [
+    {
+      "side": "buy",
+      "phase": "quote",
+      "elapsedMs": 7,
+      "rawText": "Checking offer…",
+      "state": "pending",
+      "text": "Checking offer…"
+    },
+    {
+      "side": "buy",
+      "phase": "quote",
+      "elapsedMs": 220,
+      "rawText": "120 coins — confirm to trade.",
+      "state": "quote",
+      "amount": 120,
+      "currency": "coins",
+      "text": "120 coins — confirm to trade."
+    },
+    {
+      "side": "buy",
+      "phase": "trade",
+      "elapsedMs": 2,
+      "rawText": "Checking trade…",
+      "state": "pending",
+      "text": "Checking trade…"
+    },
+    {
+      "side": "buy",
+      "phase": "trade",
+      "elapsedMs": 209,
+      "rawText": "Trade confirmed.",
+      "state": "committed",
+      "text": "Trade confirmed."
+    },
+    {
+      "side": "sell",
+      "phase": "quote",
+      "elapsedMs": 5,
+      "rawText": "Checking offer…",
+      "state": "pending",
+      "text": "Checking offer…"
+    },
+    {
+      "side": "sell",
+      "phase": "quote",
+      "elapsedMs": 218,
+      "rawText": "80 coins — confirm to trade.",
+      "state": "quote",
+      "amount": 80,
+      "currency": "coins",
+      "text": "80 coins — confirm to trade."
+    },
+    {
+      "side": "sell",
+      "phase": "trade",
+      "elapsedMs": 2,
+      "rawText": "Checking trade…",
+      "state": "pending",
+      "text": "Checking trade…"
+    },
+    {
+      "side": "sell",
+      "phase": "trade",
+      "elapsedMs": 221,
+      "rawText": "Trade confirmed.",
+      "state": "committed",
+      "text": "Trade confirmed."
+    }
+  ],
+  "initial": {
+    "receiptSources": [
+      "civ:placement",
+      "civ:road"
+    ],
+    "merchant": null
+  },
+  "firstGenuineDelivery": {
+    "cycle": 1,
+    "stock": 2
+  },
+  "firstPaid": {
+    "offer": {
+      "terms": {
+        "itemId": "artifice:material:flint-flake",
+        "currencyRef": "adventure:coin",
+        "currencyLabel": "coins",
+        "catalogRevision": "civ:desert-blacksmith:wares-v1",
+        "valuationRevision": "adventure:ad5:desert-blacksmith-v1",
+        "stockPolicyRevision": "adventure:ad6:snow-blacksmith-small-workday-v1",
+        "stockCapacity": 8,
+        "stock": 0,
+        "items": 0,
+        "playerFunds": 1000,
+        "merchantFunds": 1000,
+        "baseUnits": 100,
+        "regionBps": 10000,
+        "rarityBps": 10000,
+        "conditionBps": 10000,
+        "merchantId": "r3:blacksmith:snow:small:1",
+        "placementVersion": "ad509fff5a7509c92ea4d39707a5cb59ce89f9adfe5fba9833427fc1da8a9bcc"
+      },
+      "placementReference": "{\"site\":\"civ:surface-v1:27051:2:9\",\"seed\":27051,\"generator\":\"mythwrought-world-ascension-v120\",\"digest\":\"cf6e5c5415ee897c02b19de5321b4f565e02a639e2cd10e4c8029f53f687559b\"}"
+    },
+    "account": {
+      "wallet": 960,
+      "funds": 1040,
+      "stock": 2,
+      "revision": 3,
+      "lastSupplyCycle": 1
+    },
+    "receipts": [
+      {
+        "kind": "adventure-trade",
+        "pendingRevision": "b9893866-eb05-4aed-b7c5-7d1c28fac23b",
+        "quoteId": "b9893866-eb05-4aed-b7c5-7d1c28fac23b",
+        "merchantId": "r3:blacksmith:snow:small:1",
+        "itemId": "artifice:material:flint-flake",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      {
+        "kind": "adventure-trade",
+        "pendingRevision": "ff1b19a0-e654-4577-9262-07149eada032",
+        "quoteId": "ff1b19a0-e654-4577-9262-07149eada032",
+        "merchantId": "r3:blacksmith:snow:small:1",
+        "itemId": "artifice:material:flint-flake",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      }
+    ]
+  },
+  "restock": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3:blacksmith:snow:small:1",
+      "itemId": "artifice:material:flint-flake",
+      "cycle": 1,
+      "quantity": 2,
+      "recipeId": "artifice:recipe:flint-flake",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "capacityPolicy": {
+    "cap": 8,
+    "actualStock": 2,
+    "actualCompletedDeliveries": 1,
+    "capReached": false
+  },
+  "settingsSave": "World edits verified and saved",
+  "saved": {
+    "ledgerSha256": "8001e3e3c3156a0a294eeb64f4ad2989fbf54ce4029eef72e9b3ad0fcf7c0ae4",
+    "workdaySha256": "588f6bfc7d2b31aa82dce562d7a231ec4c50bf40a3af017b22729b9df3f8e1e6",
+    "cycle": 1,
+    "ownership": [
+      "cf6e5c5415ee897c02b19de5321b4f565e02a639e2cd10e4c8029f53f687559b",
+      "2fd031b8d7a26fd7739413c15acf809c1284be82391a25f7a944e42a9f63abf3"
+    ]
+  },
+  "originClosed": "ECONNREFUSED",
+  "cold": {
+    "exactLedger": true,
+    "exactWorkday": true,
+    "offline": true,
+    "restored": {
+      "id": "civ:surface-v1:27051:2:9:blacksmith",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "return-to-forge-stock",
+      "restored": true,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-kvf-6",
+        "position": [
+          1909.0656681551823,
+          10.5,
+          7310.500000559324
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    }
+  },
+  "verified": true
+}

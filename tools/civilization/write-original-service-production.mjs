@@ -124,6 +124,8 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
     assert.ok(approvedSnowLibraryRows.has(entry),'Snow Library requires the typed two-site librarian owner writer');
   for(const entry of entries)if(entry.canonicalId===snowForgeId&&!candidateOnly)
     assert.ok(approvedSnowForgeRows.has(entry),'Snow Forge requires the typed two-site worker and stock owner writer');
+  for(const entry of entries)if(entry.canonicalId===snowSmallForgeId&&!candidateOnly)
+    assert.ok(approvedSnowSmallForgeRows.has(entry),'Snow Small Forge requires genuine typed two-site workday and stock owner review');
   for(const entry of entries)if(entry.canonicalId===temperateSmallForgeId&&!candidateOnly)
     assert.ok(approvedTemperateSmallForgeRows.has(entry),'Temperate Small Forge requires genuine typed two-site workday and stock owner review');
   for(const entry of entries)if(entry.canonicalId===barracksId&&!candidateOnly)
@@ -232,6 +234,7 @@ const approvedSunveilReligionRows=new WeakSet();
 const approvedSnowForgeRows=new WeakSet();
 const snowForgeId='r3:blacksmith:snow:medium:1';
 const temperateSmallForgeId='r3:blacksmith:temperate:small:1',approvedTemperateSmallForgeRows=new WeakSet();
+const snowSmallForgeId='r3:blacksmith:snow:small:1',approvedSnowSmallForgeRows=new WeakSet();
 const snowLibraryId='r4:library:snow:medium:01';
 const approvedSnowCivicHallRows=new WeakSet();
 const approvedBarracksRows=new WeakSet();
@@ -366,6 +369,13 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       recordRole(row,pins);
       row.functional='sha256:'+pins[0]+'#'+entry.canonicalId;
       approvedSnowForgeRows.add(row);
+    }
+    if(entry.canonicalId===snowSmallForgeId){
+      assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2&&new Set(sites.map(s=>s.scope.seed)).size===2);
+      const {verifySnowSmallForgeJob}=await import('./reviewed-snow-small-forge-job.mjs');
+      const artifacts=review.snowSmallForgeArtifacts;assert(artifacts?.length===2&&new Set(artifacts.map(a=>a.report)).size===2);
+      const pins=sites.flatMap((site,i)=>verifySnowSmallForgeJob({entry,site,artifacts:artifacts[i],readArtifact:review.readStaffedArtifact}));
+      recordRole(row,pins);row.functional='sha256:'+artifacts[0].report+'#'+entry.canonicalId;approvedSnowSmallForgeRows.add(row);
     }
     if(entry.canonicalId===temperateSmallForgeId){
       const {verifyReviewedTemperateSmallForge}=await import('./reviewed-temperate-small-forge-job.mjs');
