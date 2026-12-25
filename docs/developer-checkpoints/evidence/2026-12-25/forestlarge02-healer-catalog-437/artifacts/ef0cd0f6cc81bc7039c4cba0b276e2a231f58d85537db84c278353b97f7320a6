@@ -1,0 +1,540 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 2131249359,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:2131249359:1:1",
+    "classification": "town",
+    "biome": "enchanted-forest",
+    "center": [
+      945,
+      9,
+      1049
+    ],
+    "radius": 30,
+    "minY": 3,
+    "maxY": 9,
+    "bearingSamples": 19,
+    "surfaceMaterials": [
+      3,
+      403,
+      404,
+      405
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 70,
+  "terrainCenter": [
+    881,
+    1049
+  ],
+  "townInstitutionProbe": true,
+  "archiveReads": 0,
+  "transferReads": 1,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r4:healers-house:enchanted-forest:large:02",
+      "sourceVersion": "cae7cddeb2a687571ad25bffb3921a09cb043438c06f4871b1645b41b7d9afe2",
+      "role": "optional-institution",
+      "state": "native-placement",
+      "centers": 0,
+      "attempts": 0,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {},
+      "mountedRefusals": [],
+      "institutionHillRefusals": [
+        {
+          "pose": {
+            "origin": [
+              861,
+              9,
+              1029
+            ],
+            "turns": 0
+          },
+          "reason": "unknown-tree-provenance",
+          "at": [
+            868,
+            11,
+            1047
+          ]
+        },
+        {
+          "pose": {
+            "origin": [
+              845,
+              9,
+              1029
+            ],
+            "turns": 0
+          },
+          "reason": "unknown-tree-provenance",
+          "at": [
+            868,
+            11,
+            1047
+          ]
+        },
+        {
+          "pose": {
+            "origin": [
+              877,
+              10,
+              1029
+            ],
+            "turns": 0
+          },
+          "reason": "protected-fill",
+          "at": [
+            917,
+            6,
+            1064
+          ]
+        },
+        {
+          "pose": {
+            "origin": [
+              861,
+              9,
+              1013
+            ],
+            "turns": 0
+          },
+          "reason": "unknown-tree-provenance",
+          "at": [
+            868,
+            11,
+            1047
+          ]
+        },
+        {
+          "pose": {
+            "origin": [
+              861,
+              9,
+              1045
+            ],
+            "turns": 0
+          },
+          "reason": "unknown-tree-provenance",
+          "at": [
+            868,
+            11,
+            1047
+          ]
+        },
+        {
+          "pose": {
+            "origin": [
+              845,
+              9,
+              1013
+            ],
+            "turns": 0
+          },
+          "reason": "unknown-tree-provenance",
+          "at": [
+            868,
+            11,
+            1047
+          ]
+        },
+        {
+          "pose": {
+            "origin": [
+              845,
+              9,
+              1045
+            ],
+            "turns": 0
+          },
+          "reason": "unknown-tree-provenance",
+          "at": [
+            868,
+            11,
+            1047
+          ]
+        }
+      ],
+      "accepted": {
+        "origin": [
+          877,
+          10,
+          1013
+        ],
+        "turns": 0,
+        "foundations": 0,
+        "stageSha256": "635cf75481166fdb4570a43ac232de05fed1a116487cc9743ff866fc7d963cf3",
+        "mountedEntrances": [
+          {
+            "at": [
+              896,
+              12,
+              1014
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "kind": "waiting",
+              "entranceToRoom": 5,
+              "forward": 5,
+              "reverse": 5
+            },
+            {
+              "kind": "treatment",
+              "entranceToRoom": 36,
+              "forward": 36,
+              "reverse": 36
+            },
+            {
+              "kind": "recovery",
+              "entranceToRoom": 37,
+              "forward": 37,
+              "reverse": 37
+            },
+            {
+              "kind": "herbal-repository",
+              "entranceToRoom": 25,
+              "forward": 25,
+              "reverse": 25
+            },
+            {
+              "kind": "consultation",
+              "entranceToRoom": 20,
+              "forward": 20,
+              "reverse": 20
+            },
+            {
+              "kind": "isolation-ward",
+              "entranceToRoom": 21,
+              "forward": 21,
+              "reverse": 21
+            }
+          ],
+          "fixtures": [
+            {
+              "at": [
+                900,
+                13,
+                1015
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                900,
+                13,
+                1018
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                902,
+                13,
+                1020
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                905,
+                13,
+                1023
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                906,
+                13,
+                1026
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                906,
+                13,
+                1029
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                906,
+                13,
+                1032
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                907,
+                13,
+                1034
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                911,
+                13,
+                1035
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                913,
+                13,
+                1038
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                914,
+                13,
+                1041
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                897,
+                13,
+                1043
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                913,
+                13,
+                1044
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                893,
+                13,
+                1046
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                892,
+                13,
+                1047
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                885,
+                13,
+                1048
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                904,
+                13,
+                1048
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                906,
+                13,
+                1049
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                896,
+                12,
+                1031
+              ],
+              "id": 171
+            },
+            {
+              "at": [
+                883,
+                12,
+                1040
+              ],
+              "id": 172
+            }
+          ]
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:2131249359:1:1",
+            "seed": 2131249359,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "town",
+          "plot": {
+            "canonicalId": "r4:healers-house:enchanted-forest:large:02",
+            "sourceVersion": "cae7cddeb2a687571ad25bffb3921a09cb043438c06f4871b1645b41b7d9afe2",
+            "origin": [
+              877,
+              10,
+              1013
+            ],
+            "turns": 0
+          },
+          "contractSha256": "9b1450f8988104e3df0fe57ef39f1ccf1cfbdcbb024bb1588e24f28a882f51a5",
+          "placementSha256": "635cf75481166fdb4570a43ac232de05fed1a116487cc9743ff866fc7d963cf3",
+          "mountedImageSha256": "aa96bdc191d83804b14847b355e07c5f2e291f61cdf7b56f675fa1d810d1d1a5",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                896,
+                12,
+                1014
+              ],
+              "facing": "north"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": 896,
+              "feet": 9,
+              "z": 1009
+            },
+            "approachRoadEnd": {
+              "x": 896,
+              "feet": 9,
+              "z": 1009
+            },
+            "course": [
+              {
+                "x": 896,
+                "feet": 9,
+                "z": 1009
+              },
+              {
+                "x": 896.1,
+                "feet": 9,
+                "z": 1009
+              },
+              {
+                "x": 896.1,
+                "feet": 9,
+                "z": 1010
+              },
+              {
+                "x": 896.1,
+                "feet": 9,
+                "z": 1011
+              },
+              {
+                "x": 896.1,
+                "feet": 10,
+                "z": 1012
+              },
+              {
+                "x": 896.1,
+                "feet": 11,
+                "z": 1013
+              },
+              {
+                "x": 896.1,
+                "feet": 12,
+                "z": 1014
+              },
+              {
+                "x": 896,
+                "feet": 12,
+                "z": 1015
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 148,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "50a6844fa187afaac4937a75d08a28d6f2bb4cd58581c402447ab22c90dcd314"
+        },
+        "institutionRoad": {
+          "end": [
+            892,
+            10,
+            1009
+          ],
+          "counts": {},
+          "course": [
+            [
+              896,
+              9,
+              1009
+            ],
+            [
+              895,
+              9,
+              1009
+            ],
+            [
+              894,
+              10,
+              1009
+            ],
+            [
+              893,
+              10,
+              1009
+            ],
+            [
+              892,
+              10,
+              1009
+            ]
+          ],
+          "retainedStart": null
+        },
+        "pavedStageSha256": "50a6844fa187afaac4937a75d08a28d6f2bb4cd58581c402447ab22c90dcd314"
+      }
+    }
+  ],
+  "worldMilliseconds": 13059,
+  "sourcePlacementStage": {
+    "scope": {
+      "site": "civ:surface-v1:2131249359:-3:2",
+      "seed": 2131249359,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "archiveSha256": "4dc100488cbdfd7169abc75a1c03e174e3800720731569442472544f38a3a135",
+    "slot": "before"
+  },
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 46571
+}

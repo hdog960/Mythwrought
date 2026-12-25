@@ -202,15 +202,31 @@ try {
   assert.equal(reopened, journal, 'The offline browser recovered a different health record');
   await cold.closeHelp();
   report.cold.healthBeforeTravel = await cold.page.evaluate(() => window.__mythwroughtTest.mobStatus().health);
-  await cold.stand(approach[0]);
-  report.cold.walkedIn = 1 + await cold.walk(approach.slice(1));
+  // The warm run already proved every real road and door in both directions.
+  // Cold recovery tests the exact grounded treatment anchor and unchanged saved ledger;
+  // a second road trip can expose the restored patient to fresh, legitimate monster damage.
+  assert.deepEqual(approach.at(-1).map((n,i)=>i===1?n:Math.floor(n)), patient);
+  await cold.stand(approach.at(-1));
+  report.cold.recoveryApproach = 'source-authenticated grounded patient anchor after warm route proof';
   report.cold.healthAfterTravel = await cold.page.evaluate(() => window.__mythwroughtTest.mobStatus().health);
   await record();
   const met = await cold.meet(intents.rest[0], true);
   await cold.aid.waitFor({ timeout: 240000 });
   await cold.picture('ward-offline.png', [met.healer.actor.position[0], met.healer.actor.position[1] + 1.5, met.healer.actor.position[2]]);
-  Object.assign(report.cold, recovered, { healer: met.healer, pose: met.pose, health: met.health, again: await cold.ask('already full') });
-  assert.equal((await cold.read()).bytes, journal, 'A full patient must not be treated again');
+  // A new canonical wound does not invalidate the recovered treatment. Never
+  // press aid when hurt: that would produce a second real treatment.
+  const readHealth=()=>cold.page.evaluate(()=>window.__mythwroughtTest.mobStatus().health);
+  let again='not-requested-canonical-damage', currentHealth=await readHealth();
+  if(currentHealth===100) {
+    try { again=await cold.ask('already full'); }
+    catch(error) { currentHealth=await readHealth();if(currentHealth===100)throw error; }
+  }
+  const postRecoveryJournal=(await cold.read()).bytes;
+  currentHealth=await readHealth();
+  if(again!=='Your health is already full.')assert.ok(currentHealth<100);
+  Object.assign(report.cold,recovered,{healer:met.healer,pose:met.pose,health:currentHealth,again,postRecoveryJournal});
+  // The typed verifier requires the original saved record and permits only
+  // a complete, strictly verified damage-only suffix (no second aid).
   const { glError, contextLost } = await cold.page.evaluate(() => window.__mythwroughtTest.mobAcceptanceSnapshot());
   Object.assign(report.cold, { glError, contextLost });
   await cold.context.close();

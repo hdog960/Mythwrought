@@ -1,0 +1,425 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1417612859,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1417612859:6:-5",
+    "classification": "town",
+    "biome": "enchanted-forest",
+    "center": [
+      5125,
+      8,
+      -3559
+    ],
+    "radius": 30,
+    "minY": 5,
+    "maxY": 11,
+    "bearingSamples": 20,
+    "surfaceMaterials": [
+      3,
+      403,
+      405
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 70,
+  "terrainCenter": [
+    5116,
+    -3579
+  ],
+  "townInstitutionProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r4:healers-house:enchanted-forest:large:02",
+      "sourceVersion": "cae7cddeb2a687571ad25bffb3921a09cb043438c06f4871b1645b41b7d9afe2",
+      "role": "optional-institution",
+      "state": "native-placement",
+      "centers": 0,
+      "attempts": 0,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {},
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          5096,
+          10,
+          -3599
+        ],
+        "turns": 0,
+        "foundations": 0,
+        "stageSha256": "4e15068288e2228e01ae43ea0a90da1088b4390e27155df35a5c7795ac162cfd",
+        "mountedEntrances": [
+          {
+            "at": [
+              5115,
+              12,
+              -3598
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "kind": "waiting",
+              "entranceToRoom": 5,
+              "forward": 5,
+              "reverse": 5
+            },
+            {
+              "kind": "treatment",
+              "entranceToRoom": 36,
+              "forward": 36,
+              "reverse": 36
+            },
+            {
+              "kind": "recovery",
+              "entranceToRoom": 37,
+              "forward": 37,
+              "reverse": 37
+            },
+            {
+              "kind": "herbal-repository",
+              "entranceToRoom": 25,
+              "forward": 25,
+              "reverse": 25
+            },
+            {
+              "kind": "consultation",
+              "entranceToRoom": 20,
+              "forward": 20,
+              "reverse": 20
+            },
+            {
+              "kind": "isolation-ward",
+              "entranceToRoom": 21,
+              "forward": 21,
+              "reverse": 21
+            }
+          ],
+          "fixtures": [
+            {
+              "at": [
+                5119,
+                13,
+                -3597
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5119,
+                13,
+                -3594
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5121,
+                13,
+                -3592
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5124,
+                13,
+                -3589
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5125,
+                13,
+                -3586
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5125,
+                13,
+                -3583
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5125,
+                13,
+                -3580
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5126,
+                13,
+                -3578
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5130,
+                13,
+                -3577
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5132,
+                13,
+                -3574
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5133,
+                13,
+                -3571
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5116,
+                13,
+                -3569
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5132,
+                13,
+                -3568
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5112,
+                13,
+                -3566
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5111,
+                13,
+                -3565
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5104,
+                13,
+                -3564
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5123,
+                13,
+                -3564
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5125,
+                13,
+                -3563
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5115,
+                12,
+                -3581
+              ],
+              "id": 171
+            },
+            {
+              "at": [
+                5102,
+                12,
+                -3572
+              ],
+              "id": 172
+            }
+          ]
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:1417612859:6:-5",
+            "seed": 1417612859,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "town",
+          "plot": {
+            "canonicalId": "r4:healers-house:enchanted-forest:large:02",
+            "sourceVersion": "cae7cddeb2a687571ad25bffb3921a09cb043438c06f4871b1645b41b7d9afe2",
+            "origin": [
+              5096,
+              10,
+              -3599
+            ],
+            "turns": 0
+          },
+          "contractSha256": "9b1450f8988104e3df0fe57ef39f1ccf1cfbdcbb024bb1588e24f28a882f51a5",
+          "placementSha256": "4e15068288e2228e01ae43ea0a90da1088b4390e27155df35a5c7795ac162cfd",
+          "mountedImageSha256": "987f73b4f5deb9c23f4bd757d33ddb139bd09b603c4e8f7988259c93a1775127",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                5115,
+                12,
+                -3598
+              ],
+              "facing": "north"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": 5115,
+              "feet": 8,
+              "z": -3603
+            },
+            "approachRoadEnd": {
+              "x": 5115,
+              "feet": 8,
+              "z": -3603
+            },
+            "course": [
+              {
+                "x": 5115,
+                "feet": 8,
+                "z": -3603
+              },
+              {
+                "x": 5115.1,
+                "feet": 8,
+                "z": -3603
+              },
+              {
+                "x": 5115.1,
+                "feet": 8,
+                "z": -3602
+              },
+              {
+                "x": 5115.1,
+                "feet": 9,
+                "z": -3601
+              },
+              {
+                "x": 5115.1,
+                "feet": 10,
+                "z": -3600
+              },
+              {
+                "x": 5115.1,
+                "feet": 11,
+                "z": -3599
+              },
+              {
+                "x": 5115.1,
+                "feet": 12,
+                "z": -3598
+              },
+              {
+                "x": 5115,
+                "feet": 12,
+                "z": -3597
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 167,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "9c4e2a2112706cf36f497bf42542f8a248dc1e0a25489a0f75d0c097767275dc"
+        },
+        "institutionRoad": {
+          "end": [
+            5111,
+            9,
+            -3603
+          ],
+          "counts": {},
+          "course": [
+            [
+              5115,
+              8,
+              -3603
+            ],
+            [
+              5114,
+              9,
+              -3603
+            ],
+            [
+              5113,
+              9,
+              -3603
+            ],
+            [
+              5112,
+              9,
+              -3603
+            ],
+            [
+              5111,
+              9,
+              -3603
+            ]
+          ],
+          "retainedStart": null
+        },
+        "pavedStageSha256": "9c4e2a2112706cf36f497bf42542f8a248dc1e0a25489a0f75d0c097767275dc"
+      }
+    }
+  ],
+  "worldMilliseconds": 4200,
+  "sourcePlacementStage": {
+    "scope": {
+      "site": "civ:surface-v1:1417612859:6:-5",
+      "seed": 1417612859,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "archiveSha256": "1f77f15f79e3de600d433a4e806497610c4f6272d8592183d4659423aaf1c33c",
+    "slot": "before"
+  },
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 30232
+}

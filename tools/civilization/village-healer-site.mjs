@@ -124,6 +124,28 @@ export function receiveVillageHealerSite(bytes, { pairSha256, placementContract 
     healerId: [scope.site, key, occupation].join(':'), pair, admitted: false, grantsAuthority: false });
 }
 
+/** Additional legitimate damage may occur after successful treatment, including
+ * during the return trip or after reopening. It must never masquerade as aid,
+ * erase the treatment record, or change the authoritative health chain. */
+export function verifyHealerDamageSuffix(rows, health, lastRevision) {
+  assert.ok(Array.isArray(rows) && rows.length % 3 === 0);
+  let healthRevision = null;
+  for (let i=0;i<rows.length;i+=3) {
+    const [reserve,event,clear]=rows.slice(i,i+3);
+    assert.deepEqual([reserve.request.source,event.request.source,clear.request.source],['health:reserve','health:event','health:clear']);
+    assert.deepEqual([reserve.revision,event.revision,clear.revision],[lastRevision+1,lastRevision+2,lastRevision+3]);
+    assert.deepEqual([reserve.request.expectedRevision,event.request.expectedRevision,clear.request.expectedRevision],[lastRevision,lastRevision+1,lastRevision+2]);
+    assert.ok([reserve,event,clear].every(r=>r.request.actorId==='ordinary-player'));
+    const a=JSON.parse(reserve.outcome),b=JSON.parse(event.outcome),c=JSON.parse(clear.outcome),w=JSON.parse(event.request.evidence);
+    assert.deepEqual([a.kind,b.kind,c.kind,w.kind],['health-reservation','damage','health-clearance','damage']);
+    assert.deepEqual(a.pending.request,event.request);assert.deepEqual(c.pending.request,event.request);
+    assert.ok(Number.isFinite(w.amount)&&w.amount>0&&typeof w.source==='string'&&w.source.length>0);
+    assert.deepEqual([b.healthBefore,b.healthAfter,b.healthMax,b.down],[health,Math.max(0,health-w.amount),100,false]);
+    assert.ok(b.healthAfter>0&&typeof b.healthRevision==='string');
+    health=b.healthAfter;healthRevision=b.healthRevision;lastRevision=clear.revision;
+  }
+  return {health,healthRevision,lastRevision};
+}
 /** Check one installed treatment report and its raw health record against an authenticated Village site. */
 export function verifyVillageHealerTreatment({ report, journal, received }) {
   const { scope, plot, source, placementSha256, pavedStageSha256, pairSha256, patient, station, waiting, healerId, approach } = received, { warm, cold } = report;
@@ -152,26 +174,45 @@ export function verifyVillageHealerTreatment({ report, journal, received }) {
   assert.equal(sha(journal), warm.journalSha256, 'The report must match its raw health record');
   const { scope: owner, receipts, state: encoded } = JSON.parse(journal), state = JSON.parse(encoded);
   assert.deepEqual(JSON.parse(owner), villageHealerHealthRecord(scope, source.biome, healerSettlementFor(source)), 'The health record belongs to a different world or ward');
-  const hits = (receipts.length - 2) / 3, sources = receipts.map(({ request }) => request.source);
+  const aidIndex=receipts.findIndex(({request})=>request.source===villageHealerAidSource);
+  assert.ok(aidIndex>0&&receipts.filter(({request})=>request.source===villageHealerAidSource).length===1);
+  const hits=(aidIndex-1)/3,sources=receipts.slice(0,aidIndex+1).map(({request})=>request.source);
   assert.ok(Number.isInteger(hits) && hits > 0, 'A real wound must come before the treatment');
   assert.deepEqual(sources, [namespace + ':initialize-health', ...Array(hits).fill(['health:reserve', 'health:event', 'health:clear']).flat(), villageHealerAidSource],
     'Only real hits and exactly one treatment');
   let health = 100;
-  for (const { request, outcome } of receipts.filter(row => row.request.source === 'health:event')) {
+  for (const { request, outcome } of receipts.slice(0,aidIndex).filter(row => row.request.source === 'health:event')) {
     const wound = JSON.parse(request.evidence), result = JSON.parse(outcome);
     assert.deepEqual([wound.kind, wound.amount, wound.source, result.kind, result.healthBefore, result.healthAfter], ['damage', 7, warm.goblin, 'damage', health, health - 7],
       'Every wound must be a seven-point hit from the same stock goblin');
     health -= 7;
   }
-  const { request, outcome } = receipts.at(-1), healed = JSON.parse(outcome), { sourceRevision, ...treatment } = JSON.parse(request.evidence);
+  const { request, outcome } = receipts[aidIndex], healed = JSON.parse(outcome), { sourceRevision, ...treatment } = JSON.parse(request.evidence);
   assert.deepEqual([healed.kind, healed.healthBefore, healed.healthAfter], ['heal', health, 100], 'The treatment must restore full health');
   assert.ok(Number.isSafeInteger(sourceRevision));
   assert.deepEqual(treatment, { clinic: source.canonicalId, sourceVersion: source.sourceVersion, healerId, registrationRevision: 1, placement: placementSha256, point: patient },
     'The treatment must come from this healer, at this site, beside this patient');
-  assert.deepEqual([state.settlement, state.health.health, state.healthPending], [scope.site, 100, null]);
+  const savedDamage=verifyHealerDamageSuffix(receipts.slice(aidIndex+1),100,receipts[aidIndex].revision);
+  assert.deepEqual([state.settlement,state.health.health,state.healthPending],[scope.site,savedDamage.health,null]);
+  assert.equal(state.health.healthRevision,savedDamage.healthRevision??healed.healthRevision);
   const full = 'Your health is already full.';
-  assert.deepEqual([warm.aid, warm.again, cold.again, warm.health, cold.health], [displayName + ' restored ' + (100 - health) + ' health.', full, full, 100, 100],
+  assert.deepEqual([warm.aid,warm.again,warm.health],[displayName+' restored '+(100-health)+' health.',full,100],
     'The game must report one treatment, then refuse a healthy patient');
+  if(cold.again===full) {
+    assert.equal(cold.health,100);
+    assert.equal(savedDamage.health,100,'A damaged saved patient cannot be silently restored to full');
+    if(cold.postRecoveryJournal!==undefined)assert.equal(cold.postRecoveryJournal,journal);
+  } else {
+    assert.equal(cold.again,'not-requested-canonical-damage');
+    assert.equal(typeof cold.postRecoveryJournal,'string');
+    const reopened=JSON.parse(cold.postRecoveryJournal),reopenedState=JSON.parse(reopened.state);
+    assert.equal(reopened.scope,owner);
+    assert.deepEqual(reopened.receipts.slice(0,receipts.length),receipts);
+    const extra=verifyHealerDamageSuffix(reopened.receipts.slice(receipts.length),savedDamage.health,receipts.at(-1).revision);
+    assert.ok(extra.health<100);
+    assert.deepEqual([reopenedState.settlement,reopenedState.health.health,reopenedState.healthPending,cold.health],[scope.site,extra.health,null,extra.health]);
+    assert.equal(reopenedState.health.healthRevision,extra.healthRevision??state.health.healthRevision);
+  }
 
   assert.equal(report.saved, 'World edits verified and saved', 'The normal Settings Save must confirm');
   assert.equal(report.originClosed, 'ECONNREFUSED', 'The second browser must start with the origin stopped');
