@@ -2,43 +2,43 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 446,
+  "priorProductionVersions": 447,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r3:watchtower:desert:large:1",
-      "sourceVersion": "f5e0bdbabbb09bbaa475fac509b94c4727d274f31486739d88aa178c8e2feda1",
+      "canonicalId": "r3:watchtower:mountain:large:1",
+      "sourceVersion": "222c7e43698583b06cccb7cddf0b3485dfe0671a2756d6ec97a8857c097fd261",
       "role": "watchtower-lookout",
-      "placementContractSha256": "8a4d3ef0ff5a33f30183378ddaf40c73c90168abf4368801c9dafa2bb50a8fb7",
-      "prefabDependenciesSha256": "aa37029ccc874569b1f1483c856875eff5af4d6c3957348fffabb661f2465112",
+      "placementContractSha256": "5b31060449a0c7deb2c3b3ec18b5fbb751cc2a6818b9cf7393f3dc7d593f9ee2",
+      "prefabDependenciesSha256": "7a1a7a242b2cf71ecd9dd095cf6836b85a58bdb73cd47b40fd92862f959217c7",
       "source": {
         "path": "src/building-pool/roadmap-3b/legacy-watchtowers.mjs",
         "blob": "2d4e1c7161072717009023cda132208bc9ea2234"
       },
-      "biome": "desert",
+      "biome": "mountain",
       "classes": [
         "town"
       ],
-      "native": "sha256:23835f8c857cb2956e2161a816430c32f41ad18a4c8402be028ac12d215305fe#r3:watchtower:desert:large:1",
-      "originalVisual": "sha256:23835f8c857cb2956e2161a816430c32f41ad18a4c8402be028ac12d215305fe#r3:watchtower:desert:large:1",
-      "functional": "sha256:600c885b144f6cb58cffdc3e007a7d9ec7f0943e8df1d790a2e3d46bd62d47e3#r3:watchtower:desert:large:1",
-      "placementReceipt": "sha256:1d9a469c2bfae7b170967ba45de4773124f33af97103f211a8f1a99e454e11bd#r3:watchtower:desert:large:1",
-      "prefabQualificationReceiptSha256": "008b1a421d70659f3effba6479dc0e5c27c99f34c9c8adaff472a59e4d3cdc95",
+      "native": "sha256:fbb991347c95c4a1aeebe6c7f1a3d6007ae3e2e752e85bd77f29f72b7cf5fdbd#r3:watchtower:mountain:large:1",
+      "originalVisual": "sha256:fbb991347c95c4a1aeebe6c7f1a3d6007ae3e2e752e85bd77f29f72b7cf5fdbd#r3:watchtower:mountain:large:1",
+      "functional": "sha256:914e27ec859977f9328a4b032f3e8730f8fdf549bff48fd2b31e4c39572e9edf#r3:watchtower:mountain:large:1",
+      "placementReceipt": "sha256:62f753ea72f349cf1c1ca2d91fff9965af2401f287c48e90eb1d51d0706c7a08#r3:watchtower:mountain:large:1",
+      "prefabQualificationReceiptSha256": "387ad60b5a214b12e56cfa0e8e4c3654f570e9bc781e9e61703fe3912dc0fe92",
       "siteQualificationReceiptsSha256": [
-        "1d9a469c2bfae7b170967ba45de4773124f33af97103f211a8f1a99e454e11bd",
-        "68c145a309c006c687de2f9bcab27fa978affb64cfb0d2cc8540f57a91390850"
+        "62f753ea72f349cf1c1ca2d91fff9965af2401f287c48e90eb1d51d0706c7a08",
+        "90a7009866e81604a447db06426d4140beade3c5e87c9dd387c563ae104daab1"
       ],
       "staffedJobEvidenceSha256": [
-        "600c885b144f6cb58cffdc3e007a7d9ec7f0943e8df1d790a2e3d46bd62d47e3",
-        "fdbf0d7eb893fe78e19871b89a25ac8559e161e91fd3efb5a9c9da080a542724",
-        "25e17884c3463ffcdd4029fa4880632098415e7bdf6fd6cc108e48847959c22f",
-        "49088c9cee7e60249697a9fbbd2194323b7696fa9457e4f013c8710120dd2d4c",
-        "9b81dc5c4e4de2c8a263620ce47083abe827d66c7452236b136ec9c75cd3c643",
-        "0e99a7fb7804186ef77e27f76167b047b1b5fa6c9b001f0661d7b5d2573664f3",
-        "b334c14b4e4b92362d446a4a01327771101382db5823f6aadf500774ff17502a",
-        "25e17884c3463ffcdd4029fa4880632098415e7bdf6fd6cc108e48847959c22f",
-        "72330ad3a8aec7f90499f4cb2ec9502815405bef87a804d314a9409449695bcd",
-        "43ac33ade9b986b73d5a37f143b70726c5e6747808df0246f53467a56815d168"
+        "914e27ec859977f9328a4b032f3e8730f8fdf549bff48fd2b31e4c39572e9edf",
+        "aebb343e08c588e5ac83e755a8a56316924eb58c115480a5baa1dca53d3cd373",
+        "affa143a89930e4d3b1747ab12c813f6deb5abbfd3cbe5df665614a9c119c843",
+        "909431c4bd09a576ec430932b31870044e89e68fe98da50ee19ff9dae5823aca",
+        "9e75aa55efa9951709d79083678f5c969f6cb3b163909daf87a9131c385b2886",
+        "26556c73750c0e7833c27ef13faf3aac4eb00a492e6d99b0cbeba7f13ed5c69d",
+        "67035200c6039a312fa46fb504a12198088957d6fa31a3ffc014058181388d55",
+        "affa143a89930e4d3b1747ab12c813f6deb5abbfd3cbe5df665614a9c119c843",
+        "9e46927c1a440c098778f6beb81c2ff74d0d3fe21f460ff654251a7bddef6813",
+        "e7525c7092d51b2b942aa8a58a12d997abfa88e5a5bba9264a2e4e6aeed0290e"
       ]
     }
   ]
