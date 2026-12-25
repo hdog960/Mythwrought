@@ -3,7 +3,7 @@ const workerUrl=new URL(self.location.href);
 const staging=['localhost','127.0.0.1'].includes(workerUrl.hostname)&&
   workerUrl.searchParams.get('nonblock-staging')==='1';
 const CACHE_PREFIX='mythwrought-nonblock-stage-shell-';
-const STAGE_VERSION='20261224-v1562371';
+const STAGE_VERSION='20261224-v1562372';
 const STAGE_PREVIOUS_VERSION='20261224-v1562210';
 const SITE_RELEASE='20261225-alpha-dunebridle-stable-catalog-a';
 const CACHE_NAME=CACHE_PREFIX+STAGE_VERSION;
