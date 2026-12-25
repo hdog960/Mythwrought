@@ -1,0 +1,196 @@
+{
+  "schema": "mythwrought.pixel.autonomous-healer-job.v1",
+  "id": "r4:healers-house:snow:large:01",
+  "version": "1803f17b28987db111f936ea855cbef4c142e2ee8f0588413e7cf4b9120d8915",
+  "key": "snowlarge01",
+  "head": "e0650d0933423b118ba8c379758d7d91abe6dd88",
+  "startedUTC": "2026-12-25T00:16:51.383Z",
+  "steps": [
+    {
+      "siteId": "S1",
+      "status": 0,
+      "ms": 15354
+    },
+    {
+      "siteId": "S2",
+      "status": 0,
+      "ms": 10960
+    }
+  ],
+  "admitted": false,
+  "independentPixelCredit": true,
+  "status": "autonomous-job-verified-awaiting-owner-review",
+  "model": {
+    "name": "mythwrought-local-qwen:9b-16k",
+    "answer": {
+      "source": "r4:healers-house:snow:large:01",
+      "version": "1803f17b28987db111f936ea855cbef4c142e2ee8f0588413e7cf4b9120d8915",
+      "waitingRoom": "waiting-2",
+      "treatmentRoom": "treatment-0",
+      "patient": [
+        8,
+        2,
+        12
+      ],
+      "siteOrder": [
+        "S1",
+        "S2"
+      ]
+    },
+    "card": {
+      "source": "r4:healers-house:snow:large:01",
+      "version": "1803f17b28987db111f936ea855cbef4c142e2ee8f0588413e7cf4b9120d8915",
+      "waitingRoom": "waiting-2",
+      "treatmentRoom": "treatment-0",
+      "patient": [
+        8,
+        2,
+        12
+      ],
+      "course": [
+        [
+          16.5,
+          2,
+          5.5
+        ],
+        [
+          16.5,
+          2,
+          6.5
+        ],
+        [
+          16.5,
+          2,
+          7.5
+        ],
+        [
+          16.5,
+          2,
+          8.5
+        ],
+        [
+          16.5,
+          2,
+          9.5
+        ],
+        [
+          15.5,
+          2,
+          9.5
+        ],
+        [
+          14.5,
+          2,
+          9.5
+        ],
+        [
+          13.5,
+          2,
+          9.5
+        ],
+        [
+          12.5,
+          2,
+          9.5
+        ],
+        [
+          11.5,
+          2,
+          9.5
+        ],
+        [
+          11.5,
+          2,
+          10.5
+        ],
+        [
+          11.5,
+          2,
+          11.5
+        ],
+        [
+          11.5,
+          2,
+          12.5
+        ],
+        [
+          10.5,
+          2,
+          12.5
+        ],
+        [
+          9.5,
+          2,
+          12.5
+        ],
+        [
+          8.5,
+          2,
+          12.5
+        ],
+        [
+          7.5,
+          2,
+          12.5
+        ]
+      ],
+      "sites": [
+        {
+          "id": "S1",
+          "seed": 167826651,
+          "region": [
+            -8,
+            -7
+          ],
+          "center": [
+            -5693,
+            -5027
+          ]
+        },
+        {
+          "id": "S2",
+          "seed": 1417612859,
+          "region": [
+            2,
+            -10
+          ],
+          "center": [
+            1942,
+            -7276
+          ]
+        }
+      ]
+    }
+  },
+  "native": {
+    "native": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/snowlarge01-healer-4201-S2.json",
+    "pairPath": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/snowlarge01-healer-4201-pair.json",
+    "pin": "7953442f90a9dd9ed2cfb672321d12b39d232d5b23bb1b58d53fd174cd8c799b",
+    "scope": {
+      "site": "civ:surface-v1:1417612859:2:-10",
+      "seed": 1417612859,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "rowPath": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/snowlarge01-healer-4201-row.json"
+  },
+  "handoff": {
+    "schema": "mythwrought.resume-handoff.v1",
+    "kind": "healer-job",
+    "id": "r4:healers-house:snow:large:01",
+    "version": "1803f17b28987db111f936ea855cbef4c142e2ee8f0588413e7cf4b9120d8915",
+    "site": "civ:surface-v1:1417612859:2:-10",
+    "seed": 1417612859,
+    "pair": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/snowlarge01-healer-4201-pair.json",
+    "pairPin": "7953442f90a9dd9ed2cfb672321d12b39d232d5b23bb1b58d53fd174cd8c799b",
+    "route": "D:/Mythwrought-Local-Workforce-DOT/pixel-mountain01-stage/snowlarge01-healer-4201-row.json",
+    "runtime": "D:/Mythwrought-Local-Workforce-DOT/snowlarge01-healer-4201-stage",
+    "out": "D:/Mythwrought-Local-Workforce-DOT/snowlarge01-healer-4201-stage/PJ4201",
+    "manifest": "D:/Mythwrought-Local-Workforce-DOT/snowlarge01-healer-4201-stage/nonblock-stage-assets.json",
+    "seal": "83a2fcd35623cc351af8471540fb4b95b01b46fd2d2b750fcf0ae66c8a5f4e66",
+    "firstDispatch": null,
+    "next": "autonomous exact healer job, independent owner review only"
+  },
+  "completedUTC": "2026-12-25T00:18:35.733Z",
+  "reportSha256": "7b475eb5e6ed97e687d3685b9d5cf2c2ffc09b6aae0e41f692ccb385f11a601d",
+  "journalSha256": "ac46ee8b990452be61da8fe38304aca08742144b68f79e1af309ccc195bade63"
+}
