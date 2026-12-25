@@ -289,6 +289,14 @@ export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, 
     return {vertices:furniture?combineTerrainVertices(combined,furniture):combined};
   }
   const roofAndTerrain = roof ? combinePack3ChunkMesh(original, roof, cx, cz, section) : original;
+  // Dense ordinary ground can exceed the unchanged per-upload ceiling even without
+  // authored indexed roofs. Reuse the existing exact rebased triangle ranges;
+  // never omit foliage, materials, fittings, or any source triangles.
+  if(section===0&&reuseSurfaceSource){
+    const parts=[roofAndTerrain,fittings,furniture].filter(part=>part?.length);
+    if(parts.reduce((bytes,part)=>bytes+part.byteLength,0)>MAX_CHUNK_UPLOAD_BYTES)
+      return indexSurfaceRanges(parts,null);
+  }
   const combined = combineTerrainVertices(roofAndTerrain, fittings);
   return { vertices: furniture ? combineTerrainVertices(combined, furniture) : combined };
 }
