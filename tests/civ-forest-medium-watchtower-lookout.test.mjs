@@ -177,7 +177,7 @@ test('the lookout climbs to the lookout, holds each post, and resumes after Save
 
 test('only an ordinary Town with the exact Forest medium candidate row opens the lookout', async () => {
   assert.deepEqual([settlementClassForSite(site), settlementClassForSite(villageSite)], ['town', 'village']);
-  assert.deepEqual(watchtowerLookoutIds, [desertSmallWatchtowerLookoutSource.canonicalId, 'r3:watchtower:snow:small:1', 'r3:watchtower:enchanted-forest:small:1', 'r3:watchtower:mountain:small:1', 'r3:watchtower:desert:medium:1', 'r3:watchtower:snow:medium:1', source.canonicalId, 'r3:watchtower:mountain:medium:1']);
+  assert.deepEqual(watchtowerLookoutIds, [desertSmallWatchtowerLookoutSource.canonicalId, 'r3:watchtower:snow:small:1', 'r3:watchtower:enchanted-forest:small:1', 'r3:watchtower:mountain:small:1', 'r3:watchtower:desert:medium:1', 'r3:watchtower:snow:medium:1', source.canonicalId, 'r3:watchtower:mountain:medium:1', 'r3:watchtower:desert:large:1']);
   const ports = { isCurrent: () => true, getWorld() { throw Error('world read past the gate'); } };
   for (const [plots, entry, at] of [
     [[{ ...plot, sourceVersion: '0'.repeat(64) }], { ...candidate, sourceVersion: '0'.repeat(64) }, scope],
