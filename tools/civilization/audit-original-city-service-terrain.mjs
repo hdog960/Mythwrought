@@ -814,7 +814,7 @@ for (const canonicalId of ids) {
         const ground=bearing(cx,cz);
         if(!ground||ground.water)continue;
         const x0=cx-Math.floor(w/2),z0=cz-Math.floor(d/2);
-        const selection=chooseInstitutionHillBase(terrain,{x:x0,z:z0,width:w,depth:d,preferredBaseY:ground.topY+1,permitSparse:["snow","enchanted-forest","temperate","mountain"].includes(site.biome)});
+        const selection=chooseInstitutionHillBase(terrain,{x:x0,z:z0,width:w,depth:d,preferredBaseY:ground.topY+1,permitSparse:supportsOrdinaryInstitutionHillBiome(site.biome)});
         if(!selection){institutionHillRefusals.push({pose:{origin:[x0,ground.topY+1,z0],turns},reason:'no-authorized-bearing-base'});continue;}
         const pose={origin:[x0,selection.baseY,z0],turns};
         console.log(JSON.stringify({institutionHillHeightPick:{pose,selection}}));

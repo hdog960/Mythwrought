@@ -28,12 +28,12 @@ export function ordinaryInstitutionHillCenters(anchor,centers,{outsideSearch=()=
  const [x,y,z]=anchor,offsets=[[-16,0],[16,0],[0,-16],[0,16],[-16,-16],[-16,16],[16,-16],[16,16],[-28,0],[28,0],[0,-28],[0,28]];
  const seen=new Set(),out=[];for(const c of [anchor,...centers.slice(0,2),...offsets.map(([dx,dz])=>[x+dx,y,z+dz])]){if(!Array.isArray(c)||c.length!==3||!c.every(Number.isSafeInteger)||outsideSearch(c[0],c[2]))continue;const k=c[0]+','+c[2];if(seen.has(k))continue;seen.add(k);out.push(c);}return out;
 }
-export const supportsOrdinaryInstitutionHillBiome=biome=>['enchanted-forest','mountain','temperate','snow'].includes(biome);
+export const supportsOrdinaryInstitutionHillBiome=biome=>['desert','enchanted-forest','mountain','temperate','snow'].includes(biome);
 // Town hill preparation uses the same source-bound, single-site terrain contract.
-// Only exact Alpha large institutions are admitted; Town eligibility never grants a City, merchant or unrelated source.
+// Exact Alpha large institutions and the authenticated Desert Town school are allowed; no City or unrelated source.
 export function supportsOrdinaryInstitutionHillSite(site,contract){
  if(site?.classification==='village')return true;
- return site?.classification==='town'&&/^r4:(?:civic-hall|schoolhouse|library|healers-house):[^:]+:large:\d+$/.test(contract?.canonicalId??'')&&allowsNewAlphaBuilding(contract);
+ return site?.classification==='town'&&Boolean(contract)&&allowsNewAlphaBuilding(contract)&&(/^r4:(?:civic-hall|schoolhouse|library|healers-house):[^:]+:large:\d+$/.test(contract?.canonicalId??'')||(site.biome==='desert'&&contract?.canonicalId==='r4:schoolhouse:desert:medium:02'&&contract?.sourceVersion==='12bb9525eff083b537f219cbc92bcce9f1a4dbdc4203da03c5e49ef0b63832a5'));
 }
 export const isOrdinaryInstitutionHillTreeContact=(world,biome,x,y,z)=>biome==='snow'?
  [BLOCK.WOOD,G.coldNeedles,G.snowyNeedles,369,370,371,372,G.aetherBark,271,273,274,281,283,306].includes(world.get(x,y,z)):biome==='temperate'?
