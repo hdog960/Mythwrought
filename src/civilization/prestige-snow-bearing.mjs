@@ -55,7 +55,9 @@ export function inspectPrestigeSnowBearing(world,site,x,z,{reservedAt,cutAt,city
 
 // Aggregate actual blocking contacts; never delete trees merely because a nearby
 // column was scouted. Re-run fresh source inspection for each new contact group.
-export function planSnowTreeClearance(world,site,{probes,reservedAt,maxTrees=50,maxCells=40960,cityService=false}={}){
+// A wide real footprint can have hundreds of authenticated contacts. Scale the
+// group count with those contacts; the existing cell/edit and ownership limits remain.
+export function planSnowTreeClearance(world,site,{probes,reservedAt,maxTrees=Math.min(500,Math.max(50,probes?.length??0)),maxCells=40960,cityService=false}={}){
  if(!Array.isArray(probes)||!probes.length||typeof reservedAt!=='function'||probes.some(p=>!Array.isArray(p)||p.length!==3||!p.every(Number.isSafeInteger)))return {ok:false,reason:'invalid-snow-tree-contacts'};
  const groups=new Map(),cells=new Map();
  for(const at of probes){
