@@ -1,0 +1,70 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1417612859,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1417612859:-3:3",
+    "classification": "village",
+    "biome": "temperate",
+    "center": [
+      -1854,
+      6,
+      2731
+    ],
+    "radius": 16,
+    "minY": 1,
+    "maxY": 6,
+    "bearingSamples": 24,
+    "surfaceMaterials": [
+      1,
+      3
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 90,
+  "villageModuleProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r3:gatehouse:temperate:small:2",
+      "sourceVersion": "5590539233b02e012a3b837d0f30c5aabdef18937d80006814365f2740ef09ca",
+      "role": "gatehouse-guard",
+      "state": "exception",
+      "centers": 11,
+      "attempts": 2366,
+      "indexedRefusals": 1934,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "entrance": 78,
+        "road": 166,
+        "plot-surface": 1443,
+        "foundation-depth": 454,
+        "surface-rise": 188,
+        "unconnected-plot": 1,
+        "same-gatehouse-street-neighborhood": 20,
+        "already-tested-pose": 16
+      },
+      "mountedRefusals": [
+        {
+          "origin": [
+            -1866,
+            8,
+            2694
+          ],
+          "turns": 0,
+          "type": "Error",
+          "reason": "Gatehouse street network refused: gatehouse-street-network-no-connection"
+        }
+      ]
+    }
+  ],
+  "worldMilliseconds": 5295,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 30257
+}

@@ -637,7 +637,7 @@ for (const canonicalId of ids) {
     console.log(JSON.stringify(results.at(-1)));
     continue;
   }
-  const promising = [], seenPlots = new Set(), refusals = {};
+  const promising = [], gatehouseFallback = [], seenPlots = new Set(), refusals = {};
   const hearth = buildingOverlay?.(blueprint);
   const construction = hearth ?? institution?.overlay;
   const tradeOwnsVoxels = !construction && !moduleCells && !isOriginalMountainMarket(canonicalId) &&
@@ -791,6 +791,8 @@ for (const canonicalId of ids) {
         if (seenPlots.has(key)) return 'already-tested-pose';
         seenPlots.add(key);
         if (priorRefusals.has(key)) return 'retained-public-approach-refusal';
+        // A gatehouse can fail only after its two road exits are joined. Do not spend all four real mounts on adjacent copies of the same parcel.
+        if(role==='gatehouse-guard'&&promising.some(p=>Math.hypot(p.plan.origin[0]-candidate.plan.origin[0],p.plan.origin[2]-candidate.plan.origin[2])<12)){if(gatehouseFallback.length<4)gatehouseFallback.push(candidate);return 'deferred-gatehouse-street-neighborhood';}
         promising.push(candidate);
         return retained || general&&storeRetry ? true : promising.length === 4;
       },
@@ -804,6 +806,8 @@ for (const canonicalId of ids) {
     impossibleFootings += step.value.footingAdaptationScreened ?? 0;
     for (const [reason, count] of Object.entries(step.value.refusals)) refusals[reason] = (refusals[reason] ?? 0) + count;
   }
+  // Close shifts remain valid fallback candidates if the wider survey found fewer than four diverse poses.
+  if(role==='gatehouse-guard')promising.push(...gatehouseFallback.slice(0,Math.max(0,4-promising.length)));
   const mountedRefusals = [];
   const institutionHillRefusals = [], hillProofs = new WeakMap();let merchantHillMeasurement;
   const exactStableHill=Boolean(scopedService?.shelter?.liveCoverage&&blueprint.category==='stable'&&supportsOrdinaryInstitutionHillSite(site,contract));
@@ -1100,7 +1104,8 @@ for (const canonicalId of ids) {
           placementEvidence.pavedStageSha256 = createHash('sha256').update(scopedRoad.record).digest('hex');
           if (capturedApproach && consecutiveVillageRoadStages(stage.record, scopedRoad.record, stage.scope))
             capturedApproach.publicApproachCourse.companionPavingSha256 = placementEvidence.pavedStageSha256;
-        } else placementEvidence.pavingRefusal = scopedRoad.state;
+        } else if(moduleProbe&&role==='gatehouse-guard') throw Error('Gatehouse street network refused: '+scopedRoad.state);
+        else placementEvidence.pavingRefusal = scopedRoad.state;
       }
       await writeFile(artifact + '.stage.json', stage.record, { flag: 'wx' });
       accepted = placementEvidence;

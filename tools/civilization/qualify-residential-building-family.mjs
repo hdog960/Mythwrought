@@ -437,22 +437,25 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
       } else {
         try {
           result.workday = verifyAuthoredHearthWorkday(cold, blueprint, plan, overlay, doorSource);
+          // Workday routes are measured in rotated world offsets. The receiver expects original continuous source coordinates.
+          const [sourceWidth,,sourceDepth]=original.dimensions;
+          const sourceRoute=result.workday?.route?.map(([x,y,z])=>turns===1?[z,y,sourceDepth-x]:turns===2?[sourceWidth-x,y,sourceDepth-z]:turns===3?[sourceWidth-z,y,x]:[x,y,z]);
           const policy = [...originalForestBathhouses, ...originalFiberBarns, originalScreeledgeBath].find(contract =>
             contract.canonicalId === canonicalId && contract.sourceVersion === sourceVersion);
           if (policy) {
             const row = result.workday;
-            assert.deepEqual([policy.publicCell, policy.routeOffset], [row?.visitor.cell, row?.route]);
+            assert.deepEqual([policy.publicCell, policy.routeOffset], [row?.visitor.cell, sourceRoute]);
             assert.equal(inspectVillageWorkplaces(cold, [{ ...plan, canonicalId }], [policy]).length, 1,
               'The original service rooms failed live workplace verification');
             row.liveCoverage = true;
           }
           if (result.workday?.derivedFromOriginalRooms) {
-            const { activity, appearance, occupation, visitor, route } = result.workday;
+            const { activity, appearance, occupation, visitor } = result.workday;
             const [x, , z] = original.dimensions;
             const binding = { key: canonicalId.replaceAll(':', '-'), canonicalId, sourceVersion, turns,
               extents: { x, z }, building: blueprint.title,
               displayName: blueprint.title + (occupation === 'barn-worker' ? ' Barn Worker' : ' Bath Attendant'),
-              occupation, appearance, routeOffset: route, publicCell: visitor.cell, floor: visitor.floor,
+              occupation, appearance, routeOffset: sourceRoute, publicCell: visitor.cell, floor: visitor.floor,
               publicShift: 0, intents: derivedWorkdayIntents[activity] ?? derivedWorkdayIntents[occupation] };
             assert.equal(inspectVillageWorkplaces(cold, [{ ...plan, canonicalId }], [binding]).length, 1,
               'The derived room binding failed the existing physical workplace owner');

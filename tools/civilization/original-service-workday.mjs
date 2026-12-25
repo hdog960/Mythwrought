@@ -273,6 +273,12 @@ function deriveMountainBarnRoles(blueprint) {
 }
 
 function deriveForestBathRoles(blueprint) {
+  if(blueprint.id==='r1:bathhouse:enchanted-forest:large:002'&&blueprint.biome==='enchanted-forest'&&blueprint.category==='bathhouse'){
+    const staff='changing',visitor='east-bath';
+    const fitted=(room,asset,purpose,at)=>{const r=blueprint.rooms.find(c=>c.id===room);return r&&at.every((n,i)=>n>=r.min[i]&&n<r.max[i])&&blueprint.placements.filter(c=>c.role==='furnishing'&&c.asset===asset&&c.purpose===purpose&&c.at.join()===at.join()).length===1;};
+    const passage=(from,to)=>blueprint.portals.filter(p=>p.from===from&&p.to===to&&p.passable).length===1;
+    return passage('outside','reception')&&passage('reception',staff)&&passage('reception','gallery')&&passage('gallery',visitor)&&fitted(staff,'pack4:057','changing linen chest',[38,1,4])&&fitted(visitor,'pack4:058','therapy bench',[36,1,24])?{visitor,staff,occupation:'bath-attendant'}:undefined;
+  }
   if (blueprint.biome !== 'enchanted-forest' || blueprint.category !== 'bathhouse') return undefined;
   const baths = blueprint.rooms.filter(({ id }) => /(?:^|-)bath$/.test(id));
   const changingRooms = blueprint.rooms.filter(({ id }) => /(?:^|-)cloakroom$/.test(id));
