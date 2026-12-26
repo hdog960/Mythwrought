@@ -1,0 +1,557 @@
+{
+  "method": "Read-only archive verification against current stock checks. No gameplay, save writes, admission or workday generation.",
+  "alphaSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+  "stock": {
+    "src/civilization/alpha-building-scope.mjs": "bae6952836916fbe23a0f18c5a8a4a251c4ee06155a474a690bae551e6c21202",
+    "src/civilization/small-barracks-sources.mjs": "b87e71b7df57904bcfc7dbbae0d82a27a3089cf1062820727fffadfcbfa99f07",
+    "src/civilization/barracks-guard-post.mjs": "db6db5d9fa76240dea2ad7d6ad74cb29526af941b17ff4a11eb3fea5142d86b2",
+    "src/civilization/workplace-citizen.mjs": "0a2ec828f37c3f5712ca18eefee4715e405a00b80a10e81a04d82afb31f06220",
+    "src/persistence.mjs": "2c967bab8d2e86b5874d6077c0bc88755b5046baef0709377d443628a5d5578e",
+    "src/civilization/placement-stage.mjs": "aaa90baf5331d57dbaf60796815ae6ff52347ec2d78dde023941caa6e970ecde",
+    "src/civilization/village-road.mjs": "7b777d2fe7e05fbb005ccd1d35f3920c4aa50326325b7640b71795d8e8f43784",
+    "src/builder-assets/manual14-expanded-documents.mjs": "9bf17e5fb357cc92e2d903ae406707f5571c0c1736f2974508b300a2b77da0cb",
+    "tools/civilization/read-tracked-pool-receipt.mjs": "af5e5d996190bbfd1d4286c757913b7e8a0f1b40056a957f5315b3ee94fb0307",
+    "tests/helpers/civ-prestige-cold-custody.mjs": "8bd10620329989962117dcb459a355b230b105ddbdbad72e6a08341c424321c8"
+  },
+  "archives": [
+    {
+      "name": "Defense09-01-Desert.zip",
+      "indexSha256": "02b4c0167a484a9e422d2faf7a9ed1c087fbcfb9d5ea0e957c2e02443d27e0a1",
+      "verifiedFiles": 192
+    },
+    {
+      "name": "Defense09-02-Enchanted-Forest.zip",
+      "indexSha256": "f0efb2773624e9e579ea424278ffbe3d0b88bc206cad614d63ac64d86a63f6d9",
+      "verifiedFiles": 197
+    },
+    {
+      "name": "Defense09-03-Mountain-Temperate.zip",
+      "indexSha256": "050e75baaa6f53d0bf7166cd19bec8a41cf2210644dc19ae970842e0c9d25287",
+      "verifiedFiles": 167
+    },
+    {
+      "name": "Defense09-04-Expansion.zip",
+      "indexSha256": "750ae7754bb7d084cd6789770c93ec00ee3763e891be12016fdd2c4cc8a2eced",
+      "verifiedFiles": 190
+    }
+  ],
+  "uniqueSources": 8,
+  "installedDays": 8,
+  "approachSaves": 8,
+  "structuralProbes": 6,
+  "uniqueBindingChecks": 22,
+  "rows": [
+    {
+      "id": "r3:barracks:desert:small:1",
+      "version": "9a76bb72030012fba63166d1f085cec3c69510596168e912c263830924721da1",
+      "archive": "Defense09-01-Desert.zip",
+      "scope": {
+        "site": "civ:surface-v1:27193:0:0",
+        "seed": 27193,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "origin": [
+        437,
+        11,
+        298
+      ],
+      "guardId": "civ:surface-v1:27193:0:0:barracks:guard",
+      "room": "field-office",
+      "courseSha256": "d2bddb8104c8397a0dc9575dfc701ee22cefbff3c04850c175e1ccd706a72a32",
+      "station": [
+        444.5,
+        12.5,
+        302.5
+      ],
+      "original": {
+        "reportSha256": "cd0bdfa1130756e5b69ee142857ab03cc229078687a3908c21c944271d391df2",
+        "nativePairSha256": "2c9234cc3d01411e74d0c3f15e9efd9f4780f96ab90a504f9843adae882e0e48",
+        "manifestSha256": "4b4747def2524bead78dea344350338c1d31dc03717fe949eca8d0aba5ebb596",
+        "nativeReportSha256": "14fd895074c387f379b9131b180699d2dd01de0ada4bfe3df99e88b320819f6c",
+        "placementSha256": "599416f2d15a2e7933fc6f8746e196ac2d7e0b7928b3bb646a2a7af49dd51618",
+        "pavingSha256": "5fd894f98e3a79f97e10d3344bfde249465656dc933e14f18f56337e983a3b0b",
+        "approachSha256": "50431a5782fb0e11e20feb57242a4f7ee96fa00833cadd114efbe671a4a411b9",
+        "workday": {
+          "sha256": "65e956cb8028d558afd600c9e78dcabfa234fb55b69cd43c66366608583be370",
+          "placementSha256": "599416f2d15a2e7933fc6f8746e196ac2d7e0b7928b3bb646a2a7af49dd51618",
+          "checksum": "6ddfb499",
+          "intent": "on-duty",
+          "position": [
+            444.61354909408414,
+            12.5,
+            302.49999993286724
+          ]
+        },
+        "installedDuty": true,
+        "offlineDuty": true
+      },
+      "laterStructural": {
+        "reportSha256": "1fe0cdd7ddb7e6ac780bf1919a1809ebc882f300b8ef04d8c5f852c3a7955031",
+        "nativePairSha256": "96fe593d1d4a25b0d55df771d989e16acb2c0821a671673e00bf553ea27d5bd8",
+        "manifestSha256": "46ee71f0dfd044f30c66f0e696e00fcacbbebfb05b9dfa439533bfb400cf3e0d",
+        "nativeReportSha256": "c69ed5944b4a9703085fe907f218474175f2d2c4c1325ef1c744dfc77c4f820d",
+        "placementSha256": "c4112c4a85e36d5f8bce0ca54423b41620a9fe7545ce3a7c31357736a3c6e446",
+        "pavingSha256": "699e4b82a873a7e3f142626caae3e7d78e5dfe7c1ddd1d6337f07643a8c94116",
+        "workday": {
+          "sha256": "7131195aae5f5c0b12515d12f2b86e0929ffda41b0cb11a7589466f9fad7e3e4",
+          "placementSha256": "c4112c4a85e36d5f8bce0ca54423b41620a9fe7545ce3a7c31357736a3c6e446",
+          "checksum": "0673168b",
+          "intent": "report-to-post",
+          "position": [
+            450.5,
+            12.5,
+            299.86799999999994
+          ]
+        },
+        "archivedProbeTicks": 6,
+        "probeRestored": true,
+        "previousDayRejected": true,
+        "installedConstructionSaveAndReopen": true,
+        "installedDuty": false,
+        "offlineDuty": false
+      }
+    },
+    {
+      "id": "r3:barracks:desert:small:2",
+      "version": "d515a3b8ec4b493cfca6a988516b2877a8de1ed319fae6c73f26b7854ccc6e68",
+      "archive": "Defense09-01-Desert.zip",
+      "scope": {
+        "site": "civ:surface-v1:27193:0:0",
+        "seed": 27193,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "origin": [
+        418,
+        10,
+        280
+      ],
+      "guardId": "civ:surface-v1:27193:0:0:barracks:guard",
+      "room": "watch-office",
+      "courseSha256": "af2db312491e63484b630470a22bc8270b8423456a1543e2a3c2f68dff5f4256",
+      "station": [
+        448.5,
+        11.5,
+        310.5
+      ],
+      "original": {
+        "reportSha256": "6f87bceb91b59301c2cf03f5132a53c1210dcde14698ddb113be262dfdfaffa3",
+        "nativePairSha256": "f21df0e6c15ac9806df1e10e34c520ec311459c78da6ff6baf65b823ea0d8737",
+        "manifestSha256": "4b4747def2524bead78dea344350338c1d31dc03717fe949eca8d0aba5ebb596",
+        "nativeReportSha256": "61584fcfea5ab986122ffb7f923f05c08e85924f4a11ce0f3537ae6f33e5bb8f",
+        "placementSha256": "750014f6436eb7c235726cbaa8ca07b3907ac5facbf21b2473e9123acc843b10",
+        "pavingSha256": "e659ffff0972acb0a9c666d63e20364df60c2372b162e34651ee2ef489b99e91",
+        "approachSha256": "bbcb2360dd79c87813a0e9159d05dbfb5f451ed230d94dac04796c58cab2372c",
+        "workday": {
+          "sha256": "d97e17068a1d4b2cce32492c46f6a3f85105dc2848aca19cd95d4ec70df5d372",
+          "placementSha256": "750014f6436eb7c235726cbaa8ca07b3907ac5facbf21b2473e9123acc843b10",
+          "checksum": "1f9847eb",
+          "intent": "on-duty",
+          "position": [
+            448.40710802192797,
+            11.5,
+            310.49999999999994
+          ]
+        },
+        "installedDuty": true,
+        "offlineDuty": true
+      },
+      "laterStructural": {
+        "reportSha256": "8855214b97e532e30085e673b3dd180e07820925c86747012ea72f47fa13c4b5",
+        "nativePairSha256": "f0d5ab732a4687c9f5771a0d89814d169f4c3a259ea0401b5c7c89df8fe4427f",
+        "manifestSha256": "46ee71f0dfd044f30c66f0e696e00fcacbbebfb05b9dfa439533bfb400cf3e0d",
+        "nativeReportSha256": "32fa1e3e4ee5a1605e93cf19e42b0846d2b812be02335ee72db55c885511e8ce",
+        "placementSha256": "77d58fa92526e85286075a93b5b5d33541a26b092246d23563950500ee3a3bac",
+        "pavingSha256": "f1ba57d65bdb2b41179d251dde2e78e968f670787ed40bd7cd0bf26513332065",
+        "workday": {
+          "sha256": "423cc062990a22affbbc311ef11d8186f3c3b351409df005baa6b05273662901",
+          "placementSha256": "77d58fa92526e85286075a93b5b5d33541a26b092246d23563950500ee3a3bac",
+          "checksum": "1d621e87",
+          "intent": "report-to-post",
+          "position": [
+            433.5,
+            11.5,
+            281.86799999999994
+          ]
+        },
+        "archivedProbeTicks": 6,
+        "probeRestored": true,
+        "previousDayRejected": true,
+        "installedConstructionSaveAndReopen": true,
+        "installedDuty": false,
+        "offlineDuty": false
+      }
+    },
+    {
+      "id": "r3:barracks:enchanted-forest:small:1",
+      "version": "578b5d77675fd09d3c2b492a11913599854697d0e6678429b19fce07be185ce4",
+      "archive": "Defense09-02-Enchanted-Forest.zip",
+      "scope": {
+        "site": "civ:surface-v1:2131249359:-2:2",
+        "seed": 2131249359,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "origin": [
+        -1175,
+        8,
+        1780
+      ],
+      "guardId": "civ:surface-v1:2131249359:-2:2:barracks:guard",
+      "room": "warden-study",
+      "courseSha256": "a9509356bd3bbca141f2cad023a2c600e51c44fc4a50d20b8eb3e1082b42967e",
+      "station": [
+        -1147.5,
+        10,
+        1810.5
+      ],
+      "original": {
+        "reportSha256": "394a31135146e909914cf63f012c9ce094e1313dd304b2a677f6008f68c52074",
+        "nativePairSha256": "06464ace31fa5c63eb17c4f4b7b40ac15b2e78777ba2f42e2b49ffe1cfe4de73",
+        "manifestSha256": "4b4747def2524bead78dea344350338c1d31dc03717fe949eca8d0aba5ebb596",
+        "nativeReportSha256": "0275088042867de3f9314f8d15f7e978dbe50d2c150b788d8129c197f1bdb555",
+        "placementSha256": "e40631d67954cbbc54d03a49718b6367a9bbe26759187255806f0f4822a13e90",
+        "pavingSha256": "7298358eec916446a234521dfe48070ab28f1348fd89ed0475d0ff43a7b9c12b",
+        "approachSha256": "906ee88458b8fc20e4005223f2e2b396da10efa9aaf11077e09b1068b427b07e",
+        "workday": {
+          "sha256": "2c323df1bd667d3f33973960f6d357f786d6e1fac536c828a1e81cd7f002697b",
+          "placementSha256": "e40631d67954cbbc54d03a49718b6367a9bbe26759187255806f0f4822a13e90",
+          "checksum": "fa6146ad",
+          "intent": "on-duty",
+          "position": [
+            -1147.5846601756466,
+            10,
+            1810.499999999997
+          ]
+        },
+        "installedDuty": true,
+        "offlineDuty": true
+      },
+      "laterStructural": {
+        "reportSha256": "1fa472aafe50ecc0ab04f4bb64d6ae00f56d11964f2988461a8b25dca49467fe",
+        "nativePairSha256": "082e1075af162deeb9af3fafb69322b29c4d64f111dba447ff308098347ab078",
+        "manifestSha256": "7d538608a1af19fb2d6585eda5aa93195f5e2fb82c148d164fd5a1d51acde461",
+        "nativeReportSha256": "876471b475ec4ff23f4f3db76d4f323a7b84bc3efdbf209bfa15e5baf73332fb",
+        "placementSha256": "6f0acc9059892ab2b83e3997c0f4dbcfb85d52d4474cc7d997f53c813d0c7681",
+        "pavingSha256": "97784b7f9c63cce0e31f2f53654977dddd4d188df00e02d1e2984f78c0e7371e",
+        "workday": {
+          "sha256": "ceab8d1077da4987a88badbad7195c878627cd3cc8e00fca1ac76a7ceff73bb4",
+          "placementSha256": "6f0acc9059892ab2b83e3997c0f4dbcfb85d52d4474cc7d997f53c813d0c7681",
+          "checksum": "3ec9a77e",
+          "intent": "report-to-post",
+          "position": [
+            -1157.5,
+            10,
+            1781.868
+          ]
+        },
+        "archivedProbeTicks": 6,
+        "probeRestored": true,
+        "previousDayRejected": true,
+        "installedConstructionSaveAndReopen": true,
+        "installedDuty": false,
+        "offlineDuty": false
+      }
+    },
+    {
+      "id": "r3:barracks:enchanted-forest:small:2",
+      "version": "38ada84875abc66e3df08ef5b679f64c19cc8084c120ad471e760640e04cd961",
+      "archive": "Defense09-02-Enchanted-Forest.zip",
+      "scope": {
+        "site": "civ:surface-v1:1417612859:-4:0",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "origin": [
+        -2667,
+        10,
+        363
+      ],
+      "guardId": "civ:surface-v1:1417612859:-4:0:barracks:guard",
+      "room": "moth-officer-hall",
+      "courseSha256": "5fb3afab769aa24c85436273ffe7d295369e8500e23e7a32495bd32cef4cb1ef",
+      "station": [
+        -2636.5,
+        12,
+        400.5
+      ],
+      "original": {
+        "reportSha256": "21bb6c70ae55e0065b345f362922edf7afab050479f33b7b4f462a0475b21e01",
+        "nativePairSha256": "fa2587a55c6f992654b2b8699f3fdb4049223bde6ef742ad9680a94d3963e183",
+        "manifestSha256": "69adf18a3c7f176302d41222857830c7fe6b65b9c3047da75f937a5b8a40269d",
+        "nativeReportSha256": "0d812bca8945cfbbf051f7c628d76a6113a68567d72234d57421100efb47d80d",
+        "placementSha256": "4efae47dec589d58a788b7512117c91bdd186f1cc62f2f1f03ed83a51e3dbad5",
+        "pavingSha256": "1a544c574c95cd9c7dcc6be477b79c588589b25e10a2716e1adefa027aed19f2",
+        "approachSha256": "5aab5b6d030ccc9ad3f8d569915a5d08acba4289c4121c6889a15b882389fa36",
+        "workday": {
+          "sha256": "f1873b2b0014ee9bf86ad27eb3d45fb056734bcb6834062f6a7b60dd31c5db8f",
+          "placementSha256": "4efae47dec589d58a788b7512117c91bdd186f1cc62f2f1f03ed83a51e3dbad5",
+          "checksum": "25800d9d",
+          "intent": "on-duty",
+          "position": [
+            -2636.614165892171,
+            12,
+            400.49999999999966
+          ]
+        },
+        "installedDuty": true,
+        "offlineDuty": true
+      },
+      "laterStructural": {
+        "reportSha256": "7e3bf44c29c36a8824e675771352fcd8f8c2cab8dc2f64d463ba17d0cf2f3a96",
+        "nativePairSha256": "1abd9f16b55734eb67089798b52a4f06f46ded49c3c5da44c7ba840070f246d4",
+        "manifestSha256": "7d538608a1af19fb2d6585eda5aa93195f5e2fb82c148d164fd5a1d51acde461",
+        "nativeReportSha256": "a8f412e537e15470851291c2c432c663fbdbe015a3e8e7e14b74280bfb0320c7",
+        "placementSha256": "644ee9107324d7ddf42ec012b2416bb46fe8b249ef829317b335e24f10f61e7f",
+        "pavingSha256": "6fea22419575ff65c4c042f4ef0a90f970ee81134c324cabefc4dd272ffa4a0e",
+        "workday": {
+          "sha256": "f5d32e51dcee6f6dbbfc48421e4067bbd75f38ae9ec6552add96a26a23f0f524",
+          "placementSha256": "644ee9107324d7ddf42ec012b2416bb46fe8b249ef829317b335e24f10f61e7f",
+          "checksum": "77818c38",
+          "intent": "report-to-post",
+          "position": [
+            -2647.5,
+            12,
+            364.86799999999994
+          ]
+        },
+        "archivedProbeTicks": 6,
+        "probeRestored": true,
+        "previousDayRejected": true,
+        "installedConstructionSaveAndReopen": true,
+        "installedDuty": false,
+        "offlineDuty": false
+      }
+    },
+    {
+      "id": "r3:barracks:mountain:small:1",
+      "version": "5a9340fae9821a527d83211a0249c3839d750d79a3b6b8aed555912817e57759",
+      "archive": "Defense09-03-Mountain-Temperate.zip",
+      "scope": {
+        "site": "civ:surface-v1:1417612859:-2:2",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "origin": [
+        -1262,
+        13,
+        1970
+      ],
+      "guardId": "civ:surface-v1:1417612859:-2:2:barracks:guard",
+      "room": "warden-quarters",
+      "courseSha256": "f8231cb63caf805a7ea09d34be3945639af4d74530b3704cc18f6445f2f57a31",
+      "station": [
+        -1237.5,
+        14.5,
+        1977.5
+      ],
+      "original": {
+        "reportSha256": "947cc33442f9b0e8f1a748c8c7923ff9f8e2c7ef615e48b515041ac13f25cc5c",
+        "nativePairSha256": "77c8bf2bfa22b0a21cbdaadd8218620ab77b81be4d439059bda27486ea3f1cbf",
+        "manifestSha256": "69adf18a3c7f176302d41222857830c7fe6b65b9c3047da75f937a5b8a40269d",
+        "nativeReportSha256": "5fe22019a40ce2154ec9999274505c997e6cbdb937649e83d02a156096ba9a9c",
+        "placementSha256": "cba3cdad056e30361dccb8872b9da3f4ff56b863159250481abfc81aa5f49ecf",
+        "pavingSha256": "b7540cabc6cdc1afd6ef93956b115286a7b1ac3a8953621dbf7dc1524e10e480",
+        "approachSha256": "642f529e7a9579487030fc1865fbf93457fddd9f534fb099616bdb7a6f60b0fb",
+        "workday": {
+          "sha256": "e65cee8aaec4f88ff21e4885f42de37c7d34183e6e5842f199561c41d1984148",
+          "placementSha256": "cba3cdad056e30361dccb8872b9da3f4ff56b863159250481abfc81aa5f49ecf",
+          "checksum": "e62d39c2",
+          "intent": "on-duty",
+          "position": [
+            -1237.6199734870295,
+            14.5,
+            1977.4999999993931
+          ]
+        },
+        "installedDuty": true,
+        "offlineDuty": true
+      },
+      "laterStructural": {
+        "reportSha256": "5b013de12333d56feb93ae949871b25f0175c9bbde6d6947e6b21c86b562eb55",
+        "nativePairSha256": "ef23d1da678a5e499c1af39de974b0d121cbecd789997adb92ef888497baf9ee",
+        "manifestSha256": "7d538608a1af19fb2d6585eda5aa93195f5e2fb82c148d164fd5a1d51acde461",
+        "nativeReportSha256": "fc047bdf3df1cd8c6302d5f226cd13ea851bfae8f60471720556c1ac99c0a720",
+        "placementSha256": "ed4d7e0e0b2acf3d9214f7059575af363484527334b89220395be162f2856504",
+        "pavingSha256": "4aa7a747e38aa2efca9b7fce1be5bb22e07507389ba59f25aee1723927b0fd0e",
+        "workday": {
+          "sha256": "42786ac034cf438300aa3e93a2c6f2174640ae521c6338a9f6d0a34691d0fe76",
+          "placementSha256": "ed4d7e0e0b2acf3d9214f7059575af363484527334b89220395be162f2856504",
+          "checksum": "0bafdef0",
+          "intent": "report-to-post",
+          "position": [
+            -1245.5,
+            14.5,
+            1971.868
+          ]
+        },
+        "archivedProbeTicks": 6,
+        "probeRestored": true,
+        "previousDayRejected": true,
+        "installedConstructionSaveAndReopen": true,
+        "installedDuty": false,
+        "offlineDuty": false
+      }
+    },
+    {
+      "id": "r3:barracks:temperate:small:2",
+      "version": "7ebcb54efc3fdfadb5aae886d103b7309f37462c358920ea9609b7bbcc65f9fe",
+      "archive": "Defense09-03-Mountain-Temperate.zip",
+      "scope": {
+        "site": "civ:surface-v1:1417612859:-1:-3",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "origin": [
+        -439,
+        10,
+        -2045
+      ],
+      "guardId": "civ:surface-v1:1417612859:-1:-3:barracks:guard",
+      "room": "bastion-office",
+      "courseSha256": "ed2a5d435be92745ea08bd58853103a90af8b3361835b5cc90d7ab41aa5443fd",
+      "station": [
+        -411.5,
+        11.5,
+        -2010.5
+      ],
+      "original": {
+        "reportSha256": "d5c25145d5428f621d7a69d1c533cde14dcebfd9d23bb85770900bd51f92dfa1",
+        "nativePairSha256": "3f4a5a05ad45b7b033a6e45470e6bf27524c2726a00a9214352d4d8a2addfd67",
+        "manifestSha256": "4b4747def2524bead78dea344350338c1d31dc03717fe949eca8d0aba5ebb596",
+        "nativeReportSha256": "898a199b590d76409395bfba22691a3da70169d62d02a0f6c594bbe3ea57a9f8",
+        "placementSha256": "d4e83851c61f53b1882470cfb294784cc5707ceb410c18bb6dbd1070ed55dc3f",
+        "pavingSha256": "458c5fdf08ba72729794a19a2727425122e9087f4291573cf66e63e7e05c0f3b",
+        "approachSha256": "feb8485ead04840a100912251c38ac0bfe090f8b7b5ae0aac103116f6994eff5",
+        "workday": {
+          "sha256": "4ce9c39f66409a09e683c263c5cdda772cad6b9353a7a5deb0a43582c928f543",
+          "placementSha256": "d4e83851c61f53b1882470cfb294784cc5707ceb410c18bb6dbd1070ed55dc3f",
+          "checksum": "12660d0a",
+          "intent": "on-duty",
+          "position": [
+            -411.5846629821535,
+            11.5,
+            -2010.5000000000034
+          ]
+        },
+        "installedDuty": true,
+        "offlineDuty": true
+      },
+      "laterStructural": {
+        "reportSha256": "22efd882b6b0db6d4b185b0032eca48fd2686b94350e7b67ab6ee2e5b42b8614",
+        "nativePairSha256": "6ac3b1baa67e5a03760c0eaef870f1f6fb1c33f3467fcb6a85b303a2359e9165",
+        "manifestSha256": "7d538608a1af19fb2d6585eda5aa93195f5e2fb82c148d164fd5a1d51acde461",
+        "nativeReportSha256": "c2b4a72f0b8e0922f2e857cb7da53aac2a4cac460c3ea8d70f76d42d47491a72",
+        "placementSha256": "88550bc589dd8b81d3c8accd8e80e0f17b0de2f74d52c4e7c9f7dd76586ded43",
+        "pavingSha256": "295ec2f855fb890a7174e065f60157ee60130bdadbbcc84751858cdf3974d340",
+        "workday": {
+          "sha256": "8c49a24c37da1bc866229b4b66d3bf1fd5c2bdf451ed4342928bb64654586d88",
+          "placementSha256": "88550bc589dd8b81d3c8accd8e80e0f17b0de2f74d52c4e7c9f7dd76586ded43",
+          "checksum": "d0718f25",
+          "intent": "report-to-post",
+          "position": [
+            -421.5,
+            11.5,
+            -2043.132
+          ]
+        },
+        "archivedProbeTicks": 6,
+        "probeRestored": true,
+        "previousDayRejected": true,
+        "installedConstructionSaveAndReopen": true,
+        "installedDuty": false,
+        "offlineDuty": false
+      }
+    },
+    {
+      "id": "r3:barracks:mountain:small:2",
+      "version": "a974fbfa9e6a038e4fd4e7d8a03ef28699f24f90e3ea66d41192309d99142dda",
+      "archive": "Defense09-04-Expansion.zip",
+      "scope": {
+        "site": "civ:surface-v1:1417612859:-7:-2",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "origin": [
+        -4994,
+        13,
+        -1285
+      ],
+      "guardId": "civ:surface-v1:1417612859:-7:-2:barracks:guard",
+      "room": "granite-command",
+      "courseSha256": "7ae7c5fb440e9f6d89ebd7b1bfdf89ff5097eaba2d8c35648b394ce41bb1e739",
+      "station": [
+        -4962.5,
+        14.5,
+        -1275.5
+      ],
+      "original": {
+        "reportSha256": "51851a13feed9ba2175dd0522ab2450d34cfe3dfc3f598cdded8edd8839e15fa",
+        "nativePairSha256": "a20b66bfad51640a4b27a942d3b4fa858aaaac3723793ba51c4d8de83190154a",
+        "manifestSha256": "668c29f692ecc3617bb6f531b51de2b0e2fd62d3cff9f706b0ef1b7f84f30abc",
+        "nativeReportSha256": "1f52774ceec73563c7faddc5dfef1858d84ea856ee228bed7036a5128653500b",
+        "placementSha256": "8848b9f3485fdd17c338dca2da53ccddef90ad555833b2298b7469018ae01faf",
+        "pavingSha256": "eb46e4486bf496f9f85d1c00ca59021c8c5f670a3eb53a68fe1612188d65ed5a",
+        "approachSha256": "5b587c605e5e109297650f25b3600c529783ba29e3b555db8b2822c6c6117c96",
+        "workday": {
+          "sha256": "4865cf3108f514e5174283eb008a54b409b3e8efc763163a48048068d74b27d5",
+          "placementSha256": "8848b9f3485fdd17c338dca2da53ccddef90ad555833b2298b7469018ae01faf",
+          "checksum": "8f2ca24c",
+          "intent": "on-duty",
+          "position": [
+            -4962.614170687599,
+            14.5,
+            -1275.5000000000007
+          ]
+        },
+        "installedDuty": true,
+        "offlineDuty": true
+      },
+      "laterStructural": null
+    },
+    {
+      "id": "r3:barracks:temperate:medium:1",
+      "version": "98a32244cb6690149868edd484da0f841afa142a488b763d8eef50605c82a93b",
+      "archive": "Defense09-04-Expansion.zip",
+      "scope": {
+        "site": "civ:surface-v1:1417612859:-3:0",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "origin": [
+        -1972,
+        8,
+        343
+      ],
+      "guardId": "civ:surface-v1:1417612859:-3:0:barracks:guard",
+      "room": "river-command-post",
+      "courseSha256": "e54279e9ddbe27a4ec3fd5899c51db6491637f468386e9aae6cac330e76063b3",
+      "station": [
+        -1938.5,
+        9.5,
+        388.5
+      ],
+      "original": {
+        "reportSha256": "2d7378ebccacf30e794e3ecdf811bb2b4ded8cc5f9ca845c2251c7e05e71b0c6",
+        "nativePairSha256": "e9bf9526ebbebd895390911c0eb346535afa7ef4b32ee7994e159d2004536a3b",
+        "manifestSha256": "52c38d5c5a0a42700c7a249082abc2a94330bf0cc11ba0b8ad56270ca3126707",
+        "nativeReportSha256": "2f9613ed73e239406a81c8bc28d9fee168ac17d3e1ab8d5d009f70fcf0872ccf",
+        "placementSha256": "80d1851bd08caf93b821f49bc36c6027102bcce0b11653a6ac282db012f2247e",
+        "pavingSha256": "5a1bb0457a7c8f2f67746457943829bff89e33bd02860a8cbd6757a7a132d6b8",
+        "approachSha256": "222707b7591b1a8a8ac6c22a51dce939af9c656dc6525f50906836bc26166bf7",
+        "workday": {
+          "sha256": "59d192fdabe62d7550dbec62d8d707b383c0c1610b702ab81b6936bc40780586",
+          "placementSha256": "80d1851bd08caf93b821f49bc36c6027102bcce0b11653a6ac282db012f2247e",
+          "checksum": "5e3fbddf",
+          "intent": "on-duty",
+          "position": [
+            -1938.5961189673533,
+            9.5,
+            388.49999999995816
+          ]
+        },
+        "installedDuty": true,
+        "offlineDuty": true
+      },
+      "laterStructural": null
+    }
+  ]
+}

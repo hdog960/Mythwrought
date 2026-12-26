@@ -1,0 +1,313 @@
+[
+  {
+    "id": "r3:barracks:mountain:small:2",
+    "v": "a974fbfa9e6a038e4fd4e7d8a03ef28699f24f90e3ea66d41192309d99142dda",
+    "n": "mountain-small-2",
+    "dir": "D:/Mythwrought-Local-Workforce-DOT/defense-0649-intake/Defense09-04-Expansion/Defense09-04-Expansion/proof/mountain-small-2",
+    "contract": "c9fd9ab472c66acbe4c9f229af8ce3c268ce4fa0483baf3836ccc973b89dc21e",
+    "receipt": {
+      "schema": "mythwrought.business-defense-job-ready.v1",
+      "id": "r3:barracks:mountain:small:2",
+      "version": "a974fbfa9e6a038e4fd4e7d8a03ef28699f24f90e3ea66d41192309d99142dda",
+      "title": "Ridgecut triple-courtyard granite garrison with staggered high roofs",
+      "role": "barracks-guard",
+      "scope": {
+        "site": "civ:surface-v1:1417612859:-7:-2",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120",
+        "region": [
+          -7,
+          -2
+        ],
+        "biome": "mountain",
+        "classification": "village",
+        "name": "Screeacre",
+        "origin": [
+          -4994,
+          13,
+          -1285
+        ],
+        "turns": 0
+      },
+      "worker": {
+        "id": "civ:surface-v1:1417612859:-7:-2:barracks:guard",
+        "muster": "main-muster",
+        "room": "granite-command",
+        "courseCells": 20,
+        "duties": [
+          "report-to-post",
+          "on-duty"
+        ],
+        "workdaySha256": "4865cf3108f514e5174283eb008a54b409b3e8efc763163a48048068d74b27d5"
+      },
+      "fixture": {
+        "id": "main-guard-door",
+        "facing": "south",
+        "x": 20,
+        "y": 2,
+        "z": 43,
+        "width": 2,
+        "height": 3,
+        "entrances": [
+          {
+            "at": [
+              -4974,
+              15,
+              -1242
+            ],
+            "facing": "south",
+            "road": true
+          }
+        ],
+        "pavers": 3,
+        "doorSteps": 42,
+        "pairedStoneSlabs": 480,
+        "pack5Finish": [
+          "pack5:080 hearth-running-bond north"
+        ]
+      },
+      "job": "A stock guard walked from muster to the authored duty room. Settings Save retained the post and the workday. The same guard returned on duty after cold launch with the origin stopped.",
+      "verifiedFunctional": true,
+      "ordinarySitesVerified": 1,
+      "catalogSitesRequired": 2,
+      "admitted": false,
+      "cataloged": false,
+      "agent": "Business Pool 09 Defense",
+      "exteriorReviewPending": false,
+      "visualUnionProofSha256": "60462d19010b9b0b39fa2350407059bae2bd7fcf5b92795045b1c66808b3bb14",
+      "ownershipSha256": "656026a25df5805ed330fe344ecccacb89b1ae40fbf138fe8812c145f0a375a8",
+      "sourceHead": "44290246e2628e147e8f48a1ffbd963dcd61bf21",
+      "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+      "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+      "alphaScopeSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+      "reportSha256": "51851a13feed9ba2175dd0522ab2450d34cfe3dfc3f598cdded8edd8839e15fa",
+      "nativePairSha256": "a20b66bfad51640a4b27a942d3b4fa858aaaac3723793ba51c4d8de83190154a",
+      "manifestSha256": "668c29f692ecc3617bb6f531b51de2b0e2fd62d3cff9f706b0ef1b7f84f30abc",
+      "nativeReportSha256": "1f52774ceec73563c7faddc5dfef1858d84ea856ee228bed7036a5128653500b",
+      "runnerSha256": "8866c8be416eef487eaaf396a95ed0bef011398d579f19b9414339910bc3c336",
+      "warmup": {
+        "sourceSha256": "1c547ebff7b0095aab48d83780d6f91f4978134b148c7fba44709bdb7236cb76",
+        "method": "Installed offline native fixed steps, then createLiveMobSession.saveCitizen",
+        "steps": 284,
+        "dt": 0.03333333333333333,
+        "workdaySha256": "5b587c605e5e109297650f25b3600c529783ba29e3b555db8b2822c6c6117c96",
+        "traceVerified": true
+      },
+      "placementSha256": "8848b9f3485fdd17c338dca2da53ccddef90ad555833b2298b7469018ae01faf",
+      "pavingSha256": "eb46e4486bf496f9f85d1c00ca59021c8c5f670a3eb53a68fe1612188d65ed5a",
+      "stage": "20261226-v238821009889766",
+      "screenshots": {
+        "approach.png": "fcac76c46c03fca46e33daa3d48b32a1bca28ce6f734d3ec59f24bc4623e8918",
+        "staffed.png": "75c0dcbe6b1e5156b8ab175548aec94c71795e57138c5846bdb16b8f5b895da6",
+        "settings.png": "5f4eb1b6fadc275189250ec0a690cbb69ca75f7720379aab1326ffc2c5178ec0",
+        "offline-duty.png": "9dde42d8aeba3a0e3f54a09ec448bf0f08e4ae4615ab1aab1869e3fc135146da",
+        "open-door.png": "3e820ee258c81041a3745fa556188030749832f7a67fe2e14f2c9036b67e4d08",
+        "barracks-exterior.png": "c9f3b27522ce183c7be5412781f351373a4ae323d740ad441fe801e52346d4e6",
+        "view-2.png": "07ccc6608eb0067d1b4e703410110a33ce13f8cd4a51bfe72b914c97bfdf59ab",
+        "view-3.png": "c482ca1d162f2187b4458cf66f80f044a5e3e776e34f3553ddeb9cf90bddd080"
+      }
+    },
+    "proof": {
+      "id": "r3:barracks:mountain:small:2",
+      "version": "a974fbfa9e6a038e4fd4e7d8a03ef28699f24f90e3ea66d41192309d99142dda",
+      "archive": "Defense09-04-Expansion.zip",
+      "scope": {
+        "site": "civ:surface-v1:1417612859:-7:-2",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "origin": [
+        -4994,
+        13,
+        -1285
+      ],
+      "guardId": "civ:surface-v1:1417612859:-7:-2:barracks:guard",
+      "room": "granite-command",
+      "courseSha256": "7ae7c5fb440e9f6d89ebd7b1bfdf89ff5097eaba2d8c35648b394ce41bb1e739",
+      "station": [
+        -4962.5,
+        14.5,
+        -1275.5
+      ],
+      "original": {
+        "reportSha256": "51851a13feed9ba2175dd0522ab2450d34cfe3dfc3f598cdded8edd8839e15fa",
+        "nativePairSha256": "a20b66bfad51640a4b27a942d3b4fa858aaaac3723793ba51c4d8de83190154a",
+        "manifestSha256": "668c29f692ecc3617bb6f531b51de2b0e2fd62d3cff9f706b0ef1b7f84f30abc",
+        "nativeReportSha256": "1f52774ceec73563c7faddc5dfef1858d84ea856ee228bed7036a5128653500b",
+        "placementSha256": "8848b9f3485fdd17c338dca2da53ccddef90ad555833b2298b7469018ae01faf",
+        "pavingSha256": "eb46e4486bf496f9f85d1c00ca59021c8c5f670a3eb53a68fe1612188d65ed5a",
+        "approachSha256": "5b587c605e5e109297650f25b3600c529783ba29e3b555db8b2822c6c6117c96",
+        "workday": {
+          "sha256": "4865cf3108f514e5174283eb008a54b409b3e8efc763163a48048068d74b27d5",
+          "placementSha256": "8848b9f3485fdd17c338dca2da53ccddef90ad555833b2298b7469018ae01faf",
+          "checksum": "8f2ca24c",
+          "intent": "on-duty",
+          "position": [
+            -4962.614170687599,
+            14.5,
+            -1275.5000000000007
+          ]
+        },
+        "installedDuty": true,
+        "offlineDuty": true
+      },
+      "laterStructural": null
+    }
+  },
+  {
+    "id": "r3:barracks:temperate:medium:1",
+    "v": "98a32244cb6690149868edd484da0f841afa142a488b763d8eef50605c82a93b",
+    "n": "temperate-medium-1",
+    "dir": "D:/Mythwrought-Local-Workforce-DOT/defense-0649-intake/Defense09-04-Expansion/Defense09-04-Expansion/proof/temperate-medium-1",
+    "contract": "f8a8e6008243ffcef2a7b0374aad82f496de37e657143bcc256b18791e747346",
+    "receipt": {
+      "schema": "mythwrought.business-defense-job-ready.v1",
+      "id": "r3:barracks:temperate:medium:1",
+      "version": "98a32244cb6690149868edd484da0f841afa142a488b763d8eef50605c82a93b",
+      "title": "River-Reach L Gallery Barracks and Muster House",
+      "role": "barracks-guard",
+      "scope": {
+        "site": "civ:surface-v1:1417612859:-3:0",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120",
+        "region": [
+          -3,
+          0
+        ],
+        "biome": "temperate",
+        "classification": "village",
+        "name": "Oakwick",
+        "origin": [
+          -1972,
+          8,
+          343
+        ],
+        "turns": 0
+      },
+      "worker": {
+        "id": "civ:surface-v1:1417612859:-3:0:barracks:guard",
+        "muster": "main-muster",
+        "room": "river-command-post",
+        "courseCells": 54,
+        "duties": [
+          "report-to-post",
+          "on-duty"
+        ],
+        "workdaySha256": "59d192fdabe62d7550dbec62d8d707b383c0c1610b702ab81b6936bc40780586"
+      },
+      "fixture": {
+        "id": "main-guard-door",
+        "facing": "south",
+        "x": 24,
+        "y": 2,
+        "z": 52,
+        "width": 2,
+        "height": 3,
+        "entrances": [
+          {
+            "at": [
+              -1948,
+              10,
+              395
+            ],
+            "facing": "south",
+            "road": true
+          }
+        ],
+        "pavers": 3,
+        "doorSteps": 51,
+        "pairedStoneSlabs": 558,
+        "pack5Finish": [
+          "pack5:079 chalk-lime-oak-backed east"
+        ]
+      },
+      "job": "A stock guard walked from muster to the authored duty room. Settings Save retained the post and the workday. The same guard returned on duty after cold launch with the origin stopped.",
+      "verifiedFunctional": true,
+      "ordinarySitesVerified": 1,
+      "catalogSitesRequired": 2,
+      "admitted": false,
+      "cataloged": false,
+      "agent": "Business Pool 09 Defense",
+      "exteriorReviewPending": false,
+      "visualUnionProofSha256": "85adfce05217e3cd972a6a819bec515703e2742969070c13e81ab2a28c813aac",
+      "ownershipSha256": "a1fbb585cc23f0bb07ee912137269b43dbc3b695e6e093f762021e5eed6f0276",
+      "sourceHead": "44290246e2628e147e8f48a1ffbd963dcd61bf21",
+      "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+      "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+      "alphaScopeSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+      "reportSha256": "2d7378ebccacf30e794e3ecdf811bb2b4ded8cc5f9ca845c2251c7e05e71b0c6",
+      "nativePairSha256": "e9bf9526ebbebd895390911c0eb346535afa7ef4b32ee7994e159d2004536a3b",
+      "manifestSha256": "52c38d5c5a0a42700c7a249082abc2a94330bf0cc11ba0b8ad56270ca3126707",
+      "nativeReportSha256": "2f9613ed73e239406a81c8bc28d9fee168ac17d3e1ab8d5d009f70fcf0872ccf",
+      "runnerSha256": "8866c8be416eef487eaaf396a95ed0bef011398d579f19b9414339910bc3c336",
+      "warmup": {
+        "sourceSha256": "1c547ebff7b0095aab48d83780d6f91f4978134b148c7fba44709bdb7236cb76",
+        "method": "Installed offline native fixed steps, then createLiveMobSession.saveCitizen",
+        "steps": 859,
+        "dt": 0.03333333333333333,
+        "workdaySha256": "222707b7591b1a8a8ac6c22a51dce939af9c656dc6525f50906836bc26166bf7",
+        "traceVerified": true
+      },
+      "placementSha256": "80d1851bd08caf93b821f49bc36c6027102bcce0b11653a6ac282db012f2247e",
+      "pavingSha256": "5a1bb0457a7c8f2f67746457943829bff89e33bd02860a8cbd6757a7a132d6b8",
+      "stage": "20261226-v204954363250409",
+      "screenshots": {
+        "approach.png": "ca756c1a53da43f6d329e7ee403c4244d04f086c3bc61e2b5779b269e0005b78",
+        "staffed.png": "93151287d95dc456dd222e45cc7a9c03805d939eb5e9bc7aafe5d00625c2ad82",
+        "settings.png": "d42a983d1ca0fece2a1fe0fb469ab39531f706e0abd0ba1eb6140e8d7db555c7",
+        "offline-duty.png": "6331793c381c1139b6d60a0ebcb6e0f23cc1aa1d672e35d39892ff1b18ea00cb",
+        "open-door.png": "8e8c5de2cda1fbbd5ef7ba3d262a3e406685dc3f0afec455ae58f66c61b64357",
+        "barracks-exterior.png": "904412f443689fc354b30c4177b4876f9474d7fae6f8d9df5cb5161c30819c99",
+        "view-2.png": "54e89195e7ba1b7d84e7974b77f6862c679d50e448c114c63bc8f51bf29a00fd",
+        "view-3.png": "918e69686b9e405134ab5f128f3803125592611c7db6bdfdfa3547a4d5675774",
+        "view-4.png": "a233664c7ebf0694a9b742c51eac786a63946c8fe3270377afc6dc639431aef8"
+      }
+    },
+    "proof": {
+      "id": "r3:barracks:temperate:medium:1",
+      "version": "98a32244cb6690149868edd484da0f841afa142a488b763d8eef50605c82a93b",
+      "archive": "Defense09-04-Expansion.zip",
+      "scope": {
+        "site": "civ:surface-v1:1417612859:-3:0",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "origin": [
+        -1972,
+        8,
+        343
+      ],
+      "guardId": "civ:surface-v1:1417612859:-3:0:barracks:guard",
+      "room": "river-command-post",
+      "courseSha256": "e54279e9ddbe27a4ec3fd5899c51db6491637f468386e9aae6cac330e76063b3",
+      "station": [
+        -1938.5,
+        9.5,
+        388.5
+      ],
+      "original": {
+        "reportSha256": "2d7378ebccacf30e794e3ecdf811bb2b4ded8cc5f9ca845c2251c7e05e71b0c6",
+        "nativePairSha256": "e9bf9526ebbebd895390911c0eb346535afa7ef4b32ee7994e159d2004536a3b",
+        "manifestSha256": "52c38d5c5a0a42700c7a249082abc2a94330bf0cc11ba0b8ad56270ca3126707",
+        "nativeReportSha256": "2f9613ed73e239406a81c8bc28d9fee168ac17d3e1ab8d5d009f70fcf0872ccf",
+        "placementSha256": "80d1851bd08caf93b821f49bc36c6027102bcce0b11653a6ac282db012f2247e",
+        "pavingSha256": "5a1bb0457a7c8f2f67746457943829bff89e33bd02860a8cbd6757a7a132d6b8",
+        "approachSha256": "222707b7591b1a8a8ac6c22a51dce939af9c656dc6525f50906836bc26166bf7",
+        "workday": {
+          "sha256": "59d192fdabe62d7550dbec62d8d707b383c0c1610b702ab81b6936bc40780586",
+          "placementSha256": "80d1851bd08caf93b821f49bc36c6027102bcce0b11653a6ac282db012f2247e",
+          "checksum": "5e3fbddf",
+          "intent": "on-duty",
+          "position": [
+            -1938.5961189673533,
+            9.5,
+            388.49999999995816
+          ]
+        },
+        "installedDuty": true,
+        "offlineDuty": true
+      },
+      "laterStructural": null
+    }
+  }
+]

@@ -1,0 +1,103 @@
+{
+  "schema": "mythwrought.business-defense-job-ready.v1",
+  "id": "r3:barracks:temperate:medium:1",
+  "version": "98a32244cb6690149868edd484da0f841afa142a488b763d8eef50605c82a93b",
+  "title": "River-Reach L Gallery Barracks and Muster House",
+  "role": "barracks-guard",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:-3:0",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120",
+    "region": [
+      -3,
+      0
+    ],
+    "biome": "temperate",
+    "classification": "village",
+    "name": "Oakwick",
+    "origin": [
+      -1972,
+      8,
+      343
+    ],
+    "turns": 0
+  },
+  "worker": {
+    "id": "civ:surface-v1:1417612859:-3:0:barracks:guard",
+    "muster": "main-muster",
+    "room": "river-command-post",
+    "courseCells": 54,
+    "duties": [
+      "report-to-post",
+      "on-duty"
+    ],
+    "workdaySha256": "59d192fdabe62d7550dbec62d8d707b383c0c1610b702ab81b6936bc40780586"
+  },
+  "fixture": {
+    "id": "main-guard-door",
+    "facing": "south",
+    "x": 24,
+    "y": 2,
+    "z": 52,
+    "width": 2,
+    "height": 3,
+    "entrances": [
+      {
+        "at": [
+          -1948,
+          10,
+          395
+        ],
+        "facing": "south",
+        "road": true
+      }
+    ],
+    "pavers": 3,
+    "doorSteps": 51,
+    "pairedStoneSlabs": 558,
+    "pack5Finish": [
+      "pack5:079 chalk-lime-oak-backed east"
+    ]
+  },
+  "job": "A stock guard walked from muster to the authored duty room. Settings Save retained the post and the workday. The same guard returned on duty after cold launch with the origin stopped.",
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "cataloged": false,
+  "agent": "Business Pool 09 Defense",
+  "exteriorReviewPending": false,
+  "visualUnionProofSha256": "85adfce05217e3cd972a6a819bec515703e2742969070c13e81ab2a28c813aac",
+  "ownershipSha256": "a1fbb585cc23f0bb07ee912137269b43dbc3b695e6e093f762021e5eed6f0276",
+  "sourceHead": "44290246e2628e147e8f48a1ffbd963dcd61bf21",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "alphaScopeSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+  "reportSha256": "2d7378ebccacf30e794e3ecdf811bb2b4ded8cc5f9ca845c2251c7e05e71b0c6",
+  "nativePairSha256": "e9bf9526ebbebd895390911c0eb346535afa7ef4b32ee7994e159d2004536a3b",
+  "manifestSha256": "52c38d5c5a0a42700c7a249082abc2a94330bf0cc11ba0b8ad56270ca3126707",
+  "nativeReportSha256": "2f9613ed73e239406a81c8bc28d9fee168ac17d3e1ab8d5d009f70fcf0872ccf",
+  "runnerSha256": "8866c8be416eef487eaaf396a95ed0bef011398d579f19b9414339910bc3c336",
+  "warmup": {
+    "sourceSha256": "1c547ebff7b0095aab48d83780d6f91f4978134b148c7fba44709bdb7236cb76",
+    "method": "Installed offline native fixed steps, then createLiveMobSession.saveCitizen",
+    "steps": 859,
+    "dt": 0.03333333333333333,
+    "workdaySha256": "222707b7591b1a8a8ac6c22a51dce939af9c656dc6525f50906836bc26166bf7",
+    "traceVerified": true
+  },
+  "placementSha256": "80d1851bd08caf93b821f49bc36c6027102bcce0b11653a6ac282db012f2247e",
+  "pavingSha256": "5a1bb0457a7c8f2f67746457943829bff89e33bd02860a8cbd6757a7a132d6b8",
+  "stage": "20261226-v204954363250409",
+  "screenshots": {
+    "approach.png": "ca756c1a53da43f6d329e7ee403c4244d04f086c3bc61e2b5779b269e0005b78",
+    "staffed.png": "93151287d95dc456dd222e45cc7a9c03805d939eb5e9bc7aafe5d00625c2ad82",
+    "settings.png": "d42a983d1ca0fece2a1fe0fb469ab39531f706e0abd0ba1eb6140e8d7db555c7",
+    "offline-duty.png": "6331793c381c1139b6d60a0ebcb6e0f23cc1aa1d672e35d39892ff1b18ea00cb",
+    "open-door.png": "8e8c5de2cda1fbbd5ef7ba3d262a3e406685dc3f0afec455ae58f66c61b64357",
+    "barracks-exterior.png": "904412f443689fc354b30c4177b4876f9474d7fae6f8d9df5cb5161c30819c99",
+    "view-2.png": "54e89195e7ba1b7d84e7974b77f6862c679d50e448c114c63bc8f51bf29a00fd",
+    "view-3.png": "918e69686b9e405134ab5f128f3803125592611c7db6bdfdfa3547a4d5675774",
+    "view-4.png": "a233664c7ebf0694a9b742c51eac786a63946c8fe3270377afc6dc639431aef8"
+  }
+}

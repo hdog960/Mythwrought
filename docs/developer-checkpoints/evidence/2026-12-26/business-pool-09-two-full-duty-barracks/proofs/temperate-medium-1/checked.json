@@ -1,0 +1,242 @@
+{
+  "checker": "Companion verify.mjs and stock guard, workday, placement and custody functions",
+  "oneSiteFunctionalCheck": "pass",
+  "missingGroundOrWrongDutyRefused": true,
+  "companionPinsVerified": true,
+  "changedCompanionsRefused": true,
+  "confirmedRegistrySha256": "0d2c8867c06d1b7efa37dd9817196f5ed53229c5a80e94ec321253eb3bb998b7",
+  "localProjectionOnly": true,
+  "alreadyAdmitted": false,
+  "actualSourceSha256": "98a32244cb6690149868edd484da0f841afa142a488b763d8eef50605c82a93b",
+  "placementSha256": "80d1851bd08caf93b821f49bc36c6027102bcce0b11653a6ac282db012f2247e",
+  "pavingSha256": "5a1bb0457a7c8f2f67746457943829bff89e33bd02860a8cbd6757a7a132d6b8",
+  "manifestSha256": "52c38d5c5a0a42700c7a249082abc2a94330bf0cc11ba0b8ad56270ca3126707",
+  "reportSha256": "2d7378ebccacf30e794e3ecdf811bb2b4ded8cc5f9ca845c2251c7e05e71b0c6",
+  "nativePairSha256": "e9bf9526ebbebd895390911c0eb346535afa7ef4b32ee7994e159d2004536a3b",
+  "stockRoutes": 13,
+  "actualSettingsSave": {
+    "phase": "normal Settings Save verified",
+    "ms": 36756
+  },
+  "coldOrigin": "ECONNREFUSED",
+  "coldResponses": 1,
+  "guardRestored": true,
+  "workerId": "civ:surface-v1:1417612859:-3:0:barracks:guard",
+  "wallMs": 279279,
+  "exteriorReviewPending": false,
+  "visual": {
+    "ok": true,
+    "reason": "all-source-owners-reviewed",
+    "owners": [
+      "-121,22",
+      "-121,23",
+      "-121,24",
+      "-122,21",
+      "-122,22",
+      "-122,23",
+      "-122,24",
+      "-123,21",
+      "-123,22",
+      "-123,23",
+      "-123,24",
+      "-124,21",
+      "-124,22",
+      "-124,23",
+      "-124,24",
+      "sky:-122,21,0",
+      "sky:-122,24,0"
+    ],
+    "covered": [
+      "-121,22",
+      "-121,23",
+      "-121,24",
+      "-122,21",
+      "-122,22",
+      "-122,23",
+      "-122,24",
+      "-123,21",
+      "-123,22",
+      "-123,23",
+      "-123,24",
+      "-124,21",
+      "-124,22",
+      "-124,23",
+      "-124,24",
+      "sky:-122,21,0",
+      "sky:-122,24,0"
+    ],
+    "uncovered": [],
+    "views": [
+      {
+        "label": "view-1",
+        "seat": [
+          -1981,
+          9,
+          374
+        ],
+        "target": [
+          -1946.5,
+          16.2,
+          369.5
+        ],
+        "reason": "view-ready",
+        "expected": [
+          "-122,21",
+          "-122,22",
+          "-122,23",
+          "-122,24",
+          "-123,21",
+          "-123,22",
+          "-123,23",
+          "-123,24",
+          "-124,21",
+          "-124,22",
+          "-124,23",
+          "-124,24",
+          "sky:-122,21,0",
+          "sky:-122,24,0"
+        ],
+        "ineligible": [
+          "-121,22",
+          "-121,23",
+          "-121,24"
+        ],
+        "offscreen": [],
+        "frame": 92
+      },
+      {
+        "label": "view-2",
+        "seat": [
+          -1905,
+          15,
+          375
+        ],
+        "target": [
+          -1946.5,
+          16.2,
+          369.5
+        ],
+        "reason": "view-ready",
+        "expected": [
+          "-121,22",
+          "-121,23",
+          "-121,24",
+          "-122,21",
+          "-122,22",
+          "-122,23",
+          "-122,24",
+          "sky:-122,21,0",
+          "sky:-122,24,0"
+        ],
+        "ineligible": [
+          "-123,21",
+          "-123,22",
+          "-123,23",
+          "-123,24",
+          "-124,21",
+          "-124,22",
+          "-124,23",
+          "-124,24"
+        ],
+        "offscreen": [],
+        "frame": 124
+      },
+      {
+        "label": "view-3",
+        "seat": [
+          -1971,
+          19,
+          343
+        ],
+        "target": [
+          -1946.5,
+          16,
+          369.5
+        ],
+        "reason": "view-ready",
+        "expected": [
+          "-122,21",
+          "-122,22",
+          "-122,23",
+          "-123,21",
+          "-123,22",
+          "-123,23",
+          "-124,21",
+          "-124,22",
+          "-124,23",
+          "sky:-122,21,0"
+        ],
+        "ineligible": [
+          "-121,22",
+          "-121,23",
+          "-121,24",
+          "-122,24",
+          "-123,24",
+          "-124,24",
+          "sky:-122,24,0"
+        ],
+        "offscreen": [],
+        "frame": 169
+      },
+      {
+        "label": "view-4",
+        "seat": [
+          -1906,
+          15,
+          376
+        ],
+        "target": [
+          -1946.5,
+          16,
+          369.5
+        ],
+        "reason": "view-ready",
+        "expected": [
+          "-121,22",
+          "-121,23",
+          "-121,24",
+          "-122,21",
+          "-122,22",
+          "-122,23",
+          "-122,24",
+          "sky:-122,21,0",
+          "sky:-122,24,0"
+        ],
+        "ineligible": [
+          "-123,21",
+          "-123,22",
+          "-123,23",
+          "-123,24",
+          "-124,21",
+          "-124,22",
+          "-124,23",
+          "-124,24"
+        ],
+        "offscreen": [],
+        "frame": 239
+      }
+    ]
+  },
+  "detachedStructuralCells": 0,
+  "localProjection": {
+    "status": "accepted",
+    "entry": {
+      "id": "r3:barracks:temperate:medium:1",
+      "version": "98a32244cb6690149868edd484da0f841afa142a488b763d8eef50605c82a93b",
+      "eligibility": "job-verified",
+      "evidence": {
+        "sourceSeal": "98a32244cb6690149868edd484da0f841afa142a488b763d8eef50605c82a93b",
+        "jobReportSha256": "2d7378ebccacf30e794e3ecdf811bb2b4ded8cc5f9ca845c2251c7e05e71b0c6",
+        "nativePairSha256": "e9bf9526ebbebd895390911c0eb346535afa7ef4b32ee7994e159d2004536a3b",
+        "manifestSha256": "52c38d5c5a0a42700c7a249082abc2a94330bf0cc11ba0b8ad56270ca3126707",
+        "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/defense-pool-09/temperate-medium-1/job-ready-receipt.json"
+      },
+      "stage": "job-ready",
+      "next": "Await an exact catalog assignment",
+      "placementHold": null,
+      "lane": "dispatchable"
+    },
+    "alteredManifestPinRefused": true,
+    "sharedQueueChanged": false
+  }
+}
