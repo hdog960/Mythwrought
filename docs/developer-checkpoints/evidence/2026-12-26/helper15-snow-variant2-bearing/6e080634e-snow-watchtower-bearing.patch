@@ -1,0 +1,306 @@
+diff --git a/src/civilization/hearth-materializer.mjs b/src/civilization/hearth-materializer.mjs
+index 7f95bcf400fdbb1c863d35a716965c9ac4cb8ead..6698e161aa0c7f2cc17c3fea2430079269d9d1e8 100644
+--- a/src/civilization/hearth-materializer.mjs
++++ b/src/civilization/hearth-materializer.mjs
+@@ -155,6 +155,9 @@ export function placeHouses(world, { manual14, pack5, pack3, registerRoofPlaceme
+       throw new SettlementLayoutRefusal('Pack 3 seed overlay capacity: ' + seedCells + ' cells exceed ' + PACK3_RUNTIME_LIMIT);
+   }
+ 
++  const towers = plots.filter(({ plan }) => snowTower(plan));
++  requirePlacement(towers.length <= 1, 'Multiple Moonwoven towers in one draft');
++  const [tower] = towers;
+   const manualRows = [], roofRows = [], furnishingRows = [];
+   for (const { overlay, plan, at, approachFill = [] } of plots)
+     placeHearthShell(world, overlay, plan, at, approachFill, manualRows, roofRows, furnishingRows, preparedFoundationAir);
+@@ -168,13 +171,12 @@ export function placeHouses(world, { manual14, pack5, pack3, registerRoofPlaceme
+   }
+   /* Source-certified full floor support must exist before Manual14 mounts; the Pack5 layer still validates the actual substrate. */
+   const structuralBeforeMount = row => row.asset === PACK5_FIRED_BRICK || (row.asset === 'pack5:081' && row.variant === 'moonwoven-glaze-sandstone-backed' && row.role === 'floor');
+-  const tower = plots.find(({ plan }) => snowTower(plan));
+   if (tower) {
+     const snapshot = pack5.layer.snapshot();
+     for (const { position, asset, orientation, variant } of furnishingRows)
+       snapshot.entries.push([...position, asset, orientation, ...(variant == null ? [] : [variant])]);
+     // Same coupled verifier as restore. The settlement draft owns all writes.
+-    pack5.layer.restore(snapshot, { towerOrigin: tower.plan.origin, mountManual14() {
++    pack5.layer.restore(snapshot, { towerOrigin: tower.plan.origin, towerPlot: tower, mountManual14() {
+       requireFittedConstruction(manual14.placeMany(manualRows));
+       return manual14;
+     } });
+diff --git a/src/pack5-integration/construction-layer.mjs b/src/pack5-integration/construction-layer.mjs
+index 23d14e86f07573595997e154bef6575e51bf2e16..ce43f935f4e20e699d0927f981694fb675bdf55e 100644
+--- a/src/pack5-integration/construction-layer.mjs
++++ b/src/pack5-integration/construction-layer.mjs
+@@ -327,7 +327,7 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
+         entries:fixture.snapshot().entries.map(row=>[...row])};
+     },
+     /** Atomic: on rejected incoming state, the old layer remains intact. */
+-    restore(snapshot,{mountManual14=null,towerOrigin=null}={}){
++    restore(snapshot,{mountManual14=null,towerOrigin=null,towerPlot=null}={}){
+       if(!snapshot||typeof snapshot!=='object'||snapshot.schema!==undefined||
+          snapshot.format!==PACK5_BUILDER_SIDECAR||snapshot.seed!==seed||
+          !Array.isArray(snapshot.entries)||snapshot.entries.length>PACK5_BUILDER_MAX_INSTANCES)
+@@ -340,7 +340,8 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
+         if(!placed.ok)throw Error('Invalid Pack 5 builder sidecar placement: '+placed.reason);
+       }
+       const previous=structures.get(fixture);
+-      const structure=towerStructure(snapshot.entries,p=>actualWindSandstone(world,p),previous?.origin??towerOrigin);
++      const structure=towerStructure(snapshot.entries,p=>actualWindSandstone(world,p),previous?.origin??towerOrigin,
++        previous?.version,towerPlot);
+       if(structure)structures.set(replacement,structure);
+       const member=row=>structure && structure.members.get(row.slice(0,3).join())===row;
+       const previousManual14=world.manual14Layer;
+diff --git a/src/pack5-integration/moonwoven-tower.mjs b/src/pack5-integration/moonwoven-tower.mjs
+index 8e66cc955f5a2c83b05bd156b0607cd1bf600991..02352aab11e68fefbea6f8761421fc54f4ceaec9 100644
+--- a/src/pack5-integration/moonwoven-tower.mjs
++++ b/src/pack5-integration/moonwoven-tower.mjs
+@@ -1,31 +1,54 @@
+-// Source-local bearing masks from the frozen north-facing module. Keep the
+-// ordinary sandstone floor rule for every independent tile. No saved flags.
+-const source = '4cbe55a481e480009f4dc2ed16a4980b249b1f169e1539d886b1a1f7701218e3';
+-export const snowTower = plan => plan.canonicalId === 'r3:watchtower:snow:large:2' &&
+-  plan.sourceVersion === source && plan.turns === 0;
+-const floor = [[3,21,0,0],[3,32,1,2],[0,32,3,4],[0,3,5,23],[6,45,5,11],[6,21,12,23],
+-  [32,45,12,13],[29,44,21,30],[0,21,24,26],[3,21,27,30],[3,44,31,35],[3,21,36,41],
+-  [29,44,36,54],[0,21,42,57]];
+-const deck = [[3,21,0,4],[3,3,5,23],[6,21,5,23],[3,21,24,57]];
+-// Excludes the four discontinuous columns over openings.
+-const piers = [[3,14,0,0],[17,21,0,0],[3,3,1,2],[21,21,12,30],[3,3,27,41],
+-  [21,21,36,56],[3,14,57,57],[17,21,57,57]];
++// Frozen north-facing watchtower 2 load paths. Rectangles are inclusive
++// [minX,maxX,minZ,maxZ]. Piers omit all four interrupted columns per size.
++const towers = [
++  { id: 'r3:watchtower:snow:small:2', count: 947, height: 11, insetZ: 11,
++    version: 'ac42186fb42798999500f02de09dc04f570316abdbdd8161a4a37c56f55beffa',
++    floor: [[0,14,0,3],[18,24,2,3],[0,24,4,4],[0,3,5,5],[6,24,5,6],[3,3,6,6],
++      [0,3,7,15],[6,14,7,13],[18,24,7,8],[16,24,12,13],[6,24,14,15],[0,24,16,16],
++      [0,14,17,21],[16,24,17,27],[3,14,22,29]],
++    deck: [[3,14,0,4],[3,3,5,15],[6,14,5,15],[3,14,16,29]],
++    piers: [[3,9,0,0],[12,14,0,0],[14,14,1,3],[3,3,6,6],[14,14,7,13],
++      [14,14,17,28],[3,3,22,28],[3,9,29,29],[12,14,29,29]] },
++  { id: 'r3:watchtower:snow:medium:2', count: 1883, height: 16, insetZ: 14,
++    version: '347124cf63a3fafcdbc884b8a8225708ddcf0f7f070c4ee3ce5683fb858df5b9',
++    floor: [[3,17,0,1],[0,17,2,4],[0,3,5,20],[6,17,5,5],[22,29,5,5],[6,29,6,9],
++      [6,17,10,20],[22,29,10,11],[19,34,19,22],[0,17,21,22],[0,34,23,24],
++      [3,34,25,26],[3,17,27,33],[19,34,27,44],[0,17,34,44]],
++    deck: [[3,17,0,4],[3,3,5,20],[6,17,5,20],[3,17,21,44]],
++    piers: [[3,11,0,0],[14,17,0,0],[3,3,1,1],[17,17,1,5],[17,17,10,22],
++      [3,3,25,33],[17,17,27,43],[3,11,44,44],[14,17,44,44]] },
++  { id: 'r3:watchtower:snow:large:2', count: 3070, height: 19, insetZ: 16,
++    version: '4cbe55a481e480009f4dc2ed16a4980b249b1f169e1539d886b1a1f7701218e3',
++    floor: [[3,21,0,0],[3,32,1,2],[0,32,3,4],[0,3,5,23],[6,45,5,11],[6,21,12,23],
++      [32,45,12,13],[29,44,21,30],[0,21,24,26],[3,21,27,30],[3,44,31,35],[3,21,36,41],
++      [29,44,36,54],[0,21,42,57]],
++    deck: [[3,21,0,4],[3,3,5,23],[6,21,5,23],[3,21,24,57]],
++    piers: [[3,14,0,0],[17,21,0,0],[3,3,1,2],[21,21,12,30],[3,3,27,41],
++      [21,21,36,56],[3,14,57,57],[17,21,57,57]] }
++];
++const sourceFor = plan => towers.find(t => t.id === plan.canonicalId &&
++  t.version === plan.sourceVersion && plan.turns === 0);
++export const snowTower = plan => Boolean(sourceFor(plan));
+ const backing = 'moonwoven-glaze-sandstone-backed';
+ const tile = r => r?.[3] === 'pack5:081' && r[5] === backing;
+ const reject = () => { throw Error('Incomplete or unsupported Moonwoven tower'); };
+ const certified = new WeakMap();
+ 
+-// One translated, complete assembly fits the sidecar. A second would exceed
+-// its 4096 rows. The seed, coordinates and neighboring ordinary tiles can vary.
+-export function towerStructure(rows, independent, expectedOrigin) {
+-  if (rows.length < 3070 && !expectedOrigin) return null;
++// A cold sidecar has no source label. Count narrows the search only. Verify
++// the entire translated mask and its load paths, including after replacement.
++export function towerStructure(rows, independent, expectedOrigin, previousVersion, plot) {
++  if (rows.length < 947 && !expectedOrigin && !plot) return null;
+   const group = rows.filter(r => tile(r) && !independent([r[0],r[1]-1,r[2]]));
+-  if (!group.length && !expectedOrigin) return null;
+-  if (group.length !== 3070 || group.some(r => r.length !== 6 || r[4] !== 0 ||
++  if (!group.length && !expectedOrigin && !plot) return null;
++  const model = towers.find(t => t.count === group.length);
++  if (!model || (previousVersion && previousVersion !== model.version) ||
++      (plot && sourceFor(plot.plan) !== model) || group.some(r => r.length !== 6 || r[4] !== 0 ||
+       !r.slice(0,3).every(Number.isSafeInteger))) reject();
++  const {floor, deck, piers, height, insetZ, version} = model;
+   const min = i => Math.min(...group.map(r => r[i]));
+   const origin = [min(0), min(1)-1, min(2)];
+   if (expectedOrigin && origin.join() !== expectedOrigin.join()) reject();
++  if (plot && origin.join() !== plot.plan.origin.join()) reject();
+   const at = (x,y,z) => [origin[0]+x, origin[1]+y, origin[2]+z];
+   const members = new Map(group.map(r => [r.slice(0,3).join(), r]));
+   const row = p => members.get(p.join()) ?? reject();
+@@ -35,19 +58,32 @@ export function towerStructure(rows, independent, expectedOrigin) {
+       for (let z=z0; z<=z1; z++) for (let x=x0; x<=x1; x++) result.push(at(x,y,z));
+     return result;
+   }
+-  const floors = cells(floor,1), tops = cells(deck,19), roots = cells(piers,19);
+-  const insets = [2,3,4].map(y => at(3,y,16));
++  const floors = cells(floor,1), tops = cells(deck,height), roots = cells(piers,height);
++  const insets = [2,3,4].map(y => at(3,y,insetZ));
+   const seats = new Set(floors.map(p => p.join())), walls = new Set();
+   const upper = new Set(tops.map(p => p.join()));
+   for (const p of [...floors,...tops,...insets]) row(p);
+   const inset = new Set(insets.map(p => p.join()));
+-  return {origin, members, seats, walls, inset, upper, floors: floors.map(row),
++  // No borrowing a missing member from another plot in the same draft.
++  if (plot) {
++    const local = new Map(plot.overlay.staticPlacements.map(r => [r.at.join(), r]));
++    const own = (x,y,z) => local.get([x-origin[0], y-origin[1], z-origin[2]].join());
++    for (const [x,y,z] of [...floors,...tops,...insets]) {
++      const r = own(x,y,z);
++      const role = y === origin[1]+1 ? 'floor' : y === origin[1]+height ? 'roof' : 'regional-inset';
++      if (r?.asset !== 'pack5:081' || r.role !== role || r.orientation !== 'north' ||
++          r.variant !== backing || (role === 'floor' && own(x,y-1,z)?.asset !== 'builtin:stone')) reject();
++    }
++    for (const [x,y,z] of roots) for (let h=y-1; h>origin[1]+1; h--)
++      if (own(x,h,z)?.asset !== 'pack1:002') reject();
++  }
++  return {origin, version, members, seats, walls, inset, upper, floors: floors.map(row),
+     finish(fixture, world, place) {
+       // Manual14 must already be physically mounted on the supported floor.
+       const ordered = roots.slice(), seen = new Set(), joints = new Map();
+       for (const [x,y,z] of roots) {
+-        if (!seats.has([x,y-18,z].join()) || !fixture.cell([x,y-18,z])) reject();
+-        for (let h=y-1; h>y-18; h--) {
++        if (!seats.has([x,origin[1]+1,z].join()) || !fixture.cell([x,origin[1]+1,z])) reject();
++        for (let h=y-1; h>origin[1]+1; h--) {
+           const p = [x,h,z], m = world.manual14Layer?.get(p);
+           if (m?.asset !== 'pack1:002' || m.sourcePack !== 1 || m.orientation !== 0 ||
+               m.variant !== 'lower' || !m.shape.collisionBoxes.some(b => b.join() === '0,0,0,1,1,1') ||
+@@ -57,7 +93,7 @@ export function towerStructure(rows, independent, expectedOrigin) {
+         seen.add([x,y,z].join());
+       }
+       // All edges are full-face joints. Issue each joint only after its
+-      // parent was placed, starting from all 91 independent vertical seats.
++      // parent was placed, starting from every continuous wall seat.
+       certified.set(fixture, joints);
+       for (const p of ordered) {
+         place(row(p));
+diff --git a/tests/civ-snow-moonwoven-structure.test.mjs b/tests/civ-snow-moonwoven-structure.test.mjs
+index 01ed05d8dc9b9875049941992233661317027daa..41794c027ffd80b4fba345c38234776a7ecd8eae 100644
+--- a/tests/civ-snow-moonwoven-structure.test.mjs
++++ b/tests/civ-snow-moonwoven-structure.test.mjs
+@@ -7,10 +7,10 @@ import { createManual14Layer } from '../src/builder-assets/manual14-layer.mjs';
+ import { createPack5ConstructionLayer } from '../src/pack5-integration/construction-layer.mjs';
+ import { planExactPack5BrickRoof } from '../src/pack5-integration/exact-brick-roof-plan.mjs';
+ import { pack5UpperRecord, buildPack5UpperSections } from '../src/pack5-integration/upper-sections.mjs';
++import { snowTower } from '../src/pack5-integration/moonwoven-tower.mjs';
++import { originalModulePlacement } from '../src/civilization/original-module-placement-contract.mjs';
+ import { BLOCK, worldKey } from '../src/voxel.mjs';
+ 
+-const id = 'r3:watchtower:snow:large:2';
+-const version = '4cbe55a481e480009f4dc2ed16a4980b249b1f169e1539d886b1a1f7701218e3';
+ const variant = 'moonwoven-glaze-sandstone-backed';
+ const row = (x,y,z) => [x,y,z,'pack5:081',0,variant];
+ 
+@@ -26,26 +26,46 @@ test('exact Moonwoven template has no mixed material, orientation or cap fallbac
+   assert.equal(planExactPack5BrickRoof([tile], {cap: 1}), null);
+ });
+ 
+-test('frozen Snow lookout structural assembly, removal, failed replacement and coupled reload',
++const cases = [
++  ['small','ac42186fb42798999500f02de09dc04f570316abdbdd8161a4a37c56f55beffa',3125,606,338,50,11,11,[25,25,30],628,10],
++  ['medium','347124cf63a3fafcdbc884b8a8225708ddcf0f7f070c4ee3ce5683fb858df5b9',6275,1237,643,71,16,14,[35,30,45],1269,12],
++  ['large','4cbe55a481e480009f4dc2ed16a4980b249b1f169e1539d886b1a1f7701218e3',9780,2003,1064,91,19,16,[51,33,58],2041,15],
++];
++for (const [size,version,count,ground,roof,piers,height,inset,dims,bases,door] of cases)
++test('frozen Snow '+size+' lookout structural assembly, removal, failed replacement and coupled reload',
+   {skip: !process.env.BUILDER}, async t => {
+   const frozen = await openPinnedBuilderSources(process.env.BUILDER);
++  const id = 'r3:watchtower:snow:'+size+':2';
+   const b = await frozen.inherited.inspectBlueprint(id, version);
+   const pin = () => assert.equal(authenticatePinnedBlueprint(b, frozen.sources.get(id)), version);
+   pin();
+   const cells = originalModuleStaticPlacements(b,version);
+-  assert.equal(cells.length,9780);
++  const contract = originalModulePlacement(b,version,'snow');
++  assert.deepEqual(contract.dimensions,dims);
++  assert.equal(contract.foundations.length,bases);
++  assert.deepEqual(contract.entrances,[{at:[door,2,dims[2]-1],facing:'south',road:true}]);
++  assert.equal(cells.length,count);
+   const byAt = new Map(cells.map(r => [r.at.join(),r]));
+   const tiles = cells.filter(r => r.asset === 'pack5:081');
+-  assert.equal(tiles.length,3070);
++  assert.equal(tiles.length,ground+roof+3);
++  const floors = tiles.filter(r=>r.role==='floor');
++  assert.equal(floors.length,ground);
++  for(const {at:[x,y,z]} of floors)assert.equal(byAt.get([x,y-1,z].join())?.asset,'builtin:stone');
+   const deck = tiles.filter(r => r.role === 'roof');
++  assert.equal(deck.length,roof);
++  assert.equal(deck.filter(({at:[x,y,z]})=>byAt.has([x,y-1,z].join())).length,piers+4);
+   const columns = deck.filter(({at:[x,,z]}) =>
+-    Array.from({length:17},(_,i) => byAt.get([x,i+2,z].join())?.asset).every(a => a === 'pack1:002'));
+-  assert.equal(columns.length,91);
++    Array.from({length:height-2},(_,i) => byAt.get([x,i+2,z].join())?.asset).every(a => a === 'pack1:002'));
++  assert.equal(columns.length,piers);
+   const bearings = columns.flatMap(({at:[x,,z]}) =>
+-    Array.from({length:17},(_,i) => byAt.get([x,i+2,z].join())));
++    Array.from({length:height-2},(_,i) => byAt.get([x,i+2,z].join())));
+   // A source-only structural bench. The full native probe also mounts the other owners.
+   const staticPlacements = [...cells.filter(r => r.asset === 'builtin:stone'), ...tiles,...bearings];
+-  const plan = {canonicalId:id,sourceVersion:version,origin:[-1954,8,-5039],turns:0,foundation:[],foundationCells:0};
++  const plan = {canonicalId:id,sourceVersion:version,origin:[-1954,27-height,-5039],turns:0,foundation:[],foundationCells:0};
++  assert(snowTower(plan));
++  assert(!snowTower({...plan,turns:1}));
++  assert(!snowTower({...plan,sourceVersion:'0'.repeat(64)}));
++  assert(!snowTower({...plan,canonicalId:id.slice(0,-1)+'3'}));
+   const at = p => p.map((v,i)=>v+plan.origin[i]);
+   const edits = new Map();
+   const world = {seed:180, edits, get(x,y,z){return edits.get(worldKey(x,y,z))??BLOCK.AIR;},
+@@ -57,9 +77,9 @@ test('frozen Snow lookout structural assembly, removal, failed replacement and c
+   const bridge = {layer:manual,placeMany(rows){ manual.placeMany(rows);return {ok:true}; }};
+   placeHouses(world,{manual14:bridge,pack5:{layer,save(){}}},
+     [{plan,at,overlay:{staticPlacements,doors:[]}}]);
+-  assert.equal(manual.size(),1547);
++  assert.equal(manual.size(),piers*(height-2));
+   const saved = layer.snapshot(), masonry = manual.snapshot();
+-  assert.equal(saved.entries.length,3070);
++  assert.equal(saved.entries.length,ground+roof+3);
+   for (const c of tiles) assert.deepEqual(layer.cell(at(c.at)),{
+     symbolicId:c.asset,variant,rotation:0,anchor:at(c.at)});
+   const root = at([3,1,0]), base = at([3,0,0]), middle = at([3,9,0]);
+@@ -67,13 +87,18 @@ test('frozen Snow lookout structural assembly, removal, failed replacement and c
+   assert(layer.supportsLegacyCell(base));
+   for (const c of bearings) assert(layer.supportsLegacyCell(at(c.at)));
+   assert.throws(()=>manual.remove(middle),/backing/);
+-  for (const p of [[3,1,0],[3,19,0],[6,19,15],[3,1,16],[3,2,16],[3,3,16],[3,4,16]])
++  for (const p of [[3,1,0],[3,height,0],[6,height,15],[3,1,inset],[3,2,inset],[3,3,inset],[3,4,inset]])
+     assert.equal(layer.remove(at(p)),false);
+-  assert.equal(layer.supportsLegacyCell(at([6,18,15])),false);
++  assert.equal(layer.supportsLegacyCell(at([6,height-1,15])),false);
++  // A different source at this origin cannot replace the current structure.
++  assert.throws(()=>layer.restore(saved,{towerPlot:{plan:{...plan,sourceVersion:cases.find(c=>c[0]!==size)[1]}}}),/Moonwoven/);
++  const displaced = structuredClone(saved);
++  displaced.entries.find(r=>r.slice(0,3).join()===at([6,height,15]).join())[0]+=100;
++  assert.throws(()=>layer.restore(displaced),/Moonwoven/);
+   const substitute = structuredClone(masonry);
+   substitute.entries.find(c=>c.at.join()===middle.join()).orientation = 1;
+   assert.throws(()=>manual.restore(substitute),/Moonwoven/);
+-  for (const p of [[3,1,0],[6,19,15],[3,2,16],[3,3,16],[3,4,16]]) {
++  for (const p of [[3,1,0],[6,height,15],[3,2,inset],[3,3,inset],[3,4,inset]]) {
+     const partial = {...saved,entries:saved.entries.filter(r=>r.slice(0,3).join()!==at(p).join())};
+     assert.throws(()=>layer.restore(partial),/Moonwoven/);
+   }
+@@ -82,6 +107,11 @@ test('frozen Snow lookout structural assembly, removal, failed replacement and c
+   const altered = structuredClone(saved);
+   altered.entries[0][4]=1;
+   assert.throws(()=>layer.restore(altered),/Moonwoven/);
++  const ordinary = at([6,0,15]); // Not a pier. A cantilever cannot replace foundation stone.
++  assert.equal(world.get(...ordinary),BLOCK.STONE);
++  edits.delete(worldKey(...ordinary));
++  assert.throws(()=>layer.restore(saved),/attachment/);
++  edits.set(worldKey(...ordinary),BLOCK.STONE);
+   edits.delete(worldKey(...base));
+   assert.throws(()=>layer.restore(saved),/attachment/);
+   edits.set(worldKey(...base),BLOCK.STONE);
+@@ -103,10 +133,9 @@ test('frozen Snow lookout structural assembly, removal, failed replacement and c
+   assert.deepEqual(cold.manual14Layer.snapshot(),masonry);
+   assert.throws(()=>cold.manual14Layer.remove(middle),/backing/);
+   const totals = new Map();
+-  for(const c of deck){
+-    const [[key,v]]=pack5UpperRecord(row(...at(c.at)));
++  // The top of the Small inset can share a physical owner with the roof.
++  for(const c of tiles)for(const [key,v] of pack5UpperRecord(row(...at(c.at)))??[])
+     totals.set(key,(totals.get(key)??0)+v.byteLength);
+-  }
+   const measured=[];
+   for(const [key,bytes] of totals){
+     const {dense,brickRoof}=reopened.upperSection(key);

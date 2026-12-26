@@ -327,7 +327,7 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
         entries:fixture.snapshot().entries.map(row=>[...row])};
     },
     /** Atomic: on rejected incoming state, the old layer remains intact. */
-    restore(snapshot,{mountManual14=null,towerOrigin=null}={}){
+    restore(snapshot,{mountManual14=null,towerOrigin=null,towerPlot=null}={}){
       if(!snapshot||typeof snapshot!=='object'||snapshot.schema!==undefined||
          snapshot.format!==PACK5_BUILDER_SIDECAR||snapshot.seed!==seed||
          !Array.isArray(snapshot.entries)||snapshot.entries.length>PACK5_BUILDER_MAX_INSTANCES)
@@ -340,7 +340,8 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
         if(!placed.ok)throw Error('Invalid Pack 5 builder sidecar placement: '+placed.reason);
       }
       const previous=structures.get(fixture);
-      const structure=towerStructure(snapshot.entries,p=>actualWindSandstone(world,p),previous?.origin??towerOrigin);
+      const structure=towerStructure(snapshot.entries,p=>actualWindSandstone(world,p),previous?.origin??towerOrigin,
+        previous?.version,towerPlot);
       if(structure)structures.set(replacement,structure);
       const member=row=>structure && structure.members.get(row.slice(0,3).join())===row;
       const previousManual14=world.manual14Layer;

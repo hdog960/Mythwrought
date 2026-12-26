@@ -155,6 +155,9 @@ export function placeHouses(world, { manual14, pack5, pack3, registerRoofPlaceme
       throw new SettlementLayoutRefusal('Pack 3 seed overlay capacity: ' + seedCells + ' cells exceed ' + PACK3_RUNTIME_LIMIT);
   }
 
+  const towers = plots.filter(({ plan }) => snowTower(plan));
+  requirePlacement(towers.length <= 1, 'Multiple Moonwoven towers in one draft');
+  const [tower] = towers;
   const manualRows = [], roofRows = [], furnishingRows = [];
   for (const { overlay, plan, at, approachFill = [] } of plots)
     placeHearthShell(world, overlay, plan, at, approachFill, manualRows, roofRows, furnishingRows, preparedFoundationAir);
@@ -168,13 +171,12 @@ export function placeHouses(world, { manual14, pack5, pack3, registerRoofPlaceme
   }
   /* Source-certified full floor support must exist before Manual14 mounts; the Pack5 layer still validates the actual substrate. */
   const structuralBeforeMount = row => row.asset === PACK5_FIRED_BRICK || (row.asset === 'pack5:081' && row.variant === 'moonwoven-glaze-sandstone-backed' && row.role === 'floor');
-  const tower = plots.find(({ plan }) => snowTower(plan));
   if (tower) {
     const snapshot = pack5.layer.snapshot();
     for (const { position, asset, orientation, variant } of furnishingRows)
       snapshot.entries.push([...position, asset, orientation, ...(variant == null ? [] : [variant])]);
     // Same coupled verifier as restore. The settlement draft owns all writes.
-    pack5.layer.restore(snapshot, { towerOrigin: tower.plan.origin, mountManual14() {
+    pack5.layer.restore(snapshot, { towerOrigin: tower.plan.origin, towerPlot: tower, mountManual14() {
       requireFittedConstruction(manual14.placeMany(manualRows));
       return manual14;
     } });
