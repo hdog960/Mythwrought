@@ -1,0 +1,372 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 27051,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:27051:2:9",
+    "classification": "town",
+    "biome": "snow",
+    "center": [
+      1945,
+      7,
+      7273
+    ],
+    "radius": 30,
+    "minY": 4,
+    "maxY": 11,
+    "bearingSamples": 20,
+    "surfaceMaterials": [
+      272,
+      276
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 41,
+  "terrainCenter": [
+    1933,
+    7276
+  ],
+  "archiveReads": 0,
+  "transferReads": 1,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r1:farm-barn:snow:large:004",
+      "sourceVersion": "720d6aa28d36ca0fd62295a8f1fc727c2ebcc062d1973b07f45bafcceb406d2f",
+      "role": "auxiliary",
+      "state": "native-placement",
+      "centers": 0,
+      "attempts": 0,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {},
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          1905,
+          8,
+          7249
+        ],
+        "turns": 0,
+        "foundations": 0,
+        "stageSha256": "bbe7f9e3cbe1d48dba86f622afddb9c01b38aa69499dc33b4a1d8d4ee6d45d6e",
+        "mountedEntrances": [
+          {
+            "at": [
+              1929,
+              9,
+              7251
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "occupation": "barn-worker",
+          "route": [
+            [
+              1945.5,
+              9,
+              7268.5
+            ],
+            [
+              1944.5,
+              9,
+              7268.5
+            ],
+            [
+              1943.5,
+              9,
+              7268.5
+            ],
+            [
+              1942.5,
+              9,
+              7268.5
+            ],
+            [
+              1941.5,
+              9,
+              7268.5
+            ],
+            [
+              1940.5,
+              9,
+              7268.5
+            ],
+            [
+              1939.5,
+              9,
+              7268.5
+            ],
+            [
+              1938.5,
+              9,
+              7268.5
+            ],
+            [
+              1937.5,
+              9,
+              7268.5
+            ],
+            [
+              1936.5,
+              9,
+              7268.5
+            ],
+            [
+              1935.5,
+              9,
+              7268.5
+            ],
+            [
+              1934.5,
+              9,
+              7268.5
+            ],
+            [
+              1933.5,
+              9,
+              7268.5
+            ],
+            [
+              1932.5,
+              9,
+              7268.5
+            ],
+            [
+              1931.5,
+              9,
+              7268.5
+            ],
+            [
+              1930.5,
+              9,
+              7268.5
+            ],
+            [
+              1930.5,
+              9,
+              7267.5
+            ],
+            [
+              1930.5,
+              9,
+              7266.5
+            ],
+            [
+              1930.5,
+              9,
+              7265.5
+            ],
+            [
+              1930.5,
+              9,
+              7264.5
+            ],
+            [
+              1930.5,
+              9,
+              7263.5
+            ],
+            [
+              1930.5,
+              9,
+              7262.5
+            ],
+            [
+              1930.5,
+              9,
+              7261.5
+            ],
+            [
+              1930.5,
+              9,
+              7260.5
+            ],
+            [
+              1930.5,
+              9,
+              7259.5
+            ],
+            [
+              1930.5,
+              9,
+              7258.5
+            ],
+            [
+              1930.5,
+              9,
+              7257.5
+            ],
+            [
+              1930.5,
+              9,
+              7256.5
+            ]
+          ],
+          "publicCell": [
+            1929,
+            9,
+            7256
+          ]
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:27051:2:9",
+            "seed": 27051,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "town",
+          "plot": {
+            "canonicalId": "r1:farm-barn:snow:large:004",
+            "sourceVersion": "720d6aa28d36ca0fd62295a8f1fc727c2ebcc062d1973b07f45bafcceb406d2f",
+            "origin": [
+              1905,
+              8,
+              7249
+            ],
+            "turns": 0
+          },
+          "contractSha256": "4036c92762b55b3a8d1b3a259e438fb6bb70f4c7b792d5fcfb6ff15c2d49ad28",
+          "placementSha256": "bbe7f9e3cbe1d48dba86f622afddb9c01b38aa69499dc33b4a1d8d4ee6d45d6e",
+          "mountedImageSha256": "dc8f7845fc7317f1b961f87f4e1273db5f4eac1bcaed763613eb0b0245ba415e",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                1929,
+                9,
+                7251
+              ],
+              "facing": "north"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": 1929,
+              "feet": 7,
+              "z": 7246
+            },
+            "approachRoadEnd": {
+              "x": 1929,
+              "feet": 7,
+              "z": 7246
+            },
+            "course": [
+              {
+                "x": 1929,
+                "feet": 7,
+                "z": 7246
+              },
+              {
+                "x": 1929.1,
+                "feet": 7,
+                "z": 7246
+              },
+              {
+                "x": 1929.1,
+                "feet": 7,
+                "z": 7247
+              },
+              {
+                "x": 1929.1,
+                "feet": 8,
+                "z": 7248
+              },
+              {
+                "x": 1929.1,
+                "feet": 8,
+                "z": 7249
+              },
+              {
+                "x": 1929.1,
+                "feet": 8,
+                "z": 7250
+              },
+              {
+                "x": 1929.1,
+                "feet": 9,
+                "z": 7251
+              },
+              {
+                "x": 1929,
+                "feet": 9,
+                "z": 7252
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 125,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "065b00122a17f8e210c4268d72cbcd2fcff734bdf16e01894d22f2ca3cbe1713"
+        },
+        "institutionRoad": {
+          "end": [
+            1925,
+            7,
+            7246
+          ],
+          "counts": {},
+          "course": [
+            [
+              1929,
+              7,
+              7246
+            ],
+            [
+              1928,
+              7,
+              7246
+            ],
+            [
+              1927,
+              7,
+              7246
+            ],
+            [
+              1926,
+              7,
+              7246
+            ],
+            [
+              1925,
+              7,
+              7246
+            ]
+          ],
+          "retainedStart": null
+        },
+        "pavedStageSha256": "065b00122a17f8e210c4268d72cbcd2fcff734bdf16e01894d22f2ca3cbe1713"
+      }
+    }
+  ],
+  "hearthEvidenceSha256": "d9ae1326c10271d87781d04b669efc2b7c12293cd323b5143badac54ec29315a",
+  "worldMilliseconds": 11167,
+  "sourcePlacementStage": {
+    "scope": {
+      "site": "civ:surface-v1:27051:2:9",
+      "seed": 27051,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "archiveSha256": "33bdbf2868016f0c96781f5342be00a588709d55b8d1615176b0c0820f2333b9",
+    "slot": "before"
+  },
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 43057
+}

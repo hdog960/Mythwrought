@@ -70,3 +70,84 @@ export const originalRegionalGrainBarns = [
     intents: grainWorkdayIntents,
   },
 ];
+
+// Town grain handling uses the same finite stock and shifts as the Village
+// barns. Each Town has its own source, placement, fixtures and worker route.
+function townGrainBarn(source) {
+  const key = source.canonicalId.replaceAll(':', '-');
+  return Object.freeze({
+    ...source, key, settlement: 'town', turns: 0,
+    displayName: source.building + ' Barn Worker', occupation: 'barn-worker',
+    appearance: 'aw:seed-trader', publicShift: 0, intents: grainWorkdayIntents,
+    stockPolicyRevision: 'adventure:ad6:' + key + '-grain-v1',
+  });
+}
+
+export const originalTownGrainBarns = Object.freeze([
+  townGrainBarn({
+    canonicalId: "r1:farm-barn:desert:large:004",
+    sourceVersion: "4ed822328d12859f7762e0019485a87a3842066901c7cb8167077ce1cf0cde30",
+    placementContractSha256: "137fe4b17a113f932263e05e9dd003153447e299d0b1b98880386786c0e6174f",
+    building: "Saffron Mesa Split Granary",
+    extents: {"x":44,"z":46},
+    fixtures: [{"at":[8,1,19],"asset":"pack4:059","numericId":172,"orientation":0},{"at":[36,1,20],"asset":"pack4:059","numericId":172,"orientation":0}],
+    publicCell: [21,1,7],
+    floor: 3,
+    routeOffset: [[8.5,1,23.5],[9.5,1,23.5],[10.5,1,23.5],[11.5,1,23.5],[12.5,1,23.5],[12.5,1,22.5],[13.5,1,22.5],[14.5,1,22.5],[14.5,1,21.5],[14.5,1,20.5],[14.5,1,19.5],[14.5,1,18.5],[14.5,1,17.5],[14.5,1,16.5],[14.5,1,15.5],[14.5,1,14.5],[14.5,1,13.5],[14.5,1,12.5],[14.5,1,11.5],[15.5,1,11.5],[16.5,1,11.5],[17.5,1,11.5],[18.5,1,11.5],[19.5,1,11.5],[20.5,1,11.5],[21.5,1,11.5],[22.5,1,11.5],[22.5,1,10.5],[22.5,1,9.5],[22.5,1,8.5],[22.5,1,7.5]],
+  }),
+  townGrainBarn({
+    canonicalId: "r1:farm-barn:mountain:large:001",
+    sourceVersion: "3e46e04443e39d5d0cc00cbc12c125a09b569a162875f5f4969ea5f103c02e76",
+    placementContractSha256: "df78ef23a09528b82c6c2b7e7090e8c5a7d4c5f165971c4a776014a1026d8d43",
+    building: "Highhay Cliff-Branch Storage Barn",
+    extents: {"x":41,"z":47},
+    fixtures: [{"at":[15,1,5],"block":4},{"at":[6,1,22],"block":4}],
+    publicCell: [19,1,7],
+    floor: 3,
+    routeOffset: [[7.5,1,25.5],[8.5,1,25.5],[9.5,1,25.5],[10.5,1,25.5],[11.5,1,25.5],[12.5,1,25.5],[13.5,1,25.5],[13.5,1,24.5],[13.5,1,23.5],[13.5,1,22.5],[13.5,1,21.5],[13.5,1,20.5],[13.5,1,19.5],[13.5,1,18.5],[13.5,1,17.5],[13.5,1,16.5],[13.5,1,15.5],[13.5,1,14.5],[13.5,1,13.5],[14.5,1,13.5],[14.5,1,12.5],[15.5,1,12.5],[16.5,1,12.5],[17.5,1,12.5],[18.5,1,12.5],[19.5,1,12.5],[20.5,1,12.5],[20.5,1,11.5],[20.5,1,10.5],[20.5,1,9.5],[20.5,1,8.5],[20.5,1,7.5]],
+  }),
+  townGrainBarn({
+    canonicalId: "r1:farm-barn:snow:large:004",
+    sourceVersion: "720d6aa28d36ca0fd62295a8f1fc727c2ebcc062d1973b07f45bafcceb406d2f",
+    placementContractSha256: "4036c92762b55b3a8d1b3a259e438fb6bb70f4c7b792d5fcfb6ff15c2d49ad28",
+    building: "Icemeadow Shinglefold Grain Bastion",
+    extents: {"x":56,"z":55},
+    fixtures: [{"at":[16,1,5],"asset":"pack4:059","numericId":172,"orientation":0},{"at":[34,1,14],"asset":"pack4:059","numericId":172,"orientation":0}],
+    publicCell: [24,1,7],
+    floor: 3,
+    routeOffset: [[40.5,1,19.5],[39.5,1,19.5],[38.5,1,19.5],[37.5,1,19.5],[36.5,1,19.5],[35.5,1,19.5],[34.5,1,19.5],[33.5,1,19.5],[32.5,1,19.5],[31.5,1,19.5],[30.5,1,19.5],[29.5,1,19.5],[28.5,1,19.5],[27.5,1,19.5],[26.5,1,19.5],[25.5,1,19.5],[25.5,1,18.5],[25.5,1,17.5],[25.5,1,16.5],[25.5,1,15.5],[25.5,1,14.5],[25.5,1,13.5],[25.5,1,12.5],[25.5,1,11.5],[25.5,1,10.5],[25.5,1,9.5],[25.5,1,8.5],[25.5,1,7.5]],
+  }),
+  townGrainBarn({
+    canonicalId: "r1:farm-barn:temperate:large:002",
+    sourceVersion: "2394cab284bf889f8640a1d7730f6a0cc26615c344346260772476f525bc22c4",
+    placementContractSha256: "7b33d4ac0aaf15e51b9e1ff63ad7b462704c3eec446b7474eb5dcdd3a79eb2a7",
+    building: "Alderfield Windmill-Cross Barn",
+    extents: {"x":45,"z":50},
+    fixtures: [{"at":[32,1,5],"block":4},{"at":[5,1,27],"block":4}],
+    publicCell: [23,1,6],
+    floor: 3,
+    routeOffset: [[7.5,1,26.5],[8.5,1,26.5],[9.5,1,26.5],[10.5,1,26.5],[11.5,1,26.5],[12.5,1,26.5],[13.5,1,26.5],[14.5,1,26.5],[15.5,1,26.5],[16.5,1,26.5],[17.5,1,26.5],[18.5,1,26.5],[19.5,1,26.5],[20.5,1,26.5],[21.5,1,26.5],[22.5,1,26.5],[23.5,1,26.5],[23.5,1,25.5],[23.5,1,24.5],[23.5,1,23.5],[23.5,1,22.5],[23.5,1,21.5],[23.5,1,20.5],[23.5,1,19.5],[23.5,1,18.5],[23.5,1,17.5],[23.5,1,16.5],[23.5,1,15.5],[23.5,1,14.5],[23.5,1,13.5],[23.5,1,12.5],[23.5,1,11.5],[23.5,1,10.5],[23.5,1,9.5],[23.5,1,8.5],[23.5,1,7.5],[23.5,1,6.5],[24.5,1,6.5]],
+  }),
+  townGrainBarn({
+    canonicalId: "r1:farm-barn:desert:large:002",
+    sourceVersion: "dacc14f23bc84569bbbc33959dc562243f5e6f3d918d521ae55f18e4bad60587",
+    placementContractSha256: "63184b5390fd271fe1d8da537436256400edb17524d72bdc750cc85add22c8b0",
+    building: "Sunthresh Three-Ridge Granary",
+    extents: {"x":92,"z":78},
+    fixtures: [{"at":[38,1,6],"asset":"pack4:057","numericId":170,"orientation":0},{"at":[38,1,48],"asset":"pack4:059","numericId":172,"orientation":0}],
+    publicCell: [45,1,16],
+    floor: 3,
+    routeOffset: [[45.5,1,40.5],[45.5,1,39.5],[45.5,1,38.5],[45.5,1,37.5],[45.5,1,36.5],[45.5,1,35.5],[45.5,1,34.5],[45.5,1,33.5],[45.5,1,32.5],[45.5,1,31.5],[45.5,1,30.5],[45.5,1,29.5],[45.5,1,28.5],[46.5,1,28.5],[46.5,1,27.5],[46.5,1,26.5],[46.5,1,25.5],[46.5,1,24.5],[46.5,1,23.5],[46.5,1,22.5],[46.5,1,21.5],[46.5,1,20.5],[46.5,1,19.5],[46.5,1,18.5],[46.5,1,17.5],[46.5,1,16.5]],
+  }),
+  townGrainBarn({
+    canonicalId: "r1:farm-barn:temperate:large:003",
+    sourceVersion: "9d0d7a4e61c9351e53ac7ba4bbc58d173b53360842068e8e199ae7ce61a493b2",
+    placementContractSha256: "4a6065e6c13a15527185c70e59230dc77a2dde8b9778259bea3cd270b1fc1ffc",
+    building: "Oakridge Seven-Bay Harvest Exchange",
+    extents: {"x":96,"z":84},
+    fixtures: [{"at":[28,1,11],"asset":"pack4:059","numericId":172,"orientation":0},{"at":[8,1,23],"asset":"pack4:057","numericId":170,"orientation":0}],
+    publicCell: [43,1,17],
+    floor: 3,
+    routeOffset: [[18.5,1,17.5],[19.5,1,17.5],[20.5,1,17.5],[21.5,1,17.5],[22.5,1,17.5],[23.5,1,17.5],[24.5,1,17.5],[25.5,1,17.5],[26.5,1,17.5],[27.5,1,17.5],[28.5,1,17.5],[29.5,1,17.5],[30.5,1,17.5],[31.5,1,17.5],[32.5,1,17.5],[33.5,1,17.5],[34.5,1,17.5],[35.5,1,17.5],[36.5,1,17.5],[37.5,1,17.5],[38.5,1,17.5],[39.5,1,17.5],[40.5,1,17.5],[41.5,1,17.5],[42.5,1,17.5],[43.5,1,17.5],[44.5,1,17.5]],
+  }),
+]);

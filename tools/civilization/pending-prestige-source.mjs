@@ -442,7 +442,8 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
     if(!fixture&&['stable','farm-barn'].includes(category)){
       const {originalRegionalStableShelters}=await import('../../src/civilization/original-stable-shelters.mjs');
       const {originalSnowTownGrainBarns}=await import('../../src/civilization/original-snow-hearth-workplaces.mjs');
-      const policy=[...originalRegionalStableShelters,...originalSnowTownGrainBarns].find(p=>p.canonicalId===canonicalId&&p.sourceVersion===sourceVersion&&p.turns===0&&p.placementContractSha256);
+      const {originalTownGrainBarns}=await import('../../src/civilization/original-grain-barns.mjs');
+      const policy=[...originalRegionalStableShelters,...originalSnowTownGrainBarns,...originalTownGrainBarns].find(p=>p.canonicalId===canonicalId&&p.sourceVersion===sourceVersion&&p.turns===0&&p.placementContractSha256);
       if(policy){
         const {intrinsicHearthContract}=await import('./qualify-residential-building-family.mjs');
         registeredStablePlacement=intrinsicHearthContract(blueprint,sourceVersion,0,createHearthFixtureContract,createPlacementContract);

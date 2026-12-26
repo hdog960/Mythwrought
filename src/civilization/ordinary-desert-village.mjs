@@ -22,7 +22,7 @@ import { isExactElderwillowPlot, ordinaryForestSettlementBaths, originalForestBa
 import { authorizesElderwillowTownService } from './elderwillow-town-capability.mjs';
 import { admittedForestLumberyardPlot, forestLumberyardTrade, forestLumberyardWorkday, isExactForestLumberyardPlot,
   openForestLumberyardCommerce } from './original-forest-lumberyard.mjs';
-import { originalRegionalGrainBarns } from './original-grain-barns.mjs';
+import { originalRegionalGrainBarns, originalTownGrainBarns } from './original-grain-barns.mjs';
 import {regionalLivestockFeedBarns} from './rimecroft-feed-stock.mjs';
 import {openSiteLivestockFeed} from './rimecroft-feed-live.mjs';
 import { originalRegionalInns } from './original-regional-inns.mjs';
@@ -207,15 +207,16 @@ async function attachRegisteredTownGrain(ports,scope,{catalog,readCatalog,roads}
   const actual=catalog??await Promise.resolve().then(readCatalog).catch(()=>null);
   const digest=async value=>[...new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(value))))].map(x=>x.toString(16).padStart(2,'0')).join('');
   const authorized=[];
-  for(const policy of originalSnowTownGrainBarns){
+  for(const policy of [...originalSnowTownGrainBarns, ...originalTownGrainBarns]){
     const plot=plots.find(p=>p.canonicalId===policy.canonicalId&&p.sourceVersion===policy.sourceVersion&&p.turns===policy.turns);
     if(!plot)continue;
     const row=actual?.get?.(plot.canonicalId),[x,,z]=plot.origin,region=settlementRegionAt(x,z);
-    if(row?.sourceVersion===plot.sourceVersion&&row.settlements?.includes('town')&&row.category==='farm-barn'&&row.placement&&await digest(row.placement)===policy.placementContractSha256&&region&&scope.site==='civ:surface-v1:'+ [scope.seed,region.regionX,region.regionZ].join(':'))authorized.push(policy);
+    if(row?.sourceVersion===plot.sourceVersion&&row.biome===policy.canonicalId.split(':')[2]&&row.settlements?.includes('town')&&row.category==='farm-barn'&&row.placement&&await digest(row.placement)===policy.placementContractSha256&&region&&scope.site==='civ:surface-v1:'+ [scope.seed,region.regionX,region.regionZ].join(':'))authorized.push(policy);
   }
   if(!authorized.length||!isCurrent())return settlement;
   const receipts={scope,placement,paving,placementSha256,pavedStageSha256},activePorts={...ports,isCurrent};
-  const workplaces=await openVillageWorkplaces(activePorts,receipts,{biome:'snow',contracts:authorized});
+  const biome = authorized[0].canonicalId.split(':')[2];
+  const workplaces=await openVillageWorkplaces(activePorts,receipts,{biome,contracts:authorized});
   const live=(await Promise.all(workplaces.map(async barn=>{const policy=authorized.find(p=>p.canonicalId===barn.canonicalId);const venue=await openBarnStockCommerce(activePorts,receipts,barn,{label:policy.building,catalogRevision:'civ:'+policy.key+':wares-v1',valuationRevision:'adventure:ad5:'+policy.key+'-v1',stockPolicyRevision:policy.stockPolicyRevision});return venue?{barn,venue}:null;}))).filter(Boolean);
   if(!live.length||!isCurrent())return settlement;
   const trade=routeStockSettlementVenues([...(settlement?.isTradeAvailable&&settlement?.openCommerce?[settlement]:[]),...live.map(x=>x.venue)]);

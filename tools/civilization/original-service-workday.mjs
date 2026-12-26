@@ -409,6 +409,62 @@ export function deriveStonefallBathRoles(blueprint) {
   const passage=(from,to)=>blueprint.portals.filter(p=>p.from===from&&p.to===to&&p.passable).length===1;
   return passage('outside','front-stone-dry-vestibule')&&passage('front-stone-dry-vestibule',visitor)&&passage(visitor,staff)&&fitting(staff,'stone-cloak-bench',[17,1,32])&&fitting(visitor,'inactive-water-gate',[6,1,21])?{visitor,staff,occupation:'bath-attendant'}:undefined;
 }
+// The grain worker serves at the original receiving room. The second room is
+// the source's own grain storage or threshing area. No machinery is activated.
+const townGrainRooms = new Map([
+  ['r1:farm-barn:desert:large:004', {
+    rooms: ['entry-exchange', 'west-drying-hall'],
+    fittings: [['west-drying-hall', 'stone-threshing-tray', 'pack4:059', [8,1,19]],
+      ['east-storage-hall', 'grain-sack-loading', 'pack4:059', [36,1,20]]],
+  }],
+  ['r1:farm-barn:desert:large:002', {
+    rooms: ['intake', 'thresh'],
+    fittings: [['intake', 'intake grain', 'pack4:057', [38,1,6]], ['thresh', 'thresh table', 'pack4:059', [38,1,48]]],
+  }],
+  ['r1:farm-barn:temperate:large:003', {
+    rooms: ['intake', 'grain-court'],
+    fittings: [['grain-court', 'intake-table', 'pack4:059', [28,1,11]], ['grain-court', 'grain-storage', 'pack4:057', [8,1,23]]],
+  }],
+  ['r1:farm-barn:mountain:large:002', {
+    rooms: ['arrival', 'threshing'],
+    fittings: [['arrival', 'arrival-bench', 'pack4:058', [38,1,6]], ['threshing', 'threshing-table', 'pack4:059', [48,1,59]]],
+  }],
+  ['r1:farm-barn:enchanted-forest:large:003', {
+    rooms: ['cart-arrival', 'sorting', 'grain-hall'],
+    fittings: [['cart-arrival', 'cart-bench', 'pack4:058', [14,1,9]], ['grain-hall', 'grain-table', 'pack4:059', [36,1,42]]],
+  }],
+  ['r1:farm-barn:temperate:large:002', {
+    rooms: ['north-loading-crosshall', 'middle-raised-windmill-bay', 'west-long-threshing-aisle'],
+    fittings: [['north-loading-crosshall', 'hayway-cartographic-map', 'live:wood', [32,1,5]],
+      ['west-long-threshing-aisle', 'dry-grain-count', 'live:wood', [5,1,27]]],
+  }],
+  ['r1:farm-barn:mountain:large:001', {
+    rooms: ['front-steep-slope-barn', 'west-long-threshing-room'],
+    fittings: [['front-steep-slope-barn', 'empty-feed-register', 'live:wood', [15,1,5]],
+      ['west-long-threshing-room', 'static hay-bale-map', 'live:wood', [6,1,22]]],
+  }],
+  ['r1:farm-barn:snow:large:004', {
+    rooms: ['front-ice-grain-exchange', 'west-dry-threshing-loft'],
+    fittings: [['front-ice-grain-exchange', 'wave7-farm-barn-inert-ledger', 'pack4:059', [16,1,5]],
+      ['west-dry-threshing-loft', 'wave7-farm-barn-support-map', 'pack4:059', [34,1,14]]],
+  }],
+]);
+
+export function deriveTownGrainRoles(blueprint) {
+  const plan = townGrainRooms.get(blueprint.id);
+  if (!plan || blueprint.category !== 'farm-barn' || blueprint.biome !== blueprint.id.split(':')[2]) return;
+  const { rooms, fittings } = plan;
+  if (!rooms.every((to, i) => blueprint.portals.some(p => p.passable === true && p.to === to &&
+    p.from === (i ? rooms[i - 1] : 'outside')))) return;
+  for (const [room, label, asset, at] of fittings) {
+    const bounds = blueprint.rooms.find(r => r.id === room);
+    if (!bounds || !at.every((v, i) => v >= bounds.min[i] && v < bounds.max[i])) return;
+    if (blueprint.placements.filter(c => c.role === 'furnishing' && c.asset === asset &&
+      (c.purpose ?? c.label) === label && c.orientation === 'north' && c.at.join() === at.join()).length !== 1) return;
+  }
+  return { visitor: rooms[0], staff: rooms.at(-1), occupation: 'barn-worker', activity: 'grain handling' };
+}
+
 export function verifyAuthoredHearthWorkday(world, blueprint, plan, overlay, doors) {
   const barn = originalBarnRoles.get(blueprint.id);
   const baths = originalBathRoles.get(blueprint.id);
@@ -417,7 +473,7 @@ export function verifyAuthoredHearthWorkday(world, blueprint, plan, overlay, doo
   const derived = !barn && !baths && !originalSnow &&
     (deriveDesertHearthRoles(blueprint) ?? deriveSnowHearthRoles(blueprint) ??
       deriveMountainBarnRoles(blueprint) ?? deriveForestBathRoles(blueprint) ?? deriveScreeledgeBathRoles(blueprint) ??
-      deriveCragsteamBathRoles(blueprint) ?? deriveStonefallBathRoles(blueprint) ?? deriveWistermereBathRoles(blueprint) ?? deriveWillowcrownBathRoles(blueprint) ?? deriveBriarloopBathRoles(blueprint) ?? deriveFrostspireBathRoles(blueprint) ?? deriveCliffstepBathRoles(blueprint) ?? deriveArrivalThreshingBarnRoles(blueprint) ?? deriveBriarfordGrainRoles(blueprint) ?? deriveAuthoredSimpleGrainRoles(blueprint) ?? deriveOakfurrowGrainRoles(blueprint));
+      deriveCragsteamBathRoles(blueprint) ?? deriveStonefallBathRoles(blueprint) ?? deriveWistermereBathRoles(blueprint) ?? deriveWillowcrownBathRoles(blueprint) ?? deriveBriarloopBathRoles(blueprint) ?? deriveFrostspireBathRoles(blueprint) ?? deriveCliffstepBathRoles(blueprint) ?? deriveArrivalThreshingBarnRoles(blueprint) ?? deriveBriarfordGrainRoles(blueprint) ?? deriveAuthoredSimpleGrainRoles(blueprint) ?? deriveOakfurrowGrainRoles(blueprint) ?? deriveTownGrainRoles(blueprint));
   const roles = barn ? { ...barn, occupation: 'barn-worker' } : baths ? { ...baths, occupation: 'bath-attendant' } :
     originalSnow ?? derived;
   if (!roles) return undefined;

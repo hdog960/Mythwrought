@@ -3,7 +3,7 @@ import {rimecroftFeedPolicy,rimecroftFeedProduction,regionalLivestockFeedProduct
 import {originalDesertHearthWorkplaces} from '../../assets/civilization/ordinary-desert-production/hearth-workplaces.mjs';
 import {priceQuote} from './commerce-quote.mjs';
 import {recipes as artificeRecipes} from '../age-of-artifice/cp/craft.mjs';
-import {originalRegionalGrainBarns} from '../civilization/original-grain-barns.mjs';
+import {originalRegionalGrainBarns, originalTownGrainBarns} from '../civilization/original-grain-barns.mjs';
 import {originalFiberBarns} from '../civilization/original-fiber-barns.mjs';
 import {originalSnowHearthWorkplaces,originalSnowTownGrainBarns} from '../civilization/original-snow-hearth-workplaces.mjs';
 import {originalShopWares} from '../civilization/original-shop-wares.mjs';
@@ -49,7 +49,7 @@ const grainBarns = new Map([
   [snowrootGrainStockPolicy, 'r1:farm-barn:snow:small:001'],
   ...[...originalDesertHearthWorkplaces, ...originalSnowHearthWorkplaces,...originalSnowTownGrainBarns].filter(({ stockPolicyRevision }) => stockPolicyRevision)
     .map(({ stockPolicyRevision, canonicalId }) => [stockPolicyRevision, canonicalId]),
-  ...originalRegionalGrainBarns.map(({ stockPolicyRevision, canonicalId }) => [stockPolicyRevision, canonicalId]),
+  ...[...originalRegionalGrainBarns, ...originalTownGrainBarns].map(({ stockPolicyRevision, canonicalId }) => [stockPolicyRevision, canonicalId]),
 ]);
 export const grainBarnForStockPolicy = policy => grainBarns.get(policy);
 const barnProduction = new Map([
