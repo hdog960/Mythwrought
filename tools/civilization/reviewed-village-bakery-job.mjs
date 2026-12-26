@@ -336,6 +336,18 @@ export function verifyVillageBakerySite({ native, pair, manifest, report, ledger
   if (archived) {
     assert.ok(historical && Object.hasOwn(archivedReceipt, row.key), 'Unknown archived bakery');
     equal(run.runnerSha256, historical.runner, 'Changed archived bakery runner');
+  } else if (run.runnerSha256 === '88d3df920ddd0fc53c4f89c5cd6989b152f224983af99c3ca81fcec30c366b20') {
+    // The prior launcher is limited to its exact published reports. Each report
+    // binds the pair, native, seal, saved hashes, custody and screenshots.
+    // Keep all downstream service, ledger and dependency replays mandatory.
+    assert.ok([
+      '9c8afb390c26ee431f222d1ec79a7bec9bfc563a33d0bc29058aeed1c78a07e2', // #538 seed 27193
+      'd53ee39d785bad2fcb77c315ceacca356a665386f5618bedd638980cccf9f9d8', // #558 seed 180
+      'dd9d4b86660acc891813b5b04e8d813854184542eed34da71574f6a4a6f4f10f', // #547 seed 43
+      '292941527c52457429e24509c13dc08544eecf5096e235248fddf632eef2fb16', // #547 seed 27194
+      '3fad55285b78961065e6adffb278f633c90b4694aae16f025321dcf01f0c7b32', // #559 seed 27611
+      'b073add69c0976d617ae55b71fd5373b3f868d9ba3cf8f860de40f52ed2d39b6', // #560 seed 27051
+    ].includes(hashes.report), 'Unpublished prior bakery runner report');
   } else if (run.runnerSha256 !== sha(readCode('tests/civ-village-bakery-browser.mjs'))) {
     // The first two installed runs used level travel and a shorter boot timeout.
     assert.ok(['dunemillet', 'honeybrook'].includes(row.key));

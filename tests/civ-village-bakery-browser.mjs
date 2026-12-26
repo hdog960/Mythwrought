@@ -335,28 +335,51 @@ async function walk(stops) {
   assert.ok(!result.blocked && result.completed.length === stops.length, 'Customer blocked at ' + JSON.stringify(result.blocked));
   return result;
 }
+// The counter is staffed until the customer leaves. Keep real trusted taps,
+// but avoid a separate Playwright stability/scroll cycle for each stationary
+// commerce button. Use normal locator actionability if the center isn't live.
+async function touchOffer(button) {
+  const point = await button.evaluate(el => {
+    if (!(el instanceof HTMLButtonElement) || !el.closest('dialog.stock-commerce-dialog[open]') ||
+        el.matches(':disabled,[aria-disabled=true]') || !el.checkVisibility({checkOpacity:true,checkVisibilityCSS:true})) return null;
+    const box = el.getBoundingClientRect(), x = box.x + box.width / 2, y = box.y + box.height / 2;
+    if (box.width < 2 || box.height < 2 || !el.contains(document.elementFromPoint(x, y))) return null;
+    return {x, y};
+  });
+  if (!point) return button.tap();
+  await page.touchscreen.tap(point.x, point.y);
+}
+const serviceMark = phase => (report.serviceTiming ??= []).push({
+  phase, ms: Math.round(performance.now() - started),
+});
 async function openTrade() {
   await page.getByRole('button', { name: 'Trade', exact: true }).tap();
-  await panel().waitFor();
-  assert.equal(await panel().getAttribute('aria-label'), 'Trade at ' + row.building);
-  await panel().getByRole('heading', { name: 'Buy Bread', exact: true }).waitFor();
+  const [label] = await Promise.all([panel().getAttribute('aria-label'),
+    panel().getByRole('heading', { name: 'Buy Bread', exact: true }).waitFor()]);
+  assert.equal(label, 'Trade at ' + row.building);
 }
 async function closeTrade() {
-  await panel().getByRole('button', { name: 'Close', exact: true }).tap();
+  await touchOffer(panel().getByRole('button', { name: 'Close', exact: true }));
   await panel().waitFor({ state: 'detached' });
 }
-async function trade(side, units) {
-  const before = balances(await readOrdinaryServiceLedger(page, scope));
+async function trade(side, units, previous) {
   const offer = panel().locator('article').filter({ hasText: side + ' ' + item.name });
-  await offer.waitFor();
+  // Keep the fresh ledger read and refuse a change between adjacent purchases.
+  const [raw] = await Promise.all([readOrdinaryServiceLedger(page, scope), offer.waitFor()]);
+  assert.equal(sha(raw), previous, 'Unexpected ledger change before quote');
+  const before = balances(raw);
   assert.equal(await offer.count(), 1);
-  await offer.getByRole('button', { name: 'Review offer', exact: true }).tap();
+  await touchOffer(offer.getByRole('button', { name: 'Review offer', exact: true }));
   await panel().getByText(units + ' coins — confirm to trade.', { exact: true }).waitFor();
-  const text = await panel().innerText();
-  if (report.trades.length < 2) await capture(side.toLowerCase() + '-quote.png');
-  await panel().getByRole('button', { name: 'Confirm trade', exact: true }).tap();
+  const [text] = await Promise.all([panel().innerText(),
+    report.trades.length < 2 && capture(side.toLowerCase() + '-quote.png')]);
+  serviceMark(side + '-quoted');
+  await touchOffer(panel().getByRole('button', { name: 'Confirm trade', exact: true }));
   await panel().getByText('Trade confirmed.', { exact: true }).waitFor();
-  const ledger = await readOrdinaryServiceLedger(page, scope), after = balances(ledger);
+  const [ledger, worker, visitor] = await Promise.all([readOrdinaryServiceLedger(page, scope),
+    baker(before.cycle), customer()]);
+  assert.equal(worker.completedCycles, before.cycle);
+  const after = balances(ledger);
   const actions = outcomes(ledger, 'action'), actual = actions.at(-1);
   assert.equal(actions.length, report.trades.length + 1);
   assert.deepEqual([actual.kind, actual.merchantId, actual.itemId, actual.side, actual.quantity, actual.totalUnits],
@@ -364,8 +387,9 @@ async function trade(side, units) {
   const sign = side === 'Buy' ? 1 : -1;
   assert.deepEqual(after, { wallet: before.wallet - sign * units, funds: before.funds + sign * units,
     stock: before.stock - sign, bread: before.bread + sign, cycle: before.cycle });
-  report.trades.push({ quote: units + ' coins', text, actual, worker: await baker(1), customer: await customer(),
+  report.trades.push({ quote: units + ' coins', text, actual, worker, customer: visitor,
     before, after, ledgerSha256: sha(ledger) });
+  serviceMark(side + '-paid');
 }
 
 async function observeRefill() {
@@ -373,6 +397,7 @@ async function observeRefill() {
   assert.ok(cycle <= supply.capacity);
   await page.setViewportSize(travelSize);
   report.restockMovement = { out: await walk([centre(aside)]) };
+  serviceMark('stepped-aside');
   const off = await wait(({ id, site, cycle }) => {
     const game = window.__mythwroughtTest, worker = game.ordinaryVillageWorkday('baker', site);
     return worker?.id === id && worker.actor?.grounded && worker.completedCycles >= cycle &&
@@ -381,9 +406,11 @@ async function observeRefill() {
   assert.equal(off.tradeAvailable, false);
   assert.equal(off.worker.completedCycles, cycle);
   report.restockMovement.off = off;
+  serviceMark('next-cycle-off-counter');
   report.restockMovement.back = await walk([centre(counter)]);
-  await customer();
-  const worker = await baker(cycle, 900000);
+  const [, worker] = await Promise.all([customer(), baker(cycle, 900000)]);
+  assert.equal(worker.completedCycles, cycle);
+  serviceMark('refill-staffed');
   await faceBaker();
   await openTrade();
   const ledger = await readOrdinaryServiceLedger(page, scope), after = balances(ledger);
@@ -422,6 +449,7 @@ try {
   await customer();
   await note('customer walked to the bakery counter on the verified public route');
   report.firstShift = await baker(1, 900000);
+  serviceMark('first-staffed');
   await faceBaker();
   await capture('counter.png');
   await note('baker back at the authored counter after shift ' + report.firstShift.completedCycles);
@@ -431,9 +459,10 @@ try {
   assert.deepEqual(initial, { wallet: 1000, funds: 1000, stock: report.firstShift.completedCycles, bread: 0,
     cycle: report.firstShift.completedCycles });
   report.initial = initial;
-  await trade('Buy', 120);
-  await trade('Sell', 80);
-  await trade('Buy', 120);
+  serviceMark('first-stock');
+  await trade('Buy', 120, sha(firstLedger));
+  await trade('Sell', 80, report.trades[0].ledgerSha256);
+  await trade('Buy', 120, report.trades[1].ledgerSha256);
   await capture('trade.png');
   await closeTrade();
   report.surroundings = await around();

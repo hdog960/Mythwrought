@@ -1,0 +1,149 @@
+{
+  "control": {
+    "id": "r2:bakery:desert:small:03",
+    "source": "681a8d5f2495d9c84a956cf582fc5598c72dba445c89689df12485c74f86a8ba",
+    "site": "civ:surface-v1:27051:0:7",
+    "seed": 27051,
+    "report": "b5b98041d69ae33d830ecb6e00c5dacc818d74b87f8f7cef9b6c02c8bc14bed7",
+    "pair": "136b0d98446ab540f5ece75f7ad6a6c6872504daa8a402a8232b656eef84dc33",
+    "seal": "3b12ed32912d7eb6a758d36514b1a4d2170a1d4386cbe5368b762177c43011f3",
+    "runner": "88d3df920ddd0fc53c4f89c5cd6989b152f224983af99c3ca81fcec30c366b20",
+    "chromium": "156.0.8078.79",
+    "playwright": "1.62.1",
+    "routePoints": 27,
+    "customerStops": 2,
+    "firstDuty": 56.9,
+    "paid": 41.9,
+    "refill": 49.1,
+    "counterThroughRefill": 147.9,
+    "save": 13.9,
+    "cold": 29,
+    "total": 275.5,
+    "traceSeconds": {
+      "firstWalkThroughStaffed": 54.558,
+      "staffedThroughDeparture": 52.801,
+      "returnToOven": 14.852,
+      "bake": 5.097,
+      "backToCounter": 14.25,
+      "refillMovementAndBake": 34.199
+    },
+    "transitionMs": [
+      57631,
+      72889,
+      78139,
+      92398,
+      97649,
+      112189,
+      164990,
+      179842,
+      184939,
+      199189
+    ]
+  },
+  "trial": {
+    "id": "r2:bakery:desert:small:03",
+    "source": "681a8d5f2495d9c84a956cf582fc5598c72dba445c89689df12485c74f86a8ba",
+    "site": "civ:surface-v1:27051:0:7",
+    "seed": 27051,
+    "report": "9f86abf69c1834386fc4ad525a86a23ea0eeb7953ef7977504138e2d4c109260",
+    "pair": "136b0d98446ab540f5ece75f7ad6a6c6872504daa8a402a8232b656eef84dc33",
+    "seal": "3b12ed32912d7eb6a758d36514b1a4d2170a1d4386cbe5368b762177c43011f3",
+    "runner": "3ece8e2f966f66e92c08c6ac512d9429d5c14e2e1ef4ff8a8b4c797faa712eef",
+    "chromium": "156.0.8078.79",
+    "playwright": "1.62.1",
+    "routePoints": 27,
+    "customerStops": 2,
+    "firstDuty": 58.1,
+    "paid": 27.5,
+    "refill": 52.5,
+    "counterThroughRefill": 138.1,
+    "save": 14.5,
+    "cold": 39.2,
+    "total": 269.4,
+    "traceSeconds": {
+      "firstWalkThroughStaffed": 56.774,
+      "staffedThroughDeparture": 39.568,
+      "returnToOven": 15.618,
+      "bake": 5.535,
+      "backToCounter": 14.845,
+      "refillMovementAndBake": 35.998
+    },
+    "transitionMs": [
+      50511,
+      68400,
+      73351,
+      87751,
+      92879,
+      107285,
+      146853,
+      162471,
+      168006,
+      182851
+    ],
+    "serviceTiming": [
+      {
+        "phase": "first-staffed",
+        "ms": 129969
+      },
+      {
+        "phase": "first-stock",
+        "ms": 141697
+      },
+      {
+        "phase": "Buy-quoted",
+        "ms": 146203
+      },
+      {
+        "phase": "Buy-paid",
+        "ms": 148138
+      },
+      {
+        "phase": "Sell-quoted",
+        "ms": 151564
+      },
+      {
+        "phase": "Sell-paid",
+        "ms": 152954
+      },
+      {
+        "phase": "Buy-quoted",
+        "ms": 154155
+      },
+      {
+        "phase": "Buy-paid",
+        "ms": 155492
+      },
+      {
+        "phase": "stepped-aside",
+        "ms": 167519
+      },
+      {
+        "phase": "next-cycle-off-counter",
+        "ms": 190734
+      },
+      {
+        "phase": "refill-staffed",
+        "ms": 205632
+      }
+    ]
+  },
+  "savedSeconds": {
+    "routePoints": 0,
+    "customerStops": 0,
+    "firstDuty": -1.2,
+    "paid": 14.4,
+    "refill": -3.4,
+    "counterThroughRefill": 9.8,
+    "save": -0.6,
+    "cold": -10.2,
+    "total": 6.1,
+    "traceSeconds": {
+      "firstWalkThroughStaffed": -2.216,
+      "staffedThroughDeparture": 13.233,
+      "returnToOven": -0.766,
+      "bake": -0.438,
+      "backToCounter": -0.595,
+      "refillMovementAndBake": -1.799
+    }
+  }
+}

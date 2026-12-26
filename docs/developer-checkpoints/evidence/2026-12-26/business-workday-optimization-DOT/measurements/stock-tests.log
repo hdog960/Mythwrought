@@ -1,0 +1,53 @@
+✔ Bread is a single inventory item, limited to independently stocked village bakeries (3.975504ms)
+✔ dunemillet binds one exact baker, an oven, a service counter and both public approaches (2.229014ms)
+✔ dunemillet credits one lot per finished day, survives reopening and caps the shelf at eight (5.505866ms)
+✔ dunemillet trades Bread at 120/80 through the shared settlement and inventory owners (1.384092ms)
+✔ honeybrook binds one exact baker, an oven, a service counter and both public approaches (1.099083ms)
+✔ honeybrook credits one lot per finished day, survives reopening and caps the shelf at eight (0.426059ms)
+✔ honeybrook trades Bread at 120/80 through the shared settlement and inventory owners (0.380991ms)
+✔ rimegrain binds one exact baker, an oven, a service counter and both public approaches (0.43874ms)
+✔ rimegrain credits one lot per finished day, survives reopening and caps the shelf at eight (0.426852ms)
+✔ rimegrain trades Bread at 120/80 through the shared settlement and inventory owners (1.140122ms)
+✔ frostloaf binds one exact baker, an oven, a service counter and both public approaches (0.26958ms)
+✔ frostloaf credits one lot per finished day, survives reopening and caps the shelf at eight (0.524031ms)
+✔ frostloaf trades Bread at 120/80 through the shared settlement and inventory owners (0.490083ms)
+✔ saffronflint binds one exact baker, an oven, a service counter and both public approaches (0.217636ms)
+✔ saffronflint credits one lot per finished day, survives reopening and caps the shelf at eight (0.394103ms)
+✔ saffronflint trades Bread at 120/80 through the shared settlement and inventory owners (1.32854ms)
+✔ slatecrust binds one exact baker, an oven, a service counter and both public approaches (0.762073ms)
+✔ slatecrust credits one lot per finished day, survives reopening and caps the shelf at eight (0.244445ms)
+✔ slatecrust trades Bread at 120/80 through the shared settlement and inventory owners (0.234883ms)
+✔ frostmill binds one exact baker, an oven, a service counter and both public approaches (0.124445ms)
+✔ frostmill credits one lot per finished day, survives reopening and caps the shelf at eight (0.521163ms)
+✔ frostmill trades Bread at 120/80 through the shared settlement and inventory owners (0.599815ms)
+✔ honeygrain binds one exact baker, an oven, a service counter and both public approaches (0.5318ms)
+✔ honeygrain credits one lot per finished day, survives reopening and caps the shelf at eight (0.352698ms)
+✔ honeygrain trades Bread at 120/80 through the shared settlement and inventory owners (0.164821ms)
+✔ mossgrain binds one exact baker, an oven, a service counter and both public approaches (0.500953ms)
+✔ mossgrain credits one lot per finished day, survives reopening and caps the shelf at eight (0.290483ms)
+✔ mossgrain trades Bread at 120/80 through the shared settlement and inventory owners (0.30226ms)
+{"high":{"base":36.14549999999992,"extra":0,"worker":{"id":"ordinary-forge","intent":"return-to-forge-stock","restored":false,"completedCycles":1,"actor":{"id":"mob-4z-1","position":[6.51710538744874,11,11.352918143008406],"state":"active","grounded":true}},"saved":{"shift":1,"waypoint":3,"wait":0,"position":[6.51710538744874,11,11.352918143008406],"completedCycles":1}},"low":{"base":4.130000000000007,"extra":31.99999999999998,"worker":{"id":"ordinary-forge","intent":"return-to-forge-stock","restored":false,"completedCycles":1,"actor":{"id":"mob-4z-1","position":[6.524190603171118,11,11.291995425603934],"state":"active","grounded":true}},"saved":{"shift":1,"waypoint":3,"wait":0,"position":[6.524190603171118,11,11.291995425603934],"completedCycles":1}},"old":{"base":4.130000000000007,"worker":{"id":"ordinary-forge","intent":"walk-to-anvil","restored":false,"completedCycles":0,"actor":{"id":"mob-4z-1","position":[6.5,11,10.897726515410481],"state":"active","grounded":true}},"saved":{"shift":0,"waypoint":7,"wait":0,"position":[6.5,11,10.897726515410481],"completedCycles":0}}}
+✔ real 118-frame low rate reaches the same ordinary physical rounds as 60fps; guard and unscoped stay on original low-rate clock (251.319047ms)
+✔ real stock obstacle still stops accelerated grounded worker, no skipped collision (63.873333ms)
+✔ pause, hidden/unknown, world identity, long gap, and cap discard extra; never manufacture elapsed (0.744427ms)
+✔ revoked authority and nonresident worker receive no supplemental fixed steps (4.121235ms)
+✔ the unloaded cursor walks the authored route, rests and keeps a valid saved position (9.424554ms)
+✔ a completed round trip counts one cycle and the cursor never moves without a positive step (0.681929ms)
+✔ the Saffroncup publican reaches the counter from home in the time its authored route takes (1.751621ms)
+✔ a commute point is blocked when the publican body is not clear or not standing (1.229604ms)
+✔ the Saffroncup route check reads the world again only after a collision source change (16.543448ms)
+✔ the Saffroncup counter is staffed for one minute on each authored cycle (9.403463ms)
+✔ an older mid-shift save retains its service progress through a longer counter shift (1.747185ms)
+✔ a citizen at work keeps serving while a customer is present and resumes its shift afterwards (1.405597ms)
+✔ workday saves retain the actual height along an authored step (3.009109ms)
+✔ a fresh workplace start uses a valid serving position and retains its return route (1.810891ms)
+✔ a worker at the public receiving station keeps its completed output while serving (0.255268ms)
+✔ city residents keep their workday across streaming with more registered citizens than physical slots (22.570011ms)
+ℹ tests 44
+ℹ suites 0
+ℹ pass 44
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1676.436587
