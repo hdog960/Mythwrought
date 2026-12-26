@@ -1,3 +1,4 @@
+import {smallBarracksSource, smallBarracksSurfaces} from './small-barracks-sources.mjs';
 import { bankHillSource, bankSource, prepareBankDoors } from './bank-source.mjs';
 import {villageLumberyards} from './original-village-lumberyards.mjs';
 import {materialWorkshops, matchesModuleProducer} from './original-material-workshops.mjs';
@@ -172,12 +173,19 @@ function declaredModuleWallTrim(blueprint,sourceVersion){
 export function originalModuleStaticPlacements(blueprint, sourceVersion) {
   const { width, height, depth } = blueprint.envelope;
   const watchtowerSurfaces=reviewedVariant2WatchtowerSurfaceBindings(blueprint,sourceVersion);
-  const trimBindings=!watchtowerSurfaces&&blueprint.modules.some(({cells})=>cells.some(row=>row[3]===moduleWallTrim))?
+  const barracksSurfaces=smallBarracksSurfaces(blueprint,sourceVersion);
+  const trimBindings=!barracksSurfaces&&!watchtowerSurfaces&&blueprint.modules.some(({cells})=>cells.some(row=>row[3]===moduleWallTrim))?
     declaredModuleWallTrim(blueprint,sourceVersion):null;
   const brickVersion = desertLumberyardBrickVersions.get(blueprint.id);
   const receivesBrick = brickVersion !== undefined && brickVersion === sourceVersion;
   const staticPlacements = blueprint.modules.flatMap(({ role, cells }) => cells.map(([x, y, z, asset, authored, ...extra]) => {
     const cell = [x, y, z];
+    const trim=barracksSurfaces?.get(cell.join());
+    if(trim){
+      if((trim.originalAsset ?? trim.asset)!==asset||trim.role!==role||authored!==undefined||extra.length||![x,y,z].every(Number.isSafeInteger)||
+        x<0||x>=width||y<0||y>=height||z<0||z>=depth)throw Error('Barracks trim outside its authored slot');
+      return {at:cell,...trim};
+    }
     const watchtowerSurface=watchtowerSurfaces?.get(cell.join());if(watchtowerSurface){if(asset!==watchtowerSurface.asset||role!==watchtowerSurface.role||authored!==undefined||extra.length||![x,y,z].every(Number.isSafeInteger)||x<0||x>=width||y<0||y>=height||z<0||z>=depth)throw Error('Approved lookout surface outside its exact source slot');return {at:cell,...watchtowerSurface};}
     const brick = receivesBrick && asset === PACK5_FIRED_BRICK && authored === undefined &&
       (role === 'wall' || role === 'source finished stock reserve');
@@ -576,7 +584,8 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
       positioned.push({ plan, approach: approaches[0], approachFill, ...plot });
     } else if (isOriginalModuleBlueprint(blueprint)) {
       const plot = originalModulePlot(blueprint, plan);
-      if (ordinaryInstitutionHill && (['gatehouse','watchtower'].includes(blueprint.type)||[...villageLumberyards,...materialWorkshops,...smallForgeCandidates.filter(r=>r.classification==='village')].some(r=>r.classification===site.classification&&r.canonicalId===plan.canonicalId&&r.sourceVersion===plan.sourceVersion&&r.biome===site.biome))) institutionHillBlueprint=blueprint;
+      if (ordinaryInstitutionHill && (['gatehouse','watchtower'].includes(blueprint.type)||
+        site.classification==='village'&&smallBarracksSource(plan.canonicalId,plan.sourceVersion,site.biome)||[...villageLumberyards,...materialWorkshops,...smallForgeCandidates.filter(r=>r.classification==='village')].some(r=>r.classification===site.classification&&r.canonicalId===plan.canonicalId&&r.sourceVersion===plan.sourceVersion&&r.biome===site.biome))) institutionHillBlueprint=blueprint;
       positioned.push({ plan, approach: approaches[0], approachFill, ...plot });
     } else if (institution || Array.isArray(blueprint.placements) && Array.isArray(blueprint.walkable)) {
       const overlay = institution ? originalInstitutionPlacement(blueprint, plan.sourceVersion).overlay :

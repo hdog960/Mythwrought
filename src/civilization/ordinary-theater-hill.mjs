@@ -1,3 +1,4 @@
+import {smallBarracksSource} from './small-barracks-sources.mjs';
 import {bankHillSource,bankSource,eldercoinApproach,fableApproach} from './bank-source.mjs';
 import {villageLumberyards} from './original-village-lumberyards.mjs';
 import {materialWorkshops, matchesModuleProducer} from './original-material-workshops.mjs';
@@ -355,7 +356,8 @@ export async function authorizeOrdinaryInstitutionHill(site,blueprint,contract){
     [...villageLumberyards, ...materialWorkshops, ...smallForgeCandidates.filter(r => r.classification === 'village')].some(r =>
       r.classification === site.classification && r.canonicalId === contract.canonicalId &&
       r.sourceVersion === contract.sourceVersion && r.biome === site.biome);
-  const original=gate||lookout||craft?originalModulePlacement(source,contract.sourceVersion,site.biome):originalInstitutionPlacement(source,contract.sourceVersion).placement;
+  const barracks=site.classification==='village'&&allowsNewAlphaBuilding(contract)&&smallBarracksSource(source.id,contract.sourceVersion,site.biome);
+  const original=gate||lookout||craft||barracks?originalModulePlacement(source,contract.sourceVersion,site.biome):originalInstitutionPlacement(source,contract.sourceVersion).placement;
   if(Object.keys(original).some(k=>k!=='orientations'&&js(original[k])!==js(contract[k]))||
      !Array.isArray(contract.orientations)||!contract.orientations.length||
      js(contract.orientations)!==js(original.orientations.filter(turn=>contract.orientations.includes(turn))))return null;

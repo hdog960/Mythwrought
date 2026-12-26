@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261226-alpha-snow-large2-watchtower-catalog-a';
-const ASSET_RELEASE='20261226-alpha-snow-large2-watchtower-catalog-a';
+const CACHE_NAME=CACHE_PREFIX+'20261226-alpha-defense-barracks-receiver-a';
+const ASSET_RELEASE='20261226-alpha-defense-barracks-receiver-a';
 const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/services/4cbe55a481e480009f4dc2ed16a4980b249b1f169e1539d886b1a1f7701218e3.json.gz",
   "./src/civilization/original-material-workshops.mjs",
@@ -86,6 +86,10 @@ const SOURCE_ASSETS=[
   "./src/civilization/original-gatehouse-guard.mjs",
   "./src/civilization/original-watchtower-lookout.mjs",
   "./src/civilization/barracks-guard-post.mjs",
+  "./src/civilization/small-barracks-sources.mjs",
+  "./src/civilization/barracks-brick-binding.mjs",
+  "./src/civilization/barracks-brick-packet.mjs",
+  "./src/civilization/barracks-brick-stream.mjs",
   "./src/civilization/original-barracks-guard.mjs",
   "./assets/civilization/ordinary-desert-production/services/bc09cf4463eb94efe17346a5394f074f1a596462af9dcf7a8cdbe5944ca40b04.json.gz",
   "./assets/civilization/ordinary-desert-production/services/0ed399b39aeb380e5cd52e238b23cfc087fb28879d9dde78e1a0d1619f510639.json.gz",

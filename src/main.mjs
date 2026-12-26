@@ -553,6 +553,12 @@ async function openStockCombinedPlayLease(raw,seed,verifyCurrent){
           generator,isCurrent:()=>lease.isCurrent()&&verifyCurrent()}))
           throw Error('World requires its saved authored terrain reference');
       }
+      if(seed===27193&&generator===WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR){
+        const {readBarracksBrickBinding}=await import('./civilization/barracks-brick-binding.mjs');
+        const barracksBrickBinding=await readBarracksBrickBinding({indexedDB:globalThis.indexedDB,seed,generator,
+          isCurrent:()=>lease.isCurrent(),verifySelection:verifyCurrent});
+        if(barracksBrickBinding)return Object.freeze({...active,barracksBrickBinding});
+      }
       if(seed===2131249359&&generator===WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR){
         const {readMiragePartitionBinding}=await import('./civilization/sunford-mirage-partitions.mjs');
         const miragePartitionBinding=await readMiragePartitionBinding({indexedDB:globalThis.indexedDB,seed,generator,
@@ -7112,7 +7118,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
            (pack5Gpu.stats().pendingPages>0&&frame%3===0))
           pack5Gpu.refresh(eye());
         canvas.dataset.pack5MeshVertices=String(
-          pack5Gpu.draw({atPos,atColor,atUv,atMat}));
+          pack5Gpu.draw({atPos,atColor,atUv,atMat},terrainPass,setTerrainUniforms));
         const pack5Stats=pack5Gpu.stats();
         canvas.dataset.pack5VisibleInstances=String(pack5Stats.instances);
         canvas.dataset.pack5GpuBytes=String(pack5Stats.bytes);
@@ -7802,7 +7808,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           ()=>world===requestedWorld);
         if(world!==requestedWorld)return false;
       }
-      const renderer=createPack5GpuStream(gl,candidate.layer,{includeRecord:row=>row.anchor[1]<20,selectPartition});
+      const bricks=constructionLease()?.barracksBrickBinding?.(requestedWorld,candidate.layer);
+      const stream=bricks?await import('./civilization/barracks-brick-stream.mjs'):null;
+      if(world!==requestedWorld)return false;
+      const renderer=bricks?stream.createBarracksBrickStream(gl,candidate.layer,bricks,brickRoofForUpload):
+        createPack5GpuStream(gl,candidate.layer,{includeRecord:row=>row.anchor[1]<20,selectPartition});
       if(world!==requestedWorld){renderer.dispose();return false;}
       // Stage standalone furniture before publishing or rebuilding any combined terrain.
       try{renderer.refresh(eye());}

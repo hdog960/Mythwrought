@@ -1,9 +1,10 @@
-// Ordinary service receiver for the one proved barracks guard.
+// Ordinary service receiver for exact, source-bound barracks.
 // It binds the guard workday derived from the authored barracks (barracks-guard-post.mjs)
 // to a placed plot, the existing citizen owner and its private workday save.
 // It adds no combat, hostile watching, weapons, gate controls, garrison or admission policy:
 // the receiving catalog decides where the barracks may stand, and an unplaced or drifted
 // barracks opens nothing.
+import {smallBarracksSource} from './small-barracks-sources.mjs';
 import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
 import { collides } from '../voxel.mjs';
 import { traverseRetainedDescent } from '../living-underworld/retained-switchback-descent-route.mjs';
@@ -25,29 +26,40 @@ const appearance = 'aw:leaf-weaver';
 const displayName = 'Barracks Guard';
 const registryGeneration = 'civ-temperate-barracks-guard';
 
-const isExactPlot = plot => plot?.canonicalId === temperateSmallBarracksSource.canonicalId &&
+const isExactPlot = plot => ((plot?.canonicalId === temperateSmallBarracksSource.canonicalId &&
   plot.sourceVersion === temperateSmallBarracksSource.sourceVersion &&
-  temperateSmallBarracksSource.turns.includes(plot.turns) &&
+  temperateSmallBarracksSource.turns.includes(plot.turns)) ||
+  (plot?.turns===0 && typeof plot.canonicalId==='string' &&
+    smallBarracksSource(plot.canonicalId,plot.sourceVersion,plot.canonicalId.split(':')[2]))) &&
   Array.isArray(plot.origin) && plot.origin.length === 3 && plot.origin.every(Number.isSafeInteger);
 
 /** Where the placed guard walks and stands, checked on the actual world. Null refuses. */
 export function inspectPlacedBarracksGuard(world, blueprint, plot) {
   if (!isExactPlot(plot) || blueprint?.id !== plot.canonicalId || blueprint.type !== 'barracks' ||
-      blueprint.biome !== 'temperate') return null;
+      blueprint.biome !== plot.canonicalId.split(':')[2]) return null;
   let post;
   try { post = deriveGuardPost(blueprint); } catch { return null; }
   const { width, depth } = blueprint.envelope;
   const at = tradePlacementTransform({ extents: { x: width, z: depth } }, plot);
-  // All 11 source cells are above the original full-width half slab.
-  // Read the mounted Pack 1 owner, never invent a full-height standing cell.
+  // Derive the actual height from the authored floor and the mounted owner.
+  // All circulation on a stone floor stays on the original half slab.
+  const floors=new Map(blueprint.modules.find(m=>m.role==='floor')?.cells.map(
+    ([x,y,z,asset])=>[[x,y,z].join(),asset])??[]);
   const points=new Map();
   for(const local of post.course){
     const [x,y,z]=local;
     const [wx,wy,wz]=at([Math.floor(x),y,Math.floor(z)]);
-    const floor=world.manual14Layer?.get([wx,wy-1,wz]);
-    if(floor?.asset!=='pack1:007'||floor.sourcePack!==1||floor.shape?.collisionBoxes?.length!==1||
-      floor.shape.collisionBoxes[0].join()!=='0,0,0,1,0.5,1')return null;
-    const feet=wy-1+floor.shape.collisionBoxes[0][4], cx=wx+.5,cz=wz+.5;
+    const asset=floors.get([Math.floor(x),y-1,Math.floor(z)].join()), support=[wx,wy-1,wz];
+    let feet=wy;
+    if(asset==='pack1:007'){
+      const floor=world.manual14Layer?.get(support);
+      if(floor?.asset!==asset||floor.sourcePack!==1||floor.shape?.collisionBoxes?.length!==1||
+        floor.shape.collisionBoxes[0].join()!=='0,0,0,1,0.5,1')return null;
+      feet=wy-1+floor.shape.collisionBoxes[0][4];
+    }else if(asset==='pack2:013'){
+      if(world.getPack2State?.(...support)?.id!==59)return null;
+    }else return null;
+    const cx=wx+.5,cz=wz+.5;
     if(collides(world,cx,feet,cz)||!collides(world,cx,feet-.002,cz))return null;
     points.set(local.join(),Object.freeze([cx,feet,cz]));
   }
@@ -61,9 +73,12 @@ export function inspectPlacedBarracksGuard(world, blueprint, plot) {
 /** Bind the guard to one exact placed barracks. Each refusal costs only this service. */
 export async function openPlacedBarracksGuard(ports, { scope, placement, placementSha256 }, plots, catalog) {
   const classification = settlementClassForSite(scope?.site);
-  const plot = (plots ?? []).find(isExactPlot);
+  const [plot,duplicate] = (plots ?? []).filter(isExactPlot);
+  if(duplicate || !classification)return null;
   const entry = plot && catalog?.get(plot.canonicalId);
   if (!plot || !classification || entry?.category !== 'barracks' || entry.sourceVersion !== plot.sourceVersion ||
+      plot.canonicalId!==temperateSmallBarracksSource.canonicalId && (classification!=='village' ||
+        !smallBarracksSource(plot.canonicalId,plot.sourceVersion,entry.biome)) ||
       !entry.settlements?.includes(classification) || !entry.placement?.orientations?.includes(plot.turns) ||
       !ports.isCurrent()) return null;
   const blueprint = await catalog.loadBlueprint(plot.canonicalId, { settlement: classification, version: plot.sourceVersion });
@@ -92,7 +107,7 @@ export async function openPlacedBarracksGuard(ports, { scope, placement, placeme
   const citizen = await openWorkplaceCitizen({ ...ports, scope: { worldId: 'world:' + scope.seed, profileId: scope.generator },
     placement: { scope, digest: placementSha256 }, placementReceipt: placement, reference: placement?.request?.evidence,
     isCurrent: current, participates, scopeToSite: true, registryGeneration, workplace: id, displayName, appearance,
-    biome: 'meadow', assignment: routine.assignment, shifts: routine.shifts, intents: routine.intents,
+    biome: blueprint.biome==='temperate' ? 'meadow' : blueprint.biome, assignment: routine.assignment, shifts: routine.shifts, intents: routine.intents,
     workplaceSeconds: routine.workplaceSeconds });
   if (!citizen) return null;
   const onDuty = createGuardDutyCheck({ readCitizen, guardId: id, registrationRevision: citizen.registrationRevision, routine });

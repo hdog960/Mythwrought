@@ -1,3 +1,4 @@
+import {hasBarracksPaving,smallBarracksIds} from './small-barracks-sources.mjs';
 import {originalSnowTownGrainBarns} from './original-snow-hearth-workplaces.mjs';
 import { originalStoneveinBath } from './original-stonevein-bath.mjs';
 import { originalCragsteamBath } from './original-cragsteam-bath.mjs';
@@ -252,7 +253,30 @@ export async function openOrdinarySettlement(ports, scope, options = {}) {
   const withGrain=await attachRegisteredTownGrain(ports,scope,options,withLookout);
   const withBaths=await attachRegisteredTownBaths(ports,scope,options,withGrain);
   const withStable=await attachRegisteredTownStable(ports,scope,options,withBaths);
-  return attachVillageTemple(ports,scope,options,withStable);
+  const withBarracks=await attachVillageBarracks(ports,scope,options,withStable).catch(()=>withStable);
+  return attachVillageTemple(ports,scope,options,withBarracks);
+}
+
+// Optional guard on a verified, actually paved site. Preserve existing role getters.
+async function attachVillageBarracks(ports,scope,{catalog,readCatalog,roads},settlement){
+  if(settlement?.barracksGuard || settlementClassForSite(scope.site)!=='village' || !roads?.length)return settlement;
+  const world=ports.getWorld(),isCurrent=()=>ports.isCurrent()&&ports.getWorld()===world;
+  if(world?.seed!==scope.seed||!isCurrent())return settlement;
+  const {receipt:placement,paving,placementSha256}=await inspectCombinedVillagePlacement({
+    indexedDB:ports.indexedDB,identity:scope,isCurrent,includePaving:true});
+  const plots=paving&&isCurrent()?readVillageCohortPlacements(placement.request.evidence,placement.outcome):null;
+  if(!plots?.some(p=>smallBarracksIds.includes(p.canonicalId)))return settlement;
+  const paved=()=>isCurrent()&&hasBarracksPaving(world,roads);
+  if(!paved())return settlement;
+  const {openPlacedBarracksGuard}=await import('./original-barracks-guard.mjs');
+  const actual=catalog??await Promise.resolve().then(readCatalog).catch(()=>null);
+  const guard=await openPlacedBarracksGuard({...ports,isCurrent:paved,indexedDB:mountainV8DatabaseFactory(ports.indexedDB)},
+    {scope,placement,placementSha256},plots,actual).catch(()=>null);
+  if(!guard||!paved())return settlement;
+  const previous=settlement??{site:scope.site,isCurrent,isTradeAvailable:()=>false};
+  return Object.freeze(Object.defineProperties({}, {...Object.getOwnPropertyDescriptors(previous),
+    citizens:{enumerable:true,value:Object.freeze([...(settlement?.citizens??[]),guard.citizen])},
+    barracksGuard:{enumerable:true,value:guard}}));
 }
 
 // An exact registered temple adds its self-service altar to whatever the Village already opened. It adds no worker, and a refusal costs only the altar.
