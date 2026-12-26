@@ -8,6 +8,7 @@ import {dirname,join,resolve} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {createMountainV8CandidateWorld} from '../../src/manual-biomes/mountain-v8-new-world-admission.mjs';
 import {readVillagePlacementSave} from '../../src/civilization/placement-save-repair.mjs';
+import {rankForestVillageSites,forestVillageSiteFlag} from './forest-village-search.mjs';
 import {inspectPrimarySettlementSite} from '../../src/civilization/site-discovery.mjs';
 import {generalStoreSources,prepareReviewedGeneralStore} from '../../src/civilization/original-general-store.mjs';
 import {shopLotScreen} from './workday-observer.mjs';
@@ -53,6 +54,8 @@ for(const source of sources){
     const blueprint=JSON.parse(data);
     assert(await prepareReviewedGeneralStore(blueprint,row.version),'Unverified shop geometry');
     source.shopScreen=shopLotScreen(blueprint,contract);
+    source.forestVillage=generalStoreSources.some(s=>s.canonicalId===row.id&&s.biome==='enchanted-forest'&&
+      (s.settlement??'village')==='village'&&contract.orientations.length===1&&contract.orientations[0]===0);
     if(blueprint.biome==='enchanted-forest'&&!forestPlanner){
       const {builderHead,builderTree}=await openPinnedBuilderSources(builder);
       assert.deepEqual([builderHead,builderTree],[request.builderHead,request.builderTree]);
@@ -75,18 +78,34 @@ const readSave=()=>readVillagePlacementSave(storage,seed,{includePack3:true});
 const before=readSave(),beforeSha256=hash(before),setupMs=performance.now()-start;
 save(join(out,'world.json'),{seed,before,beforeSha256,setupMs});
 const sites=[];
-for(const region of regions){
+if(sources.some(s=>!s.forestVillage))for(const region of regions){
   assert(region.length===2&&region.every(Number.isSafeInteger));
   const t=performance.now(),{site}=inspectPrimarySettlementSite(world,...region);
   sites.push({seed,region,site,elapsedMs:performance.now()-t});
 }
 save(join(out,'survey.json'),sites);
 const observed=input.forSeed(seed);
-for(const {row,contract,first,shopScreen} of sources){
+for(const {row,contract,first,shopScreen,forestVillage} of sources){
   const mask=lotOwners(seed,observed,rows,proposals);
-  for(const r of orderFreshSites(sites,first,row.skip)){
+  const ranked=[];
+  if(forestVillage){
+    fence();
+    const observations=[],deadline=performance.now()+15000;
+    // Keep the caller's bounded region list. Reuse the same deadline and skip set across batches.
+    const skip=new Set(row.skip);
+    for(let i=0;i<regions.length&&performance.now()<deadline;i+=12){
+      const batch=regions.slice(i,i+12);
+      ranked.push(...rankForestVillageSites(world,contract,batch,{firstSeed:first.seed,skip,
+        occupied:mask.occupied,deadline,observations}));
+      for(const region of batch)skip.add('civ:surface-v1:'+seed+':'+region.join(':'));
+    }
+    save(join(out,row.version+'.survey.json'),observations);
+    fence();
+  }else ranked.push(...orderFreshSites(sites,first,row.skip));
+  for(const r of ranked){
     fence();
     const {site,region}=r,begin=performance.now()-r.elapsedMs,elapsed=()=>Math.ceil(performance.now()-begin);
+    const siteArgs=forestVillage?[forestVillageSiteFlag(world,r)]:[];
     const trial={source:row.id,region:r,state:'no-window'};
     trials.push(trial);
     const hill=row.receiver==='institution';
@@ -111,7 +130,7 @@ for(const {row,contract,first,shopScreen} of sources){
     const args=['--max-semi-space-size=64','tools/civilization/audit-original-city-service-terrain.mjs',
       builder,reportPath,String(seed),generator,region.join(','),row.id,
       hill?'--village-institution-probe':'--village-general-store-bank='+bank,
-      '--capture-public-approach-course','--turn='+pick.turns,'--terrain-center='+pick.center.join(','),
+      ...siteArgs,'--capture-public-approach-course','--turn='+pick.turns,'--terrain-center='+pick.center.join(','),
       '--terrain-reach='+Math.max(32,Math.ceil(Math.max(...row.dimensions)/2)+12),'--geometry-directory='+geometry,...flags];
     Object.assign(trial,{args,pick,state:'timeout'});
     const log=join(dir,'log'),fd=openSync(log,'wx');
