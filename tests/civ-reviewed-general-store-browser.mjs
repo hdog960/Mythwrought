@@ -1,3 +1,4 @@
+import {shopExteriorArguments,validateShopWarmExteriorPlan,validateShopWarmExteriorSeats,captureShopWarmExterior} from '../tools/civilization/shop-warm-exterior-plan.mjs';
 // One real shopkeeper's or bookseller's day at a registered shop, in a detached build that its owner has already prepared.
 //   CHROMIUM_EXECUTABLE_PATH=... node tests/civ-reviewed-general-store-browser.mjs MANIFEST_SHA256 PAIR NATIVE_REPORT NEW_OUTPUT [--preflight]
 // Run it from the root of that build. It must already carry its registered settlement row for the store under its pinned placement contract, and the pair must already
@@ -31,9 +32,9 @@ import { readDocumentHistory, retireSavedTab, startColdCustody } from './helpers
 import { visualFrameHandoff } from './helpers/civ-prestige-visual-handoff.mjs';
 import { recoverScopedSettlementFixture } from './helpers/civ-reviewed-offline-stage.mjs';
 
-const [manifestSha256, pairPath, nativePath, outputArgument, mode, ...extra] = process.argv.slice(2);
-assert.ok(outputArgument && !extra.length && (mode === undefined || mode === '--preflight') && /^[a-f0-9]{64}$/.test(manifestSha256),
-  'Pass MANIFEST_SHA256 PAIR NATIVE_REPORT NEW_OUTPUT [--preflight]');
+const [manifestSha256,pairPath,nativePath,outputArgument,...options]=process.argv.slice(2);
+assert(outputArgument&&/^[a-f0-9]{64}$/.test(manifestSha256),'Pass MANIFEST_SHA256 PAIR NATIVE_REPORT NEW_OUTPUT [--preflight] [--exterior-plan=FILE]');
+const {preflight,exteriorPlanPath}=shopExteriorArguments(options);
 const sha = value => createHash('sha256').update(typeof value === 'string' || Buffer.isBuffer(value) ? value : JSON.stringify(value)).digest('hex');
 const out = name => resolve(outputArgument, name);
 
@@ -67,6 +68,9 @@ const workdayKey = 'mythwrought-civ-' + scope.site + ':' + role.key + '-workday-
 const storageCells = storageStands(source, blueprint).map(row => at([row.x, row.y, row.z]));
 const rows = storefrontRows(source, blueprint).map(row => ({ at: at([row.x, row.y, row.z]) })), regions = [...new Set(rows.map(row => physicalRegionAt(...row.at).key))].sort();
 const world = await openStagedShopWorld(paved.staged, scope), fenced = Object.hasOwn(paved.staged, 'constructionFence');
+const exteriorIdentity={scope,plot,sourceVersion:plot.sourceVersion,sourcePayloadSha256:source.payloadSha256??source.sourceVersion,pairSha256:sha(pairBytes),nativeReportSha256:sha(nativeBytes),manifestSha256};
+const warmExterior=exteriorPlanPath?validateShopWarmExteriorPlan(JSON.parse(await readFile(exteriorPlanPath)),{...exteriorIdentity,blueprint}):null;
+if(warmExterior)validateShopWarmExteriorSeats(world,warmExterior);
 const [door] = accepted.mountedEntrances, [dx, dz] = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] }[door.facing];
 const shiftPlan = planShiftAside(world, blueprint, plot, door.at);
 const { aside } = shiftPlan;
@@ -132,8 +136,8 @@ const drawsWholeFront = ({ at: [x, , z], clear }) => clear >= 5 && regions.every
 });
 front.sort((a, b) => drawsWholeFront(b) - drawsWholeFront(a) || b.score - a.score);
 assert.ok(front[0]?.clear >= 5, 'No clear standing view of the shop front');
-if (mode) {
-  console.log(JSON.stringify({ ready: true, classification, aside, routeOwners: shiftPlan.owners, bodyProtected: shiftPlan.protectedKeys, scope, plot, ware: ware.id, counter, station, workerId, walkIn: walkIn.length, front: front[0], regions: regions.length, pairSha256: sha(pairBytes), manifestSha256, installed: false }));
+if (preflight) {
+  console.log(JSON.stringify({ ready: true, classification, aside, routeOwners: shiftPlan.owners, bodyProtected: shiftPlan.protectedKeys, scope, plot, ware: ware.id, counter, station, workerId, walkIn: walkIn.length, front: front[0], regions: regions.length, pairSha256: sha(pairBytes), manifestSha256, installed: false, ...(warmExterior&&{warmExteriorPlanVerified:true,warmExteriorOwners:warmExterior.owners.length,warmExteriorViews:warmExterior.plan.views.length}) }));
   process.exit(0);
 }
 
@@ -307,6 +311,11 @@ try {
   step('exact sealed store, paved street and saved owners opened by the installed game');
   await shopFront();
   step('the whole shop front drew from a standing place outside');
+  if(warmExterior){
+    const prior=await held();
+    try{const visual=await captureShopWarmExterior(page,warmExterior,exteriorIdentity,{file:out,writeFile});assert.deepEqual(await held(),prior);report.warmExterior={visualReportSha256:visual.sha256,visualOwners:visual.receipt.visualUnion.owners.length,wallSeconds:visual.receipt.wallSeconds,reviewPending:true};step('actual complete source exterior captured in same warm session; independent review pending');}
+    catch(error){assert.deepEqual(await held(),prior);report.warmExterior={failed:true,reason:String(error.message??error)};step('source exterior requires later visual-only supplement; preserve actual workday');}
+  }
   await checkPlayer();
   const [x, feet, z] = outside[0];
   await page.evaluate(([x, y, z]) => window.__mythwroughtTest.teleportCave(x, y, z), [x, feet, z]);
