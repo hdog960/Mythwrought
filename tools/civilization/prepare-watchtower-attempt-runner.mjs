@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
-import {resolve} from 'node:path';
+import {dirname,resolve} from 'node:path';
 const sha=b=>createHash('sha256').update(b).digest('hex');
 export function prepareWatchtowerAttemptRunner(raw,expectedSha256){
  assert.equal(sha(raw),expectedSha256,'Archived runner hash changed');
@@ -17,10 +17,20 @@ export function prepareWatchtowerAttemptRunner(raw,expectedSha256){
  assert(prepared.includes('startColdCustody(profile,origin)'),'Cold custody guard retained');
  return prepared;
 }
+export function assertWatchtowerPlanAvailable(source,runnerPath){
+ const references=[...source.matchAll(/read\(['"](\.\.\/visual-plan[^'"]+\.json)['"]\)/g)].map(m=>m[1]);
+ for(const rel of new Set(references)){
+   const path=resolve(dirname(runnerPath),rel);
+   assert(existsSync(path),'Missing exact source-bound exterior plan before browser launch: '+path);
+   const plan=JSON.parse(readFileSync(path,'utf8'));
+   assert(plan.views?.length>0&&!plan.uncovered?.length,'Incomplete exterior plan before browser launch');
+ }
+}
 export function assertFreshWatchtowerAttempt(out){assert(!existsSync(resolve(out)),'Attempt output already exists; preserve historical report and choose a fresh attempt directory');}
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const [input,pin,runnerOut,attemptOut]=process.argv.slice(2);assert(attemptOut,'INPUT ARCHIVED_SHA256 NEW_RUNNER NEW_ATTEMPT_DIRECTORY');
  assertFreshWatchtowerAttempt(attemptOut);
- const source=prepareWatchtowerAttemptRunner(readFileSync(input),pin);writeFileSync(runnerOut,source,{flag:'wx'});
+ const source=prepareWatchtowerAttemptRunner(readFileSync(input),pin);assertWatchtowerPlanAvailable(source,runnerOut);writeFileSync(runnerOut,source,{flag:'wx'});
  console.log(JSON.stringify({runnerSha256:sha(Buffer.from(source)),attemptOut,profile:resolve(attemptOut,'chrome-profile')}));
 }
+
