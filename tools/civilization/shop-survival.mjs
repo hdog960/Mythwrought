@@ -40,6 +40,11 @@ export function selectRetreat(plan,roster){
 export function trackShopPlayer(){
   const game=window.__mythwroughtTest,status=document.getElementById('status');
   let prior,loss,respawn;
+  // A cold bakery can observe the lease before the first mob session. Preserve
+  // the distinction between that initial null and any later gap or injury,
+  // including animation frames between Playwright reads. Other guards keep
+  // the existing read() result and thresholds.
+  let coldHealth='pending';
   const observed=()=>({now:performance.now(),pose:game.m5ObservedPose(),
     frame:Number(document.getElementById('scene').dataset.renderedFrames)});
   function messages(records){
@@ -55,7 +60,9 @@ export function trackShopPlayer(){
   observer.observe(status,{childList:true});
   function read(){
     messages(observer.takeRecords());
-    const {health,elapsed}=game.mobStatus()??{};
+    const mob=game.mobStatus(), {health,elapsed}=mob??{};
+    if(coldHealth!=='invalid' && (mob!==null || coldHealth!=='pending'))
+      coldHealth=health===100?'ready':'invalid';
     if(Number.isFinite(health)){
       if(health<prior||health<50)
         loss??={...observed(),prior,health,reason:health<prior?'player-health-loss':'player-low-health'};
@@ -66,5 +73,5 @@ export function trackShopPlayer(){
   }
   function tick(){read();requestAnimationFrame(tick);}
   tick();
-  return {read};
+  return {read,coldHealth:()=>coldHealth};
 }

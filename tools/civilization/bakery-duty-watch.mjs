@@ -87,11 +87,12 @@ export function refuseDuty(reason, detail) {
   throw error;
 }
 
-function sample(player, {site,stops,keys}) {
+function sample(player, {site,stops,keys,coldStart}) {
   const game = window.__mythwroughtTest;
   const stream = keys && game.snapshot();
   return {...player.read(), ...(keys && {missing:keys.filter(k=>!stream.chunks.includes(k)),
       pending:keys.filter(k=>stream.pending.includes(k))}), customer:game.m5ObservedPose(), status:document.querySelector('#status')?.textContent,
+    ...(coldStart && {coldHealth:player.coldHealth(), lease:game.ordinarySettlementStatus().saveLease}),
     ...(site && {worker:game.ordinaryVillageWorkday('baker',site),
       tradeAvailable:game.ordinaryVillageAcceptance(site).tradeAvailable, lease:game.ordinarySettlementStatus().saveLease}),
     ...(stops && {roster:game.mobRoster()})};
@@ -107,7 +108,36 @@ async function read(player, args, detail, limit=12000) {
   finally { clearTimeout(timer); }
 }
 
+// Only the first pre-movement cold guard may wait. A hung page evaluation
+// spends the same wall budget as all the completed observations together.
+async function coldCustomer(player, seed, phase) {
+  const start=performance.now(), deadline=start+3000;
+  let reads=0, last;
+  for (;;) {
+    const left=deadline-performance.now();
+    if (left<=0) refuseDuty('cold-health-timeout',{phase,reads,last});
+    const s=await read(player,{coldStart:true},{phase,reads,last},left);
+    const now=performance.now();
+    last={phase,reads:++reads,ms:Math.round(now-start),sample:s};
+    const reason=playerFault(s,seed);
+    if (reason && reason!=='player-health-unverified') refuseDuty(reason,last);
+    if (s.incident || s.coldHealth==='invalid') refuseDuty('player-health-unverified',last);
+    if (s.customer?.seed!==seed || s.customer.creative!==false) refuseDuty('player-context-changed',last);
+    if (s.lease!==true) refuseDuty('save-lease-lost',last);
+    if (now>=deadline) refuseDuty('cold-health-timeout',last);
+    if (s.coldHealth==='ready' && s.health===100 && Number.isFinite(s.elapsed) && s.elapsed>=0) {
+      console.log('bakery-cold-health',JSON.stringify(last));
+      return last;
+    }
+    if (s.coldHealth!=='pending' || s.health!==undefined || s.elapsed!==undefined)
+      refuseDuty('player-health-unverified',last);
+    await sleep(Math.min(50,deadline-now));
+  }
+}
+
 export async function checkCustomer(player, seed, phase, tile, stops) {
+  if (phase==='before-cold-counter' && tile===undefined && stops===undefined)
+    return coldCustomer(player,seed,phase);
   const {roster, ...s} = await read(player,{stops},{phase});
   const reason = playerFault(s,seed,tile);
   if (reason) refuseDuty(reason,{phase,sample:s});
