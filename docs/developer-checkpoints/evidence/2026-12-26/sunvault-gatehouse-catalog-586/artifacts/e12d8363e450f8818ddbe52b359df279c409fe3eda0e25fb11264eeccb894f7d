@@ -1,0 +1,1302 @@
+{
+  "ownerObservation": {
+    "queueRevision": 1088,
+    "snapshotSha256": "1be14593fc13fbe6c3ee78b99b003ff781f9f79d1f7e38e4f3c2638300c205be",
+    "archiveSha256": "1fdf2c3b819488d655e74666c817a151d63448f3326aeaeca40046fa90d27f4e"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:180:3:0",
+    "classification": "village",
+    "biome": "desert",
+    "center": [
+      2659,
+      11,
+      413
+    ],
+    "radius": 16,
+    "minY": 8,
+    "maxY": 12,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      257,
+      258,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 64,
+  "villageModuleProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r3:gatehouse:desert:small:2",
+      "sourceVersion": "dee6a8a66d75055df51dc060055dfd543056d2987532840afbabad1a9678bd5d",
+      "role": "gatehouse-guard",
+      "state": "native-placement",
+      "centers": 13,
+      "attempts": 2512,
+      "indexedRefusals": 2186,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "surface-rise": 887,
+        "plot-surface": 948,
+        "foundation-depth": 351,
+        "plot-reserved": 326
+      },
+      "mountedRefusals": [],
+      "institutionHillRefusals": [
+        {
+          "pose": {
+            "origin": [
+              2648,
+              11,
+              366
+            ],
+            "turns": 0
+          },
+          "reason": "no-projected-native-fit",
+          "refusals": {
+            "road": 1,
+            "different-hill-pose": 8
+          }
+        }
+      ],
+      "accepted": {
+        "origin": [
+          2661,
+          10,
+          354
+        ],
+        "turns": 0,
+        "foundations": 0,
+        "stageSha256": "cf2f8077b3dd343ab7d505c649bbdc53b1d13a6384dc8805ffda1e6281c24509",
+        "mountedEntrances": [
+          {
+            "at": [
+              2676,
+              12,
+              410
+            ],
+            "facing": "south",
+            "road": true
+          },
+          {
+            "at": [
+              2676,
+              12,
+              354
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "id": "through-gateway",
+              "accessNode": "south"
+            },
+            {
+              "id": "guard-room",
+              "accessNode": "guard"
+            },
+            {
+              "id": "upper-walkway",
+              "accessNode": "upper-lookout"
+            },
+            {
+              "id": "forward-sentry-deck",
+              "accessNode": "front-lookout"
+            }
+          ],
+          "courses": [
+            {
+              "from": "south",
+              "to": "north",
+              "positions": 57,
+              "movementTicks": [
+                792,
+                792
+              ]
+            },
+            {
+              "from": "south",
+              "to": "base-turn",
+              "positions": 46,
+              "movementTicks": [
+                637,
+                637
+              ]
+            },
+            {
+              "from": "base-turn",
+              "to": "base",
+              "positions": 7,
+              "movementTicks": [
+                87,
+                87
+              ]
+            },
+            {
+              "from": "base",
+              "to": "step-0",
+              "positions": 2,
+              "movementTicks": [
+                16,
+                20
+              ]
+            },
+            {
+              "from": "step-0",
+              "to": "step-1",
+              "positions": 2,
+              "movementTicks": [
+                16,
+                26
+              ]
+            },
+            {
+              "from": "step-1",
+              "to": "step-2",
+              "positions": 2,
+              "movementTicks": [
+                16,
+                26
+              ]
+            },
+            {
+              "from": "step-2",
+              "to": "step-3",
+              "positions": 2,
+              "movementTicks": [
+                16,
+                26
+              ]
+            },
+            {
+              "from": "step-3",
+              "to": "step-4",
+              "positions": 2,
+              "movementTicks": [
+                16,
+                26
+              ]
+            },
+            {
+              "from": "step-4",
+              "to": "step-5",
+              "positions": 2,
+              "movementTicks": [
+                16,
+                26
+              ]
+            },
+            {
+              "from": "step-5",
+              "to": "step-6",
+              "positions": 2,
+              "movementTicks": [
+                16,
+                26
+              ]
+            },
+            {
+              "from": "step-6",
+              "to": "step-7",
+              "positions": 2,
+              "movementTicks": [
+                16,
+                26
+              ]
+            },
+            {
+              "from": "step-7",
+              "to": "step-8",
+              "positions": 2,
+              "movementTicks": [
+                16,
+                26
+              ]
+            },
+            {
+              "from": "step-8",
+              "to": "step-9",
+              "positions": 2,
+              "movementTicks": [
+                16,
+                26
+              ]
+            },
+            {
+              "from": "step-9",
+              "to": "step-10",
+              "positions": 2,
+              "movementTicks": [
+                16,
+                26
+              ]
+            },
+            {
+              "from": "step-10",
+              "to": "step-11",
+              "positions": 2,
+              "movementTicks": [
+                16,
+                26
+              ]
+            },
+            {
+              "from": "step-11",
+              "to": "landing",
+              "positions": 2,
+              "movementTicks": [
+                27,
+                16
+              ]
+            },
+            {
+              "from": "landing",
+              "to": "upper-turn",
+              "positions": 7,
+              "movementTicks": [
+                87,
+                87
+              ]
+            },
+            {
+              "from": "upper-turn",
+              "to": "upper-lookout",
+              "positions": 31,
+              "movementTicks": [
+                425,
+                425
+              ]
+            },
+            {
+              "from": "upper-lookout",
+              "to": "wing-lookout",
+              "positions": 12,
+              "movementTicks": [
+                157,
+                157
+              ]
+            },
+            {
+              "from": "upper-turn",
+              "to": "front-turn",
+              "positions": 23,
+              "movementTicks": [
+                312,
+                312
+              ]
+            },
+            {
+              "from": "front-turn",
+              "to": "front-lookout",
+              "positions": 17,
+              "movementTicks": [
+                228,
+                228
+              ]
+            },
+            {
+              "from": "south",
+              "to": "guard-turn",
+              "positions": 32,
+              "movementTicks": [
+                440,
+                440
+              ]
+            },
+            {
+              "from": "guard-turn",
+              "to": "guard",
+              "positions": 6,
+              "movementTicks": [
+                72,
+                72
+              ]
+            }
+          ]
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:180:3:0",
+            "seed": 180,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "village",
+          "plot": {
+            "canonicalId": "r3:gatehouse:desert:small:2",
+            "sourceVersion": "dee6a8a66d75055df51dc060055dfd543056d2987532840afbabad1a9678bd5d",
+            "origin": [
+              2661,
+              10,
+              354
+            ],
+            "turns": 0
+          },
+          "contractSha256": "75386055e121978e61fe4bb2a9c2c56252ee31ab23eb16f0f223df95aa803ec5",
+          "placementSha256": "cf2f8077b3dd343ab7d505c649bbdc53b1d13a6384dc8805ffda1e6281c24509",
+          "mountedImageSha256": "bf6e7d596935072ec8151de55691701f4bb6cf299bbf428bae77c1b72958d729",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                2676,
+                12,
+                410
+              ],
+              "facing": "south"
+            },
+            "offset": -0.1,
+            "roadStart": {
+              "x": 2676,
+              "feet": 11,
+              "z": 415
+            },
+            "approachRoadEnd": {
+              "x": 2676,
+              "feet": 11,
+              "z": 415
+            },
+            "course": [
+              {
+                "x": 2676,
+                "feet": 11,
+                "z": 415
+              },
+              {
+                "x": 2675.9,
+                "feet": 11,
+                "z": 415
+              },
+              {
+                "x": 2675.9,
+                "feet": 11,
+                "z": 414
+              },
+              {
+                "x": 2675.9,
+                "feet": 10,
+                "z": 413
+              },
+              {
+                "x": 2675.9,
+                "feet": 10,
+                "z": 412
+              },
+              {
+                "x": 2675.9,
+                "feet": 11,
+                "z": 411
+              },
+              {
+                "x": 2675.9,
+                "feet": 11.5,
+                "z": 410
+              },
+              {
+                "x": 2676,
+                "feet": 11.5,
+                "z": 409
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 106,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 124,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "540edfffc54dc34412cd5a1a2d2ad0cb2cefae0ee72de907c93026e71307f2b4"
+        },
+        "ownerReview": {
+          "queueRevision": 1088,
+          "snapshotSha256": "1be14593fc13fbe6c3ee78b99b003ff781f9f79d1f7e38e4f3c2638300c205be",
+          "archiveSha256": "1fdf2c3b819488d655e74666c817a151d63448f3326aeaeca40046fa90d27f4e",
+          "geometrySha256": "ffdf6d6e90500d25c79188848b476b66ff8f3e9b0febfc48672034ca973f5771",
+          "state": "pending-root-reservation",
+          "advanced": false,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "institutionRoad": {
+          "course": [
+            [
+              2676,
+              11,
+              415
+            ],
+            [
+              2677,
+              11,
+              415
+            ],
+            [
+              2678,
+              11,
+              415
+            ],
+            [
+              2679,
+              11,
+              415
+            ],
+            [
+              2680,
+              11,
+              415
+            ]
+          ],
+          "courses": [
+            [
+              [
+                2676,
+                11,
+                415
+              ],
+              [
+                2677,
+                11,
+                415
+              ],
+              [
+                2678,
+                11,
+                415
+              ],
+              [
+                2679,
+                11,
+                415
+              ],
+              [
+                2680,
+                11,
+                415
+              ]
+            ],
+            [
+              [
+                2676,
+                9,
+                349
+              ],
+              [
+                2677,
+                9,
+                349
+              ],
+              [
+                2678,
+                9,
+                349
+              ],
+              [
+                2679,
+                9,
+                349
+              ],
+              [
+                2680,
+                9,
+                349
+              ]
+            ]
+          ],
+          "network": [
+            [
+              [
+                2676,
+                11,
+                415
+              ],
+              [
+                2677,
+                11,
+                415
+              ],
+              [
+                2678,
+                11,
+                415
+              ],
+              [
+                2679,
+                11,
+                415
+              ],
+              [
+                2680,
+                11,
+                415
+              ]
+            ],
+            [
+              [
+                2676,
+                9,
+                349
+              ],
+              [
+                2677,
+                9,
+                349
+              ],
+              [
+                2678,
+                9,
+                349
+              ],
+              [
+                2679,
+                9,
+                349
+              ],
+              [
+                2680,
+                9,
+                349
+              ]
+            ],
+            [
+              [
+                2680,
+                11,
+                415
+              ],
+              [
+                2681,
+                11,
+                415
+              ],
+              [
+                2682,
+                12,
+                415
+              ],
+              [
+                2683,
+                12,
+                415
+              ],
+              [
+                2684,
+                12,
+                415
+              ],
+              [
+                2685,
+                11,
+                415
+              ],
+              [
+                2686,
+                11,
+                415
+              ],
+              [
+                2687,
+                11,
+                415
+              ],
+              [
+                2688,
+                11,
+                415
+              ],
+              [
+                2689,
+                11,
+                415
+              ],
+              [
+                2690,
+                11,
+                415
+              ],
+              [
+                2691,
+                11,
+                415
+              ],
+              [
+                2692,
+                11,
+                415
+              ],
+              [
+                2693,
+                11,
+                415
+              ],
+              [
+                2694,
+                10,
+                415
+              ],
+              [
+                2695,
+                10,
+                415
+              ],
+              [
+                2696,
+                10,
+                415
+              ],
+              [
+                2697,
+                10,
+                415
+              ],
+              [
+                2698,
+                10,
+                415
+              ],
+              [
+                2699,
+                11,
+                415
+              ],
+              [
+                2700,
+                11,
+                415
+              ],
+              [
+                2701,
+                11,
+                415
+              ],
+              [
+                2702,
+                10,
+                415
+              ],
+              [
+                2703,
+                10,
+                415
+              ],
+              [
+                2704,
+                10,
+                415
+              ],
+              [
+                2705,
+                9,
+                415
+              ],
+              [
+                2706,
+                9,
+                415
+              ],
+              [
+                2707,
+                9,
+                415
+              ],
+              [
+                2708,
+                8,
+                415
+              ],
+              [
+                2709,
+                8,
+                415
+              ],
+              [
+                2710,
+                8,
+                415
+              ],
+              [
+                2711,
+                8,
+                415
+              ],
+              [
+                2712,
+                7,
+                415
+              ],
+              [
+                2713,
+                7,
+                415
+              ],
+              [
+                2714,
+                7,
+                415
+              ],
+              [
+                2715,
+                6,
+                415
+              ],
+              [
+                2716,
+                6,
+                415
+              ],
+              [
+                2716,
+                6,
+                414
+              ],
+              [
+                2716,
+                6,
+                413
+              ],
+              [
+                2716,
+                6,
+                412
+              ],
+              [
+                2716,
+                6,
+                411
+              ],
+              [
+                2716,
+                6,
+                410
+              ],
+              [
+                2716,
+                7,
+                409
+              ],
+              [
+                2716,
+                7,
+                408
+              ],
+              [
+                2716,
+                7,
+                407
+              ],
+              [
+                2716,
+                6,
+                406
+              ],
+              [
+                2716,
+                6,
+                405
+              ],
+              [
+                2716,
+                6,
+                404
+              ],
+              [
+                2716,
+                6,
+                403
+              ],
+              [
+                2716,
+                6,
+                402
+              ],
+              [
+                2716,
+                6,
+                401
+              ],
+              [
+                2716,
+                6,
+                400
+              ],
+              [
+                2716,
+                6,
+                399
+              ],
+              [
+                2716,
+                6,
+                398
+              ],
+              [
+                2716,
+                6,
+                397
+              ],
+              [
+                2716,
+                6,
+                396
+              ],
+              [
+                2716,
+                6,
+                395
+              ],
+              [
+                2716,
+                6,
+                394
+              ],
+              [
+                2716,
+                7,
+                393
+              ],
+              [
+                2716,
+                7,
+                392
+              ],
+              [
+                2716,
+                7,
+                391
+              ],
+              [
+                2716,
+                8,
+                390
+              ],
+              [
+                2716,
+                8,
+                389
+              ],
+              [
+                2716,
+                9,
+                388
+              ],
+              [
+                2716,
+                9,
+                387
+              ],
+              [
+                2716,
+                9,
+                386
+              ],
+              [
+                2716,
+                9,
+                385
+              ],
+              [
+                2716,
+                9,
+                384
+              ],
+              [
+                2716,
+                9,
+                383
+              ],
+              [
+                2716,
+                9,
+                382
+              ]
+            ],
+            [
+              [
+                2716,
+                9,
+                382
+              ],
+              [
+                2716,
+                9,
+                381
+              ],
+              [
+                2716,
+                9,
+                380
+              ],
+              [
+                2716,
+                9,
+                379
+              ],
+              [
+                2716,
+                9,
+                378
+              ],
+              [
+                2716,
+                9,
+                377
+              ],
+              [
+                2716,
+                9,
+                376
+              ],
+              [
+                2716,
+                9,
+                375
+              ],
+              [
+                2716,
+                9,
+                374
+              ],
+              [
+                2716,
+                9,
+                373
+              ],
+              [
+                2716,
+                10,
+                372
+              ],
+              [
+                2716,
+                9,
+                371
+              ],
+              [
+                2716,
+                9,
+                370
+              ],
+              [
+                2716,
+                9,
+                369
+              ],
+              [
+                2716,
+                9,
+                368
+              ],
+              [
+                2716,
+                9,
+                367
+              ],
+              [
+                2716,
+                8,
+                366
+              ],
+              [
+                2716,
+                8,
+                365
+              ],
+              [
+                2716,
+                8,
+                364
+              ],
+              [
+                2716,
+                8,
+                363
+              ],
+              [
+                2716,
+                8,
+                362
+              ],
+              [
+                2716,
+                8,
+                361
+              ],
+              [
+                2716,
+                8,
+                360
+              ],
+              [
+                2716,
+                8,
+                359
+              ],
+              [
+                2716,
+                8,
+                358
+              ],
+              [
+                2716,
+                9,
+                357
+              ],
+              [
+                2716,
+                9,
+                356
+              ],
+              [
+                2716,
+                9,
+                355
+              ],
+              [
+                2716,
+                9,
+                354
+              ],
+              [
+                2716,
+                10,
+                353
+              ],
+              [
+                2716,
+                10,
+                352
+              ],
+              [
+                2716,
+                10,
+                351
+              ],
+              [
+                2716,
+                10,
+                350
+              ],
+              [
+                2716,
+                10,
+                349
+              ],
+              [
+                2715,
+                9,
+                349
+              ],
+              [
+                2714,
+                9,
+                349
+              ],
+              [
+                2713,
+                8,
+                349
+              ],
+              [
+                2712,
+                8,
+                349
+              ],
+              [
+                2711,
+                7,
+                349
+              ],
+              [
+                2710,
+                8,
+                349
+              ],
+              [
+                2709,
+                7,
+                349
+              ],
+              [
+                2708,
+                7,
+                349
+              ],
+              [
+                2707,
+                7,
+                349
+              ],
+              [
+                2706,
+                6,
+                349
+              ],
+              [
+                2705,
+                6,
+                349
+              ],
+              [
+                2704,
+                6,
+                349
+              ],
+              [
+                2703,
+                6,
+                349
+              ],
+              [
+                2702,
+                6,
+                349
+              ],
+              [
+                2701,
+                7,
+                349
+              ],
+              [
+                2700,
+                7,
+                349
+              ],
+              [
+                2699,
+                8,
+                349
+              ],
+              [
+                2698,
+                8,
+                349
+              ],
+              [
+                2697,
+                8,
+                349
+              ],
+              [
+                2696,
+                8,
+                349
+              ],
+              [
+                2695,
+                8,
+                349
+              ],
+              [
+                2694,
+                8,
+                349
+              ],
+              [
+                2693,
+                8,
+                349
+              ],
+              [
+                2692,
+                8,
+                349
+              ],
+              [
+                2691,
+                8,
+                349
+              ],
+              [
+                2690,
+                9,
+                349
+              ],
+              [
+                2689,
+                9,
+                349
+              ],
+              [
+                2688,
+                9,
+                349
+              ],
+              [
+                2687,
+                10,
+                349
+              ],
+              [
+                2686,
+                10,
+                349
+              ],
+              [
+                2685,
+                11,
+                349
+              ],
+              [
+                2684,
+                11,
+                349
+              ],
+              [
+                2683,
+                11,
+                349
+              ],
+              [
+                2682,
+                11,
+                349
+              ],
+              [
+                2681,
+                10,
+                349
+              ],
+              [
+                2680,
+                9,
+                349
+              ]
+            ]
+          ],
+          "counts": {
+            "reserved-or-no-bearing": 2,
+            "no-way-round": 1
+          },
+          "retainedStart": null
+        },
+        "pavedStageSha256": "540edfffc54dc34412cd5a1a2d2ad0cb2cefae0ee72de907c93026e71307f2b4"
+      }
+    }
+  ],
+  "worldMilliseconds": 12590,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 52355
+}

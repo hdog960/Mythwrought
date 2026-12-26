@@ -1,0 +1,5592 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1417612859:4:-1",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "pin": "267c1473abb0d5a6980cac2078d8502c462e4e81423ec4c0e63e7445b0fd092a",
+  "version": "20261224-v1562599",
+  "manifest": "33f7dfd5fd145a5956b97375e23c9bde89c0d28ba901b300c6af257e08600baf",
+  "placementSha256": "fab9629b581097289208eb212bc3a645200b3437c9aba775b9eb533da4212b39",
+  "pavingSha256": "95819189f13b36412efa4fb9316b22d47fdaf0f3334458c8d9d246419e93e252",
+  "plot": {
+    "canonicalId": "r3:gatehouse:desert:small:2",
+    "sourceVersion": "dee6a8a66d75055df51dc060055dfd543056d2987532840afbabad1a9678bd5d",
+    "origin": [
+      3552,
+      12,
+      -299
+    ],
+    "turns": 0
+  },
+  "errors": [],
+  "steps": [
+    {
+      "phase": "same trial shell active",
+      "ms": 5753
+    },
+    {
+      "phase": "exact placed and paved saved banks",
+      "ms": 35182
+    },
+    {
+      "phase": "normal stock Place closed all 20 panels",
+      "ms": 39113
+    },
+    {
+      "phase": "same grounded guard staffing original room",
+      "ms": 53812
+    },
+    {
+      "phase": "same grounded guard watching gateway",
+      "ms": 142454
+    },
+    {
+      "phase": "normal Settings Save verified",
+      "ms": 144896
+    },
+    {
+      "phase": "cold reopened exact gate and native workday bytes",
+      "ms": 162852
+    },
+    {
+      "phase": "same guard restored offline",
+      "ms": 165512
+    },
+    {
+      "phase": "normal stock Place reopened all 20 panels with origin stopped",
+      "ms": 168998
+    },
+    {
+      "phase": "one exact cold exterior visual",
+      "ms": 169755
+    },
+    {
+      "phase": "independent cold gate and guard complete",
+      "ms": 170023
+    }
+  ],
+  "officialBase": "76f90c44e73b49be65d7e226d8d82d93e67cc000",
+  "officialStage": "20261224-v1562599",
+  "firstAssigned": null,
+  "installedCandidateQA": true,
+  "naturallyDiscovered": false,
+  "approval": false,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:63160",
+    "profileAbsentMs": 1798325428658,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "8bd10620329989962117dcb459a355b230b105ddbdbad72e6a08341c424321c8",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798325429174,
+        "requests": [
+          {
+            "requestId": "F379FB288738E0E22805CD61CA4F497F",
+            "method": "GET",
+            "url": "http://127.0.0.1:63160/preboot",
+            "ms": 1798325429187
+          },
+          {
+            "requestId": "262AD7F3E4803E0A32F48773124959ED",
+            "method": "GET",
+            "url": "http://127.0.0.1:63160/?alpha-preview",
+            "ms": 1798325443799
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "F379FB288738E0E22805CD61CA4F497F",
+            "url": "http://127.0.0.1:63160/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798325429195
+          },
+          {
+            "requestId": "262AD7F3E4803E0A32F48773124959ED",
+            "url": "http://127.0.0.1:63160/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798325443802
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:63160/preboot",
+            "ms": 1798325429198
+          },
+          {
+            "url": "http://127.0.0.1:63160/?alpha-preview",
+            "ms": 1798325443805
+          }
+        ],
+        "closedMs": 1798325573658,
+        "sessions": [
+          {
+            "name": "Session_13442799031483515",
+            "bytes": 18776,
+            "sha256": "8eaf0639b5bb56b053f48c41e89c8c2e8f3299e78bfff141f66434c00a7106dc",
+            "createdMs": 1798325431483.1692,
+            "modifiedMs": 1798325573346.126,
+            "visits": [
+              "http://127.0.0.1:63160/preboot",
+              "http://127.0.0.1:63160/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798325574284,
+        "requests": [
+          {
+            "requestId": "D54C99AE4E31816548CA682FB0AAD0F0",
+            "method": "GET",
+            "url": "http://127.0.0.1:63160/?alpha-preview",
+            "ms": 1798325574294
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "D54C99AE4E31816548CA682FB0AAD0F0",
+            "url": "http://127.0.0.1:63160/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798325574321
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:63160/?alpha-preview",
+            "ms": 1798325574325
+          }
+        ],
+        "closedMs": 1798325598388,
+        "sessions": [
+          {
+            "name": "Session_13442799031483515",
+            "bytes": 18776,
+            "sha256": "8eaf0639b5bb56b053f48c41e89c8c2e8f3299e78bfff141f66434c00a7106dc",
+            "createdMs": 1798325431483.1692,
+            "modifiedMs": 1798325573346.126,
+            "visits": [
+              "http://127.0.0.1:63160/preboot",
+              "http://127.0.0.1:63160/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442799176604660",
+            "bytes": 13395,
+            "sha256": "cc01db51e94895b2e42b2495064bb05550558572b3d731483d06bb6f78a78c6a",
+            "createdMs": 1798325576604.0444,
+            "modifiedMs": 1798325593492.323,
+            "visits": [
+              "http://127.0.0.1:63160/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "946d0fb93a203b02204897aaeeb28e73ade3f6f1a714f2268da9f79941bf629d"
+      }
+    ]
+  },
+  "phase": "independent cold gate and guard complete",
+  "held": {
+    "receipts": {
+      "placementSha256": "fab9629b581097289208eb212bc3a645200b3437c9aba775b9eb533da4212b39",
+      "pavedStageSha256": "95819189f13b36412efa4fb9316b22d47fdaf0f3334458c8d9d246419e93e252",
+      "plots": [
+        {
+          "canonicalId": "r3:gatehouse:desert:small:2",
+          "sourceVersion": "dee6a8a66d75055df51dc060055dfd543056d2987532840afbabad1a9678bd5d",
+          "origin": [
+            3552,
+            12,
+            -299
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "open": true,
+    "owners": {
+      "base": "4ff241a11c72d124d486363ad4ba728f2bf38da3655db1c262249be8cbde8df8",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "06c1776d20bff9629a039f0cbdbd65b2800fe68de20ce1f8c3c819f42f36fbdf",
+      "manual14": "504fb8df02489ac76d1586fbf9f0c6d58f27cc192d7e966255361fc9f9bf675d",
+      "pack5": "09ada67f0d2811bd213b50ae6d4cf2b0dd6ed7c853755dc4cd0711fbc404e178",
+      "pack3": "0a20ceedd38d5fc4ded62215e0385a1fbd7f59332e11daafd3396190bd619a39",
+      "constructionFence": "8c6eb88c98f75394176a8067d0f3907bffa2f387560eaf71e47633aafc18693e"
+    }
+  },
+  "gateServiceOpen": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+  "close": {
+    "pose": {
+      "x": 3567.5,
+      "z": -243.5,
+      "feet": 13.500000045625148,
+      "yaw": 3.141592653589793,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    },
+    "aim": [
+      3567.83,
+      14.54,
+      -242.5
+    ],
+    "open": false
+  },
+  "closed": {
+    "receipts": {
+      "placementSha256": "fab9629b581097289208eb212bc3a645200b3437c9aba775b9eb533da4212b39",
+      "pavedStageSha256": "95819189f13b36412efa4fb9316b22d47fdaf0f3334458c8d9d246419e93e252",
+      "plots": [
+        {
+          "canonicalId": "r3:gatehouse:desert:small:2",
+          "sourceVersion": "dee6a8a66d75055df51dc060055dfd543056d2987532840afbabad1a9678bd5d",
+          "origin": [
+            3552,
+            12,
+            -299
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "open": false,
+    "owners": {
+      "base": "4ff241a11c72d124d486363ad4ba728f2bf38da3655db1c262249be8cbde8df8",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "3711105fc4e1c012f3641a87576efef67703883047537806ecbd1e7add7c48cd",
+      "manual14": "504fb8df02489ac76d1586fbf9f0c6d58f27cc192d7e966255361fc9f9bf675d",
+      "pack5": "09ada67f0d2811bd213b50ae6d4cf2b0dd6ed7c853755dc4cd0711fbc404e178",
+      "pack3": "0a20ceedd38d5fc4ded62215e0385a1fbd7f59332e11daafd3396190bd619a39",
+      "constructionFence": "8c6eb88c98f75394176a8067d0f3907bffa2f387560eaf71e47633aafc18693e"
+    }
+  },
+  "guardObserver": {
+    "x": 3572.5,
+    "z": -271.5,
+    "feet": 13.500000672153117,
+    "yaw": 0.31874756042057883,
+    "seed": 1417612859,
+    "creative": false,
+    "onGround": true
+  },
+  "defense": [],
+  "guardRoom": {
+    "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "staff-guard-room",
+    "restored": false,
+    "actor": {
+      "id": "mob-ng0d2z-1",
+      "position": [
+        3572.4165304512494,
+        13.5,
+        -273.5
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "guardVisual": {
+    "name": "guard-room-actual.png",
+    "target": [
+      3572.4165304512494,
+      14.6,
+      -273.5
+    ],
+    "pose": {
+      "x": 3572.5,
+      "z": -271.5,
+      "feet": 13.500000798276362,
+      "yaw": 0.3217505543966422,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    },
+    "witness": {
+      "ready": false,
+      "reason": "not-drawn",
+      "expected": [
+        "222,-17",
+        "222,-18",
+        "222,-19",
+        "223,-17",
+        "223,-18",
+        "223,-19",
+        "224,-18",
+        "224,-19",
+        "sky:222,-18,0",
+        "sky:222,-19,0",
+        "sky:223,-18,0",
+        "sky:223,-19,0",
+        "sky:224,-18,0",
+        "sky:224,-19,0"
+      ],
+      "offscreen": [
+        "222,-16",
+        "223,-16",
+        "224,-17",
+        "225,-17",
+        "225,-18",
+        "sky:222,-16,0",
+        "sky:222,-17,0",
+        "sky:223,-16,0",
+        "sky:223,-17,0",
+        "sky:224,-17,0",
+        "sky:225,-17,0",
+        "sky:225,-18,0"
+      ],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [
+        "223,-17"
+      ],
+      "aimError": {
+        "yaw": 0,
+        "pitch": 0
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 755
+    },
+    "pngSha256": "f7ec04dee7ebee8e5ff09575d3475c3bc0336347d5b4d54f08145642b2928e5b"
+  },
+  "guardGateway": {
+    "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "watch-gateway",
+    "restored": false,
+    "actor": {
+      "id": "mob-ng0d2z-1",
+      "position": [
+        3567.6134744864544,
+        13.5,
+        -273.5
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "guardTrace": [
+    {
+      "ms": 55832,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 3572.5,
+        "z": -271.5,
+        "feet": 13.500000798276362,
+        "yaw": -3.0998820850129074,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 3572.5,
+          "y": 13.500000798276362,
+          "z": -271.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 27
+      },
+      "health": 100,
+      "frames": "890",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "skeleton",
+          "position": [
+            3563.188579463151,
+            13.500000798276362,
+            -268.80853294501765
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 57843,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 3572.5,
+        "z": -271.5,
+        "feet": 13.500000798276362,
+        "yaw": -3.0998820850129074,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 3572.5,
+          "y": 13.500000798276362,
+          "z": -271.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 27
+      },
+      "health": 100,
+      "frames": "996",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "skeleton",
+          "position": [
+            3562.951332262178,
+            13.500000798276362,
+            -269.26750811871943
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 59880,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 3572.5,
+        "z": -271.5,
+        "feet": 13.500000798276362,
+        "yaw": -3.0998820850129074,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 3572.5,
+          "y": 13.500000798276362,
+          "z": -271.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 27
+      },
+      "health": 100,
+      "frames": "1048",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "skeleton",
+          "position": [
+            3562.951332262178,
+            13.500000798276362,
+            -269.26750811871943
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 61861,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 3572.5,
+        "z": -271.5,
+        "feet": 13.500000798276362,
+        "yaw": -3.0998820850129074,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 3572.5,
+          "y": 13.500000798276362,
+          "z": -271.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 27
+      },
+      "health": 100,
+      "frames": "1081",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "skeleton",
+          "position": [
+            3562.951332262178,
+            13.500000798276362,
+            -269.26750811871943
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 63861,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 3572.5,
+        "z": -271.5,
+        "feet": 13.500000798276362,
+        "yaw": -3.0998820850129074,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 3572.5,
+          "y": 13.500000798276362,
+          "z": -271.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 27
+      },
+      "health": 100,
+      "frames": "1114",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "skeleton",
+          "position": [
+            3562.951332262178,
+            13.500000798276362,
+            -269.26750811871943
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 65861,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 3572.5,
+        "z": -271.5,
+        "feet": 13.500000798276362,
+        "yaw": -3.0998820850129074,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 3572.5,
+          "y": 13.500000798276362,
+          "z": -271.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 27
+      },
+      "health": 100,
+      "frames": "1150",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "skeleton",
+          "position": [
+            3562.951332262178,
+            13.500000798276362,
+            -269.26750811871943
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 67864,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 3572.5,
+        "z": -271.5,
+        "feet": 13.500000798276362,
+        "yaw": -3.0998820850129074,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 3572.5,
+          "y": 13.500000798276362,
+          "z": -271.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 27
+      },
+      "health": 100,
+      "frames": "1248",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "skeleton",
+          "position": [
+            3563.833277761586,
+            13.500000798276362,
+            -268.9724282378735
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 69875,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 3572.5,
+        "z": -271.5,
+        "feet": 13.500000798276362,
+        "yaw": -3.0998820850129074,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 3572.5,
+          "y": 13.500000798276362,
+          "z": -271.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 27
+      },
+      "health": 100,
+      "frames": "1355",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "skeleton",
+          "position": [
+            3563.794322302519,
+            13.500000798276362,
+            -268.822403332578
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 71878,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 3572.5,
+        "z": -271.5,
+        "feet": 13.500000798276362,
+        "yaw": -3.0998820850129074,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 3572.5,
+          "y": 13.500000798276362,
+          "z": -271.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 27
+      },
+      "health": 100,
+      "frames": "1445",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "skeleton",
+          "position": [
+            3563.6751998945465,
+            13.500000798276362,
+            -268.5287082919183
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "skeleton",
+          "position": [
+            3565.5,
+            13.500000798276362,
+            -281.7066666666667
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 73879,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 3572.5,
+        "z": -271.5,
+        "feet": 13.500000798276362,
+        "yaw": -3.0998820850129074,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 3572.5,
+          "y": 13.500000798276362,
+          "z": -271.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 27
+      },
+      "health": 100,
+      "frames": "1554",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "skeleton",
+          "position": [
+            3563.741888500914,
+            13.500000798276362,
+            -269.81154636891375
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "skeleton",
+          "position": [
+            3565.5,
+            13.500000798276362,
+            -284.79682448559714
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 75891,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 3572.5,
+        "z": -271.5,
+        "feet": 13.500000798276362,
+        "yaw": -3.0998820850129074,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 3572.5,
+          "y": 13.500000798276362,
+          "z": -271.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 27
+      },
+      "health": 100,
+      "frames": "1639",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "skeleton",
+          "position": [
+            3564.1278260180848,
+            13.500000798276362,
+            -269.474193680706
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "skeleton",
+          "position": [
+            3565.5,
+            13.500000798276362,
+            -286.1866034590769
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 77917,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 3572.5,
+        "z": -271.5,
+        "feet": 13.500000798276362,
+        "yaw": -3.0998820850129074,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 3572.5,
+          "y": 13.500000798276362,
+          "z": -271.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 27
+      },
+      "health": 100,
+      "frames": "1707",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "skeleton",
+          "position": [
+            3563.8736513361955,
+            13.500000798276362,
+            -267.2671146135073
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "skeleton",
+          "position": [
+            3566.728309340273,
+            13.500000798276362,
+            -287.4952222608878
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "skeleton",
+          "position": [
+            3573.5,
+            13.500000798276362,
+            -280.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 79902,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 3572.5,
+        "z": -271.5,
+        "feet": 13.500000798276362,
+        "yaw": -3.0998820850129074,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 3572.5,
+          "y": 13.500000798276362,
+          "z": -271.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 27
+      },
+      "health": 100,
+      "frames": "1740",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "skeleton",
+          "position": [
+            3564.0991423512933,
+            13.500000798276362,
+            -266.98434866809043
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "skeleton",
+          "position": [
+            3567.4933417919838,
+            13.500000798276362,
+            -286.37555572508097
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "skeleton",
+          "position": [
+            3573.5,
+            13.500000798276362,
+            -280.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 81955,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 3572.5,
+        "z": -271.5,
+        "feet": 13.500000798276362,
+        "yaw": -3.0998820850129074,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 3572.5,
+          "y": 13.500000798276362,
+          "z": -271.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 27
+      },
+      "health": 100,
+      "frames": "1766",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "skeleton",
+          "position": [
+            3564.8722544030597,
+            13.500000798276362,
+            -266.01486542666225
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "skeleton",
+          "position": [
+            3567.4964849154467,
+            13.500000798276362,
+            -285.9622343425957
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "skeleton",
+          "position": [
+            3573.5,
+            13.500000798276362,
+            -280.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 83935,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 3572.5,
+        "z": -271.5,
+        "feet": 13.500000798276362,
+        "yaw": -3.0998820850129074,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 3572.5,
+          "y": 13.500000798276362,
+          "z": -271.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 27
+      },
+      "health": 100,
+      "frames": "1784",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "skeleton",
+          "position": [
+            3564.8722544030597,
+            13.500000798276362,
+            -266.01486542666225
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "skeleton",
+          "position": [
+            3567.4974980453476,
+            13.500000798276362,
+            -286.1172310314887
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "skeleton",
+          "position": [
+            3573.5,
+            13.500000798276362,
+            -280.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 86319,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 3572.5,
+        "z": -271.5,
+        "feet": 13.500000798276362,
+        "yaw": -3.0998820850129074,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 3572.5,
+          "y": 13.500000798276362,
+          "z": -271.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 27
+      },
+      "health": 100,
+      "frames": "1811",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "skeleton",
+          "position": [
+            3564.836243337142,
+            13.500000798276362,
+            -266.78902833143854
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "skeleton",
+          "position": [
+            3567.3457187027193,
+            13.500000798276362,
+            -287.41549877774406
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "skeleton",
+          "position": [
+            3573.5,
+            13.500000798276362,
+            -280.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 87923,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 3572.5,
+        "z": -271.5,
+        "feet": 13.500000798276362,
+        "yaw": -3.0998820850129074,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 3572.5,
+          "y": 13.500000798276362,
+          "z": -271.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 27
+      },
+      "health": 100,
+      "frames": "1834",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "skeleton",
+          "position": [
+            3564.7786256316726,
+            13.500000798276362,
+            -268.0276889790806
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "skeleton",
+          "position": [
+            3566.1175933041604,
+            13.500000798276362,
+            -287.49529289879115
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "skeleton",
+          "position": [
+            3573.5,
+            13.500000798276362,
+            -280.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 89914,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 3572.5,
+        "z": -271.5,
+        "feet": 13.500000798276362,
+        "yaw": -3.0998820850129074,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 3572.5,
+          "y": 13.500000798276362,
+          "z": -271.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 27
+      },
+      "health": 100,
+      "frames": "1862",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "skeleton",
+          "position": [
+            3564.7066034998306,
+            13.500000798276362,
+            -269.5760147886332
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "skeleton",
+          "position": [
+            3565.5075082225167,
+            13.500000798276362,
+            -286.4788402954273
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "skeleton",
+          "position": [
+            3573.5,
+            13.500000798276362,
+            -280.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 91944,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 3572.5,
+        "z": -271.5,
+        "feet": 13.500000798276362,
+        "yaw": -3.0998820850129074,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 3572.5,
+          "y": 13.500000798276362,
+          "z": -271.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 27
+      },
+      "health": 100,
+      "frames": "1939",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "skeleton",
+          "position": [
+            3564.675393909366,
+            13.500000798276362,
+            -270.24695597277264
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "skeleton",
+          "position": [
+            3565.5025417565676,
+            13.500000798276362,
+            -286.8405110929059
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "skeleton",
+          "position": [
+            3573.5,
+            13.500000798276362,
+            -280.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 93930,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 3572.5,
+        "z": -271.5,
+        "feet": 13.500000798276362,
+        "yaw": -3.0998820850129074,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 3572.5,
+          "y": 13.500000798276362,
+          "z": -271.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 27
+      },
+      "health": 100,
+      "frames": "2041",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "skeleton",
+          "position": [
+            3564.675393909366,
+            13.500000798276362,
+            -270.24695597277264
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "skeleton",
+          "position": [
+            3567.4615842466346,
+            13.500000798276362,
+            -286.882392337007
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "skeleton",
+          "position": [
+            3574.0303407436204,
+            13.500000798276362,
+            -282.4439556825351
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "sunskipper",
+          "position": [
+            3585.606008435299,
+            13.944941191794879,
+            -280.51603774022175
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 95954,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 3572.5,
+        "z": -271.5,
+        "feet": 13.500000798276362,
+        "yaw": -3.0998820850129074,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 3572.5,
+          "y": 13.500000798276362,
+          "z": -271.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 27
+      },
+      "health": 100,
+      "frames": "2098",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "skeleton",
+          "position": [
+            3564.067377877007,
+            13.500000798276362,
+            -269.8551299712004
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "skeleton",
+          "position": [
+            3567.496474098679,
+            13.500000798276362,
+            -285.9621937890708
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "skeleton",
+          "position": [
+            3574.0303407436204,
+            13.500000798276362,
+            -282.4439556825351
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "sunskipper",
+          "position": [
+            3585.80981570323,
+            13.500046805220803,
+            -280.32404139250144
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 98207,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 3572.5,
+        "z": -271.5,
+        "feet": 13.500000798276362,
+        "yaw": -3.0998820850129074,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 3572.5,
+          "y": 13.500000798276362,
+          "z": -271.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 27
+      },
+      "health": 100,
+      "frames": "2139",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "skeleton",
+          "position": [
+            3564.539559932062,
+            13.500000798276362,
+            -270.06486444935473
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "skeleton",
+          "position": [
+            3567.4923138488234,
+            13.500000798276362,
+            -285.44554387204215
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "skeleton",
+          "position": [
+            3574.0303407436204,
+            13.500000798276362,
+            -282.4439556825351
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "sunskipper",
+          "position": [
+            3584.261372900717,
+            13.67337464086895,
+            -279.6723321879209
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 100344,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 3572.5,
+        "z": -271.5,
+        "feet": 13.500000798276362,
+        "yaw": -3.0998820850129074,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 3572.5,
+          "y": 13.500000798276362,
+          "z": -271.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 27
+      },
+      "health": 100,
+      "frames": "2184",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "skeleton",
+          "position": [
+            3564.870087370601,
+            13.500000798276362,
+            -270.2116785840624
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "skeleton",
+          "position": [
+            3567.48191322418,
+            13.500000798276362,
+            -284.15391907947054
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "skeleton",
+          "position": [
+            3574.0303407436204,
+            13.500000798276362,
+            -282.4439556825351
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "sunskipper",
+          "position": [
+            3583.1430530988982,
+            13.500035809850429,
+            -279.2016533179465
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 101945,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 3572.5,
+        "z": -271.5,
+        "feet": 13.500000798276362,
+        "yaw": -3.0998820850129074,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 3572.5,
+          "y": 13.500000798276362,
+          "z": -271.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 27
+      },
+      "health": 100,
+      "frames": "2226",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "skeleton",
+          "position": [
+            3565.058960192624,
+            13.500000798276362,
+            -270.2955723753239
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "skeleton",
+          "position": [
+            3567.474424774437,
+            13.500000798276362,
+            -283.223949228819
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "skeleton",
+          "position": [
+            3574.0303407436204,
+            13.500000798276362,
+            -282.4439556825351
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "sunskipper",
+          "position": [
+            3583.1430530988982,
+            13.500035809850429,
+            -279.2016533179465
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 103976,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 3572.5,
+        "z": -271.5,
+        "feet": 13.500000798276362,
+        "yaw": -3.0998820850129074,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 3572.5,
+          "y": 13.500000798276362,
+          "z": -271.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 27
+      },
+      "health": 100,
+      "frames": "2333",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "skeleton",
+          "position": [
+            3565.409213642265,
+            13.500000798276362,
+            -270.3857128145998
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "skeleton",
+          "position": [
+            3567.7275205090564,
+            13.500000798276362,
+            -281.7995942893603
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "skeleton",
+          "position": [
+            3574.488597855981,
+            13.500000798276362,
+            -281.75593083069367
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "sunskipper",
+          "position": [
+            3582.383123537671,
+            13.944919201054134,
+            -279.61935172213185
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 106010,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 3572.5,
+        "z": -271.5,
+        "feet": 13.500000798276362,
+        "yaw": -3.0998820850129074,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 3572.5,
+          "y": 13.500000798276362,
+          "z": -271.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 27
+      },
+      "health": 100,
+      "frames": "2389",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "skeleton",
+          "position": [
+            3563.81473179733,
+            13.500000798276362,
+            -269.9485186274517
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "skeleton",
+          "position": [
+            3567.7275205090564,
+            13.500000798276362,
+            -281.7995942893603
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "skeleton",
+          "position": [
+            3574.488597855981,
+            13.500000798276362,
+            -281.75593083069367
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "sunskipper",
+          "position": [
+            3581.9567884032717,
+            14.27690820568376,
+            -280.2975764723091
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 107995,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 3572.5,
+        "z": -271.5,
+        "feet": 13.500000798276362,
+        "yaw": -3.0998820850129074,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 3572.5,
+          "y": 13.500000798276362,
+          "z": -271.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 27
+      },
+      "health": 100,
+      "frames": "2417",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "skeleton",
+          "position": [
+            3562.569042855974,
+            13.500000798276362,
+            -269.606960668743
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "skeleton",
+          "position": [
+            3567.7275205090564,
+            13.500000798276362,
+            -281.7995942893603
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "skeleton",
+          "position": [
+            3574.488597855981,
+            13.500000798276362,
+            -281.75593083069367
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "sunskipper",
+          "position": [
+            3584.522358500019,
+            14.062674988091167,
+            -280.4999900808351
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 110213,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 3572.5,
+        "z": -271.5,
+        "feet": 13.500000798276362,
+        "yaw": -3.0998820850129074,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 3572.5,
+          "y": 13.500000798276362,
+          "z": -271.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 27
+      },
+      "health": 100,
+      "frames": "2439",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "skeleton",
+          "position": [
+            3562.569042855974,
+            13.500000798276362,
+            -269.606960668743
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "skeleton",
+          "position": [
+            3567.7275205090564,
+            13.500000798276362,
+            -281.7995942893603
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "skeleton",
+          "position": [
+            3574.488597855981,
+            13.500000798276362,
+            -281.75593083069367
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "sunskipper",
+          "position": [
+            3585.499809570851,
+            14.253336157072646,
+            -281.4963377511486
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 112041,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 3572.5,
+        "z": -271.5,
+        "feet": 13.500000798276362,
+        "yaw": -3.0998820850129074,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 3572.5,
+          "y": 13.500000798276362,
+          "z": -271.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 27
+      },
+      "health": 100,
+      "frames": "2460",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "skeleton",
+          "position": [
+            3562.569042855974,
+            13.500000798276362,
+            -269.606960668743
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "skeleton",
+          "position": [
+            3567.7275205090564,
+            13.500000798276362,
+            -281.7995942893603
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "skeleton",
+          "position": [
+            3574.488597855981,
+            13.500000798276362,
+            -281.75593083069367
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "sunskipper",
+          "position": [
+            3585.9664731092603,
+            13.500054328368938,
+            -281.4980464637675
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 114523,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 3572.5,
+        "z": -271.5,
+        "feet": 13.500000798276362,
+        "yaw": -3.0998820850129074,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 3572.5,
+          "y": 13.500000798276362,
+          "z": -271.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 27
+      },
+      "health": 100,
+      "frames": "2484",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "skeleton",
+          "position": [
+            3562.569042855974,
+            13.500000798276362,
+            -269.606960668743
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "skeleton",
+          "position": [
+            3567.7275205090564,
+            13.500000798276362,
+            -281.7995942893603
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "skeleton",
+          "position": [
+            3574.488597855981,
+            13.500000798276362,
+            -281.75593083069367
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "sunskipper",
+          "position": [
+            3586.5251493263736,
+            13.50004883068375,
+            -281.1809039884741
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 116045,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 3572.5,
+        "z": -271.5,
+        "feet": 13.500000798276362,
+        "yaw": -3.0998820850129074,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 3572.5,
+          "y": 13.500000798276362,
+          "z": -271.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 27
+      },
+      "health": 100,
+      "frames": "2511",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "skeleton",
+          "position": [
+            3562.569042855974,
+            13.500000798276362,
+            -269.606960668743
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "skeleton",
+          "position": [
+            3567.7275205090564,
+            13.500000798276362,
+            -281.7995942893603
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "skeleton",
+          "position": [
+            3574.488597855981,
+            13.500000798276362,
+            -281.75593083069367
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "sunskipper",
+          "position": [
+            3586.7120684064844,
+            14.142715497350421,
+            -281.6085008023869
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 118053,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 3572.5,
+        "z": -271.5,
+        "feet": 13.500000798276362,
+        "yaw": -3.0998820850129074,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 3572.5,
+          "y": 13.500000798276362,
+          "z": -271.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 27
+      },
+      "health": 100,
+      "frames": "2542",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "skeleton",
+          "position": [
+            3563.222667574609,
+            13.500000798276362,
+            -268.14473262965237
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "skeleton",
+          "position": [
+            3567.7275205090564,
+            13.500000798276362,
+            -281.7995942893603
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "skeleton",
+          "position": [
+            3574.488597855981,
+            13.500000798276362,
+            -281.75593083069367
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "sunskipper",
+          "position": [
+            3586.5392741406736,
+            14.276932221887456,
+            -282.3348982506293
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 120038,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 3572.5,
+        "z": -271.5,
+        "feet": 13.500000798276362,
+        "yaw": -3.0998820850129074,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 3572.5,
+          "y": 13.500000798276362,
+          "z": -271.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 27
+      },
+      "health": 100,
+      "frames": "2569",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "skeleton",
+          "position": [
+            3563.7286996148428,
+            13.500000798276362,
+            -267.0126851155177
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "skeleton",
+          "position": [
+            3567.5998214583988,
+            13.500000798276362,
+            -282.1927067375295
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "skeleton",
+          "position": [
+            3574.488597855981,
+            13.500000798276362,
+            -281.75593083069367
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "sunskipper",
+          "position": [
+            3584.0863638261467,
+            13.824921226517084,
+            -282.4999434778203
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 122255,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 3572.5,
+        "z": -271.5,
+        "feet": 13.500000798276362,
+        "yaw": -3.0998820850129074,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 3572.5,
+          "y": 13.500000798276362,
+          "z": -271.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 27
+      },
+      "health": 100,
+      "frames": "2599",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "skeleton",
+          "position": [
+            3563.7286996148428,
+            13.500000798276362,
+            -267.0126851155177
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "skeleton",
+          "position": [
+            3567.501703054646,
+            13.500000798276362,
+            -283.82838199003584
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "skeleton",
+          "position": [
+            3574.488597855981,
+            13.500000798276362,
+            -281.75593083069367
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "sunskipper",
+          "position": [
+            3581.547886425831,
+            13.500021342257819,
+            -282.593203462337
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 124046,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 3572.5,
+        "z": -271.5,
+        "feet": 13.500000798276362,
+        "yaw": -3.0998820850129074,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 3572.5,
+          "y": 13.500000798276362,
+          "z": -271.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 27
+      },
+      "health": 100,
+      "frames": "2627",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "skeleton",
+          "position": [
+            3563.7286996148428,
+            13.500000798276362,
+            -267.0126851155177
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "skeleton",
+          "position": [
+            3567.5000411364044,
+            13.500000798276362,
+            -285.3267134699754
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "skeleton",
+          "position": [
+            3574.488597855981,
+            13.500000798276362,
+            -281.75593083069367
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "sunskipper",
+          "position": [
+            3581.547886425831,
+            13.500021342257819,
+            -282.593203462337
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 126038,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 3572.5,
+        "z": -271.5,
+        "feet": 13.500000798276362,
+        "yaw": -3.0998820850129074,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 3572.5,
+          "y": 13.500000798276362,
+          "z": -271.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 27
+      },
+      "health": 100,
+      "frames": "2652",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "skeleton",
+          "position": [
+            3563.7286996148428,
+            13.500000798276362,
+            -267.0126851155177
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "skeleton",
+          "position": [
+            3567.5000016396298,
+            13.500000798276362,
+            -286.45351126541027
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "skeleton",
+          "position": [
+            3574.488597855981,
+            13.500000798276362,
+            -281.75593083069367
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "sunskipper",
+          "position": [
+            3582.0958019999503,
+            13.813354675591153,
+            -281.3048756610225
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 128074,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 3572.5,
+        "z": -271.5,
+        "feet": 13.500000798276362,
+        "yaw": -3.0998820850129074,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 3572.5,
+          "y": 13.500000798276362,
+          "z": -271.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 27
+      },
+      "health": 100,
+      "frames": "2674",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "skeleton",
+          "position": [
+            3563.7286996148428,
+            13.500000798276362,
+            -267.0126851155177
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "skeleton",
+          "position": [
+            3567.5000016396298,
+            13.500000798276362,
+            -286.45351126541027
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "skeleton",
+          "position": [
+            3574.488597855981,
+            13.500000798276362,
+            -281.75593083069367
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "sunskipper",
+          "position": [
+            3582.9359392135975,
+            14.062677013554115,
+            -279.3294396990061
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 130090,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 3572.5,
+        "z": -271.5,
+        "feet": 13.500000798276362,
+        "yaw": -3.0998820850129074,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 3572.5,
+          "y": 13.500000798276362,
+          "z": -271.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 27
+      },
+      "health": 100,
+      "frames": "2715",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "skeleton",
+          "position": [
+            3563.7286996148428,
+            13.500000798276362,
+            -267.0126851155177
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "skeleton",
+          "position": [
+            3567.5000016396298,
+            13.500000798276362,
+            -286.45351126541027
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "skeleton",
+          "position": [
+            3574.488597855981,
+            13.500000798276362,
+            -281.75593083069367
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "sunskipper",
+          "position": [
+            3582.3114647919438,
+            14.276004849202263,
+            -279.76189101786656
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 132067,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 3572.5,
+        "z": -271.5,
+        "feet": 13.500000798276362,
+        "yaw": -3.0998820850129074,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 3572.5,
+          "y": 13.500000798276362,
+          "z": -271.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 27
+      },
+      "health": 100,
+      "frames": "2751",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "skeleton",
+          "position": [
+            3565.0433382883825,
+            13.500000798276362,
+            -266.29384720902937
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "skeleton",
+          "position": [
+            3567.5000016396298,
+            13.500000798276362,
+            -286.45351126541027
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "skeleton",
+          "position": [
+            3574.488597855981,
+            13.500000798276362,
+            -281.75593083069367
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "sunskipper",
+          "position": [
+            3580.5487924543627,
+            13.500050856146702,
+            -281.1441305883971
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 134100,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 3572.5,
+        "z": -271.5,
+        "feet": 13.500000798276362,
+        "yaw": -3.0998820850129074,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 3572.5,
+          "y": 13.500000798276362,
+          "z": -271.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 27
+      },
+      "health": 100,
+      "frames": "2787",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "skeleton",
+          "position": [
+            3565.0433382883825,
+            13.500000798276362,
+            -266.29384720902937
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "skeleton",
+          "position": [
+            3567.5000011954075,
+            13.500000798276362,
+            -286.19517793207746
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "skeleton",
+          "position": [
+            3574.488597855981,
+            13.500000798276362,
+            -281.75593083069367
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "sunskipper",
+          "position": [
+            3580.4753477736303,
+            14.25338418948004,
+            -281.201723903836
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 136063,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 3572.5,
+        "z": -271.5,
+        "feet": 13.500000798276362,
+        "yaw": -3.0998820850129074,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 3572.5,
+          "y": 13.500000798276362,
+          "z": -271.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 27
+      },
+      "health": 100,
+      "frames": "2822",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+          "position": [
+            3572.4165304512494,
+            13.5,
+            -273.5
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "skeleton",
+          "position": [
+            3564.7950524358243,
+            13.500000798276362,
+            -266.624299293095
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "skeleton",
+          "position": [
+            3567.500000010255,
+            13.500000798276362,
+            -284.34315368139943
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "skeleton",
+          "position": [
+            3573.8814216039914,
+            13.500000798276362,
+            -280.98456422300166
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "sunskipper",
+          "position": [
+            3580.74971525578,
+            14.142706527443003,
+            -280.6087931075505
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 138075,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-gateway",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            3570.4316362090376,
+            13.5,
+            -273.5
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 3572.5,
+        "z": -271.5,
+        "feet": 13.500000798276362,
+        "yaw": -3.0998820850129074,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 3572.5,
+          "y": 13.500000798276362,
+          "z": -271.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 27
+      },
+      "health": 100,
+      "frames": "2855",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+          "position": [
+            3570.4316362090376,
+            13.5,
+            -273.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "skeleton",
+          "position": [
+            3563.895016220298,
+            13.500000798276362,
+            -267.82218809783194
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "skeleton",
+          "position": [
+            3567.500000000112,
+            13.500000798276362,
+            -282.53890074669494
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "skeleton",
+          "position": [
+            3573.753595024625,
+            13.500000798276362,
+            -280.82217125296125
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "sunskipper",
+          "position": [
+            3580.3990825372885,
+            14.253367696424482,
+            -281.26801068000617
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 140256,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-gateway",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            3568.620670852928,
+            13.5,
+            -273.5
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 3572.5,
+        "z": -271.5,
+        "feet": 13.500000798276362,
+        "yaw": -3.0998820850129074,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 3572.5,
+          "y": 13.500000798276362,
+          "z": -271.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 27
+      },
+      "health": 100,
+      "frames": "2884",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+          "position": [
+            3568.620670852928,
+            13.5,
+            -273.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "skeleton",
+          "position": [
+            3563.895016220298,
+            13.500000798276362,
+            -267.82218809783194
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "skeleton",
+          "position": [
+            3567.500000000029,
+            13.500000798276362,
+            -281.7639007466948
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "skeleton",
+          "position": [
+            3573.753595024625,
+            13.500000798276362,
+            -280.82217125296125
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "sunskipper",
+          "position": [
+            3580.3990825372885,
+            13.50002886540596,
+            -281.26801068000617
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 142153,
+      "guard": {
+        "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-gateway",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            3567.6636651246936,
+            13.5,
+            -273.5
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 3572.5,
+        "z": -271.5,
+        "feet": 13.500000798276362,
+        "yaw": -3.0998820850129074,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 3572.5,
+          "y": 13.500000798276362,
+          "z": -271.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 27
+      },
+      "health": 100,
+      "frames": "2899",
+      "roster": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+          "position": [
+            3567.6636651246936,
+            13.5,
+            -273.5
+          ],
+          "state": "active"
+        },
+        {
+          "id": "mob-ng0d2z-2",
+          "species": "skeleton",
+          "position": [
+            3563.895016220298,
+            13.500000798276362,
+            -267.82218809783194
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "skeleton",
+          "position": [
+            3567.500000000029,
+            13.500000798276362,
+            -281.7639007466948
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-7",
+          "species": "skeleton",
+          "position": [
+            3573.753595024625,
+            13.500000798276362,
+            -280.82217125296125
+          ],
+          "state": "idle"
+        },
+        {
+          "id": "mob-ng0d2z-8",
+          "species": "sunskipper",
+          "position": [
+            3580.3990825372885,
+            13.50002886540596,
+            -281.26801068000617
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    }
+  ],
+  "saved": {
+    "receipts": {
+      "placementSha256": "fab9629b581097289208eb212bc3a645200b3437c9aba775b9eb533da4212b39",
+      "pavedStageSha256": "95819189f13b36412efa4fb9316b22d47fdaf0f3334458c8d9d246419e93e252",
+      "plots": [
+        {
+          "canonicalId": "r3:gatehouse:desert:small:2",
+          "sourceVersion": "dee6a8a66d75055df51dc060055dfd543056d2987532840afbabad1a9678bd5d",
+          "origin": [
+            3552,
+            12,
+            -299
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "open": false,
+    "owners": {
+      "base": "4ff241a11c72d124d486363ad4ba728f2bf38da3655db1c262249be8cbde8df8",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "3711105fc4e1c012f3641a87576efef67703883047537806ecbd1e7add7c48cd",
+      "manual14": "504fb8df02489ac76d1586fbf9f0c6d58f27cc192d7e966255361fc9f9bf675d",
+      "pack5": "09ada67f0d2811bd213b50ae6d4cf2b0dd6ed7c853755dc4cd0711fbc404e178",
+      "pack3": "0a20ceedd38d5fc4ded62215e0385a1fbd7f59332e11daafd3396190bd619a39",
+      "constructionFence": "8c6eb88c98f75394176a8067d0f3907bffa2f387560eaf71e47633aafc18693e"
+    }
+  },
+  "day": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"civ:surface-v1:1417612859:4:-1:gatehouse:guard\\\",\\\"placement\\\":\\\"fab9629b581097289208eb212bc3a645200b3437c9aba775b9eb533da4212b39\\\",\\\"movement\\\":{\\\"shift\\\":1,\\\"waypoint\\\":4,\\\"wait\\\":0.5666666666666667,\\\"position\\\":[3567.6134744864544,13.5,-273.5]}}\",\"checksum\":\"645310e5\"}",
+  "originClosed": "ECONNREFUSED",
+  "cold": {
+    "receipts": {
+      "placementSha256": "fab9629b581097289208eb212bc3a645200b3437c9aba775b9eb533da4212b39",
+      "pavedStageSha256": "95819189f13b36412efa4fb9316b22d47fdaf0f3334458c8d9d246419e93e252",
+      "plots": [
+        {
+          "canonicalId": "r3:gatehouse:desert:small:2",
+          "sourceVersion": "dee6a8a66d75055df51dc060055dfd543056d2987532840afbabad1a9678bd5d",
+          "origin": [
+            3552,
+            12,
+            -299
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "open": false,
+    "owners": {
+      "base": "4ff241a11c72d124d486363ad4ba728f2bf38da3655db1c262249be8cbde8df8",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "3711105fc4e1c012f3641a87576efef67703883047537806ecbd1e7add7c48cd",
+      "manual14": "504fb8df02489ac76d1586fbf9f0c6d58f27cc192d7e966255361fc9f9bf675d",
+      "pack5": "09ada67f0d2811bd213b50ae6d4cf2b0dd6ed7c853755dc4cd0711fbc404e178",
+      "pack3": "0a20ceedd38d5fc4ded62215e0385a1fbd7f59332e11daafd3396190bd619a39",
+      "constructionFence": "8c6eb88c98f75394176a8067d0f3907bffa2f387560eaf71e47633aafc18693e"
+    }
+  },
+  "coldBytesBeforeObserver": true,
+  "restored": {
+    "id": "civ:surface-v1:1417612859:4:-1:gatehouse:guard",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "watch-gateway",
+    "restored": true,
+    "actor": {
+      "id": "mob-ng0d2z-a",
+      "position": [
+        3567.6134744864544,
+        13.5,
+        -273.5
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "reopen": {
+    "pose": {
+      "x": 3567.5,
+      "z": -243.5,
+      "feet": 13.501675580999981,
+      "yaw": 3.141592653589793,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    },
+    "aim": [
+      3567.83,
+      14.54,
+      -242.5
+    ],
+    "open": true
+  },
+  "coldOpenedGate": {
+    "receipts": {
+      "placementSha256": "fab9629b581097289208eb212bc3a645200b3437c9aba775b9eb533da4212b39",
+      "pavedStageSha256": "95819189f13b36412efa4fb9316b22d47fdaf0f3334458c8d9d246419e93e252",
+      "plots": [
+        {
+          "canonicalId": "r3:gatehouse:desert:small:2",
+          "sourceVersion": "dee6a8a66d75055df51dc060055dfd543056d2987532840afbabad1a9678bd5d",
+          "origin": [
+            3552,
+            12,
+            -299
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "open": true,
+    "owners": {
+      "base": "4ff241a11c72d124d486363ad4ba728f2bf38da3655db1c262249be8cbde8df8",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "38f9bd8b565c936c34b96c3f151811bdd6ace65d09ca21183c507bd266194023",
+      "manual14": "504fb8df02489ac76d1586fbf9f0c6d58f27cc192d7e966255361fc9f9bf675d",
+      "pack5": "09ada67f0d2811bd213b50ae6d4cf2b0dd6ed7c853755dc4cd0711fbc404e178",
+      "pack3": "0a20ceedd38d5fc4ded62215e0385a1fbd7f59332e11daafd3396190bd619a39",
+      "constructionFence": "8c6eb88c98f75394176a8067d0f3907bffa2f387560eaf71e47633aafc18693e"
+    }
+  },
+  "visual": {
+    "camera": [
+      3592.5,
+      8,
+      -216.5
+    ],
+    "pose": {
+      "x": 3592.5,
+      "z": -216.5,
+      "feet": 8.001667549999999,
+      "yaw": 0.31874756042057883,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    },
+    "target": [
+      3577.5,
+      22,
+      -242.5
+    ],
+    "frame": {
+      "frames": 171,
+      "yaw": -2.6245607010982517,
+      "pitch": 0.41568435912007806
+    },
+    "pngSha256": "6beb3649350524ee313f4fd7d46ae66427de73621ffe681982aa5e751a09e866",
+    "controlledCamera": true
+  },
+  "ok": true
+}
