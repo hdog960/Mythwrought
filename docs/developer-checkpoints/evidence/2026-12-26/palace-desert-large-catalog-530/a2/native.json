@@ -1,0 +1,266 @@
+{
+  "ownerObservation": {
+    "queueRevision": 992,
+    "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+    "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 2131249359,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:2131249359:5:-1",
+    "classification": "town",
+    "biome": "desert",
+    "center": [
+      4388,
+      8,
+      -436
+    ],
+    "radius": 30,
+    "minY": 6,
+    "maxY": 12,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      257,
+      258,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 96,
+  "townInstitutionProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r4:castle-palace:desert:large:01",
+      "sourceVersion": "d64d5e994cbd43f02916d3404af095b8ce71fa3614cd391aefd28981aa94a5c1",
+      "role": "optional-institution",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 1076,
+      "indexedRefusals": 1072,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "surface-rise": 459,
+        "foundation-depth": 409,
+        "plot-surface": 204,
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          4321,
+          11,
+          -407
+        ],
+        "turns": 0,
+        "foundations": 1498,
+        "stageSha256": "02f2c8735dba2306af2be0873b9e78d0ce35b8736d8ec30f647e0edc1794eed3",
+        "mountedEntrances": [
+          {
+            "at": [
+              4343,
+              12,
+              -407
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "kind": "entrance-hall",
+              "entranceToRoom": 26,
+              "steps": 2,
+              "forward": 386,
+              "reverse": 382
+            },
+            {
+              "kind": "grand-chamber",
+              "entranceToRoom": 41,
+              "steps": 2,
+              "forward": 595,
+              "reverse": 593
+            },
+            {
+              "kind": "tower-or-wing",
+              "entranceToRoom": 39,
+              "steps": 7,
+              "forward": 554,
+              "reverse": 702
+            },
+            {
+              "kind": "gallery",
+              "entranceToRoom": 44,
+              "steps": 4,
+              "forward": 623,
+              "reverse": 701
+            }
+          ],
+          "fixtures": [
+            {
+              "at": [
+                4323,
+                13,
+                -398
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                4363,
+                13,
+                -398
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                4324,
+                13,
+                -374
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                4362,
+                13,
+                -374
+              ],
+              "id": 159
+            }
+          ]
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:2131249359:5:-1",
+            "seed": 2131249359,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "town",
+          "plot": {
+            "canonicalId": "r4:castle-palace:desert:large:01",
+            "sourceVersion": "d64d5e994cbd43f02916d3404af095b8ce71fa3614cd391aefd28981aa94a5c1",
+            "origin": [
+              4321,
+              11,
+              -407
+            ],
+            "turns": 0
+          },
+          "contractSha256": "f268cfd037289cd4d1107758b1dad16802291d3184db37ae3202cd478b38b13b",
+          "placementSha256": "02f2c8735dba2306af2be0873b9e78d0ce35b8736d8ec30f647e0edc1794eed3",
+          "mountedImageSha256": "3b78e8216b0ef7f9f29a3817c3d4b582b0fd8d6420eaa08022cebb424a23c708",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                4343,
+                12,
+                -407
+              ],
+              "facing": "north"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": 4343,
+              "feet": 9,
+              "z": -412
+            },
+            "approachRoadEnd": {
+              "x": 4343,
+              "feet": 9,
+              "z": -412
+            },
+            "course": [
+              {
+                "x": 4343,
+                "feet": 9,
+                "z": -412
+              },
+              {
+                "x": 4343.1,
+                "feet": 9,
+                "z": -412
+              },
+              {
+                "x": 4343.1,
+                "feet": 9,
+                "z": -411
+              },
+              {
+                "x": 4343.1,
+                "feet": 9,
+                "z": -410
+              },
+              {
+                "x": 4343.1,
+                "feet": 10,
+                "z": -409
+              },
+              {
+                "x": 4343.1,
+                "feet": 11,
+                "z": -408
+              },
+              {
+                "x": 4343.1,
+                "feet": 12,
+                "z": -407
+              },
+              {
+                "x": 4343,
+                "feet": 12,
+                "z": -406
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 144,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "aec9ea7fffdabe6915420ee7c2e14cdc2921b2ceab956f1de82488850052d8a3"
+        },
+        "ownerReview": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "45b46e427a8ed69d9fe590bfede4574cd51bc3ca0cc28b1a0df09ac9bd553ec0",
+          "state": "pending-root-reservation",
+          "advanced": false,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [
+            "r4:healers-house:desert:large:01",
+            "r4:healers-house:desert:large:02"
+          ],
+          "grantsPlacementAuthority": false
+        },
+        "pavedStageSha256": "aec9ea7fffdabe6915420ee7c2e14cdc2921b2ceab956f1de82488850052d8a3"
+      }
+    }
+  ],
+  "worldMilliseconds": 13393,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 24529
+}

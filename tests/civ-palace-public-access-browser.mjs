@@ -1,3 +1,4 @@
+import {largeSchema,planLargePalace,nextExterior,judgeFrame,checkBurst,finishWarm} from '../tools/civilization/large-palace-views.mjs';
 import {palaceRoadPrefix} from '../tools/civilization/palace-road-prefix-DOT.mjs';
 // One-site installed public access only. Never write an approval or register a worker.
 import assert from 'node:assert/strict';
@@ -93,11 +94,13 @@ const rows = source.cells.map(({at: p, asset, role}) => ({
   at: at(p), role, manual: /^pack[14]:/.test(asset),
   id: physicalId(asset)
 }));
+const large=source.size==='large';
+assert(!process.argv.includes('--plan-large'),'Use tools/civilization/plan-large-palace-views.mjs');
 const {chromium, executablePath, identity: browserDependency} = ordinaryTheaterBrowserDependency();
 await mkdir(out);
 const profile = resolve(out, 'profile'), start = performance.now();
 const report = {
-  schema: 'mythwrought.palace-public-access.v1', scope, plot, record, builderHead, builderTree,
+  schema: large?largeSchema:'mythwrought.palace-public-access.v1', scope, plot, record, builderHead, builderTree,
   site: native.site, role: {kind:'passive-public-access', worker:false, priceCoins:null, rooms:roomIds,
     fixtures: source.cells.filter(c => c.role === 'fixture'), gate: [gx,gy,gz]},
   pairSha256: sha(pairBytes), nativeReportSha256: sha(nativeBytes), manifestSha256: manifestPin,
@@ -226,6 +229,70 @@ async function view(name, target) {
     await page.evaluate(()=>window.__mythwroughtTest.stopCivVisualWitness());
   }
 }
+// Continuous optical targets, converted once for the stock voxel-center aim.
+let plan;
+const captured=[];
+async function largeView(spec,name,position=false){
+  const deadline=Date.now()+30000;
+  let timer,active=false,last;
+  const bounded=async task=>{
+    try{return await Promise.race([task,new Promise((_,reject)=>{
+      timer=setTimeout(()=>reject(Error('Large view deadline '+name)),Math.max(0,deadline-Date.now()));
+    })]);}finally{clearTimeout(timer);}
+  };
+  try{
+    if(position)await bounded(stand(spec.seat));
+    const priorFrame=await bounded(page.evaluate(()=>Number(document.querySelector('#scene').dataset.renderedFrames)));
+    assert(Number.isSafeInteger(priorFrame)&&priorFrame>0);
+    await bounded(aimStockVoxel(page,spec.target.map(n=>n-.5)));
+    await bounded(page.evaluate(()=>window.__mythwroughtTest.startCivVisualWitness()));
+    active=true;
+    while(Date.now()<deadline){
+      const samples=await bounded(page.evaluate(prior=>new Promise(resolve=>{
+        const rows=[];
+        function tick(){
+          const f=window.__mythwroughtTest.civVisualWitnessFrame();
+          if(f&&f.frame>prior+8&&f.frame!==rows.at(-1)?.frame){
+            if(rows.length&&f.frame!==rows.at(-1).frame+1)rows.length=0;
+            rows.push(f);
+          }
+          if(rows.length===3)resolve(rows);else requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }),priorFrame));
+      const judged=samples.map(f=>judgeFrame(rows,spec,f,priorFrame,plan.aspect));
+      last=judged.at(-1).w;
+      if(!judged.every(j=>j.ok&&j.w.expected.join('|')===last.expected.join('|')))continue;
+      const shot={label:spec.label,seat:spec.seat,target:spec.target,priorFrame,samples,imageName:name+'.png'};
+      const witness=checkBurst(rows,spec,shot,plan.aspect);
+      const bytes=await bounded(page.screenshot({path:resolve(out,shot.imageName),timeout:10000}));
+      const sha256=sha(bytes);
+      captured.push({...shot,witness,imageSha256:sha256});
+      console.log(name,'drawn',witness.expected,'outside selection',witness.ineligible);
+      return {sha256,witness};
+    }
+    throw Error('Large view deadline '+name);
+  }catch(e){
+    report.viewRefusal={name,spec,last,reason:String(e),captured};
+    throw e;
+  }finally{
+    if(active)await page.evaluate(()=>window.__mythwroughtTest.stopCivVisualWitness());
+  }
+}
+
+async function largeExteriors(){
+  const aspect=await page.evaluate(()=>{const c=document.querySelector('#scene');return c.width/c.height;});
+  plan=await planLargePalace({source,plot,paving,aspect});
+  const labels=[],covered=new Set();
+  for(let spec;(spec=nextExterior(plan,labels,covered));){
+    const shot=await largeView(spec,labels.length?'exterior-'+(labels.length+1):'exterior',true);
+    if(!labels.length)report.exterior=shot;
+    labels.push(spec.label);
+    shot.witness.expected.forEach(k=>covered.add(k));
+  }
+  assert(labels.length>=2,'No complementary facade');
+}
+
 async function walk(targets) {
   const result = await walkStockStopBatch(page,targets,0,120000,true);
   assert.equal(result.completed.length,targets.length,JSON.stringify(result.blocked));
@@ -272,7 +339,8 @@ try {
     assert(end>=0 && inbound[end][2]<gz);
     report.exteriorApproach = await walk(inbound.slice(0,end+1));
   }
-  report.exterior = await view('exterior',[gx,gy+3,gz]);
+  if(large)await largeExteriors();
+  else report.exterior = await view('exterior',[gx,gy+3,gz]);
   progress('exterior');
   // The signed, paved stock replay covers the entire approach and every room.
   // Position at the apron and cross the authored opening in both directions under real input.
@@ -281,10 +349,11 @@ try {
   assert.deepEqual(gateStops[0],[gx+.5,gy,gz+.5]);
   report.gateStart = gateStart;
   report.forward = await walk(gateStops);
-  report.interior = await view('interior',[gx-2,gy+1,gz+3]);
+  report.interior = large?await largeView(plan.interior,'interior'):await view('interior',[gx-2,gy+1,gz+3]);
   progress('interior');
   report.reverse = await walk([...gateStops.slice(0,-1).reverse(),gateStart]);
   progress('returned');
+  if(large)report.visualUnion={aspect:plan.aspect,...finishWarm(plan.owners,captured),captured};
   await page.locator('#menu').tap();
   if (await page.locator('#advancedMenu').getAttribute('open')===null) await page.locator('#advancedMenu summary').first().tap();
   await page.locator('#save').tap();
@@ -313,7 +382,7 @@ try {
   report.coldHall = await stand(hall);
   report.coldCells = await verifyCells();
   assert.deepEqual(report.coldCells,report.sourceCells);
-  report.reopened = await view('cold-hall',[gx,gy+1,gz+3]);
+  report.reopened = large?await largeView(plan.cold,'cold-hall'):await view('cold-hall',[gx,gy+1,gz+3]);
   assert.deepEqual(await page.evaluate(()=>window.__mythwroughtTest.gpuUploadFaults()),[]);
   await context.close();
   context = null;

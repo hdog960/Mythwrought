@@ -1,3 +1,4 @@
+import {largeSchema,verifyLargeViews} from './large-palace-views.mjs';
 import {palaceRoadPrefix} from './palace-road-prefix-DOT.mjs';
 // Reconcile proof bytes at the one-site boundary. No registration, catalog or world writes.
 import assert from 'node:assert/strict';
@@ -34,7 +35,19 @@ function checkStops(stops) {
   }
 }
 
-export function checkPalaceVisit(report, {pair, source, native, contract, audit, manifest, donorFolder=originalSiteFolder(source.biome,source.size), freshGenerated=false}) {
+// New Large reports require a separate reviewed image packet. Legacy callers
+// cannot pass a boolean to promote a camera-selection refusal.
+const checkedUnion=Symbol('reviewed Large palace views');
+export async function checkReviewedPalaceVisit(report,inputs,read){
+  assert(inputs.source.size==='large'&&report.schema===largeSchema&&report.visualUnion);
+  const pair=read('pair.json'),native=read('native.json'),source=read('source.json');
+  assert.deepEqual([sha(pair),sha(native),sha(source)],[report.pairSha256,report.nativeReportSha256,report.plot.sourceVersion]);
+  assert.deepEqual([JSON.parse(pair),JSON.parse(native),JSON.parse(source)],[inputs.pair,inputs.native,inputs.source]);
+  const images=await verifyLargeViews({report,source:inputs.source,pair:inputs.pair,read});
+  return {...checkPalaceVisit(report,inputs,checkedUnion),images};
+}
+
+export function checkPalaceVisit(report, {pair, source, native, contract, audit, manifest, donorFolder=originalSiteFolder(source.biome,source.size), freshGenerated=false}, review) {
   const {placement,paving} = pair;
   const scope = villagePlacementStageScope(placement);
   const plot = verifyPalaceNative(native, pair, source, contract, scope);
@@ -105,7 +118,12 @@ export function checkPalaceVisit(report, {pair, source, native, contract, audit,
   assert.equal(report.sourceCells.idsSha256,hash(source.cells.map(c=>ids.get(c.asset))));
   assert.equal(report.sourceCells.roof,source.cells.filter(c=>c.role==='roof').length);
   assert(report.sourceCells.ok && !report.sourceCells.failures.length && report.sourceCells.count===source.cells.length);
-  for (const view of [report.exterior,report.interior,report.reopened]) {
+  const union=report.schema===largeSchema||report.visualUnion!==undefined;
+  if(source.size==='large'&&freshGenerated)assert(union,'Fresh Large visits require complete visual evidence');
+  if(union){
+    assert(source.size==='large'&&review===checkedUnion,'Use checkReviewedPalaceVisit with original reviewed PNGs');
+    assert.deepEqual(report.reverse.map(s=>s.point),[[x+.5,y,z+1.5],[x+.5,y,z+.5],report.gateStart]);
+  }else for (const view of [report.exterior,report.interior,report.reopened]) {
     const w = view.witness;
     assert(w.ready && w.healthy && w.legal && w.fresh && w.aimed && w.expected.length);
     assert(w.pose.onGround && !w.pose.creative && w.expected.every(k=>w.drawn.includes(k)));
@@ -151,8 +169,12 @@ export async function checkPacket(folder, builder, frozen, manifestBytes) {
   const { createPlacementContract } = await import(pathToFileURL(resolve(builder,'src/building-pool/unified/placement.mjs')));
   const institution = originalInstitutionPlacement(source,version);
   const contract = createPlacementContract({...institution.placement,orientations:[0]});
-  const {scope,plot,expected} = checkPalaceVisit(report,{pair,source,native,contract,
-    audit:JSON.parse(read('cold-audit.json')),manifest:JSON.parse(manifestBytes)});
+  const inputs={pair,source,native,contract,audit:JSON.parse(read('cold-audit.json')),manifest:JSON.parse(manifestBytes)};
+  const union=report.schema===largeSchema||report.visualUnion!==undefined;
+  if(union)assert.equal(receipt.visualUnionProofSha256,sha(read('visual-union-proof.json')));
+  else assert.equal(receipt.visualUnionProofSha256,undefined);
+  const {scope,plot,expected,images=[]}=union?await checkReviewedPalaceVisit(report,inputs,read):checkPalaceVisit(report,inputs);
+  for(const [file,pin] of images)assert.equal(receipt.screenshots[file],pin);
   assert.deepEqual([report.pairSha256,report.nativeReportSha256,report.manifestSha256],[sha(pairBytes),sha(nativeBytes),sha(manifestBytes)]);
   assert.deepEqual([receipt.reportSha256,receipt.nativePairSha256,receipt.manifestSha256,receipt.nativeReportSha256],
     [sha(raw),sha(pairBytes),sha(manifestBytes),sha(nativeBytes)]);
