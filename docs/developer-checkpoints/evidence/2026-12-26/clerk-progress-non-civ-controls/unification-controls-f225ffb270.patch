@@ -1,0 +1,92 @@
+diff --git a/tests/pack5-final-handoff.test.mjs b/tests/pack5-final-handoff.test.mjs
+index a8d575140724d5adb0fa018d9791c80589bbe0f7..b17e840bb4b68b8d80f9b34e786b913b0840f69c 100644
+--- a/tests/pack5-final-handoff.test.mjs
++++ b/tests/pack5-final-handoff.test.mjs
+@@ -92,23 +92,28 @@ test('all 36 mixed source variants co-exist, orient, save, reload and hand off e
+   assert.equal(JSON.stringify(reloaded.snapshot()),json);
+   assert.ok([...storage.keys()].every(k=>k.startsWith('mythwrought.pack5.builder.seed.731')));
+ });
+-test('mixed-furnishing GPU pages remain byte and draw bounded with zero duplicate uploads at a fixed camera',()=>{
++for(const legacy of [true,false]) test('mixed furnishings stay bounded at a fixed camera under '+(legacy?'handoff':'stock')+' limits',()=>{
+   const {layer}=buildMixed(),gl=mockGl();
+-  const stream=createPack5GpuStream(gl,layer);
++  const p=manifest.performanceContract;
++  const stream=createPack5GpuStream(gl,layer,legacy?{maxInstances:p.maximumNearbyCandidates,maxPages:p.maximumDrawCalls,
++    maxBytes:p.residentGpuBytes,pageBytes:p.pageUploadBytes}:undefined);
++  const maxDraws=legacy?p.maximumDrawCalls:80;
+   const eye=[20,5,20];let time=1000;
+   for(let i=0;i<24;i++)stream.refresh(eye,time+=2000);
+   const stats=stream.stats();
+   assert.ok(stats.instances>0&&stats.instances<=36);
+-  assert.ok(stats.pages<=manifest.performanceContract.maximumDrawCalls);
+-  assert.ok(stats.bytes<=manifest.performanceContract.residentGpuBytes);
++  assert.ok(stats.pages<=maxDraws);
++  assert.ok(stats.bytes<=(legacy?p.residentGpuBytes:20*1024*1024));
+   assert.ok(stats.maxUploadedPageBytes<=manifest.performanceContract.pageUploadBytes);
+   assert.ok(gl.uploads.every(b=>b<=manifest.performanceContract.pageUploadBytes));
+-  assert.ok(stats.budgetExcluded>=0&&stats.budgetExcluded<=36);
++  assert.deepEqual([stats.visibleCandidates,stats.instances,stats.budgetExcluded,stats.pendingPages],
++    legacy?[36,21,15,0]:[36,36,0,0]);
+   const before=gl.uploads.length;
+   stream.refresh(eye,time+2000);
+   assert.equal(gl.uploads.length,before);
+   const tris=stream.draw({atPos:0,atColor:1,atUv:2,atMat:3});
+-  assert.ok(tris>0&&stream.stats().drawCalls<=8);
++  assert.ok(tris>0&&stream.stats().drawCalls<=maxDraws);
++  assert.equal(gl.draws.length,stats.pages);
+   stream.dispose();
+   assert.equal(stream.stats().bytes,0);
+ });
+diff --git a/tests/pack5-integration-live.test.mjs b/tests/pack5-integration-live.test.mjs
+index 9b1787c8dac4bf85900523920c54ade6f40e85fc..57f98160bfa27d95b9eedc6df33ffd1435109e2a 100644
+--- a/tests/pack5-integration-live.test.mjs
++++ b/tests/pack5-integration-live.test.mjs
+@@ -329,8 +329,9 @@ test('dense room renders substantially more than 16 authentic furnishings withou
+     stream.refresh([4,4,4],Date.now()+i*1000);
+   const stats=stream.stats();
+   assert.ok(stats.instances>16,'16-instance cutoff must be removed');
+-  assert.ok(stats.instances<=64&&stats.pages<=8&&stats.drawCalls<=8);
+-  assert.ok(stats.bytes<=2*1024*1024,'resident GPU budget');
++  assert.deepEqual([stats.visibleCandidates,stats.instances,stats.budgetExcluded,stats.pendingPages],[64,64,0,0]);
++  assert.ok(stats.pages>0&&stats.pages<=80);
++  assert.ok(stats.bytes<=20*1024*1024,'resident GPU budget');
+   assert.ok(stats.maxUploadedPageBytes<=384*1024,'incremental upload budget');
+   assert.ok(gl.uploads.every(a=>a.byteLength<=384*1024));
+   const before=gl.uploads.length;
+@@ -338,7 +339,7 @@ test('dense room renders substantially more than 16 authentic furnishings withou
+   assert.equal(gl.uploads.length,before,'stable spatial pages must not reupload on small moves');
+   const n=stream.draw({atPos:0,atColor:1,atUv:2,atMat:3});
+   assert.ok(n>0);
+-  assert.ok(stream.stats().drawCalls<=8);
++  assert.equal(stream.stats().drawCalls,stats.pages);
+   stream.refresh([500,4,500],Date.now()+26000);
+   assert.equal(stream.stats().bytes,0,'far pages evicted');
+   assert.equal(stream.stats().instances,0);
+diff --git a/tests/shared-world-height-h3-budget.test.mjs b/tests/shared-world-height-h3-budget.test.mjs
+index 8fdab9c1776ae4dec1a805e69ec3688b31a1f3d8..918b46642930cf2f8957cd14326403277238c827 100644
+--- a/tests/shared-world-height-h3-budget.test.mjs
++++ b/tests/shared-world-height-h3-budget.test.mjs
+@@ -4,6 +4,7 @@ import {Pack2LiveWorld} from '../src/pack2-world.mjs';
+ import {planHeightStream} from '../src/world-height-stream.mjs';
+ import {physicalBodyRegions,runtimeMeshKey} from '../src/world-height.mjs';
+ import {admitUpperGpuBatch,upperGpuStats,UPPER_SECTION_BYTES,UPPER_STAGE_BYTES,UPPER_RESIDENT_BYTES,validateUpperSectionGeometry} from '../src/world-height-budget.mjs';
++import {UPPER_RAW_MESH_BYTES} from '../src/world-height-mesh-pages.mjs';
+ import {validateUpperNaturalProvider} from '../src/world-height-natural-contract.mjs';
+ const zero=new Float32Array(),mesh=n=>new Float32Array(n/4),item=(key,bytes)=>({key,section:1,vertices:mesh(bytes),water:zero});
+ test('exact inherited section and aggregate budgets reject before allocation',()=>{
+@@ -27,10 +28,13 @@ test('body owners outrank distant dense upper occupancy at every signed seam',()
+   for(const r of physicalBodyRegions(pose))assert.ok(keys.has(r.key),r.key);
+  }
+ });
+-test('original upper dense checkerboard reaches but does not exceed inherited cap',()=>{
++test('upper checkerboard fits raw staging but fails inherited GPU admission',()=>{
+  const w=new VoxelWorld(179);
+  for(let x=0;x<16;x++)for(let z=0;z<16;z++)for(let y=20;y<36;y++)if((x+y+z)%2===0)w.set(x,y,z,3);
+- assert.throws(()=>meshChunk(w,0,0,1),/budget/);
++ const vertices=meshChunk(w,0,0,1);
++ assert.equal(vertices.byteLength,2048*36*36);
++ assert.ok(vertices.byteLength>UPPER_SECTION_BYTES&&vertices.byteLength<=UPPER_RAW_MESH_BYTES);
++ assert.throws(()=>admitUpperGpuBatch(new Map(),[{key:'dense',section:1,vertices,water:zero}]),/864 KiB/);
+ });
+ test('future natural provider identity cannot alias other generator or seed',()=>{
+  const p={seed:179,generator:'future',sourceVersion:'1',get:()=>0,occupied:()=>false,revision:()=>0};

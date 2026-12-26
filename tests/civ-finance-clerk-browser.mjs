@@ -19,6 +19,7 @@ import { RENDER_PREF } from '../src/render-budget.mjs';
 import { saveFingerprint } from '../src/persistence.mjs';
 import { physicalRegionAt } from '../src/world-height.mjs';
 import { ordinaryTheaterBrowserDependency } from '../tools/civilization/ordinary-theater-browser-dependency.mjs';
+import { clerkTravelWatch } from './helpers/civ-clerk-meeting.mjs';
 import { aimStockVoxel, walkStockStopBatch } from './helpers/aetherwilds-stock-walk.mjs';
 import { readOrdinaryPlacementReceipts, readOrdinaryServiceLedger } from './helpers/civ-ordinary-service-ledger.mjs';
 import { installPrestigeShell } from './helpers/civ-prestige-install.mjs';
@@ -304,16 +305,26 @@ async function meet(destination) {
   // Look down at the marked service spot during the wait, keeping the
   // foreground small for software WebGL. No worker or time controls.
   await aimStockVoxel(page, point, 0);
+  const watch = await page.evaluateHandle(clerkTravelWatch, { workerId, travel: service.intents.travel, route });
   const log = setInterval(async () => {
     const status = await page.evaluate(([site, category]) => window.__mythwroughtTest.ordinaryLedgerClerk(site, category),
       [scope.site, category]).catch(() => null);
     console.log('Waiting for', intent, status?.clerk?.intent, status?.clerk?.actor?.position);
   }, 20000);
-  const sample = await wait(({ site, category, intent, id }) => {
+  const sample = await wait(({ site, category, intent, id, watch }) => {
     const t = window.__mythwroughtTest, current = t.ordinaryLedgerClerk(site, category), pose = t.m5ObservedPose();
-    return current?.clerk?.actor?.grounded && current.clerk.intent === intent && current.visit?.id === id &&
-      pose.onGround && !pose.creative && { ...current, pose };
-  }, { site: scope.site, category, intent, id }, 420000).finally(() => clearInterval(log));
+    if (current?.clerk?.actor?.grounded && current.clerk.intent === intent && current.visit?.id === id &&
+        pose.onGround && !pose.creative) return { ...current, pose };
+    return watch(current?.clerk, pose);
+  }, { site: scope.site, category, intent, id, watch }, 420000).finally(async () => { clearInterval(log); await watch.dispose(); });
+  if (sample.refusal) {
+    const { clerk, reason } = sample.refusal, position = clerk.actor.position;
+    const shifts = [route.slice(1), route.slice(0, -1).reverse()], shift = service.intents.travel.indexOf(clerk.intent);
+    const candidates = shifts[shift].flatMap((target, waypoint) =>
+      routePosition({ shift, waypoint, wait: 0, position }, route[0], shifts) ? [{ waypoint, target }] : []);
+    report.clerkStop = { ...sample.refusal, waitingFor: intent, candidates };
+    throw Error(reason + ' ' + clerk.id + ' ' + clerk.intent + ' at ' + position.join(','));
+  }
   const { clerk, visit, pose } = sample;
   assert.deepEqual([clerk.id, clerk.registrationRevision, clerk.placementRevision, visit.point, pose.seed],
     [workerId, 1, 1, point, scope.seed]);

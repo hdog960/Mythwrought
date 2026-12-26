@@ -329,8 +329,9 @@ test('dense room renders substantially more than 16 authentic furnishings withou
     stream.refresh([4,4,4],Date.now()+i*1000);
   const stats=stream.stats();
   assert.ok(stats.instances>16,'16-instance cutoff must be removed');
-  assert.ok(stats.instances<=64&&stats.pages<=8&&stats.drawCalls<=8);
-  assert.ok(stats.bytes<=2*1024*1024,'resident GPU budget');
+  assert.deepEqual([stats.visibleCandidates,stats.instances,stats.budgetExcluded,stats.pendingPages],[64,64,0,0]);
+  assert.ok(stats.pages>0&&stats.pages<=80);
+  assert.ok(stats.bytes<=20*1024*1024,'resident GPU budget');
   assert.ok(stats.maxUploadedPageBytes<=384*1024,'incremental upload budget');
   assert.ok(gl.uploads.every(a=>a.byteLength<=384*1024));
   const before=gl.uploads.length;
@@ -338,7 +339,7 @@ test('dense room renders substantially more than 16 authentic furnishings withou
   assert.equal(gl.uploads.length,before,'stable spatial pages must not reupload on small moves');
   const n=stream.draw({atPos:0,atColor:1,atUv:2,atMat:3});
   assert.ok(n>0);
-  assert.ok(stream.stats().drawCalls<=8);
+  assert.equal(stream.stats().drawCalls,stats.pages);
   stream.refresh([500,4,500],Date.now()+26000);
   assert.equal(stream.stats().bytes,0,'far pages evicted');
   assert.equal(stream.stats().instances,0);

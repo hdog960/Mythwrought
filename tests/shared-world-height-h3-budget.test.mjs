@@ -4,6 +4,7 @@ import {Pack2LiveWorld} from '../src/pack2-world.mjs';
 import {planHeightStream} from '../src/world-height-stream.mjs';
 import {physicalBodyRegions,runtimeMeshKey} from '../src/world-height.mjs';
 import {admitUpperGpuBatch,upperGpuStats,UPPER_SECTION_BYTES,UPPER_STAGE_BYTES,UPPER_RESIDENT_BYTES,validateUpperSectionGeometry} from '../src/world-height-budget.mjs';
+import {UPPER_RAW_MESH_BYTES} from '../src/world-height-mesh-pages.mjs';
 import {validateUpperNaturalProvider} from '../src/world-height-natural-contract.mjs';
 const zero=new Float32Array(),mesh=n=>new Float32Array(n/4),item=(key,bytes)=>({key,section:1,vertices:mesh(bytes),water:zero});
 test('exact inherited section and aggregate budgets reject before allocation',()=>{
@@ -27,10 +28,13 @@ test('body owners outrank distant dense upper occupancy at every signed seam',()
   for(const r of physicalBodyRegions(pose))assert.ok(keys.has(r.key),r.key);
  }
 });
-test('original upper dense checkerboard reaches but does not exceed inherited cap',()=>{
+test('upper checkerboard fits raw staging but fails inherited GPU admission',()=>{
  const w=new VoxelWorld(179);
  for(let x=0;x<16;x++)for(let z=0;z<16;z++)for(let y=20;y<36;y++)if((x+y+z)%2===0)w.set(x,y,z,3);
- assert.throws(()=>meshChunk(w,0,0,1),/budget/);
+ const vertices=meshChunk(w,0,0,1);
+ assert.equal(vertices.byteLength,2048*36*36);
+ assert.ok(vertices.byteLength>UPPER_SECTION_BYTES&&vertices.byteLength<=UPPER_RAW_MESH_BYTES);
+ assert.throws(()=>admitUpperGpuBatch(new Map(),[{key:'dense',section:1,vertices,water:zero}]),/864 KiB/);
 });
 test('future natural provider identity cannot alias other generator or seed',()=>{
  const p={seed:179,generator:'future',sourceVersion:'1',get:()=>0,occupied:()=>false,revision:()=>0};

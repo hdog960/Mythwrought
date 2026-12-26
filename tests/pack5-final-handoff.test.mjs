@@ -92,23 +92,28 @@ test('all 36 mixed source variants co-exist, orient, save, reload and hand off e
   assert.equal(JSON.stringify(reloaded.snapshot()),json);
   assert.ok([...storage.keys()].every(k=>k.startsWith('mythwrought.pack5.builder.seed.731')));
 });
-test('mixed-furnishing GPU pages remain byte and draw bounded with zero duplicate uploads at a fixed camera',()=>{
+for(const legacy of [true,false]) test('mixed furnishings stay bounded at a fixed camera under '+(legacy?'handoff':'stock')+' limits',()=>{
   const {layer}=buildMixed(),gl=mockGl();
-  const stream=createPack5GpuStream(gl,layer);
+  const p=manifest.performanceContract;
+  const stream=createPack5GpuStream(gl,layer,legacy?{maxInstances:p.maximumNearbyCandidates,maxPages:p.maximumDrawCalls,
+    maxBytes:p.residentGpuBytes,pageBytes:p.pageUploadBytes}:undefined);
+  const maxDraws=legacy?p.maximumDrawCalls:80;
   const eye=[20,5,20];let time=1000;
   for(let i=0;i<24;i++)stream.refresh(eye,time+=2000);
   const stats=stream.stats();
   assert.ok(stats.instances>0&&stats.instances<=36);
-  assert.ok(stats.pages<=manifest.performanceContract.maximumDrawCalls);
-  assert.ok(stats.bytes<=manifest.performanceContract.residentGpuBytes);
+  assert.ok(stats.pages<=maxDraws);
+  assert.ok(stats.bytes<=(legacy?p.residentGpuBytes:20*1024*1024));
   assert.ok(stats.maxUploadedPageBytes<=manifest.performanceContract.pageUploadBytes);
   assert.ok(gl.uploads.every(b=>b<=manifest.performanceContract.pageUploadBytes));
-  assert.ok(stats.budgetExcluded>=0&&stats.budgetExcluded<=36);
+  assert.deepEqual([stats.visibleCandidates,stats.instances,stats.budgetExcluded,stats.pendingPages],
+    legacy?[36,21,15,0]:[36,36,0,0]);
   const before=gl.uploads.length;
   stream.refresh(eye,time+2000);
   assert.equal(gl.uploads.length,before);
   const tris=stream.draw({atPos:0,atColor:1,atUv:2,atMat:3});
-  assert.ok(tris>0&&stream.stats().drawCalls<=8);
+  assert.ok(tris>0&&stream.stats().drawCalls<=maxDraws);
+  assert.equal(gl.draws.length,stats.pages);
   stream.dispose();
   assert.equal(stream.stats().bytes,0);
 });
