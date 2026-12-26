@@ -2,37 +2,41 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 585,
+  "priorProductionVersions": 586,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r3:gatehouse:desert:small:2",
-      "sourceVersion": "dee6a8a66d75055df51dc060055dfd543056d2987532840afbabad1a9678bd5d",
-      "biome": "desert",
+      "canonicalId": "r2:tailor:enchanted-forest:small:01",
+      "sourceVersion": "a8772bbb05fd0ab01999b02e5c7fe85927f5c1e5264f3d1f761d16b8e28cb5a7",
+      "biome": "enchanted-forest",
       "source": {
-        "path": "src/building-pool/master-builder/session31-gatehouses.mjs",
-        "blob": "f1e066b24b273bae4d94124e7edf6088b079616a"
+        "path": "src/building-pool/builder-d-enlightenment/en09-buildings.mjs",
+        "blob": "182785d0099a48c8a831ca5691bd27191c9af1c4"
       },
-      "role": "gatehouse-guard",
-      "placementContractSha256": "75386055e121978e61fe4bb2a9c2c56252ee31ab23eb16f0f223df95aa803ec5",
-      "prefabDependenciesSha256": "c98deb6bf34b841b99af171ad85fc35caaf7f6da0aca07c548e70295a5703d05",
+      "role": "tailor",
+      "placementContractSha256": "b7751c4cd07632dd1e168c4f674e701c980332143db170732921170462850df4",
+      "prefabDependenciesSha256": "45975ee0485dafc4e457e01085da6170918274abab56a46fecffb907855ed1fd",
       "classes": [
         "village"
       ],
-      "native": "sha256:3bdb49175276105417b1fc30db8635b0da199fda3439c23060920c1af167a8d7#r3:gatehouse:desert:small:2",
-      "originalVisual": "sha256:3bdb49175276105417b1fc30db8635b0da199fda3439c23060920c1af167a8d7#r3:gatehouse:desert:small:2",
-      "functional": "sha256:163fb0a4814397a138307d9475cd2e8dffa95e7535eb48c3180c3e635317af1d#r3:gatehouse:desert:small:2",
-      "placementReceipt": "sha256:b17b9477aaae7cb3c7b0fb62a8e3dd5b5e0df81bc7ffc555b1d40bf72970c4cf#r3:gatehouse:desert:small:2",
-      "prefabQualificationReceiptSha256": "207106b57e022284f8fc0b9efd19d566690c01eb9fe74238b0f4c00d416d12db",
+      "native": "sha256:807261c245eeca69c7c4e5ab442338ae253f9de30444ea596dcb1ba54fea816b#r2:tailor:enchanted-forest:small:01",
+      "originalVisual": "sha256:807261c245eeca69c7c4e5ab442338ae253f9de30444ea596dcb1ba54fea816b#r2:tailor:enchanted-forest:small:01",
+      "functional": "sha256:a7b28572b37dd2d5f03e22898d67f5b465ddd4443e696ef6541bbc13dbba1ae7#r2:tailor:enchanted-forest:small:01",
+      "placementReceipt": "sha256:4c9277e9aba65cea09efe9b777fea804a35e1102124461e94b9cb751f1a36133#r2:tailor:enchanted-forest:small:01",
+      "prefabQualificationReceiptSha256": "c7bd0a3cabcd67f17a47099835d31a248b1f6e272447b7a619082bdf356dccad",
       "siteQualificationReceiptsSha256": [
-        "b17b9477aaae7cb3c7b0fb62a8e3dd5b5e0df81bc7ffc555b1d40bf72970c4cf",
-        "111082c1a83ac10613daa1b6869767dd755541c34dd940347d9c0937148a71b4"
+        "4c9277e9aba65cea09efe9b777fea804a35e1102124461e94b9cb751f1a36133",
+        "9150ff706cf115278b041a858d31446955e1ed03c3e02458df77e7256d32e549"
       ],
       "staffedJobEvidenceSha256": [
-        "eab7d1ad5ac3693b244c6d67ca303d539fae7dcf4fe0ec9ce3e91e7d450c259b",
-        "163fb0a4814397a138307d9475cd2e8dffa95e7535eb48c3180c3e635317af1d",
-        "267c1473abb0d5a6980cac2078d8502c462e4e81423ec4c0e63e7445b0fd092a",
-        "8f0f63313ef82247b0db874748aea5766918f38bb2191284c1028a9965defddb"
+        "a7b28572b37dd2d5f03e22898d67f5b465ddd4443e696ef6541bbc13dbba1ae7",
+        "ccafe2644993c1dc22fe0a5501c7e5acb8371682b972fe160c3b1ed652eb0809",
+        "0a610db20440a2f7c1d93f30e6f1db6e88ffbb0809f29ac9701bfc9f321cda11",
+        "1fa10f7b31977c6e9e612564ff8a903c9f8cde2e36e569e83efe17c163b916f4",
+        "19a4292b32ed48cab55f0175a28ffed1571f0b09ce29530aa36e1e4722bdc965",
+        "fbdef73b1dd6b68e7b0029b0073183bff23bdd1c15141426181eb4076e208479",
+        "320164456fd300d3fa05f3bc92da9f7be8c944b2145cc1d0e45a4c4974bc0b1c",
+        "337cb69494c422801cf05ba994674199f18e78f2d112cb652aeb35642a56b4a9"
       ]
     }
   ]
