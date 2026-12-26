@@ -49,7 +49,7 @@ const archivedBuild = key => {
       return { runner: originalRunner, registry: '28c889e654cde77a395b866659ab688f3cece3261d44ddb70459e38d054c9a85', commerce: '274285d48e1b8673b6dc245c7e44936f78e2fcd7db751d8f640de4c0585f09c8' };
     case 'rimegrain': case 'frostloaf':
       return { runner: originalRunner, registry: 'f2d39190064da41d3a0d2cb9d8fabce42d458ddf649659f03fdf8db3a2ad07fe',
-        wares: 'fdb525e3748117091faedada19379df878f06832afc8ee6691abc3a762f6eb6e' };
+        wares: 'fdb525e3748117091faedada19379df878f06832afc8ee6691abc3a762f6eb6e', commerce: '274285d48e1b8673b6dc245c7e44936f78e2fcd7db751d8f640de4c0585f09c8' };
     case 'slatecrust':
       return { runner: '00924e5aca36f6da8c25c80c55d5bfa355a2619339b76490fd29e094371faaca',
         registry: '7d0981f2c5f7f38bc1f9a6f5faf74707b3c9369138d050f7c774240db4d7c32d' };
