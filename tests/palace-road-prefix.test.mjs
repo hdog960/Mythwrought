@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import{palaceRoadPrefix}from'../tools/civilization/palace-road-prefix-DOT.mjs';
+const a={publicApproachCourse:{winner:{roadStart:{x:4188,feet:7,z:-4932}}},institutionRoad:{course:[[4188,7,-4932],[4187,6,-4932],[4186,6,-4932],[4185,6,-4932]]}},road=[{at:[4186,5,-4932]}];
+test('use exact signed connector through natural bearing to first paved road',()=>assert.deepEqual(palaceRoadPrefix(a,road),[[4186.5,6,-4931.5],[4187.5,6,-4931.5],[4188.5,7,-4931.5]]));
+test('direct adjacent paver unchanged',()=>assert.deepEqual(palaceRoadPrefix(a,[{at:[4187,5,-4932]}]),[]));
+test('no unsigned gap, diagonal, vertical leap, wrong start or false paver',()=>{for(const entries of [undefined,[[4188,7,-4932],[4186,6,-4932]],[[4188,7,-4932],[4187,6,-4931],[4186,6,-4932]],[[4188,7,-4932],[4187,4,-4932],[4186,6,-4932]],[[4189,7,-4932],[4187,6,-4932],[4186,6,-4932]],[[4188,7,-4932],[4187,6,-4932],[4186,8,-4932]]])assert.throws(()=>palaceRoadPrefix({...a,institutionRoad:{course:entries}},road));});

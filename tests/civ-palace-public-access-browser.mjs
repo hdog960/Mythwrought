@@ -1,3 +1,4 @@
+import {palaceRoadPrefix} from '../tools/civilization/palace-road-prefix-DOT.mjs';
 // One-site installed public access only. Never write an approval or register a worker.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -75,7 +76,7 @@ const winner = validateSchoolPublicApproach(accepted.publicApproachCourse, {scop
 const at = point => point.map((n, i) => n + offset[i]);
 const [gx, gy, gz] = at(institution.entries[0].at);
 const [rx, ry, rz] = R.road[0].at;
-assert.equal(Math.abs(rx - winner.roadStart.x) + Math.abs(rz - winner.roadStart.z), 1);
+const connector=palaceRoadPrefix(accepted,R.road);
 // The native course ends on the apron. Continue through the actual open gate, up to the stair.
 const inbound = winner.course.map(({x, feet, z}) => [x + .5, feet, z + .5]);
 assert.equal(inbound.at(-1)[0], gx + .5);
@@ -257,7 +258,7 @@ try {
   progress('warm');
   // Road framing and gate approach are separately positioned. All crossings use stock W input.
   const startRoad = await stand([rx,ry+1,rz]);
-  report.road = startRoad;
+  report.road = startRoad; report.roadConnector = connector.length ? await walk(connector.slice(1)) : [];
   assert.equal(await page.locator('#scene').getAttribute('data-render-preset'),'economy');
   progress('road');
   report.sourceCells = await verifyCells();
@@ -266,7 +267,7 @@ try {
   // Move along the proven approach only as far as the first camera covering every section.
   const minZ = 16 * (Math.floor(Math.max(...rows.map(r=>r.at[2])) / 16) - 2);
   report.exteriorApproach = [];
-  if (startRoad[2] < minZ) {
+  if ((connector.at(-1)??startRoad)[2] < minZ) {
     const end = inbound.findIndex(p=>p[2]>=minZ);
     assert(end>=0 && inbound[end][2]<gz);
     report.exteriorApproach = await walk(inbound.slice(0,end+1));

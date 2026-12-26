@@ -1,3 +1,4 @@
+import {palaceRoadPrefix} from './palace-road-prefix-DOT.mjs';
 // Read-only native replay on the paved image. Browser interaction and recovery are separate checks.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -50,7 +51,7 @@ export async function replayPalaceAccess(input) {
   const gate = at(institution.entries[0].at);
   assert.deepEqual(forecourt.at(-1), gate);
   const [rx, ry, rz] = stage.road[0].at;
-  assert.equal(Math.abs(rx - winner.roadStart.x) + Math.abs(rz - winner.roadStart.z), 1);
+  const connector=palaceRoadPrefix(accepted,stage.road);
   const course = winner.course.map(({ x, feet, z }) => center([x, feet, z]));
   // The last stop of the signed course is one cell inside the apron.
   assert.deepEqual(course.at(-1), center(forecourt[1]));
@@ -59,7 +60,7 @@ export async function replayPalaceAccess(input) {
     assert.equal(world.base.generationProfile.generator, scope.generator);
     for (const { at: cell } of stage.road) assert.equal(world.get(...cell), VILLAGE_ROAD_PAVING_ID);
     const first = pavedRoadPosition(world, rx, ry + 1, rz);
-    const route = [center([rx, first.feet, rz]), ...course, ...forecourt.slice(2).map(center), ...inside.map(center)];
+    const route = [center([rx, first.feet, rz]), ...connector.slice(1), ...course, ...forecourt.slice(2).map(center), ...inside.map(center)].filter((p,i,a)=>!i||p.some((x,j)=>x!==a[i-1][j]));
     const walk = replayStockGroundedStops(world, route);
     assert(walk.ok, JSON.stringify(walk.inward.blocked ?? walk.outward?.blocked));
     const interiors = verifyOriginalInstitution(world, source, institution, { ...plot, entrances: accepted.mountedEntrances });

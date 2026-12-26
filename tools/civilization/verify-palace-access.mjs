@@ -1,3 +1,4 @@
+import {palaceRoadPrefix} from './palace-road-prefix-DOT.mjs';
 // Reconcile proof bytes at the one-site boundary. No registration, catalog or world writes.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -33,7 +34,7 @@ function checkStops(stops) {
   }
 }
 
-export function checkPalaceVisit(report, {pair, source, native, contract, audit, manifest, donorFolder=originalSiteFolder(source.biome,source.size)}) {
+export function checkPalaceVisit(report, {pair, source, native, contract, audit, manifest, donorFolder=originalSiteFolder(source.biome,source.size), freshGenerated=false}) {
   const {placement,paving} = pair;
   const scope = villagePlacementStageScope(placement);
   const plot = verifyPalaceNative(native, pair, source, contract, scope);
@@ -47,6 +48,11 @@ export function checkPalaceVisit(report, {pair, source, native, contract, audit,
   const P = openVillagePlacementStage(placement,scope).stage;
   const R = openVillagePlacementStage(paving,scope).stage;
   // Prove the seed and geology were reused without carrying over any other building.
+  if(freshGenerated){
+    assert.equal(native.sourcePlacementStage,undefined);
+    const proof=native.results[0].accepted.ownerReview;assert(proof?.state==="pending-root-reservation"&&!proof.conflicts.length&&!proof.unresolved.length&&!proof.grantsPlacementAuthority);
+    const base=JSON.parse(P.before.base[0]),profile=JSON.parse(JSON.parse(P.before.profile[0]).raw);assert.deepEqual([base.schema,base.seed,profile.kind,profile.version,profile.generator,profile.seed],[1,scope.seed,"mythwrought-generation-profile",1,scope.generator,scope.seed]);
+  }else{
   const prior = readFileSync(join(donorFolder,'pair.json'));
   assert.deepEqual(native.sourcePlacementStage,{scope,archiveSha256:sha(prior),slot:'before'});
   const donorBefore=openVillagePlacementStage(JSON.parse(prior).placement,scope).stage.before;
@@ -58,6 +64,7 @@ export function checkPalaceVisit(report, {pair, source, native, contract, audit,
     delete sharedBefore[key];
   }
   assert.deepEqual(P.before,sharedBefore);
+  }
   assert.deepEqual(JSON.parse(P.before.base[0]).edits,[]);
   assert(Object.entries(P.before).every(([name,bank])=>['base','profile'].includes(name)||bank.every(v=>v===null)));
   const [entry] = source.openings.filter(o=>o.kind==='entrance');
@@ -115,6 +122,7 @@ export function checkPalaceVisit(report, {pair, source, native, contract, audit,
   const [rx,ry,rz] = R.road[0].at;
   assert.deepEqual([report.road[0],report.road[2]],[rx+.5,rz+.5]);
   assert(report.road[1]>ry && report.road[1]<=ry+1.01);
+  const connector=palaceRoadPrefix(native.results[0].accepted,R.road);if(connector.length){assert.deepEqual(report.roadConnector.map(s=>s.point),connector.slice(1));for(const s of report.roadConnector)assert(s.reached.onGround&&!s.reached.creative&&sameXZ(s.reached,s.point));}else if(report.roadConnector)assert.deepEqual(report.roadConnector,[]);
   if (report.gateStart) {
     assert.equal(report.statusAfterClosingMenu,report.settingsSave);
     assert(sameXZ({x:report.gateStart[0],feet:report.gateStart[1],z:report.gateStart[2]},[x+.5,y,z-.5]));
