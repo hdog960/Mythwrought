@@ -245,3 +245,16 @@ test('all seven archived finance first sites still conflict with independently a
     assert(report.conflicts.some(c=>c.owner!==claim.owner&&c.reason==='plot-plot'),dir);
   }
 });
+
+test('exact archived Larkspur tailor receipt binds legacy native contract and rejects changes',()=>{
+  const dir='docs/developer-checkpoints/evidence/2026-12-26/larkspur-archived-shop-owner-regression/';
+  const {row,claim,commit}=JSON.parse(readFileSync(dir+'fixture.json'));
+  const contract=JSON.parse(readFileSync(dir+'contract.json')),bytes=readFileSync(row.pairPath),pin=digest(JSON.stringify(claim));
+  const observe=(claims=[claim],rows=[row])=>createPrestigeOwnerIndex({ownerSnapshot:{...snapshot(claims),registry:{commit}},queueRevision:1,ownerPairs:rows});
+  const result=observe().recheck(bytes,contract,pin);
+  assert.equal(result.state,'pending-root-reservation');assert.equal(result.candidate.road.length,5);assert.equal(result.grantsPlacementAuthority,false);
+  assert.throws(()=>observe().recheck(bytes,{...contract,setbacks:0},pin),/historical shop receipt/);
+  assert.throws(()=>observe().recheck(Buffer.concat([bytes,Buffer.from(' ')]),contract,pin),/Different archived pair/);
+  const foreign={...claim,owner:'fixture/other',turns:0};
+  assert.equal(observe([claim,foreign]).recheck(bytes,contract,pin).state,'owner-overlap');
+});

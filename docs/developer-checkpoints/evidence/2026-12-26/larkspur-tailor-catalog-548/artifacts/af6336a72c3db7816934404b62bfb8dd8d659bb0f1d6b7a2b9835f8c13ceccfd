@@ -1,0 +1,616 @@
+{
+  "ownerObservation": {
+    "queueRevision": 1036,
+    "snapshotSha256": "939e421a4f1004c6b8c6c7ff03f0759fae8be99438cabbb029c5649b15c59a52",
+    "archiveSha256": "179076bf977633ddf68045cee335a61fb667da9cbc7d49f8b0758677ef88948c"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 27611,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:27611:0:-1",
+    "classification": "village",
+    "biome": "temperate",
+    "center": [
+      386,
+      8,
+      -432
+    ],
+    "radius": 16,
+    "minY": 4,
+    "maxY": 9,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      1
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 96,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r2:tailor:temperate:small:01",
+      "sourceVersion": "314a2848eb1af419f315f72cb5c70a20c526200d058e48b5ee300336ff6302b4",
+      "role": "commerce",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 4,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          359,
+          8,
+          -478
+        ],
+        "turns": 0,
+        "foundations": 488,
+        "stageSha256": "737636e0066343974f11f17cae769833bad707a9645ba46497ca9c78e9d71f69",
+        "mountedEntrances": [
+          {
+            "at": [
+              368,
+              10,
+              -478
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "role": "tailor",
+          "nativeWorkday": {
+            "route": [
+              [
+                366.5,
+                10,
+                -463.5
+              ],
+              [
+                367.5,
+                10,
+                -463.5
+              ],
+              [
+                368.5,
+                10,
+                -463.5
+              ],
+              [
+                368.5,
+                10,
+                -464.5
+              ],
+              [
+                368.5,
+                10,
+                -465.5
+              ],
+              [
+                368.5,
+                10,
+                -466.5
+              ],
+              [
+                368.5,
+                10,
+                -467.5
+              ],
+              [
+                368.5,
+                10,
+                -468.5
+              ],
+              [
+                369.5,
+                10,
+                -468.5
+              ],
+              [
+                370.5,
+                10,
+                -468.5
+              ]
+            ],
+            "publicCell": [
+              370,
+              10,
+              -471
+            ],
+            "fixtures": [
+              {
+                "at": [
+                  11,
+                  2,
+                  5
+                ],
+                "asset": "pack5:086",
+                "variant": "ledger-service",
+                "orientation": 2,
+                "authoredUse": "service-counter"
+              },
+              {
+                "at": [
+                  11,
+                  2,
+                  8
+                ],
+                "asset": "pack5:086",
+                "variant": "ledger-service",
+                "orientation": 2,
+                "authoredUse": "service-counter"
+              },
+              {
+                "at": [
+                  3,
+                  2,
+                  4
+                ],
+                "asset": "pack5:087",
+                "variant": "stepped-market-tray",
+                "orientation": 3,
+                "authoredUse": "display-shelves"
+              },
+              {
+                "at": [
+                  6,
+                  2,
+                  4
+                ],
+                "asset": "pack5:087",
+                "variant": "stepped-market-tray",
+                "orientation": 3,
+                "authoredUse": "display-shelves"
+              },
+              {
+                "at": [
+                  3,
+                  2,
+                  7
+                ],
+                "asset": "pack5:087",
+                "variant": "stepped-market-tray",
+                "orientation": 3,
+                "authoredUse": "display-shelves"
+              },
+              {
+                "at": [
+                  6,
+                  2,
+                  7
+                ],
+                "asset": "pack5:087",
+                "variant": "stepped-market-tray",
+                "orientation": 3,
+                "authoredUse": "display-shelves"
+              },
+              {
+                "at": [
+                  15,
+                  2,
+                  5
+                ],
+                "asset": "pack4:058",
+                "numericId": 171,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  16,
+                  2,
+                  8
+                ],
+                "asset": "pack4:058",
+                "numericId": 171,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  4,
+                  2,
+                  14
+                ],
+                "asset": "pack4:059",
+                "numericId": 172,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  6,
+                  2,
+                  14
+                ],
+                "asset": "pack4:059",
+                "numericId": 172,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  5,
+                  2,
+                  16
+                ],
+                "asset": "pack4:059",
+                "numericId": 172,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  2,
+                  2,
+                  16
+                ],
+                "asset": "pack4:035",
+                "numericId": 165,
+                "orientation": 0
+              }
+            ],
+            "sourceOwnedUpper": [],
+            "lanternMoves": [],
+            "lanternSupports": []
+          },
+          "publicCourse": {
+            "forward": {
+              "ok": true,
+              "frames": 117,
+              "reached": 9,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 117,
+              "reached": 9,
+              "reason": null
+            }
+          }
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:27611:0:-1",
+            "seed": 27611,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "village",
+          "plot": {
+            "canonicalId": "r2:tailor:temperate:small:01",
+            "sourceVersion": "314a2848eb1af419f315f72cb5c70a20c526200d058e48b5ee300336ff6302b4",
+            "origin": [
+              359,
+              8,
+              -478
+            ],
+            "turns": 0
+          },
+          "contractSha256": "4a854a877f1f9e42d853852832087615a7c5a3a73c1c315df9a49a80cd9ce459",
+          "placementSha256": "737636e0066343974f11f17cae769833bad707a9645ba46497ca9c78e9d71f69",
+          "mountedImageSha256": "a2ebd32f1f4176c33729fe09dff8f0e7f619cb7a434ca86e7d394453c6388769",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                368,
+                10,
+                -478
+              ],
+              "facing": "north"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": 368,
+              "feet": 7,
+              "z": -483
+            },
+            "approachRoadEnd": {
+              "x": 368,
+              "feet": 7,
+              "z": -483
+            },
+            "course": [
+              {
+                "x": 368,
+                "feet": 7,
+                "z": -483
+              },
+              {
+                "x": 368.1,
+                "feet": 7,
+                "z": -483
+              },
+              {
+                "x": 368.1,
+                "feet": 7,
+                "z": -482
+              },
+              {
+                "x": 368.1,
+                "feet": 7,
+                "z": -481
+              },
+              {
+                "x": 368.1,
+                "feet": 8,
+                "z": -480
+              },
+              {
+                "x": 368.1,
+                "feet": 9,
+                "z": -479
+              },
+              {
+                "x": 368.1,
+                "feet": 10,
+                "z": -478
+              },
+              {
+                "x": 368,
+                "feet": 10,
+                "z": -477
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 148,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "c14093c3f65bb1f591b82f95f5d5c314898ba89f4f9eaad267f69d50034aeda3"
+        },
+        "shiftPlan": {
+          "job": "larkspur:tailor",
+          "intents": {
+            "travel": [
+              "walk-to-tailor-counter",
+              "return-to-cutting-hall"
+            ],
+            "rest": [
+              "staff-tailor-counter",
+              "prepare-finished-robes"
+            ]
+          },
+          "appearance": "aw:seed-trader",
+          "course": [
+            [
+              366.5,
+              10,
+              -463.5
+            ],
+            [
+              367.5,
+              10,
+              -463.5
+            ],
+            [
+              368.5,
+              10,
+              -463.5
+            ],
+            [
+              368.5,
+              10,
+              -464.5
+            ],
+            [
+              368.5,
+              10,
+              -465.5
+            ],
+            [
+              368.5,
+              10,
+              -466.5
+            ],
+            [
+              368.5,
+              10,
+              -467.5
+            ],
+            [
+              368.5,
+              10,
+              -468.5
+            ],
+            [
+              369.5,
+              10,
+              -468.5
+            ],
+            [
+              370.5,
+              10,
+              -468.5
+            ]
+          ],
+          "owners": [
+            {
+              "key": "22,-29",
+              "cell": [
+                366,
+                9,
+                -464
+              ]
+            },
+            {
+              "key": "23,-29",
+              "cell": [
+                368,
+                9,
+                -464
+              ]
+            },
+            {
+              "key": "23,-30",
+              "cell": [
+                368,
+                9,
+                -465
+              ]
+            }
+          ],
+          "counter": [
+            370,
+            10,
+            -471
+          ],
+          "aside": [
+            [
+              369,
+              10,
+              -471
+            ],
+            [
+              368,
+              10,
+              -471
+            ]
+          ],
+          "point": [
+            368.5,
+            10,
+            -470.5
+          ],
+          "protectedKeys": [
+            "23,-30"
+          ],
+          "ranked": [
+            [
+              [
+                369,
+                10,
+                -471
+              ],
+              [
+                368,
+                10,
+                -471
+              ]
+            ],
+            [
+              [
+                371,
+                10,
+                -471
+              ],
+              [
+                372,
+                10,
+                -471
+              ]
+            ],
+            [
+              [
+                370,
+                10,
+                -472
+              ],
+              [
+                369,
+                10,
+                -472
+              ]
+            ],
+            [
+              [
+                370,
+                10,
+                -472
+              ],
+              [
+                371,
+                10,
+                -472
+              ]
+            ],
+            [
+              [
+                369,
+                10,
+                -471
+              ],
+              [
+                369,
+                10,
+                -470
+              ]
+            ],
+            [
+              [
+                371,
+                10,
+                -471
+              ],
+              [
+                371,
+                10,
+                -470
+              ]
+            ],
+            [
+              [
+                369,
+                10,
+                -471
+              ],
+              [
+                369,
+                10,
+                -472
+              ]
+            ],
+            [
+              [
+                371,
+                10,
+                -471
+              ],
+              [
+                371,
+                10,
+                -472
+              ]
+            ]
+          ],
+          "rejected": {
+            "blocked": 2
+          }
+        },
+        "ownerReview": {
+          "queueRevision": 1036,
+          "snapshotSha256": "939e421a4f1004c6b8c6c7ff03f0759fae8be99438cabbb029c5649b15c59a52",
+          "archiveSha256": "179076bf977633ddf68045cee335a61fb667da9cbc7d49f8b0758677ef88948c",
+          "geometrySha256": "ce83e42348fd9a37ea536c11979e5b1c405aa38680e8f27bb33ebaf62a7ccaaa",
+          "state": "pending-root-reservation",
+          "advanced": false,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "pavedStageSha256": "c14093c3f65bb1f591b82f95f5d5c314898ba89f4f9eaad267f69d50034aeda3"
+      }
+    }
+  ],
+  "worldMilliseconds": 25959,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 32087
+}

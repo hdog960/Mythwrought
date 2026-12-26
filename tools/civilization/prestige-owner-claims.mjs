@@ -125,9 +125,22 @@ function archivedClaim(snapshot,pairs,candidate,contract,pairSha256,claimSha256)
   assert(Array.isArray(report.results),'Missing archived native results');
   const matches=report.results.filter(r=>r.canonicalId===owner&&r.sourceVersion===version&&r.state==='native-placement');
   const accepted=matches[0]?.accepted,placementContractSha256=hash(contract);
+  // Older reviewed shop proofs predate publicApproachCourse. Authenticate the exact
+  // committed typed child receipt, companion artifacts, and same signed native pair;
+  // never accept an arbitrary legacy report or infer a missing approach.
+  let legacyShop=false;
+  if(!accepted?.publicApproachCourse && job.schema==='mythwrought.dot-verified-job-ready.v1' && ['tailor','butcher'].includes(job.role)){
+    const dir=claim.source.slice(0,claim.source.lastIndexOf('/'))+'/', prefix=dir+'site-1/';
+    assert.equal(row.pairPath,prefix+'native-pair.json','Different legacy shop pair path');
+    const typed=JSON.parse(evidence(prefix+'job-ready-receipt.json'));
+    assert(typed.schema==='mythwrought.verified-'+job.role+'-job-site.v1'&&typed.role===job.role&&typed.source===owner&&typed.version===version&&typed.contract===placementContractSha256&&typed.installedFunctional===true&&typed.admitted===false&&typed.ordinarySitesVerified===1&&typed.catalogSitesRequired===2,'Unbound historical shop receipt');
+    assert.deepEqual(typed.scope,scope);assert.equal(typed.pins.pair,pairSha256);assert.equal(typed.pins.native,nativeReportSha256);assert.equal(typed.pins.report,job.reportSha256);assert.equal(typed.pins.manifest,job.manifestSha256);
+    assert.equal(digest(evidence(prefix+'actual-job-report.json')),typed.pins.report);assert.equal(digest(evidence(dir+'private-manifest.json')),typed.pins.manifest);
+    legacyShop=true;
+  }
   assert(matches.length===1&&report.site.id===site&&report.seed===seed&&
     report.generator==='mythwrought-world-ascension-v120'&&accepted?.stageSha256===placementSha256&&
-    accepted.pavedStageSha256===pavingSha256&&accepted.publicApproachCourse?.contractSha256===placementContractSha256,
+    accepted.pavedStageSha256===pavingSha256&&(accepted.publicApproachCourse?.contractSha256===placementContractSha256||legacyShop),
     'Different native report or source contract');
   assert.deepEqual([accepted.origin,accepted.turns],[origin,turns]);
   // Compare the exact pair road first. Retained ends from the matching native
