@@ -1,12 +1,14 @@
 import { openVillageWorkplaces } from './desert-village-workplaces.mjs';
 import { originalCliffstepBath } from './original-cliffstep-bath.mjs';
-import { originalFrostspireBath } from './original-frostspire-bath.mjs';
+import { originalFrostspireBath, originalRimevaultBath } from './original-frostspire-bath.mjs';
+import { originalMossbasinBath } from './original-forest-bathhouses.mjs';
 
-// Exact Snow and Mountain originals whose stock attendant binding opens in an ordinary Town.
-// Temperate Town baths keep their own canonical receiver; Village baths are never read here.
+// Exact Snow, Mountain and Enchanted Forest originals whose stock attendant binding opens in an ordinary Town.
+// Temperate Town baths and Elderwillow keep their own canonical receivers; Village baths are never read here.
 export const originalRegionalTownBaths = Object.freeze({
-  snow: Object.freeze([originalFrostspireBath]),
+  snow: Object.freeze([originalFrostspireBath, originalRimevaultBath]),
   mountain: Object.freeze([originalCliffstepBath]),
+  'enchanted-forest': Object.freeze([originalMossbasinBath]),
 });
 
 const exactPlotFor = (plots, row) => {

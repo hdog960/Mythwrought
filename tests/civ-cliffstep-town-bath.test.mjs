@@ -7,7 +7,8 @@ import { BLOCK } from '../src/voxel.mjs';
 import { alphaBuildingScope } from '../assets/civilization/alpha-1515-scope.mjs';
 import { inspectVillageWorkplaces } from '../src/civilization/desert-village-workplaces.mjs';
 import { originalCliffstepBath as row } from '../src/civilization/original-cliffstep-bath.mjs';
-import { originalFrostspireBath } from '../src/civilization/original-frostspire-bath.mjs';
+import { originalFrostspireBath, originalRimevaultBath } from '../src/civilization/original-frostspire-bath.mjs';
+import { originalMossbasinBath } from '../src/civilization/original-forest-bathhouses.mjs';
 import { originalScreeledgeBath } from '../src/civilization/original-screeledge-bath.mjs';
 import { originalStoneveinBath } from '../src/civilization/original-stonevein-bath.mjs';
 import { originalCragsteamBath } from '../src/civilization/original-cragsteam-bath.mjs';
@@ -71,7 +72,7 @@ test('an ordinary Mountain Town holds the exact bath natively and the shared own
 });
 
 test('the Snow and Mountain Town receiver admits only exact rows with a same-biome Town catalog row and keeps Temperate apart', async () => {
-  assert.deepEqual(originalRegionalTownBaths, { snow: [originalFrostspireBath], mountain: [row] });
+  assert.deepEqual(originalRegionalTownBaths, { snow: [originalFrostspireBath, originalRimevaultBath], mountain: [row], 'enchanted-forest': [originalMossbasinBath] });
   assert.ok(!originalTemperateTownBaths.some(r => r === row || r === originalFrostspireBath));
   assert.deepEqual(admittedRegionalTownBaths([house, plot], asCatalog(entry), 'mountain'), [row]);
   for (const [plots, value, biome] of [[[plot], entry, 'snow'], [[plot], entry, 'temperate'], [[plot], { ...entry, settlements: ['village'] }, 'mountain'],

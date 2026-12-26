@@ -1,0 +1,637 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": -1828312652,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:-1828312652:6:-5",
+    "classification": "town",
+    "biome": "snow",
+    "center": [
+      4907,
+      8,
+      -3383
+    ],
+    "radius": 30,
+    "minY": 6,
+    "maxY": 11,
+    "bearingSamples": 20,
+    "surfaceMaterials": [
+      272,
+      276,
+      279
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 96,
+  "terrainCenter": [
+    4965,
+    -3467
+  ],
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r1:bathhouse:snow:large:003",
+      "sourceVersion": "41f1e3d86942fa81c18ee3e8df538e5f1c188ad09801cc7cffd7fcf3b7a9b7c4",
+      "role": "auxiliary",
+      "state": "native-placement",
+      "centers": 0,
+      "attempts": 0,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {},
+      "mountedRefusals": [],
+      "institutionHillRefusals": [
+        {
+          "pose": {
+            "origin": [
+              4918,
+              10,
+              -3514
+            ],
+            "turns": 0
+          },
+          "reason": "Snow candidate intersects protected or unreviewed terrain (district-feature) at 5002,16,-3464",
+          "at": [
+            4996,
+            17,
+            -3465
+          ],
+          "owner": null
+        },
+        {
+          "pose": {
+            "origin": [
+              4911,
+              10,
+              -3514
+            ],
+            "turns": 0
+          },
+          "reason": "Snow candidate intersects protected or unreviewed terrain (district-feature) at 5002,16,-3464",
+          "at": [
+            4996,
+            17,
+            -3465
+          ],
+          "reused": true
+        },
+        {
+          "pose": {
+            "origin": [
+              4928,
+              10,
+              -3517
+            ],
+            "turns": 0
+          },
+          "reason": "Snow candidate intersects protected or unreviewed terrain (district-feature) at 5002,16,-3464",
+          "at": [
+            4996,
+            17,
+            -3465
+          ],
+          "reused": true
+        }
+      ],
+      "accepted": {
+        "origin": [
+          4906,
+          10,
+          -3525
+        ],
+        "turns": 0,
+        "foundations": 0,
+        "stageSha256": "551a1e4c818cbfbd06ecd9c09331bfeda89f812429eeb699f11de89eae9fddfe",
+        "mountedEntrances": [
+          {
+            "at": [
+              4946,
+              11,
+              -3522
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "occupation": "bath-attendant",
+          "route": [
+            [
+              4926.5,
+              11,
+              -3507.5
+            ],
+            [
+              4927.5,
+              11,
+              -3507.5
+            ],
+            [
+              4928.5,
+              11,
+              -3507.5
+            ],
+            [
+              4929.5,
+              11,
+              -3507.5
+            ],
+            [
+              4930.5,
+              11,
+              -3507.5
+            ],
+            [
+              4931.5,
+              11,
+              -3507.5
+            ],
+            [
+              4932.5,
+              11,
+              -3507.5
+            ],
+            [
+              4933.5,
+              11,
+              -3507.5
+            ],
+            [
+              4934.5,
+              11,
+              -3507.5
+            ],
+            [
+              4935.5,
+              11,
+              -3507.5
+            ],
+            [
+              4936.5,
+              11,
+              -3507.5
+            ],
+            [
+              4937.5,
+              11,
+              -3507.5
+            ],
+            [
+              4938.5,
+              11,
+              -3507.5
+            ],
+            [
+              4939.5,
+              11,
+              -3507.5
+            ],
+            [
+              4940.5,
+              11,
+              -3507.5
+            ],
+            [
+              4941.5,
+              11,
+              -3507.5
+            ],
+            [
+              4942.5,
+              11,
+              -3507.5
+            ],
+            [
+              4943.5,
+              11,
+              -3507.5
+            ],
+            [
+              4944.5,
+              11,
+              -3507.5
+            ],
+            [
+              4945.5,
+              11,
+              -3507.5
+            ],
+            [
+              4946.5,
+              11,
+              -3507.5
+            ],
+            [
+              4947.5,
+              11,
+              -3507.5
+            ],
+            [
+              4947.5,
+              11,
+              -3506.5
+            ],
+            [
+              4947.5,
+              11,
+              -3505.5
+            ],
+            [
+              4947.5,
+              11,
+              -3504.5
+            ],
+            [
+              4947.5,
+              11,
+              -3503.5
+            ],
+            [
+              4947.5,
+              11,
+              -3502.5
+            ],
+            [
+              4947.5,
+              11,
+              -3501.5
+            ],
+            [
+              4947.5,
+              11,
+              -3500.5
+            ],
+            [
+              4947.5,
+              11,
+              -3499.5
+            ],
+            [
+              4947.5,
+              11,
+              -3498.5
+            ],
+            [
+              4947.5,
+              11,
+              -3497.5
+            ],
+            [
+              4947.5,
+              11,
+              -3496.5
+            ],
+            [
+              4947.5,
+              11,
+              -3495.5
+            ],
+            [
+              4947.5,
+              11,
+              -3494.5
+            ],
+            [
+              4947.5,
+              11,
+              -3493.5
+            ],
+            [
+              4947.5,
+              11,
+              -3492.5
+            ],
+            [
+              4947.5,
+              11,
+              -3491.5
+            ],
+            [
+              4947.5,
+              11,
+              -3490.5
+            ],
+            [
+              4947.5,
+              11,
+              -3489.5
+            ],
+            [
+              4946.5,
+              11,
+              -3489.5
+            ],
+            [
+              4945.5,
+              11,
+              -3489.5
+            ],
+            [
+              4944.5,
+              11,
+              -3489.5
+            ],
+            [
+              4943.5,
+              11,
+              -3489.5
+            ],
+            [
+              4942.5,
+              11,
+              -3489.5
+            ],
+            [
+              4941.5,
+              11,
+              -3489.5
+            ],
+            [
+              4941.5,
+              11,
+              -3488.5
+            ],
+            [
+              4941.5,
+              11,
+              -3487.5
+            ],
+            [
+              4941.5,
+              11,
+              -3486.5
+            ],
+            [
+              4941.5,
+              11,
+              -3485.5
+            ],
+            [
+              4941.5,
+              11,
+              -3484.5
+            ],
+            [
+              4941.5,
+              11,
+              -3483.5
+            ],
+            [
+              4941.5,
+              11,
+              -3482.5
+            ],
+            [
+              4941.5,
+              11,
+              -3481.5
+            ],
+            [
+              4941.5,
+              11,
+              -3480.5
+            ],
+            [
+              4941.5,
+              11,
+              -3479.5
+            ],
+            [
+              4941.5,
+              11,
+              -3478.5
+            ],
+            [
+              4940.5,
+              11,
+              -3478.5
+            ],
+            [
+              4939.5,
+              11,
+              -3478.5
+            ],
+            [
+              4938.5,
+              11,
+              -3478.5
+            ],
+            [
+              4937.5,
+              11,
+              -3478.5
+            ],
+            [
+              4936.5,
+              11,
+              -3478.5
+            ],
+            [
+              4935.5,
+              11,
+              -3478.5
+            ],
+            [
+              4934.5,
+              11,
+              -3478.5
+            ],
+            [
+              4933.5,
+              11,
+              -3478.5
+            ],
+            [
+              4932.5,
+              11,
+              -3478.5
+            ],
+            [
+              4931.5,
+              11,
+              -3478.5
+            ],
+            [
+              4930.5,
+              11,
+              -3478.5
+            ],
+            [
+              4929.5,
+              11,
+              -3478.5
+            ],
+            [
+              4929.5,
+              11,
+              -3477.5
+            ],
+            [
+              4929.5,
+              11,
+              -3476.5
+            ],
+            [
+              4928.5,
+              11,
+              -3476.5
+            ]
+          ],
+          "publicCell": [
+            4927,
+            11,
+            -3477
+          ]
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:-1828312652:6:-5",
+            "seed": -1828312652,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "town",
+          "plot": {
+            "canonicalId": "r1:bathhouse:snow:large:003",
+            "sourceVersion": "41f1e3d86942fa81c18ee3e8df538e5f1c188ad09801cc7cffd7fcf3b7a9b7c4",
+            "origin": [
+              4906,
+              10,
+              -3525
+            ],
+            "turns": 0
+          },
+          "contractSha256": "50088fe1a265fa8a90f50c5bb338f39a4ca32b82850c27e3d8cbd00806ef27dd",
+          "placementSha256": "551a1e4c818cbfbd06ecd9c09331bfeda89f812429eeb699f11de89eae9fddfe",
+          "mountedImageSha256": "eb555b4a8cad010713a73b271b927b32359f2ad0e002fea30be1f141d6c8db9e",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                4946,
+                11,
+                -3522
+              ],
+              "facing": "north"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": 4946,
+              "feet": 9,
+              "z": -3527
+            },
+            "approachRoadEnd": {
+              "x": 4946,
+              "feet": 9,
+              "z": -3527
+            },
+            "course": [
+              {
+                "x": 4946,
+                "feet": 9,
+                "z": -3527
+              },
+              {
+                "x": 4946.1,
+                "feet": 9,
+                "z": -3527
+              },
+              {
+                "x": 4946.1,
+                "feet": 10,
+                "z": -3526
+              },
+              {
+                "x": 4946.1,
+                "feet": 10,
+                "z": -3525
+              },
+              {
+                "x": 4946.1,
+                "feet": 10,
+                "z": -3524
+              },
+              {
+                "x": 4946.1,
+                "feet": 10,
+                "z": -3523
+              },
+              {
+                "x": 4946.1,
+                "feet": 11,
+                "z": -3522
+              },
+              {
+                "x": 4946,
+                "feet": 11,
+                "z": -3521
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 123,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "324611882b71f69b22aed32080149778efaafa04e13770c92f162227ab47321a"
+        },
+        "institutionRoad": {
+          "end": [
+            4942,
+            11,
+            -3527
+          ],
+          "counts": {},
+          "course": [
+            [
+              4946,
+              9,
+              -3527
+            ],
+            [
+              4945,
+              10,
+              -3527
+            ],
+            [
+              4944,
+              10,
+              -3527
+            ],
+            [
+              4943,
+              10,
+              -3527
+            ],
+            [
+              4942,
+              11,
+              -3527
+            ]
+          ],
+          "retainedStart": null
+        },
+        "pavedStageSha256": "324611882b71f69b22aed32080149778efaafa04e13770c92f162227ab47321a"
+      }
+    }
+  ],
+  "hearthEvidenceSha256": "3caeba09f9d0b9816cd1448a0e174b922530576245cf34c501ea41d4637521ba",
+  "worldMilliseconds": 6498,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 30970
+}

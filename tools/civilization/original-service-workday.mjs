@@ -352,6 +352,22 @@ export function deriveFrostspireBathRoles(blueprint) {
   return passage('outside',staff)&&passage(staff,visitor)&&fittings(staff,'frost-lock-drying-bench')===1&&fittings(staff,'winter-towel-cabinet')===1&&
     fittings(visitor,'right-empty-winter-pool-rim')>0?{visitor,staff,occupation:'bath-attendant'}:undefined;
 }
+// Source-exact Town baths: each building's own west changing room, with its labelled changing storage, is the staffed room;
+// its own west dry bath, with its labelled bench or seat, is the public room. No new fixtures, heat, water or goods.
+const westDryBaths = new Map([
+  ['r1:bathhouse:snow:large:003', { biome: 'snow', hall: 'promenade', storage: ['west-changing-storage', [12, 1, 24]], seat: ['west-bath-seat', [14, 1, 52]] }],
+]);
+export function deriveWestDryBathRoles(blueprint) {
+  const row = westDryBaths.get(blueprint.id);
+  if (!row || blueprint.biome !== row.biome || blueprint.category !== 'bathhouse') return undefined;
+  const staff = 'west-changing', visitor = 'west-dry-bath';
+  const fitted = (room, asset, [label, at]) => { const r = blueprint.rooms.find(candidate => candidate.id === room);
+    return r && at.every((v, i) => v >= r.min[i] && v < r.max[i]) && blueprint.placements.filter(cell =>
+      cell.role === 'furnishing' && cell.asset === asset && cell.label === label && cell.at.join() === at.join()).length === 1; };
+  const passage = (from, to) => blueprint.portals.filter(portal => portal.from === from && portal.to === to && portal.passable).length === 1;
+  return passage('outside', 'arrival') && passage('arrival', staff) && passage('arrival', row.hall) && passage(row.hall, visitor) &&
+    fitted(staff, 'pack4:057', row.storage) && fitted(visitor, 'pack4:058', row.seat) ? { visitor, staff, occupation: 'bath-attendant' } : undefined;
+}
 export function deriveWillowcrownBathRoles(blueprint) {
   if(blueprint.id!=='r1:bathhouse:temperate:large:001'||blueprint.biome!=='temperate'||blueprint.category!=='bathhouse')return undefined;
   const staff='front-ticketing-hall',visitor='eastern-private-washing';
@@ -473,7 +489,7 @@ export function verifyAuthoredHearthWorkday(world, blueprint, plan, overlay, doo
   const derived = !barn && !baths && !originalSnow &&
     (deriveDesertHearthRoles(blueprint) ?? deriveSnowHearthRoles(blueprint) ??
       deriveMountainBarnRoles(blueprint) ?? deriveForestBathRoles(blueprint) ?? deriveScreeledgeBathRoles(blueprint) ??
-      deriveCragsteamBathRoles(blueprint) ?? deriveStonefallBathRoles(blueprint) ?? deriveWistermereBathRoles(blueprint) ?? deriveWillowcrownBathRoles(blueprint) ?? deriveBriarloopBathRoles(blueprint) ?? deriveFrostspireBathRoles(blueprint) ?? deriveCliffstepBathRoles(blueprint) ?? deriveArrivalThreshingBarnRoles(blueprint) ?? deriveBriarfordGrainRoles(blueprint) ?? deriveAuthoredSimpleGrainRoles(blueprint) ?? deriveOakfurrowGrainRoles(blueprint) ?? deriveTownGrainRoles(blueprint));
+      deriveCragsteamBathRoles(blueprint) ?? deriveStonefallBathRoles(blueprint) ?? deriveWistermereBathRoles(blueprint) ?? deriveWillowcrownBathRoles(blueprint) ?? deriveBriarloopBathRoles(blueprint) ?? deriveFrostspireBathRoles(blueprint) ?? deriveCliffstepBathRoles(blueprint) ?? deriveWestDryBathRoles(blueprint) ?? deriveArrivalThreshingBarnRoles(blueprint) ?? deriveBriarfordGrainRoles(blueprint) ?? deriveAuthoredSimpleGrainRoles(blueprint) ?? deriveOakfurrowGrainRoles(blueprint) ?? deriveTownGrainRoles(blueprint));
   const roles = barn ? { ...barn, occupation: 'barn-worker' } : baths ? { ...baths, occupation: 'bath-attendant' } :
     originalSnow ?? derived;
   if (!roles) return undefined;

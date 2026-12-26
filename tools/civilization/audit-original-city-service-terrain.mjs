@@ -47,6 +47,7 @@ import { buildHearthsDoorSuccessor } from '../../assets/civilization/seed42/cata
 import { originalMaterialBudgetAlignment, originalTradeManual14Cells } from './audit-original-trade-section-phases.mjs';
 import { MANUAL14_EXPANDED_MAX_ROWS } from '../../src/builder-assets/manual14-expanded-documents.mjs';
 import { MANUAL14_MAX_CELLS } from '../../src/builder-assets/manual14-layer.mjs';
+import {openStagedShopWorld} from './open-staged-shop-world.mjs';
 import { Manual14ChunkBudgetExceeded } from '../../src/builder-assets/manual14-mesh.mjs';
 import { Pack3UncertifiedRotation, resolveAuthoredPack3Asset, resolvePack3BuilderAsset } from '../../src/builder-assets/pack3.mjs';
 import { Pack3ChunkBudgetExceeded } from '../../src/builder-assets/pack3-runtime.mjs';
@@ -66,6 +67,7 @@ import { isOriginalInstitutionBlueprint } from '../../src/civilization/original-
 import { isOriginalMountainMarket } from '../../src/civilization/original-mountain-market.mjs';
 import { originalForestBathhouses } from '../../src/civilization/original-forest-bathhouses.mjs';
 import { originalRegionalInns } from '../../src/civilization/original-regional-inns.mjs';
+import { originalRegionalTownBaths } from '../../src/civilization/ordinary-town-baths.mjs';
 import { openOrdinaryDesertProduction } from '../../src/civilization/ordinary-desert-production.mjs';
 import { buildReviewedHearthOverlay } from '../../src/civilization/reviewed-hearth-overlay.mjs';
 import { isSettlementSizeEligible, representedSettlementFunctions } from '../../src/civilization/settlement-catalog-offer.mjs';
@@ -95,6 +97,8 @@ import { storageForVillageImage } from './village-plot-replay.mjs';
 
 import {freshRegions,confirmFreshSite} from './prestige-fresh-regions.mjs';
 const [builder, output, requestedSeed, generator, regionText, ...selection] = process.argv.slice(2);
+// A Town bath registered at its own exact version and turn may use the Town hearth probe.
+const registeredTownBaths = Object.values(originalRegionalTownBaths).flat();
 let seedText=requestedSeed;
 const freshOnly=selection.includes('--fresh-preflight');
 const alternatives=selection.find(v=>v.startsWith('--fresh-alternates='));
@@ -248,7 +252,7 @@ assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && se
   (!minBaseYFlag || ids.length === 1 && Number.isSafeInteger(minBaseY) && minBaseY >= 4 && minBaseY <= (maxBaseY ?? 22)) &&
   (!(wideCityOption || authoredTradeOption) || classification === 'city') &&
   (!boundedFooting || wideCityOption && ids.length === 1) &&
-  (!paveWorkplaces || hearthReport && (classification === 'village' || cityHearth || townHearth)) && (!townHearth || ids.length===1&&terrainReachFlag&&originalRegionalInns.some(inn=>inn.canonicalId===ids[0]&&inn.settlement==='town'&&inn.placementContractSha256&&inn.turns===commonTurn)||ids.length===1&&(ids[0].startsWith('r1:inn:mountain:')||ids[0]==='r1:inn:temperate:large:001'||ids[0]==='r1:inn:desert:large:004'||ids[0]==='r1:farm-barn:snow:large:001'||ids[0]==='r1:bathhouse:temperate:large:001'||ids[0]==='r1:bathhouse:temperate:large:002'||ids[0]==='r1:bathhouse:snow:large:001'||ids[0]==='r1:bathhouse:mountain:large:001')&&terrainReachFlag&&commonTurn===0) &&
+  (!paveWorkplaces || hearthReport && (classification === 'village' || cityHearth || townHearth)) && (!townHearth || ids.length===1&&terrainReachFlag&&originalRegionalInns.some(inn=>inn.canonicalId===ids[0]&&inn.settlement==='town'&&inn.placementContractSha256&&inn.turns===commonTurn)||ids.length===1&&terrainReachFlag&&registeredTownBaths.some(bath=>bath.canonicalId===ids[0]&&bath.placementContractSha256&&bath.turns===commonTurn)||ids.length===1&&(ids[0].startsWith('r1:inn:mountain:')||ids[0]==='r1:inn:temperate:large:001'||ids[0]==='r1:inn:desert:large:004'||ids[0]==='r1:farm-barn:snow:large:001'||ids[0]==='r1:bathhouse:temperate:large:001'||ids[0]==='r1:bathhouse:temperate:large:002'||ids[0]==='r1:bathhouse:snow:large:001'||ids[0]==='r1:bathhouse:mountain:large:001')&&terrainReachFlag&&commonTurn===0) &&
   [homeOption, villageHomeOption, forestOption, hearthOption, shelterOption].filter(Boolean).length <= 1 &&
   (!retainedOption || !priorOption && (retainedWorkplace ? hearthReport : shelterReport)) &&
   (!retryModuleBatch || classification === 'city' && ids.length === 1 && !wideSurvey && !terrainReachFlag) &&
@@ -844,10 +848,13 @@ for (const canonicalId of ids) {
   const tradeManualCells = tradeOwnsVoxels ? originalTradeManual14Cells(budgetSource, sourceVersion) : [];
   // Only the exact registered turn-zero bank may use the existing fenced page owner here.
   const expandedBank = bank && expandedLedgerBank(bank) && requestedTurn === 0;
-  const tradeLimit = expandedBank ? MANUAL14_EXPANDED_MAX_ROWS : MANUAL14_MAX_CELLS;
+  // An exact reviewed butcher that outgrows the ordinary owner uses the same fenced pages.
+  const expandedShop = generalStoreSources.includes(generalSource) && generalSource.category === 'butcher' &&
+    requestedTurn === 0 && tradeManualCells.length > MANUAL14_MAX_CELLS;
+  const tradeLimit = expandedBank || expandedShop ? MANUAL14_EXPANDED_MAX_ROWS : MANUAL14_MAX_CELLS;
   if (tradeManualCells.length > tradeLimit) {
     results.push({ canonicalId, sourceVersion, ...producer, role, state: 'intrinsic-construction-limit',
-      owner: expandedBank ? 'manual14-expanded' : 'manual14', cells: tradeManualCells.length, limit: tradeLimit, attempts: 0 });
+      owner: expandedBank || expandedShop ? 'manual14-expanded' : 'manual14', cells: tradeManualCells.length, limit: tradeLimit, attempts: 0 });
     console.log(JSON.stringify(results.at(-1)));
     continue;
   }
@@ -1209,7 +1216,7 @@ for (const canonicalId of ids) {
       const survey = { site, plots: [{ candidate }], isCurrent: hill?.current ?? (() => true), ...(hill && (hill.merchant?{ordinaryMerchantHill:hill.proof}:{ordinaryInstitutionHill:hill.proof})),...(!hill&&merchantTreeProjection?.contacts.length&&{trees:{kind:'ordinary-mountain-merchant',contacts:merchantTreeProjection.contacts,reservedAt:merchantTreeProjection.reservedAt,record:merchantTreeProjection.record,before:JSON.stringify(storeBank.before)}}) };
       const catalog = { loadBlueprint: (id, scope) => id === canonicalId && scope.version === sourceVersion &&
         scope.settlement === classification ? blueprint : null, ...((hill||merchantTreeProjection) && {get:id=>id===canonicalId?{canonicalId,sourceVersion,placement:contract,settlements:[classification]}:null}) };
-      const resolveManual14Source = (moduleCells || expandedBank) && (source => resolveOriginalManual14Construction({
+      const resolveManual14Source = (moduleCells || expandedBank || expandedShop) && (source => resolveOriginalManual14Construction({
         ...catalog,
         get: id => id === canonicalId ? { canonicalId, sourceVersion, placement: contract, settlements: [classification] } : null,
       }, source));
@@ -1429,8 +1436,7 @@ for (const canonicalId of ids) {
         }
         if(general){
           assert(scopedRoad.ok&&consecutiveVillageRoadStages(stage.record,scopedRoad.record,stage.scope),'Merchant road did not stage');
-          const paved=openVillagePlacementStage(scopedRoad.record,stage.scope).stage,bank=draftVillagePlacementStorage(seed,paved.staged),reopened=openM2World(bank,planM2WorldChoice(seedText));
-          assert.equal(reopened.source,'primary');mountSettlementConstruction(reopened.world,bank,{allowCompactPack1:true,includePack3:true,expandedManual14Store});
+          const paved=openVillagePlacementStage(scopedRoad.record,stage.scope).stage,reopened={world:await openStagedShopWorld(paved.staged,stage.scope)};
           const plot={canonicalId,sourceVersion,origin:plan.origin,turns:plan.turns},roads=paved.road.map(row=>row.at.join(','));
           const streetOk=(bakerySource?villageBakeryStreet:butcherSource?villageButcherStreet:reviewedGeneralStoreStreet)(reopened.world,stage.scope,plot,roads);
           const roomOk=streetOk&&inspectVillageWorkplaces(reopened.world,[plot],[general.role]).length===1;

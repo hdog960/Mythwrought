@@ -21,10 +21,11 @@ const exactTownBathHillPolicies = Object.freeze([
  Object.freeze({...originalWillowcrownBath,settlement:'town',placementContractSha256:'ac7cdd4ab511ea77f9d6decdb9dec79fdb57f884db634d752020bea0e57b3522'}),
  Object.freeze({...originalBriarloopBath,settlement:'town',placementContractSha256:'46c4884920a570b87ca9986277891681e6a133a362f57ea31fcb158b539ae2b3'})
 ]);
-import {originalFrostspireBath} from './original-frostspire-bath.mjs';
+import {originalFrostspireBath,originalRimevaultBath} from './original-frostspire-bath.mjs';
+import {originalMossbasinBath} from './original-forest-bathhouses.mjs';
 // A reviewed double-door or single-door butcher is as exact as a registered one: its row pins the original, the payload and the contract.
 const reviewedButchers=()=>generalStoreSources.filter(s=>s.category==='butcher').map(s=>({...s,placementContractSha256:s.placementSha256}));
-const exactHearthHillPolicies=()=>[originalStonefallBath,originalFrostspireBath,...exactTownBathHillPolicies,...originalRegionalStableShelters,...originalRegionalInns,...originalSnowTownGrainBarns,...originalTownGrainBarns,...villageButchers,...villageBakeries,...reviewedButchers()].filter(p=>p.placementContractSha256);
+const exactHearthHillPolicies=()=>[originalStonefallBath,originalFrostspireBath,originalMossbasinBath,originalRimevaultBath,...exactTownBathHillPolicies,...originalRegionalStableShelters,...originalRegionalInns,...originalSnowTownGrainBarns,...originalTownGrainBarns,...villageButchers,...villageBakeries,...reviewedButchers()].filter(p=>p.placementContractSha256);
 import {originalInstitutionPlacement} from './original-institution.mjs';
 import {allowsNewAlphaBuilding} from './alpha-building-scope.mjs';
 import {planSnowTreeClearance} from './prestige-snow-bearing.mjs';

@@ -15,13 +15,11 @@ import { extname, resolve } from 'node:path';
 import { originalShopWares } from '../src/civilization/original-shop-wares.mjs';
 import { openOrdinaryDesertProduction } from '../src/civilization/ordinary-desert-production.mjs';
 import { registeredSettlement, matchesSite } from '../tools/civilization/reviewed-shop-site.mjs';
+import { openStagedShopWorld } from '../tools/civilization/open-staged-shop-world.mjs';
 import { generalStoreSources, prepareReviewedGeneralStore, reviewedShopCategory } from '../src/civilization/original-general-store.mjs';
-import { draftVillagePlacementStorage } from '../src/civilization/placement-save-repair.mjs';
 import { consecutiveVillageRoadStages, openVillagePlacementStage, villagePlacementStageScope } from '../src/civilization/placement-stage.mjs';
 import { describeProceduralSettlement } from '../src/civilization/settlement-identity.mjs';
-import { mountSettlementConstruction } from '../src/civilization/settlement-materializer.mjs';
 import { verifyPavedVillageConnections } from '../src/civilization/village-connection.mjs';
-import { openM2World, planM2WorldChoice } from '../src/manual-biomes/m2-runtime-bridge.mjs';
 import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { collides } from '../src/voxel.mjs';
 import { physicalRegionAt } from '../src/world-height.mjs';
@@ -68,8 +66,7 @@ const counter = at(role.publicCell), station = centre(at(role.route.at(-1))), wo
 const workdayKey = 'mythwrought-civ-' + scope.site + ':' + role.key + '-workday-v1:' + scope.seed;
 const storageCells = storageStands(source, blueprint).map(row => at([row.x, row.y, row.z]));
 const rows = storefrontRows(source, blueprint).map(row => ({ at: at([row.x, row.y, row.z]) })), regions = [...new Set(rows.map(row => physicalRegionAt(...row.at).key))].sort();
-const bank = draftVillagePlacementStorage(scope.seed, paved.staged), { world } = openM2World(bank, planM2WorldChoice(String(scope.seed)));
-mountSettlementConstruction(world, bank, { allowCompactPack1: true, includePack3: true });
+const world = await openStagedShopWorld(paved.staged, scope), fenced = Object.hasOwn(paved.staged, 'constructionFence');
 const [door] = accepted.mountedEntrances, [dx, dz] = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] }[door.facing];
 const shiftPlan = planShiftAside(world, blueprint, plot, door.at);
 const { aside } = shiftPlan;
@@ -128,7 +125,12 @@ for (let reach = 8; reach <= 15; reach++) for (let side = -6; side <= 6; side++)
   }).length;
   front.push({ at: [x, feet, z], clear, score: clear * 100 - Math.abs(reach - 12) * 5 - Math.abs(side) * 4 });
 }
-front.sort((a, b) => b.score - a.score);
+// The game draws the 16-block sections up to two away from the customer. Stand where all of the required front is among them, if such a clear place exists.
+const drawsWholeFront = ({ at: [x, , z], clear }) => clear >= 5 && regions.every(key => {
+  const [cx, cz] = key.replace('sky:', '').split(',').map(Number);
+  return Math.max(Math.abs(cx - Math.floor(x / 16)), Math.abs(cz - Math.floor(z / 16))) <= 2;
+});
+front.sort((a, b) => drawsWholeFront(b) - drawsWholeFront(a) || b.score - a.score);
 assert.ok(front[0]?.clear >= 5, 'No clear standing view of the shop front');
 if (mode) {
   console.log(JSON.stringify({ ready: true, classification, aside, routeOwners: shiftPlan.owners, bodyProtected: shiftPlan.protectedKeys, scope, plot, ware: ware.id, counter, station, workerId, walkIn: walkIn.length, front: front[0], regions: regions.length, pairSha256: sha(pairBytes), manifestSha256, installed: false }));
@@ -198,9 +200,9 @@ const cells = role.fixtures.map(fixture => ({ ...fixture, at: at(fixture.at) }))
 /** The signed receipt, road, every job fixture and goods stand, and all saved construction owners, read from the running game. */
 async function held() {
   const receipt = await readOrdinaryPlacementReceipts(page, scope);
-  const read = await page.evaluate(async ({ seed, road, cells, storage }) => {
+  const read = await page.evaluate(async ({ seed, road, cells, storage, fenced }) => {
     const [{ readVillagePlacementSave }, { mountainV8Storage }] = await Promise.all([import('/src/civilization/placement-save-repair.mjs'), import('/src/manual-biomes/mountain-v8-isolated-storage.mjs')]);
-    const game = window.__mythwroughtTest, banks = readVillagePlacementSave(mountainV8Storage(localStorage), seed, { includePack3: true });
+    const game = window.__mythwroughtTest, banks = readVillagePlacementSave(mountainV8Storage(localStorage), seed, { includePack3: true, includeConstructionFence: fenced });
     const leaves = new Map(JSON.parse(banks.pack2[0]).cells.map(([x, y, z, , state]) => [[x, y, z].join(), state]));
     return { banks, physical: road.map(cell => game.block(...cell)), storage: storage.map(cell => { const row = game.manual14Block(...cell); return row && { at: cell, numericId: row.numericId, orientation: row.orientation }; }),
       fixtures: cells.map(({ at, asset, block, pack2 }) => {
@@ -210,7 +212,7 @@ async function held() {
         const row = game.manual14Block(...at);
         return row && { at, numericId: row.numericId, orientation: row.orientation };
       }) };
-  }, { seed: scope.seed, road: paved.road.map(row => row.at), cells, storage: storageCells });
+  }, { seed: scope.seed, road: paved.road.map(row => row.at), cells, storage: storageCells, fenced });
   assert.deepEqual(base(read.banks.base[0]), base(paved.staged.base[0]));
   for (const owner of Object.keys(paved.staged).filter(owner => owner !== 'base')) assert.deepEqual(read.banks[owner], paved.staged[owner], 'Changed saved owner ' + owner);
   const unused = Object.keys(read.banks).filter(owner => !Object.hasOwn(paved.staged, owner));

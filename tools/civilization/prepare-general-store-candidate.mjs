@@ -1,6 +1,6 @@
-// PENDING CANDIDATE ONLY. Prepares one detached build for installed runs of registered Village shops, Village or Town inns and self-service Village temples. It approves nothing; never commit or publish the result.
+// PENDING CANDIDATE ONLY. Prepares one detached build for installed runs of registered Village shops, Village or Town inns, Town baths and self-service Village temples. It approves nothing; never commit or publish the result.
 //   node tools/civilization/prepare-general-store-candidate.mjs BUILDER NEW_OUTPUT NATIVE_REPORT...
-// Run from the root of a detached checkout. Each native report must hold one accepted placement of a registered shop, inn or temple that the catalog does not carry yet.
+// Run from the root of a detached checkout. Each native report must hold one accepted placement of a registered shop, inn, Town bath or temple that the catalog does not carry yet.
 // A temple's report is the summary.json of its pending receiver.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -10,6 +10,7 @@ import { resolve } from 'node:path';
 import { generalStoreSources } from '../../src/civilization/original-general-store.mjs';
 import { villageBakeries } from '../../src/civilization/original-village-bakeries.mjs';
 import { originalRegionalInns } from '../../src/civilization/original-regional-inns.mjs';
+import { originalRegionalTownBaths } from '../../src/civilization/ordinary-town-baths.mjs';
 import { villageTempleServices } from '../../src/civilization/settlement-temple.mjs';
 import { bindPendingWriterSources } from './prestige-qualification-flow.mjs';
 import { villageTempleRole } from './reviewed-village-temple.mjs';
@@ -23,6 +24,9 @@ const registered = [...generalStoreSources,
   ...villageBakeries.map(baker => ({ ...baker, placementSha256: baker.placementContractSha256 })),
   ...originalRegionalInns.filter(inn => ['village', 'town'].includes(inn.settlement) && inn.placementContractSha256)
   .map(inn => ({ ...inn, biome: inn.canonicalId.split(':')[2], placementSha256: inn.placementContractSha256 })),
+  // A Town bath that pins its own placement contract keeps its registered attendant and turn.
+  ...Object.values(originalRegionalTownBaths).flat().filter(bath => bath.settlement === 'town' && bath.placementContractSha256)
+    .map(bath => ({ ...bath, placementSha256: bath.placementContractSha256 })),
   ...villageTempleServices.map(temple => ({ ...temple, biome: temple.canonicalId.split(':')[2], placementSha256: temple.placementContractSha256, occupation: villageTempleRole(temple) }))];
 const natives = await Promise.all(reports.map(async path => {
   const bytes = await readFile(path), report = JSON.parse(bytes), pending = report.state === 'detached-ordinary-theater' && report.ok && !report.admitted;

@@ -106,6 +106,7 @@ export const reviewedButcherWares = Object.freeze([['r2:butcher:temperate:small:
   ['r2:butcher:enchanted-forest:medium:02', 'mosscleaver'],
   ['r2:butcher:snow:medium:04', 'palecreek'], ['r2:butcher:mountain:small:04', 'thornhook'],
   ['r2:butcher:snow:large:01', 'icevault'], ['r2:butcher:enchanted-forest:large:02', 'bramblewake'], ['r2:butcher:enchanted-forest:large:04', 'mossglen'],
+  ['r2:butcher:snow:small:04', 'ironrime'], ['r2:butcher:temperate:large:04', 'riverbend-provisions'],
 ].map(([canonicalId, key]) => Object.freeze({ canonicalId, policy: 'adventure:ad6:' + key + '-workday-v1', item: saltedProvisions,
   capacity: 8 })));
 
