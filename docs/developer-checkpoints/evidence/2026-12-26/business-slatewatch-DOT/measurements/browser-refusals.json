@@ -1,0 +1,176 @@
+{
+  "kind": "negative controls only",
+  "installedProof": false,
+  "seed": 27051,
+  "origin": [
+    -433,
+    13,
+    237
+  ],
+  "region": [
+    -1,
+    0
+  ],
+  "canonicalId": "r2:bakery:mountain:small:02",
+  "source": "Root supplied terminal fields. No raw failed B report. All remaining world and service fields are test inputs.",
+  "reported": {
+    "status": "CREATURE ENCOUNTER — returned safely to spawn",
+    "player": [
+      0.5,
+      7,
+      0.5
+    ],
+    "worker": {
+      "intent": "return-to-oven",
+      "actor": {
+        "state": "dormant",
+        "position": [
+          -409.725,
+          15,
+          260.5
+        ]
+      },
+      "completedCycles": 1
+    }
+  },
+  "priorSeconds": {
+    "firstShift": 134,
+    "threePaid": 150.7,
+    "refillTimeout": 900
+  },
+  "chromium": "156.0.8078.79",
+  "transientMessage": {
+    "wallMs": 58,
+    "phase": "refill-away",
+    "cycle": 2,
+    "ms": 57,
+    "sample": {
+      "health": 100,
+      "incident": {
+        "reason": "player-respawn",
+        "respawn": {
+          "now": 509.40000000037253,
+          "pose": {
+            "x": 0.5,
+            "feet": 7,
+            "z": 0.5,
+            "seed": 27051,
+            "creative": false,
+            "onGround": true
+          },
+          "frame": 1,
+          "message": "CREATURE ENCOUNTER — returned safely to spawn"
+        }
+      },
+      "customer": {
+        "x": 0.5,
+        "feet": 7,
+        "z": 0.5,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "status": "another status",
+      "worker": {
+        "intent": "return-to-oven",
+        "actor": {
+          "state": "dormant",
+          "position": [
+            -409.725,
+            15,
+            260.5
+          ]
+        },
+        "completedCycles": 1,
+        "id": "civ:surface-v1:27051:-1:0:slatecrust:baker",
+        "registrationRevision": 1,
+        "placementRevision": 1
+      },
+      "tradeAvailable": false,
+      "lease": true
+    },
+    "reason": "player-respawn",
+    "decision": "fresh-candidate-required",
+    "reusable": false
+  },
+  "actualArenaHit": {
+    "health": 93,
+    "amount": 7,
+    "down": false
+  },
+  "arenaResponse": {
+    "wallMs": 5,
+    "phase": "stock-combat-control",
+    "sample": {
+      "health": 93,
+      "elapsed": 0.8698999999985098,
+      "incident": {
+        "now": 3215.2999999988824,
+        "pose": {
+          "x": -1.3,
+          "feet": -34,
+          "z": 0.5,
+          "seed": 179,
+          "creative": false,
+          "onGround": true
+        },
+        "frame": 1,
+        "prior": 100,
+        "health": 93,
+        "reason": "player-health-loss"
+      },
+      "customer": {
+        "x": -1.3,
+        "feet": -34,
+        "z": 0.5,
+        "seed": 179,
+        "creative": false,
+        "onGround": true
+      },
+      "status": ""
+    },
+    "reason": "player-health-loss",
+    "decision": "fresh-candidate-required",
+    "reusable": false
+  },
+  "continuousDormancy": {
+    "wallMs": 15109,
+    "phase": "refill-away",
+    "cycle": 2,
+    "ms": 15105,
+    "stillMs": 15105,
+    "inactiveMs": 15050,
+    "sample": {
+      "health": 100,
+      "customer": {
+        "x": -422.5,
+        "feet": 15,
+        "z": 254.5,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "status": "",
+      "worker": {
+        "intent": "return-to-oven",
+        "actor": {
+          "state": "dormant",
+          "position": [
+            -409.725,
+            15,
+            260.5
+          ]
+        },
+        "completedCycles": 1,
+        "id": "civ:surface-v1:27051:-1:0:slatecrust:baker",
+        "registrationRevision": 1,
+        "placementRevision": 1
+      },
+      "tradeAvailable": false,
+      "lease": true
+    },
+    "reason": "worker-dormant",
+    "decision": "fresh-candidate-required",
+    "reusable": false
+  }
+}

@@ -1,0 +1,23 @@
+✔ reported Slatecrust B terminal fields refuse on the very first read, even without a health reading (7.429508ms)
+✔ same-sample completion never hides knockout, sticky damage, respawn, displacement, missing HP or lease loss (4.2887ms)
+✔ dormancy is bounded even on nominal completion, brief dormancy can recover (2.045581ms)
+✔ reversal, jitter and intermittent dormancy do not reset forward progress (3.015639ms)
+✔ idle oven still has a finite progress deadline (3.175966ms)
+✔ replacement, unobserved extra cycle, wrong leg, bad station and lost restoration are refused (0.846967ms)
+✔ unresponsive renderer and failed page do not hold the watchdog open (24.754097ms)
+✔ hostile risk blocks the planned stock walk before departure (0.703554ms)
+✔ pinned historical Slatecrust movement tolerates the real 40.401 s oven rest (26.685283ms)
+✔ the actual refill trace must include every ordered leg before Save (2.341587ms)
+✔ actual live mob health in the arena, then a real melee hit before any seat change (30.297987ms)
+✔ both exact synchronous spawn messages survive a recovery and an unrelated later status (2.184961ms)
+✔ risk distinguishes active hostile, distant, passive, idle outside reach and dormant (0.61406ms)
+✔ retreat uses only pre-cleared two-step paths with the original protected owners (1.764371ms)
+✔ stock walk releases forward immediately on damage, no new stop credited (2.139339ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 526.851273

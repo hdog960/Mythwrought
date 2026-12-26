@@ -1,0 +1,512 @@
+diff --git a/tests/bakery-duty-watch.test.mjs b/tests/bakery-duty-watch.test.mjs
+new file mode 100644
+index 0000000..940e90d
+--- /dev/null
++++ b/tests/bakery-duty-watch.test.mjs
+@@ -0,0 +1,142 @@
++// Qualification guard controls. No profiles, paid proof or acceptance output.
++import {test} from 'node:test';
++import assert from 'node:assert/strict';
++import {readFileSync} from 'node:fs';
++import {createHash} from 'node:crypto';
++import {villageBakeries} from '../src/civilization/original-village-bakeries.mjs';
++import {dutyMonitor, playerFault, requireRefillTrace, waitForDuty, checkCustomer} from '../tools/civilization/bakery-duty-watch.mjs';
++
++const row = villageBakeries.find(r=>r.key==='slatecrust');
++const origin = [-433,13,237], at = p=>p.map((v,i)=>v+origin[i]);
++const route = row.route.map(p=>at(p).map((v,i)=>v+(i===1 ? 0 : .5)));
++const tile = at(row.publicCourse.at(-2)), scope = {site:'civ:surface-v1:27051:-1:0',seed:27051};
++const id = scope.site+':slatecrust:baker', {intents, publicShift} = row;
++const options = {scope,id,route,tile,intents,publicShift,phase:'refill-away',cycle:2,off:true,actorId:'control'};
++function control(position=route.at(-1),intent=intents.travel[1],completedCycles=1) {
++  return {customer:{seed:scope.seed,x:tile[0]+.5,feet:tile[1],z:tile[2]+.5,onGround:true,creative:false},
++    worker:{id,intent,completedCycles,registrationRevision:1,placementRevision:1,
++      actor:{id:'control',position,grounded:true,state:'active'}},health:100,lease:true,tradeAvailable:false};
++}
++const refused = reason=>e=>e.dutyRefusal?.reason===reason && e.dutyRefusal.decision==='fresh-candidate-required' &&
++  e.dutyRefusal.reusable===false;
++
++test('reported Slatecrust B terminal fields refuse on the very first read, even without a health reading',async()=>{
++  assert.equal(row.canonicalId,'r2:bakery:mountain:small:02');
++  assert.deepEqual(tile,[-423,15,254]);
++  const sample={status:'CREATURE ENCOUNTER — returned safely to spawn',customer:{x:.5,feet:7,z:.5},
++    worker:{intent:'return-to-oven',completedCycles:1,actor:{state:'dormant',position:[-409.725,15,260.5]}}};
++  let reads=0;
++  await assert.rejects(waitForDuty({evaluate:async()=>{reads++;return sample;}},options,900000),refused('player-respawn'));
++  assert.equal(reads,1);
++});
++
++test('same-sample completion never hides knockout, sticky damage, respawn, displacement, missing HP or lease loss',()=>{
++  const s=control(route[0],intents.travel[0],2);
++  assert.ok(dutyMonitor(options)(s,0).done);
++  for(const [change,reason] of [
++    [{health:0},'player-down'],[{health:undefined},'player-health-unverified'],
++    [{incident:{reason:'player-health-loss'}},'player-health-loss'],
++    [{status:'CREATURE ENCOUNTER · returned safely to spawn'},'player-respawn'],
++    [{incident:{reason:'player-respawn'}},'player-respawn'],
++    [{customer:{...s.customer,x:.5,feet:7,z:.5}},'player-left-required-tile'],
++    [{customer:{...s.customer,creative:true}},'player-context-changed'],
++    [{lease:false},'save-lease-lost'],[{tradeAvailable:true},'counter-still-active']])
++    assert.deepEqual(dutyMonitor(options)({...s,...change},10),{reason});
++  const check=dutyMonitor(options);
++  check(control(),0);
++  assert.equal(check({...s,health:93},100).reason,'player-health-loss');
++  assert.equal(playerFault({health:0},scope.seed),'player-down');
++});
++
++test('dormancy is bounded even on nominal completion, brief dormancy can recover',()=>{
++  const s=control(route[0],intents.travel[0],2),check=dutyMonitor(options);
++  s.worker.actor.state='dormant';
++  assert.equal(check(s,0).done,undefined);
++  assert.equal(check(s,14999).reason,undefined);
++  assert.equal(check(s,15000).reason,'worker-dormant');
++  const brief=dutyMonitor(options);
++  brief(s,0);
++  s.worker.actor.state='active';
++  assert.ok(brief(s,1000).done);
++  const missing=dutyMonitor(options);
++  s.worker=null;
++  missing(s,0);
++  assert.equal(missing(s,15000).reason,'worker-unavailable');
++});
++
++test('reversal, jitter and intermittent dormancy do not reset forward progress',()=>{
++  const check=dutyMonitor(options);
++  check(control(route.at(-3)),0);
++  assert.equal(check(control(route.at(-2)),13000).stillMs,13000);
++  const d=control(route.at(-3));d.worker.actor.state='dormant';
++  check(d,17500);
++  assert.equal(check(control(route.at(-3).map((v,i)=>v+(i===0?.02:0))),29999).stillMs,29999);
++  assert.equal(check(control(route.at(-3)),30000).reason,'workday-no-progress');
++  const progress=dutyMonitor(options);
++  progress(control(),0);
++  assert.equal(progress(control(route.at(-2)),29000).stillMs,0);
++  assert.equal(progress(control(route.at(-2)),31000).stillMs,2000);
++});
++
++test('idle oven still has a finite progress deadline',()=>{
++  const check=dutyMonitor(options),s=control(route[0],intents.rest[1]);
++  check(s,0);
++  assert.equal(check(s,74999).reason,undefined);
++  assert.equal(check(s,75000).reason,'workday-no-progress');
++});
++
++test('replacement, unobserved extra cycle, wrong leg, bad station and lost restoration are refused',()=>{
++  const s=control();
++  s.worker.actor.id='replacement';
++  assert.equal(dutyMonitor(options)(s,0).reason,'worker-replaced');
++  assert.equal(dutyMonitor(options)(control(route[0],intents.travel[0],3),0).reason,'unexpected-cycle');
++  assert.equal(dutyMonitor(options)(control(route.at(-1),intents.travel[1],2),0).reason,'missed-refill-leg');
++  assert.equal(dutyMonitor(options)(control(route[0],intents.rest[0]),0).reason,'wrong-duty-station');
++  assert.equal(dutyMonitor(options)(control([0,0,0]),0).reason,'worker-off-course');
++  assert.equal(dutyMonitor({...options,off:false,phase:'cold'})(control(),0).reason,'cold-worker-not-restored');
++});
++
++test('unresponsive renderer and failed page do not hold the watchdog open',async()=>{
++  await assert.rejects(waitForDuty({evaluate:()=>new Promise(()=>{})},options,25),refused('observer-unavailable'));
++  await assert.rejects(waitForDuty({evaluate:async()=>{throw Error('closed');}},options),refused('observer-unavailable'));
++});
++
++test('hostile risk blocks the planned stock walk before departure',async()=>{
++  const s=control();
++  s.roster=[{species:'goblin',state:'active',position:[-422,15,254]}];
++  await assert.rejects(checkCustomer({evaluate:async()=>s},scope.seed,'walk',tile,[tile]),refused('hostile-near-route'));
++});
++
++// The archive records worker motion only in warmTrace. Scope, identity and
++// poses are from the same report. Other fields are guard inputs for tests,
++// never a reconstruction of live health, lease, activation or trade evidence.
++const raw=readFileSync(new URL('../docs/developer-checkpoints/evidence/2026-12-26/business-bakery-slatecrust-verified/report.json',import.meta.url));
++const r=JSON.parse(raw), trace=r.warmTrace;
++test('pinned historical Slatecrust movement tolerates the real 40.401 s oven rest',()=>{
++  assert.equal(createHash('sha256').update(raw).digest('hex'),'c1ee6f505867a3dd588d0724deadf110a4456af48377d8032c408a1561139a0a');
++  assert.equal(trace.length,692);
++  const find=(i,n)=>trace.findIndex(x=>x.intent===i&&x.completedCycles===n);
++  const first=find(intents.rest[0],1),away=find(intents.travel[1],1),oven=find(intents.rest[1],1);
++  const walk=find(intents.travel[0],2),last=find(intents.rest[0],2);
++  assert.equal(trace[walk].elapsedMs-trace[oven].elapsedMs,40401);
++  for(const [from,to,off,cycle] of [[0,first,false,1],[away,walk,true,2],[walk,last,false,2]]){
++    const customer=off?r.restockMovement.off.customer:r.customerWalk.arrived;
++    const check=dutyMonitor({scope:r.scope,id:r.workerId,route:r.route,intents,publicShift,cycle,off,
++      tile:off?r.customerWalk.steps.at(-2).point.map(Math.floor):r.counter});
++    for(const p of trace.slice(from,to+1)){
++      const worker={...r.firstShift,intent:p.intent,completedCycles:p.completedCycles,
++        actor:{...r.firstShift.actor,position:p.position,grounded:p.grounded}};
++      const step=check({worker,customer,health:100,lease:true,tradeAvailable:p.intent===intents.rest[0]},
++        p.elapsedMs-trace[from].elapsedMs);
++      assert.equal(step.reason,undefined,JSON.stringify({p,step}));
++      assert.equal(!!step.done,p===trace[to]);
++    }
++  }
++});
++test('the actual refill trace must include every ordered leg before Save',()=>{
++  requireRefillTrace(trace,r.route,intents,1);
++  for(const [intent,n] of [[intents.rest[0],1],[intents.travel[1],1],[intents.rest[1],1],[intents.travel[0],2],[intents.rest[0],2]]){
++    const missing=trace.filter(p=>p.intent!==intent||p.completedCycles!==n);
++    assert.throws(()=>requireRefillTrace(missing,r.route,intents,1),refused('missing-duty-observation'));
++  }
++});
+diff --git a/tests/civ-village-bakery-browser.mjs b/tests/civ-village-bakery-browser.mjs
+index 4fc42c2..e61890f 100644
+--- a/tests/civ-village-bakery-browser.mjs
++++ b/tests/civ-village-bakery-browser.mjs
+@@ -2,6 +2,8 @@
+ // Runs a sealed candidate-only build in an empty profile. It writes evidence only and grants no catalog or site authority.
+ // node tests/civ-village-bakery-browser.mjs NATIVE_REPORT PAIR SEAL_SHA256 OUT [--preflight]
+ import assert from 'node:assert/strict';
++import { trackShopPlayer } from '../tools/civilization/shop-survival.mjs';
++import { checkCustomer, refuseDuty, requireRefillTrace, waitForDuty } from '../tools/civilization/bakery-duty-watch.mjs';
+ import { createHash } from 'node:crypto';
+ import { mkdir, readFile, writeFile } from 'node:fs/promises';
+ import { createServer } from 'node:http';
+@@ -176,7 +178,7 @@ const { chromium, executablePath, identity } = ordinaryTheaterBrowserDependency(
+   env: { CHROMIUM_EXECUTABLE_PATH: process.env.CHROMIUM_EXECUTABLE_PATH || '/usr/bin/chromium' },
+ });
+ report.browser = identity;
+-let context, page, serving = true;
++let context, page, player, serving = true;
+ const travelSize = { width: 320, height: 180 }, pictureSize = { width: 836, height: 470 };
+ const capture = async name => {
+   report.screenshots[name] = sha(await page.screenshot({ path: file(name) }));
+@@ -214,6 +216,7 @@ async function boot() {
+     const game = window.__mythwroughtTest, world = game?.fourBiomeProfile();
+     return world?.seed === seed && world.generator === generator && game.ordinarySettlementStatus().saveLease;
+   }, scope, 420000);
++  player = await page.evaluateHandle(trackShopPlayer);
+   if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
+   await page.evaluate(({ site, id }) => {
+     // Read one real pose per second and all observed duty changes. Leave simulation time and movement to the game.
+@@ -310,12 +313,14 @@ const customer = () => wait(([x, y, z]) => {
+     Math.abs(now.feet - y) <= .025 && now;
+ }, counter);
+ /** The registered baker itself, grounded at its station, after at least this many whole completed shifts. */
+-const baker = (cycles, timeout) => wait(({ site, id, intent, cycles, station }) => {
+-  const game = window.__mythwroughtTest, worker = game?.ordinaryVillageWorkday('baker', site), spot = worker?.actor?.position;
+-  return worker?.id === id && worker.actor?.grounded && worker.intent === intent && worker.completedCycles >= cycles &&
+-    Math.hypot(spot[0] - station[0], spot[2] - station[2]) <= .18 && Math.abs(spot[1] - station[1]) <= .025 &&
+-    game.ordinaryVillageAcceptance(site).tradeAvailable && worker;
+-}, { site: scope.site, id: workerId, intent: row.intents.rest[row.publicShift], cycles, station: mounted.route.at(-1) }, timeout);
++const guard = (phase, tile, stops) => checkCustomer(player, scope.seed, phase, tile, stops);
++const duty = (phase, cycle, timeout, off = false) => waitForDuty(player, {
++  phase, scope, id:workerId, route:mounted.route, intents:row.intents, publicShift:row.publicShift,
++  cycle, off, tile:off ? aside : counter,
++  actorId:serving ? report.firstShift?.actor.id : undefined,
++}, timeout);
++const baker = (cycle, timeout) => duty(!serving ? 'cold' : !report.firstShift ? 'first-shift' :
++  cycle === report.firstShift.completedCycles ? 'paid-counter' : 'refill-counter', cycle, timeout);
+ const readWorkday = () => page.evaluate(async key => {
+   const { mountainV8Storage } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
+   return mountainV8Storage(localStorage).getItem(key);
+@@ -331,7 +336,9 @@ const balances = ledger => {
+     cycle: account.lastSupplyCycle };
+ };
+ async function walk(stops) {
+-  const result = await walkStockStopBatch(page, stops, -1.15, 240000);
++  await guard('before-walk', undefined, stops);
++  const result = await walkStockStopBatch(page, stops, -1.15, 240000, false, player);
++  if (result.blocked?.incident) refuseDuty(result.blocked.incident.reason, {phase:'walk',blocked:result.blocked});
+   assert.ok(!result.blocked && result.completed.length === stops.length, 'Customer blocked at ' + JSON.stringify(result.blocked));
+   return result;
+ }
+@@ -354,6 +361,7 @@ async function trade(side, units) {
+   await panel().getByText(units + ' coins — confirm to trade.', { exact: true }).waitFor();
+   const text = await panel().innerText();
+   if (report.trades.length < 2) await capture(side.toLowerCase() + '-quote.png');
++  await guard('paid-confirmation', counter);
+   await panel().getByRole('button', { name: 'Confirm trade', exact: true }).tap();
+   await panel().getByText('Trade confirmed.', { exact: true }).waitFor();
+   const ledger = await readOrdinaryServiceLedger(page, scope), after = balances(ledger);
+@@ -364,7 +372,7 @@ async function trade(side, units) {
+   const sign = side === 'Buy' ? 1 : -1;
+   assert.deepEqual(after, { wallet: before.wallet - sign * units, funds: before.funds + sign * units,
+     stock: before.stock - sign, bread: before.bread + sign, cycle: before.cycle });
+-  report.trades.push({ quote: units + ' coins', text, actual, worker: await baker(1), customer: await customer(),
++  report.trades.push({ quote: units + ' coins', text, actual, worker: await baker(before.cycle), customer: await customer(),
+     before, after, ledgerSha256: sha(ledger) });
+ }
+ 
+@@ -372,12 +380,9 @@ async function observeRefill() {
+   const prior = report.trades.at(-1).after, cycle = prior.cycle + 1;
+   assert.ok(cycle <= supply.capacity);
+   await page.setViewportSize(travelSize);
++  await guard('leaving-counter', counter, [centre(counter), centre(aside)]);
+   report.restockMovement = { out: await walk([centre(aside)]) };
+-  const off = await wait(({ id, site, cycle }) => {
+-    const game = window.__mythwroughtTest, worker = game.ordinaryVillageWorkday('baker', site);
+-    return worker?.id === id && worker.actor?.grounded && worker.completedCycles >= cycle &&
+-      { worker, customer: game.m5ObservedPose(), tradeAvailable: game.ordinaryVillageAcceptance(site).tradeAvailable };
+-  }, { id: workerId, site: scope.site, cycle }, 900000);
++  const off = await duty('refill-away', cycle, 900000, true);
+   assert.equal(off.tradeAvailable, false);
+   assert.equal(off.worker.completedCycles, cycle);
+   report.restockMovement.off = off;
+@@ -415,12 +420,14 @@ try {
+   await note(report.front.ready ? 'every visible section of the shop front drawn from natural ground' : 'shop front seen from natural ground, not every section drawn: ' + report.front.reason);
+   // The stock street validator covers both complete approaches. Only the measured portion below is a live input walk.
+   await page.setViewportSize(travelSize);
++  await guard('before-customer-approach');
+   await stand(start, .1);
+   const walked = await walk(walkIn);
+   report.customerWalk = { fullWalk, from: start, stops: walkIn.length, completed: walked.completed.length, blocked: null,
+     arrived: walked.completed.at(-1).reached, steps: walked.completed };
+   await customer();
+   await note('customer walked to the bakery counter on the verified public route');
++  await guard('counter', counter, [centre(counter), centre(aside)]);
+   report.firstShift = await baker(1, 900000);
+   await faceBaker();
+   await capture('counter.png');
+@@ -440,11 +447,13 @@ try {
+   await note('bought at 120, sold back at 80 and bought again at 120 coins');
+   const paidAndRestocked = await observeRefill();
+   report.warmTrace = await page.evaluate(() => globalThis.bakerTrace);
++  requireRefillTrace(report.warmTrace, mounted.route, row.intents, report.firstShift.completedCycles);
+   await note('next completed workday delivered one more Bread without changing the paid inventory or purse');
+   if (!await page.locator('#save').isVisible()) {
+     await page.locator('#menu').tap();
+     if (await page.locator('#advancedMenu').getAttribute('open') === null) await page.locator('#advancedMenu summary').first().tap();
+   }
++  await guard('before-save', counter);
+   await page.locator('#save').tap();
+   assert.ok(await wait(() => document.querySelector('#status')?.textContent === 'World edits verified and saved'));
+   report.saved = 'World edits verified and saved';
+@@ -468,6 +477,7 @@ try {
+   await writeFile(file('ledger.json'), ledger);
+   await writeFile(file('workday.json'), workday);
+   report.warm = { ledgerSha256: sha(ledger), workdaySha256: sha(workday), completedCycles: movement.movement.completedCycles };
++  await guard('after-save', counter);
+   await note('normal Settings Save kept the paid ledger, the bought item and the workday');
+   await retireSavedTab(page, origin);
+   await context.close(); context = null;
+@@ -484,11 +494,13 @@ try {
+   await writeFile(file('cold-ledger.json'), coldLedger);
+   await writeFile(file('cold-workday.json'), coldWorkday);
+   await page.setViewportSize(travelSize);
++  await guard('before-cold-counter');
+   await stand(counter);
+-  const visitor = await customer(), recovered = await baker(report.warm.completedCycles, 420000);
++  const [visitor, recovered] = await Promise.all([customer(), baker(report.warm.completedCycles, 420000)]);
+   assert.equal(await readOrdinaryServiceLedger(page, scope), ledger, 'Reopening must not change a paid ledger');
+   await faceBaker();
+   await capture('cold-counter.png');
++  await guard('after-cold-counter', counter);
+   const graphics = await page.evaluate(() => window.__mythwroughtTest.mobAcceptanceSnapshot());
+   assert.deepEqual([graphics.glError, graphics.contextLost, report.errors], [0, false, []]);
+   report.cold = { origin: 'ECONNREFUSED', fromServiceWorker: true, ledgerSha256: sha(coldLedger), workdaySha256: sha(coldWorkday), exactOwners: true,
+@@ -502,12 +514,24 @@ try {
+   await note('cold offline reopen kept the same baker, stock, ledger, road and building');
+ } catch (error) {
+   report.failure = error.stack ?? String(error);
+-  report.failureState = await page?.evaluate(site => {
++  if (error.dutyRefusal) {
++    report.verified = report.jobReady = false;
++    const sample = error.dutyRefusal.sample ?? error.dutyRefusal.last?.sample;
++    if (sample) report.failureState = { pose: sample.customer, worker: sample.worker, status: sample.status };
++    report.dutyRefusal = { ...error.dutyRefusal, workerId, scope, pairSha256: report.pairSha256,
++      canonicalId: row.canonicalId, sourceVersion: row.sourceVersion, origin: plot.origin,
++      wallMs: Math.round(performance.now() - started),
++      paid: report.trades.length, lastLedgerSha256: report.trades.at(-1)?.ledgerSha256 };
++    await writeFile(file('duty-refusal.json'), JSON.stringify(report.dutyRefusal, null, 2)+'\n', {flag:'wx'});
++    console.error(JSON.stringify(report.dutyRefusal));
++  }
++  // A duty refusal already includes its triggering observation.
++  if (!error.dutyRefusal) report.failureState = await page?.evaluate(site => {
+     const game = window.__mythwroughtTest;
+     return { pose: game?.m5ObservedPose(), trace: globalThis.bakerTrace, worker: game?.ordinaryVillageWorkday('baker', site), venue: game?.ordinaryVillageAcceptance(site),
+       status: document.querySelector('#status')?.textContent, panel: document.querySelector('dialog.stock-commerce-dialog[open]')?.innerText };
+   }, scope.site).catch(() => null);
+-  await page?.screenshot({ path: file('failure.png'), timeout: 8000 }).catch(() => {});
++  if (error.dutyRefusal?.reason !== 'observer-unavailable') await page?.screenshot({ path: file('failure.png'), timeout: 8000 }).catch(() => {});
+   console.error(report.failure);
+   process.exitCode = 1;
+ } finally {
+diff --git a/tools/civilization/bakery-duty-watch.mjs b/tools/civilization/bakery-duty-watch.mjs
+new file mode 100644
+index 0000000..1fdfad5
+--- /dev/null
++++ b/tools/civilization/bakery-duty-watch.mjs
+@@ -0,0 +1,149 @@
++// Qualification only. Reads the installed game and never writes its clock,
++// player, damage, roster, duty, inventory, lease or saved state.
++import {setTimeout as sleep} from 'node:timers/promises';
++import {approachRisk} from './shop-survival.mjs';
++
++const point = p => Array.isArray(p) && p.length === 3 && p.every(Number.isFinite);
++const near = (p, q) => point(p) && Math.hypot(p[0]-q[0], p[2]-q[2]) <= .18 && Math.abs(p[1]-q[1]) <= .025;
++export function playerFault({incident, health, status, customer: p}, seed, tile, priorHealth) {
++  if (incident?.reason === 'player-respawn' ||
++      /creature encounter\s*[·—–-]\s*returned safely to (?:the )?(?:spawn|lightning rod)|returned to a safe surface near spawn/i.test(status))
++    return 'player-respawn';
++  if (health === 0) return 'player-down';
++  if (incident) return incident.reason;
++  if (!Number.isFinite(health) || health < 50) return 'player-health-unverified';
++  if (health < priorHealth) return 'player-health-loss';
++  if (p?.seed !== seed || p.creative !== false) return 'player-context-changed';
++  if (tile && (!p.onGround || Math.floor(p.x) !== tile[0] || Math.floor(p.z) !== tile[2] ||
++      !(Math.abs(p.feet - tile[1]) <= .025))) return 'player-left-required-tile';
++}
++
++// A monotone route cursor prevents jitter, walking backwards and repeated
++// active/dormant transitions from buying another full progress window.
++function cursor(route, position) {
++  let best = Infinity, index = 0;
++  for (let i=1; i<route.length; i++) {
++    const a = route[i-1], d = route[i].map((x,j) => x-a[j]);
++    const norm = d.reduce((n,x) => n+x*x, 0);
++    if (!norm) continue;
++    const t = Math.max(0, Math.min(1, d.reduce((n,x,j) => n+x*(position[j]-a[j]),0)/norm));
++    const distance = Math.hypot(...a.map((x,j) => x+t*d[j]-position[j]));
++    if (distance < best) { best = distance; index = i-1+t; }
++  }
++  return {index, distance:best};
++}
++
++export function dutyMonitor({scope,id,route,intents,publicShift,tile,cycle,off,actorId,phase}) {
++  const end = route.length-1, first = phase === 'first-shift';
++  let highest = -1, since = 0, inactive, lastCycle = -1, lastHealth, identity = actorId;
++  return (s, ms) => {
++    const fault = playerFault(s, scope.seed, tile, lastHealth);
++    if (fault) return {reason:fault};
++    lastHealth = s.health;
++    const w = s.worker, actor = w?.actor;
++    if (s.lease !== true) return {reason:'save-lease-lost'};
++    if (w && (w.id !== id || w.registrationRevision !== 1 || w.placementRevision !== 1))
++      return {reason:'worker-identity-changed'};
++    if (w && (!Number.isSafeInteger(w.completedCycles) || w.completedCycles < Math.max(0,lastCycle,off ? cycle-1 : 0) ||
++        (!first && w.completedCycles > cycle))) return {reason:'unexpected-cycle'};
++    if (w) lastCycle = w.completedCycles;
++    if (w && phase === 'cold' && w.restored !== true) return {reason:'cold-worker-not-restored'};
++    if (!actor || w.distant || !['active','idle'].includes(actor.state) || actor.grounded !== true || !point(actor.position)) {
++      inactive ??= ms;
++      const reason = actor?.state === 'dormant' ? 'worker-dormant' : 'worker-unavailable';
++      return {stillMs:ms-since, inactiveMs:ms-inactive,
++        ...(ms-inactive >= 15000 || ms-since >= 75000 ? {reason} : {})};
++    }
++    inactive = undefined;
++    identity ??= actor.id;
++    if (!identity || actor.id !== identity) return {reason:'worker-replaced'};
++    const at = cursor(route,actor.position), travel = intents.travel.indexOf(w.intent), rest = intents.rest.indexOf(w.intent);
++    if (at.distance > .35 || (travel < 0 && rest < 0)) return {reason:'worker-off-course'};
++    if (rest >= 0 && !near(actor.position,route[rest ? 0 : end])) return {reason:'wrong-duty-station'};
++    const leg = travel === 0 ? at.index : rest === 0 ? end+1 :
++      travel === 1 ? end+2+(end-at.index) : 2*end+3;
++    const score = lastCycle*(2*end+4)+leg;
++    if (score > highest+.12) { highest = score; since = ms; }
++    const stillMs = ms-since;
++    // Real slow-renderer oven rests can exceed 40 seconds. Only forward
++    // progress can renew the window. The caller's absolute ceiling still applies.
++    if (stillMs >= (rest >= 0 ? 75000 : 30000)) return {reason:'workday-no-progress',stillMs};
++    if (lastCycle === cycle || (first && lastCycle > cycle)) {
++      if (off) {
++        if (travel !== 0 && rest !== 0) return {reason:'missed-refill-leg'};
++        if (s.tradeAvailable !== false) return {reason:'counter-still-active'};
++        return {done:{worker:w,customer:s.customer,tradeAvailable:false}};
++      }
++      if (w.intent === intents.rest[publicShift] && near(actor.position,route[end]) && s.tradeAvailable === true)
++        return {done:w};
++    }
++    return {stillMs, waypoint:at.index};
++  };
++}
++
++export function refuseDuty(reason, detail) {
++  const error = new Error('Bakery qualification stopped: '+reason);
++  error.dutyRefusal = {...detail, reason, decision:'fresh-candidate-required', reusable:false};
++  throw error;
++}
++
++function sample(player, {site,stops}) {
++  const game = window.__mythwroughtTest;
++  return {...player.read(), customer:game.m5ObservedPose(), status:document.querySelector('#status')?.textContent,
++    ...(site && {worker:game.ordinaryVillageWorkday('baker',site),
++      tradeAvailable:game.ordinaryVillageAcceptance(site).tradeAvailable, lease:game.ordinarySettlementStatus().saveLease}),
++    ...(stops && {roster:game.mobRoster()})};
++}
++
++async function read(player, args, detail, limit=12000) {
++  let timer;
++  try {
++    return await Promise.race([player.evaluate(sample,args), new Promise((_,reject) => {
++      timer = setTimeout(() => reject(Error('live-read-timeout')),limit);
++    })]);
++  } catch (error) { refuseDuty('observer-unavailable',{...detail,error:error.message}); }
++  finally { clearTimeout(timer); }
++}
++
++export async function checkCustomer(player, seed, phase, tile, stops) {
++  const {roster, ...s} = await read(player,{stops},{phase});
++  const reason = playerFault(s,seed,tile);
++  if (reason) refuseDuty(reason,{phase,sample:s});
++  const risk = stops && approachRisk(roster,stops);
++  if (risk) refuseDuty(risk.reason,{phase,risk,sample:s});
++}
++
++export async function waitForDuty(player, options, timeout=60000) {
++  const {scope,phase,cycle} = options, check = dutyMonitor(options);
++  const start = performance.now();
++  let last, next = 5000;
++  while (true) {
++    const left = timeout-(performance.now()-start);
++    if (left <= 0) refuseDuty('duty-deadline',{phase,cycle,last});
++    const s = await read(player,{site:scope.site},{phase,cycle,last},Math.min(12000,left));
++    const ms = Math.round(performance.now()-start);
++    const {done,reason,...progress} = check(s,ms);
++    last = {phase,cycle,ms,...progress,sample:s};
++    if (reason || ms >= timeout) refuseDuty(reason ?? 'duty-deadline',last);
++    if (done) return done;
++    if (ms >= next) {
++      console.log('bakery-duty',JSON.stringify({phase,ms,cycle:s.worker?.completedCycles,intent:s.worker?.intent,
++        state:s.worker?.actor?.state,position:s.worker?.actor?.position,health:s.health,...progress}));
++      next = ms+5000;
++    }
++    await sleep(100);
++  }
++}
++
++// A change in the stock cycle counter alone is insufficient. Check the
++// existing live trace before Save, using the same sequence as site review.
++export function requireRefillTrace(trace, route, {rest,travel}, prior) {
++  let index = 0;
++  for (const [intent,cycle,station] of [[rest[0],prior,route.at(-1)], [travel[1],prior],
++      [rest[1],prior,route[0]], [travel[0],prior+1], [rest[0],prior+1,route.at(-1)]]) {
++    const found = trace.findIndex((p,i) => i >= index && p.grounded === true && point(p.position) &&
++      p.intent === intent && p.completedCycles === cycle && (!station || near(p.position,station)));
++    if (found < 0) refuseDuty('missing-duty-observation',{phase:'before-save',intent,cycle});
++    index = found+1;
++  }
++}
+diff --git a/tools/civilization/reviewed-village-bakery-job.mjs b/tools/civilization/reviewed-village-bakery-job.mjs
+index a510bcb..aa4ae83 100644
+--- a/tools/civilization/reviewed-village-bakery-job.mjs
++++ b/tools/civilization/reviewed-village-bakery-job.mjs
+@@ -336,6 +336,18 @@ export function verifyVillageBakerySite({ native, pair, manifest, report, ledger
+   if (archived) {
+     assert.ok(historical && Object.hasOwn(archivedReceipt, row.key), 'Unknown archived bakery');
+     equal(run.runnerSha256, historical.runner, 'Changed archived bakery runner');
++  } else if (run.runnerSha256 === '88d3df920ddd0fc53c4f89c5cd6989b152f224983af99c3ca81fcec30c366b20') {
++    // The prior launcher is limited to its exact published reports. Each report
++    // binds the pair, native, seal, saved hashes, custody and screenshots.
++    // Keep all downstream service, ledger and dependency replays mandatory.
++    assert.ok([
++      '9c8afb390c26ee431f222d1ec79a7bec9bfc563a33d0bc29058aeed1c78a07e2', // #538 seed 27193
++      'd53ee39d785bad2fcb77c315ceacca356a665386f5618bedd638980cccf9f9d8', // #558 seed 180
++      'dd9d4b86660acc891813b5b04e8d813854184542eed34da71574f6a4a6f4f10f', // #547 seed 43
++      '292941527c52457429e24509c13dc08544eecf5096e235248fddf632eef2fb16', // #547 seed 27194
++      '3fad55285b78961065e6adffb278f633c90b4694aae16f025321dcf01f0c7b32', // #559 seed 27611
++      'b073add69c0976d617ae55b71fd5373b3f868d9ba3cf8f860de40f52ed2d39b6', // #560 seed 27051
++    ].includes(hashes.report), 'Unpublished prior bakery runner report');
+   } else if (run.runnerSha256 !== sha(readCode('tests/civ-village-bakery-browser.mjs'))) {
+     // The first two installed runs used level travel and a shorter boot timeout.
+     assert.ok(['dunemillet', 'honeybrook'].includes(row.key));
+diff --git a/tools/civilization/shop-survival.mjs b/tools/civilization/shop-survival.mjs
+index 1733bdf..e33a392 100644
+--- a/tools/civilization/shop-survival.mjs
++++ b/tools/civilization/shop-survival.mjs
+@@ -45,7 +45,7 @@ export function trackShopPlayer(){
+   function messages(records){
+     for(const record of records)for(const node of record.addedNodes){
+       const message=node.textContent;
+-      if(message==='CREATURE ENCOUNTER · returned safely to spawn'||
++      if(/^CREATURE ENCOUNTER [·—–-] returned safely to (?:spawn|the lightning rod)$/.test(message)||
+         message==='Returned to a safe surface near spawn (prototype void recovery)'&&!respawn)
+         respawn={...observed(),message};
+     }

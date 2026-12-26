@@ -1,0 +1,161 @@
+{
+  "kind": "stock MobEngine, stock Slatecrust route and workday on test arena, controlled loss of residency",
+  "installedProof": false,
+  "seed": 27051,
+  "origin": [
+    -433,
+    13,
+    237
+  ],
+  "actorId": "mob-kvf-1",
+  "canonicalId": "r2:bakery:mountain:small:02",
+  "states": [
+    {
+      "ms": 19,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 0,
+      "state": "idle",
+      "position": [
+        -392.5,
+        15,
+        265.5
+      ],
+      "grounded": true,
+      "valid": true,
+      "withheld": null
+    },
+    {
+      "ms": 39,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 0,
+      "state": "active",
+      "position": [
+        -392.5613333333333,
+        15,
+        265.5
+      ],
+      "grounded": true,
+      "valid": true,
+      "withheld": null
+    },
+    {
+      "ms": 24100,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 0,
+      "state": "idle",
+      "position": [
+        -423.4060257897061,
+        15,
+        252.50000590017459
+      ],
+      "grounded": true,
+      "valid": true,
+      "withheld": null
+    },
+    {
+      "ms": 29101,
+      "intent": "return-to-oven",
+      "completedCycles": 0,
+      "state": "active",
+      "position": [
+        -423.3446924563741,
+        15,
+        252.5000055007628
+      ],
+      "grounded": true,
+      "valid": true,
+      "withheld": null
+    },
+    {
+      "ms": 53101,
+      "intent": "bake-bread",
+      "completedCycles": 0,
+      "state": "idle",
+      "position": [
+        -392.58657082343586,
+        15,
+        265.49934145255924
+      ],
+      "grounded": true,
+      "valid": true,
+      "withheld": null
+    },
+    {
+      "ms": 58105,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 1,
+      "state": "active",
+      "position": [
+        -392.6479041408291,
+        15,
+        265.4993856715313
+      ],
+      "grounded": true,
+      "valid": true,
+      "withheld": null
+    },
+    {
+      "ms": 82114,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "state": "idle",
+      "position": [
+        -423.4060257897061,
+        15,
+        252.50000590017459
+      ],
+      "grounded": true,
+      "valid": true,
+      "withheld": null
+    },
+    {
+      "ms": 87116,
+      "intent": "return-to-oven",
+      "completedCycles": 1,
+      "state": "active",
+      "position": [
+        -423.3446924563741,
+        15,
+        252.5000055007628
+      ],
+      "grounded": true,
+      "valid": true,
+      "withheld": null
+    },
+    {
+      "ms": 98937,
+      "intent": "return-to-oven",
+      "completedCycles": 1,
+      "state": "dormant",
+      "position": [
+        -409.6637815689806,
+        15,
+        260.49999990222
+      ],
+      "grounded": true,
+      "valid": true,
+      "withheld": "-26,16"
+    },
+    {
+      "ms": 113945,
+      "intent": "return-to-oven",
+      "completedCycles": 1,
+      "state": "dormant",
+      "position": [
+        -409.6637815689806,
+        15,
+        260.49999990222
+      ],
+      "grounded": true,
+      "valid": true,
+      "withheld": "-26,16"
+    }
+  ],
+  "firstDormant": 98937,
+  "refusal": {
+    "stillMs": 15041,
+    "inactiveMs": 15008,
+    "reason": "worker-dormant",
+    "ms": 113945
+  }
+}

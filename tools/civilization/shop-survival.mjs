@@ -45,7 +45,7 @@ export function trackShopPlayer(){
   function messages(records){
     for(const record of records)for(const node of record.addedNodes){
       const message=node.textContent;
-      if(message==='CREATURE ENCOUNTER · returned safely to spawn'||
+      if(/^CREATURE ENCOUNTER [·—–-] returned safely to (?:spawn|the lightning rod)$/.test(message)||
         message==='Returned to a safe surface near spawn (prototype void recovery)'&&!respawn)
         respawn={...observed(),message};
     }

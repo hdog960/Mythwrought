@@ -2,6 +2,8 @@
 // Runs a sealed candidate-only build in an empty profile. It writes evidence only and grants no catalog or site authority.
 // node tests/civ-village-bakery-browser.mjs NATIVE_REPORT PAIR SEAL_SHA256 OUT [--preflight]
 import assert from 'node:assert/strict';
+import { trackShopPlayer } from '../tools/civilization/shop-survival.mjs';
+import { checkCustomer, refuseDuty, requireRefillTrace, waitForDuty } from '../tools/civilization/bakery-duty-watch.mjs';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
@@ -176,7 +178,7 @@ const { chromium, executablePath, identity } = ordinaryTheaterBrowserDependency(
   env: { CHROMIUM_EXECUTABLE_PATH: process.env.CHROMIUM_EXECUTABLE_PATH || '/usr/bin/chromium' },
 });
 report.browser = identity;
-let context, page, serving = true;
+let context, page, player, serving = true;
 const travelSize = { width: 320, height: 180 }, pictureSize = { width: 836, height: 470 };
 const capture = async name => {
   report.screenshots[name] = sha(await page.screenshot({ path: file(name) }));
@@ -214,6 +216,7 @@ async function boot() {
     const game = window.__mythwroughtTest, world = game?.fourBiomeProfile();
     return world?.seed === seed && world.generator === generator && game.ordinarySettlementStatus().saveLease;
   }, scope, 420000);
+  player = await page.evaluateHandle(trackShopPlayer);
   if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
   await page.evaluate(({ site, id }) => {
     // Read one real pose per second and all observed duty changes. Leave simulation time and movement to the game.
@@ -310,12 +313,14 @@ const customer = () => wait(([x, y, z]) => {
     Math.abs(now.feet - y) <= .025 && now;
 }, counter);
 /** The registered baker itself, grounded at its station, after at least this many whole completed shifts. */
-const baker = (cycles, timeout) => wait(({ site, id, intent, cycles, station }) => {
-  const game = window.__mythwroughtTest, worker = game?.ordinaryVillageWorkday('baker', site), spot = worker?.actor?.position;
-  return worker?.id === id && worker.actor?.grounded && worker.intent === intent && worker.completedCycles >= cycles &&
-    Math.hypot(spot[0] - station[0], spot[2] - station[2]) <= .18 && Math.abs(spot[1] - station[1]) <= .025 &&
-    game.ordinaryVillageAcceptance(site).tradeAvailable && worker;
-}, { site: scope.site, id: workerId, intent: row.intents.rest[row.publicShift], cycles, station: mounted.route.at(-1) }, timeout);
+const guard = (phase, tile, stops) => checkCustomer(player, scope.seed, phase, tile, stops);
+const duty = (phase, cycle, timeout, off = false) => waitForDuty(player, {
+  phase, scope, id:workerId, route:mounted.route, intents:row.intents, publicShift:row.publicShift,
+  cycle, off, tile:off ? aside : counter,
+  actorId:serving ? report.firstShift?.actor.id : undefined,
+}, timeout);
+const baker = (cycle, timeout) => duty(!serving ? 'cold' : !report.firstShift ? 'first-shift' :
+  cycle === report.firstShift.completedCycles ? 'paid-counter' : 'refill-counter', cycle, timeout);
 const readWorkday = () => page.evaluate(async key => {
   const { mountainV8Storage } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
   return mountainV8Storage(localStorage).getItem(key);
@@ -331,7 +336,9 @@ const balances = ledger => {
     cycle: account.lastSupplyCycle };
 };
 async function walk(stops) {
-  const result = await walkStockStopBatch(page, stops, -1.15, 240000);
+  await guard('before-walk', undefined, stops);
+  const result = await walkStockStopBatch(page, stops, -1.15, 240000, false, player);
+  if (result.blocked?.incident) refuseDuty(result.blocked.incident.reason, {phase:'walk',blocked:result.blocked});
   assert.ok(!result.blocked && result.completed.length === stops.length, 'Customer blocked at ' + JSON.stringify(result.blocked));
   return result;
 }
@@ -374,6 +381,7 @@ async function trade(side, units, previous) {
   const [text] = await Promise.all([panel().innerText(),
     report.trades.length < 2 && capture(side.toLowerCase() + '-quote.png')]);
   serviceMark(side + '-quoted');
+  await guard('paid-confirmation', counter);
   await touchOffer(panel().getByRole('button', { name: 'Confirm trade', exact: true }));
   await panel().getByText('Trade confirmed.', { exact: true }).waitFor();
   const [ledger, worker, visitor] = await Promise.all([readOrdinaryServiceLedger(page, scope),
@@ -396,13 +404,10 @@ async function observeRefill() {
   const prior = report.trades.at(-1).after, cycle = prior.cycle + 1;
   assert.ok(cycle <= supply.capacity);
   await page.setViewportSize(travelSize);
+  await guard('leaving-counter', counter, [centre(counter), centre(aside)]);
   report.restockMovement = { out: await walk([centre(aside)]) };
   serviceMark('stepped-aside');
-  const off = await wait(({ id, site, cycle }) => {
-    const game = window.__mythwroughtTest, worker = game.ordinaryVillageWorkday('baker', site);
-    return worker?.id === id && worker.actor?.grounded && worker.completedCycles >= cycle &&
-      { worker, customer: game.m5ObservedPose(), tradeAvailable: game.ordinaryVillageAcceptance(site).tradeAvailable };
-  }, { id: workerId, site: scope.site, cycle }, 900000);
+  const off = await duty('refill-away', cycle, 900000, true);
   assert.equal(off.tradeAvailable, false);
   assert.equal(off.worker.completedCycles, cycle);
   report.restockMovement.off = off;
@@ -442,12 +447,14 @@ try {
   await note(report.front.ready ? 'every visible section of the shop front drawn from natural ground' : 'shop front seen from natural ground, not every section drawn: ' + report.front.reason);
   // The stock street validator covers both complete approaches. Only the measured portion below is a live input walk.
   await page.setViewportSize(travelSize);
+  await guard('before-customer-approach');
   await stand(start, .1);
   const walked = await walk(walkIn);
   report.customerWalk = { fullWalk, from: start, stops: walkIn.length, completed: walked.completed.length, blocked: null,
     arrived: walked.completed.at(-1).reached, steps: walked.completed };
   await customer();
   await note('customer walked to the bakery counter on the verified public route');
+  await guard('counter', counter, [centre(counter), centre(aside)]);
   report.firstShift = await baker(1, 900000);
   serviceMark('first-staffed');
   await faceBaker();
@@ -469,11 +476,13 @@ try {
   await note('bought at 120, sold back at 80 and bought again at 120 coins');
   const paidAndRestocked = await observeRefill();
   report.warmTrace = await page.evaluate(() => globalThis.bakerTrace);
+  requireRefillTrace(report.warmTrace, mounted.route, row.intents, report.firstShift.completedCycles);
   await note('next completed workday delivered one more Bread without changing the paid inventory or purse');
   if (!await page.locator('#save').isVisible()) {
     await page.locator('#menu').tap();
     if (await page.locator('#advancedMenu').getAttribute('open') === null) await page.locator('#advancedMenu summary').first().tap();
   }
+  await guard('before-save', counter);
   await page.locator('#save').tap();
   assert.ok(await wait(() => document.querySelector('#status')?.textContent === 'World edits verified and saved'));
   report.saved = 'World edits verified and saved';
@@ -497,6 +506,7 @@ try {
   await writeFile(file('ledger.json'), ledger);
   await writeFile(file('workday.json'), workday);
   report.warm = { ledgerSha256: sha(ledger), workdaySha256: sha(workday), completedCycles: movement.movement.completedCycles };
+  await guard('after-save', counter);
   await note('normal Settings Save kept the paid ledger, the bought item and the workday');
   await retireSavedTab(page, origin);
   await context.close(); context = null;
@@ -513,11 +523,13 @@ try {
   await writeFile(file('cold-ledger.json'), coldLedger);
   await writeFile(file('cold-workday.json'), coldWorkday);
   await page.setViewportSize(travelSize);
+  await guard('before-cold-counter');
   await stand(counter);
-  const visitor = await customer(), recovered = await baker(report.warm.completedCycles, 420000);
+  const [visitor, recovered] = await Promise.all([customer(), baker(report.warm.completedCycles, 420000)]);
   assert.equal(await readOrdinaryServiceLedger(page, scope), ledger, 'Reopening must not change a paid ledger');
   await faceBaker();
   await capture('cold-counter.png');
+  await guard('after-cold-counter', counter);
   const graphics = await page.evaluate(() => window.__mythwroughtTest.mobAcceptanceSnapshot());
   assert.deepEqual([graphics.glError, graphics.contextLost, report.errors], [0, false, []]);
   report.cold = { origin: 'ECONNREFUSED', fromServiceWorker: true, ledgerSha256: sha(coldLedger), workdaySha256: sha(coldWorkday), exactOwners: true,
@@ -531,12 +543,24 @@ try {
   await note('cold offline reopen kept the same baker, stock, ledger, road and building');
 } catch (error) {
   report.failure = error.stack ?? String(error);
-  report.failureState = await page?.evaluate(site => {
+  if (error.dutyRefusal) {
+    report.verified = report.jobReady = false;
+    const sample = error.dutyRefusal.sample ?? error.dutyRefusal.last?.sample;
+    if (sample) report.failureState = { pose: sample.customer, worker: sample.worker, status: sample.status };
+    report.dutyRefusal = { ...error.dutyRefusal, workerId, scope, pairSha256: report.pairSha256,
+      canonicalId: row.canonicalId, sourceVersion: row.sourceVersion, origin: plot.origin,
+      wallMs: Math.round(performance.now() - started),
+      paid: report.trades.length, lastLedgerSha256: report.trades.at(-1)?.ledgerSha256 };
+    await writeFile(file('duty-refusal.json'), JSON.stringify(report.dutyRefusal, null, 2)+'\n', {flag:'wx'});
+    console.error(JSON.stringify(report.dutyRefusal));
+  }
+  // A duty refusal already includes its triggering observation.
+  if (!error.dutyRefusal) report.failureState = await page?.evaluate(site => {
     const game = window.__mythwroughtTest;
     return { pose: game?.m5ObservedPose(), trace: globalThis.bakerTrace, worker: game?.ordinaryVillageWorkday('baker', site), venue: game?.ordinaryVillageAcceptance(site),
       status: document.querySelector('#status')?.textContent, panel: document.querySelector('dialog.stock-commerce-dialog[open]')?.innerText };
   }, scope.site).catch(() => null);
-  await page?.screenshot({ path: file('failure.png'), timeout: 8000 }).catch(() => {});
+  if (error.dutyRefusal?.reason !== 'observer-unavailable') await page?.screenshot({ path: file('failure.png'), timeout: 8000 }).catch(() => {});
   console.error(report.failure);
   process.exitCode = 1;
 } finally {
