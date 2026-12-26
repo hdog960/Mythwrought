@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import{checkKnownColdCustody}from'./helpers/civ-prestige-known-cold-custody.mjs';
+const b='docs/developer-checkpoints/evidence/2026-12-25/business-pool-02-arcane-nine-verified/amberstill/',r=JSON.parse(fs.readFileSync(b+'actual-job-report.json')),audit=JSON.parse(fs.readFileSync(b+'cold-audit.json')),custody=r.custody;
+test('exact pre-c082d35d recorder remains known without weakening original custody checks',()=>{assert.equal(custody.helperSha256,'0f43185ebcb56490edb87268216603bbe15a5410af28146244b759fc8d801906');checkKnownColdCustody(custody,audit);const unknown=structuredClone(custody);unknown.helperSha256='0'.repeat(64);assert.throws(()=>checkKnownColdCustody(unknown,audit),/Unrecognized/);const changed=structuredClone(custody);changed.launches[0].navigationStarts=[];assert.throws(()=>checkKnownColdCustody(changed,audit));});
+

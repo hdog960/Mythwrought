@@ -2,6 +2,7 @@ import {smallBarracksIds,smallBarracksSource} from '../../src/civilization/small
 import {ownerFileOptions,nativeOwnerGeometry} from './prestige-owner-claims.mjs';
 import { bankFixtureVariant, bankApproachLength, bankHillSource, bankPlacement, expandedLedgerBank } from '../../src/civilization/bank-source.mjs';
 import { bankClerkSources, inspectBankClerk } from '../../src/civilization/original-bank.mjs';
+import { freshModuleRoofScreen } from './fresh-module-roof-screen.mjs';
 import {createHillRefusalIndex,rankOrdinaryHillParcels} from './rank-ordinary-hill-parcels.mjs';
 import {lookoutSources} from '../../src/civilization/original-watchtower-lookout.mjs';
 import {chooseInstitutionHillBase} from '../../src/civilization/institution-hill-base-pick.mjs';
@@ -742,7 +743,7 @@ for (const canonicalId of ids) {
   }
   const blueprint = mappedWorkshop || producerId === canonicalId ? authoredBlueprint : { ...authoredBlueprint, id: canonicalId };
   const producer = producerId === canonicalId ? {} : { producerId };
-  let institution, contract, hearthEntry, homeTemplates, buildingOverlay, moduleCells,general;
+  let institution, contract, hearthEntry, homeTemplates, buildingOverlay, moduleCells,general,roofScreen;
   try {
     if (moduleProbe && !isOriginalModuleBlueprint(blueprint)) throw Error('Expected an original Town craft module');
     if (institutionProbe && !isOriginalInstitutionBlueprint(blueprint)) throw Error('Expected an original ' + classification + ' institution');
@@ -811,6 +812,8 @@ for (const canonicalId of ids) {
       contract = institution.contract;
     } else if (isOriginalModuleBlueprint(blueprint)) {
       const staticPlacements = originalModuleStaticPlacements(blueprint, sourceVersion);
+      if (exactTownLookout && !retainedWorld && !archivedSource && !retryModuleBatch)
+        roofScreen = freshModuleRoofScreen(world, staticPlacements);
       moduleCells = staticPlacements.filter(({ asset }) => asset.startsWith('pack1:') || asset.startsWith('pack4:'));
       if (moduleCells.length > MANUAL14_EXPANDED_MAX_ROWS) {
         results.push({ canonicalId, sourceVersion, ...producer, role, state: 'intrinsic-construction-limit',
@@ -945,6 +948,14 @@ for (const canonicalId of ids) {
   const retrySectionRefusals = new Map();
   // Only reject an exact, otherwise eligible pose before it spends a mount slot.
   const shopScreen=general&&!bakerySource&&!butcherSource&&shopLotScreen(blueprint,contract);
+  let stagingRefusals = 0, firstStagingRefusal;
+  function overRoofStage({ plan }) {
+    const issue = roofScreen?.(plan);
+    if (!issue) return false;
+    firstStagingRefusal ??= { origin: plan.origin, turns: plan.turns, ...issue };
+    stagingRefusals++;
+    return true;
+  }
   let seatRefusals=0,firstSeatRefusal;
   function unsuitableSeat({plan}){
     const issue=shopScreen&&shopScreen(plan);
@@ -1002,6 +1013,7 @@ for (const canonicalId of ids) {
         seenPlots.add(key);
         if (priorRefusals.has(key)) return 'retained-public-approach-refusal';
         if(unsuitableSeat(candidate))return 'shop-route-window';
+        if (overRoofStage(candidate)) return 'ground-roof-instance-staging';
         // A gatehouse can fail only after its two road exits are joined. Do not spend all four real mounts on adjacent copies of the same parcel.
         if(role==='gatehouse-guard'&&promising.some(p=>Math.hypot(p.plan.origin[0]-candidate.plan.origin[0],p.plan.origin[2]-candidate.plan.origin[2])<12)){if(gatehouseFallback.length<4)gatehouseFallback.push(candidate);return 'deferred-gatehouse-street-neighborhood';}
         promising.push(candidate);
@@ -1147,6 +1159,7 @@ for (const canonicalId of ids) {
           acceptPlacement(candidate){
             if(JSON.stringify(candidate.plan.origin)!==JSON.stringify(pose.origin))return 'changed-hill-base';
             if(unsuitableSeat(candidate))return 'shop-route-window';
+            if (overRoofStage(candidate)) return 'ground-roof-instance-staging';
             promising.push(candidate);hillProofs.set(candidate,{proof:proof.proof,current,dimensions:contract.dimensions,...(proof.rows.institutionGrade&&{institutionGrade:proof.rows.institutionGrade}),...(merchant&&{merchant:true,merchantGrade:proof.rows.merchantGrade})});return true;
           },
         });
@@ -1500,6 +1513,7 @@ for (const canonicalId of ids) {
   const result = { canonicalId, sourceVersion, ...producer, role, ...(authoredTrade && { authoredTrade: authoredTrade.evidence }),
     state: accepted ? 'native-placement' : 'exception', centers: centers.length,
     attempts, indexedRefusals, screenedPoseRefusals, ...(boundedFooting && { footingProbes, impossibleFootings }), refusals, mountedRefusals, ...(institutionHillRefusals.length&&{institutionHillRefusals}),
+    ...(stagingRefusals && { stagingRefusals, firstStagingRefusal }),
     ...(seatRefusals&&{seatRefusals,firstSeatRefusal}),
     ...(retryModuleBatch && { retriedModuleOrigins: moduleRetryOrigins, sectionRefusals: [...retrySectionRefusals.values()] }),
     ...(refusedTurns.length && { refusedTurns }),...(retainedMerchantHill&&{retainedMerchantHillEvidenceSha256:retainedMerchantHill.sha256}),...(merchantHillMeasurement&&{merchantHillMeasurement}),...(merchantTreeProjection&&{merchantTreeProjection:{contacts:merchantTreeProjection.contacts,trees:merchantTreeProjection.plan?.trees??[],cells:merchantTreeProjection.plan?.cells.length??0,tops:merchantTreeProjection.tops}}), accepted };

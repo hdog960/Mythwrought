@@ -124,7 +124,7 @@ function archivedClaim(snapshot,pairs,candidate,contract,pairSha256,claimSha256)
   assert.deepEqual([accepted.origin,accepted.turns],[origin,turns]);
   // Compare the exact pair road first. Retained ends from the matching native
   // report can only add columns to check against all other owners.
-  if(accepted.institutionRoad)addCourse(candidate,accepted.institutionRoad.course);
+  if(accepted.institutionRoad)addCourse(candidate,accepted.institutionRoad.network?.flat()??accepted.institutionRoad.course);
   const roadSha256=hash(road);
   const expected={pairSha256,nativePairSha256:pairSha256,placementSha256,pavingSha256,footprintSha256,
     pairRoadSha256,roadSha256,nativeReportSha256,receiptSha256,placementContractSha256,
