@@ -1,0 +1,267 @@
+{
+  "ownerObservation": {
+    "queueRevision": 1076,
+    "snapshotSha256": "f6d1f1fc93fa3a74fe6cf5bb112baad74f4124e7640ef7db33fb25dc5ec3f04a",
+    "archiveSha256": "3b08efc290e1384905073914e63d859b83b308d84929a4550ea9248065b9c64d"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 27070,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:27070:2:2",
+    "classification": "village",
+    "biome": "enchanted-forest",
+    "center": [
+      2006,
+      5,
+      1988
+    ],
+    "radius": 16,
+    "minY": 4,
+    "maxY": 9,
+    "bearingSamples": 21,
+    "surfaceMaterials": [
+      403,
+      404,
+      405
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 64,
+  "terrainCenter": [
+    2006,
+    1988
+  ],
+  "villageModuleProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r3:blacksmith:enchanted-forest:medium:1",
+      "sourceVersion": "0e858924077d73b9f07d5c26a1ac80f4e7471f7d3fe3e20f36f0fc0517bb141b",
+      "role": "craft",
+      "state": "native-placement",
+      "centers": 5,
+      "attempts": 23,
+      "indexedRefusals": 8,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "clearance": 10,
+        "plot-surface": 8,
+        "unconnected-plot": 3,
+        "road": 1
+      },
+      "mountedRefusals": [
+        {
+          "origin": [
+            2020,
+            12,
+            1963
+          ],
+          "turns": 0,
+          "type": "AssertionError",
+          "reason": "Original public approach is unusable",
+          "stack": "AssertionError [ERR_ASSERTION]: Original public approach is unusable\n    at file:///D:/Mythwrought-Local-Workforce-DOT/pixel-family-batch-2024/isolated-receiver/tools/civilization/audit-original-city-service-terrain.mjs:1344:14"
+        },
+        {
+          "origin": [
+            2021,
+            12,
+            1963
+          ],
+          "turns": 0,
+          "type": "AssertionError",
+          "reason": "Owner review requires a consecutive native pair",
+          "stack": "AssertionError [ERR_ASSERTION]: Owner review requires a consecutive native pair\n    at file:///D:/Mythwrought-Local-Workforce-DOT/pixel-family-batch-2024/isolated-receiver/tools/civilization/audit-original-city-service-terrain.mjs:1607:17"
+        },
+        {
+          "origin": [
+            2018,
+            12,
+            1963
+          ],
+          "turns": 0,
+          "type": "AssertionError",
+          "reason": "Owner review requires a consecutive native pair",
+          "stack": "AssertionError [ERR_ASSERTION]: Owner review requires a consecutive native pair\n    at file:///D:/Mythwrought-Local-Workforce-DOT/pixel-family-batch-2024/isolated-receiver/tools/civilization/audit-original-city-service-terrain.mjs:1607:17"
+        }
+      ],
+      "accepted": {
+        "origin": [
+          2022,
+          12,
+          1963
+        ],
+        "turns": 0,
+        "foundations": 646,
+        "stageSha256": "40693baf6ce3acbbb404155673b50dbed560b33bf48983b0a6966bb1c41dc5e1",
+        "mountedEntrances": [
+          {
+            "at": [
+              2031,
+              14,
+              1983
+            ],
+            "facing": "south",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "id": "forge-bay",
+              "accessNode": "work"
+            },
+            {
+              "id": "stock-bay",
+              "accessNode": "stock"
+            }
+          ],
+          "courses": [
+            {
+              "from": "entry",
+              "to": "work",
+              "positions": 5,
+              "movementTicks": [
+                58,
+                58
+              ]
+            },
+            {
+              "from": "work",
+              "to": "stock",
+              "positions": 14,
+              "movementTicks": [
+                185,
+                185
+              ]
+            }
+          ]
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:27070:2:2",
+            "seed": 27070,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "village",
+          "plot": {
+            "canonicalId": "r3:blacksmith:enchanted-forest:medium:1",
+            "sourceVersion": "0e858924077d73b9f07d5c26a1ac80f4e7471f7d3fe3e20f36f0fc0517bb141b",
+            "origin": [
+              2022,
+              12,
+              1963
+            ],
+            "turns": 0
+          },
+          "contractSha256": "a93be3e498453b9f3e2e7f57efa649b7b7a787a43ef970e870b3580d52195c25",
+          "placementSha256": "40693baf6ce3acbbb404155673b50dbed560b33bf48983b0a6966bb1c41dc5e1",
+          "mountedImageSha256": "3d9168196f827c64c32205b2e8239ee13170de69ad08f4bda5d2bb3ae399a50a",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                2031,
+                14,
+                1983
+              ],
+              "facing": "south"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": 2031,
+              "feet": 12,
+              "z": 1988
+            },
+            "approachRoadEnd": {
+              "x": 2031,
+              "feet": 12,
+              "z": 1988
+            },
+            "course": [
+              {
+                "x": 2031,
+                "feet": 12,
+                "z": 1988
+              },
+              {
+                "x": 2031.1,
+                "feet": 12,
+                "z": 1988
+              },
+              {
+                "x": 2031.1,
+                "feet": 12,
+                "z": 1987
+              },
+              {
+                "x": 2031.1,
+                "feet": 11,
+                "z": 1986
+              },
+              {
+                "x": 2031.1,
+                "feet": 12,
+                "z": 1985
+              },
+              {
+                "x": 2031.1,
+                "feet": 13,
+                "z": 1984
+              },
+              {
+                "x": 2031.1,
+                "feet": 14,
+                "z": 1983
+              },
+              {
+                "x": 2031,
+                "feet": 14,
+                "z": 1982
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 106,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 144,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "f2f0f21ff80cd9b087f845cdf5e4097197d331f100008a43f1b856f5d69c08fa"
+        },
+        "ownerReview": {
+          "queueRevision": 1076,
+          "snapshotSha256": "f6d1f1fc93fa3a74fe6cf5bb112baad74f4124e7640ef7db33fb25dc5ec3f04a",
+          "archiveSha256": "3b08efc290e1384905073914e63d859b83b308d84929a4550ea9248065b9c64d",
+          "geometrySha256": "8c952a28a5306677af7c075efcde5dccfcdf673abe431801aef415babafbed71",
+          "state": "pending-root-reservation",
+          "advanced": false,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "pavedStageSha256": "f2f0f21ff80cd9b087f845cdf5e4097197d331f100008a43f1b856f5d69c08fa"
+      }
+    }
+  ],
+  "worldMilliseconds": 8164,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 18255
+}
