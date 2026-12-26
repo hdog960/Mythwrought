@@ -1,0 +1,42 @@
+{
+  "schema": "mythwrought.cold-fixture-render-witness-candidate.v1",
+  "canonicalHeadAtReview": "cf445ed93b825099595ed450628c233346cecf31",
+  "changed": [
+    {
+      "rel": "src/main.mjs",
+      "baseSha256": "49a2daf868941f082b9d976672010c2b635ecb42754e34e3057863fd5fa44814",
+      "candidateSha256": "7a15c952896150b2272e717b6eb374c320ac82b7b8c6879ce9fa8ae0f95a2d4f",
+      "canonicalSha256": "49a2daf868941f082b9d976672010c2b635ecb42754e34e3057863fd5fa44814"
+    },
+    {
+      "rel": "src/pack5-integration/terrain-buffer.mjs",
+      "baseSha256": "6879aba35b67445d9014df362676b90225b4d797914a00d0edf1f071b3f95c16",
+      "candidateSha256": "2f27f4fd64971160db312ac740bae314aba7389e03a3afa6a98c713be31c9a95",
+      "canonicalSha256": "6879aba35b67445d9014df362676b90225b4d797914a00d0edf1f071b3f95c16"
+    },
+    {
+      "rel": "family-installed-runner.mjs",
+      "baseSha256": "58e7f5c24ca65f6c77ce7360aa394cf62328f52d8a9bfd88e50b02642077601f",
+      "candidateSha256": "240ab6fb4ac8381f0c0af327764b98647c0d254187ec2b304e6c1e748d90b295",
+      "canonicalSha256": null
+    }
+  ],
+  "added": [
+    {
+      "rel": "tests/helpers/civ-exact-forge-fixture.mjs",
+      "sha256": "63e63996c3a17218d6da31512d649f9eb16df66acc422986abd09e29a0ebe19d"
+    },
+    {
+      "rel": "tests/civ-exact-forge-fixture.test.mjs",
+      "sha256": "63afb66d89c93059ec182a4273cfb51177791c495fb8d7075d77a4a79132192c"
+    },
+    {
+      "rel": "tests/civ-pack5-drawn-witness.test.mjs",
+      "sha256": "251fcf1bcd0329f1bf61aff531dfd1887d18533552f3243da1125db7d8e8f633"
+    }
+  ],
+  "tests": "6/6 pass including actual mocked-GL paged renderer",
+  "actualBrowserCandidatePending": true,
+  "productionChanged": false,
+  "admitted": false
+}

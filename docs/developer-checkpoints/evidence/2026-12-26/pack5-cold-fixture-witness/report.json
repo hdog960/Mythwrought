@@ -1,0 +1,271 @@
+{
+  "schema": "mythwrought.cold-fixture-actual-candidate-v1",
+  "manifestSha256": "db51e2c725d33bc9cb815d838a165c832f5f67aeb4768da4c367b44754b5916c",
+  "mainSha256": "7a15c952896150b2272e717b6eb374c320ac82b7b8c6879ce9fa8ae0f95a2d4f",
+  "rendererSha256": "2f27f4fd64971160db312ac740bae314aba7389e03a3afa6a98c713be31c9a95",
+  "originalReportSha256": "cad504eb85f1364768ebeecf43de9f5e1d91e27639438d8ed52b933da70849f7",
+  "originalManifestSha256": "28f2f8b463804c06f7c6cad02a207609cd78eac28f3ea62523375b33eb40daac",
+  "origin": "http://127.0.0.1:56614",
+  "scope": {
+    "site": "civ:surface-v1:1775983142:-9:10",
+    "seed": 1775983142,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3:blacksmith:snow:large:1",
+    "sourceVersion": "9fe9043395df9e3877ab99546fe3e3281ddc230f2826c861965f662cb8e956f8",
+    "origin": [
+      -6576,
+      11,
+      7986
+    ],
+    "turns": 0
+  },
+  "clone": "D:\\MWP\\forge-hook-yKSGva\\p",
+  "oldProofPreserved": true,
+  "offlineClaim": false,
+  "workdayReplayed": false,
+  "saveInvoked": false,
+  "errors": [],
+  "network": [
+    {
+      "path": "/src/main.mjs",
+      "sha256": "7a15c952896150b2272e717b6eb374c320ac82b7b8c6879ce9fa8ae0f95a2d4f",
+      "serviceWorker": false
+    },
+    {
+      "path": "/src/pack5-integration/terrain-buffer.mjs",
+      "sha256": "2f27f4fd64971160db312ac740bae314aba7389e03a3afa6a98c713be31c9a95",
+      "serviceWorker": false
+    }
+  ],
+  "ok": true,
+  "before": {
+    "ownership": [
+      "84994336211e1a394ac6ab09192431e7da46d984551ffd516f049ce04b2dc761",
+      "708a11b0872f3b16571ec9d22b9974f2a1e71192530d184d9f25f165fbbc89ac"
+    ],
+    "imageSha256": "9ec7a006fae8513b52750d0330958a2fb734bd33c30662237d6d80ff292a6496",
+    "ledgerSha256": "77baf97d5bc39ada1e3031acf19cf1f64e39b40b501b697dc8925c4f62fc5b3f",
+    "workdaySha256": "414d9d087c13b6827756f3e11c64b99498a0feb368a3c7248cae6bcdbd982178",
+    "gpuFaults": [],
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71
+    ]
+  },
+  "exact": {
+    "ready": true,
+    "requirements": {
+      "fixtureKey": "-6557,13,8006/pack5:088/0/blackiron-horn",
+      "floorOwner": "-410,500"
+    },
+    "fixture": {
+      "at": [
+        -6557,
+        13,
+        8006
+      ],
+      "asset": "pack5:088",
+      "variant": "blackiron-horn"
+    },
+    "floor": {
+      "at": [
+        -6557,
+        12,
+        8006
+      ],
+      "asset": "pack1:007",
+      "variant": "paired-stone-slab"
+    },
+    "frame": {
+      "frame": 24,
+      "camera": {
+        "eye": [
+          -6561.5,
+          14.050000067190394,
+          8006.5
+        ],
+        "forward": [
+          0.9999500036153268,
+          -0.009999513473560293,
+          6.122927856174471e-17
+        ],
+        "right": [
+          -6.123233995736766e-17,
+          0,
+          1
+        ],
+        "up": [
+          0.009999513473560293,
+          0.9999500036153268,
+          6.122936084213223e-19
+        ],
+        "aspect": 1.3696763202725724,
+        "tan": 0.7265425280053609
+      },
+      "pose": {
+        "x": -6561.5,
+        "z": 8006.5,
+        "feet": 12.500000067190394,
+        "onGround": true,
+        "creative": false
+      },
+      "yaw": 1.5707963267948966,
+      "pitch": -0.009999680123400443,
+      "wanted": [
+        "-411,500",
+        "-411,499",
+        "-412,500",
+        "-410,500",
+        "-411,501",
+        "-412,499",
+        "-410,499",
+        "-412,501",
+        "-410,501",
+        "sky:-411,500,0",
+        "sky:-410,500,0",
+        "sky:-411,499,0",
+        "sky:-410,499,0",
+        "-411,498",
+        "-413,500",
+        "-409,500",
+        "-411,502",
+        "-412,498",
+        "-410,498",
+        "-413,499",
+        "-409,499",
+        "-413,501",
+        "-409,501",
+        "-412,502",
+        "-410,502"
+      ],
+      "resident": [
+        "-411,500",
+        "-411,499",
+        "-412,500",
+        "-410,500",
+        "-411,501",
+        "-412,499",
+        "-410,499",
+        "-412,501"
+      ],
+      "pending": [
+        "-410,501",
+        "sky:-411,500,0",
+        "sky:-410,500,0",
+        "sky:-411,499,0",
+        "sky:-410,499,0",
+        "-411,498",
+        "-413,500",
+        "-409,500",
+        "-411,502",
+        "-412,498",
+        "-410,498",
+        "-413,499",
+        "-409,499",
+        "-413,501",
+        "-409,501",
+        "-412,502",
+        "-410,502"
+      ],
+      "drawn": [
+        "-411,500",
+        "-411,499",
+        "-410,500",
+        "-411,501",
+        "-412,499",
+        "-410,499"
+      ],
+      "pack5Drawn": [
+        "-6557,13,8006/pack5:088/0/blackiron-horn"
+      ],
+      "graphics": {
+        "lost": false,
+        "shaderReady": true,
+        "faults": []
+      }
+    },
+    "terrain": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "-410,500"
+      ],
+      "offscreen": [],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0,
+        "pitch": 0
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 24
+    },
+    "progress": {
+      "ready": true,
+      "streak": 4,
+      "duplicate": false
+    }
+  },
+  "wrongFixtureRejected": true,
+  "imageSha256": "a757db31b0a8d740e897da4126d7777d2b3ea5ce2859c38171e239b0bf8f8eb7",
+  "after": {
+    "ownership": [
+      "84994336211e1a394ac6ab09192431e7da46d984551ffd516f049ce04b2dc761",
+      "708a11b0872f3b16571ec9d22b9974f2a1e71192530d184d9f25f165fbbc89ac"
+    ],
+    "imageSha256": "9ec7a006fae8513b52750d0330958a2fb734bd33c30662237d6d80ff292a6496",
+    "ledgerSha256": "77baf97d5bc39ada1e3031acf19cf1f64e39b40b501b697dc8925c4f62fc5b3f",
+    "workdaySha256": "414d9d087c13b6827756f3e11c64b99498a0feb368a3c7248cae6bcdbd982178",
+    "gpuFaults": [],
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71
+    ]
+  },
+  "wallSeconds": 18.392664099999998
+}

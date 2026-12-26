@@ -7118,8 +7118,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
            (pack5Gpu.stats().pendingPages>0&&frame%3===0))
           pack5Gpu.refresh(eye());
         canvas.dataset.pack5MeshVertices=String(
-          pack5Gpu.draw({atPos,atColor,atUv,atMat},terrainPass,setTerrainUniforms));
+          pack5Gpu.draw({atPos,atColor,atUv,atMat,captureWitness:Boolean(civDrawKeys)},terrainPass,setTerrainUniforms));
         const pack5Stats=pack5Gpu.stats();
+        if(civVisualWitnessFrame&&civDrawKeys)civVisualWitnessFrame.pack5Drawn=pack5Gpu.drawWitness?.()??null;
         canvas.dataset.pack5VisibleInstances=String(pack5Stats.instances);
         canvas.dataset.pack5GpuBytes=String(pack5Stats.bytes);
         canvas.dataset.pack5DrawCalls=String(pack5Stats.drawCalls);

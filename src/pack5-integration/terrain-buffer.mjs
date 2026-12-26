@@ -134,7 +134,7 @@ export function createPack5GpuStream(gl,layer,{
   };
   let resident=new Map(),desired=[],pendingPages=0,visibleCandidates=0,
     budgetExcluded=0,oversizedInstances=0,uploadCount=0,uploadFailures=0,lastError='',
-    lastDrawCalls=0,totalUploadedBytes=0,maxUploadedPageBytes=0;
+    lastDrawCalls=0,totalUploadedBytes=0,maxUploadedPageBytes=0,lastDrawWitness=null;
   function choose(eye){
     const max2=maxDistance*maxDistance;
     const nearby=layer.list().filter(includeRecord).map(record=>{
@@ -323,10 +323,10 @@ export function createPack5GpuStream(gl,layer,{
       },0);
       return changed;
     },
-    draw({atPos,atColor,atUv,atMat}){
+    draw({atPos,atColor,atUv,atMat,captureWitness=false}){
       for(const loc of [atPos,atColor,atUv,atMat])
         if(!Number.isInteger(loc)||loc<0)throw Error('Missing Pack 5 terrain attribute');
-      let drawn=0;lastDrawCalls=0;
+      let drawn=0;lastDrawCalls=0;lastDrawWitness=null;const witness=captureWitness?[]:null;
       for(const page of desired){
         const entry=resident.get(page.key);
         if(!entry||entry.signature!==page.signature)continue;
@@ -348,13 +348,14 @@ export function createPack5GpuStream(gl,layer,{
           gl.vertexAttribPointer(atMat,1,gl.FLOAT,false,36,32);
           gl.drawArrays(gl.TRIANGLES,0,entry.count);
         }
-        drawn+=entry.count;lastDrawCalls++;
+        drawn+=entry.count;lastDrawCalls++;if(witness)for(const row of page.items)witness.push(rowKey(row));
       }
-      return drawn;
+      if(witness)lastDrawWitness=witness;return drawn;
     },
+    drawWitness(){return lastDrawWitness?[...lastDrawWitness]:null;},
     invalidate(){
       // Lost WebGL contexts invalidate the old buffers; don't deleteBuffer.
-      resident=new Map();desired=[];pendingPages=0;lastDrawCalls=0;
+      resident=new Map();desired=[];pendingPages=0;lastDrawCalls=0;lastDrawWitness=null;
       retry.clear();partitionMeshes.clear();densePlans.clear();lastError='';
     },
     dispose(){
