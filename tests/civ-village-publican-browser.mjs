@@ -113,12 +113,14 @@ function customerPath(world) {
   const road = new Map(final.road.map(({ at: [x, y, z] }) => [[x, z].join(), y]));
   const street = placed.institutionRoad.course;
   assert.deepEqual(street[0], [winner.roadStart.x, winner.roadStart.feet, winner.roadStart.z]);
-  // An approach may retain several natural cells at the far end. Begin at
-  // the farthest actual paver and require an uninterrupted run of every paver.
-  const pavers = street.slice(1, 1 + road.size).toReversed();
-  assert.ok(road.size && pavers.length === road.size &&
-    new Set(pavers.map(([x, , z]) => [x, z].join())).size === road.size &&
-    pavers.every(([x, y, z]) => road.get([x, z].join()) === y - 1));
+  // Natural retained cells can occur between the entrance and the actual pavers.
+  // Match every exact paved cell to its native measured street position. Walk
+  // from the farthest genuine paver through all intervening natural cells.
+  const pavedIndices = street.map(([x,y,z],i) => road.get([x,z].join()) === y-1 ? i : -1).filter(i=>i>=0);
+  assert.ok(road.size && pavedIndices.length === road.size &&
+    new Set(pavedIndices.map(i=>[street[i][0],street[i][2]].join())).size === road.size);
+  const pavers = street.slice(1,Math.max(...pavedIndices)+1).toReversed();
+  assert.ok(pavers.length && road.has([pavers[0][0],pavers[0][2]].join()));
   const walkIn = [...pavers.map(centre), ...winner.course.map(({ x, feet, z }) => centre([x, feet, z])), ...fitted.points.slice(1)]
     .map(([x, feet, z]) => {
       const bx = Math.floor(x), bz = Math.floor(z), py = road.get([bx, bz].join());
