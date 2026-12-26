@@ -4,6 +4,7 @@ import {terrainHeight} from '../../src/voxel.mjs';
 import {createPlotClearanceCache,scanHearthPlot} from '../../src/civilization/village-plot.mjs';
 import {reviewedGeneralStoreApproachLength} from '../../src/civilization/original-general-store.mjs';
 import assert from 'node:assert/strict';
+import {registeredSettlement,matchesSite} from './reviewed-shop-site.mjs';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {settlementBiomeAt,settlementRegionContains,readSettlementPlotBearing} from '../../src/civilization/site-discovery.mjs';
@@ -287,6 +288,7 @@ export function verifySource(row){
   assert.deepEqual([first.owner,first.version,first.site,first.seed,first.origin,first.dimensions],
     [row.id,row.version,job.scope.site,job.scope.seed,job.origin,row.dimensions]);
   assert.deepEqual([first.site,first.origin],[row.blockedSite,row.blockedOrigin]);
+  if(job.classAtSite!==undefined)assert.equal(job.classAtSite,report.site.classification);
   if(job.turns!==undefined)assert.equal(first.turns,job.turns);
   return {first,contract};
 }
@@ -304,13 +306,14 @@ function boundGeometry(pair,report,contract){
   assert.deepEqual([result.canonicalId,result.sourceVersion,approach.contractSha256,
     approach.placementSha256,approach.companionPavingSha256],
     [g.owner,g.version,hash(contract),g.placementSha256,g.pavingSha256]);
+  const kind=registeredSettlement(g.owner,g.version,hash(contract));
+  assert(matchesSite(report.site,g.seed,kind,g.owner.split(':')[2]),'Wrong native settlement class, region or biome');
   return g;
 }
 
 export function verifyReplacement({pair,report,contract,first,owners,elapsedMs,before}){
   assert(Number.isFinite(elapsedMs)&&elapsedMs>0&&elapsedMs<=90000,'Lot deadline exceeded');
   const g=boundGeometry(pair,report,contract);
-  assert.equal(report.site.classification,'village');
   assert.equal(report.site.waterSamples,0);
   assert.notEqual(g.seed,first.seed,'Original seed');
   assert.deepEqual(report.ownerObservation,owners.stamp,'Inconsistent snapshot pins');
@@ -326,13 +329,13 @@ export function verifyReplacement({pair,report,contract,first,owners,elapsedMs,b
   return {candidate:g,review,elapsedMs,grantsPlacementAuthority:false};
 }
 
-// Order only real dry primary villages. Never retry a failed source/region in this pass.
+// Order dry primary sites of the exact registered class. Never retry a failed source/region in this pass.
 export function orderFreshSites(sites,first,skip=[]){
+  const kind=registeredSettlement(first.owner,first.version),biome=first.owner.split(':')[2];
   const seen=new Set(skip);
   const score=s=>2*(25-s.bearingSamples)+s.maxY-s.minY+s.surfaceMaterials.length*.3;
   return sites.filter(({site,seed})=>{
-    if(!site||seed===first.seed||site.classification!=='village'||site.waterSamples!==0||
-      site.biome!==first.owner.split(':')[2]||seen.has(site.id))return false;
+    if(seed===first.seed||!matchesSite(site,seed,kind,biome)||site.waterSamples!==0||seen.has(site.id))return false;
     seen.add(site.id);
     return true;
   }).sort((a,b)=>score(a.site)-score(b.site));

@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {generalStoreSources} from '../src/civilization/original-general-store.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createPrestigeOwnerIndex,digest,readPinnedOwnerFile} from '../tools/civilization/prestige-owner-claims.mjs';
@@ -106,13 +107,15 @@ test('biome buffer is checked at the receiver shift, including a real narrow edg
   assert(!bufferedBiome(27194,'enchanted-forest',25780,-2058,19,18));
 });
 test('ordered villages skip prior seed, failed site, duplicates, wet sites and other biomes',()=>{
+  const id=x=>'civ:surface-v1:42:'+x+':0';
+  const shop=generalStoreSources.find(s=>s.key==='moonfrost');
   const entry={seed:42,site:{classification:'village',biome:'snow',bearingSamples:25,minY:4,maxY:6,
-    surfaceMaterials:[1],waterSamples:0,id:'site1'}};
+    surfaceMaterials:[1],waterSamples:0,id:id(0)}};
   const update=fields=>({...entry,site:{...entry.site,...fields}});
-  const list=[update({id:'site2',minY:1}),entry,entry,update({id:'site3'}),update({id:'wet',waterSamples:1}),
-    update({id:'forest',biome:'enchanted-forest'}),{...entry,seed:43}];
-  const result=orderFreshSites(list,{owner:'r2:magic-shop:snow:small:01',seed:43},['site3']);
-  assert.deepEqual(result.map(r=>r.site.id),['site1','site2']);
+  const list=[update({id:id(1),minY:1}),entry,entry,update({id:id(2)}),update({id:id(4),waterSamples:1}),
+    update({id:id(5),biome:'enchanted-forest'}),{...entry,seed:43}];
+  const result=orderFreshSites(list,{owner:shop.canonicalId,version:shop.sourceVersion,seed:43},[id(2)]);
+  assert.deepEqual(result.map(r=>r.site.id),[id(0),id(1)]);
 });
 test('a spent scouting budget cannot launch a new native attempt',()=>{
   const {contract}=verifySource(source(candidates[0]));

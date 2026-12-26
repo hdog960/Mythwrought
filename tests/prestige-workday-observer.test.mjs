@@ -122,6 +122,22 @@ test('drain captures a transient owner loss between two healthy reads, including
   }finally{for(const [k,v] of original)if(v===undefined)delete globalThis[k];else globalThis[k]=v;}
 });
 
+test('player loss and confirmed recovery refuse before seat drift, motion or cycle credit',()=>{
+  for(const condition of ['drop','respawn','drift']){
+    const {sample,read}=setup(),s=sample(2,.1);
+    assert.equal(read(sample(),0).phase,'rest');
+    s.p.x=s.p.z=.5;
+    if(condition==='drop')s.health=4;
+    if(condition==='respawn')s.incident={reason:'player-respawn',loss:{health:4}};
+    const expected={drop:'player-health-loss',respawn:'player-respawn',drift:'observer-left-seat'};
+    assert.equal(read(s,100).reason,expected[condition]);
+  }
+  const {sample,read}=setup();
+  assert.equal(read({...sample(),health:4},0,null).reason,'player-low-health');
+  const control=setup();
+  assert.equal(control.states.map(row=>control.read(row,row.now)).at(-1).phase,'observed');
+});
+
 function harness(rows){
   const stream={drain:()=>{assert(rows.length,'unexpected replay');return rows.shift();},
     stop(){},evaluate:async function(fn){return fn(this);},dispose:async()=>{}};

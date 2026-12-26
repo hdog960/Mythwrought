@@ -1,6 +1,6 @@
-// One real shopkeeper's or bookseller's day at a registered small shop, in a detached build that its owner has already prepared.
+// One real shopkeeper's or bookseller's day at a registered shop, in a detached build that its owner has already prepared.
 //   CHROMIUM_EXECUTABLE_PATH=... node tests/civ-reviewed-general-store-browser.mjs MANIFEST_SHA256 PAIR NATIVE_REPORT NEW_OUTPUT [--preflight]
-// Run it from the root of that build. It must already carry a Village row for the store under its pinned placement contract, and the pair must already
+// Run it from the root of that build. It must already carry its registered settlement row for the store under its pinned placement contract, and the pair must already
 // hold the signed placement and road. This runner adds neither: when one is missing it stops before opening a browser.
 // The customer walks in from the paved road and trades with the clerk (buy, sell, buy), steps aside while the clerk finishes the next workday, and finds the
 // shelf restocked once. After the normal Settings Save the server stops, and a separate offline browser start must recover the same clerk and records.
@@ -14,6 +14,7 @@ import { createServer } from 'node:http';
 import { extname, resolve } from 'node:path';
 import { originalShopWares } from '../src/civilization/original-shop-wares.mjs';
 import { openOrdinaryDesertProduction } from '../src/civilization/ordinary-desert-production.mjs';
+import { registeredSettlement, matchesSite } from '../tools/civilization/reviewed-shop-site.mjs';
 import { generalStoreSources, prepareReviewedGeneralStore, reviewedShopCategory } from '../src/civilization/original-general-store.mjs';
 import { draftVillagePlacementStorage } from '../src/civilization/placement-save-repair.mjs';
 import { consecutiveVillageRoadStages, openVillagePlacementStage, villagePlacementStageScope } from '../src/civilization/placement-stage.mjs';
@@ -25,6 +26,7 @@ import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-sto
 import { collides } from '../src/voxel.mjs';
 import { physicalRegionAt } from '../src/world-height.mjs';
 import { customerCourse, storageStands, storefrontRows, verifyReviewedGeneralStoreJob } from '../tools/civilization/reviewed-general-store.mjs';
+import { approachRisk, selectRetreat, trackShopPlayer } from '../tools/civilization/shop-survival.mjs';
 import { walkStockStopBatch } from './helpers/aetherwilds-stock-walk.mjs';
 import { readOrdinaryPlacementReceipts, readOrdinaryServiceLedger } from './helpers/civ-ordinary-service-ledger.mjs';
 import { readDocumentHistory, retireSavedTab, startColdCustody } from './helpers/civ-prestige-cold-custody.mjs';
@@ -48,13 +50,16 @@ assert.ok(source && placed.plots.length === 1 && plot.turns === 0, 'The pair doe
 const nativeBytes = await readFile(nativePath), native = JSON.parse(nativeBytes), accepted = native.results.find(row => row.canonicalId === plot.canonicalId)?.accepted;
 assert.deepEqual([native.saveUnchanged, native.site.id, accepted?.origin, accepted?.stageSha256, accepted?.pavedStageSha256],
   [true, scope.site, plot.origin, sha(placement), sha(paving)], 'The native report describes a different placement');
+const classification = registeredSettlement(plot.canonicalId, plot.sourceVersion, source.placementSha256);
+assert.ok(matchesSite(native.site, scope.seed, classification, source.biome), 'Wrong native settlement class, region or biome');
+assert.deepEqual([native.seed, native.generator, accepted.turns], [scope.seed, scope.generator, plot.turns]);
 const root = new URL('http://localhost/assets/civilization/');
 const { catalog } = await openOrdinaryDesertProduction({ assets: root, fetcher: async url =>
   new Response(await readFile('assets/civilization/' + new URL(url).pathname.slice(root.pathname.length))) });
 const entry = catalog.get(plot.canonicalId);
-assert.ok(entry?.sourceVersion === plot.sourceVersion && entry.settlements?.includes('village') && sha(entry.placement) === source.placementSha256,
-  "Blocked: this build's own catalog carries no Village row for this store under its pinned contract");
-const blueprint = await catalog.loadBlueprint(plot.canonicalId, { settlement: 'village', version: plot.sourceVersion });
+assert.ok(entry?.sourceVersion === plot.sourceVersion && entry.settlements?.includes(classification) && sha(entry.placement) === source.placementSha256,
+  "This build has no registered " + classification + " catalog row for this pinned store");
+const blueprint = await catalog.loadBlueprint(plot.canonicalId, { settlement: classification, version: plot.sourceVersion });
 const { role } = await prepareReviewedGeneralStore(blueprint, plot.sourceVersion), ware = originalShopWares.find(row => row.policy === source.stockPolicyRevision).item;
 
 // 2. What must physically stand there, and the real way in.
@@ -126,7 +131,7 @@ for (let reach = 8; reach <= 15; reach++) for (let side = -6; side <= 6; side++)
 front.sort((a, b) => b.score - a.score);
 assert.ok(front[0]?.clear >= 5, 'No clear standing view of the shop front');
 if (mode) {
-  console.log(JSON.stringify({ ready: true, aside, routeOwners: shiftPlan.owners, bodyProtected: shiftPlan.protectedKeys, scope, plot, ware: ware.id, counter, station, workerId, walkIn: walkIn.length, front: front[0], regions: regions.length, pairSha256: sha(pairBytes), manifestSha256, installed: false }));
+  console.log(JSON.stringify({ ready: true, classification, aside, routeOwners: shiftPlan.owners, bodyProtected: shiftPlan.protectedKeys, scope, plot, ware: ware.id, counter, station, workerId, walkIn: walkIn.length, front: front[0], regions: regions.length, pairSha256: sha(pairBytes), manifestSha256, installed: false }));
   process.exit(0);
 }
 
@@ -136,7 +141,7 @@ await mkdir(out('.'));
 const server = createServer(async (request, response) => {
   try {
     const { pathname } = new URL(request.url, 'http://localhost');
-    if (pathname === '/preboot') return response.writeHead(200, { 'content-type': 'text/html' }).end('<!doctype html><title>Village shop job</title>');
+    if (pathname === '/preboot') return response.writeHead(200, { 'content-type': 'text/html' }).end('<!doctype html><title>Shop job</title>');
     const name = '.' + pathname, body = await readFile(pathname === '/' ? 'index.html' : name);
     assert.ok(Object.hasOwn(assets, name) && sha(body) === assets[name]);
     response.writeHead(200, { 'content-type': pathname === '/' ? 'text/html' : types[extname(name)] ?? 'application/octet-stream', 'cache-control': 'no-store' }).end(body);
@@ -147,7 +152,23 @@ const origin = 'http://127.0.0.1:' + server.address().port, profile = out('profi
 const { chromium } = createRequire(import.meta.url)('playwright'), custody = await startColdCustody(profile, origin);
 const report = { scope, plot, pairSha256: sha(pairBytes), manifestSha256, reportPin: sha(nativeBytes), candidateOnly: true, verified: false, installed: false, admitted: false, errors: [], steps: [], trades: [], refills: [] };
 const step = message => { report.steps.push({ message, seconds: Math.round(performance.now() - started) / 1000 }); console.log(report.steps.at(-1).seconds + 's ' + message); };
-let context, page, ledger, workday;
+let context, page, ledger, workday, player, retreat = shiftPlan;
+async function checkPlayer(stops, choose = false) {
+  const { incident, roster } = await player.evaluate((p, checkRoute) => ({
+    incident: p.read().incident, roster: checkRoute && window.__mythwroughtTest.mobRoster()
+  }), choose || Boolean(stops));
+  const choice = choose && !incident ? selectRetreat(shiftPlan, roster) : null;
+  if (choice?.plan) {
+    retreat = choice.plan;
+    if (choice.avoided) (report.retreatChoices ??= []).push({ avoided: choice.avoided, aside: retreat.aside });
+    return;
+  }
+  const hazard = incident ?? choice?.risk ?? (stops && approachRisk(roster, stops));
+  if (hazard) {
+    report.playerRefusal = hazard;
+    throw Error(hazard.reason);
+  }
+}
 const wait = (test, argument, timeout = 300000) => page.waitForFunction(test, argument, { timeout, polling: 100 }).then(handle => handle.jsonValue());
 
 async function launch(label) {
@@ -168,6 +189,7 @@ async function enterWorld(cold = false) {
     if (cold && world && (world.seed !== seed || world.generator !== generator)) throw Error('cold-world-changed');
     return world?.seed === seed && world.generator === generator && game.ordinarySettlementStatus().saveLease;
   }, { ...scope, cold }, cold ? coldLimit : undefined);
+  player = await page.evaluateHandle(trackShopPlayer);
   if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
   return until;
 }
@@ -197,14 +219,16 @@ async function held() {
     owners: { base: sha(base(read.banks.base[0])), ...Object.fromEntries(Object.entries(read.banks).filter(([owner]) => owner !== 'base' && !unused.includes(owner)).map(([owner, bytes]) => [owner, sha(bytes)])) } } };
 }
 /** The clerk serving a grounded customer at the authored counter. */
-const watch = options => observeWorkday(page, { scope, plan: shiftPlan, ...options, log: event => {
+const watch = options => observeWorkday(page, { scope, player, plan: shiftPlan, ...options, log: event => {
   (report.shiftObservations ??= []).push(event);
   console.log(JSON.stringify(event));
 }});
 const serving = cycles => watch({cycles});
 const clerk = () => page.evaluate(([job, site]) => window.__mythwroughtTest.ordinaryVillageWorkday(job, site), [role.occupation, scope.site]);
 const walk = async (stops, pitch = 0) => {
-  const result = await walkStockStopBatch(page, stops, pitch);
+  await checkPlayer(stops);
+  const result = await walkStockStopBatch(page, stops, pitch, null, false, player);
+  await checkPlayer();
   assert.ok(!result.blocked, 'The customer could not walk on: ' + JSON.stringify(result.blocked));
   return result;
 };
@@ -217,11 +241,12 @@ async function drawn(target, name, limit, needed = []) {
   try {
     let n = 0, previous = -1, seen;
     for (const until = Date.now() + limit; Date.now() < until && n < 4; await page.waitForTimeout(90)) {
-      const { frame, state } = await page.evaluate(regions => {
+      const { frame, state, incident } = await page.evaluate(({regions, guard}) => {
         const game = window.__mythwroughtTest, frame = game.civVisualWitnessFrame(), { chunks, pending } = game.snapshot();
-        return { frame, state: { missing: regions.filter(key => !chunks.includes(key)), pending: regions.filter(key => pending.includes(key)), faults: game.gpuUploadFaults(), pose: game.m5ObservedPose(),
+        return { frame, incident: guard.read().incident, state: { missing: regions.filter(key => !chunks.includes(key)), pending: regions.filter(key => pending.includes(key)), faults: game.gpuUploadFaults(), pose: game.m5ObservedPose(),
           pack5Pending: Number(document.getElementById('scene').dataset.pack5PendingPages) } };
-      }, needed);
+      }, {regions: needed, guard: player});
+      if (incident) throw Error(incident.reason);
       if (!frame || frame.frame === previous) continue;
       previous = frame.frame;
       const view = visualFrameHandoff(rows, frame, { target }), ready = view.ready && !state.missing.length && !state.pending.length && !state.faults.length && state.pack5Pending === 0;
@@ -245,6 +270,7 @@ async function trade(side, units) {
   await offer.getByRole('button', { name: 'Review offer', exact: true }).tap();
   await panel().getByText(units + ' coins — confirm to trade.', { exact: true }).waitFor({ timeout: 20000 });
   const quote = await panel().innerText();
+  await checkPlayer(null, true);
   await panel().getByRole('button', { name: 'Confirm trade', exact: true }).tap();
   await panel().getByText('Trade confirmed.', { exact: true }).waitFor({ timeout: 20000 });
   ledger = await readOrdinaryServiceLedger(page, scope);
@@ -255,7 +281,12 @@ async function trade(side, units) {
 async function shopFront() {
   const [view] = front;
   await page.evaluate(([x, y, z]) => window.__mythwroughtTest.teleportCave(x, y, z), view.at);
-  await wait(([x, feet, z]) => { const p = window.__mythwroughtTest.m5ObservedPose(); return p.onGround && !p.creative && Math.hypot(p.x - x - .5, p.z - z - .5) < .12 && Math.abs(p.feet - feet) < .03; }, view.at);
+  await wait(({ at: [x, feet, z], guard }) => {
+    const incident = guard.read().incident;
+    if (incident) throw Error(incident.reason);
+    const p = window.__mythwroughtTest.m5ObservedPose();
+    return p.onGround && !p.creative && Math.hypot(p.x - x - .5, p.z - z - .5) < .12 && Math.abs(p.feet - feet) < .03;
+  }, { at: view.at, guard: player });
   report.frontage = { candidate: view, target, required: regions, ...await drawn(target, 'front.png', 120000, regions) };
   assert.ok(report.frontage.witness?.n >= 4, 'The shop front never finished drawing: ' + JSON.stringify(report.frontage.witness));
 }
@@ -267,13 +298,14 @@ try {
   await page.evaluate(() => navigator.serviceWorker.register('/sw-m5.js', { scope: '/', updateViaCache: 'none' }).then(() => undefined));
   await wait(() => navigator.serviceWorker.controller?.state === 'activated');
   assert.ok(await recoverScopedSettlementFixture(page, { identity: scope, placement, paving, expected: [sha(placement), sha(paving)],
-    name: describeProceduralSettlement({ id: scope.site, classification: 'village', biome: source.biome }).name }));
+    name: describeProceduralSettlement({ id: scope.site, classification, biome: source.biome }).name }));
   await enterWorld();
   const warmHeld = await held();
   Object.assign(report, { held: warmHeld.held, storageWarm: warmHeld.storage });
   step('exact sealed store, paved street and saved owners opened by the installed game');
   await shopFront();
   step('the whole shop front drew from a standing place outside');
+  await checkPlayer();
   const [x, feet, z] = outside[0];
   await page.evaluate(([x, y, z]) => window.__mythwroughtTest.teleportCave(x, y, z), [x, feet, z]);
   await wait(() => { const p = window.__mythwroughtTest.m5ObservedPose(); return p.onGround && !p.creative; });
@@ -298,11 +330,13 @@ try {
   assert.deepEqual([cursor.id, cursor.placement, cursor.movement.completedCycles, sha(ledger)],
     [workerId, sha(placement), priorCycle, report.trades.at(-1).ledgerSha256]);
   report.paidPrefix = {priorCycle, ledgerSha256:sha(ledger), workdaySha256:sha(priorWorkday)};
-  report.shiftPlan = shiftPlan;
+  await checkPlayer(null, true);
+  report.shiftPlan = retreat;
   report.restockMovement = {};
-  report.restockMovement.off = await watch({before: report.trades.at(-1).worker,
+  report.restockMovement.off = await watch({plan: retreat, before: report.trades.at(-1).worker,
     move: async (kind, stops) => {
-      const result = await walkStockStopBatch(page, stops.map(centre), 0, 16000);
+      await checkPlayer(stops.map(centre));
+      const result = await walkStockStopBatch(page, stops.map(centre), 0, 16000, false, player);
       report.restockMovement[kind] = result;
       assert.ok(!result.blocked && result.completed.length === 2, 'Blocked observation walk');
     }});
@@ -311,7 +345,7 @@ try {
   assert.equal(saveFingerprint(next.payload), next.checksum);
   assert.deepEqual([movement.id, movement.placement, movement.movement.completedCycles],
     [workerId, sha(placement), priorCycle + 1]);
-  report.restockMovement.back = await walk([centre(aside[0]), centre(counter)]);
+  report.restockMovement.back = await walk([centre(retreat.aside[0]), centre(counter)]);
   const returned = await serving(priorCycle + 1);
   assert.equal(returned.w.actor.id, report.trades.at(-1).worker.actor.id);
   assert.equal(returned.w.completedCycles, priorCycle + 1);
@@ -330,6 +364,7 @@ try {
 
   await page.locator('#menu').tap();
   if (await page.locator('#advancedMenu').getAttribute('open') === null) await page.locator('#advancedMenu summary').first().tap();
+  await checkPlayer();
   await page.locator('#save').tap();
   report.saved = await wait(() => { const text = document.querySelector('#status')?.textContent; return text === 'World edits verified and saved' && text; }, undefined, 60000);
   assert.deepEqual(await held(), warmHeld);
@@ -338,9 +373,10 @@ try {
   Object.assign(report.warm, { ledgerSha256: sha(ledger), workdaySha256: [sha(workday)] });
   await writeFile(out('ledger.json'), ledger);
   await writeFile(out('workdays.json'), JSON.stringify([workday]));
+  await checkPlayer();
   await retireSavedTab(page, origin);
   await context.close();
-  context = undefined;
+  player = context = undefined;
   await custody.closed('warm');
   report.warm.closedMs = Date.now();
   step('the normal Settings Save kept the paid and restocked records');
@@ -367,6 +403,7 @@ try {
   report.coldCounterSha256 = await picture('cold-counter.png', [station[0], station[1] + 1.4, station[2]]);
   assert.equal(await readOrdinaryServiceLedger(page, scope), ledger);
   const { glError, contextLost } = await page.evaluate(() => window.__mythwroughtTest.mobAcceptanceSnapshot());
+  await checkPlayer();
   Object.assign(report.cold, { ledgerSha256: sha(ledger), workdaySha256: [sha(workday)], glError, contextLost });
   await retireSavedTab(page, origin);
   await context.close();
@@ -378,6 +415,11 @@ try {
 } catch (error) {
   report.failure = String(error?.stack ?? error);
   if (error.diagnostic) report.workdayRefusal = error.diagnostic;
+  report.playerRefusal ??= error.diagnostic?.last?.incident ?? await player?.evaluate(p => p.read().incident).catch(() => undefined);
+  if (report.playerRefusal) {
+    report.freshSiteRequired = { owner: plot.canonicalId, version: plot.sourceVersion, skip: [scope.site] };
+    console.error(JSON.stringify({ playerRefusal: report.playerRefusal, freshSiteRequired: report.freshSiteRequired }));
+  }
   if (report.paidPrefix && !report.refills.length && custody.data.launches.length === 1 && context) {
     // Keep a refused warm profile for the stock retained-site reader. Do not perform a Save here.
     try {
@@ -408,7 +450,7 @@ const store = new Map(files.map(bytes => [sha(bytes), bytes])), pin = name => sh
 const evidence = artifactSha256 => ({ artifactSha256 }), artifact = { site: scope.site, pairSha256: sha(pairBytes), ledgerSha256: pin('ledger'), workdaysSha256: pin('workdays'), coldAuditSha256: pin('coldAudit'),
   frontSha256: pin('front'), counterSha256: pin('counter'), coldCounterSha256: pin('coldCounter') };
 await verifyReviewedGeneralStoreJob({ canonicalId: plot.canonicalId, sourceVersion: plot.sourceVersion, artifact, readArtifact: key => store.get(key),
-  site: { scope: { ...scope, classification: 'village', biome: source.biome, turns: 0, placementAuthority: 'ordinary', servicePath: 'ordinary', origin: plot.origin,
+  site: { scope: { ...scope, classification, biome: source.biome, turns: 0, placementAuthority: 'ordinary', servicePath: 'ordinary', origin: plot.origin,
     placementSha256: sha(placement), pavingSha256: sha(paving), runtimeDependenciesSha256: manifestSha256 },
   evidence: { bearing: evidence(sha(nativeBytes)), road: evidence(sha(nativeBytes)), gameplay: evidence(pin('report')), settingsSave: evidence(pin('report')), offlineRecovery: evidence(pin('report')) } } });
 const receipt = { schema: 'mythwrought.verified-' + reviewedShopCategory(source) + '-job-site.v1', source: plot.canonicalId, version: plot.sourceVersion, contract: source.placementSha256, role: role.occupation, ware: ware.id, scope,

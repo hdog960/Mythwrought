@@ -169,7 +169,7 @@ function progress(route,position) {
 
 // Installed by Playwright before releasing the counter. No game hooks are replaced.
 // Drain every animation-frame observation, including those during a stock walk.
-export function watchFrames({site,job,owners,cold}) {
+export function watchFrames({site,job,owners,cold,player}) {
   const t=window.__mythwroughtTest, scene=document.getElementById('scene');
   const keys=owners.map(o=>o.key), cells=owners.map(o=>o.cell);
   const queue=[];
@@ -186,7 +186,7 @@ export function watchFrames({site,job,owners,cold}) {
       health={health:m.health,elapsed:m.elapsed,glError:m.glError,lost:m.contextLost};
       lastCheck=now;
     }
-    return {now,frame:Number(scene.dataset.renderedFrames),...health,
+    return {now,frame:Number(scene.dataset.renderedFrames),...health,...player?.read(),
       p:t.m5ObservedPose(),w,site:a.site,
       registered:a.citizens.includes(site+':'+job),available:a.tradeAvailable,
       ...(cold&&{writer,citizens:a.citizens,pack5Ready:status.pack5Ready,
@@ -216,6 +216,7 @@ function coldStart(scope,id,cycles) {
   let active=false,first,previous,actorId;
   return (s,ms)=>{
     const {site,w,p,writer,world,citizens}=s;
+    if(s.incident)return s.incident.reason;
     if(s.lease!==true||world?.seed!==scope.seed||world.generator!==scope.generator||
        p?.seed!==scope.seed||p.creative!==false)return 'owner-or-lease-changed';
     if(s.glError!==0||s.lost!==false||s.graphics?.lost!==false||s.graphics.shaderReady!==true||
@@ -259,6 +260,9 @@ export function workdayMonitor(scope,plan,before,cycles) {
     const missing=owners.filter((o,i)=>!live?.[i]?.resident||!s.chunks?.includes(o.key)).map(o=>o.key);
     const result={ms,missing,...s};
     const stop=reason=>({...result,reason});
+    if(s.incident)return stop(s.incident.reason);
+    if(last&&s.health<last.health)return stop('player-health-loss');
+    if(s.health>0&&s.health<50)return stop('player-low-health');
     if(s.site?.site!==scope.site||s.site.seed!==scope.seed||s.site.generator!==scope.generator||
        p?.seed!==scope.seed||s.lease!==true||!s.registered||w?.id!==id||w.registrationRevision!==1||
        w.placementRevision!==1)return stop('owner-or-lease-changed');
@@ -332,7 +336,7 @@ export function relocation(plan,status) {
   return other;
 }
 
-export async function observeWorkday(page,{scope,plan,before,cycles,cold=false,coldUntil=Infinity,move,deadline=Infinity,log=console.log}) {
+export async function observeWorkday(page,{scope,plan,player,before,cycles,cold=false,coldUntil=Infinity,move,deadline=Infinity,log=console.log}) {
   const serving=cycles!==undefined, check=workdayMonitor(scope,plan,before,cycles);
   if(cold&&(!serving||before||move))throw Error('invalid-cold-stage');
   const startup=cold&&coldStart(scope,scope.site+':'+plan.job,cycles);
@@ -357,12 +361,11 @@ export async function observeWorkday(page,{scope,plan,before,cycles,cold=false,c
   try{
     if(!(budget>0))throw Error('stage-deadline');
     if(waiting&&!(readyBudget>0))throw Error('cold-start-timeout');
-    stream=await bounded(page.evaluateHandle(watchFrames,{job:plan.job,site:scope.site,owners:plan.owners,cold}));
+    stream=await bounded(page.evaluateHandle(watchFrames,{job:plan.job,site:scope.site,owners:plan.owners,cold,player}));
     let depart=!serving,arrived=false;
     while(remaining()>0){
       const walking=Boolean(motion), rows=await bounded(stream.evaluate(h=>h.drain()));
       if(remaining()<=0)break;
-      if(walkError)throw walkError;
       for(const [i,s] of rows.entries()){
         began??=s.now;
         const at=serving?undefined:depart||walking||(!arrived&&i<rows.length-1)?null:seat;
@@ -383,6 +386,7 @@ export async function observeWorkday(page,{scope,plan,before,cycles,cold=false,c
         const state=last.phase+' '+last.w?.intent;
         if(last.ms>=next||state!==previous){log(last);next=last.ms+5000;previous=state;}
       }
+      if(walkError)throw walkError;
       if(last.phase==='observed'){
         const {p,w,available}=last;
         return serving?{p,w}:{p,w,available};
