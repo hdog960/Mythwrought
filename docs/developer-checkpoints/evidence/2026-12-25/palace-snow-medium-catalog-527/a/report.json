@@ -1,0 +1,763 @@
+{
+  "schema": "mythwrought.palace-public-access.v1",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:6:-7",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r4:castle-palace:snow:medium:01",
+    "sourceVersion": "3d02cd4e12531ce2bc9c21c118de97450f4a7230b3c1b0629c646b1de394052f",
+    "origin": [
+      4968,
+      10,
+      -5133
+    ],
+    "turns": 0
+  },
+  "record": {
+    "slot": "roadmap-4a/castle-palace/snow/medium/1",
+    "canonicalId": "r4:castle-palace:snow:medium:01",
+    "sourcePath": "src/building-pool/roadmap-4/m1-blueprints.mjs",
+    "sourceRef": null,
+    "sourceBlob": "14ecb6fcfbe5cfeea97976670d14afb93bc6fe45",
+    "sourceExport": "buildM1",
+    "sourceSelection": "args",
+    "sourceArguments": [
+      "castle-palace",
+      "snow",
+      "medium"
+    ],
+    "title": null,
+    "dimensions": [
+      35,
+      20,
+      31
+    ],
+    "placements": 4330,
+    "navigation": 1111,
+    "rooms": 3,
+    "version": "3d02cd4e12531ce2bc9c21c118de97450f4a7230b3c1b0629c646b1de394052f"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "site": {
+    "id": "civ:surface-v1:1417612859:6:-7",
+    "classification": "village",
+    "biome": "snow",
+    "center": [
+      4994,
+      11,
+      -5086
+    ],
+    "radius": 16,
+    "minY": 7,
+    "maxY": 10,
+    "bearingSamples": 23,
+    "surfaceMaterials": [
+      276
+    ],
+    "waterSamples": 0
+  },
+  "role": {
+    "kind": "passive-public-access",
+    "worker": false,
+    "priceCoins": null,
+    "rooms": [
+      "receiving-hall",
+      "great-chamber",
+      "east-wing"
+    ],
+    "fixtures": [],
+    "gate": [
+      4985,
+      11,
+      -5127
+    ]
+  },
+  "pairSha256": "7db14dedb8ea019484c298bd9bccaf349d71409234a2b5f40e06b182b71f68ab",
+  "nativeReportSha256": "b1e89ae533e954a2bd83b4339d2e658cdd415ca00d0157fea8124ae466471c4a",
+  "manifestSha256": "85791b69d6c14f0fc86fc4ee6340f4eacb395f00ea3b66e3f5c1472cc1f11892",
+  "runnerSha256": "a8d577b62e5f68a4621302e320cb3d34faf29c40ca5d57c7fce35426da4e2d42",
+  "contractSha256": "a60e69c61ca0b965c4c0aec6885135dc1df69c06925a30866b0a8066f7d36adc",
+  "expected": [
+    "f8014d54bd47d64819bdd974451bd4c4fed22c75937be2807970bed8cbde8415",
+    "39604be462e002ebed08d2b7d7d965ca560168c071687055ee32449c3d636dea"
+  ],
+  "beforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+  "expectedBanks": {
+    "base": "ab1195ca6533f27509215d22dd65b5115c9c2d0695e6778f606989a68dd57030",
+    "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+    "pack2": "89d2f4e9dbb3fed9158229c74aa4294a3081bf9737db3c81fdbd5034ae4a3631",
+    "manual14": "ffed2d1540a0cf4f3fa1b7c80354ed57b614e53f0a4b2c2cf325628b56874103",
+    "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+    "pack3": "43bda7548c60c981dd2e87532cbd3a00b3275ba72184b1edfff88e48e8cc7bcf"
+  },
+  "browserDependency": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "errors": [],
+  "elapsed": {
+    "installed": 11056,
+    "warm": 16979,
+    "road": 17270,
+    "occupancy": 17634,
+    "exterior": 20212,
+    "interior": 21797,
+    "returned": 22548,
+    "saved": 25302,
+    "cold": 35760
+  },
+  "admitted": false,
+  "verified": true,
+  "browserCustody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:62812",
+    "profileAbsentMs": 1798257711310,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798257711757,
+        "requests": [
+          {
+            "requestId": "F3BB086FE577F9BCF9C1BD6E6B12EB8A",
+            "method": "GET",
+            "url": "http://127.0.0.1:62812/preboot",
+            "ms": 1798257711771
+          },
+          {
+            "requestId": "51BF31A857CAD68F6EE2ACE8D48694CE",
+            "method": "GET",
+            "url": "http://127.0.0.1:62812/?alpha-preview",
+            "ms": 1798257722367
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "F3BB086FE577F9BCF9C1BD6E6B12EB8A",
+            "url": "http://127.0.0.1:62812/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798257711776
+          },
+          {
+            "requestId": "51BF31A857CAD68F6EE2ACE8D48694CE",
+            "url": "http://127.0.0.1:62812/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798257722369
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:62812/preboot",
+            "ms": 1798257711780
+          },
+          {
+            "url": "http://127.0.0.1:62812/?alpha-preview",
+            "ms": 1798257722371
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:62812/preboot",
+            "ms": 1798257711762
+          },
+          {
+            "url": "http://127.0.0.1:62812/?alpha-preview",
+            "ms": 1798257722362
+          }
+        ],
+        "closedMs": 1798257736591,
+        "sessions": [
+          {
+            "name": "Session_13442731314084192",
+            "bytes": 12289,
+            "sha256": "62d36b41dba430d6b23d11e2c72b0a0b64a9c7db652fdf45af3bf01e197841f5",
+            "createdMs": 1798257714084.151,
+            "modifiedMs": 1798257736363.8716,
+            "visits": [
+              "http://127.0.0.1:62812/preboot",
+              "http://127.0.0.1:62812/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798257737076,
+        "requests": [
+          {
+            "requestId": "366DA983EED484B97121D5A412E858C6",
+            "method": "GET",
+            "url": "http://127.0.0.1:62812/?alpha-preview",
+            "ms": 1798257737085
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "366DA983EED484B97121D5A412E858C6",
+            "url": "http://127.0.0.1:62812/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798257737102
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:62812/?alpha-preview",
+            "ms": 1798257737104
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:62812/?alpha-preview",
+            "ms": 1798257737080
+          }
+        ],
+        "closedMs": 1798257747047,
+        "sessions": [
+          {
+            "name": "Session_13442731314084192",
+            "bytes": 12289,
+            "sha256": "62d36b41dba430d6b23d11e2c72b0a0b64a9c7db652fdf45af3bf01e197841f5",
+            "createdMs": 1798257714084.151,
+            "modifiedMs": 1798257736363.8716,
+            "visits": [
+              "http://127.0.0.1:62812/preboot",
+              "http://127.0.0.1:62812/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442731339431742",
+            "bytes": 9623,
+            "sha256": "f890e0669081eea6d91dfc1832b9a1fb8ba3f77fcca0cb23b8f87d5c9ca388fb",
+            "createdMs": 1798257739431.1057,
+            "modifiedMs": 1798257746057.1133,
+            "visits": [
+              "http://127.0.0.1:62812/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "7ee31041b5030b4412a863a73df1f9d384d4048e8d2410fcd359c2ab4ad5ea93"
+      }
+    ]
+  },
+  "worker": {
+    "release": "20261226-alpha-desert-medium-palace-catalog-a",
+    "count": 1950
+  },
+  "renderPreset": "economy",
+  "warmBoot": {
+    "offline": true,
+    "fromServiceWorker": true,
+    "documentSha256": "1f0a7c8108ed9fc8ed1d35653a656271e8b1bc2f042eb28ae9ee945538e495fc",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  },
+  "before": {
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "expected": [
+      "f8014d54bd47d64819bdd974451bd4c4fed22c75937be2807970bed8cbde8415",
+      "39604be462e002ebed08d2b7d7d965ca560168c071687055ee32449c3d636dea"
+    ],
+    "name": "Winterbrook",
+    "roads": [
+      "4984,9,-5138",
+      "4983,9,-5138",
+      "4982,9,-5138"
+    ],
+    "blocks": [
+      71,
+      71,
+      71
+    ],
+    "faults": [],
+    "features": [],
+    "banks": {
+      "base": "ab1195ca6533f27509215d22dd65b5115c9c2d0695e6778f606989a68dd57030",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "89d2f4e9dbb3fed9158229c74aa4294a3081bf9737db3c81fdbd5034ae4a3631",
+      "manual14": "ffed2d1540a0cf4f3fa1b7c80354ed57b614e53f0a4b2c2cf325628b56874103",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "43bda7548c60c981dd2e87532cbd3a00b3275ba72184b1edfff88e48e8cc7bcf"
+    }
+  },
+  "road": [
+    4984.5,
+    9.929990023777952,
+    -5137.5
+  ],
+  "roadConnector": [],
+  "sourceCells": {
+    "count": 4330,
+    "roof": 943,
+    "failures": [],
+    "ok": true,
+    "idsSha256": "178f2e344277b477d8f4da90bed6dce24c0708563bf9cc71733fc554b76fe222"
+  },
+  "exteriorApproach": [],
+  "exterior": {
+    "sha256": "fade5979874935a6476079a1b8959fc1a1e2c0880aa0990fbd5cfd309d5fd8e7",
+    "witness": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "310,-320",
+        "310,-321",
+        "311,-320",
+        "311,-321",
+        "312,-320",
+        "312,-321",
+        "sky:310,-320,0",
+        "sky:310,-321,0",
+        "sky:311,-320,0",
+        "sky:311,-321,0",
+        "sky:312,-320,0",
+        "sky:312,-321,0"
+      ],
+      "offscreen": [],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0,
+        "pitch": 5.551115123125783e-17
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 98,
+      "pose": {
+        "x": 4984.5,
+        "z": -5137.5,
+        "feet": 9.929990023777952,
+        "onGround": true,
+        "creative": false
+      },
+      "camera": {
+        "eye": [
+          4984.5,
+          11.479990023777953,
+          -5137.5
+        ],
+        "forward": [
+          0.08733026288512521,
+          0.2637382651391722,
+          0.9606328917363774
+        ],
+        "right": [
+          -0.9958932064677039,
+          0,
+          0.09053574604251853
+        ],
+        "up": [
+          -0.023877740594334514,
+          0.9645942812920776,
+          -0.26265514653767963
+        ],
+        "aspect": 1.3651685393258426,
+        "tan": 0.7265425280053609
+      },
+      "drawn": [
+        "311,-322",
+        "310,-322",
+        "312,-322",
+        "311,-321",
+        "310,-323",
+        "312,-323",
+        "310,-321",
+        "312,-321",
+        "313,-322",
+        "311,-320",
+        "310,-320",
+        "312,-320",
+        "sky:311,-321,0",
+        "sky:310,-321,0",
+        "sky:312,-321,0",
+        "sky:311,-320,0",
+        "sky:310,-320,0",
+        "sky:312,-320,0"
+      ]
+    }
+  },
+  "gateStart": [
+    4985.5,
+    11.001535642,
+    -5127.5
+  ],
+  "forward": [
+    {
+      "point": [
+        4985.5,
+        11,
+        -5126.5
+      ],
+      "reached": {
+        "x": 4985.5,
+        "z": -5126.554959802934,
+        "feet": 11.001535642,
+        "yaw": 0,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        4985.5,
+        11,
+        -5125.5
+      ],
+      "reached": {
+        "x": 4985.5,
+        "z": -5125.635343544909,
+        "feet": 11.001535642,
+        "yaw": 0,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        4985.5,
+        11,
+        -5124.5
+      ],
+      "reached": {
+        "x": 4985.5,
+        "z": -5124.50189281495,
+        "feet": 11.001535642,
+        "yaw": 0,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      }
+    }
+  ],
+  "interior": {
+    "sha256": "cc690d92a6469559f43dd3dfbd0817b4606db24c959bc6f9cb1abd70dba98b2f",
+    "witness": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "310,-320",
+        "310,-321",
+        "311,-320",
+        "311,-321",
+        "312,-320",
+        "312,-321",
+        "sky:310,-320,0",
+        "sky:310,-321,0",
+        "sky:311,-320,0",
+        "sky:311,-321,0",
+        "sky:312,-320,0"
+      ],
+      "offscreen": [
+        "sky:312,-321,0"
+      ],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0.0020466650977468692,
+        "pitch": 0.000023560101646200732
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 147,
+      "pose": {
+        "x": 4985.5,
+        "z": -5124.496777512003,
+        "feet": 11.001535642,
+        "onGround": true,
+        "creative": false
+      },
+      "camera": {
+        "eye": [
+          4985.5,
+          12.551535642000001,
+          -5124.496777512003
+        ],
+        "forward": [
+          -0.8938512773129565,
+          -0.023032599714421793,
+          0.4477715861869659
+        ],
+        "right": [
+          -0.44789040502283195,
+          0,
+          -0.8940884660303384
+        ],
+        "up": [
+          -0.02059318174735819,
+          0.9997347144869959,
+          0.010316080414821141
+        ],
+        "aspect": 1.3651685393258426,
+        "tan": 0.7265425280053609
+      },
+      "drawn": [
+        "311,-322",
+        "310,-322",
+        "312,-322",
+        "311,-321",
+        "310,-321",
+        "312,-321",
+        "309,-322",
+        "311,-320",
+        "310,-320",
+        "312,-320",
+        "sky:311,-321,0",
+        "sky:310,-321,0",
+        "sky:311,-320,0",
+        "sky:310,-320,0",
+        "sky:312,-320,0",
+        "309,-321",
+        "311,-319",
+        "310,-319",
+        "312,-319"
+      ]
+    }
+  },
+  "reverse": [
+    {
+      "point": [
+        4985.5,
+        11,
+        -5125.5
+      ],
+      "reached": {
+        "x": 4985.5,
+        "z": -5125.422327483015,
+        "feet": 11.001535642,
+        "yaw": 3.141592653589793,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        4985.5,
+        11,
+        -5126.5
+      ],
+      "reached": {
+        "x": 4985.5,
+        "z": -5126.41228333582,
+        "feet": 11.001535642,
+        "yaw": 3.141592653589793,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        4985.5,
+        11.001535642,
+        -5127.5
+      ],
+      "reached": {
+        "x": 4985.5,
+        "z": -5127.404211544022,
+        "feet": 11.001535642,
+        "yaw": 3.141592653589793,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      }
+    }
+  ],
+  "settingsSave": "World edits verified and saved",
+  "statusAfterClosingMenu": "World edits verified and saved",
+  "saveImage": "22514a72a3e04ccafb2d525f5cfc23269621fb741a590750d48208bfea26aa0b",
+  "saved": {
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "expected": [
+      "f8014d54bd47d64819bdd974451bd4c4fed22c75937be2807970bed8cbde8415",
+      "39604be462e002ebed08d2b7d7d965ca560168c071687055ee32449c3d636dea"
+    ],
+    "name": "Winterbrook",
+    "roads": [
+      "4984,9,-5138",
+      "4983,9,-5138",
+      "4982,9,-5138"
+    ],
+    "blocks": [
+      71,
+      71,
+      71
+    ],
+    "faults": [],
+    "features": [],
+    "banks": {
+      "base": "ab1195ca6533f27509215d22dd65b5115c9c2d0695e6778f606989a68dd57030",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "89d2f4e9dbb3fed9158229c74aa4294a3081bf9737db3c81fdbd5034ae4a3631",
+      "manual14": "ffed2d1540a0cf4f3fa1b7c80354ed57b614e53f0a4b2c2cf325628b56874103",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "43bda7548c60c981dd2e87532cbd3a00b3275ba72184b1edfff88e48e8cc7bcf"
+    }
+  },
+  "originClosed": "ECONNREFUSED",
+  "coldBoot": {
+    "offline": true,
+    "fromServiceWorker": true,
+    "documentSha256": "1f0a7c8108ed9fc8ed1d35653a656271e8b1bc2f042eb28ae9ee945538e495fc",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  },
+  "cold": {
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "expected": [
+      "f8014d54bd47d64819bdd974451bd4c4fed22c75937be2807970bed8cbde8415",
+      "39604be462e002ebed08d2b7d7d965ca560168c071687055ee32449c3d636dea"
+    ],
+    "name": "Winterbrook",
+    "roads": [
+      "4984,9,-5138",
+      "4983,9,-5138",
+      "4982,9,-5138"
+    ],
+    "blocks": [
+      71,
+      71,
+      71
+    ],
+    "faults": [],
+    "features": [],
+    "banks": {
+      "base": "ab1195ca6533f27509215d22dd65b5115c9c2d0695e6778f606989a68dd57030",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "89d2f4e9dbb3fed9158229c74aa4294a3081bf9737db3c81fdbd5034ae4a3631",
+      "manual14": "ffed2d1540a0cf4f3fa1b7c80354ed57b614e53f0a4b2c2cf325628b56874103",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "43bda7548c60c981dd2e87532cbd3a00b3275ba72184b1edfff88e48e8cc7bcf"
+    }
+  },
+  "coldHall": [
+    4984.5,
+    11.000996249999998,
+    -5111.5
+  ],
+  "coldCells": {
+    "count": 4330,
+    "roof": 943,
+    "failures": [],
+    "ok": true,
+    "idsSha256": "178f2e344277b477d8f4da90bed6dce24c0708563bf9cc71733fc554b76fe222"
+  },
+  "reopened": {
+    "sha256": "82cef54599f83e4c9d8e78727272414df5caf55aa2788d0cf044ae45d1582f2c",
+    "witness": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "310,-320",
+        "310,-321",
+        "311,-320",
+        "311,-321",
+        "312,-320",
+        "312,-321",
+        "sky:310,-320,0",
+        "sky:310,-321,0",
+        "sky:311,-320,0",
+        "sky:311,-321,0",
+        "sky:312,-320,0",
+        "sky:312,-321,0"
+      ],
+      "offscreen": [],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0,
+        "pitch": 5.4643789493269423e-17
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 86,
+      "pose": {
+        "x": 4984.5,
+        "z": -5111.5,
+        "feet": 11.000996249999998,
+        "onGround": true,
+        "creative": false
+      },
+      "camera": {
+        "eye": [
+          4984.5,
+          12.550996249999999,
+          -5111.5
+        ],
+        "forward": [
+          0.0830447351412425,
+          -0.0042349700744464406,
+          -0.9965368216949082
+        ],
+        "right": [
+          0.9965457582448796,
+          0,
+          0.08304547985374011
+        ],
+        "up": [
+          0.00035169512199863414,
+          0.999991032474026,
+          -0.004220341463983602
+        ],
+        "aspect": 1.3651685393258426,
+        "tan": 0.7265425280053609
+      },
+      "drawn": [
+        "311,-320",
+        "311,-321",
+        "310,-320",
+        "312,-320",
+        "311,-319",
+        "310,-321",
+        "312,-321",
+        "310,-319",
+        "312,-319",
+        "311,-322",
+        "309,-320",
+        "313,-320",
+        "310,-322",
+        "312,-322",
+        "309,-321",
+        "313,-321",
+        "sky:311,-320,0",
+        "sky:311,-321,0",
+        "sky:310,-320,0",
+        "sky:312,-320,0",
+        "sky:310,-321,0",
+        "sky:312,-321,0"
+      ]
+    }
+  }
+}
