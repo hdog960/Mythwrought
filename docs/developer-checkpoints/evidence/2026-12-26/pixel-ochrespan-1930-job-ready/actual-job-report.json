@@ -1,0 +1,817 @@
+{
+  "schema": "mythwrought.material-workshop-job.v1",
+  "scope": {
+    "site": "civ:surface-v1:27051:2:1",
+    "seed": 27051,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3:mining-workshop:desert:large:3",
+    "sourceVersion": "7bae41ce0153e5280a78f851cbd34c9ed4020cea47d6642b9cdeae9e630dd1cc",
+    "origin": [
+      1991,
+      11,
+      1328
+    ],
+    "turns": 0
+  },
+  "name": "Umbercross",
+  "expected": [
+    "a16d95b909b34fb3c6c9e1fbc6d788e7b9585618f58930666f0696364293f5da",
+    "c9d971370c2f1e542bf65a1213b2ea499c0b11782f2ba1d3602de9df1b1b347a"
+  ],
+  "role": "mining-workshop",
+  "workerId": "civ:surface-v1:27051:2:1:r3-mining-workshop-desert-large-3:mining-workshop",
+  "displayName": "Mining Workshop",
+  "fixtures": [
+    {
+      "at": [
+        9,
+        2,
+        15
+      ],
+      "asset": "pack4:057",
+      "orientation": 0,
+      "numericId": 170,
+      "point": [
+        2000,
+        13,
+        1343
+      ]
+    },
+    {
+      "at": [
+        34,
+        2,
+        15
+      ],
+      "asset": "pack1:007",
+      "orientation": 0,
+      "numericId": 15,
+      "variant": "lower",
+      "point": [
+        2025,
+        13,
+        1343
+      ]
+    }
+  ],
+  "supply": {
+    "canonicalId": "r3:mining-workshop:desert:large:3",
+    "itemId": "artifice:material:flint-flake",
+    "crafting": {
+      "schemaVersion": 1,
+      "id": "artifice:recipe:flint-flake",
+      "stationRef": "artifice:candidate-station:handcraft",
+      "ingredients": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "artifice:material:flint-flake",
+          "quantity": 2
+        }
+      ],
+      "durationTicks": 8,
+      "requirements": {
+        "status": "pending-owner-mapping"
+      },
+      "unlock": {
+        "kind": "candidate-starter"
+      },
+      "authority": "isolated-candidate"
+    },
+    "capacity": 8,
+    "foundingLots": 4
+  },
+  "pairSha256": "6b202fb9b687d54e7c838dd8908d7c0f1cbbabd60417573a9ae7fc80d04584a9",
+  "nativeSha256": "424d7da6cdd9280e73965ca6dd82b92bdc10e399af7ffd53f835ef4c379ab53a",
+  "manifestSha256": "8621846c3cbffb8700bdbc7fbffb7eaa6cfd38c9cfa8ca7b26759a2cf8d3d35a",
+  "runnerSha256": "a55b6a47ee0a2f36da5b71d7465fb76d7fcc3b151fd9aa7a668e99460ed7ce29",
+  "browser": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "node": "v26.15.0",
+  "candidateOnly": true,
+  "admitted": false,
+  "installed": true,
+  "verified": true,
+  "steps": [
+    {
+      "message": "Installed exact workshop, road and owner banks with no prior deliveries or trades",
+      "seconds": 22.9
+    },
+    {
+      "message": "Captured the mounted workshop from natural ground",
+      "seconds": 29.4
+    },
+    {
+      "message": "Customer walked the last steps to the service cell",
+      "seconds": 30.9
+    },
+    {
+      "message": "The registered worker completed a material workday and staffed the counter",
+      "seconds": 82.2
+    },
+    {
+      "message": "Confirmed the stock purchase and sale",
+      "seconds": 88.6
+    },
+    {
+      "message": "Settings Save verified and origin stopped",
+      "seconds": 94.7
+    },
+    {
+      "message": "Offline browser restored the saved workday, stock, placement and paving",
+      "seconds": 112.9
+    },
+    {
+      "message": "A fresh offline browser recovered the same worker, workday, stock, paid ledger and owners",
+      "seconds": 123.1
+    }
+  ],
+  "errors": [],
+  "trades": [
+    {
+      "side": "buy",
+      "units": 120,
+      "quote": "Commerce\nClose\nBuy Flint Flake\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "f80fb856-3ee0-42e1-8525-9e9d82e5800f",
+        "quoteId": "f80fb856-3ee0-42e1-8525-9e9d82e5800f",
+        "merchantId": "r3:mining-workshop:desert:large:3",
+        "itemId": "artifice:material:flint-flake",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "worker": {
+        "id": "civ:surface-v1:27051:2:1:r3-mining-workshop-desert-large-3:mining-workshop",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "prepare-flint-flakes",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-kvf-2",
+          "position": [
+            2024.4877464304154,
+            12.5,
+            1343.3977771740379
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "merchantAccount": {
+        "wallet": 880,
+        "funds": 1120,
+        "stock": 1,
+        "revision": 2,
+        "lastSupplyCycle": 1
+      },
+      "stock": {
+        "artifice:material:flint-flake": 1
+      }
+    },
+    {
+      "side": "sell",
+      "units": 80,
+      "quote": "Commerce\nClose\nBuy Flint Flake\nReview offer\nSell Flint Flake\nReview offer\n\n80 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "ee533e2d-2f84-465e-b1e9-8cc53de1f9aa",
+        "quoteId": "ee533e2d-2f84-465e-b1e9-8cc53de1f9aa",
+        "merchantId": "r3:mining-workshop:desert:large:3",
+        "itemId": "artifice:material:flint-flake",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      },
+      "worker": {
+        "id": "civ:surface-v1:27051:2:1:r3-mining-workshop-desert-large-3:mining-workshop",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "prepare-flint-flakes",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-kvf-2",
+          "position": [
+            2024.4877464304154,
+            12.5,
+            1343.3977771740379
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "merchantAccount": {
+        "wallet": 960,
+        "funds": 1040,
+        "stock": 2,
+        "revision": 3,
+        "lastSupplyCycle": 1
+      },
+      "stock": {}
+    }
+  ],
+  "shellAttempts": [
+    {
+      "profileId": "mw-TCC4cD",
+      "shellRequests": 2002,
+      "state": "activated",
+      "cache": "mythwrought-m5-shell-20261226-private-ochrespan-r3-mining-workshop-desert-large-3",
+      "verified": 2003,
+      "elapsedMs": 5114
+    }
+  ],
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:61227",
+    "profileAbsentMs": 1798313420168,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798313420691,
+        "requests": [
+          {
+            "requestId": "A463E22D180AFADF2A714358FFB5CD53",
+            "method": "GET",
+            "url": "http://127.0.0.1:61227/preboot",
+            "ms": 1798313420704
+          },
+          {
+            "requestId": "DEBBE96997303BBB56F807CDE8D0D211",
+            "method": "GET",
+            "url": "http://127.0.0.1:61227/?alpha-preview",
+            "ms": 1798313432474
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "A463E22D180AFADF2A714358FFB5CD53",
+            "url": "http://127.0.0.1:61227/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798313420750
+          },
+          {
+            "requestId": "DEBBE96997303BBB56F807CDE8D0D211",
+            "url": "http://127.0.0.1:61227/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798313432477
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:61227/preboot",
+            "ms": 1798313420760
+          },
+          {
+            "url": "http://127.0.0.1:61227/?alpha-preview",
+            "ms": 1798313432482
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:61227/preboot",
+            "ms": 1798313420696
+          },
+          {
+            "url": "http://127.0.0.1:61227/?alpha-preview",
+            "ms": 1798313432467
+          }
+        ],
+        "closedMs": 1798313514761,
+        "sessions": [
+          {
+            "name": "Session_13442787023015247",
+            "bytes": 16061,
+            "sha256": "4ca2f02494f72f920b17b3f4dc93dba8b952cacf6e5129708075e2819b4d5a80",
+            "createdMs": 1798313423015.033,
+            "modifiedMs": 1798313514147.5747,
+            "visits": [
+              "http://127.0.0.1:61227/preboot",
+              "http://127.0.0.1:61227/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798313515882,
+        "requests": [
+          {
+            "requestId": "8C4AE250BB276424E6C739071EB78706",
+            "method": "GET",
+            "url": "http://127.0.0.1:61227/?alpha-preview",
+            "ms": 1798313515897
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "8C4AE250BB276424E6C739071EB78706",
+            "url": "http://127.0.0.1:61227/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798313515959
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:61227/?alpha-preview",
+            "ms": 1798313516003
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:61227/?alpha-preview",
+            "ms": 1798313515889
+          }
+        ],
+        "closedMs": 1798313543177,
+        "sessions": [
+          {
+            "name": "Session_13442787023015247",
+            "bytes": 16061,
+            "sha256": "4ca2f02494f72f920b17b3f4dc93dba8b952cacf6e5129708075e2819b4d5a80",
+            "createdMs": 1798313423015.033,
+            "modifiedMs": 1798313514147.5747,
+            "visits": [
+              "http://127.0.0.1:61227/preboot",
+              "http://127.0.0.1:61227/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442787117931982",
+            "bytes": 15211,
+            "sha256": "205f9ba34f634d5b45155b83041c3b8360989781cf33f97eed0c03fa78d32fad",
+            "createdMs": 1798313517931.9683,
+            "modifiedMs": 1798313542650.3257,
+            "visits": [
+              "http://127.0.0.1:61227/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "42a33e402cd129772e8f008786f397795c16facaf1303c0726f79cfa07969a63"
+      }
+    ]
+  },
+  "preset": "economy",
+  "warmOwners": {
+    "receipt": {
+      "placementSha256": "a16d95b909b34fb3c6c9e1fbc6d788e7b9585618f58930666f0696364293f5da",
+      "pavedStageSha256": "c9d971370c2f1e542bf65a1213b2ea499c0b11782f2ba1d3602de9df1b1b347a",
+      "plots": [
+        {
+          "canonicalId": "r3:mining-workshop:desert:large:3",
+          "sourceVersion": "7bae41ce0153e5280a78f851cbd34c9ed4020cea47d6642b9cdeae9e630dd1cc",
+          "origin": [
+            1991,
+            11,
+            1328
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "banks": {
+      "base": "61e7ad8c777f93cfd494d362531eb90b115b5ccac0ed84a9e8b57e4b6c95841d",
+      "profile": "27a808878a747f3082d73eda7968eaeb23ab5700189f8dd31df1b6e6b1ec691a",
+      "pack2": "11b1cd5fb38bf0f45cef99b3c0c9c9cb711c6afa62ea6041aa236f43dae31265",
+      "manual14": "8722d41080eabfff3d8f7147982fbdd8d8cf9776c23daae5341a6b447a5c14fe",
+      "pack5": "ce1545002ef3cfca86a62e2d2faa86222a978606752ea27310829d2d90dabb83",
+      "pack3": "6458c7f681744abfe41cc3ed765e09be720ba54899dfdaecd98eaef0a7015a6d",
+      "constructionFence": "851b96f6018bae6f1e32a9d0ea4f9a805ab59b8cb7d7b913383205cbe8167607"
+    },
+    "road": [
+      71,
+      71,
+      71
+    ]
+  },
+  "frontage": {
+    "point": [
+      2019,
+      12,
+      1404
+    ],
+    "target": [
+      2020,
+      15.5,
+      1391.5
+    ],
+    "witness": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "124,85",
+        "124,86",
+        "125,85",
+        "125,86",
+        "126,85",
+        "126,86",
+        "127,85",
+        "127,86",
+        "sky:124,85,0",
+        "sky:124,86,0",
+        "sky:125,85,0",
+        "sky:125,86,0",
+        "sky:126,85,0",
+        "sky:126,86,0",
+        "sky:127,85,0",
+        "sky:127,86,0"
+      ],
+      "offscreen": [],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0,
+        "pitch": 0
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 80
+    },
+    "consecutive": 4,
+    "sha256": "901711a542ca71fa3d7e938de0a52d6d4a3be1173ee9974be94100aff65c4a5f"
+  },
+  "customerWalk": {
+    "initialization": "separate grounded start beside public station",
+    "completed": [
+      {
+        "point": [
+          2024.5,
+          12.5,
+          1346.5
+        ],
+        "reached": {
+          "x": 2024.5,
+          "z": 1346.5,
+          "feet": 12.500000029773478,
+          "yaw": 3.059808272971797,
+          "seed": 27051,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          2024.5,
+          12.5,
+          1345.5
+        ],
+        "reached": {
+          "x": 2024.5,
+          "z": 1345.6204091146355,
+          "feet": 12.500000029773478,
+          "yaw": 3.141592653589793,
+          "seed": 27051,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          2024.5,
+          12.5,
+          1344.5
+        ],
+        "reached": {
+          "x": 2024.5,
+          "z": 1344.6022603831732,
+          "feet": 12.500000029773478,
+          "yaw": 3.141592653589793,
+          "seed": 27051,
+          "creative": false,
+          "onGround": true
+        }
+      }
+    ]
+  },
+  "walkedIn": 3,
+  "warm": {
+    "serving": {
+      "p": {
+        "x": 2024.5,
+        "z": 1344.5970636827522,
+        "feet": 12.500000029773478,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:27051:2:1:r3-mining-workshop-desert-large-3:mining-workshop",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "prepare-flint-flakes",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-kvf-2",
+          "position": [
+            2024.4877464304154,
+            12.5,
+            1343.3977771740379
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "history": [
+        {
+          "w": {
+            "id": "civ:surface-v1:27051:2:1:r3-mining-workshop-desert-large-3:mining-workshop",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "carry-material-to-bench",
+            "restored": false,
+            "completedCycles": 0,
+            "actor": {
+              "id": "mob-kvf-2",
+              "position": [
+                2002.0766755555553,
+                12.5,
+                1342.5
+              ],
+              "state": "active",
+              "grounded": true
+            }
+          },
+          "available": false,
+          "ms": 18582.19999998808
+        },
+        {
+          "w": {
+            "id": "civ:surface-v1:27051:2:1:r3-mining-workshop-desert-large-3:mining-workshop",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "prepare-flint-flakes",
+            "restored": false,
+            "completedCycles": 0,
+            "actor": {
+              "id": "mob-kvf-2",
+              "position": [
+                2024.4877464306949,
+                12.5,
+                1343.3977771742143
+              ],
+              "state": "idle",
+              "grounded": true
+            }
+          },
+          "available": false,
+          "ms": 31596.39999999106
+        },
+        {
+          "w": {
+            "id": "civ:surface-v1:27051:2:1:r3-mining-workshop-desert-large-3:mining-workshop",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "return-to-material-stock",
+            "restored": false,
+            "completedCycles": 0,
+            "actor": {
+              "id": "mob-kvf-2",
+              "position": [
+                2024.4894205259582,
+                12.5,
+                1343.2751219317001
+              ],
+              "state": "active",
+              "grounded": true
+            }
+          },
+          "available": false,
+          "ms": 36633.59999999404
+        },
+        {
+          "w": {
+            "id": "civ:surface-v1:27051:2:1:r3-mining-workshop-desert-large-3:mining-workshop",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "collect-material",
+            "restored": false,
+            "completedCycles": 0,
+            "actor": {
+              "id": "mob-kvf-2",
+              "position": [
+                2000.6198711693999,
+                12.5,
+                1342.5000000000002
+              ],
+              "state": "idle",
+              "grounded": true
+            }
+          },
+          "available": false,
+          "ms": 50277.19999998808
+        },
+        {
+          "w": {
+            "id": "civ:surface-v1:27051:2:1:r3-mining-workshop-desert-large-3:mining-workshop",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "carry-material-to-bench",
+            "restored": false,
+            "completedCycles": 1,
+            "actor": {
+              "id": "mob-kvf-2",
+              "position": [
+                2000.8652045027331,
+                12.5,
+                1342.5000000000002
+              ],
+              "state": "active",
+              "grounded": true
+            }
+          },
+          "available": false,
+          "ms": 55314.59999999404
+        },
+        {
+          "w": {
+            "id": "civ:surface-v1:27051:2:1:r3-mining-workshop-desert-large-3:mining-workshop",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "prepare-flint-flakes",
+            "restored": false,
+            "completedCycles": 1,
+            "actor": {
+              "id": "mob-kvf-2",
+              "position": [
+                2024.4877464304154,
+                12.5,
+                1343.3977771740379
+              ],
+              "state": "idle",
+              "grounded": true
+            }
+          },
+          "available": true,
+          "ms": 68918.5
+        }
+      ]
+    },
+    "startedMs": 1798313420691,
+    "closedMs": 1798313514761
+  },
+  "workerSha256": "052bf08fea44f70451fb7abe56b4b0c390a36b523706d126cc2722c66f42e259",
+  "quoteSha256": "5840797f8d38b9f0b419eee6ffa0424aa5d012558a971b95c441017e740b3c9b",
+  "tradeSha256": "94fe623ccedd97582f92111e4488bdeef11c88fbadc270c8542cecddb21175bf",
+  "settingsSave": "World edits verified and saved",
+  "saveSha256": "b1103659082c4ff31aa6078eca0d129dab6710be13c35f9b2d37231aa414c46d",
+  "restock": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3:mining-workshop:desert:large:3",
+      "itemId": "artifice:material:flint-flake",
+      "cycle": 1,
+      "quantity": 2,
+      "recipeId": "artifice:recipe:flint-flake",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "account": {
+    "wallet": 960,
+    "funds": 1040,
+    "stock": 2,
+    "revision": 3,
+    "lastSupplyCycle": 1
+  },
+  "inventory": {},
+  "saved": {
+    "ledgerSha256": "1feff08c2e2cc81e447c980bd174f3040a7cfa286496d346c638a7273fac168d",
+    "workdaySha256": "10166479aead8d40fd4ef816bfd6f3f8770855aa44dd6be80fc62ef8a0584e3a",
+    "cycle": 1,
+    "ownership": [
+      "a16d95b909b34fb3c6c9e1fbc6d788e7b9585618f58930666f0696364293f5da",
+      "c9d971370c2f1e542bf65a1213b2ea499c0b11782f2ba1d3602de9df1b1b347a"
+    ]
+  },
+  "originClosed": "ECONNREFUSED",
+  "coldOwners": {
+    "receipt": {
+      "placementSha256": "a16d95b909b34fb3c6c9e1fbc6d788e7b9585618f58930666f0696364293f5da",
+      "pavedStageSha256": "c9d971370c2f1e542bf65a1213b2ea499c0b11782f2ba1d3602de9df1b1b347a",
+      "plots": [
+        {
+          "canonicalId": "r3:mining-workshop:desert:large:3",
+          "sourceVersion": "7bae41ce0153e5280a78f851cbd34c9ed4020cea47d6642b9cdeae9e630dd1cc",
+          "origin": [
+            1991,
+            11,
+            1328
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "banks": {
+      "base": "61e7ad8c777f93cfd494d362531eb90b115b5ccac0ed84a9e8b57e4b6c95841d",
+      "profile": "27a808878a747f3082d73eda7968eaeb23ab5700189f8dd31df1b6e6b1ec691a",
+      "pack2": "11b1cd5fb38bf0f45cef99b3c0c9c9cb711c6afa62ea6041aa236f43dae31265",
+      "manual14": "8722d41080eabfff3d8f7147982fbdd8d8cf9776c23daae5341a6b447a5c14fe",
+      "pack5": "ce1545002ef3cfca86a62e2d2faa86222a978606752ea27310829d2d90dabb83",
+      "pack3": "6458c7f681744abfe41cc3ed765e09be720ba54899dfdaecd98eaef0a7015a6d",
+      "constructionFence": "851b96f6018bae6f1e32a9d0ea4f9a805ab59b8cb7d7b913383205cbe8167607"
+    },
+    "road": [
+      71,
+      71,
+      71
+    ]
+  },
+  "coldWorkerSha256": "2819204f37ccfe89af303fe50102a0d5fb6f91088f3919af02c1ac513bbbd2a8",
+  "cold": {
+    "restored": {
+      "id": "civ:surface-v1:27051:2:1:r3-mining-workshop-desert-large-3:mining-workshop",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "prepare-flint-flakes",
+      "restored": true,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-kvf-9",
+        "position": [
+          2024.4877464304154,
+          12.5,
+          1343.3977771740379
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "customer": {
+      "x": 2024.5,
+      "z": 1344.5,
+      "feet": 12.501630047000015,
+      "yaw": 3.141592653589793,
+      "seed": 27051,
+      "creative": false,
+      "onGround": true
+    },
+    "observation": {
+      "w": {
+        "id": "civ:surface-v1:27051:2:1:r3-mining-workshop-desert-large-3:mining-workshop",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "prepare-flint-flakes",
+        "restored": true,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-kvf-9",
+          "position": [
+            2024.4877464304154,
+            12.5,
+            1343.3977771740379
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "p": {
+        "x": 2024.5,
+        "z": 1344.5,
+        "feet": 12.501630047000015,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "phase": "reopened",
+      "tradeAvailable": true
+    },
+    "fromServiceWorker": true,
+    "exactLedger": true,
+    "exactWorkday": true,
+    "glError": 0,
+    "contextLost": false,
+    "startedMs": 1798313515882
+  },
+  "jobReady": true,
+  "wallSeconds": 123.069
+}

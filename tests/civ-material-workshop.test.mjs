@@ -10,6 +10,10 @@ import { priceQuote } from '../src/age-of-discovery/commerce-quote.mjs';
 import { allowsRegisteredMerchantWare, deliveryStockForPolicy, lastDeliveryCycle } from '../src/age-of-discovery/commerce-settlement.mjs';
 import { privateCivilizationActor as actorId } from '../src/age-of-integration/private-inventory-ports.mjs';
 import { planSharedMerchantRestock } from '../src/age-of-integration/private-roster-adoption.mjs';
+import { fingerprintManual14Rows, openManual14ExpandedStore, prepareManual14Expansion } from '../src/builder-assets/manual14-expanded-store.mjs';
+import { createManual14ExpandedBridge } from '../src/builder-assets/manual14-layer.mjs';
+import { manual14ChunkKey } from '../src/builder-assets/manual14-mesh.mjs';
+import { VoxelWorld } from '../src/voxel.mjs';
 import { allowsNewAlphaBuilding } from '../src/civilization/alpha-building-scope.mjs';
 import { resolveHearthCell } from '../src/civilization/hearth-materializer.mjs';
 import { resolveOriginalManual14Construction } from '../src/civilization/manual14-expanded-world.mjs';
@@ -176,6 +180,51 @@ test('originals retain the frozen gate, placement and two physical fixtures', {
       assert.ok(!cells.has([x, 2, z].join()) && !cells.has([x, 3, z].join()), canonicalId);
     }
   }
+});
+
+test('Desert Large 3 uses one authenticated recipe without expanding ordinary construction or edit limits', {
+  skip: !BUILDER && 'Set BUILDER to the frozen Builder checkout',
+}, async () => {
+  const row = materialWorkshops.find(r => r.canonicalId === 'r3:mining-workshop:desert:large:3');
+  const { canonicalId, sourceVersion, classification, turns, producerId } = row;
+  const { blueprint, contract } = await readOriginal(row);
+  const catalog = { get: id => id === canonicalId && { canonicalId, sourceVersion, placement: contract, settlements: [classification] },
+    loadBlueprint: () => blueprint };
+  const resolveSource = ref => resolveOriginalManual14Construction(catalog, ref);
+  const source = { canonicalId, sourceVersion, recipeSha256: sourceVersion, origin: [-17941, 8, 14088], turns, count: 9336 };
+  const { rows } = await resolveSource(source);
+  assert.equal(rows.length, source.count);
+  assert.throws(() => fingerprintManual14Rows(rows), /row budget/);
+  source.rowsSha256 = await fingerprintManual14Rows(rows, source);
+  assert.equal(source.rowsSha256, 'fba08f15bad29fac37fe8c455bd7df1026d645b8ea1344b6e2159caecc61083b');
+  const memory = new Map(), storage = { getItem: key => memory.get(key) ?? null,
+    setItem: (key, value) => memory.set(key, value), removeItem: key => memory.delete(key) };
+  const options = { seed: 1417612859, generator: 'mythwrought-world-ascension-v120', resolveSource, hasWriteAuthority: () => true };
+  const { keys, staged } = await prepareManual14Expansion(storage, options);
+  for (const key of Object.keys(keys)) storage.setItem(keys[key], staged[key]);
+  const store = await openManual14ExpandedStore(storage, options);
+  const prepare = (sources, pages = []) => store.prepare({ sources, pages });
+  for (const drift of [{ canonicalId: producerId }, { turns: 1 }, { count: 9335 },
+    { sourceVersion: '0'.repeat(64) }, { recipeSha256: '0'.repeat(64) }, { rowsSha256: '0'.repeat(64) }])
+    await assert.rejects(prepare([{ ...source, ...drift }]), /source reference|rows differ/);
+  await assert.rejects(prepare([source, source]), /directory row budget/);
+  const preparedOriginal = await prepare([source]);
+  assert.equal(preparedOriginal.count, 9336);
+  assert.ok([...preparedOriginal.directory.values()].every(r => r.count <= 1024));
+  const page = (at, row) => ({ key: manual14ChunkKey(at), changes: [{ at, row }] });
+  const [first, ...rest] = rows, extra = [-18000, 10, 14100], remove = page(first.at, null);
+  assert.throws(() => preparedOriginal.prepareEdits([remove, page(extra, { ...first, at: extra })]), /logical row budget/);
+  const world = new VoxelWorld(options.seed);
+  const altered = { ...first, orientation: 1 };
+  const overridden = await prepare([source], [page(first.at, altered)]);
+  assert.throws(() => createManual14ExpandedBridge(world, store, { preparedOriginal: overridden }), /unmodified/);
+  const bridge = createManual14ExpandedBridge(world, store, { preparedOriginal });
+  assert.match(bridge.placeMany(rest).reason, /Invalid manual/);
+  assert.match(bridge.placeMany([altered, ...rest]).reason, /differs from its source/);
+  assert.match(bridge.placeMany([rest[0], ...rest]).reason, /Overlapping/);
+  assert.equal(store.view.revision, 0);
+  assert.equal(storage.getItem(keys.primary), staged.primary);
+  assert.equal(storage.getItem(keys.previousGood), staged.previousGood);
 });
 
 // Optional replay of saved native sites. The placement and road come from a verified pair.

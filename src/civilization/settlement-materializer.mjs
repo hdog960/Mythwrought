@@ -15,7 +15,7 @@ import { frostwardExactCityHillDimensions } from './frostward-temple.mjs';
 import { villageTempleForPlot } from './settlement-temple.mjs';
 import { fourWindsExactCityHillDimensions } from './original-four-winds-market.mjs';
 import { verifySnowCityServiceBearing } from './snow-city-service-bearing.mjs';
-import { MANUAL14_EXPANDED_MAX_ROWS } from '../builder-assets/manual14-expanded-documents.mjs';
+import { MANUAL14_EXPANDED_MAX_ROWS, manual14OriginalCount, fingerprintManual14Rows } from '../builder-assets/manual14-expanded-documents.mjs';
 import { createManual14ExpandedBridge, createManual14SavedBridge, MANUAL14_MAX_CELLS,
   prepareManual14MasonryRecovery } from '../builder-assets/manual14-layer.mjs';
 import { manual14ExpandedKeys, openManual14ExpandedStore, prepareManual14Expansion,
@@ -282,7 +282,7 @@ export function createCityPlotBudgetScreen(catalog, buildHearthsDoorSuccessor, o
 }
 
 export function mountSettlementConstruction(world, storage, { includePack3 = false, allowCompactPack1 = false,
-  expandedManual14Store, pack3Bridge, rebuildManual14 } = {}) {
+  expandedManual14Store, preparedOriginal, pack3Bridge, rebuildManual14 } = {}) {
   if (pack3Bridge && pack3Bridge.runtime !== world.pack3Runtime) throw Error('Stored Pack 3 world authority differs');
   const pack3 = pack3Bridge ?? (includePack3 || storage.getItem(pack3OverlayKey(world.seed)) !== null ?
     createPack3LiveBridge(world, storage) : null);
@@ -302,7 +302,7 @@ export function mountSettlementConstruction(world, storage, { includePack3 = fal
     else if (section === 0) surfaceOwners.add(runtimeMeshKey(chunkCoord(x), chunkCoord(z), section));
   }
   const registerUpperTradeCell = (x, y, z) => registerCompositionCell(upperTradeOwners, x, y, z);
-  const manualOptions = { allowCompactPack1, rebuild(cells) {
+  const manualOptions = { allowCompactPack1, preparedOriginal, rebuild(cells) {
     for (const [x, y, z] of cells) registerCompositionCell(upperFittingOwners, x, y, z);
     rebuildManual14?.(cells);
   } };
@@ -399,7 +399,7 @@ export function mountSettlementConstruction(world, storage, { includePack3 = fal
     roofOwners.clear();
     return measured;
   }
-  const manual14Capacity = expandedManual14Store ? MANUAL14_EXPANDED_MAX_ROWS : MANUAL14_MAX_CELLS;
+  const manual14Capacity = expandedManual14Store ? (preparedOriginal?.count ?? MANUAL14_EXPANDED_MAX_ROWS) : MANUAL14_MAX_CELLS;
   return { manual14, manual14Capacity, pack5, pack3, registerUpperTradeCell, registerRoofPlacements, validateUpperFurnishings };
 }
 
@@ -899,7 +899,20 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
         return [primary, previousGood];
       } });
     const port = worldPort(), candidate = openSource(port);
-    const layers = mountSettlementConstruction(candidate, port, { ...owners, expandedManual14Store: store });
+    let preparedOriginal;
+    const plan = positioned.length === 1 && positioned[0].plan;
+    if (plan && additions.manual14 > MANUAL14_EXPANDED_MAX_ROWS && additions.manual14 === manual14OriginalCount(plan) &&
+        site.classification === 'town' && site.biome === 'desert' && expanding && baseline.count === 0 &&
+        typeof resolveSource === 'function') {
+      // Authenticate the recipe in the private store. The live physical checks
+      // still run after the foundation, Pack 2 and roof have been placed.
+      const { canonicalId, sourceVersion, origin, turns } = plan;
+      const source = { canonicalId, sourceVersion, origin, turns, recipeSha256: sourceVersion, count: additions.manual14 };
+      const { rows } = await resolveSource(source);
+      source.rowsSha256 = await fingerprintManual14Rows(rows, source);
+      preparedOriginal = await store.prepare({ sources: [source], pages: [] });
+    }
+    const layers = mountSettlementConstruction(candidate, port, { ...owners, expandedManual14Store: store, preparedOriginal });
     const pack5Snapshot = layers.pack5.snapshot();
     const pack5Exact = world.pack5Layer ? JSON.stringify(pack5Snapshot) === JSON.stringify(world.pack5Layer.snapshot()) :
       pack5Snapshot.entries.length === 0;
@@ -916,12 +929,15 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
       detachedDrafts.set(candidate,terrainBefore);
     }
     saveNative(port, candidate, layers);
-    const finalPages = store.view.pages;
+    if (preparedOriginal && store.view !== preparedOriginal)
+      throw Error('Original Manual 1/4 generation differs from the verified placement');
     if (store.view.revision !== baseline.revision) {
       // Several plots may use the owner in one detached draft. Publish one
       // exact revision and previous-good for the entire placement receipt.
-      draft.setItem(keys.previousGood, baseline.raw);
-      draft.setItem(keys.primary, baseline.prepareEdits(finalPages).raw);
+      if (!preparedOriginal) {
+        draft.setItem(keys.previousGood, baseline.raw);
+        draft.setItem(keys.primary, baseline.prepareEdits(store.view.pages).raw);
+      }
       store = await openManual14ExpandedStore(draft, storeHost);
       if (store.state !== 'current') throw Error('Expanded settlement draft could not reopen its final save');
     }

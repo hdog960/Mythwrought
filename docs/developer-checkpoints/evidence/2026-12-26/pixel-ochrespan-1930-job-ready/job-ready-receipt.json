@@ -1,0 +1,89 @@
+{
+  "schema": "mythwrought.material-workshop-one-site.v1",
+  "id": "r3:mining-workshop:desert:large:3",
+  "version": "7bae41ce0153e5280a78f851cbd34c9ed4020cea47d6642b9cdeae9e630dd1cc",
+  "role": "mining-workshop",
+  "workerId": "civ:surface-v1:27051:2:1:r3-mining-workshop-desert-large-3:mining-workshop",
+  "producerId": "r3a:mining-workshop:desert:large:3",
+  "source": {
+    "path": "src/building-pool/roadmap-3a/m4-mining-third-variants.mjs",
+    "blob": "907c16c6f2df20b7261bf0228c341355d126a6ea"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "placementContractSha256": "a15ce1d25e14236e041857200f372c6ef89e4a58a5acbc2b1246ca723db02554",
+  "scope": {
+    "site": "civ:surface-v1:27051:2:1",
+    "seed": 27051,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    1991,
+    11,
+    1328
+  ],
+  "settlement": "Umbercross",
+  "fixtures": [
+    {
+      "at": [
+        9,
+        2,
+        15
+      ],
+      "asset": "pack4:057",
+      "orientation": 0,
+      "numericId": 170,
+      "point": [
+        2000,
+        13,
+        1343
+      ]
+    },
+    {
+      "at": [
+        34,
+        2,
+        15
+      ],
+      "asset": "pack1:007",
+      "orientation": 0,
+      "numericId": 15,
+      "variant": "lower",
+      "point": [
+        2025,
+        13,
+        1343
+      ]
+    }
+  ],
+  "deliveries": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3:mining-workshop:desert:large:3",
+      "itemId": "artifice:material:flint-flake",
+      "cycle": 1,
+      "quantity": 2,
+      "recipeId": "artifice:recipe:flint-flake",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "reportSha256": "10f94fc88c1c3437b3fa91ce6d4638b1992d5c715961772036367c21947dda69",
+  "nativeSha256": "424d7da6cdd9280e73965ca6dd82b92bdc10e399af7ffd53f835ef4c379ab53a",
+  "nativePairSha256": "6b202fb9b687d54e7c838dd8908d7c0f1cbbabd60417573a9ae7fc80d04584a9",
+  "manifestSha256": "8621846c3cbffb8700bdbc7fbffb7eaa6cfd38c9cfa8ca7b26759a2cf8d3d35a",
+  "agent": "Pixel",
+  "job": "Verified mining workshop worker produces two Flint Flakes from one Flint Shard, actual paid buy/sell, grounded routes, Settings Save and stopped-origin cold recovery.",
+  "installedFunctional": true,
+  "verifiedReady": true,
+  "independentPixelCredit": false,
+  "independentGizmoCredit": false
+}

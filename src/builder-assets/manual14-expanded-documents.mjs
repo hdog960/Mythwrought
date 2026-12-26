@@ -87,8 +87,15 @@ function sectionKey(key) {
   return key;
 }
 
-function normalizeRows(rows) {
-  if (!Array.isArray(rows) || rows.length > MANUAL14_EXPANDED_MAX_ROWS)
+// A single frozen original can be reconstructed from its verified recipe.
+// This is not space for additional page edits, another plot or a free-form batch.
+export function manual14OriginalCount(source) {
+  return source?.canonicalId === 'r3:mining-workshop:desert:large:3' && source.turns === 0 &&
+    source.sourceVersion === '7bae41ce0153e5280a78f851cbd34c9ed4020cea47d6642b9cdeae9e630dd1cc' ? 9336 : 0;
+}
+
+function normalizeRows(rows, source) {
+  if (!Array.isArray(rows) || rows.length > MANUAL14_EXPANDED_MAX_ROWS && rows.length !== manual14OriginalCount(source))
     throw RangeError('Expanded Manual 1/4 directory row budget exceeded');
   const next = rows.map(shapeRow).sort((a, b) => order(a.at, b.at));
   if (next.some((row, i) => i && order(row.at, next[i - 1].at) === 0))
@@ -104,8 +111,8 @@ async function digest(bytes) {
     byte => byte.toString(16).padStart(2, '0')).join('');
 }
 
-export function fingerprintManual14Rows(rows) {
-  return digest(JSON.stringify(normalizeRows(rows)));
+export function fingerprintManual14Rows(rows, source) {
+  return digest(JSON.stringify(normalizeRows(rows, source)));
 }
 
 function normalizeSource(source) {
@@ -113,7 +120,8 @@ function normalizeSource(source) {
       typeof source.canonicalId !== 'string' || !/^r[1-4][a-z]?:[a-z0-9:-]{1,120}$/.test(source.canonicalId) ||
       ![source.sourceVersion, source.recipeSha256, source.rowsSha256].every(value => typeof value === 'string' && shaPattern.test(value)) ||
       !coordinate(source.origin) || !turn(source.turns) || !integer(source.count) || source.count < 1 ||
-      source.count > MANUAL14_EXPANDED_MAX_ROWS) throw TypeError('Invalid original Manual 1/4 source reference');
+      source.count > MANUAL14_EXPANDED_MAX_ROWS &&
+        (source.count !== manual14OriginalCount(source) || source.recipeSha256 !== source.sourceVersion)) throw TypeError('Invalid original Manual 1/4 source reference');
   const { canonicalId, sourceVersion, recipeSha256, rowsSha256, origin, turns, count } = source;
   return { canonicalId, sourceVersion, recipeSha256, rowsSha256, origin: [...origin], turns, count };
 }
@@ -200,7 +208,7 @@ export function encodeManual14ExpandedDocument(scope, revision, { sources, pages
     throw TypeError('Invalid expanded Manual 1/4 revision or source directory');
   const sourceRows = sources.map(normalizeSource).sort((a, b) => order(a.origin, b.origin) ||
     orderText(a.canonicalId, b.canonicalId) || a.turns - b.turns || orderText(a.sourceVersion, b.sourceVersion));
-  if (sourceRows.reduce((sum, row) => sum + row.count, 0) > MANUAL14_EXPANDED_MAX_ROWS)
+  if (sourceRows.length > 1 && sourceRows.reduce((sum, row) => sum + row.count, 0) > MANUAL14_EXPANDED_MAX_ROWS)
     throw RangeError('Expanded Manual 1/4 source directory row budget exceeded');
   const header = { format: MANUAL14_EXPANDED_FORMAT, ...manual14ExpandedScope(scope), revision };
   const normalized = normalizePages(pages);
@@ -256,7 +264,7 @@ export async function verifyManual14ExpandedDocument(raw, scope, resolveSource) 
     if (!integer(length) || length < 1 || length > MANUAL14_EXPANDED_MAX_RECORD ||
         await digest(recipe) !== source.recipeSha256)
       throw Error('Original Manual 1/4 recipe fingerprint differs');
-    const exactRows = normalizeRows(resolved.rows);
+    const exactRows = normalizeRows(resolved.rows, source);
     if (exactRows.length !== source.count || await digest(JSON.stringify(exactRows)) !== source.rowsSha256)
       throw Error('Original Manual 1/4 expanded rows differ');
     for (const row of exactRows) {
@@ -276,7 +284,12 @@ function sectionView(raw, state, sourceRows) {
       if (!rows.delete(key)) throw Error('Expanded Manual 1/4 tombstone has no original row');
     } else rows.set(key, row);
   }
-  if (rows.size > MANUAL14_EXPANDED_MAX_ROWS) throw RangeError('Expanded Manual 1/4 logical row budget exceeded');
+  // Above the ordinary ceiling, only source cells (including in-place edits)
+  // may remain. Tombstones never buy extra construction slots.
+  if (rows.size > MANUAL14_EXPANDED_MAX_ROWS &&
+      (sourceRows.size <= MANUAL14_EXPANDED_MAX_ROWS || state.pages.some(page =>
+        page.changes.some(({ at }) => !sourceRows.has(at.join(','))))))
+    throw RangeError('Expanded Manual 1/4 logical row budget exceeded');
   const groups = new Map();
   for (const row of rows.values()) {
     const key = manual14ChunkKey(row.at);

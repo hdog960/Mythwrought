@@ -36,6 +36,14 @@ const collectedRows=async()=> (await (collected??=collectOwnerPairs(snapshot([ac
 test('recorded second stages meet the actual rotated lots and paved roads of other owners',async()=>{
   const s=snapshot([activeHall]);
   const rows=await collectedRows();
+  const selected=rows.filter(r=>r.owner===activeHall.owner&&r.seed===activeHall.seed&&
+    JSON.stringify(r.origin)===JSON.stringify(activeHall.origin));
+  assert.equal(selected.length,1);
+  const [row]=selected;
+  assert.deepEqual([row.placementSha256,row.pavingSha256,row.turns],
+    [hall.first.placementSha256,hall.first.pavingSha256,hall.first.turns]);
+  if(row.kind==='active')assert.equal(row.pairSha256,hall.first.files.pair.sha256);
+  assert.equal(row.pairSha256,digest(readFileSync(row.pairPath)));
   const current=index(s,rows);
   for(const [id,owner,origin] of [
     ['r1:inn:enchanted-forest:medium:003','r1:inn:enchanted-forest:medium:005',[-4243,10,-8084]],
@@ -129,6 +137,11 @@ test('snapshot and independently pinned pair index are checked again at delivery
     '--owner-pairs='+archive,'--owner-pairs-sha256='+digest(data)];
   assert.throws(()=>ownerFileOptions(args.slice(0,4)),/Incomplete/);
   assert.throws(()=>ownerFileOptions([...args,'--queue-revision=1']),/Duplicate/);
+  const stale=JSON.stringify({...JSON.parse(data),queueRevision:0});
+  writeFileSync(archive,stale);
+  assert.throws(()=>ownerFileOptions([...args.slice(0,-1),'--owner-pairs-sha256='+digest(stale)]),
+    /Different owner pair evidence/);
+  writeFileSync(archive,data);
   const files=ownerFileOptions(args);
   assert.deepEqual(args,['subject']);files.checkCurrent();
   writeFileSync(file,JSON.stringify(snapshot([],2)));

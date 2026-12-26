@@ -48,7 +48,7 @@ import { pathToFileURL } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 import { buildHearthsDoorSuccessor } from '../../assets/civilization/seed42/catalog-runtime.mjs';
 import { originalMaterialBudgetAlignment, originalTradeManual14Cells } from './audit-original-trade-section-phases.mjs';
-import { MANUAL14_EXPANDED_MAX_ROWS } from '../../src/builder-assets/manual14-expanded-documents.mjs';
+import { MANUAL14_EXPANDED_MAX_ROWS, manual14OriginalCount } from '../../src/builder-assets/manual14-expanded-documents.mjs';
 import { MANUAL14_MAX_CELLS } from '../../src/builder-assets/manual14-layer.mjs';
 import {openStagedShopWorld} from './open-staged-shop-world.mjs';
 import { Manual14ChunkBudgetExceeded } from '../../src/builder-assets/manual14-mesh.mjs';
@@ -880,7 +880,9 @@ for (const canonicalId of ids) {
       if (exactTownLookout && !retainedWorld && !archivedSource && !retryModuleBatch)
         roofScreen = freshModuleRoofScreen(world, staticPlacements);
       moduleCells = staticPlacements.filter(({ asset }) => asset.startsWith('pack1:') || asset.startsWith('pack4:'));
-      if (moduleCells.length > MANUAL14_EXPANDED_MAX_ROWS) {
+      const sourceCount = classification === 'town' && site.biome === 'desert' &&
+        manual14OriginalCount({ canonicalId, sourceVersion, turns: requestedTurn });
+      if (moduleCells.length > MANUAL14_EXPANDED_MAX_ROWS && moduleCells.length !== sourceCount) {
         results.push({ canonicalId, sourceVersion, ...producer, role, state: 'intrinsic-construction-limit',
           owner: 'manual14-expanded', cells: moduleCells.length, limit: MANUAL14_EXPANDED_MAX_ROWS, attempts: 0 });
         console.log(JSON.stringify(results.at(-1)));

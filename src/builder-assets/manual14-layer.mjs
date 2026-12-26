@@ -346,8 +346,14 @@ export function createManual14SectionView(world,{directory,readRows,readRow,gene
  * The store owns persistence and exact generation publication.
  */
 export function createManual14ExpandedBridge(world,store,{
-  allowCompactPack1=false,externalCell=null,externalBacking=null,rebuild,
+  allowCompactPack1=false,externalCell=null,externalBacking=null,rebuild,preparedOriginal,
 }={}){
+ // Only a pristine, single-source draft can take this path. A normal edit
+ // or a source with overrides must never substitute for the prepared rows.
+ if(preparedOriginal&&(store.view.revision!==0||store.view.count!==0||store.view.sources.length||
+    preparedOriginal.revision!==1||preparedOriginal.sources.length!==1||preparedOriginal.pages.length||
+    preparedOriginal.sources[0].count!==preparedOriginal.count||preparedOriginal.count<=MANUAL14_EXPANDED_MAX_CELLS))
+  throw Error('Expected one unmodified Manual 1/4 original and an empty draft');
  const physical=owner=>createManual14SectionView(world,{
   directory:owner.directory,readRows:owner.readRows,readRow:owner.readRow,generation:owner.revision,
  },{allowCompactPack1,externalCell,externalBacking});
@@ -362,7 +368,7 @@ export function createManual14ExpandedBridge(world,store,{
   collision:body=>view.collision(body),target:(...args)=>view.target(...args),
  });
  const blocked=()=>redrawFailure??(!store.writable?'Protected expanded Manual 1/4 save; reload before editing':null);
- function replaceRows(changes,playerBody=null){
+ function replaceRows(changes,playerBody=null,original=null){
   const reason=blocked();
   if(reason)return {ok:false,reason};
   const prior=view,affected=changes.map(({at})=>at),bySection=new Map();
@@ -370,7 +376,7 @@ export function createManual14ExpandedBridge(world,store,{
   try{
    const current=store.view;
    const pages=new Map(current.pages.map(page=>[page.key,page]));
-   for(const change of changes){
+   if(!original)for(const change of changes){
     const {at,row}=change, name=manual14ChunkKey(at);
     let edits=bySection.get(name);
     if(!edits){
@@ -385,7 +391,7 @@ export function createManual14ExpandedBridge(world,store,{
     if(edits.size)pages.set(name,{key:name,changes:[...edits.values()]});
     else pages.delete(name);
    }
-   const candidate=store.prepareEdits([...pages.values()]);
+   const candidate=original??store.prepareEdits([...pages.values()]);
    const ready=physical(candidate);
    if(playerBody!==null&&ready.collision(playerBody))throw Error('Physical placement intersects player');
    const published=store.publish(candidate,{afterWrite(){
@@ -409,17 +415,22 @@ export function createManual14ExpandedBridge(world,store,{
   }
  }
  function placeMany(records,{playerBody=null}={}){
-  if(!Array.isArray(records)||!records.length||records.length>MANUAL14_EXPANDED_MAX_CELLS)
+  const original=store.view.revision===0?preparedOriginal:null;
+  if(!Array.isArray(records)||!records.length||
+     (original?records.length!==original.count:records.length>MANUAL14_EXPANDED_MAX_CELLS))
    return {ok:false,reason:'Invalid manual 1/4 blueprint batch'};
   try{
    const changes=records.map(raw=>{
     const entry=decodeRecord(raw);
     if(view.get(entry.at))throw Error('Overlapping manually authored construction '+key(entry.at));
-    return {at:[...entry.at],row:asRecord(entry)};
+    const row=asRecord(entry);
+    if(original&&JSON.stringify(original.readSourceRow(entry.at))!==JSON.stringify(row))
+     throw Error('Original Manual 1/4 placement differs from its source');
+    return {at:[...entry.at],row};
    });
    if(new Set(changes.map(({at})=>key(at))).size!==changes.length)
     throw Error('Overlapping manually authored construction in placement batch');
-   return replaceRows(changes,playerBody);
+   return replaceRows(changes,playerBody,original);
   }catch(error){return {ok:false,reason:String(error.message??error)};}
  }
  function remove(at){

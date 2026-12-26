@@ -1,5 +1,5 @@
 {
-  "version": "20261224-v1562577",
+  "version": "20261224-v1562578",
   "assets": {
     "./assets/civilization/ordinary-desert-production/services/52ab075bb90a420432d062037485d59f7533f06700a36ec18c00fc5ea5292f49.json.gz": "1459ae492acc84c4bd8d58da1f0dbd1da42db15cffbceef93221c8be19bdecaf",
     "./assets/civilization/ordinary-desert-production/services/3af882d8dbbd724e34cc2cd93cb9bcff2ca64ae0d07bfc27c5b3956ea27bc803.json.gz": "51c0265e1719e07d3d7ffea62240d128f60a7856769401eb2e0793bd5e92ef72",
@@ -864,7 +864,7 @@
     "./src/civilization/settlement-footing-fills.mjs": "5fb302df9b09da03c0d9f240734178a6300f79ff952b5695cce6875e355e21eb",
     "./src/civilization/terrain-preparation-protection.mjs": "dde8476511b18dc18421353ae845b7d53a8a4095e50e327506c38c7845fd52d5",
     "./src/age-of-integration/frontier-ashlar-observation.mjs": "29c66f88556c60edfddd38afcd4c0ea4aa8a369e0133e06a7dd0e6f1706be058",
-    "./src/civilization/settlement-materializer.mjs": "8e38a0ecbce47018176a1308734ae2cbf78c47d3bc5b5a20a7ca99fc030b740e",
+    "./src/civilization/settlement-materializer.mjs": "b5930de99a2546c69e07c140e57768f2e979528d761ce159879182e81f976d8e",
     "./src/civilization/prestige-approach-fill.mjs": "e7e9e7ae3745921e2ff435e6cc71784ec2f1d660868888b0a3cb41c11af24e83",
     "./src/civilization/prestige-footing-scout.mjs": "5134f823983cfd00940f65e5dc57b29b1f97de97033676ecd20fbbefc89373e2",
     "./src/civilization/prestige-paved-route.mjs": "e007bcb3ee3d05cb8ee6d7f85e354f84c6c898890986ba4d93786683253aea89",
@@ -1697,9 +1697,9 @@
     "./src/sky-stars.mjs": "92c65df7f06b0fb94c6591c8b8a067271c42a88153e60a8437a6ce85df793438",
     "./src/world-clock.mjs": "de6848e90c98f598bfad13a9e4e0dea379d0f75f543c8cb30c5259e5e70370a4",
     "./src/sky-v6-adapter.mjs": "b5df32965ade0b78033fb5135e815e670e413f0779c29ed91ad46acae18075f1",
-    "./": "f77c3a6f5cd1f5c8ee7385cc18680427726ea6abdf82803e435d246062744242",
+    "./": "d51c4c69747944edfbc153e4d1debd8d891758510b8677825ff8b22e09dd6fed",
     "./assets/icon.svg": "23db589fabc2394a9415cb553465524d3e1041e14363660f80e9fc91c3c4919f",
-    "./index.html": "f77c3a6f5cd1f5c8ee7385cc18680427726ea6abdf82803e435d246062744242",
+    "./index.html": "d51c4c69747944edfbc153e4d1debd8d891758510b8677825ff8b22e09dd6fed",
     "./manifest.webmanifest": "0e9e0ab922ba9a1239982ae35b665503dc1f5772737e78e950c9baf0c82fc3b8",
     "./src/auto-block-catalog/biome130/ancient-ruin-details.mjs": "bc9f916c76bd32789ed2b482cf887528f4e519e20e8062592d2d4d0368d0359e",
     "./src/auto-block-catalog/biome130/ancient-ruin-foundations.mjs": "a0be2ccba487cd44db302d95773bbae2dd296efcab51e53b85b0a19837b6a0d5",
@@ -1804,8 +1804,8 @@
     "./src/builder-assets/biome130.mjs": "f60b289ed05aa058b6324c27ada95b7ca7ef9fd1068fdfd8dbbaade30b1bb313",
     "./src/builder-assets/manual-five-pack-live.mjs": "30c23064d9a90f1acb6dad9b9207e9ba0f162b22ef46b3bb7e7c06e7074e4689",
     "./src/builder-assets/manual-five-pack.mjs": "917c444eed83cb2d4d923ab206675b2bd6694768f0ec010a74baa0152eb30faa",
-    "./src/builder-assets/manual14-layer.mjs": "278b958c983518ce6acfd7564245fe1fe8b38839e0a32df1036711d2430b5620",
-    "./src/builder-assets/manual14-expanded-documents.mjs": "9bf17e5fb357cc92e2d903ae406707f5571c0c1736f2974508b300a2b77da0cb",
+    "./src/builder-assets/manual14-layer.mjs": "0f221552609e06527ab0015e18785377b805a9149621b5ee664e6a492918a072",
+    "./src/builder-assets/manual14-expanded-documents.mjs": "82e94d0521259dfaeec3c8ed491893e10e802ec758627d8a19720fcf43cfdb95",
     "./src/builder-assets/manual14-expanded-store.mjs": "e1f0ff5f61ff7674f5c9e1eff9ff75c878b66a43a94dce996f4b3e06f4de3f0a",
     "./src/builder-assets/manual14-mesh.mjs": "c09b00e07711ae13b6a59c71aa4f433590cf304f01d69127dc268ffbe126e5ff",
     "./src/builder-assets/manual-pack1-compact.mjs": "b033fa084fcf70cfc2ba8f0d93cc06daddf0ae10bd25bdacd9276b3f67494845",
@@ -1857,7 +1857,7 @@
     "./src/interactions/shape-edit-transaction.mjs": "6e2605bbaa9894e3a130baff1622f7ee92b46a2e0a1eef47329b8892b859d6b1",
     "./src/layout.mjs": "237a5529c726300291cde7fbed0b7ecc98ae545748aff23e31528aecbc1beea0",
     "./src/live-voxel-world.mjs": "c258f450b657a39d8e69068a51977af6cbe6f952689b5a5d233b3a74c49d227b",
-    "./src/app-update.mjs": "ef22bc13d0e564062a46dfd8c0045d83c95dc15fdd319c067efdeeb30522493c",
+    "./src/app-update.mjs": "85b98611fc7404b1fdf370cdcfbb413acae4e69796361a18119140a94fbc5d84",
     "./src/gameplay-recorder.mjs": "55aac624e6a2ad9854ba233a195f40cec5a71c9e235aaccc5b72bdee977d94e2",
     "./src/recorder-preactivation-hold.mjs": "d0d33e03b7cd0f101daff0553d021052fcf7694da6d04d827b2d743fb33cb5ee",
     "./src/main.mjs": "49a2daf868941f082b9d976672010c2b635ecb42754e34e3057863fd5fa44814",
@@ -1973,7 +1973,7 @@
     "./src/west-gallery-world.mjs": "916fcf64548e967102a2c57c5109b6629eb0cddd563fc1e0159fc5d781f9f8de",
     "./src/world-atmosphere/canopy-bridges.mjs": "bbe5465cccd8b5e70dbd9cc344f2ff71233df31d0f4ccc4abf14e6c949106dd2",
     "./styles.css": "a74a6e0ce423ba3a95f7c108c11f4904ac9e3d2a0bbe91fafb03ed73c2d8a4a4",
-    "./sw-m5.js": "57a96d4e5775cd8c7f2582cd6e1d6b52a4089f868f7dae0fff823fd03303dba4",
+    "./sw-m5.js": "0d2ddb8f969e4b89c86ef64f80358e9491401caec465ac945ad49a8da2732e2a",
     "./src/creative-integration/creative-catalog.mjs": "72a76b50e101ae5bea974abc6777c8bb4f764721c77de043f093b66979bbe797",
     "./src/creative-integration/creative-history.mjs": "e37efc8732e8da68af46977db0e4f4b6ade09bd5fc4123b5e08a97d71ff43585",
     "./src/creative-integration/creative-voxel-batch.mjs": "4f917f319753bae1f90ab179d1a7b4829379fa874d2f7d7ec5f7da57081c0548",
@@ -2004,6 +2004,6 @@
     "./src/navigation00/observed-landmarks.mjs": "db1ebda10858507e499d970389fcdeb1cf1817b08691fbb4a0350d254b1948ba",
     "./src/navigation00/observed-navigation.mjs": "367f9eda050601e47c517c96cdd1b692ea1d90788120a5192cd7ec90645b258d",
     "./src/nonblock/stage-offline.mjs": "da998c5e067defd0d9c1b3678ed56bfeba00230e6358328fc095ce72de7597c5",
-    "./sw-nonblock-stage.js": "a00ee39b531c8fded7f69d4830ce4fbc297537b1acd42820e098b4cc2fe80b4b"
+    "./sw-nonblock-stage.js": "9a4d8fac99f69f9fe236213e7d8749bb878bb6e44f968f7c514dbd8a3e7caaa7"
   }
 }

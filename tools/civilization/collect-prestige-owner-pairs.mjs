@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {closeSync,openSync,readFileSync,readSync} from 'node:fs';
+import {availableParallelism} from 'node:os';
+import {Worker,isMainThread,parentPort,workerData} from 'node:worker_threads';
 import {posix} from 'node:path';
 import {positiveOwnerClaim} from './prestige-owner-claims.mjs';
 import {gunzipSync} from 'node:zlib';
@@ -24,11 +26,11 @@ const approvalsPath='assets/civilization/ordinary-desert-production/production-a
 // Read only paths recorded in the committed tree. Hash-check matching files against
 // their Git object IDs before interpreting any proof, even in a working directory.
 function evidenceFiles(){
-  const raw=execFileSync('git',['ls-tree','-rlz','HEAD','--',root],{encoding:'utf8',maxBuffer:32*1024*1024});
+  const raw=execFileSync('git',['--no-replace-objects','ls-tree','-rz','HEAD','--',root],{encoding:'utf8',maxBuffer:32*1024*1024});
   const files=[];
   for(const line of raw.split('\0')){
-    const m=/^100(?:644|755) blob ([0-9a-f]+)\s+(\d+)\t(.+)$/.exec(line);
-    if(m)files.push({oid:m[1],size:Number(m[2]),path:m[3],name:posix.basename(m[3])});
+    const m=/^100(?:644|755) blob ([0-9a-f]+)\t(.+)$/.exec(line);
+    if(m)files.push({oid:m[1],path:m[2],name:posix.basename(m[2])});
   }
   return files;
 }
@@ -105,10 +107,10 @@ function pinned(file,pin){
 // A road report needs a digest chain to a review or the exact active receipt.
 // Keep its true feet values including retained natural ends, and require every
 // staged paver in XZ order. Never borrow an entrance course or interior route.
-function roadCourse(row,scope,proof,pair,filesByHash,filesByPath){
+function roadCourse(row,scope,proof,route,filesByHash,filesByPath){
   const read=pin=>pinned(filesByHash.get(pin),pin);
   let course;
-  if(proof.roadPin===row.pairSha256)course=pair.proposal?.road?.route;
+  if(proof.roadPin===row.pairSha256)course=route;
   if(!course){
     let report;
     if(proof.kind==='admitted'){
@@ -134,16 +136,9 @@ function roadCourse(row,scope,proof,pair,filesByHash,filesByPath){
   if(i===row.road.length)return course;
 }
 
-export async function collectOwnerPairs(snapshot){
-  assert(Array.isArray(snapshot?.claims),'Expected an ownership snapshot with claims');
-  const files=evidenceFiles(), entries=approvedEntries(), active=activeSites(snapshot.claims,entries);
-  const stats={approvals:entries.size,reviews:0,reviewSites:0,activeClaims:active.size,
-    admitted:0,active:0,retainedCourses:0};
-  const admitted=admittedSites(files,entries,stats);
-  stats.reviewSites=admitted.size;
-  const filesByHash=new Map(files.filter(f=>hex(f.name)).map(f=>[f.name,f]));
-  const filesByPath=new Map(files.map(f=>[f.path,f]));
-  const rows=new Map(),courses=new Set(),header=Buffer.alloc(1024);
+// Workers return only validated candidates, never decoded saves or owner decisions.
+function inspectOwnerBatch({files,admitted,active,filesByPath}){
+  const results=[],header=Buffer.alloc(1024);
   for(const file of files){
     const artifact=hex(file.name),named=/pair.*\.json$/i.test(file.name);
     if(!artifact&&!named)continue;
@@ -186,13 +181,8 @@ export async function collectOwnerPairs(snapshot){
     }
     const {owner,version,dimensions,region,kind}=proof;
     const {origin,turns,seed}=scope;
-    const id=identity(owner,version,scope.site,origin);
-    const prior=rows.get(id),pairSha256=sha(bytes);
+    const pairSha256=sha(bytes);
     if(artifact&&pairSha256!==file.name)continue;
-    // Prefer reviewed sites over matching snapshot hints. If there are several
-    // wrappers of the same stages, prefer the review's actual road artifact.
-    if(prior?.kind==='admitted'&&kind==='active')continue;
-    if(prior?.kind===kind&&pairSha256!==proof.roadPin)continue;
     if(!consecutiveVillageRoadStages(placement,paving,scope))continue;
     const {stage}=openVillagePlacementStage(paving,scope);
     if(stage.plots.length!==1||!stage.road?.length)continue;
@@ -201,7 +191,60 @@ export async function collectOwnerPairs(snapshot){
       plot.turns!==turns||!same(plot.origin,origin)||!point(dimensions))continue;
     const row={owner,version,seed,region,origin,dimensions,turns,road:stage.road.map(c=>c.at),
       placementSha256,pavingSha256,pairSha256,pairPath:file.path,kind};
-    const course=roadCourse(row,scope,proof,pair,filesByHash,filesByPath);
+    results.push({row,scope,proof,route:proof.roadPin===pairSha256?pair.proposal?.road?.route:undefined});
+  }
+  return results;
+}
+
+if(!isMainThread&&workerData?.ownerBatchModule===import.meta.url)
+  parentPort.postMessage(inspectOwnerBatch(workerData));
+
+// No cross-revision cache. Share just the active receipt paths and immutable
+// review/claim lookups. A failed worker invalidates the entire extraction.
+async function inspectEvidence(files,admitted,active,filesByPath){
+  const candidates=files.filter(f=>hex(f.name)||/pair.*\.json$/i.test(f.name));
+  const count=Math.min(4,availableParallelism(),Math.ceil(candidates.length/256));
+  if(count<2)return inspectOwnerBatch({files:candidates,admitted,active,filesByPath});
+  const sources=new Map();
+  for(const p of active.values())if(p&&filesByPath.has(p.source))sources.set(p.source,filesByPath.get(p.source));
+  const batches=Array.from({length:count},()=>[]);
+  candidates.forEach((file,i)=>batches[i%count].push(file));
+  const workers=[];
+  try{
+    const parts=await Promise.all(batches.map(batch=>new Promise((resolve,reject)=>{
+      const worker=new Worker(new URL(import.meta.url),
+        {workerData:{ownerBatchModule:import.meta.url,files:batch,admitted,active,filesByPath:sources}});
+      workers.push(worker);
+      let result;
+      worker.once('message',rows=>{result=rows;});
+      worker.once('error',reject);
+      worker.once('exit',code=>code===0&&Array.isArray(result)?resolve(result):reject(Error('Incomplete owner batch')));
+    })));
+    const order=new Map(candidates.map((f,i)=>[f.path,i]));
+    return parts.flat().sort((a,b)=>order.get(a.row.pairPath)-order.get(b.row.pairPath));
+  }finally{await Promise.all(workers.map(worker=>worker.terminate()));}
+}
+
+export async function collectOwnerPairs(snapshot){
+  assert(Array.isArray(snapshot?.claims),'Expected an ownership snapshot with claims');
+  const files=evidenceFiles(), entries=approvedEntries(), active=activeSites(snapshot.claims,entries);
+  const stats={approvals:entries.size,reviews:0,reviewSites:0,activeClaims:active.size,
+    admitted:0,active:0,retainedCourses:0};
+  const admitted=admittedSites(files,entries,stats);
+  stats.reviewSites=admitted.size;
+  const filesByHash=new Map(files.filter(f=>hex(f.name)).map(f=>[f.name,f]));
+  const filesByPath=new Map(files.map(f=>[f.path,f]));
+  const rows=new Map(),courses=new Set();
+  // Only this ordered reduction selects wrappers, resolves precedence and reads roads.
+  for(const {row,proof,scope,route} of await inspectEvidence(files,admitted,active,filesByPath)){
+    const {owner,version,origin,kind,pairSha256}=row;
+    const id=identity(owner,version,scope.site,origin);
+    const prior=rows.get(id);
+    // Prefer reviewed sites over matching snapshot hints. If there are several
+    // wrappers of the same stages, prefer the review's actual road artifact.
+    if(prior?.kind==='admitted'&&kind==='active')continue;
+    if(prior?.kind===kind&&pairSha256!==proof.roadPin)continue;
+    const course=roadCourse(row,scope,proof,route,filesByHash,filesByPath);
     if(course)courses.add(id);else courses.delete(id);
     rows.set(id,{...row,road:course??row.road});
   }
