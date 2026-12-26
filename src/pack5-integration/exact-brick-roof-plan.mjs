@@ -5,6 +5,9 @@ import { UPPER_SECTION_BYTES } from '../world-height-mesh-pages.mjs';
 
 const exactAsset = 'pack5:080', exactVariant = 'hearth-running-bond';
 export const isExactPack5BrickRow = r => r?.[3] === exactAsset && r?.[5] === exactVariant;
+// Same opaque template decoder, never substitute a brick for a tile.
+export const isExactTemplateRow = r => isExactPack5BrickRow(r) ||
+  r?.[3] === 'pack5:081' && r[4] === 0 && r[5] === 'moonwoven-glaze-sandstone-backed';
 const MAX_ROWS = 4096;
 const issued=new WeakSet();
 export function exactPack5BrickBytes(packet,owner){
@@ -35,7 +38,7 @@ export function planExactPack5BrickRoof(rows, { cap = UPPER_SECTION_BYTES, compa
   let owner = null, bytes = companions,refs=0;
   const bounds=[Infinity,Infinity,Infinity,-Infinity,-Infinity,-Infinity];
   for (const r of rows) {
-    if (!isExactPack5BrickRow(r) || r.slice(0, 3).some(x => !Number.isInteger(x) || x !== (x | 0) || Math.fround(x) !== x) ||
+    if (!isExactTemplateRow(r) || r[3] !== rows[0][3] || r[5] !== rows[0][5] || r.slice(0, 3).some(x => !Number.isInteger(x) || x !== (x | 0) || Math.fround(x) !== x) ||
         !Number.isInteger(r[4]) || r[4] < 0 || r[4] > 3) return null;
     const id = r.slice(0, 3).join(',');
     if (seen.has(id)) return null;
@@ -48,7 +51,7 @@ export function planExactPack5BrickRoof(rows, { cap = UPPER_SECTION_BYTES, compa
     let group = groups.get(r[4]);
     if (!group) {
       if(groups.size)return null; // no regrouping opaque draw order
-      const {descriptor,mesh} = resolvePack5BuilderAsset(exactAsset,exactVariant);
+      const {descriptor,mesh} = resolvePack5BuilderAsset(r[3],r[5]);
       const {vertices,indices} = pack5IndexedPartition(mesh(descriptor,{rotation:r[4]}),{exactWords:true});
       bytes += vertices.byteLength + indices.byteLength;
       group = {vertices,indices,rows:[]};

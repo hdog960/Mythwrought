@@ -1,3 +1,4 @@
+import {moonwovenJoint} from '../../pack5-integration/moonwoven-tower.mjs';
 /** Isolated Pack 5 shape/placement fixture. Does not import or modify game code. */
 export const PACK5_FIXTURE_FORMAT = 'mythwrought-pack5-fixture-v1';
 const key = (x,y,z) => `${x},${y},${z}`;
@@ -111,10 +112,11 @@ export function makePack5Fixture(descriptors=[]){
       if(placed.has(anchorKey))return {ok:false,reason:'Anchor occupied'};
       if(parts.some(p=>occupied.has(key(...p.cell))))return {ok:false,reason:'Occupied cell'};
       const support=requiredSupport(d,anchor,rotation);
-      if(support&&!supports.has(key(...support)))return {ok:false,reason:'Missing attachment'};
+      const bonded=moonwovenJoint(fixture,id,anchor,rotation,variant);
+      if(!bonded&&support&&!supports.has(key(...support)))return {ok:false,reason:'Missing attachment'};
       // Every occupied floor-supported cell must actually stand on material.
       // A long bed cannot hang in midair merely because its head has support.
-      if(d.attachment==='floor' && pack5FloorSupports(resolve(id,variant),rotation,anchor).some(p=>!supports.has(key(...p))))
+      if(!bonded&&d.attachment==='floor' && pack5FloorSupports(resolve(id,variant),rotation,anchor).some(p=>!supports.has(key(...p))))
         return {ok:false,reason:'Missing attachment'};
       placed.set(anchorKey,{id,anchor:[...anchor],rotation,variant,parts});
       for(const p of parts)occupied.set(key(...p.cell),anchorKey);

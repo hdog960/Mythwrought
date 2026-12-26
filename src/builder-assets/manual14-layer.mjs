@@ -206,6 +206,9 @@ export function createManual14Layer(world,{maxCells=MANUAL14_MAX_CELLS,externalC
   }
   for(const [k,previous] of placed){
    const next=rebuilt.get(k);
+    if(world.pack5Layer?.towerBearing?.(previous.at)&&(!next||next.asset!==previous.asset||
+       next.variant!==previous.variant||next.orientation!==previous.orientation))
+      throw Error('The saved wall supports a Moonwoven deck');
    if((!next||JSON.stringify(next.shape.collisionBoxes)!==JSON.stringify(previous.shape.collisionBoxes))&&
       world.pack5Layer?.supportsLegacyCell?.(previous.at))
     throw Error('The saved block supports an existing furnishing');

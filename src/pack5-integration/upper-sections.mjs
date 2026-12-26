@@ -7,7 +7,7 @@ import {orientedParts} from '../block-packs/pack-5/fixture.mjs';
 import {pack5TerrainVertices} from './terrain-buffer.mjs';
 import {runtimeMeshKey,runtimeSectionForY,PHYSICAL_MAX_Y,UPPER_MIN_Y} from '../world-height.mjs';
 import {UPPER_SECTION_BYTES,UPPER_RAW_MESH_BYTES} from '../world-height-mesh-pages.mjs';
-import {isExactPack5BrickRow,planExactPack5BrickRoof} from './exact-brick-roof-plan.mjs';
+import {isExactPack5BrickRow,isExactTemplateRow,planExactPack5BrickRoof} from './exact-brick-roof-plan.mjs';
 const composedCache=new WeakMap();
 const EMPTY=new Float32Array();
 const key=(x,y,z)=>runtimeMeshKey(Math.floor(x/16),Math.floor(z/16),runtimeSectionForY(y));
@@ -52,13 +52,13 @@ export class Pack5UpperIndex {
   const rows=[...bucket.entries.values()].sort((a,b)=>rowKey(a.row).localeCompare(rowKey(b.row)));
   let brickRoof=null;
   if(bucket.floats*4>UPPER_SECTION_BYTES){
-    brickRoof=planExactPack5BrickRoof(rows.map(v=>v.row).filter(isExactPack5BrickRow),{companions:bucket.denseFloats*4});
+    brickRoof=planExactPack5BrickRoof(rows.filter(v=>v.template).map(v=>v.row),{companions:bucket.denseFloats*4});
     if(!brickRoof||brickRoof.owner!==k||bucket.exactOverRaw&&brickRoof.geometryBytes!==bucket.exactOverRaw.bytes)
       throw Error('Pack5 upper composed geometry budget exceeded');
   }
   const out=new Float32Array(brickRoof?bucket.denseFloats:bucket.floats);let at=0;
-  for(const {row,length} of rows){
-   if(brickRoof&&isExactPack5BrickRow(row))continue;
+  for(const {row,length,template} of rows){
+   if(brickRoof&&template)continue;
    const m=pack5UpperRecord(row)?.get(k);
    if(!m||m.length!==length)throw Error('Pack5 source geometry changed after indexing');
    out.set(m,at);at+=m.length;
@@ -66,16 +66,16 @@ export class Pack5UpperIndex {
   const packet=Object.freeze({dense:out,brickRoof});composedCache.set(bucket,packet);return packet;
  }
  *values(){for(const k of this.keys())yield this.get(k);}
- withAdded(row){
+ withAdded(row,deck=null){
   const k=rowKey(row),record=pack5UpperRecord(row);
   if(!record)return {index:this,affected:new Set()};
   if(this.#rows.has(k)||this.#rows.size>=4096)throw Error('Pack5 upper index row budget');
   const owners=new Map(this.#owners),rows=new Map(this.#rows),affected=new Set(record.keys()),frozen=Object.freeze([...row]);
   for(const [owner,m] of record){
    const previous=owners.get(owner),entries=new Map(previous?.entries),floats=(previous?.floats??0)+m.length;
-   const brick=isExactPack5BrickRow(row), denseFloats=(previous?.denseFloats??0)+(brick?0:m.length);
+   const brick=isExactPack5BrickRow(row)||Boolean(deck?.has(k)&&isExactTemplateRow(row)), denseFloats=(previous?.denseFloats??0)+(brick?0:m.length);
    if(denseFloats*4>UPPER_SECTION_BYTES)throw Error('Pack5 upper section geometry budget exceeded');
-   entries.set(k,{row:frozen,length:m.length});
+   entries.set(k,{row:frozen,length:m.length,template:brick});
    // The ordinary raw cap still governs materialized raw buffers. For exact
    // roofs beyond it, never construct that counterfactual buffer: prove the
    // bounded template+anchors at the crossing and account for each addition.
@@ -83,14 +83,14 @@ export class Pack5UpperIndex {
    if (floats*4>UPPER_RAW_MESH_BYTES) {
     const former=previous?.exactOverRaw;
     if (!former) {
-     const plan=planExactPack5BrickRoof([...entries.values()].map(v=>v.row).filter(isExactPack5BrickRow),{companions:denseFloats*4});
+     const plan=planExactPack5BrickRoof([...entries.values()].filter(v=>v.template).map(v=>v.row),{companions:denseFloats*4});
      if(!plan||plan.owner!==owner)throw Error('Pack5 upper section geometry budget exceeded');
-     exactOverRaw={bytes:plan.geometryBytes,rotation:plan.groups[0].rotation};
+     exactOverRaw={bytes:plan.geometryBytes,rotation:plan.groups[0].rotation,asset:[...entries.values()].find(v=>v.template).row[3]};
     } else {
      const one=brick?planExactPack5BrickRoof([row]):null;
-     if(brick&&(!one||one.owner!==owner||one.groups[0].rotation!==former.rotation))
+     if(brick&&(!one||one.owner!==owner||row[3]!==former.asset||one.groups[0].rotation!==former.rotation))
       throw Error('Pack5 upper section geometry budget exceeded');
-     exactOverRaw={bytes:former.bytes+(brick?3*Int32Array.BYTES_PER_ELEMENT:0),rotation:former.rotation};
+     exactOverRaw={bytes:former.bytes+(brick?3*Int32Array.BYTES_PER_ELEMENT:0),rotation:former.rotation,asset:former.asset};
      if(exactOverRaw.bytes+denseFloats*4>UPPER_SECTION_BYTES)throw Error('Pack5 upper section geometry budget exceeded');
     }
    }
@@ -106,19 +106,19 @@ export class Pack5UpperIndex {
    const old=owners.get(owner),entries=new Map(old.entries),entry=entries.get(k);
    entries.delete(k);
    if(entries.size){
-    const brick=isExactPack5BrickRow(entry.row),floats=old.floats-entry.length;
+    const brick=entry.template,floats=old.floats-entry.length;
     const exactOverRaw=floats*4>UPPER_RAW_MESH_BYTES&&old.exactOverRaw
-      ?{bytes:old.exactOverRaw.bytes-(brick?3*Int32Array.BYTES_PER_ELEMENT:0),rotation:old.exactOverRaw.rotation}:undefined;
+      ?{bytes:old.exactOverRaw.bytes-(brick?3*Int32Array.BYTES_PER_ELEMENT:0),rotation:old.exactOverRaw.rotation,asset:old.exactOverRaw.asset}:undefined;
     owners.set(owner,{entries,floats,denseFloats:old.denseFloats-(brick?0:entry.length),exactOverRaw});
    }else owners.delete(owner);
   }
   rows.delete(k);return {index:new Pack5UpperIndex(owners,rows),affected:new Set(affected)};
  }
 }
-export function buildPack5UpperSections(rows){
+export function buildPack5UpperSections(rows,deck=null){
  if(!Array.isArray(rows)||rows.length>4096)throw Error('Pack5 upper row budget');
  let index=new Pack5UpperIndex();
- for(const row of rows)index=index.withAdded(row).index;
+ for(const row of rows)index=index.withAdded(row,deck).index;
  return index;
 }
 export function pack5UpperMesh(index,key){return index.get(key)??EMPTY;}

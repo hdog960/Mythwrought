@@ -1,3 +1,4 @@
+import { snowTower } from '../pack5-integration/moonwoven-tower.mjs';
 import {authoredBareRecessFacing} from './authored-bare-recess.mjs';
 import { resolveManualFivePackAsset } from '../builder-assets/manual-five-pack.mjs';
 import { MANUAL14_MAX_CELLS } from '../builder-assets/manual14-layer.mjs';
@@ -167,11 +168,21 @@ export function placeHouses(world, { manual14, pack5, pack3, registerRoofPlaceme
   }
   /* Source-certified full floor support must exist before Manual14 mounts; the Pack5 layer still validates the actual substrate. */
   const structuralBeforeMount = row => row.asset === PACK5_FIRED_BRICK || (row.asset === 'pack5:081' && row.variant === 'moonwoven-glaze-sandstone-backed' && row.role === 'floor');
-  for (const row of furnishingRows) if (structuralBeforeMount(row)) placeFurnishing(row);
-  if (manualRows.length) {
-    requireFittedConstruction(manual14.placeMany(manualRows));
+  const tower = plots.find(({ plan }) => snowTower(plan));
+  if (tower) {
+    const snapshot = pack5.layer.snapshot();
+    for (const { position, asset, orientation, variant } of furnishingRows)
+      snapshot.entries.push([...position, asset, orientation, ...(variant == null ? [] : [variant])]);
+    // Same coupled verifier as restore. The settlement draft owns all writes.
+    pack5.layer.restore(snapshot, { towerOrigin: tower.plan.origin, mountManual14() {
+      requireFittedConstruction(manual14.placeMany(manualRows));
+      return manual14;
+    } });
+  } else {
+    for (const row of furnishingRows) if (structuralBeforeMount(row)) placeFurnishing(row);
+    if (manualRows.length) requireFittedConstruction(manual14.placeMany(manualRows));
+    for (const row of furnishingRows) if (!structuralBeforeMount(row)) placeFurnishing(row);
   }
-  for (const row of furnishingRows) if (!structuralBeforeMount(row)) placeFurnishing(row);
   for (const { overlay, plan, at } of plots) {
     for (const door of overlay.doors) {
       const rotation = (door.yaw + plan.turns) % 4;

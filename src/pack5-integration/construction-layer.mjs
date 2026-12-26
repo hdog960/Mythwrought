@@ -1,3 +1,4 @@
+import {moonwovenJoint,towerStructure} from './moonwoven-tower.mjs';
 import {biome130Block} from '../biome130-registry.mjs';
 import {markMobSourceMutation} from '../mobs/source-edit-epoch.mjs';
 /**
@@ -41,10 +42,14 @@ function actualWindSandstone(world,cell){
  const source=biome130Block('biome130:006');
  return world.get(...cell)===source.blockId&&source.solid===true&&fullCollision(source.boxes);
 }
+const structures=new WeakMap();
+function towerSeat(fixture,world,at){
+  return structures.get(fixture)?.seats.has(cellKey(at))&&world.get(at[0],at[1]-1,at[2])===BLOCK.STONE;
+}
 function structuralFloorBackingAt(fixture,world,cell){
  const row=fixture.cell(cell);
  if(!row||!isSandstoneFloor(row.symbolicId,row.variant)||cellKey(row.anchor)!==cellKey(cell)||
-    !actualWindSandstone(world,[cell[0],cell[1]-1,cell[2]]))return false;
+    !(towerSeat(fixture,world,cell)||actualWindSandstone(world,[cell[0],cell[1]-1,cell[2]])))return false;
  const {descriptor}=resolvePack5BuilderAsset(row.symbolicId,row.variant);
  return descriptor.attachment==='floor'&&descriptor.parts.length===1&&fullCollision(descriptor.parts[0].collisionBoxes);
 }
@@ -86,7 +91,7 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
   // Lazily project exactly the backing cells of the currently visible fixture.
   // Invalidate before an upper callback can observe a mutation, and again if
   // it rolls back. Restore callbacks still see the old fixture until its swap.
-  let backingCells=null;
+  let backingCells=null, mounting=null;
   const fixtureChanged=()=>{backingCells=null;markMobSourceMutation(world);};
   const upperEnabled=typeof upperRebuild==='function';
   const withinHost=cell=>validCell(cell)&&cell[1]>=WORLD_MIN_Y&&cell[1]<=(upperEnabled?PHYSICAL_MAX_Y:WORLD_MAX_Y);
@@ -117,6 +122,17 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
   const supportsFor=(into,descriptor,anchor,rotation,parts)=>{
     const need=attachmentCells(descriptor,anchor,rotation,parts);
     if(need.some(cell=>world.ownsForgottenDepthsConstructionCell?.(...cell)))return false;
+    const structure=structures.get(into);
+    if(structure&&isSandstoneFloor(descriptor.symbolicId,descriptor.variant)&&structure.members.has(cellKey(anchor))){
+      if(moonwovenJoint(into,descriptor.symbolicId,anchor,rotation,descriptor.variant))return true;
+      const [p]=need;
+      if(!p||need.length!==1||!withinHost(p))return false;
+      const prior=into.cell(p);
+      const supported=towerSeat(into,world,anchor)||structure.walls.has(cellKey(p))||
+        structure.inset.has(cellKey(anchor))&&prior?.symbolicId===sandstoneFloorId&&prior.variant===sandstoneFloorVariant;
+      if(supported)into.setSupport(p,true);
+      return supported;
+    }
     // The reviewed backed floor is a full real cube over its own sandstone, so a floor-standing fixture may rest on it.
     const supported=cell=>isSandstoneFloor(descriptor.symbolicId,descriptor.variant)?withinHost(cell)&&actualWindSandstone(world,cell):
       supportSolid(cell)||descriptor.attachment==='floor'&&structuralFloorBackingAt(into,world,cell);
@@ -153,11 +169,13 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
     get seed(){return seed;},
     count(){return fixture.count();},
     list(){return readRows();},
+    towerBearing(cell){return structures.get(fixture)?.walls.has(cellKey(cell))??false;},
     supportsLegacyCell(cell){
       if(!validCell(cell))throw Error('Invalid Pack 5 backing query');
       if(backingCells===null){
-        const cells=new Set();
+        const structure=structures.get(fixture),cells=new Set(structure?.walls);
         for(const row of readRows()){
+          if(structure?.upper.has(cellKey(row.anchor)))continue;
           const {descriptor}=resolvePack5BuilderAsset(row.symbolicId,row.variant);
           const parts=orientedParts(descriptor,row.rotation).map(part=>({cell:offset(row.anchor,part.cell)}));
           for(const required of attachmentCells(descriptor,row.anchor,row.rotation,parts))
@@ -169,7 +187,7 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
     },
     cell(cell){return fixture.cell(cell);},
     firedBrickBackingAt(cell){return firedBrickBackingAt(fixture,cell);},
-    structuralFloorBackingAt(cell){return structuralFloorBackingAt(fixture,world,cell);},
+    structuralFloorBackingAt(cell){return structuralFloorBackingAt(mounting??fixture,world,cell);},
     place(id,anchor,rotation=0,variant=null,{playerBox=null}={}){
       if(fixture.count()>=PACK5_BUILDER_MAX_INSTANCES)
         return {ok:false,reason:'Pack 5 builder instance budget reached'};
@@ -182,6 +200,7 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
       return result;
     },
     remove(cell){
+      if(structures.get(fixture)?.members.has(cellKey(cell)))return false;
       const record=fixture.cell(cell);if(!record)return false;
       if((firedBrickBackingAt(fixture,cell)||structuralFloorBackingAt(fixture,world,cell))&&world.manual14Layer?.supportsLegacyCell?.(cell))return false;
       if(structuralFloorBackingAt(fixture,world,cell)&&api.supportsLegacyCell(cell))return false;
@@ -308,7 +327,7 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
         entries:fixture.snapshot().entries.map(row=>[...row])};
     },
     /** Atomic: on rejected incoming state, the old layer remains intact. */
-    restore(snapshot,{mountManual14=null}={}){
+    restore(snapshot,{mountManual14=null,towerOrigin=null}={}){
       if(!snapshot||typeof snapshot!=='object'||snapshot.schema!==undefined||
          snapshot.format!==PACK5_BUILDER_SIDECAR||snapshot.seed!==seed||
          !Array.isArray(snapshot.entries)||snapshot.entries.length>PACK5_BUILDER_MAX_INSTANCES)
@@ -320,27 +339,36 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
         const placed=attempt(replacement,row[3],row.slice(0,3),row[4],row[5]??null);
         if(!placed.ok)throw Error('Invalid Pack 5 builder sidecar placement: '+placed.reason);
       }
+      const previous=structures.get(fixture);
+      const structure=towerStructure(snapshot.entries,p=>actualWindSandstone(world,p),previous?.origin??towerOrigin);
+      if(structure)structures.set(replacement,structure);
+      const member=row=>structure && structure.members.get(row.slice(0,3).join())===row;
       const previousManual14=world.manual14Layer;
       let restoredManual14;
       try{
+        if(structure)for(const row of structure.floors)placeRow(row);
         if(mountManual14){
-          for(const row of snapshot.entries)if(coupledBackingRow(row))placeRow(row);
+          for(const row of snapshot.entries)if(!member(row)&&coupledBackingRow(row))placeRow(row);
+          if(structure)mounting=replacement;
           // This projection only exposes the validated independent masonry while the coupled save is prepared.
           restoredManual14=mountManual14({occupied:cell=>Boolean(replacement.cell(cell)),
             backing:cell=>firedBrickBackingAt(replacement,cell)||structuralFloorBackingAt(replacement,world,cell)});
+          mounting=null;
           world.manual14Layer=restoredManual14.layer;
         }
         const mountedFirst=row=>mountManual14?coupledBackingRow(row):isSandstoneFloor(row?.[3],row?.[5]);
-        if(!mountManual14)for(const row of snapshot.entries)if(mountedFirst(row))placeRow(row);
-        for(const row of snapshot.entries)if(!mountedFirst(row))placeRow(row);
+        if(!mountManual14)for(const row of snapshot.entries)if(!member(row)&&mountedFirst(row))placeRow(row);
+        structure?.finish(replacement,world,placeRow);
+        for(const row of snapshot.entries)if(!member(row)&&!mountedFirst(row))placeRow(row);
         for(const row of readRows())if((row.symbolicId===PACK5_FIRED_BRICK||isSandstoneFloor(row.symbolicId,row.variant))&&
           world.manual14Layer?.supportsLegacyCell?.(row.anchor)&&!firedBrickBackingAt(replacement,row.anchor)&&!structuralFloorBackingAt(replacement,world,row.anchor))
           throw Error('The saved masonry supports a mounted Pack 1/4 object');
-        if(upperEnabled)publishUpper(buildPack5UpperSections(replacement.snapshot().entries));
+        if(upperEnabled)publishUpper(buildPack5UpperSections(replacement.snapshot().entries,structure?.upper));
         fixture=replacement;
         fixtureChanged();
         return restoredManual14??true;
       }finally{
+        mounting=null;
         if(mountManual14)world.manual14Layer=previousManual14;
       }
     }
