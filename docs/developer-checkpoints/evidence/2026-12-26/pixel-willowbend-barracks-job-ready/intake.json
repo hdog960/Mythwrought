@@ -1,0 +1,148 @@
+{
+  "schema": "mythwrought.job-intake-candidate.v1",
+  "status": "verified-functional-job-candidate",
+  "canonicalId": "r3:barracks:temperate:small:2",
+  "sourceVersion": "7ebcb54efc3fdfadb5aae886d103b7309f37462c358920ea9609b7bbcc65f9fe",
+  "sourceBlob": "d75c778f5c5e2bf562f17a64229df4d373a4f686",
+  "sourcePath": "src/building-pool/roadmap-3b/m3-barracks-small-second.mjs",
+  "role": "barracks-guard",
+  "class": "village",
+  "identity": {
+    "site": "civ:surface-v1:180:0:2",
+    "seed": 180,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    472,
+    7,
+    1902
+  ],
+  "placementSha256": "5dec473ed8fa7ba926c7fd6be29e1f6012114dfa9f986599dea658273125fe9a",
+  "pavingSha256": "8dc5de8ef12766e17bd81319fe0c9431464c4eb532e3e6fd12af56ff168c4734",
+  "contractSha256": "e3e7853f01a3d713b4bb1e323494b2183ee3b47440ed0670aecf992f1f3597de",
+  "nativeMilliseconds": 39513,
+  "actualWallSeconds": 182.1022494,
+  "actualStartedUtc": "2026-12-26T23:02:13.560Z",
+  "previousFailedActualSeconds": 186.5422156,
+  "currentOwnerReview": {
+    "queueRevision": 1101,
+    "snapshotSha256": "6f955260d1d9dfa3c7223cdb9d7ed590d2085beab1aee3167d765ec829fbc534",
+    "archiveSha256": "94204ed2f7721322679598f8213304ee78091d0c207d1733f444a1208d178e0b",
+    "geometrySha256": "e9b9b41ffb3f03b9aa8ba71f70fb86cf038119b5110ef58ac03f3061c5c6ef32",
+    "state": "pending-root-reservation",
+    "advanced": false,
+    "conflicts": [],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false,
+    "pairSha256": "e8d14eaf3ce51732d93daaaca812d8a20c70da62cc06391e307005d26ca8b655",
+    "contractSha256": "e3e7853f01a3d713b4bb1e323494b2183ee3b47440ed0670aecf992f1f3597de",
+    "candidate": {
+      "owner": "r3:barracks:temperate:small:2",
+      "version": "7ebcb54efc3fdfadb5aae886d103b7309f37462c358920ea9609b7bbcc65f9fe",
+      "seed": 180,
+      "site": "civ:surface-v1:180:0:2",
+      "origin": [
+        472,
+        7,
+        1902
+      ],
+      "turns": 0,
+      "dimensions": [
+        38,
+        20,
+        40
+      ],
+      "road": [
+        [
+          488,
+          4,
+          1946
+        ],
+        [
+          488,
+          4,
+          1947
+        ],
+        [
+          488,
+          4,
+          1948
+        ],
+        [
+          488,
+          4,
+          1949
+        ],
+        [
+          488,
+          4,
+          1950
+        ],
+        [
+          489,
+          4,
+          1950
+        ],
+        [
+          489,
+          4,
+          1951
+        ]
+      ],
+      "placementSha256": "5dec473ed8fa7ba926c7fd6be29e1f6012114dfa9f986599dea658273125fe9a",
+      "pavingSha256": "8dc5de8ef12766e17bd81319fe0c9431464c4eb532e3e6fd12af56ff168c4734"
+    }
+  },
+  "verifiedFunctional": {
+    "verified": true,
+    "notAdmission": true,
+    "guardId": "civ:surface-v1:180:0:2:barracks:guard",
+    "reportSha256": "085ebbe7569e2b9013aa93145d87890ce57443bf8637729ea34cf7de114e6d34",
+    "ledgerSha256": "f35ed02a846d5c0d033df26dd03acfd29b48cfd3c2d3fd3f2fe8d6b22b993648",
+    "daySha256": "95938b81419ba47d74a73f58fa2ccd2d2215f13ef2e5fa3135f21b709c7de4c5",
+    "wallSeconds": 182.1022494
+  },
+  "currentCanonical": {
+    "head": "a568ef620cc96a5d8b3dbe3d910c3a69c5e4bea9",
+    "runtimePins": {
+      "src/civilization/original-barracks-guard.mjs": "b3e8eb83060a50d949da8091238790e69b8d77709ae56fc2719bfb1543662fb0",
+      "src/civilization/barracks-guard-post.mjs": "db6db5d9fa76240dea2ad7d6ad74cb29526af941b17ff4a11eb3fea5142d86b2",
+      "src/civilization/small-barracks-sources.mjs": "b87e71b7df57904bcfc7dbbae0d82a27a3089cf1062820727fffadfcbfa99f07",
+      "src/main.mjs": "af5a1ea3a2ae2c48abdf727a54c8842664c493a664135ec73bee1a782b01a9f8"
+    },
+    "typedReceiverAlreadyCanonical": true,
+    "newRuntimePatchRequired": false
+  },
+  "evidence": {
+    "installed-a/report.json": "085ebbe7569e2b9013aa93145d87890ce57443bf8637729ea34cf7de114e6d34",
+    "installed-a/ledger.json": "f35ed02a846d5c0d033df26dd03acfd29b48cfd3c2d3fd3f2fe8d6b22b993648",
+    "installed-a/workday.json": "95938b81419ba47d74a73f58fa2ccd2d2215f13ef2e5fa3135f21b709c7de4c5",
+    "installed-a/exterior.png": "d8c0398e6403ae60980790a1669dcc638dfed7d68ce79db53c94e90efa601aa9",
+    "installed-a/guard-post.png": "97a3157d0536622852ece367c2064710d2fbb5886132c7a33e246e3809bd2e04",
+    "native-a.json": "dd715725ccaf3c06759ca317ff9d56637fd1c0536d0b6e8c7daee29e3d7d3102",
+    "native-a.json.r3-barracks-temperate-small-2.module.json": "e8d14eaf3ce51732d93daaaca812d8a20c70da62cc06391e307005d26ca8b655",
+    "native-a.json.r3-barracks-temperate-small-2.stage.json": "5dec473ed8fa7ba926c7fd6be29e1f6012114dfa9f986599dea658273125fe9a",
+    "owner-recheck-1101.json": "edddc7debdd40c9a2e968c97bac337320c523103f1781a6356e5c634000dac65",
+    "barracks-installed-setup.json": "84305ce3ce2a3afc2e1a3c9cfb968d8dde610630becbb50966b05d5e6568797d",
+    "verify-barracks-job.mjs": "2aceca94e9a55eefadb5589914c6e08695fcd39559ff3659e652abe6f778c23a",
+    "verify-barracks-job.test.mjs": "6aa36f8bc1e8d90ed2f3ac1e3131d7a808d5247bd3f845fe025e686f41805c7b",
+    "guarded-segment-plan.mjs": "58b8a489e194a143b96dffdd566b285392c656c1abf318cbcfc7ee59bcae8d70",
+    "guarded-segment-plan.test.mjs": "de56e127c67a776f817536a476581741780a990fb2570a451dcc10b71102ac52",
+    "segment-aware-covered-observers.json": "7016a93b4b913db9fb1dc6a1fbdbfad2037858b1beaeb0adefc82cd0ee0fec46",
+    "barracks-segment-runner.mjs": "4acab5a41bd766b131a67992cf073c93f774d253ac46fc13936882cb618b5f7e",
+    "source-preflight.json": "ec8ac646de11693e8ed8eee31052cb9fc8882c7611dab40fa0b17455ee200033",
+    "nonblock-stage-assets.json": "f25ac8b225aa1058c3a10850c7d094c4ea87b9ed299f7be2e2adf0f72636a399",
+    "overlay-summary.json": "e2bb79c74834d19a4861acf73a1858e7a3e0a421c612418de96d14bb0321c160",
+    "../pixel-temperate-small-barracks2-1098/installed-a/report.json": "89acdc3ec985f40af35a97e2287b7580e867b30cbeb321759a3af2be82c2e866"
+  },
+  "noCommerce": true,
+  "visualHold": "Direct guard image and strict witness genuine; exterior image partial witness not ready. Full catalog visual union + independent B site required.",
+  "requiresFreshOwnerBeforeIntegration": true,
+  "poolAdmission": false,
+  "catalogAdmission": false,
+  "independentPixelCredit": false,
+  "sourceMaterialUnchanged": true,
+  "sourceDimensionsUnchanged": true
+}

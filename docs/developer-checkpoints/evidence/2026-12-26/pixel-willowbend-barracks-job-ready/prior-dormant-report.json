@@ -1,0 +1,256 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:180:0:2",
+    "seed": 180,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3:barracks:temperate:small:2",
+    "sourceVersion": "7ebcb54efc3fdfadb5aae886d103b7309f37462c358920ea9609b7bbcc65f9fe",
+    "origin": [
+      472,
+      7,
+      1902
+    ],
+    "turns": 0
+  },
+  "pairSha256": "e8d14eaf3ce51732d93daaaca812d8a20c70da62cc06391e307005d26ca8b655",
+  "manifestSha256": "64122f53be707dbe7e0288bbbaee8e2e3e5356ba6dd4be1f851ea6abb08336a3",
+  "candidateOnly": true,
+  "admitted": false,
+  "steps": [
+    {
+      "text": "exact original mounted and paved saved banks",
+      "seconds": 42.709632
+    },
+    {
+      "text": "same genuine grounded guard at original bastion-office duty post",
+      "seconds": 69.1928273
+    }
+  ],
+  "errors": [],
+  "held": {
+    "receipt": {
+      "placementSha256": "5dec473ed8fa7ba926c7fd6be29e1f6012114dfa9f986599dea658273125fe9a",
+      "pavedStageSha256": "8dc5de8ef12766e17bd81319fe0c9431464c4eb532e3e6fd12af56ff168c4734",
+      "plots": [
+        {
+          "canonicalId": "r3:barracks:temperate:small:2",
+          "sourceVersion": "7ebcb54efc3fdfadb5aae886d103b7309f37462c358920ea9609b7bbcc65f9fe",
+          "origin": [
+            472,
+            7,
+            1902
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "owners": {
+      "base": "04b92e8b07b28175196f856c9d15c68d4955277e3ba05e809d11435da736ce4d",
+      "profile": "6545c76ac58dbc7c36e27c09f32183e93c0c34422e6c06530e73e6e1cfe084ce",
+      "pack2": "ed3ff528dba9417ef6f4ad0ca1b75e7f38f440721b1288940258d9d654bac17f",
+      "manual14": "3b8bbab2408a85b7972a4a690c635adef883e0c4c2be2597d92a58589f9d09df",
+      "pack5": "116d11b3a9ce00b38e2d00386aaf5efbbdccb8f4589bb7244b8ce6e66c3ee078",
+      "pack3": "b330804bc20485aa5babbe44f2ab3aa93ba69707dd438b41b181d59a20625470",
+      "constructionFence": "73086be93a56004995148bdf0799809b332f31f37f644dd39b4628fc173f4f96"
+    }
+  },
+  "observer": {
+    "x": 501.5,
+    "z": 1921.5,
+    "feet": 8.500000569237017,
+    "yaw": 3.141592653589793,
+    "seed": 180,
+    "creative": false,
+    "onGround": true
+  },
+  "defense": [],
+  "guardOnDuty": {
+    "id": "civ:surface-v1:180:0:2:barracks:guard",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "on-duty",
+    "restored": false,
+    "actor": {
+      "id": "mob-50-1",
+      "position": [
+        499.4153370178465,
+        8.5,
+        1936.4999999999966
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "guardVisual": {
+    "name": "guard-post.png",
+    "target": [
+      499.4153370178465,
+      9.5,
+      1936.4999999999966
+    ],
+    "pose": {
+      "x": 504.5,
+      "z": 1936.5,
+      "feet": 8.500000051969108,
+      "yaw": 3.141592653589793,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    "witness": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "29,119",
+        "29,120",
+        "29,121",
+        "30,119",
+        "30,120",
+        "30,121",
+        "31,120",
+        "31,121"
+      ],
+      "offscreen": [
+        "30,118",
+        "31,119",
+        "sky:30,119,0"
+      ],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 2.220446049250313e-16,
+        "pitch": 1.3877787807814457e-17
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 1501
+    },
+    "pngSha256": "e04b1518b7fe77ca76f81bfad0fbf04630509f1b486525bef999f5d56ee6220c"
+  },
+  "observerAfterVisual": {
+    "x": 501.5,
+    "z": 1921.5,
+    "feet": 8.500000457974702,
+    "yaw": -1.5707963267955674,
+    "seed": 180,
+    "creative": false,
+    "onGround": true
+  },
+  "failure": "page.waitForFunction: Timeout 115000ms exceeded.\n    at wait (D:\\Mythwrought-Local-Workforce-DOT\\pixel-temperate-small-barracks2-1098\\barracks-covered-runner.mjs:1:3358)\n    at worker (D:\\Mythwrought-Local-Workforce-DOT\\pixel-temperate-small-barracks2-1098\\barracks-covered-runner.mjs:6:47)\n    at D:\\Mythwrought-Local-Workforce-DOT\\pixel-temperate-small-barracks2-1098\\barracks-covered-runner.mjs:51:1481",
+  "verified": false,
+  "failedGuard": {
+    "id": "civ:surface-v1:180:0:2:barracks:guard",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "return-to-muster",
+    "restored": false,
+    "actor": {
+      "id": "mob-50-1",
+      "position": [
+        489.50000000000006,
+        8.5,
+        1907.1539890472177
+      ],
+      "state": "dormant",
+      "grounded": true
+    }
+  },
+  "failedDay": null,
+  "failedThreat": {
+    "health": 100,
+    "hostiles": [],
+    "inReach": []
+  },
+  "failedPose": {
+    "x": 501.5,
+    "z": 1921.5,
+    "feet": 8.500000457974702,
+    "yaw": -1.5707963267955674,
+    "seed": 180,
+    "creative": false,
+    "onGround": true
+  },
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:54313",
+    "profileAbsentMs": 1798325757608,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "8bd10620329989962117dcb459a355b230b105ddbdbad72e6a08341c424321c8",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798325758123,
+        "requests": [
+          {
+            "requestId": "5ACA9DF78385FAB7F2A2A1F9C0BD7E21",
+            "method": "GET",
+            "url": "http://127.0.0.1:54313/preboot",
+            "ms": 1798325758136
+          },
+          {
+            "requestId": "27C8BB7B13662B9DA6F390771D1C20A6",
+            "method": "GET",
+            "url": "http://127.0.0.1:54313/?alpha-preview",
+            "ms": 1798325781280
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "5ACA9DF78385FAB7F2A2A1F9C0BD7E21",
+            "url": "http://127.0.0.1:54313/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798325758144
+          },
+          {
+            "requestId": "27C8BB7B13662B9DA6F390771D1C20A6",
+            "url": "http://127.0.0.1:54313/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798325781284
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:54313/preboot",
+            "ms": 1798325758146
+          },
+          {
+            "url": "http://127.0.0.1:54313/?alpha-preview",
+            "ms": 1798325781290
+          }
+        ],
+        "closedMs": 1798325944139,
+        "sessions": [
+          {
+            "name": "Session_13442799360440321",
+            "bytes": 15088,
+            "sha256": "5172966e178d7cc3b4777860781bc9665028e9282a8fe50defbdcdd232d0b02b",
+            "createdMs": 1798325760440.073,
+            "modifiedMs": 1798325803372.967,
+            "visits": [
+              "http://127.0.0.1:54313/preboot",
+              "http://127.0.0.1:54313/?alpha-preview"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "wallSeconds": 186.54221560000002
+}

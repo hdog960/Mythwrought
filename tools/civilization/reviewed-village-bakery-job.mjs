@@ -56,7 +56,7 @@ const archivedBuild = key => {
       return { runner: '00924e5aca36f6da8c25c80c55d5bfa355a2619339b76490fd29e094371faaca',
         registry: '7d0981f2c5f7f38bc1f9a6f5faf74707b3c9369138d050f7c774240db4d7c32d', wares: '1f7f3ddf430595b3d8604e6452716e68108fe6c1d799622c355446f44e6ac325', commerce: '274285d48e1b8673b6dc245c7e44936f78e2fcd7db751d8f640de4c0585f09c8' };
     case 'frostmill':
-      return { runner: originalRunner, registry: 'ddf2733ba46d7672b10930eb0b599999b03baf87fcf98837bc5a3056d96772f6' };
+      return { runner: originalRunner, registry: 'ddf2733ba46d7672b10930eb0b599999b03baf87fcf98837bc5a3056d96772f6', wares: '1f7f3ddf430595b3d8604e6452716e68108fe6c1d799622c355446f44e6ac325', commerce: '274285d48e1b8673b6dc245c7e44936f78e2fcd7db751d8f640de4c0585f09c8' };
     case 'honeygrain': case 'mossgrain':
       return { runner: 'bd49985d3c99f965a247481430e1b108166f1e949e89c152e3f33b3d529d1772',
         registry: '5cdbda86775e3b38f42a9c22d9c6c2458725bc2ba4553fee568494241d02f8bd', wares: '1f7f3ddf430595b3d8604e6452716e68108fe6c1d799622c355446f44e6ac325', commerce: '274285d48e1b8673b6dc245c7e44936f78e2fcd7db751d8f640de4c0585f09c8' };
