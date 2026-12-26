@@ -1,0 +1,1763 @@
+{
+  "schema": "mythwrought.village-publican-installed-job.v1",
+  "canonicalId": "r1:tavern:snow:medium:001",
+  "sourceVersion": "e0b93a4830dd206d67207ffc0b45e7b2b8f3459bcc17ec09c0594a908278bae0",
+  "placementContractSha256": "8cd496dc88f5635cabe1734b7310d4b93cc86e173108cac203400749830105f1",
+  "scope": {
+    "site": "civ:surface-v1:27070:-2:2",
+    "seed": 27070,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "settlement": "Birchgrove",
+  "plot": {
+    "canonicalId": "r1:tavern:snow:medium:001",
+    "sourceVersion": "e0b93a4830dd206d67207ffc0b45e7b2b8f3459bcc17ec09c0594a908278bae0",
+    "origin": [
+      -1167,
+      9,
+      2017
+    ],
+    "turns": 0
+  },
+  "pairSha256": "96787048e1a8e462d907ab69ed1c0ca261776b71b8d0f88a17142d3845e78f40",
+  "nativeReportSha256": "316fed873a60f73476d0173f4fb0f06489c76f4d2708459364059b8ad588bb9b",
+  "manifestSha256": "c503fae37b9b682392a2d5c86722388417a43ac3c888b765dcdfeeaa4ec15a54",
+  "runnerSha256": "a87b41014300e809a944ad241d0d806d10947012d58b1b7e0ac70ce430a90658",
+  "candidateOnly": true,
+  "admitted": false,
+  "installed": true,
+  "verified": true,
+  "jobReady": false,
+  "steps": [
+    {
+      "phase": "installed sealed service worker and mounted the native pair",
+      "elapsedMs": 14500,
+      "atUtc": "2026-12-26T20:17:21.478Z"
+    },
+    {
+      "phase": "exact site, paved road and all owner banks open offline from the installed build",
+      "elapsedMs": 24852,
+      "atUtc": "2026-12-26T20:17:31.830Z"
+    },
+    {
+      "phase": "every visible section of the tavern front drawn from natural ground",
+      "elapsedMs": 33519,
+      "atUtc": "2026-12-26T20:17:40.497Z"
+    },
+    {
+      "phase": "customer walked to the tavern counter on the verified public route",
+      "elapsedMs": 38080,
+      "atUtc": "2026-12-26T20:17:45.058Z"
+    },
+    {
+      "phase": "publican back at the authored counter after shift 1",
+      "elapsedMs": 42934,
+      "atUtc": "2026-12-26T20:17:49.912Z"
+    },
+    {
+      "phase": "bought one Dry Twig for 120 coins from the publican",
+      "elapsedMs": 46833,
+      "atUtc": "2026-12-26T20:17:53.811Z"
+    },
+    {
+      "phase": "next completed workday replenished one Dry Twig exactly once with paid inventory and purse unchanged",
+      "elapsedMs": 59904,
+      "atUtc": "2026-12-26T20:18:06.882Z"
+    },
+    {
+      "phase": "normal Settings Save kept the paid ledger, the bought item and the workday",
+      "elapsedMs": 62818,
+      "atUtc": "2026-12-26T20:18:09.797Z"
+    },
+    {
+      "phase": "cold offline reopen kept the same publican, stock, ledger, road and building",
+      "elapsedMs": 77903,
+      "atUtc": "2026-12-26T20:18:24.882Z"
+    }
+  ],
+  "errors": [],
+  "trades": [
+    {
+      "quote": "120 coins",
+      "text": "Commerce\nClose\nBuy Dry Twig\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "a2c9621b-454b-45d6-bd32-7f00807a380e",
+        "quoteId": "a2c9621b-454b-45d6-bd32-7f00807a380e",
+        "merchantId": "r1:tavern:snow:medium:001",
+        "itemId": "artifice:material:dry-twig",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "worker": {
+        "id": "civ:surface-v1:27070:-2:2:hearthspruce-lantern:publican",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-tavern-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-kvy-1",
+          "position": [
+            -1152.5835014732643,
+            10,
+            2023.5007327418164
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "customer": {
+        "x": -1150.582772099604,
+        "z": 2023.5268028602907,
+        "feet": 10.000715675270063,
+        "yaw": -1.5847754235769909,
+        "seed": 27070,
+        "creative": false,
+        "onGround": true
+      },
+      "before": {
+        "wallet": 1000,
+        "funds": 1000,
+        "stock": 8,
+        "items": 0,
+        "cycle": 0
+      },
+      "after": {
+        "wallet": 880,
+        "funds": 1120,
+        "stock": 7,
+        "items": 1,
+        "cycle": 0
+      },
+      "ledgerSha256": "8c848ad6c0ca439424e02ac67ee110ea6d0ab2b2699a78c4da50bb48738f1f61"
+    }
+  ],
+  "screenshots": {
+    "front.png": "e42274e47acb8ef054d1fe95628048a50217191a26f8ec50b53cdcc4b97f237c",
+    "counter.png": "88de3e0f964501c8401771cf33a1b29cd0994056f50253dad665f8f40f78a405",
+    "buy-quote.png": "375b55a69075cb3795afb86845cb507d1ac42d6f0bf803c3062189c6d8ba1533",
+    "trade.png": "cd431e6789c578e57649cee394e5ec7e4aacb43ecb5d5f8652a87adc90d2284d",
+    "restocked.png": "4f894706fbd128b9f6c4f273a1782b0206034a3b4baa7a48af389a25769fea21",
+    "saved.png": "ec30662452f7175dd56a24a5f69a4033a60f639d4f377c5526a8228a93378322",
+    "cold-counter.png": "a2128c6a98fa766e8f0f69b5f34649e911218ba322612650eb8a442f15aa2348"
+  },
+  "occupation": "publican",
+  "building": "Hearthspruce Lantern Taproom",
+  "workerId": "civ:surface-v1:27070:-2:2:hearthspruce-lantern:publican",
+  "route": [
+    [
+      -1153.5,
+      10,
+      2024.5
+    ],
+    [
+      -1154.5,
+      10,
+      2024.5
+    ],
+    [
+      -1154.5,
+      10,
+      2023.5
+    ],
+    [
+      -1153.5,
+      10,
+      2023.5
+    ],
+    [
+      -1152.5,
+      10,
+      2023.5
+    ]
+  ],
+  "counter": [
+    -1151,
+    10,
+    2023
+  ],
+  "fixtures": [
+    {
+      "at": [
+        14,
+        1,
+        5
+      ],
+      "asset": "pack5:086",
+      "variant": "ledger-service",
+      "orientation": 0
+    }
+  ],
+  "item": {
+    "schemaVersion": 1,
+    "id": "artifice:material:dry-twig",
+    "name": "Dry Twig",
+    "description": "A light woody branch useful in basic assembly.",
+    "category": "wood",
+    "rarity": "common",
+    "tier": 0,
+    "stackMax": 64,
+    "icon": "assets/age-of-artifice/rm/dry-twig.svg",
+    "tags": [
+      "twig",
+      "lightweight"
+    ],
+    "properties": [
+      "lightweight"
+    ],
+    "acquisition": {
+      "status": "pending-owner-mapping",
+      "proposal": "Deadwood gathering candidate; source owner mapping pending."
+    },
+    "intendedUses": [
+      "handles",
+      "basic crafting"
+    ]
+  },
+  "policy": "adventure:ad6:saffroncup-v1",
+  "capacity": 10,
+  "ownerReview": {
+    "queueRevision": 1073,
+    "snapshotSha256": "3c860578dfccdc7810725a34719f898a86b8bee43b233866a7e47c4dce89887f",
+    "archiveSha256": "e508730d87947cee3413bdaf63dca80e9ca3e12f2660e59ad9415a541acc5e6a",
+    "geometrySha256": "2d1d9790273dfd546bbd861fb803f445d65c63f7ffbea3df527156c4efeb5903",
+    "state": "pending-root-reservation",
+    "advanced": false,
+    "conflicts": [],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  },
+  "sourceSha256": "e0b93a4830dd206d67207ffc0b45e7b2b8f3459bcc17ec09c0594a908278bae0",
+  "publicPath": {
+    "walkIn": [
+      [
+        -1154.5,
+        8.93017578125,
+        2013.5
+      ],
+      [
+        -1153.5,
+        8.93017578125,
+        2013.5
+      ],
+      [
+        -1152.5,
+        8.93017578125,
+        2013.5
+      ],
+      [
+        -1151.5,
+        9,
+        2013.5
+      ],
+      [
+        -1151.4,
+        9,
+        2013.5
+      ],
+      [
+        -1151.4,
+        9,
+        2014.5
+      ],
+      [
+        -1151.4,
+        9,
+        2015.5
+      ],
+      [
+        -1151.4,
+        9,
+        2016.5
+      ],
+      [
+        -1151.4,
+        10,
+        2017.5
+      ],
+      [
+        -1151.4,
+        10,
+        2018.5
+      ],
+      [
+        -1151.5,
+        10,
+        2019.5
+      ],
+      [
+        -1151.5,
+        10,
+        2020.5
+      ],
+      [
+        -1151.5,
+        10,
+        2021.5
+      ],
+      [
+        -1151.5,
+        10,
+        2022.5
+      ],
+      [
+        -1151.5,
+        10,
+        2023.5
+      ],
+      [
+        -1150.5,
+        10,
+        2023.5
+      ]
+    ],
+    "start": [
+      -1155,
+      9,
+      2013
+    ],
+    "aside": [
+      -1151.5,
+      10,
+      2023.5
+    ],
+    "forward": {
+      "ok": true,
+      "frames": 208,
+      "reached": 16,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 239,
+      "reached": 16,
+      "reason": null
+    },
+    "leaves": []
+  },
+  "startedUtc": "2026-12-26T20:17:06.978Z",
+  "browser": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "browserVersion": "159.0.8154.113",
+  "boots": [
+    {
+      "originStopped": false,
+      "fromServiceWorker": true,
+      "offline": true,
+      "htmlSha256": "20362f5be2086720a8e6923d87688b0666bcf12530780dd0f768505c9cab695f"
+    },
+    {
+      "originStopped": true,
+      "fromServiceWorker": true,
+      "offline": true,
+      "htmlSha256": "20362f5be2086720a8e6923d87688b0666bcf12530780dd0f768505c9cab695f"
+    }
+  ],
+  "held": {
+    "receipt": {
+      "placementSha256": "0dedf14e27f9a273870ea3604e4478f898aab839ae32cafe0b5455f379ec6f96",
+      "pavedStageSha256": "fdffccf972788179fa66974613e2b8a56dae3914ecf1b20d15cd77a777849ce1",
+      "plots": [
+        {
+          "canonicalId": "r1:tavern:snow:medium:001",
+          "sourceVersion": "e0b93a4830dd206d67207ffc0b45e7b2b8f3459bcc17ec09c0594a908278bae0",
+          "origin": [
+            -1167,
+            9,
+            2017
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          -1153,
+          10,
+          2022
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 0,
+        "anchor": [
+          -1153,
+          10,
+          2022
+        ]
+      }
+    ],
+    "doors": [
+      {
+        "point": [
+          -1152,
+          10,
+          2018
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 0,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "point": [
+          -1152,
+          11,
+          2018
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 0,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "point": [
+          -1147,
+          10,
+          2023
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 1,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "point": [
+          -1147,
+          11,
+          2023
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 1,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "point": [
+          -1152,
+          10,
+          2027
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 0,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "point": [
+          -1152,
+          11,
+          2027
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 0,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "point": [
+          -1146,
+          10,
+          2027
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 0,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "point": [
+          -1146,
+          11,
+          2027
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 0,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "point": [
+          -1156,
+          10,
+          2034
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 1,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "point": [
+          -1156,
+          11,
+          2034
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 1,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "point": [
+          -1148,
+          10,
+          2033
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 1,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "point": [
+          -1148,
+          11,
+          2033
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 1,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "point": [
+          -1151,
+          10,
+          2040
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 0,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "point": [
+          -1151,
+          11,
+          2040
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 0,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "point": [
+          -1146,
+          10,
+          2040
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 0,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "point": [
+          -1146,
+          11,
+          2040
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 0,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "point": [
+          -1147,
+          10,
+          2045
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 1,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "point": [
+          -1147,
+          11,
+          2045
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 1,
+          "variant": "standard",
+          "open": true
+        }
+      }
+    ],
+    "banks": {
+      "base": "558cca1b54bf0a1ca9bf3800f06377ec2a0710a50f0d3735b6947e4c8e41e7ea",
+      "profile": "af0d87b37c458c298a21b5de44c94ed3acb662045179c907ae25b81464ecd3b3",
+      "pack2": "f943506369fbdb1e561d9af373bddcd9e3bc777f5d6da6506c46423de1b9c472",
+      "manual14": "26c7508616c4e8680b952ed3cc94979399685cafa7f98ba5991fc3e45191cff2",
+      "pack5": "d93a51141b1f76bd2dfd4db89e31849321a6c759aeb8a46d69d9efd495d34e9c",
+      "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+    }
+  },
+  "front": {
+    "ready": true,
+    "reason": "capture-for-review",
+    "expected": [
+      "-71,126",
+      "-71,127",
+      "-71,128",
+      "-72,126",
+      "-72,127",
+      "-72,128",
+      "-73,126",
+      "-73,127"
+    ],
+    "offscreen": [
+      "-73,128"
+    ],
+    "ineligible": [],
+    "missing": [],
+    "pending": [],
+    "notDrawn": [],
+    "aimError": {
+      "yaw": 0,
+      "pitch": 8.326672684688674e-17
+    },
+    "legal": true,
+    "aimed": true,
+    "fresh": true,
+    "healthy": true,
+    "frame": 76,
+    "from": [
+      -1158,
+      9,
+      2016
+    ]
+  },
+  "customerWalk": {
+    "fullWalk": true,
+    "onRoad": {
+      "x": -1154.5,
+      "z": 2013.5,
+      "feet": 8.929990167687041,
+      "yaw": 1.2490457723982544,
+      "seed": 27070,
+      "creative": false,
+      "onGround": true
+    },
+    "from": [
+      -1155,
+      9,
+      2013
+    ],
+    "stops": 16,
+    "completed": 16,
+    "blocked": null,
+    "arrived": {
+      "x": -1150.5878106222538,
+      "z": 2023.527837138793,
+      "feet": 10.000715675270063,
+      "yaw": 1.8305225815010335,
+      "seed": 27070,
+      "creative": false,
+      "onGround": true
+    },
+    "steps": [
+      {
+        "point": [
+          -1154.5,
+          8.93017578125,
+          2013.5
+        ],
+        "reached": {
+          "x": -1154.5,
+          "z": 2013.5,
+          "feet": 8.929990167687041,
+          "yaw": 1.2490457723982544,
+          "seed": 27070,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -1153.5,
+          8.93017578125,
+          2013.5
+        ],
+        "reached": {
+          "x": -1153.6297189370957,
+          "z": 2013.5,
+          "feet": 8.930709791270065,
+          "yaw": 1.5707963267948966,
+          "seed": 27070,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -1152.5,
+          8.93017578125,
+          2013.5
+        ],
+        "reached": {
+          "x": -1152.6333519182426,
+          "z": 2013.5,
+          "feet": 8.930535987770062,
+          "yaw": 1.5707963267948966,
+          "seed": 27070,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -1151.5,
+          9,
+          2013.5
+        ],
+        "reached": {
+          "x": -1151.5177283812457,
+          "z": 2013.5,
+          "feet": 9.000572120582563,
+          "yaw": 1.5707963267948966,
+          "seed": 27070,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -1151.4,
+          9,
+          2013.5
+        ],
+        "reached": {
+          "x": -1151.4472266406995,
+          "z": 2013.5,
+          "feet": 9.000572120582563,
+          "yaw": 1.5707963267948966,
+          "seed": 27070,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -1151.4,
+          9,
+          2014.5
+        ],
+        "reached": {
+          "x": -1151.3672695454534,
+          "z": 2014.4132584355882,
+          "feet": 9.000572120582563,
+          "yaw": -0.3135216923624858,
+          "seed": 27070,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -1151.4,
+          9,
+          2015.5
+        ],
+        "reached": {
+          "x": -1151.408673976066,
+          "z": 2015.3954415128062,
+          "feet": 9.000572120582563,
+          "yaw": 0.06608761848177198,
+          "seed": 27070,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -1151.4,
+          9,
+          2016.5
+        ],
+        "reached": {
+          "x": -1151.3992666643353,
+          "z": 2016.4651894703065,
+          "feet": 9.000572120582563,
+          "yaw": -0.00727058297904574,
+          "seed": 27070,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -1151.4,
+          10,
+          2017.5
+        ],
+        "reached": {
+          "x": -1151.4001636910928,
+          "z": 2017.3857321559697,
+          "feet": 10.000715675270063,
+          "yaw": 0.0010930421926285047,
+          "seed": 27070,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -1151.4,
+          10,
+          2018.5
+        ],
+        "reached": {
+          "x": -1151.4000016637528,
+          "z": 2018.3772569584041,
+          "feet": 10.000715675270063,
+          "yaw": 0.000013554766835220996,
+          "seed": 27070,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -1151.5,
+          10,
+          2019.5
+        ],
+        "reached": {
+          "x": -1151.4725145701127,
+          "z": 2019.4337802809637,
+          "feet": 10.000715675270063,
+          "yaw": -0.2646247936027097,
+          "seed": 27070,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -1151.5,
+          10,
+          2020.5
+        ],
+        "reached": {
+          "x": -1151.5032539238202,
+          "z": 2020.422059049041,
+          "feet": 10.000715675270063,
+          "yaw": 0.02859108736427015,
+          "seed": 27070,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -1151.5,
+          10,
+          2021.5
+        ],
+        "reached": {
+          "x": -1151.4996607274497,
+          "z": 2021.4134900902834,
+          "feet": 10.000715675270063,
+          "yaw": -0.0019805567724119873,
+          "seed": 27070,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -1151.5,
+          10,
+          2022.5
+        ],
+        "reached": {
+          "x": -1151.4999997654131,
+          "z": 2022.4832135470726,
+          "feet": 10.000715675270063,
+          "yaw": -0.000015400266765462976,
+          "seed": 27070,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -1151.5,
+          10,
+          2023.5
+        ],
+        "reached": {
+          "x": -1151.4999999856896,
+          "z": 2023.4037635318764,
+          "feet": 10.000715675270063,
+          "yaw": -1.4870190648107086e-7,
+          "seed": 27070,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -1150.5,
+          10,
+          2023.5
+        ],
+        "reached": {
+          "x": -1150.5878106222538,
+          "z": 2023.527837138793,
+          "feet": 10.000715675270063,
+          "yaw": 1.8305225815010335,
+          "seed": 27070,
+          "creative": false,
+          "onGround": true
+        }
+      }
+    ]
+  },
+  "firstShift": {
+    "id": "civ:surface-v1:27070:-2:2:hearthspruce-lantern:publican",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "staff-tavern-counter",
+    "restored": false,
+    "completedCycles": 1,
+    "actor": {
+      "id": "mob-kvy-1",
+      "position": [
+        -1152.5835014732643,
+        10,
+        2023.5007327418164
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "initial": {
+    "wallet": 1000,
+    "funds": 1000,
+    "stock": 8,
+    "items": 0,
+    "cycle": 0
+  },
+  "surroundings": {
+    "health": 100,
+    "creatures": [
+      {
+        "species": "wolf",
+        "position": [
+          -1139.597893900774,
+          9.00006048611111,
+          2030.8525498339889
+        ],
+        "distance": 13.2
+      }
+    ]
+  },
+  "restockMovement": {
+    "out": {
+      "completed": [
+        {
+          "point": [
+            -1151.5,
+            10,
+            2023.5
+          ],
+          "reached": {
+            "x": -1151.3846633030762,
+            "z": 2023.5033703220024,
+            "feet": 10.000715675270063,
+            "yaw": -1.600009606485918,
+            "seed": 27070,
+            "creative": false,
+            "onGround": true
+          }
+        }
+      ]
+    },
+    "off": {
+      "worker": {
+        "id": "civ:surface-v1:27070:-2:2:hearthspruce-lantern:publican",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-tavern-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-kvy-1",
+          "position": [
+            -1153.6551112221446,
+            10,
+            2024.4909818405022
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "customer": {
+        "x": -1151.389587212481,
+        "z": 2023.5032264375266,
+        "feet": 10.000715675270063,
+        "yaw": -1.600009606485918,
+        "seed": 27070,
+        "creative": false,
+        "onGround": true
+      },
+      "tradeAvailable": false
+    },
+    "back": {
+      "completed": [
+        {
+          "point": [
+            -1150.5,
+            10,
+            2023.5
+          ],
+          "reached": {
+            "x": -1150.6081113316316,
+            "z": 2023.5003921082193,
+            "feet": 10.000715675270063,
+            "yaw": 1.5744232037740389,
+            "seed": 27070,
+            "creative": false,
+            "onGround": true
+          }
+        }
+      ]
+    }
+  },
+  "refill": {
+    "before": {
+      "wallet": 880,
+      "funds": 1120,
+      "stock": 7,
+      "items": 1,
+      "cycle": 0
+    },
+    "after": {
+      "wallet": 880,
+      "funds": 1120,
+      "stock": 8,
+      "items": 1,
+      "cycle": 2
+    },
+    "worker": {
+      "id": "civ:surface-v1:27070:-2:2:hearthspruce-lantern:publican",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-tavern-counter",
+      "restored": false,
+      "completedCycles": 2,
+      "actor": {
+        "id": "mob-kvy-1",
+        "position": [
+          -1152.583501345162,
+          10,
+          2023.5007327414417
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "receipt": {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r1:tavern:snow:medium:001",
+      "itemId": "artifice:material:dry-twig",
+      "cycle": 2,
+      "quantity": 1
+    },
+    "ledgerSha256": "95034cca75784506665f42db63d46f87380a2e45654a3baf9388f5c23b5b1fce",
+    "sameCycleReopen": {
+      "cycle": 2,
+      "unchanged": true
+    }
+  },
+  "warmTrace": [
+    {
+      "elapsedMs": 11433,
+      "intent": "walk-to-tavern-counter",
+      "completedCycles": 0,
+      "position": [
+        -1153.684,
+        10,
+        2024.5
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 12501,
+      "intent": "walk-to-tavern-counter",
+      "completedCycles": 0,
+      "position": [
+        -1154.30706637374,
+        10,
+        2023.5821877423878
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 13483,
+      "intent": "staff-tavern-counter",
+      "completedCycles": 0,
+      "position": [
+        -1152.5839717137872,
+        10,
+        2023.5007393702774
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 14674,
+      "intent": "staff-tavern-counter",
+      "completedCycles": 0,
+      "position": [
+        -1152.5839717137872,
+        10,
+        2023.5007393702774
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 15897,
+      "intent": "staff-tavern-counter",
+      "completedCycles": 0,
+      "position": [
+        -1152.5839717137872,
+        10,
+        2023.5007393702774
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 16915,
+      "intent": "staff-tavern-counter",
+      "completedCycles": 0,
+      "position": [
+        -1152.5839717137872,
+        10,
+        2023.5007393702774
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 17958,
+      "intent": "staff-tavern-counter",
+      "completedCycles": 0,
+      "position": [
+        -1152.5839717137872,
+        10,
+        2023.5007393702774
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 18599,
+      "intent": "return-to-taproom",
+      "completedCycles": 0,
+      "position": [
+        -1152.9519715939139,
+        10,
+        2023.500442339959
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 19681,
+      "intent": "return-to-taproom",
+      "completedCycles": 0,
+      "position": [
+        -1154.4478496718418,
+        10,
+        2024.048363836284
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 20587,
+      "intent": "attend-taproom",
+      "completedCycles": 0,
+      "position": [
+        -1153.5937891624822,
+        10,
+        2024.4903275908282
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 21588,
+      "intent": "attend-taproom",
+      "completedCycles": 0,
+      "position": [
+        -1153.5937891624822,
+        10,
+        2024.4903275908282
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 22637,
+      "intent": "attend-taproom",
+      "completedCycles": 0,
+      "position": [
+        -1153.5937891624822,
+        10,
+        2024.4903275908282
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 23691,
+      "intent": "attend-taproom",
+      "completedCycles": 0,
+      "position": [
+        -1153.5937891624822,
+        10,
+        2024.4903275908282
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 24740,
+      "intent": "attend-taproom",
+      "completedCycles": 0,
+      "position": [
+        -1153.5937891624822,
+        10,
+        2024.4903275908282
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 25490,
+      "intent": "walk-to-tavern-counter",
+      "completedCycles": 1,
+      "position": [
+        -1153.7777786824756,
+        10,
+        2024.4922913964317
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 26541,
+      "intent": "walk-to-tavern-counter",
+      "completedCycles": 1,
+      "position": [
+        -1154.1219517366726,
+        10,
+        2023.5637242970358
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 27437,
+      "intent": "staff-tavern-counter",
+      "completedCycles": 1,
+      "position": [
+        -1152.5835014732643,
+        10,
+        2023.5007327418164
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 28495,
+      "intent": "staff-tavern-counter",
+      "completedCycles": 1,
+      "position": [
+        -1152.5835014732643,
+        10,
+        2023.5007327418164
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 29547,
+      "intent": "staff-tavern-counter",
+      "completedCycles": 1,
+      "position": [
+        -1152.5835014732643,
+        10,
+        2023.5007327418164
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 30614,
+      "intent": "staff-tavern-counter",
+      "completedCycles": 1,
+      "position": [
+        -1152.5835014732643,
+        10,
+        2023.5007327418164
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 31641,
+      "intent": "staff-tavern-counter",
+      "completedCycles": 1,
+      "position": [
+        -1152.5835014732643,
+        10,
+        2023.5007327418164
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 32704,
+      "intent": "staff-tavern-counter",
+      "completedCycles": 1,
+      "position": [
+        -1152.5835014732643,
+        10,
+        2023.5007327418164
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 33145,
+      "intent": "return-to-taproom",
+      "completedCycles": 1,
+      "position": [
+        -1152.8901680419203,
+        10,
+        2023.5004875614784
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 34187,
+      "intent": "return-to-taproom",
+      "completedCycles": 1,
+      "position": [
+        -1154.4266432853333,
+        10,
+        2023.865571789798
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 35095,
+      "intent": "attend-taproom",
+      "completedCycles": 1,
+      "position": [
+        -1153.5937813823552,
+        10,
+        2024.490327219099
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 36137,
+      "intent": "attend-taproom",
+      "completedCycles": 1,
+      "position": [
+        -1153.5937813823552,
+        10,
+        2024.490327219099
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 37187,
+      "intent": "attend-taproom",
+      "completedCycles": 1,
+      "position": [
+        -1153.5937813823552,
+        10,
+        2024.490327219099
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 38241,
+      "intent": "attend-taproom",
+      "completedCycles": 1,
+      "position": [
+        -1153.5937813823552,
+        10,
+        2024.490327219099
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 39296,
+      "intent": "attend-taproom",
+      "completedCycles": 1,
+      "position": [
+        -1153.5937813823552,
+        10,
+        2024.490327219099
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 40039,
+      "intent": "walk-to-tavern-counter",
+      "completedCycles": 2,
+      "position": [
+        -1153.6551112221446,
+        10,
+        2024.4909818405022
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 41089,
+      "intent": "walk-to-tavern-counter",
+      "completedCycles": 2,
+      "position": [
+        -1154.1829650784375,
+        10,
+        2023.5699758915841
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 42163,
+      "intent": "staff-tavern-counter",
+      "completedCycles": 2,
+      "position": [
+        -1152.583501345162,
+        10,
+        2023.5007327414417
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 43193,
+      "intent": "staff-tavern-counter",
+      "completedCycles": 2,
+      "position": [
+        -1152.583501345162,
+        10,
+        2023.5007327414417
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 44247,
+      "intent": "staff-tavern-counter",
+      "completedCycles": 2,
+      "position": [
+        -1152.583501345162,
+        10,
+        2023.5007327414417
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 45293,
+      "intent": "staff-tavern-counter",
+      "completedCycles": 2,
+      "position": [
+        -1152.583501345162,
+        10,
+        2023.5007327414417
+      ],
+      "grounded": true
+    }
+  ],
+  "saved": "World edits verified and saved",
+  "restocks": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r1:tavern:snow:medium:001",
+      "itemId": "artifice:material:dry-twig",
+      "cycle": 2,
+      "quantity": 1
+    }
+  ],
+  "account": {
+    "wallet": 880,
+    "funds": 1120,
+    "stock": 8,
+    "revision": 2,
+    "lastSupplyCycle": 2
+  },
+  "inventory": {
+    "artifice:material:dry-twig": 1
+  },
+  "warm": {
+    "ledgerSha256": "95034cca75784506665f42db63d46f87380a2e45654a3baf9388f5c23b5b1fce",
+    "workdaySha256": "250750bc46355094317cad65966d549f9e4816eff7ff9be30570ff20e84e97a1",
+    "completedCycles": 2
+  },
+  "cold": {
+    "origin": "ECONNREFUSED",
+    "fromServiceWorker": true,
+    "ledgerSha256": "95034cca75784506665f42db63d46f87380a2e45654a3baf9388f5c23b5b1fce",
+    "workdaySha256": "250750bc46355094317cad65966d549f9e4816eff7ff9be30570ff20e84e97a1",
+    "exactOwners": true,
+    "balances": {
+      "wallet": 880,
+      "funds": 1120,
+      "stock": 8,
+      "items": 1,
+      "cycle": 2
+    },
+    "restoredTrace": [
+      {
+        "elapsedMs": 11625,
+        "intent": "staff-tavern-counter",
+        "completedCycles": 2,
+        "position": [
+          -1152.583501345162,
+          10,
+          2023.5007327414417
+        ],
+        "grounded": true
+      },
+      {
+        "elapsedMs": 12679,
+        "intent": "staff-tavern-counter",
+        "completedCycles": 2,
+        "position": [
+          -1152.583501345162,
+          10,
+          2023.5007327414417
+        ],
+        "grounded": true
+      }
+    ],
+    "worker": {
+      "id": "civ:surface-v1:27070:-2:2:hearthspruce-lantern:publican",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-tavern-counter",
+      "restored": true,
+      "completedCycles": 2,
+      "actor": {
+        "id": "mob-kvy-5",
+        "position": [
+          -1152.583501345162,
+          10,
+          2023.5007327414417
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "customer": {
+      "x": -1150.5,
+      "z": 2023.5,
+      "feet": 10.000996249999998,
+      "yaw": 3.141592653589793,
+      "seed": 27070,
+      "creative": false,
+      "onGround": true
+    },
+    "glError": 0,
+    "contextLost": false
+  },
+  "installedFunctional": true,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:56317",
+    "profileAbsentMs": 1798316226990,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "8bd10620329989962117dcb459a355b230b105ddbdbad72e6a08341c424321c8",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798316227800,
+        "requests": [
+          {
+            "requestId": "C7860BEBE5C77523EC229D4A14217ABE",
+            "method": "GET",
+            "url": "http://127.0.0.1:56317/preboot",
+            "ms": 1798316227810
+          },
+          {
+            "requestId": "45ADECF29E33591BF5912E9A42EC9B0C",
+            "method": "GET",
+            "url": "http://127.0.0.1:56317/?alpha-preview",
+            "ms": 1798316241490
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "C7860BEBE5C77523EC229D4A14217ABE",
+            "url": "http://127.0.0.1:56317/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798316228474
+          },
+          {
+            "requestId": "45ADECF29E33591BF5912E9A42EC9B0C",
+            "url": "http://127.0.0.1:56317/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798316241494
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:56317/preboot",
+            "ms": 1798316228478
+          },
+          {
+            "url": "http://127.0.0.1:56317/?alpha-preview",
+            "ms": 1798316241501
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:56317/preboot",
+            "ms": 1798316227803
+          },
+          {
+            "url": "http://127.0.0.1:56317/?alpha-preview",
+            "ms": 1798316241482
+          }
+        ],
+        "closedMs": 1798316290709,
+        "sessions": [
+          {
+            "name": "Session_13442789830092929",
+            "bytes": 16208,
+            "sha256": "a10d45fd81b94c0925bcd74b040296f2cc921fccc6fb40f56c21306b9eb6c3a3",
+            "createdMs": 1798316230084.7705,
+            "modifiedMs": 1798316290247.5366,
+            "visits": [
+              "http://127.0.0.1:56317/preboot",
+              "http://127.0.0.1:56317/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798316291111,
+        "requests": [
+          {
+            "requestId": "2031E5116513C37B2F18B6162AC814D7",
+            "method": "GET",
+            "url": "http://127.0.0.1:56317/?alpha-preview",
+            "ms": 1798316291129
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "2031E5116513C37B2F18B6162AC814D7",
+            "url": "http://127.0.0.1:56317/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798316291146
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:56317/?alpha-preview",
+            "ms": 1798316291149
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:56317/?alpha-preview",
+            "ms": 1798316291122
+          }
+        ],
+        "closedMs": 1798316304875,
+        "sessions": [
+          {
+            "name": "Session_13442789830092929",
+            "bytes": 16208,
+            "sha256": "a10d45fd81b94c0925bcd74b040296f2cc921fccc6fb40f56c21306b9eb6c3a3",
+            "createdMs": 1798316230084.7705,
+            "modifiedMs": 1798316290247.5366,
+            "visits": [
+              "http://127.0.0.1:56317/preboot",
+              "http://127.0.0.1:56317/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442789893468817",
+            "bytes": 14438,
+            "sha256": "5458768aca7ae59fc964918c65e74d01bd25f9990c399f9cfdb38fdc01f48325",
+            "createdMs": 1798316293468.3943,
+            "modifiedMs": 1798316304580.876,
+            "visits": [
+              "http://127.0.0.1:56317/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "4ae06abf779e08e38d161431feb0725351204bf80b1f80c095d3ec09e5850245"
+      }
+    ]
+  },
+  "elapsedMs": 77904,
+  "finishedUtc": "2026-12-26T20:18:24.883Z"
+}
