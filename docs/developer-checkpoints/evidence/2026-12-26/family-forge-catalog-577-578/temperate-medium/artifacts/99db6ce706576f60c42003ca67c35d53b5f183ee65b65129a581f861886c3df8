@@ -1,0 +1,472 @@
+{
+  "schema": "mythwrought.small-forge-job.v1",
+  "scope": {
+    "site": "civ:surface-v1:180:-2:0",
+    "seed": 180,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3a:blacksmith:temperate:medium:1",
+    "sourceVersion": "2a6f3cf43ed060f95bfb7db86a4af3f28f03d80f3d7819d2849d817306da22df",
+    "origin": [
+      -1107,
+      8,
+      372
+    ],
+    "turns": 0
+  },
+  "expected": [
+    "5ee7e4b28a1a94177eac389217dacac90c8e3750f6523cb4dd9fbdc926b152dc",
+    "b7ff34e543c854d0ebf34861527a55fcc05b59e9c8603485381096d47b407010"
+  ],
+  "pairSha256": "553482a907f8d06f1719b15f7d62411ab9d92de01d880f829225b6c2e7de09ba",
+  "nativeSha256": "7d8282a7df27495352d4e84700ac68c877e8cfcf84b16692904802607f123e24",
+  "manifestSha256": "5b49bb4db6bc6f4be05463ebe42f181507bdebc38766f5303c6f6ca841682fc6",
+  "candidateOnly": true,
+  "admitted": false,
+  "installed": true,
+  "errors": [],
+  "steps": [
+    {
+      "message": "exact sealed forge, paved street and saved owners opened by the installed game; nothing forged or sold yet",
+      "seconds": 29.041
+    },
+    {
+      "message": "the whole forge drew from a standing place outside",
+      "seconds": 32.025
+    },
+    {
+      "message": "the customer walked from the paved road through the door to the anvil",
+      "seconds": 36.945
+    },
+    {
+      "message": "the smith finished a real shift, forged two flakes from one shard, and traded: buy 120, sell 80",
+      "seconds": 73.689
+    },
+    {
+      "message": "the next finished shift forged two more: 4 on the shelf after 2 deliveries",
+      "seconds": 101.333
+    },
+    {
+      "message": "the normal Settings Save kept the paid and forged records",
+      "seconds": 102.133
+    },
+    {
+      "message": "a separate offline start recovered the same smith, workday, ledger, forge and road",
+      "seconds": 115.1
+    }
+  ],
+  "trades": [
+    {
+      "side": "buy",
+      "units": 120,
+      "quote": "Commerce\nClose\nBuy Flint Flake\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "ee3b9ffb-0fb3-4f8e-983b-8c277959f265",
+        "quoteId": "ee3b9ffb-0fb3-4f8e-983b-8c277959f265",
+        "merchantId": "r3a:blacksmith:temperate:medium:1",
+        "itemId": "artifice:material:flint-flake",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "worker": {
+        "id": "civ:surface-v1:180:-2:0:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "work-at-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            -1093.5837213175387,
+            9.5,
+            386.5000005761392
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "side": "sell",
+      "units": 80,
+      "quote": "Commerce\nClose\nBuy Flint Flake\nReview offer\nSell Flint Flake\nReview offer\n\n80 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "13f5961d-7ad5-417b-968d-e6c5aba8cfc8",
+        "quoteId": "13f5961d-7ad5-417b-968d-e6c5aba8cfc8",
+        "merchantId": "r3a:blacksmith:temperate:medium:1",
+        "itemId": "artifice:material:flint-flake",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      },
+      "worker": {
+        "id": "civ:surface-v1:180:-2:0:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "work-at-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            -1093.5837213175387,
+            9.5,
+            386.5000005761392
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    }
+  ],
+  "frontage": {
+    "view": {
+      "at": [
+        -1100,
+        9,
+        404
+      ],
+      "clear": 8,
+      "score": 796
+    },
+    "target": [
+      -1098,
+      12.4,
+      391.5
+    ],
+    "required": [
+      "-69,23",
+      "-69,24",
+      "-70,23",
+      "-70,24"
+    ],
+    "witness": {
+      "frame": 60,
+      "missing": [],
+      "pending": [],
+      "faults": [],
+      "pose": {
+        "x": -1099.5,
+        "z": 404.5,
+        "feet": 9.000996249999998,
+        "yaw": 3.026716048172894,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "ready": true,
+      "n": 4,
+      "reason": "capture-for-review",
+      "drawnInView": 4
+    },
+    "sha256": "b5d528da2859dbaaecee6a04d5b9efc537f9c49adccb8e6a8e04525a72a11055"
+  },
+  "walkedIn": 17,
+  "warm": {
+    "serving": {
+      "p": {
+        "x": -1092.6325700125974,
+        "z": 387.5000000017838,
+        "feet": 9.50084572078356,
+        "yaw": 1.5707963402501675,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:180:-2:0:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "work-at-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            -1093.5837213175387,
+            9.5,
+            386.5000005761392
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    "startedMs": 1798318317578,
+    "closedMs": 1798318419085
+  },
+  "anvilSha256": "c6cd94607fbbcf4dda4770fb71c7000095db04c966b0085f45732d94028d1ce3",
+  "nextShift": {
+    "prior": 1,
+    "away": 2,
+    "off": {
+      "p": {
+        "x": -1094.4058865547054,
+        "z": 387.5000000000105,
+        "feet": 9.50084572078356,
+        "yaw": -1.5707963269064502,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:180:-2:0:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            -1098.4999999999998,
+            9.5,
+            375.90274596067877
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "available": false
+    }
+  },
+  "restock": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:blacksmith:temperate:medium:1",
+      "itemId": "artifice:material:flint-flake",
+      "cycle": 1,
+      "quantity": 2,
+      "recipeId": "artifice:recipe:flint-flake",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:blacksmith:temperate:medium:1",
+      "itemId": "artifice:material:flint-flake",
+      "cycle": 2,
+      "quantity": 2,
+      "recipeId": "artifice:recipe:flint-flake",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "firstPaid": {
+    "receipts": [
+      {
+        "kind": "adventure-trade",
+        "pendingRevision": "ee3b9ffb-0fb3-4f8e-983b-8c277959f265",
+        "quoteId": "ee3b9ffb-0fb3-4f8e-983b-8c277959f265",
+        "merchantId": "r3a:blacksmith:temperate:medium:1",
+        "itemId": "artifice:material:flint-flake",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      {
+        "kind": "adventure-trade",
+        "pendingRevision": "13f5961d-7ad5-417b-968d-e6c5aba8cfc8",
+        "quoteId": "13f5961d-7ad5-417b-968d-e6c5aba8cfc8",
+        "merchantId": "r3a:blacksmith:temperate:medium:1",
+        "itemId": "artifice:material:flint-flake",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      }
+    ]
+  },
+  "account": {
+    "wallet": 960,
+    "funds": 1040,
+    "stock": 4,
+    "revision": 4,
+    "lastSupplyCycle": 2
+  },
+  "settingsSave": "World edits verified and saved",
+  "saved": {
+    "ledgerSha256": "4142d6e6c056bcf6de92cf87a0b4b90f21c19f66bf3c6b3166ff4fcb2efc0afb",
+    "workdaySha256": "cdc6df0208212e3ab7a0d3b89b1a40d3683f377cb825f0d41b957fd55c6bc843",
+    "cycle": 2,
+    "ownership": [
+      "5ee7e4b28a1a94177eac389217dacac90c8e3750f6523cb4dd9fbdc926b152dc",
+      "b7ff34e543c854d0ebf34861527a55fcc05b59e9c8603485381096d47b407010"
+    ]
+  },
+  "originClosed": "ECONNREFUSED",
+  "coldAnvilSha256": "3b6e68bd637e64029e20f54c1e47e41500ceb1f787ac8680be82f8b88159ccc2",
+  "cold": {
+    "exactLedger": true,
+    "exactWorkday": true,
+    "fromServiceWorker": true,
+    "restored": {
+      "id": "civ:surface-v1:180:-2:0:blacksmith",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "work-at-anvil",
+      "restored": true,
+      "completedCycles": 2,
+      "actor": {
+        "id": "mob-50-k",
+        "position": [
+          -1093.5837213175387,
+          9.5,
+          386.5000005761392
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "customer": {
+      "x": -1092.5,
+      "z": 387.5,
+      "feet": 9.500000253812987,
+      "yaw": 3.141592653589793,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    "glError": 0,
+    "contextLost": false,
+    "startedMs": 1798318419588
+  },
+  "verified": true,
+  "jobReady": true,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:64751",
+    "profileAbsentMs": 1798318317177,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "8bd10620329989962117dcb459a355b230b105ddbdbad72e6a08341c424321c8",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798318317578,
+        "requests": [
+          {
+            "requestId": "9464DF3D1C0D2775E9979F587F5A1BB2",
+            "method": "GET",
+            "url": "http://127.0.0.1:64751/preboot",
+            "ms": 1798318317591
+          },
+          {
+            "requestId": "F63C36DEB7B00E3880FABF317E56EC7A",
+            "method": "GET",
+            "url": "http://127.0.0.1:64751/?alpha-preview",
+            "ms": 1798318331259
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "9464DF3D1C0D2775E9979F587F5A1BB2",
+            "url": "http://127.0.0.1:64751/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798318317608
+          },
+          {
+            "requestId": "F63C36DEB7B00E3880FABF317E56EC7A",
+            "url": "http://127.0.0.1:64751/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798318331262
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:64751/preboot",
+            "ms": 1798318317610
+          },
+          {
+            "url": "http://127.0.0.1:64751/?alpha-preview",
+            "ms": 1798318331265
+          }
+        ],
+        "closedMs": 1798318419081,
+        "sessions": [
+          {
+            "name": "Session_13442791919934577",
+            "bytes": 16065,
+            "sha256": "f0f6e9494b353f89c29358027de1587f49f9e20d908e4153ec52a6cdd255097c",
+            "createdMs": 1798318319925.77,
+            "modifiedMs": 1798318418884.1646,
+            "visits": [
+              "http://127.0.0.1:64751/preboot",
+              "http://127.0.0.1:64751/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798318419588,
+        "requests": [
+          {
+            "requestId": "921F8291F935ADC2EE055A2944F6D4D7",
+            "method": "GET",
+            "url": "http://127.0.0.1:64751/?alpha-preview",
+            "ms": 1798318419597
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "921F8291F935ADC2EE055A2944F6D4D7",
+            "url": "http://127.0.0.1:64751/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798318419613
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:64751/?alpha-preview",
+            "ms": 1798318419616
+          }
+        ],
+        "closedMs": 1798318432024,
+        "sessions": [
+          {
+            "name": "Session_13442791919934577",
+            "bytes": 16065,
+            "sha256": "f0f6e9494b353f89c29358027de1587f49f9e20d908e4153ec52a6cdd255097c",
+            "createdMs": 1798318319925.77,
+            "modifiedMs": 1798318418884.1646,
+            "visits": [
+              "http://127.0.0.1:64751/preboot",
+              "http://127.0.0.1:64751/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442792021966091",
+            "bytes": 10612,
+            "sha256": "f0059050d6af4cad5c5c426d5ff27ebd260b48de8c4324a9261b8e69f6a6d334",
+            "createdMs": 1798318421965.4995,
+            "modifiedMs": 1798318431859.6328,
+            "visits": [
+              "http://127.0.0.1:64751/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "c2cb900291822e88d72c8a631a3b7ecddd8124faa39033be5f0b2c23bf9f485b"
+      }
+    ]
+  },
+  "wallSeconds": 115.1
+}
