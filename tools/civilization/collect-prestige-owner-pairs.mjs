@@ -1,0 +1,202 @@
+// Offline evidence extraction, invoked once from the repository root. Never reserve
+// a region or promote an unverified location based on a file name or owner name.
+import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {closeSync,openSync,readFileSync,readSync} from 'node:fs';
+import {posix} from 'node:path';
+import {positiveOwnerClaim} from './prestige-owner-claims.mjs';
+import {gunzipSync} from 'node:zlib';
+import {pins} from '../../assets/civilization/ordinary-desert-production/catalog-pins.mjs';
+import {openVillagePlacementStage,consecutiveVillageRoadStages} from '../../src/civilization/placement-stage.mjs';
+
+const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
+const digest=value=>sha(JSON.stringify(value));
+const hex=value=>typeof value==='string'&&/^[a-f0-9]{64}$/.test(value);
+const point=(v,n=3)=>Array.isArray(v)&&v.length===n&&v.every(Number.isSafeInteger);
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const turn=t=>[0,1,2,3].includes(t);
+const siteOf=(seed,region)=>'civ:surface-v1:'+seed+':'+region.join(':');
+const identity=(id,version,site,origin)=>JSON.stringify([id,version,site,origin]);
+const root='docs/developer-checkpoints/evidence/';
+const approvalsPath='assets/civilization/ordinary-desert-production/production-approvals.json.gz';
+
+// Read only paths recorded in the committed tree. Hash-check matching files against
+// their Git object IDs before interpreting any proof, even in a working directory.
+function evidenceFiles(){
+  const raw=execFileSync('git',['ls-tree','-rlz','HEAD','--',root],{encoding:'utf8',maxBuffer:32*1024*1024});
+  const files=[];
+  for(const line of raw.split('\0')){
+    const m=/^100(?:644|755) blob ([0-9a-f]+)\s+(\d+)\t(.+)$/.exec(line);
+    if(m)files.push({oid:m[1],size:Number(m[2]),path:m[3],name:posix.basename(m[3])});
+  }
+  return files;
+}
+function committed(file){
+  const bytes=readFileSync(file.path);
+  const oid=createHash(file.oid.length===40?'sha1':'sha256').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+  assert.equal(oid,file.oid,'Changed evidence file '+file.path);
+  return bytes;
+}
+function parse(bytes){
+  try{return JSON.parse(bytes);}catch{return null;}
+}
+function approvedEntries(){
+  const bytes=gunzipSync(readFileSync(approvalsPath));
+  assert.equal(bytes.length,pins.expectedApprovalBytes,'Unexpected production approvals size');
+  assert.equal(sha(bytes),pins.expectedApprovalSha256,'Unexpected production approvals');
+  const doc=JSON.parse(bytes);
+  assert.equal(doc.builderHead,pins.expectedBuilderHead);
+  assert.equal(doc.indexSha256,pins.expectedIndexSha256);
+  return new Map(doc.admissions.map(a=>[a.canonicalId,a]));
+}
+
+// Only the committed review containing the exact first placement receipt may
+// contribute its other sites. Each site still needs its own matching stage pair.
+function admittedSites(files,entries,stats){
+  const byStage=new Map();
+  for(const file of files){
+    if(file.name!=='review.json')continue;
+    const sites=parse(committed(file))?.sites;
+    if(!Array.isArray(sites)||!sites.length)continue;
+    const first=sites[0],owner=first?.subject?.canonicalId,entry=entries.get(owner);
+    if(!entry||entry.receipts?.placement!=='sha256:'+digest(first)+'#'+owner)continue;
+    const {sourceVersion:version,placement}=entry;
+    if(first.subject.sourceVersion!==version||placement.canonicalId!==owner||
+      placement.sourceVersion!==version||digest(placement)!==first.subject.placementContractSha256)continue;
+    stats.reviews++;
+    for(const receipt of sites){
+      const scope=receipt?.scope;
+      if(receipt?.kind!=='site'||!same(receipt.subject,first.subject)||!point(scope?.origin)||
+        !turn(scope.turns)||!hex(scope.placementSha256)||!hex(scope.pavingSha256))continue;
+      const parts=scope.site?.split(':')??[], region=parts.slice(-2).map(Number);
+      if(!point(region,2)||!Number.isSafeInteger(scope.seed)||scope.site!==siteOf(scope.seed,region))continue;
+      const key=scope.placementSha256+scope.pavingSha256;
+      byStage.set(key,{owner,version,dimensions:placement.dimensions,region,scope,
+        roadPin:receipt.evidence?.road?.artifactSha256,gameplayPin:receipt.evidence?.gameplay?.artifactSha256,kind:'admitted'});
+    }
+  }
+  return byStage;
+}
+function activeSites(claims,entries){
+  const byPlot=new Map();
+  for(const c of claims){
+    if(!c||!positiveOwnerClaim(c)||
+      !c.owner||!hex(c.version)||!Number.isSafeInteger(c.seed)||!point(c.region,2)||!point(c.origin)||
+      !point(c.dimensions)||!c.dimensions.every(n=>n>0&&n<=1024)||(c.turns!=null&&!turn(c.turns)))continue;
+    const entry=entries.get(c.owner);
+    if(entry&&(entry.sourceVersion!==c.version||!same(entry.placement.dimensions,c.dimensions)))continue;
+    const key=identity(c.owner,c.version,siteOf(c.seed,c.region),c.origin);
+    const prior=byPlot.get(key);
+    if(prior===null||prior&&(!same(prior.dimensions,c.dimensions)||
+      prior.turns!=null&&c.turns!=null&&prior.turns!==c.turns)){byPlot.set(key,null);continue;}
+    if(!prior||c.turns!=null)byPlot.set(key,{owner:c.owner,version:c.version,dimensions:[...c.dimensions],
+      region:[...c.region],turns:c.turns,source:c.source,kind:'active'});
+  }
+  return byPlot;
+}
+
+function pinned(file,pin){
+  if(!file||!hex(pin))return;
+  const bytes=committed(file);
+  if(sha(bytes)===pin)return parse(bytes);
+}
+
+// A road report needs a digest chain to a review or the exact active receipt.
+// Keep its true feet values including retained natural ends, and require every
+// staged paver in XZ order. Never borrow an entrance course or interior route.
+function roadCourse(row,scope,proof,pair,filesByHash,filesByPath){
+  const read=pin=>pinned(filesByHash.get(pin),pin);
+  let course;
+  if(proof.roadPin===row.pairSha256)course=pair.proposal?.road?.route;
+  if(!course){
+    let report;
+    if(proof.kind==='admitted'){
+      if(proof.roadPin!==row.pairSha256)report=read(proof.roadPin);
+      if(!report?.results){
+        const installed=read(proof.gameplayPin);
+        if(installed?.pairSha256===row.pairSha256)report=read(installed.nativeSha256);
+      }
+    }else if(filesByPath.has(proof.source)){
+      const receipt=parse(committed(filesByPath.get(proof.source)));
+      const pin=receipt?.evidence?.native??receipt?.artifacts?.native;
+      report=pinned(filesByPath.get(posix.join(posix.dirname(proof.source),'native.json')),pin);
+    }
+    if(report?.site?.id!==scope.site)return;
+    const result=report.results?.find(r=>r.canonicalId===row.owner&&r.sourceVersion===row.version);
+    const a=result?.accepted;
+    if(a?.stageSha256!==row.placementSha256||a?.pavedStageSha256!==row.pavingSha256)return;
+    course=a.institutionRoad?.course;
+  }
+  if(!Array.isArray(course)||!course.length||!course.every(at=>point(at)))return;
+  let i=0;
+  for(const [x,,z] of course)if(row.road[i]?.[0]===x&&row.road[i]?.[2]===z)i++;
+  if(i===row.road.length)return course;
+}
+
+export async function collectOwnerPairs(snapshot){
+  assert(Array.isArray(snapshot?.claims),'Expected an ownership snapshot with claims');
+  const files=evidenceFiles(), entries=approvedEntries(), active=activeSites(snapshot.claims,entries);
+  const stats={approvals:entries.size,reviews:0,reviewSites:0,activeClaims:active.size,
+    admitted:0,active:0,retainedCourses:0};
+  const admitted=admittedSites(files,entries,stats);
+  stats.reviewSites=admitted.size;
+  const filesByHash=new Map(files.filter(f=>hex(f.name)).map(f=>[f.name,f]));
+  const filesByPath=new Map(files.map(f=>[f.path,f]));
+  const rows=new Map(),courses=new Set(),header=Buffer.alloc(1024);
+  for(const file of files){
+    const artifact=hex(file.name),named=/pair.*\.json$/i.test(file.name);
+    if(!artifact&&!named)continue;
+    // Most artifacts are screenshots or reports. Avoid parsing unrelated archives.
+    if(artifact){
+      const fd=openSync(file.path,'r');
+      try{if(!/"(?:placement"\s*:\s*"\{|proposal"\s*:)/.test(header.toString('utf8',0,readSync(fd,header))))continue;}
+      finally{closeSync(fd);}
+    }
+    const bytes=committed(file),pair=parse(bytes);
+    const placement=pair?.placement,paving=pair?.paving??pair?.paved;
+    if(typeof placement!=='string'||typeof paving!=='string')continue;
+    const placementSha256=sha(placement),pavingSha256=sha(paving);
+    const key=placementSha256+pavingSha256;
+    let proof=admitted.get(key),scope=proof?.scope;
+    if(!proof){
+      if(!active.size)continue;
+      // Cheap index hint only. The stock decoder below must authenticate it.
+      const raw=parse(placement)?.raw;
+      if(typeof raw!=='string')continue;
+      const decoded=parse(raw);
+      const {seed,site,generator,plots}=decoded?.packed??decoded??{};
+      if(!Array.isArray(plots)||plots.length!==1)continue;
+      const [plot]=plots;
+      proof=active.get(identity(plot.canonicalId,plot.sourceVersion,site,plot.origin));
+      if(!proof||site!==siteOf(seed,proof.region)||(proof.turns!=null&&proof.turns!==plot.turns))continue;
+      scope={seed,site,generator,origin:plot.origin,turns:plot.turns};
+    }
+    if(scope.generator!=='mythwrought-world-ascension-v120'||
+      pair.scope&&['site','seed','generator'].some(k=>pair.scope[k]!==scope[k]))continue;
+    const {owner,version,dimensions,region,kind}=proof;
+    const {origin,turns,seed}=scope;
+    const id=identity(owner,version,scope.site,origin);
+    const prior=rows.get(id),pairSha256=sha(bytes);
+    if(artifact&&pairSha256!==file.name)continue;
+    // Prefer reviewed sites over matching snapshot hints. If there are several
+    // wrappers of the same stages, prefer the review's actual road artifact.
+    if(prior?.kind==='admitted'&&kind==='active')continue;
+    if(prior?.kind===kind&&pairSha256!==proof.roadPin)continue;
+    if(!consecutiveVillageRoadStages(placement,paving,scope))continue;
+    const {stage}=openVillagePlacementStage(paving,scope);
+    if(stage.plots.length!==1||!stage.road?.length)continue;
+    const [plot]=stage.plots;
+    if(plot.canonicalId!==owner||plot.sourceVersion!==version||
+      plot.turns!==turns||!same(plot.origin,origin)||!point(dimensions))continue;
+    const row={owner,version,seed,region,origin,dimensions,turns,road:stage.road.map(c=>c.at),
+      placementSha256,pavingSha256,pairSha256,pairPath:file.path,kind};
+    const course=roadCourse(row,scope,proof,pair,filesByHash,filesByPath);
+    if(course)courses.add(id);else courses.delete(id);
+    rows.set(id,{...row,road:course??row.road});
+  }
+  const out=[...rows.values()];
+  for(const row of out)stats[row.kind]++;
+  stats.retainedCourses=courses.size;
+  return {rows:out,stats};
+}

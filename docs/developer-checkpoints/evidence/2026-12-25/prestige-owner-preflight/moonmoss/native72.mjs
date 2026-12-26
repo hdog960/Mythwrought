@@ -1,0 +1,14 @@
+import fs from 'node:fs';
+import {openVillagePlacementStage,villagePlacementStageScope} from '../moon/src/civilization/placement-stage.mjs';
+import {createHash} from 'node:crypto';
+import {spawnSync} from 'node:child_process';
+const sha=v=>createHash('sha256').update(typeof v==='string'||Buffer.isBuffer(v)?v:JSON.stringify(v)).digest('hex');
+const [dir,path,region,which,...center]=process.argv.slice(2);
+const {placement}=JSON.parse(fs.readFileSync(path)),scope=villagePlacementStageScope(placement),{stage}=openVillagePlacementStage(placement,scope),{seed}=scope;
+const before=stage.before;
+const source=which==='005'?{canonicalId:'r1:inn:enchanted-forest:medium:005',sourceVersion:'b7595a50c58a6a4dd08c01fc607208179491c940e3a25989a05ccf27842d6bc0',placementContractSha256:'cf693fd23e1a6913ef6d7a035f8e3cbb7712889db9d32f6e971e5b4b6f84d938'}:{canonicalId:'r1:inn:enchanted-forest:medium:003',sourceVersion:'bc8e083693ff6c3151889431db7858108263e7d70d89c2f58503cad938908cca',placementContractSha256:'0666b50852797e53aa404895020cef4e0b115349dce08953e89555e602b51d2f'};
+const request={seed,before,beforeSha256:sha(before),region:region.split(',').map(Number),biome:'enchanted-forest',source,producer:'frozen-builder',bounds:{radius:48,maxColumns:8192,targetScores:28,maxChecks:28,...(center.length?{searchCenter:center.map(Number)}:{})}};
+const folder='/workspace/moon-trials/'+dir;fs.mkdirSync(folder);const req=folder+'/region.json',b=JSON.stringify(request,null,2)+'\n';fs.writeFileSync(req,b);
+const intrinsic='/workspace/moon-trials/inn.json';
+const args=['tools/civilization/prepare-initial-prestige.mjs','--deadline-ms=72000','--discover',req,sha(b),folder+'/result','--pending-intrinsic','/workspace/builder',intrinsic,sha(fs.readFileSync(intrinsic))];
+const start=performance.now(),r=spawnSync('node',args,{stdio:'inherit'});fs.writeFileSync(folder+'/run.json',JSON.stringify({status:r.status,wallMs:Math.round(performance.now()-start),path,pin:sha(fs.readFileSync(path)),args},null,2));

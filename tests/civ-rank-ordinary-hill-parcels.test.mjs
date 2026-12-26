@@ -10,7 +10,7 @@ const square={dimensions:[8,13,8],setbacks:1,orientations:[0],
   entrances:[{at:[4,1,0],facing:'north',road:true}]};
 
 // Immutable synthetic bearing survey, using real biome and negative chunk coordinates.
-function rank({contract=square,missingAt=()=>false,topAt=()=>8,wet=false,
+function rank({ownerSnapshot,queueRevision,contract=square,missingAt=()=>false,topAt=()=>8,wet=false,
   wilds=[],district={trees:[]},reserved=(u,v)=>u< -6||u>5||v>5||v< -13&&u!==0,current}={}) {
   const size=41,stride=size+1,startX=x-20,startZ=z-20;
   const top=new Int16Array(size*size), missing=new Uint32Array(stride*stride);
@@ -23,7 +23,7 @@ function rank({contract=square,missingAt=()=>false,topAt=()=>8,wet=false,
     wildsLandmarkCellsInChunk:(cx,cz)=>wilds.filter(([a,,b])=>cx===chunkCoord(a)&&cz===chunkCoord(b))},
     get:(_a,y,_b)=>y===8&&wet?76:0};
   const terrain={size,stride,startX,startZ,top,missing};
-  return rankOrdinaryHillParcels(world,site,contract,terrain,{isReserved:(a,b)=>reserved(a-x,b-z),current});
+  return rankOrdinaryHillParcels(world,site,contract,terrain,{ownerSnapshot,queueRevision,isReserved:(a,b)=>reserved(a-x,b-z),current});
 }
 
 test('a narrow parcel accepts only the rotated footprint and its turned road',()=>{
@@ -66,4 +66,19 @@ test('a ridge raising the stock base must not crowd out a walkable lane',()=>{
   assert.equal(poses.length,2);
   assert.equal(poses[0].center[0],x+10);
   assert(poses[0].road<poses[1].road);
+});
+
+test('the ranker skips exact owner parcels and road crossings without excluding their region',()=>{
+  const reserved=(u,v)=>u< -6||u>5||v< -6&&u!==0||v>5;
+  const owner={owner:'fixture',version:'c'.repeat(64),seed,region:[-6,-4],stage:'active',
+    origin:[x+8,9,z],turns:1,dimensions:[3,4,7],road:[]};
+  const queueRevision=12;
+  const check=(changes={},revision=queueRevision)=>rank({reserved,queueRevision:revision,ownerSnapshot:{
+    schema:'mythwrought.local-claim-snapshot.v1',queueRevision,claims:[{...owner,...changes}],unknown:[],reservations:[]}});
+  assert.equal(check().poses.length,1);
+  assert.equal(check({origin:[x-9,7,z]}).poses.length,0);
+  assert.equal(check({road:[[x,7,z]]}).poses.length,0);
+  assert.equal(check({road:[[x,7,z-7]]}).poses.length,0);
+  assert.equal(check({road:[[x,7,z-7]],seed:42}).poses.length,1);
+  assert.throws(()=>check({},11),/Stale/);
 });

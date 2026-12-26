@@ -147,6 +147,13 @@ test('stock road ranker: archived ordinary no-fit and labeled synthetic good rem
     assert.equal(good.grantsPlacementAuthority, false);
     assert.deepEqual(good.candidates[0].pose, { origin: [7364,17,6497], turns: 0 });
     assert.deepEqual(good.candidates[0].footing, { ok: true, baseY: 17, fills: 0, contacts: 144 });
+    const observed=origin=>rankRoadReadyParcels({...args,queueRevision:1,ownerSnapshot:{
+      schema:'mythwrought.local-claim-snapshot.v1',queueRevision:1,unknown:[],reservations:[],
+      claims:[{owner:'test',version:'0'.repeat(64),seed:world.seed,origin,dimensions:[1,1,1],turns:0,stage:'active'}]}});
+    const held=await observed([7368,17,6500]);
+    assert(!held.ok && held.refusals['queue-owner-overlap']>0);
+    assert.equal((await observed([x,10,z])).counts.sockets,0);
+    assert.deepEqual((await observed([x+150,10,z])).candidates,good.candidates);
     assert.equal((await rankRoadReadyParcels({ ...args, reservedAt: () => true })).ok, false);
     for (const maxColumns of [1, good.counts.columnReads-1, good.counts.columnReads]) {
       const limited = await rankRoadReadyParcels({ ...args, maxColumns });

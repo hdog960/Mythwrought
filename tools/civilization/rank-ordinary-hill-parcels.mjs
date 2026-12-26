@@ -1,5 +1,6 @@
 // Advisory only. Reuse the one immutable bearing survey, never a clearance,
 // an edit, or a grant. The stock hill, mount and paved road still decide.
+import {ownerMask} from './prestige-owner-claims.mjs';
 import {chooseInstitutionHillBase} from '../../src/civilization/institution-hill-base-pick.mjs';
 import {orientFoundationContact} from '../../src/civilization/settlement-foundation-centers.mjs';
 import {settlementBiomeAt} from '../../src/civilization/site-discovery.mjs';
@@ -44,17 +45,17 @@ function roadCost(doors,x,z,width,depth,baseY,ground) {
   return cost;
 }
 
-export function rankOrdinaryHillParcels(world,site,contract,terrain,{
-  isReserved=()=>false, current=()=>true, limit=12,
-}={}) {
+export function rankOrdinaryHillParcels(world,site,contract,terrain,options={}) {
+  const {isReserved=()=>false,current=()=>true,limit=12}=options;
+  const owners=ownerMask(world.seed,options);
   if (!terrain || !contract.entrances?.length || !contract.orientations?.length ||
       !contract.entrances.every(e=>directions.includes(e.facing)) || !current()) return null;
   const index=indexHillLandmarks(world,contract,terrain);
   if (!index) return null;
-  const {margin,inside,sum,marks,owners}=index;
+  const {margin,inside,sum,marks,owners:landmarkOwners}=index;
   const {size,stride,startX,startZ,top,missing}=terrain;
   const table=()=>new Uint32Array(stride*stride);
-  const blocked=table(),trees=table(),heights=table(),squares=table();
+  const held=owners&&table(), blocked=table(),trees=table(),heights=table(),squares=table();
   const add=(t,i,n)=>{t[i]=t[i-1]+t[i-stride]-t[i-stride-1]+n;};
   const unknown=(u,v)=>sum(missing,u,v,u+1,v+1);
   for (let v=0;v<size;v++) {
@@ -62,6 +63,7 @@ export function rankOrdinaryHillParcels(world,site,contract,terrain,{
     for (let u=0;u<size;u++) {
       const x=startX+u,z=startZ+v,i=(v+1)*stride+u+1;
       const absent=unknown(u,v);
+      if(held)add(held,i,Number(owners.occupied(x,z)));
       let closed=isReserved(x,z);
       // A missing column can be a removable crown. Distinguish it from
       // known wet ground and out-of-biome samples before ranking.
@@ -75,17 +77,18 @@ export function rankOrdinaryHillParcels(world,site,contract,terrain,{
       }
       const height=absent?0:top[v*size+u];
       add(blocked,i,Number(closed));
-      add(trees,i,Number(owners.get(x+','+z)==='district-tree'));
+      add(trees,i,Number(landmarkOwners.get(x+','+z)==='district-tree'));
       add(heights,i,height);
       add(squares,i,height*height);
     }
   }
   const ground=(u,v)=>{
-    if (!inside(u,v)||sum(blocked,u,v,u+1,v+1)||sum(marks,u,v,u+1,v+1)) return null;
+    if (!inside(u,v)||(held&&sum(held,u,v,u+1,v+1))||sum(blocked,u,v,u+1,v+1)||sum(marks,u,v,u+1,v+1)) return null;
     return unknown(u,v)?undefined:top[v*size+u];
   };
   const [w,,d]=contract.dimensions;
   const refusals={landmark:0,reservedOrWet:0,bearing:0,road:0};
+  if(owners)refusals.owned=0;
   const candidates=[];
   for (const turns of contract.orientations) {
     const [width,depth]=turns%2?[d,w]:[w,d];
@@ -94,6 +97,8 @@ export function rankOrdinaryHillParcels(world,site,contract,terrain,{
       if (!current()) return null;
       for (let u=margin;u+width+margin<=size;u++) {
         const count=t=>sum(t,u-margin,v-margin,u+width+margin,v+depth+margin);
+        // The landmark safety margin is not an ownership envelope.
+        if(held&&sum(held,u,v,u+width,v+depth)){refusals.owned++;continue;}
         if (count(marks)) {refusals.landmark++;continue;}
         if (count(blocked)) {refusals.reservedOrWet++;continue;}
         const cx=u+Math.floor(width/2),cz=v+Math.floor(depth/2);
@@ -134,7 +139,7 @@ export function rankOrdinaryHillParcels(world,site,contract,terrain,{
   // A skewed ridge can shift the legal pad by several blocks from the
   // estimated mean. Dispatch by the stock base and actual doorstep grade.
   poses.sort((a,b)=>a.road-b.road||a.work-b.work);
-  return {poses,refusals,candidates:candidates.length};
+  return {poses,refusals,candidates:candidates.length,...(owners&&{ownerObservation:owners.stamp})};
 }
 
 // Keep only deterministic negative observations for one immutable survey.

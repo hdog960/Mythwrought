@@ -1,0 +1,70 @@
+✔ exact Snow scope separates forty-three biome masks from parcel claims, without world reads (103.21393ms)
+✔ diagnostics separate overlapping real protection classes, preserve first witness and respect budget (1.781293ms)
+✔ a queued scored lot gets its own check clock, not another lot’s elapsed time (4.462589ms)
+✔ a shallow check and its hill attempt share the same deadline; ranking has its own deadline (0.541459ms)
+✔ first small tranche goes to real checks without target50 or a perfect natural pose; resume only when rejected (0.564874ms)
+✔ sparse search cedes time and partial untouched poses remain possible; reserve does not extend hard90 (0.501808ms)
+✔ legacy ranked scout center is preserved, conflicting center is refused (1.390172ms)
+✔ recorded second stages meet the actual rotated lots and paved roads of other owners (19366.869581ms)
+✔ rotated half-open footprint, road-only overlap in both directions, seam and legal adjacency (2.575686ms)
+✔ unknowns, failed historical prospects and unlocated reservations are never inferred footprints (0.556161ms)
+✔ late claims force a new decision without losing a legal same-region result (3.41223ms)
+✔ snapshot and independently pinned pair index are checked again at delivery (5.608222ms)
+✔ re-reservation distinguishes precisely the same active stage from a second writer or admission (55.089203ms)
+✔ a narrow parcel accepts only the rotated footprint and its turned road (18.037808ms)
+✔ a confirmed landmark, an interior reservation and missing owner coverage never earn a nomination (32.412116ms)
+✔ bounded uncertainty, water and five-cut ten-fill envelope survive nomination (55.068601ms)
+✔ a ridge raising the stock base must not crowd out a walkable lane (9.613768ms)
+✔ the ranker skips exact owner parcels and road crossings without excluding their region (39.819519ms)
+▶ stock road ranker: archived ordinary no-fit and labeled synthetic good remain read-only
+  ✔ real packed v120 Desert stage pair, selected road ring has no qualifying pose (11739.460342ms)
+  ✔ SYNTHETIC positive: archived pristine terrain + isolated marker and one paver, not an ordinary placement (13743.416665ms)
+✔ stock road ranker: archived ordinary no-fit and labeled synthetic good remain read-only (26422.258491ms)
+▶ retained-road ranker: exact archived v120 Desert Town center authenticated from pristine before
+  ✔ authenticated exact before center reaches bounded ranking (834.764983ms)
+  ✔ unchanged exact live center still takes the original branch (413.59054ms)
+  ✔ wrong independent pins or mismatched native site attributes are refused (1092.923284ms)
+  ✔ valid consecutive test stages do not make a dirty before pristine (949.927721ms)
+  ✔ trusted before does not bypass live owner or lease checks (1103.804918ms)
+✔ retained-road ranker: exact archived v120 Desert Town center authenticated from pristine before (22249.681257ms)
+✔ a natural lane turns only on dry one-block steps, leaves the building and keeps later cells out of the yard (4.867301ms)
+✔ a pad detour ends on level untouched ground, nearest first, and never leaves through a closed edge (12.515337ms)
+✔ a cut deeper than the authored column is known to fail before it costs a check (0.511884ms)
+✔ only an identical brush refusal is skipped (0.455709ms)
+✔ a precise queue claim rejects the original before bearing, a distant claim leaves the detour open (1862.61249ms)
+✔ level ground a few cells along the pad: paves original ground only (2065.945981ms)
+✔ level ground further along the pad: the stock hill route draws and walks it (1614.475675ms)
+✔ level ground behind a pool: goes around it outside the stock water halo (936.391882ms)
+✔ refused: no level ground anywhere near the pad (410.004934ms)
+✔ refused: a stream along the only level edge (399.058459ms)
+✔ refused: a protected owner on the only outlet (352.07726ms)
+✖ a real Mountain Village accepts a bent natural lane as an ordinary detached pair (51596.836009ms)
+✔ turn 3 keeps raised ways outside the west doorway in rotated world coordinates (9.150256ms)
+✔ a complete successful pair and stock refusal are preserved; a corrupt pair is unpublished (299.698148ms)
+✔ blocked event-loop child is killed at the process deadline; no partial result and next lot succeeds (736.212385ms)
+✔ only typed discovery details are exposed; failures publish no artifact (138.472184ms)
+✔ source qualification mismatch gives actionable typed reason, never raw source paths (50.0701ms)
+ℹ tests 44
+ℹ suites 0
+ℹ pass 43
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 80856.020671
+
+✖ failing tests:
+
+test at tests/prestige-frontage-detour.test.mjs:138:1
+✖ a real Mountain Village accepts a bent natural lane as an ordinary detached pair (51596.836009ms)
+  AssertionError [ERR_ASSERTION]: the accepted lane was expected to turn
+      at TestContext.<anonymous> (file:///workspace/claims/tests/prestige-frontage-detour.test.mjs:149:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

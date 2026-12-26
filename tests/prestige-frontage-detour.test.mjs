@@ -68,7 +68,7 @@ async function approved() {
 }
 
 // Synthetic ground under one exact approved original. The catalog, brush, hill route, protection, walk and paving are stock.
-async function onGround({trench,obstacle}) {
+async function onGround({trench,obstacle,queueOwner}) {
   const {catalog,original}=await approved();
   const seed=-1763390187,district={trees:[],get:(_x,_y,_z,legacy)=>legacy};
   // The door stands at x 2748 behind z 1129 and faces falling z. The ground ahead of it drops five blocks for every x up to
@@ -86,11 +86,25 @@ async function onGround({trench,obstacle}) {
   mountSettlementConstruction(world,storage,{includePack3:true,allowCompactPack1:true});
   const beforeSha256=hash(readVillagePlacementSave(storage,seed,{includePack3:true})),site=discoverProceduralSettlementSite(world,3,1);
   const result=await planInitialPrestigeFrontage({catalog,world,storage,site,source:original('r1:house:snow:small:011'),siteSha256:hash(site),beforeSha256,
+    ...(queueOwner&&{queueRevision:7,ownerSnapshot:{schema:'mythwrought.local-claim-snapshot.v1',queueRevision:7,
+      claims:[{owner:'fixture',version:'0'.repeat(64),stage:'active',seed,origin:queueOwner,dimensions:[1,1,1],turns:0}],
+      reservations:[],unknown:[]}}),
     bounds:{radius:1,maxColumns:2048,targetScores:4,maxChecks:4,exactOrigin:[2735,19,1129]},buildHearthsDoorSuccessor:()=>assert.fail('a hill preview cannot stage a placement')});
   assert.equal(beforeSha256,hash(readVillagePlacementSave(storage,seed,{includePack3:true})));
+  if(queueOwner&&result.metrics.coarseParcelSurvivors===0)return {result,world};
   assert(result.metrics.brush.attempts.length<=3&&result.metrics.brush.partialChecks<=12&&result.metrics.brush.inspected<=4,'a stock limit moved');
   return {result,world};
 }
+
+test('a precise queue claim rejects the original before bearing, a distant claim leaves the detour open',async()=>{
+  const {result}=await onGround({trench:2751,queueOwner:[2740,19,1133]});
+  assert.equal(result.metrics.ownerObservation.queueRevision,7);
+  assert.equal(result.metrics.coarseParcelSurvivors,0);
+  assert.equal(result.metrics.checks,0);
+  assert(!result.ok&&!result.pair&&!result.hillPreview);
+  const other=await onGround({trench:2751,queueOwner:[2750,19,1200]});
+  assert.equal(other.result.state,'hill-proposal-needs-independent-review');
+});
 
 for(const [name,options,kind] of [['a few cells along the pad: paves original ground only',{trench:2751},'natural-road'],
   ['further along the pad: the stock hill route draws and walks it',{trench:2757},'stock-hill-route'],

@@ -1,3 +1,4 @@
+import {ownerFileOptions} from './prestige-owner-claims.mjs';
 import {authoredBareRecessFacing,isOpenRecess,openRecessPlacement} from './open-hearth-recess.mjs';
 import {verifiedInnNativeEvidence,validInnSconceReceiving,validInnRestoredJambReceiving,validInnNativePack5VariantReceiving} from './original-service-workday.mjs';
 // Run one detached first-building + real paving pair. No world writes or site grants.
@@ -36,6 +37,7 @@ const deadline=start+remaining;
 phase('verify-input-and-catalog');
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const args=process.argv.slice(2);
+const ownerFiles=ownerFileOptions(args);
 const sourcePreflight=args.at(-1)==='--source-preflight';if(sourcePreflight)args.pop();
 let priorRenderArgs;
 if(args.at(-3)==='--render-failure-witness')priorRenderArgs=args.splice(-3).slice(1);
@@ -56,6 +58,7 @@ const { seed, before, beforeSha256, source, producer } = request; const bounds=n
 let autoTurns=source.autoTurns===true;
 let certifiedTurnRows=[];
 assert(!autoTurns || (mode==='--pending-intrinsic' && source.turns===undefined && /^r1:house:/.test(source.canonicalId)), 'Auto turns require an exact pending house');
+const owners=ownerFiles?.forSeed(seed);
 const requestedTurn=source.turns??0;
 assert([0,1,2,3].includes(requestedTurn));
 assert(!requestedTurn || (mode==='--pending-intrinsic' && /^r1:house:/.test(source.canonicalId)), 'Uncertified residential quarter-turn request');
@@ -307,7 +310,7 @@ const plan=async(subject,catalog,lotBudget)=>{
   const hostInputsSha256=hostInputs(subject);
   const inspectPriorRenderFailure=priorRender?async expected=>renderEvidence.matchesRenderFailure(priorRender,{...expected,hostInputsSha256},initialClosure):undefined;
   const result=await planInitialPrestigeFrontage({world, storage, site, siteSha256, source:subject, catalog,
-  beforeSha256, bounds, pendingTheater,nativeUpperReview,inspectPriorRenderFailure, lotBudget, onPhase:phase, stageVillageHill:!pendingTheater&&!nativeUpperReview,
+  owners,queueRevision:ownerFiles?.queueRevision,beforeSha256, bounds, pendingTheater,nativeUpperReview,inspectPriorRenderFailure, lotBudget, onPhase:phase, stageVillageHill:!pendingTheater&&!nativeUpperReview,
   buildHearthsDoorSuccessor(blueprint) {
     assert.equal(sha(JSON.stringify(blueprint)), pendingPayloadPins.get(subject.sourceVersion)??subject.sourceVersion);
     if (lighthouse) {
@@ -356,6 +359,11 @@ if (autoTurns) {
 phase('verify-and-seal-detached-result');
 assert.deepEqual(readVillagePlacementSave(storage,seed,{includePack3:true}), before);
 const { pair, ordinary, ...summary } = result;
+if(owners&&result.ok){
+  assert.equal(summary.metrics?.ownerReview?.state,'pending-root-reservation','Missing final native owner review');
+  ownerFiles.checkCurrent();
+  summary.ownerReview=summary.metrics.ownerReview;
+}
 const rawFailures=[result.renderFailure,...(result.metrics?.stockRefusals??[]).map(r=>r.renderFailure)].filter(Boolean);
 if(rawFailures.length){
   // Both snapshots must agree; an in-flight asset edit cannot become sealed evidence.

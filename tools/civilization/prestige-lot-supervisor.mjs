@@ -1,3 +1,4 @@
+import {ownerFileOptions} from './prestige-owner-claims.mjs';
 import assert from 'node:assert/strict';
 import {fork} from 'node:child_process';
 import {createHash} from 'node:crypto';
@@ -41,6 +42,7 @@ function sanitizedDiscoveryRefusal(value){
 /** Supervise one detached attempt, including module startup and artifact sealing. */
 export async function runSupervisedInitialPrestige(raw,{file=worker,onPhase,dispatchStart=performance.now()}={}){
  const start=dispatchStart,args=[...raw];
+ const ownerFiles=ownerFileOptions([...args]);
  const cap=args[0]?.match(/^--deadline-ms=(\d+)$/);
  if(cap)args.shift();
  const budget=cap?Number(cap[1]):LOT_DEADLINE_MS;
@@ -124,6 +126,15 @@ export async function runSupervisedInitialPrestige(raw,{file=worker,onPhase,disp
   await writeFile(join(folder,'supervisor-timing.json'),JSON.stringify(finalTiming,null,2)+'\n',{flag:'wx'});
   if(performance.now()-start>=budget)return {code:124,state:'site-timed-out',timing:{...timing,elapsedMs:elapsed()}};
   assert(await absent(destination),'Lot destination appeared during run');
+  if(ownerFiles){
+    if(summary.ok){
+      assert.equal(summary.ownerReview?.state,'pending-root-reservation');
+      for(const [key,pin] of Object.entries(ownerFiles.stamp))assert.equal(summary.ownerReview[key],pin);
+    }
+    // Read both immutable inputs again immediately before releasing the draft.
+    ownerFiles.checkCurrent();
+    if(performance.now()-start>=budget)return {code:124,state:'site-timed-out',timing:{...timing,elapsedMs:elapsed()}};
+  }
   await rename(provisional,destination);
   return {code:ended.code,stdout:JSON.stringify({...summary,supervisorTiming:finalTiming})+'\n',stderr:errors};
  }finally{

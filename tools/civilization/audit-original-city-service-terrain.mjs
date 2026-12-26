@@ -1,3 +1,4 @@
+import {ownerFileOptions,nativeOwnerGeometry} from './prestige-owner-claims.mjs';
 import { bankClerkSources, inspectBankClerk } from '../../src/civilization/original-bank.mjs';
 import {createHillRefusalIndex,rankOrdinaryHillParcels} from './rank-ordinary-hill-parcels.mjs';
 import {lookoutSources} from '../../src/civilization/original-watchtower-lookout.mjs';
@@ -85,6 +86,7 @@ import { walkResidentRoute } from './resident-route-traversal.mjs';
 import { storageForVillageImage } from './village-plot-replay.mjs';
 
 const [builder, output, seedText, generator, regionText, ...selection] = process.argv.slice(2);
+const ownerFiles=ownerFileOptions(selection);
 // Registered Village craft must always retain the actual entrance course consumed by the installed job verifier.
 if(selection.includes('--village-module-probe') && selection.some(id=>registeredVillageCraft(id)) && !selection.includes('--capture-public-approach-course')) selection.push('--capture-public-approach-course');
 const directoryOption = selection.find(value => value.startsWith('--geometry-directory='));
@@ -360,8 +362,10 @@ const bearing = (x, z) => readSettlementPlotBearing(world, x, z, site.biome);
 const outsideRegion = (x, z) => !settlementRegionContains(...region, x, z);
 const occupiedLot = (x, z) => reservedLots.some(({ bounds: [minX, minZ, maxX, maxZ] }) =>
   x >= minX && x < maxX && z >= minZ && z < maxZ);
-const outsideSearch = (x, z) => outsideRegion(x, z) || occupiedLot(x, z) ||
+const owners=ownerFiles?.forSeed(seed);
+const outsideWindow = (x, z) => outsideRegion(x, z) || occupiedLot(x, z) ||
   terrainReach !== undefined && (Math.abs(x - surveySite.center[0]) > terrainReach || Math.abs(z - surveySite.center[2]) > terrainReach);
+const outsideSearch=(x,z)=>outsideWindow(x,z)||owners?.occupied(x,z)===true;
 const assetRoot = new URL('../../assets/civilization/', import.meta.url);
 const catalogRoot = new URL('http://localhost/assets/civilization/');
 let terrain, production, archiveReads = 0, transferReads = 0, rejectedBeforeRead = 0;
@@ -772,7 +776,7 @@ for (const canonicalId of ids) {
   if(retainedMerchantHill){assert.deepEqual(merchantTreeProjection.contacts,retainedMerchantHill.tree.contacts);assert.deepEqual(merchantTreeProjection.plan.trees,retainedMerchantHill.tree.trees);assert.deepEqual(merchantTreeProjection.tops,retainedMerchantHill.tree.tops);}
   const centers = merchantTreeProjection?[surveySite.center]:fixedPose ? fixedOrigins.map(([x, y, z]) =>
     [x + Math.floor(extentX / 2), y, z + Math.floor(extentZ / 2)]) :
-    rankExactVillageFoundationCenters(surveySite, contract, terrain, (wideSurvey || terrainReachFlag) ? outsideSearch : () => false,
+    rankExactVillageFoundationCenters(surveySite, contract, terrain, (wideSurvey || terrainReachFlag || owners) ? outsideSearch : () => false,
       [], terrainReach ?? (wideSurvey ? 320 : 240), Boolean(hearthEntry));
   // Match the draft owner before reserving one of the bounded mounted candidates.
   const manualCells = moduleCells ?? construction?.staticPlacements.filter(cell => /^pack[14]:/.test(cell.asset)) ?? tradeManualCells;
@@ -814,7 +818,7 @@ for (const canonicalId of ids) {
       adaptFootingTerrain: boundedFooting,
       ...(boundedFooting && !fixedPose && { screenFootingFoundation: (x, z, turns, fills) =>
         screenIndexedFoundation(terrain, contract, x, z, turns, fills) }),
-      ...((wideSurvey || terrainReachFlag) && { isReserved: outsideSearch }),
+      ...((wideSurvey || terrainReachFlag || owners) && { isReserved: outsideSearch }),
       screenFoundation: (x, z, turns) => merchantTreeProjection?(x===merchantTreeOrigin[0]&&z===merchantTreeOrigin[1]&&turns===0?undefined:'different-retained-merchant-tree-pose'):fixedPose ?
         fixedOrigins.some(([originX, , originZ]) => x === originX && z === originZ) ? undefined : 'different-retained-pose' :
         screenIndexedFoundation(terrain, contract, x, z, turns),
@@ -865,7 +869,8 @@ for (const canonicalId of ids) {
     const clearHillCenters=exactVillageGatehouse&&terrain?nominateClearHillCenters(world,contract,terrain,{isReserved:outsideSearch})?.centers??[]:[];
     const ordinary=Boolean(institutionProbe&&institution||exactStableHill||exactInnHill||exactGrainHill||exactBathHill||exactButcherHill||exactBankHill||exactTownLookout||exactVillageCraft);
     const ranked=ordinary && terrain && terrainReachFlag ?
-      rankOrdinaryHillParcels(world,site,contract,terrain,{isReserved:outsideSearch,current}) : null;
+      rankOrdinaryHillParcels(world,site,contract,terrain,{isReserved:outsideWindow,current,
+        owners,queueRevision:ownerFiles?.queueRevision}) : null;
     if(ranked)console.log(JSON.stringify({ordinaryHillSurvey:ranked}));
     const legacyCenters=ordinary ? ordinaryInstitutionHillCenters(surveySite.center,centers,{outsideSearch}) :
       [...(terrainCenterFlag?[surveySite.center,...centers.filter(c=>c[0]!==surveySite.center[0]||c[2]!==surveySite.center[2])]:centers.length?centers:[surveySite.center]).slice(0,2),...clearHillCenters];
@@ -1198,6 +1203,13 @@ for (const canonicalId of ids) {
           interiors.clerk = { ...work, outbound, returning };
         }
         if (scopedRoad.ok) {
+          if(owners){
+            const geometry=nativeOwnerGeometry({placement:stage.record,paving:scopedRoad.record},contract,scopedRoad.institutionRoad?.course);
+            const check=owners.review(geometry);
+            assert.equal(check.state,'pending-root-reservation');
+            ownerFiles.checkCurrent();
+            placementEvidence.ownerReview=check;
+          }
           await writeFile(artifact + (shelterReport ? '.shelter.json' : inn ? '.inn.json' : moduleProbe ? '.module.json' :
             bank ? '.bank.json' : butcherSource ? '.butcher.json' : villageGeneralStoreProbe ? '.general-store.json' : institutionProbe ? '.institution.json' : '.workplace.json'),
             JSON.stringify({ placement: stage.record, paving: scopedRoad.record }) + '\n', { flag: 'wx' });
@@ -1208,10 +1220,12 @@ for (const canonicalId of ids) {
         } else if(moduleProbe&&role==='gatehouse-guard') throw Error('Gatehouse street network refused: '+scopedRoad.state);
         else placementEvidence.pavingRefusal = scopedRoad.state;
       }
+      if(owners)assert(placementEvidence.ownerReview,'Owner review requires a consecutive native pair');
       await writeFile(artifact + '.stage.json', stage.record, { flag: 'wx' });
       accepted = placementEvidence;
       break;
     } catch (error) {
+      ownerFiles?.checkCurrent();
       if(capturedMerchantPlacement)await writeFile(output+'.'+canonicalId.replaceAll(':','-')+'.unaccepted-mounted-stage.json',JSON.stringify({authority:false,...capturedMerchantPlacement,refusal:error.message})+'\n',{flag:'wx'});
       mountedRefusals.push({ origin: plan.origin, turns: plan.turns, type: error.name, reason: error.message,
         ...(error.sectionKey && { sectionKey: error.sectionKey }), stack:error.stack, ...(error.renderBudget&&{renderBudget:error.renderBudget}) });
@@ -1226,7 +1240,8 @@ for (const canonicalId of ids) {
   console.log(JSON.stringify(result));
 }
 assert.equal(snapshot(), before);
-await writeFile(output, JSON.stringify({ builderHead, builderTree, seed, generator, site, geometryReads: archiveReads + transferReads,
+ownerFiles?.checkCurrent();
+await writeFile(output, JSON.stringify({ ...(owners&&{ownerObservation:owners.stamp}),builderHead, builderTree, seed, generator, site, geometryReads: archiveReads + transferReads,
   ...(commonTurn !== undefined && { requestedTurn: commonTurn }), ...(wideSurvey && { wideSurvey: true }),
   ...(terrainReachFlag && { terrainReach }), ...(terrainCenter && { terrainCenter }),
   ...(maxBaseYFlag && { maxBaseY }), ...(minBaseYFlag && { minBaseY }), ...(townTradeProbe && { townTradeProbe }),

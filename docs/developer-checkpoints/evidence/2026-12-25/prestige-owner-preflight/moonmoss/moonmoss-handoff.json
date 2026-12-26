@@ -1,0 +1,106 @@
+{
+  "native": {
+    "source": "r1:inn:enchanted-forest:medium:003",
+    "version": "bc8e083693ff6c3151889431db7858108263e7d70d89c2f58503cad938908cca",
+    "contract": "0666b50852797e53aa404895020cef4e0b115349dce08953e89555e602b51d2f",
+    "scope": {
+      "site": "civ:surface-v1:27193:-55:44",
+      "seed": 27193,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "pose": {
+      "origin": [
+        -41927,
+        9,
+        34170
+      ],
+      "turns": 0
+    },
+    "roadCells": 3,
+    "contacts": 246,
+    "pair": "69c77aeff610b06ad63647d8029bb59dc61afccec7282f611bfd9fdc637b077d",
+    "placement": "e8d2e2d2c1e6157ec69953d8ef57e295755cc906076ab3564ecc834533e1e375",
+    "paving": "118896a3e9ccd774bf61504a4ac3ff7924ec11f64d59c141baf711d4560f46ea",
+    "summary": "9b174b44fd64c7079224d610cbb170bb98dcf30d3505f62e66d8b6dd85a8b95f",
+    "before": "a5e59a8c71e90b441b4a6f2c33032cb21b06fbe8ccf6dc3e4b2eba4343c5f293",
+    "elapsedMs": 48942,
+    "wallMs": 49039
+  },
+  "firstSite": "civ:surface-v1:2131249359:-2:2",
+  "development": "c024e1a15ee39fdbef1454ff962de21c993bd118",
+  "builder": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "initialSiteSurvey": {
+    "seed": 27193,
+    "rx": -55,
+    "rz": 44,
+    "x": -41864,
+    "z": 34137,
+    "min": 4,
+    "max": 9,
+    "opened": 10325.028156,
+    "elapsed": 447.84874800000034
+  },
+  "coarseSurvey": {
+    "center": [
+      -41864,
+      34137
+    ],
+    "reach": 168,
+    "first": {
+      "x": -41896,
+      "z": 34200,
+      "trees": 0,
+      "room": 8,
+      "distance": 71,
+      "score": 0.86,
+      "dev": 1.38,
+      "low": 5,
+      "high": 10
+    },
+    "ms": 1334
+  },
+  "lotWallAndScoutMs": 61146,
+  "receiverMsWithinSupervisedRun": 21687,
+  "priorFrozenInputGenerationMs": 9562,
+  "inputGeneration": [
+    "node",
+    "tools/civilization/qualify-original-building-families.mjs",
+    "/workspace/builder",
+    "/workspace/moon-trials/inn.json",
+    "--selected-hearth-services",
+    "--pending",
+    "--sources=r1:inn:enchanted-forest:medium:003",
+    "--transfers=/workspace/evidence/geometry"
+  ],
+  "nativeCommand": [
+    "node",
+    "tools/civilization/prepare-initial-prestige.mjs",
+    "--deadline-ms=72000",
+    "--discover",
+    "/workspace/moon-trials/lot05/region.json",
+    "f7edd6de8d0520ea586c4ad797c87ef38de5aa3761fdf3875c650cbc5724169e",
+    "/workspace/moon-trials/lot05/result",
+    "--pending-intrinsic",
+    "/workspace/builder",
+    "/workspace/moon-trials/inn.json",
+    "a500a6f83b4e0368bd33e3717a3d5e99a43c365b7c68748cdc2d508ce83767d3"
+  ],
+  "sha256": {
+    "inn.json": "a500a6f83b4e0368bd33e3717a3d5e99a43c365b7c68748cdc2d508ce83767d3",
+    "lot05/region.json": "f7edd6de8d0520ea586c4ad797c87ef38de5aa3761fdf3875c650cbc5724169e",
+    "lot05/run.json": "adb1b6850655288bfaefdccbac938fd7fa1ee614b5670c147efaf550c2fb3f03",
+    "lot05/result/acquisition.json": "11dc010086dc143b37550c947c92627bf7ff90a1dfeead4f220108034ddacf17",
+    "lot05/result/request.json": "f8ef56bb009065c5a1fa5cc0d8e04c1ce731bc69f56d281ee54e177728be0126",
+    "lot05/result/plan/supervisor-timing.json": "332f612a3a7684135f7aadaea2bf83fb2d0e3c93c19aa8d1b3286d069d456d9a",
+    "lot05/result/plan/pair.json": "69c77aeff610b06ad63647d8029bb59dc61afccec7282f611bfd9fdc637b077d",
+    "lot05/result/plan/summary.json": "9b174b44fd64c7079224d610cbb170bb98dcf30d3505f62e66d8b6dd85a8b95f",
+    "lot05.log": "42c556997f49adf47d10e653ace9eed6fdee9ddcfbd8b70dd54c994a04f7b3da",
+    "native72.mjs": "3194af953380d07e927adde3d32dde8ab16587ca8d04dbb26c2d4b7f7c39d936",
+    "coarse.mjs": "cc75ef9399f70ac521363d5e39d2d9e8bb1093fcdab56870398962412f0e615e",
+    "regions.mjs": "00464033105207e85be6ba563cc2d0f6229c62f4423af4c8d051fd4b3a3efd04",
+    "verify.mjs": "c0bbe2207a7e98a0d25a3fc51d75b225432794130b275baaf36f0d143fe8152e",
+    "world.mjs": "44320864b5f73d373e7ac96c038fbe4df621bf88af419858bead46e4ef20ac95",
+    "inn.json.geometry/bc8e083693ff6c3151889431db7858108263e7d70d89c2f58503cad938908cca.json.gz": "1c9fca4e604e2cab99c8a82e11e1684abaada155cf6c567bc54eb9036213c651"
+  }
+}

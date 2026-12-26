@@ -1,0 +1,25 @@
+✖ a real Mountain Village accepts a bent natural lane as an ordinary detached pair (53005.852265ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 53995.626661
+
+✖ failing tests:
+
+test at ../moon/tests/prestige-frontage-detour.test.mjs:124:1
+✖ a real Mountain Village accepts a bent natural lane as an ordinary detached pair (53005.852265ms)
+  AssertionError [ERR_ASSERTION]: the accepted lane was expected to turn
+      at TestContext.<anonymous> (file:///workspace/moon/tests/prestige-frontage-detour.test.mjs:135:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

@@ -1,3 +1,4 @@
+import {ownerMask} from './prestige-owner-claims.mjs';
 import {createPrestigeLotBudget} from './prestige-lot-budget.mjs';
 import { isOpenedMirageDevelopmentSource } from './open-frozen-mirage-development-source.mjs';
 import { describeRoadReceiverPose } from './road-pose-evidence.mjs';
@@ -180,12 +181,18 @@ export function createScopedRoadArchiveRanker(){
   return input=>rankRoadReady(input,memo);
 }
 async function rankRoadReady({world,site,catalog,canonicalId,sourceVersion,placement,paving,
+  queueRevision,ownerSnapshot,ownerPairs,owners:preparedOwners,
   expectedPlacementSha256,expectedPavingSha256,near,reservedAt,isCurrent=()=>true,maxSockets=12,maxPoses=36,maxResolved=3,maxColumns=1800,includeApproachStepDiagnostics=false,frontageBank=null,allowLateralSpurs=false,includePoseEvidence=false,captureBearingRefusals=false,retainedBoxes=[],lotBudget=createPrestigeLotBudget()},archiveMemo,effectiveSource){
   const no=(state,detail={})=>({ok:false,state,reviewOnly:true,grantsPlacementAuthority:false,...detail});
   if(!world||!site||!near||!Array.isArray(near)||near.length!==2||!near.every(Number.isSafeInteger)||
       typeof captureBearingRefusals!=='boolean'||typeof includePoseEvidence!=='boolean'||typeof includeApproachStepDiagnostics!=='boolean'||typeof allowLateralSpurs!=='boolean'||typeof reservedAt!=='function'||typeof isCurrent!=='function'||!bounded(maxSockets,1,16)||!bounded(maxPoses,1,64)||
       !bounded(maxResolved,1,4)||!bounded(maxColumns,1,4096)||typeof placement!=='string'||typeof paving!=='string'||
       placement.length>MAX_VILLAGE_PLACEMENT_STAGE_LENGTH||paving.length>MAX_VILLAGE_PLACEMENT_STAGE_LENGTH) return no('invalid-road-scout-input');
+  const owners=ownerMask(world.seed,{queueRevision,ownerSnapshot,ownerPairs,owners:preparedOwners});
+  if(owners){
+    const terrainReserved=reservedAt;
+    reservedAt=(x,y,z)=>owners.occupied(x,z)||terrainReserved(x,y,z);
+  }
   const scope={seed:world.seed,site:site.id,generator:world.base?.generationProfile?.generator};
   const tick=createMobSourceRevision(world), prior=tick();
   const current=()=>isCurrent()===true&&tick()===prior;
@@ -212,7 +219,7 @@ async function rankRoadReady({world,site,catalog,canonicalId,sourceVersion,place
      (effectiveSource!==undefined&&sha(JSON.stringify(effectiveSource.blueprint))!==sourceVersion))return no('unverified-source-payload');
   if(!current())return no('stale-world');
   const pavers=new Set(road.map(({at:[x,,z]})=>x+','+z));
-  const sockets=road.map(({at:[x,y,z]})=>({feet:[x,y+1,z],distance:Math.abs(x-near[0])+Math.abs(z-near[1])}))
+  const sockets=road.filter(({at:[x,,z]})=>!owners?.occupied(x,z)).map(({at:[x,y,z]})=>({feet:[x,y+1,z],distance:Math.abs(x-near[0])+Math.abs(z-near[1])}))
     .sort((a,b)=>a.distance-b.distance||a.feet[0]-b.feet[0]||a.feet[2]-b.feet[2]||a.feet[1]-b.feet[1]);
   let bank=null;
   if(frontageBank){
@@ -271,6 +278,9 @@ async function rankRoadReady({world,site,catalog,canonicalId,sourceVersion,place
     if(seen.has(key))continue;
     seen.add(key);projected++;
     try{
+      if(owners?.intersects(box[0],box[2],box[1],box[3])){
+        count('queue-owner-overlap');continue;
+      }
       if(poseEvidence&&overlapsRetainedBox(box,retainedBoxes)){
         count('retained-lot-overlap');gradeOwnerFacts.overlappingRetainedLots++;
         continue;
@@ -356,6 +366,7 @@ async function rankRoadReady({world,site,catalog,canonicalId,sourceVersion,place
   if(!current())return no('stale-world');
   return {ok:positive.length>0,state:positive.length?'road-and-footing-review-candidate':(lotBudget.overallExpired()?'search-timed-out':lotBudget.timedOut.size?'lot-timed-out':'no-road-ready-pose-in-bound'),
     ...(lotBudget.timedOut.size&&{timedOutLots:[...lotBudget.timedOut]}),
+    ...(owners&&{ownerObservation:owners.stamp}),
     reviewOnly:true,grantsPlacementAuthority:false,canonicalId,sourceVersion,scope,nativeSiteBasis,expectedPlacementSha256,expectedPavingSha256,
     ...(archiveMemo&&{archiveAuthenticationReused:authentication.reused}),
     ...(bearingRefusals&&{bearingRefusals}),

@@ -1,3 +1,4 @@
+import {ownerMask,nativeOwnerGeometry} from './prestige-owner-claims.mjs';
 import {addTheaterHillChoice,rankTheaterHillChoices} from './theater-hill-choice.mjs';
 import {keepLegacyGroveTree} from '../../src/manual-biomes/environment-v7.mjs';
 import {sourcePairedRecess} from '../../src/civilization/deep-paired-recess.mjs';
@@ -237,6 +238,7 @@ export async function rankResidentialTurns(world,site,contracts,bounds) {
 }
 
 export async function planInitialPrestigeFrontage({ world, storage, site, catalog, source, beforeSha256,
+  ownerSnapshot,ownerPairs,queueRevision,owners:preparedOwners,
   siteSha256, buildHearthsDoorSuccessor, bounds, pendingTheater, nativeUpperReview, inspectPriorRenderFailure, cityFirstRoad=false, forestTownCandidate, desertTownPassive, stageVillageHill=false, lotBudget=createPrestigeLotBudget(), onPhase } = {}) {
   const { radius, maxColumns, targetScores, maxChecks } = bounds ?? {};
   const metrics = { poses:0, columns:0, bearingRequests:0, supported:0, scored:0, checks:0, waterColumns:0, refusals:{} };
@@ -257,6 +259,8 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
       !storage || world.base.authoredTerrain || generator !== 'mythwrought-world-ascension-v120' ||
       !Array.isArray(site?.center) || site.classification !== (town ? 'town' : cityFirstRoad ? 'city' : pendingTheater?.classification ?? 'village') || cityFirstRoad && (site.biome !== 'desert' || pendingTheater) || hash(site) !== siteSha256)
     return refuse('unverified-initial-owners-or-site');
+  const owners=ownerMask(seed,{ownerSnapshot,ownerPairs,queueRevision,owners:preparedOwners});
+  if(owners)metrics.ownerObservation=owners.stamp;
   const revision = createMobSourceRevision(world), epoch = revision();
   const read = () => readVillagePlacementSave(storage,seed,{includePack3:true});
   const before = read();
@@ -330,7 +334,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     }
     if (grove && !grove.ok) return {...refuse(grove.reason),at:grove.at};
     // The survey asks once per column, so these are exact column counts by owner.
-    const blockedXZ=(a,b)=>{ const why=index.reasonAt(a,b); if(why)staticClaims[why]=(staticClaims[why]??0)+1; return why!==null; };
+    const blockedXZ=(a,b)=>{ const why=owners?.occupied(a,b)?'queue-owner':index.reasonAt(a,b); if(why)staticClaims[why]=(staticClaims[why]??0)+1; return why!==null; };
     if (twoDoor) {
       const {planTwoDoorFrontage}=await import('./two-door-frontage.mjs');
       return planTwoDoorFrontage({ground:grove?treesCleared(world,grove.has):world,world,storage,site,source,contract,blueprint,catalog,before,
@@ -381,6 +385,20 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
   if (!claimed) return refuse('unknown-district');
   // Candidate reservations only add protections; generated owners and water remain stock checks.
   if(town)addHeldForestTownReservations(claimed,town.heldLots);
+  if(owners){
+    // Protect shifts and bent routes, even where stock tree clearance may release
+    // a generated claim. Never merge these columns into tree provenance.
+    for(let z=z0-pad-7;z<z0+d+pad+7;z++)for(let x=x0-pad-7;x<x0+w+pad+7;x++){
+      if(owners.occupied(x,z)){claimed.add(key(x,z));coarseOwners.set(key(x,z),'queue-owner');}
+    }
+  }
+  const ownerReview=pair=>{
+    if(!owners)return true;
+    const review=owners.review(nativeOwnerGeometry(pair,contract));
+    if(review.state!=='pending-root-reservation'){reject(review.state);return false;}
+    metrics.ownerReview=review;
+    return true;
+  };
   onPhase?.('rank-frontage-ground');
   const startRanking = performance.now(), trancheBudget=createFrontageTrancheBudget(lotBudget);
   const columns = new Map(), scores = [], deferred = [];
@@ -429,7 +447,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
   }
   function reservedAt(x,y,z) { return reservedTerrainAt(x,y,z,false); }
   function reservedTerrainAt(x,y,z,roadOnly,treeGateException=false) {
-    if (!(roadOnly ? settlementRegionContains(regionX,regionZ,x,z) : inside(x,z)) || claimed.has(key(x,z))&&!treeGateException || world.edits.has(worldKey(x,y,z)) ||
+    if (owners?.occupied(x,z) || !(roadOnly ? settlementRegionContains(regionX,regionZ,x,z) : inside(x,z)) || claimed.has(key(x,z))&&!treeGateException || world.edits.has(worldKey(x,y,z)) ||
         world.base.edits.has(worldKey(x,y,z)) ||
         world.getPack2State(x,y,z)!==null || settlementCellProtected(world,x,y,z)) return true;
     for(let i=x-1;i<=x+1;i++) for(let j=z-1;j<=z+1;j++) if(water(i,j)) return true;
@@ -438,7 +456,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
   // Only stock whole-generated-tree clearance invokes this scoped callback.
   // Keep the original coarse mask for every lot, terrain cut, foundation and road.
   if(site.biome==='enchanted-forest')attachCanopyGateTreeReservation(reservedAt,{claimed,claimRecords:treeClaimRecords,
-    heldAt:(x,y,z)=>Boolean(town?.heldLots.some(([a,b,c,d])=>x>=a&&x<c&&z>=b&&z<d)),
+    heldAt:(x,y,z)=>owners?.occupied(x,z)||Boolean(town?.heldLots.some(([a,b,c,d])=>x>=a&&x<c&&z>=b&&z<d)),
     reservedExceptClaim:(x,y,z)=>reservedTerrainAt(x,y,z,false,true)});
   function clear(x,z,blocked) {
     for(let j=z-s;j<z+d+s;j++) for(let i=x-s;i<x+w+s;i++) if(blocked(i,j)) return false;
@@ -806,6 +824,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     if(desertTownPassive&&!verifyDesertTownPassiveStagePair(desertTownPassive,{scope:proposal.scope,planBytes,placement,paving},beforeSha256))
       return refuse('invalid-desert-town-stage-pair');
     if(forestTownCandidate&&!verifyForestTownCandidateStagePair(forestTownCandidate,{scope:proposal.scope,placement,paving},beforeSha256))return refuse('invalid-forest-town-stage-pair');
+    if(!ownerReview({placement,paving,proposal}))continue;
     return {ok:true, metrics, planSha256,nativeUpperMeasurement:result.nativeUpperMeasurement,pair:{scope:proposal.scope, proposal, planBytes, placement, paving}};
   }
     if(n>=maxAttempts)break;
@@ -953,7 +972,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
           const {stageInitialPrestigeHill}=await import('./stage-initial-prestige-hill.mjs');
           const stage=await stageInitialPrestigeHill({world,storage,site,catalog,preview:hillPreview,buildHearthsDoorSuccessor});
           if(!stable())return refuse('stale-frontage');
-          if(stage.ok && (!reviewedResidentialTown||verifyDesertTownPassiveStagePair(desertTownPassive,{scope:stage.scope,planBytes:stage.planBytes,placement:stage.placement,paving:stage.paving},beforeSha256)) && !lotBudget.overallExpired() && !lotBudget.expired(lot))
+          if(stage.ok && ownerReview(stage) && (!reviewedResidentialTown||verifyDesertTownPassiveStagePair(desertTownPassive,{scope:stage.scope,planBytes:stage.planBytes,placement:stage.placement,paving:stage.paving},beforeSha256)) && !lotBudget.overallExpired() && !lotBudget.expired(lot))
             return {ok:true,state:stage.state,metrics,planSha256:stage.planSha256,hill:stage.hill,hillPreview,
               pair:{scope:stage.scope,proposal:stage.proposal,planBytes:stage.planBytes,placement:stage.placement,paving:stage.paving}};
           const mountRefusals=brush.mountRefusals??=[];

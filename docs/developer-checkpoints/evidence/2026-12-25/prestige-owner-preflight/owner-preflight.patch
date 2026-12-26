@@ -1,0 +1,1155 @@
+diff --git a/tests/civ-prestige-owner-claims.test.mjs b/tests/civ-prestige-owner-claims.test.mjs
+new file mode 100644
+index 00000000..b5290eaa
+--- /dev/null
++++ b/tests/civ-prestige-owner-claims.test.mjs
+@@ -0,0 +1,148 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {readFileSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs';
++import {tmpdir} from 'node:os';
++import {join} from 'node:path';
++import {collectOwnerPairs} from '../tools/civilization/collect-prestige-owner-pairs.mjs';
++import {createPrestigeOwnerIndex,digest,nativeOwnerGeometry,ownerFileOptions,readPinnedOwnerFile}
++  from '../tools/civilization/prestige-owner-claims.mjs';
++
++const ledger='docs/developer-checkpoints/evidence/2026-12-25/prestige-ranked-placement-seven-pairs/';
++const load=p=>JSON.parse(readFileSync(ledger+p));
++const first=load('first-proofs.json').rows;
++const second=load('second-proofs.json');
++const hall=first.find(r=>r.canonicalId==='r4:civic-hall:snow:large:05');
++// Revisions here are an isolated chronology for tests, independent of any live queue.
++const snapshot=(claims=[],queueRevision=1)=>({schema:'mythwrought.local-claim-snapshot.v1',
++  queueRevision,claims,unknown:[],reservations:[],registry:{commit:'test'}});
++const index=(s,rows=[])=>createPrestigeOwnerIndex({ownerSnapshot:s,queueRevision:s.queueRevision,ownerPairs:rows});
++const activeHall={owner:hall.canonicalId,version:hall.sourceVersion,stage:'job-ready',seed:hall.first.seed,
++  origin:hall.first.origin,region:[18,-5],dimensions:hall.dimensions,turns:null,source:hall.first.files.receipt.path};
++
++function original(id){
++  const a=first.find(r=>r.canonicalId===id), b=second.find(r=>r.canonicalId===id);
++  const pair=readPinnedOwnerFile(ledger+b.pair,b.pairSha256);
++  const candidate=nativeOwnerGeometry(pair,{...a,orientations:a.sourceOrientations});
++  assert.deepEqual([candidate.origin,candidate.turns,candidate.version,candidate.placementSha256,candidate.pavingSha256],
++    [b.origin,b.turns,b.sourceVersion,b.placementSha256,b.pavingSha256]);
++  return candidate;
++}
++
++test('recorded second stages meet the actual rotated lots and paved roads of other owners',async()=>{
++  const s=snapshot([activeHall]);
++  const {rows}=await collectOwnerPairs(s);
++  const current=index(s,rows);
++  for(const [id,owner,origin] of [
++    ['r1:inn:enchanted-forest:medium:003','r1:inn:enchanted-forest:medium:005',[-4243,10,-8084]],
++    ['r4:schoolhouse:enchanted-forest:medium:02','r4:civic-hall:enchanted-forest:medium:03',[285,9,1053]],
++    ['r4:schoolhouse:snow:large:01',hall.canonicalId,[14388,9,-3488]],
++    [hall.canonicalId,'r1:inn:snow:large:002',[1985,9,7285]]
++  ]){
++    const candidate=original(id);
++    const report=current.forSeed(candidate.seed).review(candidate);
++    const match=report.conflicts.find(c=>c.owner===owner&&c.reason==='plot-plot');
++    assert.equal(report.state,'owner-overlap');
++    assert.deepEqual(match?.origin,origin,id);
++    assert.equal(match.turns,0);assert(match.pairSha256);
++    assert(!report.grantsPlacementAuthority);
++    if(id===hall.canonicalId){
++      const forge=rows.find(r=>r.owner==='r3:blacksmith:snow:small:1'&&r.seed===candidate.seed);
++      assert.deepEqual(forge.region,[2,9]);assert.deepEqual(forge.origin,[1900,9,7298]);
++      assert(!report.conflicts.some(c=>c.owner===forge.owner));
++      const alone=index(snapshot(),[forge]).forSeed(candidate.seed);
++      assert.equal(alone.review(candidate).state,'pending-root-reservation');
++      for(const [x,,z] of forge.road)assert(alone.occupied(x,z));
++    }
++    if(id.includes('inn'))assert(report.conflicts.some(c=>c.owner===owner&&c.reason==='plot-road'));
++  }
++});
++
++// Small, deliberately asymmetric unit geometry. No synthetic native pair or entry.
++const owner={owner:'fixture/a',version:'a'.repeat(64),seed:42,region:[0,0],stage:'active',
++  turns:1,origin:[10,7,10],dimensions:[2,6,5],road:[[20,5,20],[21,6,20]]};
++const lot={owner:'fixture/b',version:'b'.repeat(64),seed:42,site:'civ:surface-v1:42:0:0',
++  origin:[15,9,10],turns:0,dimensions:[3,8,2],road:[[22,5,20]]};
++test('rotated half-open footprint, road-only overlap in both directions, seam and legal adjacency',()=>{
++  const s=snapshot([owner,structuredClone(owner)]);
++  const i=index(s), mask=i.forSeed(42);
++  assert.equal(i.size,1);
++  assert(mask.occupied(14,11));assert(!mask.occupied(15,11));assert(!mask.occupied(10,12));
++  assert(!i.forSeed(41).occupied(10,10));
++  assert.equal(mask.review(lot).state,'pending-root-reservation');
++  const reason=changes=>mask.review({...lot,...changes}).conflicts[0]?.reason;
++  assert.equal(reason({origin:[14,9,10]}),'plot-plot');
++  assert.equal(reason({origin:[20,9,19]}),'plot-road');
++  assert.equal(reason({road:[[12,8,10]]}),'road-plot');
++  assert.equal(reason({road:[[21,8,20]]}),'road-road');
++  assert.equal(reason({turns:1,origin:[10,8,8]}),'plot-plot');
++  assert.equal(reason({site:'civ:surface-v1:42:0:1',road:[[20,6,20]]}),'road-road');
++});
++
++test('unknowns, failed historical prospects and unlocated reservations are never inferred footprints',()=>{
++  const s=snapshot([{...owner,siteState:'failed old prospect'}]);
++  s.unknown.push(owner);
++  s.reservations.push({...owner,origin:null,stage:'first actual job-ready site, not cataloged'});
++  const mask=index(s).forSeed(42);
++  assert(!mask.occupied(10,10));assert(!mask.occupied(20,20));
++  assert.equal(mask.review({...lot,origin:owner.origin}).state,'pending-root-reservation');
++  assert.deepEqual(mask.review(lot).hints,[owner.owner]);
++  const unresolved=index(snapshot([{...owner,turns:null}])).forSeed(42);
++  assert(!unresolved.occupied(14,11));
++  assert.equal(unresolved.review({...lot,origin:[14,7,11]}).state,'unresolved-owner-turn');
++  assert.equal(unresolved.review(lot).state,'pending-root-reservation');
++});
++
++test('late claims force a new decision without losing a legal same-region result',()=>{
++  const s=snapshot(), mask=index(s).forSeed(42), prior=mask.review(lot);
++  const late={...owner,road:lot.road};
++  s.claims.push(late);
++  assert(!mask.occupied(22,20),'The original observation must be immutable');
++  assert.throws(()=>index(s).forSeed(42).review(lot,prior),/without a revision/);
++  const fresh=index(snapshot([late],2)).forSeed(42);
++  const conflict=fresh.review(lot,prior);
++  assert.equal(conflict.state,'late-owner-overlap');
++  assert.equal(conflict.conflicts[0].reason,'road-road');
++  assert(!conflict.grantsPlacementAuthority);
++  const disjoint=index(snapshot([owner],2)).forSeed(42).review(lot,prior);
++  assert(disjoint.advanced);assert.equal(disjoint.state,'pending-root-reservation');
++  assert.throws(()=>mask.review(lot,disjoint),/rolled back/);
++  assert.throws(()=>fresh.review({...lot,road:[]},prior),/Candidate changed/);
++  assert.throws(()=>createPrestigeOwnerIndex({ownerSnapshot:s,queueRevision:0}),/Stale/);
++  assert.throws(()=>index(snapshot([{...owner,turns:4}])),/turn/);
++  assert.throws(()=>index(snapshot([{...owner,dimensions:[0,2,3]}])),/geometry/);
++});
++
++test('snapshot and independently pinned pair index are checked again at delivery',t=>{
++  const root=mkdtempSync(join(tmpdir(),'prestige-claims-'));
++  t.after(()=>rmSync(root,{recursive:true,force:true}));
++  const file=join(root,'snapshot.json'),archive=join(root,'pairs.json');
++  const bytes=JSON.stringify(snapshot([owner])),pin=digest(bytes);
++  const data=JSON.stringify({schema:'mythwrought.owner-pairs.v1',snapshotSha256:pin,
++    queueRevision:1,commit:'test',rows:[]});
++  writeFileSync(file,bytes);writeFileSync(archive,data);
++  const args=['subject','--queue-revision=1','--owner-snapshot='+file,'--owner-sha256='+pin,
++    '--owner-pairs='+archive,'--owner-pairs-sha256='+digest(data)];
++  assert.throws(()=>ownerFileOptions(args.slice(0,4)),/Incomplete/);
++  assert.throws(()=>ownerFileOptions([...args,'--queue-revision=1']),/Duplicate/);
++  const files=ownerFileOptions(args);
++  assert.deepEqual(args,['subject']);files.checkCurrent();
++  writeFileSync(file,JSON.stringify(snapshot([],2)));
++  assert.throws(()=>files.checkCurrent(),/changed/);
++  writeFileSync(file,bytes);writeFileSync(archive,data+' ');
++  assert.throws(()=>files.checkCurrent(),/changed/);
++});
++
++test('re-reservation distinguishes precisely the same active stage from a second writer or admission',()=>{
++  const candidate=original('r1:inn:enchanted-forest:medium:003');
++  const prior=index(snapshot()).forSeed(candidate.seed).review(candidate);
++  const matching={...candidate,stage:'job-ready',region:[-6,-11]};
++  const sealed={...candidate,kind:'active',pairSha256:second.find(r=>r.canonicalId===candidate.owner).pairSha256};
++  const fresh=(claims,row=sealed)=>index(snapshot(claims,2),[row]).forSeed(candidate.seed);
++  const mask=fresh([matching]);
++  assert.equal(mask.review(candidate).state,'owner-overlap');
++  assert.equal(mask.review(candidate,prior).existing.length,1);
++  const foreign={...matching,owner:'fixture/other',version:'c'.repeat(64)};
++  assert.equal(fresh([matching,foreign]).review(candidate,prior).state,'late-owner-overlap');
++  assert.equal(fresh([matching],{...sealed,pavingSha256:'d'.repeat(64)}).review(candidate,prior).state,'late-owner-overlap');
++  assert.equal(fresh([matching],{...sealed,kind:'admitted'}).review(candidate,prior).state,'late-owner-overlap');
++});
+diff --git a/tests/civ-rank-ordinary-hill-parcels.test.mjs b/tests/civ-rank-ordinary-hill-parcels.test.mjs
+index da3d73f9..531c6b8a 100644
+--- a/tests/civ-rank-ordinary-hill-parcels.test.mjs
++++ b/tests/civ-rank-ordinary-hill-parcels.test.mjs
+@@ -10,7 +10,7 @@ const square={dimensions:[8,13,8],setbacks:1,orientations:[0],
+   entrances:[{at:[4,1,0],facing:'north',road:true}]};
+ 
+ // Immutable synthetic bearing survey, using real biome and negative chunk coordinates.
+-function rank({contract=square,missingAt=()=>false,topAt=()=>8,wet=false,
++function rank({ownerSnapshot,queueRevision,contract=square,missingAt=()=>false,topAt=()=>8,wet=false,
+   wilds=[],district={trees:[]},reserved=(u,v)=>u< -6||u>5||v>5||v< -13&&u!==0,current}={}) {
+   const size=41,stride=size+1,startX=x-20,startZ=z-20;
+   const top=new Int16Array(size*size), missing=new Uint32Array(stride*stride);
+@@ -23,7 +23,7 @@ function rank({contract=square,missingAt=()=>false,topAt=()=>8,wet=false,
+     wildsLandmarkCellsInChunk:(cx,cz)=>wilds.filter(([a,,b])=>cx===chunkCoord(a)&&cz===chunkCoord(b))},
+     get:(_a,y,_b)=>y===8&&wet?76:0};
+   const terrain={size,stride,startX,startZ,top,missing};
+-  return rankOrdinaryHillParcels(world,site,contract,terrain,{isReserved:(a,b)=>reserved(a-x,b-z),current});
++  return rankOrdinaryHillParcels(world,site,contract,terrain,{ownerSnapshot,queueRevision,isReserved:(a,b)=>reserved(a-x,b-z),current});
+ }
+ 
+ test('a narrow parcel accepts only the rotated footprint and its turned road',()=>{
+@@ -67,3 +67,18 @@ test('a ridge raising the stock base must not crowd out a walkable lane',()=>{
+   assert.equal(poses[0].center[0],x+10);
+   assert(poses[0].road<poses[1].road);
+ });
++
++test('the ranker skips exact owner parcels and road crossings without excluding their region',()=>{
++  const reserved=(u,v)=>u< -6||u>5||v< -6&&u!==0||v>5;
++  const owner={owner:'fixture',version:'c'.repeat(64),seed,region:[-6,-4],stage:'active',
++    origin:[x+8,9,z],turns:1,dimensions:[3,4,7],road:[]};
++  const queueRevision=12;
++  const check=(changes={},revision=queueRevision)=>rank({reserved,queueRevision:revision,ownerSnapshot:{
++    schema:'mythwrought.local-claim-snapshot.v1',queueRevision,claims:[{...owner,...changes}],unknown:[],reservations:[]}});
++  assert.equal(check().poses.length,1);
++  assert.equal(check({origin:[x-9,7,z]}).poses.length,0);
++  assert.equal(check({road:[[x,7,z]]}).poses.length,0);
++  assert.equal(check({road:[[x,7,z-7]]}).poses.length,0);
++  assert.equal(check({road:[[x,7,z-7]],seed:42}).poses.length,1);
++  assert.throws(()=>check({},11),/Stale/);
++});
+diff --git a/tests/civ-road-ready-parcels.test.mjs b/tests/civ-road-ready-parcels.test.mjs
+index 490e4b41..95788025 100644
+--- a/tests/civ-road-ready-parcels.test.mjs
++++ b/tests/civ-road-ready-parcels.test.mjs
+@@ -147,6 +147,13 @@ test('stock road ranker: archived ordinary no-fit and labeled synthetic good rem
+     assert.equal(good.grantsPlacementAuthority, false);
+     assert.deepEqual(good.candidates[0].pose, { origin: [7364,17,6497], turns: 0 });
+     assert.deepEqual(good.candidates[0].footing, { ok: true, baseY: 17, fills: 0, contacts: 144 });
++    const observed=origin=>rankRoadReadyParcels({...args,queueRevision:1,ownerSnapshot:{
++      schema:'mythwrought.local-claim-snapshot.v1',queueRevision:1,unknown:[],reservations:[],
++      claims:[{owner:'test',version:'0'.repeat(64),seed:world.seed,origin,dimensions:[1,1,1],turns:0,stage:'active'}]}});
++    const held=await observed([7368,17,6500]);
++    assert(!held.ok && held.refusals['queue-owner-overlap']>0);
++    assert.equal((await observed([x,10,z])).counts.sockets,0);
++    assert.deepEqual((await observed([x+150,10,z])).candidates,good.candidates);
+     assert.equal((await rankRoadReadyParcels({ ...args, reservedAt: () => true })).ok, false);
+     for (const maxColumns of [1, good.counts.columnReads-1, good.counts.columnReads]) {
+       const limited = await rankRoadReadyParcels({ ...args, maxColumns });
+diff --git a/tests/prestige-frontage-detour.test.mjs b/tests/prestige-frontage-detour.test.mjs
+index c002bdfd..dbce71d7 100644
+--- a/tests/prestige-frontage-detour.test.mjs
++++ b/tests/prestige-frontage-detour.test.mjs
+@@ -68,7 +68,7 @@ async function approved() {
+ }
+ 
+ // Synthetic ground under one exact approved original. The catalog, brush, hill route, protection, walk and paving are stock.
+-async function onGround({trench,obstacle}) {
++async function onGround({trench,obstacle,queueOwner}) {
+   const {catalog,original}=await approved();
+   const seed=-1763390187,district={trees:[],get:(_x,_y,_z,legacy)=>legacy};
+   // The door stands at x 2748 behind z 1129 and faces falling z. The ground ahead of it drops five blocks for every x up to
+@@ -86,12 +86,26 @@ async function onGround({trench,obstacle}) {
+   mountSettlementConstruction(world,storage,{includePack3:true,allowCompactPack1:true});
+   const beforeSha256=hash(readVillagePlacementSave(storage,seed,{includePack3:true})),site=discoverProceduralSettlementSite(world,3,1);
+   const result=await planInitialPrestigeFrontage({catalog,world,storage,site,source:original('r1:house:snow:small:011'),siteSha256:hash(site),beforeSha256,
++    ...(queueOwner&&{queueRevision:7,ownerSnapshot:{schema:'mythwrought.local-claim-snapshot.v1',queueRevision:7,
++      claims:[{owner:'fixture',version:'0'.repeat(64),stage:'active',seed,origin:queueOwner,dimensions:[1,1,1],turns:0}],
++      reservations:[],unknown:[]}}),
+     bounds:{radius:1,maxColumns:2048,targetScores:4,maxChecks:4,exactOrigin:[2735,19,1129]},buildHearthsDoorSuccessor:()=>assert.fail('a hill preview cannot stage a placement')});
+   assert.equal(beforeSha256,hash(readVillagePlacementSave(storage,seed,{includePack3:true})));
++  if(queueOwner&&result.metrics.coarseParcelSurvivors===0)return {result,world};
+   assert(result.metrics.brush.attempts.length<=3&&result.metrics.brush.partialChecks<=12&&result.metrics.brush.inspected<=4,'a stock limit moved');
+   return {result,world};
+ }
+ 
++test('a precise queue claim rejects the original before bearing, a distant claim leaves the detour open',async()=>{
++  const {result}=await onGround({trench:2751,queueOwner:[2740,19,1133]});
++  assert.equal(result.metrics.ownerObservation.queueRevision,7);
++  assert.equal(result.metrics.coarseParcelSurvivors,0);
++  assert.equal(result.metrics.checks,0);
++  assert(!result.ok&&!result.pair&&!result.hillPreview);
++  const other=await onGround({trench:2751,queueOwner:[2750,19,1200]});
++  assert.equal(other.result.state,'hill-proposal-needs-independent-review');
++});
++
+ for(const [name,options,kind] of [['a few cells along the pad: paves original ground only',{trench:2751},'natural-road'],
+   ['further along the pad: the stock hill route draws and walks it',{trench:2757},'stock-hill-route'],
+   ['behind a pool: goes around it outside the stock water halo',{trench:2757,obstacle:'pool'},'stock-hill-route']])
+diff --git a/tools/civilization/audit-original-city-service-terrain.mjs b/tools/civilization/audit-original-city-service-terrain.mjs
+index 8ac1493c..0620329f 100644
+--- a/tools/civilization/audit-original-city-service-terrain.mjs
++++ b/tools/civilization/audit-original-city-service-terrain.mjs
+@@ -1,3 +1,4 @@
++import {ownerFileOptions,nativeOwnerGeometry} from './prestige-owner-claims.mjs';
+ import { bankClerkSources, inspectBankClerk } from '../../src/civilization/original-bank.mjs';
+ import {createHillRefusalIndex,rankOrdinaryHillParcels} from './rank-ordinary-hill-parcels.mjs';
+ import {lookoutSources} from '../../src/civilization/original-watchtower-lookout.mjs';
+@@ -85,6 +86,7 @@ import { walkResidentRoute } from './resident-route-traversal.mjs';
+ import { storageForVillageImage } from './village-plot-replay.mjs';
+ 
+ const [builder, output, seedText, generator, regionText, ...selection] = process.argv.slice(2);
++const ownerFiles=ownerFileOptions(selection);
+ // Registered Village craft must always retain the actual entrance course consumed by the installed job verifier.
+ if(selection.includes('--village-module-probe') && selection.some(id=>registeredVillageCraft(id)) && !selection.includes('--capture-public-approach-course')) selection.push('--capture-public-approach-course');
+ const directoryOption = selection.find(value => value.startsWith('--geometry-directory='));
+@@ -360,8 +362,10 @@ const bearing = (x, z) => readSettlementPlotBearing(world, x, z, site.biome);
+ const outsideRegion = (x, z) => !settlementRegionContains(...region, x, z);
+ const occupiedLot = (x, z) => reservedLots.some(({ bounds: [minX, minZ, maxX, maxZ] }) =>
+   x >= minX && x < maxX && z >= minZ && z < maxZ);
+-const outsideSearch = (x, z) => outsideRegion(x, z) || occupiedLot(x, z) ||
++const owners=ownerFiles?.forSeed(seed);
++const outsideWindow = (x, z) => outsideRegion(x, z) || occupiedLot(x, z) ||
+   terrainReach !== undefined && (Math.abs(x - surveySite.center[0]) > terrainReach || Math.abs(z - surveySite.center[2]) > terrainReach);
++const outsideSearch=(x,z)=>outsideWindow(x,z)||owners?.occupied(x,z)===true;
+ const assetRoot = new URL('../../assets/civilization/', import.meta.url);
+ const catalogRoot = new URL('http://localhost/assets/civilization/');
+ let terrain, production, archiveReads = 0, transferReads = 0, rejectedBeforeRead = 0;
+@@ -772,7 +776,7 @@ for (const canonicalId of ids) {
+   if(retainedMerchantHill){assert.deepEqual(merchantTreeProjection.contacts,retainedMerchantHill.tree.contacts);assert.deepEqual(merchantTreeProjection.plan.trees,retainedMerchantHill.tree.trees);assert.deepEqual(merchantTreeProjection.tops,retainedMerchantHill.tree.tops);}
+   const centers = merchantTreeProjection?[surveySite.center]:fixedPose ? fixedOrigins.map(([x, y, z]) =>
+     [x + Math.floor(extentX / 2), y, z + Math.floor(extentZ / 2)]) :
+-    rankExactVillageFoundationCenters(surveySite, contract, terrain, (wideSurvey || terrainReachFlag) ? outsideSearch : () => false,
++    rankExactVillageFoundationCenters(surveySite, contract, terrain, (wideSurvey || terrainReachFlag || owners) ? outsideSearch : () => false,
+       [], terrainReach ?? (wideSurvey ? 320 : 240), Boolean(hearthEntry));
+   // Match the draft owner before reserving one of the bounded mounted candidates.
+   const manualCells = moduleCells ?? construction?.staticPlacements.filter(cell => /^pack[14]:/.test(cell.asset)) ?? tradeManualCells;
+@@ -814,7 +818,7 @@ for (const canonicalId of ids) {
+       adaptFootingTerrain: boundedFooting,
+       ...(boundedFooting && !fixedPose && { screenFootingFoundation: (x, z, turns, fills) =>
+         screenIndexedFoundation(terrain, contract, x, z, turns, fills) }),
+-      ...((wideSurvey || terrainReachFlag) && { isReserved: outsideSearch }),
++      ...((wideSurvey || terrainReachFlag || owners) && { isReserved: outsideSearch }),
+       screenFoundation: (x, z, turns) => merchantTreeProjection?(x===merchantTreeOrigin[0]&&z===merchantTreeOrigin[1]&&turns===0?undefined:'different-retained-merchant-tree-pose'):fixedPose ?
+         fixedOrigins.some(([originX, , originZ]) => x === originX && z === originZ) ? undefined : 'different-retained-pose' :
+         screenIndexedFoundation(terrain, contract, x, z, turns),
+@@ -865,7 +869,8 @@ for (const canonicalId of ids) {
+     const clearHillCenters=exactVillageGatehouse&&terrain?nominateClearHillCenters(world,contract,terrain,{isReserved:outsideSearch})?.centers??[]:[];
+     const ordinary=Boolean(institutionProbe&&institution||exactStableHill||exactInnHill||exactGrainHill||exactBathHill||exactButcherHill||exactBankHill||exactTownLookout||exactVillageCraft);
+     const ranked=ordinary && terrain && terrainReachFlag ?
+-      rankOrdinaryHillParcels(world,site,contract,terrain,{isReserved:outsideSearch,current}) : null;
++      rankOrdinaryHillParcels(world,site,contract,terrain,{isReserved:outsideWindow,current,
++        owners,queueRevision:ownerFiles?.queueRevision}) : null;
+     if(ranked)console.log(JSON.stringify({ordinaryHillSurvey:ranked}));
+     const legacyCenters=ordinary ? ordinaryInstitutionHillCenters(surveySite.center,centers,{outsideSearch}) :
+       [...(terrainCenterFlag?[surveySite.center,...centers.filter(c=>c[0]!==surveySite.center[0]||c[2]!==surveySite.center[2])]:centers.length?centers:[surveySite.center]).slice(0,2),...clearHillCenters];
+@@ -1198,6 +1203,13 @@ for (const canonicalId of ids) {
+           interiors.clerk = { ...work, outbound, returning };
+         }
+         if (scopedRoad.ok) {
++          if(owners){
++            const geometry=nativeOwnerGeometry({placement:stage.record,paving:scopedRoad.record},contract,scopedRoad.institutionRoad?.course);
++            const check=owners.review(geometry);
++            assert.equal(check.state,'pending-root-reservation');
++            ownerFiles.checkCurrent();
++            placementEvidence.ownerReview=check;
++          }
+           await writeFile(artifact + (shelterReport ? '.shelter.json' : inn ? '.inn.json' : moduleProbe ? '.module.json' :
+             bank ? '.bank.json' : butcherSource ? '.butcher.json' : villageGeneralStoreProbe ? '.general-store.json' : institutionProbe ? '.institution.json' : '.workplace.json'),
+             JSON.stringify({ placement: stage.record, paving: scopedRoad.record }) + '\n', { flag: 'wx' });
+@@ -1208,10 +1220,12 @@ for (const canonicalId of ids) {
+         } else if(moduleProbe&&role==='gatehouse-guard') throw Error('Gatehouse street network refused: '+scopedRoad.state);
+         else placementEvidence.pavingRefusal = scopedRoad.state;
+       }
++      if(owners)assert(placementEvidence.ownerReview,'Owner review requires a consecutive native pair');
+       await writeFile(artifact + '.stage.json', stage.record, { flag: 'wx' });
+       accepted = placementEvidence;
+       break;
+     } catch (error) {
++      ownerFiles?.checkCurrent();
+       if(capturedMerchantPlacement)await writeFile(output+'.'+canonicalId.replaceAll(':','-')+'.unaccepted-mounted-stage.json',JSON.stringify({authority:false,...capturedMerchantPlacement,refusal:error.message})+'\n',{flag:'wx'});
+       mountedRefusals.push({ origin: plan.origin, turns: plan.turns, type: error.name, reason: error.message,
+         ...(error.sectionKey && { sectionKey: error.sectionKey }), stack:error.stack, ...(error.renderBudget&&{renderBudget:error.renderBudget}) });
+@@ -1226,7 +1240,8 @@ for (const canonicalId of ids) {
+   console.log(JSON.stringify(result));
+ }
+ assert.equal(snapshot(), before);
+-await writeFile(output, JSON.stringify({ builderHead, builderTree, seed, generator, site, geometryReads: archiveReads + transferReads,
++ownerFiles?.checkCurrent();
++await writeFile(output, JSON.stringify({ ...(owners&&{ownerObservation:owners.stamp}),builderHead, builderTree, seed, generator, site, geometryReads: archiveReads + transferReads,
+   ...(commonTurn !== undefined && { requestedTurn: commonTurn }), ...(wideSurvey && { wideSurvey: true }),
+   ...(terrainReachFlag && { terrainReach }), ...(terrainCenter && { terrainCenter }),
+   ...(maxBaseYFlag && { maxBaseY }), ...(minBaseYFlag && { minBaseY }), ...(townTradeProbe && { townTradeProbe }),
+diff --git a/tools/civilization/check-prestige-owners.mjs b/tools/civilization/check-prestige-owners.mjs
+new file mode 100644
+index 00000000..e1b0a77b
+--- /dev/null
++++ b/tools/civilization/check-prestige-owners.mjs
+@@ -0,0 +1,42 @@
++// Read-only command. Redirect stdout outside the checkout. A successful check
++// still requires the live writer to compare its revision and reserve atomically.
++import assert from 'node:assert/strict';
++import {execFileSync} from 'node:child_process';
++import {nativeOwnerGeometry,ownerFileOptions,readPinnedOwnerFile,validateOwnerSnapshot}
++  from './prestige-owner-claims.mjs';
++
++const [command,...args]=process.argv.slice(2);
++if(command==='collect'){
++  assert(args.length===3&&/^\d+$/.test(args[0]),'collect REVISION SNAPSHOT SHA256');
++  const queueRevision=Number(args[0]), [,path,snapshotSha256]=args;
++  const snapshot=readPinnedOwnerFile(path,snapshotSha256);
++  validateOwnerSnapshot(snapshot,queueRevision);
++  const commit=()=>execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
++  assert.equal(snapshot.registry.commit,commit(),'Use the snapshot registry checkout');
++  const {collectOwnerPairs}=await import('./collect-prestige-owner-pairs.mjs');
++  const {rows,stats}=await collectOwnerPairs(snapshot);
++  assert.equal(snapshot.registry.approvedCount,stats.approvals);
++  assert.equal(snapshot.registry.commit,commit());
++  readPinnedOwnerFile(path,snapshotSha256);
++  console.log(JSON.stringify({schema:'mythwrought.owner-pairs.v1',commit:snapshot.registry.commit,
++    queueRevision,snapshotSha256,stats,rows}));
++}else{
++  assert(command==='check','Expected collect or check');
++  const inputs=ownerFileOptions(args);
++  assert(inputs&&(args.length===4||args.length===6),
++    'check PAIR PAIR_SHA256 CONTRACT CONTRACT_SHA256 [PREVIOUS_CHECK SHA256] plus pinned owner inputs');
++  const [path,pairSha256,contractPath,contractSha256,previous,priorPin]=args;
++  const pair=readPinnedOwnerFile(path,pairSha256);
++  const contract=readPinnedOwnerFile(contractPath,contractSha256);
++  const candidate=nativeOwnerGeometry(pair,contract);
++  const prior=previous===undefined?undefined:readPinnedOwnerFile(previous,priorPin);
++  if(prior){
++    assert.equal(prior.pairSha256,pairSha256);
++    assert.equal(prior.contractSha256,contractSha256);
++    assert.equal(prior.state,'pending-root-reservation','Previous check never reached intake');
++  }
++  const check=inputs.forSeed(candidate.seed).review(candidate,prior);
++  inputs.checkCurrent();
++  console.log(JSON.stringify({...check,candidate,pairSha256,contractSha256},null,2));
++  if(check.state!=='pending-root-reservation')process.exitCode=2;
++}
+diff --git a/tools/civilization/collect-prestige-owner-pairs.mjs b/tools/civilization/collect-prestige-owner-pairs.mjs
+new file mode 100644
+index 00000000..65605805
+--- /dev/null
++++ b/tools/civilization/collect-prestige-owner-pairs.mjs
+@@ -0,0 +1,202 @@
++// Offline evidence extraction, invoked once from the repository root. Never reserve
++// a region or promote an unverified location based on a file name or owner name.
++import assert from 'node:assert/strict';
++import {execFileSync} from 'node:child_process';
++import {createHash} from 'node:crypto';
++import {closeSync,openSync,readFileSync,readSync} from 'node:fs';
++import {posix} from 'node:path';
++import {positiveOwnerClaim} from './prestige-owner-claims.mjs';
++import {gunzipSync} from 'node:zlib';
++import {pins} from '../../assets/civilization/ordinary-desert-production/catalog-pins.mjs';
++import {openVillagePlacementStage,consecutiveVillageRoadStages} from '../../src/civilization/placement-stage.mjs';
++
++const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
++const digest=value=>sha(JSON.stringify(value));
++const hex=value=>typeof value==='string'&&/^[a-f0-9]{64}$/.test(value);
++const point=(v,n=3)=>Array.isArray(v)&&v.length===n&&v.every(Number.isSafeInteger);
++const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
++const turn=t=>[0,1,2,3].includes(t);
++const siteOf=(seed,region)=>'civ:surface-v1:'+seed+':'+region.join(':');
++const identity=(id,version,site,origin)=>JSON.stringify([id,version,site,origin]);
++const root='docs/developer-checkpoints/evidence/';
++const approvalsPath='assets/civilization/ordinary-desert-production/production-approvals.json.gz';
++
++// Read only paths recorded in the committed tree. Hash-check matching files against
++// their Git object IDs before interpreting any proof, even in a working directory.
++function evidenceFiles(){
++  const raw=execFileSync('git',['ls-tree','-rlz','HEAD','--',root],{encoding:'utf8',maxBuffer:32*1024*1024});
++  const files=[];
++  for(const line of raw.split('\0')){
++    const m=/^100(?:644|755) blob ([0-9a-f]+)\s+(\d+)\t(.+)$/.exec(line);
++    if(m)files.push({oid:m[1],size:Number(m[2]),path:m[3],name:posix.basename(m[3])});
++  }
++  return files;
++}
++function committed(file){
++  const bytes=readFileSync(file.path);
++  const oid=createHash(file.oid.length===40?'sha1':'sha256').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
++  assert.equal(oid,file.oid,'Changed evidence file '+file.path);
++  return bytes;
++}
++function parse(bytes){
++  try{return JSON.parse(bytes);}catch{return null;}
++}
++function approvedEntries(){
++  const bytes=gunzipSync(readFileSync(approvalsPath));
++  assert.equal(bytes.length,pins.expectedApprovalBytes,'Unexpected production approvals size');
++  assert.equal(sha(bytes),pins.expectedApprovalSha256,'Unexpected production approvals');
++  const doc=JSON.parse(bytes);
++  assert.equal(doc.builderHead,pins.expectedBuilderHead);
++  assert.equal(doc.indexSha256,pins.expectedIndexSha256);
++  return new Map(doc.admissions.map(a=>[a.canonicalId,a]));
++}
++
++// Only the committed review containing the exact first placement receipt may
++// contribute its other sites. Each site still needs its own matching stage pair.
++function admittedSites(files,entries,stats){
++  const byStage=new Map();
++  for(const file of files){
++    if(file.name!=='review.json')continue;
++    const sites=parse(committed(file))?.sites;
++    if(!Array.isArray(sites)||!sites.length)continue;
++    const first=sites[0],owner=first?.subject?.canonicalId,entry=entries.get(owner);
++    if(!entry||entry.receipts?.placement!=='sha256:'+digest(first)+'#'+owner)continue;
++    const {sourceVersion:version,placement}=entry;
++    if(first.subject.sourceVersion!==version||placement.canonicalId!==owner||
++      placement.sourceVersion!==version||digest(placement)!==first.subject.placementContractSha256)continue;
++    stats.reviews++;
++    for(const receipt of sites){
++      const scope=receipt?.scope;
++      if(receipt?.kind!=='site'||!same(receipt.subject,first.subject)||!point(scope?.origin)||
++        !turn(scope.turns)||!hex(scope.placementSha256)||!hex(scope.pavingSha256))continue;
++      const parts=scope.site?.split(':')??[], region=parts.slice(-2).map(Number);
++      if(!point(region,2)||!Number.isSafeInteger(scope.seed)||scope.site!==siteOf(scope.seed,region))continue;
++      const key=scope.placementSha256+scope.pavingSha256;
++      byStage.set(key,{owner,version,dimensions:placement.dimensions,region,scope,
++        roadPin:receipt.evidence?.road?.artifactSha256,gameplayPin:receipt.evidence?.gameplay?.artifactSha256,kind:'admitted'});
++    }
++  }
++  return byStage;
++}
++function activeSites(claims,entries){
++  const byPlot=new Map();
++  for(const c of claims){
++    if(!c||!positiveOwnerClaim(c)||
++      !c.owner||!hex(c.version)||!Number.isSafeInteger(c.seed)||!point(c.region,2)||!point(c.origin)||
++      !point(c.dimensions)||!c.dimensions.every(n=>n>0&&n<=1024)||(c.turns!=null&&!turn(c.turns)))continue;
++    const entry=entries.get(c.owner);
++    if(entry&&(entry.sourceVersion!==c.version||!same(entry.placement.dimensions,c.dimensions)))continue;
++    const key=identity(c.owner,c.version,siteOf(c.seed,c.region),c.origin);
++    const prior=byPlot.get(key);
++    if(prior===null||prior&&(!same(prior.dimensions,c.dimensions)||
++      prior.turns!=null&&c.turns!=null&&prior.turns!==c.turns)){byPlot.set(key,null);continue;}
++    if(!prior||c.turns!=null)byPlot.set(key,{owner:c.owner,version:c.version,dimensions:[...c.dimensions],
++      region:[...c.region],turns:c.turns,source:c.source,kind:'active'});
++  }
++  return byPlot;
++}
++
++function pinned(file,pin){
++  if(!file||!hex(pin))return;
++  const bytes=committed(file);
++  if(sha(bytes)===pin)return parse(bytes);
++}
++
++// A road report needs a digest chain to a review or the exact active receipt.
++// Keep its true feet values including retained natural ends, and require every
++// staged paver in XZ order. Never borrow an entrance course or interior route.
++function roadCourse(row,scope,proof,pair,filesByHash,filesByPath){
++  const read=pin=>pinned(filesByHash.get(pin),pin);
++  let course;
++  if(proof.roadPin===row.pairSha256)course=pair.proposal?.road?.route;
++  if(!course){
++    let report;
++    if(proof.kind==='admitted'){
++      if(proof.roadPin!==row.pairSha256)report=read(proof.roadPin);
++      if(!report?.results){
++        const installed=read(proof.gameplayPin);
++        if(installed?.pairSha256===row.pairSha256)report=read(installed.nativeSha256);
++      }
++    }else if(filesByPath.has(proof.source)){
++      const receipt=parse(committed(filesByPath.get(proof.source)));
++      const pin=receipt?.evidence?.native??receipt?.artifacts?.native;
++      report=pinned(filesByPath.get(posix.join(posix.dirname(proof.source),'native.json')),pin);
++    }
++    if(report?.site?.id!==scope.site)return;
++    const result=report.results?.find(r=>r.canonicalId===row.owner&&r.sourceVersion===row.version);
++    const a=result?.accepted;
++    if(a?.stageSha256!==row.placementSha256||a?.pavedStageSha256!==row.pavingSha256)return;
++    course=a.institutionRoad?.course;
++  }
++  if(!Array.isArray(course)||!course.length||!course.every(at=>point(at)))return;
++  let i=0;
++  for(const [x,,z] of course)if(row.road[i]?.[0]===x&&row.road[i]?.[2]===z)i++;
++  if(i===row.road.length)return course;
++}
++
++export async function collectOwnerPairs(snapshot){
++  assert(Array.isArray(snapshot?.claims),'Expected an ownership snapshot with claims');
++  const files=evidenceFiles(), entries=approvedEntries(), active=activeSites(snapshot.claims,entries);
++  const stats={approvals:entries.size,reviews:0,reviewSites:0,activeClaims:active.size,
++    admitted:0,active:0,retainedCourses:0};
++  const admitted=admittedSites(files,entries,stats);
++  stats.reviewSites=admitted.size;
++  const filesByHash=new Map(files.filter(f=>hex(f.name)).map(f=>[f.name,f]));
++  const filesByPath=new Map(files.map(f=>[f.path,f]));
++  const rows=new Map(),courses=new Set(),header=Buffer.alloc(1024);
++  for(const file of files){
++    const artifact=hex(file.name),named=/pair.*\.json$/i.test(file.name);
++    if(!artifact&&!named)continue;
++    // Most artifacts are screenshots or reports. Avoid parsing unrelated archives.
++    if(artifact){
++      const fd=openSync(file.path,'r');
++      try{if(!/"(?:placement"\s*:\s*"\{|proposal"\s*:)/.test(header.toString('utf8',0,readSync(fd,header))))continue;}
++      finally{closeSync(fd);}
++    }
++    const bytes=committed(file),pair=parse(bytes);
++    const placement=pair?.placement,paving=pair?.paving??pair?.paved;
++    if(typeof placement!=='string'||typeof paving!=='string')continue;
++    const placementSha256=sha(placement),pavingSha256=sha(paving);
++    const key=placementSha256+pavingSha256;
++    let proof=admitted.get(key),scope=proof?.scope;
++    if(!proof){
++      if(!active.size)continue;
++      // Cheap index hint only. The stock decoder below must authenticate it.
++      const raw=parse(placement)?.raw;
++      if(typeof raw!=='string')continue;
++      const decoded=parse(raw);
++      const {seed,site,generator,plots}=decoded?.packed??decoded??{};
++      if(!Array.isArray(plots)||plots.length!==1)continue;
++      const [plot]=plots;
++      proof=active.get(identity(plot.canonicalId,plot.sourceVersion,site,plot.origin));
++      if(!proof||site!==siteOf(seed,proof.region)||(proof.turns!=null&&proof.turns!==plot.turns))continue;
++      scope={seed,site,generator,origin:plot.origin,turns:plot.turns};
++    }
++    if(scope.generator!=='mythwrought-world-ascension-v120'||
++      pair.scope&&['site','seed','generator'].some(k=>pair.scope[k]!==scope[k]))continue;
++    const {owner,version,dimensions,region,kind}=proof;
++    const {origin,turns,seed}=scope;
++    const id=identity(owner,version,scope.site,origin);
++    const prior=rows.get(id),pairSha256=sha(bytes);
++    if(artifact&&pairSha256!==file.name)continue;
++    // Prefer reviewed sites over matching snapshot hints. If there are several
++    // wrappers of the same stages, prefer the review's actual road artifact.
++    if(prior?.kind==='admitted'&&kind==='active')continue;
++    if(prior?.kind===kind&&pairSha256!==proof.roadPin)continue;
++    if(!consecutiveVillageRoadStages(placement,paving,scope))continue;
++    const {stage}=openVillagePlacementStage(paving,scope);
++    if(stage.plots.length!==1||!stage.road?.length)continue;
++    const [plot]=stage.plots;
++    if(plot.canonicalId!==owner||plot.sourceVersion!==version||
++      plot.turns!==turns||!same(plot.origin,origin)||!point(dimensions))continue;
++    const row={owner,version,seed,region,origin,dimensions,turns,road:stage.road.map(c=>c.at),
++      placementSha256,pavingSha256,pairSha256,pairPath:file.path,kind};
++    const course=roadCourse(row,scope,proof,pair,filesByHash,filesByPath);
++    if(course)courses.add(id);else courses.delete(id);
++    rows.set(id,{...row,road:course??row.road});
++  }
++  const out=[...rows.values()];
++  for(const row of out)stats[row.kind]++;
++  stats.retainedCourses=courses.size;
++  return {rows:out,stats};
++}
+diff --git a/tools/civilization/plan-initial-prestige-frontage.mjs b/tools/civilization/plan-initial-prestige-frontage.mjs
+index 6148cc3e..4806d334 100644
+--- a/tools/civilization/plan-initial-prestige-frontage.mjs
++++ b/tools/civilization/plan-initial-prestige-frontage.mjs
+@@ -1,3 +1,4 @@
++import {ownerMask,nativeOwnerGeometry} from './prestige-owner-claims.mjs';
+ import {addTheaterHillChoice,rankTheaterHillChoices} from './theater-hill-choice.mjs';
+ import {keepLegacyGroveTree} from '../../src/manual-biomes/environment-v7.mjs';
+ import {sourcePairedRecess} from '../../src/civilization/deep-paired-recess.mjs';
+@@ -237,6 +238,7 @@ export async function rankResidentialTurns(world,site,contracts,bounds) {
+ }
+ 
+ export async function planInitialPrestigeFrontage({ world, storage, site, catalog, source, beforeSha256,
++  ownerSnapshot,ownerPairs,queueRevision,owners:preparedOwners,
+   siteSha256, buildHearthsDoorSuccessor, bounds, pendingTheater, nativeUpperReview, inspectPriorRenderFailure, cityFirstRoad=false, forestTownCandidate, desertTownPassive, stageVillageHill=false, lotBudget=createPrestigeLotBudget(), onPhase } = {}) {
+   const { radius, maxColumns, targetScores, maxChecks } = bounds ?? {};
+   const metrics = { poses:0, columns:0, bearingRequests:0, supported:0, scored:0, checks:0, waterColumns:0, refusals:{} };
+@@ -257,6 +259,8 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
+       !storage || world.base.authoredTerrain || generator !== 'mythwrought-world-ascension-v120' ||
+       !Array.isArray(site?.center) || site.classification !== (town ? 'town' : cityFirstRoad ? 'city' : pendingTheater?.classification ?? 'village') || cityFirstRoad && (site.biome !== 'desert' || pendingTheater) || hash(site) !== siteSha256)
+     return refuse('unverified-initial-owners-or-site');
++  const owners=ownerMask(seed,{ownerSnapshot,ownerPairs,queueRevision,owners:preparedOwners});
++  if(owners)metrics.ownerObservation=owners.stamp;
+   const revision = createMobSourceRevision(world), epoch = revision();
+   const read = () => readVillagePlacementSave(storage,seed,{includePack3:true});
+   const before = read();
+@@ -330,7 +334,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
+     }
+     if (grove && !grove.ok) return {...refuse(grove.reason),at:grove.at};
+     // The survey asks once per column, so these are exact column counts by owner.
+-    const blockedXZ=(a,b)=>{ const why=index.reasonAt(a,b); if(why)staticClaims[why]=(staticClaims[why]??0)+1; return why!==null; };
++    const blockedXZ=(a,b)=>{ const why=owners?.occupied(a,b)?'queue-owner':index.reasonAt(a,b); if(why)staticClaims[why]=(staticClaims[why]??0)+1; return why!==null; };
+     if (twoDoor) {
+       const {planTwoDoorFrontage}=await import('./two-door-frontage.mjs');
+       return planTwoDoorFrontage({ground:grove?treesCleared(world,grove.has):world,world,storage,site,source,contract,blueprint,catalog,before,
+@@ -381,6 +385,20 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
+   if (!claimed) return refuse('unknown-district');
+   // Candidate reservations only add protections; generated owners and water remain stock checks.
+   if(town)addHeldForestTownReservations(claimed,town.heldLots);
++  if(owners){
++    // Protect shifts and bent routes, even where stock tree clearance may release
++    // a generated claim. Never merge these columns into tree provenance.
++    for(let z=z0-pad-7;z<z0+d+pad+7;z++)for(let x=x0-pad-7;x<x0+w+pad+7;x++){
++      if(owners.occupied(x,z)){claimed.add(key(x,z));coarseOwners.set(key(x,z),'queue-owner');}
++    }
++  }
++  const ownerReview=pair=>{
++    if(!owners)return true;
++    const review=owners.review(nativeOwnerGeometry(pair,contract));
++    if(review.state!=='pending-root-reservation'){reject(review.state);return false;}
++    metrics.ownerReview=review;
++    return true;
++  };
+   onPhase?.('rank-frontage-ground');
+   const startRanking = performance.now(), trancheBudget=createFrontageTrancheBudget(lotBudget);
+   const columns = new Map(), scores = [], deferred = [];
+@@ -429,7 +447,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
+   }
+   function reservedAt(x,y,z) { return reservedTerrainAt(x,y,z,false); }
+   function reservedTerrainAt(x,y,z,roadOnly,treeGateException=false) {
+-    if (!(roadOnly ? settlementRegionContains(regionX,regionZ,x,z) : inside(x,z)) || claimed.has(key(x,z))&&!treeGateException || world.edits.has(worldKey(x,y,z)) ||
++    if (owners?.occupied(x,z) || !(roadOnly ? settlementRegionContains(regionX,regionZ,x,z) : inside(x,z)) || claimed.has(key(x,z))&&!treeGateException || world.edits.has(worldKey(x,y,z)) ||
+         world.base.edits.has(worldKey(x,y,z)) ||
+         world.getPack2State(x,y,z)!==null || settlementCellProtected(world,x,y,z)) return true;
+     for(let i=x-1;i<=x+1;i++) for(let j=z-1;j<=z+1;j++) if(water(i,j)) return true;
+@@ -438,7 +456,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
+   // Only stock whole-generated-tree clearance invokes this scoped callback.
+   // Keep the original coarse mask for every lot, terrain cut, foundation and road.
+   if(site.biome==='enchanted-forest')attachCanopyGateTreeReservation(reservedAt,{claimed,claimRecords:treeClaimRecords,
+-    heldAt:(x,y,z)=>Boolean(town?.heldLots.some(([a,b,c,d])=>x>=a&&x<c&&z>=b&&z<d)),
++    heldAt:(x,y,z)=>owners?.occupied(x,z)||Boolean(town?.heldLots.some(([a,b,c,d])=>x>=a&&x<c&&z>=b&&z<d)),
+     reservedExceptClaim:(x,y,z)=>reservedTerrainAt(x,y,z,false,true)});
+   function clear(x,z,blocked) {
+     for(let j=z-s;j<z+d+s;j++) for(let i=x-s;i<x+w+s;i++) if(blocked(i,j)) return false;
+@@ -806,6 +824,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
+     if(desertTownPassive&&!verifyDesertTownPassiveStagePair(desertTownPassive,{scope:proposal.scope,planBytes,placement,paving},beforeSha256))
+       return refuse('invalid-desert-town-stage-pair');
+     if(forestTownCandidate&&!verifyForestTownCandidateStagePair(forestTownCandidate,{scope:proposal.scope,placement,paving},beforeSha256))return refuse('invalid-forest-town-stage-pair');
++    if(!ownerReview({placement,paving,proposal}))continue;
+     return {ok:true, metrics, planSha256,nativeUpperMeasurement:result.nativeUpperMeasurement,pair:{scope:proposal.scope, proposal, planBytes, placement, paving}};
+   }
+     if(n>=maxAttempts)break;
+@@ -953,7 +972,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
+           const {stageInitialPrestigeHill}=await import('./stage-initial-prestige-hill.mjs');
+           const stage=await stageInitialPrestigeHill({world,storage,site,catalog,preview:hillPreview,buildHearthsDoorSuccessor});
+           if(!stable())return refuse('stale-frontage');
+-          if(stage.ok && (!reviewedResidentialTown||verifyDesertTownPassiveStagePair(desertTownPassive,{scope:stage.scope,planBytes:stage.planBytes,placement:stage.placement,paving:stage.paving},beforeSha256)) && !lotBudget.overallExpired() && !lotBudget.expired(lot))
++          if(stage.ok && ownerReview(stage) && (!reviewedResidentialTown||verifyDesertTownPassiveStagePair(desertTownPassive,{scope:stage.scope,planBytes:stage.planBytes,placement:stage.placement,paving:stage.paving},beforeSha256)) && !lotBudget.overallExpired() && !lotBudget.expired(lot))
+             return {ok:true,state:stage.state,metrics,planSha256:stage.planSha256,hill:stage.hill,hillPreview,
+               pair:{scope:stage.scope,proposal:stage.proposal,planBytes:stage.planBytes,placement:stage.placement,paving:stage.paving}};
+           const mountRefusals=brush.mountRefusals??=[];
+diff --git a/tools/civilization/prepare-initial-prestige-worker.mjs b/tools/civilization/prepare-initial-prestige-worker.mjs
+index edaf9d82..004d0285 100644
+--- a/tools/civilization/prepare-initial-prestige-worker.mjs
++++ b/tools/civilization/prepare-initial-prestige-worker.mjs
+@@ -1,3 +1,4 @@
++import {ownerFileOptions} from './prestige-owner-claims.mjs';
+ import {authoredBareRecessFacing,isOpenRecess,openRecessPlacement} from './open-hearth-recess.mjs';
+ import {verifiedInnNativeEvidence,validInnSconceReceiving,validInnRestoredJambReceiving,validInnNativePack5VariantReceiving} from './original-service-workday.mjs';
+ // Run one detached first-building + real paving pair. No world writes or site grants.
+@@ -36,6 +37,7 @@ const deadline=start+remaining;
+ phase('verify-input-and-catalog');
+ const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+ const args=process.argv.slice(2);
++const ownerFiles=ownerFileOptions(args);
+ const sourcePreflight=args.at(-1)==='--source-preflight';if(sourcePreflight)args.pop();
+ let priorRenderArgs;
+ if(args.at(-3)==='--render-failure-witness')priorRenderArgs=args.splice(-3).slice(1);
+@@ -56,6 +58,7 @@ const { seed, before, beforeSha256, source, producer } = request; const bounds=n
+ let autoTurns=source.autoTurns===true;
+ let certifiedTurnRows=[];
+ assert(!autoTurns || (mode==='--pending-intrinsic' && source.turns===undefined && /^r1:house:/.test(source.canonicalId)), 'Auto turns require an exact pending house');
++const owners=ownerFiles?.forSeed(seed);
+ const requestedTurn=source.turns??0;
+ assert([0,1,2,3].includes(requestedTurn));
+ assert(!requestedTurn || (mode==='--pending-intrinsic' && /^r1:house:/.test(source.canonicalId)), 'Uncertified residential quarter-turn request');
+@@ -307,7 +310,7 @@ const plan=async(subject,catalog,lotBudget)=>{
+   const hostInputsSha256=hostInputs(subject);
+   const inspectPriorRenderFailure=priorRender?async expected=>renderEvidence.matchesRenderFailure(priorRender,{...expected,hostInputsSha256},initialClosure):undefined;
+   const result=await planInitialPrestigeFrontage({world, storage, site, siteSha256, source:subject, catalog,
+-  beforeSha256, bounds, pendingTheater,nativeUpperReview,inspectPriorRenderFailure, lotBudget, onPhase:phase, stageVillageHill:!pendingTheater&&!nativeUpperReview,
++  owners,queueRevision:ownerFiles?.queueRevision,beforeSha256, bounds, pendingTheater,nativeUpperReview,inspectPriorRenderFailure, lotBudget, onPhase:phase, stageVillageHill:!pendingTheater&&!nativeUpperReview,
+   buildHearthsDoorSuccessor(blueprint) {
+     assert.equal(sha(JSON.stringify(blueprint)), pendingPayloadPins.get(subject.sourceVersion)??subject.sourceVersion);
+     if (lighthouse) {
+@@ -356,6 +359,11 @@ if (autoTurns) {
+ phase('verify-and-seal-detached-result');
+ assert.deepEqual(readVillagePlacementSave(storage,seed,{includePack3:true}), before);
+ const { pair, ordinary, ...summary } = result;
++if(owners&&result.ok){
++  assert.equal(summary.metrics?.ownerReview?.state,'pending-root-reservation','Missing final native owner review');
++  ownerFiles.checkCurrent();
++  summary.ownerReview=summary.metrics.ownerReview;
++}
+ const rawFailures=[result.renderFailure,...(result.metrics?.stockRefusals??[]).map(r=>r.renderFailure)].filter(Boolean);
+ if(rawFailures.length){
+   // Both snapshots must agree; an in-flight asset edit cannot become sealed evidence.
+diff --git a/tools/civilization/prestige-lot-supervisor.mjs b/tools/civilization/prestige-lot-supervisor.mjs
+index 5447679d..367420ac 100644
+--- a/tools/civilization/prestige-lot-supervisor.mjs
++++ b/tools/civilization/prestige-lot-supervisor.mjs
+@@ -1,3 +1,4 @@
++import {ownerFileOptions} from './prestige-owner-claims.mjs';
+ import assert from 'node:assert/strict';
+ import {fork} from 'node:child_process';
+ import {createHash} from 'node:crypto';
+@@ -41,6 +42,7 @@ function sanitizedDiscoveryRefusal(value){
+ /** Supervise one detached attempt, including module startup and artifact sealing. */
+ export async function runSupervisedInitialPrestige(raw,{file=worker,onPhase,dispatchStart=performance.now()}={}){
+  const start=dispatchStart,args=[...raw];
++ const ownerFiles=ownerFileOptions([...args]);
+  const cap=args[0]?.match(/^--deadline-ms=(\d+)$/);
+  if(cap)args.shift();
+  const budget=cap?Number(cap[1]):LOT_DEADLINE_MS;
+@@ -124,6 +126,15 @@ export async function runSupervisedInitialPrestige(raw,{file=worker,onPhase,disp
+   await writeFile(join(folder,'supervisor-timing.json'),JSON.stringify(finalTiming,null,2)+'\n',{flag:'wx'});
+   if(performance.now()-start>=budget)return {code:124,state:'site-timed-out',timing:{...timing,elapsedMs:elapsed()}};
+   assert(await absent(destination),'Lot destination appeared during run');
++  if(ownerFiles){
++    if(summary.ok){
++      assert.equal(summary.ownerReview?.state,'pending-root-reservation');
++      for(const [key,pin] of Object.entries(ownerFiles.stamp))assert.equal(summary.ownerReview[key],pin);
++    }
++    // Read both immutable inputs again immediately before releasing the draft.
++    ownerFiles.checkCurrent();
++    if(performance.now()-start>=budget)return {code:124,state:'site-timed-out',timing:{...timing,elapsedMs:elapsed()}};
++  }
+   await rename(provisional,destination);
+   return {code:ended.code,stdout:JSON.stringify({...summary,supervisorTiming:finalTiming})+'\n',stderr:errors};
+  }finally{
+diff --git a/tools/civilization/prestige-owner-claims.mjs b/tools/civilization/prestige-owner-claims.mjs
+new file mode 100644
+index 00000000..9cd42f07
+--- /dev/null
++++ b/tools/civilization/prestige-owner-claims.mjs
+@@ -0,0 +1,240 @@
++// Detached preflight only. A queue observation can exclude a pose, never authorize it.
++// Keep queue ownership separate from generated terrain reservations and player edits.
++import assert from 'node:assert/strict';
++import {createHash} from 'node:crypto';
++import {readFileSync} from 'node:fs';
++import {consecutiveVillageRoadStages,openVillagePlacementStage,villagePlacementStageScope}
++  from '../../src/civilization/placement-stage.mjs';
++
++export const digest = value => createHash('sha256').update(value).digest('hex');
++const hash = value => digest(JSON.stringify(value));
++const integer = Number.isSafeInteger;
++const pin = value => typeof value==='string' && /^[0-9a-f]{64}$/.test(value);
++const point = (v,n=3) => Array.isArray(v) && v.length===n && v.every(integer);
++const turn = n => integer(n) && n>=0 && n<4;
++const key = (x,z) => x+','+z;
++const area = ({origin:[x,,z],dimensions:[w,,d],turns}) =>
++  [x,z,x+(turns%2?d:w),z+(turns%2?w:d)];
++const contains = ([x,z,r,b],u,v) => x<=u&&u<r&&z<=v&&v<b;
++const overlap = ([x,z,r,b],[u,v,s,t]) => x<s && u<r && z<t && v<b;
++const identity = r => JSON.stringify([r.owner,r.version,r.seed,r.origin]);
++const masks=new WeakSet();
++const positive = new Set(['admitted','active','verified-ready','job-ready','catalog-in-progress','reserved']);
++export function positiveOwnerClaim(row) {
++  return positive.has(row.stage) && !/refus|reject|fail|released|parked|encounter returned|no verified job proof|supersed|withdraw|cancel|prospect|creature.displac/i.test(row.siteState??'');
++}
++
++function validate(row,allowMissingTurn=false) {
++  assert(typeof row.owner==='string'&&row.owner.length&&pin(row.version),'Missing owner or source version');
++  assert(integer(row.seed)&&row.seed===(row.seed|0)&&point(row.origin)&&point(row.dimensions)&&
++    row.dimensions.every(n=>n>0&&n<=1024),'Invalid owner geometry');
++  assert(turn(row.turns)||(allowMissingTurn&&row.turns===null),'Invalid owner turn');
++  assert(Array.isArray(row.road)&&row.road.every(at=>point(at)),'Invalid owner road');
++  assert(area(row).every(integer),'Out of range owner geometry');
++}
++
++// Decode the actual scope and single staged plot. Do not accept a request's
++// proposed location or a diagnostic rendering as a replacement for either stage.
++export function nativeOwnerGeometry(pair,contract,roadCourse) {
++  const {placement,paving}=pair, scope=villagePlacementStageScope(placement);
++  if(pair.scope)assert.deepEqual(pair.scope,scope,'Changed native scope');
++  assert(scope?.generator==='mythwrought-world-ascension-v120' &&
++    consecutiveVillageRoadStages(placement,paving,scope),'Invalid native pair');
++  const {plots,road}=openVillagePlacementStage(paving,scope).stage;
++  assert(plots.length===1&&road.length,'Expected one original with paved access');
++  const [{canonicalId:owner,sourceVersion:version,origin,turns}]=plots;
++  assert.equal(owner,contract.canonicalId);
++  assert.equal(version,contract.sourceVersion);
++  assert(contract.orientations.includes(turns),'Unauthorized source turn');
++  const row={owner,version,seed:scope.seed,site:scope.site,origin,turns,dimensions:[...contract.dimensions],
++    road:road.map(r=>r.at),placementSha256:digest(placement),pavingSha256:digest(paving)};
++  // Include retained road ends only when this sealed pair records the
++  // whole route. Preserve the true paver heights at every paved column.
++  const proposal=pair.proposal?.road;
++  if(proposal?.route)assert.deepEqual(proposal.cells,road,'Changed proposal pavement');
++  for(const route of [proposal?.route,roadCourse]){
++    if(route===undefined)continue;
++    assert(Array.isArray(route)&&route.every(at=>point(at)),'Invalid road course');
++    const paved=new Set(road.map(({at:[x,,z]})=>key(x,z)));
++    const columns=new Set(route.map(([x,,z])=>key(x,z)));
++    assert([...paved].every(k=>columns.has(k)),'Road missing a paved column');
++    row.road.push(...route.filter(([x,,z])=>!paved.has(key(x,z))));
++  }
++  validate(row);
++  return row;
++}
++
++export function validateOwnerSnapshot(snapshot,queueRevision) {
++  assert(snapshot?.schema==='mythwrought.local-claim-snapshot.v1'&&Array.isArray(snapshot.claims)&&
++    Array.isArray(snapshot.reservations)&&Array.isArray(snapshot.unknown),'Invalid owner snapshot');
++  assert(integer(queueRevision)&&queueRevision>=0&&snapshot.queueRevision===queueRevision,'Stale queue revision');
++}
++
++// Private copies make a running search independent of mutations to the export.
++// A missing turn has no inferred orientation. It can require owner review at
++// intake but is never a precise exclusion mask.
++export function createPrestigeOwnerIndex({ownerSnapshot,queueRevision,ownerPairs=[],snapshotSha256,archiveSha256}) {
++  validateOwnerSnapshot(ownerSnapshot,queueRevision);
++  const snapshots=new Map(), hints=new Map();
++  const remember=row=>{
++    const id=identity(row), previous=snapshots.get(id);
++    if(!previous){snapshots.set(id,row);return;}
++    assert.deepEqual(row.dimensions,previous.dimensions,'Conflicting owner dimensions');
++    if(row.turns!==null&&previous.turns!==null)assert.equal(row.turns,previous.turns,'Conflicting owner turns');
++    previous.turns??=row.turns;
++    const seen=new Set(previous.road.map(([x,,z])=>key(x,z)));
++    for(const at of row.road){
++      const k=key(at[0],at[2]);
++      if(!seen.has(k)){previous.road.push(at);seen.add(k);}
++    }
++    if(row.stage==='admitted')previous.stage='admitted';
++    if(row.pairSha256)Object.assign(previous,{pairSha256:row.pairSha256,placementSha256:row.placementSha256,
++      pavingSha256:row.pavingSha256,kind:row.kind});
++  };
++  const hint=row=>{
++    if(!integer(row.seed)||!point(row.region,2))return;
++    const site=[row.seed,...row.region].join(':');
++    if(!hints.has(site))hints.set(site,new Set());
++    hints.get(site).add(row.owner);
++  };
++  for(const raw of ownerSnapshot.unknown)hint(raw);
++  for(const rows of [ownerSnapshot.claims,ownerSnapshot.reservations])for(const raw of rows){
++    if(!positiveOwnerClaim(raw)||raw.origin==null){hint(raw);continue;}
++    if(rows===ownerSnapshot.reservations&&!pin(raw.version)){hint(raw);continue;}
++    const {owner,version,seed,origin,turns=null,dimensions,stage,road=[]}=raw;
++    const row=structuredClone({owner,version,seed,origin,turns,dimensions,stage,road});
++    validate(row,true);
++    remember(row);
++  }
++  for(const raw of ownerPairs){
++    const row=structuredClone(raw);
++    validate(row);
++    assert(pin(row.pairSha256)&&pin(row.placementSha256)&&pin(row.pavingSha256)&&row.road.length,
++      'Unpinned owner pair');
++    assert(row.kind==='admitted'||(row.kind==='active'&&snapshots.has(identity(row))),'Unbound active pair');
++    remember(row);
++  }
++  const stamp=Object.freeze({queueRevision,snapshotSha256:snapshotSha256??hash(ownerSnapshot),
++    archiveSha256:archiveSha256??hash(ownerPairs)});
++  assert(pin(stamp.snapshotSha256)&&pin(stamp.archiveSha256));
++  const bySeed=new Map();
++  for(const r of snapshots.values()){
++    if(!bySeed.has(r.seed))bySeed.set(r.seed,[]);
++    bySeed.get(r.seed).push(r);
++  }
++  function forSeed(seed){
++    assert(integer(seed));
++    const rows=bySeed.get(seed)??[], columns=new Map();
++    function insert(x,z){
++      if(!columns.has(z))columns.set(z,new Set());
++      columns.get(z).add(x);
++    }
++    for(const r of rows){
++      if(r.turns!==null){
++        const [x,z,right,bottom]=area(r);
++        for(let v=z;v<bottom;v++)for(let u=x;u<right;u++)insert(u,v);
++      }
++      for(const [x,,z] of r.road)insert(x,z);
++    }
++    const occupied=(x,z)=>columns.get(z)?.has(x)??false;
++    const intersects=(x,z,right,bottom)=>{
++      const box=[x,z,right,bottom];
++      return rows.some(r=>(r.turns!==null&&overlap(box,area(r)))||
++        r.road.some(([a,,b])=>contains(box,a,b)));
++    };
++    function review(candidate,prior){
++      validate(candidate);
++      assert.equal(candidate.seed,seed,'Different candidate seed');
++      const geometrySha256=hash([identity(candidate),candidate.site,candidate.dimensions,candidate.turns,candidate.road,
++        candidate.placementSha256,candidate.pavingSha256]);
++      if(prior){
++        assert.equal(prior.state,'pending-root-reservation','Previous observation was blocked');
++        assert.equal(prior.geometrySha256,geometrySha256,'Candidate changed since preflight');
++        assert(integer(prior.queueRevision)&&prior.queueRevision<=queueRevision,'Queue revision rolled back');
++        if(prior.queueRevision===queueRevision)assert(prior.snapshotSha256===stamp.snapshotSha256&&
++          prior.archiveSha256===stamp.archiveSha256,'Owner snapshot changed without a revision');
++      }
++      const footprint=area(candidate), conflicts=[],unresolved=[],existing=[];
++      for(const r of rows){
++        const reference={owner:r.owner,version:r.version,origin:[...r.origin],turns:r.turns,pairSha256:r.pairSha256};
++        // Re-reservation may recognize only the same active evidence, never
++        // another turn, an admission, or a different placement by that owner.
++        if(prior&&r.kind==='active'&&r.stage!=='admitted'&&identity(r)===identity(candidate)&&
++          r.turns===candidate.turns&&hash(r.dimensions)===hash(candidate.dimensions)&&
++          pin(candidate.placementSha256)&&pin(candidate.pavingSha256)&&
++          r.placementSha256===candidate.placementSha256&&r.pavingSha256===candidate.pavingSha256&&
++          r.road.every(([x,,z])=>candidate.road.some(([a,,b])=>a===x&&b===z))){
++          existing.push(reference);continue;
++        }
++        const roadHit=r.road.find(([x,,z])=>contains(footprint,x,z));
++        const crossed=candidate.road.find(([x,,z])=>r.road.some(([a,,b])=>a===x&&b===z));
++        if(roadHit||crossed)conflicts.push({...reference,reason:roadHit?'plot-road':'road-road',at:[...(roadHit??crossed)]});
++        const hits=box=>overlap(footprint,box)?'plot-plot':
++          candidate.road.some(([x,,z])=>contains(box,x,z))?'road-plot':null;
++        if(r.turns===null){
++          if(hits(area({...r,turns:0}))||hits(area({...r,turns:1})))unresolved.push(reference);
++        } else {
++          const reason=hits(area(r));
++          if(reason)conflicts.push({...reference,reason});
++        }
++      }
++      const advanced=!!prior&&prior.queueRevision<queueRevision;
++      const state=conflicts.length?(advanced?'late-owner-overlap':'owner-overlap'):
++        unresolved.length?'unresolved-owner-turn':'pending-root-reservation';
++      const site=candidate.site?.split('v1:')[1];
++      return {...stamp,geometrySha256,state,advanced,conflicts,unresolved,existing,hints:[...(hints.get(site)??[])],
++        grantsPlacementAuthority:false};
++    }
++    const mask=Object.freeze({seed,stamp,occupied,intersects,review});
++    masks.add(mask);
++    return mask;
++  }
++  return Object.freeze({stamp,forSeed,size:snapshots.size});
++}
++
++// Both rankers may use a precompiled per-seed mask or a caller's explicit
++// read-only snapshot and revision. Neither input changes legacy terrain guards.
++export function ownerMask(seed,{ownerSnapshot,queueRevision,ownerPairs,owners}){
++  if(owners!==undefined){
++    assert(masks.has(owners),'Use a compiled owner mask');
++    assert.equal(owners.seed,seed);
++    assert.equal(owners.stamp.queueRevision,queueRevision);
++    assert(ownerSnapshot===undefined&&ownerPairs===undefined);
++    return owners;
++  }
++  if(ownerSnapshot===undefined&&queueRevision===undefined&&ownerPairs===undefined)return;
++  return createPrestigeOwnerIndex({ownerSnapshot,queueRevision,ownerPairs}).forSeed(seed);
++}
++
++export function readPinnedOwnerFile(path,sha256){
++  const bytes=readFileSync(path);
++  assert.equal(digest(bytes),sha256,'Owner file changed or wrong SHA-256');
++  return JSON.parse(bytes);
++}
++
++// Consume only the dedicated options. A partial opt-in must fail closed.
++export function ownerFileOptions(args){
++  const keys=['queue-revision','owner-snapshot','owner-sha256','owner-pairs','owner-pairs-sha256'];
++  const values={};
++  for(let i=args.length-1;i>=0;i--){
++    const k=keys.find(k=>args[i].startsWith('--'+k+'='));
++    if(!k)continue;
++    assert(!Object.hasOwn(values,k),'Duplicate owner option');
++    values[k]=args.splice(i,1)[0].slice(k.length+3);
++  }
++  if(!Object.keys(values).length)return;
++  assert(keys.every(k=>values[k])&&/^\d+$/.test(values['queue-revision']),'Incomplete owner options');
++  const queueRevision=Number(values['queue-revision']),snapshotSha256=values['owner-sha256'],
++    archiveSha256=values['owner-pairs-sha256'];
++  const read=()=>{
++    const snapshot=readPinnedOwnerFile(values['owner-snapshot'],snapshotSha256);
++    validateOwnerSnapshot(snapshot,queueRevision);
++    const archive=readPinnedOwnerFile(values['owner-pairs'],archiveSha256);
++    assert(archive.schema==='mythwrought.owner-pairs.v1'&&archive.snapshotSha256===snapshotSha256&&
++      archive.queueRevision===queueRevision&&archive.commit===snapshot.registry.commit&&Array.isArray(archive.rows),
++      'Different owner pair evidence');
++    return {ownerSnapshot:snapshot,ownerPairs:archive.rows,queueRevision,snapshotSha256,archiveSha256};
++  };
++  const index=createPrestigeOwnerIndex(read());
++  return {queueRevision,forSeed:index.forSeed,stamp:index.stamp,checkCurrent:()=>{read();}};
++}
+diff --git a/tools/civilization/rank-ordinary-hill-parcels.mjs b/tools/civilization/rank-ordinary-hill-parcels.mjs
+index da97748b..951d309b 100644
+--- a/tools/civilization/rank-ordinary-hill-parcels.mjs
++++ b/tools/civilization/rank-ordinary-hill-parcels.mjs
+@@ -1,5 +1,6 @@
+ // Advisory only. Reuse the one immutable bearing survey, never a clearance,
+ // an edit, or a grant. The stock hill, mount and paved road still decide.
++import {ownerMask} from './prestige-owner-claims.mjs';
+ import {chooseInstitutionHillBase} from '../../src/civilization/institution-hill-base-pick.mjs';
+ import {orientFoundationContact} from '../../src/civilization/settlement-foundation-centers.mjs';
+ import {settlementBiomeAt} from '../../src/civilization/site-discovery.mjs';
+@@ -44,17 +45,17 @@ function roadCost(doors,x,z,width,depth,baseY,ground) {
+   return cost;
+ }
+ 
+-export function rankOrdinaryHillParcels(world,site,contract,terrain,{
+-  isReserved=()=>false, current=()=>true, limit=12,
+-}={}) {
++export function rankOrdinaryHillParcels(world,site,contract,terrain,options={}) {
++  const {isReserved=()=>false,current=()=>true,limit=12}=options;
++  const owners=ownerMask(world.seed,options);
+   if (!terrain || !contract.entrances?.length || !contract.orientations?.length ||
+       !contract.entrances.every(e=>directions.includes(e.facing)) || !current()) return null;
+   const index=indexHillLandmarks(world,contract,terrain);
+   if (!index) return null;
+-  const {margin,inside,sum,marks,owners}=index;
++  const {margin,inside,sum,marks,owners:landmarkOwners}=index;
+   const {size,stride,startX,startZ,top,missing}=terrain;
+   const table=()=>new Uint32Array(stride*stride);
+-  const blocked=table(),trees=table(),heights=table(),squares=table();
++  const held=owners&&table(), blocked=table(),trees=table(),heights=table(),squares=table();
+   const add=(t,i,n)=>{t[i]=t[i-1]+t[i-stride]-t[i-stride-1]+n;};
+   const unknown=(u,v)=>sum(missing,u,v,u+1,v+1);
+   for (let v=0;v<size;v++) {
+@@ -62,6 +63,7 @@ export function rankOrdinaryHillParcels(world,site,contract,terrain,{
+     for (let u=0;u<size;u++) {
+       const x=startX+u,z=startZ+v,i=(v+1)*stride+u+1;
+       const absent=unknown(u,v);
++      if(held)add(held,i,Number(owners.occupied(x,z)));
+       let closed=isReserved(x,z);
+       // A missing column can be a removable crown. Distinguish it from
+       // known wet ground and out-of-biome samples before ranking.
+@@ -75,17 +77,18 @@ export function rankOrdinaryHillParcels(world,site,contract,terrain,{
+       }
+       const height=absent?0:top[v*size+u];
+       add(blocked,i,Number(closed));
+-      add(trees,i,Number(owners.get(x+','+z)==='district-tree'));
++      add(trees,i,Number(landmarkOwners.get(x+','+z)==='district-tree'));
+       add(heights,i,height);
+       add(squares,i,height*height);
+     }
+   }
+   const ground=(u,v)=>{
+-    if (!inside(u,v)||sum(blocked,u,v,u+1,v+1)||sum(marks,u,v,u+1,v+1)) return null;
++    if (!inside(u,v)||(held&&sum(held,u,v,u+1,v+1))||sum(blocked,u,v,u+1,v+1)||sum(marks,u,v,u+1,v+1)) return null;
+     return unknown(u,v)?undefined:top[v*size+u];
+   };
+   const [w,,d]=contract.dimensions;
+   const refusals={landmark:0,reservedOrWet:0,bearing:0,road:0};
++  if(owners)refusals.owned=0;
+   const candidates=[];
+   for (const turns of contract.orientations) {
+     const [width,depth]=turns%2?[d,w]:[w,d];
+@@ -94,6 +97,8 @@ export function rankOrdinaryHillParcels(world,site,contract,terrain,{
+       if (!current()) return null;
+       for (let u=margin;u+width+margin<=size;u++) {
+         const count=t=>sum(t,u-margin,v-margin,u+width+margin,v+depth+margin);
++        // The landmark safety margin is not an ownership envelope.
++        if(held&&sum(held,u,v,u+width,v+depth)){refusals.owned++;continue;}
+         if (count(marks)) {refusals.landmark++;continue;}
+         if (count(blocked)) {refusals.reservedOrWet++;continue;}
+         const cx=u+Math.floor(width/2),cz=v+Math.floor(depth/2);
+@@ -134,7 +139,7 @@ export function rankOrdinaryHillParcels(world,site,contract,terrain,{
+   // A skewed ridge can shift the legal pad by several blocks from the
+   // estimated mean. Dispatch by the stock base and actual doorstep grade.
+   poses.sort((a,b)=>a.road-b.road||a.work-b.work);
+-  return {poses,refusals,candidates:candidates.length};
++  return {poses,refusals,candidates:candidates.length,...(owners&&{ownerObservation:owners.stamp})};
+ }
+ 
+ // Keep only deterministic negative observations for one immutable survey.
+diff --git a/tools/civilization/rank-road-ready-parcels.mjs b/tools/civilization/rank-road-ready-parcels.mjs
+index 9edc3d4a..06b3d554 100644
+--- a/tools/civilization/rank-road-ready-parcels.mjs
++++ b/tools/civilization/rank-road-ready-parcels.mjs
+@@ -1,3 +1,4 @@
++import {ownerMask} from './prestige-owner-claims.mjs';
+ import {createPrestigeLotBudget} from './prestige-lot-budget.mjs';
+ import { isOpenedMirageDevelopmentSource } from './open-frozen-mirage-development-source.mjs';
+ import { describeRoadReceiverPose } from './road-pose-evidence.mjs';
+@@ -180,12 +181,18 @@ export function createScopedRoadArchiveRanker(){
+   return input=>rankRoadReady(input,memo);
+ }
+ async function rankRoadReady({world,site,catalog,canonicalId,sourceVersion,placement,paving,
++  queueRevision,ownerSnapshot,ownerPairs,owners:preparedOwners,
+   expectedPlacementSha256,expectedPavingSha256,near,reservedAt,isCurrent=()=>true,maxSockets=12,maxPoses=36,maxResolved=3,maxColumns=1800,includeApproachStepDiagnostics=false,frontageBank=null,allowLateralSpurs=false,includePoseEvidence=false,captureBearingRefusals=false,retainedBoxes=[],lotBudget=createPrestigeLotBudget()},archiveMemo,effectiveSource){
+   const no=(state,detail={})=>({ok:false,state,reviewOnly:true,grantsPlacementAuthority:false,...detail});
+   if(!world||!site||!near||!Array.isArray(near)||near.length!==2||!near.every(Number.isSafeInteger)||
+       typeof captureBearingRefusals!=='boolean'||typeof includePoseEvidence!=='boolean'||typeof includeApproachStepDiagnostics!=='boolean'||typeof allowLateralSpurs!=='boolean'||typeof reservedAt!=='function'||typeof isCurrent!=='function'||!bounded(maxSockets,1,16)||!bounded(maxPoses,1,64)||
+       !bounded(maxResolved,1,4)||!bounded(maxColumns,1,4096)||typeof placement!=='string'||typeof paving!=='string'||
+       placement.length>MAX_VILLAGE_PLACEMENT_STAGE_LENGTH||paving.length>MAX_VILLAGE_PLACEMENT_STAGE_LENGTH) return no('invalid-road-scout-input');
++  const owners=ownerMask(world.seed,{queueRevision,ownerSnapshot,ownerPairs,owners:preparedOwners});
++  if(owners){
++    const terrainReserved=reservedAt;
++    reservedAt=(x,y,z)=>owners.occupied(x,z)||terrainReserved(x,y,z);
++  }
+   const scope={seed:world.seed,site:site.id,generator:world.base?.generationProfile?.generator};
+   const tick=createMobSourceRevision(world), prior=tick();
+   const current=()=>isCurrent()===true&&tick()===prior;
+@@ -212,7 +219,7 @@ async function rankRoadReady({world,site,catalog,canonicalId,sourceVersion,place
+      (effectiveSource!==undefined&&sha(JSON.stringify(effectiveSource.blueprint))!==sourceVersion))return no('unverified-source-payload');
+   if(!current())return no('stale-world');
+   const pavers=new Set(road.map(({at:[x,,z]})=>x+','+z));
+-  const sockets=road.map(({at:[x,y,z]})=>({feet:[x,y+1,z],distance:Math.abs(x-near[0])+Math.abs(z-near[1])}))
++  const sockets=road.filter(({at:[x,,z]})=>!owners?.occupied(x,z)).map(({at:[x,y,z]})=>({feet:[x,y+1,z],distance:Math.abs(x-near[0])+Math.abs(z-near[1])}))
+     .sort((a,b)=>a.distance-b.distance||a.feet[0]-b.feet[0]||a.feet[2]-b.feet[2]||a.feet[1]-b.feet[1]);
+   let bank=null;
+   if(frontageBank){
+@@ -271,6 +278,9 @@ async function rankRoadReady({world,site,catalog,canonicalId,sourceVersion,place
+     if(seen.has(key))continue;
+     seen.add(key);projected++;
+     try{
++      if(owners?.intersects(box[0],box[2],box[1],box[3])){
++        count('queue-owner-overlap');continue;
++      }
+       if(poseEvidence&&overlapsRetainedBox(box,retainedBoxes)){
+         count('retained-lot-overlap');gradeOwnerFacts.overlappingRetainedLots++;
+         continue;
+@@ -356,6 +366,7 @@ async function rankRoadReady({world,site,catalog,canonicalId,sourceVersion,place
+   if(!current())return no('stale-world');
+   return {ok:positive.length>0,state:positive.length?'road-and-footing-review-candidate':(lotBudget.overallExpired()?'search-timed-out':lotBudget.timedOut.size?'lot-timed-out':'no-road-ready-pose-in-bound'),
+     ...(lotBudget.timedOut.size&&{timedOutLots:[...lotBudget.timedOut]}),
++    ...(owners&&{ownerObservation:owners.stamp}),
+     reviewOnly:true,grantsPlacementAuthority:false,canonicalId,sourceVersion,scope,nativeSiteBasis,expectedPlacementSha256,expectedPavingSha256,
+     ...(archiveMemo&&{archiveAuthenticationReused:authentication.reused}),
+     ...(bearingRefusals&&{bearingRefusals}),
