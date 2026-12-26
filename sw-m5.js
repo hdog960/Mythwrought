@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261226-alpha-mountain-palace-catalog-a';
-const ASSET_RELEASE='20261226-alpha-mountain-palace-catalog-a';
+const CACHE_NAME=CACHE_PREFIX+'20261226-alpha-bakery-receiver-ready-a';
+const ASSET_RELEASE='20261226-alpha-bakery-receiver-ready-a';
 const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/services/6d347356773f095027d51d85c0303d58448e87bfc73705217cb1acd91abe078d.json.gz",
   "./assets/civilization/ordinary-desert-production/services/d360691bd1f52d11141982a62fbbd643791e0131037a017045df8f88893734ff.json.gz",
@@ -54,9 +54,11 @@ const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/services/1867f4ddc93c72539cad3dee3778827e8ea0cf0a0ad2a9349dd8b71da28fed62.json.gz",
   "./src/civilization/reviewed-watchtower-variant2-surfaces.mjs",
   "./assets/civilization/ordinary-desert-production/services/d86e872ade0496d22ea69bff8b21d9ea0b8fac076f3a83e5c6d660dade300358.json.gz",
+  "./src/civilization/ordinary-village-bakery.mjs",
   "./src/civilization/ordinary-village-butcher.mjs",
   "./src/civilization/ordinary-village-lumberyard.mjs",
   "./src/civilization/original-village-lumberyards.mjs",
+  "./src/civilization/original-village-bakeries.mjs",
   "./src/civilization/original-village-butchers.mjs",
   "./assets/civilization/ordinary-desert-production/services/f5a79625e042728bd735bbc61ad4e9de5208910de662410696654febef817fbd.json.gz",
   "./assets/civilization/ordinary-desert-production/services/5211a182e38544f070b609601486e919034156edbb57771d4ab145fdbce0a27e.json.gz",

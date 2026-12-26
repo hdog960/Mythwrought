@@ -1,4 +1,5 @@
 import { orientFoundationContact } from './settlement-foundation-centers.mjs';
+import { villageBakeryForPlot } from './original-village-bakeries.mjs';
 import { bankApproachLength } from './bank-source.mjs';
 import {reviewedGeneralStoreApproachLength} from './original-general-store.mjs';
 import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
@@ -65,7 +66,13 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
   const readRevision = createMobSourceRevision(world);
   let revision = readRevision();
   const gradeApproach = tradeApproach || supportApproach;
-  const sourceApproachLength = bankApproachLength(contract, reviewedGeneralStoreApproachLength(contract, approachLength));
+  // Follow both verified recessed bakery lanes out to the same three exterior street cells as paired shops.
+  const bakery = villageBakeryForPlot({ canonicalId: contract.canonicalId, sourceVersion: contract.sourceVersion, turns: 0 });
+  const sourceApproachLength = bakery && contract.setbacks === 1 &&
+    JSON.stringify(contract.entrances) === JSON.stringify(bakery.paired.entrances) &&
+    JSON.stringify(contract.dimensions) === JSON.stringify(bakery.contractDimensions) ?
+    Math.max(approachLength, ...bakery.paired.corridors.map(c => c.clearSourceColumns.length + contract.setbacks + 3)) :
+    bankApproachLength(contract, reviewedGeneralStoreApproachLength(contract, approachLength));
   const surfaceKind = builderSurfaceKind(site.biome, contract);
   function surfaceAt(x, z) {
     if (isReserved(x, z)) return null;

@@ -10,6 +10,7 @@ import {originalRegionalStableShelters} from './original-stable-shelters.mjs';
 import {originalRegionalInns} from './original-regional-inns.mjs';
 import { originalTownGrainBarns } from './original-grain-barns.mjs';
 import {originalSnowTownGrainBarns} from './original-snow-hearth-workplaces.mjs';
+import {villageBakeries} from './original-village-bakeries.mjs';
 import {villageButchers} from './original-village-butchers.mjs';
 import {originalStonefallBath} from './original-stonefall-bath.mjs';
 import {originalWillowcrownBath,originalBriarloopBath} from './original-temperate-bathhouse.mjs';
@@ -19,7 +20,7 @@ const exactTownBathHillPolicies = Object.freeze([
  Object.freeze({...originalBriarloopBath,settlement:'town',placementContractSha256:'46c4884920a570b87ca9986277891681e6a133a362f57ea31fcb158b539ae2b3'})
 ]);
 import {originalFrostspireBath} from './original-frostspire-bath.mjs';
-const exactHearthHillPolicies=()=>[originalStonefallBath,originalFrostspireBath,...exactTownBathHillPolicies,...originalRegionalStableShelters,...originalRegionalInns,...originalSnowTownGrainBarns,...originalTownGrainBarns,...villageButchers].filter(p=>p.placementContractSha256);
+const exactHearthHillPolicies=()=>[originalStonefallBath,originalFrostspireBath,...exactTownBathHillPolicies,...originalRegionalStableShelters,...originalRegionalInns,...originalSnowTownGrainBarns,...originalTownGrainBarns,...villageButchers,...villageBakeries].filter(p=>p.placementContractSha256);
 import {originalInstitutionPlacement} from './original-institution.mjs';
 import {allowsNewAlphaBuilding} from './alpha-building-scope.mjs';
 import {planSnowTreeClearance} from './prestige-snow-bearing.mjs';
@@ -188,6 +189,13 @@ function derive(world,input){
  const {proofs:localProofs,...serializableTrees}=trees;return {ok:true,rows:{trees:serializableTrees,brush,...(input.institution&&{cuts:excavation.cuts}),...(merchantGrade&&{merchantGrade}),...(institutionGrade&&{institutionGrade})},view:raised};
 }
 
+// Only an exact registered bakery can use the west-facing paired-door lane.
+function westBakeryPair(contract, pose) {
+ return pose.turns === 0 && contract.entrances[0]?.facing === 'west' && villageBakeries.some(row =>
+   row.canonicalId === contract.canonicalId && row.sourceVersion === contract.sourceVersion &&
+   js(row.contractDimensions) === js(contract.dimensions) && js(row.paired.entrances) === js(contract.entrances));
+}
+
 // Both the original adjacent pair and exact opposite exterior gatehouse thresholds may
 // contribute hill clearance probes. Both five-step road approaches remain verified.
 export function ordinaryTheaterHillDoorLanes(contract,pose){
@@ -200,9 +208,9 @@ export function ordinaryTheaterHillDoorLanes(contract,pose){
   const adjacent=a[1]===b[1]&&a[2]===b[2]&&Math.abs(a[0]-b[0])===1&&doors.every(q=>!q.facing||q.facing==='north');
   const opposite=contract.canonicalId?.startsWith('r3:gatehouse:')&&doors.every(q=>q.road===true)&&a[1]===b[1]&&a[0]===b[0]&&
    doors.some(q=>q.at[2]===0&&q.facing==='north')&&doors.some(q=>q.at[2]===d-1&&q.facing==='south');
-  if(!adjacent&&!opposite)return null;
+  if(!adjacent&&!opposite&&!westBakeryPair(contract,pose))return null;
  }
- const [dx,dz]=[[0,-1],[1,0],[0,1],[-1,0]][pose.turns]??[];if(!Number.isSafeInteger(dx)||!Number.isSafeInteger(dz))return null;
+ const [dx,dz]=westBakeryPair(contract,pose)?[-1,0]:[[0,-1],[1,0],[0,1],[-1,0]][pose.turns]??[];if(!Number.isSafeInteger(dx)||!Number.isSafeInteger(dz))return null;
  const [x,,z]=origin,lanes=new Set();
  for(const {at:[u,,v],facing} of doors){const [a,b]=orientFoundationContact(u,v,w,d,pose.turns),sign=facing==='south'?-1:1;
    for(let i=1;i<=8;i++)lanes.add([x+a+dx*i*sign,z+b+dz*i*sign].join(','));}
@@ -219,7 +227,7 @@ export function ordinaryInstitutionHillProbeCeiling(contract,pose,x,z) {
  const [width,depth]=pose.turns%2?[d,w]:[w,d];
  if(x>=ox-1&&x<=ox+width&&z>=oz-1&&z<=oz+depth)return Math.min(PHYSICAL_MAX_Y,oy+h-1);
  if(!lanes.has(key([x,z])))return null;
- const [dx,dz]=[[0,-1],[1,0],[0,1],[-1,0]][pose.turns];
+ const [dx,dz]=westBakeryPair(contract,pose)?[-1,0]:[[0,-1],[1,0],[0,1],[-1,0]][pose.turns];
  let top=-Infinity;
  for(const {at:[a,y,b],facing} of contract.entrances){
   const [ex,ez]=orientFoundationContact(a,b,w,d,pose.turns), rx=x-ox-ex,rz=z-oz-ez,sign=facing==='south'?-1:1;
@@ -320,7 +328,7 @@ export async function authorizeOrdinaryInstitutionHill(site,blueprint,contract){
        serialized!==js(blueprint)||expectedContract!==js(contract))return null;
     return {source:serialized,contract:expectedContract};
   }
-  if(exactStable){const digest=async s=>[...new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');return source.id===contract.canonicalId&&['stable','inn','farm-barn','butcher','bathhouse'].includes(source.category)&&source.category===exactStable.canonicalId.split(':')[1]&&allowsNewAlphaBuilding(contract)&&await digest(serialized)===contract.sourceVersion&&await digest(expectedContract)===exactStable.placementContractSha256&&serialized===js(blueprint)&&expectedContract===js(contract)?{source:serialized,contract:expectedContract}:null;}
+  if(exactStable){const digest=async s=>[...new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');return source.id===contract.canonicalId&&['stable','inn','farm-barn','butcher','bakery','bathhouse'].includes(source.category)&&source.category===exactStable.canonicalId.split(':')[1]&&allowsNewAlphaBuilding(contract)&&await digest(serialized)===contract.sourceVersion&&await digest(expectedContract)===exactStable.placementContractSha256&&serialized===js(blueprint)&&expectedContract===js(contract)?{source:serialized,contract:expectedContract}:null;}
   const gate=deriveOriginalGatehouseGate(source,contract.sourceVersion);
   const lookout=lookoutSources.find(s=>s.canonicalId===source.id&&s.sourceVersion===contract.sourceVersion&&s.biome===site.biome&&s.settlement===site.classification);
   const craft=allowsNewAlphaBuilding(contract)&&[...villageLumberyards,...smallForgeCandidates.filter(r=>r.classification==='village')].some(r=>r.classification===site.classification&&r.canonicalId===source.id&&r.sourceVersion===contract.sourceVersion&&r.biome===site.biome);

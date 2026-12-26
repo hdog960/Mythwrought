@@ -1,6 +1,7 @@
 import {originalDunewellBath} from './original-dunewell-bath.mjs';
 import {fitAuthoredWorkerDoorways} from './worker-doorway-course.mjs';
 import {generalStoreSources} from './original-general-store.mjs';
+import { villageBakeries } from './original-village-bakeries.mjs';
 import { originalDesertHearthWorkplaces } from '../../assets/civilization/ordinary-desert-production/hearth-workplaces.mjs';
 import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { createM7MobCollisionReader } from '../mobs/ecosystem-world-geometry.mjs';
@@ -101,7 +102,7 @@ export function inspectVillageWorkplaces(world, plots, contracts, {onRefusal}={}
       contract.route.map(local => center(at(local)));
     const publicCell = contract.publicCell && at(contract.publicCell);
     const floor = contract.floor ?? BLOCK.STONE;
-    const pairedStore=generalStoreSources.find(s=>s.paired&&s.canonicalId===contract.canonicalId&&s.sourceVersion===contract.sourceVersion);
+    const pairedStore=[...generalStoreSources,...villageBakeries].find(s=>s.paired&&s.canonicalId===contract.canonicalId&&s.sourceVersion===contract.sourceVersion);
     if(pairedStore){
       if(contract.routeOffset||plot.turns!==0||JSON.stringify(contract.route)!==JSON.stringify(pairedStore.route)||JSON.stringify(contract.paired)!==JSON.stringify(pairedStore.paired)||JSON.stringify(contract.extents)!==JSON.stringify(pairedStore.extents))return refuse('unverified-paired-merchant-route');
       const local=contract.route.map(center),doorways=pairedStore.paired.doors.filter(d=>local.some(p=>p.map(Math.floor).join(',')===d.at.join(','))).map(d=>({...d,plannedClosure:'pack2:020'}));

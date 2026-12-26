@@ -76,25 +76,30 @@ const staffedDeliveries = new Map([
     ...Array.from(villageLumberyardPolicies, ([canonicalId, policy]) => [policy, canonicalId])].map(([policy, canonicalId]) =>
     [policy, Object.freeze({ canonicalId, itemId: 'artifice:material:splitwood-slat', capacity: 8 })]),
   ...blacksmithDeliveries,
-  ...originalShopWares.map(({ canonicalId, policy, item, capacity, stall, dailyTopUp }) => {
+  ...originalShopWares.map(({ canonicalId, policy, item, capacity, stall, dailyTopUp, recurringLot }) => {
     const owner = stall ? { merchantId: originalStallMerchantId(canonicalId, stall.sourceVersion, stall.name) } : { canonicalId };
-    return [policy, Object.freeze({ ...owner, itemId: item.id, capacity, ...(dailyTopUp && { dailyTopUp: true }) })];
+    return [policy, Object.freeze({ ...owner, itemId: item.id, capacity,
+      ...(dailyTopUp && { dailyTopUp: true }), ...(recurringLot && { recurringLot: true }) })];
   }),
 ]);
 export const deliveryStockForPolicy = policy => staffedDeliveries.get(policy) ?? barnProduction.get(policy);
-/** The last workday a policy can still deliver for, or Infinity for a daily top-up stall. */
-export const lastDeliveryCycle = production => production.dailyTopUp ? Infinity : production.foundingLots ?? production.capacity;
+/** Only finite founding deliveries expire after a fixed number of workdays. */
+export const lastDeliveryCycle = production => production.dailyTopUp || production.recurringLot ?
+  Infinity : production.foundingLots ?? production.capacity;
 export const allowsRegisteredMerchantWare = terms => Boolean(terms.originalStall) ||
   deliveryStockForPolicy(terms.stockPolicyRevision)?.itemId === terms.itemId;
 export const isWorkdayStockPolicy = policy => policy === saffroncupStockPolicy || policy === redwashStockPolicy ||
   Boolean(deliveryStockForPolicy(policy));
 
 export function merchantRestockQuantity(offer, stock, priorCycle = 0, completedCycle = 0) {
-  // Each completed workday delivers one lot from a finite founding delivery.
   const production = deliveryStockForPolicy(offer.stockPolicyRevision);
+  // Bread production continues after the eighth day. Only unsupplied completed
+  // workdays count, and a full shelf cannot bank surplus lots for later.
+  if (production?.recurringLot) return Math.max(0, Math.min(completedCycle - priorCycle, offer.stockCapacity - stock));
   // A daily stall is topped back up to its capacity once for each later completed workday, without a lifetime limit.
   if (production?.dailyTopUp) return completedCycle > priorCycle ? offer.stockCapacity - stock : 0;
   if (production) {
+    // Each completed workday delivers one lot from a finite founding delivery.
     const lots = Math.min(completedCycle, production.foundingLots ?? production.capacity) - priorCycle;
     const quantity = lots * (production.crafting?.outputs[0].quantity ?? 1);
     return quantity <= offer.stockCapacity - stock ? quantity : 0;

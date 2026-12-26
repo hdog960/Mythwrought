@@ -1,3 +1,4 @@
+import { villageBakeryForPlot } from './original-village-bakeries.mjs';
 import { bankSource, readBankDoors } from './bank-source.mjs';
 import {readPreparedGeneralStore,generalStoreSources} from './original-general-store.mjs';
 import { readPreparedSunveilStructuralFloor, requiresSunveilStaging } from './sunveil-sanctuary-source-receiving.mjs';
@@ -120,7 +121,19 @@ export function placeVillageTrade(world, { manual14, pack3, pack5, registerUpper
   const sunveilFloor=readPreparedSunveilStructuralFloor(blueprint,plan.sourceVersion);
   requirePlacement(!requiresSunveilStaging(blueprint)||sunveilFloor,'Unverified Sunveil structural-floor ordering');
   const structuralFloor=sunveilFloor??(general?.structuralFloor&&new Set(general.structuralFloor.map(at=>at.join(','))));
-  const choices = general?general.choices:blueprint.category === 'butcher' ? readOriginalButcherFixtures(blueprint) :
+  const bakery = blueprint.category === 'bakery' && villageBakeryForPlot(plan);
+  const bakingFixtures = bakery && bakery.fixtures.filter(f => f.asset?.startsWith('pack5:'));
+  if (bakery) {
+    const original = blueprint.voxels.filter(v => v.material.startsWith('pack5:'));
+    requirePlacement(blueprint.id === bakery.canonicalId && original.length === bakingFixtures.length &&
+      original.every(v => v.kind === 'fixture' && bakingFixtures.some(f => f.asset === v.material &&
+        f.at[0] === v.x && f.at[1] === v.y && f.at[2] === v.z && (!v.physicalVariant || f.variant === v.physicalVariant))),
+    'Changed original bakery fixtures');
+    requirePlacement(plan.entrances.length === 2 && bakery.paired.entrances.every(({ at, facing }, index) =>
+      plan.entrances[index].facing === facing && orient(at).every((n, axis) => plan.entrances[index].at[axis] === n)),
+    'Changed paired bakery thresholds');
+  }
+  const choices = bakery ? bakingFixtures : general?general.choices:blueprint.category === 'butcher' ? readOriginalButcherFixtures(blueprint) :
     blueprint.category === 'market-square' ? readOriginalMarketFixtures(blueprint, cell => cell.physicalVariant === undefined) :
     blueprint.category === 'theater' ? readPreparedInactiveTheaterFixtures(blueprint, plan.sourceVersion) : null;
   const fixtureChoices = [...(choices ?? []),...(stageStairs ?? [])];
@@ -183,7 +196,7 @@ export function placeVillageTrade(world, { manual14, pack3, pack5, registerUpper
   }
   const doors=blueprint.openings.filter(opening=>opening.type==='entrance');
   const doorCells=[];
-  const sourceDoors=bankSource(plan)?readBankDoors(blueprint,plan):general?.doors??doors.map(({x,y,z})=>({at:[x,y,z],facing:'north',external:true}));
+  const sourceDoors=bankSource(plan)?readBankDoors(blueprint,plan):bakery?bakery.paired.doors:general?.doors??doors.map(({x,y,z})=>({at:[x,y,z],facing:'north',external:true}));
   for(const d of sourceDoors){
     const authoredFacing=['north','east','south','west'].indexOf(d.facing);
     requirePlacement(authoredFacing>=0,'Unknown authenticated source door facing');

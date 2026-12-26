@@ -74,7 +74,7 @@ async function inspectDesertTownServices(world, site, plots, homes, minimumResid
         plots, catalog, homes, road)) missing.push('saffroncup-publican-road');
   if (surveyedPlots) {
     for (const { entry, candidate } of surveyedPlots) {
-      if (['market-square', 'lumberyard', 'blacksmith', 'inn', 'butcher'].includes(entry.category) && !hasWalkableSettlementEntrance(world, candidate))
+      if (['market-square', 'lumberyard', 'blacksmith', 'inn', 'butcher', 'bakery'].includes(entry.category) && !hasWalkableSettlementEntrance(world, candidate))
         missing.push(entry.category + '-entrance');
     }
   }

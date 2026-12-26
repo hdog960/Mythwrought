@@ -5,8 +5,8 @@ import { combinedVillagePlacementScope } from './service-placement.mjs';
 
 /** A placed workplace offers its registered stock only after a real delivery. */
 export function openWorkdaySettlementCommerce(ports, { scope, placement }, workplace, { label, terms, atomicFirstDelivery = false }) {
-  const daily = deliveryStockForPolicy(terms.stockPolicyRevision)?.dailyTopUp === true;
-  const readSupplyCycle = () => daily ? workplace.citizen.readCompletedCycles() ?? 0 :
+  const production = deliveryStockForPolicy(terms.stockPolicyRevision);
+  const readSupplyCycle = () => production?.dailyTopUp || production?.recurringLot ? workplace.citizen.readCompletedCycles() ?? 0 :
     Math.min(workplace.citizen.readCompletedCycles() ?? 0, terms.stockCapacity);
   return openStockSettlementCommerce({
     indexedDB: mountainV8DatabaseFactory(ports.indexedDB), scope: combinedVillagePlacementScope(scope), seed: scope.seed,

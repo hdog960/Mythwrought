@@ -233,7 +233,9 @@ export async function openOrdinarySettlement(ports, scope, options = {}) {
     .then(m=>({owns:m.reviewedGeneralStoreSourceForPlot,open:m.openReviewedGeneralStore})));
   const withButcher=await attachVillageMerchant(ports,scope,options,withStore,()=>import('./ordinary-village-butcher.mjs')
     .then(m=>({owns:m.villageButcherForPlot,open:m.openVillageButcher})));
-  const withYard=await attachVillageMerchant(ports,scope,options,withButcher,()=>import('./ordinary-village-lumberyard.mjs')
+  const withBakery=await attachVillageMerchant(ports,scope,options,withButcher,()=>import('./ordinary-village-bakery.mjs')
+    .then(m=>({owns:m.villageBakeryForPlot,open:m.openVillageBakery})));
+  const withYard=await attachVillageMerchant(ports,scope,options,withBakery,()=>import('./ordinary-village-lumberyard.mjs')
     .then(m=>({owns:m.villageLumberyardForPlot,open:m.openVillageLumberyard})),['village','town']);
   const withForge=await attachSmallForge(ports,scope,options,withYard);
   const withLookout=await attachDesertWatchtowerLookout(ports,scope,options,withForge);

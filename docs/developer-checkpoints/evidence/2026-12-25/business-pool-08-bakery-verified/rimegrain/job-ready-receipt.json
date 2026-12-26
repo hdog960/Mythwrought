@@ -1,0 +1,171 @@
+{
+  "schema": "mythwrought.verified-village-bakery-job-site.v1",
+  "verifiedFunctional": true,
+  "installedFunctional": true,
+  "candidateOnly": true,
+  "admitted": false,
+  "cataloged": false,
+  "independentPixelCredit": false,
+  "source": "r2:bakery:snow:small:01",
+  "version": "3d1b6429fec3cc0257f264dd9ec17c4e4769067db3ea9c6960fe5b865c1893fe",
+  "contract": "c8c98b101105a8d284f9bbf84515d9dcecfe21413ed1591703c08d55efc3522b",
+  "placementContractSha256": "c8c98b101105a8d284f9bbf84515d9dcecfe21413ed1591703c08d55efc3522b",
+  "building": "Rimegrain Cross-Spine Bakery",
+  "occupation": "baker",
+  "worker": "civ:surface-v1:1518278573:3:3:rimegrain:baker",
+  "scope": {
+    "site": "civ:surface-v1:1518278573:3:3",
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:bakery:snow:small:01",
+    "sourceVersion": "3d1b6429fec3cc0257f264dd9ec17c4e4769067db3ea9c6960fe5b865c1893fe",
+    "origin": [
+      2781,
+      9,
+      2759
+    ],
+    "turns": 0
+  },
+  "name": "Glazestead",
+  "origin": [
+    2781,
+    9,
+    2759
+  ],
+  "fixtures": [
+    {
+      "asset": "pack5:086",
+      "at": [
+        10,
+        2,
+        15
+      ],
+      "orientation": 0,
+      "variant": "ledger-service"
+    },
+    {
+      "asset": "pack5:087",
+      "at": [
+        17,
+        2,
+        20
+      ],
+      "orientation": 1,
+      "variant": "stepped-market-tray"
+    },
+    {
+      "asset": "pack5:087",
+      "at": [
+        17,
+        2,
+        34
+      ],
+      "orientation": 1,
+      "variant": "stepped-market-tray"
+    },
+    {
+      "asset": "pack5:090",
+      "at": [
+        39,
+        2,
+        13
+      ],
+      "orientation": 0,
+      "variant": "ashstone-bake-oven"
+    },
+    {
+      "at": [
+        35,
+        2,
+        20
+      ],
+      "numericId": 172,
+      "orientation": 0
+    },
+    {
+      "at": [
+        42,
+        2,
+        22
+      ],
+      "numericId": 172,
+      "orientation": 0
+    },
+    {
+      "at": [
+        11,
+        2,
+        24
+      ],
+      "numericId": 172,
+      "orientation": 0
+    },
+    {
+      "at": [
+        13,
+        2,
+        34
+      ],
+      "numericId": 170,
+      "orientation": 0
+    }
+  ],
+  "stockPolicyRevision": "adventure:ad6:rimegrain-bread-workday-v1",
+  "itemId": "artifice:material:bread",
+  "itemName": "Bread",
+  "prices": {
+    "buy": 120,
+    "sell": 80
+  },
+  "capacity": 8,
+  "account": {
+    "wallet": 840,
+    "funds": 1160,
+    "stock": 1,
+    "revision": 5,
+    "lastSupplyCycle": 2
+  },
+  "inventory": {
+    "artifice:material:bread": 1
+  },
+  "cycles": {
+    "first": 1,
+    "next": 2
+  },
+  "reportSha256": "cfab67ed99a658d8360c0b4aa15a1bdbdaa4e0a41e1bfedb486bc7f80130be1a",
+  "nativeReportSha256": "6dfba64f94d1f240897a92ad6efd922dfc1d4724e740917255387a3c4be64cb8",
+  "nativePairSha256": "cf76583177891a9dbb76f9194f784311aaaf8917a700334d6c173fdab6eff00b",
+  "pairSha256": "cf76583177891a9dbb76f9194f784311aaaf8917a700334d6c173fdab6eff00b",
+  "manifestSha256": "1bffc60e89bd1ccc02832f01ae7e6d5f3d77703293a9f362a5f87a2fabfc6691",
+  "ledgerSha256": "8a40488612b0ed04e7d32ae50ff85ec3e04b6924a5ba2c7a6cb71355d1343799",
+  "workdaySha256": "5054582d49ad9f25d18215805c7f56ec67c6cc6b1f4817318976d3cd222695f8",
+  "pins": {
+    "native": "6dfba64f94d1f240897a92ad6efd922dfc1d4724e740917255387a3c4be64cb8",
+    "pair": "cf76583177891a9dbb76f9194f784311aaaf8917a700334d6c173fdab6eff00b",
+    "manifest": "1bffc60e89bd1ccc02832f01ae7e6d5f3d77703293a9f362a5f87a2fabfc6691",
+    "report": "cfab67ed99a658d8360c0b4aa15a1bdbdaa4e0a41e1bfedb486bc7f80130be1a",
+    "ledger": "8a40488612b0ed04e7d32ae50ff85ec3e04b6924a5ba2c7a6cb71355d1343799",
+    "workday": "5054582d49ad9f25d18215805c7f56ec67c6cc6b1f4817318976d3cd222695f8",
+    "coldLedger": "8a40488612b0ed04e7d32ae50ff85ec3e04b6924a5ba2c7a6cb71355d1343799",
+    "coldWorkday": "5054582d49ad9f25d18215805c7f56ec67c6cc6b1f4817318976d3cd222695f8",
+    "visitAudit": "d7ff08f39a70eda74c3da8af5850607986a2fecb697c665dda16e47d9d9cf3b8",
+    "runner": "da1cba6978a25c7db95882e0e892a2850560aaf0943daf2aa2ab549700943646",
+    "counter": "93665757bc4ab13eb856669f0149c595681a3a716656da373648191daa21d1ad",
+    "coldCounter": "01fbd32003cf2b6f2053d4bfe2c8efe56b619c38872d551d53bcf5dc2b2ba489"
+  },
+  "screenshots": {
+    "front.png": "3fab20e6db32567ed16eef159f7cb175c98e7388e682aabc7e309f0eebd5edb1",
+    "counter.png": "93665757bc4ab13eb856669f0149c595681a3a716656da373648191daa21d1ad",
+    "buy-quote.png": "bb9ef271500766e5587b1b2ac83680fb37474a5830c9ff2d62b86c4da2d24562",
+    "sell-quote.png": "40642de30ea2e9f1444ab4fdd6910b765f33cd14a25629ff759ffef30daa6666",
+    "trade.png": "b9eeb71ef60583b3ce3d66fc307db95eca85fd2119dbb1778736b7ab90e4d289",
+    "restocked.png": "841bc041f94aa17523b196c1d7fcacc8d946a7cc0a6315b34ad32b8d92f7eacf",
+    "saved.png": "d2b270e59b94c5fc0b9db5695caedfc1cb04ac62682a898f64ed41040ab52050",
+    "cold-counter.png": "01fbd32003cf2b6f2053d4bfe2c8efe56b619c38872d551d53bcf5dc2b2ba489"
+  },
+  "wallSeconds": 1710.6,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2
+}

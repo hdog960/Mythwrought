@@ -8,6 +8,7 @@ import { createHash } from 'node:crypto';
 import { cp, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { generalStoreSources } from '../../src/civilization/original-general-store.mjs';
+import { villageBakeries } from '../../src/civilization/original-village-bakeries.mjs';
 import { originalRegionalInns } from '../../src/civilization/original-regional-inns.mjs';
 import { villageTempleServices } from '../../src/civilization/settlement-temple.mjs';
 import { bindPendingWriterSources } from './prestige-qualification-flow.mjs';
@@ -18,7 +19,9 @@ const [builder, output, ...reports] = process.argv.slice(2), sha = bytes => crea
 assert.ok(output && reports.length, 'Pass BUILDER NEW_OUTPUT NATIVE_REPORT...');
 const production = 'assets/civilization/ordinary-desert-production';
 // Only an inn that names its settlement and pins its own placement contract can be prepared here.
-const registered = [...generalStoreSources, ...originalRegionalInns.filter(inn => ['village', 'town'].includes(inn.settlement) && inn.placementContractSha256)
+const registered = [...generalStoreSources,
+  ...villageBakeries.map(baker => ({ ...baker, placementSha256: baker.placementContractSha256 })),
+  ...originalRegionalInns.filter(inn => ['village', 'town'].includes(inn.settlement) && inn.placementContractSha256)
   .map(inn => ({ ...inn, biome: inn.canonicalId.split(':')[2], placementSha256: inn.placementContractSha256 })),
   ...villageTempleServices.map(temple => ({ ...temple, biome: temple.canonicalId.split(':')[2], placementSha256: temple.placementContractSha256, occupation: villageTempleRole(temple) }))];
 const natives = await Promise.all(reports.map(async path => {
@@ -27,6 +30,12 @@ const natives = await Promise.all(reports.map(async path => {
   assert.ok(saveUnchanged && row.state === 'native-placement', 'Not an accepted native placement: ' + path);
   const source = registered.find(candidate => candidate.canonicalId === row.canonicalId && candidate.sourceVersion === row.sourceVersion);
   assert.ok(source, 'Not a registered shop, inn or temple: ' + row.canonicalId);
+  if (source.occupation === 'baker') {
+    assert.ok(!pending && report.results.length === 1 && report.site.classification === 'village' &&
+      report.site.biome === source.biome && row.accepted.turns === 0 && row.accepted.pavedStageSha256 &&
+      row.accepted.publicApproachCourse?.contractSha256 === source.placementSha256,
+    'Expected the exact baker and its paved Village frontage');
+  }
   return { source, evidence: 'sha256:' + sha(bytes) + '#' + row.canonicalId };
 }));
 

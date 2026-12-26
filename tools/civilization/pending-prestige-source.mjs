@@ -232,6 +232,22 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
           requires:['prefab-receipt','two-installed-village-merchant-jobs','owner-review']},retainedRefusal:'requires-general-store-native-receiver'};
       }
     }
+    // Both recessed lanes and the oven-to-counter route must match the exact registered original.
+    if (category === 'bakery' && ordinaryClasses.includes('village')) {
+      const { villageBakeryForPlot } = await import('../../src/civilization/original-village-bakeries.mjs');
+      const source = villageBakeryForPlot({ canonicalId, sourceVersion, turns: 0 });
+      if (source) {
+        const { villageBakeryPlacement } = await import('./village-bakery-source.mjs');
+        const { createTradeFixtureContract } = await load('tools/building-pool/fixture-placement-contracts.mjs');
+        const placement = villageBakeryPlacement(blueprint, source, createTradeFixtureContract, createPlacementContract);
+        return { placement, readTransfer, report: { ...subject, category, biome, size, eligibleClasses, ordinaryClasses,
+          sourcePath: original.sourcePath, sourceBlob: original.sourceBlob, contractSha256: hash(placement),
+          dimensions: placement.dimensions, contacts: placement.foundations.length, entrances: placement.entrances, turns: 0,
+          state: 'source-bound-only', basis: 'registered-village-bakery',
+          requires: ['prefab-receipt', 'two-installed-village-bakery-jobs', 'owner-review'] },
+          retainedRefusal: 'requires-village-bakery-native-receiver' };
+      }
+    }
     // Exact registered small Village butchers. The stock trade constructor and stock butcher fixture choice own every
     // cell; this binds the source only. A real placement, workday and trade stay independent.
     if(category==='butcher'&&!fixture&&ordinaryClasses.includes('village')){

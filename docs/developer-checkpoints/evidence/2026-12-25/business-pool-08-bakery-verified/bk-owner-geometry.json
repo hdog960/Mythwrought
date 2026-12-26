@@ -1,0 +1,926 @@
+{
+  "schema": "bakery-detached-historical-pair-comparison.v1",
+  "tip": "704479d6ae7835c60230ecdabfa5a23255b45b3a",
+  "note": "Historical geometry only. No current queue snapshot, clearance, reservation or placement authority. Missing retained courses are unknown.",
+  "grantsPlacementAuthority": false,
+  "queueChecked": false,
+  "archivePath": "docs/developer-checkpoints/evidence/2026-12-25/prestige-owner-preflight/owners953.json",
+  "historicalRevision": 953,
+  "historicalArchiveSha256": "cc5683d7613c9c1b026019545bcd508506c68879eb175a02e64a155ac77e313b",
+  "historicalStats": {
+    "approvals": 512,
+    "reviews": 126,
+    "reviewSites": 252,
+    "activeClaims": 188,
+    "admitted": 252,
+    "active": 103,
+    "retainedCourses": 89
+  },
+  "sites": [
+    {
+      "tag": "dune",
+      "name": "Dunemillet Bent-Court Bakehouse",
+      "candidate": {
+        "owner": "r2:bakery:desert:small:02",
+        "version": "97a31b81ad8e3035c32a2eaa9ccf9f055001c342e00eda3caeb4edc4a2e9ef39",
+        "seed": 1518278573,
+        "site": "civ:surface-v1:1518278573:3:1",
+        "origin": [
+          2602,
+          10,
+          1193
+        ],
+        "turns": 0,
+        "dimensions": [
+          52,
+          10,
+          44
+        ],
+        "road": [
+          [
+            2611,
+            9,
+            1189
+          ],
+          [
+            2610,
+            9,
+            1189
+          ],
+          [
+            2609,
+            9,
+            1189
+          ],
+          [
+            2612,
+            10,
+            1189
+          ],
+          [
+            2608,
+            10,
+            1189
+          ]
+        ],
+        "placementSha256": "1846e2e1461d7579441df97178eb9ee2530f90d98de574e655fba2102fd6a11e",
+        "pavingSha256": "42d1eced58d20f1f2b0eea99dc1071c36b94cf6ea204839cbb9f9034359229ce",
+        "pairSha256": "f5bccf3bd396f7d3017a0f510c57f7b13f3e5d4705b887a9d2d6cd52772f11f1",
+        "reportSha256": "8aff808ff99bbec04342b498a74bd27d5901961b6ad79bcd84973c948f7f8a28",
+        "roadEvidence": "pavement-and-recorded-course"
+      },
+      "donorPath": "docs/developer-checkpoints/evidence/2026-12-25/claude-four-village-butchers/saffronhook-butcher-job-ready/site-1",
+      "donor": {
+        "owner": "r2:butcher:desert:medium:03",
+        "version": "1355842eddf18b83e085f36abad44b1a5da459a5680445d9ee70cf89659f2d71",
+        "seed": 1518278573,
+        "site": "civ:surface-v1:1518278573:3:1",
+        "origin": [
+          2616,
+          12,
+          1170
+        ],
+        "turns": 0,
+        "dimensions": [
+          61,
+          10,
+          43
+        ],
+        "road": [
+          [
+            2612,
+            9,
+            1178
+          ],
+          [
+            2612,
+            9,
+            1177
+          ],
+          [
+            2612,
+            9,
+            1176
+          ],
+          [
+            2612,
+            9,
+            1175
+          ]
+        ],
+        "placementSha256": "d12689975746388cd6c8e9afca388f023bb37580fae9f9a1a1643ffa3211aecc",
+        "pavingSha256": "9d8f90f5b8744c8109b8d51e23ec82bd88de68001cdeca46060ef68dfd62be5a",
+        "pairSha256": "fad0bf2033e251716cff76f1ef026d633e751d5d8ba1dd0d139333aa3d3c484a",
+        "reportSha256": "f7c73e06ca95e62775c571336b23364781f57fb0e32a865cd494bb9fe1cf28eb",
+        "roadEvidence": "pavement-only"
+      },
+      "donorComparison": {
+        "owner": "r2:butcher:desert:medium:03",
+        "version": "1355842eddf18b83e085f36abad44b1a5da459a5680445d9ee70cf89659f2d71",
+        "seed": 1518278573,
+        "origin": [
+          2616,
+          12,
+          1170
+        ],
+        "turns": 0,
+        "dimensions": [
+          61,
+          10,
+          43
+        ],
+        "pairSha256": "fad0bf2033e251716cff76f1ef026d633e751d5d8ba1dd0d139333aa3d3c484a",
+        "reasons": [
+          "plot-plot"
+        ],
+        "sharedXZ": [
+          38,
+          20
+        ],
+        "roadInRef": [],
+        "roadInCandidate": [],
+        "sharedRoad": []
+      },
+      "historical": [
+        {
+          "owner": "r2:butcher:desert:medium:03",
+          "version": "1355842eddf18b83e085f36abad44b1a5da459a5680445d9ee70cf89659f2d71",
+          "seed": 1518278573,
+          "origin": [
+            2616,
+            12,
+            1170
+          ],
+          "turns": 0,
+          "dimensions": [
+            61,
+            10,
+            43
+          ],
+          "pairSha256": "fad0bf2033e251716cff76f1ef026d633e751d5d8ba1dd0d139333aa3d3c484a",
+          "kind": "active",
+          "reasons": [
+            "plot-plot"
+          ],
+          "sharedXZ": [
+            38,
+            20
+          ],
+          "roadInRef": [],
+          "roadInCandidate": [],
+          "sharedRoad": []
+        }
+      ],
+      "withinBatch": []
+    },
+    {
+      "tag": "honey",
+      "name": "Honeybrook Lanterncourt Bakery",
+      "candidate": {
+        "owner": "r2:bakery:temperate:small:01",
+        "version": "a861d3d8298863f4ec5d67c445b04f8b138b7d98d3e1e2d518387bedb16fb8da",
+        "seed": 1417612859,
+        "site": "civ:surface-v1:1417612859:1:4",
+        "origin": [
+          987,
+          6,
+          3414
+        ],
+        "turns": 0,
+        "dimensions": [
+          39,
+          10,
+          35
+        ],
+        "road": [
+          [
+            983,
+            4,
+            3427
+          ],
+          [
+            983,
+            4,
+            3426
+          ],
+          [
+            983,
+            4,
+            3425
+          ],
+          [
+            983,
+            4,
+            3424
+          ],
+          [
+            983,
+            5,
+            3423
+          ]
+        ],
+        "placementSha256": "231c5523af9ab7cb3ce9735115ff9b87c2bde6e40b95a22c2c632f92201f9d8c",
+        "pavingSha256": "fd3fc40a26129894db942f0356d4d5e64a78647b3b7a042b6bfb86ce3abd7bec",
+        "pairSha256": "7b620fd9413498ae1981649167825e1d325e9dedccc065b35af3cdd2485714f1",
+        "reportSha256": "0770c5c7e6e13cb4e24eb05378b33d6b93cff8a3cc8fe67da7c3a7a11df8fdeb",
+        "roadEvidence": "pavement-only"
+      },
+      "donorPath": "docs/developer-checkpoints/evidence/2026-12-25/claude-four-village-butchers/willowknife-butcher-job-ready/site-1",
+      "donor": {
+        "owner": "r2:butcher:temperate:small:04",
+        "version": "69993ef196cc42f6f2673dbe9a819ce9b5119c9774ac6333a4426156aa11dca2",
+        "seed": 1417612859,
+        "site": "civ:surface-v1:1417612859:1:4",
+        "origin": [
+          988,
+          6,
+          3417
+        ],
+        "turns": 0,
+        "dimensions": [
+          39,
+          10,
+          45
+        ],
+        "road": [
+          [
+            997,
+            4,
+            3412
+          ],
+          [
+            998,
+            4,
+            3412
+          ],
+          [
+            999,
+            4,
+            3412
+          ],
+          [
+            1000,
+            4,
+            3412
+          ],
+          [
+            1001,
+            4,
+            3412
+          ],
+          [
+            1002,
+            4,
+            3412
+          ],
+          [
+            1003,
+            4,
+            3412
+          ]
+        ],
+        "placementSha256": "df0b64910272bbe66cfff19fbad1b38a2c3c06b8dd267f000f4f76ccff163140",
+        "pavingSha256": "48445b86578a3e417763e8a37c4a38d1f271b6af9dfc825016fb5688d6a57fc7",
+        "pairSha256": "71a6ff878182d732951a1b236222b258fae9c1fcde91161f998042d57a7c6664",
+        "reportSha256": "579ab662944f56e0b3d65f968cd48aeaa11f96fe1a4fa02831055b509e798f8f",
+        "roadEvidence": "pavement-only"
+      },
+      "donorComparison": {
+        "owner": "r2:butcher:temperate:small:04",
+        "version": "69993ef196cc42f6f2673dbe9a819ce9b5119c9774ac6333a4426156aa11dca2",
+        "seed": 1417612859,
+        "origin": [
+          988,
+          6,
+          3417
+        ],
+        "turns": 0,
+        "dimensions": [
+          39,
+          10,
+          45
+        ],
+        "pairSha256": "71a6ff878182d732951a1b236222b258fae9c1fcde91161f998042d57a7c6664",
+        "reasons": [
+          "plot-plot"
+        ],
+        "sharedXZ": [
+          38,
+          32
+        ],
+        "roadInRef": [],
+        "roadInCandidate": [],
+        "sharedRoad": []
+      },
+      "historical": [],
+      "withinBatch": []
+    },
+    {
+      "tag": "rime2",
+      "name": "Rimegrain Cross-Spine Bakery",
+      "candidate": {
+        "owner": "r2:bakery:snow:small:01",
+        "version": "3d1b6429fec3cc0257f264dd9ec17c4e4769067db3ea9c6960fe5b865c1893fe",
+        "seed": 1518278573,
+        "site": "civ:surface-v1:1518278573:3:3",
+        "origin": [
+          2781,
+          9,
+          2759
+        ],
+        "turns": 0,
+        "dimensions": [
+          53,
+          10,
+          44
+        ],
+        "road": [
+          [
+            2776,
+            7,
+            2770
+          ],
+          [
+            2775,
+            7,
+            2770
+          ],
+          [
+            2774,
+            8,
+            2770
+          ],
+          [
+            2777,
+            8,
+            2770
+          ],
+          [
+            2773,
+            9,
+            2770
+          ]
+        ],
+        "placementSha256": "ee04555de139bd06630610ec052fd6b96921ad7ed176bc17800d92a1fbf34b51",
+        "pavingSha256": "154e0b17ec7224a922c60ddeed7808d623055f48517a4280d2c0ac5c7e4f0d12",
+        "pairSha256": "cf76583177891a9dbb76f9194f784311aaaf8917a700334d6c173fdab6eff00b",
+        "reportSha256": "6dfba64f94d1f240897a92ad6efd922dfc1d4724e740917255387a3c4be64cb8",
+        "roadEvidence": "pavement-and-recorded-course"
+      },
+      "donorPath": "docs/developer-checkpoints/evidence/2026-12-25/claude-four-village-butchers/rimebarrow-butcher-job-ready/site-1",
+      "donor": {
+        "owner": "r2:butcher:snow:medium:03",
+        "version": "8996b217a9bedd13e1a619da035973271bd64f39c7fb16a2af498c6cd3811e36",
+        "seed": 1518278573,
+        "site": "civ:surface-v1:1518278573:3:3",
+        "origin": [
+          2739,
+          9,
+          2785
+        ],
+        "turns": 0,
+        "dimensions": [
+          35,
+          13,
+          37
+        ],
+        "road": [
+          [
+            2762,
+            7,
+            2780
+          ],
+          [
+            2763,
+            7,
+            2780
+          ],
+          [
+            2763,
+            8,
+            2779
+          ],
+          [
+            2764,
+            8,
+            2779
+          ],
+          [
+            2765,
+            9,
+            2779
+          ],
+          [
+            2766,
+            9,
+            2779
+          ],
+          [
+            2767,
+            9,
+            2779
+          ],
+          [
+            2768,
+            9,
+            2779
+          ],
+          [
+            2768,
+            8,
+            2780
+          ]
+        ],
+        "placementSha256": "2eab15d315194521d9155097db6a49f52f78dcd6259fafecc958808c7693c354",
+        "pavingSha256": "e4fd0ef31488b0fc39da57d3cb155fbb17d270b3e671e945accb0f8b31bc8cbf",
+        "pairSha256": "ba42dd28f7e3cdf4f86d2c80c4d7d9abd2e32da31a8e5c167848324f86e21143",
+        "reportSha256": "fab7f70c6546a0bbcf6a95d9338e96f304ae3e9e31a53b3da5a7d8b732d28100",
+        "roadEvidence": "pavement-only"
+      },
+      "donorComparison": {
+        "owner": "r2:butcher:snow:medium:03",
+        "version": "8996b217a9bedd13e1a619da035973271bd64f39c7fb16a2af498c6cd3811e36",
+        "seed": 1518278573,
+        "origin": [
+          2739,
+          9,
+          2785
+        ],
+        "turns": 0,
+        "dimensions": [
+          35,
+          13,
+          37
+        ],
+        "pairSha256": "ba42dd28f7e3cdf4f86d2c80c4d7d9abd2e32da31a8e5c167848324f86e21143",
+        "reasons": [],
+        "sharedXZ": null,
+        "roadInRef": [],
+        "roadInCandidate": [],
+        "sharedRoad": []
+      },
+      "historical": [],
+      "withinBatch": []
+    },
+    {
+      "tag": "frost2",
+      "name": "Frostloaf Lantern Hearth",
+      "candidate": {
+        "owner": "r2:bakery:snow:medium:02",
+        "version": "f44471ac5d2094f189c85713af993d55587302f2b9484e639f35ce560057eb86",
+        "seed": 1417612859,
+        "site": "civ:surface-v1:1417612859:4:0",
+        "origin": [
+          3451,
+          11,
+          350
+        ],
+        "turns": 0,
+        "dimensions": [
+          60,
+          10,
+          52
+        ],
+        "road": [
+          [
+            3462,
+            9,
+            346
+          ],
+          [
+            3461,
+            9,
+            346
+          ],
+          [
+            3464,
+            11,
+            346
+          ],
+          [
+            3463,
+            10,
+            346
+          ],
+          [
+            3460,
+            10,
+            346
+          ]
+        ],
+        "placementSha256": "8b4a50b173714b5680b0b3450bb40ee4812b0ab79c40b2a2dc08c077e4ac00d0",
+        "pavingSha256": "c9c5d48e9a124b03d588a41ba76bb45ed6dd1fb6fe07294460835c1195d6d189",
+        "pairSha256": "766b85d59662e6c8882fb8ffeca3837f0819af7f0a3585b25ee490d2aabeacff",
+        "reportSha256": "5d8d80693a3cd386d8c0d62ed6706a6d6ca1aa6bf4b4d644b3c2d217c1b53d64",
+        "roadEvidence": "pavement-and-recorded-course"
+      },
+      "donorPath": "docs/developer-checkpoints/evidence/2026-12-25/whiteiron-butcher-job-ready",
+      "donor": {
+        "owner": "r2:butcher:snow:small:01",
+        "version": "a6d7e9373144bf6dcb0c8f49275ebf2dfbdb8406c6bc3d0cc9b752020af0f4e5",
+        "seed": 1417612859,
+        "site": "civ:surface-v1:1417612859:4:0",
+        "origin": [
+          3550,
+          7,
+          252
+        ],
+        "turns": 0,
+        "dimensions": [
+          23,
+          13,
+          21
+        ],
+        "road": [
+          [
+            3560,
+            4,
+            247
+          ],
+          [
+            3559,
+            4,
+            247
+          ],
+          [
+            3558,
+            5,
+            247
+          ],
+          [
+            3557,
+            5,
+            247
+          ],
+          [
+            3556,
+            5,
+            247
+          ]
+        ],
+        "placementSha256": "335a2e013121d079a39d51f0d550a1955dec2d8e93458efeb9c19a027cb624c8",
+        "pavingSha256": "fb31db2b6dd31e99a6e90e38a367c158a56f39fb72cd2e7a89ba11a76810dd0f",
+        "pairSha256": "e5a791351a777122d302129b989555a520ec749a54ef9182600c3842f0fb8d9c",
+        "reportSha256": "4c5eaf6cbf570ca698540315472b654c062ea9f465f296711c31f058b1613545",
+        "roadEvidence": "pavement-only"
+      },
+      "donorComparison": {
+        "owner": "r2:butcher:snow:small:01",
+        "version": "a6d7e9373144bf6dcb0c8f49275ebf2dfbdb8406c6bc3d0cc9b752020af0f4e5",
+        "seed": 1417612859,
+        "origin": [
+          3550,
+          7,
+          252
+        ],
+        "turns": 0,
+        "dimensions": [
+          23,
+          13,
+          21
+        ],
+        "pairSha256": "e5a791351a777122d302129b989555a520ec749a54ef9182600c3842f0fb8d9c",
+        "reasons": [],
+        "sharedXZ": null,
+        "roadInRef": [],
+        "roadInCandidate": [],
+        "sharedRoad": []
+      },
+      "historical": [],
+      "withinBatch": []
+    },
+    {
+      "tag": "saff",
+      "name": "Saffronflint Sun-Court Bakehouse",
+      "candidate": {
+        "owner": "r2:bakery:desert:small:03",
+        "version": "681a8d5f2495d9c84a956cf582fc5598c72dba445c89689df12485c74f86a8ba",
+        "seed": 1417612859,
+        "site": "civ:surface-v1:1417612859:1:5",
+        "origin": [
+          1193,
+          11,
+          4268
+        ],
+        "turns": 0,
+        "dimensions": [
+          49,
+          10,
+          45
+        ],
+        "road": [
+          [
+            1212,
+            7,
+            4262
+          ],
+          [
+            1212,
+            7,
+            4261
+          ],
+          [
+            1212,
+            7,
+            4260
+          ],
+          [
+            1212,
+            7,
+            4259
+          ]
+        ],
+        "placementSha256": "8ad2ac1655bd2dc3106465b6b7aa65f523bfb10fcfe61362c545cc7dadf52a7d",
+        "pavingSha256": "0ae7c95d8101d6f4239141051fc5ed8535b164ff03f5f6f6ca064c6a7b429a84",
+        "pairSha256": "1929a2bdffad4ecfcb1b69e7fd4172a7d3b02802fe64fca6e2af743a83666636",
+        "reportSha256": "d945d54b7a353e679f3f41774ff1fdce2fa4d00a8de7e060b5dceb3dfe34e27a",
+        "roadEvidence": "pavement-only"
+      },
+      "donorPath": "docs/developer-checkpoints/evidence/2026-12-25/khasim-butcher-job-ready",
+      "donor": {
+        "owner": "r2:butcher:desert:small:02",
+        "version": "3124acd2086aab791731c5d5688a6f8effe132609c029492cdc211dd40c4e3c3",
+        "seed": 1417612859,
+        "site": "civ:surface-v1:1417612859:1:5",
+        "origin": [
+          1193,
+          11,
+          4277
+        ],
+        "turns": 0,
+        "dimensions": [
+          31,
+          15,
+          32
+        ],
+        "road": [
+          [
+            1208,
+            8,
+            4271
+          ],
+          [
+            1208,
+            8,
+            4270
+          ],
+          [
+            1208,
+            8,
+            4269
+          ],
+          [
+            1208,
+            8,
+            4268
+          ],
+          [
+            1208,
+            8,
+            4267
+          ]
+        ],
+        "placementSha256": "71ee18acf8aa4b5121ba49a2efc7287e63c4c0bc6ff42104ed3bde7c90af7536",
+        "pavingSha256": "6cc8e05abf02865e8df41e921fd1d3d6fcfbde217ff71fbf2648d8c0b82a567b",
+        "pairSha256": "f42405936f9e2da872b3b4efc9c30f4e32d1d5ad2e8054e708f8ae5b01ec2d60",
+        "reportSha256": "5bba58236897a227f6d13f7346cf4378840000ec827f4a2e6bc0814f8a34d9ea",
+        "roadEvidence": "pavement-only"
+      },
+      "donorComparison": {
+        "owner": "r2:butcher:desert:small:02",
+        "version": "3124acd2086aab791731c5d5688a6f8effe132609c029492cdc211dd40c4e3c3",
+        "seed": 1417612859,
+        "origin": [
+          1193,
+          11,
+          4277
+        ],
+        "turns": 0,
+        "dimensions": [
+          31,
+          15,
+          32
+        ],
+        "pairSha256": "f42405936f9e2da872b3b4efc9c30f4e32d1d5ad2e8054e708f8ae5b01ec2d60",
+        "reasons": [
+          "plot-plot",
+          "plot-road"
+        ],
+        "sharedXZ": [
+          31,
+          32
+        ],
+        "roadInRef": [],
+        "roadInCandidate": [
+          [
+            1208,
+            8,
+            4271
+          ],
+          [
+            1208,
+            8,
+            4270
+          ],
+          [
+            1208,
+            8,
+            4269
+          ],
+          [
+            1208,
+            8,
+            4268
+          ]
+        ],
+        "sharedRoad": []
+      },
+      "historical": [
+        {
+          "owner": "r4:guildhall:desert:medium:02",
+          "version": "0009eab9b94ba7fe9a05b981bd9c401786278d861fb1e16ff77372b4730469b7",
+          "seed": 1417612859,
+          "origin": [
+            1196,
+            10,
+            4269
+          ],
+          "turns": 0,
+          "dimensions": [
+            48,
+            12,
+            44
+          ],
+          "pairSha256": "febcfe16a66ef54a0edec2bab83048037ef641e27d5d997a965bf677a9b24a2e",
+          "kind": "active",
+          "reasons": [
+            "plot-plot"
+          ],
+          "sharedXZ": [
+            46,
+            44
+          ],
+          "roadInRef": [],
+          "roadInCandidate": [],
+          "sharedRoad": []
+        },
+        {
+          "owner": "r4:guildhall:desert:small:02",
+          "version": "5b8db3493f9853d6a7584c0f622909e9fc39a25bc8b753286779c8ea3f06704c",
+          "seed": 1417612859,
+          "origin": [
+            1207,
+            10,
+            4278
+          ],
+          "turns": 0,
+          "dimensions": [
+            35,
+            12,
+            34
+          ],
+          "pairSha256": "2f93d2fd024fef4c7135327d08da7f14935011d4aabe1c944189d762f8967741",
+          "kind": "active",
+          "reasons": [
+            "plot-plot",
+            "plot-road"
+          ],
+          "sharedXZ": [
+            35,
+            34
+          ],
+          "roadInRef": [],
+          "roadInCandidate": [
+            [
+              1224,
+              7,
+              4275
+            ],
+            [
+              1224,
+              7,
+              4274
+            ],
+            [
+              1224,
+              7,
+              4273
+            ],
+            [
+              1224,
+              7,
+              4272
+            ],
+            [
+              1224,
+              7,
+              4271
+            ]
+          ],
+          "sharedRoad": []
+        },
+        {
+          "owner": "r2:bank:desert:small:01",
+          "version": "ddc86b978739be49dcf5afc191ef807f571944aea49b7136734ecb61cdb1dd5a",
+          "seed": 1417612859,
+          "origin": [
+            1192,
+            11,
+            4276
+          ],
+          "turns": 0,
+          "dimensions": [
+            49,
+            8,
+            43
+          ],
+          "pairSha256": "c95f630a88c602299347ff1ced20087f0570257e07caed828027c5f5f2414592",
+          "kind": "admitted",
+          "reasons": [
+            "plot-plot",
+            "plot-road"
+          ],
+          "sharedXZ": [
+            48,
+            37
+          ],
+          "roadInRef": [],
+          "roadInCandidate": [
+            [
+              1207,
+              8,
+              4271
+            ],
+            [
+              1207,
+              8,
+              4270
+            ],
+            [
+              1207,
+              8,
+              4269
+            ],
+            [
+              1207,
+              8,
+              4268
+            ]
+          ],
+          "sharedRoad": []
+        },
+        {
+          "owner": "r2:butcher:desert:small:02",
+          "version": "3124acd2086aab791731c5d5688a6f8effe132609c029492cdc211dd40c4e3c3",
+          "seed": 1417612859,
+          "origin": [
+            1193,
+            11,
+            4277
+          ],
+          "turns": 0,
+          "dimensions": [
+            31,
+            15,
+            32
+          ],
+          "pairSha256": "f42405936f9e2da872b3b4efc9c30f4e32d1d5ad2e8054e708f8ae5b01ec2d60",
+          "kind": "active",
+          "reasons": [
+            "plot-plot",
+            "plot-road"
+          ],
+          "sharedXZ": [
+            31,
+            32
+          ],
+          "roadInRef": [],
+          "roadInCandidate": [
+            [
+              1208,
+              8,
+              4271
+            ],
+            [
+              1208,
+              8,
+              4270
+            ],
+            [
+              1208,
+              8,
+              4269
+            ],
+            [
+              1208,
+              8,
+              4268
+            ]
+          ],
+          "sharedRoad": []
+        }
+      ],
+      "withinBatch": []
+    }
+  ]
+}

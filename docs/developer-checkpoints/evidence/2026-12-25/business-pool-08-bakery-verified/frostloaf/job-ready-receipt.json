@@ -1,0 +1,161 @@
+{
+  "schema": "mythwrought.verified-village-bakery-job-site.v1",
+  "verifiedFunctional": true,
+  "installedFunctional": true,
+  "candidateOnly": true,
+  "admitted": false,
+  "cataloged": false,
+  "independentPixelCredit": false,
+  "source": "r2:bakery:snow:medium:02",
+  "version": "f44471ac5d2094f189c85713af993d55587302f2b9484e639f35ce560057eb86",
+  "contract": "e73e672920b02f17fe720961c1b27b23faee52129944a7cd07480e99b1e10cfa",
+  "placementContractSha256": "e73e672920b02f17fe720961c1b27b23faee52129944a7cd07480e99b1e10cfa",
+  "building": "Frostloaf Lantern Hearth",
+  "occupation": "baker",
+  "worker": "civ:surface-v1:1417612859:4:0:frostloaf:baker",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:4:0",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:bakery:snow:medium:02",
+    "sourceVersion": "f44471ac5d2094f189c85713af993d55587302f2b9484e639f35ce560057eb86",
+    "origin": [
+      3451,
+      11,
+      350
+    ],
+    "turns": 0
+  },
+  "name": "Pinewick",
+  "origin": [
+    3451,
+    11,
+    350
+  ],
+  "fixtures": [
+    {
+      "asset": "pack5:087",
+      "at": [
+        18,
+        2,
+        10
+      ],
+      "orientation": 0,
+      "variant": "stepped-market-tray"
+    },
+    {
+      "asset": "pack5:086",
+      "at": [
+        11,
+        2,
+        13
+      ],
+      "orientation": 3,
+      "variant": "ledger-service"
+    },
+    {
+      "asset": "pack5:090",
+      "at": [
+        39,
+        2,
+        20
+      ],
+      "orientation": 0,
+      "variant": "ashstone-bake-oven"
+    },
+    {
+      "at": [
+        48,
+        2,
+        24
+      ],
+      "numericId": 172,
+      "orientation": 0
+    },
+    {
+      "at": [
+        48,
+        2,
+        40
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        10,
+        2,
+        41
+      ],
+      "numericId": 172,
+      "orientation": 0
+    },
+    {
+      "at": [
+        34,
+        2,
+        43
+      ],
+      "numericId": 170,
+      "orientation": 0
+    }
+  ],
+  "stockPolicyRevision": "adventure:ad6:frostloaf-bread-workday-v1",
+  "itemId": "artifice:material:bread",
+  "itemName": "Bread",
+  "prices": {
+    "buy": 120,
+    "sell": 80
+  },
+  "capacity": 8,
+  "account": {
+    "wallet": 840,
+    "funds": 1160,
+    "stock": 1,
+    "revision": 5,
+    "lastSupplyCycle": 2
+  },
+  "inventory": {
+    "artifice:material:bread": 1
+  },
+  "cycles": {
+    "first": 1,
+    "next": 2
+  },
+  "reportSha256": "d471605dd6ef66a15398f9ced0a0fc9414a9af005c721c567a72ad2f7a707306",
+  "nativeReportSha256": "5d8d80693a3cd386d8c0d62ed6706a6d6ca1aa6bf4b4d644b3c2d217c1b53d64",
+  "nativePairSha256": "766b85d59662e6c8882fb8ffeca3837f0819af7f0a3585b25ee490d2aabeacff",
+  "pairSha256": "766b85d59662e6c8882fb8ffeca3837f0819af7f0a3585b25ee490d2aabeacff",
+  "manifestSha256": "1bffc60e89bd1ccc02832f01ae7e6d5f3d77703293a9f362a5f87a2fabfc6691",
+  "ledgerSha256": "7e98db864991e364c4bb5c17781db4649864c10543194c545790ec88cc6c6380",
+  "workdaySha256": "e4064550ae02c616592729e9b46d669f2d89aeecfd73944ca3d2fc8b32194fe4",
+  "pins": {
+    "native": "5d8d80693a3cd386d8c0d62ed6706a6d6ca1aa6bf4b4d644b3c2d217c1b53d64",
+    "pair": "766b85d59662e6c8882fb8ffeca3837f0819af7f0a3585b25ee490d2aabeacff",
+    "manifest": "1bffc60e89bd1ccc02832f01ae7e6d5f3d77703293a9f362a5f87a2fabfc6691",
+    "report": "d471605dd6ef66a15398f9ced0a0fc9414a9af005c721c567a72ad2f7a707306",
+    "ledger": "7e98db864991e364c4bb5c17781db4649864c10543194c545790ec88cc6c6380",
+    "workday": "e4064550ae02c616592729e9b46d669f2d89aeecfd73944ca3d2fc8b32194fe4",
+    "coldLedger": "7e98db864991e364c4bb5c17781db4649864c10543194c545790ec88cc6c6380",
+    "coldWorkday": "e4064550ae02c616592729e9b46d669f2d89aeecfd73944ca3d2fc8b32194fe4",
+    "visitAudit": "c6ff2c100fd4bf47e87d11808a7d051fdf0debeb12333a2801c935ff34b9dac3",
+    "runner": "da1cba6978a25c7db95882e0e892a2850560aaf0943daf2aa2ab549700943646",
+    "counter": "052cbbcc9c88aef6e2f4609710874c09a10e92e6a00bf09c98c73f04fdaf6e2e",
+    "coldCounter": "2c833823040e8007deeb19ca59590713d653c8fe0b109e18c1c79270950623b5"
+  },
+  "screenshots": {
+    "front.png": "e225152be528a25ae3cb3b87ccdd6f559f57a8cc5162bb3bc0f358603f51c5f3",
+    "counter.png": "052cbbcc9c88aef6e2f4609710874c09a10e92e6a00bf09c98c73f04fdaf6e2e",
+    "buy-quote.png": "5c3bdeb6df69f0d813ac9063ae7f12ac3aa2a45db0b712afd42a914651ac3ac4",
+    "sell-quote.png": "14663122be9163fc5e3fc0dc0c80acd940c2b16119214f9489c266bac6d02ee1",
+    "trade.png": "f89d98212c716a6df408030da47db7104f8b692d241b94f2297f600ae53d5096",
+    "restocked.png": "5a1c6e0ed9e1fc40701adf62b8c12fd8ab0f248db4571b82eeb95bb54ddc1a13",
+    "saved.png": "3b2b51be8a3117f72e25fb2d536d532d802ee8cd36106ad997758f4cf5421fee",
+    "cold-counter.png": "2c833823040e8007deeb19ca59590713d653c8fe0b109e18c1c79270950623b5"
+  },
+  "wallSeconds": 1795.9,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2
+}

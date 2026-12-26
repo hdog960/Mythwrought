@@ -192,12 +192,16 @@ export function planSharedMerchantRestock({ terms, account, pending, request, pr
   if (production && cycle > lastDeliveryCycle(production)) return null;
   const priorCycle = account.lastSupplyCycle ?? 0;
   const quantity = merchantRestockQuantity(terms, account.stock, priorCycle, cycle);
-  if (quantity <= 0) return null;
+  // Advance the baker's observed workday even on a full shelf. A later purchase
+  // cannot make a previously capped lot available again on the same day.
+  const capped = production?.recurringLot === true && quantity === 0 &&
+    account.stock === terms.stockCapacity && terms.stockCapacity === production.capacity;
+  if (quantity <= 0 && !capped) return null;
   const recipe = production?.crafting;
   return { claim, account: { ...account, stock: account.stock + quantity,
     revision: account.revision + 1, lastSupplyCycle: cycle },
     outcome: JSON.stringify({ kind: 'adventure-merchant-restock', merchantId: terms.merchantId,
-      itemId: terms.itemId, cycle, quantity, ...(recipe && { recipeId: recipe.id,
+      itemId: terms.itemId, cycle, quantity, ...(capped && { capped: true }), ...(recipe && { recipeId: recipe.id,
         consumed: recipe.ingredients.map(({ itemId, quantity }) => ({ itemId, quantity: quantity * (cycle - priorCycle) })) }) }) };
 }
 

@@ -1,5 +1,6 @@
 import { arcaneWares } from './original-arcane-retail.mjs';
 import { findHarvestItem } from '../age-of-harvest/item-catalog.mjs';
+import { villageBakeries } from './original-village-bakeries.mjs';
 import { fourWindsEastWinterwearStall, fourWindsEastWoolStall, fourWindsWestCoalStall, fourWindsWestFishStall,
   sunbarterWesternProduceStall, switchbackCliffOreStall, switchbackCliffWoolStall,
   switchbackMountainProvisionsStall } from './market-stall-identity.mjs';
@@ -103,6 +104,11 @@ export const reviewedButcherWares = Object.freeze([['r2:butcher:temperate:small:
 ].map(([canonicalId, key]) => Object.freeze({ canonicalId, policy: 'adventure:ad6:' + key + '-workday-v1', item: saltedProvisions,
   capacity: 8 })));
 
+// Bread is shared inventory. Each exact baker has independent stock and workday receipts.
+const bread = Object.freeze({ id: 'artifice:material:bread', name: 'Bread', stackMax: 16 });
+export const villageBakeryWares = Object.freeze(villageBakeries.map(({ canonicalId, stockPolicyRevision }) =>
+  Object.freeze({ canonicalId, policy: stockPolicyRevision, item: bread, capacity: 8, recurringLot: true })));
+
 // Each original shop or stall owns its workday stock. Both bookshops have travel shelves.
 export const originalShopWares = Object.freeze([
   Object.freeze({ canonicalId: 'r2:bookshop:desert:medium:04', policy: 'adventure:ad6:ochreprint-workday-v1',
@@ -134,4 +140,5 @@ export const originalShopWares = Object.freeze([
   ...villageButcherWares,
   ...reviewedButcherWares,
   ...arcaneWares,
+  ...villageBakeryWares,
 ]);
