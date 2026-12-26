@@ -1,0 +1,32 @@
+{
+  "agent": "Gizmo",
+  "id": "r3:watchtower:temperate:medium:2",
+  "sourceVersion": "d22b16e0e97aacb238603ac78c67e963f35a8cfc37fe96471252b502cc9f284a",
+  "decision": {
+    "id": "r3:watchtower:temperate:medium:2",
+    "post": "base",
+    "lookout": "lookout",
+    "role": "watchtower-lookout",
+    "classification": "town",
+    "next": "native-then-installed"
+  },
+  "accepted": true,
+  "actualSourceRouteStops": 48,
+  "elapsedMs": 8732,
+  "telemetry": {
+    "initial": {
+      "freeVramMiB": 16125,
+      "gpuPct": 0,
+      "tempC": 52,
+      "freeRamMiB": 5160
+    },
+    "peaks": {
+      "minFreeRam": 3869,
+      "minFreeVram": 9964,
+      "maxTemp": 56
+    }
+  },
+  "model": "mythwrought-local-qwen:9b-16k",
+  "jobReady": false,
+  "authority": false
+}
