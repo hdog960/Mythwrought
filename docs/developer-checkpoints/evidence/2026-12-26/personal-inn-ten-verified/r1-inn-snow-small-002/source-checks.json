@@ -1,0 +1,122 @@
+{
+  "id": "r1:inn:snow:small:002",
+  "version": "3a3048cd5724b2f296f7ab241fdc6235ec1174941e7ec9e0d996cbbfb605e082",
+  "title": "Snowdrop Hearthstone Inn",
+  "sourcePath": "src/building-pool/roadmap-1a/m3-hospitality-wave1.mjs",
+  "sourceBlob": "55bc68021d879fba6f5926ef5f4513005f83037d",
+  "builder": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "tree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "dimensions": [
+    36,
+    12,
+    33
+  ],
+  "placement": "d157b80f975442a88f357e7b315d6e63c117a7f91cdb7d0edb53faca3090f8a4",
+  "openingsSha256": "0f635a748561b6880b9e7c9b9f8e1a92505d9c1d0b0c98456ff7479f94e199b0",
+  "portalsSha256": "73e3b41db089440f572c5ab57edc03b5e5b6cbdfb19ca0292939fd1d52300a6e",
+  "sconceOriginal": [
+    19,
+    1,
+    5
+  ],
+  "sconceIndex": 1548,
+  "native": {
+    "fixture": {
+      "at": [
+        19,
+        3,
+        2
+      ],
+      "asset": "pack4:064",
+      "orientation": 2,
+      "numericId": 177
+    },
+    "publicCell": [
+      19,
+      1,
+      4
+    ],
+    "route": [
+      [
+        20,
+        1,
+        3
+      ],
+      [
+        19,
+        1,
+        3
+      ]
+    ],
+    "floor": 4,
+    "verifiedMovementTicks": [
+      32,
+      32
+    ],
+    "liveCoverage": true
+  },
+  "access": {
+    "walkableCellsChecked": 604,
+    "doorPairsChecked": 5
+  },
+  "rooms": [
+    {
+      "id": "west-guest-room",
+      "label": "West guest room",
+      "bed": [
+        7,
+        1,
+        5
+      ],
+      "stance": [
+        6.5,
+        1,
+        5.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+    },
+    {
+      "id": "east-guest-room",
+      "label": "East guest room",
+      "bed": [
+        29,
+        1,
+        5
+      ],
+      "stance": [
+        28.5,
+        1,
+        5.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+    },
+    {
+      "id": "family-guest-suite",
+      "label": "Family guest suite",
+      "bed": [
+        22,
+        1,
+        26
+      ],
+      "stance": [
+        21.5,
+        1,
+        26.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+    }
+  ],
+  "tariff": 120,
+  "currency": "adventure:coin",
+  "refusals": [
+    "missing lamp",
+    "duplicate lamp",
+    "ambiguous entry",
+    "non-inn",
+    "missing backing",
+    "wrong version"
+  ]
+}

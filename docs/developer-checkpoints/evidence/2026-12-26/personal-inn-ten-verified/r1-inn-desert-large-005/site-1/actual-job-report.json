@@ -1,0 +1,1497 @@
+{
+ "scope": {
+  "site": "civ:surface-v1:1417612859:1:-7",
+  "seed": 1417612859,
+  "generator": "mythwrought-world-ascension-v120"
+ },
+ "plot": {
+  "canonicalId": "r1:inn:desert:large:005",
+  "sourceVersion": "7c5f4d66736890b70dea0dc3c780ae3ea9c011c2ea3b8c60ac15cb5702c42ed6",
+  "origin": [
+   1176,
+   10,
+   -5071
+  ],
+  "turns": 0
+ },
+ "source": "r1:inn:desert:large:005",
+ "sourceVersion": "7c5f4d66736890b70dea0dc3c780ae3ea9c011c2ea3b8c60ac15cb5702c42ed6",
+ "pairSha256": "8e7896f23bdb2cd92864aa32f8c4f616f8719cf7af895b165c501bcb223a2c4e",
+ "manifestSha256": "020e39379a1d72c936741cc3712318d09fdcafe51a7da154b462463499c14f48",
+ "nativeSha256": "e29e7a788ffb2a48367c5940a62e80e8132ab4ebc7258406a677bae887a25d04",
+ "native": {
+  "workers": [
+   {
+    "contract": {
+     "key": "sunveil",
+     "canonicalId": "r1:inn:desert:large:005",
+     "sourceVersion": "7c5f4d66736890b70dea0dc3c780ae3ea9c011c2ea3b8c60ac15cb5702c42ed6",
+     "turns": 0,
+     "settlement": "town",
+     "placementContractSha256": "6abeca93d6be39eacaa17cf2b462b508c5fcc2d343c0a17869dfd1e7c761920d",
+     "extents": {
+      "x": 60,
+      "z": 52
+     },
+     "label": "Sunveil Windcourt Caravanserai",
+     "building": "Sunveil Windcourt Caravanserai",
+     "displayName": "Sunveil Innkeeper",
+     "occupation": "innkeeper",
+     "floor": 3,
+     "publicCell": [
+      25,
+      1,
+      5
+     ],
+     "route": [
+      [
+       26,
+       1,
+       7
+      ],
+      [
+       25,
+       1,
+       7
+      ]
+     ],
+     "publicShift": 0,
+     "fixture": {
+      "at": [
+       25,
+       1,
+       6
+      ],
+      "asset": "pack4:059",
+      "orientation": 0,
+      "numericId": 172
+     },
+     "rooms": [
+      {
+       "id": "west-quiet-bunks",
+       "label": "West quiet bunks",
+       "bed": [
+        7,
+        1,
+        36
+       ],
+       "stance": [
+        6.5,
+        1,
+        36.5
+       ],
+       "variant": "wanderer-quilt",
+       "rotation": 0,
+       "extraBeds": [
+        {
+         "bed": [
+          13,
+          1,
+          36
+         ],
+         "stance": [
+          12.5,
+          1,
+          36.5
+         ],
+         "variant": "wanderer-quilt",
+         "rotation": 0
+        }
+       ]
+      },
+      {
+       "id": "south-traveler-suites",
+       "label": "South traveler suites",
+       "bed": [
+        25,
+        1,
+        46
+       ],
+       "stance": [
+        24.5,
+        1,
+        46.5
+       ],
+       "variant": "wanderer-quilt",
+       "rotation": 0,
+       "extraBeds": [
+        {
+         "bed": [
+          32,
+          1,
+          46
+         ],
+         "stance": [
+          31.5,
+          1,
+          46.5
+         ],
+         "variant": "wanderer-quilt",
+         "rotation": 0
+        }
+       ]
+      },
+      {
+       "id": "eastern-evening-bunks",
+       "label": "Eastern evening bunks",
+       "bed": [
+        45,
+        1,
+        47
+       ],
+       "stance": [
+        44.5,
+        1,
+        47.5
+       ],
+       "variant": "wanderer-quilt",
+       "rotation": 0
+      }
+     ],
+     "intents": {
+      "travel": [
+       "walk-to-guest-reception",
+       "walk-to-arrival-hall"
+      ],
+      "rest": [
+       "staff-guest-reception",
+       "attend-arrival-hall"
+      ]
+     }
+    },
+    "route": [
+     [
+      1202.5,
+      11,
+      -5063.5
+     ],
+     [
+      1201.5,
+      11,
+      -5063.5
+     ]
+    ],
+    "publicCell": [
+     1201,
+     11,
+     -5066
+    ]
+   }
+  ],
+  "rooms": {
+   "policy": {
+    "currencyRef": "adventure:coin",
+    "revision": "civ:lodging:v1",
+    "tariff": 120,
+    "bedAsset": "pack5:082",
+    "key": "sunveil",
+    "canonicalId": "r1:inn:desert:large:005",
+    "sourceVersion": "7c5f4d66736890b70dea0dc3c780ae3ea9c011c2ea3b8c60ac15cb5702c42ed6",
+    "turns": 0,
+    "settlement": "town",
+    "placementContractSha256": "6abeca93d6be39eacaa17cf2b462b508c5fcc2d343c0a17869dfd1e7c761920d",
+    "extents": {
+     "x": 60,
+     "z": 52
+    },
+    "label": "Sunveil Windcourt Caravanserai",
+    "building": "Sunveil Windcourt Caravanserai",
+    "displayName": "Sunveil Innkeeper",
+    "occupation": "innkeeper",
+    "floor": 3,
+    "publicCell": [
+     25,
+     1,
+     5
+    ],
+    "route": [
+     [
+      26,
+      1,
+      7
+     ],
+     [
+      25,
+      1,
+      7
+     ]
+    ],
+    "publicShift": 0,
+    "fixture": {
+     "at": [
+      25,
+      1,
+      6
+     ],
+     "asset": "pack4:059",
+     "orientation": 0,
+     "numericId": 172
+    },
+    "rooms": [
+     {
+      "id": "west-quiet-bunks",
+      "label": "West quiet bunks",
+      "bed": [
+       7,
+       1,
+       36
+      ],
+      "stance": [
+       6.5,
+       1,
+       36.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0,
+      "extraBeds": [
+       {
+        "bed": [
+         13,
+         1,
+         36
+        ],
+        "stance": [
+         12.5,
+         1,
+         36.5
+        ],
+        "variant": "wanderer-quilt",
+        "rotation": 0
+       }
+      ]
+     },
+     {
+      "id": "south-traveler-suites",
+      "label": "South traveler suites",
+      "bed": [
+       25,
+       1,
+       46
+      ],
+      "stance": [
+       24.5,
+       1,
+       46.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0,
+      "extraBeds": [
+       {
+        "bed": [
+         32,
+         1,
+         46
+        ],
+        "stance": [
+         31.5,
+         1,
+         46.5
+        ],
+        "variant": "wanderer-quilt",
+        "rotation": 0
+       }
+      ]
+     },
+     {
+      "id": "eastern-evening-bunks",
+      "label": "Eastern evening bunks",
+      "bed": [
+       45,
+       1,
+       47
+      ],
+      "stance": [
+       44.5,
+       1,
+       47.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+     }
+    ],
+    "intents": {
+     "travel": [
+      "walk-to-guest-reception",
+      "walk-to-arrival-hall"
+     ],
+     "rest": [
+      "staff-guest-reception",
+      "attend-arrival-hall"
+     ]
+    }
+   },
+   "rooms": [
+    {
+     "id": "west-quiet-bunks",
+     "label": "West quiet bunks",
+     "bed": [
+      1183,
+      11,
+      -5035
+     ],
+     "stance": [
+      1182.5,
+      11,
+      -5034.5
+     ],
+     "variant": "wanderer-quilt",
+     "rotation": 0,
+     "extraBeds": [
+      {
+       "bed": [
+        1189,
+        11,
+        -5035
+       ],
+       "stance": [
+        1188.5,
+        11,
+        -5034.5
+       ],
+       "variant": "wanderer-quilt",
+       "rotation": 0
+      }
+     ]
+    },
+    {
+     "id": "south-traveler-suites",
+     "label": "South traveler suites",
+     "bed": [
+      1201,
+      11,
+      -5025
+     ],
+     "stance": [
+      1200.5,
+      11,
+      -5024.5
+     ],
+     "variant": "wanderer-quilt",
+     "rotation": 0,
+     "extraBeds": [
+      {
+       "bed": [
+        1208,
+        11,
+        -5025
+       ],
+       "stance": [
+        1207.5,
+        11,
+        -5024.5
+       ],
+       "variant": "wanderer-quilt",
+       "rotation": 0
+      }
+     ]
+    },
+    {
+     "id": "eastern-evening-bunks",
+     "label": "Eastern evening bunks",
+     "bed": [
+      1221,
+      11,
+      -5024
+     ],
+     "stance": [
+      1220.5,
+      11,
+      -5023.5
+     ],
+     "variant": "wanderer-quilt",
+     "rotation": 0
+    }
+   ]
+  }
+ },
+ "role": {
+  "key": "sunveil",
+  "canonicalId": "r1:inn:desert:large:005",
+  "sourceVersion": "7c5f4d66736890b70dea0dc3c780ae3ea9c011c2ea3b8c60ac15cb5702c42ed6",
+  "turns": 0,
+  "settlement": "town",
+  "placementContractSha256": "6abeca93d6be39eacaa17cf2b462b508c5fcc2d343c0a17869dfd1e7c761920d",
+  "extents": {
+   "x": 60,
+   "z": 52
+  },
+  "label": "Sunveil Windcourt Caravanserai",
+  "building": "Sunveil Windcourt Caravanserai",
+  "displayName": "Sunveil Innkeeper",
+  "occupation": "innkeeper",
+  "floor": 3,
+  "publicCell": [
+   25,
+   1,
+   5
+  ],
+  "route": [
+   [
+    26,
+    1,
+    7
+   ],
+   [
+    25,
+    1,
+    7
+   ]
+  ],
+  "publicShift": 0,
+  "fixture": {
+   "at": [
+    25,
+    1,
+    6
+   ],
+   "asset": "pack4:059",
+   "orientation": 0,
+   "numericId": 172
+  },
+  "rooms": [
+   {
+    "id": "west-quiet-bunks",
+    "label": "West quiet bunks",
+    "bed": [
+     7,
+     1,
+     36
+    ],
+    "stance": [
+     6.5,
+     1,
+     36.5
+    ],
+    "variant": "wanderer-quilt",
+    "rotation": 0,
+    "extraBeds": [
+     {
+      "bed": [
+       13,
+       1,
+       36
+      ],
+      "stance": [
+       12.5,
+       1,
+       36.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+     }
+    ]
+   },
+   {
+    "id": "south-traveler-suites",
+    "label": "South traveler suites",
+    "bed": [
+     25,
+     1,
+     46
+    ],
+    "stance": [
+     24.5,
+     1,
+     46.5
+    ],
+    "variant": "wanderer-quilt",
+    "rotation": 0,
+    "extraBeds": [
+     {
+      "bed": [
+       32,
+       1,
+       46
+      ],
+      "stance": [
+       31.5,
+       1,
+       46.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+     }
+    ]
+   },
+   {
+    "id": "eastern-evening-bunks",
+    "label": "Eastern evening bunks",
+    "bed": [
+     45,
+     1,
+     47
+    ],
+    "stance": [
+     44.5,
+     1,
+     47.5
+    ],
+    "variant": "wanderer-quilt",
+    "rotation": 0
+   }
+  ],
+  "intents": {
+   "travel": [
+    "walk-to-guest-reception",
+    "walk-to-arrival-hall"
+   ],
+   "rest": [
+    "staff-guest-reception",
+    "attend-arrival-hall"
+   ]
+  }
+ },
+ "steps": [
+  {
+   "message": "exact sealed inn, paved street, desk and guest beds opened by the installed game",
+   "seconds": 22.736
+  },
+  {
+   "message": "the guest walked from the paved road through the front door toward the desk",
+   "seconds": 29.861
+  },
+  {
+   "message": "the innkeeper worked a whole shift and rented the west quiet bunks for 120 coins",
+   "seconds": 48.351
+  },
+  {
+   "message": "the guest walked on, was refused in the south traveler suites, and rested once in the paid room",
+   "seconds": 77.031
+  },
+  {
+   "message": "the normal Settings Save kept the payment, the used stay and the innkeeper",
+   "seconds": 80.27
+  },
+  {
+   "message": "a separate offline start recovered the same innkeeper, payment, used stay, desk, beds and road",
+   "seconds": 93.281
+  }
+ ],
+ "errors": [],
+ "pictures": {
+  "exterior.png": {
+   "frame": 201,
+   "n": 4,
+   "reason": "capture-for-review",
+   "drawnInView": 3,
+   "pack5Pending": 0
+  },
+  "counter.png": {
+   "frame": 1420,
+   "n": 4,
+   "reason": "capture-for-review",
+   "drawnInView": 4,
+   "pack5Pending": 0
+  },
+  "interior.png": {
+   "frame": 3035,
+   "n": 4,
+   "reason": "capture-for-review",
+   "drawnInView": 4,
+   "pack5Pending": 0
+  },
+  "cold-counter.png": {
+   "frame": 219,
+   "n": 4,
+   "reason": "capture-for-review",
+   "drawnInView": 4,
+   "pack5Pending": 0
+  }
+ },
+ "candidateOnly": true,
+ "installed": true,
+ "admitted": false,
+ "warmOwners": {
+  "receipt": {
+   "placementSha256": "f763efca0357c68624a74720e3ed265c291d450ea84f670f1c41c59c6062cc26",
+   "pavedStageSha256": "6bd8eb6e59f0f3a03197a6009f678fe3ec120a74fd0b82bf9c1a320026a377c4",
+   "plots": [
+    {
+     "canonicalId": "r1:inn:desert:large:005",
+     "sourceVersion": "7c5f4d66736890b70dea0dc3c780ae3ea9c011c2ea3b8c60ac15cb5702c42ed6",
+     "origin": [
+      1176,
+      10,
+      -5071
+     ],
+     "turns": 0
+    }
+   ]
+  },
+  "road": [
+   71,
+   71,
+   71
+  ],
+  "desk": {
+   "at": [
+    1201,
+    11,
+    -5065
+   ],
+   "numericId": 172,
+   "asset": "pack4:059",
+   "sourcePack": 4,
+   "orientation": 0,
+   "variant": null,
+   "supportAt": null,
+   "supports": [
+    [
+     1201,
+     10,
+     -5065
+    ]
+   ],
+   "shape": {
+    "symbol": "pack4:059",
+    "sourcePack": 4,
+    "numericId": 172,
+    "orientation": 0,
+    "variant": null,
+    "visibleBoxes": [
+     [
+      0.085,
+      0.72,
+      0.095,
+      0.915,
+      0.79,
+      0.905
+     ],
+     [
+      0.09,
+      0.79,
+      0.1,
+      0.91,
+      0.816,
+      0.3
+     ],
+     [
+      0.09,
+      0.79,
+      0.7,
+      0.91,
+      0.816,
+      0.9
+     ],
+     [
+      0.1,
+      0.79,
+      0.31,
+      0.89,
+      0.816,
+      0.69
+     ],
+     [
+      0.09,
+      0.655,
+      0.09,
+      0.91,
+      0.723,
+      0.18
+     ],
+     [
+      0.09,
+      0.655,
+      0.82,
+      0.91,
+      0.723,
+      0.91
+     ],
+     [
+      0.09,
+      0.655,
+      0.18,
+      0.18,
+      0.723,
+      0.82
+     ],
+     [
+      0.82,
+      0.655,
+      0.18,
+      0.91,
+      0.723,
+      0.82
+     ],
+     [
+      0.15,
+      0,
+      0.15,
+      0.23,
+      0.72,
+      0.23
+     ],
+     [
+      0.135,
+      0.09,
+      0.135,
+      0.245,
+      0.155,
+      0.245
+     ],
+     [
+      0.15,
+      0,
+      0.77,
+      0.23,
+      0.72,
+      0.85
+     ],
+     [
+      0.135,
+      0.09,
+      0.755,
+      0.245,
+      0.155,
+      0.865
+     ],
+     [
+      0.77,
+      0,
+      0.15,
+      0.85,
+      0.72,
+      0.23
+     ],
+     [
+      0.755,
+      0.09,
+      0.135,
+      0.865,
+      0.155,
+      0.245
+     ],
+     [
+      0.77,
+      0,
+      0.77,
+      0.85,
+      0.72,
+      0.85
+     ],
+     [
+      0.755,
+      0.09,
+      0.755,
+      0.865,
+      0.155,
+      0.865
+     ],
+     [
+      0.23,
+      0.46,
+      0.2,
+      0.77,
+      0.51,
+      0.28
+     ],
+     [
+      0.23,
+      0.46,
+      0.72,
+      0.77,
+      0.51,
+      0.8
+     ],
+     [
+      0.47,
+      0.74,
+      0.46,
+      0.53,
+      0.835,
+      0.54
+     ]
+    ],
+    "selectionBoxes": [
+     [
+      0.085,
+      0.72,
+      0.095,
+      0.915,
+      0.79,
+      0.905
+     ],
+     [
+      0.09,
+      0.79,
+      0.1,
+      0.91,
+      0.816,
+      0.3
+     ],
+     [
+      0.09,
+      0.79,
+      0.7,
+      0.91,
+      0.816,
+      0.9
+     ],
+     [
+      0.1,
+      0.79,
+      0.31,
+      0.89,
+      0.816,
+      0.69
+     ],
+     [
+      0.09,
+      0.655,
+      0.09,
+      0.91,
+      0.723,
+      0.18
+     ],
+     [
+      0.09,
+      0.655,
+      0.82,
+      0.91,
+      0.723,
+      0.91
+     ],
+     [
+      0.09,
+      0.655,
+      0.18,
+      0.18,
+      0.723,
+      0.82
+     ],
+     [
+      0.82,
+      0.655,
+      0.18,
+      0.91,
+      0.723,
+      0.82
+     ],
+     [
+      0.15,
+      0,
+      0.15,
+      0.23,
+      0.72,
+      0.23
+     ],
+     [
+      0.135,
+      0.09,
+      0.135,
+      0.245,
+      0.155,
+      0.245
+     ],
+     [
+      0.15,
+      0,
+      0.77,
+      0.23,
+      0.72,
+      0.85
+     ],
+     [
+      0.135,
+      0.09,
+      0.755,
+      0.245,
+      0.155,
+      0.865
+     ],
+     [
+      0.77,
+      0,
+      0.15,
+      0.85,
+      0.72,
+      0.23
+     ],
+     [
+      0.755,
+      0.09,
+      0.135,
+      0.865,
+      0.155,
+      0.245
+     ],
+     [
+      0.77,
+      0,
+      0.77,
+      0.85,
+      0.72,
+      0.85
+     ],
+     [
+      0.755,
+      0.09,
+      0.755,
+      0.865,
+      0.155,
+      0.865
+     ],
+     [
+      0.23,
+      0.46,
+      0.2,
+      0.77,
+      0.51,
+      0.28
+     ],
+     [
+      0.23,
+      0.46,
+      0.72,
+      0.77,
+      0.51,
+      0.8
+     ],
+     [
+      0.47,
+      0.74,
+      0.46,
+      0.53,
+      0.835,
+      0.54
+     ]
+    ],
+    "collisionBoxes": [
+     [
+      0.085,
+      0.72,
+      0.095,
+      0.915,
+      0.79,
+      0.905
+     ],
+     [
+      0.09,
+      0.79,
+      0.1,
+      0.91,
+      0.816,
+      0.3
+     ],
+     [
+      0.09,
+      0.79,
+      0.7,
+      0.91,
+      0.816,
+      0.9
+     ],
+     [
+      0.1,
+      0.79,
+      0.31,
+      0.89,
+      0.816,
+      0.69
+     ],
+     [
+      0.09,
+      0.655,
+      0.09,
+      0.91,
+      0.723,
+      0.18
+     ],
+     [
+      0.09,
+      0.655,
+      0.82,
+      0.91,
+      0.723,
+      0.91
+     ],
+     [
+      0.09,
+      0.655,
+      0.18,
+      0.18,
+      0.723,
+      0.82
+     ],
+     [
+      0.82,
+      0.655,
+      0.18,
+      0.91,
+      0.723,
+      0.82
+     ],
+     [
+      0.15,
+      0,
+      0.15,
+      0.23,
+      0.72,
+      0.23
+     ],
+     [
+      0.135,
+      0.09,
+      0.135,
+      0.245,
+      0.155,
+      0.245
+     ],
+     [
+      0.15,
+      0,
+      0.77,
+      0.23,
+      0.72,
+      0.85
+     ],
+     [
+      0.135,
+      0.09,
+      0.755,
+      0.245,
+      0.155,
+      0.865
+     ],
+     [
+      0.77,
+      0,
+      0.15,
+      0.85,
+      0.72,
+      0.23
+     ],
+     [
+      0.755,
+      0.09,
+      0.135,
+      0.865,
+      0.155,
+      0.245
+     ],
+     [
+      0.77,
+      0,
+      0.77,
+      0.85,
+      0.72,
+      0.85
+     ],
+     [
+      0.755,
+      0.09,
+      0.755,
+      0.865,
+      0.155,
+      0.865
+     ],
+     [
+      0.23,
+      0.46,
+      0.2,
+      0.77,
+      0.51,
+      0.28
+     ],
+     [
+      0.23,
+      0.46,
+      0.72,
+      0.77,
+      0.51,
+      0.8
+     ]
+    ],
+    "occupiedOffsets": [
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "supportOffsets": [
+     [
+      0,
+      -1,
+      0
+     ]
+    ],
+    "supportPolicy": "floor",
+    "physical": true,
+    "builderResolvable": true,
+    "livePlaceable": false,
+    "saveWritten": false
+   }
+  },
+  "beds": [
+   {
+    "symbolicId": "pack5:082",
+    "anchor": [
+     1183,
+     11,
+     -5035
+    ],
+    "rotation": 0,
+    "variant": "wanderer-quilt"
+   },
+   {
+    "symbolicId": "pack5:082",
+    "anchor": [
+     1189,
+     11,
+     -5035
+    ],
+    "rotation": 0,
+    "variant": "wanderer-quilt"
+   },
+   {
+    "symbolicId": "pack5:082",
+    "anchor": [
+     1201,
+     11,
+     -5025
+    ],
+    "rotation": 0,
+    "variant": "wanderer-quilt"
+   },
+   {
+    "symbolicId": "pack5:082",
+    "anchor": [
+     1208,
+     11,
+     -5025
+    ],
+    "rotation": 0,
+    "variant": "wanderer-quilt"
+   },
+   {
+    "symbolicId": "pack5:082",
+    "anchor": [
+     1221,
+     11,
+     -5024
+    ],
+    "rotation": 0,
+    "variant": "wanderer-quilt"
+   }
+  ],
+  "banks": {
+   "base": "d32b9dbe09deeaba4637910b658cc8f66544fb324d428f5dcb0f1b870c3b28ad",
+   "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+   "pack2": "726a4b00a3c417cc8d053224032414ff58153593913ba3685aee33b3eadfa56a",
+   "manual14": "7f4c93b327e67a3ff57737ea883bb0ba4f6f09d7c2c761129f9cccc2ebc52685",
+   "pack5": "2b3bd8f17dd656776b507a987965f7ce23cd6476e3630d077e9305f7db4f9316",
+   "pack3": "45a3aa5bb0b00bc46db8718e6475699504e92346244961f0ab03234ffa3a0e9d"
+  }
+ },
+ "exterior": "8e94f4c5a0da9974f67b10df59941679de6f013b36e6d9aaa29ada7adeba1c93",
+ "walkedIn": {
+  "stops": 11,
+  "reached": {
+   "x": 1204.4936635306788,
+   "z": -5065.622079747837,
+   "feet": 11.000662914635557,
+   "yaw": 0.051840957383351635,
+   "seed": 1417612859,
+   "creative": false,
+   "onGround": true
+  }
+ },
+ "shift": [
+  {
+   "intent": "staff-guest-reception",
+   "position": [
+    1201.6032376825679,
+    11,
+    -5063.5
+   ],
+   "seconds": 22.003
+  },
+  {
+   "intent": "attend-arrival-hall",
+   "position": [
+    1202.3885381265802,
+    11,
+    -5063.5
+   ],
+   "seconds": 27.511
+  },
+  {
+   "intent": "staff-guest-reception",
+   "position": [
+    1201.6057597677623,
+    11,
+    -5063.5
+   ],
+   "seconds": 32.917
+  }
+ ],
+ "walkedToDesk": {
+  "stops": 2,
+  "reached": {
+   "x": 1201.5946773734408,
+   "z": -5065.503689800449,
+   "feet": 11.000662914635557,
+   "yaw": -1.5318436822809178,
+   "seed": 1417612859,
+   "creative": false,
+   "onGround": true
+  }
+ },
+ "innkeeper": {
+  "id": "civ:surface-v1:1417612859:1:-7:sunveil:innkeeper",
+  "registrationRevision": 1,
+  "placementRevision": 1,
+  "intent": "staff-guest-reception",
+  "restored": false,
+  "actor": {
+   "id": "mob-ng0d2z-1",
+   "position": [
+    1201.6057597677623,
+    11,
+    -5063.5
+   ],
+   "state": "idle",
+   "grounded": true
+  }
+ },
+ "publicStance": {
+  "x": 1201.5946773734408,
+  "z": -5065.503689800449,
+  "feet": 11.000662914635557,
+  "yaw": -1.5318436822809178,
+  "seed": 1417612859,
+  "creative": false,
+  "onGround": true
+ },
+ "counterSha256": "4a89d341de99b742e50b9759469558eb7ebda8150c233ac26a4afd86bec3b110",
+ "walkedToOther": {
+  "stops": 8,
+  "reached": {
+   "x": 1200.5884751895958,
+   "z": -5024.536850267973,
+   "feet": 11.000662914635557,
+   "yaw": -0.7479294240428205,
+   "seed": 1417612859,
+   "creative": false,
+   "onGround": true
+  }
+ },
+ "wrongRoomRefused": true,
+ "walkedToPaid": {
+  "stops": 10,
+  "reached": {
+   "x": 1182.5862764433348,
+   "z": -5034.47823710164,
+   "feet": 11.000662914635557,
+   "yaw": -2.339702688693163,
+   "seed": 1417612859,
+   "creative": false,
+   "onGround": true
+  }
+ },
+ "beforeRest": [
+  {
+   "bed": [
+    1189,
+    11,
+    -5035
+   ],
+   "arrived": {
+    "stops": 4,
+    "reached": {
+     "x": 1188.5234416667952,
+     "z": -5034.583999913485,
+     "feet": 11.000662914635557,
+     "yaw": -0.22308999146710287,
+     "seed": 1417612859,
+     "creative": false,
+     "onGround": true
+    }
+   },
+   "available": true,
+   "returned": {
+    "stops": 5,
+    "reached": {
+     "x": 1182.4737706601463,
+     "z": -5034.57871412643,
+     "feet": 11.000662914635557,
+     "yaw": 0.26826270671757885,
+     "seed": 1417612859,
+     "creative": false,
+     "onGround": true
+    }
+   }
+  }
+ ],
+ "repeatRefused": true,
+ "afterRest": [
+  {
+   "bed": [
+    1189,
+    11,
+    -5035
+   ],
+   "arrived": {
+    "stops": 4,
+    "reached": {
+     "x": 1188.5289183213752,
+     "z": -5034.585348856981,
+     "feet": 11.000662914635557,
+     "yaw": -0.2797964327193564,
+     "seed": 1417612859,
+     "creative": false,
+     "onGround": true
+    }
+   },
+   "available": false,
+   "returned": {
+    "stops": 5,
+    "reached": {
+     "x": 1182.4741528358934,
+     "z": -5034.577340244068,
+     "feet": 11.000662914635557,
+     "yaw": 0.26473341105388315,
+     "seed": 1417612859,
+     "creative": false,
+     "onGround": true
+    }
+   }
+  }
+ ],
+ "interior": "e23ce2316a59d75be9a854603cfada0c5af5af87b6ce9ff0935a4f0561663718",
+ "saved": "World edits verified and saved",
+ "coldCounterSha256": "620845bc3d3b947295ee39774011d57494d185b9e40ccdaf2a1abfb0944f79a9",
+ "cold": {
+  "originState": "ECONNREFUSED",
+  "ledgerSha256": "18e55e4f1a42e23e5d42e80db3f9236a17e231e5c36c7e9457e3f16d3a0d772d",
+  "workdaySha256": "13e58609f31c40e5ed73a2f5eb685f13af6b0fdca2bc00040f7928ab3e322a42",
+  "sameWorker": true,
+  "exactOwners": true,
+  "offline": true,
+  "glError": 0,
+  "contextLost": false
+ },
+ "jobReady": true,
+ "verified": true,
+ "custody": {
+  "schema": "mythwrought.prestige-cold-custody.v1",
+  "origin": "http://127.0.0.1:53697",
+  "profileAbsentMs": 1798300090887,
+  "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+  "helperSha256": "8bd10620329989962117dcb459a355b230b105ddbdbad72e6a08341c424321c8",
+  "launches": [
+   {
+    "label": "warm",
+    "startedMs": 1798300091423,
+    "requests": [
+     {
+      "requestId": "5A6B2668F7BFD578FA0BAF5C69AA5817",
+      "method": "GET",
+      "url": "http://127.0.0.1:53697/preboot",
+      "ms": 1798300091434
+     },
+     {
+      "requestId": "B06ADECF1042412B5B266DBAF8CA2734",
+      "method": "GET",
+      "url": "http://127.0.0.1:53697/?alpha-preview",
+      "ms": 1798300103665
+     }
+    ],
+    "responses": [
+     {
+      "requestId": "5A6B2668F7BFD578FA0BAF5C69AA5817",
+      "url": "http://127.0.0.1:53697/preboot",
+      "status": 200,
+      "serviceWorker": false,
+      "ms": 1798300091468
+     },
+     {
+      "requestId": "B06ADECF1042412B5B266DBAF8CA2734",
+      "url": "http://127.0.0.1:53697/?alpha-preview",
+      "status": 200,
+      "serviceWorker": true,
+      "ms": 1798300103669
+     }
+    ],
+    "visits": [
+     {
+      "url": "http://127.0.0.1:53697/preboot",
+      "ms": 1798300091471
+     },
+     {
+      "url": "http://127.0.0.1:53697/?alpha-preview",
+      "ms": 1798300103674
+     }
+    ],
+    "closedMs": 1798300170873,
+    "sessions": [
+     {
+      "name": "Session_13442773693737996",
+      "bytes": 19244,
+      "sha256": "7f5de69416a909dd1d446362b5a455df4ed0d1ed4d2686146fbef7f4ee67a3f8",
+      "createdMs": 1798300093737.6953,
+      "modifiedMs": 1798300170703.1453,
+      "visits": [
+       "http://127.0.0.1:53697/preboot",
+       "http://127.0.0.1:53697/?alpha-preview"
+      ]
+     }
+    ]
+   },
+   {
+    "label": "cold",
+    "startedMs": 1798300171361,
+    "requests": [
+     {
+      "requestId": "422F3763C234BE48A6A6F7FFD1122E9A",
+      "method": "GET",
+      "url": "http://127.0.0.1:53697/?alpha-preview",
+      "ms": 1798300171375
+     }
+    ],
+    "responses": [
+     {
+      "requestId": "422F3763C234BE48A6A6F7FFD1122E9A",
+      "url": "http://127.0.0.1:53697/?alpha-preview",
+      "status": 200,
+      "serviceWorker": true,
+      "ms": 1798300171394
+     }
+    ],
+    "visits": [
+     {
+      "url": "http://127.0.0.1:53697/?alpha-preview",
+      "ms": 1798300171397
+     }
+    ],
+    "closedMs": 1798300183875,
+    "sessions": [
+     {
+      "name": "Session_13442773693737996",
+      "bytes": 19244,
+      "sha256": "7f5de69416a909dd1d446362b5a455df4ed0d1ed4d2686146fbef7f4ee67a3f8",
+      "createdMs": 1798300093737.6953,
+      "modifiedMs": 1798300170703.1453,
+      "visits": [
+       "http://127.0.0.1:53697/preboot",
+       "http://127.0.0.1:53697/?alpha-preview"
+      ]
+     },
+     {
+      "name": "Session_13442773773690537",
+      "bytes": 10612,
+      "sha256": "854f3af73a0fa985c3a6ba1156b83a9af1859aa3d16b7b4d231903c8cc0ace7b",
+      "createdMs": 1798300173689.1262,
+      "modifiedMs": 1798300183754.8213,
+      "visits": [
+       "http://127.0.0.1:53697/?alpha-preview"
+      ]
+     }
+    ],
+    "historySha256": "823b42de9b7213ebec69e2cdd52e5e21feb1f1148308ae032c3709e662acd4b0"
+   }
+  ]
+ },
+ "wallSeconds": 93.281
+}

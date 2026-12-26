@@ -1,0 +1,60 @@
+{
+  "id": "r1:inn:desert:large:001",
+  "version": "9d2026c15178ab8dc62f071041277881e62d55714088f7b49ada87512ba05f39",
+  "site": "civ:surface-v1:167826651:3:2",
+  "origin": [
+    2658,
+    11,
+    1912
+  ],
+  "turns": 0,
+  "manifest": "895670799f6ca02a17b6f8692ce38078672cc09dd318799da4a1921b2e794b5d",
+  "native": true,
+  "owner": "pending-root-reservation",
+  "revision": 1048,
+  "preflight": true,
+  "browser": "completed",
+  "ready": true,
+  "steps": [
+    {
+      "message": "exact sealed inn, paved street, desk and guest beds opened by the installed game",
+      "seconds": 32.515
+    },
+    {
+      "message": "the guest walked from the paved road through the front door toward the desk",
+      "seconds": 40.542
+    },
+    {
+      "message": "the innkeeper worked a whole shift and rented the west guest room for 120 coins",
+      "seconds": 58.256
+    },
+    {
+      "message": "the guest walked on, was refused in the east guest room, and rested once in the paid room",
+      "seconds": 79.758
+    },
+    {
+      "message": "the normal Settings Save kept the payment, the used stay and the innkeeper",
+      "seconds": 81.437
+    },
+    {
+      "message": "a separate offline start recovered the same innkeeper, payment, used stay, desk, beds and road",
+      "seconds": 98.068
+    }
+  ],
+  "wallSeconds": 98.068,
+  "error": null,
+  "cold": {
+    "originState": "ECONNREFUSED",
+    "ledgerSha256": "769b9124b8ebf6df38bef08e23309aa231e15b13521a221b5e306940c8e10fff",
+    "workdaySha256": "7e393946af96aeead2d9212d7d80bca6acf7c97b99a5eb794422929ffbc121f0",
+    "sameWorker": true,
+    "exactOwners": true,
+    "offline": true,
+    "glError": 0,
+    "contextLost": false
+  },
+  "saved": "World edits verified and saved",
+  "wrongRoomRefused": true,
+  "repeatRefused": true,
+  "admitted": false
+}

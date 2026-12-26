@@ -12,16 +12,22 @@ function mountedBed(world, policy, room) {
     bed.anchor?.every((coordinate, axis) => coordinate === room.bed[axis]);
 }
 
+// One stay binds the original room ID, including rooms with several beds.
+// Additional beds have no separate price, ledger identity or stay.
+export const guestBeds = room => [room, ...(room.extraBeds ?? [])];
+
 export function inspectVillageGuestRooms(world, plot) {
   const policy = plot && readLodgingPolicy(plot);
   if (!policy) return null;
   const move = tradePlacementTransform(policy, plot);
-  const rooms = policy.rooms.map(room => ({ ...room, bed: move(room.bed), stance: move(room.stance, 0),
-    rotation: (room.rotation + plot.turns) % 4 }));
-  return rooms.every(room => {
-    const [x, feet, z] = room.stance;
-    return mountedBed(world, policy, room) && !collides(world, x, feet, z) && collides(world, x, feet - .002, z);
-  }) ? { policy, rooms } : null;
+  const place = bed => ({ ...bed, bed: move(bed.bed), stance: move(bed.stance, 0),
+    rotation: (bed.rotation + plot.turns) % 4 });
+  const rooms = policy.rooms.map(room => room.extraBeds ?
+    { ...place(room), extraBeds: room.extraBeds.map(place) } : place(room));
+  return rooms.every(room => guestBeds(room).every(bed => {
+    const [x, feet, z] = bed.stance;
+    return mountedBed(world, policy, bed) && !collides(world, x, feet, z) && collides(world, x, feet - .002, z);
+  })) ? { policy, rooms } : null;
 }
 
 export async function openVillageLodging(ports, { scope, placement }, plots, reception) {
@@ -36,7 +42,7 @@ export async function openVillageLodging(ports, { scope, placement }, plots, rec
     seed: scope.seed, isCurrent: ports.isCurrent };
   const boundRoom = room => ({ placementReference: reference, canonicalId: policy.canonicalId,
     sourceVersion: policy.sourceVersion, room: room.id });
-  const mounted = room => mountedBed(world, policy, room);
+  const mounted = room => guestBeds(room).every(bed => mountedBed(world, policy, bed));
   const present = () => ports.isCurrent() && ports.canTrade?.() === true;
   const checkIn = room => {
     if (!present() || !mounted(room)) return null;
@@ -46,8 +52,9 @@ export async function openVillageLodging(ports, { scope, placement }, plots, rec
   const atBed = room => {
     if (!present() || !mounted(room)) return null;
     const player = ports.readPlayer();
-    if (!player?.onGround || Math.hypot(player.x - room.stance[0], player.z - room.stance[2]) > .45 ||
-        Math.abs(player.feet - room.stance[1]) > .025 || collides(world, player.x, player.feet, player.z) ||
+    if (!player?.onGround || !guestBeds(room).some(({ stance }) =>
+        Math.hypot(player.x - stance[0], player.z - stance[2]) <= .45 && Math.abs(player.feet - stance[1]) <= .025) ||
+        collides(world, player.x, player.feet, player.z) ||
         !collides(world, player.x, player.feet - .002, player.z)) return null;
     return { binding: boundRoom(room), sourceRevision: revision() };
   };

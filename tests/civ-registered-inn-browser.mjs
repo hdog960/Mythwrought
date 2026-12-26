@@ -22,7 +22,7 @@ import { describeProceduralSettlement } from '../src/civilization/settlement-ide
 import { mountSettlementConstruction } from '../src/civilization/settlement-materializer.mjs';
 import { tradePlacementTransform } from '../src/civilization/trade-materializer.mjs';
 import { verifyPavedVillageConnections } from '../src/civilization/village-connection.mjs';
-import { inspectVillageGuestRooms } from '../src/civilization/village-lodging.mjs';
+import { guestBeds, inspectVillageGuestRooms } from '../src/civilization/village-lodging.mjs';
 import { openM2World, planM2WorldChoice } from '../src/manual-biomes/m2-runtime-bridge.mjs';
 import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { collides } from '../src/voxel.mjs';
@@ -66,6 +66,7 @@ assert.ok(inspected.workers.length === 1 && inspected.rooms?.rooms.length === ro
 const turned = tradePlacementTransform(role, plot), at = cell => turned(cell), spot = point => turned(point, 0);
 const centre = ([x, feet, z]) => [x + .5, feet, z + .5];
 const desk = centre(at(role.publicCell)), station = centre(at(role.route.at(-1))), [paid, other] = role.rooms, workerId = scope.site + ':' + role.key + ':innkeeper';
+const beds = role.rooms.flatMap(guestBeds);
 const workdayKey = 'mythwrought-civ-' + scope.site + ':' + role.key + '-workday-v1:' + scope.seed;
 const bank = draftVillagePlacementStorage(scope.seed, paved.staged), { world } = openM2World(bank, planM2WorldChoice(String(scope.seed)));
 mountSettlementConstruction(world, bank, { allowCompactPack1: true, includePack3: true });
@@ -114,6 +115,10 @@ const through = [steps.at(-1), centre(door.at), hall].map(([x, feet, z]) => [x +
 const waiting = [[3, 0], [-3, 0], [0, -3], [2, -2], [-2, -2], [4, 0], [-4, 0]].map(([ax, az]) => [desk[0] + ax, desk[1], desk[2] + az]).find(point => clear(point, desk));
 assert.ok(waiting, 'No clear place to wait near the desk');
 const walkIn = [...steps.slice(0, -1), ...through, ...insideWalk(hall, waiting)], toDesk = insideWalk(waiting, desk), toOther = insideWalk(desk, spot(other.stance)), toPaid = insideWalk(spot(other.stance), spot(paid.stance));
+const bunks = (paid.extraBeds ?? []).map(bed => ({
+  bed: at(bed.bed), out: insideWalk(spot(paid.stance), spot(bed.stance)),
+  back: insideWalk(spot(bed.stance), spot(paid.stance)),
+}));
 // Each picture waits only for the part of the inn that stands around its subject; the game does not load the far wings from there.
 const cells = blueprint.placements.map(row => ({ at: at(row.at) }));
 const around = ([x, , z], across = 8, deep = 8) => cells.filter(({ at: [cx, , cz] }) => Math.abs(dx ? cz + .5 - z : cx + .5 - x) <= across && Math.abs(dx ? cx + .5 - x : cz + .5 - z) <= deep);
@@ -193,14 +198,15 @@ async function owners() {
     const game = window.__mythwroughtTest;
     return { banks: readVillagePlacementSave(mountainV8Storage(localStorage), seed, { includePack3: true }), road: road.map(cell => game.block(...cell)),
       desk: game.manual14Block(...fixture) ?? game.pack5Block(...fixture), beds: beds.map(cell => game.pack5Block(...cell)) };
-  }, { seed: scope.seed, road: paved.road.map(row => row.at), fixture: at(role.fixture.at), beds: role.rooms.map(room => at(room.bed)) });
+  }, { seed: scope.seed, road: paved.road.map(row => row.at), fixture: at(role.fixture.at), beds: beds.map(bed => at(bed.bed)) });
   assert.deepEqual(live.road, paved.road.map(() => 71));
   assert.deepEqual(base(banks.base[0]), base(paved.staged.base[0]));
   for (const owner of Object.keys(paved.staged).filter(owner => owner !== 'base')) assert.deepEqual(banks[owner], paved.staged[owner], 'Changed saved owner ' + owner);
   const unused = Object.keys(banks).filter(owner => !Object.hasOwn(paved.staged, owner));
   assert.ok(unused.every(owner => banks[owner].every(bytes => bytes === null)), 'An owner this inn does not use holds construction');
   assert.ok(role.fixture.numericId === undefined ? live.desk?.symbolicId === role.fixture.asset && live.desk.variant === role.fixture.variant : live.desk?.numericId === role.fixture.numericId, 'The authored desk is missing');
-  live.beds.forEach((bed, index) => assert.deepEqual([bed?.symbolicId, bed?.variant, bed?.anchor], ['pack5:082', role.rooms[index].variant, at(role.rooms[index].bed)]));
+  assert.equal(live.beds.length, beds.length);
+  live.beds.forEach((bed, index) => assert.deepEqual([bed?.symbolicId, bed?.variant, bed?.anchor], ['pack5:082', beds[index].variant, at(beds[index].bed)]));
   return { receipt, ...live, banks: { base: sha(base(banks.base[0])), ...Object.fromEntries(Object.entries(banks).filter(([owner]) => owner !== 'base' && !unused.includes(owner)).map(([owner, bytes]) => [owner, sha(bytes)])) } };
 }
 const pose = ([x, feet, z], reach = .14) => wait(([x, feet, z, reach]) => { const p = window.__mythwroughtTest.m5ObservedPose(); return p.onGround && !p.creative && Math.hypot(p.x - x, p.z - z) < reach && Math.abs(p.feet - feet) < .03 && p; }, [x, feet, z, reach]);
@@ -289,10 +295,22 @@ try {
   assert.ok(!await rest().isVisible());
   report.wrongRoomRefused = true;
   report.walkedToPaid = await walk(toPaid);
+  const checkBunks = async available => {
+    const visits = [];
+    for (const { bed, out, back } of bunks) {
+      const arrived = await walk(out);
+      await rest().waitFor({ state: available ? 'visible' : 'hidden', timeout: 10000 });
+      assert.equal(await rest().isVisible(), available);
+      visits.push({ bed, arrived, available, returned: await walk(back) });
+    }
+    return visits;
+  };
+  if (bunks.length) report.beforeRest = await checkBunks(true);
   await rest().tap({ timeout: 30000 });
   await statusIs('You rest in the ' + paid.label.toLowerCase() + '.');
   assert.ok(!await rest().isVisible());
   report.repeatRefused = true;
+  if (bunks.length) report.afterRest = await checkBunks(false);
   ledger = await readOrdinaryServiceLedger(page, scope);
   const settled = purse(ledger);
   assert.deepEqual([settled.lodging, settled.lodgingWallet], [{ funds: tariff, stay: null }, 1000 - tariff]);

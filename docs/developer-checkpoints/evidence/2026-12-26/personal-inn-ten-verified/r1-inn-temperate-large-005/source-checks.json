@@ -1,0 +1,136 @@
+{
+  "id": "r1:inn:temperate:large:005",
+  "version": "61119e877f843c7c017b2fe45315799393f086fa0f818d51f975512bb292a96b",
+  "title": "Cloverreach Twin-Bell Orchard Inn",
+  "sourcePath": "src/building-pool/roadmap-1a/m3-inn-wave24-roadmap-c.mjs",
+  "sourceBlob": "86f4b22b4c415af07cc8dc6bb23522d632f66bf6",
+  "builder": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "tree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "dimensions": [
+    70,
+    12,
+    60
+  ],
+  "placement": "ac2a25851e1b95ef0901bb4db1571e9e8ab099d27845d3a777ecf25142d9c074",
+  "openingsSha256": "9f05a18a16cc13d86cd26b6898c845669cabe8d1daa9c21838c3092f5578daad",
+  "portalsSha256": "198958f4b7d70a0db51f583bac5eb4228cce87cc721965251588cb0e32758232",
+  "native": {
+    "fixture": {
+      "at": [
+        27,
+        1,
+        6
+      ],
+      "asset": "pack4:059",
+      "orientation": 0,
+      "numericId": 172
+    },
+    "publicCell": [
+      27,
+      1,
+      5
+    ],
+    "route": [
+      [
+        28,
+        1,
+        7
+      ],
+      [
+        27,
+        1,
+        7
+      ]
+    ],
+    "floor": 3,
+    "verifiedMovementTicks": [
+      32,
+      32
+    ],
+    "liveCoverage": true
+  },
+  "access": {
+    "walkableCellsChecked": 2227,
+    "doorPairsChecked": 21
+  },
+  "rooms": [
+    {
+      "id": "east-guest-suite",
+      "label": "East guest suite",
+      "bed": [
+        49,
+        1,
+        52
+      ],
+      "stance": [
+        48.5,
+        1,
+        52.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0,
+      "extraBeds": [
+        {
+          "bed": [
+            59,
+            1,
+            52
+          ],
+          "stance": [
+            58.5,
+            1,
+            52.5
+          ],
+          "variant": "wanderer-quilt",
+          "rotation": 0
+        },
+        {
+          "bed": [
+            65,
+            1,
+            54
+          ],
+          "stance": [
+            64.5,
+            1,
+            54.5
+          ],
+          "variant": "wanderer-quilt",
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "west-bellkeeper-room",
+      "label": "West bellkeeper room",
+      "bed": [
+        24,
+        1,
+        51
+      ],
+      "stance": [
+        23.5,
+        1,
+        51.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+    }
+  ],
+  "tariff": 120,
+  "currency": "adventure:coin",
+  "refusals": [
+    "missing table",
+    "duplicate table",
+    "moved table",
+    "rotated table",
+    "wrong role",
+    "wrong version"
+  ],
+  "tableIndex": 4549,
+  "tableOriginal": [
+    27,
+    1,
+    6
+  ]
+}

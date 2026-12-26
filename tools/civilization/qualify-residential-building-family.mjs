@@ -547,7 +547,8 @@ function deriveNativeRooms(world, blueprint, overlay, plan, doorSource) {
   const used = new Set();
   const rooms = beds.map(authored => {
     const room = blueprint.rooms.find(item => item.id === authored.room);
-    assert.ok(room && !used.has(room.id), 'Missing or repeated original bedroom ' + authored.room);
+    assert.ok(room && (blueprint.category === 'inn' || !used.has(room.id)), 'Missing or repeated original bedroom ' + authored.room);
+    if (blueprint.category === 'inn') assert.ok(authored.at.every((v,i) => v >= room.min[i] && v < room.max[i]), 'Bed outside its authored room');
     used.add(room.id);
     const bed = positions.at(authored.at), mounted = world.pack5Layer.cell(bed);
     assert.deepEqual([mounted?.symbolicId, mounted?.variant, mounted?.anchor], [authored.asset, authored.variant, bed]);
@@ -561,7 +562,7 @@ function deriveNativeRooms(world, blueprint, overlay, plan, doorSource) {
   });
   const routes = traceOriginalHearthRoutes(world, blueprint, positions, rooms.flatMap(room => room.targets),
     { ...doorSource, buildHearthsDoorSuccessor: () => overlay });
-  return rooms.map(({ targets, ...room }) => {
+  const verified = rooms.map(({ targets, ...room }) => {
     for (const point of targets) {
       const route = routes.get(point.join(','))?.waypoints;
       if (!route) continue;
@@ -571,5 +572,17 @@ function deriveNativeRooms(world, blueprint, overlay, plan, doorSource) {
     }
     throw Error('Original bedroom has no verified player and resident route: ' + room.room);
   });
+  if (blueprint.category !== 'inn') return verified;
+  // Rent rooms, not individual bunks. Every bed still needs a distinct
+  // mounted anchor and its own verified bidirectional route.
+  const byRoom = new Map(), anchors = new Set();
+  for (const bed of verified) {
+    assert(!anchors.has(bed.bed.join()), 'Repeated bed anchor');
+    anchors.add(bed.bed.join());
+    const room = byRoom.get(bed.room);
+    if (!room) byRoom.set(bed.room, bed);
+    else (room.extraBeds ??= []).push(bed);
+  }
+  return [...byRoom.values()];
 }
 

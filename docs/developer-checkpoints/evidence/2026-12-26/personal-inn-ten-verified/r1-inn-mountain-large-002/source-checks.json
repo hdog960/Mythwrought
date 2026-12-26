@@ -1,0 +1,122 @@
+{
+  "id": "r1:inn:mountain:large:002",
+  "version": "0055c265d1b902df958857ebb4254da444c92802bf5f40c7a44b01eb437f6651",
+  "title": "Highcairn Skybridge Lodging Hall",
+  "sourcePath": "src/building-pool/roadmap-1a/m3-hospitality-wave1.mjs",
+  "sourceBlob": "55bc68021d879fba6f5926ef5f4513005f83037d",
+  "builder": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "tree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "dimensions": [
+    57,
+    12,
+    51
+  ],
+  "placement": "070cf183dd0ea44685394ff27290e4fb3659c2e80a473da4c185c3fd5bc9f528",
+  "openingsSha256": "2993c652314dc86ee707d633783257aeb881602ba9b784c74ae1afa6fa58f009",
+  "portalsSha256": "f0f9421da94d844a52478312c576f15bfff1943e080119c32eeae88525478b08",
+  "sconceOriginal": [
+    28,
+    1,
+    5
+  ],
+  "sconceIndex": 2873,
+  "native": {
+    "fixture": {
+      "at": [
+        28,
+        3,
+        2
+      ],
+      "asset": "pack4:064",
+      "orientation": 2,
+      "numericId": 177
+    },
+    "publicCell": [
+      28,
+      1,
+      4
+    ],
+    "route": [
+      [
+        29,
+        1,
+        3
+      ],
+      [
+        28,
+        1,
+        3
+      ]
+    ],
+    "floor": 3,
+    "verifiedMovementTicks": [
+      32,
+      32
+    ],
+    "liveCoverage": true
+  },
+  "access": {
+    "walkableCellsChecked": 1429,
+    "doorPairsChecked": 5
+  },
+  "rooms": [
+    {
+      "id": "western-guest-room",
+      "label": "Western guest room",
+      "bed": [
+        7,
+        1,
+        5
+      ],
+      "stance": [
+        6.5,
+        1,
+        5.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+    },
+    {
+      "id": "eastern-guest-room",
+      "label": "Eastern guest room",
+      "bed": [
+        50,
+        1,
+        5
+      ],
+      "stance": [
+        49.5,
+        1,
+        5.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+    },
+    {
+      "id": "rear-guest-suite",
+      "label": "Rear guest suite",
+      "bed": [
+        26,
+        1,
+        43
+      ],
+      "stance": [
+        25.5,
+        1,
+        43.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+    }
+  ],
+  "tariff": 120,
+  "currency": "adventure:coin",
+  "refusals": [
+    "missing lamp",
+    "duplicate lamp",
+    "ambiguous entry",
+    "non-inn",
+    "missing backing",
+    "wrong version"
+  ]
+}

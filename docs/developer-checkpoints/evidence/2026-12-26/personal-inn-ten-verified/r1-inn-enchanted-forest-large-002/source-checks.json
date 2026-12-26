@@ -1,0 +1,122 @@
+{
+  "id": "r1:inn:enchanted-forest:large:002",
+  "version": "18aa681988217ab4402eb9789db0b142a9463562041855618eadf53931a1105f",
+  "title": "Moonspire Lantern Guest Court",
+  "sourcePath": "src/building-pool/roadmap-1a/m3-hospitality-wave2.mjs",
+  "sourceBlob": "83deadcb51a87e0e9394286c765c3c9167558593",
+  "builder": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "tree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "dimensions": [
+    60,
+    12,
+    53
+  ],
+  "placement": "b2e5f64497f7e46945d7bc4755f56a12f4812cfa1b651b495a21b62a61680435",
+  "openingsSha256": "24390652435074f3617dab26fab82f99814cd0e213a2aed79cd6ac4347c4b0d6",
+  "portalsSha256": "44bdb85c00ab0fc4223894abf91d1c2267f7ae5e7c147c080f4a1b80a50377f6",
+  "sconceOriginal": [
+    32,
+    1,
+    5
+  ],
+  "sconceIndex": 3231,
+  "native": {
+    "fixture": {
+      "at": [
+        32,
+        3,
+        2
+      ],
+      "asset": "pack4:064",
+      "orientation": 2,
+      "numericId": 177
+    },
+    "publicCell": [
+      32,
+      1,
+      4
+    ],
+    "route": [
+      [
+        33,
+        1,
+        3
+      ],
+      [
+        32,
+        1,
+        3
+      ]
+    ],
+    "floor": 3,
+    "verifiedMovementTicks": [
+      32,
+      32
+    ],
+    "liveCoverage": true
+  },
+  "access": {
+    "walkableCellsChecked": 1681,
+    "doorPairsChecked": 5
+  },
+  "rooms": [
+    {
+      "id": "western-bedroom",
+      "label": "Western bedroom",
+      "bed": [
+        7,
+        1,
+        5
+      ],
+      "stance": [
+        6.5,
+        1,
+        5.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+    },
+    {
+      "id": "eastern-bedroom",
+      "label": "Eastern bedroom",
+      "bed": [
+        53,
+        1,
+        5
+      ],
+      "stance": [
+        52.5,
+        1,
+        5.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+    },
+    {
+      "id": "garden-suite",
+      "label": "Garden suite",
+      "bed": [
+        30,
+        1,
+        44
+      ],
+      "stance": [
+        29.5,
+        1,
+        44.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+    }
+  ],
+  "tariff": 120,
+  "currency": "adventure:coin",
+  "refusals": [
+    "missing lamp",
+    "duplicate lamp",
+    "ambiguous entry",
+    "non-inn",
+    "missing backing",
+    "wrong version"
+  ]
+}

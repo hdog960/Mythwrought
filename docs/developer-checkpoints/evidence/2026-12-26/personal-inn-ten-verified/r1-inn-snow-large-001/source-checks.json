@@ -1,0 +1,122 @@
+{
+  "id": "r1:inn:snow:large:001",
+  "version": "66a606dbc143a61b5970b2551f798ca07ea59a9878e544fd2f0d89382c21dac0",
+  "title": "Wintersong Auroral Lodge",
+  "sourcePath": "src/building-pool/roadmap-1a/m3-hospitality-wave6.mjs",
+  "sourceBlob": "496dab3c5d68d48542c3a29b7179ee957e4614a1",
+  "builder": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "tree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "dimensions": [
+    71,
+    12,
+    66
+  ],
+  "placement": "7370c75141ada718eb4c7b7b95f75dd2bb361b15a1215b06795a51fde6f72715",
+  "openingsSha256": "daf81e32a8dab0f79adbc089b7e589c5d2792ca5c0284e53116d6c61871a6b62",
+  "portalsSha256": "30d27495cf173d5eb6323ae24158ee408edf5ced432f4c91707b6291bb8dd43e",
+  "sconceOriginal": [
+    29,
+    1,
+    5
+  ],
+  "sconceIndex": 4916,
+  "native": {
+    "fixture": {
+      "at": [
+        29,
+        3,
+        2
+      ],
+      "asset": "pack4:064",
+      "orientation": 2,
+      "numericId": 177
+    },
+    "publicCell": [
+      29,
+      1,
+      4
+    ],
+    "route": [
+      [
+        30,
+        1,
+        3
+      ],
+      [
+        29,
+        1,
+        3
+      ]
+    ],
+    "floor": 4,
+    "verifiedMovementTicks": [
+      32,
+      32
+    ],
+    "liveCoverage": true
+  },
+  "access": {
+    "walkableCellsChecked": 2972,
+    "doorPairsChecked": 5
+  },
+  "rooms": [
+    {
+      "id": "western-traveler-bedroom",
+      "label": "Western traveler bedroom",
+      "bed": [
+        7,
+        1,
+        5
+      ],
+      "stance": [
+        6.5,
+        1,
+        5.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+    },
+    {
+      "id": "eastern-traveler-bedroom",
+      "label": "Eastern traveler bedroom",
+      "bed": [
+        64,
+        1,
+        5
+      ],
+      "stance": [
+        63.5,
+        1,
+        5.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+    },
+    {
+      "id": "rear-family-lodging",
+      "label": "Rear family lodging",
+      "bed": [
+        38,
+        1,
+        58
+      ],
+      "stance": [
+        37.5,
+        1,
+        58.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+    }
+  ],
+  "tariff": 120,
+  "currency": "adventure:coin",
+  "refusals": [
+    "missing lamp",
+    "duplicate lamp",
+    "ambiguous entry",
+    "non-inn",
+    "missing backing",
+    "wrong version"
+  ]
+}

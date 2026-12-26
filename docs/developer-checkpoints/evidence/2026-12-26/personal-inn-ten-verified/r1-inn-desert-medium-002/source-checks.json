@@ -1,0 +1,122 @@
+{
+  "id": "r1:inn:desert:medium:002",
+  "version": "d12c6ef2db1813c527fe5b512f0c795507b57cbafc5be70bc2215f428cfc5c4d",
+  "title": "Amber Oasis Caravanserai",
+  "sourcePath": "src/building-pool/roadmap-1a/m3-hospitality-wave1.mjs",
+  "sourceBlob": "55bc68021d879fba6f5926ef5f4513005f83037d",
+  "builder": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "tree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "dimensions": [
+    46,
+    12,
+    42
+  ],
+  "placement": "8a6784ec39900f1079e9e03deb60e28039c427a6635f1e391c9c48df6b655d3d",
+  "openingsSha256": "06ded8f039236cee904e0a83ab71146fdf793bf00154cfcbb3064f38e4e68a2c",
+  "portalsSha256": "1b68a54b7d13053b01389c75dcb344139711f313f9ca2e6b8cc93323d8c79874",
+  "sconceOriginal": [
+    23,
+    1,
+    5
+  ],
+  "sconceIndex": 1929,
+  "native": {
+    "fixture": {
+      "at": [
+        20,
+        3,
+        5
+      ],
+      "asset": "pack4:064",
+      "orientation": 1,
+      "numericId": 177
+    },
+    "publicCell": [
+      22,
+      1,
+      5
+    ],
+    "route": [
+      [
+        20,
+        1,
+        5
+      ],
+      [
+        21,
+        1,
+        5
+      ]
+    ],
+    "floor": 3,
+    "verifiedMovementTicks": [
+      32,
+      32
+    ],
+    "liveCoverage": true
+  },
+  "access": {
+    "walkableCellsChecked": 794,
+    "doorPairsChecked": 5
+  },
+  "rooms": [
+    {
+      "id": "western-guest-room",
+      "label": "Western guest room",
+      "bed": [
+        7,
+        1,
+        5
+      ],
+      "stance": [
+        6.5,
+        1,
+        5.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+    },
+    {
+      "id": "eastern-guest-room",
+      "label": "Eastern guest room",
+      "bed": [
+        39,
+        1,
+        5
+      ],
+      "stance": [
+        38.5,
+        1,
+        5.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+    },
+    {
+      "id": "rear-guest-suite",
+      "label": "Rear guest suite",
+      "bed": [
+        21,
+        1,
+        32
+      ],
+      "stance": [
+        20.5,
+        1,
+        32.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+    }
+  ],
+  "tariff": 120,
+  "currency": "adventure:coin",
+  "refusals": [
+    "missing lamp",
+    "duplicate lamp",
+    "ambiguous entry",
+    "non-inn",
+    "missing backing",
+    "wrong version"
+  ]
+}

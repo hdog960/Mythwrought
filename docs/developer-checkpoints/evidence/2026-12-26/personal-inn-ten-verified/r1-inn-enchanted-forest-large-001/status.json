@@ -1,0 +1,60 @@
+{
+  "id": "r1:inn:enchanted-forest:large:001",
+  "version": "55a972eccd1110caabe686339fc44ae94e11dde64984085e781b9086fe4140b8",
+  "site": "civ:surface-v1:167826651:-3:-10",
+  "origin": [
+    -2059,
+    8,
+    -7427
+  ],
+  "turns": 0,
+  "manifest": "171aec19b289933980d88ba84daef8f355285f2fed7d30e723821b0404be749b",
+  "native": true,
+  "owner": "pending-root-reservation",
+  "revision": 1048,
+  "preflight": true,
+  "browser": "completed",
+  "ready": true,
+  "steps": [
+    {
+      "message": "exact sealed inn, paved street, desk and guest beds opened by the installed game",
+      "seconds": 37.79
+    },
+    {
+      "message": "the guest walked from the paved road through the front door toward the desk",
+      "seconds": 43.215
+    },
+    {
+      "message": "the innkeeper worked a whole shift and rented the western guest room for 120 coins",
+      "seconds": 52.88
+    },
+    {
+      "message": "the guest walked on, was refused in the eastern guest room, and rested once in the paid room",
+      "seconds": 76.074
+    },
+    {
+      "message": "the normal Settings Save kept the payment, the used stay and the innkeeper",
+      "seconds": 78.867
+    },
+    {
+      "message": "a separate offline start recovered the same innkeeper, payment, used stay, desk, beds and road",
+      "seconds": 95.664
+    }
+  ],
+  "wallSeconds": 95.664,
+  "error": null,
+  "cold": {
+    "originState": "ECONNREFUSED",
+    "ledgerSha256": "b042e181e208c3e647e6411b086ccad836b8baa2a8e183937a4ef2e00326944f",
+    "workdaySha256": "b3b520bb3a1ca75b4bbfdb1c0d4026c38505aba586f58a58d09128d2e001f34c",
+    "sameWorker": true,
+    "exactOwners": true,
+    "offline": true,
+    "glError": 0,
+    "contextLost": false
+  },
+  "saved": "World edits verified and saved",
+  "wrongRoomRefused": true,
+  "repeatRefused": true,
+  "admitted": false
+}

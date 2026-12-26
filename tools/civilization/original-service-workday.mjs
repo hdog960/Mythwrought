@@ -1,3 +1,5 @@
+import { PACK5_BUILDER_CATALOG } from '../../src/pack5-integration/catalog.mjs';
+import { authoredLampMount } from './native-hearth-overlay.mjs';
 import assert from 'node:assert/strict';
 import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
 import { readOriginalMarketFixtures } from '../../src/civilization/original-trade-shop-fixtures.mjs';
@@ -584,7 +586,11 @@ export function validInnSconceReceiving(blueprint,index,patch,derivedPatch){
     // Plain wood and stone are the game's own whole blocks, not pack pieces, so the authored cell itself must say it is full.
     if(['live:wood','live:stone','live:deepstone'].includes(p.asset))return p.occupancy?.kind==='full-cell'&&JSON.stringify(p.occupancy.bounds)==='[0,0,0,1,1,1]';
     try{
-      const physical=resolveManualFivePackAsset(p.asset,{orientation:p.orientation??'north',variant:p.variant??null});
+      // Same first physical variant as pinned M1, only for an unresolved fired-brick partition.
+      // An explicit authored variant still wins, and a full collision box is mandatory.
+      const implicitBrick = p.asset === 'pack5:080' && p.variant === undefined && p.occupancy?.kind === 'unresolved';
+      const variant = implicitBrick ? PACK5_BUILDER_CATALOG.find(r => r.symbolicId === p.asset)?.variants[0] : p.variant;
+      const physical=resolveManualFivePackAsset(p.asset,{orientation:p.orientation??'north',variant:variant??null});
       return physical.physical===true&&physical.collisionBoxes.some(b=>b.length===6&&b.every((v,i)=>v===[0,0,0,1,1,1][i]));
     }catch{return false;}
   });
@@ -602,16 +608,39 @@ export function validInnNativePack5VariantReceiving(blueprint,index,patch,derive
 }
 export function verifiedInnNativeEvidence(evidence,blueprint){
   const r=evidence?.reception,rooms=evidence?.rooms,coord=p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite);
+  const validBed=x=>coord(x?.bed)&&typeof x.bedVariant==='string'&&Number.isSafeInteger(x.bedRotation)&&
+    Array.isArray(x.route)&&x.route.length>=2&&x.route.every(coord);
   const valid=Boolean(evidence?.category==='inn'&&evidence.state==='native-compatible'&&r&&coord(r.fixture?.at)&&coord(r.publicCell)&&
     Array.isArray(r.route)&&r.route.length>=2&&r.route.every(coord)&&Number.isSafeInteger(r.floor)&&
     Array.isArray(r.verifiedMovementTicks)&&r.verifiedMovementTicks.length===2&&r.verifiedMovementTicks.every(n=>Number.isSafeInteger(n)&&n>0)&&
-    Array.isArray(rooms)&&rooms.length>0&&new Set(rooms.map(x=>x.room)).size===rooms.length&&rooms.every(x=>typeof x.room==='string'&&coord(x.bed)&&
-      typeof x.bedVariant==='string'&&Number.isSafeInteger(x.bedRotation)&&Array.isArray(x.route)&&x.route.length>=2&&x.route.every(coord)));
-  if(!valid||!blueprint)return valid;
+    Array.isArray(rooms)&&rooms.length>0&&new Set(rooms.map(x=>x?.room)).size===rooms.length&&rooms.every(x=>typeof x?.room==='string'&&validBed(x)&&
+      (x.extraBeds===undefined||Array.isArray(x.extraBeds)&&x.extraBeds.every(b=>validBed(b)&&b.room===x.room&&b.extraBeds===undefined))));
+  if(!valid)return false;
+  const verified=rooms.flatMap(room=>[room,...room.extraBeds??[]]);
+  if(new Set(verified.map(row=>row.bed.join())).size!==verified.length)return false;
+  if(!blueprint)return true;
   const beds=blueprint.placements.filter(p=>p.role==='furnishing'&&p.asset==='pack5:082');
   const origin=evidence.nativeOrigin;
-  return Boolean(evidence.canonicalId===blueprint.id&&evidence.turns===0&&coord(origin)&&beds.length===rooms.length&&
-    beds.every(b=>rooms.some(x=>x.room===b.room&&x.bedVariant===b.variant&&x.bed.every((v,i)=>v===b.at[i]+origin[i]))));
+  return Boolean(evidence.canonicalId===blueprint.id&&evidence.turns===0&&coord(origin)&&beds.length===verified.length&&
+    beds.every(b=>verified.some(x=>x.room===b.room&&x.bedVariant===b.variant&&x.bed.every((v,i)=>v===b.at[i]+origin[i]))));
+}
+
+// The innkeeper receives guests in person. The sole arrival-room lamp is a
+// physical witness only. Recompute the stock wall mount from the original
+// every time, including during one-site review, before accepting its position.
+export function standingInnFixture(blueprint) {
+  if (blueprint.category !== 'inn') return;
+  const entries = blueprint.portals.filter(p => p.from === 'outside' && p.passable);
+  const room = selectAuthoredInnReception(blueprint);
+  if (entries.length !== 1 || !room || entries[0].to !== room.id || !/(?:^|-)reception(?:-|$)|^lobby$/.test(room.id)) return;
+  const furnishings = blueprint.placements.filter(p => p.room === room.id && p.role === 'furnishing');
+  if (furnishings.length !== 1 || furnishings[0].asset !== 'pack4:064') return;
+  const [lamp] = furnishings;
+  const occupied = new Map(blueprint.placements.map(p => [p.at.join(','), p]));
+  const mount = authoredLampMount(lamp, occupied, blueprint, entries[0]);
+  if (!mount?.at || !validInnSconceReceiving(blueprint, blueprint.placements.indexOf(lamp), mount, mount)) return;
+  return { at: mount.at, asset: lamp.asset, orientation: ['north', 'east', 'south', 'west'].indexOf(mount.orientation),
+    numericId: resolveManualFivePackAsset(lamp.asset).numericId };
 }
 
 export function verifyAuthoredInnReception(world, blueprint, plan, overlay) {
@@ -623,9 +652,13 @@ export function verifyAuthoredInnReception(world, blueprint, plan, overlay) {
   // It can host check-in without adding fixtures or displacing the original geometry.
   const tables = desks.length ? [] : overlay.staticPlacements.filter(cell =>
     cell.room === reception.id && cell.role === 'furnishing' && cell.asset === 'pack4:059');
-  if (!desks.length && tables.length !== 1) return undefined;
+  const standing = !desks.length && !tables.length && standingInnFixture(blueprint);
+  if (!desks.length && tables.length !== 1 && !standing) return undefined;
   assert.ok(desks.length <= 1, 'The original inn has ambiguous reception fixtures');
-  const desk = desks[0] ?? tables[0], yaw = ['north', 'east', 'south', 'west'].indexOf(desk.orientation);
+  const desk = desks[0] ?? tables[0] ?? overlay.staticPlacements.find(p =>
+    p.room === reception.id && p.role === 'furnishing' && p.asset === standing.asset && p.at.join() === standing.at.join());
+  assert.ok(desk, 'Missing original reception fixture');
+  const yaw = ['north', 'east', 'south', 'west'].indexOf(desk.orientation);
   assert.ok(yaw >= 0);
   const { at, playerAt } = housePositions(overlay, plan);
   const facing = (yaw + plan.turns) % 4;
@@ -646,11 +679,15 @@ export function verifyAuthoredInnReception(world, blueprint, plan, overlay) {
   const toWorld = ([x, y, z]) => playerAt([x + .5, y, z + .5]);
   const walk = new Set(blueprint.walkable.filter(local => local.every((value, axis) =>
     value >= reception.min[axis] && value < reception.max[axis])).map(cell => cell.join(',')));
-  const [x, y, z] = desk.at;
+  if (standing) assert.deepEqual(fixture, standing);
+  const [x, height, z] = desk.at, y = standing ? reception.min[1] : height;
   const [dx, dz] = [[0, -1], [1, 0], [0, 1], [-1, 0]][yaw];
   const side = sign => [1, 2].map(distance => [x + sign * distance * dx, y, z + sign * distance * dz])
     .find(local => walk.has(local.join(',')) && query.grounded(toWorld(local), worker.body));
-  const visitor = side(1), counter = side(-1);
+  const aisle = distance => [x + distance * dx, y, z + distance * dz];
+  const visitor = standing ? aisle(2) : side(1), counter = standing ? aisle(1) : side(-1);
+  if (standing) assert.ok([visitor, counter].every(cell => walk.has(cell.join()) && query.grounded(toWorld(cell), worker.body)),
+    'Standing reception requires two clear grounded arrival cells');
   assert.ok(visitor && counter, 'The original reception lacks separate public and innkeeper stances');
   if(!blueprint.architecturalIdentity?.reception&&reception.id!==blueprint.portals.find(p=>p.from==='outside'&&p.passable)?.to){
     const target=at(visitor),routes=traceOriginalHearthRoutes(world,blueprint,{at,playerAt},[target],{buildHearthsDoorSuccessor:()=>overlay});
@@ -662,6 +699,7 @@ export function verifyAuthoredInnReception(world, blueprint, plan, overlay) {
   };
   const floor = floorAt(visitor);
   for (const home of horizontalNeighbors(counter)) {
+    if (standing && home.join() === visitor.join()) continue;
     if (!walk.has(home.join(',')) || floorAt(home) !== floor || floorAt(counter) !== floor) continue;
     const route = [toWorld(home), toWorld(counter)];
     const forward = walkResidentRoute(query, route, world.seed, movement);

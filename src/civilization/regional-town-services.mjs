@@ -4,15 +4,17 @@ import { hasWalkableSettlementEntrance } from './village-connection.mjs';
 import { inspectVillageGuestRooms, openVillageLodging } from './village-lodging.mjs';
 
 const mountainInns = originalRegionalInns.filter(({ canonicalId }) => canonicalId.startsWith('r1:inn:mountain:'));
-// Hawthorn is the one Town-admitted Forest inn whose reception and both guest rooms passed native placement
-// (2026-12-13 regional lodging native record). Elmguard is Town-admitted too but has no native reception record.
-const forestTownInns = originalRegionalInns.filter(({ key }) => key === 'hawthorn');
-const temperateTownInns=originalRegionalInns.filter(({key})=>key==='willowbrook');
-// A Snow Town receives any registered Snow inn that names Town as its settlement, at the one version and turn its row pins.
-const snowTownInns = originalRegionalInns.filter(({ canonicalId, settlement }) => canonicalId.startsWith('r1:inn:snow:') && settlement === 'town');
+// Only Hawthorn and Willowbrook predate explicit Town registration here.
+// Other unclassified rows (including Elmguard) remain outside Town service.
+const registeredTownInns = (biome, legacyKey) => originalRegionalInns.filter(({ key, canonicalId, settlement }) =>
+  canonicalId.startsWith('r1:inn:' + biome + ':') &&
+  (settlement === 'town' || (settlement === undefined && legacyKey !== undefined && key === legacyKey)));
+const forestTownInns = registeredTownInns('enchanted-forest', 'hawthorn');
+const temperateTownInns = registeredTownInns('temperate', 'willowbrook');
+const snowTownInns = registeredTownInns('snow');
 const townInns = Object.freeze({ mountain: mountainInns, 'enchanted-forest': forestTownInns,temperate:temperateTownInns, snow: snowTownInns });
 
-/** Exact Hawthorn source, version and its single admitted orientation. */
+/** Exact registered source, version and orientation. */
 export const isForestTownInnPlot = plot => forestTownInns.some(({ canonicalId, sourceVersion, turns }) =>
   plot?.canonicalId === canonicalId && plot.sourceVersion === sourceVersion && plot.turns === turns);
 
@@ -48,7 +50,7 @@ export function inspectMountainTownLodging(world, plots, catalog, surveyedPlots)
   return inspectTownLodging(world, plots, catalog, surveyedPlots, 'mountain');
 }
 
-/** Inspect the exact Town-admitted Hawthorn inn on the caller's verified terrain and placement. */
+/** Inspect a registered Forest Town inn on the caller's verified terrain and placement. */
 export function inspectForestTownLodging(world, plots, catalog, surveyedPlots) {
   return inspectTownLodging(world, plots.filter(isForestTownInnPlot), catalog, surveyedPlots, 'enchanted-forest');
 }
@@ -68,7 +70,7 @@ export function openMountainTownLodging(ports, receipts, plots, catalog) {
   return openTownLodging(ports, receipts, plots, catalog, 'mountain', inspectMountainTownLodging);
 }
 
-/** The same innkeeper and paid lodging owners, for the exact Hawthorn inn in a Forest Town only. */
+/** Bind a registered Forest Town inn to the existing innkeeper and paid lodging owners. */
 export function openForestTownLodging(ports, receipts, plots, catalog) {
   return openTownLodging(ports, receipts, plots, catalog, 'enchanted-forest', inspectForestTownLodging);
 }

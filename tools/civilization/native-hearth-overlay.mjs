@@ -19,7 +19,7 @@ function originalStableTroughs(blueprint) {
     cell.variant === undefined && legacyStablePens.has(cell.room)).map(cell => [cell.at.join(','), { variant: 'stone-feed-trough' }]));
 }
 
-function authoredLampMount(cell, occupied, blueprint, entrance, allowOriginalPlank = false) {
+export function authoredLampMount(cell, occupied, blueprint, entrance, allowOriginalPlank = false) {
   if (cell.asset !== 'pack4:064' || cell.role !== 'furnishing' || cell.supportAt) return null;
   const mount = (at, orientation) => {
     const [offset] = resolveManualFivePackAsset(cell.asset, { orientation }).supportOffsets;

@@ -1,0 +1,154 @@
+{
+  "id": "r1:inn:desert:large:005",
+  "version": "7c5f4d66736890b70dea0dc3c780ae3ea9c011c2ea3b8c60ac15cb5702c42ed6",
+  "title": "Sunveil Windcourt Caravanserai",
+  "sourcePath": "src/building-pool/roadmap-1a/m3-inn-wave19-roadmap-c.mjs",
+  "sourceBlob": "b671c74b29a79df9c5cfe0f28354f7f68e52d4c8",
+  "builder": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "tree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "dimensions": [
+    60,
+    12,
+    52
+  ],
+  "placement": "6abeca93d6be39eacaa17cf2b462b508c5fcc2d343c0a17869dfd1e7c761920d",
+  "openingsSha256": "b98a3b0160c034594dfa8e7a19613bec5289198a99929337cc84baa3941d4bf7",
+  "portalsSha256": "96f35c7c6d7ec185db7d2f689b3f6487aa50f16b44e9a1c627fbb32bde4b3a46",
+  "native": {
+    "fixture": {
+      "at": [
+        25,
+        1,
+        6
+      ],
+      "asset": "pack4:059",
+      "orientation": 0,
+      "numericId": 172
+    },
+    "publicCell": [
+      25,
+      1,
+      5
+    ],
+    "route": [
+      [
+        26,
+        1,
+        7
+      ],
+      [
+        25,
+        1,
+        7
+      ]
+    ],
+    "floor": 3,
+    "verifiedMovementTicks": [
+      32,
+      32
+    ],
+    "liveCoverage": true
+  },
+  "access": {
+    "walkableCellsChecked": 1931,
+    "doorPairsChecked": 23
+  },
+  "rooms": [
+    {
+      "id": "west-quiet-bunks",
+      "label": "West quiet bunks",
+      "bed": [
+        7,
+        1,
+        36
+      ],
+      "stance": [
+        6.5,
+        1,
+        36.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0,
+      "extraBeds": [
+        {
+          "bed": [
+            13,
+            1,
+            36
+          ],
+          "stance": [
+            12.5,
+            1,
+            36.5
+          ],
+          "variant": "wanderer-quilt",
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "south-traveler-suites",
+      "label": "South traveler suites",
+      "bed": [
+        25,
+        1,
+        46
+      ],
+      "stance": [
+        24.5,
+        1,
+        46.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0,
+      "extraBeds": [
+        {
+          "bed": [
+            32,
+            1,
+            46
+          ],
+          "stance": [
+            31.5,
+            1,
+            46.5
+          ],
+          "variant": "wanderer-quilt",
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "eastern-evening-bunks",
+      "label": "Eastern evening bunks",
+      "bed": [
+        45,
+        1,
+        47
+      ],
+      "stance": [
+        44.5,
+        1,
+        47.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+    }
+  ],
+  "tariff": 120,
+  "currency": "adventure:coin",
+  "refusals": [
+    "missing table",
+    "duplicate table",
+    "moved table",
+    "rotated table",
+    "wrong role",
+    "wrong version"
+  ],
+  "tableIndex": 4187,
+  "tableOriginal": [
+    25,
+    1,
+    6
+  ]
+}
