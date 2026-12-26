@@ -174,6 +174,16 @@ export async function collectOwnerPairs(snapshot){
     }
     if(scope.generator!=='mythwrought-world-ascension-v120'||
       pair.scope&&['site','seed','generator'].some(k=>pair.scope[k]!==scope[k]))continue;
+    // An exact committed job receipt selects its actual scoped pair rather than
+    // whichever raw wrapper happens to sort first. This preserves exact self-rechecks.
+    if(proof.kind==='active'&&filesByPath.has(proof.source)){
+      const job=parse(committed(filesByPath.get(proof.source)));
+      if(job?.schema==='mythwrought.dot-verified-job-ready.v1'&&job.verifiedFunctional===true&&job.admitted===false&&
+        job.id===proof.owner&&job.version===proof.version&&job.scope?.site===scope.site&&job.scope.seed===scope.seed&&
+        same(job.origin??job.scope.origin,scope.origin)&&hex(job.nativePairSha256)){
+        proof={...proof,roadPin:job.nativePairSha256};
+      }
+    }
     const {owner,version,dimensions,region,kind}=proof;
     const {origin,turns,seed}=scope;
     const id=identity(owner,version,scope.site,origin);
