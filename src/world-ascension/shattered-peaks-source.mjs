@@ -35,7 +35,7 @@ export function createPeaksBaselineReader(read) {
   };
 }
 
-export function createAscensionPeaks(baseline, readOriginal, sky, entrance, readRaw) {
+export function createAscensionPeaks(baseline, readOriginal, sky, entrance, readRaw, entranceProbes) {
   const { seed } = baseline;
   const candidates = new Map(), skyTiles = new Map();
   let source;
@@ -69,7 +69,7 @@ export function createAscensionPeaks(baseline, readOriginal, sky, entrance, read
 
   function peaks() {
     source ??= new ShatteredPeaksStrataWorld(seed, {
-      baseline, readOriginal, readRaw,
+      baseline, readOriginal, readRaw, entranceProbes,
       columnVeto: (x, z) => entrance?.surfaceCutsAt(x, z) === true ||
         protectedTile(Math.floor(x / 16), Math.floor(z / 16))
     });

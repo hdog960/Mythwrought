@@ -134,17 +134,38 @@ export function hasRotatedDungeonRegion(seed) {
   return !middleStairSearch(seed, extendedDungeonRegions(seed), true, true).next().done;
 }
 
+// One synchronous search, before edits or candidate cuts are applied. Keep
+// the composed, natural and protection readers independent. The walk still
+// overlays each candidate's own cuts and executes the original controller.
+function surveyRead(read) {
+  const cells = new Map();
+  return (x, y, z) => {
+    if (!Number.isSafeInteger(x) || !Number.isSafeInteger(y) || !Number.isSafeInteger(z)) return read(x, y, z);
+    const key = worldKey(x, y, z);
+    if (cells.has(key)) return cells.get(key);
+    const value = read(x, y, z);
+    if (cells.size >= 32768) cells.clear();
+    cells.set(key, value);
+    return value;
+  };
+}
+
 // Use at most one new staircase per profile. Its depth owner windows must
 // remain separate from any already generated entrance.
 export function middleAscensionEntrance(world, rawAt, priorEntrances, {
   includeDeep = false, includeLowest = false, includeGallery = false, includeNorthGallery = false,
-  requireGallery = false,
+  requireGallery = false, memoizeSurvey = false,
 } = {}) {
   const { seed } = world;
   const key = world.generationProfile.generator + ':' + seed;
   if (middleEntries.has(key)) return middleEntries.get(key);
   const source = composedEntranceSource(world, rawAt);
   const composed = new Pack2LiveWorld(world);
+  if (memoizeSurvey) {
+    source.naturalAt = surveyRead(source.naturalAt);
+    source.protectedAt = surveyRead(source.protectedAt);
+    composed.get = surveyRead(composed.get.bind(composed));
+  }
   const allowRotations = world.generationProfile.generator === WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR;
   const options = { source, sourceId: world.generationProfile.generator,
     biomeAt: (x, z) => v6BiomeAt(x, z, seed)?.name ?? 'plains',

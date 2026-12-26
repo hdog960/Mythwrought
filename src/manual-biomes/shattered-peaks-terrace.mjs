@@ -34,10 +34,12 @@ export function protectedDistance(mask,width){
  return d;
 }
 export class ShatteredPeaksTerraceWorld extends VoxelWorld{
+ #entranceProbes;
  #baseline;#provider;#tiles=new Map();#profile;#lastTile;
  constructor(seed,sourceOptions){
   if(!Number.isInteger(seed)||seed!==(seed|0))throw TypeError('Invalid signed seed');
   super(seed);
+  this.#entranceProbes=sourceOptions?.entranceProbes;
   this.#baseline=new ShatteredPeaksResearchWorld(seed,sourceOptions);
   this.#profile=Object.freeze({kind:'mythwrought-upper-source-profile',version:1,seed,generator:SP2_GENERATOR,sourceVersion:this.terraceSourceVersion});
   const registry=createUpperNaturalRegistry();
@@ -85,7 +87,35 @@ export class ShatteredPeaksTerraceWorld extends VoxelWorld{
   if(this.#tiles.size>SP2_TILE_LIMIT)this.#tiles.delete(this.#tiles.keys().next().value);
   return row;
  }
+ // During the cold entrance survey these widely spaced samples rarely use
+ // another column of the same tile. Evaluate the identical finite Chebyshev
+ // distance at one point. A first veto on ring r proves distance r. Beyond
+ // SP2_HALO both the dense transform and this query clamp to SP2_HALO+1.
+ #probeColumn(x,z){
+  const center=this.originalAdmission(x,z);
+  if(!center)return null;
+  let clearance=1;
+  search:for(;clearance<=SP2_HALO;clearance++){
+   const r=clearance;
+   for(let i=-r;i<=r;i++){
+    if(!this.originalAdmission(x+i,z-r)||!this.originalAdmission(x+i,z+r))break search;
+    if(i!==-r&&i!==r&&(!this.originalAdmission(x-r,z+i)||!this.originalAdmission(x+r,z+i)))break search;
+   }
+  }
+  const {cap,topY:rawTopY}=center;
+  const topY=Math.min(this._shapeSummit(rawTopY),cap+(clearance-1)*SP2_SLOPE);
+  return {cap,topY,rawTopY,clearance};
+ }
  #column(x,z){
+  const probes=this.#entranceProbes?.();
+  if(probes){
+   const key=x+','+z;
+   if(probes.has(key))return probes.get(key);
+   const value=this.#probeColumn(x,z);
+   if(probes.size>=4096)probes.clear();
+   probes.set(key,value);
+   return value;
+  }
   const cx=Math.floor(x/16),cz=Math.floor(z/16),t=this.#tile(cx,cz),i=(z-cz*16)*16+x-cx*16;
   if(!t.rawTops[i])return null;
   return {cap:t.caps[i],topY:t.tops[i],rawTopY:t.rawTops[i],clearance:t.clearance[i]};

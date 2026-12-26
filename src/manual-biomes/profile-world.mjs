@@ -424,11 +424,14 @@ export class FourRegionWorld extends VoxelWorld{
       this._columnPlan=createAscensionColumnReader(this,terrainHeight);
       this.#ascensionEntrance=initialAscensionEntrance(this,this._snowSource.raw);
       this.#mirrorfrostPond=createInitialMirrorfrostPond(this,(x,y,z)=>this.#originalTerrain(x,y,z));
+      // Sparse reads only during native entrance discovery, before any save edits.
+      let entranceProbes=identity.generator===WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR&&
+        authoredTerrain===undefined&&new.target===FourRegionWorld?new Map():null;
       if(identity.generator!==WORLD_ASCENSION_GENERATOR){
         this.#peaksRaw=createPeaksBaselineReader((x,y,z)=>super.naturalAndLandmarkBlock(x,y,z));
         this.#ascensionPeaks=createAscensionPeaks(this,(x,y,z)=>
           this.#mirrorfrostPond.get(x,y,z)??this.#originalTerrain(x,y,z),
-          this.#upperSource,this.#ascensionEntrance,this.#peaksRaw);
+          this.#upperSource,this.#ascensionEntrance,this.#peaksRaw,()=>entranceProbes);
       }
       const aetherwildsGateway=isAetherwildsGatewayGenerator(identity.generator);
       const lowestUnderworld=aetherwildsGateway||identity.generator===WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
@@ -534,7 +537,8 @@ export class FourRegionWorld extends VoxelWorld{
       if(middleUnderworld)this.#ascensionMiddleEntrance=middleAscensionEntrance(
         this,this._snowSource.raw,[this.#ascensionEntrance,this.#ascensionNearbyEntrance].filter(Boolean),
         {includeDeep:deepUnderworld,includeLowest:lowestUnderworld,includeGallery:lowestGallery,
-          includeNorthGallery:northGallery,requireGallery});
+          includeNorthGallery:northGallery,requireGallery,memoizeSurvey:!!entranceProbes});
+      entranceProbes=null;
       if(requireGallery&&!this.#ascensionMiddleEntrance)
         throw new IncompleteUnderworldRouteError();
       if(aetherwildsGateway)this.#aetherwildsGateway=createAscensionAetherwildsGateway(
