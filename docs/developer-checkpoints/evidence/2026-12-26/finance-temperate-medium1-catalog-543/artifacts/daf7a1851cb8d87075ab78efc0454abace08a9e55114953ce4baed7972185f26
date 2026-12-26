@@ -1,0 +1,1304 @@
+{
+  "schema": "mythwrought.finance-clerk-installed.v1",
+  "scope": {
+    "site": "civ:surface-v1:27379:-29:-32",
+    "seed": 27379,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "site": {
+    "id": "civ:surface-v1:27379:-29:-32",
+    "biome": "temperate",
+    "classification": "village",
+    "name": "Brookgrove"
+  },
+  "plot": {
+    "canonicalId": "r4:guildhall:temperate:medium:01",
+    "sourceVersion": "0b24c2bd1cebccd84c1a32e046956c1b045b7e980c70346e8d9c638aa4b5ec52",
+    "origin": [
+      -22007,
+      7,
+      -24203
+    ],
+    "turns": 0
+  },
+  "canonicalId": "r4:guildhall:temperate:medium:01",
+  "sourceVersion": "0b24c2bd1cebccd84c1a32e046956c1b045b7e980c70346e8d9c638aa4b5ec52",
+  "category": "guildhall",
+  "pairSha256": "3c899c4033fe3136bc0709da2e7b761828954a9bd836da9fcba64b37784fa9f5",
+  "nativeReportSha256": "b940c426be23354a32a258019ad0aca7745c1ed678ee19067f99a596f4e9df4e",
+  "manifestSha256": "a45d0efd609e923c95afb764def0703d31bf0918c6d86c4a1d7e0e9da050504c",
+  "runnerSha256": "f884ad0590d03619fafac13d8b2cbc9720f7875196534bc343b5628d307eee77",
+  "version": "20261224-v1562548",
+  "placementContractSha256": "1c1091fb4988007dcc30c7e21cccb56ed60a5b99c59221b7b52cf3f6b603b55c",
+  "placementSha256": "573a9b32ccc98af0f253b50ad3686ee727518a1bd8805b0dc43c80999a5f2c99",
+  "pavingSha256": "c5f12a6e69fc9a1a1bab165f37b715c936c8972bef8a5d54677fe44e0d0b378e",
+  "workerId": "civ:surface-v1:27379:-29:-32:guildhall:clerk",
+  "service": {
+    "name": "Sign the guild ledger",
+    "title": "Guild ledger",
+    "arrival": "guild-assembly",
+    "destination": "guild-ledger",
+    "arrivalLabel": "Guild Assembly",
+    "destinationLabel": "Guild Ledger",
+    "instruction": "Visit the ledger with the clerk, then return to the assembly to register your visit.",
+    "recordedMessage": "Guild visit registered in the Adventure Journal",
+    "intents": {
+      "travel": [
+        "walk-to-ledger",
+        "return-to-assembly"
+      ],
+      "rest": [
+        "staff-ledger",
+        "attend-assembly"
+      ]
+    }
+  },
+  "route": [
+    [
+      -21996.5,
+      8,
+      -24185.5
+    ],
+    [
+      -21995.5,
+      8,
+      -24185.5
+    ],
+    [
+      -21994.5,
+      8,
+      -24185.5
+    ],
+    [
+      -21993.5,
+      8,
+      -24185.5
+    ],
+    [
+      -21992.5,
+      8,
+      -24185.5
+    ],
+    [
+      -21991.5,
+      8,
+      -24185.5
+    ],
+    [
+      -21990.5,
+      8,
+      -24185.5
+    ],
+    [
+      -21990.5,
+      8,
+      -24184.5
+    ],
+    [
+      -21990.5,
+      8,
+      -24183.5
+    ],
+    [
+      -21989.5,
+      8,
+      -24183.5
+    ],
+    [
+      -21989.5,
+      8,
+      -24182.5
+    ],
+    [
+      -21989.5,
+      8,
+      -24181.5
+    ],
+    [
+      -21989.5,
+      8,
+      -24180.5
+    ],
+    [
+      -21989.5,
+      8,
+      -24179.5
+    ],
+    [
+      -21989.5,
+      8,
+      -24178.5
+    ],
+    [
+      -21989.5,
+      8,
+      -24177.5
+    ],
+    [
+      -21990.5,
+      8,
+      -24177.5
+    ],
+    [
+      -21990.5,
+      8,
+      -24176.5
+    ]
+  ],
+  "records": [
+    -21997,
+    8,
+    -24186
+  ],
+  "council": 2,
+  "fixtures": [
+    {
+      "at": [
+        -21994,
+        9,
+        -24195
+      ],
+      "numericId": 159,
+      "orientation": 2,
+      "pack2": false
+    },
+    {
+      "at": [
+        -21985,
+        9,
+        -24195
+      ],
+      "numericId": 159,
+      "orientation": 2,
+      "pack2": false
+    },
+    {
+      "at": [
+        -21979,
+        9,
+        -24189
+      ],
+      "numericId": 159,
+      "orientation": 1,
+      "pack2": false
+    },
+    {
+      "at": [
+        -22004,
+        9,
+        -24186
+      ],
+      "numericId": 159,
+      "orientation": 3,
+      "pack2": false
+    },
+    {
+      "at": [
+        -21974,
+        9,
+        -24178
+      ],
+      "numericId": 159,
+      "orientation": 1,
+      "pack2": false
+    },
+    {
+      "at": [
+        -21991,
+        9,
+        -24174
+      ],
+      "numericId": 159,
+      "orientation": 0,
+      "pack2": false
+    },
+    {
+      "at": [
+        -21994,
+        8,
+        -24189
+      ],
+      "numericId": 61,
+      "orientation": 0,
+      "pack2": true
+    },
+    {
+      "at": [
+        -21990,
+        8,
+        -24185
+      ],
+      "numericId": 61,
+      "orientation": 0,
+      "pack2": true
+    },
+    {
+      "at": [
+        -21981,
+        8,
+        -24179
+      ],
+      "numericId": 61,
+      "orientation": 0,
+      "pack2": true
+    },
+    {
+      "at": [
+        -21977,
+        8,
+        -24177
+      ],
+      "numericId": 61,
+      "orientation": 0,
+      "pack2": true
+    },
+    {
+      "at": [
+        -21990,
+        8,
+        -24177
+      ],
+      "numericId": 61,
+      "orientation": 0,
+      "pack2": true
+    }
+  ],
+  "screenshots": {
+    "front": "7b39c2340b823acb0f5b081029dd9fdc45e940d3698dc3d4e53c3707e75d5937",
+    "interior": "4b1944c2b255f8bd1ed0797e32049ad08bd4916725eafe1bd1081247e50f550f",
+    "journal": "5d1db772fda2a44c0deab74d90d0c631c9e65e632eaece183e80ece7e9399fb1",
+    "settings-save": "f93d2a61d5d3788a6bc32b6898dc8163dc575cfb6161d212bbe1ae1a9642ad00",
+    "cold-front": "4d6ecefb36a971a73b2aab364ad101823462d10d533a81b5863f5f65e86c6251",
+    "cold-clerk": "f7fa144a3ae713d8949c1c081220b16748a4b61fa09ca71d11647dacc2a419d6"
+  },
+  "elapsedMs": {
+    "mounted": 11813,
+    "warm": 19227,
+    "front": 21642,
+    "accepted": 44506,
+    "recorded": 58247,
+    "completed": 72377,
+    "saved": 73798,
+    "cold-front": 85389,
+    "cold": 86285
+  },
+  "errors": [],
+  "candidateOnly": true,
+  "admitted": false,
+  "verified": true,
+  "jobReady": true,
+  "browser": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "shellAttempts": [
+    {
+      "profileId": "mw-N3TrJ1",
+      "shellRequests": 1974,
+      "state": "activated",
+      "cache": "mythwrought-m5-shell-20261226-private-temperate-medium1-guildhall",
+      "verified": 1975,
+      "elapsedMs": 4263
+    }
+  ],
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:61669",
+    "profileAbsentMs": 1798278902833,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798278903309,
+        "requests": [
+          {
+            "requestId": "66A999170039CA6F5ED8E7B96530F6FE",
+            "method": "GET",
+            "url": "http://127.0.0.1:61669/preboot",
+            "ms": 1798278903319
+          },
+          {
+            "requestId": "FAE0B300D8FED0FCED19715923E3AA74",
+            "method": "GET",
+            "url": "http://127.0.0.1:61669/?alpha-preview",
+            "ms": 1798278914647
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "66A999170039CA6F5ED8E7B96530F6FE",
+            "url": "http://127.0.0.1:61669/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798278903325
+          },
+          {
+            "requestId": "FAE0B300D8FED0FCED19715923E3AA74",
+            "url": "http://127.0.0.1:61669/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798278914649
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:61669/preboot",
+            "ms": 1798278903355
+          },
+          {
+            "url": "http://127.0.0.1:61669/?alpha-preview",
+            "ms": 1798278914654
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:61669/preboot",
+            "ms": 1798278903312
+          },
+          {
+            "url": "http://127.0.0.1:61669/?alpha-preview",
+            "ms": 1798278914639
+          }
+        ],
+        "closedMs": 1798278976618,
+        "sessions": [
+          {
+            "name": "Session_13442752505611785",
+            "bytes": 16057,
+            "sha256": "2e689715945e2827a7f0966325d85cd772e53abb52507b3da41710f7c624fbe5",
+            "createdMs": 1798278905611.3313,
+            "modifiedMs": 1798278976373.7708,
+            "visits": [
+              "http://127.0.0.1:61669/preboot",
+              "http://127.0.0.1:61669/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798278977016,
+        "requests": [
+          {
+            "requestId": "F55CFC8D0FA264F63121AC35BCE8E52E",
+            "method": "GET",
+            "url": "http://127.0.0.1:61669/?alpha-preview",
+            "ms": 1798278977026
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "F55CFC8D0FA264F63121AC35BCE8E52E",
+            "url": "http://127.0.0.1:61669/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798278977045
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:61669/?alpha-preview",
+            "ms": 1798278977053
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:61669/?alpha-preview",
+            "ms": 1798278977020
+          }
+        ],
+        "closedMs": 1798278989101,
+        "sessions": [
+          {
+            "name": "Session_13442752505611785",
+            "bytes": 16057,
+            "sha256": "2e689715945e2827a7f0966325d85cd772e53abb52507b3da41710f7c624fbe5",
+            "createdMs": 1798278905611.3313,
+            "modifiedMs": 1798278976373.7708,
+            "visits": [
+              "http://127.0.0.1:61669/preboot",
+              "http://127.0.0.1:61669/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442752579352061",
+            "bytes": 13395,
+            "sha256": "4908e7d0059ecd579dc59ec0b0f39238227a9b71e7aeed3060b89b3658c79701",
+            "createdMs": 1798278979352.3643,
+            "modifiedMs": 1798278988912.434,
+            "visits": [
+              "http://127.0.0.1:61669/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "6184f9a72193bd44c03250a97d96c5a34465020260962e7f6fdc38b6b8a7246b"
+      }
+    ]
+  },
+  "renderPreset": "economy",
+  "network": [
+    {
+      "online": true,
+      "blocked": true
+    },
+    {
+      "online": true,
+      "blocked": true
+    }
+  ],
+  "observedPresets": [
+    "economy",
+    "economy"
+  ],
+  "before": {
+    "receipt": {
+      "placementSha256": "573a9b32ccc98af0f253b50ad3686ee727518a1bd8805b0dc43c80999a5f2c99",
+      "pavedStageSha256": "c5f12a6e69fc9a1a1bab165f37b715c936c8972bef8a5d54677fe44e0d0b378e",
+      "plots": [
+        {
+          "canonicalId": "r4:guildhall:temperate:medium:01",
+          "sourceVersion": "0b24c2bd1cebccd84c1a32e046956c1b045b7e980c70346e8d9c638aa4b5ec52",
+          "origin": [
+            -22007,
+            7,
+            -24203
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          -21994,
+          9,
+          -24195
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -21985,
+          9,
+          -24195
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -21979,
+          9,
+          -24189
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -22004,
+          9,
+          -24186
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -21974,
+          9,
+          -24178
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -21991,
+          9,
+          -24174
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -21994,
+          8,
+          -24189
+        ],
+        "numericId": 61,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -21990,
+          8,
+          -24185
+        ],
+        "numericId": 61,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -21981,
+          8,
+          -24179
+        ],
+        "numericId": 61,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -21977,
+          8,
+          -24177
+        ],
+        "numericId": 61,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -21990,
+          8,
+          -24177
+        ],
+        "numericId": 61,
+        "orientation": 0
+      }
+    ],
+    "banks": {
+      "base": "c577f319fb71727e610de88aad2ab84e8bede3ce46cb275b1ec0e678e74f243a",
+      "profile": "b22f1fb88100fdb4f341b104c948e1da9d4ac1937721091d9664c8420dc87ff0",
+      "pack2": "692aed9f518ed059f335f37ee34c3e3d90e30ce5d76fae216ec347368b331d2e",
+      "manual14": "2a98624631af8fb829d7f6c517bf0d3b6ab888ca4b1b64e935d3cac5b7b66f3f",
+      "pack5": "d846823345f74d5a3f925087822f232b50a5aac7b3853fa2841a612c4bf93e51",
+      "pack3": "b4714d425272878af65b0fe0d24707977c5ac57cabd7c2aefa99b30eec914b75"
+    }
+  },
+  "exterior": {
+    "target": [
+      -21989,
+      11.3,
+      -24200
+    ],
+    "witness": {
+      "frame": 66,
+      "consecutive": 4,
+      "pose": {
+        "x": -21988.5,
+        "z": -24217.5,
+        "feet": 6.00099625,
+        "yaw": 0,
+        "seed": 27379,
+        "creative": false,
+        "onGround": true
+      },
+      "required": [
+        "-1375,-1513",
+        "-1374,-1513",
+        "-1376,-1512",
+        "-1375,-1512",
+        "-1374,-1512"
+      ],
+      "drawn": [
+        "-1375,-1514",
+        "-1375,-1515",
+        "-1376,-1514",
+        "-1374,-1514",
+        "-1375,-1513",
+        "-1376,-1515",
+        "-1374,-1515",
+        "-1376,-1513",
+        "-1374,-1513",
+        "-1375,-1516",
+        "-1377,-1514",
+        "-1373,-1514",
+        "-1375,-1512",
+        "-1376,-1516",
+        "-1374,-1516",
+        "-1377,-1515",
+        "-1373,-1515",
+        "-1377,-1513",
+        "-1373,-1513",
+        "-1376,-1512",
+        "-1374,-1512",
+        "-1377,-1516"
+      ],
+      "faults": []
+    },
+    "sha256": "7b39c2340b823acb0f5b081029dd9fdc45e940d3698dc3d4e53c3707e75d5937"
+  },
+  "recordsVisit": {
+    "clerk": {
+      "id": "civ:surface-v1:27379:-29:-32:guildhall:clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "attend-assembly",
+      "restored": false,
+      "actor": {
+        "id": "mob-l4j-1",
+        "position": [
+          -21996.386495824674,
+          8,
+          -24185.499999947744
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "visit": {
+      "id": "civ_-t_-w_guild-assembly",
+      "label": "Guild Assembly",
+      "sourceRevision": 0,
+      "point": [
+        -21997,
+        8,
+        -24186
+      ]
+    },
+    "pose": {
+      "x": -21996.5,
+      "z": -24185.5,
+      "feet": 8.001535642,
+      "yaw": 0,
+      "seed": 27379,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "started": 1,
+  "shortWalk": {
+    "completed": [
+      {
+        "point": [
+          -21990.5,
+          8,
+          -24176.5
+        ],
+        "reached": {
+          "x": -21990.5,
+          "z": -24176.5959814374,
+          "feet": 8.001800634,
+          "yaw": 0,
+          "seed": 27379,
+          "creative": false,
+          "onGround": true
+        }
+      }
+    ]
+  },
+  "councilVisit": {
+    "clerk": {
+      "id": "civ:surface-v1:27379:-29:-32:guildhall:clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-ledger",
+      "restored": false,
+      "actor": {
+        "id": "mob-l4j-1",
+        "position": [
+          -21990.489027917793,
+          8,
+          -24176.609018370295
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "visit": {
+      "id": "civ_-t_-w_guild-ledger",
+      "label": "Guild Ledger",
+      "sourceRevision": 0,
+      "point": [
+        -21991,
+        8,
+        -24177
+      ]
+    },
+    "pose": {
+      "x": -21990.5,
+      "z": -24176.5959814374,
+      "feet": 8.001800634,
+      "yaw": 0,
+      "seed": 27379,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "interior": {
+    "target": [
+      -21990,
+      8,
+      -24177
+    ],
+    "witness": {
+      "frame": 1769,
+      "consecutive": 4,
+      "pose": {
+        "x": -21989.5,
+        "z": -24178.5,
+        "feet": 8.000996249999998,
+        "yaw": 0,
+        "seed": 27379,
+        "creative": false,
+        "onGround": true
+      },
+      "required": [
+        "-1375,-1513",
+        "-1374,-1513",
+        "-1376,-1512",
+        "-1375,-1512",
+        "-1374,-1512",
+        "-1375,-1511",
+        "-1374,-1511"
+      ],
+      "drawn": [
+        "-1375,-1514",
+        "-1376,-1514",
+        "-1374,-1514",
+        "-1375,-1513",
+        "-1376,-1513",
+        "-1374,-1513",
+        "-1377,-1514",
+        "-1373,-1514",
+        "-1375,-1512",
+        "-1377,-1513",
+        "-1373,-1513",
+        "-1376,-1512",
+        "-1374,-1512",
+        "-1377,-1512",
+        "-1375,-1511",
+        "-1376,-1511",
+        "-1374,-1511",
+        "-1373,-1512",
+        "-1375,-1510",
+        "-1377,-1511",
+        "-1373,-1511",
+        "-1376,-1510",
+        "-1374,-1510",
+        "-1377,-1510",
+        "-1373,-1510"
+      ],
+      "faults": []
+    },
+    "sha256": "4b1944c2b255f8bd1ed0797e32049ad08bd4916725eafe1bd1081247e50f550f"
+  },
+  "returnVisit": {
+    "clerk": {
+      "id": "civ:surface-v1:27379:-29:-32:guildhall:clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "attend-assembly",
+      "restored": false,
+      "actor": {
+        "id": "mob-l4j-1",
+        "position": [
+          -21996.386495824674,
+          8,
+          -24185.499999947744
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "visit": {
+      "id": "civ_-t_-w_guild-assembly",
+      "label": "Guild Assembly",
+      "sourceRevision": 0,
+      "point": [
+        -21997,
+        8,
+        -24186
+      ]
+    },
+    "pose": {
+      "x": -21996.5,
+      "z": -24185.5,
+      "feet": 7.9999900523162815,
+      "yaw": 0,
+      "seed": 27379,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "journalSha256": "243e0add0cf1f52ed230db51118a27dba1d9f88239038ada3ee5fb9bd4b4bc60",
+  "journalReceipts": [
+    {
+      "revision": 1,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "adventure:quest:accept",
+        "attemptId": "discovery:quest:guild-ledger-27379--29--32",
+        "expectedRevision": 0,
+        "sourceRevision": "0",
+        "evidence": "{\"id\":\"civ_-t_-w_guild-assembly\",\"label\":\"Guild Assembly\",\"sourceRevision\":0,\"point\":[-21997,8,-24186]}"
+      },
+      "claim": "discovery:quest:guild-ledger-27379--29--32",
+      "outcome": "{\"lesson\":\"discovery:quest:guild-ledger-27379--29--32\",\"visit\":{\"id\":\"civ_-t_-w_guild-assembly\",\"label\":\"Guild Assembly\",\"sourceRevision\":0,\"point\":[-21997,8,-24186]},\"source\":\"adventure:quest:accept\"}"
+    },
+    {
+      "revision": 2,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "adventure:civic:register",
+        "attemptId": "civ_-t_-w_guild-ledger",
+        "expectedRevision": 1,
+        "sourceRevision": "0",
+        "evidence": "{\"id\":\"civ_-t_-w_guild-ledger\",\"label\":\"Guild Ledger\",\"sourceRevision\":0,\"point\":[-21991,8,-24177]}"
+      },
+      "claim": "civ_-t_-w_guild-ledger",
+      "outcome": "{\"lesson\":\"discovery:quest:guild-ledger-27379--29--32\",\"visit\":{\"id\":\"civ_-t_-w_guild-ledger\",\"label\":\"Guild Ledger\",\"sourceRevision\":0,\"point\":[-21991,8,-24177]},\"source\":\"adventure:civic:register\"}"
+    },
+    {
+      "revision": 3,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "adventure:quest:complete",
+        "attemptId": "discovery:quest:guild-ledger-27379--29--32:complete",
+        "expectedRevision": 2,
+        "sourceRevision": "0",
+        "evidence": "{\"id\":\"civ_-t_-w_guild-assembly\",\"label\":\"Guild Assembly\",\"sourceRevision\":0,\"point\":[-21997,8,-24186]}"
+      },
+      "claim": "discovery:quest:guild-ledger-27379--29--32:complete",
+      "outcome": "{\"lesson\":\"discovery:quest:guild-ledger-27379--29--32\",\"visit\":{\"id\":\"civ_-t_-w_guild-assembly\",\"label\":\"Guild Assembly\",\"sourceRevision\":0,\"point\":[-21997,8,-24186]},\"source\":\"adventure:quest:complete\"}"
+    }
+  ],
+  "settingsSave": "World edits verified and saved",
+  "saved": {
+    "receipt": {
+      "placementSha256": "573a9b32ccc98af0f253b50ad3686ee727518a1bd8805b0dc43c80999a5f2c99",
+      "pavedStageSha256": "c5f12a6e69fc9a1a1bab165f37b715c936c8972bef8a5d54677fe44e0d0b378e",
+      "plots": [
+        {
+          "canonicalId": "r4:guildhall:temperate:medium:01",
+          "sourceVersion": "0b24c2bd1cebccd84c1a32e046956c1b045b7e980c70346e8d9c638aa4b5ec52",
+          "origin": [
+            -22007,
+            7,
+            -24203
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          -21994,
+          9,
+          -24195
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -21985,
+          9,
+          -24195
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -21979,
+          9,
+          -24189
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -22004,
+          9,
+          -24186
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -21974,
+          9,
+          -24178
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -21991,
+          9,
+          -24174
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -21994,
+          8,
+          -24189
+        ],
+        "numericId": 61,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -21990,
+          8,
+          -24185
+        ],
+        "numericId": 61,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -21981,
+          8,
+          -24179
+        ],
+        "numericId": 61,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -21977,
+          8,
+          -24177
+        ],
+        "numericId": 61,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -21990,
+          8,
+          -24177
+        ],
+        "numericId": 61,
+        "orientation": 0
+      }
+    ],
+    "banks": {
+      "base": "c577f319fb71727e610de88aad2ab84e8bede3ce46cb275b1ec0e678e74f243a",
+      "profile": "b22f1fb88100fdb4f341b104c948e1da9d4ac1937721091d9664c8420dc87ff0",
+      "pack2": "692aed9f518ed059f335f37ee34c3e3d90e30ce5d76fae216ec347368b331d2e",
+      "manual14": "2a98624631af8fb829d7f6c517bf0d3b6ab888ca4b1b64e935d3cac5b7b66f3f",
+      "pack5": "d846823345f74d5a3f925087822f232b50a5aac7b3853fa2841a612c4bf93e51",
+      "pack3": "b4714d425272878af65b0fe0d24707977c5ac57cabd7c2aefa99b30eec914b75"
+    }
+  },
+  "workdaySha256": "be913f438b1f8bb6a7fa1344ac1ca4ad6f69d0cdb24774eb1cb5b19ce7434103",
+  "movement": {
+    "shift": 1,
+    "waypoint": 16,
+    "wait": 0.2333333333333333,
+    "position": [
+      -21996.386495824674,
+      8,
+      -24185.499999947744
+    ]
+  },
+  "originClosed": "ECONNREFUSED",
+  "coldWorkdaySha256": "be913f438b1f8bb6a7fa1344ac1ca4ad6f69d0cdb24774eb1cb5b19ce7434103",
+  "cold": {
+    "receipt": {
+      "placementSha256": "573a9b32ccc98af0f253b50ad3686ee727518a1bd8805b0dc43c80999a5f2c99",
+      "pavedStageSha256": "c5f12a6e69fc9a1a1bab165f37b715c936c8972bef8a5d54677fe44e0d0b378e",
+      "plots": [
+        {
+          "canonicalId": "r4:guildhall:temperate:medium:01",
+          "sourceVersion": "0b24c2bd1cebccd84c1a32e046956c1b045b7e980c70346e8d9c638aa4b5ec52",
+          "origin": [
+            -22007,
+            7,
+            -24203
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          -21994,
+          9,
+          -24195
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -21985,
+          9,
+          -24195
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -21979,
+          9,
+          -24189
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -22004,
+          9,
+          -24186
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -21974,
+          9,
+          -24178
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -21991,
+          9,
+          -24174
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -21994,
+          8,
+          -24189
+        ],
+        "numericId": 61,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -21990,
+          8,
+          -24185
+        ],
+        "numericId": 61,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -21981,
+          8,
+          -24179
+        ],
+        "numericId": 61,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -21977,
+          8,
+          -24177
+        ],
+        "numericId": 61,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -21990,
+          8,
+          -24177
+        ],
+        "numericId": 61,
+        "orientation": 0
+      }
+    ],
+    "banks": {
+      "base": "c577f319fb71727e610de88aad2ab84e8bede3ce46cb275b1ec0e678e74f243a",
+      "profile": "b22f1fb88100fdb4f341b104c948e1da9d4ac1937721091d9664c8420dc87ff0",
+      "pack2": "692aed9f518ed059f335f37ee34c3e3d90e30ce5d76fae216ec347368b331d2e",
+      "manual14": "2a98624631af8fb829d7f6c517bf0d3b6ab888ca4b1b64e935d3cac5b7b66f3f",
+      "pack5": "d846823345f74d5a3f925087822f232b50a5aac7b3853fa2841a612c4bf93e51",
+      "pack3": "b4714d425272878af65b0fe0d24707977c5ac57cabd7c2aefa99b30eec914b75"
+    }
+  },
+  "coldJournalSha256": "243e0add0cf1f52ed230db51118a27dba1d9f88239038ada3ee5fb9bd4b4bc60",
+  "coldExterior": {
+    "target": [
+      -21989,
+      11.3,
+      -24200
+    ],
+    "witness": {
+      "frame": 66,
+      "consecutive": 4,
+      "pose": {
+        "x": -21988.5,
+        "z": -24217.5,
+        "feet": 6.00099625,
+        "yaw": 0,
+        "seed": 27379,
+        "creative": false,
+        "onGround": true
+      },
+      "required": [
+        "-1375,-1513",
+        "-1374,-1513",
+        "-1376,-1512",
+        "-1375,-1512",
+        "-1374,-1512"
+      ],
+      "drawn": [
+        "-1375,-1514",
+        "-1375,-1515",
+        "-1376,-1514",
+        "-1374,-1514",
+        "-1375,-1513",
+        "-1376,-1515",
+        "-1374,-1515",
+        "-1376,-1513",
+        "-1374,-1513",
+        "-1375,-1516",
+        "-1377,-1514",
+        "-1373,-1514",
+        "-1375,-1512",
+        "-1376,-1516",
+        "-1374,-1516",
+        "-1377,-1515",
+        "-1373,-1515",
+        "-1377,-1513",
+        "-1373,-1513",
+        "-1376,-1512",
+        "-1374,-1512",
+        "-1377,-1516"
+      ],
+      "faults": []
+    },
+    "sha256": "4d6ecefb36a971a73b2aab364ad101823462d10d533a81b5863f5f65e86c6251"
+  },
+  "coldClerk": {
+    "clerk": {
+      "id": "civ:surface-v1:27379:-29:-32:guildhall:clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "attend-assembly",
+      "restored": true,
+      "actor": {
+        "id": "mob-l4j-g",
+        "position": [
+          -21996.386495824674,
+          8,
+          -24185.499999947744
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "visit": {
+      "id": "civ_-t_-w_guild-assembly",
+      "label": "Guild Assembly",
+      "sourceRevision": 0,
+      "point": [
+        -21997,
+        8,
+        -24186
+      ]
+    },
+    "pose": {
+      "x": -21996.5,
+      "z": -24185.5,
+      "feet": 8.001535642,
+      "yaw": 0,
+      "seed": 27379,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "clerkView": {
+    "target": [
+      -21997,
+      8,
+      -24186
+    ],
+    "witness": {
+      "frame": 89,
+      "consecutive": 4,
+      "pose": {
+        "x": -21993.5,
+        "z": -24185.5,
+        "feet": 8.001800634,
+        "yaw": -1.5707963267948966,
+        "seed": 27379,
+        "creative": false,
+        "onGround": true
+      },
+      "required": [
+        "-1375,-1513",
+        "-1374,-1513",
+        "-1376,-1512",
+        "-1375,-1512",
+        "-1374,-1512",
+        "-1375,-1511",
+        "-1374,-1511"
+      ],
+      "drawn": [
+        "-1375,-1514",
+        "-1376,-1514",
+        "-1374,-1514",
+        "-1375,-1513",
+        "-1376,-1513",
+        "-1374,-1513",
+        "-1377,-1514",
+        "-1373,-1514",
+        "-1375,-1512",
+        "-1377,-1513",
+        "-1373,-1513",
+        "-1376,-1512",
+        "-1374,-1512",
+        "-1377,-1512",
+        "-1375,-1511",
+        "-1376,-1511",
+        "-1374,-1511",
+        "-1373,-1512",
+        "-1375,-1510",
+        "-1377,-1511"
+      ],
+      "faults": []
+    },
+    "sha256": "f7fa144a3ae713d8949c1c081220b16748a4b61fa09ca71d11647dacc2a419d6"
+  },
+  "graphics": {
+    "glError": 0,
+    "contextLost": false
+  },
+  "coldAuditSha256": "b988f7900f1a7d34f6cbd23ffd204b71542473ec2ba22b7b66697d3caf250078"
+}
