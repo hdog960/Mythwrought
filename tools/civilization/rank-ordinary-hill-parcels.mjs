@@ -152,7 +152,7 @@ function prepareColumns(world,site,contract,terrain,owners,isReserved,current) {
 }
 
 function rankParcels(world,site,contract,terrain,options,tables) {
-  const {isReserved=()=>false,current=()=>true,limit=12}=options;
+  const {isReserved=()=>false,current=()=>true,limit=12,screenPose}=options;
   const owners=ownerMask(world.seed,options);
   if (!terrain || !contract.entrances?.length || !contract.orientations?.length ||
       !contract.entrances.every(e=>directions.includes(e.facing)) || !current()) return null;
@@ -210,6 +210,12 @@ function rankParcels(world,site,contract,terrain,options,tables) {
       if (!selection) {p.rejected=true;refusals.bearing++;continue;}
       const road=roadCost(doors,u,v,width,depth,selection.baseY,ground);
       const pose={center,turns,road,work:selection.terrainEditsEstimate};
+      // This advisory may reject the exact authored pose before expensive
+      // hill preparation; it never authorizes placement, collision or residency.
+      if(screenPose){
+        const origin=[startX+u,selection.baseY,startZ+v];
+        if(screenPose({origin,turns})){p.rejected=true;refusals.sourceRoute=(refusals.sourceRoute??0)+1;continue;}
+      }
       if(tables){
         const x=startX+u,z=startZ+v,origin=[x,selection.baseY,z];
         const owner=owners.review({owner:contract.canonicalId,version:contract.sourceVersion,

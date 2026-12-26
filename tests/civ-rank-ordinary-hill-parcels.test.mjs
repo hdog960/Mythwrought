@@ -11,7 +11,7 @@ const square={dimensions:[8,13,8],setbacks:1,orientations:[0],
 
 // Immutable synthetic bearing survey, using real biome and negative chunk coordinates.
 function rank({ownerSnapshot,queueRevision,contract=square,missingAt=()=>false,topAt=()=>8,wet=false,
-  wilds=[],district={trees:[]},reserved=(u,v)=>u< -6||u>5||v>5||v< -13&&u!==0,current}={}) {
+  wilds=[],district={trees:[]},screenPose,reserved=(u,v)=>u< -6||u>5||v>5||v< -13&&u!==0,current}={}) {
   const size=41,stride=size+1,startX=x-20,startZ=z-20;
   const top=new Int16Array(size*size), missing=new Uint32Array(stride*stride);
   for(let v=0;v<size;v++)for(let u=0;u<size;u++){
@@ -23,7 +23,7 @@ function rank({ownerSnapshot,queueRevision,contract=square,missingAt=()=>false,t
     wildsLandmarkCellsInChunk:(cx,cz)=>wilds.filter(([a,,b])=>cx===chunkCoord(a)&&cz===chunkCoord(b))},
     get:(_a,y,_b)=>y===8&&wet?76:0};
   const terrain={size,stride,startX,startZ,top,missing};
-  return rankOrdinaryHillParcels(world,site,contract,terrain,{ownerSnapshot,queueRevision,isReserved:(a,b)=>reserved(a-x,b-z),current});
+  return rankOrdinaryHillParcels(world,site,contract,terrain,{ownerSnapshot,queueRevision,isReserved:(a,b)=>reserved(a-x,b-z),current,screenPose});
 }
 
 test('a narrow parcel accepts only the rotated footprint and its turned road',()=>{
@@ -81,4 +81,13 @@ test('the ranker skips exact owner parcels and road crossings without excluding 
   assert.equal(check({road:[[x,7,z-7]]}).poses.length,0);
   assert.equal(check({road:[[x,7,z-7]],seed:42}).poses.length,1);
   assert.throws(()=>check({},11),/Stale/);
+});
+
+test('exact source route screen precedes hill mounts and never grants protected parcels',()=>{
+ const reserved=(u,v)=>u< -6||u>5||v< -6&&u!==0||v>5;
+ let attempted=0;
+ const refused=rank({reserved,screenPose:({origin,turns})=>{attempted++;assert.deepEqual([origin,turns],[[x-4,9,z-4],0]);return {reason:'source-route-window'};}});
+ assert.equal(attempted,1);assert.deepEqual(refused.poses,[]);assert.equal(refused.refusals.sourceRoute,1);
+ assert.equal(rank({reserved,screenPose:()=>undefined}).poses.length,1);
+ assert.equal(rank({reserved,district:{trees:[],court:{cells:[[x,8,z]]}},screenPose:()=>undefined}).poses.length,0);
 });
