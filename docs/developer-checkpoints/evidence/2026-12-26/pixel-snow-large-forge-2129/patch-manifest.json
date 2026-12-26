@@ -1,0 +1,37 @@
+{
+  "canonicalHead": "71bd1954908bf47ae01863b465e4a8a764287357",
+  "files": [
+    {
+      "rel": "src/civilization/ordinary-theater-hill.mjs",
+      "baseSha256": "67a31f207520da25737a917afd754044e6f094aff6ca49fd5f3371f4bc881435",
+      "candidateSha256": "7d4c6fd2f200715684a148a84176a38df9a03d649e6883eb5c4f0b9b931cdce4"
+    },
+    {
+      "rel": "src/civilization/settlement-materializer.mjs",
+      "baseSha256": "b5930de99a2546c69e07c140e57768f2e979528d761ce159879182e81f976d8e",
+      "candidateSha256": "540bf8fc5609d70672256f196c2f9897e0716e824e4a8d0b27b2b796fcafd4a9"
+    },
+    {
+      "rel": "tools/civilization/audit-original-city-service-terrain.mjs",
+      "baseSha256": "1fceacc2403e7f5efee5ed09c5efa2cd595b4b1cd615a740c188f6593ce10293",
+      "candidateSha256": "760ab2f938248f524392da95be74ddfd6c911f9a02c658e579838bdbe8dd610f"
+    }
+  ],
+  "patchSha256": "34585a1185f3437134f746d28711b751a6ab1eaed646b59b23a00869e5f91951",
+  "newTests": [
+    {
+      "rel": "tests/civ-registered-town-forge-hill.test.mjs",
+      "sha256": "7756453418008e4d40a446eb5559818c32b5d8fca71c94971e8b8f3d74bd4869"
+    },
+    {
+      "rel": "tests/fixtures/town-forge-hill/source.json",
+      "sha256": "9fe9043395df9e3877ab99546fe3e3281ddc230f2826c861965f662cb8e956f8"
+    },
+    {
+      "rel": "tests/fixtures/town-forge-hill/contract.json",
+      "sha256": "7e6c175936fd5650a718f3a97e0e7f1e3ea5fa6d7ac58adae41a598ad0a3ca55"
+    }
+  ],
+  "candidateOnly": true,
+  "published": false
+}

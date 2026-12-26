@@ -56,7 +56,13 @@ export function ordinaryInstitutionHillCenters(anchor,centers,{outsideSearch=()=
 export const supportsOrdinaryInstitutionHillBiome=biome=>['desert','enchanted-forest','mountain','temperate','snow'].includes(biome);
 // Town hill preparation uses the same source-bound, single-site terrain contract.
 // Exact Alpha large institutions and the authenticated Desert Town school are allowed; no City or unrelated source.
+// Exact registered Town forge eligibility only; no terrain or protection policy changes.
+export function registeredTownForgeHillPolicy(site,contract){
+ if(site?.classification!=='town'||!contract||(Object.hasOwn(contract,'orientations')?js(contract.orientations)!=='[0]':contract.turns!==0)||!allowsNewAlphaBuilding(contract))return null;
+ return smallForgeCandidates.find(row=>row.classification==='town'&&row.turns===0&&row.canonicalId===contract.canonicalId&&row.sourceVersion===contract.sourceVersion&&row.biome===site.biome&&/^[a-f0-9]{64}$/.test(row.placementContractSha256??''))??null;
+}
 export function supportsOrdinaryInstitutionHillSite(site,contract){
+ if(registeredTownForgeHillPolicy(site,contract))return true;
  if(exactHearthHillPolicies().some(p=>p.placementContractSha256&&p.canonicalId===contract?.canonicalId&&p.sourceVersion===contract?.sourceVersion&&(p.settlement??'village')===site?.classification&&p.canonicalId.split(':')[2]===site.biome))return true;
  const bank = bankHillSource(contract);
  if (bank) return site?.classification === (bank.size === 'large' ? 'town' : 'village') &&
@@ -356,7 +362,12 @@ export async function authorizeOrdinaryInstitutionHill(site,blueprint,contract){
   if(exactStable){const digest=async s=>[...new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');return source.id===contract.canonicalId&&['stable','inn','farm-barn','butcher','bakery','bathhouse','tavern'].includes(source.category)&&source.category===exactStable.canonicalId.split(':')[1]&&allowsNewAlphaBuilding(contract)&&await digest(serialized)===(exactStable.payloadSha256??contract.sourceVersion)&&await digest(expectedContract)===exactStable.placementContractSha256&&serialized===js(blueprint)&&expectedContract===js(contract)?{source:serialized,contract:expectedContract}:null;}
   const gate=deriveOriginalGatehouseGate(source,contract.sourceVersion);
   const lookout=lookoutSources.find(s=>s.canonicalId===source.id&&s.sourceVersion===contract.sourceVersion&&s.biome===site.biome&&s.settlement===site.classification);
-  const craft = allowsNewAlphaBuilding(contract) && matchesModuleProducer(contract, source.id) &&
+  const townForge=registeredTownForgeHillPolicy(site,contract);
+  if(townForge){
+   const digest=async text=>[...new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+   if(source.type!=='blacksmith'||source.id!==(townForge.producerId??townForge.canonicalId)||await digest(serialized)!==townForge.sourceVersion||await digest(expectedContract)!==townForge.placementContractSha256)return null;
+  }
+  const craft = Boolean(townForge)||allowsNewAlphaBuilding(contract) && matchesModuleProducer(contract, source.id) &&
     [...villageLumberyards, ...materialWorkshops, ...smallForgeCandidates.filter(r => r.classification === 'village')].some(r =>
       r.classification === site.classification && r.canonicalId === contract.canonicalId &&
       r.sourceVersion === contract.sourceVersion && r.biome === site.biome);

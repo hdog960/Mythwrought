@@ -1,0 +1,344 @@
+{
+  "schema": "mythwrought.detached-snow-forge-intake.v1",
+  "canonicalId": "r3:blacksmith:snow:large:1",
+  "sourceVersion": "9fe9043395df9e3877ab99546fe3e3281ddc230f2826c861965f662cb8e956f8",
+  "sourceSha256": "9fe9043395df9e3877ab99546fe3e3281ddc230f2826c861965f662cb8e956f8",
+  "contractSha256": "7e6c175936fd5650a718f3a97e0e7f1e3ea5fa6d7ac58adae41a598ad0a3ca55",
+  "site": "civ:surface-v1:167826651:-14:-6",
+  "seed": 167826651,
+  "origin": [
+    -10444,
+    8,
+    -4266
+  ],
+  "turns": 0,
+  "nativeSha256": "99be61c48b5894c604dabe9d062e793c2ed0219ca3f4f4d8d6d8ecac6e5e1e9d",
+  "pairSha256": "74b23fbebc1cb80700961fb4df63c104895f871a05e45454e4230eb9fc6b4a6f",
+  "manifestSha256": "28f2f8b463804c06f7c6cad02a207609cd78eac28f3ea62523375b33eb40daac",
+  "placementSha256": "c8c451f9e0f06516bb1620dea507fe5211ec262ad1b4ddd1956bf36d2df5b572",
+  "pavingSha256": "9386517a39c361bb7f05c33360c7bec580a9da4dbd800f27918ef17f96d9c286",
+  "approvedTerms": {
+    "itemId": "artifice:material:flint-flake",
+    "currency": "adventure:coin",
+    "buy": 120,
+    "sell": 80,
+    "stockMaximum": 8,
+    "perWorkday": 2,
+    "initialStock": 0,
+    "actual": [
+      {
+        "side": "buy",
+        "units": 120,
+        "actual": {
+          "kind": "adventure-trade",
+          "pendingRevision": "e5ad9c21-bd95-475e-a371-a8a9c0207f00",
+          "quoteId": "e5ad9c21-bd95-475e-a371-a8a9c0207f00",
+          "merchantId": "r3:blacksmith:snow:large:1",
+          "itemId": "artifice:material:flint-flake",
+          "side": "buy",
+          "quantity": 1,
+          "currencyRef": "adventure:coin",
+          "totalUnits": 120
+        }
+      },
+      {
+        "side": "sell",
+        "units": 80,
+        "actual": {
+          "kind": "adventure-trade",
+          "pendingRevision": "a4b09210-220b-42c6-88da-6a3f8e27266f",
+          "quoteId": "a4b09210-220b-42c6-88da-6a3f8e27266f",
+          "merchantId": "r3:blacksmith:snow:large:1",
+          "itemId": "artifice:material:flint-flake",
+          "side": "sell",
+          "quantity": 1,
+          "currencyRef": "adventure:coin",
+          "totalUnits": 80
+        }
+      }
+    ],
+    "restock": [
+      {
+        "kind": "adventure-merchant-restock",
+        "merchantId": "r3:blacksmith:snow:large:1",
+        "itemId": "artifice:material:flint-flake",
+        "cycle": 1,
+        "quantity": 2,
+        "recipeId": "artifice:recipe:flint-flake",
+        "consumed": [
+          {
+            "itemId": "artifice:material:flint-shard",
+            "quantity": 1
+          }
+        ]
+      },
+      {
+        "kind": "adventure-merchant-restock",
+        "merchantId": "r3:blacksmith:snow:large:1",
+        "itemId": "artifice:material:flint-flake",
+        "cycle": 2,
+        "quantity": 2,
+        "recipeId": "artifice:recipe:flint-flake",
+        "consumed": [
+          {
+            "itemId": "artifice:material:flint-shard",
+            "quantity": 1
+          }
+        ]
+      }
+    ]
+  },
+  "ownerReview": {
+    "queueRevision": 1081,
+    "snapshotSha256": "36bd24b8467fd8848485d1725f50f16dbd578c163064b886e61c44a05d1a4836",
+    "archiveSha256": "80b2539d9cf22234899875583ac84ae9d4dc992dbf0ed1efd3448cc5dc9e62a4",
+    "geometrySha256": "5c4e83135535b20c56e12e404796af42f24fbadc5eb40d1e91941c2ff959f9dd",
+    "state": "pending-root-reservation",
+    "advanced": true,
+    "conflicts": [],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  },
+  "workdayProof": {
+    "scope": {
+      "site": "civ:surface-v1:167826651:-14:-6",
+      "seed": 167826651,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "plot": {
+      "canonicalId": "r3:blacksmith:snow:large:1",
+      "sourceVersion": "9fe9043395df9e3877ab99546fe3e3281ddc230f2826c861965f662cb8e956f8",
+      "origin": [
+        -10444,
+        8,
+        -4266
+      ],
+      "turns": 0
+    },
+    "forged": 2,
+    "cycles": 2
+  },
+  "settingsSave": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "offline": {
+    "exactLedger": true,
+    "exactWorkday": true,
+    "fromServiceWorker": true,
+    "restored": {
+      "id": "civ:surface-v1:167826651:-14:-6:blacksmith",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "work-at-anvil",
+      "restored": true,
+      "completedCycles": 2,
+      "actor": {
+        "id": "mob-2rx3vf-5",
+        "position": [
+          -10425.619977223443,
+          9.5,
+          -4245.499999999374
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "customer": {
+      "x": -10424.5,
+      "z": -4244.5,
+      "feet": 9.500000067190392,
+      "yaw": 3.141592653589793,
+      "seed": 167826651,
+      "creative": false,
+      "onGround": true
+    },
+    "glError": 0,
+    "contextLost": false,
+    "startedMs": 1798319886420
+  },
+  "wallSeconds": 200.015,
+  "visualReview": {
+    "reportSha256": "8aac5d741ce765e3bf4a041172b62c2cc57512397a2a8d668b362f0f7bc006ab",
+    "receiptSha256": "0c70872be8030652cc9ab76b8f7cc71c1ebcca0bc95a0738b3c2d4b0b2334476",
+    "site": "civ:surface-v1:167826651:-14:-6",
+    "visuals": [
+      {
+        "file": "front.png",
+        "sha256": "a2bad5369436cbe5ff7438a3279c757d30b96a23b651d84bc503630a50a16f70",
+        "note": "Visible path, entrance and principal facade rendered; right edge partly screened by native tree. Stock actual witness accepted all required rendered regions; not a full exterior union.",
+        "reviewedActualImage": true,
+        "completeComposition": false
+      },
+      {
+        "file": "anvil.png",
+        "sha256": "851280dde3d185c9b81eecad78a5031f9b4eb2865feb864d8ed00e231829e58e",
+        "note": "Anvil physically visible with Trade prompt and worker at frame edge; exact original workday and actual paid transaction evidence in report.",
+        "reviewedActualImage": true,
+        "completeComposition": true
+      },
+      {
+        "file": "cold-anvil.png",
+        "sha256": "a52701f9ddfde35fa01a82e5eaaedaf4d6e7946507fc0cb5ff12327c96e72372",
+        "note": "Trade prompt and part of worker visible; anvil itself cropped by camera. Original cold behavior, exact owner/ledger/workday and stock proof remain verified; this image is not full anvil composition.",
+        "reviewedActualImage": true,
+        "completeComposition": false
+      }
+    ],
+    "fullExteriorUnion": false,
+    "coldAnvilFullComposition": false,
+    "behaviorVerified": true,
+    "rootFinalReviewRequired": true,
+    "admitted": false
+  },
+  "artifacts": {
+    "pair": {
+      "path": "snow-large-town-hill-1077-native-materializer.json.r3-blacksmith-snow-large-1.module.json",
+      "sha256": "74b23fbebc1cb80700961fb4df63c104895f871a05e45454e4230eb9fc6b4a6f"
+    },
+    "native": {
+      "path": "snow-large-town-hill-1077-native-materializer.json",
+      "sha256": "99be61c48b5894c604dabe9d062e793c2ed0219ca3f4f4d8d6d8ecac6e5e1e9d"
+    },
+    "manifest": {
+      "path": "snow-forge-runtime-1079/nonblock-stage-assets.json",
+      "sha256": "28f2f8b463804c06f7c6cad02a207609cd78eac28f3ea62523375b33eb40daac"
+    },
+    "witness": {
+      "path": "snow-large-forge-1081-installed/witness.json",
+      "sha256": "1524ee415262aec2034239f75111a31b8221dbfa46792e538f930ce92b856c86"
+    },
+    "report": {
+      "path": "snow-large-forge-1081-installed/report.json",
+      "sha256": "8aac5d741ce765e3bf4a041172b62c2cc57512397a2a8d668b362f0f7bc006ab"
+    },
+    "ledger": {
+      "path": "snow-large-forge-1081-installed/ledger.json",
+      "sha256": "c7259d03a158d4a0522d8c128a353cbcd6dbf5b702abbf418598d36f6adf3e8b"
+    },
+    "workday": {
+      "path": "snow-large-forge-1081-installed/workday.json",
+      "sha256": "a4dcd3bab6b895a025a3ff521422710db683a41ca7c41a606406070b10a06cb1"
+    },
+    "coldAudit": {
+      "path": "snow-large-forge-1081-installed/cold-audit.json",
+      "sha256": "f10d8ffa4a39c677b24f9753ea8141da1b9f40245137e47bd00066e1a22ddd90"
+    },
+    "front": {
+      "path": "snow-large-forge-1081-installed/front.png",
+      "sha256": "a2bad5369436cbe5ff7438a3279c757d30b96a23b651d84bc503630a50a16f70"
+    },
+    "anvil": {
+      "path": "snow-large-forge-1081-installed/anvil.png",
+      "sha256": "851280dde3d185c9b81eecad78a5031f9b4eb2865feb864d8ed00e231829e58e"
+    },
+    "coldAnvil": {
+      "path": "snow-large-forge-1081-installed/cold-anvil.png",
+      "sha256": "a52701f9ddfde35fa01a82e5eaaedaf4d6e7946507fc0cb5ff12327c96e72372"
+    },
+    "receipt": {
+      "path": "snow-large-forge-1081-installed/root-verified-one-site.json",
+      "sha256": "0c70872be8030652cc9ab76b8f7cc71c1ebcca0bc95a0738b3c2d4b0b2334476"
+    },
+    "visualReview": {
+      "path": "snow-large-forge-1081-installed/root-direct-visual-review.json",
+      "sha256": "6357257b9e6cb45b9912daea39ed3dc66538f9336d313c5e900b7fc3b5642f1b"
+    },
+    "runtimeIntake": {
+      "path": "snow-forge-runtime-intake-1079.json",
+      "sha256": "8c5758c174562bd9a33a80a86a1862c53f07f895fb3949e62954d5689fdfc90d"
+    },
+    "patchManifest": {
+      "path": "town-forge-hill-change-manifest.json",
+      "sha256": "c1e350501b40dc1c58522d0ea92ae9b9da83837855483b0ff4302904725ee852"
+    },
+    "ownerRecheck": {
+      "path": "snow-large-hill-owner-recheck-rev1081.json",
+      "sha256": "42f25b6152a7be790a38761815428eb39e82c63926a82c3082136ffa6b688d9c"
+    },
+    "source": {
+      "path": "tests/fixtures/town-forge-hill/source.json",
+      "sha256": "9fe9043395df9e3877ab99546fe3e3281ddc230f2826c861965f662cb8e956f8"
+    },
+    "contract": {
+      "path": "tests/fixtures/town-forge-hill/contract.json",
+      "sha256": "7e6c175936fd5650a718f3a97e0e7f1e3ea5fa6d7ac58adae41a598ad0a3ca55"
+    },
+    "patch": {
+      "path": "town-forge-hill-receiver.patch",
+      "sha256": "34585a1185f3437134f746d28711b751a6ab1eaed646b59b23a00869e5f91951"
+    },
+    "candidate:src/civilization/ordinary-theater-hill.mjs": {
+      "path": "src/civilization/ordinary-theater-hill.mjs",
+      "sha256": "7d4c6fd2f200715684a148a84176a38df9a03d649e6883eb5c4f0b9b931cdce4"
+    },
+    "candidate:src/civilization/settlement-materializer.mjs": {
+      "path": "src/civilization/settlement-materializer.mjs",
+      "sha256": "540bf8fc5609d70672256f196c2f9897e0716e824e4a8d0b27b2b796fcafd4a9"
+    },
+    "candidate:tools/civilization/audit-original-city-service-terrain.mjs": {
+      "path": "tools/civilization/audit-original-city-service-terrain.mjs",
+      "sha256": "760ab2f938248f524392da95be74ddfd6c911f9a02c658e579838bdbe8dd610f"
+    },
+    "test:tests/civ-registered-town-forge-hill.test.mjs": {
+      "path": "tests/civ-registered-town-forge-hill.test.mjs",
+      "sha256": "7756453418008e4d40a446eb5559818c32b5d8fca71c94971e8b8f3d74bd4869"
+    },
+    "test:tests/fixtures/town-forge-hill/source.json": {
+      "path": "tests/fixtures/town-forge-hill/source.json",
+      "sha256": "9fe9043395df9e3877ab99546fe3e3281ddc230f2826c861965f662cb8e956f8"
+    },
+    "test:tests/fixtures/town-forge-hill/contract.json": {
+      "path": "tests/fixtures/town-forge-hill/contract.json",
+      "sha256": "7e6c175936fd5650a718f3a97e0e7f1e3ea5fa6d7ac58adae41a598ad0a3ca55"
+    },
+    "runner": {
+      "path": "snow-forge-runtime-1079/family-installed-runner.mjs",
+      "sha256": "58e7f5c24ca65f6c77ce7360aa394cf62328f52d8a9bfd88e50b02642077601f"
+    }
+  },
+  "patchClosure": {
+    "canonicalHead": "71bd1954908bf47ae01863b465e4a8a764287357",
+    "files": [
+      {
+        "rel": "src/civilization/ordinary-theater-hill.mjs",
+        "baseSha256": "67a31f207520da25737a917afd754044e6f094aff6ca49fd5f3371f4bc881435",
+        "candidateSha256": "7d4c6fd2f200715684a148a84176a38df9a03d649e6883eb5c4f0b9b931cdce4"
+      },
+      {
+        "rel": "src/civilization/settlement-materializer.mjs",
+        "baseSha256": "b5930de99a2546c69e07c140e57768f2e979528d761ce159879182e81f976d8e",
+        "candidateSha256": "540bf8fc5609d70672256f196c2f9897e0716e824e4a8d0b27b2b796fcafd4a9"
+      },
+      {
+        "rel": "tools/civilization/audit-original-city-service-terrain.mjs",
+        "baseSha256": "1fceacc2403e7f5efee5ed09c5efa2cd595b4b1cd615a740c188f6593ce10293",
+        "candidateSha256": "760ab2f938248f524392da95be74ddfd6c911f9a02c658e579838bdbe8dd610f"
+      }
+    ],
+    "patchSha256": "34585a1185f3437134f746d28711b751a6ab1eaed646b59b23a00869e5f91951",
+    "newTests": [
+      {
+        "rel": "tests/civ-registered-town-forge-hill.test.mjs",
+        "sha256": "7756453418008e4d40a446eb5559818c32b5d8fca71c94971e8b8f3d74bd4869"
+      },
+      {
+        "rel": "tests/fixtures/town-forge-hill/source.json",
+        "sha256": "9fe9043395df9e3877ab99546fe3e3281ddc230f2826c861965f662cb8e956f8"
+      },
+      {
+        "rel": "tests/fixtures/town-forge-hill/contract.json",
+        "sha256": "7e6c175936fd5650a718f3a97e0e7f1e3ea5fa6d7ac58adae41a598ad0a3ca55"
+      }
+    ],
+    "candidateOnly": true,
+    "published": false
+  },
+  "candidateRuntimeHead": "71bd1954908bf47ae01863b465e4a8a764287357",
+  "oneSiteJobProofReviewedByRoot": true,
+  "ordinarySitesVerified": 1,
+  "requiredCatalogSites": 2,
+  "canonicalIntegrationPending": true,
+  "poolAdmitted": false,
+  "catalogAdmitted": false
+}

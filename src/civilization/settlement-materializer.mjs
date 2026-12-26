@@ -8,7 +8,7 @@ import {mountainMerchantContactInScope} from './mountain-merchant-tree-projectio
 import {prepareReviewedGeneralStore,generalStoreSources} from './original-general-store.mjs';
 import {planSnowTreeClearance} from './prestige-snow-bearing.mjs';
 import {prepareAuthoredStageStairs, requiresAuthoredStageStairs} from './authored-stage-stair-receiving.mjs';
-import {rederiveOrdinaryMerchantHill,rederiveOrdinaryInstitutionHill,rederiveOrdinaryTheaterHill,supportsOrdinaryInstitutionHillBiome,supportsOrdinaryInstitutionHillSite} from './ordinary-theater-hill.mjs';
+import {rederiveOrdinaryMerchantHill,rederiveOrdinaryInstitutionHill,rederiveOrdinaryTheaterHill,supportsOrdinaryInstitutionHillBiome,supportsOrdinaryInstitutionHillSite,registeredTownForgeHillPolicy} from './ordinary-theater-hill.mjs';
 import { generatedTreeClearanceView, planGeneratedTreeClearance } from './prestige-generated-trees.mjs';
 import { rederivePrestigeBearingGaps } from './prestige-bearing-gap.mjs';
 import { frostwardExactCityHillDimensions } from './frostward-temple.mjs';
@@ -585,7 +585,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
       positioned.push({ plan, approach: approaches[0], approachFill, ...plot });
     } else if (isOriginalModuleBlueprint(blueprint)) {
       const plot = originalModulePlot(blueprint, plan);
-      if (ordinaryInstitutionHill && (['gatehouse','watchtower'].includes(blueprint.type)||
+      if (ordinaryInstitutionHill && (['gatehouse','watchtower'].includes(blueprint.type)||blueprint.type==='blacksmith'&&registeredTownForgeHillPolicy(site,plan)||
         site.classification==='village'&&smallBarracksSource(plan.canonicalId,plan.sourceVersion,site.biome)||[...villageLumberyards,...materialWorkshops,...smallForgeCandidates.filter(r=>r.classification==='village')].some(r=>r.classification===site.classification&&r.canonicalId===plan.canonicalId&&r.sourceVersion===plan.sourceVersion&&r.biome===site.biome))) institutionHillBlueprint=blueprint;
       positioned.push({ plan, approach: approaches[0], approachFill, ...plot });
     } else if (institution || Array.isArray(blueprint.placements) && Array.isArray(blueprint.walkable)) {
@@ -960,3 +960,4 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
 
   return Object.freeze({ includePack3, place, stage, stageExpanded, stageForWorld, writeNative });
 }
+
