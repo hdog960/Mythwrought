@@ -165,11 +165,13 @@ export function placeHouses(world, { manual14, pack5, pack3, registerRoofPlaceme
     const result = pack5.layer.place(asset, position, orientation, variant);
     requirePlacement(result.ok, result.reason);
   }
-  for (const row of furnishingRows) if (row.asset === PACK5_FIRED_BRICK) placeFurnishing(row);
+  /* Source-certified full floor support must exist before Manual14 mounts; the Pack5 layer still validates the actual substrate. */
+  const structuralBeforeMount = row => row.asset === PACK5_FIRED_BRICK || (row.asset === 'pack5:081' && row.variant === 'moonwoven-glaze-sandstone-backed' && row.role === 'floor');
+  for (const row of furnishingRows) if (structuralBeforeMount(row)) placeFurnishing(row);
   if (manualRows.length) {
     requireFittedConstruction(manual14.placeMany(manualRows));
   }
-  for (const row of furnishingRows) if (row.asset !== PACK5_FIRED_BRICK) placeFurnishing(row);
+  for (const row of furnishingRows) if (!structuralBeforeMount(row)) placeFurnishing(row);
   for (const { overlay, plan, at } of plots) {
     for (const door of overlay.doors) {
       const rotation = (door.yaw + plan.turns) % 4;
@@ -226,7 +228,7 @@ function placeHearthShell(world, overlay, plan, at, approachFill, manualRows, ro
       manualRows.push(manualHearthRow(cell, shape, orientation, at));
     } else {
       requirePlacement(shape.sourcePack === 5, 'Unknown house material owner');
-      furnishingRows.push({ asset: cell.asset, position, orientation, variant: shape.variant });
+      furnishingRows.push({ asset: cell.asset, position, orientation, variant: shape.variant, role: cell.role });
     }
   }
 }

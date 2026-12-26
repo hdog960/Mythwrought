@@ -37,3 +37,20 @@ test('a floor-standing shop fixture rests on the backed floor only, holds it in 
  assert(reopened.remove(bench));assert(reopened.remove(floor));
  idBelow=1;assert.throws(()=>createPack5ConstructionLayer(world).restore(saved),/Missing world attachment/);
 });
+import {placeHouses} from '../src/civilization/hearth-materializer.mjs';
+import {worldKey} from '../src/voxel.mjs';
+test('hearth mounting stages an authored load-bearing floor before its actual mounted bench, never a thin floor or wrong substrate',()=>{
+ const run=(variant,substrate,role='floor')=>{
+  const edits=new Map(),world={seed:61,edits,get(x,y,z){return edits.get(worldKey(x,y,z))??0;},set(x,y,z,id){edits.set(worldKey(x,y,z),id);return true;}};
+  const layer=createPack5ConstructionLayer(world),manual14=createManual14Layer(world);world.pack5Layer=layer;world.manual14Layer=manual14;
+  const overlay={staticPlacements:[{at:base,asset:substrate,role:'foundation'},{at:floor,asset:id,variant,orientation:'north',role},{at:bench,asset:'pack4:058',orientation:'north',role:'furnishing'}],doors:[]};
+  placeHouses(world,{manual14:{placeMany(rows){manual14.placeMany(rows);return {ok:true};}},pack5:{layer,save(){}}},[{overlay,plan:{foundation:[],foundationCells:0,turns:0},at:x=>x}]);
+  return {layer,manual14};
+ };
+ const {layer,manual14}=run(variant,'biome130:006');
+ assert(layer.structuralFloorBackingAt(floor));assert(manual14.get(bench));assert.equal(layer.remove(floor),false);
+ assert.throws(()=>run('moonwoven-glaze','biome130:006'),/Missing certified structural mount/);
+ assert.throws(()=>run(variant,'builtin:stone'),/attachment|support|backing/i);
+ assert.throws(()=>run(variant,'biome130:006','regional-inset'),/Missing certified structural mount/);
+});
+

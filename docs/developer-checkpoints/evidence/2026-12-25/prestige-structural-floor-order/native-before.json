@@ -1,0 +1,116 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:180:-3:-7",
+    "classification": "town",
+    "biome": "snow",
+    "center": [
+      -1862,
+      11,
+      -5069
+    ],
+    "radius": 30,
+    "minY": 5,
+    "maxY": 11,
+    "bearingSamples": 20,
+    "surfaceMaterials": [
+      3,
+      272,
+      279
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 96,
+  "townModuleProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r3:watchtower:snow:large:2",
+      "sourceVersion": "4cbe55a481e480009f4dc2ed16a4980b249b1f169e1539d886b1a1f7701218e3",
+      "role": "watchtower-lookout",
+      "state": "exception",
+      "centers": 0,
+      "attempts": 0,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {},
+      "mountedRefusals": [
+        {
+          "origin": [
+            -1954,
+            8,
+            -5039
+          ],
+          "turns": 0,
+          "type": "Error",
+          "reason": "Missing certified structural mount at -1952,9,-5023",
+          "stack": "Error: Missing certified structural mount at -1952,9,-5023\n    at requireFittedConstruction (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/src/civilization/settlement-fit.mjs:17:9)\n    at placeHouses (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/src/civilization/hearth-materializer.mjs:170:5)\n    at place (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/src/civilization/settlement-materializer.mjs:748:22)\n    at saveNative (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/src/civilization/settlement-materializer.mjs:769:5)\n    at stageExpanded (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/src/civilization/settlement-materializer.mjs:903:5)\n    at async file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/tools/civilization/audit-original-city-service-terrain.mjs:962:21"
+        }
+      ],
+      "institutionHillRefusals": [
+        {
+          "pose": {
+            "origin": [
+              -1888,
+              8,
+              -5136
+            ],
+            "turns": 0
+          },
+          "reason": "Snow candidate intersects protected or unreviewed terrain (district-feature) at -1880,12,-5080",
+          "at": [
+            -1884,
+            17,
+            -5081
+          ],
+          "owner": null
+        },
+        {
+          "pose": {
+            "origin": [
+              -1890,
+              8,
+              -5140
+            ],
+            "turns": 0
+          },
+          "reason": "Snow candidate intersects protected or unreviewed terrain (district-feature) at -1880,15,-5145",
+          "at": [
+            -1881,
+            18,
+            -5141
+          ],
+          "owner": null
+        },
+        {
+          "pose": {
+            "origin": [
+              -1885,
+              8,
+              -5141
+            ],
+            "turns": 0
+          },
+          "reason": "Snow candidate intersects protected or unreviewed terrain (district-feature) at -1880,15,-5145",
+          "at": [
+            -1881,
+            18,
+            -5141
+          ],
+          "reused": true
+        }
+      ]
+    }
+  ],
+  "worldMilliseconds": 17212,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 46045
+}
