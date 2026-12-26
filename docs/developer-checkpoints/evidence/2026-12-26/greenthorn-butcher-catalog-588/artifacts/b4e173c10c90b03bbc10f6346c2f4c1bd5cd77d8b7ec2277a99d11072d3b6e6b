@@ -1,0 +1,148 @@
+{
+  "A": {
+    "queueRevision": 1106,
+    "snapshotSha256": "6fe11a3de773fba0b4ee623f61e326750a910c628d89aea70e8aea463c1a7f7b",
+    "archiveSha256": "a6ab2ec359ae516e542f3eb4f3b8d5e0e86c10bd257c17ef0bbf6e6368875e96",
+    "geometrySha256": "1442f6a7d468510dabbbc07095a6d2feb266b8ae924355c987daece4659c6e31",
+    "state": "pending-root-reservation",
+    "advanced": false,
+    "conflicts": [],
+    "unresolved": [],
+    "existing": [
+      {
+        "owner": "r2:butcher:enchanted-forest:small:02",
+        "version": "466dbcdfed86896c3220476c7ca2fe4bcfddb2da8e21be4f48146f2528413640",
+        "origin": [
+          -530,
+          7,
+          1311
+        ],
+        "turns": 0,
+        "pairSha256": "66c90858e692d3c746675dbc709ddbfaaf7317ab689cf367694b65a5097b2812"
+      }
+    ],
+    "hints": [
+      "r2:butcher:enchanted-forest:small:02"
+    ],
+    "grantsPlacementAuthority": false,
+    "self": {
+      "claimSha256": "4f13b1a23f99f4b5625192f941d9d993cc09f4070ab4391e8c25d00c0ede164b",
+      "receiptSha256": "66f352311f78f5857bd27c12df5b54d2df511160f7c3ab682dd440c035a36053",
+      "pairSha256": "66c90858e692d3c746675dbc709ddbfaaf7317ab689cf367694b65a5097b2812",
+      "nativeReportSha256": "4e5646571f0bfe8b09973be123ac860e2afa81f424c8243ba6799ccbe121b0f9",
+      "footprintSha256": "7ae2b5bacaf5b208bf214afd72b48679fc773b7e2e2a8584df40d7f6c40bacad",
+      "pairRoadSha256": "ee7c31dd6443772e3ff2cba2604de24bf32f8a604534eb78e22113156eaec987",
+      "roadSha256": "a1667aaf4a7a361807922cd43adbc18cfc9036c2e8cf8e741a04ad52f708458a"
+    },
+    "candidate": {
+      "owner": "r2:butcher:enchanted-forest:small:02",
+      "version": "466dbcdfed86896c3220476c7ca2fe4bcfddb2da8e21be4f48146f2528413640",
+      "seed": 17666723,
+      "site": "civ:surface-v1:17666723:-1:1",
+      "origin": [
+        -530,
+        7,
+        1311
+      ],
+      "turns": 0,
+      "dimensions": [
+        34,
+        17,
+        35
+      ],
+      "road": [
+        [
+          -526,
+          7,
+          1306
+        ],
+        [
+          -527,
+          7,
+          1306
+        ],
+        [
+          -528,
+          7,
+          1306
+        ],
+        [
+          -525,
+          8,
+          1306
+        ],
+        [
+          -529,
+          8,
+          1306
+        ]
+      ],
+      "placementSha256": "4ceb52053f59c381c23223c590b474352d0129dd2220434fe6fae6381cd99fd8",
+      "pavingSha256": "55027dcd2bc48918939b153aebc01f9b6e2fcfd15bacb605c36d765da5ba461f"
+    }
+  },
+  "B": {
+    "review": {
+      "queueRevision": 1106,
+      "snapshotSha256": "6fe11a3de773fba0b4ee623f61e326750a910c628d89aea70e8aea463c1a7f7b",
+      "archiveSha256": "a6ab2ec359ae516e542f3eb4f3b8d5e0e86c10bd257c17ef0bbf6e6368875e96",
+      "geometrySha256": "912af4dbd24f5e0ae711adc24a829a6785dbd3d44697865b57afee87d550769c",
+      "state": "pending-root-reservation",
+      "advanced": true,
+      "conflicts": [],
+      "unresolved": [],
+      "existing": [],
+      "hints": [
+        "r1:inn:enchanted-forest:medium:003"
+      ],
+      "grantsPlacementAuthority": false
+    },
+    "geometry": {
+      "owner": "r2:butcher:enchanted-forest:small:02",
+      "version": "466dbcdfed86896c3220476c7ca2fe4bcfddb2da8e21be4f48146f2528413640",
+      "seed": 27051,
+      "site": "civ:surface-v1:27051:-1:-1",
+      "origin": [
+        -414,
+        9,
+        -387
+      ],
+      "turns": 0,
+      "dimensions": [
+        34,
+        17,
+        35
+      ],
+      "road": [
+        [
+          -410,
+          8,
+          -392
+        ],
+        [
+          -411,
+          8,
+          -392
+        ],
+        [
+          -412,
+          8,
+          -392
+        ],
+        [
+          -409,
+          9,
+          -392
+        ],
+        [
+          -413,
+          8,
+          -392
+        ]
+      ],
+      "placementSha256": "01566691bfb8baebf126bd5ad3f6b390afaa9a8a6a52dbc6eeffc087d8f83489",
+      "pavingSha256": "e197866c3f84e03f0f74c7d64a2d930ea0a387e7e83f86c6d06cb8eeb5fe2f4b"
+    }
+  },
+  "admitted": false
+}
