@@ -2,31 +2,51 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 515,
+  "priorProductionVersions": 516,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r4:guildhall:desert:medium:02",
-      "sourceVersion": "0009eab9b94ba7fe9a05b981bd9c401786278d861fb1e16ff77372b4730469b7",
-      "biome": "desert",
+      "canonicalId": "r1:inn:enchanted-forest:medium:003",
+      "sourceVersion": "bc8e083693ff6c3151889431db7858108263e7d70d89c2f58503cad938908cca",
+      "biome": "enchanted-forest",
       "source": {
-        "path": "src/building-pool/roadmap-4a/m2-profile-architecture.mjs",
-        "blob": "cf0126cedecdd5f9bd116a52962a3a54d8543740"
+        "path": "src/building-pool/roadmap-1a/m3-hospitality-wave9.mjs",
+        "blob": "ccf0a3e9820599155723caf179c13aa25169aeda"
       },
-      "role": "clerk",
-      "placementContractSha256": "75d3c8ffbc2b77b503d8188daadad6ee1579dc075346540711ec8079dc7b06e0",
-      "prefabDependenciesSha256": "32cdbeb83de44377a2065a654f159b8006596977eb109b6060fc0d846213109e",
+      "role": "innkeeper",
+      "placementContractSha256": "0666b50852797e53aa404895020cef4e0b115349dce08953e89555e602b51d2f",
+      "prefabDependenciesSha256": "6896c479f11d97e4318f36cb95008edd075610a64e0db8d5390d2235c8ed3a21",
       "classes": [
         "village"
       ],
-      "native": "sha256:5d73349be4c879076f5b0b1e789a11bf5b78e7a81d3e818f4178efbf3d1d9907#r4:guildhall:desert:medium:02",
-      "originalVisual": "sha256:5d73349be4c879076f5b0b1e789a11bf5b78e7a81d3e818f4178efbf3d1d9907#r4:guildhall:desert:medium:02",
-      "functional": "sha256:aeac049c5c9911573a6b3618617f073063992b25cf6658f1069c3c902187fa61#r4:guildhall:desert:medium:02",
-      "placementReceipt": "sha256:2023cc3274c71efa784ba673174d456e5839e0b765f773de4061fb07a1df8f2f#r4:guildhall:desert:medium:02",
-      "prefabQualificationReceiptSha256": "008cde6cc6300bad41c0629b3684da3b7197ace16dd765cd34bfeb70e5c26641",
+      "native": "sha256:f8f0c127487fbc8facf9ebe862cc4851a9e737247fad27bc6611fa8a79414759#r1:inn:enchanted-forest:medium:003",
+      "originalVisual": "sha256:f8f0c127487fbc8facf9ebe862cc4851a9e737247fad27bc6611fa8a79414759#r1:inn:enchanted-forest:medium:003",
+      "functional": "sha256:337a87858222eeccaa6121b4d2177a3b229d62323968aaabfa32cb83215c81b6#r1:inn:enchanted-forest:medium:003",
+      "placementReceipt": "sha256:caf3cb51b1b66538e8d4e1425ad107fb4105144df55d5f87bbdead543f292235#r1:inn:enchanted-forest:medium:003",
+      "prefabQualificationReceiptSha256": "acb1f88ec89a393603d73302998557f27f5ebabfdee6553ba18cd4f9d9350474",
       "siteQualificationReceiptsSha256": [
-        "2023cc3274c71efa784ba673174d456e5839e0b765f773de4061fb07a1df8f2f",
-        "1ede0b720c24bd146fac79bfc001ad51544e3df894255c60416dbcb43de6804c"
+        "caf3cb51b1b66538e8d4e1425ad107fb4105144df55d5f87bbdead543f292235",
+        "e115f6c8c1f7e65caa3a369b4757cbb3a15bd76d019e891182479b94a7b6bc25"
+      ],
+      "staffedJobEvidenceSha256": [
+        "337a87858222eeccaa6121b4d2177a3b229d62323968aaabfa32cb83215c81b6",
+        "e58b6ef927b2926d007d8e68867ee0995fe1b7570f0f3ddd48aa737a675b5f5c",
+        "a13dcfdad518af07c427104246151a908f26a83d13ba1a4062ba0f88478ea2b8",
+        "c1d9db3f5eb7b9bc2f915dc6d0aedb581d590d08135304bff8dd854c8765a27a",
+        "03c70cfe1153d6391cc358c50c8d99c8aa5252ac0c11e9ca715dd81df14c4b7a",
+        "a53078d36a86ad9488b07e9403bbbc3b4a8bba96351e96c50f79e232005a600e",
+        "64c6b7112f8c81511fa1629c4311c6040929c41bf94500e0f193a00ae90e3122",
+        "9222bada88fefbe4097fa236236e3bea5161f4d2bbb368c77c8b5aa37883b71f",
+        "46bbdc8f265736effb894a692284c88af1d0c9c7455f7507db31e982a9858b50",
+        "67f2f10fe277c5179e4efc8952f87566082d6bf55847d44216e0c7ba34593177",
+        "69c77aeff610b06ad63647d8029bb59dc61afccec7282f611bfd9fdc637b077d",
+        "d4d6cebacdfb293a346c1b48ff20eaf643c83716a870ffb1a379937531e18860",
+        "9b174b44fd64c7079224d610cbb170bb98dcf30d3505f62e66d8b6dd85a8b95f",
+        "943b08802a0eea132ccd688a9d97116f07023981db879f28dab78dd880286251",
+        "1b18ec1bc4da3cf1cd2f3dd00a57522c0b44585114e0b4a608a68747d8a32b66",
+        "3e29879c10c1a74fcd02fcda925bc37e3bf56afb54a377fdd0a9179a7239358a",
+        "17c4442ffe3f0a9a082f7f09a339da73f6821fc37a9fc1c4a9280871b0b44cec",
+        "e987df80313306e1bb697fcde8890e26364837648bbc1753d54346df841af5b9"
       ]
     }
   ]
