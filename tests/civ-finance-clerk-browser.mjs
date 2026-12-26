@@ -5,7 +5,7 @@ import { BLOCK } from '../src/voxel.mjs';
 // never moves the worker and uses the installed game for all three journal actions.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { extname, resolve } from 'node:path';
 import { buildStageCacheManifest } from '../scripts/ci/build-stage-cache-manifest.mjs';
@@ -21,7 +21,8 @@ import { physicalRegionAt } from '../src/world-height.mjs';
 import { ordinaryTheaterBrowserDependency } from '../tools/civilization/ordinary-theater-browser-dependency.mjs';
 import { aimStockVoxel, walkStockStopBatch } from './helpers/aetherwilds-stock-walk.mjs';
 import { readOrdinaryPlacementReceipts, readOrdinaryServiceLedger } from './helpers/civ-ordinary-service-ledger.mjs';
-import { readDocumentHistory, retireSavedTab, startColdCustody } from './helpers/civ-prestige-cold-custody-observed.mjs';
+import { installPrestigeShell } from './helpers/civ-prestige-install.mjs';
+import { readDocumentHistory, retireSavedTab } from './helpers/civ-prestige-cold-custody-observed.mjs';
 import { recoverScopedSettlementFixture } from './helpers/civ-reviewed-offline-stage.mjs';
 
 const [directory, option] = process.argv.slice(2);
@@ -100,16 +101,14 @@ const server = createServer(async (req, res) => {
       'cache-control': 'no-store' }).end(body);
   } catch { res.writeHead(404).end(); }
 });
-const profile = resolve(await mkdtemp(file('browser-')), 'profile');
 await new Promise((ready, failed) => server.once('error', failed).listen(0, '127.0.0.1', ready));
 const origin = 'http://127.0.0.1:' + server.address().port;
 const stop = () => new Promise(done => { server.close(done); server.closeAllConnections(); });
-const custody = await startColdCustody(profile, origin);
-report.custody = custody.data;
-let context, page;
+let context, page, profile, custody;
 const wait = (predicate, arg, timeout = 120000) =>
   page.waitForFunction(predicate, arg, { timeout, polling: 100 }).then(handle => handle.jsonValue());
-async function launch(label) {
+async function launch(label, fresh) {
+  if (label === 'warm') ({ profile, custody } = fresh);
   context = await chromium.launchPersistentContext(profile, {
     executablePath, headless: true, isMobile: true, hasTouch: true, viewport: { width: 640, height: 360 },
     args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-crash-reporter'],
@@ -120,12 +119,10 @@ async function launch(label) {
   page.on('crash', () => report.errors.push('renderer crashed'));
   await custody.begin(page, label);
   if (label === 'cold') await page.addInitScript(key => { globalThis.initialClerkWorkday = localStorage.getItem(key); }, workdayKey);
+  return page;
 }
 async function install() {
-  custody.observeNavigation(origin + '/preboot');
-  await page.goto(origin + '/preboot');
-  await page.evaluate(() => navigator.serviceWorker.register('/sw-m5.js', { scope: '/', updateViaCache: 'none' }).then(() => true));
-  await wait(() => navigator.serviceWorker.controller?.state === 'activated', null, 180000);
+  await installPrestigeShell({ origin, server, assets, report, launch });
   // Select the stock low-power graphics option before the first game boot.
   report.renderPreset = 'economy';
   await page.evaluate(([key, mode]) => localStorage.setItem(key, mode), [V8_STORAGE_PREFIX + RENDER_PREF, report.renderPreset]);
@@ -443,7 +440,6 @@ async function reopen(workday, journalBytes) {
   report.graphics = { glError, contextLost };
 }
 try {
-  await launch('warm');
   await install();
   await note('mounted');
   await boot();

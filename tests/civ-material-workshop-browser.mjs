@@ -23,7 +23,8 @@ import { ordinaryTheaterBrowserDependency } from '../tools/civilization/ordinary
 import { inspectSavedVillageStage } from '../tools/civilization/village-plot-replay.mjs';
 import { walkStockStopBatch } from './helpers/aetherwilds-stock-walk.mjs';
 import { readOrdinaryPlacementReceipts, readOrdinaryServiceLedger } from './helpers/civ-ordinary-service-ledger.mjs';
-import { readDocumentHistory, retireSavedTab, startColdCustody } from './helpers/civ-prestige-cold-custody-observed.mjs';
+import { installPrestigeShell } from './helpers/civ-prestige-install.mjs';
+import { readDocumentHistory, retireSavedTab } from './helpers/civ-prestige-cold-custody-observed.mjs';
 import { visualFrameHandoff } from './helpers/civ-prestige-visual-handoff.mjs';
 import { recoverScopedSettlementFixture } from './helpers/civ-reviewed-offline-stage.mjs';
 
@@ -115,7 +116,7 @@ if (mode === '--preflight') {
 }
 
 const { chromium, executablePath, identity } = ordinaryTheaterBrowserDependency();
-const began = performance.now(), profile = out('profile');
+const began = performance.now();
 const report = { schema: 'mythwrought.material-workshop-job.v1', scope, plot, name, expected, role: occupation, workerId,
   displayName: row.displayName, fixtures: fixturePoints, supply, pairSha256, nativeSha256, manifestSha256,
   runnerSha256: sha(await readFile(new URL(import.meta.url))), browser: identity, node: process.version, candidateOnly: true,
@@ -144,11 +145,12 @@ const server = createServer(async (req, res) => {
   } catch { res.writeHead(404).end(); }
 });
 await new Promise((ready, fail) => server.once('error', fail).listen(0, '127.0.0.1', ready));
-const origin = 'http://127.0.0.1:' + server.address().port, custody = await startColdCustody(profile, origin);
+const origin = 'http://127.0.0.1:' + server.address().port;
 const stop = () => new Promise(done => { server.close(done); server.closeAllConnections(); });
-let context, page;
+let context, page, profile, custody;
 const wait = (fn, arg, timeout = 60000) => page.waitForFunction(fn, arg, { timeout, polling: 100 }).then(h => h.jsonValue());
-async function launch(label) {
+async function launch(label, fresh) {
+  if (label === 'warm') ({ profile, custody } = fresh);
   context = await chromium.launchPersistentContext(profile, { executablePath, headless: true,
     viewport: { width: 720, height: 405 }, isMobile: true, hasTouch: true,
     args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-crash-reporter'] });
@@ -159,6 +161,7 @@ async function launch(label) {
   await custody.begin(page, label);
   if (label === 'cold') await page.addInitScript(key => { globalThis.initialWorkshopWorkday = localStorage.getItem(key); },
     V8_STORAGE_PREFIX + workdayKey);
+  return page;
 }
 async function boot() {
   await context.setOffline(true);
@@ -312,11 +315,7 @@ function checkLedger(raw) {
   Object.assign(report, { restock, account, inventory: inventory.stock });
 }
 try {
-  await launch('warm');
-  custody.observeNavigation(origin + '/preboot');
-  await page.goto(origin + '/preboot');
-  await page.evaluate(() => navigator.serviceWorker.register('/sw-m5.js', { scope: '/', updateViaCache: 'none' }).then(() => true));
-  await wait(() => navigator.serviceWorker.controller?.state === 'activated', null, 180000);
+  await installPrestigeShell({ origin, server, assets, report, launch });
   assert.deepEqual(await page.evaluate(async () => [localStorage.length, (await indexedDB.databases()).length]), [0, 0]);
   assert.ok(await recoverScopedSettlementFixture(page, { identity: scope, placement, paving, expected, name }));
   // Use the shipped low-cost renderer on CPU-only test hosts.
@@ -417,7 +416,6 @@ try {
 } finally {
   await context?.close().catch(() => {});
   if (server.listening) await stop();
-  report.custody = custody.data;
   report.wallSeconds = Math.round(performance.now() - began) / 1000;
   await write('report.json', report);
 }

@@ -1,0 +1,402 @@
+diff --git a/tests/civ-finance-clerk-browser.mjs b/tests/civ-finance-clerk-browser.mjs
+index 74d3ed2..be3bf8f 100644
+--- a/tests/civ-finance-clerk-browser.mjs
++++ b/tests/civ-finance-clerk-browser.mjs
+@@ -5,7 +5,7 @@ import { BLOCK } from '../src/voxel.mjs';
+ // never moves the worker and uses the installed game for all three journal actions.
+ import assert from 'node:assert/strict';
+ import { createHash } from 'node:crypto';
+-import { mkdtemp, readFile, writeFile } from 'node:fs/promises';
++import { readFile, writeFile } from 'node:fs/promises';
+ import { createServer } from 'node:http';
+ import { extname, resolve } from 'node:path';
+ import { buildStageCacheManifest } from '../scripts/ci/build-stage-cache-manifest.mjs';
+@@ -21,7 +21,8 @@ import { physicalRegionAt } from '../src/world-height.mjs';
+ import { ordinaryTheaterBrowserDependency } from '../tools/civilization/ordinary-theater-browser-dependency.mjs';
+ import { aimStockVoxel, walkStockStopBatch } from './helpers/aetherwilds-stock-walk.mjs';
+ import { readOrdinaryPlacementReceipts, readOrdinaryServiceLedger } from './helpers/civ-ordinary-service-ledger.mjs';
+-import { readDocumentHistory, retireSavedTab, startColdCustody } from './helpers/civ-prestige-cold-custody-observed.mjs';
++import { installPrestigeShell } from './helpers/civ-prestige-install.mjs';
++import { readDocumentHistory, retireSavedTab } from './helpers/civ-prestige-cold-custody-observed.mjs';
+ import { recoverScopedSettlementFixture } from './helpers/civ-reviewed-offline-stage.mjs';
+ 
+ const [directory, option] = process.argv.slice(2);
+@@ -100,16 +101,14 @@ const server = createServer(async (req, res) => {
+       'cache-control': 'no-store' }).end(body);
+   } catch { res.writeHead(404).end(); }
+ });
+-const profile = resolve(await mkdtemp(file('browser-')), 'profile');
+ await new Promise((ready, failed) => server.once('error', failed).listen(0, '127.0.0.1', ready));
+ const origin = 'http://127.0.0.1:' + server.address().port;
+ const stop = () => new Promise(done => { server.close(done); server.closeAllConnections(); });
+-const custody = await startColdCustody(profile, origin);
+-report.custody = custody.data;
+-let context, page;
++let context, page, profile, custody;
+ const wait = (predicate, arg, timeout = 120000) =>
+   page.waitForFunction(predicate, arg, { timeout, polling: 100 }).then(handle => handle.jsonValue());
+-async function launch(label) {
++async function launch(label, fresh) {
++  if (label === 'warm') ({ profile, custody } = fresh);
+   context = await chromium.launchPersistentContext(profile, {
+     executablePath, headless: true, isMobile: true, hasTouch: true, viewport: { width: 640, height: 360 },
+     args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-crash-reporter'],
+@@ -120,12 +119,10 @@ async function launch(label) {
+   page.on('crash', () => report.errors.push('renderer crashed'));
+   await custody.begin(page, label);
+   if (label === 'cold') await page.addInitScript(key => { globalThis.initialClerkWorkday = localStorage.getItem(key); }, workdayKey);
++  return page;
+ }
+ async function install() {
+-  custody.observeNavigation(origin + '/preboot');
+-  await page.goto(origin + '/preboot');
+-  await page.evaluate(() => navigator.serviceWorker.register('/sw-m5.js', { scope: '/', updateViaCache: 'none' }).then(() => true));
+-  await wait(() => navigator.serviceWorker.controller?.state === 'activated', null, 180000);
++  await installPrestigeShell({ origin, server, assets, report, launch });
+   // Select the stock low-power graphics option before the first game boot.
+   report.renderPreset = 'economy';
+   await page.evaluate(([key, mode]) => localStorage.setItem(key, mode), [V8_STORAGE_PREFIX + RENDER_PREF, report.renderPreset]);
+@@ -443,7 +440,6 @@ async function reopen(workday, journalBytes) {
+   report.graphics = { glError, contextLost };
+ }
+ try {
+-  await launch('warm');
+   await install();
+   await note('mounted');
+   await boot();
+diff --git a/tests/civ-material-workshop-browser.mjs b/tests/civ-material-workshop-browser.mjs
+index 5c25e2f..4fa61a8 100644
+--- a/tests/civ-material-workshop-browser.mjs
++++ b/tests/civ-material-workshop-browser.mjs
+@@ -23,7 +23,8 @@ import { ordinaryTheaterBrowserDependency } from '../tools/civilization/ordinary
+ import { inspectSavedVillageStage } from '../tools/civilization/village-plot-replay.mjs';
+ import { walkStockStopBatch } from './helpers/aetherwilds-stock-walk.mjs';
+ import { readOrdinaryPlacementReceipts, readOrdinaryServiceLedger } from './helpers/civ-ordinary-service-ledger.mjs';
+-import { readDocumentHistory, retireSavedTab, startColdCustody } from './helpers/civ-prestige-cold-custody-observed.mjs';
++import { installPrestigeShell } from './helpers/civ-prestige-install.mjs';
++import { readDocumentHistory, retireSavedTab } from './helpers/civ-prestige-cold-custody-observed.mjs';
+ import { visualFrameHandoff } from './helpers/civ-prestige-visual-handoff.mjs';
+ import { recoverScopedSettlementFixture } from './helpers/civ-reviewed-offline-stage.mjs';
+ 
+@@ -115,7 +116,7 @@ if (mode === '--preflight') {
+ }
+ 
+ const { chromium, executablePath, identity } = ordinaryTheaterBrowserDependency();
+-const began = performance.now(), profile = out('profile');
++const began = performance.now();
+ const report = { schema: 'mythwrought.material-workshop-job.v1', scope, plot, name, expected, role: occupation, workerId,
+   displayName: row.displayName, fixtures: fixturePoints, supply, pairSha256, nativeSha256, manifestSha256,
+   runnerSha256: sha(await readFile(new URL(import.meta.url))), browser: identity, node: process.version, candidateOnly: true,
+@@ -144,11 +145,12 @@ const server = createServer(async (req, res) => {
+   } catch { res.writeHead(404).end(); }
+ });
+ await new Promise((ready, fail) => server.once('error', fail).listen(0, '127.0.0.1', ready));
+-const origin = 'http://127.0.0.1:' + server.address().port, custody = await startColdCustody(profile, origin);
++const origin = 'http://127.0.0.1:' + server.address().port;
+ const stop = () => new Promise(done => { server.close(done); server.closeAllConnections(); });
+-let context, page;
++let context, page, profile, custody;
+ const wait = (fn, arg, timeout = 60000) => page.waitForFunction(fn, arg, { timeout, polling: 100 }).then(h => h.jsonValue());
+-async function launch(label) {
++async function launch(label, fresh) {
++  if (label === 'warm') ({ profile, custody } = fresh);
+   context = await chromium.launchPersistentContext(profile, { executablePath, headless: true,
+     viewport: { width: 720, height: 405 }, isMobile: true, hasTouch: true,
+     args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-crash-reporter'] });
+@@ -159,6 +161,7 @@ async function launch(label) {
+   await custody.begin(page, label);
+   if (label === 'cold') await page.addInitScript(key => { globalThis.initialWorkshopWorkday = localStorage.getItem(key); },
+     V8_STORAGE_PREFIX + workdayKey);
++  return page;
+ }
+ async function boot() {
+   await context.setOffline(true);
+@@ -312,11 +315,7 @@ function checkLedger(raw) {
+   Object.assign(report, { restock, account, inventory: inventory.stock });
+ }
+ try {
+-  await launch('warm');
+-  custody.observeNavigation(origin + '/preboot');
+-  await page.goto(origin + '/preboot');
+-  await page.evaluate(() => navigator.serviceWorker.register('/sw-m5.js', { scope: '/', updateViaCache: 'none' }).then(() => true));
+-  await wait(() => navigator.serviceWorker.controller?.state === 'activated', null, 180000);
++  await installPrestigeShell({ origin, server, assets, report, launch });
+   assert.deepEqual(await page.evaluate(async () => [localStorage.length, (await indexedDB.databases()).length]), [0, 0]);
+   assert.ok(await recoverScopedSettlementFixture(page, { identity: scope, placement, paving, expected, name }));
+   // Use the shipped low-cost renderer on CPU-only test hosts.
+@@ -417,7 +416,6 @@ try {
+ } finally {
+   await context?.close().catch(() => {});
+   if (server.listening) await stop();
+-  report.custody = custody.data;
+   report.wallSeconds = Math.round(performance.now() - began) / 1000;
+   await write('report.json', report);
+ }
+diff --git a/tests/helpers/civ-prestige-install.mjs b/tests/helpers/civ-prestige-install.mjs
+new file mode 100644
+index 0000000..fa32884
+--- /dev/null
++++ b/tests/helpers/civ-prestige-install.mjs
+@@ -0,0 +1,120 @@
++// Preboot only. Never restart a mounted world, gameplay, Save or cold custody.
++import assert from 'node:assert/strict';
++import {mkdtemp,realpath} from 'node:fs/promises';
++import {tmpdir} from 'node:os';
++import {basename,dirname,isAbsolute,join} from 'node:path';
++import {startColdCustody} from './civ-prestige-cold-custody-observed.mjs';
++
++export async function freshPrestigeProfile(root=process.env.MW_PRESTIGE_PROFILE_ROOT ?? tmpdir()){
++  assert(isAbsolute(root),'Use an absolute, private MW_PRESTIGE_PROFILE_ROOT');
++  const parent=await realpath(root);
++  const candidate=join(parent,'mw-XXXXXX','p');
++  // Leave Windows headroom for Chrome's nested CacheStorage names. Linux
++  // additionally limits the socket name in bytes, including its directory.
++  assert(candidate.length<=64 && (process.platform!=='linux' ||
++    Buffer.byteLength(join(candidate,'SingletonSocket'))<=107),
++    'Set MW_PRESTIGE_PROFILE_ROOT to a short existing private directory');
++  // Only the parent exists. startColdCustody independently checks ENOENT.
++  return join(await mkdtemp(join(parent,'mw-')),'p');
++}
++
++// Runs in the actual preboot document. Idle requests and an empty cache
++// cannot tell us that installation has failed. Observe the registered worker.
++export async function observePrestigeShell(assets){
++  const sw=navigator.serviceWorker;
++  const reg=await sw.register('/sw-m5.js',{scope:'/',updateViaCache:'none'});
++  const first=reg.installing || reg.waiting || reg.active;
++  let missing=false;
++  for(;;){
++    const live=await sw.getRegistration('/');
++    if((live && live!==reg) || reg.scope!==location.origin+'/')throw Error('Unexpected registration');
++    const worker=reg.installing || reg.waiting || reg.active;
++    if(!live || !worker || worker.state==='redundant'){
++      // Confirm a lost slot across polls unless Chrome already marked it redundant.
++      if(missing || first?.state==='redundant')
++        return {state:live?'worker-lost':'registration-disappeared',worker:first?.state};
++      missing=true;
++      await new Promise(done=>setTimeout(done,150));
++      continue;
++    }
++    missing=false;
++    if(worker!==first || worker.scriptURL!==location.origin+'/sw-m5.js' ||
++       (sw.controller && sw.controller!==worker))throw Error('Unexpected shell worker');
++    if(reg.active===worker && sw.controller===worker && worker.state==='activated')break;
++    await new Promise(done=>setTimeout(done,150));
++  }
++  // Only these two staged updater files are outside sw-m5's SOURCE_ASSETS.
++  const entries=Object.entries(assets).filter(([k])=>k!=='./src/nonblock/stage-offline.mjs' && k!=='./sw-nonblock-stage.js');
++  const names=await caches.keys();
++  if(names.length!==1 || !names[0].startsWith('mythwrought-m5-shell-'))throw Error('Unexpected shell cache');
++  const cache=await caches.open(names[0]);
++  const keys=new Set((await cache.keys()).map(r=>r.url));
++  if(keys.size!==entries.length)throw Error('Incomplete shell cache');
++  for(let i=0;i<entries.length;i+=6){
++    await Promise.all(entries.slice(i,i+6).map(async ([key,expected])=>{
++      const url=new URL(key,location.origin+'/').href;
++      if(!keys.has(url))throw Error('Missing cached asset '+key);
++      const response=await cache.match(url);
++      if(!response?.ok)throw Error('Unreadable cached asset '+key);
++      const bytes=await crypto.subtle.digest('SHA-256',await response.arrayBuffer());
++      if(Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,'0')).join('')!==expected)
++        throw Error('Changed cached asset '+key);
++    }));
++  }
++  return {state:'activated',cache:names[0],verified:keys.size};
++}
++
++export async function installPrestigeShell({origin,server,assets,report,launch}){
++  assert(!report.shellAttempts && !report.custody,'Warm preboot already attempted');
++  const attempts=report.shellAttempts=[];
++  const deadline=performance.now()+180000;
++  for(let i=0;i<2;i++){
++    assert(performance.now()<deadline,'Shell install budget expired');
++    const profile=await freshPrestigeProfile();
++    const custody=await startColdCustody(profile,origin);
++    report.custody=custody.data;
++    const row={profileId:basename(dirname(profile)),shellRequests:0};
++    attempts.push(row);
++    console.log('Prestige preboot profile',profile);
++    const page=await launch('warm',{profile,custody});
++    custody.observeNavigation(origin+'/preboot');
++    const remaining=deadline-performance.now();
++    assert(remaining>0,'Shell install budget expired');
++    const response=await page.goto(origin+'/preboot',{timeout:Math.min(30000,remaining)});
++    assert(response?.status()===200 && !response.fromServiceWorker() && page.url()===origin+'/preboot');
++    const observe=(req,res)=>{
++      if(!new URL(req.url,origin).searchParams.has('mw-cache-install'))return;
++      row.shellRequests++;
++      res.once('finish',()=>{if(res.statusCode!==200)row.httpFailure=res.statusCode;});
++    };
++    const began=performance.now();
++    let timer;
++    server.on('request',observe);
++    try{
++      assert(began<deadline,'Shell install budget expired');
++      Object.assign(row,await Promise.race([page.evaluate(observePrestigeShell,assets),
++        new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Shell install deadline')),deadline-began);})]));
++    }finally{
++      clearTimeout(timer);
++      server.off('request',observe);
++      row.elapsedMs=Math.round(performance.now()-began);
++    }
++    if(row.state==='activated'){
++      assert(row.shellRequests && !row.httpFailure,'Unverified shell responses');
++      return;
++    }
++    assert(['registration-disappeared','worker-lost'].includes(row.state));
++    row.reason=row.shellRequests?'atomic-install-aborted':'registration-lost-before-shell';
++    console.warn('Prestige preboot refused',row);
++    if(i || row.httpFailure || report.errors.length || performance.now()>=deadline)
++      throw Error(row.reason);
++    // Preserve the failed visit independently. Never carry its cookies,
++    // cache, launch array or History into the successful warm/cold pair.
++    await page.context().close();
++    await custody.closed('warm');
++    row.refusedCustody=custody.data;
++    const [visit]=custody.data.launches;
++    for(const log of [visit.navigationStarts,visit.requests,visit.responses,visit.visits])
++      assert.deepEqual(log.map(v=>v.url),[origin+'/preboot'],'Unexpected failed-profile navigation');
++  }
++}
+diff --git a/tests/prestige-shell-install.test.mjs b/tests/prestige-shell-install.test.mjs
+new file mode 100644
+index 0000000..22a6dd0
+--- /dev/null
++++ b/tests/prestige-shell-install.test.mjs
+@@ -0,0 +1,136 @@
++// Offline controls and a disposable static shell. No candidate, save, game or imported profile.
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {createHash} from 'node:crypto';
++import {createServer} from 'node:http';
++import {createRequire} from 'node:module';
++import {lstat,realpath,mkdtemp} from 'node:fs/promises';
++import {dirname,join} from 'node:path';
++import {tmpdir} from 'node:os';
++import {runInNewContext} from 'node:vm';
++import {freshPrestigeProfile,installPrestigeShell,observePrestigeShell} from './helpers/civ-prestige-install.mjs';
++import {retireSavedTab} from './helpers/civ-prestige-cold-custody-observed.mjs';
++
++test('exclusive short parents and absent profile leaves, independent of the results tree',async()=>{
++  const [a,b]=await Promise.all([freshPrestigeProfile(),freshPrestigeProfile()]);
++  assert.notEqual(dirname(a),dirname(b));
++  for(const path of [a,b]){
++    assert.equal(dirname(dirname(path)),await realpath(process.env.MW_PRESTIGE_PROFILE_ROOT ?? tmpdir()));
++    assert(path.length<=64);
++    await assert.rejects(lstat(path),{code:'ENOENT'});
++  }
++  await assert.rejects(freshPrestigeProfile('relative'),/absolute/);
++  const long=await mkdtemp(join(dirname(a),'x'.repeat(68)));
++  await assert.rejects(freshPrestigeProfile(long),/short existing/);
++});
++
++test('control only: lost registration, redundant worker and foreign controller are distinct',async()=>{
++  const origin='http://127.0.0.1:1234';
++  const worker={scriptURL:origin+'/sw-m5.js',state:'installing'};
++  const reg={scope:origin+'/',installing:worker};
++  const sw={register:async()=>reg,getRegistration:async()=>undefined};
++  const probe=()=>runInNewContext('('+observePrestigeShell+')({})',{navigator:{serviceWorker:sw},location:{origin},setTimeout});
++  assert.equal((await probe()).state,'registration-disappeared');
++  sw.getRegistration=async()=>reg;
++  worker.state='redundant';
++  assert.equal((await probe()).state,'worker-lost');
++  worker.state='activated';reg.active=worker;reg.installing=null;sw.controller={...worker};
++  await assert.rejects(probe(),/Unexpected shell worker/);
++});
++
++test('control only: an activated but partial or tampered cache cannot pass',async()=>{
++  const origin='http://127.0.0.1:1234',worker={scriptURL:origin+'/sw-m5.js',state:'activated'};
++  const reg={scope:origin+'/',active:worker};
++  const sw={register:async()=>reg,getRegistration:async()=>reg,controller:worker};
++  const cache={keys:async()=>[],match:async()=>new Response('wrong bytes')};
++  const caches={keys:async()=>['mythwrought-m5-shell-control'],open:async()=>cache};
++  const probe=()=>runInNewContext('('+observePrestigeShell+')(assets)',{
++    navigator:{serviceWorker:sw},location:{origin},caches,URL,crypto,assets:{'./':'0'.repeat(64)}});
++  await assert.rejects(probe(),/Incomplete shell/);
++  cache.keys=async()=>[{url:origin+'/'}];
++  await assert.rejects(probe(),/Changed cached asset/);
++});
++
++for(const noShell of [true,false])test(noShell?
++  'static Chrome: zero shell requests, stop after two distinct refusals':
++  'static Chrome: failed install, fresh slow install, then strict stopped-origin warm/cold custody',
++  {skip:!process.env.CHROMIUM_EXECUTABLE_PATH,timeout:40000},async t=>{
++  const {chromium}=createRequire(import.meta.url)('playwright');
++  const sha=body=>createHash('sha256').update(body).digest('hex');
++  const html='<title>offline control</title>';
++  const worker=noShell?"self.oninstall=e=>e.waitUntil(Promise.reject(Error('abort before cache')))":`
++    const cacheName='mythwrought-m5-shell-control';
++    self.oninstall=e=>e.waitUntil((async()=>{
++      await new Promise(done=>setTimeout(done,900));
++      const cache=await caches.open(cacheName);
++      for(const path of ['/','/index.html','/sw-m5.js']){
++        const res=await fetch(path+'?mw-cache-install='+cacheName);
++        if(res.headers.has('X-Test-Reject'))throw Error('injected install refusal');
++        await cache.put(path,res);
++      }
++      await self.skipWaiting();
++    })());
++    self.onactivate=e=>e.waitUntil(clients.claim());
++    self.onfetch=e=>{if(e.request.mode==='navigate')e.respondWith(caches.match('/'));};
++  `;
++  const assets={'./':sha(html),'./index.html':sha(html),'./sw-m5.js':sha(worker)};
++  let reject=true,context,profile,custody;
++  const server=createServer((req,res)=>{
++    const path=new URL(req.url,'http://localhost').pathname;
++    if(path==='/preboot')return res.end('<title>control</title>');
++    if(reject && path==='/'){res.setHeader('X-Test-Reject','1');reject=false;}
++    const script=path==='/sw-m5.js';
++    res.setHeader('Content-Type',script?'text/javascript':'text/html');
++    res.end(script?worker:html);
++  });
++  t.after(async()=>{await context?.close();server.close();});
++  await new Promise(done=>server.listen(0,'127.0.0.1',done));
++  const origin='http://127.0.0.1:'+server.address().port,report={errors:[]},profiles=[];
++  async function launch(label,fresh){
++    if(label==='warm')({profile,custody}=fresh);
++    profiles.push(profile);
++    context=await chromium.launchPersistentContext(profile,{executablePath:process.env.CHROMIUM_EXECUTABLE_PATH});
++    const page=context.pages()[0] ?? await context.newPage();
++    page.on('pageerror',e=>report.errors.push(e.message));
++    await custody.begin(page,label);
++    return page;
++  }
++  const install=()=>installPrestigeShell({origin,server,assets,report,launch});
++  if(noShell){
++    await assert.rejects(install(),/registration-lost-before-shell/);
++    t.diagnostic(JSON.stringify(report.shellAttempts.map(({state,shellRequests,elapsedMs})=>({state,shellRequests,elapsedMs}))));
++    assert.deepEqual(report.shellAttempts.map(a=>a.shellRequests),[0,0]);
++    assert.equal(new Set(profiles).size,2);
++    await assert.rejects(install(),/already attempted/);
++    assert.equal(profiles.length,2);
++    return;
++  }
++  await install();
++  const [failed,ok]=report.shellAttempts;
++  t.diagnostic(JSON.stringify(report.shellAttempts.map(({refusedCustody,...r})=>r)));
++  assert.equal(failed.reason,'atomic-install-aborted');
++  assert.equal(failed.refusedCustody.launches.length,1);
++  assert.notEqual(profiles[0],profiles[1]);
++  assert.equal(ok.verified,3);
++  assert.equal(ok.state,'activated');
++  assert.equal(report.errors.length,0);
++  for(const label of ['warm','cold']){
++    const page=label==='warm'?context.pages()[0]:await launch(label);
++    await context.setOffline(true);
++    custody.observeNavigation(origin+'/?alpha-preview');
++    const response=await page.goto(origin+'/?alpha-preview');
++    assert(response.fromServiceWorker());
++    assert.equal(sha(await response.body()),assets['./']);
++    await page.waitForTimeout(2600); // let Chromium persist the Session as during a walk
++    if(label==='warm')await retireSavedTab(page,origin);
++    await context.close();
++    await custody.closed(label);
++    if(label==='warm'){
++      await new Promise(done=>server.close(done));
++      await assert.rejects(fetch(origin),e=>e.cause?.code==='ECONNREFUSED');
++    }
++  }
++  assert.equal(profiles[2],profiles[1]);
++  assert.equal(custody.data.launches.length,2);
++  assert.equal(custody.data.launches[1].sessions.length,2);
++});
