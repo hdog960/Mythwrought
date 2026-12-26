@@ -5,7 +5,8 @@ import {createRequire} from 'node:module';
 
 const digest=file=>createHash('sha256').update(readFileSync(file)).digest('hex');
 const launcher=new URL('../../tests/civ-ordinary-theater-admission-browser.mjs',import.meta.url);
-export function ordinaryTheaterBrowserDependency({requireFromLauncher=createRequire(launcher),env=process.env}={}){
+export function installedBrowserDependency({requireFromLauncher,env=process.env}={}){
+ assert.equal(typeof requireFromLauncher,'function','Supply exact installed runner resolver');
  const module=realpathSync(requireFromLauncher.resolve('playwright'));
  const packageFile=realpathSync(requireFromLauncher.resolve('playwright/package.json'));
  const {chromium}=requireFromLauncher('playwright');
@@ -16,3 +17,5 @@ export function ordinaryTheaterBrowserDependency({requireFromLauncher=createRequ
  return {chromium,executablePath,identity:{version:JSON.parse(readFileSync(packageFile)).version,
   moduleSha256:digest(module),packageSha256:digest(packageFile),executableSha256:digest(executablePath)}};
 }
+
+export function ordinaryTheaterBrowserDependency({requireFromLauncher=createRequire(launcher),env=process.env}={}){return installedBrowserDependency({requireFromLauncher,env});}

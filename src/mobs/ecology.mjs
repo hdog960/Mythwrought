@@ -66,6 +66,7 @@ export class PopulationManager {
   #isProtected;
   #keepResidentActive;
   #spawnOnFirstVisit;
+  #allowNaturalBirth;
   #cursor = 0;
   #regions = new Map();
   #away = new Map();
@@ -73,9 +74,9 @@ export class PopulationManager {
   #next = INTERVAL;
 
   constructor(engine, world, { seed = 179, species = implementedIds,
-    isProtected = () => false, keepResidentActive=()=>false, spawnOnFirstVisit = false } = {}) {
+    isProtected = () => false, keepResidentActive=()=>false, spawnOnFirstVisit = false, allowNaturalBirth=()=>true } = {}) {
     if (typeof isProtected !== 'function' || typeof keepResidentActive !== 'function' ||
-        typeof spawnOnFirstVisit !== 'boolean' ||
+        typeof spawnOnFirstVisit !== 'boolean' || typeof allowNaturalBirth !== 'function' ||
         !Number.isSafeInteger(seed) || !Array.isArray(species) ||
         !species.length || species.length > 40 || new Set(species).size !== species.length)
       throw new TypeError('Invalid ecology options');
@@ -89,6 +90,7 @@ export class PopulationManager {
     this.#isProtected = isProtected;
     this.#keepResidentActive=keepResidentActive;
     this.#spawnOnFirstVisit = spawnOnFirstVisit;
+    this.#allowNaturalBirth=allowNaturalBirth;
     this.#species = species.map(id => {
       const entry = getSpecies(id);
       if (entry?.implementation !== 'preview') throw new TypeError('Ecology requires an implemented species');
@@ -129,7 +131,8 @@ export class PopulationManager {
     this.#next = this.#time + INTERVAL;
     const entities = this.#engine.all();
     this.#reconcile(observer, entities);
-    if (!regions.length) return { evaluated: 0, spawned: null };
+    // Qualification may suspend only new random births; existing required and ordinary actors still reconcile.
+    if (this.#allowNaturalBirth()!==true || !regions.length) return { evaluated: 0, spawned: null };
 
     const region = regions[this.#cursor++ % Math.min(regions.length, MAX_REGIONS)];
     if (!validRegion(region)) return { evaluated: 0, spawned: null };

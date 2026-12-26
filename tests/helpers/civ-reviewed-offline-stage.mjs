@@ -1,3 +1,15 @@
+// Explicit isolated runner opt-in; each warm/cold browser context must arm before navigation.
+export async function armPrestigeQualification(page,origin,identity,expected){
+ if(process.env.MW_PRESTIGE_QUALIFICATION!=='1')return false;
+ const u=new URL(origin),valid=/^[a-f0-9]{64}$/;
+ if(!['127.0.0.1','localhost'].includes(u.hostname)||u.origin!==origin||!Number.isSafeInteger(identity?.seed)||identity.generator!=='mythwrought-world-ascension-v120'||!identity.site?.startsWith('civ:surface-v1:'+identity.seed+':')||!Array.isArray(expected)||expected.length!==2||!expected.every(x=>valid.test(x)))throw Error('Invalid isolated Prestige qualification origin or receipt');
+ await page.addInitScript(({origin,marker})=>{if(location.origin===origin)Object.defineProperty(globalThis,'__mythwroughtPrestigeQualification',{value:Object.freeze(marker),enumerable:false,writable:false,configurable:false});},{origin,marker:{site:identity.site,seed:identity.seed,generator:identity.generator,placementSha256:expected[0],pavedStageSha256:expected[1]}});return true;
+}
+export async function verifyPrestigeQualification(page,identity,expected){
+ if(process.env.MW_PRESTIGE_QUALIFICATION!=='1')return null;
+ const status=await page.evaluate(()=>window.__mythwroughtTest?.prestigeQualificationEcologyStatus());
+ if(!status?.active||status.naturalBirthAllowed!==false||status.site!==identity.site||status.seed!==identity.seed||status.generator!==identity.generator||status.placementSha256!==expected[0]||status.pavedStageSha256!==expected[1])throw Error('Isolated Prestige ambient birth suspension not authenticated');return status;
+}
 /** Mount the exact receipt pair in an isolated installed browser for scoped service qualification. */
 export async function recoverScopedSettlementFixture(page, { identity, placement, paving, expected, name, requireExistingBefore = false, detachedJournal }) {
   return page.evaluate(async ({ identity, placement, paving, expected, name, requireExistingBefore, detachedJournal }) => {

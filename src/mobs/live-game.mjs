@@ -73,7 +73,7 @@ export function classifyLiveBiome(name,feet,cave){
 
 export function createLiveMobSession({
   world,seed,storage,resident,biomeAt,skyAt,caveAt,playerAt,playerGrounded=()=>false,
-  worldKind='normal',spawnOnFirstVisit=false,allowWrites=()=>true,onPlayerDamage=()=>{},physicalSections=false,
+  worldKind='normal',spawnOnFirstVisit=false,allowNaturalBirth=()=>true,allowWrites=()=>true,onPlayerDamage=()=>{},physicalSections=false,
   initialHealth=100,
   sourceRevision,canonicalRoster,trackNaturalStarter=false,starterWitnessLimit=1,canonicalHealth=null,protectedCitizens=[],
   encounterAuthority=null,frontierEncounter=null,persistEncounterActors=true,readEquipment=null,onWeaponImpact=()=>{},
@@ -489,7 +489,7 @@ export function createLiveMobSession({
        !aimedCreature([actor],query,eye,forward))return null;
     return { ...status, sourceRevision:String(query.revision()) };
   }
-  const ecology=new PopulationManager(engine,query,{seed,species:[...modelIds],spawnOnFirstVisit,
+  const ecology=new PopulationManager(engine,query,{seed,species:[...modelIds],spawnOnFirstVisit,allowNaturalBirth,
     // Tame ownership persists in the existing per-seed checksummed sidecar.
     // Protect it from six-second ecology GC without elevating a horse to a
     // bonded-only MobEngine.important checkpoint bit.

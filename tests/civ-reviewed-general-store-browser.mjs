@@ -1,3 +1,4 @@
+import {installedBrowserDependency} from '../tools/civilization/ordinary-theater-browser-dependency.mjs';
 import {shopExteriorArguments,validateShopWarmExteriorPlan,validateShopWarmExteriorSeats,captureShopWarmExterior} from '../tools/civilization/shop-warm-exterior-plan.mjs';
 // One real shopkeeper's or bookseller's day at a registered shop, in a detached build that its owner has already prepared.
 //   CHROMIUM_EXECUTABLE_PATH=... node tests/civ-reviewed-general-store-browser.mjs MANIFEST_SHA256 PAIR NATIVE_REPORT NEW_OUTPUT [--preflight]
@@ -30,7 +31,7 @@ import { walkStockStopBatch } from './helpers/aetherwilds-stock-walk.mjs';
 import { readOrdinaryPlacementReceipts, readOrdinaryServiceLedger } from './helpers/civ-ordinary-service-ledger.mjs';
 import { readDocumentHistory, retireSavedTab, startColdCustody } from './helpers/civ-prestige-cold-custody.mjs';
 import { visualFrameHandoff } from './helpers/civ-prestige-visual-handoff.mjs';
-import { recoverScopedSettlementFixture } from './helpers/civ-reviewed-offline-stage.mjs';
+import { recoverScopedSettlementFixture,armPrestigeQualification,verifyPrestigeQualification } from './helpers/civ-reviewed-offline-stage.mjs';
 
 const [manifestSha256,pairPath,nativePath,outputArgument,...options]=process.argv.slice(2);
 assert(outputArgument&&/^[a-f0-9]{64}$/.test(manifestSha256),'Pass MANIFEST_SHA256 PAIR NATIVE_REPORT NEW_OUTPUT [--preflight] [--exterior-plan=FILE]');
@@ -136,8 +137,9 @@ const drawsWholeFront = ({ at: [x, , z], clear }) => clear >= 5 && regions.every
 });
 front.sort((a, b) => drawsWholeFront(b) - drawsWholeFront(a) || b.score - a.score);
 assert.ok(front[0]?.clear >= 5, 'No clear standing view of the shop front');
+const browserDependency=installedBrowserDependency({requireFromLauncher:createRequire(import.meta.url)});
 if (preflight) {
-  console.log(JSON.stringify({ ready: true, classification, aside, routeOwners: shiftPlan.owners, bodyProtected: shiftPlan.protectedKeys, scope, plot, ware: ware.id, counter, station, workerId, walkIn: walkIn.length, front: front[0], regions: regions.length, pairSha256: sha(pairBytes), manifestSha256, installed: false, ...(warmExterior&&{warmExteriorPlanVerified:true,warmExteriorOwners:warmExterior.owners.length,warmExteriorViews:warmExterior.plan.views.length}) }));
+  console.log(JSON.stringify({ ready: true, browserDependencies:browserDependency.identity, classification, aside, routeOwners: shiftPlan.owners, bodyProtected: shiftPlan.protectedKeys, scope, plot, ware: ware.id, counter, station, workerId, walkIn: walkIn.length, front: front[0], regions: regions.length, pairSha256: sha(pairBytes), manifestSha256, installed: false, ...(warmExterior&&{warmExteriorPlanVerified:true,warmExteriorOwners:warmExterior.owners.length,warmExteriorViews:warmExterior.plan.views.length}) }));
   process.exit(0);
 }
 
@@ -155,7 +157,7 @@ const server = createServer(async (request, response) => {
 });
 await new Promise((ready, failed) => server.once('error', failed).listen(0, '127.0.0.1', ready));
 const origin = 'http://127.0.0.1:' + server.address().port, profile = out('profile'), started = performance.now();
-const { chromium } = createRequire(import.meta.url)('playwright'), custody = await startColdCustody(profile, origin);
+const {chromium,executablePath}=browserDependency, custody = await startColdCustody(profile, origin);
 const report = { scope, plot, pairSha256: sha(pairBytes), manifestSha256, reportPin: sha(nativeBytes), candidateOnly: true, verified: false, installed: false, admitted: false, errors: [], steps: [], trades: [], refills: [] };
 const step = message => { report.steps.push({ message, seconds: Math.round(performance.now() - started) / 1000 }); console.log(report.steps.at(-1).seconds + 's ' + message); };
 let context, page, ledger, workday, player, retreat = shiftPlan;
@@ -178,9 +180,10 @@ async function checkPlayer(stops, choose = false) {
 const wait = (test, argument, timeout = 300000) => page.waitForFunction(test, argument, { timeout, polling: 100 }).then(handle => handle.jsonValue());
 
 async function launch(label) {
-  context = await chromium.launchPersistentContext(profile, { executablePath: process.env.CHROMIUM_EXECUTABLE_PATH, args: process.env.CHROMIUM_ARGS?.split(' '),
+  context = await chromium.launchPersistentContext(profile, { executablePath, args: process.env.CHROMIUM_ARGS?.split(' '),
     viewport: { width: 932, height: 520 }, isMobile: true, hasTouch: true });
   page = context.pages()[0] ?? await context.newPage();
+  await armPrestigeQualification(page,origin,scope,[sha(placement),sha(paving)]);
   page.on('pageerror', error => report.errors.push(error.message));
   await custody.begin(page, label);
   if (label === 'cold') await page.addInitScript(key => { globalThis.savedStoreWorkday = localStorage.getItem(key); }, V8_STORAGE_PREFIX + workdayKey);
@@ -195,6 +198,8 @@ async function enterWorld(cold = false) {
     if (cold && world && (world.seed !== seed || world.generator !== generator)) throw Error('cold-world-changed');
     return world?.seed === seed && world.generator === generator && game.ordinarySettlementStatus().saveLease;
   }, { ...scope, cold }, cold ? coldLimit : undefined);
+  const qualification=await verifyPrestigeQualification(page,scope,[sha(placement),sha(paving)]);
+  if(qualification)(report.prestigeQualification??=[]).push({phase:cold?'cold':'warm',...qualification});
   player = await page.evaluateHandle(trackShopPlayer);
   if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
   return until;

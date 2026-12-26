@@ -1,3 +1,4 @@
+import {qualificationEcologyStatus,prestigeQualificationMarker} from './civilization/prestige-qualification-ecology.mjs';
 import { createOrdinaryCitizenFrameClock } from './civilization/ordinary-citizen-frame-clock.mjs';
 import {privateV123Release,privateV123ReleasePublicKey,openPrivateV123Release,matchesPrivateV123World,privateV123NewWorld} from './manual-biomes/private-v123-release.mjs';
 import {markReviewedUpperDraw,openReviewedSettlementUpperAllowance,readReviewedUpperOwnerAssets} from './civilization/reviewed-settlement-upper-allowance.mjs';
@@ -1327,6 +1328,12 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   const townGuard=streetGuard?.id.startsWith('citizen:town-street:');
   let lastStreetGuardWarning=null;
   const hillwoodScholar=civCitizens.find(citizen=>citizen.id.startsWith('citizen:hillwood:'));
+  function currentPrestigeQualification(){
+    const marker=globalThis[prestigeQualificationMarker];
+    if(!marker||!alphaPreview||!loopback)return {active:false,naturalBirthAllowed:true};
+    const seed=world.seed,generator=(world.base?.generationProfile??world.generationProfile)?.generator;
+    return qualificationEcologyStatus({hostname:location.hostname,alphaPreview,isolated:isolatedMountain,leaseCurrent:constructionLease()?.isCurrent()===true,seed,generator,index:readOrdinarySettlementIndex(ordinaryStorage,seed,generator),marker});
+  }
   function resetLiveMobSession(){
     releaseLiveMobSession(false);
     mobEnvironment=null;mobRuntimeError=null;mobAcceptanceFrozen=false;mobAcceptanceHidden=false;
@@ -1388,6 +1395,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       }:{}),
       worldKind:caveSession?'cave':'normal',
       spawnOnFirstVisit:combinedWorld(),
+      allowNaturalBirth:()=>currentPrestigeQualification().naturalBirthAllowed,
       resident:(cx,cz,section)=>chunks.has(physicalSections?runtimeMeshKey(cx,cz,section):depthMeshKey(cx,cz,section)),
       biomeAt:point=>{
         // Every genuine deep mined shaft is underground, not just the
@@ -9253,6 +9261,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           citizens:owners.flatMap(owner=>owner.citizens.map(citizen=>citizen.id)),
           tradeAvailable:owners.some(owner=>owner.isTradeAvailable())});
       },
+      prestigeQualificationEcologyStatus(){return Object.freeze(currentPrestigeQualification());},
       ordinarySettlementStatus(){
         return Object.freeze({enabled:ordinaryEnabled&&ordinaryWorld===world,pack5Ready:Boolean(world.pack5Layer),
           saveLease:villagePlayLease?.isCurrent()===true,surveying:Boolean(ordinarySurvey),

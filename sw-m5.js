@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261226-alpha-stonemason-jobs-integrated';
-const ASSET_RELEASE='20261226-alpha-stonemason-jobs-integrated';
+const CACHE_NAME=CACHE_PREFIX+'20261226-alpha-prestige-isolated-ecology';
+const ASSET_RELEASE='20261226-alpha-prestige-isolated-ecology';
 const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/services/a8772bbb05fd0ab01999b02e5c7fe85927f5c1e5264f3d1f761d16b8e28cb5a7.json.gz",
   "./assets/civilization/ordinary-desert-production/services/dee6a8a66d75055df51dc060055dfd543056d2987532840afbabad1a9678bd5d.json.gz",
@@ -932,6 +932,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/settlement-foundation-centers.mjs",
   "./src/civilization/ordinary-settlement-generation.mjs",
   "./src/civilization/ordinary-settlement-index.mjs",
+  "./src/civilization/prestige-qualification-ecology.mjs",
   "./src/civilization/lighthouse-signal.mjs",
   "./src/civilization/lighthouse-signal-binding.mjs",
   "./src/civilization/highpass-passage.mjs",

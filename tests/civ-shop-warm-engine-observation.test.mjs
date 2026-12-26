@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import{assertShopWarmVisualEngine}from '../tools/civilization/shop-warm-exterior-plan.mjs';
+const identity={scope:{seed:27051,generator:'mythwrought-world-ascension-v120'}};
+test('actual installed Greenthorn warm visual observation with navigator online is not an offline proof',()=>{const engine={...identity.scope,saveLease:true,online:true};assert(assertShopWarmVisualEngine(engine,identity));assert(assertShopWarmVisualEngine({...engine,online:false},identity));for(const change of [{seed:27052},{generator:'wrong'},{saveLease:false},{online:undefined}])assert.throws(()=>assertShopWarmVisualEngine({...engine,...change},identity));});
