@@ -273,6 +273,15 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
         openings:inspected.entrances,cells:cells.length,state:'source-bound-only',basis:'frozen-original-module',
         requires:['prefab-receipt','site-evidence','owner-review']},retainedRefusal:'requires-module-placement-receiver'};
     }
+    // Frozen palace public-access originals carry no authored staffed service. This binding is not admission authority.
+    if(!fixture && /^r4:castle-palace:(?:temperate|desert|snow|enchanted-forest|mountain):(?:small|medium|large):01$/.test(canonicalId)) {
+      check(category==='castle-palace'&&blueprint.type===category&&blueprint.variant===1&&blueprint.biome===biome&&blueprint.size===size&&blueprint.architecturalNotes?.entrance==='unobstructed-gate'&&blueprint.cells.every(c=>!c.operational&&!c.workingMechanics&&!c.job),'unsupported-palace-public-access-source');
+      const {prepareOriginalInstitution}=await import('./original-institution-placement.mjs');
+      const {contract,overlay}=prepareOriginalInstitution(blueprint,sourceVersion,createPlacementContract);
+      const placement=createPlacementContract({...contract,orientations:[0]});
+      check(contract.orientations.includes(0)&&placement.entrances.length===1&&overlay.doors.length===0&&overlay.staticPlacements.length===original.placements,'incompatible-palace-public-access-contract');
+      return {placement,readTransfer,report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,sourcePath:original.sourcePath,sourceBlob:original.sourceBlob,contractSha256:hash(placement),dimensions:placement.dimensions,contacts:placement.foundations.length,turns:0,cells:overlay.staticPlacements.length,state:'source-bound-only',basis:'frozen-original-palace-public-access',requires:['prefab-receipt','two-installed-ordinary-public-access-sites','owner-review']},retainedRefusal:'requires-institution-placement-receiver'};
+    }
     // Exact Snow City clerk source; proof covers turn 2. This binds source only,
     // never authorizes placement, an incomplete City, or the clerk job.
     if(!fixture && canonicalId==='r4:civic-hall:snow:medium:01') {

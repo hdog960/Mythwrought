@@ -33,7 +33,7 @@ function checkStops(stops) {
   }
 }
 
-export function checkPalaceVisit(report, {pair, source, native, contract, audit, manifest}) {
+export function checkPalaceVisit(report, {pair, source, native, contract, audit, manifest, donorFolder=originalSiteFolder(source.biome,source.size)}) {
   const {placement,paving} = pair;
   const scope = villagePlacementStageScope(placement);
   const plot = verifyPalaceNative(native, pair, source, contract, scope);
@@ -47,7 +47,7 @@ export function checkPalaceVisit(report, {pair, source, native, contract, audit,
   const P = openVillagePlacementStage(placement,scope).stage;
   const R = openVillagePlacementStage(paving,scope).stage;
   // Prove the seed and geology were reused without carrying over any other building.
-  const prior = readFileSync(join(originalSiteFolder(source.biome,source.size),'pair.json'));
+  const prior = readFileSync(join(donorFolder,'pair.json'));
   assert.deepEqual(native.sourcePlacementStage,{scope,archiveSha256:sha(prior),slot:'before'});
   assert.deepEqual(P.before,openVillagePlacementStage(JSON.parse(prior).placement,scope).stage.before);
   assert.deepEqual(JSON.parse(P.before.base[0]).edits,[]);
