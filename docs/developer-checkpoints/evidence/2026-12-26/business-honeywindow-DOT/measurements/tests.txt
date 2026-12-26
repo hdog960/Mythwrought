@@ -1,0 +1,29 @@
+✔ reported Slatecrust B terminal fields refuse on the very first read, even without a health reading (8.489011ms)
+✔ same-sample completion never hides knockout, sticky damage, respawn, displacement, missing HP or lease loss (2.095381ms)
+✔ dormancy is bounded even on nominal completion, brief dormancy can recover (1.459767ms)
+✔ reversal, jitter and intermittent dormancy do not reset forward progress (1.87315ms)
+✔ idle oven still has a finite progress deadline (0.996178ms)
+✔ replacement, unobserved extra cycle, wrong leg, bad station and lost restoration are refused (2.26702ms)
+✔ unresponsive renderer and failed page do not hold the watchdog open (27.292706ms)
+✔ hostile risk blocks the planned stock walk before departure (0.782012ms)
+✔ pinned historical Slatecrust movement tolerates the real 40.401 s oven rest (31.500608ms)
+✔ the actual refill trace must include every ordered leg before Save (2.048517ms)
+✔ Honeygrain B oven is three chunks away on both required tiles (4.816141ms)
+✔ all 16 Honeygrain X residues including negative floor boundaries (2.898777ms)
+✔ archived A fits the outer ring at both stops and still needs live activation (1.388008ms)
+✔ a source mismatch, shifted home, missing route or different scope never clears preflight (8.635349ms)
+✔ unchanged SlateWatch gives 15 s to an absent or distant registration and cannot credit it (1.010369ms)
+✔ the existing pre-confirmation read refuses missing or pending mesh, replacement, absent actor, closed counter and damage (5.318583ms)
+✔ actual live mob health in the arena, then a real melee hit before any seat change (33.222793ms)
+✔ both exact synchronous spawn messages survive a recovery and an unrelated later status (3.130107ms)
+✔ risk distinguishes active hostile, distant, passive, idle outside reach and dormant (0.300303ms)
+✔ retreat uses only pre-cleared two-step paths with the original protected owners (1.419846ms)
+✔ stock walk releases forward immediately on damage, no new stop credited (1.889874ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 909.550719

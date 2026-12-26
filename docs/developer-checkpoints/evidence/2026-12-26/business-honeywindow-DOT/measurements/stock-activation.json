@@ -1,0 +1,104 @@
+{
+  "kind": "Two flat collision fixtures. Stock streamer plan, live sessions and SlateWatch. Customer, registration, lease and zero-cycle counter are fixture inputs. No trade or proof.",
+  "B": {
+    "seed": 27051,
+    "tile": [
+      -386,
+      10,
+      1136
+    ],
+    "home": [
+      -340.5,
+      10,
+      1155.5
+    ],
+    "groundWindow": 25,
+    "actorSamples": 0,
+    "samples": 139,
+    "first": {
+      "ms": 16,
+      "w": {
+        "id": "civ:surface-v1:27051:-1:1:honeygrain:baker",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bakery-counter",
+        "restored": false,
+        "completedCycles": 0
+      }
+    },
+    "last": {
+      "ms": 15093,
+      "w": {
+        "id": "civ:surface-v1:27051:-1:1:honeygrain:baker",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bakery-counter",
+        "restored": false,
+        "completedCycles": 0
+      }
+    }
+  },
+  "refusal": {
+    "stillMs": 15093,
+    "inactiveMs": 15077,
+    "reason": "worker-unavailable"
+  },
+  "A": {
+    "seed": 24198,
+    "tile": [
+      -4288,
+      9,
+      -295
+    ],
+    "home": [
+      -4242.5,
+      9,
+      -275.5
+    ],
+    "groundWindow": 25,
+    "actorSamples": 139,
+    "samples": 139,
+    "first": {
+      "ms": 16,
+      "w": {
+        "id": "civ:surface-v1:24198:-6:-1:honeygrain:baker",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bakery-counter",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-io6-1",
+          "position": [
+            -4242.5,
+            9,
+            -275.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    "last": {
+      "ms": 15093,
+      "w": {
+        "id": "civ:surface-v1:24198:-6:-1:honeygrain:baker",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bakery-counter",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-io6-1",
+          "position": [
+            -4260.713511802772,
+            9,
+            -284.49999586695327
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      }
+    }
+  }
+}

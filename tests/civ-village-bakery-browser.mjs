@@ -2,8 +2,9 @@
 // Runs a sealed candidate-only build in an empty profile. It writes evidence only and grants no catalog or site authority.
 // node tests/civ-village-bakery-browser.mjs NATIVE_REPORT PAIR SEAL_SHA256 OUT [--preflight]
 import assert from 'node:assert/strict';
+import { bakeryRouteWindow } from '../tools/civilization/bakery-route-window.mjs';
 import { trackShopPlayer } from '../tools/civilization/shop-survival.mjs';
-import { checkCustomer, refuseDuty, requireRefillTrace, waitForDuty } from '../tools/civilization/bakery-duty-watch.mjs';
+import { checkCustomer, confirmDuty, refuseDuty, requireRefillTrace, waitForDuty } from '../tools/civilization/bakery-duty-watch.mjs';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
@@ -134,6 +135,12 @@ assert.deepEqual([item.id, item.name, supply?.itemId, supply?.canonicalId, suppl
   ['artifice:material:bread', 'Bread', item.id, row.canonicalId, 8, true]);
 assert.deepEqual(mounted.publicCell, counter);
 assert.deepEqual([nativeWorkday.route, nativeWorkday.publicCell], [mounted.route, mounted.publicCell]);
+const routeWindow = bakeryRouteWindow(plot, mounted);
+if (routeWindow.decision === 'fresh-candidate-required') {
+  console.error(JSON.stringify({ phase:'native-preflight', reason:'route-outside-surface-window',
+    scope, workerId, origin:plot.origin, pairSha256:sha(pairBytes), reusable:false, ...routeWindow }));
+  process.exit(2);
+}
 const savedKey = 'mythwrought-civ-' + scope.site + ':' + row.key + '-workday-v1:' + scope.seed;
 const front = blueprint.voxels.map(({ x, y, z }) => ({ at: at([x, y, z]) }));
 const sign = [door[0], door[1] + 2, door[2]];
@@ -314,11 +321,12 @@ const customer = () => wait(([x, y, z]) => {
 }, counter);
 /** The registered baker itself, grounded at its station, after at least this many whole completed shifts. */
 const guard = (phase, tile, stops) => checkCustomer(player, scope.seed, phase, tile, stops);
-const duty = (phase, cycle, timeout, off = false) => waitForDuty(player, {
+const dutyOptions = (phase, cycle, off = false) => ({
   phase, scope, id:workerId, route:mounted.route, intents:row.intents, publicShift:row.publicShift,
   cycle, off, tile:off ? aside : counter,
   actorId:serving ? report.firstShift?.actor.id : undefined,
-}, timeout);
+});
+const duty = (phase, cycle, timeout, off) => waitForDuty(player, dutyOptions(phase, cycle, off), timeout);
 const baker = (cycle, timeout) => duty(!serving ? 'cold' : !report.firstShift ? 'first-shift' :
   cycle === report.firstShift.completedCycles ? 'paid-counter' : 'refill-counter', cycle, timeout);
 const readWorkday = () => page.evaluate(async key => {
@@ -381,7 +389,7 @@ async function trade(side, units, previous) {
   const [text] = await Promise.all([panel().innerText(),
     report.trades.length < 2 && capture(side.toLowerCase() + '-quote.png')]);
   serviceMark(side + '-quoted');
-  await guard('paid-confirmation', counter);
+  await confirmDuty(player, dutyOptions('paid-confirmation', before.cycle), routeWindow.keys);
   await touchOffer(panel().getByRole('button', { name: 'Confirm trade', exact: true }));
   await panel().getByText('Trade confirmed.', { exact: true }).waitFor();
   const [ledger, worker, visitor] = await Promise.all([readOrdinaryServiceLedger(page, scope),

@@ -87,9 +87,11 @@ export function refuseDuty(reason, detail) {
   throw error;
 }
 
-function sample(player, {site,stops}) {
+function sample(player, {site,stops,keys}) {
   const game = window.__mythwroughtTest;
-  return {...player.read(), customer:game.m5ObservedPose(), status:document.querySelector('#status')?.textContent,
+  const stream = keys && game.snapshot();
+  return {...player.read(), ...(keys && {missing:keys.filter(k=>!stream.chunks.includes(k)),
+      pending:keys.filter(k=>stream.pending.includes(k))}), customer:game.m5ObservedPose(), status:document.querySelector('#status')?.textContent,
     ...(site && {worker:game.ordinaryVillageWorkday('baker',site),
       tradeAvailable:game.ordinaryVillageAcceptance(site).tradeAvailable, lease:game.ordinarySettlementStatus().saveLease}),
     ...(stops && {roster:game.mobRoster()})};
@@ -111,6 +113,16 @@ export async function checkCustomer(player, seed, phase, tile, stops) {
   if (reason) refuseDuty(reason,{phase,sample:s});
   const risk = stops && approachRisk(roster,stops);
   if (risk) refuseDuty(risk.reason,{phase,risk,sample:s});
+}
+
+// Replace the existing pre-confirmation read. No second poll or trade.
+export async function confirmDuty(player, options, keys) {
+  const {phase,cycle,scope} = options;
+  const s = await read(player,{site:scope.site,keys},{phase,cycle});
+  const {reason,done} = dutyMonitor(options)(s,0);
+  const blocked = reason || (!done && 'counter-not-staffed') ||
+    (!keys?.length || s.missing?.length !== 0 || s.pending?.length !== 0) && 'route-not-resident';
+  if (blocked) refuseDuty(blocked,{phase,cycle,sample:s});
 }
 
 export async function waitForDuty(player, options, timeout=60000) {
