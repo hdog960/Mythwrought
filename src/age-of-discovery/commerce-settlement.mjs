@@ -1,3 +1,4 @@
+import { materialWorkshops } from '../civilization/original-material-workshops.mjs';
 import {rimecroftFeedPolicy,rimecroftFeedProduction,regionalLivestockFeedProduction} from '../civilization/rimecroft-feed-stock.mjs';
 // AD5/AD6 pure trade proposal. The host must authenticate the quote, access, actual item/denomination, balances and inventory and atomically commit all deltas with replay protection; no settlement authority here.
 import {originalDesertHearthWorkplaces} from '../../assets/civilization/ordinary-desert-production/hearth-workplaces.mjs';
@@ -69,7 +70,17 @@ const foundingForgeLots = 4;
 const blacksmithDeliveries = [...blacksmithPolicies, ...snowBlacksmithPolicies, ...temperateBlacksmithPolicies, ...mountainBlacksmithPolicies].map(([canonicalId, policy]) =>
   [policy, Object.freeze({ canonicalId, itemId: flintRecipe.outputs[0].itemId, crafting: flintRecipe,
     foundingLots: foundingForgeLots, capacity: foundingForgeLots * flintRecipe.outputs[0].quantity })]);
+// Reuse the eight-unit lumber and forge shelves with the actual handcraft
+// ingredients and yields. No deliveries after the founding inputs run out.
+const slatRecipe = artificeRecipes.find(recipe => recipe.id === 'artifice:recipe:splitwood-slat');
+const workshopDeliveries = materialWorkshops.map(({ canonicalId, occupation, stockPolicyRevision }) => {
+  const crafting = occupation === 'carpenter' ? slatRecipe : flintRecipe;
+  const [{ itemId, quantity }] = crafting.outputs;
+  const capacity = 8;
+  return [stockPolicyRevision, Object.freeze({ canonicalId, itemId, crafting, capacity, foundingLots: capacity / quantity })];
+});
 const staffedDeliveries = new Map([
+  ...workshopDeliveries,
   [cinnabarProduceStockPolicy, cinnabarDelivery],
   ...[[desertLumberyardStockPolicy, 'r3:lumberyard:desert:small:1'],
     [forestLumberyardStockPolicy, 'r3:lumberyard:enchanted-forest:small:1'],

@@ -1,5 +1,6 @@
 import { bankHillSource, bankSource, prepareBankDoors } from './bank-source.mjs';
 import {villageLumberyards} from './original-village-lumberyards.mjs';
+import {materialWorkshops, matchesModuleProducer} from './original-material-workshops.mjs';
 import {smallForgeCandidates} from './original-blacksmith-workplace.mjs';
 import {mountainMerchantContactInScope} from './mountain-merchant-tree-projection.mjs';
 import {prepareReviewedGeneralStore,generalStoreSources} from './original-general-store.mjs';
@@ -105,7 +106,7 @@ function originalWallPlot(blueprint, plan) {
 // The receiving catalog controls the source version and settlement admission.
 function originalModulePlot(blueprint, plan) {
   const { x, y, z, width, height, depth } = blueprint.envelope;
-  if (blueprint.id !== plan.canonicalId || x !== 0 || y !== 0 || z !== 0 || plan.turns !== 0 ||
+  if (!matchesModuleProducer(plan, blueprint.id) || x !== 0 || y !== 0 || z !== 0 || plan.turns !== 0 ||
       ![width, height, depth].every(value => Number.isSafeInteger(value) && value > 0))
     throw Error('Original module placement requires the source pose');
   const at = tradePlacementTransform({ extents: { x: width, z: depth } }, plan);
@@ -575,7 +576,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
       positioned.push({ plan, approach: approaches[0], approachFill, ...plot });
     } else if (isOriginalModuleBlueprint(blueprint)) {
       const plot = originalModulePlot(blueprint, plan);
-      if (ordinaryInstitutionHill && (['gatehouse','watchtower'].includes(blueprint.type)||[...villageLumberyards,...smallForgeCandidates.filter(r=>r.classification==='village')].some(r=>r.classification===site.classification&&r.canonicalId===plan.canonicalId&&r.sourceVersion===plan.sourceVersion&&r.biome===site.biome))) institutionHillBlueprint=blueprint;
+      if (ordinaryInstitutionHill && (['gatehouse','watchtower'].includes(blueprint.type)||[...villageLumberyards,...materialWorkshops,...smallForgeCandidates.filter(r=>r.classification==='village')].some(r=>r.classification===site.classification&&r.canonicalId===plan.canonicalId&&r.sourceVersion===plan.sourceVersion&&r.biome===site.biome))) institutionHillBlueprint=blueprint;
       positioned.push({ plan, approach: approaches[0], approachFill, ...plot });
     } else if (institution || Array.isArray(blueprint.placements) && Array.isArray(blueprint.walkable)) {
       const overlay = institution ? originalInstitutionPlacement(blueprint, plan.sourceVersion).overlay :

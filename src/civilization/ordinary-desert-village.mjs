@@ -237,7 +237,17 @@ export async function openOrdinarySettlement(ports, scope, options = {}) {
     .then(m=>({owns:m.villageBakeryForPlot,open:m.openVillageBakery})));
   const withYard=await attachVillageMerchant(ports,scope,options,withBakery,()=>import('./ordinary-village-lumberyard.mjs')
     .then(m=>({owns:m.villageLumberyardForPlot,open:m.openVillageLumberyard})),['village','town']);
-  const withForge=await attachSmallForge(ports,scope,options,withYard);
+  let withWorkshops = withYard;
+  for (const occupation of ['carpenter', 'mining-workshop']) {
+    withWorkshops = await attachVillageMerchant(ports, scope, options, withWorkshops, async () => {
+      const { materialWorkshopForPlot, openMaterialWorkshop } = await import('./ordinary-material-workshop.mjs');
+      return {
+        owns: plot => materialWorkshopForPlot(plot)?.occupation === occupation,
+        open: (host, receipts, context) => openMaterialWorkshop(host, receipts, context, occupation),
+      };
+    }, ['village', 'town']);
+  }
+  const withForge=await attachSmallForge(ports,scope,options,withWorkshops);
   const withLookout=await attachDesertWatchtowerLookout(ports,scope,options,withForge);
   const withGrain=await attachRegisteredTownGrain(ports,scope,options,withLookout);
   const withBaths=await attachRegisteredTownBaths(ports,scope,options,withGrain);

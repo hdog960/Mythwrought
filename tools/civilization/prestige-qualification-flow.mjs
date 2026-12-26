@@ -1,4 +1,5 @@
 import {authenticatePinnedBlueprint} from './pinned-builder-sources.mjs';
+import { matchesModuleProducer, workshopForProducer } from '../../src/civilization/original-material-workshops.mjs';
 import {isRegisteredSchoolId} from '../../src/civilization/ordinary-registered-school.mjs';
 import {pins as productionPins} from '../../assets/civilization/ordinary-desert-production/catalog-pins.mjs';
 import {PRESTIGE_SEARCH_MS} from './prestige-lot-budget.mjs';
@@ -192,6 +193,7 @@ export async function bindPendingWriterSources({root,builder,entries,geometryDir
   const bound=entries.map((entry,i)=>{
     const record=batch.records[i], exact=record.writerSource;
     check(exact && exact.canonicalId===entry.canonicalId && exact.sourceVersion===entry.sourceVersion &&
+      (entry.producerId===undefined || matchesModuleProducer(exact, entry.producerId)) &&
       (entry.biome===undefined || entry.biome===exact.biome) &&
       (entry.sourcePath===undefined || entry.sourcePath===exact.source.path) &&
       (entry.sourceBlob===undefined || entry.sourceBlob===exact.source.blob) &&
@@ -215,12 +217,18 @@ export async function bindPendingWriterSources({root,builder,entries,geometryDir
     const catalog=structuredClone(ports.catalog), geometry={...ports.geometry}, payloads=new Map();
     for(const {original,payload,payloadSha256} of transfers){
       const {canonicalId,version,sourcePath,sourceExport,sourceBlob}=original;
-      const exactPayload=authenticatePinnedBlueprint(JSON.parse(payload),original);check(sha(payload)===exactPayload&&exactPayload===payloadSha256&&JSON.parse(payload).id===canonicalId,'pending-payload-mismatch');
+      const blueprint = JSON.parse(payload), exactPayload = authenticatePinnedBlueprint(blueprint, original);
+      const producerId = blueprint.id;
+      const mapped = workshopForProducer(producerId, version);
+      check(sha(payload)===exactPayload && exactPayload===payloadSha256 &&
+        matchesModuleProducer({canonicalId,sourceVersion:version}, producerId) &&
+        (!mapped || original.producerId===producerId && exactPayload===version && mapped.canonicalId===canonicalId),
+      'pending-payload-mismatch');
       for(const rows of [catalog.sources,catalog.geometry.records])
         check(!rows.some(r=>r.canonicalId===canonicalId || r.version===version),'occupied-pending-geometry');
       check(!Object.hasOwn(geometry,version),'occupied-pending-geometry');
       catalog.sources.push({...original,sourceSelection:'bounded'});
-      catalog.geometry.records.push({canonicalId,version,sourcePath,sourceExport,sourceBlob,producerId:canonicalId,bytes:payload.length,...(original.versionBasis==="compiled-cells-and-source"&&{payloadSha256:exactPayload})});
+      catalog.geometry.records.push({canonicalId,version,sourcePath,sourceExport,sourceBlob,producerId,bytes:payload.length,...(original.versionBasis==="compiled-cells-and-source"&&{payloadSha256:exactPayload})});
       geometry[version]='ordinary-desert-production/services';
       payloads.set(version,Buffer.from(payload));
     }

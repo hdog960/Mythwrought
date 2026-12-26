@@ -17,8 +17,9 @@ import {reviewedGeneralStoreStreet} from '../../src/civilization/ordinary-review
 import {customerCourse} from './reviewed-general-store.mjs';
 import {smallForgeCandidates} from '../../src/civilization/original-blacksmith-workplace.mjs';
 import {villageLumberyards} from '../../src/civilization/original-village-lumberyards.mjs';
+import {materialWorkshops, workshopForProducer} from '../../src/civilization/original-material-workshops.mjs';
 const registeredVillageGatehouse=(id,version,biome)=>sharedGatehouseGateSources.some(row=>row.canonicalId===id&&(version===undefined||row.sourceVersion===version&&id.split(':')[2]===biome));
-const registeredVillageCraft=(id,version,biome,settlement)=>[...smallForgeCandidates.filter(row=>row.classification==='village'),...villageLumberyards].some(row=>row.canonicalId===id&&(version===undefined||row.sourceVersion===version&&row.biome===biome&&row.classification===settlement));
+const registeredVillageCraft=(id,version,biome,settlement)=>[...smallForgeCandidates.filter(row=>row.classification==='village'),...villageLumberyards,...materialWorkshops].some(row=>row.canonicalId===id&&(version===undefined||row.sourceVersion===version&&row.biome===biome&&row.classification===settlement));
 import {villageButchers} from '../../src/civilization/original-village-butchers.mjs';
 import {villageButcherStreet} from '../../src/civilization/ordinary-village-butcher.mjs';
 import {villageButcherPlacement} from './village-butcher-source.mjs';
@@ -654,7 +655,17 @@ function prepareScopedAccess(world, storage, survey, candidate, expandedManual14
         !institutionRoadIntermediatesClear(link.route,legal)){tally('no-verified-two-way-route');continue;}
       const {plan}=prepareSurveyedRoadPlacement({survey:{...survey,links:[link.route]},world,storage,
         retainNaturalApproaches:true,verifyNavigation:true,expandedManual14Store,retainPack3Owner:true,isReserved:(a,c)=>outsideSearch(a,c)||water(a,c)});
-      if(plan.ok){if(/^r4:(civic-hall|guildhall):/.test(candidate.plan.canonicalId)){const paved=openVillagePlacementStage(plan.record,villagePlacementStageScope(plan.record)).stage;if(!hasAdjacentPavedFrontage(paved.road)){tally('civic-frontage-needs-adjacent-pavers');continue;}}return {...plan,institutionRoad:{end,counts,course:[...naturalPrefix,...link.route],retainedStart:naturalPrefix.length?roadStart:null}};}
+      if (plan.ok) {
+        const id = candidate.plan.canonicalId, civic = /^r4:(civic-hall|guildhall):/.test(id);
+        if (civic || materialWorkshops.some(row => row.canonicalId === id)) {
+          const paved = openVillagePlacementStage(plan.record, villagePlacementStageScope(plan.record)).stage;
+          if (!hasAdjacentPavedFrontage(paved.road)) {
+            tally(civic ? 'civic-frontage-needs-adjacent-pavers' : 'workshop-frontage-needs-adjacent-pavers');
+            continue;
+          }
+        }
+        return {...plan,institutionRoad:{end,counts,course:[...naturalPrefix,...link.route],retainedStart:naturalPrefix.length?roadStart:null}};
+      }
       tally(plan.state);
     }
     return {ok:false,state:'institution-no-walkable-outlet',counts};
@@ -697,7 +708,7 @@ for (const canonicalId of ids) {
   const classRole = representedSettlementFunctions(classification, [entry?.category])[0];
   const exactTownLookout=townModuleProbe&&entry?.category==='watchtower'&&requestedTurn===0&&lookoutSources.some(r=>r.canonicalId===canonicalId&&r.sourceVersion===source?.version&&r.biome===site.biome&&r.settlement===classification);
   const exactVillageGatehouse=villageModuleProbe && entry?.category==="gatehouse" && requestedTurn===0 && registeredVillageGatehouse(canonicalId,source?.version??null,site.biome);
-  const exactVillageCraft=moduleProbe&&['blacksmith','lumberyard'].includes(entry?.category)&&requestedTurn===0&&registeredVillageCraft(canonicalId,source?.version??null,site.biome,classification);
+  const exactVillageCraft=moduleProbe&&['blacksmith','lumberyard','carpenter','mining-workshop'].includes(entry?.category)&&requestedTurn===0&&registeredVillageCraft(canonicalId,source?.version??null,site.biome,classification);
   const bank = bankProbe && bankClerkSources.find(b => b.canonicalId === canonicalId && b.sourceVersion === source?.version);
   const role = bank ? 'clerk' : exactVillageCraft ? 'craft' : exactVillageGatehouse ? 'gatehouse-guard' : exactTownLookout ? 'watchtower-lookout' : auxiliary ? 'auxiliary' : tradeShop ? 'commerce' : classRole ??
     ((townTradeProbe || institutionProbe) && isSettlementSizeEligible(classification, entry?.size) ?
@@ -722,7 +733,12 @@ for (const canonicalId of ids) {
   const producerId = authoredBlueprint.id;
   // The native placement contract addresses the canonical slot. The original
   // producer payload and its verified archive identity stay intact.
-  const blueprint = producerId === canonicalId ? authoredBlueprint : { ...authoredBlueprint, id: canonicalId };
+  const mappedWorkshop = workshopForProducer(producerId, sourceVersion);
+  if (mappedWorkshop) {
+    assert.equal(mappedWorkshop.canonicalId, canonicalId);
+    assert.equal(source.producerId, producerId);
+  }
+  const blueprint = mappedWorkshop || producerId === canonicalId ? authoredBlueprint : { ...authoredBlueprint, id: canonicalId };
   const producer = producerId === canonicalId ? {} : { producerId };
   let institution, contract, hearthEntry, homeTemplates, buildingOverlay, moduleCells,general;
   try {

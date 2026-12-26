@@ -1,3 +1,4 @@
+import { matchesModuleProducer } from './original-material-workshops.mjs';
 import { openManual14ExpandedStore } from '../builder-assets/manual14-expanded-store.mjs';
 import { resolveHearthCell } from './hearth-materializer.mjs';
 import { openManual14ConstructionWorldStorage } from './manual14-construction-world-storage.mjs';
@@ -16,7 +17,7 @@ export async function resolveOriginalManual14Construction(catalog, source) {
      !entry.placement?.orientations.includes(turns)||source.recipeSha256!==sourceVersion)
     throw Error('Expanded Manual 1/4 original placement is unavailable');
   const blueprint=await catalog.loadBlueprint(canonicalId,{settlement:entry.settlements[0],version:sourceVersion});
-  if(!blueprint||!isOriginalModuleBlueprint(blueprint)||blueprint.id!==canonicalId)
+  if(!blueprint||!isOriginalModuleBlueprint(blueprint)||!matchesModuleProducer(source, blueprint.id))
     throw Error('Expanded Manual 1/4 requires its exact original module');
   const {width,depth}=blueprint.envelope;
   const at=tradePlacementTransform({extents:{x:width,z:depth}},source);
