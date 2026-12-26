@@ -2,47 +2,44 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 582,
+  "priorProductionVersions": 583,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r3:watchtower:snow:medium:2",
-      "sourceVersion": "347124cf63a3fafcdbc884b8a8225708ddcf0f7f070c4ee3ce5683fb858df5b9",
+      "canonicalId": "r3:watchtower:temperate:large:2",
+      "sourceVersion": "0ebeecd256f30e2bd8a0cbf1dc330d5fcde50be2972a163d22b375485008cf0f",
       "role": "watchtower-lookout",
-      "placementContractSha256": "bb945977fc313a7ba1e5763ef2b468ddb79348e968ad9eab19d26c6ee7b0218a",
-      "prefabDependenciesSha256": "d260eb0b91bf94cf436ab31cc5714d7624cb7e4cdfc420e3b2d3d5e7ea4e53b5",
+      "placementContractSha256": "7637a4a823d6f00ec116948ecd8cc074b388f14a79439d1f0b357ad461212695",
+      "prefabDependenciesSha256": "5aa24bffa5c773114d5e54b8688acec259f81ada6decf212fd0e45a8c4dca8a9",
       "source": {
         "path": "src/building-pool/roadmap-3b/m2-watchtower-variant2-medium-large.mjs",
         "blob": "d8f50ee663bf94eb538eb31a341fbce615bb4174"
       },
-      "biome": "snow",
+      "biome": "temperate",
       "classes": [
         "town"
       ],
-      "native": "sha256:e57c4ccdf91932beaab8538fc2d57022bb52321717fea699c4bcda22c472ff22#r3:watchtower:snow:medium:2",
-      "originalVisual": "sha256:e57c4ccdf91932beaab8538fc2d57022bb52321717fea699c4bcda22c472ff22#r3:watchtower:snow:medium:2",
-      "functional": "sha256:6607943b08749bf35dc505af5a0b6a4b3ca2854f60ab00952a0c988d92025074#r3:watchtower:snow:medium:2",
-      "placementReceipt": "sha256:a478cf2fd0cf6f068c81633de012d32b463b1bcedf7d2c1aa8b88d9c9c1a8090#r3:watchtower:snow:medium:2",
-      "prefabQualificationReceiptSha256": "ae861c83f5ff7e44f763c523579292556e88eb912abfa82f7e4963a0a9db8578",
+      "native": "sha256:daae8eda20636b11fe3e4a2446fddd1faf08b86ebbd339db7e487bc0b5d3265a#r3:watchtower:temperate:large:2",
+      "originalVisual": "sha256:daae8eda20636b11fe3e4a2446fddd1faf08b86ebbd339db7e487bc0b5d3265a#r3:watchtower:temperate:large:2",
+      "functional": "sha256:70e0afc2453bb0f7cfca35820dc90e8152a6a5f3ff4d47acea844f008f5112ad#r3:watchtower:temperate:large:2",
+      "placementReceipt": "sha256:0d5281ab84a4f753faa58c5276418e352e15909f9e993e413a85b09299a85792#r3:watchtower:temperate:large:2",
+      "prefabQualificationReceiptSha256": "eb4e9898d3800b6e2343ad424abd0b244f86c5cecad871ab8ba6890701051705",
       "siteQualificationReceiptsSha256": [
-        "a478cf2fd0cf6f068c81633de012d32b463b1bcedf7d2c1aa8b88d9c9c1a8090",
-        "9a8bfd0dd6e6876f1be7bf22fe92dc22b1381c01769d2d7fe738220bb308ab65"
+        "0d5281ab84a4f753faa58c5276418e352e15909f9e993e413a85b09299a85792",
+        "6a77782e15515110100736e353ae49dca84aee8331d6b68be2bf4b32bc265b63"
       ],
       "staffedJobEvidenceSha256": [
-        "6607943b08749bf35dc505af5a0b6a4b3ca2854f60ab00952a0c988d92025074",
-        "194dba6c367fef71c022ae3cad0475c6f4a1b68d890bf02958209186d3e5a28c",
-        "277d42d5e6ca850e19b09ea7af103352580bd0cd2d594a5d77cd3bce0d056c07",
-        "993f9af6c24abd674809fe9d0bab948240bd5944fd5278225e470ee8a005478b",
-        "3134bfb232f6f59d2412dc2c2b114c2dc7bbfa99e5a22ee82618fdad9ae1535a",
-        "af9daa828f33f43159f268384a6e0faf2c7f3f027572249b5c5c10871788269d",
-        "0f14502f30efd4c879d0c2d70ef06930b0c0ccf710388ae15137a0d304ee0f47",
-        "2e7d4b62b3f9e7baf34d3ef84900296d1387fe9ee838a18470c31a3a539e0d9f",
-        "47633ac6ed36a8cbd7831a5efe5d8460f3f208f3b70115f8d03e858aaf6d5523",
-        "77a9c4c397be63d2f3bc54a764b5d7f0105b848de73a0a7e6366f664a0c5002c",
-        "ae1cd6ede05a9e3c4f4e9e712d7784feb485630852798eb251a5b0c0e554b215",
-        "61278f693b05ae42563d63c3e499e49a620a39f2f1e1c40e674f07bfae88043b",
-        "90f12a5d42603bcf2aebf81ade98553e5f0eef7fe0e509145ae9bcde912ea563",
-        "ee868d9e77dffd10a4f76d79d0f5fc05964aece2cc4e7137d4f701367d1084cf"
+        "70e0afc2453bb0f7cfca35820dc90e8152a6a5f3ff4d47acea844f008f5112ad",
+        "f13e4252ce316716798b3c282ccebafc4f6deff3f36b5111ce5b106e13878698",
+        "ba04f6dac2907821a8bea105fb166e25d08ab9804fdec7df3df35821212137fb",
+        "4a9bab66440941536394e3a5b3281fa1bc8202c02ab107469a2672b04c96617c",
+        "23106d97cbf735d36770e3dc61ff4632b4f97ba046346ffda27385e6aaaf39e9",
+        "02bf1600be86dd846f9fff86f7b90ab2fde33f4b5acbb803a30a31862aef1575",
+        "f394ee0c36e675016321457f46db16f842a569a2d01cefdcb0af2e8bff9440b6",
+        "65e3edbbda809c52af9b215a08c8a0c6573c163f14a0d5074af27469206edb9b",
+        "b00833f4285001f7e9f923277d344b7745443f8a86d98bd11cd0fccd0ecef791",
+        "d8c87690ceccc7a77973efd492746f5bc215813392950059761b963bbc0d9a5a",
+        "d22659141efab2772a7702c5639ac3b4ed3af80d1d4bd1e06a3b40a644fd986f"
       ]
     }
   ]
