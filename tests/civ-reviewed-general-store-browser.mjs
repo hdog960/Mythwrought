@@ -4,7 +4,7 @@
 // hold the signed placement and road. This runner adds neither: when one is missing it stops before opening a browser.
 // The customer walks in from the paved road and trades with the clerk (buy, sell, buy), steps aside while the clerk finishes the next workday, and finds the
 // shelf restocked once. After the normal Settings Save the server stops, and a separate offline browser start must recover the same clerk and records.
-import {planShiftAside,observeWorkday} from '../tools/civilization/workday-observer.mjs';
+import {planShiftAside,observeWorkday,coldLimit} from '../tools/civilization/workday-observer.mjs';
 import {saveFingerprint} from '../src/persistence.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -66,6 +66,11 @@ const rows = storefrontRows(source, blueprint).map(row => ({ at: at([row.x, row.
 const bank = draftVillagePlacementStorage(scope.seed, paved.staged), { world } = openM2World(bank, planM2WorldChoice(String(scope.seed)));
 mountSettlementConstruction(world, bank, { allowCompactPack1: true, includePack3: true });
 const [door] = accepted.mountedEntrances, [dx, dz] = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] }[door.facing];
+const shiftPlan = planShiftAside(world, blueprint, plot, door.at);
+const { aside } = shiftPlan;
+assert.equal(scope.site + ':' + shiftPlan.job, workerId);
+assert.deepEqual(shiftPlan.counter, counter);
+if (Object.hasOwn(accepted, 'shiftPlan')) assert.deepEqual(accepted.shiftPlan, JSON.parse(JSON.stringify(shiftPlan)));
 const stands = ([x, feet, z]) => !collides(world, x + .5, feet, z + .5) && collides(world, x + .5, feet - .002, z + .5);
 const inside = ([x, , z]) => x >= plot.origin[0] && z >= plot.origin[2] && x < plot.origin[0] + blueprint.extents.x && z < plot.origin[2] + blueprint.extents.z;
 function walkFromRoad() {
@@ -100,9 +105,6 @@ if (course === authored) {
 }
 steps[steps.length - 1] = shifted(steps.at(-1), course[0][lateral] - door.at[lateral] - .5);
 const walkIn = [...steps, ...course];
-const shiftPlan = planShiftAside(world, blueprint, plot, door.at);
-const { aside } = shiftPlan;
-assert.deepEqual(shiftPlan.counter, counter);
 assert.ok(aside && course.at(-1).map(Math.floor).join() === counter.join());
 // A standing place in front of the door with a clear view of the shop front.
 const target = [door.at[0] + .5, door.at[1] + 1.8, door.at[2] + .5], front = [];
@@ -156,15 +158,18 @@ async function launch(label) {
   await custody.begin(page, label);
   if (label === 'cold') await page.addInitScript(key => { globalThis.savedStoreWorkday = localStorage.getItem(key); }, V8_STORAGE_PREFIX + workdayKey);
 }
-async function enterWorld() {
+async function enterWorld(cold = false) {
   await context.setOffline(true);
   const response = await page.goto(origin + '/?alpha-preview', { waitUntil: 'domcontentloaded' });
   assert.ok(response.fromServiceWorker() && sha(await response.body()) === assets['./']);
-  await wait(({ seed, generator }) => {
+  const until = cold ? performance.now() + coldLimit : Infinity;
+  await wait(({ seed, generator, cold }) => {
     const game = window.__mythwroughtTest, world = game?.fourBiomeProfile();
+    if (cold && world && (world.seed !== seed || world.generator !== generator)) throw Error('cold-world-changed');
     return world?.seed === seed && world.generator === generator && game.ordinarySettlementStatus().saveLease;
-  }, scope);
+  }, { ...scope, cold }, cold ? coldLimit : undefined);
   if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
+  return until;
 }
 const base = raw => { const value = JSON.parse(raw); return { ...value, edits: [...value.edits].sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2] || a[3] - b[3]) }; };
 const cells = role.fixtures.map(fixture => ({ ...fixture, at: at(fixture.at) }));
@@ -346,14 +351,19 @@ try {
   assert.equal(report.originClosed, 'ECONNREFUSED');
   await launch('cold');
   report.cold = { startedMs: custody.data.launches[1].startedMs, fromServiceWorker: true };
-  await enterWorld();
+  const coldUntil = await enterWorld(true);
   assert.equal(await page.evaluate(() => globalThis.savedStoreWorkday), workday, 'The offline start found a different saved workday');
+  assert.equal(await readOrdinaryServiceLedger(page, scope), ledger, 'The offline start recovered a different ledger');
+  const saved = JSON.parse(workday), cursorAtSave = JSON.parse(saved.payload);
+  assert.equal(saveFingerprint(saved.payload), saved.checksum);
+  assert.deepEqual([cursorAtSave.id, cursorAtSave.placement, cursorAtSave.movement.completedCycles],
+    [workerId, sha(placement), report.refills[0].cycle]);
+  await page.evaluate(([x, y, z]) => window.__mythwroughtTest.teleportCave(x, y, z), counter);
+  report.cold.workers = [await watch({ cycles: cursorAtSave.movement.completedCycles, cold: true, coldUntil })];
+  // The active writer has now mounted Pack 5. Check the complete unchanged installation.
   const coldHeld = await held();
   assert.deepEqual(coldHeld, warmHeld);
   report.storageCold = coldHeld.storage;
-  assert.equal(await readOrdinaryServiceLedger(page, scope), ledger, 'The offline start recovered a different ledger');
-  await page.evaluate(([x, y, z]) => window.__mythwroughtTest.teleportCave(x, y, z), counter);
-  report.cold.workers = [await serving(report.refills[0].cycle)];
   report.coldCounterSha256 = await picture('cold-counter.png', [station[0], station[1] + 1.4, station[2]]);
   assert.equal(await readOrdinaryServiceLedger(page, scope), ledger);
   const { glError, contextLost } = await page.evaluate(() => window.__mythwroughtTest.mobAcceptanceSnapshot());

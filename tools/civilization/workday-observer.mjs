@@ -25,19 +25,22 @@ export function routeOwners(course,appearance) {
   return [...cells].map(([key,cell])=>({key,cell}));
 }
 
-export function selected(world,[x,feet,z],owners) {
+export function selected(world,point,owners) {
+  return !firstUnprotected(world,point,owners);
+}
+function firstUnprotected(world,[x,feet,z],owners) {
   const sections=sectionWindow(feet,false), turns=[];
   const legacy=sections.flatMap(section=>chunkWindow(x,z,sectionChunkRadius(section,sections[0])).map(c=>({...c,section})));
   const plan=planHeightStream(world,{x,feet,z,onGround:true},legacy,turns);
   const keys=new Set(plan.map(c=>runtimeMeshKey(c.cx,c.cz,c.section)));
   // The stock turn exchange can never evict a padded box containing the eye.
   // Leave room for the stock grounded arrival tolerance in all three axes.
-  return owners.every(({key,cell})=>{
-    if(!keys.has(key))return false;
+  return owners.find(({key,cell})=>{
+    if(!keys.has(key))return true;
     const swap=turns.find(t=>t.key===key);
     if(runtimeSectionForY(cell[1])===0&&runtimeSectionForY(feet)===0&&
-       [0,2].some(i=>Math.abs(Math.floor(cell[i]/16)-Math.floor((i===0?x:z)/16))>1))return false;
-    return !swap||[x,feet+1.55,z].every((n,i)=>n>=swap.padded[i]+.14&&n<=swap.padded[i+3]-.14);
+       [0,2].some(i=>Math.abs(Math.floor(cell[i]/16)-Math.floor((i===0?x:z)/16))>1))return true;
+    return swap&&![x,feet+1.55,z].every((n,i)=>n>=swap.padded[i]+.14&&n<=swap.padded[i+3]-.14);
   });
 }
 
@@ -51,29 +54,52 @@ export function planShiftAside(world,blueprint,plot,door) {
   const role=readPreparedGeneralStore(blueprint,plot.sourceVersion)?.role;
   const [mounted]=role?inspectVillageWorkplaces(world,[plot],[role]):[];
   if(!mounted?.publicCell||role.publicShift!==0||!role.stockPolicyRevision)throw Error('unverified-shop-route');
-  const {route:course,publicCell:counter}=mounted;
+  return rankShiftSeats(world,mounted,role,door);
+}
+
+// Planning only. Both native and installed callers obtain the fitted route from
+// the same verified workplace above. Count a seat only if the entire walk fits.
+export function rankShiftSeats(world,{route:course,publicCell:counter},role,door) {
   const owners=routeOwners(course,role.appearance);
   const [x,y,z]=counter;
-  const choices=[];
+  const choices=[],rejected={},checked=new Map();
+  const reject=reason=>{rejected[reason]=(rejected[reason]??0)+1;};
+  function obstruction(r){
+    const key=r.join();
+    if(!checked.has(key)){
+      const owner=firstUnprotected(world,r,owners);
+      checked.set(key,owner?'unprotected:'+owner.key:collides(world,...r)?'blocked':
+        !collides(world,r[0],r[1]-.002,r[2])?'ungrounded':
+        course.some(c=>distance(c,r)<=.7)?'worker-path':null);
+    }
+    return checked.get(key);
+  }
+  function segment(p,q){
+    for(let i=0;i<=8;i++){
+      const why=obstruction(p.map((v,j)=>v+(q[j]-v)*i/8));
+      if(why)return why;
+    }
+  }
   // Keep the original six endpoints. Approach a corner from either free side.
   for(const pair of [[[-1,0],[-2,0]],[[1,0],[2,0]],[[0,-1],[-1,-1]],[[0,1],[-1,1]],
       [[0,-1],[1,-1]],[[0,1],[1,1]],[[-1,0],[-1,1]],[[1,0],[1,1]],[[-1,0],[-1,-1]],[[1,0],[1,-1]]]){
     const aside=pair.map(([a,b])=>[x+a,y,z+b]);
-    if(aside.some(c=>same(c,door)))continue;
+    if(aside.some(c=>same(c,door))){reject('door');continue;}
     const path=[counter,...aside].map(([u,h,v])=>[u+.5,h,v+.5]);
-    if(path.some(p=>!selected(world,p,owners)))continue;
-    const clear=(p,q)=>Array.from({length:9},(_,i)=>p.map((v,j)=>v+(q[j]-v)*i/8))
-      .every(r=>!collides(world,...r)&&collides(world,r[0],r[1]-.002,r[2])&&
-        course.every(c=>distance(c,r)>.7));
-    if(!clear(path[0],path[1])||!clear(path[1],path[2]))continue;
+    const why=segment(path[0],path[1])||segment(path[1],path[2]);
+    if(why){reject(why);continue;}
     const [u,feet,v]=path[2], body=physicalBodyRegions({x:u,feet,z:v}).map(r=>r.key);
     choices.push({aside,point:path[2],protectedKeys:owners.map(o=>o.key).filter(k=>body.includes(k))});
   }
   choices.sort((a,b)=>b.protectedKeys.length-a.protectedKeys.length);
-  if(!choices.length)throw Error('no-grounded-resident-aside');
+  const job=role.key+':'+role.occupation;
+  if(!choices.length){
+    const diagnostic={job,counter,owners:owners.map(o=>o.key),rejected};
+    throw Object.assign(Error('no-grounded-resident-aside '+JSON.stringify(diagnostic)),{diagnostic});
+  }
   const [best]=choices;
-  return {job:role.key+':'+role.occupation,intents:role.intents,appearance:role.appearance,
-    course,owners,counter,...best,
+  return {job,intents:role.intents,appearance:role.appearance,
+    course,owners,counter,...best,ranked:choices.map(c=>c.aside),rejected,
     alternate:choices.find(c=>same(c.aside[0],best.aside[0])&&!same(c.point,best.point)&&
       c.protectedKeys.some(k=>!best.protectedKeys.includes(k)))};
 }
@@ -92,16 +118,18 @@ function progress(route,position) {
 
 // Installed by Playwright before releasing the counter. No game hooks are replaced.
 // Drain every animation-frame observation, including those during a stock walk.
-export function watchFrames({site,job,owners}) {
+export function watchFrames({site,job,owners,cold}) {
   const t=window.__mythwroughtTest, scene=document.getElementById('scene');
   const keys=owners.map(o=>o.key), cells=owners.map(o=>o.cell);
   const queue=[];
-  let failure,task,lastCheck=-Infinity,health,intent;
+  let failure,task,lastCheck=-Infinity,health,intent,priorWriter;
   const sample=()=>{
     const now=performance.now(),s=t.snapshot(),a=t.ordinaryVillageAcceptance(site);
-    const w=t.ordinaryVillageWorkday(job,site);
+    const w=t.ordinaryVillageWorkday(job,site),status=t.ordinarySettlementStatus();
+    const writer=cold?scene.dataset.mobWriter:undefined,profile=cold?t.fourBiomeProfile():null;
     // This stock status call includes synchronous gl.getError(). Never issue it every frame.
-    if(now-lastCheck>=5000||intent!==w?.intent){
+    if(now-lastCheck>=5000||intent!==w?.intent||writer!==priorWriter){
+      priorWriter=writer;
       intent=w?.intent;
       const m=t.mobAcceptanceSnapshot();
       health={health:m.health,elapsed:m.elapsed,glError:m.glError,lost:m.contextLost};
@@ -110,7 +138,9 @@ export function watchFrames({site,job,owners}) {
     return {now,frame:Number(scene.dataset.renderedFrames),...health,
       p:t.m5ObservedPose(),w,site:a.site,
       registered:a.citizens.includes(site+':'+job),available:a.tradeAvailable,
-      lease:t.ordinarySettlementStatus().saveLease,graphics:s.graphics,faults:t.gpuUploadFaults(),
+      ...(cold&&{writer,citizens:a.citizens,pack5Ready:status.pack5Ready,
+        world:{seed:profile?.seed,generator:profile?.generator}}),
+      lease:status.saveLease,graphics:s.graphics,faults:t.gpuUploadFaults(),
       live:t.frontierFormationResidency(cells),chunks:keys.filter(k=>s.chunks.includes(k)),
       pending:keys.filter(k=>s.pending.includes(k))};
   };
@@ -126,6 +156,38 @@ export function watchFrames({site,job,owners}) {
     if(failure)throw Error(failure);
     return [...queue.splice(0),sample()];
   }};
+}
+
+// Only a cold writer still opening its roster can explain an absent registration.
+// As soon as it publishes a roster, identity, revisions and saved cycle must match.
+export const coldLimit=30000;
+function coldStart(scope,id,cycles) {
+  let active=false,first,previous,actorId;
+  return (s,ms)=>{
+    const {site,w,p,writer,world,citizens}=s;
+    if(s.lease!==true||world?.seed!==scope.seed||world.generator!==scope.generator||
+       p?.seed!==scope.seed||p.creative!==false)return 'owner-or-lease-changed';
+    if(s.glError!==0||s.lost!==false||s.graphics?.lost!==false||s.graphics.shaderReady!==true||
+       s.faults?.length!==0||s.health!==undefined&&!(s.health>0))return 'health-or-graphics';
+    if(!Number.isSafeInteger(s.frame)||s.frame<1||!Number.isFinite(ms)||ms<0||
+       previous&&(s.frame<previous.frame||ms<previous.ms))return 'clock-or-document-changed';
+    first??=s.frame;
+    previous={frame:s.frame,ms};
+    if(writer==='pending'&&!active&&site===null&&w===null&&s.registered===false&&same(citizens,[]))
+      return 'registering';
+    if(writer!=='active'||s.pack5Ready!==true||site?.site!==scope.site||site.seed!==scope.seed||
+       site.generator!==scope.generator||s.registered!==true||!Array.isArray(citizens)||!citizens.includes(id)||
+       w?.id!==id||w.registrationRevision!==1||w.placementRevision!==1)return 'owner-or-lease-changed';
+    active=true;
+    if(w.restored!==true||w.completedCycles!==cycles)return 'cold-workday-changed';
+    if(!(s.health>0)||!Number.isFinite(s.elapsed))return 'health-or-graphics';
+    if(w.actor){
+      actorId??=w.actor.id;
+      if(!actorId||actorId!==w.actor.id)return 'worker-replaced';
+    }
+    if(s.frame===first||p.onGround!==true||w.actor?.grounded!==true||w.distant||w.actor.state==='dormant')
+      return 'grounding';
+  };
 }
 
 export function workdayMonitor(scope,plan,before,cycles) {
@@ -219,15 +281,22 @@ export function relocation(plan,status) {
   return other;
 }
 
-export async function observeWorkday(page,{scope,plan,before,cycles,move,deadline=Infinity,log=console.log}) {
+export async function observeWorkday(page,{scope,plan,before,cycles,cold=false,coldUntil=Infinity,move,deadline=Infinity,log=console.log}) {
   const serving=cycles!==undefined, check=workdayMonitor(scope,plan,before,cycles);
+  if(cold&&(!serving||before||move))throw Error('invalid-cold-stage');
+  const startup=cold&&coldStart(scope,scope.site+':'+plan.job,cycles);
+  let waiting=cold,armedAt=0;
   const start=performance.now(),budget=Math.min(serving?240000:120000,deadline-Date.now());
   let next=0,last,previous,stream,began,seat=plan.point,relocated=false,motion,walkError;
   const elapsed=()=>Math.round(performance.now()-start);
+  // Use the remainder of the launcher's lease wait, never another 30 seconds.
+  const readyBudget=Math.min(coldLimit,coldUntil-start);
+  const remaining=()=>Math.min(budget,waiting?readyBudget:Infinity)-elapsed();
   const bounded=async task=>{
     let timer;
     try{return await Promise.race([task,new Promise((_,reject)=>{
-      timer=setTimeout(()=>reject(Error('read-timeout')),Math.min(5000,budget-elapsed()));
+      timer=setTimeout(()=>reject(Error(waiting&&elapsed()>=readyBudget?'cold-start-timeout':'read-timeout')),
+        Math.min(5000,remaining()));
     })]);}finally{clearTimeout(timer);}
   };
   function walk(target,kind){
@@ -236,18 +305,31 @@ export async function observeWorkday(page,{scope,plan,before,cycles,move,deadlin
   }
   try{
     if(!(budget>0))throw Error('stage-deadline');
-    stream=await bounded(page.evaluateHandle(watchFrames,{job:plan.job,site:scope.site,owners:plan.owners}));
+    if(waiting&&!(readyBudget>0))throw Error('cold-start-timeout');
+    stream=await bounded(page.evaluateHandle(watchFrames,{job:plan.job,site:scope.site,owners:plan.owners,cold}));
     let depart=!serving,arrived=false;
-    while(elapsed()<budget){
+    while(remaining()>0){
       const walking=Boolean(motion), rows=await bounded(stream.evaluate(h=>h.drain()));
-      if(elapsed()>=budget)break;
+      if(remaining()<=0)break;
       if(walkError)throw walkError;
       for(const [i,s] of rows.entries()){
         began??=s.now;
         const at=serving?undefined:depart||walking||(!arrived&&i<rows.length-1)?null:seat;
-        last=check(s,Math.round(s.now-began),at);
+        const ms=Math.round(s.now-began);
+        const stateAtStart=startup&&startup(s,ms);
+        if(waiting&&(ms>=readyBudget||elapsed()>=readyBudget))throw Error('cold-start-timeout');
+        if(stateAtStart&&!['registering','grounding'].includes(stateAtStart)){
+          last={...s,ms,reason:stateAtStart};throw Error(stateAtStart);
+        }
+        if(waiting&&stateAtStart){
+          last={...s,ms,phase:stateAtStart,missing:plan.owners.map(o=>o.key).filter(k=>!s.chunks.includes(k))};
+        }else{
+          // Feed the releasing sample to the unchanged strict monitor. Never re-arm.
+          if(waiting){waiting=false;armedAt=ms;next=0;}
+          last=check(s,ms-armedAt,at);
+        }
         if(last.reason)throw Error(last.reason);
-        const state=last.phase+' '+last.w.intent;
+        const state=last.phase+' '+last.w?.intent;
         if(last.ms>=next||state!==previous){log(last);next=last.ms+5000;previous=state;}
       }
       if(last.phase==='observed'){
@@ -263,9 +345,9 @@ export async function observeWorkday(page,{scope,plan,before,cycles,move,deadlin
         const other=!relocated&&relocation(plan,last);
         if(other){arrived=false;relocated=true;log({relocation:other,fault:last});walk(other,'relocation');}
       }
-      await sleep(Math.min(250,budget-elapsed()));
+      await sleep(Math.min(250,remaining()));
     }
-    throw Error('stage-deadline');
+    throw Error(waiting&&elapsed()>=readyBudget?'cold-start-timeout':'stage-deadline');
   }catch(error){
     const diagnostic={reason:error.message,elapsedMs:elapsed(),site:scope.site,job:plan.job,relocated,last};
     log(diagnostic);

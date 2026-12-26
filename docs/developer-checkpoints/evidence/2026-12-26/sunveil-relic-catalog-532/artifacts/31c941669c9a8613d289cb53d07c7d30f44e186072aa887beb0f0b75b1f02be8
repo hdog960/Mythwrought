@@ -1,0 +1,4742 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:27194:-19:-15",
+    "seed": 27194,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:magic-shop:desert:small:01",
+    "sourceVersion": "13cbe539b150d1f05f4f2e2dac34ce0ab95e5060a5496757927c4dcb872fe43b",
+    "origin": [
+      -14186,
+      12,
+      -11198
+    ],
+    "turns": 0
+  },
+  "pairSha256": "0473822718ba00681e89b5d46a7789414e39624fa53511ac1c9cccc9ddf69317",
+  "manifestSha256": "0a7bc5e4bc4594ec696b964f047ce98c6c7f6627b41f4b6f897fb76da5566b3a",
+  "reportPin": "d048db5a211616ad4c829f89c2dee79a46520ff48d38ccdf9381a54c2e9a5fec",
+  "candidateOnly": true,
+  "verified": true,
+  "installed": true,
+  "admitted": false,
+  "errors": [],
+  "steps": [
+    {
+      "message": "exact sealed store, paved street and saved owners opened by the installed game",
+      "seconds": 30.048
+    },
+    {
+      "message": "the whole shop front drew from a standing place outside",
+      "seconds": 32.869
+    },
+    {
+      "message": "the customer walked from the paved road through the door to the counter",
+      "seconds": 41.087
+    },
+    {
+      "message": "the clerk finished a real shift and traded Cliff Light Dust: buy 120, sell 80, buy 120",
+      "seconds": 119.405
+    },
+    {
+      "message": "the next finished workday restocked 1, leaving 8 on the shelf",
+      "seconds": 173.702
+    },
+    {
+      "message": "the normal Settings Save kept the paid and restocked records",
+      "seconds": 174.943
+    },
+    {
+      "message": "a separate offline start recovered the same clerk, workday, ledger, fixtures and road",
+      "seconds": 187.409
+    }
+  ],
+  "trades": [
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "98fb9f29-08f0-4442-acf6-cad4e19c5150",
+        "quoteId": "98fb9f29-08f0-4442-acf6-cad4e19c5150",
+        "merchantId": "r2:magic-shop:desert:small:01",
+        "itemId": "artifice:material:frontier-cliff-light-dust",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "quote": "Commerce\nClose\nBuy Cliff Light Dust\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "d56c4e4363c8039356b7a9c041f0a3006a50844863515827f4ec8d96d95b6c61",
+      "worker": {
+        "id": "civ:surface-v1:27194:-19:-15:sunveil-relic-court:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-sales-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-kze-1",
+          "position": [
+            -14172.600041092413,
+            14,
+            -11185.49167637898
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "acecbd2e-faf5-4a29-be6f-4df30980513e",
+        "quoteId": "acecbd2e-faf5-4a29-be6f-4df30980513e",
+        "merchantId": "r2:magic-shop:desert:small:01",
+        "itemId": "artifice:material:frontier-cliff-light-dust",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      },
+      "quote": "Commerce\nClose\nBuy Cliff Light Dust\nReview offer\nSell Cliff Light Dust\nReview offer\n\n80 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "7f41094e0faf31eb05cb37ce10271b80a989c823c4015872cb043526f9fe09d0",
+      "worker": {
+        "id": "civ:surface-v1:27194:-19:-15:sunveil-relic-court:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-sales-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-kze-1",
+          "position": [
+            -14172.600041092413,
+            14,
+            -11185.49167637898
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "59adce38-6c44-4276-8ecb-6ba4389d6183",
+        "quoteId": "59adce38-6c44-4276-8ecb-6ba4389d6183",
+        "merchantId": "r2:magic-shop:desert:small:01",
+        "itemId": "artifice:material:frontier-cliff-light-dust",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "quote": "Commerce\nClose\nBuy Cliff Light Dust\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "39209c36722adb80922d4c1b027a383ba6db832c97edc02b5c03ed4e0b47fc4c",
+      "worker": {
+        "id": "civ:surface-v1:27194:-19:-15:sunveil-relic-court:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-sales-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-kze-1",
+          "position": [
+            -14172.600041092413,
+            14,
+            -11185.49167637898
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    }
+  ],
+  "refills": [
+    {
+      "merchantId": "r2:magic-shop:desert:small:01",
+      "cycle": 2,
+      "priorCycle": 1,
+      "stock": 8,
+      "worker": {
+        "id": "civ:surface-v1:27194:-19:-15:sunveil-relic-court:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-sales-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-kze-1",
+          "position": [
+            -14172.600041092413,
+            14,
+            -11185.49167637898
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "ledgerSha256": "ceadf424532a1eb6ba626813f3b62c14f1b76252ff01c37d1ef446c157b453e3"
+    }
+  ],
+  "held": {
+    "receipt": {
+      "placementSha256": "dce82a6705e2a3ca22c23b748cf738328775502013736ed4c8b01dbf870dea53",
+      "pavedStageSha256": "580fc02867bd82ec086be33f8162a704315a3a236fa33bc0d3a295e72c6d538c",
+      "plots": [
+        {
+          "canonicalId": "r2:magic-shop:desert:small:01",
+          "sourceVersion": "13cbe539b150d1f05f4f2e2dac34ce0ab95e5060a5496757927c4dcb872fe43b",
+          "origin": [
+            -14186,
+            12,
+            -11198
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "physical": [
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          -14173,
+          14,
+          -11185
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 0,
+        "anchor": [
+          -14173,
+          14,
+          -11185
+        ]
+      },
+      {
+        "at": [
+          -14153,
+          14,
+          -11178
+        ],
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 0,
+        "anchor": [
+          -14153,
+          14,
+          -11178
+        ]
+      },
+      {
+        "at": [
+          -14171,
+          14,
+          -11172
+        ],
+        "asset": "pack5:087",
+        "variant": "curio-arcade",
+        "orientation": 0,
+        "anchor": [
+          -14171,
+          14,
+          -11172
+        ]
+      },
+      {
+        "at": [
+          -14153,
+          14,
+          -11164
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -14149,
+          14,
+          -11175
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -14179,
+          14,
+          -11173
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 3,
+        "open": true
+      },
+      {
+        "at": [
+          -14179,
+          15,
+          -11173
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 3,
+        "open": true
+      },
+      {
+        "at": [
+          -14179,
+          14,
+          -11172
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 3,
+        "open": true
+      },
+      {
+        "at": [
+          -14179,
+          15,
+          -11172
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 3,
+        "open": true
+      },
+      {
+        "at": [
+          -14174,
+          14,
+          -11179
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 0,
+        "open": true
+      },
+      {
+        "at": [
+          -14174,
+          15,
+          -11179
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 0,
+        "open": true
+      },
+      {
+        "at": [
+          -14173,
+          14,
+          -11179
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 0,
+        "open": true
+      },
+      {
+        "at": [
+          -14173,
+          15,
+          -11179
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 0,
+        "open": true
+      },
+      {
+        "at": [
+          -14163,
+          14,
+          -11176
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 1,
+        "open": true
+      },
+      {
+        "at": [
+          -14163,
+          15,
+          -11176
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 1,
+        "open": true
+      },
+      {
+        "at": [
+          -14163,
+          14,
+          -11175
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 1,
+        "open": true
+      },
+      {
+        "at": [
+          -14163,
+          15,
+          -11175
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 1,
+        "open": true
+      },
+      {
+        "at": [
+          -14154,
+          14,
+          -11171
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 2,
+        "open": true
+      },
+      {
+        "at": [
+          -14154,
+          15,
+          -11171
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 2,
+        "open": true
+      },
+      {
+        "at": [
+          -14153,
+          14,
+          -11171
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 2,
+        "open": true
+      },
+      {
+        "at": [
+          -14153,
+          15,
+          -11171
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 2,
+        "open": true
+      }
+    ],
+    "owners": {
+      "base": "5e8fd07948b18efe63ff1a69704de1b108d48ccaa222e1f5d374fe1227ef9603",
+      "profile": "094c5bd49f2c70e93f0d26f649cb840d294f4d6f4c1bf02ae2856d90d9009deb",
+      "pack2": "07a007f76bdb9be90925af1c894d58282a5c43013b2f1b196337a56a08d8515b",
+      "manual14": "a55ff41c1288ca07f4cf995937d469ddbb22ca050795ab050c214ae9f9a114a0",
+      "pack5": "8d06283fbbae16b08f97e22b128e30857b9cb459d92620158d9f6332b2d135d4",
+      "pack3": "531ea28a58c413a6b4bf811f630a26fc29dfddb0b87097a5d4799fffc0f453dc"
+    }
+  },
+  "storageWarm": [],
+  "frontage": {
+    "candidate": {
+      "at": [
+        -14191,
+        10,
+        -11173
+      ],
+      "clear": 8,
+      "score": 800
+    },
+    "target": [
+      -14178.5,
+      15.8,
+      -11172.5
+    ],
+    "required": [
+      "-886,-698",
+      "-886,-699",
+      "-886,-700",
+      "-887,-698",
+      "-887,-699",
+      "-887,-700"
+    ],
+    "witness": {
+      "frame": 41,
+      "missing": [],
+      "pending": [],
+      "faults": [],
+      "pose": {
+        "x": -14190.5,
+        "z": -11172.5,
+        "feet": 10.000996249999998,
+        "yaw": 1.5707963267948966,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "pack5Pending": 0,
+      "ready": true,
+      "n": 4,
+      "reason": "capture-for-review",
+      "drawnInView": 6
+    },
+    "sha256": "aff528d2236e2b8af29bd5cb7f6254cff4b23d9e075a26648f7962c94a5b39ea"
+  },
+  "walkedIn": 30,
+  "shiftObservations": [
+    {
+      "ms": 0,
+      "missing": [],
+      "now": 25563.60000000149,
+      "frame": 455,
+      "health": 100,
+      "elapsed": 7.505800000000031,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": -14172.500057626534,
+        "z": -11183.39035305035,
+        "feet": 14.000520009412455,
+        "yaw": 3.141213180711354,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:27194:-19:-15:sunveil-relic-court:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-sales-counter",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-kze-1",
+          "position": [
+            -14155.507018739565,
+            14,
+            -11174.499929744201
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:27194:-19:-15",
+        "seed": 27194,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            -14153,
+            13,
+            -11165
+          ],
+          "key": "-885,-698",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14153,
+            13,
+            -11169
+          ],
+          "key": "-885,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14161,
+            13,
+            -11175
+          ],
+          "key": "-886,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14174,
+            13,
+            -11185
+          ],
+          "key": "-886,-700",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "-885,-698",
+        "-885,-699",
+        "-886,-699",
+        "-886,-700"
+      ],
+      "pending": [],
+      "route": {
+        "at": 13.007018739564955,
+        "error": 0.00007025579907349311
+      },
+      "stillMs": 0,
+      "phase": "travel"
+    },
+    {
+      "ms": 5008,
+      "missing": [],
+      "now": 30571.199999999255,
+      "frame": 754,
+      "health": 100,
+      "elapsed": 12.507599999999991,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": -14172.500056779654,
+        "z": -11183.39534481073,
+        "feet": 14.000520009412455,
+        "yaw": 3.141213180711354,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:27194:-19:-15:sunveil-relic-court:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-sales-counter",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-kze-1",
+          "position": [
+            -14164.527124949209,
+            14,
+            -11174.492396992762
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:27194:-19:-15",
+        "seed": 27194,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            -14153,
+            13,
+            -11165
+          ],
+          "key": "-885,-698",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14153,
+            13,
+            -11169
+          ],
+          "key": "-885,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14161,
+            13,
+            -11175
+          ],
+          "key": "-886,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14174,
+            13,
+            -11185
+          ],
+          "key": "-886,-700",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "-885,-698",
+        "-885,-699",
+        "-886,-699",
+        "-886,-700"
+      ],
+      "pending": [],
+      "route": {
+        "at": 22.027124949208883,
+        "error": 0.007603007237776183
+      },
+      "stillMs": 33,
+      "phase": "travel"
+    },
+    {
+      "ms": 10024,
+      "missing": [],
+      "now": 35587.89999999851,
+      "frame": 1053,
+      "health": 100,
+      "elapsed": 17.509299999999918,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": -14172.500056779654,
+        "z": -11183.39534481073,
+        "feet": 14.000520009412455,
+        "yaw": 3.141213180711354,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:27194:-19:-15:sunveil-relic-court:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-sales-counter",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-kze-1",
+          "position": [
+            -14173.430876933475,
+            14,
+            -11174.683344413434
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:27194:-19:-15",
+        "seed": 27194,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            -14153,
+            13,
+            -11165
+          ],
+          "key": "-885,-698",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14153,
+            13,
+            -11169
+          ],
+          "key": "-885,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14161,
+            13,
+            -11175
+          ],
+          "key": "-886,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14174,
+            13,
+            -11185
+          ],
+          "key": "-886,-700",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "-885,-698",
+        "-885,-699",
+        "-886,-699",
+        "-886,-700"
+      ],
+      "pending": [],
+      "route": {
+        "at": 31.183344413433588,
+        "error": 0.06912306652520783
+      },
+      "stillMs": 33,
+      "phase": "travel"
+    },
+    {
+      "ms": 15026,
+      "missing": [],
+      "now": 40589.39999999851,
+      "frame": 1352,
+      "health": 100,
+      "elapsed": 22.496199999999725,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": -14172.500056779654,
+        "z": -11183.39534481073,
+        "feet": 14.000520009412455,
+        "yaw": 3.141213180711354,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:27194:-19:-15:sunveil-relic-court:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-sales-counter",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-kze-1",
+          "position": [
+            -14173.499994301796,
+            14,
+            -11183.631701199733
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:27194:-19:-15",
+        "seed": 27194,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            -14153,
+            13,
+            -11165
+          ],
+          "key": "-885,-698",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14153,
+            13,
+            -11169
+          ],
+          "key": "-885,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14161,
+            13,
+            -11175
+          ],
+          "key": "-886,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14174,
+            13,
+            -11185
+          ],
+          "key": "-886,-700",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "-885,-698",
+        "-885,-699",
+        "-886,-699",
+        "-886,-700"
+      ],
+      "pending": [],
+      "route": {
+        "at": 40.13170119973256,
+        "error": 0.0000056982044043252245
+      },
+      "stillMs": 48,
+      "phase": "travel"
+    },
+    {
+      "ms": 16537,
+      "missing": [],
+      "now": 42100.800000000745,
+      "frame": 1432,
+      "health": 100,
+      "elapsed": 23.93659999999968,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": -14172.500056779654,
+        "z": -11183.39534481073,
+        "feet": 14.000520009412455,
+        "yaw": 3.141213180711354,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:27194:-19:-15:sunveil-relic-court:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-sales-counter",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-kze-1",
+          "position": [
+            -14172.600041092413,
+            14,
+            -11185.49167637898
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:27194:-19:-15",
+        "seed": 27194,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            -14153,
+            13,
+            -11165
+          ],
+          "key": "-885,-698",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14153,
+            13,
+            -11169
+          ],
+          "key": "-885,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14161,
+            13,
+            -11175
+          ],
+          "key": "-886,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14174,
+            13,
+            -11185
+          ],
+          "key": "-886,-700",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "-885,-698",
+        "-885,-699",
+        "-886,-699",
+        "-886,-700"
+      ],
+      "pending": [],
+      "route": {
+        "at": 42.89995890758655,
+        "error": 0.008323621019371785
+      },
+      "stillMs": 0,
+      "phase": "rest"
+    },
+    {
+      "ms": 21525,
+      "missing": [],
+      "now": 47088.5,
+      "frame": 1707,
+      "health": 100,
+      "elapsed": 28.906599999999532,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": -14172.500056779654,
+        "z": -11183.39534481073,
+        "feet": 14.000520009412455,
+        "yaw": 3.141213180711354,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:27194:-19:-15:sunveil-relic-court:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-stockroom",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-kze-1",
+          "position": [
+            -14172.661371802627,
+            14,
+            -11185.492243619978
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:27194:-19:-15",
+        "seed": 27194,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            -14153,
+            13,
+            -11165
+          ],
+          "key": "-885,-698",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14153,
+            13,
+            -11169
+          ],
+          "key": "-885,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14161,
+            13,
+            -11175
+          ],
+          "key": "-886,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14174,
+            13,
+            -11185
+          ],
+          "key": "-886,-700",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "-885,-698",
+        "-885,-699",
+        "-886,-699",
+        "-886,-700"
+      ],
+      "pending": [],
+      "route": {
+        "at": 42.8386281973726,
+        "error": 0.007756380022328813
+      },
+      "stillMs": 0,
+      "phase": "travel"
+    },
+    {
+      "ms": 26541,
+      "missing": [],
+      "now": 52104.199999999255,
+      "frame": 2003,
+      "health": 100,
+      "elapsed": 33.92199999999959,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": -14172.500056779654,
+        "z": -11183.39534481073,
+        "feet": 14.000520009412455,
+        "yaw": 3.141213180711354,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:27194:-19:-15:sunveil-relic-court:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-stockroom",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-kze-1",
+          "position": [
+            -14173.433856919833,
+            14,
+            -11177.217360889095
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:27194:-19:-15",
+        "seed": 27194,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            -14153,
+            13,
+            -11165
+          ],
+          "key": "-885,-698",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14153,
+            13,
+            -11169
+          ],
+          "key": "-885,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14161,
+            13,
+            -11175
+          ],
+          "key": "-886,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14174,
+            13,
+            -11185
+          ],
+          "key": "-886,-700",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "-885,-698",
+        "-885,-699",
+        "-886,-699",
+        "-886,-700"
+      ],
+      "pending": [],
+      "route": {
+        "at": 33.71680712585338,
+        "error": 0.005565251705557496
+      },
+      "stillMs": 17,
+      "phase": "travel"
+    },
+    {
+      "ms": 31542,
+      "missing": [],
+      "now": 57105.89999999851,
+      "frame": 2279,
+      "health": 100,
+      "elapsed": 38.906799999999784,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": -14172.500056779654,
+        "z": -11183.39534481073,
+        "feet": 14.000520009412455,
+        "yaw": 3.141213180711354,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:27194:-19:-15:sunveil-relic-court:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-stockroom",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-kze-1",
+          "position": [
+            -14167.122782207336,
+            14,
+            -11174.50000002644
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:27194:-19:-15",
+        "seed": 27194,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            -14153,
+            13,
+            -11165
+          ],
+          "key": "-885,-698",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14153,
+            13,
+            -11169
+          ],
+          "key": "-885,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14161,
+            13,
+            -11175
+          ],
+          "key": "-886,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14174,
+            13,
+            -11185
+          ],
+          "key": "-886,-700",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "-885,-698",
+        "-885,-699",
+        "-886,-699",
+        "-886,-700"
+      ],
+      "pending": [],
+      "route": {
+        "at": 24.62278220733606,
+        "error": 2.644082996994257e-8
+      },
+      "stillMs": 0,
+      "phase": "travel"
+    },
+    {
+      "ms": 36557,
+      "missing": [],
+      "now": 62120.5,
+      "frame": 2579,
+      "health": 100,
+      "elapsed": 43.923500000000004,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": -14172.500056779654,
+        "z": -11183.39534481073,
+        "feet": 14.000520009412455,
+        "yaw": 3.141213180711354,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:27194:-19:-15:sunveil-relic-court:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-stockroom",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-kze-1",
+          "position": [
+            -14158.102943494723,
+            14,
+            -11174.499961798958
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:27194:-19:-15",
+        "seed": 27194,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            -14153,
+            13,
+            -11165
+          ],
+          "key": "-885,-698",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14153,
+            13,
+            -11169
+          ],
+          "key": "-885,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14161,
+            13,
+            -11175
+          ],
+          "key": "-886,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14174,
+            13,
+            -11185
+          ],
+          "key": "-886,-700",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "-885,-698",
+        "-885,-699",
+        "-886,-699",
+        "-886,-700"
+      ],
+      "pending": [],
+      "route": {
+        "at": 15.60294349472315,
+        "error": 0.0000382010421162704
+      },
+      "stillMs": 49,
+      "phase": "travel"
+    },
+    {
+      "ms": 41558,
+      "missing": [],
+      "now": 67121.10000000149,
+      "frame": 2879,
+      "health": 100,
+      "elapsed": 48.92360000000023,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": -14172.500056779654,
+        "z": -11183.39534481073,
+        "feet": 14.000520009412455,
+        "yaw": 3.141213180711354,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:27194:-19:-15:sunveil-relic-court:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-stockroom",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-kze-1",
+          "position": [
+            -14152.595123172861,
+            14,
+            -11171.004850112051
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:27194:-19:-15",
+        "seed": 27194,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            -14153,
+            13,
+            -11165
+          ],
+          "key": "-885,-698",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14153,
+            13,
+            -11169
+          ],
+          "key": "-885,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14161,
+            13,
+            -11175
+          ],
+          "key": "-886,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14174,
+            13,
+            -11185
+          ],
+          "key": "-886,-700",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "-885,-698",
+        "-885,-699",
+        "-886,-699",
+        "-886,-700"
+      ],
+      "pending": [],
+      "route": {
+        "at": 6.504850112050917,
+        "error": 0.004876827139014495
+      },
+      "stillMs": 50,
+      "phase": "travel"
+    },
+    {
+      "ms": 45148,
+      "missing": [],
+      "now": 70711.30000000075,
+      "frame": 3091,
+      "health": 100,
+      "elapsed": 52.47520000000034,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": -14172.500056779654,
+        "z": -11183.39534481073,
+        "feet": 14.000520009412455,
+        "yaw": 3.141213180711354,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:27194:-19:-15:sunveil-relic-court:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "restock-original-shelves",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-kze-1",
+          "position": [
+            -14152.500000610844,
+            14,
+            -11164.593081119949
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:27194:-19:-15",
+        "seed": 27194,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            -14153,
+            13,
+            -11165
+          ],
+          "key": "-885,-698",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14153,
+            13,
+            -11169
+          ],
+          "key": "-885,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14161,
+            13,
+            -11175
+          ],
+          "key": "-886,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14174,
+            13,
+            -11185
+          ],
+          "key": "-886,-700",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "-885,-698",
+        "-885,-699",
+        "-886,-699",
+        "-886,-700"
+      ],
+      "pending": [],
+      "route": {
+        "at": 0.0930811199486925,
+        "error": 6.108439265517518e-7
+      },
+      "stillMs": 0,
+      "phase": "rest"
+    },
+    {
+      "ms": 50142,
+      "missing": [],
+      "now": 75705.10000000149,
+      "frame": 3391,
+      "health": 100,
+      "elapsed": 57.475200000000584,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": -14172.500056779654,
+        "z": -11183.39534481073,
+        "feet": 14.000520009412455,
+        "yaw": 3.141213180711354,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:27194:-19:-15:sunveil-relic-court:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-sales-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-kze-1",
+          "position": [
+            -14152.500000569533,
+            14,
+            -11164.654414453282
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:27194:-19:-15",
+        "seed": 27194,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            -14153,
+            13,
+            -11165
+          ],
+          "key": "-885,-698",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14153,
+            13,
+            -11169
+          ],
+          "key": "-885,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14161,
+            13,
+            -11175
+          ],
+          "key": "-886,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14174,
+            13,
+            -11185
+          ],
+          "key": "-886,-700",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "-885,-698",
+        "-885,-699",
+        "-886,-699",
+        "-886,-700"
+      ],
+      "pending": [],
+      "route": {
+        "at": 0.15441445328178816,
+        "error": 5.695328582078218e-7
+      },
+      "stillMs": 0,
+      "phase": "travel"
+    },
+    {
+      "ms": 55158,
+      "missing": [],
+      "now": 80721.69999999925,
+      "frame": 3678,
+      "health": 100,
+      "elapsed": 62.34490000000081,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": -14172.500056779654,
+        "z": -11183.39534481073,
+        "feet": 14.000520009412455,
+        "yaw": 3.141213180711354,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:27194:-19:-15:sunveil-relic-court:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-sales-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-kze-1",
+          "position": [
+            -14152.500469175642,
+            14,
+            -11173.722561513983
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:27194:-19:-15",
+        "seed": 27194,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            -14153,
+            13,
+            -11165
+          ],
+          "key": "-885,-698",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14153,
+            13,
+            -11169
+          ],
+          "key": "-885,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14161,
+            13,
+            -11175
+          ],
+          "key": "-886,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14174,
+            13,
+            -11185
+          ],
+          "key": "-886,-700",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "-885,-698",
+        "-885,-699",
+        "-886,-699",
+        "-886,-700"
+      ],
+      "pending": [],
+      "route": {
+        "at": 9.222561513983237,
+        "error": 0.0004691756421379978
+      },
+      "stillMs": 0,
+      "phase": "travel"
+    },
+    {
+      "ms": 60358,
+      "missing": [],
+      "now": 85921.39999999851,
+      "frame": 3951,
+      "health": 100,
+      "elapsed": 66.94830000000137,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": -14172.500056779654,
+        "z": -11183.39534481073,
+        "feet": 14.000520009412455,
+        "yaw": 3.141213180711354,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:27194:-19:-15:sunveil-relic-court:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-sales-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-kze-1",
+          "position": [
+            -14160.80765893103,
+            14,
+            -11174.46181764702
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:27194:-19:-15",
+        "seed": 27194,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            -14153,
+            13,
+            -11165
+          ],
+          "key": "-885,-698",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14153,
+            13,
+            -11169
+          ],
+          "key": "-885,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14161,
+            13,
+            -11175
+          ],
+          "key": "-886,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14174,
+            13,
+            -11185
+          ],
+          "key": "-886,-700",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "-885,-698",
+        "-885,-699",
+        "-886,-699",
+        "-886,-700"
+      ],
+      "pending": [],
+      "route": {
+        "at": 18.308393233987612,
+        "error": 0.007379653397590621
+      },
+      "stillMs": 250,
+      "phase": "travel"
+    },
+    {
+      "ms": 65363,
+      "missing": [],
+      "now": 90926.39999999851,
+      "frame": 4122,
+      "health": 100,
+      "elapsed": 70.0518000000017,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": -14172.500056779654,
+        "z": -11183.39534481073,
+        "feet": 14.000520009412455,
+        "yaw": 3.141213180711354,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:27194:-19:-15:sunveil-relic-court:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-sales-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-kze-1",
+          "position": [
+            -14170.184123793199,
+            14,
+            -11174.499999986889
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:27194:-19:-15",
+        "seed": 27194,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            -14153,
+            13,
+            -11165
+          ],
+          "key": "-885,-698",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14153,
+            13,
+            -11169
+          ],
+          "key": "-885,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14161,
+            13,
+            -11175
+          ],
+          "key": "-886,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14174,
+            13,
+            -11185
+          ],
+          "key": "-886,-700",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "-885,-698",
+        "-885,-699",
+        "-886,-699",
+        "-886,-700"
+      ],
+      "pending": [],
+      "route": {
+        "at": 27.684123793198523,
+        "error": 1.3111275620758533e-8
+      },
+      "stillMs": 20,
+      "phase": "travel"
+    },
+    {
+      "ms": 70386,
+      "missing": [],
+      "now": 95949.39999999851,
+      "frame": 4291,
+      "health": 100,
+      "elapsed": 73.08700000000216,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": -14172.500056779654,
+        "z": -11183.39534481073,
+        "feet": 14.000520009412455,
+        "yaw": 3.141213180711354,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:27194:-19:-15:sunveil-relic-court:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-sales-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-kze-1",
+          "position": [
+            -14173.48450360959,
+            14,
+            -11180.33186022998
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:27194:-19:-15",
+        "seed": 27194,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            -14153,
+            13,
+            -11165
+          ],
+          "key": "-885,-698",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14153,
+            13,
+            -11169
+          ],
+          "key": "-885,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14161,
+            13,
+            -11175
+          ],
+          "key": "-886,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14174,
+            13,
+            -11185
+          ],
+          "key": "-886,-700",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "-885,-698",
+        "-885,-699",
+        "-886,-699",
+        "-886,-700"
+      ],
+      "pending": [],
+      "route": {
+        "at": 36.83199068409857,
+        "error": 0.001311047659904339
+      },
+      "stillMs": 27,
+      "phase": "travel"
+    },
+    {
+      "ms": 73804,
+      "missing": [],
+      "now": 99367.60000000149,
+      "frame": 4408,
+      "health": 100,
+      "elapsed": 75.20220000000246,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": -14172.500056779654,
+        "z": -11183.39534481073,
+        "feet": 14.000520009412455,
+        "yaw": 3.141213180711354,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:27194:-19:-15:sunveil-relic-court:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-sales-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-kze-1",
+          "position": [
+            -14172.600041092413,
+            14,
+            -11185.49167637898
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:27194:-19:-15",
+        "seed": 27194,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": true,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            -14153,
+            13,
+            -11165
+          ],
+          "key": "-885,-698",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14153,
+            13,
+            -11169
+          ],
+          "key": "-885,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14161,
+            13,
+            -11175
+          ],
+          "key": "-886,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14174,
+            13,
+            -11185
+          ],
+          "key": "-886,-700",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "-885,-698",
+        "-885,-699",
+        "-886,-699",
+        "-886,-700"
+      ],
+      "pending": [],
+      "route": {
+        "at": 42.89995890758655,
+        "error": 0.008323621019371785
+      },
+      "stillMs": 0,
+      "phase": "observed"
+    },
+    {
+      "ms": 0,
+      "missing": [],
+      "now": 103929.89999999851,
+      "frame": 4538,
+      "health": 100,
+      "elapsed": 77.65890000000273,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": -14172.500056779654,
+        "z": -11183.39534481073,
+        "feet": 14.000520009412455,
+        "yaw": 3.14156567546318,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:27194:-19:-15:sunveil-relic-court:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-sales-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-kze-1",
+          "position": [
+            -14172.600041092413,
+            14,
+            -11185.49167637898
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:27194:-19:-15",
+        "seed": 27194,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": true,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            -14153,
+            13,
+            -11165
+          ],
+          "key": "-885,-698",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14153,
+            13,
+            -11169
+          ],
+          "key": "-885,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14161,
+            13,
+            -11175
+          ],
+          "key": "-886,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14174,
+            13,
+            -11185
+          ],
+          "key": "-886,-700",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "-885,-698",
+        "-885,-699",
+        "-886,-699",
+        "-886,-700"
+      ],
+      "pending": [],
+      "route": {
+        "at": 42.89995890758655,
+        "error": 0.008323621019371785
+      },
+      "stillMs": 0,
+      "phase": "rest"
+    },
+    {
+      "ms": 976,
+      "missing": [],
+      "now": 104906,
+      "frame": 4571,
+      "health": 100,
+      "elapsed": 78.27890000000284,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": -14170.575783560884,
+        "z": -11183.503820257512,
+        "feet": 14.000520009412455,
+        "yaw": 1.5326480608560773,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:27194:-19:-15:sunveil-relic-court:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-stockroom",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-kze-1",
+          "position": [
+            -14172.661371802627,
+            14,
+            -11185.492243619978
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:27194:-19:-15",
+        "seed": 27194,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            -14153,
+            13,
+            -11165
+          ],
+          "key": "-885,-698",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14153,
+            13,
+            -11169
+          ],
+          "key": "-885,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14161,
+            13,
+            -11175
+          ],
+          "key": "-886,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14174,
+            13,
+            -11185
+          ],
+          "key": "-886,-700",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "-885,-698",
+        "-885,-699",
+        "-886,-699",
+        "-886,-700"
+      ],
+      "pending": [],
+      "route": {
+        "at": 42.8386281973726,
+        "error": 0.007756380022328813
+      },
+      "stillMs": 0,
+      "phase": "travel"
+    },
+    {
+      "ms": 5977,
+      "missing": [],
+      "now": 109906.60000000149,
+      "frame": 4804,
+      "health": 100,
+      "elapsed": 82.30400000000355,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": -14170.575782311125,
+        "z": -11183.503820223956,
+        "feet": 14.000520009412455,
+        "yaw": 1.5326480608560773,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:27194:-19:-15:sunveil-relic-court:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-stockroom",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-kze-1",
+          "position": [
+            -14173.400499921681,
+            14,
+            -11178.103671832705
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:27194:-19:-15",
+        "seed": 27194,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            -14153,
+            13,
+            -11165
+          ],
+          "key": "-885,-698",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14153,
+            13,
+            -11169
+          ],
+          "key": "-885,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14161,
+            13,
+            -11175
+          ],
+          "key": "-886,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14174,
+            13,
+            -11185
+          ],
+          "key": "-886,-700",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "-885,-698",
+        "-885,-699",
+        "-886,-699",
+        "-886,-700"
+      ],
+      "pending": [],
+      "route": {
+        "at": 34.603671832705004,
+        "error": 0.0004999216816941043
+      },
+      "stillMs": 34,
+      "phase": "travel"
+    },
+    {
+      "ms": 10983,
+      "missing": [],
+      "now": 114912.89999999851,
+      "frame": 5103,
+      "health": 100,
+      "elapsed": 87.30420000000436,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": -14170.575782311125,
+        "z": -11183.503820223956,
+        "feet": 14.000520009412455,
+        "yaw": 1.5326480608560773,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:27194:-19:-15:sunveil-relic-court:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-stockroom",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-kze-1",
+          "position": [
+            -14168.031628183653,
+            14,
+            -11174.500000221515
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:27194:-19:-15",
+        "seed": 27194,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            -14153,
+            13,
+            -11165
+          ],
+          "key": "-885,-698",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14153,
+            13,
+            -11169
+          ],
+          "key": "-885,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14161,
+            13,
+            -11175
+          ],
+          "key": "-886,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14174,
+            13,
+            -11185
+          ],
+          "key": "-886,-700",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "-885,-698",
+        "-885,-699",
+        "-886,-699",
+        "-886,-700"
+      ],
+      "pending": [],
+      "route": {
+        "at": 25.531628183653083,
+        "error": 2.2151471057441086e-7
+      },
+      "stillMs": 0,
+      "phase": "travel"
+    },
+    {
+      "ms": 15994,
+      "missing": [],
+      "now": 119923.80000000075,
+      "frame": 5370,
+      "health": 100,
+      "elapsed": 91.80920000000484,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": -14170.575782311125,
+        "z": -11183.503820223956,
+        "feet": 14.000520009412455,
+        "yaw": 1.5326480608560773,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:27194:-19:-15:sunveil-relic-court:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-stockroom",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-kze-1",
+          "position": [
+            -14159.001399257311,
+            14,
+            -11174.499628873638
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:27194:-19:-15",
+        "seed": 27194,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            -14153,
+            13,
+            -11165
+          ],
+          "key": "-885,-698",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14153,
+            13,
+            -11169
+          ],
+          "key": "-885,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14161,
+            13,
+            -11175
+          ],
+          "key": "-886,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14174,
+            13,
+            -11185
+          ],
+          "key": "-886,-700",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "-885,-698",
+        "-885,-699",
+        "-886,-699",
+        "-886,-700"
+      ],
+      "pending": [],
+      "route": {
+        "at": 16.501399257311277,
+        "error": 0.0003711263616423821
+      },
+      "stillMs": 34,
+      "phase": "travel"
+    },
+    {
+      "ms": 21001,
+      "missing": [],
+      "now": 124931.10000000149,
+      "frame": 5547,
+      "health": 100,
+      "elapsed": 95.01300000000508,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": -14170.575782311125,
+        "z": -11183.503820223956,
+        "feet": 14.000520009412455,
+        "yaw": 1.5326480608560773,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:27194:-19:-15:sunveil-relic-court:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-stockroom",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-kze-1",
+          "position": [
+            -14152.562086747954,
+            14,
+            -11171.914730209517
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:27194:-19:-15",
+        "seed": 27194,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            -14153,
+            13,
+            -11165
+          ],
+          "key": "-885,-698",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14153,
+            13,
+            -11169
+          ],
+          "key": "-885,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14161,
+            13,
+            -11175
+          ],
+          "key": "-886,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14174,
+            13,
+            -11185
+          ],
+          "key": "-886,-700",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "-885,-698",
+        "-885,-699",
+        "-886,-699",
+        "-886,-700"
+      ],
+      "pending": [],
+      "route": {
+        "at": 7.414377757150213,
+        "error": 0.003542102449351223
+      },
+      "stillMs": 38,
+      "phase": "travel"
+    },
+    {
+      "ms": 25099,
+      "missing": [],
+      "now": 129029.19999999925,
+      "frame": 5692,
+      "health": 100,
+      "elapsed": 97.64640000000543,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": -14170.575782311125,
+        "z": -11183.503820223956,
+        "feet": 14.000520009412455,
+        "yaw": 1.5326480608560773,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:27194:-19:-15:sunveil-relic-court:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "restock-original-shelves",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-kze-1",
+          "position": [
+            -14152.500000610844,
+            14,
+            -11164.593081119949
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:27194:-19:-15",
+        "seed": 27194,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            -14153,
+            13,
+            -11165
+          ],
+          "key": "-885,-698",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14153,
+            13,
+            -11169
+          ],
+          "key": "-885,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14161,
+            13,
+            -11175
+          ],
+          "key": "-886,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14174,
+            13,
+            -11185
+          ],
+          "key": "-886,-700",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "-885,-698",
+        "-885,-699",
+        "-886,-699",
+        "-886,-700"
+      ],
+      "pending": [],
+      "route": {
+        "at": 0.0930811199486925,
+        "error": 6.108439265517518e-7
+      },
+      "stillMs": 0,
+      "phase": "rest"
+    },
+    {
+      "ms": 30110,
+      "missing": [],
+      "now": 134039.3999999985,
+      "frame": 5877,
+      "health": 100,
+      "elapsed": 100.94980000000581,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": -14170.575782311125,
+        "z": -11183.503820223956,
+        "feet": 14.000520009412455,
+        "yaw": 1.5326480608560773,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:27194:-19:-15:sunveil-relic-court:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-sales-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-kze-1",
+          "position": [
+            -14152.500000569533,
+            14,
+            -11164.654414453282
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:27194:-19:-15",
+        "seed": 27194,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            -14153,
+            13,
+            -11165
+          ],
+          "key": "-885,-698",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14153,
+            13,
+            -11169
+          ],
+          "key": "-885,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14161,
+            13,
+            -11175
+          ],
+          "key": "-886,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14174,
+            13,
+            -11185
+          ],
+          "key": "-886,-700",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "-885,-698",
+        "-885,-699",
+        "-886,-699",
+        "-886,-700"
+      ],
+      "pending": [],
+      "route": {
+        "at": 0.15441445328178816,
+        "error": 5.695328582078218e-7
+      },
+      "stillMs": 0,
+      "phase": "observed"
+    },
+    {
+      "ms": 0,
+      "missing": [],
+      "now": 135152.19999999925,
+      "frame": 5919,
+      "health": 100,
+      "elapsed": 101.70490000000585,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": -14172.430124599168,
+        "z": -11183.499999882499,
+        "feet": 14.000520009412455,
+        "yaw": -1.5707980086485123,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:27194:-19:-15:sunveil-relic-court:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-sales-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-kze-1",
+          "position": [
+            -14152.500000005282,
+            14,
+            -11166.649910371822
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:27194:-19:-15",
+        "seed": 27194,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            -14153,
+            13,
+            -11165
+          ],
+          "key": "-885,-698",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14153,
+            13,
+            -11169
+          ],
+          "key": "-885,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14161,
+            13,
+            -11175
+          ],
+          "key": "-886,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14174,
+            13,
+            -11185
+          ],
+          "key": "-886,-700",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "-885,-698",
+        "-885,-699",
+        "-886,-699",
+        "-886,-700"
+      ],
+      "pending": [],
+      "route": {
+        "at": 2.1499103718215338,
+        "error": 5.282345227897167e-9
+      },
+      "stillMs": 0,
+      "phase": "travel"
+    },
+    {
+      "ms": 5012,
+      "missing": [],
+      "now": 140164.6000000015,
+      "frame": 6099,
+      "health": 100,
+      "elapsed": 104.94150000000626,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": -14172.435529970251,
+        "z": -11183.49999989159,
+        "feet": 14.000520009412455,
+        "yaw": -1.5707980086485123,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:27194:-19:-15:sunveil-relic-court:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-sales-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-kze-1",
+          "position": [
+            -14153.52089929366,
+            14,
+            -11174.489710027898
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:27194:-19:-15",
+        "seed": 27194,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            -14153,
+            13,
+            -11165
+          ],
+          "key": "-885,-698",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14153,
+            13,
+            -11169
+          ],
+          "key": "-885,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14161,
+            13,
+            -11175
+          ],
+          "key": "-886,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14174,
+            13,
+            -11185
+          ],
+          "key": "-886,-700",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "-885,-698",
+        "-885,-699",
+        "-886,-699",
+        "-886,-700"
+      ],
+      "pending": [],
+      "route": {
+        "at": 11.020899293660477,
+        "error": 0.010289972102327738
+      },
+      "stillMs": 207,
+      "phase": "travel"
+    },
+    {
+      "ms": 10019,
+      "missing": [],
+      "now": 145170.8999999985,
+      "frame": 6327,
+      "health": 100,
+      "elapsed": 108.88810000000689,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": -14172.435529970251,
+        "z": -11183.49999989159,
+        "feet": 14.000520009412455,
+        "yaw": -1.5707980086485123,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:27194:-19:-15:sunveil-relic-court:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-sales-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-kze-1",
+          "position": [
+            -14162.843358390432,
+            14,
+            -11174.400417435529
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:27194:-19:-15",
+        "seed": 27194,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            -14153,
+            13,
+            -11165
+          ],
+          "key": "-885,-698",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14153,
+            13,
+            -11169
+          ],
+          "key": "-885,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14161,
+            13,
+            -11175
+          ],
+          "key": "-886,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14174,
+            13,
+            -11185
+          ],
+          "key": "-886,-700",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "-885,-698",
+        "-885,-699",
+        "-886,-699",
+        "-886,-700"
+      ],
+      "pending": [],
+      "route": {
+        "at": 20.343358390431604,
+        "error": 0.0004174355290160747
+      },
+      "stillMs": 15,
+      "phase": "travel"
+    },
+    {
+      "ms": 15192,
+      "missing": [],
+      "now": 150343.80000000075,
+      "frame": 6519,
+      "health": 100,
+      "elapsed": 112.3073000000071,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": -14172.435529970251,
+        "z": -11183.49999989159,
+        "feet": 14.000520009412455,
+        "yaw": -1.5707980086485123,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:27194:-19:-15:sunveil-relic-court:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-sales-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-kze-1",
+          "position": [
+            -14171.87080460558,
+            14,
+            -11174.499999999767
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:27194:-19:-15",
+        "seed": 27194,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            -14153,
+            13,
+            -11165
+          ],
+          "key": "-885,-698",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14153,
+            13,
+            -11169
+          ],
+          "key": "-885,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14161,
+            13,
+            -11175
+          ],
+          "key": "-886,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14174,
+            13,
+            -11185
+          ],
+          "key": "-886,-700",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "-885,-698",
+        "-885,-699",
+        "-886,-699",
+        "-886,-700"
+      ],
+      "pending": [],
+      "route": {
+        "at": 29.370804605579906,
+        "error": 2.3283064365386963e-10
+      },
+      "stillMs": 206,
+      "phase": "travel"
+    },
+    {
+      "ms": 20206,
+      "missing": [],
+      "now": 155358,
+      "frame": 6813,
+      "health": 100,
+      "elapsed": 117.24420000000775,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": -14172.435529970251,
+        "z": -11183.49999989159,
+        "feet": 14.000520009412455,
+        "yaw": -1.5707980086485123,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:27194:-19:-15:sunveil-relic-court:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-sales-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-kze-1",
+          "position": [
+            -14173.499854985606,
+            14,
+            -11182.325482505965
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:27194:-19:-15",
+        "seed": 27194,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            -14153,
+            13,
+            -11165
+          ],
+          "key": "-885,-698",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14153,
+            13,
+            -11169
+          ],
+          "key": "-885,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14161,
+            13,
+            -11175
+          ],
+          "key": "-886,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14174,
+            13,
+            -11185
+          ],
+          "key": "-886,-700",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "-885,-698",
+        "-885,-699",
+        "-886,-699",
+        "-886,-700"
+      ],
+      "pending": [],
+      "route": {
+        "at": 38.82548250596483,
+        "error": 0.00014501439363812096
+      },
+      "stillMs": 34,
+      "phase": "travel"
+    },
+    {
+      "ms": 22478,
+      "missing": [],
+      "now": 157630.19999999925,
+      "frame": 6948,
+      "health": 100,
+      "elapsed": 119.51100000000808,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": -14172.435529970251,
+        "z": -11183.49999989159,
+        "feet": 14.000520009412455,
+        "yaw": -1.5707980086485123,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:27194:-19:-15:sunveil-relic-court:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-sales-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-kze-1",
+          "position": [
+            -14172.600041092413,
+            14,
+            -11185.49167637898
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:27194:-19:-15",
+        "seed": 27194,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": true,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            -14153,
+            13,
+            -11165
+          ],
+          "key": "-885,-698",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14153,
+            13,
+            -11169
+          ],
+          "key": "-885,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14161,
+            13,
+            -11175
+          ],
+          "key": "-886,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14174,
+            13,
+            -11185
+          ],
+          "key": "-886,-700",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "-885,-698",
+        "-885,-699",
+        "-886,-699",
+        "-886,-700"
+      ],
+      "pending": [],
+      "route": {
+        "at": 42.89995890758655,
+        "error": 0.008323621019371785
+      },
+      "stillMs": 0,
+      "phase": "observed"
+    },
+    {
+      "ms": 0,
+      "missing": [],
+      "now": 10938.599999997765,
+      "frame": 39,
+      "health": 100,
+      "elapsed": 0.06809999999999855,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": -14172.5,
+        "z": -11183.5,
+        "feet": 14.001535642,
+        "yaw": 3.141592653589793,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:27194:-19:-15:sunveil-relic-court:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-sales-counter",
+        "restored": true,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-kze-8",
+          "position": [
+            -14172.600041092413,
+            14,
+            -11185.49167637898
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:27194:-19:-15",
+        "seed": 27194,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": true,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            -14153,
+            13,
+            -11165
+          ],
+          "key": "-885,-698",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14153,
+            13,
+            -11169
+          ],
+          "key": "-885,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14161,
+            13,
+            -11175
+          ],
+          "key": "-886,-699",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            -14174,
+            13,
+            -11185
+          ],
+          "key": "-886,-700",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "-885,-698",
+        "-885,-699",
+        "-886,-699",
+        "-886,-700"
+      ],
+      "pending": [],
+      "route": {
+        "at": 42.89995890758655,
+        "error": 0.008323621019371785
+      },
+      "stillMs": 0,
+      "phase": "observed"
+    }
+  ],
+  "warm": {
+    "startedMs": 1798261839673,
+    "workers": [
+      {
+        "p": {
+          "x": -14172.500056779654,
+          "z": -11183.39534481073,
+          "feet": 14.000520009412455,
+          "yaw": 3.141213180711354,
+          "seed": 27194,
+          "creative": false,
+          "onGround": true
+        },
+        "w": {
+          "id": "civ:surface-v1:27194:-19:-15:sunveil-relic-court:shopkeeper",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-sales-counter",
+          "restored": false,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-kze-1",
+            "position": [
+              -14172.600041092413,
+              14,
+              -11185.49167637898
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        }
+      }
+    ],
+    "ledgerSha256": "ceadf424532a1eb6ba626813f3b62c14f1b76252ff01c37d1ef446c157b453e3",
+    "workdaySha256": [
+      "e22cbe5fad697a240c9049a19f5d1a08abdf9d1740bd8f36fc994170f4861382"
+    ],
+    "closedMs": 1798262013863
+  },
+  "pictures": {
+    "counter.png": {
+      "frame": 4437,
+      "missing": [],
+      "pending": [],
+      "faults": [],
+      "pose": {
+        "x": -14172.500056779654,
+        "z": -11183.39534481073,
+        "feet": 14.000520009412455,
+        "yaw": 3.14156567546318,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "pack5Pending": 0,
+      "ready": true,
+      "n": 4,
+      "reason": "capture-for-review",
+      "drawnInView": 6
+    },
+    "cold-counter.png": {
+      "frame": 55,
+      "missing": [],
+      "pending": [],
+      "faults": [],
+      "pose": {
+        "x": -14172.5,
+        "z": -11183.5,
+        "feet": 14.001535642,
+        "yaw": 3.141592653589793,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "pack5Pending": 0,
+      "ready": true,
+      "n": 4,
+      "reason": "capture-for-review",
+      "drawnInView": 6
+    }
+  },
+  "counterSha256": "a16c1c273042564d3acfd91c0a8d562103dee249b8dbcef308972c1b9282a9ff",
+  "paidPrefix": {
+    "priorCycle": 1,
+    "ledgerSha256": "39209c36722adb80922d4c1b027a383ba6db832c97edc02b5c03ed4e0b47fc4c",
+    "workdaySha256": "b04f383c4ed1f29c3529a3d516f9c80034f1302ca4faed0776e58c3b558251b0"
+  },
+  "shiftPlan": {
+    "job": "sunveil-relic-court:shopkeeper",
+    "intents": {
+      "travel": [
+        "walk-to-sales-counter",
+        "return-to-stockroom"
+      ],
+      "rest": [
+        "staff-sales-counter",
+        "restock-original-shelves"
+      ]
+    },
+    "appearance": "aw:seed-trader",
+    "course": [
+      [
+        -14152.5,
+        14,
+        -11164.5
+      ],
+      [
+        -14152.5,
+        14,
+        -11165.5
+      ],
+      [
+        -14152.5,
+        14,
+        -11166.5
+      ],
+      [
+        -14152.5,
+        14,
+        -11167.5
+      ],
+      [
+        -14152.5,
+        14,
+        -11168.5
+      ],
+      [
+        -14152.6,
+        14,
+        -11169.5
+      ],
+      [
+        -14152.6,
+        14,
+        -11170.5
+      ],
+      [
+        -14152.6,
+        14,
+        -11171.5
+      ],
+      [
+        -14152.5,
+        14,
+        -11172.5
+      ],
+      [
+        -14152.5,
+        14,
+        -11173.5
+      ],
+      [
+        -14152.5,
+        14,
+        -11174.5
+      ],
+      [
+        -14153.5,
+        14,
+        -11174.5
+      ],
+      [
+        -14154.5,
+        14,
+        -11174.5
+      ],
+      [
+        -14155.5,
+        14,
+        -11174.5
+      ],
+      [
+        -14156.5,
+        14,
+        -11174.5
+      ],
+      [
+        -14157.5,
+        14,
+        -11174.5
+      ],
+      [
+        -14158.5,
+        14,
+        -11174.5
+      ],
+      [
+        -14159.5,
+        14,
+        -11174.5
+      ],
+      [
+        -14160.5,
+        14,
+        -11174.5
+      ],
+      [
+        -14161.5,
+        14,
+        -11174.4
+      ],
+      [
+        -14162.5,
+        14,
+        -11174.4
+      ],
+      [
+        -14163.5,
+        14,
+        -11174.4
+      ],
+      [
+        -14164.5,
+        14,
+        -11174.5
+      ],
+      [
+        -14165.5,
+        14,
+        -11174.5
+      ],
+      [
+        -14166.5,
+        14,
+        -11174.5
+      ],
+      [
+        -14167.5,
+        14,
+        -11174.5
+      ],
+      [
+        -14168.5,
+        14,
+        -11174.5
+      ],
+      [
+        -14169.5,
+        14,
+        -11174.5
+      ],
+      [
+        -14170.5,
+        14,
+        -11174.5
+      ],
+      [
+        -14171.5,
+        14,
+        -11174.5
+      ],
+      [
+        -14172.5,
+        14,
+        -11174.5
+      ],
+      [
+        -14173.5,
+        14,
+        -11174.5
+      ],
+      [
+        -14173.5,
+        14,
+        -11175.5
+      ],
+      [
+        -14173.5,
+        14,
+        -11176.5
+      ],
+      [
+        -14173.4,
+        14,
+        -11177.5
+      ],
+      [
+        -14173.4,
+        14,
+        -11178.5
+      ],
+      [
+        -14173.4,
+        14,
+        -11179.5
+      ],
+      [
+        -14173.5,
+        14,
+        -11180.5
+      ],
+      [
+        -14173.5,
+        14,
+        -11181.5
+      ],
+      [
+        -14173.5,
+        14,
+        -11182.5
+      ],
+      [
+        -14173.5,
+        14,
+        -11183.5
+      ],
+      [
+        -14173.5,
+        14,
+        -11184.5
+      ],
+      [
+        -14173.5,
+        14,
+        -11185.5
+      ],
+      [
+        -14172.5,
+        14,
+        -11185.5
+      ]
+    ],
+    "owners": [
+      {
+        "key": "-885,-698",
+        "cell": [
+          -14153,
+          13,
+          -11165
+        ]
+      },
+      {
+        "key": "-885,-699",
+        "cell": [
+          -14153,
+          13,
+          -11169
+        ]
+      },
+      {
+        "key": "-886,-699",
+        "cell": [
+          -14161,
+          13,
+          -11175
+        ]
+      },
+      {
+        "key": "-886,-700",
+        "cell": [
+          -14174,
+          13,
+          -11185
+        ]
+      }
+    ],
+    "counter": [
+      -14173,
+      14,
+      -11184
+    ],
+    "aside": [
+      [
+        -14172,
+        14,
+        -11184
+      ],
+      [
+        -14171,
+        14,
+        -11184
+      ]
+    ],
+    "point": [
+      -14170.5,
+      14,
+      -11183.5
+    ],
+    "protectedKeys": [
+      "-886,-699"
+    ]
+  },
+  "restockMovement": {
+    "walk": {
+      "completed": [
+        {
+          "point": [
+            -14171.5,
+            14,
+            -11183.5
+          ],
+          "reached": {
+            "x": -14171.57693204392,
+            "z": -11183.491949119509,
+            "feet": 14.000520009412455,
+            "yaw": 1.675066043993739,
+            "seed": 27194,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -14170.5,
+            14,
+            -11183.5
+          ],
+          "reached": {
+            "x": -14170.580976794125,
+            "z": -11183.503959698368,
+            "feet": 14.000520009412455,
+            "yaw": 1.5326480608560773,
+            "seed": 27194,
+            "creative": false,
+            "onGround": true
+          }
+        }
+      ]
+    },
+    "off": {
+      "p": {
+        "x": -14170.575782311125,
+        "z": -11183.503820223956,
+        "feet": 14.000520009412455,
+        "yaw": 1.5326480608560773,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:27194:-19:-15:sunveil-relic-court:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-sales-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-kze-1",
+          "position": [
+            -14152.500000362981,
+            14,
+            -11164.961081119947
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "available": false
+    },
+    "back": {
+      "completed": [
+        {
+          "point": [
+            -14171.5,
+            14,
+            -11183.5
+          ],
+          "reached": {
+            "x": -14171.36324864994,
+            "z": -11183.500565257287,
+            "feet": 14.000520009412455,
+            "yaw": -1.5666628826384061,
+            "seed": 27194,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -14172.5,
+            14,
+            -11183.5
+          ],
+          "reached": {
+            "x": -14172.430124599168,
+            "z": -11183.499999882499,
+            "feet": 14.000520009412455,
+            "yaw": -1.5707980086485123,
+            "seed": 27194,
+            "creative": false,
+            "onGround": true
+          }
+        }
+      ]
+    }
+  },
+  "saved": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "cold": {
+    "startedMs": 1798262014417,
+    "fromServiceWorker": true,
+    "workers": [
+      {
+        "p": {
+          "x": -14172.5,
+          "z": -11183.5,
+          "feet": 14.001535642,
+          "yaw": 3.141592653589793,
+          "seed": 27194,
+          "creative": false,
+          "onGround": true
+        },
+        "w": {
+          "id": "civ:surface-v1:27194:-19:-15:sunveil-relic-court:shopkeeper",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-sales-counter",
+          "restored": true,
+          "completedCycles": 2,
+          "actor": {
+            "id": "mob-kze-8",
+            "position": [
+              -14172.600041092413,
+              14,
+              -11185.49167637898
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        }
+      }
+    ],
+    "ledgerSha256": "ceadf424532a1eb6ba626813f3b62c14f1b76252ff01c37d1ef446c157b453e3",
+    "workdaySha256": [
+      "e22cbe5fad697a240c9049a19f5d1a08abdf9d1740bd8f36fc994170f4861382"
+    ],
+    "glError": 0,
+    "contextLost": false
+  },
+  "storageCold": [],
+  "coldCounterSha256": "eb2f37e2e13e335993311b4d2b8193c700c388460d0b4fb8afc583a83a2cb541",
+  "jobReady": true,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:63713",
+    "profileAbsentMs": 1798261839245,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "0f43185ebcb56490edb87268216603bbe15a5410af28146244b759fc8d801906",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798261839673,
+        "requests": [
+          {
+            "requestId": "C5271BB539B452050AD8E822A07D0D75",
+            "method": "GET",
+            "url": "http://127.0.0.1:63713/preboot",
+            "ms": 1798261839688
+          },
+          {
+            "requestId": "F9B1CC1721A5D8AD3631D07073373ACC",
+            "method": "GET",
+            "url": "http://127.0.0.1:63713/?alpha-preview",
+            "ms": 1798261854449
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "C5271BB539B452050AD8E822A07D0D75",
+            "url": "http://127.0.0.1:63713/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798261839699
+          },
+          {
+            "requestId": "F9B1CC1721A5D8AD3631D07073373ACC",
+            "url": "http://127.0.0.1:63713/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798261854453
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:63713/preboot",
+            "ms": 1798261839701
+          },
+          {
+            "url": "http://127.0.0.1:63713/?alpha-preview",
+            "ms": 1798261854456
+          }
+        ],
+        "closedMs": 1798262013861,
+        "sessions": [
+          {
+            "name": "Session_13442735442016917",
+            "bytes": 12293,
+            "sha256": "201d14d938b65ab09b8a5472f403dad1e61a03407da2ac485f1a2bb4916c20e7",
+            "createdMs": 1798261842016.4048,
+            "modifiedMs": 1798262013554.752,
+            "visits": [
+              "http://127.0.0.1:63713/preboot",
+              "http://127.0.0.1:63713/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798262014417,
+        "requests": [
+          {
+            "requestId": "2FFC24CD259FEF65C6019688E675EC8D",
+            "method": "GET",
+            "url": "http://127.0.0.1:63713/?alpha-preview",
+            "ms": 1798262014424
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "2FFC24CD259FEF65C6019688E675EC8D",
+            "url": "http://127.0.0.1:63713/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798262014444
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:63713/?alpha-preview",
+            "ms": 1798262014446
+          }
+        ],
+        "closedMs": 1798262026305,
+        "sessions": [
+          {
+            "name": "Session_13442735442016917",
+            "bytes": 12293,
+            "sha256": "201d14d938b65ab09b8a5472f403dad1e61a03407da2ac485f1a2bb4916c20e7",
+            "createdMs": 1798261842016.4048,
+            "modifiedMs": 1798262013554.752,
+            "visits": [
+              "http://127.0.0.1:63713/preboot",
+              "http://127.0.0.1:63713/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442735616785760",
+            "bytes": 10612,
+            "sha256": "7698cd00335683cf909581a19409d864b1a4a138d7ac309a06a05f32e7a5c77b",
+            "createdMs": 1798262016785.0718,
+            "modifiedMs": 1798262026128.4717,
+            "visits": [
+              "http://127.0.0.1:63713/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "2373a6c51c9052a628f24039ed09bcdeae4095e6ab4ad384c112f199da800c78"
+      }
+    ]
+  },
+  "wallSeconds": 187.409
+}

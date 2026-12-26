@@ -1,0 +1,338 @@
+{
+  "commit": "99fb8ae426a354771267e47725264d9632d08edc",
+  "seed": 27379,
+  "requestSha256": "3aedff3818e8d94e3bcfedab7a52d89e6ec6bd9a69c40396617a55119dd87b01",
+  "ownerObservation": {
+    "queueRevision": 996,
+    "snapshotSha256": "36878aeb7bc9892f177ef4938be9aac85de54199c56d439cbc6f3188425408d5",
+    "archiveSha256": "b97f3d0aa0f71926db94633d12688f0bddcfa448bfb5dcb2335f99cdcefff944"
+  },
+  "stats": {
+    "approvals": 531,
+    "reviews": 144,
+    "reviewSites": 288,
+    "activeClaims": 0,
+    "admitted": 288,
+    "active": 0,
+    "retainedCourses": 90
+  },
+  "originals": [
+    {
+      "observation": {
+        "queueRevision": 996,
+        "snapshotSha256": "36878aeb7bc9892f177ef4938be9aac85de54199c56d439cbc6f3188425408d5",
+        "archiveSha256": "b97f3d0aa0f71926db94633d12688f0bddcfa448bfb5dcb2335f99cdcefff944",
+        "geometrySha256": "96241d55bb1c650edf7105ecc8eef3596952e3d171442e85f671ab640b5ace48",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r2:bank:desert:small:01",
+            "version": "ddc86b978739be49dcf5afc191ef807f571944aea49b7136734ecb61cdb1dd5a",
+            "origin": [
+              452,
+              14,
+              382
+            ],
+            "turns": 0,
+            "pairSha256": "d7218ef002506b66a45528d2b906d1384aee3d68a5d19a29ecd309b128ef0d06",
+            "reason": "plot-road",
+            "at": [
+              467,
+              12,
+              377
+            ]
+          },
+          {
+            "owner": "r2:bank:desert:small:01",
+            "version": "ddc86b978739be49dcf5afc191ef807f571944aea49b7136734ecb61cdb1dd5a",
+            "origin": [
+              452,
+              14,
+              382
+            ],
+            "turns": 0,
+            "pairSha256": "d7218ef002506b66a45528d2b906d1384aee3d68a5d19a29ecd309b128ef0d06",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r2:general-store:desert:small:02",
+          "r2:bookshop:desert:small:04"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "blockers": [
+        {
+          "owner": "r2:bank:desert:small:01",
+          "version": "ddc86b978739be49dcf5afc191ef807f571944aea49b7136734ecb61cdb1dd5a",
+          "origin": [
+            452,
+            14,
+            382
+          ],
+          "pairSha256": "d7218ef002506b66a45528d2b906d1384aee3d68a5d19a29ecd309b128ef0d06"
+        }
+      ],
+      "clear": false,
+      "grantsPlacementAuthority": false
+    }
+  ],
+  "setupMs": 21575.7926,
+  "trials": [
+    {
+      "source": "r2:magic-shop:desert:small:01",
+      "region": {
+        "seed": 27379,
+        "region": [
+          -8,
+          -1
+        ],
+        "site": {
+          "id": "civ:surface-v1:27379:-8:-1",
+          "classification": "village",
+          "biome": "desert",
+          "center": [
+            -5750,
+            8,
+            -475
+          ],
+          "radius": 16,
+          "minY": 6,
+          "maxY": 10,
+          "bearingSamples": 25,
+          "surfaceMaterials": [
+            258,
+            260,
+            261
+          ],
+          "waterSamples": 0
+        },
+        "elapsedMs": 133.29490000000078
+      },
+      "state": "no-window",
+      "init": 1381
+    },
+    {
+      "source": "r2:magic-shop:desert:small:01",
+      "region": {
+        "seed": 27379,
+        "region": [
+          -26,
+          -10
+        ],
+        "site": {
+          "id": "civ:surface-v1:27379:-26:-10",
+          "classification": "village",
+          "biome": "desert",
+          "center": [
+            -19519,
+            12,
+            -7318
+          ],
+          "radius": 16,
+          "minY": 7,
+          "maxY": 11,
+          "bearingSamples": 25,
+          "surfaceMaterials": [
+            257,
+            258,
+            261
+          ],
+          "waterSamples": 0
+        },
+        "elapsedMs": 51.46090000000186
+      },
+      "state": "no-window",
+      "init": 899
+    },
+    {
+      "source": "r2:magic-shop:desert:small:01",
+      "region": {
+        "seed": 27379,
+        "region": [
+          32,
+          10
+        ],
+        "site": {
+          "id": "civ:surface-v1:27379:32:10",
+          "classification": "village",
+          "biome": "desert",
+          "center": [
+            25049,
+            9,
+            8044
+          ],
+          "radius": 16,
+          "minY": 5,
+          "maxY": 9,
+          "bearingSamples": 25,
+          "surfaceMaterials": [
+            257,
+            258,
+            260,
+            261
+          ],
+          "waterSamples": 0
+        },
+        "elapsedMs": 29.358500000002095
+      },
+      "state": "pending-root-reservation",
+      "init": 1279,
+      "args": [
+        "--max-semi-space-size=64",
+        "tools/civilization/audit-original-city-service-terrain.mjs",
+        "D:/Mythwrought-Builder-Pinned-Theater-DotReview",
+        "D:\\Mythwrought-Local-Workforce-DOT\\sunveil-0508-catalog\\alternate-native-996\\13cbe539b150d1f05f4f2e2dac34ce0ab95e5060a5496757927c4dcb872fe43b_32,10\\native-report.json",
+        "27379",
+        "mythwrought-world-ascension-v120",
+        "32,10",
+        "r2:magic-shop:desert:small:01",
+        "--village-general-store-bank=D:\\Mythwrought-Local-Workforce-DOT\\sunveil-0508-catalog\\alternate-native-996\\13cbe539b150d1f05f4f2e2dac34ce0ab95e5060a5496757927c4dcb872fe43b_32,10\\bank.json",
+        "--capture-public-approach-course",
+        "--turn=0",
+        "--terrain-center=24973,8157",
+        "--terrain-reach=37",
+        "--geometry-directory=D:\\Mythwrought-Local-Workforce-DOT\\sunveil-0508-catalog\\alternate-native-996\\geometry",
+        "--queue-revision=996",
+        "--owner-snapshot=D:/Mythwrought-Local-Workforce-DOT/mythwrought-claims-rev996.json",
+        "--owner-sha256=36878aeb7bc9892f177ef4938be9aac85de54199c56d439cbc6f3188425408d5",
+        "--owner-pairs=D:/Mythwrought-Local-Workforce-DOT/owner-pairs-rev996.json",
+        "--owner-pairs-sha256=b97f3d0aa0f71926db94633d12688f0bddcfa448bfb5dcb2335f99cdcefff944"
+      ],
+      "pick": {
+        "center": [
+          24973,
+          8157
+        ],
+        "turns": 0,
+        "score": 1.2749144961882983,
+        "low": 9,
+        "high": 11,
+        "missing": 0,
+        "samples": 4733,
+        "eligibleWindows": 47
+      },
+      "elapsed": 15577,
+      "reportSha256": "1e13267cb83e904326e7135bf48accc8c59fff63c5501de8b30cc68102b93491",
+      "candidate": {
+        "owner": "r2:magic-shop:desert:small:01",
+        "version": "13cbe539b150d1f05f4f2e2dac34ce0ab95e5060a5496757927c4dcb872fe43b",
+        "seed": 27379,
+        "site": "civ:surface-v1:27379:32:10",
+        "origin": [
+          24948,
+          12,
+          8146
+        ],
+        "turns": 0,
+        "dimensions": [
+          49,
+          8,
+          47
+        ],
+        "road": [
+          [
+            24944,
+            9,
+            8170
+          ],
+          [
+            24944,
+            9,
+            8169
+          ],
+          [
+            24944,
+            9,
+            8168
+          ],
+          [
+            24944,
+            9,
+            8167
+          ],
+          [
+            24944,
+            9,
+            8166
+          ]
+        ],
+        "placementSha256": "3a9753860c717870893869c81eab1908f7d0a4afea69ad1e77b2dc86ad89940c",
+        "pavingSha256": "c5127029c4831b24dd6e77540b12ed2aca2c1f31faab17d477cd58bc910bf0fa",
+        "pairSha256": "285af70debdca938aa0873a817961a29e3e2d11334f377eb63b8762f52189ae1"
+      },
+      "grade": null,
+      "review": {
+        "observation": {
+          "queueRevision": 996,
+          "snapshotSha256": "36878aeb7bc9892f177ef4938be9aac85de54199c56d439cbc6f3188425408d5",
+          "archiveSha256": "b97f3d0aa0f71926db94633d12688f0bddcfa448bfb5dcb2335f99cdcefff944",
+          "geometrySha256": "b4132a0bb9716793ab8cd8638f84ce6cee76f0a5f08a6477d1c82538e32da8ce",
+          "state": "pending-root-reservation",
+          "advanced": false,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [],
+        "clear": true,
+        "grantsPlacementAuthority": false
+      }
+    }
+  ],
+  "proposals": [
+    {
+      "owner": "r2:magic-shop:desert:small:01",
+      "version": "13cbe539b150d1f05f4f2e2dac34ce0ab95e5060a5496757927c4dcb872fe43b",
+      "seed": 27379,
+      "site": "civ:surface-v1:27379:32:10",
+      "origin": [
+        24948,
+        12,
+        8146
+      ],
+      "turns": 0,
+      "dimensions": [
+        49,
+        8,
+        47
+      ],
+      "road": [
+        [
+          24944,
+          9,
+          8170
+        ],
+        [
+          24944,
+          9,
+          8169
+        ],
+        [
+          24944,
+          9,
+          8168
+        ],
+        [
+          24944,
+          9,
+          8167
+        ],
+        [
+          24944,
+          9,
+          8166
+        ]
+      ],
+      "placementSha256": "3a9753860c717870893869c81eab1908f7d0a4afea69ad1e77b2dc86ad89940c",
+      "pavingSha256": "c5127029c4831b24dd6e77540b12ed2aca2c1f31faab17d477cd58bc910bf0fa",
+      "pairSha256": "285af70debdca938aa0873a817961a29e3e2d11334f377eb63b8762f52189ae1"
+    }
+  ],
+  "grantsPlacementAuthority": false
+}

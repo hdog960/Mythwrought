@@ -1,8 +1,9 @@
 // Offline controls. No browser, transactions, stored world or installed receipt.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {generalStoreSources} from '../src/civilization/original-general-store.mjs';
-import {workdayMonitor,observeWorkday,routeOwners,relocation,watchFrames} from '../tools/civilization/workday-observer.mjs';
+import {readFile} from 'node:fs/promises';
+import {generalStoreSources,prepareReviewedGeneralStore} from '../src/civilization/original-general-store.mjs';
+import {workdayMonitor,observeWorkday,routeOwners,relocation,watchFrames,rankShiftSeats,planShiftAside} from '../tools/civilization/workday-observer.mjs';
 
 const scope={site:'control',seed:1,generator:'fixture'};
 function setup(){
@@ -149,4 +150,112 @@ test('one relocation, no second retry and no credit if the initial owner never a
     move:async kind=>{calls.push(kind);}}),/route-never-resident/);
   assert.deepEqual(calls,['walk','relocation']);
   assert.equal(logs.at(-1).relocated,true);
+});
+
+// Frame fixtures only. A save lease may precede publication of the roster.
+function coldFrames(){
+  const {sample,plan}=setup(),ready=atCounter(sample);
+  Object.assign(ready,{now:900,frame:25,writer:'active',world:scope,pack5Ready:true,citizens:[ready.w.id]});
+  ready.w.restored=true;
+  const pending={...structuredClone(ready),now:0,frame:22,writer:'pending',site:null,w:null,health:undefined,
+    elapsed:undefined,citizens:[],registered:false,pack5Ready:false,available:false,chunks:[],
+    live:ready.live.map(o=>({...o,resident:false}))};
+  const logs=[];
+  const run=(rows,options={})=>observeWorkday(harness([rows]),{scope,plan,cold:true,cycles:1,log:r=>logs.push(r),...options});
+  return {ready,pending,run,logs};
+}
+
+test('cold lease at frame 22, no roster or chunks, then real registration and grounding before strict counter',async()=>{
+  const {pending,ready,run,logs}=coldFrames();
+  const landing=structuredClone(ready);landing.now=250;landing.frame=23;landing.w.actor.grounded=false;
+  const loading=structuredClone(ready);loading.now=500;loading.frame=24;loading.pending=[ready.chunks[1]];
+  assert.deepEqual(await run([pending,landing,loading,ready]),{p:ready.p,w:ready.w});
+  assert.deepEqual(logs.map(r=>r.phase),['registering','grounding','loading','observed']);
+  assert.deepEqual(logs[0].missing,ready.chunks);
+  assert.equal(logs[0].w,null);
+  await assert.rejects(run([pending,ready],{cold:false}),/owner-or-lease-changed/);
+});
+
+test('pending never hides foreign identity, busy writer, lease loss, failed graphics or an active empty site',async()=>{
+  for(const change of [s=>s.site={...scope,site:'foreign'},s=>s.world={...scope,generator:'wrong'},
+      s=>s.p.seed++,s=>s.lease=false,s=>s.citizens=['foreign'],s=>s.writer='busy',s=>s.writer='unavailable',
+      s=>s.writer='active',s=>s.glError=1282,s=>s.health=0,s=>s.faults.push('upload')]){
+    const {run,pending,ready}=coldFrames(),bad=structuredClone(pending);change(bad);
+    await assert.rejects(run([pending,bad,ready]),/owner-or-lease-changed|health-or-graphics/,String(change));
+  }
+});
+
+test('cold requires this exact worker, site, saved cycle, restoration and pack before the next good row',async()=>{
+  for(const change of [s=>s.w.id='foreign',s=>s.site={...scope,site:'other'},s=>s.registered=false,
+      s=>s.w.placementRevision++,s=>s.w.registrationRevision++,s=>s.w.restored=false,
+      s=>s.w.completedCycles++,s=>s.pack5Ready=false,s=>s.lease=false,s=>s.w=null]){
+    const {run,pending,ready}=coldFrames(),bad=structuredClone(ready);change(bad);
+    await assert.rejects(run([pending,bad,ready]),/owner-or-lease-changed|cold-workday-changed/,String(change));
+  }
+  const {run,pending,ready}=coldFrames(),lost={...pending,now:920,frame:26};
+  await assert.rejects(run([pending,ready,lost]),/owner-or-lease-changed/);
+  const late=structuredClone(ready);late.now=920;late.frame=26;late.chunks.pop();late.live.at(-1).resident=false;
+  await assert.rejects(run([pending,ready,late]),/route-residency-lost/);
+});
+
+test('30s inclusive refusal, earlier deadline and the 16s strict residency limit cannot be renewed',async()=>{
+  const {run,pending,ready,logs}=coldFrames();
+  await assert.rejects(run([pending,{...ready,now:30000}]),/cold-start-timeout/);
+  assert.equal(logs.at(-1).last.phase,'registering');
+  await assert.rejects(run([pending],{deadline:Date.now()-1}),/stage-deadline/);
+  await assert.rejects(run([pending,ready],{coldUntil:performance.now()+500}),/cold-start-timeout/);
+  await assert.rejects(run([pending,ready],{coldUntil:performance.now()-1}),/cold-start-timeout/);
+  const loading={...ready,pending:[ready.chunks[1]]};
+  await assert.rejects(run([pending,loading,{...loading,frame:50,now:16900}]),/route-never-resident/);
+  const late={...ready,now:29999};
+  assert.deepEqual(await run([pending,late]),{p:ready.p,w:ready.w});
+});
+
+test('frame sampler records empty pending roster, refreshes health on activation and preserves transient lease loss',()=>{
+  const {pending,ready}=coldFrames(),{plan}=setup();
+  let s=pending,frame;
+  const dataset={mobWriter:s.writer,renderedFrames:String(s.frame)};
+  const api={ordinaryVillageWorkday:()=>s.w,ordinaryVillageAcceptance:()=>({site:s.site,citizens:s.citizens,tradeAvailable:s.available}),
+    ordinarySettlementStatus:()=>({saveLease:s.lease,pack5Ready:s.pack5Ready}),fourBiomeProfile:()=>s.world,
+    snapshot:()=>s,mobAcceptanceSnapshot:()=>({...s,contextLost:s.lost}),m5ObservedPose:()=>s.p,
+    frontierFormationResidency:()=>s.live,gpuUploadFaults:()=>[]};
+  const original=['window','document','requestAnimationFrame','cancelAnimationFrame'].map(k=>[k,globalThis[k]]);
+  try{
+    globalThis.window={__mythwroughtTest:api};globalThis.document={getElementById:()=>({dataset})};
+    globalThis.requestAnimationFrame=cb=>{frame=cb;return 1;};globalThis.cancelAnimationFrame=()=>{};
+    const h=watchFrames({...plan,site:scope.site,cold:true});
+    s={...pending,lease:false};frame();s=ready;dataset.renderedFrames='25';dataset.mobWriter=s.writer;
+    const rows=h.drain();h.stop();
+    assert.deepEqual(rows.map(r=>[r.writer,r.registered,r.lease,r.health]),[
+      ['pending',false,true,undefined],['pending',false,false,undefined],['active',true,true,100]]);
+    assert.deepEqual(rows[2].citizens,[ready.w.id]);
+  }finally{for(const [k,v] of original)if(v===undefined)delete globalThis[k];else globalThis[k]=v;}
+});
+
+test('preflight uses the fitted Flintstar route and its own role. Floor and shifted boundary are offline controls',async()=>{
+  // Public archived inputs for a DIFFERENT settlement, no mounted world, saved bank or proof generation.
+  const base='../docs/developer-checkpoints/evidence/2026-12-25/business-pool-02-arcane-nine-verified/flintstar/';
+  const read=async name=>JSON.parse(await readFile(new URL(base+name+'.json',import.meta.url)));
+  const source=generalStoreSources.find(s=>s.key==='flintstar'),bp=await read('original-source');
+  const {role}=await prepareReviewedGeneralStore(bp,source.sourceVersion);
+  const native=(await read('native-report')).results[0].accepted;
+  const {route,publicCell}=native.interiors.nativeWorkday,door=native.mountedEntrances[0].at;
+  const floor={get:(_,y)=>y<publicCell[1]?1:0};
+  const plan=rankShiftSeats(floor,{route,publicCell},role,door);
+  assert.equal(plan.job,'flintstar:shopkeeper');
+  assert.deepEqual(plan.owners.map(r=>r.key),['-82,31','-82,30']);
+  assert.deepEqual(plan.ranked[0],plan.aside);
+  assert.equal(plan.ranked.length,9);assert.deepEqual(plan.rejected,{'worker-path':1});
+  const report=await read('actual-job-report'),worker=report.cold.workers[0];
+  assert.equal(report.scope.seed,1417612859);
+  const row={...coldFrames().ready,...worker,world:report.scope,site:report.scope,citizens:[worker.w.id],
+    live:plan.owners.map(o=>({...o,resident:true})),chunks:plan.owners.map(o=>o.key)};
+  const observed=await observeWorkday(harness([[row,{...row,frame:26,now:950}]]),{
+    scope:report.scope,plan,cold:true,cycles:report.refills[0].cycle,log:()=>{}});
+  assert.deepEqual(observed,worker);
+  const move=([x,y,z])=>[x,y,z+5];
+  assert.throws(()=>rankShiftSeats(floor,{route:route.map(move),publicCell:move(publicCell)},role,move(door)),
+    e=>e.message.startsWith('no-grounded-resident-aside')&&e.diagnostic.rejected['unprotected:-82,32']===10);
+  assert.throws(()=>rankShiftSeats({get:()=>0},{route,publicCell},role,door),/ungrounded/);
+  assert.throws(()=>planShiftAside(floor,bp,{sourceVersion:'0'.repeat(64)},door),/unverified-shop-route/);
 });

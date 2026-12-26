@@ -11,6 +11,7 @@ import {claimedColumns} from './plan-initial-prestige-frontage.mjs';
 import {hillRefusalOwner,nominateClearHillCenters} from './clear-hill-centers.mjs';
 import {sharedGatehouseGateSources} from '../../src/civilization/original-gatehouse-gate.mjs';
 import {generalStoreSources,prepareReviewedGeneralStore,reviewedGeneralStorePlacement} from '../../src/civilization/original-general-store.mjs';
+import {planShiftAside} from './workday-observer.mjs';
 import {reviewedGeneralStoreStreet} from '../../src/civilization/ordinary-reviewed-general-store.mjs';
 import {customerCourse} from './reviewed-general-store.mjs';
 import {smallForgeCandidates} from '../../src/civilization/original-blacksmith-workplace.mjs';
@@ -1226,6 +1227,9 @@ for (const canonicalId of ids) {
           }
           assert(streetOk,'Cold stock merchant entrance/road refused');
           assert(roomOk,'Cold stock merchant room route refused');
+          // Screen the actual paved workplace before owner review, pair output or install.
+          if(!bakerySource&&!butcherSource)
+            placementEvidence.shiftPlan=planShiftAside(reopened.world,blueprint,plot,plan.entrances[0].at);
         }
         if (bank) {
           assert(scopedRoad.ok && consecutiveVillageRoadStages(stage.record, scopedRoad.record, stage.scope), 'Bank road refused');
