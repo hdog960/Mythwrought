@@ -2,6 +2,7 @@
 // Runs a sealed candidate-only build in an empty profile. It writes evidence only and grants no catalog or site authority.
 // node tests/civ-village-bakery-browser.mjs NATIVE_REPORT PAIR SEAL_SHA256 OUT [--preflight]
 import assert from 'node:assert/strict';
+import {bakeryExteriorArguments,validateBakeryWarmExteriorPlan,validateBakeryWarmExteriorSeats,captureBakeryWarmExterior} from '../tools/civilization/bakery-warm-exterior-plan.mjs';
 import { bakeryRouteWindow } from '../tools/civilization/bakery-route-window.mjs';
 import { trackShopPlayer } from '../tools/civilization/shop-survival.mjs';
 import { checkCustomer, confirmDuty, refuseDuty, requireRefillTrace, waitForDuty } from '../tools/civilization/bakery-duty-watch.mjs';
@@ -32,9 +33,9 @@ import { retireSavedTab, startColdCustody, readDocumentHistory, checkColdCustody
 import { visualFrameHandoff } from './helpers/civ-prestige-visual-handoff.mjs';
 import { recoverScopedSettlementFixture } from './helpers/civ-reviewed-offline-stage.mjs';
 
-const [nativeFile, pairFile, seal, out, mode, ...extra] = process.argv.slice(2);
-assert.ok(nativeFile && pairFile && /^[a-f0-9]{64}$/.test(seal ?? '') && out && !extra.length &&
-  (mode === undefined || mode === '--preflight'), 'Pass NATIVE_REPORT PAIR SEAL_SHA256 OUT [--preflight]');
+const [nativeFile, pairFile, seal, out, ...extra] = process.argv.slice(2);
+assert.ok(nativeFile && pairFile && /^[a-f0-9]{64}$/.test(seal ?? '') && out, 'Pass NATIVE_REPORT PAIR SEAL_SHA256 OUT [--preflight] [--exterior-plan=FILE]');
+const {preflight,exteriorPlanPath}=bakeryExteriorArguments(extra);
 const sha = value => createHash('sha256').update(typeof value === 'string' || Buffer.isBuffer(value) ? value : JSON.stringify(value)).digest('hex');
 const nativeBytes = await readFile(nativeFile), pairBytes = await readFile(pairFile), manifestBytes = await readFile('nonblock-stage-assets.json');
 assert.equal(sha(manifestBytes), seal, 'This checkout is not the sealed build');
@@ -61,6 +62,8 @@ assert.ok(entry?.settlements?.includes('village') && entry.sourceVersion === row
   sha(entry.placement) === row.placementContractSha256, 'Expected the candidate-only catalog row');
 const roads = final.road.map(({ at }) => at.join(',')), at = local => local.map((value, axis) => value + plot.origin[axis]);
 const blueprint = await stock.catalog.loadBlueprint(row.canonicalId, { settlement: 'village', version: row.sourceVersion });
+const exteriorIdentity={scope,plot,canonicalId:row.canonicalId,sourceVersion:row.sourceVersion,manifestSha256:seal,pairSha256:sha(pairBytes),nativeReportSha256:sha(nativeBytes)};
+const warmExterior=exteriorPlanPath?validateBakeryWarmExteriorPlan(JSON.parse(await readFile(exteriorPlanPath)),{...exteriorIdentity,blueprint}):null;
 const ovenCells = blueprint.voxels.filter(v => row.hearth ? v.role === 'oven' && v.material === 'pack4:064' :
   ['oven', 'unlit-oven'].includes(v.role) && v.material === 'pack5:090');
 assert.ok(ovenCells.length && ovenCells.every(({ x, y, z }) =>
@@ -120,6 +123,7 @@ function customerPath(world) {
   return { walkIn: [...outside, ...course], start: steps[0], aside };
 }
 const saved = await inspectSavedVillageStage(paving, world => ({
+  exteriorSeats: warmExterior?validateBakeryWarmExteriorSeats(world,warmExterior):null,
   mounted: villageBakeryStreet(world, scope, plot, roads) ? inspectVillageWorkplaces(world, [plot], [row])[0] : undefined,
   path: customerPath(world),
   views: [18, 20, 16, 22, 14, 12].flatMap(back => [0, 3, -3, 6, -6].map(side =>
@@ -145,7 +149,7 @@ const savedKey = 'mythwrought-civ-' + scope.site + ':' + row.key + '-workday-v1:
 const front = blueprint.voxels.map(({ x, y, z }) => ({ at: at([x, y, z]) }));
 const sign = [door[0], door[1] + 2, door[2]];
 const settlement = describeProceduralSettlement(native.site).name;
-if (mode) {
+if (preflight) {
   console.log(JSON.stringify({ ready: true, installed: false, scope, plot, counter, workerId, walkIn, aside, pairSha256: sha(pairBytes) }));
   process.exit(0);
 }
@@ -453,6 +457,19 @@ try {
   await note('exact site, paved road and all owner banks open offline from the installed build');
   report.front = await outside();
   await note(report.front.ready ? 'every visible section of the shop front drawn from natural ground' : 'shop front seen from natural ground, not every section drawn: ' + report.front.reason);
+  if(warmExterior){
+    try{
+      const proof=await captureBakeryWarmExterior(page,warmExterior,exteriorIdentity,{file,writeFile});
+      report.warmExterior={visualReportSha256:proof.sha256,visualOwners:proof.receipt.visualUnion.owners.length,wallSeconds:proof.receipt.wallSeconds,reviewPending:true};
+      await note('actual complete exterior owner union captured in same warm session; independent review pending');
+    }catch(error){
+      // Do not falsify visual credit, discard a valid merchant job, or replay its
+      // workday just because a camera requires a later visual-only supplement.
+      report.warmExterior={failed:true,reason:error.message};
+      await writeFile(file('visual-refusal.json'),JSON.stringify({...exteriorIdentity,reason:error.message,verified:false,jobReady:false},null,2)+'\n',{flag:'wx'});
+      await note('warm exterior evidence refused; real workday continues');
+    }
+  }
   // The stock street validator covers both complete approaches. Only the measured portion below is a live input walk.
   await page.setViewportSize(travelSize);
   await guard('before-customer-approach');
