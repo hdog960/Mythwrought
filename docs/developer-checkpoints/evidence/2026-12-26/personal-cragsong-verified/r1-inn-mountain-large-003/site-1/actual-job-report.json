@@ -1,0 +1,1493 @@
+{
+ "scope": {
+  "site": "civ:surface-v1:27611:-1:-3",
+  "seed": 27611,
+  "generator": "mythwrought-world-ascension-v120"
+ },
+ "plot": {
+  "canonicalId": "r1:inn:mountain:large:003",
+  "sourceVersion": "ba60093a4ea1834518d4585f997277d758c9bb07a87e8f785eaddc752395abf1",
+  "origin": [
+   -585,
+   13,
+   -1868
+  ],
+  "turns": 0
+ },
+ "source": "r1:inn:mountain:large:003",
+ "sourceVersion": "ba60093a4ea1834518d4585f997277d758c9bb07a87e8f785eaddc752395abf1",
+ "pairSha256": "23f86b58bdc5847210611e59f12b04712ecadd6af346e8ba86b2941dd7e931fc",
+ "manifestSha256": "f2b67d37d3600f74617f68bfc2af2a6fe401ed733edab4412b09e62111ef0ba8",
+ "nativeSha256": "3b08e2339951e98a60648371a837557c906c60758ccb28f9887c59e02733c01e",
+ "native": {
+  "workers": [
+   {
+    "contract": {
+     "key": "cragsong",
+     "canonicalId": "r1:inn:mountain:large:003",
+     "sourceVersion": "ba60093a4ea1834518d4585f997277d758c9bb07a87e8f785eaddc752395abf1",
+     "turns": 0,
+     "settlement": "town",
+     "placementContractSha256": "b6d2a09f14658ba354e0270292215ff6167d30bcce04adb592307996119d70b9",
+     "extents": {
+      "x": 82,
+      "z": 76
+     },
+     "label": "Cragsong Switchback Observatory Inn",
+     "building": "Cragsong Switchback Observatory Inn",
+     "displayName": "Cragsong Innkeeper",
+     "occupation": "innkeeper",
+     "floor": 3,
+     "publicCell": [
+      35,
+      1,
+      3
+     ],
+     "route": [
+      [
+       36,
+       1,
+       5
+      ],
+      [
+       35,
+       1,
+       5
+      ]
+     ],
+     "publicShift": 0,
+     "fixture": {
+      "at": [
+       35,
+       1,
+       4
+      ],
+      "asset": "pack4:059",
+      "orientation": 0,
+      "numericId": 172
+     },
+     "rooms": [
+      {
+       "id": "east-travelers-rest",
+       "label": "East travelers rest",
+       "bed": [
+        55,
+        1,
+        67
+       ],
+       "stance": [
+        54.5,
+        1,
+        67.5
+       ],
+       "variant": "wanderer-quilt",
+       "rotation": 0
+      },
+      {
+       "id": "far-east-fallwatch-bunks",
+       "label": "Far east fallwatch bunks",
+       "bed": [
+        69,
+        1,
+        68
+       ],
+       "stance": [
+        68.5,
+        1,
+        68.5
+       ],
+       "variant": "wanderer-quilt",
+       "rotation": 0
+      }
+     ],
+     "nonGuestRooms": [
+      {
+       "id": "lower-valley-feast-hall",
+       "label": "Lower valley feast hall",
+       "bed": [
+        35,
+        1,
+        66
+       ],
+       "stance": [
+        34.5,
+        1,
+        66.5
+       ],
+       "variant": "wanderer-quilt",
+       "rotation": 0
+      },
+      {
+       "id": "west-innkeeper-lodgings",
+       "label": "West innkeeper lodgings",
+       "bed": [
+        26,
+        1,
+        57
+       ],
+       "stance": [
+        25.5,
+        1,
+        57.5
+       ],
+       "variant": "wanderer-quilt",
+       "rotation": 0
+      }
+     ],
+     "intents": {
+      "travel": [
+       "walk-to-guest-reception",
+       "walk-to-arrival-hall"
+      ],
+      "rest": [
+       "staff-guest-reception",
+       "attend-arrival-hall"
+      ]
+     }
+    },
+    "route": [
+     [
+      -548.5,
+      14,
+      -1862.5
+     ],
+     [
+      -549.5,
+      14,
+      -1862.5
+     ]
+    ],
+    "publicCell": [
+     -550,
+     14,
+     -1865
+    ]
+   }
+  ],
+  "rooms": {
+   "policy": {
+    "currencyRef": "adventure:coin",
+    "revision": "civ:lodging:v1",
+    "tariff": 120,
+    "bedAsset": "pack5:082",
+    "key": "cragsong",
+    "canonicalId": "r1:inn:mountain:large:003",
+    "sourceVersion": "ba60093a4ea1834518d4585f997277d758c9bb07a87e8f785eaddc752395abf1",
+    "turns": 0,
+    "settlement": "town",
+    "placementContractSha256": "b6d2a09f14658ba354e0270292215ff6167d30bcce04adb592307996119d70b9",
+    "extents": {
+     "x": 82,
+     "z": 76
+    },
+    "label": "Cragsong Switchback Observatory Inn",
+    "building": "Cragsong Switchback Observatory Inn",
+    "displayName": "Cragsong Innkeeper",
+    "occupation": "innkeeper",
+    "floor": 3,
+    "publicCell": [
+     35,
+     1,
+     3
+    ],
+    "route": [
+     [
+      36,
+      1,
+      5
+     ],
+     [
+      35,
+      1,
+      5
+     ]
+    ],
+    "publicShift": 0,
+    "fixture": {
+     "at": [
+      35,
+      1,
+      4
+     ],
+     "asset": "pack4:059",
+     "orientation": 0,
+     "numericId": 172
+    },
+    "rooms": [
+     {
+      "id": "east-travelers-rest",
+      "label": "East travelers rest",
+      "bed": [
+       55,
+       1,
+       67
+      ],
+      "stance": [
+       54.5,
+       1,
+       67.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+     },
+     {
+      "id": "far-east-fallwatch-bunks",
+      "label": "Far east fallwatch bunks",
+      "bed": [
+       69,
+       1,
+       68
+      ],
+      "stance": [
+       68.5,
+       1,
+       68.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+     }
+    ],
+    "nonGuestRooms": [
+     {
+      "id": "lower-valley-feast-hall",
+      "label": "Lower valley feast hall",
+      "bed": [
+       35,
+       1,
+       66
+      ],
+      "stance": [
+       34.5,
+       1,
+       66.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+     },
+     {
+      "id": "west-innkeeper-lodgings",
+      "label": "West innkeeper lodgings",
+      "bed": [
+       26,
+       1,
+       57
+      ],
+      "stance": [
+       25.5,
+       1,
+       57.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+     }
+    ],
+    "intents": {
+     "travel": [
+      "walk-to-guest-reception",
+      "walk-to-arrival-hall"
+     ],
+     "rest": [
+      "staff-guest-reception",
+      "attend-arrival-hall"
+     ]
+    }
+   },
+   "rooms": [
+    {
+     "id": "east-travelers-rest",
+     "label": "East travelers rest",
+     "bed": [
+      -530,
+      14,
+      -1801
+     ],
+     "stance": [
+      -530.5,
+      14,
+      -1800.5
+     ],
+     "variant": "wanderer-quilt",
+     "rotation": 0
+    },
+    {
+     "id": "far-east-fallwatch-bunks",
+     "label": "Far east fallwatch bunks",
+     "bed": [
+      -516,
+      14,
+      -1800
+     ],
+     "stance": [
+      -516.5,
+      14,
+      -1799.5
+     ],
+     "variant": "wanderer-quilt",
+     "rotation": 0
+    }
+   ],
+   "nonGuestRooms": [
+    {
+     "id": "lower-valley-feast-hall",
+     "label": "Lower valley feast hall",
+     "bed": [
+      -550,
+      14,
+      -1802
+     ],
+     "stance": [
+      -550.5,
+      14,
+      -1801.5
+     ],
+     "variant": "wanderer-quilt",
+     "rotation": 0
+    },
+    {
+     "id": "west-innkeeper-lodgings",
+     "label": "West innkeeper lodgings",
+     "bed": [
+      -559,
+      14,
+      -1811
+     ],
+     "stance": [
+      -559.5,
+      14,
+      -1810.5
+     ],
+     "variant": "wanderer-quilt",
+     "rotation": 0
+    }
+   ]
+  }
+ },
+ "role": {
+  "key": "cragsong",
+  "canonicalId": "r1:inn:mountain:large:003",
+  "sourceVersion": "ba60093a4ea1834518d4585f997277d758c9bb07a87e8f785eaddc752395abf1",
+  "turns": 0,
+  "settlement": "town",
+  "placementContractSha256": "b6d2a09f14658ba354e0270292215ff6167d30bcce04adb592307996119d70b9",
+  "extents": {
+   "x": 82,
+   "z": 76
+  },
+  "label": "Cragsong Switchback Observatory Inn",
+  "building": "Cragsong Switchback Observatory Inn",
+  "displayName": "Cragsong Innkeeper",
+  "occupation": "innkeeper",
+  "floor": 3,
+  "publicCell": [
+   35,
+   1,
+   3
+  ],
+  "route": [
+   [
+    36,
+    1,
+    5
+   ],
+   [
+    35,
+    1,
+    5
+   ]
+  ],
+  "publicShift": 0,
+  "fixture": {
+   "at": [
+    35,
+    1,
+    4
+   ],
+   "asset": "pack4:059",
+   "orientation": 0,
+   "numericId": 172
+  },
+  "rooms": [
+   {
+    "id": "east-travelers-rest",
+    "label": "East travelers rest",
+    "bed": [
+     55,
+     1,
+     67
+    ],
+    "stance": [
+     54.5,
+     1,
+     67.5
+    ],
+    "variant": "wanderer-quilt",
+    "rotation": 0
+   },
+   {
+    "id": "far-east-fallwatch-bunks",
+    "label": "Far east fallwatch bunks",
+    "bed": [
+     69,
+     1,
+     68
+    ],
+    "stance": [
+     68.5,
+     1,
+     68.5
+    ],
+    "variant": "wanderer-quilt",
+    "rotation": 0
+   }
+  ],
+  "nonGuestRooms": [
+   {
+    "id": "lower-valley-feast-hall",
+    "label": "Lower valley feast hall",
+    "bed": [
+     35,
+     1,
+     66
+    ],
+    "stance": [
+     34.5,
+     1,
+     66.5
+    ],
+    "variant": "wanderer-quilt",
+    "rotation": 0
+   },
+   {
+    "id": "west-innkeeper-lodgings",
+    "label": "West innkeeper lodgings",
+    "bed": [
+     26,
+     1,
+     57
+    ],
+    "stance": [
+     25.5,
+     1,
+     57.5
+    ],
+    "variant": "wanderer-quilt",
+    "rotation": 0
+   }
+  ],
+  "intents": {
+   "travel": [
+    "walk-to-guest-reception",
+    "walk-to-arrival-hall"
+   ],
+   "rest": [
+    "staff-guest-reception",
+    "attend-arrival-hall"
+   ]
+  }
+ },
+ "steps": [
+  {
+   "message": "exact sealed inn, paved street, desk and guest beds opened by the installed game",
+   "seconds": 63.172
+  },
+  {
+   "message": "the guest walked from the paved road through the front door toward the desk",
+   "seconds": 69.275
+  },
+  {
+   "message": "the innkeeper worked a whole shift and rented the east travelers rest for 120 coins",
+   "seconds": 78.897
+  },
+  {
+   "message": "the paid guest walked to both non-rentable beds and neither allowed rest",
+   "seconds": 137.1
+  },
+  {
+   "message": "the guest walked on, was refused in the far east fallwatch bunks, and rested once in the paid room",
+   "seconds": 138.033
+  },
+  {
+   "message": "the normal Settings Save kept the payment, the used stay and the innkeeper",
+   "seconds": 140.282
+  },
+  {
+   "message": "a separate offline start recovered the same innkeeper, payment, used stay, desk, beds and road",
+   "seconds": 187.913
+  }
+ ],
+ "errors": [],
+ "pictures": {
+  "exterior.png": {
+   "frame": 93,
+   "n": 4,
+   "reason": "capture-for-review",
+   "drawnInView": 4,
+   "pack5Pending": 0
+  },
+  "counter.png": {
+   "frame": 780,
+   "n": 4,
+   "reason": "capture-for-review",
+   "drawnInView": 8,
+   "pack5Pending": 0
+  },
+  "interior.png": {
+   "frame": 4094,
+   "n": 4,
+   "reason": "capture-for-review",
+   "drawnInView": 3,
+   "pack5Pending": 0
+  },
+  "cold-counter.png": {
+   "frame": 1361,
+   "n": 4,
+   "reason": "capture-for-review",
+   "drawnInView": 8,
+   "pack5Pending": 0
+  }
+ },
+ "candidateOnly": true,
+ "installed": true,
+ "admitted": false,
+ "warmOwners": {
+  "receipt": {
+   "placementSha256": "bc65a028de5825468878629d85b5b9153123ba59db42b0bc6af4a14733b154d8",
+   "pavedStageSha256": "d67a6bc2b5091a0a476c670a7af2069bc27bb85c3e4aa5a5ff15d679378a480b",
+   "plots": [
+    {
+     "canonicalId": "r1:inn:mountain:large:003",
+     "sourceVersion": "ba60093a4ea1834518d4585f997277d758c9bb07a87e8f785eaddc752395abf1",
+     "origin": [
+      -585,
+      13,
+      -1868
+     ],
+     "turns": 0
+    }
+   ]
+  },
+  "road": [
+   71,
+   71
+  ],
+  "desk": {
+   "at": [
+    -550,
+    14,
+    -1864
+   ],
+   "numericId": 172,
+   "asset": "pack4:059",
+   "sourcePack": 4,
+   "orientation": 0,
+   "variant": null,
+   "supportAt": null,
+   "supports": [
+    [
+     -550,
+     13,
+     -1864
+    ]
+   ],
+   "shape": {
+    "symbol": "pack4:059",
+    "sourcePack": 4,
+    "numericId": 172,
+    "orientation": 0,
+    "variant": null,
+    "visibleBoxes": [
+     [
+      0.085,
+      0.72,
+      0.095,
+      0.915,
+      0.79,
+      0.905
+     ],
+     [
+      0.09,
+      0.79,
+      0.1,
+      0.91,
+      0.816,
+      0.3
+     ],
+     [
+      0.09,
+      0.79,
+      0.7,
+      0.91,
+      0.816,
+      0.9
+     ],
+     [
+      0.1,
+      0.79,
+      0.31,
+      0.89,
+      0.816,
+      0.69
+     ],
+     [
+      0.09,
+      0.655,
+      0.09,
+      0.91,
+      0.723,
+      0.18
+     ],
+     [
+      0.09,
+      0.655,
+      0.82,
+      0.91,
+      0.723,
+      0.91
+     ],
+     [
+      0.09,
+      0.655,
+      0.18,
+      0.18,
+      0.723,
+      0.82
+     ],
+     [
+      0.82,
+      0.655,
+      0.18,
+      0.91,
+      0.723,
+      0.82
+     ],
+     [
+      0.15,
+      0,
+      0.15,
+      0.23,
+      0.72,
+      0.23
+     ],
+     [
+      0.135,
+      0.09,
+      0.135,
+      0.245,
+      0.155,
+      0.245
+     ],
+     [
+      0.15,
+      0,
+      0.77,
+      0.23,
+      0.72,
+      0.85
+     ],
+     [
+      0.135,
+      0.09,
+      0.755,
+      0.245,
+      0.155,
+      0.865
+     ],
+     [
+      0.77,
+      0,
+      0.15,
+      0.85,
+      0.72,
+      0.23
+     ],
+     [
+      0.755,
+      0.09,
+      0.135,
+      0.865,
+      0.155,
+      0.245
+     ],
+     [
+      0.77,
+      0,
+      0.77,
+      0.85,
+      0.72,
+      0.85
+     ],
+     [
+      0.755,
+      0.09,
+      0.755,
+      0.865,
+      0.155,
+      0.865
+     ],
+     [
+      0.23,
+      0.46,
+      0.2,
+      0.77,
+      0.51,
+      0.28
+     ],
+     [
+      0.23,
+      0.46,
+      0.72,
+      0.77,
+      0.51,
+      0.8
+     ],
+     [
+      0.47,
+      0.74,
+      0.46,
+      0.53,
+      0.835,
+      0.54
+     ]
+    ],
+    "selectionBoxes": [
+     [
+      0.085,
+      0.72,
+      0.095,
+      0.915,
+      0.79,
+      0.905
+     ],
+     [
+      0.09,
+      0.79,
+      0.1,
+      0.91,
+      0.816,
+      0.3
+     ],
+     [
+      0.09,
+      0.79,
+      0.7,
+      0.91,
+      0.816,
+      0.9
+     ],
+     [
+      0.1,
+      0.79,
+      0.31,
+      0.89,
+      0.816,
+      0.69
+     ],
+     [
+      0.09,
+      0.655,
+      0.09,
+      0.91,
+      0.723,
+      0.18
+     ],
+     [
+      0.09,
+      0.655,
+      0.82,
+      0.91,
+      0.723,
+      0.91
+     ],
+     [
+      0.09,
+      0.655,
+      0.18,
+      0.18,
+      0.723,
+      0.82
+     ],
+     [
+      0.82,
+      0.655,
+      0.18,
+      0.91,
+      0.723,
+      0.82
+     ],
+     [
+      0.15,
+      0,
+      0.15,
+      0.23,
+      0.72,
+      0.23
+     ],
+     [
+      0.135,
+      0.09,
+      0.135,
+      0.245,
+      0.155,
+      0.245
+     ],
+     [
+      0.15,
+      0,
+      0.77,
+      0.23,
+      0.72,
+      0.85
+     ],
+     [
+      0.135,
+      0.09,
+      0.755,
+      0.245,
+      0.155,
+      0.865
+     ],
+     [
+      0.77,
+      0,
+      0.15,
+      0.85,
+      0.72,
+      0.23
+     ],
+     [
+      0.755,
+      0.09,
+      0.135,
+      0.865,
+      0.155,
+      0.245
+     ],
+     [
+      0.77,
+      0,
+      0.77,
+      0.85,
+      0.72,
+      0.85
+     ],
+     [
+      0.755,
+      0.09,
+      0.755,
+      0.865,
+      0.155,
+      0.865
+     ],
+     [
+      0.23,
+      0.46,
+      0.2,
+      0.77,
+      0.51,
+      0.28
+     ],
+     [
+      0.23,
+      0.46,
+      0.72,
+      0.77,
+      0.51,
+      0.8
+     ],
+     [
+      0.47,
+      0.74,
+      0.46,
+      0.53,
+      0.835,
+      0.54
+     ]
+    ],
+    "collisionBoxes": [
+     [
+      0.085,
+      0.72,
+      0.095,
+      0.915,
+      0.79,
+      0.905
+     ],
+     [
+      0.09,
+      0.79,
+      0.1,
+      0.91,
+      0.816,
+      0.3
+     ],
+     [
+      0.09,
+      0.79,
+      0.7,
+      0.91,
+      0.816,
+      0.9
+     ],
+     [
+      0.1,
+      0.79,
+      0.31,
+      0.89,
+      0.816,
+      0.69
+     ],
+     [
+      0.09,
+      0.655,
+      0.09,
+      0.91,
+      0.723,
+      0.18
+     ],
+     [
+      0.09,
+      0.655,
+      0.82,
+      0.91,
+      0.723,
+      0.91
+     ],
+     [
+      0.09,
+      0.655,
+      0.18,
+      0.18,
+      0.723,
+      0.82
+     ],
+     [
+      0.82,
+      0.655,
+      0.18,
+      0.91,
+      0.723,
+      0.82
+     ],
+     [
+      0.15,
+      0,
+      0.15,
+      0.23,
+      0.72,
+      0.23
+     ],
+     [
+      0.135,
+      0.09,
+      0.135,
+      0.245,
+      0.155,
+      0.245
+     ],
+     [
+      0.15,
+      0,
+      0.77,
+      0.23,
+      0.72,
+      0.85
+     ],
+     [
+      0.135,
+      0.09,
+      0.755,
+      0.245,
+      0.155,
+      0.865
+     ],
+     [
+      0.77,
+      0,
+      0.15,
+      0.85,
+      0.72,
+      0.23
+     ],
+     [
+      0.755,
+      0.09,
+      0.135,
+      0.865,
+      0.155,
+      0.245
+     ],
+     [
+      0.77,
+      0,
+      0.77,
+      0.85,
+      0.72,
+      0.85
+     ],
+     [
+      0.755,
+      0.09,
+      0.755,
+      0.865,
+      0.155,
+      0.865
+     ],
+     [
+      0.23,
+      0.46,
+      0.2,
+      0.77,
+      0.51,
+      0.28
+     ],
+     [
+      0.23,
+      0.46,
+      0.72,
+      0.77,
+      0.51,
+      0.8
+     ]
+    ],
+    "occupiedOffsets": [
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "supportOffsets": [
+     [
+      0,
+      -1,
+      0
+     ]
+    ],
+    "supportPolicy": "floor",
+    "physical": true,
+    "builderResolvable": true,
+    "livePlaceable": false,
+    "saveWritten": false
+   }
+  },
+  "beds": [
+   {
+    "symbolicId": "pack5:082",
+    "anchor": [
+     -530,
+     14,
+     -1801
+    ],
+    "rotation": 0,
+    "variant": "wanderer-quilt"
+   },
+   {
+    "symbolicId": "pack5:082",
+    "anchor": [
+     -516,
+     14,
+     -1800
+    ],
+    "rotation": 0,
+    "variant": "wanderer-quilt"
+   },
+   {
+    "symbolicId": "pack5:082",
+    "anchor": [
+     -550,
+     14,
+     -1802
+    ],
+    "rotation": 0,
+    "variant": "wanderer-quilt"
+   },
+   {
+    "symbolicId": "pack5:082",
+    "anchor": [
+     -559,
+     14,
+     -1811
+    ],
+    "rotation": 0,
+    "variant": "wanderer-quilt"
+   }
+  ],
+  "banks": {
+   "base": "e917e19e6baec7ca310c593d20b275784a35b61ea37cb18ee32fe9dcbcec80e8",
+   "profile": "2353fecd56e49daed673db9b8c045db2c87dcf16052fb54c41715852b110f9ad",
+   "pack2": "18d1f9beb802a500b5e5a33de7c37538640815a8cb26f88eb213f7009bda1776",
+   "manual14": "cd6099d6fe14901715904acff16494c9332acefca415410953293836432866e9",
+   "pack5": "173c4e8827dc22a6277d3fadbc753d5e859a71ec3fd08f56945e2bfeef8cbd5c",
+   "pack3": "7825b67d483ad50c1322dbd5cdadbb517d43c8380c19f1379e6944ca93e2bcc5",
+   "constructionFence": "b9ac583ed4e0611709339d5e78dbe97645555cb4de0e1db6a1c31c153fe6857c"
+  }
+ },
+ "exterior": "95dfe02530e23689917c3e4a47962bd6a72f4b4d4604a3018f4c8945c41972cc",
+ "walkedIn": {
+  "stops": 11,
+  "reached": {
+   "x": -546.5318017134454,
+   "z": -1864.6032027546412,
+   "feet": 14.000627221529909,
+   "yaw": 0.2637385841228908,
+   "seed": 27611,
+   "creative": false,
+   "onGround": true
+  }
+ },
+ "shift": [
+  {
+   "intent": "staff-guest-reception",
+   "position": [
+    -549.4020088888888,
+    14,
+    -1862.5
+   ],
+   "seconds": 35.972
+  },
+  {
+   "intent": "attend-arrival-hall",
+   "position": [
+    -548.6150994962962,
+    14,
+    -1862.5
+   ],
+   "seconds": 37.679
+  },
+  {
+   "intent": "staff-guest-reception",
+   "position": [
+    -549.3967623174319,
+    14,
+    -1862.5
+   ],
+   "seconds": 43.067
+  }
+ ],
+ "walkedToDesk": {
+  "stops": 2,
+  "reached": {
+   "x": -549.3601517052356,
+   "z": -1864.5046337387873,
+   "feet": 14.000627221529909,
+   "yaw": -1.5376744058436531,
+   "seed": 27611,
+   "creative": false,
+   "onGround": true
+  }
+ },
+ "innkeeper": {
+  "id": "civ:surface-v1:27611:-1:-3:cragsong:innkeeper",
+  "registrationRevision": 1,
+  "placementRevision": 1,
+  "intent": "staff-guest-reception",
+  "restored": false,
+  "actor": {
+   "id": "mob-laz-1",
+   "position": [
+    -549.3967623174319,
+    14,
+    -1862.5
+   ],
+   "state": "idle",
+   "grounded": true
+  }
+ },
+ "publicStance": {
+  "x": -549.3652641966241,
+  "z": -1864.5044643413007,
+  "feet": 14.000627221529909,
+  "yaw": -1.5376744058436531,
+  "seed": 27611,
+  "creative": false,
+  "onGround": true
+ },
+ "counterSha256": "01843f816f9aa47ee9c6c150d1e699e5c592b424d5fd5bc7a35068047a714764",
+ "offers": [
+  "east-travelers-rest",
+  "far-east-fallwatch-bunks"
+ ],
+ "walkedToOther": {
+  "stops": 10,
+  "reached": {
+   "x": -516.4938250399655,
+   "z": -1799.6358742224515,
+   "feet": 14.000627221529909,
+   "yaw": -0.045389248973783755,
+   "seed": 27611,
+   "creative": false,
+   "onGround": true
+  }
+ },
+ "wrongRoomRefused": true,
+ "walkedToPaid": {
+  "stops": 5,
+  "reached": {
+   "x": -530.5088140405987,
+   "z": -1800.6185479698333,
+   "feet": 14.000627221529909,
+   "yaw": 0.07266123899524939,
+   "seed": 27611,
+   "creative": false,
+   "onGround": true
+  }
+ },
+ "nonGuestBefore": {
+  "visits": [
+   {
+    "room": "lower-valley-feast-hall",
+    "bed": [
+     -550,
+     14,
+     -1802
+    ],
+    "arrived": {
+     "stops": 5,
+     "reached": {
+      "x": -550.5359423355728,
+      "z": -1801.6261253581774,
+      "feet": 14.000627221529909,
+      "yaw": 0.23569619611075376,
+      "seed": 27611,
+      "creative": false,
+      "onGround": true
+     }
+    },
+    "offered": false,
+    "ledgerSha256": "87e390afa2c98f0391bd31eec2d5fe2ad93a2de9667524c87fdd5eec894be29d"
+   },
+   {
+    "room": "west-innkeeper-lodgings",
+    "bed": [
+     -559,
+     14,
+     -1811
+    ],
+    "arrived": {
+     "stops": 5,
+     "reached": {
+      "x": -559.504495278127,
+      "z": -1810.3844682404683,
+      "feet": 14.000627221529909,
+      "yaw": 3.1027178046456667,
+      "seed": 27611,
+      "creative": false,
+      "onGround": true
+     }
+    },
+    "offered": false,
+    "ledgerSha256": "87e390afa2c98f0391bd31eec2d5fe2ad93a2de9667524c87fdd5eec894be29d"
+   }
+  ],
+  "returned": {
+   "stops": 8,
+   "reached": {
+    "x": -530.4898862284901,
+    "z": -1800.6351266278957,
+    "feet": 14.000627221529909,
+    "yaw": -0.07351350594527949,
+    "seed": 27611,
+    "creative": false,
+    "onGround": true
+   }
+  },
+  "paidAvailable": true
+ },
+ "repeatRefused": true,
+ "interior": "da783fd668803518fc4da6a847d1a33d671d3b418b1e1d15657f6e2814638bad",
+ "saved": "World edits verified and saved",
+ "nonGuestCold": {
+  "visits": [
+   {
+    "room": "lower-valley-feast-hall",
+    "bed": [
+     -550,
+     14,
+     -1802
+    ],
+    "arrived": {
+     "stops": 5,
+     "reached": {
+      "x": -550.5421457806239,
+      "z": -1801.6284806577144,
+      "feet": 14.000996249999998,
+      "yaw": 0.27716893601059284,
+      "seed": 27611,
+      "creative": false,
+      "onGround": true
+     }
+    },
+    "offered": false,
+    "ledgerSha256": "2c7d7be9aba3218a5a055df0142148f6ced5b590d5041bca4c55487f71d0bd3c"
+   },
+   {
+    "room": "west-innkeeper-lodgings",
+    "bed": [
+     -559,
+     14,
+     -1811
+    ],
+    "arrived": {
+     "stops": 5,
+     "reached": {
+      "x": -559.5042558829957,
+      "z": -1810.3911510364246,
+      "feet": 14.000996249999998,
+      "yaw": 3.1025289576904,
+      "seed": 27611,
+      "creative": false,
+      "onGround": true
+     }
+    },
+    "offered": false,
+    "ledgerSha256": "2c7d7be9aba3218a5a055df0142148f6ced5b590d5041bca4c55487f71d0bd3c"
+   }
+  ],
+  "returned": {
+   "stops": 8,
+   "reached": {
+    "x": -530.4896427331262,
+    "z": -1800.6291842952007,
+    "feet": 14.000996249999998,
+    "yaw": -0.07873440013276971,
+    "seed": 27611,
+    "creative": false,
+    "onGround": true
+   }
+  },
+  "paidAvailable": false
+ },
+ "coldCounterSha256": "8a6ad8a488dd1647d9a1c311965e8170b994ae5ed0fac75ad2a0054b7b25603b",
+ "cold": {
+  "originState": "ECONNREFUSED",
+  "ledgerSha256": "2c7d7be9aba3218a5a055df0142148f6ced5b590d5041bca4c55487f71d0bd3c",
+  "workdaySha256": "e6bb99ce15bbe22c388b2b797e30a0d6385036e1e04a78101af28088b2f7d36a",
+  "sameWorker": true,
+  "exactOwners": true,
+  "offline": true,
+  "glError": 0,
+  "contextLost": false
+ },
+ "jobReady": true,
+ "verified": true,
+ "custody": {
+  "schema": "mythwrought.prestige-cold-custody.v1",
+  "origin": "http://127.0.0.1:55573",
+  "profileAbsentMs": 1798303022226,
+  "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+  "helperSha256": "8bd10620329989962117dcb459a355b230b105ddbdbad72e6a08341c424321c8",
+  "launches": [
+   {
+    "label": "warm",
+    "startedMs": 1798303022809,
+    "requests": [
+     {
+      "requestId": "EE0C7E6093ACBEE32C1AFC50BF9DEF29",
+      "method": "GET",
+      "url": "http://127.0.0.1:55573/preboot",
+      "ms": 1798303022820
+     },
+     {
+      "requestId": "7E2E30F2C0658C3A8242AB58FF4DD97A",
+      "method": "GET",
+      "url": "http://127.0.0.1:55573/?alpha-preview",
+      "ms": 1798303055316
+     }
+    ],
+    "responses": [
+     {
+      "requestId": "EE0C7E6093ACBEE32C1AFC50BF9DEF29",
+      "url": "http://127.0.0.1:55573/preboot",
+      "status": 200,
+      "serviceWorker": false,
+      "ms": 1798303022875
+     },
+     {
+      "requestId": "7E2E30F2C0658C3A8242AB58FF4DD97A",
+      "url": "http://127.0.0.1:55573/?alpha-preview",
+      "status": 200,
+      "serviceWorker": true,
+      "ms": 1798303055320
+     }
+    ],
+    "visits": [
+     {
+      "url": "http://127.0.0.1:55573/preboot",
+      "ms": 1798303022878
+     },
+     {
+      "url": "http://127.0.0.1:55573/?alpha-preview",
+      "ms": 1798303055323
+     }
+    ],
+    "closedMs": 1798303162298,
+    "sessions": [
+     {
+      "name": "Session_13442776625118518",
+      "bytes": 23024,
+      "sha256": "43f81acb777179c65eb6a9cc23e662211467c3868c377beff7a069cc71dc7318",
+      "createdMs": 1798303025117.5056,
+      "modifiedMs": 1798303162127.2317,
+      "visits": [
+       "http://127.0.0.1:55573/preboot",
+       "http://127.0.0.1:55573/?alpha-preview"
+      ]
+     }
+    ]
+   },
+   {
+    "label": "cold",
+    "startedMs": 1798303162856,
+    "requests": [
+     {
+      "requestId": "5D9D7EB6A032547291E1DDA0D987D2B6",
+      "method": "GET",
+      "url": "http://127.0.0.1:55573/?alpha-preview",
+      "ms": 1798303162867
+     }
+    ],
+    "responses": [
+     {
+      "requestId": "5D9D7EB6A032547291E1DDA0D987D2B6",
+      "url": "http://127.0.0.1:55573/?alpha-preview",
+      "status": 200,
+      "serviceWorker": true,
+      "ms": 1798303162887
+     }
+    ],
+    "visits": [
+     {
+      "url": "http://127.0.0.1:55573/?alpha-preview",
+      "ms": 1798303162890
+     }
+    ],
+    "closedMs": 1798303209916,
+    "sessions": [
+     {
+      "name": "Session_13442776625118518",
+      "bytes": 23024,
+      "sha256": "43f81acb777179c65eb6a9cc23e662211467c3868c377beff7a069cc71dc7318",
+      "createdMs": 1798303025117.5056,
+      "modifiedMs": 1798303162127.2317,
+      "visits": [
+       "http://127.0.0.1:55573/preboot",
+       "http://127.0.0.1:55573/?alpha-preview"
+      ]
+     },
+     {
+      "name": "Session_13442776765180784",
+      "bytes": 10612,
+      "sha256": "68e3af4c65d074fad750d9df2cc0896b9b90d710ff54b31457672d0e88372c4e",
+      "createdMs": 1798303165180.0493,
+      "modifiedMs": 1798303209805.5977,
+      "visits": [
+       "http://127.0.0.1:55573/?alpha-preview"
+      ]
+     }
+    ],
+    "historySha256": "02db8fd03eec675e5c6f5f847d0d41b84445a9b731eaae558c9d700c93ec818c"
+   }
+  ]
+ },
+ "wallSeconds": 187.913
+}

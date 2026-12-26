@@ -830,7 +830,8 @@ for (const canonicalId of ids) {
         } else {
           assert.deepEqual([fixture, route, publicCell], [inn.fixture, inn.route, inn.publicCell]);
         }
-        assert.deepEqual(scopedService.rooms.map(room => room.room).sort(), lodging.rooms.map(room => room.id).sort());
+        const physical = lodging.rooms.concat(lodging.nonGuestRooms ?? []);
+        assert.deepEqual(scopedService.rooms.map(room => room.room).sort(), physical.map(room => room.id).sort());
       }
       assert.deepEqual(scopedService.producer, { path: source.sourcePath, blob: source.sourceBlob });
       hearthEntry = scopedService;
@@ -908,6 +909,8 @@ for (const canonicalId of ids) {
   const tradeManualCells = tradeOwnsVoxels ? originalTradeManual14Cells(budgetSource, sourceVersion) : [];
   // Only the exact registered turn-zero bank may use the existing fenced page owner here.
   const expandedBank = bank && expandedLedgerBank(bank) && requestedTurn === 0;
+  const expandedInn = hearth && blueprint.category === 'inn' && requestedTurn === 0 &&
+    hearth.staticPlacements.filter(cell => /^pack[14]:/.test(cell.asset)).length > MANUAL14_MAX_CELLS;
   // An exact reviewed butcher that outgrows the ordinary owner uses the same fenced pages.
   const expandedShop = generalStoreSources.includes(generalSource) && generalSource.category === 'butcher' &&
     requestedTurn === 0 && tradeManualCells.length > MANUAL14_MAX_CELLS;
@@ -1304,7 +1307,7 @@ for (const canonicalId of ids) {
       const survey = { site, plots: [{ candidate }], isCurrent: hill?.current ?? (() => true), ...(hill && (hill.merchant?{ordinaryMerchantHill:hill.proof}:{ordinaryInstitutionHill:hill.proof})),...(!hill&&merchantTreeProjection?.contacts.length&&{trees:{kind:'ordinary-mountain-merchant',contacts:merchantTreeProjection.contacts,reservedAt:merchantTreeProjection.reservedAt,record:merchantTreeProjection.record,before:JSON.stringify(storeBank.before)}}) };
       const catalog = { loadBlueprint: (id, scope) => id === canonicalId && scope.version === sourceVersion &&
         scope.settlement === classification ? blueprint : null, ...((hill||merchantTreeProjection) && {get:id=>id===canonicalId?{canonicalId,sourceVersion,placement:contract,settlements:[classification]}:null}) };
-      const resolveManual14Source = (moduleCells || expandedBank || expandedShop) && (source => resolveOriginalManual14Construction({
+      const resolveManual14Source = (moduleCells || expandedBank || expandedShop || expandedInn) && (source => resolveOriginalManual14Construction({
         ...catalog,
         get: id => id === canonicalId ? { canonicalId, sourceVersion, placement: contract, settlements: [classification] } : null,
       }, source));
@@ -1369,8 +1372,9 @@ for (const canonicalId of ids) {
             reception.originalWorkday = { outward, returning, visitorOut, visitorReturn };
           }
           const move = point => point.map((value, axis) => value + plan.origin[axis] - scopedService.nativeOrigin[axis]);
+          const physical = guestRooms.rooms.concat(guestRooms.nonGuestRooms ?? []);
           const rooms = scopedService.rooms.map(({ room, bed, route, bedRotation, bedVariant }) => {
-            const mounted = guestRooms.rooms.find(({ id }) => id === room);
+            const mounted = physical.find(({ id }) => id === room);
             assert.deepEqual([mounted.bed, mounted.rotation, mounted.variant], [move(bed), bedRotation, bedVariant]);
             const path = route.map(point => {
               const [x, feet, z] = move(point);

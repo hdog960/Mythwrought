@@ -17,6 +17,7 @@ test('each inn that pins its contract keeps the approved lodging terms, real aut
     ['r1:inn:enchanted-forest:large:002', 'town'],
     ['r1:inn:enchanted-forest:medium:003', 'village'],
     ['r1:inn:mountain:large:002', 'town'],
+    ['r1:inn:mountain:large:003', 'town'],
     ['r1:inn:mountain:medium:005', 'village'],
     ['r1:inn:mountain:small:002', 'village'],
     ['r1:inn:snow:large:001', 'town'],
@@ -40,6 +41,17 @@ test('each inn that pins its contract keeps the approved lodging terms, real aut
     assert.equal(readLodgingPolicy({ ...inn, turns: 1 }), null);
   }
 });
+test('Cragsong keeps four original beds and offers only its two traveler rooms', () => {
+  const role = originalRegionalInns.find(row => row.canonicalId === 'r1:inn:mountain:large:003');
+  const policy = readLodgingPolicy(role);
+  assert.deepEqual(policy.rooms.map(room => room.id), ['east-travelers-rest', 'far-east-fallwatch-bunks']);
+  assert.deepEqual(policy.nonGuestRooms.map(({ id, bed }) => [id, bed]), [
+    ['lower-valley-feast-hall', [35, 1, 66]], ['west-innkeeper-lodgings', [26, 1, 57]],
+  ]);
+  assert.deepEqual(policy.rooms.flatMap(guestBeds).map(b => b.bed), [[55, 1, 67], [69, 1, 68]]);
+  assert.equal(policy.tariff, 120);
+});
+
 test('every original bunk belongs to a single room rental at the ordinary tariff', () => {
   for (const [key, counts] of [['sunveil', [2, 2, 1]], ['cloverreach', [3, 1]]]) {
     const role = originalRegionalInns.find(row => row.key === key);

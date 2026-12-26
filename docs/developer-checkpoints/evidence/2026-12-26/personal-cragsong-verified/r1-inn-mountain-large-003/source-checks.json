@@ -1,0 +1,140 @@
+{
+  "id": "r1:inn:mountain:large:003",
+  "version": "ba60093a4ea1834518d4585f997277d758c9bb07a87e8f785eaddc752395abf1",
+  "title": "Cragsong Switchback Observatory Inn",
+  "sourcePath": "src/building-pool/roadmap-1a/m3-inn-wave32-roadmap-c.mjs",
+  "sourceBlob": "50955f1b670b04f592d8e3a0772cff088fd3986f",
+  "builder": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "tree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "dimensions": [
+    82,
+    12,
+    76
+  ],
+  "placement": "b6d2a09f14658ba354e0270292215ff6167d30bcce04adb592307996119d70b9",
+  "openingsSha256": "11decf6df1f1eab77de5ab629900bbb92043daf599522b833f6168dc9dd439ed",
+  "portalsSha256": "493a875df69ba71ec7cae5eca77247f175445d808ef0e6054276728f616ffb06",
+  "native": {
+    "fixture": {
+      "at": [
+        35,
+        1,
+        4
+      ],
+      "asset": "pack4:059",
+      "orientation": 0,
+      "numericId": 172
+    },
+    "publicCell": [
+      35,
+      1,
+      3
+    ],
+    "route": [
+      [
+        36,
+        1,
+        5
+      ],
+      [
+        35,
+        1,
+        5
+      ]
+    ],
+    "floor": 3,
+    "verifiedMovementTicks": [
+      32,
+      32
+    ],
+    "liveCoverage": true
+  },
+  "access": {
+    "walkableCellsChecked": 4250,
+    "doorPairsChecked": 32
+  },
+  "rooms": [
+    {
+      "id": "east-travelers-rest",
+      "label": "East travelers rest",
+      "bed": [
+        55,
+        1,
+        67
+      ],
+      "stance": [
+        54.5,
+        1,
+        67.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+    },
+    {
+      "id": "far-east-fallwatch-bunks",
+      "label": "Far east fallwatch bunks",
+      "bed": [
+        69,
+        1,
+        68
+      ],
+      "stance": [
+        68.5,
+        1,
+        68.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+    }
+  ],
+  "nonGuestRooms": [
+    {
+      "id": "lower-valley-feast-hall",
+      "label": "Lower valley feast hall",
+      "bed": [
+        35,
+        1,
+        66
+      ],
+      "stance": [
+        34.5,
+        1,
+        66.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+    },
+    {
+      "id": "west-innkeeper-lodgings",
+      "label": "West innkeeper lodgings",
+      "bed": [
+        26,
+        1,
+        57
+      ],
+      "stance": [
+        25.5,
+        1,
+        57.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+    }
+  ],
+  "tariff": 120,
+  "currency": "adventure:coin",
+  "refusals": [
+    "missing table",
+    "duplicate table",
+    "moved table",
+    "rotated table",
+    "wrong role",
+    "wrong version"
+  ],
+  "tableIndex": 7710,
+  "tableOriginal": [
+    35,
+    1,
+    4
+  ]
+}

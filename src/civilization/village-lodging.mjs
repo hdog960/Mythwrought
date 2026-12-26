@@ -22,12 +22,16 @@ export function inspectVillageGuestRooms(world, plot) {
   const move = tradePlacementTransform(policy, plot);
   const place = bed => ({ ...bed, bed: move(bed.bed), stance: move(bed.stance, 0),
     rotation: (bed.rotation + plot.turns) % 4 });
-  const rooms = policy.rooms.map(room => room.extraBeds ?
-    { ...place(room), extraBeds: room.extraBeds.map(place) } : place(room));
-  return rooms.every(room => guestBeds(room).every(bed => {
+  const placeRoom = room => room.extraBeds ?
+    { ...place(room), extraBeds: room.extraBeds.map(place) } : place(room);
+  const rooms = policy.rooms.map(placeRoom);
+  // Keep checking the physical beds in staff and common areas. Only rooms
+  // in the lodging policy's guest list can be offered or bound to a stay.
+  const nonGuestRooms = policy.nonGuestRooms?.map(placeRoom);
+  return rooms.concat(nonGuestRooms ?? []).every(room => guestBeds(room).every(bed => {
     const [x, feet, z] = bed.stance;
     return mountedBed(world, policy, bed) && !collides(world, x, feet, z) && collides(world, x, feet - .002, z);
-  })) ? { policy, rooms } : null;
+  })) ? { policy, rooms, ...(nonGuestRooms && { nonGuestRooms }) } : null;
 }
 
 export async function openVillageLodging(ports, { scope, placement }, plots, reception) {

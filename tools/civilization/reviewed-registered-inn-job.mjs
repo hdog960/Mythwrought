@@ -52,11 +52,12 @@ async function verifyInnSites({entry,prefab,sites,readArtifact,expectedPayloadSh
  const bp=await json(expectedPayloadSha256),basis=await json(prefab.evidence.structure.artifactSha256);
  assert.equal(bp.id,entry.canonicalId);assert.equal(bp.category,'inn');if(classification==='town')assert(bp.size==='large'&&bp.biome===entry.biome&&entry.canonicalId.startsWith('r1:inn:'));
  const beds=bp.placements.filter(p=>p.role==='furnishing'&&p.asset==='pack5:082');
- const expectedBeds=role.rooms.flatMap(guestBeds);
+ const physicalRooms=role.rooms.concat(role.nonGuestRooms ?? []);
+ const expectedBeds=physicalRooms.flatMap(guestBeds);
  assert.equal(beds.length,expectedBeds.length);
- assert.equal(new Set(role.rooms.map(room=>room.id)).size,role.rooms.length);
+ assert.equal(new Set(physicalRooms.map(room=>room.id)).size,physicalRooms.length);
  assert.equal(new Set(expectedBeds.map(b=>b.bed.join())).size,beds.length);
- for(const room of role.rooms) for(const bed of guestBeds(room))
+ for(const room of physicalRooms) for(const bed of guestBeds(room))
    assert(beds.some(b=>b.at.join()===bed.bed.join()&&b.room===room.id&&b.variant===bed.variant));
  if(role.fixture.asset==='pack4:064'){
    assert.equal(hash(bp),role.sourceVersion);
@@ -76,13 +77,30 @@ async function verifyInnSites({entry,prefab,sites,readArtifact,expectedPayloadSh
   assert.equal(r.warmOwners.beds.length,expectedBeds.length);
   for(const [i,room]of expectedBeds.entries()){const bed=r.warmOwners.beds[i];assert.deepEqual([bed.symbolicId,bed.variant,bed.anchor],['pack5:082',room.variant,move(room.bed)]);}
   const [paid] = role.rooms;
-  if (paid.extraBeds?.length) {
+  if (paid.extraBeds?.length || role.nonGuestRooms?.length) {
     const reached = (walk, stance) => {
       const target = move(stance, 0), p = walk?.reached;
       assert(Number.isSafeInteger(walk?.stops) && walk.stops > 0 && p?.onGround && p.creative === false && p.seed === s.seed);
       assert(Math.hypot(p.x-target[0],p.z-target[2]) < .18 && Math.abs(p.feet-target[1]) <= .025);
     };
-    for (const [visits, available] of [[r.beforeRest, true], [r.afterRest, false]]) {
+    if (role.nonGuestRooms?.length) {
+      assert.deepEqual(r.offers, role.rooms.map(room => room.id));
+      assert.deepEqual(r.native.rooms.rooms.map(room => room.id), r.offers);
+      assert.deepEqual(r.native.rooms.nonGuestRooms?.map(room => room.id), role.nonGuestRooms.map(room => room.id));
+      reached(r.walkedToOther, role.rooms[1].stance);
+      reached(r.walkedToPaid, paid.stance);
+      for (const [check, available, pin] of [[r.nonGuestBefore, true, a.booked], [r.nonGuestCold, false, a.ledger]]) {
+        assert.equal(check?.visits?.length, role.nonGuestRooms.length);
+        for (const [index, room] of role.nonGuestRooms.entries()) {
+          const visit = check.visits[index];
+          assert.deepEqual([visit.room, visit.bed, visit.offered, visit.ledgerSha256], [room.id, move(room.bed), false, pin]);
+          reached(visit.arrived, room.stance);
+        }
+        reached(check.returned, paid.stance);
+        assert.equal(check.paidAvailable, available);
+      }
+    }
+    if (paid.extraBeds?.length) for (const [visits, available] of [[r.beforeRest, true], [r.afterRest, false]]) {
       assert.equal(visits?.length, paid.extraBeds.length);
       for (const [i, bed] of paid.extraBeds.entries()) {
         const visit = visits[i];

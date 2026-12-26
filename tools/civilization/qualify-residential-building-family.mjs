@@ -8,6 +8,9 @@ import { pathToFileURL } from 'node:url';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { buildHearthsDoorSuccessor } from '../../assets/civilization/seed42/catalog-runtime.mjs';
 import { Manual14ChunkBudgetExceeded, manual14ChunkKey, meshManual14Chunk } from '../../src/builder-assets/manual14-mesh.mjs';
+import { MANUAL14_MAX_CELLS } from '../../src/builder-assets/manual14-layer.mjs';
+import { prepareManual14Expansion, openManual14ExpandedStore } from '../../src/builder-assets/manual14-expanded-store.mjs';
+import { openManual14ConstructionWorldStorage } from '../../src/civilization/manual14-construction-world-storage.mjs';
 import { createPack3LiveBridge } from '../../src/builder-assets/pack3-live.mjs';
 import { PACK3_ROOF_INSTANCE_FIELDS, PACK3_ROOF_STRIP_SELECTORS } from '../../src/builder-assets/pack3-roof-instancing.mjs';
 import { pack2WaterSectionVertices } from '../../src/pack2-integration.mjs';
@@ -340,10 +343,27 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
         explicitNewWorld: true, generator: M7_ENVIRONMENT_GENERATOR,
       });
       const visualBefore = prefabVisualCapture && captureBanks();
-      const mount = owner => mountSettlementConstruction(owner, storage, { includePack3, allowCompactPack1,
-        ...(roofWitness && { pack3Bridge: createPack3LiveBridge(owner, storage, { allowRoofInstancing: true }) }) });
+      const expandedInn = category === 'inn' &&
+        overlay.staticPlacements.filter(cell => /^pack[14]:/.test(cell.asset)).length > MANUAL14_MAX_CELLS;
+      const expandedHost = { seed: 179, generator: M7_ENVIRONMENT_GENERATOR, hasWriteAuthority: () => true };
+      let port = storage, constructionFence;
+      if (expandedInn) {
+        const initial = await prepareManual14Expansion(storage, expandedHost);
+        constructionFence = initial.staged.fence;
+        for (const key of ['fence', 'previousGood', 'primary']) storage.setItem(initial.keys[key], initial.staged[key]);
+      }
+      const mount = async owner => {
+        const expandedManual14Store = expandedInn ? await openManual14ExpandedStore(storage, expandedHost) : undefined;
+        if (expandedInn) assert.equal(expandedManual14Store.state, 'current', expandedManual14Store.reason);
+        if (expandedInn) port = openManual14ConstructionWorldStorage(storage, { ...expandedHost, constructionFence, manual14() {
+          const { primary, previousGood } = expandedManual14Store.currentImages();
+          return [primary, previousGood];
+        } });
+        return mountSettlementConstruction(owner, port, { includePack3, allowCompactPack1, expandedManual14Store,
+        ...(roofWitness && { pack3Bridge: createPack3LiveBridge(owner, port, { allowRoofInstancing: true }) }) });
+      };
       const world = new Pack2LiveWorld(fresh());
-      const layers = mount(world);
+      const layers = await mount(world);
       check = 'native-construction-and-render-budget';
       placeHouse(world, layers, overlay, plan, positions.at);
       let verifiedRoofSections = roofWitness?.sections;
@@ -372,20 +392,22 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
         result.composedRoof = readInstancedHearthComposition(world, layers, verifiedRoofSections, roofWitness.stockAdvisory);
       }
       check = 'cold-native-save';
-      assert.ok(savePack2LiveWorld(storage, world).ok);
+      const saved = savePack2LiveWorld(port, world);
+      assert.ok(saved.ok, saved.reason);
       const baseImage = world.save(), coldBase = fresh();
-      storage.setItem(worldSlotKey(world.seed), JSON.stringify(baseImage));
+      port.setItem(worldSlotKey(world.seed), JSON.stringify(baseImage));
       for (const [x, y, z, id, rotation] of JSON.parse(storage.getItem(worldSlotKey(world.seed))).edits)
         assert.ok(coldBase.set(x, y, z, id, rotation ?? 0));
-      const { world: cold } = loadPack2LiveWorld(storage, coldBase);
-      const state = mount(cold);
-      const snapshot = [cold.save(), cold.pack2Snapshot(), state.manual14.snapshot(), state.pack5.snapshot(), state.pack3?.runtime.serialize() ?? null];
-      assert.deepEqual(snapshot, [baseImage, world.pack2Snapshot(), layers.manual14.snapshot(), layers.pack5.snapshot(), layers.pack3?.runtime.serialize() ?? null]);
+      const { world: cold } = loadPack2LiveWorld(port, coldBase);
+      const state = await mount(cold);
+      const manualImage = owner => expandedInn ? owner.manual14.snapshot().raw : owner.manual14.snapshot();
+      const snapshot = [cold.save(), cold.pack2Snapshot(), manualImage(state), state.pack5.snapshot(), state.pack3?.runtime.serialize() ?? null];
+      assert.deepEqual(snapshot, [baseImage, world.pack2Snapshot(), manualImage(layers), layers.pack5.snapshot(), layers.pack3?.runtime.serialize() ?? null]);
       result.nativeSnapshot = sha(JSON.stringify(snapshot));
       if (roofWitness) assert.deepEqual(readInstancedHearthComposition(cold, state, verifiedRoofSections, roofWitness.stockAdvisory), result.composedRoof);
       if (allowCompactPack1) {
         const layer = state.manual14.layer;
-        const sections = new Set(layer.entries().map(row => manual14ChunkKey(row.at)));
+        const sections = new Set(Array.from(layer.entries(), row => manual14ChunkKey(row.at)));
         result.compactPack1Sections = [...sections].flatMap(key => {
           const section = key.split(',').map(Number);
           const mesh = meshManual14Chunk(layer, ...section);
@@ -425,7 +447,9 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
             if (policy) {
               const plot = { ...plan, canonicalId };
               const guestRooms = inspectVillageGuestRooms(cold, plot);
-              assert.equal(guestRooms?.rooms.length, result.rooms.length, 'The original guest rooms failed live physical verification');
+              assert.ok(guestRooms, 'The original inn beds failed live physical verification');
+              const physical = guestRooms.rooms.concat(guestRooms.nonGuestRooms ?? []);
+              assert.deepEqual(physical.map(room => room.id).sort(), result.rooms.map(room => room.room).sort());
               assert.equal(inspectVillageWorkplaces(cold, [plot], [policy]).length, 1, 'The original desk failed live workplace verification');
               result.reception.liveCoverage = true;
             }

@@ -16,14 +16,11 @@ import { inspectVillageWorkplaces } from '../src/civilization/desert-village-wor
 import { readLodgingPolicy } from '../src/civilization/lodging-policy.mjs';
 import { openOrdinaryDesertProduction } from '../src/civilization/ordinary-desert-production.mjs';
 import { originalRegionalInns } from '../src/civilization/original-regional-inns.mjs';
-import { draftVillagePlacementStorage } from '../src/civilization/placement-save-repair.mjs';
 import { consecutiveVillageRoadStages, openVillagePlacementStage, villagePlacementStageScope } from '../src/civilization/placement-stage.mjs';
 import { describeProceduralSettlement } from '../src/civilization/settlement-identity.mjs';
-import { mountSettlementConstruction } from '../src/civilization/settlement-materializer.mjs';
 import { tradePlacementTransform } from '../src/civilization/trade-materializer.mjs';
 import { verifyPavedVillageConnections } from '../src/civilization/village-connection.mjs';
 import { guestBeds, inspectVillageGuestRooms } from '../src/civilization/village-lodging.mjs';
-import { openM2World, planM2WorldChoice } from '../src/manual-biomes/m2-runtime-bridge.mjs';
 import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { collides } from '../src/voxel.mjs';
 import { inspectSavedVillageStage } from '../tools/civilization/village-plot-replay.mjs';
@@ -66,10 +63,11 @@ assert.ok(inspected.workers.length === 1 && inspected.rooms?.rooms.length === ro
 const turned = tradePlacementTransform(role, plot), at = cell => turned(cell), spot = point => turned(point, 0);
 const centre = ([x, feet, z]) => [x + .5, feet, z + .5];
 const desk = centre(at(role.publicCell)), station = centre(at(role.route.at(-1))), [paid, other] = role.rooms, workerId = scope.site + ':' + role.key + ':innkeeper';
-const beds = role.rooms.flatMap(guestBeds);
+const beds = role.rooms.concat(role.nonGuestRooms ?? []).flatMap(guestBeds);
 const workdayKey = 'mythwrought-civ-' + scope.site + ':' + role.key + '-workday-v1:' + scope.seed;
-const bank = draftVillagePlacementStorage(scope.seed, paved.staged), { world } = openM2World(bank, planM2WorldChoice(String(scope.seed)));
-mountSettlementConstruction(world, bank, { allowCompactPack1: true, includePack3: true });
+// Reopen the signed image through the same construction owner that checked
+// the rooms. Oversized originals must keep their authenticated save fence.
+const world = await inspectSavedVillageStage(paving, world => world, { allowCompactPack1: true });
 const [door] = accepted.mountedEntrances, [dx, dz] = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] }[door.facing];
 const stands = ([x, feet, z]) => !collides(world, x + .5, feet, z + .5) && collides(world, x + .5, feet - .002, z + .5);
 const settle = ([x, feet, z]) => {
@@ -115,6 +113,11 @@ const through = [steps.at(-1), centre(door.at), hall].map(([x, feet, z]) => [x +
 const waiting = [[3, 0], [-3, 0], [0, -3], [2, -2], [-2, -2], [4, 0], [-4, 0]].map(([ax, az]) => [desk[0] + ax, desk[1], desk[2] + az]).find(point => clear(point, desk));
 assert.ok(waiting, 'No clear place to wait near the desk');
 const walkIn = [...steps.slice(0, -1), ...through, ...insideWalk(hall, waiting)], toDesk = insideWalk(waiting, desk), toOther = insideWalk(desk, spot(other.stance)), toPaid = insideWalk(spot(other.stance), spot(paid.stance));
+const excluded = role.nonGuestRooms ?? [];
+const restrictedWalk = excluded.map((room, i) => ({
+  room, stops: insideWalk(spot((excluded[i - 1] ?? paid).stance), spot(room.stance)),
+}));
+const backToGuest = excluded.length && insideWalk(spot(excluded.at(-1).stance), spot(paid.stance));
 const bunks = (paid.extraBeds ?? []).map(bed => ({
   bed: at(bed.bed), out: insideWalk(spot(paid.stance), spot(bed.stance)),
   back: insideWalk(spot(bed.stance), spot(paid.stance)),
@@ -193,12 +196,13 @@ const base = raw => { const value = JSON.parse(raw); return { ...value, edits: [
 async function owners() {
   const receipt = await readOrdinaryPlacementReceipts(page, scope);
   assert.deepEqual(receipt, { placementSha256: sha(placement), pavedStageSha256: sha(paving), plots: [plot] });
-  const { banks, ...live } = await page.evaluate(async ({ seed, road, fixture, beds }) => {
+  const { banks, ...live } = await page.evaluate(async ({ seed, road, fixture, beds, includeConstructionFence }) => {
     const [{ readVillagePlacementSave }, { mountainV8Storage }] = await Promise.all([import('/src/civilization/placement-save-repair.mjs'), import('/src/manual-biomes/mountain-v8-isolated-storage.mjs')]);
     const game = window.__mythwroughtTest;
-    return { banks: readVillagePlacementSave(mountainV8Storage(localStorage), seed, { includePack3: true }), road: road.map(cell => game.block(...cell)),
+    return { banks: readVillagePlacementSave(mountainV8Storage(localStorage), seed, { includePack3: true, includeConstructionFence }), road: road.map(cell => game.block(...cell)),
       desk: game.manual14Block(...fixture) ?? game.pack5Block(...fixture), beds: beds.map(cell => game.pack5Block(...cell)) };
-  }, { seed: scope.seed, road: paved.road.map(row => row.at), fixture: at(role.fixture.at), beds: beds.map(bed => at(bed.bed)) });
+  }, { seed: scope.seed, road: paved.road.map(row => row.at), fixture: at(role.fixture.at), beds: beds.map(bed => at(bed.bed)),
+    includeConstructionFence: Object.hasOwn(paved.staged, 'constructionFence') });
   assert.deepEqual(live.road, paved.road.map(() => 71));
   assert.deepEqual(base(banks.base[0]), base(paved.staged.base[0]));
   for (const owner of Object.keys(paved.staged).filter(owner => owner !== 'base')) assert.deepEqual(banks[owner], paved.staged[owner], 'Changed saved owner ' + owner);
@@ -252,6 +256,21 @@ async function picture(name, point, rows = around(point)) {
   } finally { await page.evaluate(() => window.__mythwroughtTest.stopCivVisualWitness()); }
 }
 const rest = () => page.getByRole('button', { name: 'Rest in rented room', exact: true });
+async function checkExcluded(expectedLedger, afterSave) {
+  const visits = [];
+  for (const { room, stops } of restrictedWalk) {
+    const arrived = await walk(stops);
+    await pose(spot(room.stance), .18);
+    await rest().waitFor({ state: 'hidden', timeout: 5000 });
+    const offered = await rest().isVisible();
+    assert.equal(offered, false);
+    assert.equal(await readOrdinaryServiceLedger(page, scope), expectedLedger);
+    visits.push({ room: room.id, bed: at(room.bed), arrived, offered, ledgerSha256: sha(expectedLedger) });
+  }
+  const returned = await walk(backToGuest);
+  await rest().waitFor({ state: afterSave ? 'hidden' : 'visible', timeout: 10000 });
+  return { visits, returned, paidAvailable: await rest().isVisible() };
+}
 const statusIs = text => wait(text => document.querySelector('#status')?.textContent === text && text, text, 60000);
 const purse = bytes => { const state = JSON.parse(JSON.parse(bytes).state); assert.equal(state.merchantOffer, undefined); return state; };
 const bedside = ([x, y, z]) => [x + .5, y + .6, z + .5];
@@ -283,7 +302,9 @@ try {
   report.counterSha256 = await picture('counter.png', [station[0], station[1] + 1.4, station[2]]);
   await page.getByRole('button', { name: 'Rent a room', exact: true }).tap({ timeout: 30000 });
   const panel = page.getByRole('dialog', { name: role.label });
-  assert.deepEqual(await panel.locator('select option').evaluateAll(options => options.map(option => option.value)), role.rooms.map(room => room.id));
+  const offers = await panel.locator('select option').evaluateAll(options => options.map(option => option.value));
+  assert.deepEqual(offers, role.rooms.map(room => room.id));
+  if (excluded.length) report.offers = offers;
   await panel.getByLabel('Guest room').selectOption(paid.id);
   await panel.getByRole('button', { name: 'Rent room for ' + tariff + ' coins' }).tap();
   await statusIs('Room rented. Rest at your guest bed.');
@@ -295,6 +316,12 @@ try {
   assert.ok(!await rest().isVisible());
   report.wrongRoomRefused = true;
   report.walkedToPaid = await walk(toPaid);
+  if (excluded.length) {
+    await rest().waitFor({ state: 'visible', timeout: 10000 });
+    report.nonGuestBefore = await checkExcluded(booked, false);
+    assert.equal(report.nonGuestBefore.paidAvailable, true);
+    step('the paid guest walked to both non-rentable beds and neither allowed rest');
+  }
   const checkBunks = async available => {
     const visits = [];
     for (const { bed, out, back } of bunks) {
@@ -345,6 +372,10 @@ try {
   assert.equal(await readOrdinaryServiceLedger(page, scope), ledger, 'The offline start recovered a different ledger');
   await stand(spot(paid.stance));
   assert.ok(!await rest().isVisible());
+  if (excluded.length) {
+    report.nonGuestCold = await checkExcluded(ledger, true);
+    assert.equal(report.nonGuestCold.paidAvailable, false);
+  }
   await stand(desk);
   const recovered = await serving();
   report.coldCounterSha256 = await picture('cold-counter.png', [station[0], station[1] + 1.4, station[2]]);

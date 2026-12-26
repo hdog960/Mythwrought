@@ -1,0 +1,65 @@
+{
+  "id": "r1:inn:mountain:large:003",
+  "version": "ba60093a4ea1834518d4585f997277d758c9bb07a87e8f785eaddc752395abf1",
+  "site": "civ:surface-v1:27611:-1:-3",
+  "origin": [
+    -585,
+    13,
+    -1868
+  ],
+  "turns": 0,
+  "manifest": "f2b67d37d3600f74617f68bfc2af2a6fe401ed733edab4412b09e62111ef0ba8",
+  "native": true,
+  "owner": "pending-root-reservation",
+  "revision": 1052,
+  "preflight": true,
+  "browser": "completed",
+  "ready": true,
+  "steps": [
+    {
+      "message": "exact sealed inn, paved street, desk and guest beds opened by the installed game",
+      "seconds": 63.172
+    },
+    {
+      "message": "the guest walked from the paved road through the front door toward the desk",
+      "seconds": 69.275
+    },
+    {
+      "message": "the innkeeper worked a whole shift and rented the east travelers rest for 120 coins",
+      "seconds": 78.897
+    },
+    {
+      "message": "the paid guest walked to both non-rentable beds and neither allowed rest",
+      "seconds": 137.1
+    },
+    {
+      "message": "the guest walked on, was refused in the far east fallwatch bunks, and rested once in the paid room",
+      "seconds": 138.033
+    },
+    {
+      "message": "the normal Settings Save kept the payment, the used stay and the innkeeper",
+      "seconds": 140.282
+    },
+    {
+      "message": "a separate offline start recovered the same innkeeper, payment, used stay, desk, beds and road",
+      "seconds": 187.913
+    }
+  ],
+  "wallSeconds": 187.913,
+  "error": null,
+  "cold": {
+    "originState": "ECONNREFUSED",
+    "ledgerSha256": "2c7d7be9aba3218a5a055df0142148f6ced5b590d5041bca4c55487f71d0bd3c",
+    "workdaySha256": "e6bb99ce15bbe22c388b2b797e30a0d6385036e1e04a78101af28088b2f7d36a",
+    "sameWorker": true,
+    "exactOwners": true,
+    "offline": true,
+    "glError": 0,
+    "contextLost": false
+  },
+  "saved": "World edits verified and saved",
+  "wrongRoomRefused": true,
+  "repeatRefused": true,
+  "admitted": false,
+  "review": "one-site installed job only"
+}
