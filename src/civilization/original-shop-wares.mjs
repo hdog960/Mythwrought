@@ -59,6 +59,16 @@ export const reviewedGeneralStoreWares=Object.freeze([
 const sandhemFinishedRobe = Object.freeze({ id: 'artifice:material:sandhem-finished-robe', name: 'Sandhem Finished Robe', stackMax: 16 });
 export const reviewedTailorWares = Object.freeze([
   Object.freeze({ canonicalId: 'r2:tailor:desert:small:03', policy: 'adventure:ad6:silkshade-workday-v1', item: sandhemFinishedRobe, capacity: 8 }),
+  Object.freeze({ canonicalId: 'r2:tailor:enchanted-forest:small:01', policy: 'adventure:ad6:mossstitch-workday-v1', item: sandhemFinishedRobe, capacity: 8 }),
+  Object.freeze({ canonicalId: 'r2:tailor:desert:medium:03', policy: 'adventure:ad6:mirageweave-workday-v1', item: sandhemFinishedRobe, capacity: 8 }),
+  Object.freeze({ canonicalId: 'r2:tailor:temperate:small:01', policy: 'adventure:ad6:larkspur-workday-v1', item: sandhemFinishedRobe, capacity: 8 }),
+  Object.freeze({ canonicalId: 'r2:tailor:temperate:medium:01', policy: 'adventure:ad6:greenmantle-workday-v1', item: sandhemFinishedRobe, capacity: 8 }),
+  Object.freeze({ canonicalId: 'r2:tailor:enchanted-forest:small:02', policy: 'adventure:ad6:starfern-workday-v1', item: sandhemFinishedRobe, capacity: 8 }),
+]);
+// Ironridge's own tray holds cliff-wool bolts. It sells Switchback's approved Cliff Wool on that stall's finite rule
+// (one lot per completed workday, eight in all) under its own merchant policy.
+export const reviewedWoolTailorWares = Object.freeze([
+  Object.freeze({ canonicalId: 'r2:tailor:mountain:medium:02', policy: 'adventure:ad6:ironridge-workday-v1', item: switchbackCliffWoolWare.item, capacity: 8 }),
 ]);
 // The Four-Winds winter coat is the approved Snow garment. A Snow clothier sells that same item on the same daily supply
 // under its own merchant policy; it stays a tradable item only, with no equip or heat mechanics.
@@ -66,6 +76,9 @@ export const reviewedSnowTailorWares = Object.freeze([
   Object.freeze({ canonicalId: 'r2:tailor:snow:small:03', policy: 'adventure:ad6:winterthread-daily-v1',
     item: fourWindsWares.at(-1).item, capacity: 8, dailyTopUp: true }),
   Object.freeze({ canonicalId: 'r2:tailor:snow:small:02', policy: 'adventure:ad6:froststep-daily-v1', item: fourWindsWares.at(-1).item, capacity: 8, dailyTopUp: true }),
+  Object.freeze({ canonicalId: 'r2:tailor:snow:medium:02', policy: 'adventure:ad6:hailweft-daily-v1', item: fourWindsWares.at(-1).item, capacity: 8, dailyTopUp: true }),
+  // Needlepeak is a Mountain tailor, but its own three displays are authored as wool garments.
+  Object.freeze({ canonicalId: 'r2:tailor:mountain:small:01', policy: 'adventure:ad6:needlepeak-daily-v1', item: fourWindsWares.at(-1).item, capacity: 8, dailyTopUp: true }),
 ]);
 // Ochrefacet's bead strand is the approved small jewelry item. A smaller Desert jeweler sells it on Ochrefacet's exact
 // supply (one strand per completed workday, eight in all) under its own merchant policy.
@@ -115,6 +128,7 @@ export const originalShopWares = Object.freeze([
   ...fourWindsWares,
   ...reviewedGeneralStoreWares,
   ...reviewedTailorWares,
+  ...reviewedWoolTailorWares,
   ...reviewedSnowTailorWares,
   ...reviewedJewelerWares,
   ...villageButcherWares,

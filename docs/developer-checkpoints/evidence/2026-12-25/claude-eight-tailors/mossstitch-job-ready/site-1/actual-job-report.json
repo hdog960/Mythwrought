@@ -1,0 +1,734 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:2131249359:7:9",
+    "seed": 2131249359,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:tailor:enchanted-forest:small:01",
+    "sourceVersion": "a8772bbb05fd0ab01999b02e5c7fe85927f5c1e5264f3d1f761d16b8e28cb5a7",
+    "origin": [
+      5821,
+      11,
+      7354
+    ],
+    "turns": 0
+  },
+  "pairSha256": "562de9dc313df115b1c997011f27155f179039c087a2c2dafb9d317338152566",
+  "manifestSha256": "266c1856dd07cce33421ecb8874fa03ea42eeba00aa8405ce6fc31819c2fb2da",
+  "reportPin": "1cd7df92bcf7beafc9391e5b89d6a773e2aeab494dbeee5814af220365a782ff",
+  "candidateOnly": true,
+  "installed": true,
+  "admitted": false,
+  "errors": [],
+  "steps": [
+    {
+      "message": "exact sealed store, paved street and saved owners opened by the installed game",
+      "seconds": 27.97
+    },
+    {
+      "message": "the whole shop front drew from a standing place outside",
+      "seconds": 31.237
+    },
+    {
+      "message": "the customer walked from the paved road through the door to the counter",
+      "seconds": 42.081
+    },
+    {
+      "message": "the clerk finished a real shift and traded Sandhem Finished Robe: buy 120, sell 80, buy 120",
+      "seconds": 112.411
+    },
+    {
+      "message": "the next finished workday restocked 1, leaving 1 on the shelf",
+      "seconds": 149.72
+    },
+    {
+      "message": "the normal Settings Save kept the paid and restocked records",
+      "seconds": 154.795
+    },
+    {
+      "message": "a separate offline start recovered the same clerk, workday, ledger, fixtures and road",
+      "seconds": 177.596
+    }
+  ],
+  "trades": [
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "d429c938-fc3e-4b19-9db9-355c403cd616",
+        "quoteId": "d429c938-fc3e-4b19-9db9-355c403cd616",
+        "merchantId": "r2:tailor:enchanted-forest:small:01",
+        "itemId": "artifice:material:sandhem-finished-robe",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "quote": "Commerce\nClose\nBuy Sandhem Finished Robe\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "deb8750673e9253eceb5cdd604e3a8e1873fd9fa42cb2c83bc79d48ccc0ae947",
+      "worker": {
+        "id": "civ:surface-v1:2131249359:7:9:mossstitch:tailor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-tailor-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-z8w2j3-1",
+          "position": [
+            5827.508476552965,
+            13,
+            7362.600113676182
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "bb88d4ba-2f44-429c-ad12-35b21af83b93",
+        "quoteId": "bb88d4ba-2f44-429c-ad12-35b21af83b93",
+        "merchantId": "r2:tailor:enchanted-forest:small:01",
+        "itemId": "artifice:material:sandhem-finished-robe",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      },
+      "quote": "Commerce\nClose\nSell Sandhem Finished Robe\nReview offer\n\n80 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "c06b77afa5a929656bc72439808f504b083efc494f52340a1935772371bd325d",
+      "worker": {
+        "id": "civ:surface-v1:2131249359:7:9:mossstitch:tailor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-tailor-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-z8w2j3-1",
+          "position": [
+            5827.508476552965,
+            13,
+            7362.600113676182
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "012c22eb-c4df-47a4-9b2b-4fa2d6841723",
+        "quoteId": "012c22eb-c4df-47a4-9b2b-4fa2d6841723",
+        "merchantId": "r2:tailor:enchanted-forest:small:01",
+        "itemId": "artifice:material:sandhem-finished-robe",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "quote": "Commerce\nClose\nBuy Sandhem Finished Robe\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "222aa208809cab300e7a094d06d0a77078491a13e9651051bf06ff70267c60b0",
+      "worker": {
+        "id": "civ:surface-v1:2131249359:7:9:mossstitch:tailor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-tailor-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-z8w2j3-1",
+          "position": [
+            5827.508476552965,
+            13,
+            7362.600113676182
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    }
+  ],
+  "refills": [
+    {
+      "merchantId": "r2:tailor:enchanted-forest:small:01",
+      "cycle": 2,
+      "priorCycle": 1,
+      "stock": 1,
+      "worker": {
+        "id": "civ:surface-v1:2131249359:7:9:mossstitch:tailor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-tailor-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-z8w2j3-1",
+          "position": [
+            5827.508476552965,
+            13,
+            7362.600113676182
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "ledgerSha256": "ccafe2644993c1dc22fe0a5501c7e5acb8371682b972fe160c3b1ed652eb0809"
+    }
+  ],
+  "held": {
+    "receipt": {
+      "placementSha256": "0813a76c0287bce53b4e5be056bf91cf0f89b7ccd3f1be5edac14588e6a5419d",
+      "pavedStageSha256": "f6de9fc6d314fbb28dce1743d2a7bdb3e29187f045b7b99f60cf982f2afc3057",
+      "plots": [
+        {
+          "canonicalId": "r2:tailor:enchanted-forest:small:01",
+          "sourceVersion": "a8772bbb05fd0ab01999b02e5c7fe85927f5c1e5264f3d1f761d16b8e28cb5a7",
+          "origin": [
+            5821,
+            11,
+            7354
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "physical": [
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          5835,
+          13,
+          7360
+        ],
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 1,
+        "anchor": [
+          5835,
+          13,
+          7360
+        ]
+      },
+      {
+        "at": [
+          5828,
+          13,
+          7362
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 3,
+        "anchor": [
+          5828,
+          13,
+          7362
+        ]
+      },
+      {
+        "at": [
+          5844,
+          13,
+          7370
+        ],
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          5831,
+          13,
+          7379
+        ],
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          5837,
+          13,
+          7382
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          5833,
+          13,
+          7361
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          5833,
+          13,
+          7378
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          5831,
+          13,
+          7357
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 0,
+        "open": true
+      },
+      {
+        "at": [
+          5831,
+          14,
+          7357
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 0,
+        "open": true
+      },
+      {
+        "at": [
+          5832,
+          13,
+          7357
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 0,
+        "open": true
+      },
+      {
+        "at": [
+          5832,
+          14,
+          7357
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 0,
+        "open": true
+      }
+    ],
+    "owners": {
+      "base": "0a986163ef1f359ba5fb32324194fc8c7e4e52c34fac995b27ed78bb770991a5",
+      "profile": "0ceceb03035b442fde68a8ae498e53fd591bd7f15350df4b4c8f13377ed4b6bd",
+      "pack2": "bb605337d71fcbe02af53591ff3f84427fcdba1d4c9ca5192659dc31a9694ebd",
+      "manual14": "b2855f1646dc50052ec5a3086a77f3cd39a0a98c91013aa8d7ee696b7f532604",
+      "pack5": "ebfa9fea6f7aa4f555e2cb141faf67ac3f341de1ae354a26bb5088c45143b4fe",
+      "pack3": "028b94b85c1cd895aee2d1ade1c6f34a65c50c89980daf4aaeda73e75c869b9a"
+    }
+  },
+  "storageWarm": [],
+  "frontage": {
+    "candidate": {
+      "at": [
+        5829,
+        10,
+        7345
+      ],
+      "clear": 8,
+      "score": 792
+    },
+    "target": [
+      5831.5,
+      14.8,
+      7357.5
+    ],
+    "required": [
+      "364,459",
+      "364,460",
+      "365,459",
+      "365,460"
+    ],
+    "witness": {
+      "frame": 57,
+      "missing": [],
+      "pending": [],
+      "faults": [],
+      "pose": {
+        "x": 5829.5,
+        "z": 7345.5,
+        "feet": 10.000996249999998,
+        "yaw": 0.16514867741462683,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "pack5Pending": 0,
+      "ready": true,
+      "n": 4,
+      "reason": "capture-for-review",
+      "drawnInView": 4
+    },
+    "sha256": "cb29bfab435e02c50596b6938949a6d0ecd41879598d2e933648668b575f5a1d"
+  },
+  "walkedIn": 16,
+  "warm": {
+    "startedMs": 1798243011978,
+    "workers": [
+      {
+        "p": {
+          "x": 5829.491656020732,
+          "z": 7362.49640532065,
+          "feet": 13.000950059604646,
+          "yaw": -1.491337098214823,
+          "seed": 2131249359,
+          "creative": false,
+          "onGround": true
+        },
+        "w": {
+          "id": "civ:surface-v1:2131249359:7:9:mossstitch:tailor",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-tailor-counter",
+          "restored": false,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-z8w2j3-1",
+            "position": [
+              5827.508476552965,
+              13,
+              7362.600113676182
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        }
+      }
+    ],
+    "ledgerSha256": "ccafe2644993c1dc22fe0a5501c7e5acb8371682b972fe160c3b1ed652eb0809",
+    "workdaySha256": [
+      "b0b9dba76253bb6c51fa393db91cf31c0ee3b5848d8d7070bec5411362963067"
+    ],
+    "closedMs": 1798243166251
+  },
+  "pictures": {
+    "counter.png": {
+      "frame": 1280,
+      "missing": [],
+      "pending": [],
+      "faults": [],
+      "pose": {
+        "x": 5829.491656020732,
+        "z": 7362.49640532065,
+        "feet": 13.000950059604646,
+        "yaw": -1.5689914591827734,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "pack5Pending": 0,
+      "ready": true,
+      "n": 4,
+      "reason": "capture-for-review",
+      "drawnInView": 4
+    },
+    "cold-counter.png": {
+      "frame": 223,
+      "missing": [],
+      "pending": [],
+      "faults": [],
+      "pose": {
+        "x": 5829.5,
+        "z": 7362.5,
+        "feet": 13.000996249999998,
+        "yaw": -1.5707963267948966,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "pack5Pending": 0,
+      "ready": true,
+      "n": 4,
+      "reason": "capture-for-review",
+      "drawnInView": 4
+    }
+  },
+  "counterSha256": "1d6ba075f520a26a9721e3bf42684e73aaecd132263dc8f1de80e3e5993a17f5",
+  "restockMovement": {
+    "walk": {
+      "completed": [
+        {
+          "point": [
+            5830.5,
+            13,
+            7362.5
+          ],
+          "reached": {
+            "x": 5830.470067077059,
+            "z": 7362.499893291117,
+            "feet": 13.000950059604646,
+            "yaw": 1.5672314082766208,
+            "seed": 2131249359,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            5831.5,
+            13,
+            7362.5
+          ],
+          "reached": {
+            "x": 5831.361361588825,
+            "z": 7362.500255753779,
+            "feet": 13.000950059604646,
+            "yaw": 1.57214900356577,
+            "seed": 2131249359,
+            "creative": false,
+            "onGround": true
+          }
+        }
+      ]
+    },
+    "off": {
+      "p": {
+        "x": 5831.364649878447,
+        "z": 7362.500252471393,
+        "feet": 13.000950059604646,
+        "yaw": 1.57214900356577,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:2131249359:7:9:mossstitch:tailor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-tailor-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-z8w2j3-1",
+          "position": [
+            5844.161616277757,
+            13,
+            7371.499999995694
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "available": false
+    },
+    "back": {
+      "completed": [
+        {
+          "point": [
+            5830.5,
+            13,
+            7362.5
+          ],
+          "reached": {
+            "x": 5830.533870361333,
+            "z": 7362.500009889895,
+            "feet": 13.000950059604646,
+            "yaw": -1.571088319414353,
+            "seed": 2131249359,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            5829.5,
+            13,
+            7362.5
+          ],
+          "reached": {
+            "x": 5829.494936647919,
+            "z": 7362.499999956787,
+            "feet": 13.000950059604646,
+            "yaw": -1.570804820338702,
+            "seed": 2131249359,
+            "creative": false,
+            "onGround": true
+          }
+        }
+      ]
+    }
+  },
+  "saved": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "cold": {
+    "startedMs": 1798243166531,
+    "fromServiceWorker": true,
+    "workers": [
+      {
+        "p": {
+          "x": 5829.5,
+          "z": 7362.5,
+          "feet": 13.000996249999998,
+          "yaw": 3.141592653589793,
+          "seed": 2131249359,
+          "creative": false,
+          "onGround": true
+        },
+        "w": {
+          "id": "civ:surface-v1:2131249359:7:9:mossstitch:tailor",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-tailor-counter",
+          "restored": true,
+          "completedCycles": 2,
+          "actor": {
+            "id": "mob-z8w2j3-b",
+            "position": [
+              5827.508476552965,
+              13,
+              7362.600113676182
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        }
+      }
+    ],
+    "ledgerSha256": "ccafe2644993c1dc22fe0a5501c7e5acb8371682b972fe160c3b1ed652eb0809",
+    "workdaySha256": [
+      "b0b9dba76253bb6c51fa393db91cf31c0ee3b5848d8d7070bec5411362963067"
+    ],
+    "glError": 0,
+    "contextLost": false
+  },
+  "storageCold": [],
+  "coldCounterSha256": "6e38c61c0a4382ead611518f57a150c95f1e688ade5cceee128b6bfdad5d6f2f",
+  "verified": true,
+  "jobReady": true,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:38625",
+    "profileAbsentMs": 1798243011647,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "0f43185ebcb56490edb87268216603bbe15a5410af28146244b759fc8d801906",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798243011978,
+        "requests": [
+          {
+            "requestId": "53CC878A9D6C1E5DBE528E6A83D8A3C7",
+            "method": "GET",
+            "url": "http://127.0.0.1:38625/preboot",
+            "ms": 1798243012005
+          },
+          {
+            "requestId": "9BF716791D97F078E1F9AA8C88B8E5FD",
+            "method": "GET",
+            "url": "http://127.0.0.1:38625/?alpha-preview",
+            "ms": 1798243027983
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "53CC878A9D6C1E5DBE528E6A83D8A3C7",
+            "url": "http://127.0.0.1:38625/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798243012020
+          },
+          {
+            "requestId": "9BF716791D97F078E1F9AA8C88B8E5FD",
+            "url": "http://127.0.0.1:38625/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798243027989
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:38625/preboot",
+            "ms": 1798243012031
+          },
+          {
+            "url": "http://127.0.0.1:38625/?alpha-preview",
+            "ms": 1798243027996
+          }
+        ],
+        "closedMs": 1798243166250,
+        "sessions": [
+          {
+            "name": "Session_13442716614259903",
+            "bytes": 16011,
+            "sha256": "9aee5b5c1a7526cd6184d94599e4d252bbdb4749664660f1e646096b522094c3",
+            "createdMs": 1798243014258.824,
+            "modifiedMs": 1798243166158.7874,
+            "visits": [
+              "http://127.0.0.1:38625/preboot",
+              "http://127.0.0.1:38625/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798243166531,
+        "requests": [
+          {
+            "requestId": "BDB56A7FDAA98C81D56A2BB4C9D04D5B",
+            "method": "GET",
+            "url": "http://127.0.0.1:38625/?alpha-preview",
+            "ms": 1798243166547
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "BDB56A7FDAA98C81D56A2BB4C9D04D5B",
+            "url": "http://127.0.0.1:38625/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798243166568
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:38625/?alpha-preview",
+            "ms": 1798243166580
+          }
+        ],
+        "closedMs": 1798243189045,
+        "sessions": [
+          {
+            "name": "Session_13442716614259903",
+            "bytes": 16011,
+            "sha256": "9aee5b5c1a7526cd6184d94599e4d252bbdb4749664660f1e646096b522094c3",
+            "createdMs": 1798243014258.824,
+            "modifiedMs": 1798243166158.7874,
+            "visits": [
+              "http://127.0.0.1:38625/preboot",
+              "http://127.0.0.1:38625/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442716768865343",
+            "bytes": 14303,
+            "sha256": "01af32f7191df1bd93758e05fba7b6bffe43765a47f4fe3f38b07fa10c5146e3",
+            "createdMs": 1798243168862.7876,
+            "modifiedMs": 1798243188958.7883,
+            "visits": [
+              "http://127.0.0.1:38625/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "c135dc8e74e48791ab13ef3bcd4c4531c8ed6bfd87d7fa6cc47092fe81641f56"
+      }
+    ]
+  },
+  "wallSeconds": 177.596
+}
