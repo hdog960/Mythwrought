@@ -1,0 +1,22 @@
+TREE = development e30d4a143 (or newer) plus village-butchers-3-patch.txt. BUILDER = frozen Builder adcdef7351e4c18a0129c50624cad4f7889e828b.
+
+Check all five jobs again from this folder only (writes nothing):
+  node tools/verify-jobs.mjs TREE
+  It calls verifyReviewedGeneralStoreJob from tools/civilization/reviewed-general-store.mjs, checks every pin in each receipt, and
+  confirms that a ledger with one changed price is refused. Output from my run: verify-result.jsonl
+
+How they were made, all with repository tools:
+  Survey   node tools/civilization/audit-original-city-service-terrain.mjs BUILDER OUT.json SEED mythwrought-world-ascension-v120 RX,RZ ID
+             --village-general-store-bank=BANK.json --terrain-reach=112 --turn=0 --capture-public-approach-course
+             (Orchard also --terrain-center=1137,1278 and Oakharvest --terrain-center=1125,374)
+  Build    node tools/civilization/prepare-general-store-candidate.mjs BUILDER NEW_DIR NATIVE_REPORT... in a detached copy, one build,
+             seal 35b170fb60d8b8d0f5eac6a7e1ea0b818d29a02794ff6ba2162357b9a7561ca6
+  Job      node tests/civ-reviewed-general-store-browser.mjs SEAL PAIR NATIVE_REPORT NEW_DIR (unchanged; copy in each folder)
+             Linux Chrome, software graphics, 932x520
+
+build-source.patch is the exact source of that build on e30d4a143. It has one extra row and ware entry, Cragpantry
+(r2:butcher:mountain:medium:03). That job has not passed yet, so the delivered patch leaves both lines out.
+Under src and tools, everything else is identical.
+
+Folder names follow the pool reader: private-manifest.json, original-source.json, site-1/native-pair.json, site-1/actual-job-report.json.
+briarshade/original-source.json hashes to its pinned payload (b3cc0a4c...), because that original's version also covers compiled cells.
