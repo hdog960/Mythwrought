@@ -1,0 +1,1338 @@
+{
+  "neutral": {
+    "seat": [
+      379,
+      11,
+      -2796
+    ],
+    "distances": [
+      8.485281374238571,
+      9.433981132056603,
+      5.478651750202781,
+      7.905694150420949
+    ]
+  },
+  "scope": {
+    "site": "civ:surface-v1:27070:0:-4",
+    "seed": 27070,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:market-square:mountain:small:01",
+    "sourceVersion": "596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a",
+    "origin": [
+      367,
+      9,
+      -2808
+    ],
+    "turns": 0
+  },
+  "pairSha256": "be1a9a973af825c8ddfb9d9d05688552132b559e421d06558897ea7cc838126c",
+  "manifestSha256": "515cc0c7c8b1f631801f17ae5dc34b915b8113b3042762679f538b7f216951cf",
+  "candidateOnly": true,
+  "installed": true,
+  "admitted": false,
+  "errors": [],
+  "steps": [
+    {
+      "message": "exact sealed native market and physical paved street recovered",
+      "seconds": 24.1719444
+    },
+    {
+      "message": "all four exact worker identities registered",
+      "seconds": 25.743331400000002
+    },
+    {
+      "message": "Stone Grit actual worker shift, buy120 sell80 buy120 verified; one unit consumed for next real day",
+      "seconds": 45.3535173
+    },
+    {
+      "message": "Stone Grit actual worker shift, buy120 sell80 buy120 verified; one unit consumed for next real day",
+      "seconds": 47.5828423
+    },
+    {
+      "message": "Cliff Ore actual worker shift, buy120 sell80 buy120 verified; one unit consumed for next real day",
+      "seconds": 58.443983100000004
+    },
+    {
+      "message": "Cliff Ore actual worker shift, buy120 sell80 buy120 verified; one unit consumed for next real day",
+      "seconds": 60.53332700000001
+    },
+    {
+      "message": "Stone Grit actual later finished workday added exactly one per completed cycle, cap8",
+      "seconds": 61.182008800000006
+    },
+    {
+      "message": "Stone Grit actual later finished workday added exactly one per completed cycle, cap8",
+      "seconds": 62.0702293
+    },
+    {
+      "message": "Cliff Ore actual later finished workday added exactly one per completed cycle, cap8",
+      "seconds": 71.4869502
+    },
+    {
+      "message": "Cliff Ore actual later finished workday added exactly one per completed cycle, cap8",
+      "seconds": 72.8675279
+    },
+    {
+      "message": "normal Settings Save and four actual paid/restocked ledgers persisted",
+      "seconds": 73.65362049999999
+    },
+    {
+      "message": "independent stopped-origin offline four exact workers and paid ledger recovered",
+      "seconds": 86.9784031
+    }
+  ],
+  "trades": [
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "ac8dccc2-35f3-4b14-9a07-0c0b97b47564",
+        "quoteId": "ac8dccc2-35f3-4b14-9a07-0c0b97b47564",
+        "merchantId": "r2:market-square:mountain:small:01/stall/stone-stall-west",
+        "itemId": "artifice:material:stone-grit",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "quote": "Commerce\nClose\nBuy Stone Grit\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "a56497b179d28786ef9d00a2e3e4257d72dff981ab5e41e078565fbf2a6c1fe4",
+      "worker": {
+        "id": "civ:surface-v1:27070:0:-4:switchback-stone-market-stone-stall-west-counter:market-vendor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-stone-stall-west-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-kvy-1",
+          "position": [
+            371.53415303070415,
+            11,
+            -2801.5859390786377
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "24932ff8-0494-4878-a52c-2749356648bf",
+        "quoteId": "24932ff8-0494-4878-a52c-2749356648bf",
+        "merchantId": "r2:market-square:mountain:small:01/stall/stone-stall-west",
+        "itemId": "artifice:material:stone-grit",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      },
+      "quote": "Commerce\nClose\nSell Stone Grit\nReview offer\n\n80 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "312d4bcc72fbf0d41d26b9afc4cc8b676fe98ee75a8720ddcb58af91137c290a",
+      "worker": {
+        "id": "civ:surface-v1:27070:0:-4:switchback-stone-market-stone-stall-west-counter:market-vendor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-stone-stall-west-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-kvy-1",
+          "position": [
+            371.53415303070415,
+            11,
+            -2801.5859390786377
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "4fc327c7-47de-4da9-8ad3-24503fb3fe97",
+        "quoteId": "4fc327c7-47de-4da9-8ad3-24503fb3fe97",
+        "merchantId": "r2:market-square:mountain:small:01/stall/stone-stall-west",
+        "itemId": "artifice:material:stone-grit",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "quote": "Commerce\nClose\nBuy Stone Grit\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "1880b42ee39fdf49c1b4ae448264dd1af15f625f7aea5c9380e2ce4f052f405f",
+      "worker": {
+        "id": "civ:surface-v1:27070:0:-4:switchback-stone-market-stone-stall-west-counter:market-vendor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-stone-stall-west-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-kvy-1",
+          "position": [
+            371.53415303070415,
+            11,
+            -2801.5859390786377
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "59cf1301-c64e-4448-a01d-8720a7ef0654",
+        "quoteId": "59cf1301-c64e-4448-a01d-8720a7ef0654",
+        "merchantId": "r2:market-square:mountain:small:01/stall/stone-stall-east",
+        "itemId": "artifice:material:stone-grit",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "quote": "Commerce\nClose\nBuy Stone Grit\nReview offer\nSell Stone Grit\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "2969d2268b0b09404feaee4aa0efade743395030919ae7c002a2502ccc5c68db",
+      "worker": {
+        "id": "civ:surface-v1:27070:0:-4:switchback-stone-market-stone-stall-east-counter:market-vendor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-stone-stall-east-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-kvy-2",
+          "position": [
+            387.53415303070415,
+            11,
+            -2800.5859390786377
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "7ecfe5a2-bad5-4912-a243-4cb5f9fe5f72",
+        "quoteId": "7ecfe5a2-bad5-4912-a243-4cb5f9fe5f72",
+        "merchantId": "r2:market-square:mountain:small:01/stall/stone-stall-east",
+        "itemId": "artifice:material:stone-grit",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      },
+      "quote": "Commerce\nClose\nSell Stone Grit\nReview offer\n\n80 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "15ecf248050d66d24ad26267b03474d5904e17a80cf40bb2456a89a7484b035f",
+      "worker": {
+        "id": "civ:surface-v1:27070:0:-4:switchback-stone-market-stone-stall-east-counter:market-vendor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-stone-stall-east-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-kvy-2",
+          "position": [
+            387.53415303070415,
+            11,
+            -2800.5859390786377
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "3ee65dfe-0c0d-41d4-a364-50fbbf386245",
+        "quoteId": "3ee65dfe-0c0d-41d4-a364-50fbbf386245",
+        "merchantId": "r2:market-square:mountain:small:01/stall/stone-stall-east",
+        "itemId": "artifice:material:stone-grit",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "quote": "Commerce\nClose\nBuy Stone Grit\nReview offer\nSell Stone Grit\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "ab35a2835bc091992c6e1d0e84afc51b862db0a281c2c6cdc81e401391a69e0c",
+      "worker": {
+        "id": "civ:surface-v1:27070:0:-4:switchback-stone-market-stone-stall-east-counter:market-vendor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-stone-stall-east-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-kvy-2",
+          "position": [
+            387.53415303070415,
+            11,
+            -2800.5859390786377
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "996dbb84-7746-4ae5-8eb6-27ec7fd60f73",
+        "quoteId": "996dbb84-7746-4ae5-8eb6-27ec7fd60f73",
+        "merchantId": "r2:market-square:mountain:small:01/stall/ore-stall-west",
+        "itemId": "artifice:material:cliff-ore",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "quote": "Commerce\nClose\nBuy Cliff Ore\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "ad53ba8e2fa3c83d8d249e5a0aa230568c9f3f25c1734fb556ea86d1cea7dad8",
+      "worker": {
+        "id": "civ:surface-v1:27070:0:-4:switchback-stone-market-ore-stall-west-counter:market-vendor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-ore-stall-west-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-kvy-3",
+          "position": [
+            372.53415303075644,
+            11,
+            -2792.585939079474
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "83a4fd7b-e704-4961-bd8b-5b928b9773b6",
+        "quoteId": "83a4fd7b-e704-4961-bd8b-5b928b9773b6",
+        "merchantId": "r2:market-square:mountain:small:01/stall/ore-stall-west",
+        "itemId": "artifice:material:cliff-ore",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      },
+      "quote": "Commerce\nClose\nBuy Cliff Ore\nReview offer\nSell Cliff Ore\nReview offer\n\n80 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "ab6807718d94acb09a9becb5be0bd0b33d4584bf437d04e48fac484350188f2e",
+      "worker": {
+        "id": "civ:surface-v1:27070:0:-4:switchback-stone-market-ore-stall-west-counter:market-vendor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-ore-stall-west-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-kvy-3",
+          "position": [
+            372.53415303075644,
+            11,
+            -2792.585939079474
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "ffba9436-0167-4a5f-8455-791bb6befd95",
+        "quoteId": "ffba9436-0167-4a5f-8455-791bb6befd95",
+        "merchantId": "r2:market-square:mountain:small:01/stall/ore-stall-west",
+        "itemId": "artifice:material:cliff-ore",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "quote": "Commerce\nClose\nBuy Cliff Ore\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "9be1d0b74984bdffdaa39f983a9331a7f7b98982737905113acbf10da73b2cb9",
+      "worker": {
+        "id": "civ:surface-v1:27070:0:-4:switchback-stone-market-ore-stall-west-counter:market-vendor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-ore-stall-west-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-kvy-3",
+          "position": [
+            372.53415303075644,
+            11,
+            -2792.585939079474
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "8eb1e11b-6ede-4d1a-a3eb-87f935592abb",
+        "quoteId": "8eb1e11b-6ede-4d1a-a3eb-87f935592abb",
+        "merchantId": "r2:market-square:mountain:small:01/stall/ore-stall-east",
+        "itemId": "artifice:material:cliff-ore",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "quote": "Commerce\nClose\nBuy Cliff Ore\nReview offer\nSell Cliff Ore\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "f8a9adb701aebaf8a7d5407086f4d110e42e507c795c9d53dcd95c6cfb9f340a",
+      "worker": {
+        "id": "civ:surface-v1:27070:0:-4:switchback-stone-market-ore-stall-east-counter:market-vendor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-ore-stall-east-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-kvy-4",
+          "position": [
+            386.53415303075644,
+            11,
+            -2791.585939079474
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "1e548605-dd3d-471b-9d0b-39d2dfb78531",
+        "quoteId": "1e548605-dd3d-471b-9d0b-39d2dfb78531",
+        "merchantId": "r2:market-square:mountain:small:01/stall/ore-stall-east",
+        "itemId": "artifice:material:cliff-ore",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      },
+      "quote": "Commerce\nClose\nBuy Cliff Ore\nReview offer\nSell Cliff Ore\nReview offer\n\n80 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "565d56f59121f63374b724c935dfdea9a04d0f815486d46f9854c696f068c74b",
+      "worker": {
+        "id": "civ:surface-v1:27070:0:-4:switchback-stone-market-ore-stall-east-counter:market-vendor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-ore-stall-east-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-kvy-4",
+          "position": [
+            386.53415303075644,
+            11,
+            -2791.585939079474
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "d40bba9b-088a-4e24-b956-9f0a05b8c0f0",
+        "quoteId": "d40bba9b-088a-4e24-b956-9f0a05b8c0f0",
+        "merchantId": "r2:market-square:mountain:small:01/stall/ore-stall-east",
+        "itemId": "artifice:material:cliff-ore",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "quote": "Commerce\nClose\nBuy Cliff Ore\nReview offer\nSell Cliff Ore\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "47e16add28d0be2afb78fde1698b28b16aafddcecabb8bc2797778da525dc238",
+      "worker": {
+        "id": "civ:surface-v1:27070:0:-4:switchback-stone-market-ore-stall-east-counter:market-vendor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-ore-stall-east-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-kvy-4",
+          "position": [
+            386.53415303075644,
+            11,
+            -2791.585939079474
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    }
+  ],
+  "refills": [
+    {
+      "merchantId": "r2:market-square:mountain:small:01/stall/stone-stall-west",
+      "cycle": 2,
+      "priorCycle": 1,
+      "priorStock": 0,
+      "stock": 1,
+      "worker": {
+        "id": "civ:surface-v1:27070:0:-4:switchback-stone-market-stone-stall-west-counter:market-vendor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-stone-stall-west-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-kvy-1",
+          "position": [
+            371.53415303075644,
+            11,
+            -2801.585939079474
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "ledgerSha256": "5499195854e68e1e5836fa5ad532de57a2a7dd3ddf476b3de86586e5fe9e308b"
+    },
+    {
+      "merchantId": "r2:market-square:mountain:small:01/stall/stone-stall-east",
+      "cycle": 2,
+      "priorCycle": 1,
+      "priorStock": 0,
+      "stock": 1,
+      "worker": {
+        "id": "civ:surface-v1:27070:0:-4:switchback-stone-market-stone-stall-east-counter:market-vendor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-stone-stall-east-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-kvy-2",
+          "position": [
+            387.53415303075644,
+            11,
+            -2800.585939079474
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "ledgerSha256": "949cc3272ccf0207fa818678ca81ecf52583743f83c3b24dbad02d9230220ec4"
+    },
+    {
+      "merchantId": "r2:market-square:mountain:small:01/stall/ore-stall-west",
+      "cycle": 3,
+      "priorCycle": 2,
+      "priorStock": 1,
+      "stock": 2,
+      "worker": {
+        "id": "civ:surface-v1:27070:0:-4:switchback-stone-market-ore-stall-west-counter:market-vendor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-ore-stall-west-counter",
+        "restored": false,
+        "completedCycles": 3,
+        "actor": {
+          "id": "mob-kvy-3",
+          "position": [
+            372.53415303075644,
+            11,
+            -2792.585939079474
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "ledgerSha256": "690db2dbae3abeec8e547fb2e6e384de8afdd1560c26a92ea3314d2d776c6936"
+    },
+    {
+      "merchantId": "r2:market-square:mountain:small:01/stall/ore-stall-east",
+      "cycle": 3,
+      "priorCycle": 2,
+      "priorStock": 1,
+      "stock": 2,
+      "worker": {
+        "id": "civ:surface-v1:27070:0:-4:switchback-stone-market-ore-stall-east-counter:market-vendor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-ore-stall-east-counter",
+        "restored": false,
+        "completedCycles": 3,
+        "actor": {
+          "id": "mob-kvy-4",
+          "position": [
+            386.53415303075644,
+            11,
+            -2791.585939079474
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "ledgerSha256": "4c0712873205603534fc25eaaaeeb933148f2b415bfa35d96d12751dc96dccd0"
+    }
+  ],
+  "nativeVerified": true,
+  "activation": {
+    "ok": true,
+    "release": "20261226-private-pixel-switchback-market-1091",
+    "count": 2021,
+    "pins": {
+      "./": "0420cd990ef910d5f34d0249fc6f698c82922d983ab53933e83cf7ae9bc28381",
+      "./index.html": "0420cd990ef910d5f34d0249fc6f698c82922d983ab53933e83cf7ae9bc28381",
+      "./src/main.mjs": "7a15c952896150b2272e717b6eb374c320ac82b7b8c6879ce9fa8ae0f95a2d4f",
+      "./src/civilization/original-mountain-market-workday.mjs": "415d24089751ec5f19aa3b04e44832bf2116363baa7e72cdd91a7e4360097c5c",
+      "./src/civilization/switchback-market-awning-support.mjs": "636a194c4f64ccc69299327bd3eb06325751937c4fb8d9f219ecdc8873ac7f2a"
+    }
+  },
+  "held": {
+    "receipt": {
+      "placementSha256": "abba3cf3dd51f4caaf9cebc9da8b3a70b3478c7649608a67eb3694ae9b1fc4d2",
+      "pavedStageSha256": "cc304207dc97442346a1b10f6fa738d82e23de668a1717b4bab64f5b61af44b7",
+      "plots": [
+        {
+          "canonicalId": "r2:market-square:mountain:small:01",
+          "sourceVersion": "596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a",
+          "origin": [
+            367,
+            9,
+            -2808
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "physical": [
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          371,
+          11,
+          -2801
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 2,
+        "anchor": [
+          371,
+          11,
+          -2801
+        ]
+      },
+      {
+        "at": [
+          370,
+          11,
+          -2802
+        ],
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 2,
+        "anchor": [
+          370,
+          11,
+          -2802
+        ]
+      },
+      {
+        "at": [
+          372,
+          11,
+          -2802
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          370,
+          11,
+          -2801
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 1,
+        "anchor": [
+          370,
+          11,
+          -2801
+        ]
+      },
+      {
+        "at": [
+          372,
+          11,
+          -2801
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 3,
+        "anchor": [
+          372,
+          11,
+          -2801
+        ]
+      },
+      {
+        "at": [
+          387,
+          11,
+          -2800
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 2,
+        "anchor": [
+          387,
+          11,
+          -2800
+        ]
+      },
+      {
+        "at": [
+          386,
+          11,
+          -2801
+        ],
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 2,
+        "anchor": [
+          386,
+          11,
+          -2801
+        ]
+      },
+      {
+        "at": [
+          388,
+          11,
+          -2801
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          386,
+          11,
+          -2800
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 1,
+        "anchor": [
+          386,
+          11,
+          -2800
+        ]
+      },
+      {
+        "at": [
+          388,
+          11,
+          -2800
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 3,
+        "anchor": [
+          388,
+          11,
+          -2800
+        ]
+      },
+      {
+        "at": [
+          372,
+          11,
+          -2792
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 2,
+        "anchor": [
+          372,
+          11,
+          -2792
+        ]
+      },
+      {
+        "at": [
+          371,
+          11,
+          -2793
+        ],
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 2,
+        "anchor": [
+          371,
+          11,
+          -2793
+        ]
+      },
+      {
+        "at": [
+          373,
+          11,
+          -2793
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          371,
+          11,
+          -2792
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 1,
+        "anchor": [
+          371,
+          11,
+          -2792
+        ]
+      },
+      {
+        "at": [
+          373,
+          11,
+          -2792
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 3,
+        "anchor": [
+          373,
+          11,
+          -2792
+        ]
+      },
+      {
+        "at": [
+          386,
+          11,
+          -2791
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 2,
+        "anchor": [
+          386,
+          11,
+          -2791
+        ]
+      },
+      {
+        "at": [
+          385,
+          11,
+          -2792
+        ],
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 2,
+        "anchor": [
+          385,
+          11,
+          -2792
+        ]
+      },
+      {
+        "at": [
+          387,
+          11,
+          -2792
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          385,
+          11,
+          -2791
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 1,
+        "anchor": [
+          385,
+          11,
+          -2791
+        ]
+      },
+      {
+        "at": [
+          387,
+          11,
+          -2791
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 3,
+        "anchor": [
+          387,
+          11,
+          -2791
+        ]
+      }
+    ],
+    "owners": {
+      "base": "4b2cadc470de720007479595df5c5047aa83fb63cb79955cb6b063faaac18945",
+      "profile": "af0d87b37c458c298a21b5de44c94ed3acb662045179c907ae25b81464ecd3b3",
+      "pack2": "a859882256aadf4bb6b17df08472f2056471cec5a90a490c8364872b1c3ae24c",
+      "manual14": "8131b77fc3ff960071a67bdef2d4952230d3047e53f2c360291542a5e483b6a1",
+      "pack5": "7940d7e9284abbde1776846e94aa427c0667c0c58c0b44330a24ba9a83320ea0",
+      "pack3": "3891873405ca1541b6b718006b26133ab9645bb9a7f8ded1b9c6f8a616e3a566"
+    }
+  },
+  "frontage": {
+    "paver": [
+      379,
+      11,
+      -2818
+    ],
+    "camera": {
+      "x": 379.5,
+      "z": -2817.5,
+      "feet": 10.931763431333328,
+      "yaw": 0,
+      "seed": 27070,
+      "creative": false,
+      "onGround": true
+    },
+    "sha256": "edf2b6422e9fdf1b44c1dc949c654b79fe8288777c589c207db6fc16706a69ef"
+  },
+  "warm": {
+    "startedMs": 1798323599185,
+    "workers": [
+      {
+        "p": {
+          "x": 371.5,
+          "z": -2802.5,
+          "feet": 11.001535642,
+          "yaw": 0,
+          "seed": 27070,
+          "creative": false,
+          "onGround": true
+        },
+        "w": {
+          "id": "civ:surface-v1:27070:0:-4:switchback-stone-market-stone-stall-west-counter:market-vendor",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-stone-stall-west-counter",
+          "restored": false,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-kvy-1",
+            "position": [
+              371.53415303070415,
+              11,
+              -2801.5859390786377
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "available": true
+      },
+      {
+        "p": {
+          "x": 387.5,
+          "z": -2801.5,
+          "feet": 11.001535642000002,
+          "yaw": 0,
+          "seed": 27070,
+          "creative": false,
+          "onGround": true
+        },
+        "w": {
+          "id": "civ:surface-v1:27070:0:-4:switchback-stone-market-stone-stall-east-counter:market-vendor",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-stone-stall-east-counter",
+          "restored": false,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-kvy-2",
+            "position": [
+              387.53415303070415,
+              11,
+              -2800.5859390786377
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "available": true
+      },
+      {
+        "p": {
+          "x": 372.5,
+          "z": -2793.5,
+          "feet": 11.001898536,
+          "yaw": 0,
+          "seed": 27070,
+          "creative": false,
+          "onGround": true
+        },
+        "w": {
+          "id": "civ:surface-v1:27070:0:-4:switchback-stone-market-ore-stall-west-counter:market-vendor",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-ore-stall-west-counter",
+          "restored": false,
+          "completedCycles": 2,
+          "actor": {
+            "id": "mob-kvy-3",
+            "position": [
+              372.53415303075644,
+              11,
+              -2792.585939079474
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "available": true
+      },
+      {
+        "p": {
+          "x": 386.5,
+          "z": -2792.5,
+          "feet": 11.001601743,
+          "yaw": 0,
+          "seed": 27070,
+          "creative": false,
+          "onGround": true
+        },
+        "w": {
+          "id": "civ:surface-v1:27070:0:-4:switchback-stone-market-ore-stall-east-counter:market-vendor",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-ore-stall-east-counter",
+          "restored": false,
+          "completedCycles": 2,
+          "actor": {
+            "id": "mob-kvy-4",
+            "position": [
+              386.53415303075644,
+              11,
+              -2791.585939079474
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "health": 91,
+        "status": "Move, look, mine and place · ☰ for help",
+        "available": true
+      }
+    ],
+    "ledgerSha256": "4c0712873205603534fc25eaaaeeb933148f2b415bfa35d96d12751dc96dccd0",
+    "workdaySha256": [
+      "3f841c6cb80e7ec096b94f3a70a7d7806c0f19f1726e51b522927a789a0b6799",
+      "67ffa58e3dfdb8ed50f3f325f4c1e7cb82c62a73201c032201ae6041554ec227",
+      "d9568d60e6a896dc56e88a5f976eb27d08652daa6fc873588c220dc3e66d0e79",
+      "34f1f204dd7f638209ede2c1720c158e760d48b52c0fc6e8878ceb46377a6638"
+    ],
+    "closedMs": 1798323673077
+  },
+  "saved": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "cold": {
+    "startedMs": 1798323673092,
+    "fromServiceWorker": true,
+    "workers": [
+      {
+        "p": {
+          "x": 379.5,
+          "z": -2795.5,
+          "feet": 11.001667549999999,
+          "yaw": 3.141592653589793,
+          "seed": 27070,
+          "creative": false,
+          "onGround": true
+        },
+        "w": {
+          "id": "civ:surface-v1:27070:0:-4:switchback-stone-market-stone-stall-west-counter:market-vendor",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-stone-stall-west-counter",
+          "restored": true,
+          "completedCycles": 3,
+          "actor": {
+            "id": "mob-kvy-e",
+            "position": [
+              371.53415303075644,
+              11,
+              -2801.585939079474
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "available": false
+      },
+      {
+        "p": {
+          "x": 379.5,
+          "z": -2795.5,
+          "feet": 11.001898388999999,
+          "yaw": 3.141592653589793,
+          "seed": 27070,
+          "creative": false,
+          "onGround": true
+        },
+        "w": {
+          "id": "civ:surface-v1:27070:0:-4:switchback-stone-market-stone-stall-east-counter:market-vendor",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-stone-stall-east-counter",
+          "restored": true,
+          "completedCycles": 3,
+          "actor": {
+            "id": "mob-kvy-f",
+            "position": [
+              387.53415303075644,
+              11,
+              -2800.585939079474
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "available": false
+      },
+      {
+        "p": {
+          "x": 379.5,
+          "z": -2795.5,
+          "feet": 11.001601743,
+          "yaw": 3.141592653589793,
+          "seed": 27070,
+          "creative": false,
+          "onGround": true
+        },
+        "w": {
+          "id": "civ:surface-v1:27070:0:-4:switchback-stone-market-ore-stall-west-counter:market-vendor",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-ore-stall-west-counter",
+          "restored": true,
+          "completedCycles": 3,
+          "actor": {
+            "id": "mob-kvy-g",
+            "position": [
+              372.53415303075644,
+              11,
+              -2792.585939079474
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "available": false
+      },
+      {
+        "p": {
+          "x": 379.5,
+          "z": -2795.5,
+          "feet": 11.001833268,
+          "yaw": 3.141592653589793,
+          "seed": 27070,
+          "creative": false,
+          "onGround": true
+        },
+        "w": {
+          "id": "civ:surface-v1:27070:0:-4:switchback-stone-market-ore-stall-east-counter:market-vendor",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-ore-stall-east-counter",
+          "restored": true,
+          "completedCycles": 3,
+          "actor": {
+            "id": "mob-kvy-h",
+            "position": [
+              386.53415303075644,
+              11,
+              -2791.585939079474
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "available": false
+      }
+    ],
+    "ledgerSha256": "4c0712873205603534fc25eaaaeeb933148f2b415bfa35d96d12751dc96dccd0",
+    "workdaySha256": [
+      "3f841c6cb80e7ec096b94f3a70a7d7806c0f19f1726e51b522927a789a0b6799",
+      "67ffa58e3dfdb8ed50f3f325f4c1e7cb82c62a73201c032201ae6041554ec227",
+      "d9568d60e6a896dc56e88a5f976eb27d08652daa6fc873588c220dc3e66d0e79",
+      "34f1f204dd7f638209ede2c1720c158e760d48b52c0fc6e8878ceb46377a6638"
+    ],
+    "glError": 0,
+    "contextLost": false
+  },
+  "verified": true,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:64314",
+    "profileAbsentMs": 1798323599185,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "8bd10620329989962117dcb459a355b230b105ddbdbad72e6a08341c424321c8",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798323599601,
+        "requests": [
+          {
+            "requestId": "A664B0DEB01D1BA045698BE0FC7DD0AD",
+            "method": "GET",
+            "url": "http://127.0.0.1:64314/preboot",
+            "ms": 1798323599611
+          },
+          {
+            "requestId": "17FB1B4DCDE3F1D9D7CC91B9D6929AA0",
+            "method": "GET",
+            "url": "http://127.0.0.1:64314/?alpha-preview",
+            "ms": 1798323611783
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "A664B0DEB01D1BA045698BE0FC7DD0AD",
+            "url": "http://127.0.0.1:64314/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798323599627
+          },
+          {
+            "requestId": "17FB1B4DCDE3F1D9D7CC91B9D6929AA0",
+            "url": "http://127.0.0.1:64314/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798323611786
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:64314/preboot",
+            "ms": 1798323599629
+          },
+          {
+            "url": "http://127.0.0.1:64314/?alpha-preview",
+            "ms": 1798323611790
+          }
+        ],
+        "closedMs": 1798323673077,
+        "sessions": [
+          {
+            "name": "Session_13442797201965327",
+            "bytes": 12321,
+            "sha256": "68a0f0972158df80feacb038c3d7f801be45750a7dd07e0e6ed5139eb49e59f0",
+            "createdMs": 1798323601961.1965,
+            "modifiedMs": 1798323672878.6274,
+            "visits": [
+              "http://127.0.0.1:64314/preboot",
+              "http://127.0.0.1:64314/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798323673508,
+        "requests": [
+          {
+            "requestId": "142E860493F5893A21BC7C58F5ED6509",
+            "method": "GET",
+            "url": "http://127.0.0.1:64314/?alpha-preview",
+            "ms": 1798323673517
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "142E860493F5893A21BC7C58F5ED6509",
+            "url": "http://127.0.0.1:64314/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798323673535
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:64314/?alpha-preview",
+            "ms": 1798323673538
+          }
+        ],
+        "closedMs": 1798323686430,
+        "sessions": [
+          {
+            "name": "Session_13442797201965327",
+            "bytes": 12321,
+            "sha256": "68a0f0972158df80feacb038c3d7f801be45750a7dd07e0e6ed5139eb49e59f0",
+            "createdMs": 1798323601961.1965,
+            "modifiedMs": 1798323672878.6274,
+            "visits": [
+              "http://127.0.0.1:64314/preboot",
+              "http://127.0.0.1:64314/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442797275901602",
+            "bytes": 10612,
+            "sha256": "146172c0b578a48c808b8df543e0395112495e0d6ed4840aa60a34973db0bcb3",
+            "createdMs": 1798323675901.3574,
+            "modifiedMs": 1798323686250.3425,
+            "visits": [
+              "http://127.0.0.1:64314/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "49671a93ec9598d29f9b61e4b138a0f52bceb966010bd7c3d60d4ecbd6996f1f"
+      }
+    ]
+  },
+  "wallSeconds": 87.25494989999999
+}

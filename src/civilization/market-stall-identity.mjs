@@ -20,6 +20,7 @@ export const switchbackMountainProvisionsStall = Object.freeze({ ...switchbackCl
 
 // Original stall names and exact versions from the verified native market family ledger and authored counter checks.
 const originalMarkets = [
+  ["r2:market-square:mountain:small:01","596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a",["stone-stall-west","stone-stall-east","ore-stall-west","ore-stall-east"]],
   ["r2:market-square:enchanted-forest:medium:01", "4c1b6ca2c53eab11df91c23953c38342ab3d503193277f5dfd65a08aa11212e9", [
     "mushrooms", "berries", "fae-inks", "living-fiber", "root-dyes", "forest-craft"
   ]],

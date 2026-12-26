@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261226-alpha-sunvault-gatehouse-guard-pool';
-const ASSET_RELEASE='20261226-alpha-sunvault-gatehouse-guard-pool';
+const CACHE_NAME=CACHE_PREFIX+'20261226-alpha-switchback-stone-market-job-pool';
+const ASSET_RELEASE='20261226-alpha-switchback-stone-market-job-pool';
 const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/services/0ebeecd256f30e2bd8a0cbf1dc330d5fcde50be2972a163d22b375485008cf0f.json.gz",
   "./assets/civilization/ordinary-desert-production/services/347124cf63a3fafcdbc884b8a8225708ddcf0f7f070c4ee3ce5683fb858df5b9.json.gz",
@@ -1488,6 +1488,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/original-cinnabar-produce.mjs",
   "./src/civilization/original-desert-lumberyard.mjs",
   "./src/civilization/original-mountain-market.mjs",
+  "./src/civilization/switchback-market-awning-support.mjs",
   "./src/civilization/original-mountain-market-workday.mjs",
   "./src/civilization/regional-town-services.mjs",
   "./src/civilization/original-trade-shop-fixtures.mjs",

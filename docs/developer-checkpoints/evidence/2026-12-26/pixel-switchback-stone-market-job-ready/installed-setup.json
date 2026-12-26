@@ -1,0 +1,1080 @@
+{
+  "base": "f03c8d4b604433a6bb0fa028f40cd0c191e19eff",
+  "scope": {
+    "site": "civ:surface-v1:27070:0:-4",
+    "seed": 27070,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:market-square:mountain:small:01",
+    "sourceVersion": "596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a",
+    "origin": [
+      367,
+      9,
+      -2808
+    ],
+    "turns": 0
+  },
+  "pairSha256": "be1a9a973af825c8ddfb9d9d05688552132b559e421d06558897ea7cc838126c",
+  "placementSha256": "abba3cf3dd51f4caaf9cebc9da8b3a70b3478c7649608a67eb3694ae9b1fc4d2",
+  "pavingSha256": "cc304207dc97442346a1b10f6fa738d82e23de668a1717b4bab64f5b61af44b7",
+  "manifestSha256": "515cc0c7c8b1f631801f17ae5dc34b915b8113b3042762679f538b7f216951cf",
+  "version": "20261224-v1562632",
+  "release": "20261226-private-pixel-switchback-market-1091",
+  "officialRelease": "20261226-alpha-desert-gatehouse-guard-pool",
+  "sourceVersion": "596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a",
+  "placementContractSha256": "f3b7d75e5be3bd900f37e0c9857b6f36e4d1c964e2b2495d0fdb533761221a63",
+  "productionPins": {
+    "assets/civilization/ordinary-desert-production/catalog-pins.mjs": "3c27f1292f78e3ef87bc87e1493a5cc0c3b02e0bba1c3df69eb281a8e5432468",
+    "assets/civilization/ordinary-desert-production/catalog.json.gz": "7b5cb0a34e0c817186be3c1697d411e0ab97abf7cb047e17b5b95c4f81e6a567",
+    "assets/civilization/ordinary-desert-production/decision.json": "ccd7bdb9789f4014255f2ac7f2290f42aeef94ee5d6dd233bc7adf184fff37ae",
+    "assets/civilization/ordinary-desert-production/production-approvals.json.gz": "58fb14ece87f5df13145b1bb0533f8a5b1c6bc18b5c1abccc67c284314848f0b",
+    "assets/civilization/ordinary-desert-production/services/596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a.json.gz": "0b3e0644cb9a552ab2d07c80672ec6ea34490fe4e3d3962445a671a23ace8151"
+  },
+  "contracts": [
+    {
+      "canonicalId": "r2:market-square:mountain:small:01",
+      "sourceVersion": "596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a",
+      "turns": 0,
+      "extents": {
+        "x": 25,
+        "z": 25
+      },
+      "building": "Switchback Stone Market",
+      "stall": "stone-stall-west",
+      "key": "switchback-stone-market-stone-stall-west-counter",
+      "registryGeneration": "civ-mountain-switchback-stone-market-stone-stall-west-vendor",
+      "displayName": "Stone Grit Vendor",
+      "occupation": "market-vendor",
+      "floor": 59,
+      "publicShift": 0,
+      "publicCell": [
+        4,
+        2,
+        5
+      ],
+      "route": [
+        [
+          6,
+          2,
+          6
+        ],
+        [
+          5,
+          2,
+          5
+        ],
+        [
+          4,
+          2,
+          6
+        ]
+      ],
+      "routeOffset": [
+        [
+          6.5,
+          2,
+          6.5
+        ],
+        [
+          6.375,
+          2,
+          6.25
+        ],
+        [
+          6.625,
+          2,
+          6
+        ],
+        [
+          5.5,
+          2,
+          5.5
+        ],
+        [
+          5.25,
+          2,
+          5.25
+        ],
+        [
+          5,
+          2,
+          5
+        ],
+        [
+          4.5,
+          2,
+          6.5
+        ]
+      ],
+      "fixtures": [
+        {
+          "at": [
+            4,
+            2,
+            7
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 2
+        },
+        {
+          "at": [
+            3,
+            2,
+            6
+          ],
+          "asset": "pack5:087",
+          "variant": "stepped-market-tray",
+          "orientation": 2
+        },
+        {
+          "at": [
+            5,
+            2,
+            6
+          ],
+          "numericId": 170,
+          "orientation": 0
+        },
+        {
+          "at": [
+            3,
+            2,
+            7
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 1
+        },
+        {
+          "at": [
+            5,
+            2,
+            7
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 3
+        }
+      ],
+      "intents": {
+        "travel": [
+          "walk-to-stone-stall-west-counter",
+          "return-to-stone-stall-west-supply"
+        ],
+        "rest": [
+          "staff-stone-stall-west-counter",
+          "attend-stone-stall-west-supply"
+        ]
+      }
+    },
+    {
+      "canonicalId": "r2:market-square:mountain:small:01",
+      "sourceVersion": "596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a",
+      "turns": 0,
+      "extents": {
+        "x": 25,
+        "z": 25
+      },
+      "building": "Switchback Stone Market",
+      "stall": "stone-stall-east",
+      "key": "switchback-stone-market-stone-stall-east-counter",
+      "registryGeneration": "civ-mountain-switchback-stone-market-stone-stall-east-vendor",
+      "displayName": "Stone Grit Vendor",
+      "occupation": "market-vendor",
+      "floor": 59,
+      "publicShift": 0,
+      "publicCell": [
+        20,
+        2,
+        6
+      ],
+      "route": [
+        [
+          22,
+          2,
+          7
+        ],
+        [
+          21,
+          2,
+          6
+        ],
+        [
+          20,
+          2,
+          7
+        ]
+      ],
+      "routeOffset": [
+        [
+          22.5,
+          2,
+          7.5
+        ],
+        [
+          22.375,
+          2,
+          7.25
+        ],
+        [
+          22.625,
+          2,
+          7
+        ],
+        [
+          21.5,
+          2,
+          6.5
+        ],
+        [
+          21.25,
+          2,
+          6.25
+        ],
+        [
+          21,
+          2,
+          6
+        ],
+        [
+          20.5,
+          2,
+          7.5
+        ]
+      ],
+      "fixtures": [
+        {
+          "at": [
+            20,
+            2,
+            8
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 2
+        },
+        {
+          "at": [
+            19,
+            2,
+            7
+          ],
+          "asset": "pack5:087",
+          "variant": "stepped-market-tray",
+          "orientation": 2
+        },
+        {
+          "at": [
+            21,
+            2,
+            7
+          ],
+          "numericId": 170,
+          "orientation": 0
+        },
+        {
+          "at": [
+            19,
+            2,
+            8
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 1
+        },
+        {
+          "at": [
+            21,
+            2,
+            8
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 3
+        }
+      ],
+      "intents": {
+        "travel": [
+          "walk-to-stone-stall-east-counter",
+          "return-to-stone-stall-east-supply"
+        ],
+        "rest": [
+          "staff-stone-stall-east-counter",
+          "attend-stone-stall-east-supply"
+        ]
+      }
+    },
+    {
+      "canonicalId": "r2:market-square:mountain:small:01",
+      "sourceVersion": "596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a",
+      "turns": 0,
+      "extents": {
+        "x": 25,
+        "z": 25
+      },
+      "building": "Switchback Stone Market",
+      "stall": "ore-stall-west",
+      "key": "switchback-stone-market-ore-stall-west-counter",
+      "registryGeneration": "civ-mountain-switchback-stone-market-ore-stall-west-vendor",
+      "displayName": "Cliff Ore Vendor",
+      "occupation": "market-vendor",
+      "floor": 59,
+      "publicShift": 0,
+      "publicCell": [
+        5,
+        2,
+        14
+      ],
+      "route": [
+        [
+          7,
+          2,
+          15
+        ],
+        [
+          6,
+          2,
+          14
+        ],
+        [
+          5,
+          2,
+          15
+        ]
+      ],
+      "routeOffset": [
+        [
+          7.5,
+          2,
+          15.5
+        ],
+        [
+          7.375,
+          2,
+          15.25
+        ],
+        [
+          7.625,
+          2,
+          15
+        ],
+        [
+          6.5,
+          2,
+          14.5
+        ],
+        [
+          6.25,
+          2,
+          14.25
+        ],
+        [
+          6,
+          2,
+          14
+        ],
+        [
+          5.5,
+          2,
+          15.5
+        ]
+      ],
+      "fixtures": [
+        {
+          "at": [
+            5,
+            2,
+            16
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 2
+        },
+        {
+          "at": [
+            4,
+            2,
+            15
+          ],
+          "asset": "pack5:087",
+          "variant": "stepped-market-tray",
+          "orientation": 2
+        },
+        {
+          "at": [
+            6,
+            2,
+            15
+          ],
+          "numericId": 170,
+          "orientation": 0
+        },
+        {
+          "at": [
+            4,
+            2,
+            16
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 1
+        },
+        {
+          "at": [
+            6,
+            2,
+            16
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 3
+        }
+      ],
+      "intents": {
+        "travel": [
+          "walk-to-ore-stall-west-counter",
+          "return-to-ore-stall-west-supply"
+        ],
+        "rest": [
+          "staff-ore-stall-west-counter",
+          "attend-ore-stall-west-supply"
+        ]
+      }
+    },
+    {
+      "canonicalId": "r2:market-square:mountain:small:01",
+      "sourceVersion": "596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a",
+      "turns": 0,
+      "extents": {
+        "x": 25,
+        "z": 25
+      },
+      "building": "Switchback Stone Market",
+      "stall": "ore-stall-east",
+      "key": "switchback-stone-market-ore-stall-east-counter",
+      "registryGeneration": "civ-mountain-switchback-stone-market-ore-stall-east-vendor",
+      "displayName": "Cliff Ore Vendor",
+      "occupation": "market-vendor",
+      "floor": 59,
+      "publicShift": 0,
+      "publicCell": [
+        19,
+        2,
+        15
+      ],
+      "route": [
+        [
+          21,
+          2,
+          16
+        ],
+        [
+          20,
+          2,
+          15
+        ],
+        [
+          19,
+          2,
+          16
+        ]
+      ],
+      "routeOffset": [
+        [
+          21.5,
+          2,
+          16.5
+        ],
+        [
+          21.375,
+          2,
+          16.25
+        ],
+        [
+          21.625,
+          2,
+          16
+        ],
+        [
+          20.5,
+          2,
+          15.5
+        ],
+        [
+          20.25,
+          2,
+          15.25
+        ],
+        [
+          20,
+          2,
+          15
+        ],
+        [
+          19.5,
+          2,
+          16.5
+        ]
+      ],
+      "fixtures": [
+        {
+          "at": [
+            19,
+            2,
+            17
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 2
+        },
+        {
+          "at": [
+            18,
+            2,
+            16
+          ],
+          "asset": "pack5:087",
+          "variant": "stepped-market-tray",
+          "orientation": 2
+        },
+        {
+          "at": [
+            20,
+            2,
+            16
+          ],
+          "numericId": 170,
+          "orientation": 0
+        },
+        {
+          "at": [
+            18,
+            2,
+            17
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 1
+        },
+        {
+          "at": [
+            20,
+            2,
+            17
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 3
+        }
+      ],
+      "intents": {
+        "travel": [
+          "walk-to-ore-stall-east-counter",
+          "return-to-ore-stall-east-supply"
+        ],
+        "rest": [
+          "staff-ore-stall-east-counter",
+          "attend-ore-stall-east-supply"
+        ]
+      }
+    }
+  ],
+  "terms": [
+    {
+      "itemId": "artifice:material:stone-grit",
+      "currencyRef": "adventure:coin",
+      "currencyLabel": "coins",
+      "catalogRevision": "civ:switchback-stone-market-stone-stall-west:wares-v1",
+      "valuationRevision": "adventure:ad5:switchback-stone-market-stone-stall-west-v1",
+      "stockPolicyRevision": "adventure:ad6:switchback-stone-market-stone-stall-west-workday-v1",
+      "stockCapacity": 8,
+      "stock": 0,
+      "items": 0,
+      "playerFunds": 1000,
+      "merchantFunds": 1000,
+      "baseUnits": 100,
+      "regionBps": 10000,
+      "rarityBps": 10000,
+      "conditionBps": 10000,
+      "merchantId": "r2:market-square:mountain:small:01/stall/stone-stall-west",
+      "placementVersion": "596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a",
+      "originalStall": {
+        "buildingId": "r2:market-square:mountain:small:01",
+        "name": "stone-stall-west"
+      }
+    },
+    {
+      "itemId": "artifice:material:stone-grit",
+      "currencyRef": "adventure:coin",
+      "currencyLabel": "coins",
+      "catalogRevision": "civ:switchback-stone-market-stone-stall-east:wares-v1",
+      "valuationRevision": "adventure:ad5:switchback-stone-market-stone-stall-east-v1",
+      "stockPolicyRevision": "adventure:ad6:switchback-stone-market-stone-stall-east-workday-v1",
+      "stockCapacity": 8,
+      "stock": 0,
+      "items": 0,
+      "playerFunds": 1000,
+      "merchantFunds": 1000,
+      "baseUnits": 100,
+      "regionBps": 10000,
+      "rarityBps": 10000,
+      "conditionBps": 10000,
+      "merchantId": "r2:market-square:mountain:small:01/stall/stone-stall-east",
+      "placementVersion": "596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a",
+      "originalStall": {
+        "buildingId": "r2:market-square:mountain:small:01",
+        "name": "stone-stall-east"
+      }
+    },
+    {
+      "itemId": "artifice:material:cliff-ore",
+      "currencyRef": "adventure:coin",
+      "currencyLabel": "coins",
+      "catalogRevision": "civ:switchback-stone-market-ore-stall-west:wares-v1",
+      "valuationRevision": "adventure:ad5:switchback-stone-market-ore-stall-west-v1",
+      "stockPolicyRevision": "adventure:ad6:switchback-stone-market-ore-stall-west-workday-v1",
+      "stockCapacity": 8,
+      "stock": 0,
+      "items": 0,
+      "playerFunds": 1000,
+      "merchantFunds": 1000,
+      "baseUnits": 100,
+      "regionBps": 10000,
+      "rarityBps": 10000,
+      "conditionBps": 10000,
+      "merchantId": "r2:market-square:mountain:small:01/stall/ore-stall-west",
+      "placementVersion": "596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a",
+      "originalStall": {
+        "buildingId": "r2:market-square:mountain:small:01",
+        "name": "ore-stall-west"
+      }
+    },
+    {
+      "itemId": "artifice:material:cliff-ore",
+      "currencyRef": "adventure:coin",
+      "currencyLabel": "coins",
+      "catalogRevision": "civ:switchback-stone-market-ore-stall-east:wares-v1",
+      "valuationRevision": "adventure:ad5:switchback-stone-market-ore-stall-east-v1",
+      "stockPolicyRevision": "adventure:ad6:switchback-stone-market-ore-stall-east-workday-v1",
+      "stockCapacity": 8,
+      "stock": 0,
+      "items": 0,
+      "playerFunds": 1000,
+      "merchantFunds": 1000,
+      "baseUnits": 100,
+      "regionBps": 10000,
+      "rarityBps": 10000,
+      "conditionBps": 10000,
+      "merchantId": "r2:market-square:mountain:small:01/stall/ore-stall-east",
+      "placementVersion": "596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a",
+      "originalStall": {
+        "buildingId": "r2:market-square:mountain:small:01",
+        "name": "ore-stall-east"
+      }
+    }
+  ],
+  "stalls": [
+    {
+      "stall": "stone-stall-west",
+      "route": [
+        [
+          373.5,
+          11,
+          -2801.5
+        ],
+        [
+          373.375,
+          11,
+          -2801.75
+        ],
+        [
+          373.625,
+          11,
+          -2802
+        ],
+        [
+          372.5,
+          11,
+          -2802.5
+        ],
+        [
+          372.25,
+          11,
+          -2802.75
+        ],
+        [
+          372,
+          11,
+          -2803
+        ],
+        [
+          371.5,
+          11,
+          -2801.5
+        ]
+      ],
+      "publicCell": [
+        371,
+        11,
+        -2803
+      ],
+      "fixtures": [
+        {
+          "at": [
+            4,
+            2,
+            7
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 2
+        },
+        {
+          "at": [
+            3,
+            2,
+            6
+          ],
+          "asset": "pack5:087",
+          "variant": "stepped-market-tray",
+          "orientation": 2
+        },
+        {
+          "at": [
+            5,
+            2,
+            6
+          ],
+          "numericId": 170,
+          "orientation": 0
+        },
+        {
+          "at": [
+            3,
+            2,
+            7
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 1
+        },
+        {
+          "at": [
+            5,
+            2,
+            7
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 3
+        }
+      ]
+    },
+    {
+      "stall": "stone-stall-east",
+      "route": [
+        [
+          389.5,
+          11,
+          -2800.5
+        ],
+        [
+          389.375,
+          11,
+          -2800.75
+        ],
+        [
+          389.625,
+          11,
+          -2801
+        ],
+        [
+          388.5,
+          11,
+          -2801.5
+        ],
+        [
+          388.25,
+          11,
+          -2801.75
+        ],
+        [
+          388,
+          11,
+          -2802
+        ],
+        [
+          387.5,
+          11,
+          -2800.5
+        ]
+      ],
+      "publicCell": [
+        387,
+        11,
+        -2802
+      ],
+      "fixtures": [
+        {
+          "at": [
+            20,
+            2,
+            8
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 2
+        },
+        {
+          "at": [
+            19,
+            2,
+            7
+          ],
+          "asset": "pack5:087",
+          "variant": "stepped-market-tray",
+          "orientation": 2
+        },
+        {
+          "at": [
+            21,
+            2,
+            7
+          ],
+          "numericId": 170,
+          "orientation": 0
+        },
+        {
+          "at": [
+            19,
+            2,
+            8
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 1
+        },
+        {
+          "at": [
+            21,
+            2,
+            8
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 3
+        }
+      ]
+    },
+    {
+      "stall": "ore-stall-west",
+      "route": [
+        [
+          374.5,
+          11,
+          -2792.5
+        ],
+        [
+          374.375,
+          11,
+          -2792.75
+        ],
+        [
+          374.625,
+          11,
+          -2793
+        ],
+        [
+          373.5,
+          11,
+          -2793.5
+        ],
+        [
+          373.25,
+          11,
+          -2793.75
+        ],
+        [
+          373,
+          11,
+          -2794
+        ],
+        [
+          372.5,
+          11,
+          -2792.5
+        ]
+      ],
+      "publicCell": [
+        372,
+        11,
+        -2794
+      ],
+      "fixtures": [
+        {
+          "at": [
+            5,
+            2,
+            16
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 2
+        },
+        {
+          "at": [
+            4,
+            2,
+            15
+          ],
+          "asset": "pack5:087",
+          "variant": "stepped-market-tray",
+          "orientation": 2
+        },
+        {
+          "at": [
+            6,
+            2,
+            15
+          ],
+          "numericId": 170,
+          "orientation": 0
+        },
+        {
+          "at": [
+            4,
+            2,
+            16
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 1
+        },
+        {
+          "at": [
+            6,
+            2,
+            16
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 3
+        }
+      ]
+    },
+    {
+      "stall": "ore-stall-east",
+      "route": [
+        [
+          388.5,
+          11,
+          -2791.5
+        ],
+        [
+          388.375,
+          11,
+          -2791.75
+        ],
+        [
+          388.625,
+          11,
+          -2792
+        ],
+        [
+          387.5,
+          11,
+          -2792.5
+        ],
+        [
+          387.25,
+          11,
+          -2792.75
+        ],
+        [
+          387,
+          11,
+          -2793
+        ],
+        [
+          386.5,
+          11,
+          -2791.5
+        ]
+      ],
+      "publicCell": [
+        386,
+        11,
+        -2793
+      ],
+      "fixtures": [
+        {
+          "at": [
+            19,
+            2,
+            17
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 2
+        },
+        {
+          "at": [
+            18,
+            2,
+            16
+          ],
+          "asset": "pack5:087",
+          "variant": "stepped-market-tray",
+          "orientation": 2
+        },
+        {
+          "at": [
+            20,
+            2,
+            16
+          ],
+          "numericId": 170,
+          "orientation": 0
+        },
+        {
+          "at": [
+            18,
+            2,
+            17
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 1
+        },
+        {
+          "at": [
+            20,
+            2,
+            17
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 3
+        }
+      ]
+    }
+  ],
+  "nativeSha256": "ffca789b02854f7279643dcddd9d76392dc31b614be8e5672e900fc9d0fab433",
+  "admitted": false,
+  "grantsAuthority": false,
+  "ownerReview": {
+    "queueRevision": 1091,
+    "snapshotSha256": "7bcfdad14c25568fc2bfa5b3ff78d0e33ea745fd37c0b6c2a7c633a0d1454c1c",
+    "archiveSha256": "4c3950a6b5ec5b8a2f45e0feff5ae8424080f25c3c723488a35e7ec1b793f9b3",
+    "geometrySha256": "0c0019d4c18aa7b5bdd1326eefea67b37d71594da31d210c76f1833c5bade7d0",
+    "state": "pending-root-reservation",
+    "advanced": false,
+    "conflicts": [],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  }
+}

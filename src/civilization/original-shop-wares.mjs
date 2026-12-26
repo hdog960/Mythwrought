@@ -87,6 +87,8 @@ const desertBeadStrand = Object.freeze({ id: 'artifice:material:desert-bead-stra
 export const reviewedJewelerWares = Object.freeze([
   Object.freeze({ canonicalId: 'r2:jeweler:desert:small:01', policy: 'adventure:ad6:sunstone-workday-v1', item: desertBeadStrand, capacity: 8 }),
 ]);
+// Hunter owner-approved exact four-stall recurring single-unit stock.
+export const switchbackStoneMarketWares=Object.freeze([{"canonicalId":"r2:market-square:mountain:small:01","stall":{"canonicalId":"r2:market-square:mountain:small:01","sourceVersion":"596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a","name":"stone-stall-west"},"policy":"adventure:ad6:switchback-stone-market-stone-stall-west-workday-v1","item":{"id":"artifice:material:stone-grit","name":"Stone Grit","stackMax":64},"capacity":8,"recurringLot":true},{"canonicalId":"r2:market-square:mountain:small:01","stall":{"canonicalId":"r2:market-square:mountain:small:01","sourceVersion":"596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a","name":"stone-stall-east"},"policy":"adventure:ad6:switchback-stone-market-stone-stall-east-workday-v1","item":{"id":"artifice:material:stone-grit","name":"Stone Grit","stackMax":64},"capacity":8,"recurringLot":true},{"canonicalId":"r2:market-square:mountain:small:01","stall":{"canonicalId":"r2:market-square:mountain:small:01","sourceVersion":"596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a","name":"ore-stall-west"},"policy":"adventure:ad6:switchback-stone-market-ore-stall-west-workday-v1","item":{"id":"artifice:material:cliff-ore","name":"Cliff Ore","stackMax":16},"capacity":8,"recurringLot":true},{"canonicalId":"r2:market-square:mountain:small:01","stall":{"canonicalId":"r2:market-square:mountain:small:01","sourceVersion":"596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a","name":"ore-stall-east"},"policy":"adventure:ad6:switchback-stone-market-ore-stall-east-workday-v1","item":{"id":"artifice:material:cliff-ore","name":"Cliff Ore","stackMax":16},"capacity":8,"recurringLot":true}].map(Object.freeze));
 // Each original shop or stall owns its workday stock. Every Desert bookshop sells the travel volume.
 // Small Village butchers sell Carmineford's approved Salted Provisions on its exact supply: one lot per completed
 // workday, eight in all. Each shop keeps its own merchant id and policy revision, so no two shops share stock.
@@ -138,6 +140,7 @@ export const originalShopWares = Object.freeze([
   switchbackCliffWoolWare,
   switchbackMountainProvisionsWare,
   ...fourWindsWares,
+  ...switchbackStoneMarketWares,
   ...reviewedGeneralStoreWares,
   ...reviewedTailorWares,
   ...reviewedWoolTailorWares,

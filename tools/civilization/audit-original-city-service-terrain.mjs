@@ -1,3 +1,4 @@
+import {switchbackStoneMarketWorkdays} from '../../src/civilization/original-mountain-market-workday.mjs';
 import {observeBearing,emptyTerrainResult} from './empty-terrain-survey.mjs';
 import {smallBarracksIds,smallBarracksSource} from '../../src/civilization/small-barracks-sources.mjs';
 import {ownerFileOptions,nativeOwnerGeometry} from './prestige-owner-claims.mjs';
@@ -777,7 +778,7 @@ for (const canonicalId of ids) {
   if (!source || entry?.biome !== site.biome || !(serviceReport ? eligibleScopedService :
     villageHomeOption ? reviewedHome && ['small', 'medium'].includes(entry.size) :
       moduleProbe ? (townModuleProbe&&(role === 'craft' || exactTownLookout)||exactVillageGatehouse||exactVillageCraft||exactBarracks) && isSettlementSizeEligible(classification, entry.size) :
-        (bank || villageInstitutionProbe || villageGeneralStoreProbe ? isSettlementSizeEligible(classification, entry.size) : ['medium', 'large'].includes(entry.size)) && role)) {
+        (bank || villageInstitutionProbe || villageGeneralStoreProbe || (townTradeProbe && canonicalId==='r2:market-square:mountain:small:01' && source.version==='596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a') ? isSettlementSizeEligible(classification, entry.size) : ['medium', 'large'].includes(entry.size)) && role)) {
     const result = { canonicalId, state: 'catalog-scope-refusal', biome: entry?.biome, size: entry?.size };
     results.push(result);
     rejectedBeforeRead++;
@@ -1463,12 +1464,14 @@ for (const canonicalId of ids) {
         assert.ok(interiors.reachedPositions > 0);
         if (tradeShop) interiors.workday = verifyAuthoredServiceWorkday(cold, blueprint, plan, { shopCounter: true });
       }
+      const exactStoneMarket=townTradeProbe&&canonicalId==='r2:market-square:mountain:small:01'&&sourceVersion==='596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a';
+      if(exactStoneMarket){const refusals=[],mounted=inspectVillageWorkplaces(cold,[{canonicalId,sourceVersion,origin:plan.origin,turns:plan.turns}],switchbackStoneMarketWorkdays,{onRefusal:r=>refusals.push(r)});assert.equal(mounted.length,4,JSON.stringify({reason:'exact four market stall route/fixture refused',refusals}));interiors.fourStalls=mounted.map(w=>({stall:w.contract.stall,route:w.route,publicCell:w.publicCell,fixtures:w.contract.fixtures}));}
       const artifact = output + '.' + canonicalId.replaceAll(':', '-');
       const placementEvidence = { origin: plan.origin, turns: plan.turns, foundations: plan.foundationCells,
         ...(candidate.footingFills?.length && { footingFills: candidate.footingFills, totalFoundationCells: candidate.totalFoundationCells }),
         stageSha256: createHash('sha256').update(stage.record).digest('hex'), mountedEntrances: plan.entrances, interiors, ...capturedApproach };
       if (retained) assert.equal(placementEvidence.stageSha256, retained.stageSha256, 'Retained placement bytes changed before road qualification');
-      if (shelterReport || retainedWorkplace || inn || paveWorkplaces || moduleProbe || institutionProbe || villageGeneralStoreProbe || bank) {
+      if (shelterReport || retainedWorkplace || inn || paveWorkplaces || moduleProbe || institutionProbe || villageGeneralStoreProbe || bank || exactStoneMarket) {
         const scopedRoad = prepareScopedAccess(cold, readback.storage, survey, candidate, expandedManual14Store, hill, publican);
         let bankHillReopen;
         if (hill || publican) {
@@ -1655,6 +1658,8 @@ await writeFile(output, JSON.stringify({ ...(owners&&{ownerObservation:owners.st
   ...(archivedSource && { sourcePlacementStage: { scope: archivedSource.scope, archiveSha256: archivedSource.sha256, slot: 'before' } }),
   saveUnchanged: true, productionQualified: false,
   milliseconds: Math.round(performance.now() - began) }, null, 2) + '\n', { flag: 'wx' });
+
+
 
 
 

@@ -1,3 +1,4 @@
+import {switchbackStoneMarketRoofBindings} from './switchback-market-awning-support.mjs';
 import { readOriginalMarketFixtures } from './original-trade-shop-fixtures.mjs';
 import { SettlementLayoutRefusal } from './settlement-fit.mjs';
 import { tradePlacementTransform } from './trade-materializer.mjs';
@@ -35,9 +36,9 @@ export function prepareOriginalMountainMarket(blueprint, plan) {
   if (!choices || blueprint.id !== plan.canonicalId) throw new SettlementLayoutRefusal('Original Mountain market fixture contract changed');
   const at = tradePlacementTransform(blueprint, plan);
   const fixtures = new Map(choices.map(({ at, ...choice }) => [cellKey(...at), choice]));
-  const native = new Map((blueprint.nativeMaterialOverrides ?? []).map(({ at, asset }) => [cellKey(...at), asset]));
+  const native = new Map((blueprint.nativeMaterialOverrides ?? []).map(({ at, asset }) => [cellKey(...at), asset])); const roof=switchbackStoneMarketRoofBindings(blueprint,plan.sourceVersion);
   const staticPlacements = blueprint.voxels.map(({ x, y, z, material, orientation, physicalVariant }) => {
-    const key = cellKey(x, y, z), choice = fixtures.get(key);
+    const key = cellKey(x, y, z), choice = fixtures.get(key), repair=roof?.get(key); if(repair){if(native.has(key)||choice)throw Error("Conflicting exact roof repair");return {at:[x,y,z],...repair};}
     return { at: [x, y, z], asset: native.get(key) ?? material,
       orientation: choice?.orientation ?? orientation ?? 0, variant: choice?.variant ?? physicalVariant };
   });
@@ -51,3 +52,4 @@ export function prepareOriginalMountainMarket(blueprint, plan) {
   if (!doors.length) throw Error('Original Mountain market entrance is missing');
   return { overlay: { staticPlacements, doors }, at };
 }
+

@@ -493,6 +493,14 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
         contacts:placement.foundations.length,turns:0,state:'source-bound-only',basis:'frozen-original-four-vendor-market',
         requires:['prefab-receipt','two-installed-snow-city-jobs','owner-review']},retainedRefusal:'requires-stock-snow-city-market-receiver'};
     }
+    // Exact Switchback four-vendor Mountain Town trade source; native six-figure identity only, no approval.
+    if(canonicalId==='r2:market-square:mountain:small:01'){
+      check(sourceVersion==='596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a'&&original.sourceBlob==='e5f75fd786be8ee386c6e17b473a5cdf52575af4'&&category==='market-square'&&biome==='mountain'&&size==='small'&&eligibleClasses.includes('town'),'incompatible-switchback-stone-market-source');
+      const {createTradeFixtureContract}=await load('tools/building-pool/fixture-placement-contracts.mjs');
+      const placement=createTradeFixtureContract(blueprint,{sourceVersion,turns:0,maxFoundationCells:3000}),contractSha256=hash(placement);
+      check(contractSha256==='f3b7d75e5be3bd900f37e0c9857b6f36e4d1c964e2b2495d0fdb533761221a63','incompatible-switchback-stone-market-contract');
+      return {placement,readTransfer,report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,sourcePath:original.sourcePath,sourceBlob:original.sourceBlob,contractSha256,dimensions:placement.dimensions,contacts:placement.foundations.length,turns:0,state:'source-bound-only',basis:'frozen-original-four-vendor-market',requires:['prefab-receipt','two-installed-mountain-town-jobs','owner-review']},retainedRefusal:'requires-stock-mountain-town-market-receiver'};
+    }
     // Registered stable shelter policies authenticate the same source-local contract as the intrinsic receiver.
     // They do not admit a site: the owner still requires two installed animal receipts.
     let registeredStablePlacement;
@@ -648,4 +656,5 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
     return item;
   }};
 }
+
 
