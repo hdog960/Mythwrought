@@ -3,9 +3,10 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261226-alpha-gizmo-lanterngrove-2029-catalog-a';
-const ASSET_RELEASE='20261226-alpha-gizmo-lanterngrove-2029-catalog-a';
+const CACHE_NAME=CACHE_PREFIX+'20261226-alpha-gizmo-ochrebowl-2044-catalog-a';
+const ASSET_RELEASE='20261226-alpha-gizmo-ochrebowl-2044-catalog-a';
 const SOURCE_ASSETS=[
+  "./assets/civilization/ordinary-desert-production/services/4f19e927fe34b41c153705511cee9db2139582ab912ed3a2b0d8c5875bd734e0.json.gz",
   "./assets/civilization/ordinary-desert-production/services/b0280d1437163d2bcf6453edfb5ec7c15e905668afbf20565e4b12ca89798cb5.json.gz",
   "./assets/civilization/ordinary-desert-production/services/e0b93a4830dd206d67207ffc0b45e7b2b8f3459bcc17ec09c0594a908278bae0.json.gz",
   "./assets/civilization/ordinary-desert-production/services/d2df9ef4ff31d4a33a76513720e2cc50c7f658915fd6f7bba19d962e94eea54c.json.gz",
