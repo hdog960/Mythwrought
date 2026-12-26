@@ -1,0 +1,144 @@
+{
+  "A": {
+    "queueRevision": 1096,
+    "snapshotSha256": "f7f1da1bf2b95a48eacde63c160302f6722657609686ec90c49eeef40b973af9",
+    "archiveSha256": "cfebfca1505f938e9bdca06d1ec9f40ff03d2f27c6521e4f7acec73553d19705",
+    "geometrySha256": "88e4e9b6d46be1aa453f2d41d00b4ebe83b76e613197a13db3602c5f0527e05b",
+    "state": "pending-root-reservation",
+    "advanced": false,
+    "conflicts": [],
+    "unresolved": [],
+    "existing": [
+      {
+        "owner": "r2:bakery:mountain:small:02",
+        "version": "56629bf286acbbc8a9ae3c4301d5a12dc3bffe31b8abc8dac95b35cd2e77e0b2",
+        "origin": [
+          7348,
+          14,
+          3232
+        ],
+        "turns": 0,
+        "pairSha256": "aaadec926f3277000d96d69a5de4fbb6e7367bb79e67611e06e6ac122cc0c7f8"
+      }
+    ],
+    "hints": [],
+    "grantsPlacementAuthority": false,
+    "self": {
+      "claimSha256": "5b2485545dc7d4fd2afae7b71b7b6687c537602e7a73cb5fb2f5011bd61e3ee2",
+      "receiptSha256": "04a2fe6f1508a0a6affd7d3eafffa591f5dcad3fe732de49979d57920f1277dd",
+      "pairSha256": "aaadec926f3277000d96d69a5de4fbb6e7367bb79e67611e06e6ac122cc0c7f8",
+      "nativeReportSha256": "fbd8be8a26000023e8f14090a4ea9f3254bb367f554b1152ad8649f543ae55d7",
+      "footprintSha256": "ce2ced747f2dabdd79ee27f73e2ddebbd26c2cc7c06e992c26d9548ac8930b16",
+      "pairRoadSha256": "a0c00ddf31589bfc990ba790926aeb657e665c52f6e2e1f2fa1f3ecbea515d85",
+      "roadSha256": "bdec2b4016003ccd658d03102050cdacacfd7530c8898f3b85a93a366a4e521c"
+    },
+    "candidate": {
+      "owner": "r2:bakery:mountain:small:02",
+      "version": "56629bf286acbbc8a9ae3c4301d5a12dc3bffe31b8abc8dac95b35cd2e77e0b2",
+      "seed": 19,
+      "site": "civ:surface-v1:19:9:4",
+      "origin": [
+        7348,
+        14,
+        3232
+      ],
+      "turns": 0,
+      "dimensions": [
+        49,
+        8,
+        47
+      ],
+      "road": [
+        [
+          7368,
+          14,
+          3228
+        ],
+        [
+          7367,
+          14,
+          3228
+        ],
+        [
+          7366,
+          14,
+          3228
+        ],
+        [
+          7369,
+          15,
+          3228
+        ],
+        [
+          7365,
+          15,
+          3228
+        ]
+      ],
+      "placementSha256": "f2d761d438e4cdc41763ebe12ecdb245fad38f2d03439ee82f8b5b2d951fa921",
+      "pavingSha256": "382270a8ce3a3a0216240875817592aaa772122ac5255bdcc358fc4d47077b36"
+    }
+  },
+  "B": {
+    "review": {
+      "queueRevision": 1096,
+      "snapshotSha256": "f7f1da1bf2b95a48eacde63c160302f6722657609686ec90c49eeef40b973af9",
+      "archiveSha256": "cfebfca1505f938e9bdca06d1ec9f40ff03d2f27c6521e4f7acec73553d19705",
+      "geometrySha256": "a6c2cd627177e2a8bf863a4ef1f0ab0bcd7c35fe16ab55d9eb5cf0221a31b94b",
+      "state": "pending-root-reservation",
+      "advanced": false,
+      "conflicts": [],
+      "unresolved": [],
+      "existing": [],
+      "hints": [],
+      "grantsPlacementAuthority": false
+    },
+    "geometry": {
+      "owner": "r2:bakery:mountain:small:02",
+      "version": "56629bf286acbbc8a9ae3c4301d5a12dc3bffe31b8abc8dac95b35cd2e77e0b2",
+      "seed": 1417612859,
+      "site": "civ:surface-v1:1417612859:-1:-2",
+      "origin": [
+        -285,
+        10,
+        -1250
+      ],
+      "turns": 0,
+      "dimensions": [
+        49,
+        8,
+        47
+      ],
+      "road": [
+        [
+          -265,
+          6,
+          -1254
+        ],
+        [
+          -266,
+          6,
+          -1254
+        ],
+        [
+          -267,
+          6,
+          -1254
+        ],
+        [
+          -264,
+          7,
+          -1254
+        ],
+        [
+          -268,
+          7,
+          -1254
+        ]
+      ],
+      "placementSha256": "794c0bb79b4f9ecf823e9a48c8846f1d3a7d04c1638355b20f22e0c9793e6b50",
+      "pavingSha256": "a09a2ec6a5be4c37d3f41466493422fedb784eb26429ee0aeb82ce84f48c81fb"
+    }
+  },
+  "admitted": false
+}
