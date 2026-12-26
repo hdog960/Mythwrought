@@ -1,0 +1,33 @@
+{
+  "key": "flintstar",
+  "index": 10,
+  "archive": "retained/library",
+  "site": "civ:surface-v1:1417612859:-2:0",
+  "source": {
+    "canonicalId": "r2:magic-shop:mountain:small:01",
+    "sourceVersion": "ce42ccaab40d729c8433eae4a25a6cf4382a01f2cd795dcd1b513eedd9eaafe7",
+    "placementContractSha256": "d5d7af1858273f4d4d53ffb43bbb2b5c9412853e933a5d76f6c3a7a798a78713"
+  },
+  "bankSha256": "2aec3dc6b769027b4dd7f01a9b533d48fcb37a33e5a3a0fe816b3272c706f828",
+  "auditSha256": "d83aed1acc208c65c2803af22ae0f28b4d29a0dce64ddf7f60952849be9f2352",
+  "node": "v24.22.3",
+  "cli": [
+    "tools/civilization/audit-original-city-service-terrain.mjs",
+    "/workspace/builder",
+    "/workspace/third-paired/native/flintstar-10/native-report.json",
+    "1417612859",
+    "mythwrought-world-ascension-v120",
+    "-2,0",
+    "r2:magic-shop:mountain:small:01",
+    "--turn=0",
+    "--terrain-reach=32",
+    "--terrain-center=-1288,494",
+    "--village-general-store-bank=/workspace/third-paired/native/flintstar-10/bank.json",
+    "--capture-public-approach-course",
+    "--geometry-directory=/workspace/third-paired/pinned"
+  ],
+  "timeoutMs": 90000,
+  "elapsedMs": 67303,
+  "exitCode": 0,
+  "signal": null
+}

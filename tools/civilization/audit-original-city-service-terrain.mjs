@@ -687,7 +687,7 @@ for (const canonicalId of ids) {
   const construction = hearth ?? institution?.overlay;
   const tradeOwnsVoxels = !construction && !moduleCells && !isOriginalMountainMarket(canonicalId) &&
     !(Array.isArray(blueprint.placements) && Array.isArray(blueprint.walkable)) && Array.isArray(blueprint.voxels);
-  const tradeManualCells = tradeOwnsVoxels ? originalTradeManual14Cells(blueprint) : [];
+  const tradeManualCells = tradeOwnsVoxels ? originalTradeManual14Cells(blueprint, sourceVersion) : [];
   if (tradeManualCells.length > MANUAL14_MAX_CELLS) {
     results.push({ canonicalId, sourceVersion, ...producer, role, state: 'intrinsic-construction-limit',
       owner: 'manual14', cells: tradeManualCells.length, limit: MANUAL14_MAX_CELLS, attempts: 0 });

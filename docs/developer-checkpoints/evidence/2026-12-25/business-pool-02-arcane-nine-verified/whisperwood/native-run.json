@@ -1,0 +1,32 @@
+{
+  "key": "whisperwood",
+  "index": 1,
+  "archive": "docs/developer-checkpoints/evidence/2026-12-25/claude-three-working-inns/moonmoss-inn-job-ready/site-1",
+  "site": "civ:surface-v1:2131249359:-2:2",
+  "source": {
+    "canonicalId": "r2:magic-shop:enchanted-forest:medium:01",
+    "sourceVersion": "b5a8f8367ff269b54dac1682eda0664305a92148bc0e680f69b4cf0e75d4f4ce",
+    "placementContractSha256": "bc3dd0c0e6fd943db337950aeff459c1b6daeb11cf0bfa717fb2b2b4cb9eb5d3"
+  },
+  "bankSha256": "9306172ad969e91a6836337575a6339d24414dde4e3e0fb9c9036fbac40ad741",
+  "auditSha256": "f19e50044ca0d85780f2dc67ca99c793a0c98f218b43deef378da7cd2cc6f9a9",
+  "node": "v24.22.3",
+  "cli": [
+    "tools/civilization/audit-original-city-service-terrain.mjs",
+    "/workspace/builder",
+    "/workspace/next-runs/whisperwood-1/native-report.json",
+    "2131249359",
+    "mythwrought-world-ascension-v120",
+    "-2,2",
+    "r2:magic-shop:enchanted-forest:medium:01",
+    "--turn=0",
+    "--terrain-reach=38",
+    "--terrain-center=-1176,1780",
+    "--village-general-store-bank=/workspace/next-runs/whisperwood-1/bank.json",
+    "--capture-public-approach-course"
+  ],
+  "timeoutMs": 90000,
+  "elapsedMs": 24772,
+  "exitCode": 0,
+  "signal": null
+}

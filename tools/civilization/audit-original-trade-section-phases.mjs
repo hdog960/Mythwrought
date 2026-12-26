@@ -1,3 +1,4 @@
+import { readPreparedGeneralStore } from '../../src/civilization/original-general-store.mjs';
 import assert from 'node:assert/strict';
 import { writeFile } from 'node:fs/promises';
 import { Manual14ChunkBudgetExceeded } from '../../src/builder-assets/manual14-mesh.mjs';
@@ -8,10 +9,14 @@ import { physicalCellY, runtimeSectionForY } from '../../src/world-height.mjs';
 import { readOriginalGeometryTransfer } from './original-geometry-transfer.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
-export function originalTradeManual14Cells(blueprint) {
+export function originalTradeManual14Cells(blueprint, sourceVersion) {
+  const crate = sourceVersion && readPreparedGeneralStore(blueprint, sourceVersion)?.numericCrate;
   const overrides = tradeNativeMaterialOverrides(blueprint);
   return blueprint.voxels.flatMap(({ x, y, z, material, orientation, physicalVariant }) => {
     const at = [x, y, z];
+    if (crate && material === crate.asset && at.join() === crate.at.join()) {
+      return [{ at, asset: material, numericId: crate.numericId, orientation }];
+    }
     return /^pack[14]:/.test(material) && !overrides.get(at.join(','))
       ? [{ at, asset: material, orientation, variant: physicalVariant }] : [];
   });

@@ -1,0 +1,32 @@
+{
+  "key": "highrock",
+  "index": 1,
+  "archive": "docs/developer-checkpoints/evidence/2026-12-25/claude-six-working-jobs/mountain-small-forge-job-ready/site-1",
+  "site": "civ:surface-v1:1775983142:-3:-1",
+  "source": {
+    "canonicalId": "r2:potion-shop:mountain:small:01",
+    "sourceVersion": "1c005d13d257659e371ed2cac4168cf5c6d73c289e7f9712b3ae6343f5ecb530",
+    "placementContractSha256": "0ce669b96fa13098399af3438e1d786e15179441beb5b221f2def94f8b960fb3"
+  },
+  "bankSha256": "35242b309e74a9a59a3a72c68f1516b6f63114415e84d4088b97b0febfb2702f",
+  "auditSha256": "f19e50044ca0d85780f2dc67ca99c793a0c98f218b43deef378da7cd2cc6f9a9",
+  "node": "v24.22.3",
+  "cli": [
+    "tools/civilization/audit-original-city-service-terrain.mjs",
+    "/workspace/builder",
+    "/workspace/next-runs/highrock-1/native-report.json",
+    "1775983142",
+    "mythwrought-world-ascension-v120",
+    "-3,-1",
+    "r2:potion-shop:mountain:small:01",
+    "--turn=0",
+    "--terrain-reach=38",
+    "--terrain-center=-1940,-260",
+    "--village-general-store-bank=/workspace/next-runs/highrock-1/bank.json",
+    "--capture-public-approach-course"
+  ],
+  "timeoutMs": 90000,
+  "elapsedMs": 33857,
+  "exitCode": 0,
+  "signal": null
+}

@@ -1,0 +1,32 @@
+{
+  "key": "willowmere",
+  "index": 1,
+  "archive": "docs/developer-checkpoints/evidence/2026-12-23/maplebrook-temperate-merchant-brush-native",
+  "site": "civ:surface-v1:1417612859:-3:-4",
+  "source": {
+    "canonicalId": "r2:magic-shop:temperate:small:01",
+    "sourceVersion": "50756ae426c9636c9daf713fb0ad8462d1b71dde5de00d427931083c6dd2e99a",
+    "placementContractSha256": "aaf3f49d8dd05c23578a71e0c4c3f4cca28959d547d0daa168f905653a75d3e1"
+  },
+  "bankSha256": "c7ba52b56f798f90f4d646437e528ed9c1966fb18264454508de194eadb8d71a",
+  "auditSha256": "f19e50044ca0d85780f2dc67ca99c793a0c98f218b43deef378da7cd2cc6f9a9",
+  "node": "v24.22.3",
+  "cli": [
+    "tools/civilization/audit-original-city-service-terrain.mjs",
+    "/workspace/builder",
+    "/workspace/next-runs/willowmere-1/native-report.json",
+    "1417612859",
+    "mythwrought-world-ascension-v120",
+    "-3,-4",
+    "r2:magic-shop:temperate:small:01",
+    "--turn=0",
+    "--terrain-reach=38",
+    "--terrain-center=-1932,-2570",
+    "--village-general-store-bank=/workspace/next-runs/willowmere-1/bank.json",
+    "--capture-public-approach-course"
+  ],
+  "timeoutMs": 90000,
+  "elapsedMs": 30357,
+  "exitCode": 0,
+  "signal": null
+}

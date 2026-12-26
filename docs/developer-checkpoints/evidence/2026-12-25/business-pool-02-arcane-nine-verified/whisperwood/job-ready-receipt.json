@@ -1,0 +1,159 @@
+{
+  "schema": "mythwrought.verified-magic-shop-job-site.v1",
+  "source": "r2:magic-shop:enchanted-forest:medium:01",
+  "version": "b5a8f8367ff269b54dac1682eda0664305a92148bc0e680f69b4cf0e75d4f4ce",
+  "contract": "bc3dd0c0e6fd943db337950aeff459c1b6daeb11cf0bfa717fb2b2b4cb9eb5d3",
+  "role": "shopkeeper",
+  "ware": "artifice:material:frontier-cliff-light-dust",
+  "scope": {
+    "site": "civ:surface-v1:2131249359:-2:2",
+    "seed": 2131249359,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "pins": {
+    "pair": "645f3fb104a73efee2ed556a9424538c7e45cd7cf2739aa2a143d1a75c8cb1c0",
+    "native": "3cd41dd3db8dfbef7b7aa9d572c5bcd854a788fe0180104fff297b89167d965f",
+    "manifest": "3f91deef99bee184e8c8b2e398453eba51816abbd8c1b38e536572b2e2245348",
+    "report": "a6dd721cbeb548b3b78ddf9d4698f2f055151cae228c096f417ce0cc4887593e",
+    "ledger": "bfb39efe75ad8697e0c337acbc38c59353a0f3027ecf397e7b5b7fea4d65f8d2",
+    "workdays": "89bc5a542601f2094f9c285dc29e5e49d811bea888688adbf66b4cd9b29b7cc0",
+    "coldAudit": "5f744d30a0b82cc71619f250f8e79ae0d761d44277a47f2333664efbd7186308",
+    "front": "39e18b1937bfbe03825288110d7a698cc2b72121058c54dbbf4132d46a3b94a9",
+    "counter": "75c217140a04c19e7e130e5c12ca47946da90a2791e66e550c37e9916b163f70",
+    "coldCounter": "f355aee09b94fa3b78db76fffcc9d4237eaa67447afb86a75045f18b3a77d182"
+  },
+  "installedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "canonicalId": "r2:magic-shop:enchanted-forest:medium:01",
+  "building": "Whisperwood Curios and Sealed Relics",
+  "directory": "jobs/whisperwood",
+  "build": "paid-beta",
+  "runner": "arcane-trade.mjs",
+  "worker": "civ:surface-v1:2131249359:-2:2:whisperwood:shopkeeper",
+  "settlement": "Larkhollow",
+  "site": "civ:surface-v1:2131249359:-2:2",
+  "origin": [
+    -1183,
+    10,
+    1791
+  ],
+  "placementContractSha256": "bc3dd0c0e6fd943db337950aeff459c1b6daeb11cf0bfa717fb2b2b4cb9eb5d3",
+  "reportSha256": "a6dd721cbeb548b3b78ddf9d4698f2f055151cae228c096f417ce0cc4887593e",
+  "nativePairSha256": "645f3fb104a73efee2ed556a9424538c7e45cd7cf2739aa2a143d1a75c8cb1c0",
+  "manifestSha256": "3f91deef99bee184e8c8b2e398453eba51816abbd8c1b38e536572b2e2245348",
+  "ledgerSha256": "bfb39efe75ad8697e0c337acbc38c59353a0f3027ecf397e7b5b7fea4d65f8d2",
+  "nativeSha256": "3cd41dd3db8dfbef7b7aa9d572c5bcd854a788fe0180104fff297b89167d965f",
+  "stockAfter": 8,
+  "wallet": 840,
+  "publicCell": [
+    -1170,
+    12,
+    1793
+  ],
+  "workerStops": 18,
+  "jobFixtures": [
+    {
+      "at": [
+        8,
+        2,
+        5
+      ],
+      "asset": "pack5:093",
+      "variant": "sunspire-reliquary-plinth",
+      "orientation": 0,
+      "authoredUse": "unpowered-display-plinth"
+    },
+    {
+      "at": [
+        11,
+        2,
+        6
+      ],
+      "asset": "pack5:093",
+      "variant": "sunspire-reliquary-plinth",
+      "orientation": 0,
+      "authoredUse": "unpowered-display-plinth"
+    },
+    {
+      "at": [
+        3,
+        2,
+        8
+      ],
+      "asset": "pack5:091",
+      "variant": "cartographers-oak-desk",
+      "orientation": 0,
+      "authoredUse": "secure-table"
+    },
+    {
+      "at": [
+        8,
+        2,
+        9
+      ],
+      "asset": "pack5:093",
+      "variant": "sunspire-reliquary-plinth",
+      "orientation": 0,
+      "authoredUse": "unpowered-display-plinth"
+    },
+    {
+      "at": [
+        13,
+        2,
+        10
+      ],
+      "asset": "pack5:093",
+      "variant": "sunspire-reliquary-plinth",
+      "orientation": 0,
+      "authoredUse": "unpowered-display-plinth"
+    },
+    {
+      "at": [
+        13,
+        2,
+        3
+      ],
+      "asset": "pack5:086",
+      "variant": "festival-fascia",
+      "orientation": 2,
+      "authoredUse": "service-counter"
+    },
+    {
+      "at": [
+        15,
+        2,
+        14
+      ],
+      "asset": "pack4:057",
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        9,
+        2,
+        3
+      ],
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0
+    }
+  ],
+  "sourcePath": "src/building-pool/roadmap-2a/m1-specialist-exemplars.mjs",
+  "sourceBlob": "882e1b689e2d0b9055b28e0d9246d198c0f16a5f",
+  "stockCycles": [
+    1,
+    2
+  ],
+  "elapsedBrowserSeconds": 670.999,
+  "id": "r2:magic-shop:enchanted-forest:medium:01",
+  "verifiedFunctional": true,
+  "cataloged": false,
+  "workerFree": false,
+  "tradeSha256": "f77f64029ca4a1c7b28b2e6a4854f9c0466b0fd48701752ca1d4bc6af36d8e86",
+  "restockedSha256": "0c96bd4373473783ad5f229e44093cf996d3fbf9bbf333361318bf91010f9058",
+  "settingsSaveSha256": "ab470df5de0fafbf32c1fb0a54060b2783aba0dcafff2b9a22c17925a56bc3ab",
+  "nativeRunSha256": "e2220a9a1b87677d896d236c5300c2a3d5e2278dc7b624d8584bdb5179496271"
+}

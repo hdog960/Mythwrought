@@ -1,0 +1,32 @@
+{
+  "key": "moonfrost",
+  "index": 1,
+  "archive": "docs/developer-checkpoints/evidence/2026-12-25/claude-six-working-jobs/froststep-tailor-job-ready/site-2-native-only",
+  "site": "civ:surface-v1:17666723:2:-4",
+  "source": {
+    "canonicalId": "r2:magic-shop:snow:small:01",
+    "sourceVersion": "e096d25ec584ec44669c255171d7eec53a2023df6d4a70e151637fd17fdb7818",
+    "placementContractSha256": "70320240e75e6046e53a1cf8f9092e5e16f3e1d32b1fa89e576103d9a85ca59c"
+  },
+  "bankSha256": "332b1299d17b653f0080ac6743193b9fbbec1057f8e0671113b1660a834e86d6",
+  "auditSha256": "f19e50044ca0d85780f2dc67ca99c793a0c98f218b43deef378da7cd2cc6f9a9",
+  "node": "v24.22.3",
+  "cli": [
+    "tools/civilization/audit-original-city-service-terrain.mjs",
+    "/workspace/builder",
+    "/workspace/next-runs/moonfrost-1/native-report.json",
+    "17666723",
+    "mythwrought-world-ascension-v120",
+    "2,-4",
+    "r2:magic-shop:snow:small:01",
+    "--turn=0",
+    "--terrain-reach=38",
+    "--terrain-center=1888,-2794",
+    "--village-general-store-bank=/workspace/next-runs/moonfrost-1/bank.json",
+    "--capture-public-approach-course"
+  ],
+  "timeoutMs": 90000,
+  "elapsedMs": 45932,
+  "exitCode": 0,
+  "signal": null
+}

@@ -157,10 +157,13 @@ export function placeVillageTrade(world, { manual14, pack3, pack5, registerUpper
       continue;
     }
     const altarVariant = stockTempleAltarVariant(blueprint, voxel);
-    const variant = fixture?.variant ?? physicalVariant ?? altarVariant;
+    const crate = general?.numericCrate;
+    const resolvedCrate = crate && key === crate.at.join(',') && material === crate.asset;
+    const variant = resolvedCrate ? null : fixture?.variant ?? physicalVariant ?? altarVariant;
     if (!variant && material.startsWith('pack5:'))
       requirePlacement(false, 'Missing original ' + material + ' variant and clear approach at ' + key + ' for ' + (voxel.role ?? voxel.kind));
     const shape = orientedTradeShape(material, fixture?.orientation ?? orientation, plan.turns, variant);
+    if (resolvedCrate) requirePlacement(shape.numericId === crate.numericId, 'Original crate identity changed');
     if (altarVariant && physicalVariant === undefined)
       fixtureChoices.push({ at: local, asset: material, variant, orientation, authoredUse: voxel.role });
     if (shape.sourcePack === 2) requirePlacement(world.placePack2(...at, shape.numericId, { rotation: shape.orientation }), 'Service Pack 2 placement was refused');

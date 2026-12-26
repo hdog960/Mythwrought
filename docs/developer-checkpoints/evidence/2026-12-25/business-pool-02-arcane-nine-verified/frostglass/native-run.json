@@ -1,0 +1,32 @@
+{
+  "key": "frostglass",
+  "index": 0,
+  "archive": "docs/developer-checkpoints/evidence/2026-12-25/claude-six-working-jobs/froststep-tailor-job-ready/site-1",
+  "site": "civ:surface-v1:1417612859:6:-7",
+  "source": {
+    "canonicalId": "r2:potion-shop:snow:medium:01",
+    "sourceVersion": "6529898bea86f78e628fb5952c4726056e8ed86d3589136f6638bf968ed7d2b6",
+    "placementContractSha256": "5100b44e2df3e923b571e0619093455b9985882e55e7b3d1d13518a8e47a5f6f"
+  },
+  "bankSha256": "911e1f9e313e527c90def43bca737d61ce1aebc652475ada95ae98c7fbd66d1f",
+  "auditSha256": "f19e50044ca0d85780f2dc67ca99c793a0c98f218b43deef378da7cd2cc6f9a9",
+  "node": "v24.22.3",
+  "cli": [
+    "tools/civilization/audit-original-city-service-terrain.mjs",
+    "/workspace/builder",
+    "/workspace/next-runs/frostglass-0/native-report.json",
+    "1417612859",
+    "mythwrought-world-ascension-v120",
+    "6,-7",
+    "r2:potion-shop:snow:medium:01",
+    "--turn=0",
+    "--terrain-reach=38",
+    "--terrain-center=4859,-5133",
+    "--village-general-store-bank=/workspace/next-runs/frostglass-0/bank.json",
+    "--capture-public-approach-course"
+  ],
+  "timeoutMs": 90000,
+  "elapsedMs": 27007,
+  "exitCode": 0,
+  "signal": null
+}

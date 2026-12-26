@@ -1,0 +1,174 @@
+{
+  "schema": "mythwrought.verified-magic-shop-job-site.v1",
+  "source": "r2:magic-shop:temperate:small:01",
+  "version": "50756ae426c9636c9daf713fb0ad8462d1b71dde5de00d427931083c6dd2e99a",
+  "contract": "aaf3f49d8dd05c23578a71e0c4c3f4cca28959d547d0daa168f905653a75d3e1",
+  "role": "shopkeeper",
+  "ware": "artifice:material:frontier-cliff-light-dust",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:-3:-4",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "pins": {
+    "pair": "fdc12f7270647223a39cf2458a8dd30d207300e70ac62b1325ef93424e7292fa",
+    "native": "651e9ea3db225005635f0cb1bdfe10f93185e561488425e8f82985543d8e0cbc",
+    "manifest": "3f91deef99bee184e8c8b2e398453eba51816abbd8c1b38e536572b2e2245348",
+    "report": "ad50a3d492b8f0fa5ebaff19794814e6b28f4b8019d88765911a21dc018fb935",
+    "ledger": "4c75c8618090b75f5cd0158d9d301fd5839e83ee918712872f9d68f98b2220ef",
+    "workdays": "b7e1497e1655ae4055e6a049b4ba4415f9473fdd7adb2b97629ec13d27493626",
+    "coldAudit": "45170267a5b930030da5a7a4724a48cddbb0d29b7830bff15fd82b219bc0e34a",
+    "front": "5fb4c5c49cf2dd823be776aa2754ee430ff83cda6b00406b3380d37c8ca998bd",
+    "counter": "6b7f81863fb2e9a8ee0274619bd34af29f2a121ecb5034946f87a6e5c2655c6e",
+    "coldCounter": "fdffea2d0326100626e467fa13ffbac7710c693e9578fe31e6fe3b6a7d1539ca"
+  },
+  "installedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "canonicalId": "r2:magic-shop:temperate:small:01",
+  "building": "Willowmere Silent Relic Galleries",
+  "directory": "jobs/willowmere",
+  "build": "paid-beta",
+  "runner": "arcane-trade.mjs",
+  "worker": "civ:surface-v1:1417612859:-3:-4:willowmere:shopkeeper",
+  "settlement": "Willowfield",
+  "site": "civ:surface-v1:1417612859:-3:-4",
+  "origin": [
+    -1930,
+    9,
+    -2595
+  ],
+  "placementContractSha256": "aaf3f49d8dd05c23578a71e0c4c3f4cca28959d547d0daa168f905653a75d3e1",
+  "reportSha256": "ad50a3d492b8f0fa5ebaff19794814e6b28f4b8019d88765911a21dc018fb935",
+  "nativePairSha256": "fdc12f7270647223a39cf2458a8dd30d207300e70ac62b1325ef93424e7292fa",
+  "manifestSha256": "3f91deef99bee184e8c8b2e398453eba51816abbd8c1b38e536572b2e2245348",
+  "ledgerSha256": "4c75c8618090b75f5cd0158d9d301fd5839e83ee918712872f9d68f98b2220ef",
+  "nativeSha256": "651e9ea3db225005635f0cb1bdfe10f93185e561488425e8f82985543d8e0cbc",
+  "stockAfter": 8,
+  "wallet": 840,
+  "publicCell": [
+    -1914,
+    11,
+    -2592
+  ],
+  "workerStops": 31,
+  "jobFixtures": [
+    {
+      "at": [
+        3,
+        2,
+        9
+      ],
+      "asset": "pack5:091",
+      "variant": "cartographers-oak-desk",
+      "orientation": 0,
+      "authoredUse": "record-desk"
+    },
+    {
+      "at": [
+        15,
+        2,
+        9
+      ],
+      "asset": "pack5:093",
+      "variant": "sunspire-reliquary-plinth",
+      "orientation": 0,
+      "authoredUse": "inert-curio"
+    },
+    {
+      "at": [
+        11,
+        2,
+        0
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        11,
+        3,
+        0
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        12,
+        2,
+        0
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        12,
+        3,
+        0
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        16,
+        2,
+        4
+      ],
+      "asset": "pack5:086",
+      "variant": "ledger-service",
+      "orientation": 2,
+      "authoredUse": "service-counter"
+    },
+    {
+      "at": [
+        17,
+        2,
+        31
+      ],
+      "asset": "pack4:057",
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        11,
+        2,
+        3
+      ],
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0
+    }
+  ],
+  "sourcePath": "src/building-pool/roadmap-2a/m1-five-court-shops.mjs",
+  "sourceBlob": "faf17a9b60328355500f972ef7d5ae2e16d89b2d",
+  "stockCycles": [
+    1,
+    2
+  ],
+  "elapsedBrowserSeconds": 970.266,
+  "id": "r2:magic-shop:temperate:small:01",
+  "verifiedFunctional": true,
+  "cataloged": false,
+  "workerFree": false,
+  "tradeSha256": "e24e8012491824924e0c4baae446902c3f770f4076644300ed3616413e52da5e",
+  "restockedSha256": "1728ec6051069ff8ad33bf2d21b2f3b31fd1d7fb5832c5de184d27c1973acab7",
+  "settingsSaveSha256": "2dcb4ce8f0cff53ebef6463876c489749f182904cac2b1ef8e131d388ebec241",
+  "nativeRunSha256": "af46fae36b194dfc2bc21a5be3711410aac776d9d9353ab3a93abac56ade8889"
+}

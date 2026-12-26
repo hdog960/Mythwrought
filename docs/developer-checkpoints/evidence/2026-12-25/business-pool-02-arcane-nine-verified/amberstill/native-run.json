@@ -1,0 +1,33 @@
+{
+  "key": "amberstill",
+  "index": 5,
+  "archive": "docs/developer-checkpoints/evidence/2026-12-25/dunequill-split-souk-store-job-ready/site-1",
+  "site": "civ:surface-v1:27193:0:0",
+  "source": {
+    "canonicalId": "r2:potion-shop:desert:medium:02",
+    "sourceVersion": "5efb3765e94c69ca743e872324bb1f7e69205e9cd6ed1ec635662aa488282732",
+    "placementContractSha256": "870f1cad8133a99804eea72e1f79645d8cca8d684339732bd6adafbbd476b73a"
+  },
+  "bankSha256": "367d97eeacf300c2e8f5de1512dee85369d07c344320778a7f5680433ec3934d",
+  "auditSha256": "d83aed1acc208c65c2803af22ae0f28b4d29a0dce64ddf7f60952849be9f2352",
+  "node": "v24.22.3",
+  "cli": [
+    "tools/civilization/audit-original-city-service-terrain.mjs",
+    "/workspace/builder",
+    "/workspace/third-paired/native/amberstill-5/native-report.json",
+    "27193",
+    "mythwrought-world-ascension-v120",
+    "0,0",
+    "r2:potion-shop:desert:medium:02",
+    "--turn=0",
+    "--terrain-reach=43",
+    "--terrain-center=479,377",
+    "--village-general-store-bank=/workspace/third-paired/native/amberstill-5/bank.json",
+    "--capture-public-approach-course",
+    "--geometry-directory=/workspace/third-paired/pinned"
+  ],
+  "timeoutMs": 90000,
+  "elapsedMs": 47481,
+  "exitCode": 0,
+  "signal": null
+}

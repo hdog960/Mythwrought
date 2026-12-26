@@ -1,0 +1,32 @@
+{
+  "key": "sunveil-relic-court",
+  "index": 5,
+  "archive": "docs/developer-checkpoints/evidence/2026-12-25/dunequill-split-souk-store-job-ready/site-1",
+  "site": "civ:surface-v1:27193:0:0",
+  "source": {
+    "canonicalId": "r2:magic-shop:desert:small:01",
+    "sourceVersion": "13cbe539b150d1f05f4f2e2dac34ce0ab95e5060a5496757927c4dcb872fe43b",
+    "placementContractSha256": "fbfef90f17de115c049b4dfafb4f24951545b28caf1e729d7f818448a11d043c"
+  },
+  "bankSha256": "d000f6bc03e465c70d3b1f1efe1bdf477a7d2aed0e30ce3a8fddaca6cf868d6f",
+  "auditSha256": "d83aed1acc208c65c2803af22ae0f28b4d29a0dce64ddf7f60952849be9f2352",
+  "node": "v24.22.3",
+  "cli": [
+    "tools/civilization/audit-original-city-service-terrain.mjs",
+    "/workspace/builder",
+    "/workspace/third-paired/native/sunveil-relic-court-5/native-report.json",
+    "27193",
+    "mythwrought-world-ascension-v120",
+    "0,0",
+    "r2:magic-shop:desert:small:01",
+    "--turn=0",
+    "--terrain-reach=38",
+    "--terrain-center=465,365",
+    "--village-general-store-bank=/workspace/third-paired/native/sunveil-relic-court-5/bank.json",
+    "--capture-public-approach-course"
+  ],
+  "timeoutMs": 90000,
+  "elapsedMs": 19862,
+  "exitCode": 0,
+  "signal": null
+}

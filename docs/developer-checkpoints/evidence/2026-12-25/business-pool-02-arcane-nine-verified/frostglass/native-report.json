@@ -1,0 +1,404 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1417612859,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1417612859:6:-7",
+    "classification": "village",
+    "biome": "snow",
+    "center": [
+      4994,
+      11,
+      -5086
+    ],
+    "radius": 16,
+    "minY": 7,
+    "maxY": 10,
+    "bearingSamples": 23,
+    "surfaceMaterials": [
+      276
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 38,
+  "terrainCenter": [
+    4859,
+    -5133
+  ],
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r2:potion-shop:snow:medium:01",
+      "sourceVersion": "6529898bea86f78e628fb5952c4726056e8ed86d3589136f6638bf968ed7d2b6",
+      "role": "commerce",
+      "state": "native-placement",
+      "centers": 14,
+      "attempts": 4,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          4850,
+          8,
+          -5138
+        ],
+        "turns": 0,
+        "foundations": 138,
+        "stageSha256": "7e6ca451a90d91844318800b01096b01fca8649e69a7776fb7790fff7256ebcb",
+        "mountedEntrances": [
+          {
+            "at": [
+              4859,
+              10,
+              -5138
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "role": "shopkeeper",
+          "nativeWorkday": {
+            "route": [
+              [
+                4854.5,
+                10,
+                -5123.5
+              ],
+              [
+                4854.5,
+                10,
+                -5124.5
+              ],
+              [
+                4855.5,
+                10,
+                -5124.5
+              ],
+              [
+                4856.5,
+                10,
+                -5124.5
+              ],
+              [
+                4857.5,
+                10,
+                -5124.5
+              ],
+              [
+                4858.5,
+                10,
+                -5124.5
+              ],
+              [
+                4859.5,
+                10,
+                -5124.5
+              ],
+              [
+                4859.5,
+                10,
+                -5125.5
+              ],
+              [
+                4859.5,
+                10,
+                -5126.5
+              ],
+              [
+                4859.5,
+                10,
+                -5127.5
+              ],
+              [
+                4859.5,
+                10,
+                -5128.5
+              ],
+              [
+                4859.5,
+                10,
+                -5129.5
+              ],
+              [
+                4859.5,
+                10,
+                -5130.5
+              ],
+              [
+                4858.5,
+                10,
+                -5130.5
+              ],
+              [
+                4858.5,
+                10,
+                -5131.5
+              ],
+              [
+                4858.5,
+                10,
+                -5132.5
+              ],
+              [
+                4857.5,
+                10,
+                -5132.5
+              ],
+              [
+                4856.5,
+                10,
+                -5132.5
+              ],
+              [
+                4855.5,
+                10,
+                -5132.5
+              ]
+            ],
+            "publicCell": [
+              4855,
+              10,
+              -5135
+            ],
+            "fixtures": [
+              {
+                "at": [
+                  14,
+                  2,
+                  5
+                ],
+                "asset": "pack5:091",
+                "variant": "cartographers-oak-desk",
+                "orientation": 0,
+                "authoredUse": "formula-table"
+              },
+              {
+                "at": [
+                  15,
+                  2,
+                  8
+                ],
+                "asset": "pack5:089",
+                "variant": "alchemists-spiral-stand",
+                "orientation": 0,
+                "authoredUse": "unpowered-alchemy-station"
+              },
+              {
+                "at": [
+                  5,
+                  2,
+                  4
+                ],
+                "asset": "pack5:086",
+                "variant": "ledger-service",
+                "orientation": 2,
+                "authoredUse": "service-counter"
+              },
+              {
+                "at": [
+                  9,
+                  2,
+                  6
+                ],
+                "asset": "pack5:087",
+                "variant": "curio-arcade",
+                "orientation": 1,
+                "authoredUse": "sealed-bottle-shelf"
+              },
+              {
+                "at": [
+                  4,
+                  2,
+                  7
+                ],
+                "asset": "pack5:087",
+                "variant": "curio-arcade",
+                "orientation": 3,
+                "authoredUse": "sealed-bottle-shelf"
+              },
+              {
+                "at": [
+                  6,
+                  2,
+                  8
+                ],
+                "asset": "pack5:087",
+                "variant": "curio-arcade",
+                "orientation": 3,
+                "authoredUse": "sealed-bottle-shelf"
+              },
+              {
+                "at": [
+                  4,
+                  2,
+                  15
+                ],
+                "asset": "pack4:057",
+                "numericId": 170,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  9,
+                  2,
+                  3
+                ],
+                "asset": "pack4:035",
+                "numericId": 165,
+                "orientation": 0
+              }
+            ],
+            "sourceOwnedUpper": [],
+            "lanternMoves": [
+              {
+                "from": [
+                  9,
+                  8,
+                  3
+                ],
+                "to": [
+                  9,
+                  2,
+                  3
+                ],
+                "asset": "pack4:035",
+                "reason": "creator-approved-move-to-authored-solid-floor"
+              }
+            ],
+            "lanternSupports": []
+          },
+          "publicCourse": {
+            "forward": {
+              "ok": true,
+              "frames": 91,
+              "reached": 7,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 91,
+              "reached": 7,
+              "reason": null
+            }
+          }
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:1417612859:6:-7",
+            "seed": 1417612859,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "village",
+          "plot": {
+            "canonicalId": "r2:potion-shop:snow:medium:01",
+            "sourceVersion": "6529898bea86f78e628fb5952c4726056e8ed86d3589136f6638bf968ed7d2b6",
+            "origin": [
+              4850,
+              8,
+              -5138
+            ],
+            "turns": 0
+          },
+          "contractSha256": "5100b44e2df3e923b571e0619093455b9985882e55e7b3d1d13518a8e47a5f6f",
+          "placementSha256": "7e6ca451a90d91844318800b01096b01fca8649e69a7776fb7790fff7256ebcb",
+          "mountedImageSha256": "c8d1ea3a7def29f57ec344c185d91acc8581321b480721a8d194833513f60bf6",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                4859,
+                10,
+                -5138
+              ],
+              "facing": "north"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": 4859,
+              "feet": 8,
+              "z": -5143
+            },
+            "approachRoadEnd": {
+              "x": 4859,
+              "feet": 8,
+              "z": -5143
+            },
+            "course": [
+              {
+                "x": 4859,
+                "feet": 8,
+                "z": -5143
+              },
+              {
+                "x": 4859.1,
+                "feet": 8,
+                "z": -5143
+              },
+              {
+                "x": 4859.1,
+                "feet": 8,
+                "z": -5142
+              },
+              {
+                "x": 4859.1,
+                "feet": 8,
+                "z": -5141
+              },
+              {
+                "x": 4859.1,
+                "feet": 8,
+                "z": -5140
+              },
+              {
+                "x": 4859.1,
+                "feet": 9,
+                "z": -5139
+              },
+              {
+                "x": 4859.1,
+                "feet": 10,
+                "z": -5138
+              },
+              {
+                "x": 4859,
+                "feet": 10,
+                "z": -5137
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 129,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "7d56babcd39c1403bd7788186ae7b58c0e4fe8432cae6fabc1b2e0d04e98f820"
+        },
+        "pavedStageSha256": "7d56babcd39c1403bd7788186ae7b58c0e4fe8432cae6fabc1b2e0d04e98f820"
+      }
+    }
+  ],
+  "worldMilliseconds": 14767,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 25529
+}

@@ -48,7 +48,9 @@ test('only registered turn-zero Alpha sources can reach arcane counter preparati
 });
 
 test('original arcane shop routes preserve their fixtures and clear both doors', () => {
-  for (const source of arcaneShops) {
+  const first = arcaneShops.filter(s=>['whitecap','starbark','thistleford','stonewhisper','starfrost','starling'].includes(s.key));
+  assert.equal(first.length,6);
+  for (const source of first) {
     const occupied = new Set([...source.workstations, ...(source.arcaneFixtures ?? []),
       ...(source.paired?.choices ?? [])].map(f => f.at.join()));
     for (const [x,,z] of source.lanternMoves) occupied.add([x,2,z].join());
@@ -72,5 +74,37 @@ test('original arcane shop routes preserve their fixtures and clear both doors',
       assert.equal(cauldrons[0].variant,'iron-tripod-cauldron');
       assert.match(cauldrons[0].authoredUse,/^unlit-/);
     } else assert.equal(cauldrons.length,0);
+  }
+});
+
+test('all arcane shop routes preserve their fixtures and clear every declared entrance', () => {
+  for (const source of arcaneShops) {
+    const occupied = new Set([...(source.workstations ?? []), ...(source.arcaneFixtures ?? []),
+      ...(source.paired?.choices ?? [])].map(f => f.at.join()));
+    for (const [x,,z] of source.lanternMoves ?? []) occupied.add([x,2,z].join());
+    const check = course => {
+      for (const [i,cell] of course.entries()) {
+        assert(!occupied.has(cell.join()));
+        if (i) assert.equal(cell.reduce((distance,n,j) => distance + Math.abs(n-course[i-1][j]),0),1);
+      }
+    };
+    check(source.route);
+    const station = source.route.at(-1);
+    assert.equal(station[1],source.publicCell[1]);
+    assert.equal(Math.abs(station[0]-source.publicCell[0])+Math.abs(station[2]-source.publicCell[2]),2);
+    const courses = source.paired?.publicCourses ?? [{entry:source.entrance, route:[source.entrance, ...source.customerCourse]}];
+    assert.equal(courses.length,source.paired ? 2 : 1);
+    for (const { entry, route } of courses) {
+      assert.deepEqual(route[0],entry);
+      assert.deepEqual(route.at(-1),source.publicCell);
+      check(route);
+    }
+    const apparatus = source.arcaneFixtures?.filter(f => f.asset === 'pack5:089') ?? [];
+    const expected = {
+      whitecap:['iron-tripod-cauldron'], thistleford:['iron-tripod-cauldron'],
+      highrock:['iron-tripod-cauldron'], frostglass:['alchemists-spiral-stand'],
+    };
+    assert.deepEqual(apparatus.map(f=>f.variant),expected[source.key] ?? []);
+    assert.ok(apparatus.every(f=>/^(unlit-|cold-apparatus|unpowered-)/.test(f.authoredUse)));
   }
 });

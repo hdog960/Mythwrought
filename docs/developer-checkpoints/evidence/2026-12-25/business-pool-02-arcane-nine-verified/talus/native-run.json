@@ -1,0 +1,32 @@
+{
+  "key": "talus",
+  "index": 1,
+  "archive": "docs/developer-checkpoints/evidence/2026-12-25/claude-six-working-jobs/mountain-small-forge-job-ready/site-1",
+  "site": "civ:surface-v1:1775983142:-3:-1",
+  "source": {
+    "canonicalId": "r2:potion-shop:mountain:medium:02",
+    "sourceVersion": "01b91c104b1c23bc58760228cf1e5d5a8e6f52c5153a78c861695273662a6922",
+    "placementContractSha256": "b11b324abaed7aab29140b44a261b2b017a4d35c368a481c85683c5e35bb998e"
+  },
+  "bankSha256": "12511ecff871547171176ed0683cd8bcf81428586d7e0a6ecdeefba54f2a70ef",
+  "auditSha256": "f19e50044ca0d85780f2dc67ca99c793a0c98f218b43deef378da7cd2cc6f9a9",
+  "node": "v24.22.3",
+  "cli": [
+    "tools/civilization/audit-original-city-service-terrain.mjs",
+    "/workspace/builder",
+    "/workspace/next-runs/talus-1/native-report.json",
+    "1775983142",
+    "mythwrought-world-ascension-v120",
+    "-3,-1",
+    "r2:potion-shop:mountain:medium:02",
+    "--turn=0",
+    "--terrain-reach=38",
+    "--terrain-center=-1940,-260",
+    "--village-general-store-bank=/workspace/next-runs/talus-1/bank.json",
+    "--capture-public-approach-course"
+  ],
+  "timeoutMs": 90000,
+  "elapsedMs": 31885,
+  "exitCode": 0,
+  "signal": null
+}

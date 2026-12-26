@@ -95,7 +95,21 @@ export async function prepareReviewedGeneralStore(blueprint,sourceVersion){
   const result={canonicalId:source.canonicalId,sourceVersion,choices,skip,moves:[],supports:[],doors:pair.doors,role,authority:false};
   prepared.set(blueprint,{sourceVersion,serialized,result:structuredClone(result)});return structuredClone(result);
  }
- // The compact apothecaries and reliquaries retain each authored inert fixture.
+ // Two exact specialist-shop sources leave a variant placeholder on their
+ // single crate. Pack 4 uses numeric IDs. Resolve the authored symbol to the
+ // only existing crate and carry its ID through both budgeting and mounting.
+ let numericCrate;
+ if(source.numericCrate){
+  const at=source.numericCrate, v=cells.get(atKey(at)), [x,y,z]=at;
+  const [station]=workstations;
+  if(workstations.length!==1||atKey(station.at)!==atKey(at)||station.asset!=='pack4:057'||
+    station.numericId!==170||v?.physicalVariant!=='unresolved'||v.supportIntent!=='floor'||
+    !floors.includes(cells.get(atKey([x,y-1,z]))?.material))return null;
+  numericCrate={at,asset:station.asset,numericId:station.numericId};
+ }
+ // Only these exact originals carry the Builder role labels in the signed native fixture set.
+ const preserveFixtureRoles=source.arcaneFixtures&&['highrock','talus','moonfrost','willowmere','frostglass','whisperwood'].includes(source.key);
+ // The apothecaries and reliquaries retain each authored inert fixture.
  // Both north leaves on a portico still require the paired route and street checks.
  if(source.arcaneFixtures){
   for(const c of source.arcaneFixtures){
@@ -113,11 +127,13 @@ export async function prepareReviewedGeneralStore(blueprint,sourceVersion){
  }
  for(const c of counter){const at=[c.x,c.y,c.z];if(c.kind!=='fixture'||c.y!==2||!clear([c.x,c.y,c.z-1]))return null;
   const upper=[c.x,c.y+1,c.z],u=cells.get(atKey(upper));if(u&&!(u.material==='pack5:087'&&u.kind==='fixture'&&source.counterVariant==='festival-fascia'))return null;
-  const row={at,asset:c.material,variant:u?'festival-curio-stack':source.counterVariant,orientation:2,authoredUse:'service-counter'};choices.push(row);fixtures.push(row);if(u)skip.push(upper);}
+  if(source.arcaneFixtures&&(c.physicalVariant!==source.counterVariant||c.supportIntent!=='floor'||c.z-1!==source.publicCell[2]||c.x!==source.publicCell[0]))return null;
+  const row={at,asset:c.material,variant:u?'festival-curio-stack':source.counterVariant,orientation:2,authoredUse:preserveFixtureRoles?c.role:'service-counter'};choices.push(row);fixtures.push(row);if(u)skip.push(upper);}
  for(const c of shelves.filter(v=>v.y===2)){const at=[c.x,c.y,c.z],upper=[c.x,c.y+1,c.z],u=cells.get(atKey(upper)),stack=u?.material===c.material;
   const orientation=c.x<source.extents.x/2?3:1,dx=orientation===3?1:-1;
   if(c.kind!=='fixture'||u&&(!stack||u.kind!=='fixture')||!clear([c.x+dx,c.y,c.z]))return null;
-  const row={at,asset:c.material,variant:stack?'curio-arcade-stack':source.shelfVariant??'curio-arcade',orientation,authoredUse:'display-shelves'};
+  if(source.arcaneFixtures&&(c.physicalVariant!=='curio-arcade'||c.supportIntent!=='floor'))return null;
+  const row={at,asset:c.material,variant:stack?'curio-arcade-stack':source.shelfVariant??'curio-arcade',orientation,authoredUse:preserveFixtureRoles?c.role:'display-shelves'};
   choices.push(row);fixtures.push(row);if(stack)skip.push(upper);}
  if(skip.length!==source.stacks+source.mixedStacks||shelves.filter(v=>v.y===3).some(v=>!skip.some(a=>atKey(a)===mapKey(v))))return null;
  for(const c of plaster){const at=[c.x,c.y,c.z];if(c.kind!=='wall')return null;
@@ -158,7 +174,7 @@ export async function prepareReviewedGeneralStore(blueprint,sourceVersion){
   fixtures.push({at:lantern,asset:source.lanternAsset,numericId:resolveManualFivePackAsset(source.lanternAsset,{orientation:0}).numericId,orientation:0});}
  const role={...source,turns:0,displayName,occupation,appearance,registryGeneration:'civ-'+source.key+'-clerk-v1',
   publicShift:0,fixtures,stockPolicyRevision:source.stockPolicyRevision,intents:structuredClone(intents)};
- const result={canonicalId:source.canonicalId,sourceVersion,choices,skip,moves,supports,...(structuralFloor.length&&{structuralFloor}),role,authority:false};
+ const result={canonicalId:source.canonicalId,sourceVersion,choices,skip,moves,supports,...(numericCrate&&{numericCrate}),...(structuralFloor.length&&{structuralFloor}),role,authority:false};
  prepared.set(blueprint,{sourceVersion,serialized,result:structuredClone(result)});return structuredClone(result);
 }
 // The source digest and exact old contract must match before correcting only
