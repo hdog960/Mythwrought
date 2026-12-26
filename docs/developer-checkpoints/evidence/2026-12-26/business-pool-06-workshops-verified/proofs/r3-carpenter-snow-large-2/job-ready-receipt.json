@@ -1,0 +1,83 @@
+{
+  "schema": "mythwrought.material-workshop-one-site.v1",
+  "id": "r3:carpenter:snow:large:2",
+  "version": "6955cc10c6cd38734335ebbc2983a9a0704f6fbafc7ee7b0b581b0d80c05c3de",
+  "role": "carpenter",
+  "workerId": "civ:surface-v1:2131249359:8:5:r3-carpenter-snow-large-2:carpenter",
+  "producerId": "r3a:carpenter:snow:large:2",
+  "source": {
+    "path": "src/building-pool/roadmap-3a/m3-craft-second-variants.mjs",
+    "blob": "1843380e6599b4c635d027f088f6726f0cdbe657"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "placementContractSha256": "786854844525d385debaf9e6dd020a60fe8a9b9cdc22b6f639922473b95cac43",
+  "scope": {
+    "site": "civ:surface-v1:2131249359:8:5",
+    "seed": 2131249359,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    6455,
+    10,
+    4196
+  ],
+  "settlement": "Wintercross",
+  "fixtures": [
+    {
+      "at": [
+        41,
+        2,
+        42
+      ],
+      "asset": "pack4:057",
+      "orientation": 0,
+      "numericId": 170,
+      "point": [
+        6496,
+        12,
+        4238
+      ]
+    },
+    {
+      "at": [
+        5,
+        2,
+        39
+      ],
+      "asset": "pack2:013",
+      "orientation": 0,
+      "numericId": 59,
+      "pack2": true,
+      "point": [
+        6460,
+        12,
+        4235
+      ]
+    }
+  ],
+  "deliveries": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3:carpenter:snow:large:2",
+      "itemId": "artifice:material:splitwood-slat",
+      "cycle": 1,
+      "quantity": 1,
+      "recipeId": "artifice:recipe:splitwood-slat",
+      "consumed": [
+        {
+          "itemId": "artifice:material:dry-twig",
+          "quantity": 2
+        }
+      ]
+    }
+  ],
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "reportSha256": "751a42064b0543e08d4111768d15ada4b8e6a69c30017a6a5a810eeb6abb7795",
+  "nativeSha256": "a357668a5c1e3cc258b91d7b412eb886de0f3ec2cfe92f5dc32d5e6cb6baca02",
+  "nativePairSha256": "6637e659eacb0c86fda72b823b298d7623feec1fe8b6dd7f3b59cff07d65faf9",
+  "manifestSha256": "245fd1f43e21040cce514282d10ddb7f21b8380e9ebe3d9ca9f8b9da5593e629"
+}

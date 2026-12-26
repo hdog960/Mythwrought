@@ -1,0 +1,83 @@
+{
+  "schema": "mythwrought.material-workshop-one-site.v1",
+  "id": "r3:carpenter:snow:small:4",
+  "version": "69498f0aa4466fab8d02f8e3ed83de07dc8a11f27d8ddd86b596ff7ec803a018",
+  "role": "carpenter",
+  "workerId": "civ:surface-v1:180:1:-4:r3-carpenter-snow-small-4:carpenter",
+  "producerId": "r3a:carpenter:snow:small:4",
+  "source": {
+    "path": "src/building-pool/roadmap-3a/m3-craft-fourth-variants.mjs",
+    "blob": "31baf35160e58ff954046bcac6bfa62066e62489"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "placementContractSha256": "f371267d245b01acff58c0a59cf3ff86f0bf58a376eb886a3b08e84e1d2a0d4b",
+  "scope": {
+    "site": "civ:surface-v1:180:1:-4",
+    "seed": 180,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    1208,
+    8,
+    -2693
+  ],
+  "settlement": "Rimefield",
+  "fixtures": [
+    {
+      "at": [
+        5,
+        2,
+        15
+      ],
+      "asset": "pack4:057",
+      "orientation": 0,
+      "numericId": 170,
+      "point": [
+        1213,
+        10,
+        -2678
+      ]
+    },
+    {
+      "at": [
+        30,
+        2,
+        14
+      ],
+      "asset": "pack2:013",
+      "orientation": 0,
+      "numericId": 59,
+      "pack2": true,
+      "point": [
+        1238,
+        10,
+        -2679
+      ]
+    }
+  ],
+  "deliveries": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3:carpenter:snow:small:4",
+      "itemId": "artifice:material:splitwood-slat",
+      "cycle": 1,
+      "quantity": 1,
+      "recipeId": "artifice:recipe:splitwood-slat",
+      "consumed": [
+        {
+          "itemId": "artifice:material:dry-twig",
+          "quantity": 2
+        }
+      ]
+    }
+  ],
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "reportSha256": "613561479a0d567aedf32c5ab51e269b7bb4702d7cde78fb1059ef494bfd6c3f",
+  "nativeSha256": "a1048064970c37dc18f23ad1017d82a524120585f1af2547a2904359e1c3710e",
+  "nativePairSha256": "dbfe669cf82246a9b3f81e105122d8341a119df049744ca00a47f23059dbf08c",
+  "manifestSha256": "245fd1f43e21040cce514282d10ddb7f21b8380e9ebe3d9ca9f8b9da5593e629"
+}

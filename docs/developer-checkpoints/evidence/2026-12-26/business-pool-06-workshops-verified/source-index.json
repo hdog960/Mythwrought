@@ -1,0 +1,2922 @@
+{
+  "base": "c164b129146402885f78ed0dd5f2d0c346171995",
+  "alphaSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+  "patchSha256": "517316e0536b2146d33cc6af5518214e1f69a1e3740b571bee2c3b793346af16",
+  "count": 24,
+  "verified": [
+    {
+      "schema": "mythwrought.material-workshop-one-site.v1",
+      "id": "r3a:carpenter:desert:medium:1",
+      "version": "bba7078aca3f279a36dd4c10c56f3ee2ecdf8b66d18e57ed8addac60f75fe1d1",
+      "role": "carpenter",
+      "workerId": "civ:surface-v1:27193:1:0:r3a-carpenter-desert-medium-1:carpenter",
+      "source": {
+        "path": "src/building-pool/roadmap-3a/m1-coverage-workshops.mjs",
+        "blob": "d9213bf8ade9c135d8fe74f98d2f029cddf96713"
+      },
+      "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+      "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+      "placementContractSha256": "b69add20f511a9a7a437302f7ae8511e55737570791b0fb360f0f6bba406385a",
+      "scope": {
+        "site": "civ:surface-v1:27193:1:0",
+        "seed": 27193,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "origin": [
+        1153,
+        10,
+        394
+      ],
+      "settlement": "Dunestead",
+      "fixtures": [
+        {
+          "at": [
+            6,
+            2,
+            5
+          ],
+          "asset": "pack1:007",
+          "orientation": 0,
+          "numericId": 15,
+          "variant": "lower",
+          "point": [
+            1159,
+            12,
+            399
+          ],
+          "module": "fixture-01",
+          "authoredName": "primary carpenter preparation bench"
+        },
+        {
+          "at": [
+            21,
+            2,
+            23
+          ],
+          "asset": "pack1:007",
+          "orientation": 0,
+          "numericId": 15,
+          "variant": "lower",
+          "point": [
+            1174,
+            12,
+            417
+          ],
+          "module": "fixture-01",
+          "authoredName": "oasis-timber-market stock marker"
+        }
+      ],
+      "deliveries": [
+        {
+          "kind": "adventure-merchant-restock",
+          "merchantId": "r3a:carpenter:desert:medium:1",
+          "itemId": "artifice:material:splitwood-slat",
+          "cycle": 1,
+          "quantity": 1,
+          "recipeId": "artifice:recipe:splitwood-slat",
+          "consumed": [
+            {
+              "itemId": "artifice:material:dry-twig",
+              "quantity": 2
+            }
+          ]
+        }
+      ],
+      "verifiedFunctional": true,
+      "ordinarySitesVerified": 1,
+      "catalogSitesRequired": 2,
+      "admitted": false,
+      "reportSha256": "f14f13a9b65bc106f791fa9f1db6b2a547ff75b13d328e93a09b3e8f4d52f5df",
+      "nativeSha256": "f9d1e31b52d1dba2cd9638ab648eb60885d0ca3366feb509bb4bca0cce71aa0b",
+      "nativePairSha256": "61f9bd2c4a30a130f3a4ccebb66729af52047d2c0b2a3e028c49e77fbe590508",
+      "manifestSha256": "1ac834d3e147d19180d6684a68de24cb8ec378b38c05b365a97779d2fe7b28e6",
+      "building": "Oasis Timber Market",
+      "authoredProgramme": "oasis-timber-market",
+      "build": "batch2",
+      "evidencePath": "verified/carpenter-desert-medium-1",
+      "workerStation": [
+        1173.5,
+        12,
+        417.5
+      ],
+      "publicCell": [
+        1173,
+        12,
+        418
+      ],
+      "gate": [
+        1167,
+        12,
+        422
+      ],
+      "rotation": 0,
+      "roleIntent": "deliver-splitwood-slats",
+      "savedCycle": 1,
+      "savedAccount": {
+        "wallet": 960,
+        "funds": 1040,
+        "stock": 1,
+        "revision": 3,
+        "lastSupplyCycle": 1
+      },
+      "coldStatus": "serving",
+      "coldIntent": "deliver-splitwood-slats",
+      "ledgerSha256": "d68d450beb8c19b7683e8d9e9dccd5b4cd7694d62d94008063ad9b6f80889132",
+      "workdaySha256": "a129a80757c0a53e7eac4fecfdb3e6572d23771bf770d45c631d068f90dbfd52",
+      "runnerSha256": "a855642b3be5237e7c0ea1aa484ff6ad7f787ad53e31bf31baf12ade7925ec86",
+      "receiptSha256": "890a69a11f17745b881abc9622e3e7c85e4b1d66091ba58a0102a21f0340ec4a"
+    },
+    {
+      "schema": "mythwrought.material-workshop-one-site.v1",
+      "id": "r3a:carpenter:desert:small:1",
+      "version": "ca9f8d7254bc288d80536b71dd27cf7c0327a8f3c9345a018a7c0177968cac81",
+      "role": "carpenter",
+      "workerId": "civ:surface-v1:27193:1:0:r3a-carpenter-desert-small-1:carpenter",
+      "source": {
+        "path": "src/building-pool/roadmap-3a/m1-coverage-workshops.mjs",
+        "blob": "d9213bf8ade9c135d8fe74f98d2f029cddf96713"
+      },
+      "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+      "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+      "placementContractSha256": "6e1f03cfee3d6d6cfc9cf4cf361fbb34137a2ff170dde0e678bcd75890b691ec",
+      "scope": {
+        "site": "civ:surface-v1:27193:1:0",
+        "seed": 27193,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "origin": [
+        1162,
+        11,
+        410
+      ],
+      "settlement": "Dunestead",
+      "fixtures": [
+        {
+          "at": [
+            6,
+            2,
+            6
+          ],
+          "asset": "pack1:007",
+          "orientation": 0,
+          "numericId": 15,
+          "variant": "lower",
+          "point": [
+            1168,
+            13,
+            416
+          ],
+          "module": "fixture-01",
+          "authoredName": "primary carpenter preparation bench"
+        },
+        {
+          "at": [
+            14,
+            2,
+            20
+          ],
+          "asset": "pack1:007",
+          "orientation": 0,
+          "numericId": 15,
+          "variant": "lower",
+          "point": [
+            1176,
+            13,
+            430
+          ],
+          "module": "fixture-01",
+          "authoredName": "sand-dried-cabinet-shed stock marker"
+        }
+      ],
+      "deliveries": [
+        {
+          "kind": "adventure-merchant-restock",
+          "merchantId": "r3a:carpenter:desert:small:1",
+          "itemId": "artifice:material:splitwood-slat",
+          "cycle": 1,
+          "quantity": 1,
+          "recipeId": "artifice:recipe:splitwood-slat",
+          "consumed": [
+            {
+              "itemId": "artifice:material:dry-twig",
+              "quantity": 2
+            }
+          ]
+        }
+      ],
+      "verifiedFunctional": true,
+      "ordinarySitesVerified": 1,
+      "catalogSitesRequired": 2,
+      "admitted": false,
+      "reportSha256": "fb4ada3ab8e571a67da0d9673da8595b9fac20ebc57b7bac6f23e889625eec58",
+      "nativeSha256": "aee2feff2eed4e549db309eeef3942e37f2c5af1bf3dcb512d74e8b9cd3e03b5",
+      "nativePairSha256": "a7c9564b4776a112cd5d3a0652e772e35c1ae284ff26f1e796dfff1ee47885e0",
+      "manifestSha256": "7d5d7c6313fb069820e2e94eb1e416ece80859dc615273b2cdbd17d7999fcc3f",
+      "building": "Sand Dried Cabinet Shed",
+      "authoredProgramme": "sand-dried-cabinet-shed",
+      "build": "batch1",
+      "evidencePath": "verified/carpenter-desert-small-1",
+      "workerStation": [
+        1175.5,
+        13,
+        430.5
+      ],
+      "publicCell": [
+        1175,
+        13,
+        431
+      ],
+      "gate": [
+        1172,
+        13,
+        436
+      ],
+      "rotation": 0,
+      "roleIntent": "deliver-splitwood-slats",
+      "savedCycle": 1,
+      "savedAccount": {
+        "wallet": 960,
+        "funds": 1040,
+        "stock": 1,
+        "revision": 3,
+        "lastSupplyCycle": 1
+      },
+      "coldStatus": "serving",
+      "coldIntent": "deliver-splitwood-slats",
+      "ledgerSha256": "cbc7e76ae1c549d21ac312c3432479e985376f1cecbc73a25b25fadbbafba96f",
+      "workdaySha256": "31d3b2d44ecc442a5dd871114ce5e3f326db6261561067faa0bade926ae1c29a",
+      "runnerSha256": "e6fb0c2823ec3969de79d235645ac9a7f40bab40720899370c719cd25e8154f5",
+      "receiptSha256": "2bac553027b5eb09af9be857e808f31a9a5d655e968082d631c3112a8f4180c0"
+    },
+    {
+      "schema": "mythwrought.material-workshop-one-site.v1",
+      "id": "r3a:carpenter:desert:small:2",
+      "version": "27aef52288be6179cfd3d4153214b397067c941f56d1e3df816cb3e8729f67dc",
+      "role": "carpenter",
+      "workerId": "civ:surface-v1:27193:1:0:r3a-carpenter-desert-small-2:carpenter",
+      "source": {
+        "path": "src/building-pool/roadmap-3a/m3-craft-second-variants.mjs",
+        "blob": "1843380e6599b4c635d027f088f6726f0cdbe657"
+      },
+      "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+      "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+      "placementContractSha256": "4a4eb38c003fea4ecf0fc9ae5f9ce3d54fda1e040fb02a0090ac7b2cece052be",
+      "scope": {
+        "site": "civ:surface-v1:27193:1:0",
+        "seed": 27193,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "origin": [
+        1153,
+        11,
+        400
+      ],
+      "settlement": "Dunestead",
+      "fixtures": [
+        {
+          "at": [
+            24,
+            2,
+            26
+          ],
+          "asset": "pack4:057",
+          "orientation": 0,
+          "numericId": 170,
+          "point": [
+            1177,
+            13,
+            426
+          ],
+          "module": "fixture-01",
+          "authoredName": "unpowered joinery stock crate"
+        },
+        {
+          "at": [
+            5,
+            2,
+            23
+          ],
+          "asset": "pack2:013",
+          "orientation": 0,
+          "numericId": 59,
+          "pack2": true,
+          "point": [
+            1158,
+            13,
+            423
+          ],
+          "module": "fixture-01",
+          "authoredName": "nonworking hand-planing bench"
+        }
+      ],
+      "deliveries": [
+        {
+          "kind": "adventure-merchant-restock",
+          "merchantId": "r3a:carpenter:desert:small:2",
+          "itemId": "artifice:material:splitwood-slat",
+          "cycle": 1,
+          "quantity": 1,
+          "recipeId": "artifice:recipe:splitwood-slat",
+          "consumed": [
+            {
+              "itemId": "artifice:material:dry-twig",
+              "quantity": 2
+            }
+          ]
+        }
+      ],
+      "verifiedFunctional": true,
+      "ordinarySitesVerified": 1,
+      "catalogSitesRequired": 2,
+      "admitted": false,
+      "reportSha256": "00e9e0554e95a6a3cfe1be6cac74144f663007b420e357cb66ce69e62e9d07e4",
+      "nativeSha256": "c61eaf5fed356553f1f141ba18c9dbc903138dcfefd962d210de2b4b8898297a",
+      "nativePairSha256": "09ecaa65dcbb69b3292a909a52a384577e865b6b27b4a5c399e464522410dd89",
+      "manifestSha256": "17d5826ec8ca21f15d9e9c9b328ab6d8234671f103c67b68bc5456d44526a1b2",
+      "building": "Shade Pergola Cabinetry",
+      "authoredProgramme": null,
+      "build": "batch3",
+      "evidencePath": "verified/carpenter-desert-small-2",
+      "workerStation": [
+        1158.5,
+        13,
+        424.5
+      ],
+      "publicCell": [
+        1159,
+        13,
+        424
+      ],
+      "gate": [
+        1166,
+        13,
+        430
+      ],
+      "rotation": 0,
+      "roleIntent": "prepare-splitwood-slats",
+      "savedCycle": 1,
+      "savedAccount": {
+        "wallet": 960,
+        "funds": 1040,
+        "stock": 1,
+        "revision": 3,
+        "lastSupplyCycle": 1
+      },
+      "coldStatus": "serving",
+      "coldIntent": "prepare-splitwood-slats",
+      "ledgerSha256": "4a82cd4fc2bca03b6fdb65dce1a4487c03cd7f08ee27f32fb2638f4faace1425",
+      "workdaySha256": "b29a9a5085b47f27a1d8da7539bea06fce8f75991e27bce74154f97c821b4eca",
+      "runnerSha256": "a855642b3be5237e7c0ea1aa484ff6ad7f787ad53e31bf31baf12ade7925ec86",
+      "receiptSha256": "23e787c07c298b1432204b46b52152cc01332761f1a8d80561471c6f172c3cc3"
+    },
+    {
+      "schema": "mythwrought.material-workshop-one-site.v1",
+      "id": "r3a:carpenter:enchanted-forest:medium:1",
+      "version": "a953a9cfa390944a7356b85c21bf5436a5391ad0464af6cd91073a4f4dcc654a",
+      "role": "carpenter",
+      "workerId": "civ:surface-v1:2131249359:-2:2:r3a-carpenter-enchanted-forest-medium-1:carpenter",
+      "source": {
+        "path": "src/building-pool/roadmap-3a/m1-regional-workshops.mjs",
+        "blob": "6d2fa5d39483f6f4340269a7ba9d68e56736b3cc"
+      },
+      "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+      "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+      "placementContractSha256": "f9ca9b96966d0ebbab1cc0e2698d666d16a08fbd3c7f358c1df2fef6ae673b61",
+      "scope": {
+        "site": "civ:surface-v1:2131249359:-2:2",
+        "seed": 2131249359,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "origin": [
+        -1182,
+        10,
+        1790
+      ],
+      "settlement": "Larkhollow",
+      "fixtures": [
+        {
+          "at": [
+            6,
+            2,
+            5
+          ],
+          "asset": "pack1:007",
+          "orientation": 0,
+          "numericId": 15,
+          "variant": "lower",
+          "point": [
+            -1176,
+            12,
+            1795
+          ],
+          "module": "fixture-01",
+          "authoredName": "livingwood-rack non-operating worktable"
+        },
+        {
+          "at": [
+            20,
+            2,
+            19
+          ],
+          "asset": "pack1:010",
+          "orientation": 0,
+          "numericId": 18,
+          "variant": "lower",
+          "point": [
+            -1162,
+            12,
+            1809
+          ],
+          "module": "fixture-01",
+          "authoredName": "root-frame-joinery stock marker"
+        }
+      ],
+      "deliveries": [
+        {
+          "kind": "adventure-merchant-restock",
+          "merchantId": "r3a:carpenter:enchanted-forest:medium:1",
+          "itemId": "artifice:material:splitwood-slat",
+          "cycle": 1,
+          "quantity": 1,
+          "recipeId": "artifice:recipe:splitwood-slat",
+          "consumed": [
+            {
+              "itemId": "artifice:material:dry-twig",
+              "quantity": 2
+            }
+          ]
+        }
+      ],
+      "verifiedFunctional": true,
+      "ordinarySitesVerified": 1,
+      "catalogSitesRequired": 2,
+      "admitted": false,
+      "reportSha256": "5d8098c0cc4558f3f532ad1c14ebac4041add5e12faa4b7ea53761b278c4242d",
+      "nativeSha256": "c3a4a981a030a75c2119c305cd01c66435c4b45408d495efdaa0e0d8a690c1fd",
+      "nativePairSha256": "81d976e417799966bf97c76451d68845c847994439e78a804655b31b7ec1dfa0",
+      "manifestSha256": "53cd2ab5bba01b366c78db26fc0e617db25b0053b9317e82025e42fb5c2db4df",
+      "building": "Carpenter",
+      "authoredProgramme": null,
+      "build": "batch4",
+      "evidencePath": "verified/carpenter-enchanted-forest-medium-1",
+      "workerStation": [
+        -1162.5,
+        12,
+        1809.5
+      ],
+      "publicCell": [
+        -1163,
+        12,
+        1810
+      ],
+      "gate": [
+        -1170,
+        12,
+        1814
+      ],
+      "rotation": 0,
+      "roleIntent": "deliver-splitwood-slats",
+      "savedCycle": 1,
+      "savedAccount": {
+        "wallet": 960,
+        "funds": 1040,
+        "stock": 1,
+        "revision": 3,
+        "lastSupplyCycle": 1
+      },
+      "coldStatus": "serving",
+      "coldIntent": "deliver-splitwood-slats",
+      "ledgerSha256": "de30fa2ca7ca4d6d945a5968e55a90c67a8327c611014beed1643d8ad3bae315",
+      "workdaySha256": "6e9f9e845bc4af88ae6ab61660572c320770d4cb34c371de01538abaebf98845",
+      "runnerSha256": "a855642b3be5237e7c0ea1aa484ff6ad7f787ad53e31bf31baf12ade7925ec86",
+      "receiptSha256": "948693c4c859d122a1c79a2567b173962567c04d8a07cd7ea3ffb99cafb7a53f"
+    },
+    {
+      "schema": "mythwrought.material-workshop-one-site.v1",
+      "id": "r3a:carpenter:enchanted-forest:small:1",
+      "version": "d079f041783604b20e1a1a5cf32206872d8535c48033793b93905ca673b188da",
+      "role": "carpenter",
+      "workerId": "civ:surface-v1:180:4:4:r3a-carpenter-enchanted-forest-small-1:carpenter",
+      "source": {
+        "path": "src/building-pool/roadmap-3a/m1-coverage-workshops.mjs",
+        "blob": "d9213bf8ade9c135d8fe74f98d2f029cddf96713"
+      },
+      "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+      "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+      "placementContractSha256": "c8094fd904242e300689b74f113b040be25c5cadd304c4d97a4adddfb1cb9cb5",
+      "scope": {
+        "site": "civ:surface-v1:180:4:4",
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "origin": [
+        3404,
+        8,
+        3457
+      ],
+      "settlement": "Eldergrove",
+      "fixtures": [
+        {
+          "at": [
+            6,
+            2,
+            7
+          ],
+          "asset": "pack1:007",
+          "orientation": 0,
+          "numericId": 15,
+          "variant": "lower",
+          "point": [
+            3410,
+            10,
+            3464
+          ],
+          "module": "fixture-01",
+          "authoredName": "primary carpenter preparation bench"
+        },
+        {
+          "at": [
+            13,
+            2,
+            21
+          ],
+          "asset": "pack1:007",
+          "orientation": 0,
+          "numericId": 15,
+          "variant": "lower",
+          "point": [
+            3417,
+            10,
+            3478
+          ],
+          "module": "fixture-01",
+          "authoredName": "bentbranch-craft-kiosk stock marker"
+        }
+      ],
+      "deliveries": [
+        {
+          "kind": "adventure-merchant-restock",
+          "merchantId": "r3a:carpenter:enchanted-forest:small:1",
+          "itemId": "artifice:material:splitwood-slat",
+          "cycle": 1,
+          "quantity": 1,
+          "recipeId": "artifice:recipe:splitwood-slat",
+          "consumed": [
+            {
+              "itemId": "artifice:material:dry-twig",
+              "quantity": 2
+            }
+          ]
+        }
+      ],
+      "verifiedFunctional": true,
+      "ordinarySitesVerified": 1,
+      "catalogSitesRequired": 2,
+      "admitted": false,
+      "reportSha256": "32c98f93059c8d17414e8d53f007db1557ab5a27f535d33c91c2d03f93110b5f",
+      "nativeSha256": "d076b18b19110c965fff91db115ef8007fd5163fa538e16b9d7a1e0a35b72040",
+      "nativePairSha256": "db3879b048a3bdea094f3be00dc1cabadf02b82088e4bb5b406001ce5ea377d6",
+      "manifestSha256": "1ac834d3e147d19180d6684a68de24cb8ec378b38c05b365a97779d2fe7b28e6",
+      "building": "Bentbranch Craft Kiosk",
+      "authoredProgramme": "bentbranch-craft-kiosk",
+      "build": "batch2",
+      "evidencePath": "verified/carpenter-enchanted-forest-small-1",
+      "workerStation": [
+        3416.5,
+        10,
+        3478.5
+      ],
+      "publicCell": [
+        3416,
+        10,
+        3479
+      ],
+      "gate": [
+        3414,
+        10,
+        3484
+      ],
+      "rotation": 0,
+      "roleIntent": "deliver-splitwood-slats",
+      "savedCycle": 1,
+      "savedAccount": {
+        "wallet": 960,
+        "funds": 1040,
+        "stock": 1,
+        "revision": 3,
+        "lastSupplyCycle": 1
+      },
+      "coldStatus": "serving",
+      "coldIntent": "deliver-splitwood-slats",
+      "ledgerSha256": "6f416122003b8004eabe181b2f99954fd99b41da14addb6cdb7585b153e2bd3a",
+      "workdaySha256": "c0eddb2f4178555f62ec1d11ab77d511815f464f34b52d199177aa5445a11987",
+      "runnerSha256": "b820afe8ff09c20e7e614dc03259b4594c4262d833ce411fb018035dc639e55c",
+      "receiptSha256": "79baadc5a033bb1f6b29b1e87243a2100c2953726ce942229fd2502a24e57e97"
+    },
+    {
+      "schema": "mythwrought.material-workshop-one-site.v1",
+      "id": "r3a:carpenter:enchanted-forest:small:2",
+      "version": "7f61a09bf5e5cfbce8b3cedbc7c568ee1c2b66be073fc2f8d9b45c21afa96d1c",
+      "role": "carpenter",
+      "workerId": "civ:surface-v1:2131249359:-2:2:r3a-carpenter-enchanted-forest-small-2:carpenter",
+      "source": {
+        "path": "src/building-pool/roadmap-3a/m3-craft-second-variants.mjs",
+        "blob": "1843380e6599b4c635d027f088f6726f0cdbe657"
+      },
+      "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+      "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+      "placementContractSha256": "fc95d8c76cf382cfed87dce7940391f644e3c875ecccc45cf939414ad4091a15",
+      "scope": {
+        "site": "civ:surface-v1:2131249359:-2:2",
+        "seed": 2131249359,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "origin": [
+        -1169,
+        10,
+        1782
+      ],
+      "settlement": "Larkhollow",
+      "fixtures": [
+        {
+          "at": [
+            26,
+            2,
+            28
+          ],
+          "asset": "pack4:057",
+          "orientation": 0,
+          "numericId": 170,
+          "point": [
+            -1143,
+            12,
+            1810
+          ],
+          "module": "fixture-01",
+          "authoredName": "unpowered joinery stock crate"
+        },
+        {
+          "at": [
+            5,
+            2,
+            26
+          ],
+          "asset": "pack2:013",
+          "orientation": 0,
+          "numericId": 59,
+          "pack2": true,
+          "point": [
+            -1164,
+            12,
+            1808
+          ],
+          "module": "fixture-01",
+          "authoredName": "nonworking hand-planing bench"
+        }
+      ],
+      "deliveries": [
+        {
+          "kind": "adventure-merchant-restock",
+          "merchantId": "r3a:carpenter:enchanted-forest:small:2",
+          "itemId": "artifice:material:splitwood-slat",
+          "cycle": 1,
+          "quantity": 1,
+          "recipeId": "artifice:recipe:splitwood-slat",
+          "consumed": [
+            {
+              "itemId": "artifice:material:dry-twig",
+              "quantity": 2
+            }
+          ]
+        }
+      ],
+      "verifiedFunctional": true,
+      "ordinarySitesVerified": 1,
+      "catalogSitesRequired": 2,
+      "admitted": false,
+      "reportSha256": "f50a2627d5032d7fbc14411847a72e2860a3e3505fa1a7603423e2542fa2c05f",
+      "nativeSha256": "960d4a37d9c5bd4fe2a13a7fa6995af241df78bc11e0c681b200e4df68fb59b3",
+      "nativePairSha256": "13a4fa07d0eef55768039fdb21037a7e7794b7842aa68ace2fd5e286e3558634",
+      "manifestSha256": "17d5826ec8ca21f15d9e9c9b328ab6d8234671f103c67b68bc5456d44526a1b2",
+      "building": "Bentbranch Woodwright Hall",
+      "authoredProgramme": null,
+      "build": "batch3",
+      "evidencePath": "verified/carpenter-enchanted-forest-small-2",
+      "workerStation": [
+        -1163.5,
+        12,
+        1809.5
+      ],
+      "publicCell": [
+        -1164,
+        12,
+        1810
+      ],
+      "gate": [
+        -1155,
+        12,
+        1814
+      ],
+      "rotation": 0,
+      "roleIntent": "prepare-splitwood-slats",
+      "savedCycle": 1,
+      "savedAccount": {
+        "wallet": 960,
+        "funds": 1040,
+        "stock": 1,
+        "revision": 3,
+        "lastSupplyCycle": 1
+      },
+      "coldStatus": "serving",
+      "coldIntent": "prepare-splitwood-slats",
+      "ledgerSha256": "d7679982926787efda0068ec0f3ac704ab00965794d75b0fa613ab5b83cb94e6",
+      "workdaySha256": "2f3ca4f9bf2d7cff2895169b66c3497232619a19859b0bb8a30614a0b0f3e832",
+      "runnerSha256": "a855642b3be5237e7c0ea1aa484ff6ad7f787ad53e31bf31baf12ade7925ec86",
+      "receiptSha256": "5c2779d84775bb307d8f708ed9c20b2f620ff6ec45c21c27f1d0161611f63797"
+    },
+    {
+      "schema": "mythwrought.material-workshop-one-site.v1",
+      "id": "r3a:carpenter:mountain:medium:1",
+      "version": "12f856adf41a7e96de69f0ebc30f1f688ae6198711bda4cdc9d3913617c8a93f",
+      "role": "carpenter",
+      "workerId": "civ:surface-v1:2131249359:-4:1:r3a-carpenter-mountain-medium-1:carpenter",
+      "source": {
+        "path": "src/building-pool/roadmap-3a/m1-coverage-workshops.mjs",
+        "blob": "d9213bf8ade9c135d8fe74f98d2f029cddf96713"
+      },
+      "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+      "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+      "placementContractSha256": "80bd9eb8f39b136de88d47da87fee11f3dcde0cb47d91fec8495f78b24979df1",
+      "scope": {
+        "site": "civ:surface-v1:2131249359:-4:1",
+        "seed": 2131249359,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "origin": [
+        -2841,
+        11,
+        1138
+      ],
+      "settlement": "Slatefield",
+      "fixtures": [
+        {
+          "at": [
+            6,
+            2,
+            6
+          ],
+          "asset": "pack1:007",
+          "orientation": 0,
+          "numericId": 15,
+          "variant": "lower",
+          "point": [
+            -2835,
+            13,
+            1144
+          ],
+          "module": "fixture-01",
+          "authoredName": "primary carpenter preparation bench"
+        },
+        {
+          "at": [
+            22,
+            2,
+            24
+          ],
+          "asset": "pack1:007",
+          "orientation": 0,
+          "numericId": 15,
+          "variant": "lower",
+          "point": [
+            -2819,
+            13,
+            1162
+          ],
+          "module": "fixture-01",
+          "authoredName": "cliff-frame-carpentry stock marker"
+        }
+      ],
+      "deliveries": [
+        {
+          "kind": "adventure-merchant-restock",
+          "merchantId": "r3a:carpenter:mountain:medium:1",
+          "itemId": "artifice:material:splitwood-slat",
+          "cycle": 1,
+          "quantity": 1,
+          "recipeId": "artifice:recipe:splitwood-slat",
+          "consumed": [
+            {
+              "itemId": "artifice:material:dry-twig",
+              "quantity": 2
+            }
+          ]
+        }
+      ],
+      "verifiedFunctional": true,
+      "ordinarySitesVerified": 1,
+      "catalogSitesRequired": 2,
+      "admitted": false,
+      "reportSha256": "b53965ad14f53f83b478b2f4487dc31eaae0cd1c5df48a508072a0a274ed6078",
+      "nativeSha256": "121251c7d84038fd68c44b55e6d369d48599b7b36516656e37f2a67b5514e445",
+      "nativePairSha256": "f95e508dc812ae35f3a07b9b615b23d85bfcab7bdce34b769096c3162990b13b",
+      "manifestSha256": "53cd2ab5bba01b366c78db26fc0e617db25b0053b9317e82025e42fb5c2db4df",
+      "building": "Cliff Frame Carpentry",
+      "authoredProgramme": "cliff-frame-carpentry",
+      "build": "batch4",
+      "evidencePath": "verified/carpenter-mountain-medium-1",
+      "workerStation": [
+        -2819.5,
+        13,
+        1162.5
+      ],
+      "publicCell": [
+        -2820,
+        13,
+        1163
+      ],
+      "gate": [
+        -2827,
+        13,
+        1167
+      ],
+      "rotation": 0,
+      "roleIntent": "deliver-splitwood-slats",
+      "savedCycle": 1,
+      "savedAccount": {
+        "wallet": 960,
+        "funds": 1040,
+        "stock": 1,
+        "revision": 3,
+        "lastSupplyCycle": 1
+      },
+      "coldStatus": "serving",
+      "coldIntent": "deliver-splitwood-slats",
+      "ledgerSha256": "f9d27f1ae5fd6078f64e9631415896e44aa466f358e593bf8d562d86b437ba47",
+      "workdaySha256": "7a4039c10b4e0146867f16d8628d4687cde22644a7df97ab4084093536eeeb1a",
+      "runnerSha256": "a855642b3be5237e7c0ea1aa484ff6ad7f787ad53e31bf31baf12ade7925ec86",
+      "receiptSha256": "2148e09a80d1d204091070d60af6588f7acd22407050b09a3e51da66b1e67bd9"
+    },
+    {
+      "schema": "mythwrought.material-workshop-one-site.v1",
+      "id": "r3a:carpenter:mountain:small:1",
+      "version": "61871aed53c0db163d6545e81a507d50728a40ef78e8d283a59dc365c28eeac7",
+      "role": "carpenter",
+      "workerId": "civ:surface-v1:2131249359:-4:1:r3a-carpenter-mountain-small-1:carpenter",
+      "source": {
+        "path": "src/building-pool/roadmap-3a/m1-coverage-workshops.mjs",
+        "blob": "d9213bf8ade9c135d8fe74f98d2f029cddf96713"
+      },
+      "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+      "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+      "placementContractSha256": "46abc8d44eb1a8dd32761ce809f792bec4c4ea264241ac31b3c17880f778cec1",
+      "scope": {
+        "site": "civ:surface-v1:2131249359:-4:1",
+        "seed": 2131249359,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "origin": [
+        -2836,
+        11,
+        1139
+      ],
+      "settlement": "Slatefield",
+      "fixtures": [
+        {
+          "at": [
+            6,
+            2,
+            6
+          ],
+          "asset": "pack1:007",
+          "orientation": 0,
+          "numericId": 15,
+          "variant": "lower",
+          "point": [
+            -2830,
+            13,
+            1145
+          ],
+          "module": "fixture-01",
+          "authoredName": "primary carpenter preparation bench"
+        },
+        {
+          "at": [
+            16,
+            2,
+            19
+          ],
+          "asset": "pack1:007",
+          "orientation": 0,
+          "numericId": 15,
+          "variant": "lower",
+          "point": [
+            -2820,
+            13,
+            1158
+          ],
+          "module": "fixture-01",
+          "authoredName": "mountain-cedar-sawshop stock marker"
+        }
+      ],
+      "deliveries": [
+        {
+          "kind": "adventure-merchant-restock",
+          "merchantId": "r3a:carpenter:mountain:small:1",
+          "itemId": "artifice:material:splitwood-slat",
+          "cycle": 1,
+          "quantity": 1,
+          "recipeId": "artifice:recipe:splitwood-slat",
+          "consumed": [
+            {
+              "itemId": "artifice:material:dry-twig",
+              "quantity": 2
+            }
+          ]
+        }
+      ],
+      "verifiedFunctional": true,
+      "ordinarySitesVerified": 1,
+      "catalogSitesRequired": 2,
+      "admitted": false,
+      "reportSha256": "d276d937b55049d357bf76b17c746991e3341dfd9583cfa152619ce9abf92fce",
+      "nativeSha256": "4ad5c22c4f73a4a35f13b14b11fa93a988dd90d4f109e4b09fefc294ba45962e",
+      "nativePairSha256": "0cf3579a8ac1430dfcd4d74c37a5f27d820b299ca7853cbcb891e67c1a664f05",
+      "manifestSha256": "1ac834d3e147d19180d6684a68de24cb8ec378b38c05b365a97779d2fe7b28e6",
+      "building": "Mountain Cedar Sawshop",
+      "authoredProgramme": "mountain-cedar-sawshop",
+      "build": "batch2",
+      "evidencePath": "verified/carpenter-mountain-small-1",
+      "workerStation": [
+        -2820.5,
+        13,
+        1158.5
+      ],
+      "publicCell": [
+        -2821,
+        13,
+        1159
+      ],
+      "gate": [
+        -2825,
+        13,
+        1164
+      ],
+      "rotation": 0,
+      "roleIntent": "deliver-splitwood-slats",
+      "savedCycle": 1,
+      "savedAccount": {
+        "wallet": 960,
+        "funds": 1040,
+        "stock": 1,
+        "revision": 3,
+        "lastSupplyCycle": 1
+      },
+      "coldStatus": "serving",
+      "coldIntent": "deliver-splitwood-slats",
+      "ledgerSha256": "442db924b089be693d9fc90a847ba8ab6f5c3ee8eee344aaf9c9e1ef3d455658",
+      "workdaySha256": "9ac55c59f3e9351c541c8172ec70355d9e560c99d6b3249948d38ed605892c0e",
+      "runnerSha256": "a855642b3be5237e7c0ea1aa484ff6ad7f787ad53e31bf31baf12ade7925ec86",
+      "receiptSha256": "21f187ea742a57fcd3451950b09d4431f1bce7b1835976928672356368cf06fe"
+    },
+    {
+      "schema": "mythwrought.material-workshop-one-site.v1",
+      "id": "r3a:carpenter:mountain:small:2",
+      "version": "d6d0f3a43bd1feaba5f0304e54f75c6b63573b5210c1eab6a5ae996d8ce8be57",
+      "role": "carpenter",
+      "workerId": "civ:surface-v1:2131249359:-4:1:r3a-carpenter-mountain-small-2:carpenter",
+      "source": {
+        "path": "src/building-pool/roadmap-3a/m3-craft-second-variants.mjs",
+        "blob": "1843380e6599b4c635d027f088f6726f0cdbe657"
+      },
+      "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+      "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+      "placementContractSha256": "4ee2a58762fe8c1f05f1252b90d54c3a2c36f832ad1f9d51bcfb32315739bcb5",
+      "scope": {
+        "site": "civ:surface-v1:2131249359:-4:1",
+        "seed": 2131249359,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "origin": [
+        -2826,
+        14,
+        1145
+      ],
+      "settlement": "Slatefield",
+      "fixtures": [
+        {
+          "at": [
+            27,
+            2,
+            29
+          ],
+          "asset": "pack4:057",
+          "orientation": 0,
+          "numericId": 170,
+          "point": [
+            -2799,
+            16,
+            1174
+          ],
+          "module": "fixture-01",
+          "authoredName": "unpowered joinery stock crate"
+        },
+        {
+          "at": [
+            5,
+            2,
+            27
+          ],
+          "asset": "pack2:013",
+          "orientation": 0,
+          "numericId": 59,
+          "pack2": true,
+          "point": [
+            -2821,
+            16,
+            1172
+          ],
+          "module": "fixture-01",
+          "authoredName": "nonworking hand-planing bench"
+        }
+      ],
+      "deliveries": [
+        {
+          "kind": "adventure-merchant-restock",
+          "merchantId": "r3a:carpenter:mountain:small:2",
+          "itemId": "artifice:material:splitwood-slat",
+          "cycle": 1,
+          "quantity": 1,
+          "recipeId": "artifice:recipe:splitwood-slat",
+          "consumed": [
+            {
+              "itemId": "artifice:material:dry-twig",
+              "quantity": 2
+            }
+          ]
+        }
+      ],
+      "verifiedFunctional": true,
+      "ordinarySitesVerified": 1,
+      "catalogSitesRequired": 2,
+      "admitted": false,
+      "reportSha256": "4cbdc0103901cec8e9d9b490cb4f5f428a68302791af99e9cc91f40333c3cf6d",
+      "nativeSha256": "e9ad7dc3790eae7dad53ee15c685155555b4cff71cf1c30847d8e5afa7c851e0",
+      "nativePairSha256": "123433358f7433d1fd0f3ffa2a81789b90b03e55c0eec9d72268f0c243f1cd39",
+      "manifestSha256": "17d5826ec8ca21f15d9e9c9b328ab6d8234671f103c67b68bc5456d44526a1b2",
+      "building": "Cliff Cedar Sawhouse",
+      "authoredProgramme": null,
+      "build": "batch3",
+      "evidencePath": "verified/carpenter-mountain-small-2",
+      "workerStation": [
+        -2820.5,
+        16,
+        1173.5
+      ],
+      "publicCell": [
+        -2821,
+        16,
+        1174
+      ],
+      "gate": [
+        -2811,
+        16,
+        1178
+      ],
+      "rotation": 0,
+      "roleIntent": "prepare-splitwood-slats",
+      "savedCycle": 1,
+      "savedAccount": {
+        "wallet": 960,
+        "funds": 1040,
+        "stock": 1,
+        "revision": 3,
+        "lastSupplyCycle": 1
+      },
+      "coldStatus": "serving",
+      "coldIntent": "prepare-splitwood-slats",
+      "ledgerSha256": "94e0e6ca7f01834126612e6a09a74778f8965aa3499b3f3d2e02220589b047fe",
+      "workdaySha256": "195f5b3b1ea18250622a6d206c19badc4930fda551e24a3e3e61b56b7ce4aac3",
+      "runnerSha256": "a855642b3be5237e7c0ea1aa484ff6ad7f787ad53e31bf31baf12ade7925ec86",
+      "receiptSha256": "c22d720f28a9eee9ebcc5c7a7c2b5f142a22a78f77e609eb06beb91d9972ef9d"
+    },
+    {
+      "schema": "mythwrought.material-workshop-one-site.v1",
+      "id": "r3a:carpenter:snow:medium:1",
+      "version": "33bc4359298eb3b754cab29005e9d97659310d77813e5e9043907f32342fddc5",
+      "role": "carpenter",
+      "workerId": "civ:surface-v1:17666723:2:-4:r3a-carpenter-snow-medium-1:carpenter",
+      "source": {
+        "path": "src/building-pool/roadmap-3a/m1-coverage-workshops.mjs",
+        "blob": "d9213bf8ade9c135d8fe74f98d2f029cddf96713"
+      },
+      "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+      "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+      "placementContractSha256": "a6b2cf4d19e6468ab7a4cce3e41017d6ac09d08d0d12f490dc7f6a677ed85887",
+      "scope": {
+        "site": "civ:surface-v1:17666723:2:-4",
+        "seed": 17666723,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "origin": [
+        1987,
+        8,
+        -2830
+      ],
+      "settlement": "Iceacre",
+      "fixtures": [
+        {
+          "at": [
+            6,
+            2,
+            6
+          ],
+          "asset": "pack1:007",
+          "orientation": 0,
+          "numericId": 15,
+          "variant": "lower",
+          "point": [
+            1993,
+            10,
+            -2824
+          ],
+          "module": "fixture-01",
+          "authoredName": "primary carpenter preparation bench"
+        },
+        {
+          "at": [
+            19,
+            2,
+            24
+          ],
+          "asset": "pack1:007",
+          "orientation": 0,
+          "numericId": 15,
+          "variant": "lower",
+          "point": [
+            2006,
+            10,
+            -2806
+          ],
+          "module": "fixture-01",
+          "authoredName": "fir-beam-drying-hall stock marker"
+        }
+      ],
+      "deliveries": [
+        {
+          "kind": "adventure-merchant-restock",
+          "merchantId": "r3a:carpenter:snow:medium:1",
+          "itemId": "artifice:material:splitwood-slat",
+          "cycle": 1,
+          "quantity": 1,
+          "recipeId": "artifice:recipe:splitwood-slat",
+          "consumed": [
+            {
+              "itemId": "artifice:material:dry-twig",
+              "quantity": 2
+            }
+          ]
+        }
+      ],
+      "verifiedFunctional": true,
+      "ordinarySitesVerified": 1,
+      "catalogSitesRequired": 2,
+      "admitted": false,
+      "reportSha256": "57bd7a545e3e881b26d2747001d48d70a7af59ba6dacdca87e46cbe15b9a6627",
+      "nativeSha256": "ca9d3aa37f3fbe0b433af6bd2623889c80f9188483aadcabad7d87334e6da3ad",
+      "nativePairSha256": "9fef996c6fea1648b54da774c103e9b9040e6c5b0168225067461c63bdbe6268",
+      "manifestSha256": "53cd2ab5bba01b366c78db26fc0e617db25b0053b9317e82025e42fb5c2db4df",
+      "building": "Fir Beam Drying Hall",
+      "authoredProgramme": "fir-beam-drying-hall",
+      "build": "batch4",
+      "evidencePath": "verified/carpenter-snow-medium-1",
+      "workerStation": [
+        2005.5,
+        10,
+        -2805.5
+      ],
+      "publicCell": [
+        2005,
+        10,
+        -2805
+      ],
+      "gate": [
+        2000,
+        10,
+        -2800
+      ],
+      "rotation": 0,
+      "roleIntent": "deliver-splitwood-slats",
+      "savedCycle": 1,
+      "savedAccount": {
+        "wallet": 960,
+        "funds": 1040,
+        "stock": 1,
+        "revision": 3,
+        "lastSupplyCycle": 1
+      },
+      "coldStatus": "serving",
+      "coldIntent": "deliver-splitwood-slats",
+      "ledgerSha256": "ddbab0dd99ac0d6a1993e6e27fd09e02ff4f7ffc89636a768493ef0b970e56bf",
+      "workdaySha256": "7ca3718a5fc34421bdc921860aad17b316895775a3feb49fc5883aa88cd95954",
+      "runnerSha256": "a855642b3be5237e7c0ea1aa484ff6ad7f787ad53e31bf31baf12ade7925ec86",
+      "receiptSha256": "a9856d736cefa3abb06632469056f33fd45599efde6dfbbf91e2d7b79c0b9286"
+    },
+    {
+      "schema": "mythwrought.material-workshop-one-site.v1",
+      "id": "r3a:carpenter:snow:small:1",
+      "version": "4f25e303d93cdcf02bb254aeb5292e1622e6a7eafbe0a816313a18889c1b10fc",
+      "role": "carpenter",
+      "workerId": "civ:surface-v1:17666723:2:-4:r3a-carpenter-snow-small-1:carpenter",
+      "source": {
+        "path": "src/building-pool/roadmap-3a/m1-coverage-workshops.mjs",
+        "blob": "d9213bf8ade9c135d8fe74f98d2f029cddf96713"
+      },
+      "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+      "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+      "placementContractSha256": "2c016d4dbd33d79cdbec750d795ba7e94dedb8ad9711e3b28a0ebc636712d8a3",
+      "scope": {
+        "site": "civ:surface-v1:17666723:2:-4",
+        "seed": 17666723,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "origin": [
+        1986,
+        7,
+        -2809
+      ],
+      "settlement": "Iceacre",
+      "fixtures": [
+        {
+          "at": [
+            6,
+            2,
+            6
+          ],
+          "asset": "pack1:007",
+          "orientation": 0,
+          "numericId": 15,
+          "variant": "lower",
+          "point": [
+            1992,
+            9,
+            -2803
+          ],
+          "module": "fixture-01",
+          "authoredName": "primary carpenter preparation bench"
+        },
+        {
+          "at": [
+            15,
+            2,
+            18
+          ],
+          "asset": "pack1:007",
+          "orientation": 0,
+          "numericId": 15,
+          "variant": "lower",
+          "point": [
+            2001,
+            9,
+            -2791
+          ],
+          "module": "fixture-01",
+          "authoredName": "cedar-warming-cabin stock marker"
+        }
+      ],
+      "deliveries": [
+        {
+          "kind": "adventure-merchant-restock",
+          "merchantId": "r3a:carpenter:snow:small:1",
+          "itemId": "artifice:material:splitwood-slat",
+          "cycle": 1,
+          "quantity": 1,
+          "recipeId": "artifice:recipe:splitwood-slat",
+          "consumed": [
+            {
+              "itemId": "artifice:material:dry-twig",
+              "quantity": 2
+            }
+          ]
+        }
+      ],
+      "verifiedFunctional": true,
+      "ordinarySitesVerified": 1,
+      "catalogSitesRequired": 2,
+      "admitted": false,
+      "reportSha256": "37d403f8fb8537c2ed2dbab54e3ace4669c66741bfd9eed6de8d69f9cd2df7bc",
+      "nativeSha256": "2e9a39691be81dbf62b0673cac1ae626bb6f0a2a096a79517cd35685b3be885a",
+      "nativePairSha256": "4a3e1d624b7bbe2662c4cd84f6e3e316a1c0e3e1cca48a98a8c1438d4a0c43a3",
+      "manifestSha256": "7d5d7c6313fb069820e2e94eb1e416ece80859dc615273b2cdbd17d7999fcc3f",
+      "building": "Cedar Warming Cabin",
+      "authoredProgramme": "cedar-warming-cabin",
+      "build": "batch1",
+      "evidencePath": "verified/carpenter-snow-small-1",
+      "workerStation": [
+        2000.5,
+        9,
+        -2790.5
+      ],
+      "publicCell": [
+        2000,
+        9,
+        -2790
+      ],
+      "gate": [
+        1997,
+        9,
+        -2785
+      ],
+      "rotation": 0,
+      "roleIntent": "deliver-splitwood-slats",
+      "savedCycle": 1,
+      "savedAccount": {
+        "wallet": 960,
+        "funds": 1040,
+        "stock": 1,
+        "revision": 3,
+        "lastSupplyCycle": 1
+      },
+      "coldStatus": "serving",
+      "coldIntent": "deliver-splitwood-slats",
+      "ledgerSha256": "ae5a8c59df0e3ee49ec0ad87aae03e635cf0e979c2b98b3034c22020854ec624",
+      "workdaySha256": "0882e9b727cfa2f80ea4cf860bf4a999be4d3c3526a53f8ed4d31f742f36c9e4",
+      "runnerSha256": "e6fb0c2823ec3969de79d235645ac9a7f40bab40720899370c719cd25e8154f5",
+      "receiptSha256": "893139d428b509091c20a501c54af7ec772007b8a273069bd67862013c5151e4"
+    },
+    {
+      "schema": "mythwrought.material-workshop-one-site.v1",
+      "id": "r3a:carpenter:temperate:medium:1",
+      "version": "e37dc170892a89e85a99e757a5eed136323aac2c8fda610d1eeac74aedeb8878",
+      "role": "carpenter",
+      "workerId": "civ:surface-v1:17666723:-3:3:r3a-carpenter-temperate-medium-1:carpenter",
+      "source": {
+        "path": "src/building-pool/roadmap-3a/m1-coverage-workshops.mjs",
+        "blob": "d9213bf8ade9c135d8fe74f98d2f029cddf96713"
+      },
+      "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+      "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+      "placementContractSha256": "2d3fd575db5fa75d85dc953ff3d2d02cf1ed201795896f848392421c61ff691c",
+      "scope": {
+        "site": "civ:surface-v1:17666723:-3:3",
+        "seed": 17666723,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "origin": [
+        -1938,
+        11,
+        2599
+      ],
+      "settlement": "Cloverstead",
+      "fixtures": [
+        {
+          "at": [
+            6,
+            2,
+            5
+          ],
+          "asset": "pack1:007",
+          "orientation": 0,
+          "numericId": 15,
+          "variant": "lower",
+          "point": [
+            -1932,
+            13,
+            2604
+          ],
+          "module": "fixture-01",
+          "authoredName": "primary carpenter preparation bench"
+        },
+        {
+          "at": [
+            18,
+            2,
+            22
+          ],
+          "asset": "pack1:007",
+          "orientation": 0,
+          "numericId": 15,
+          "variant": "lower",
+          "point": [
+            -1920,
+            13,
+            2621
+          ],
+          "module": "fixture-01",
+          "authoredName": "riverbend-joinery-hall stock marker"
+        }
+      ],
+      "deliveries": [
+        {
+          "kind": "adventure-merchant-restock",
+          "merchantId": "r3a:carpenter:temperate:medium:1",
+          "itemId": "artifice:material:splitwood-slat",
+          "cycle": 1,
+          "quantity": 1,
+          "recipeId": "artifice:recipe:splitwood-slat",
+          "consumed": [
+            {
+              "itemId": "artifice:material:dry-twig",
+              "quantity": 2
+            }
+          ]
+        }
+      ],
+      "verifiedFunctional": true,
+      "ordinarySitesVerified": 1,
+      "catalogSitesRequired": 2,
+      "admitted": false,
+      "reportSha256": "405a4a38dff89946cbcd74d3c9715756792e93940fe5ad0489142938fa14dd5a",
+      "nativeSha256": "f51a492360371cab875de05ccb34c172697a0195e2fb547eb885234974982847",
+      "nativePairSha256": "48e7509037d91eefd4d82de86aa975ae6e91967d332733628812c23adfb9b529",
+      "manifestSha256": "17d5826ec8ca21f15d9e9c9b328ab6d8234671f103c67b68bc5456d44526a1b2",
+      "building": "Riverbend Joinery Hall",
+      "authoredProgramme": "riverbend-joinery-hall",
+      "build": "batch3",
+      "evidencePath": "verified/carpenter-temperate-medium-1",
+      "workerStation": [
+        -1920.5,
+        13,
+        2621.5
+      ],
+      "publicCell": [
+        -1921,
+        13,
+        2622
+      ],
+      "gate": [
+        -1926,
+        13,
+        2626
+      ],
+      "rotation": 0,
+      "roleIntent": "deliver-splitwood-slats",
+      "savedCycle": 1,
+      "savedAccount": {
+        "wallet": 960,
+        "funds": 1040,
+        "stock": 1,
+        "revision": 3,
+        "lastSupplyCycle": 1
+      },
+      "coldStatus": "serving",
+      "coldIntent": "deliver-splitwood-slats",
+      "ledgerSha256": "954d7e0e14505ca3b70da7acd1e8d939440c2c1d87736c6b0dc497f09843d39c",
+      "workdaySha256": "4ff24b291886917cfd727c889878d04994b66afd02649ae39559b60b4246fa1a",
+      "runnerSha256": "a855642b3be5237e7c0ea1aa484ff6ad7f787ad53e31bf31baf12ade7925ec86",
+      "receiptSha256": "bd32f860ae817016d709ff6a9eef4952c6f6f9433911b9d02278856fecaacd67"
+    },
+    {
+      "schema": "mythwrought.material-workshop-one-site.v1",
+      "id": "r3a:carpenter:temperate:small:1",
+      "version": "72d2b450c6c2d3950b9a6b5b281d4e006375991af72115470aeb4ae3c1cfcd7a",
+      "role": "carpenter",
+      "workerId": "civ:surface-v1:17666723:-3:3:r3a-carpenter-temperate-small-1:carpenter",
+      "source": {
+        "path": "src/building-pool/roadmap-3a/m1-workshop-exemplars.mjs",
+        "blob": "e762e0f67478fee0827e6ac18a237326b4cc2656"
+      },
+      "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+      "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+      "placementContractSha256": "6348f30db217d8e279523c6e516ca27c316be309334743b48ad973464d32072b",
+      "scope": {
+        "site": "civ:surface-v1:17666723:-3:3",
+        "seed": 17666723,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "origin": [
+        -1950,
+        11,
+        2597
+      ],
+      "settlement": "Cloverstead",
+      "fixtures": [
+        {
+          "at": [
+            4,
+            2,
+            5
+          ],
+          "asset": "pack2:015",
+          "orientation": 0,
+          "numericId": 61,
+          "pack2": true,
+          "point": [
+            -1946,
+            13,
+            2602
+          ],
+          "module": "fixture-01",
+          "authoredName": "wood stock"
+        },
+        {
+          "at": [
+            15,
+            2,
+            7
+          ],
+          "asset": "pack2:013",
+          "orientation": 0,
+          "numericId": 59,
+          "pack2": true,
+          "point": [
+            -1935,
+            13,
+            2604
+          ],
+          "module": "fixture-01",
+          "authoredName": "non-operating joinery bench"
+        }
+      ],
+      "deliveries": [
+        {
+          "kind": "adventure-merchant-restock",
+          "merchantId": "r3a:carpenter:temperate:small:1",
+          "itemId": "artifice:material:splitwood-slat",
+          "cycle": 1,
+          "quantity": 1,
+          "recipeId": "artifice:recipe:splitwood-slat",
+          "consumed": [
+            {
+              "itemId": "artifice:material:dry-twig",
+              "quantity": 2
+            }
+          ]
+        }
+      ],
+      "verifiedFunctional": true,
+      "ordinarySitesVerified": 1,
+      "catalogSitesRequired": 2,
+      "admitted": false,
+      "reportSha256": "2948c9f4a6b76c1af5773a131d2fe7d71c06fb59e4debb6cb68e5ff15978d854",
+      "nativeSha256": "f75873b665284bf84ae7cbe6264f4f04d2b2cc46bae3272b72d0bcd454d07530",
+      "nativePairSha256": "cbbcd813b94ea56a376d408d44158fd359593a961236836cb7c620dae523f8c2",
+      "manifestSha256": "7d5d7c6313fb069820e2e94eb1e416ece80859dc615273b2cdbd17d7999fcc3f",
+      "building": "Joinery",
+      "authoredProgramme": null,
+      "build": "batch1",
+      "evidencePath": "verified/carpenter-temperate-small-1",
+      "workerStation": [
+        -1935.5,
+        13,
+        2604.5
+      ],
+      "publicCell": [
+        -1936,
+        13,
+        2605
+      ],
+      "gate": [
+        -1941,
+        13,
+        2617
+      ],
+      "rotation": 0,
+      "roleIntent": "prepare-splitwood-slats",
+      "savedCycle": 1,
+      "savedAccount": {
+        "wallet": 960,
+        "funds": 1040,
+        "stock": 1,
+        "revision": 3,
+        "lastSupplyCycle": 1
+      },
+      "coldStatus": "serving",
+      "coldIntent": "prepare-splitwood-slats",
+      "ledgerSha256": "8286260e2440ee6a419f0c73765f4cd98bea9ca301fad063ba5d1f959aed7ce4",
+      "workdaySha256": "c9ec968337b6680dfff92cd5c6671193ee2d03ea1641762e2f0d36238830aeab",
+      "runnerSha256": "e6fb0c2823ec3969de79d235645ac9a7f40bab40720899370c719cd25e8154f5",
+      "receiptSha256": "4fb692401c2404ea618f36cd50d2b02d03a1a772eb59642fc3eb8d184e299819"
+    },
+    {
+      "schema": "mythwrought.material-workshop-one-site.v1",
+      "id": "r3a:mining-workshop:desert:medium:1",
+      "version": "355e158b945d7bec2d89d213999f3ad3f98d0b8726d123525fb352f7cf30de98",
+      "role": "mining-workshop",
+      "workerId": "civ:surface-v1:27051:-1:-2:r3a-mining-workshop-desert-medium-1:mining-workshop",
+      "source": {
+        "path": "src/building-pool/roadmap-3a/m1-coverage-workshops.mjs",
+        "blob": "d9213bf8ade9c135d8fe74f98d2f029cddf96713"
+      },
+      "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+      "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+      "placementContractSha256": "fc7e98dff724f453324ae2530870e3d0d44385c2abec70158232de02c7d41402",
+      "scope": {
+        "site": "civ:surface-v1:27051:-1:-2",
+        "seed": 27051,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "origin": [
+        -340,
+        8,
+        -1215
+      ],
+      "settlement": "Ochrehollow",
+      "fixtures": [
+        {
+          "at": [
+            6,
+            2,
+            6
+          ],
+          "asset": "pack1:007",
+          "orientation": 0,
+          "numericId": 15,
+          "variant": "lower",
+          "point": [
+            -334,
+            10,
+            -1209
+          ],
+          "module": "fixture-01",
+          "authoredName": "primary mining-workshop preparation bench"
+        },
+        {
+          "at": [
+            20,
+            2,
+            24
+          ],
+          "asset": "pack4:057",
+          "orientation": 0,
+          "numericId": 170,
+          "point": [
+            -320,
+            10,
+            -1191
+          ],
+          "module": "fixture-01",
+          "authoredName": "arid-mineral-sorting stock marker"
+        }
+      ],
+      "deliveries": [
+        {
+          "kind": "adventure-merchant-restock",
+          "merchantId": "r3a:mining-workshop:desert:medium:1",
+          "itemId": "artifice:material:flint-flake",
+          "cycle": 1,
+          "quantity": 2,
+          "recipeId": "artifice:recipe:flint-flake",
+          "consumed": [
+            {
+              "itemId": "artifice:material:flint-shard",
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "verifiedFunctional": true,
+      "ordinarySitesVerified": 1,
+      "catalogSitesRequired": 2,
+      "admitted": false,
+      "reportSha256": "119e0e6079b72c0311e23d7d677d29cdd42da0d70e04eeeb0ab5cac7659d6046",
+      "nativeSha256": "b52c1f2e5a8d11d832eaa9f917f80094079bc41e49ab01b53133798a88711f4d",
+      "nativePairSha256": "2848290c7130b5ba9fab71b1554b45bffd014a08dba1397cfe4700d9f2b2eb9b",
+      "manifestSha256": "1ac834d3e147d19180d6684a68de24cb8ec378b38c05b365a97779d2fe7b28e6",
+      "building": "Arid Mineral Sorting",
+      "authoredProgramme": "arid-mineral-sorting",
+      "build": "batch2",
+      "evidencePath": "verified/mining-workshop-desert-medium-1",
+      "workerStation": [
+        -320.5,
+        9.5,
+        -1190.5
+      ],
+      "publicCell": [
+        -321,
+        9.5,
+        -1190
+      ],
+      "gate": [
+        -327,
+        10,
+        -1185
+      ],
+      "rotation": 0,
+      "roleIntent": "deliver-flint-flakes",
+      "savedCycle": 1,
+      "savedAccount": {
+        "wallet": 960,
+        "funds": 1040,
+        "stock": 2,
+        "revision": 3,
+        "lastSupplyCycle": 1
+      },
+      "coldStatus": "returning",
+      "coldIntent": "return-to-preparation",
+      "ledgerSha256": "df36f9b7129720ce346cc0794bdb4655eff7057bc4908e6de50899b89794f1d4",
+      "workdaySha256": "2b73d4e9243a3d3d7d3b5256ddb9897f441dc713cf5ab119fc72a9a1d3e8c6d1",
+      "runnerSha256": "a855642b3be5237e7c0ea1aa484ff6ad7f787ad53e31bf31baf12ade7925ec86",
+      "receiptSha256": "82076b7100bae7e11f7842798c3b8a994e4a986f9c5d7191d141dfbfa09d1f82"
+    },
+    {
+      "schema": "mythwrought.material-workshop-one-site.v1",
+      "id": "r3a:mining-workshop:desert:small:1",
+      "version": "4298b158dcfe04dbaf3796a79231ec3b28cee40edb761ac1c4a2e9686942696a",
+      "role": "mining-workshop",
+      "workerId": "civ:surface-v1:27051:-1:-2:r3a-mining-workshop-desert-small-1:mining-workshop",
+      "source": {
+        "path": "src/building-pool/roadmap-3a/m1-coverage-workshops.mjs",
+        "blob": "d9213bf8ade9c135d8fe74f98d2f029cddf96713"
+      },
+      "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+      "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+      "placementContractSha256": "5fe8ba42a385ff80d5ae3098ac750642810a467e8c5f1528741e291e46b27eed",
+      "scope": {
+        "site": "civ:surface-v1:27051:-1:-2",
+        "seed": 27051,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "origin": [
+        -356,
+        7,
+        -1201
+      ],
+      "settlement": "Ochrehollow",
+      "fixtures": [
+        {
+          "at": [
+            6,
+            2,
+            6
+          ],
+          "asset": "pack1:007",
+          "orientation": 0,
+          "numericId": 15,
+          "variant": "lower",
+          "point": [
+            -350,
+            9,
+            -1195
+          ],
+          "module": "fixture-01",
+          "authoredName": "primary mining-workshop preparation bench"
+        },
+        {
+          "at": [
+            15,
+            2,
+            19
+          ],
+          "asset": "pack4:057",
+          "orientation": 0,
+          "numericId": 170,
+          "point": [
+            -341,
+            9,
+            -1182
+          ],
+          "module": "fixture-01",
+          "authoredName": "dune-ore-storehouse stock marker"
+        }
+      ],
+      "deliveries": [
+        {
+          "kind": "adventure-merchant-restock",
+          "merchantId": "r3a:mining-workshop:desert:small:1",
+          "itemId": "artifice:material:flint-flake",
+          "cycle": 1,
+          "quantity": 2,
+          "recipeId": "artifice:recipe:flint-flake",
+          "consumed": [
+            {
+              "itemId": "artifice:material:flint-shard",
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "verifiedFunctional": true,
+      "ordinarySitesVerified": 1,
+      "catalogSitesRequired": 2,
+      "admitted": false,
+      "reportSha256": "166d084c1d5cc2fdb7c2c6e2a9e723513f43adba489904745577a9ab4bfc4504",
+      "nativeSha256": "78bc2fe60bed709c40435fa9752dfca52ed70e53c3508e00bf4adb0915ba8437",
+      "nativePairSha256": "8d64da754a8fcd600035af7807a8c54e7ab747d7e1cf32c3271487ff205ef7d7",
+      "manifestSha256": "7d5d7c6313fb069820e2e94eb1e416ece80859dc615273b2cdbd17d7999fcc3f",
+      "building": "Dune Ore Storehouse",
+      "authoredProgramme": "dune-ore-storehouse",
+      "build": "batch1",
+      "evidencePath": "verified/mining-workshop-desert-small-1",
+      "workerStation": [
+        -341.5,
+        8.5,
+        -1181.5
+      ],
+      "publicCell": [
+        -342,
+        8.5,
+        -1181
+      ],
+      "gate": [
+        -345,
+        9,
+        -1176
+      ],
+      "rotation": 0,
+      "roleIntent": "deliver-flint-flakes",
+      "savedCycle": 1,
+      "savedAccount": {
+        "wallet": 960,
+        "funds": 1040,
+        "stock": 2,
+        "revision": 3,
+        "lastSupplyCycle": 1
+      },
+      "coldStatus": "returning",
+      "coldIntent": "return-to-preparation",
+      "ledgerSha256": "8910377b71bb0932b779b39d2ae114eb9444aa83fe5c731775fdc4cca1ed8f41",
+      "workdaySha256": "cd9341f2f0649a940c2da1178605f6eaa6b057d15e2430dce3e3e49b2e67f3f8",
+      "runnerSha256": "a855642b3be5237e7c0ea1aa484ff6ad7f787ad53e31bf31baf12ade7925ec86",
+      "receiptSha256": "f9daef845c410543047f445928908b80ff03aa6d4e4c686bd2018b927fea1079"
+    },
+    {
+      "schema": "mythwrought.material-workshop-one-site.v1",
+      "id": "r3a:mining-workshop:desert:small:2",
+      "version": "c7d19a8010168feec951fdd3055ec459fb2d86e972f11967439c43b20652bf9f",
+      "role": "mining-workshop",
+      "workerId": "civ:surface-v1:27051:-1:-2:r3a-mining-workshop-desert-small-2:mining-workshop",
+      "source": {
+        "path": "src/building-pool/roadmap-3a/m4-mining-second-variants.mjs",
+        "blob": "27279ff765ff080652bbc031bf9648d09817b5b0"
+      },
+      "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+      "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+      "placementContractSha256": "a06ab6bab0a073a6c5325036c5076a6f79df2c0c75ff679a571aa4bc3101db48",
+      "scope": {
+        "site": "civ:surface-v1:27051:-1:-2",
+        "seed": 27051,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "origin": [
+        -366,
+        9,
+        -1203
+      ],
+      "settlement": "Ochrehollow",
+      "fixtures": [
+        {
+          "at": [
+            7,
+            2,
+            26
+          ],
+          "asset": "pack4:057",
+          "orientation": 0,
+          "numericId": 170,
+          "point": [
+            -359,
+            11,
+            -1177
+          ],
+          "module": "fixture-01",
+          "authoredName": "cold rough-ore crate not functioning"
+        },
+        {
+          "at": [
+            24,
+            2,
+            36
+          ],
+          "asset": "pack1:007",
+          "orientation": 0,
+          "numericId": 15,
+          "variant": "lower",
+          "point": [
+            -342,
+            11,
+            -1167
+          ],
+          "module": "fixture-01",
+          "authoredName": "nonoperative measured mineral tablet"
+        }
+      ],
+      "deliveries": [
+        {
+          "kind": "adventure-merchant-restock",
+          "merchantId": "r3a:mining-workshop:desert:small:2",
+          "itemId": "artifice:material:flint-flake",
+          "cycle": 1,
+          "quantity": 2,
+          "recipeId": "artifice:recipe:flint-flake",
+          "consumed": [
+            {
+              "itemId": "artifice:material:flint-shard",
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "verifiedFunctional": true,
+      "ordinarySitesVerified": 1,
+      "catalogSitesRequired": 2,
+      "admitted": false,
+      "reportSha256": "ed49957aabb6a625c48d312eb19df65e3f09c0e6371056766b591bf251d2f1fb",
+      "nativeSha256": "042dd6c13a9b3e21cab6b2363cce96aea9f2f0158758ce986a362061b91b33a8",
+      "nativePairSha256": "08691d5c618395512c52b3306c2a71ab7e84a4fef4d93ef07c008ee4347b12b3",
+      "manifestSha256": "17d5826ec8ca21f15d9e9c9b328ab6d8234671f103c67b68bc5456d44526a1b2",
+      "building": "Dune Crush Dry Sorting Square",
+      "authoredProgramme": null,
+      "build": "batch3",
+      "evidencePath": "verified/mining-workshop-desert-small-2",
+      "workerStation": [
+        -342.5,
+        10.5,
+        -1166.5
+      ],
+      "publicCell": [
+        -343,
+        10.5,
+        -1166
+      ],
+      "gate": [
+        -348,
+        11,
+        -1160
+      ],
+      "rotation": 0,
+      "roleIntent": "prepare-flint-flakes",
+      "savedCycle": 1,
+      "savedAccount": {
+        "wallet": 960,
+        "funds": 1040,
+        "stock": 2,
+        "revision": 3,
+        "lastSupplyCycle": 1
+      },
+      "coldStatus": "returning",
+      "coldIntent": "return-to-material-stock",
+      "ledgerSha256": "111a26450b2873c2d16b1ac57b412c24d1cf253905a201f7d25d0c9b83ac8239",
+      "workdaySha256": "fec0c63695123e71c8cff567c686ff965081d601db3d295d25e748d614d1dd99",
+      "runnerSha256": "a855642b3be5237e7c0ea1aa484ff6ad7f787ad53e31bf31baf12ade7925ec86",
+      "receiptSha256": "2d43fa29ca4166043d7001dad6bc9971859aa3675264960259b1adc3530be639"
+    },
+    {
+      "schema": "mythwrought.material-workshop-one-site.v1",
+      "id": "r3a:mining-workshop:enchanted-forest:small:1",
+      "version": "167bd46596f1fa747db4ebe9a34149e9dc2f1bd82e28f261e700271c015379d4",
+      "role": "mining-workshop",
+      "workerId": "civ:surface-v1:2131249359:-2:2:r3a-mining-workshop-enchanted-forest-small-1:mining-workshop",
+      "source": {
+        "path": "src/building-pool/roadmap-3a/m1-coverage-workshops.mjs",
+        "blob": "d9213bf8ade9c135d8fe74f98d2f029cddf96713"
+      },
+      "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+      "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+      "placementContractSha256": "59da9b7cb053cdb95909528764fda6287077a0ea96cd433ce9aee75679cc3dff",
+      "scope": {
+        "site": "civ:surface-v1:2131249359:-2:2",
+        "seed": 2131249359,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "origin": [
+        -1167,
+        9,
+        1782
+      ],
+      "settlement": "Larkhollow",
+      "fixtures": [
+        {
+          "at": [
+            6,
+            2,
+            7
+          ],
+          "asset": "pack1:007",
+          "orientation": 0,
+          "numericId": 15,
+          "variant": "lower",
+          "point": [
+            -1161,
+            11,
+            1789
+          ],
+          "module": "fixture-01",
+          "authoredName": "primary mining-workshop preparation bench"
+        },
+        {
+          "at": [
+            14,
+            2,
+            22
+          ],
+          "asset": "pack4:057",
+          "orientation": 0,
+          "numericId": 170,
+          "point": [
+            -1153,
+            11,
+            1804
+          ],
+          "module": "fixture-01",
+          "authoredName": "lucent-ore-staging stock marker"
+        }
+      ],
+      "deliveries": [
+        {
+          "kind": "adventure-merchant-restock",
+          "merchantId": "r3a:mining-workshop:enchanted-forest:small:1",
+          "itemId": "artifice:material:flint-flake",
+          "cycle": 1,
+          "quantity": 2,
+          "recipeId": "artifice:recipe:flint-flake",
+          "consumed": [
+            {
+              "itemId": "artifice:material:flint-shard",
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "verifiedFunctional": true,
+      "ordinarySitesVerified": 1,
+      "catalogSitesRequired": 2,
+      "admitted": false,
+      "reportSha256": "968d3f38ce890dbbc59d11c6b6c9b5def01521d23194352ba4ae2d5e3b1286cf",
+      "nativeSha256": "89b788b263e837557806db23711477475d29fa31ffdc137cb4d6185afdadead1",
+      "nativePairSha256": "bc5dc6db652c655885735535af07d19f014ac97c4d4f4903466a7242289aa1cd",
+      "manifestSha256": "1ac834d3e147d19180d6684a68de24cb8ec378b38c05b365a97779d2fe7b28e6",
+      "building": "Lucent Ore Staging",
+      "authoredProgramme": "lucent-ore-staging",
+      "build": "batch2",
+      "evidencePath": "verified/mining-workshop-enchanted-forest-small-1",
+      "workerStation": [
+        -1153.5,
+        10.5,
+        1804.5
+      ],
+      "publicCell": [
+        -1154,
+        10.5,
+        1805
+      ],
+      "gate": [
+        -1157,
+        11,
+        1811
+      ],
+      "rotation": 0,
+      "roleIntent": "deliver-flint-flakes",
+      "savedCycle": 1,
+      "savedAccount": {
+        "wallet": 960,
+        "funds": 1040,
+        "stock": 2,
+        "revision": 3,
+        "lastSupplyCycle": 1
+      },
+      "coldStatus": "returning",
+      "coldIntent": "return-to-preparation",
+      "ledgerSha256": "9f3e02685af3769e01ba67f491dec1083f23bdda0c7718a50c83cb828834e218",
+      "workdaySha256": "7f5e8ff7a838baea8d0dc3b80125e85423fb65158710828c3f10208ddeb186ef",
+      "runnerSha256": "a855642b3be5237e7c0ea1aa484ff6ad7f787ad53e31bf31baf12ade7925ec86",
+      "receiptSha256": "ce0047474e64b20f473c55edf0a37c3da349672bb4faabadae964134ff5f2cd9"
+    },
+    {
+      "schema": "mythwrought.material-workshop-one-site.v1",
+      "id": "r3a:mining-workshop:mountain:medium:1",
+      "version": "497b3aec04d9c4c0963591c23fca0baafa1e48feb16aab96809ea46491e5b12c",
+      "role": "mining-workshop",
+      "workerId": "civ:surface-v1:17666723:7:-2:r3a-mining-workshop-mountain-medium-1:mining-workshop",
+      "source": {
+        "path": "src/building-pool/roadmap-3a/m1-coverage-workshops.mjs",
+        "blob": "d9213bf8ade9c135d8fe74f98d2f029cddf96713"
+      },
+      "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+      "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+      "placementContractSha256": "b91dd26cbe75740328f0840e73437c6c0b80ce9868041a82326c32ff257ace05",
+      "scope": {
+        "site": "civ:surface-v1:17666723:7:-2",
+        "seed": 17666723,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "origin": [
+        5624,
+        8,
+        -1288
+      ],
+      "settlement": "Shalewick",
+      "fixtures": [
+        {
+          "at": [
+            6,
+            2,
+            6
+          ],
+          "asset": "pack1:007",
+          "orientation": 0,
+          "numericId": 15,
+          "variant": "lower",
+          "point": [
+            5630,
+            10,
+            -1282
+          ],
+          "module": "fixture-01",
+          "authoredName": "primary mining-workshop preparation bench"
+        },
+        {
+          "at": [
+            24,
+            2,
+            25
+          ],
+          "asset": "pack4:057",
+          "orientation": 0,
+          "numericId": 170,
+          "point": [
+            5648,
+            10,
+            -1263
+          ],
+          "module": "fixture-01",
+          "authoredName": "cliff-ore-ramp-station stock marker"
+        }
+      ],
+      "deliveries": [
+        {
+          "kind": "adventure-merchant-restock",
+          "merchantId": "r3a:mining-workshop:mountain:medium:1",
+          "itemId": "artifice:material:flint-flake",
+          "cycle": 1,
+          "quantity": 2,
+          "recipeId": "artifice:recipe:flint-flake",
+          "consumed": [
+            {
+              "itemId": "artifice:material:flint-shard",
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "verifiedFunctional": true,
+      "ordinarySitesVerified": 1,
+      "catalogSitesRequired": 2,
+      "admitted": false,
+      "reportSha256": "1da7a712a908a5b2095f9e84e7531f3dd239291e8411a5cc166d24b2a869d5d7",
+      "nativeSha256": "8403617152821aac6f90407c5c928e97187bf270bf1f0843d06f48f68b1e9b02",
+      "nativePairSha256": "5932c35c5049dfb6042c09c0a70033160fb4377ec77fa094c8d48287721aeb9e",
+      "manifestSha256": "53cd2ab5bba01b366c78db26fc0e617db25b0053b9317e82025e42fb5c2db4df",
+      "building": "Cliff Ore Ramp Station",
+      "authoredProgramme": "cliff-ore-ramp-station",
+      "build": "batch4",
+      "evidencePath": "verified/mining-workshop-mountain-medium-1",
+      "workerStation": [
+        5647.5,
+        9.5,
+        -1262.5
+      ],
+      "publicCell": [
+        5647,
+        9.5,
+        -1262
+      ],
+      "gate": [
+        5639,
+        10,
+        -1257
+      ],
+      "rotation": 0,
+      "roleIntent": "deliver-flint-flakes",
+      "savedCycle": 1,
+      "savedAccount": {
+        "wallet": 960,
+        "funds": 1040,
+        "stock": 2,
+        "revision": 3,
+        "lastSupplyCycle": 1
+      },
+      "coldStatus": "returning",
+      "coldIntent": "return-to-preparation",
+      "ledgerSha256": "5eebb071064a147b22653526648cd0f7a8970174fb0db23d5671ffe448401fa7",
+      "workdaySha256": "53bfc61e2c933bdc33ae1e26005fabd72d19f9a8b6bd181f98655afaf8aead38",
+      "runnerSha256": "a855642b3be5237e7c0ea1aa484ff6ad7f787ad53e31bf31baf12ade7925ec86",
+      "receiptSha256": "e3105bd1be7a146dbe1300f370618ca9268885d7a3db90bdd9364c2938ed2524"
+    },
+    {
+      "schema": "mythwrought.material-workshop-one-site.v1",
+      "id": "r3a:mining-workshop:mountain:small:1",
+      "version": "359bbbd504aac81a8c614fa60e139bf206cc433a886fd2855be75cfc15bc8667",
+      "role": "mining-workshop",
+      "workerId": "civ:surface-v1:17666723:7:-2:r3a-mining-workshop-mountain-small-1:mining-workshop",
+      "source": {
+        "path": "src/building-pool/roadmap-3a/m1-coverage-workshops.mjs",
+        "blob": "d9213bf8ade9c135d8fe74f98d2f029cddf96713"
+      },
+      "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+      "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+      "placementContractSha256": "240275cbbe5ae41bd57dac0aa588b1f52ef4f500a304088b13188e658e3eb58a",
+      "scope": {
+        "site": "civ:surface-v1:17666723:7:-2",
+        "seed": 17666723,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "origin": [
+        5615,
+        10,
+        -1277
+      ],
+      "settlement": "Shalewick",
+      "fixtures": [
+        {
+          "at": [
+            6,
+            2,
+            6
+          ],
+          "asset": "pack1:007",
+          "orientation": 0,
+          "numericId": 15,
+          "variant": "lower",
+          "point": [
+            5621,
+            12,
+            -1271
+          ],
+          "module": "fixture-01",
+          "authoredName": "primary mining-workshop preparation bench"
+        },
+        {
+          "at": [
+            17,
+            2,
+            20
+          ],
+          "asset": "pack4:057",
+          "orientation": 0,
+          "numericId": 170,
+          "point": [
+            5632,
+            12,
+            -1257
+          ],
+          "module": "fixture-01",
+          "authoredName": "tunnelmouth-equipment-store stock marker"
+        }
+      ],
+      "deliveries": [
+        {
+          "kind": "adventure-merchant-restock",
+          "merchantId": "r3a:mining-workshop:mountain:small:1",
+          "itemId": "artifice:material:flint-flake",
+          "cycle": 1,
+          "quantity": 2,
+          "recipeId": "artifice:recipe:flint-flake",
+          "consumed": [
+            {
+              "itemId": "artifice:material:flint-shard",
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "verifiedFunctional": true,
+      "ordinarySitesVerified": 1,
+      "catalogSitesRequired": 2,
+      "admitted": false,
+      "reportSha256": "e8269cd3319a7bde3487c573aa8706356bce1e1ec22f7050c7595a2949db6fde",
+      "nativeSha256": "ef98388900ec40d89013f48a978d5d70a9d4b4145c332e6b9d29445e2ed92b23",
+      "nativePairSha256": "fd8e96c950ce2a47275f126ec605f5893d1095f68ab7461eafc00b96376f78e3",
+      "manifestSha256": "1ac834d3e147d19180d6684a68de24cb8ec378b38c05b365a97779d2fe7b28e6",
+      "building": "Tunnelmouth Equipment Store",
+      "authoredProgramme": "tunnelmouth-equipment-store",
+      "build": "batch2",
+      "evidencePath": "verified/mining-workshop-mountain-small-1",
+      "workerStation": [
+        5631.5,
+        11.5,
+        -1256.5
+      ],
+      "publicCell": [
+        5631,
+        11.5,
+        -1256
+      ],
+      "gate": [
+        5627,
+        12,
+        -1251
+      ],
+      "rotation": 0,
+      "roleIntent": "deliver-flint-flakes",
+      "savedCycle": 1,
+      "savedAccount": {
+        "wallet": 960,
+        "funds": 1040,
+        "stock": 2,
+        "revision": 3,
+        "lastSupplyCycle": 1
+      },
+      "coldStatus": "returning",
+      "coldIntent": "return-to-preparation",
+      "ledgerSha256": "8c59bdaab13a25d506a34e195cff3cd719d9a2e4e70d48103541b4b4464d2516",
+      "workdaySha256": "866f22e7b1512e4f20215ab24506343144c5a8a36c296906ee93a7ae3e5a6479",
+      "runnerSha256": "a855642b3be5237e7c0ea1aa484ff6ad7f787ad53e31bf31baf12ade7925ec86",
+      "receiptSha256": "d913a79541627ee16d79ade4e68fc71b82230c624fd1e0ee6265304f69312e0d"
+    },
+    {
+      "schema": "mythwrought.material-workshop-one-site.v1",
+      "id": "r3a:mining-workshop:snow:medium:1",
+      "version": "710d12b7a5cd0fd782cce6d5c82705b1ec76f1ed03b1606717fccc5edc54e347",
+      "role": "mining-workshop",
+      "workerId": "civ:surface-v1:167826651:-4:3:r3a-mining-workshop-snow-medium-1:mining-workshop",
+      "source": {
+        "path": "src/building-pool/roadmap-3a/m1-regional-workshops.mjs",
+        "blob": "6d2fa5d39483f6f4340269a7ba9d68e56736b3cc"
+      },
+      "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+      "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+      "placementContractSha256": "a155497e89ea81f926de4e4b14a12d7e6a97bc655b807d029a275bb39f2374ed",
+      "scope": {
+        "site": "civ:surface-v1:167826651:-4:3",
+        "seed": 167826651,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "origin": [
+        -2642,
+        9,
+        2660
+      ],
+      "settlement": "Frostfold",
+      "fixtures": [
+        {
+          "at": [
+            6,
+            2,
+            5
+          ],
+          "asset": "pack1:007",
+          "orientation": 0,
+          "numericId": 15,
+          "variant": "lower",
+          "point": [
+            -2636,
+            11,
+            2665
+          ],
+          "module": "fixture-01",
+          "authoredName": "heated-dry-sort non-operating worktable"
+        },
+        {
+          "at": [
+            21,
+            2,
+            23
+          ],
+          "asset": "pack4:057",
+          "orientation": 0,
+          "numericId": 170,
+          "point": [
+            -2621,
+            11,
+            2683
+          ],
+          "module": "fixture-01",
+          "authoredName": "insulated-ore-sorting stock marker"
+        }
+      ],
+      "deliveries": [
+        {
+          "kind": "adventure-merchant-restock",
+          "merchantId": "r3a:mining-workshop:snow:medium:1",
+          "itemId": "artifice:material:flint-flake",
+          "cycle": 1,
+          "quantity": 2,
+          "recipeId": "artifice:recipe:flint-flake",
+          "consumed": [
+            {
+              "itemId": "artifice:material:flint-shard",
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "verifiedFunctional": true,
+      "ordinarySitesVerified": 1,
+      "catalogSitesRequired": 2,
+      "admitted": false,
+      "reportSha256": "e7b93cdbeee4b1326718b097bc9a5d10de25aac9a0b963d1bad7877d69d27305",
+      "nativeSha256": "a48d789209d71bc37a96a17c758c7d666264ccae325343459a426f49358ee471",
+      "nativePairSha256": "3a97028ea371cf981887eff5655d23625453d597add317754b1ffa62ebcedbda",
+      "manifestSha256": "53cd2ab5bba01b366c78db26fc0e617db25b0053b9317e82025e42fb5c2db4df",
+      "building": "Mining Workshop",
+      "authoredProgramme": null,
+      "build": "batch4",
+      "evidencePath": "verified/mining-workshop-snow-medium-1",
+      "workerStation": [
+        -2621.5,
+        10.5,
+        2683.5
+      ],
+      "publicCell": [
+        -2622,
+        10.5,
+        2684
+      ],
+      "gate": [
+        -2629,
+        11,
+        2688
+      ],
+      "rotation": 0,
+      "roleIntent": "deliver-flint-flakes",
+      "savedCycle": 1,
+      "savedAccount": {
+        "wallet": 960,
+        "funds": 1040,
+        "stock": 2,
+        "revision": 3,
+        "lastSupplyCycle": 1
+      },
+      "coldStatus": "returning",
+      "coldIntent": "return-to-preparation",
+      "ledgerSha256": "f65b54e0ce88e037fc8c8b6ed44ee520990d24e2f42d0c48163fd9827807a140",
+      "workdaySha256": "7bd6b3c1894fadcb56d07b3dd19d28a18045f387542591cb08f3fdc536c3c909",
+      "runnerSha256": "a855642b3be5237e7c0ea1aa484ff6ad7f787ad53e31bf31baf12ade7925ec86",
+      "receiptSha256": "1896629b78ea036d82dcdbc73fda85a3c40e40bb561b89bcbcd5b95819947086"
+    },
+    {
+      "schema": "mythwrought.material-workshop-one-site.v1",
+      "id": "r3a:mining-workshop:snow:small:1",
+      "version": "03577bee556320685e32b81b5b43c14f1c3d6461fe2e38f977218d117ef7f272",
+      "role": "mining-workshop",
+      "workerId": "civ:surface-v1:167826651:-4:3:r3a-mining-workshop-snow-small-1:mining-workshop",
+      "source": {
+        "path": "src/building-pool/roadmap-3a/m1-coverage-workshops.mjs",
+        "blob": "d9213bf8ade9c135d8fe74f98d2f029cddf96713"
+      },
+      "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+      "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+      "placementContractSha256": "346029022ec7bb920a4d72bc1d0f2b3cc17c2be5597ae62816ab5baa0945748e",
+      "scope": {
+        "site": "civ:surface-v1:167826651:-4:3",
+        "seed": 167826651,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "origin": [
+        -2640,
+        9,
+        2660
+      ],
+      "settlement": "Frostfold",
+      "fixtures": [
+        {
+          "at": [
+            6,
+            2,
+            7
+          ],
+          "asset": "pack1:007",
+          "orientation": 0,
+          "numericId": 15,
+          "variant": "lower",
+          "point": [
+            -2634,
+            11,
+            2667
+          ],
+          "module": "fixture-01",
+          "authoredName": "primary mining-workshop preparation bench"
+        },
+        {
+          "at": [
+            16,
+            2,
+            21
+          ],
+          "asset": "pack4:057",
+          "orientation": 0,
+          "numericId": 170,
+          "point": [
+            -2624,
+            11,
+            2681
+          ],
+          "module": "fixture-01",
+          "authoredName": "snow-ore-measuring-hut stock marker"
+        }
+      ],
+      "deliveries": [
+        {
+          "kind": "adventure-merchant-restock",
+          "merchantId": "r3a:mining-workshop:snow:small:1",
+          "itemId": "artifice:material:flint-flake",
+          "cycle": 1,
+          "quantity": 2,
+          "recipeId": "artifice:recipe:flint-flake",
+          "consumed": [
+            {
+              "itemId": "artifice:material:flint-shard",
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "verifiedFunctional": true,
+      "ordinarySitesVerified": 1,
+      "catalogSitesRequired": 2,
+      "admitted": false,
+      "reportSha256": "381a72dee0fa1b0886d996b25d5faf5acd8dc3ba370790c8287542f63217dd36",
+      "nativeSha256": "f328738e4cc46df8e031347f719677625f8f11d79882c078ccc123131c1f711d",
+      "nativePairSha256": "1527954684a1323e58d5377b9df32245ca044693d32a9f388b7a7b9d1873f103",
+      "manifestSha256": "7d5d7c6313fb069820e2e94eb1e416ece80859dc615273b2cdbd17d7999fcc3f",
+      "building": "Snow Ore Measuring Hut",
+      "authoredProgramme": "snow-ore-measuring-hut",
+      "build": "batch1",
+      "evidencePath": "verified/mining-workshop-snow-small-1",
+      "workerStation": [
+        -2624.5,
+        10.5,
+        2681.5
+      ],
+      "publicCell": [
+        -2625,
+        10.5,
+        2682
+      ],
+      "gate": [
+        -2629,
+        11,
+        2687
+      ],
+      "rotation": 0,
+      "roleIntent": "deliver-flint-flakes",
+      "savedCycle": 1,
+      "savedAccount": {
+        "wallet": 960,
+        "funds": 1040,
+        "stock": 2,
+        "revision": 3,
+        "lastSupplyCycle": 1
+      },
+      "coldStatus": "returning",
+      "coldIntent": "return-to-preparation",
+      "ledgerSha256": "73a0f994ad907b49ac6722bf5578fe08ebe1cd1f1686dcca244f27961df24066",
+      "workdaySha256": "c00e96218d604b06094995ac702207e78b847af55f90c1e040a5705c20fa681b",
+      "runnerSha256": "a855642b3be5237e7c0ea1aa484ff6ad7f787ad53e31bf31baf12ade7925ec86",
+      "receiptSha256": "07dff3793eb29a04714572995761d226e39b207000c6718a21a6d3b3022f5ae4"
+    },
+    {
+      "schema": "mythwrought.material-workshop-one-site.v1",
+      "id": "r3a:mining-workshop:temperate:medium:1",
+      "version": "21906ae45e544456195fd812077e247d2adbee12211a587d7f8bb634529a2577",
+      "role": "mining-workshop",
+      "workerId": "civ:surface-v1:17666723:-3:-4:r3a-mining-workshop-temperate-medium-1:mining-workshop",
+      "source": {
+        "path": "src/building-pool/roadmap-3a/m1-coverage-workshops.mjs",
+        "blob": "d9213bf8ade9c135d8fe74f98d2f029cddf96713"
+      },
+      "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+      "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+      "placementContractSha256": "7d2d0607c776ed9fe7117157205336c8934c4500767acadd78bb8b0c7cab8af2",
+      "scope": {
+        "site": "civ:surface-v1:17666723:-3:-4",
+        "seed": 17666723,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "origin": [
+        -1994,
+        10,
+        -2689
+      ],
+      "settlement": "Cloverstead",
+      "fixtures": [
+        {
+          "at": [
+            6,
+            2,
+            5
+          ],
+          "asset": "pack1:007",
+          "orientation": 0,
+          "numericId": 15,
+          "variant": "lower",
+          "point": [
+            -1988,
+            12,
+            -2684
+          ],
+          "module": "fixture-01",
+          "authoredName": "primary mining-workshop preparation bench"
+        },
+        {
+          "at": [
+            18,
+            2,
+            23
+          ],
+          "asset": "pack4:057",
+          "orientation": 0,
+          "numericId": 170,
+          "point": [
+            -1976,
+            12,
+            -2666
+          ],
+          "module": "fixture-01",
+          "authoredName": "river-ore-sorting-house stock marker"
+        }
+      ],
+      "deliveries": [
+        {
+          "kind": "adventure-merchant-restock",
+          "merchantId": "r3a:mining-workshop:temperate:medium:1",
+          "itemId": "artifice:material:flint-flake",
+          "cycle": 1,
+          "quantity": 2,
+          "recipeId": "artifice:recipe:flint-flake",
+          "consumed": [
+            {
+              "itemId": "artifice:material:flint-shard",
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "verifiedFunctional": true,
+      "ordinarySitesVerified": 1,
+      "catalogSitesRequired": 2,
+      "admitted": false,
+      "reportSha256": "1f1607a19194fcb851894634c2f0b7d3ce609735975e039badd502a33197a33e",
+      "nativeSha256": "b387d813d1be13e849e10a291a6a1ffaedc2def5346a3d2a378090f22044c30e",
+      "nativePairSha256": "ca8e60cefcd02867d800613f8feef56393c77514cd05c1380782db6251b86d71",
+      "manifestSha256": "53cd2ab5bba01b366c78db26fc0e617db25b0053b9317e82025e42fb5c2db4df",
+      "building": "River Ore Sorting House",
+      "authoredProgramme": "river-ore-sorting-house",
+      "build": "batch4",
+      "evidencePath": "verified/mining-workshop-temperate-medium-1",
+      "workerStation": [
+        -1976.5,
+        11.5,
+        -2665.5
+      ],
+      "publicCell": [
+        -1977,
+        11.5,
+        -2665
+      ],
+      "gate": [
+        -1982,
+        12,
+        -2661
+      ],
+      "rotation": 0,
+      "roleIntent": "deliver-flint-flakes",
+      "savedCycle": 1,
+      "savedAccount": {
+        "wallet": 960,
+        "funds": 1040,
+        "stock": 2,
+        "revision": 3,
+        "lastSupplyCycle": 1
+      },
+      "coldStatus": "returning",
+      "coldIntent": "return-to-preparation",
+      "ledgerSha256": "b19c4156ef822fc5f1289ada3e248cceda5e79aa4aa1ed35f562bf84f800b9f7",
+      "workdaySha256": "2f5366ec27db626a6c808b6220a02f323cbe469ac9b4cad201fe58d9ee6fe0e9",
+      "runnerSha256": "a855642b3be5237e7c0ea1aa484ff6ad7f787ad53e31bf31baf12ade7925ec86",
+      "receiptSha256": "bf6f6f28726d420ce9f1c737b244275fe7d6b94dbb74e3496d2fb2214f90e8c4"
+    },
+    {
+      "schema": "mythwrought.material-workshop-one-site.v1",
+      "id": "r3a:mining-workshop:temperate:small:1",
+      "version": "aaf6b617ec764df583b5822410d2f1a72c87d749e8ba489106002b5d88a9bdba",
+      "role": "mining-workshop",
+      "workerId": "civ:surface-v1:17666723:-3:-4:r3a-mining-workshop-temperate-small-1:mining-workshop",
+      "source": {
+        "path": "src/building-pool/roadmap-3a/m1-workshop-exemplars.mjs",
+        "blob": "e762e0f67478fee0827e6ac18a237326b4cc2656"
+      },
+      "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+      "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+      "placementContractSha256": "87536485df2bfcc9d51a2cac81f97c95fdf76f55c8aed19aaec06e9e9f48e5b8",
+      "scope": {
+        "site": "civ:surface-v1:17666723:-3:-4",
+        "seed": 17666723,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "origin": [
+        -1936,
+        7,
+        -2677
+      ],
+      "settlement": "Cloverstead",
+      "fixtures": [
+        {
+          "at": [
+            15,
+            2,
+            6
+          ],
+          "asset": "pack1:002",
+          "orientation": 0,
+          "numericId": 10,
+          "variant": "lower",
+          "point": [
+            -1921,
+            9,
+            -2671
+          ],
+          "module": "stone-stock-01",
+          "authoredName": "stone-stock"
+        },
+        {
+          "at": [
+            17,
+            2,
+            14
+          ],
+          "asset": "pack4:057",
+          "orientation": 0,
+          "numericId": 170,
+          "point": [
+            -1919,
+            9,
+            -2663
+          ],
+          "module": "fixture-01",
+          "authoredName": "dry-sorting crate"
+        }
+      ],
+      "deliveries": [
+        {
+          "kind": "adventure-merchant-restock",
+          "merchantId": "r3a:mining-workshop:temperate:small:1",
+          "itemId": "artifice:material:flint-flake",
+          "cycle": 1,
+          "quantity": 2,
+          "recipeId": "artifice:recipe:flint-flake",
+          "consumed": [
+            {
+              "itemId": "artifice:material:flint-shard",
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "verifiedFunctional": true,
+      "ordinarySitesVerified": 1,
+      "catalogSitesRequired": 2,
+      "admitted": false,
+      "reportSha256": "e0d4cc05c07f0df682dce6cb63920712a47754f798d2eb369789d32959c2a2e7",
+      "nativeSha256": "6ca27b9a82af52a58eb9e7085cea38d5fa769e1a358fbc45fb163f9576107f34",
+      "nativePairSha256": "39f8cf91a1de8435c7a1184076a6cd7b50ed6778a105a9b175f5f726cd25ab83",
+      "manifestSha256": "7d5d7c6313fb069820e2e94eb1e416ece80859dc615273b2cdbd17d7999fcc3f",
+      "building": "Ore Handling",
+      "authoredProgramme": null,
+      "build": "batch1",
+      "evidencePath": "verified/mining-workshop-temperate-small-1",
+      "workerStation": [
+        -1919.5,
+        8.5,
+        -2662.5
+      ],
+      "publicCell": [
+        -1920,
+        8.5,
+        -2662
+      ],
+      "gate": [
+        -1927,
+        9,
+        -2654
+      ],
+      "rotation": 0,
+      "roleIntent": "deliver-flint-flakes",
+      "savedCycle": 1,
+      "savedAccount": {
+        "wallet": 960,
+        "funds": 1040,
+        "stock": 2,
+        "revision": 3,
+        "lastSupplyCycle": 1
+      },
+      "coldStatus": "returning",
+      "coldIntent": "return-to-preparation",
+      "ledgerSha256": "1ccdc6b3f261b35e4d3248fe90d13f9971d5467735d1feb8ee1f03815e90bae5",
+      "workdaySha256": "68ec7bccafaa67ef5327cfff22a98982efca8ab41dff2ed0379e0f54636a1e6c",
+      "runnerSha256": "a855642b3be5237e7c0ea1aa484ff6ad7f787ad53e31bf31baf12ade7925ec86",
+      "receiptSha256": "8a1bc006bc97691e2df6eff9ec746445c6970086b0d22584a8bbb4bcf980dd2a"
+    },
+    {
+      "schema": "mythwrought.material-workshop-one-site.v1",
+      "id": "r3a:mining-workshop:temperate:small:2",
+      "version": "cb02a286214a37bba736b2273190169773473447303598e26b3c788360b562f5",
+      "role": "mining-workshop",
+      "workerId": "civ:surface-v1:17666723:-3:-4:r3a-mining-workshop-temperate-small-2:mining-workshop",
+      "source": {
+        "path": "src/building-pool/roadmap-3a/m4-mining-second-variants.mjs",
+        "blob": "27279ff765ff080652bbc031bf9648d09817b5b0"
+      },
+      "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+      "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+      "placementContractSha256": "8a445e7ed876cfea86b0332bf818c1849d7868d3030fde8caa76ecb9f06bbbdb",
+      "scope": {
+        "site": "civ:surface-v1:17666723:-3:-4",
+        "seed": 17666723,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "origin": [
+        -1993,
+        9,
+        -2725
+      ],
+      "settlement": "Cloverstead",
+      "fixtures": [
+        {
+          "at": [
+            8,
+            2,
+            25
+          ],
+          "asset": "pack4:057",
+          "orientation": 0,
+          "numericId": 170,
+          "point": [
+            -1985,
+            11,
+            -2700
+          ],
+          "module": "fixture-01",
+          "authoredName": "cold rough-ore crate not functioning"
+        },
+        {
+          "at": [
+            24,
+            2,
+            35
+          ],
+          "asset": "pack1:007",
+          "orientation": 0,
+          "numericId": 15,
+          "variant": "lower",
+          "point": [
+            -1969,
+            11,
+            -2690
+          ],
+          "module": "fixture-01",
+          "authoredName": "nonoperative measured mineral tablet"
+        }
+      ],
+      "deliveries": [
+        {
+          "kind": "adventure-merchant-restock",
+          "merchantId": "r3a:mining-workshop:temperate:small:2",
+          "itemId": "artifice:material:flint-flake",
+          "cycle": 1,
+          "quantity": 2,
+          "recipeId": "artifice:recipe:flint-flake",
+          "consumed": [
+            {
+              "itemId": "artifice:material:flint-shard",
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "verifiedFunctional": true,
+      "ordinarySitesVerified": 1,
+      "catalogSitesRequired": 2,
+      "admitted": false,
+      "reportSha256": "247aa2fd1126f91e86d5d611c822b5c624a0519d367628dfe93db27b1b0badb3",
+      "nativeSha256": "c9a892af2647a7136011ee8c214d47438362111a97768152da7c0ea6914a2ead",
+      "nativePairSha256": "6abcafa9a9c1a06f70590ff5e9d9ccab0584ee96ee768c99849251cfc2007a1b",
+      "manifestSha256": "17d5826ec8ca21f15d9e9c9b328ab6d8234671f103c67b68bc5456d44526a1b2",
+      "building": "Brookcut Gravel Switchworks",
+      "authoredProgramme": null,
+      "build": "batch3",
+      "evidencePath": "verified/mining-workshop-temperate-small-2",
+      "workerStation": [
+        -1969.5,
+        10.5,
+        -2689.5
+      ],
+      "publicCell": [
+        -1970,
+        10.5,
+        -2689
+      ],
+      "gate": [
+        -1975,
+        11,
+        -2683
+      ],
+      "rotation": 0,
+      "roleIntent": "prepare-flint-flakes",
+      "savedCycle": 1,
+      "savedAccount": {
+        "wallet": 960,
+        "funds": 1040,
+        "stock": 2,
+        "revision": 3,
+        "lastSupplyCycle": 1
+      },
+      "coldStatus": "returning",
+      "coldIntent": "return-to-material-stock",
+      "ledgerSha256": "4d7f207e9dd4dafc17742d87126e5dba4fc8ce7ce10d159ca6c12af513e82014",
+      "workdaySha256": "39c07edfe5de91ddba0d665294dd41d98fe90fe169837b77d4424bac0420351c",
+      "runnerSha256": "a855642b3be5237e7c0ea1aa484ff6ad7f787ad53e31bf31baf12ade7925ec86",
+      "receiptSha256": "834592598be89a7a358d2890a39af001c49559592e1f5cc06c4731b967630515"
+    }
+  ]
+}

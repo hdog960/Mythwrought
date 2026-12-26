@@ -1,0 +1,234 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 27193,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:27193:1:0",
+    "classification": "village",
+    "biome": "desert",
+    "center": [
+      1188,
+      10,
+      443
+    ],
+    "radius": 16,
+    "minY": 7,
+    "maxY": 9,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      257,
+      258,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 64,
+  "villageModuleProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r3a:carpenter:desert:small:2",
+      "sourceVersion": "27aef52288be6179cfd3d4153214b397067c941f56d1e3df816cb3e8729f67dc",
+      "role": "craft",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 4,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          1153,
+          11,
+          400
+        ],
+        "turns": 0,
+        "foundations": 1377,
+        "stageSha256": "f48c8de332f1cb690f307d1fa61554c4b5d4035c439b8740370e791d01755b62",
+        "mountedEntrances": [
+          {
+            "at": [
+              1166,
+              13,
+              430
+            ],
+            "facing": "south",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "id": "assembly",
+              "accessNode": "assembly"
+            },
+            {
+              "id": "finishing",
+              "accessNode": "finishing"
+            },
+            {
+              "id": "tool-wing",
+              "accessNode": "tool-wing"
+            },
+            {
+              "id": "load-yard",
+              "accessNode": "load-yard"
+            }
+          ],
+          "courses": [
+            {
+              "from": "entry",
+              "to": "assembly",
+              "positions": 8,
+              "movementTicks": [
+                101,
+                101
+              ]
+            },
+            {
+              "from": "assembly",
+              "to": "finishing",
+              "positions": 20,
+              "movementTicks": [
+                270,
+                270
+              ]
+            },
+            {
+              "from": "finishing",
+              "to": "tool-wing",
+              "positions": 14,
+              "movementTicks": [
+                187,
+                188
+              ]
+            },
+            {
+              "from": "assembly",
+              "to": "load-yard",
+              "positions": 22,
+              "movementTicks": [
+                300,
+                300
+              ]
+            }
+          ]
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:27193:1:0",
+            "seed": 27193,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "village",
+          "plot": {
+            "canonicalId": "r3a:carpenter:desert:small:2",
+            "sourceVersion": "27aef52288be6179cfd3d4153214b397067c941f56d1e3df816cb3e8729f67dc",
+            "origin": [
+              1153,
+              11,
+              400
+            ],
+            "turns": 0
+          },
+          "contractSha256": "4a4eb38c003fea4ecf0fc9ae5f9ce3d54fda1e040fb02a0090ac7b2cece052be",
+          "placementSha256": "f48c8de332f1cb690f307d1fa61554c4b5d4035c439b8740370e791d01755b62",
+          "mountedImageSha256": "c7b23f4dbfde885cb40720b130f09b33cc904f2aa77ae3f88457fedfb8567bc9",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                1166,
+                13,
+                430
+              ],
+              "facing": "south"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": 1166,
+              "feet": 11,
+              "z": 435
+            },
+            "approachRoadEnd": {
+              "x": 1166,
+              "feet": 11,
+              "z": 435
+            },
+            "course": [
+              {
+                "x": 1166,
+                "feet": 11,
+                "z": 435
+              },
+              {
+                "x": 1166.1,
+                "feet": 11,
+                "z": 435
+              },
+              {
+                "x": 1166.1,
+                "feet": 11,
+                "z": 434
+              },
+              {
+                "x": 1166.1,
+                "feet": 11,
+                "z": 433
+              },
+              {
+                "x": 1166.1,
+                "feet": 11,
+                "z": 432
+              },
+              {
+                "x": 1166.1,
+                "feet": 12,
+                "z": 431
+              },
+              {
+                "x": 1166.1,
+                "feet": 13,
+                "z": 430
+              },
+              {
+                "x": 1166,
+                "feet": 13,
+                "z": 429
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 125,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "198d55f471765b19f5b6964a79a74d8c5beadc4a64d81aa409b047abce7df9d5"
+        },
+        "pavedStageSha256": "198d55f471765b19f5b6964a79a74d8c5beadc4a64d81aa409b047abce7df9d5"
+      }
+    }
+  ],
+  "worldMilliseconds": 5730,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 11384
+}

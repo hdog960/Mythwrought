@@ -1,0 +1,249 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1417612859,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1417612859:7:-9",
+    "classification": "town",
+    "biome": "temperate",
+    "center": [
+      5854,
+      4,
+      -6619
+    ],
+    "radius": 30,
+    "minY": 3,
+    "maxY": 10,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      1
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 64,
+  "terrainCenter": [
+    5847,
+    -6653
+  ],
+  "townModuleProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r3a:carpenter:temperate:large:1",
+      "sourceVersion": "195c9beb6e5451ca7894b77eaba76ad423ab0004eca9ad1f8e4943ff5f2fb2dd",
+      "role": "craft",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 4,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          5823,
+          11,
+          -6669
+        ],
+        "turns": 0,
+        "foundations": 1133,
+        "stageSha256": "bcbf916a111cc48f378329db88ae43cbf33eb18b5a907b2459be6e388776ae0b",
+        "mountedEntrances": [
+          {
+            "at": [
+              5839,
+              13,
+              -6638
+            ],
+            "facing": "south",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "id": "workzone-0",
+              "accessNode": "zone-0"
+            },
+            {
+              "id": "workzone-1",
+              "accessNode": "zone-1"
+            },
+            {
+              "id": "workzone-2",
+              "accessNode": "zone-2"
+            },
+            {
+              "id": "workzone-3",
+              "accessNode": "zone-3"
+            },
+            {
+              "id": "workzone-4",
+              "accessNode": "zone-4"
+            }
+          ],
+          "courses": [
+            {
+              "from": "entry",
+              "to": "zone-0",
+              "positions": 27,
+              "movementTicks": [
+                369,
+                369
+              ]
+            },
+            {
+              "from": "zone-0",
+              "to": "zone-1",
+              "positions": 6,
+              "movementTicks": [
+                72,
+                72
+              ]
+            },
+            {
+              "from": "zone-1",
+              "to": "zone-2",
+              "positions": 7,
+              "movementTicks": [
+                87,
+                87
+              ]
+            },
+            {
+              "from": "zone-2",
+              "to": "zone-3",
+              "positions": 6,
+              "movementTicks": [
+                72,
+                72
+              ]
+            },
+            {
+              "from": "zone-3",
+              "to": "zone-4",
+              "positions": 6,
+              "movementTicks": [
+                72,
+                72
+              ]
+            }
+          ]
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:1417612859:7:-9",
+            "seed": 1417612859,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "town",
+          "plot": {
+            "canonicalId": "r3a:carpenter:temperate:large:1",
+            "sourceVersion": "195c9beb6e5451ca7894b77eaba76ad423ab0004eca9ad1f8e4943ff5f2fb2dd",
+            "origin": [
+              5823,
+              11,
+              -6669
+            ],
+            "turns": 0
+          },
+          "contractSha256": "a3ebe05233bdb674137807c2aa896ec0b0263a23d3dbc7c05433f3b279a5118a",
+          "placementSha256": "bcbf916a111cc48f378329db88ae43cbf33eb18b5a907b2459be6e388776ae0b",
+          "mountedImageSha256": "15643cd262c6e06860e380a170ec81965f14ffc5311201defec6764f553f58d5",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                5839,
+                13,
+                -6638
+              ],
+              "facing": "south"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": 5839,
+              "feet": 9,
+              "z": -6633
+            },
+            "approachRoadEnd": {
+              "x": 5839,
+              "feet": 9,
+              "z": -6633
+            },
+            "course": [
+              {
+                "x": 5839,
+                "feet": 9,
+                "z": -6633
+              },
+              {
+                "x": 5839.1,
+                "feet": 9,
+                "z": -6633
+              },
+              {
+                "x": 5839.1,
+                "feet": 9,
+                "z": -6634
+              },
+              {
+                "x": 5839.1,
+                "feet": 10,
+                "z": -6635
+              },
+              {
+                "x": 5839.1,
+                "feet": 11,
+                "z": -6636
+              },
+              {
+                "x": 5839.1,
+                "feet": 12,
+                "z": -6637
+              },
+              {
+                "x": 5839.1,
+                "feet": 13,
+                "z": -6638
+              },
+              {
+                "x": 5839,
+                "feet": 13,
+                "z": -6639
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 163,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "ed2c92973083b39c0a4a448d248a9271de776ca452bae9735b97a479da13d9e1"
+        },
+        "pavedStageSha256": "ed2c92973083b39c0a4a448d248a9271de776ca452bae9735b97a479da13d9e1"
+      }
+    }
+  ],
+  "worldMilliseconds": 7249,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 13436
+}

@@ -1,0 +1,83 @@
+{
+  "schema": "mythwrought.material-workshop-one-site.v1",
+  "id": "r3a:carpenter:enchanted-forest:medium:1",
+  "version": "a953a9cfa390944a7356b85c21bf5436a5391ad0464af6cd91073a4f4dcc654a",
+  "role": "carpenter",
+  "workerId": "civ:surface-v1:2131249359:-2:2:r3a-carpenter-enchanted-forest-medium-1:carpenter",
+  "source": {
+    "path": "src/building-pool/roadmap-3a/m1-regional-workshops.mjs",
+    "blob": "6d2fa5d39483f6f4340269a7ba9d68e56736b3cc"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "placementContractSha256": "f9ca9b96966d0ebbab1cc0e2698d666d16a08fbd3c7f358c1df2fef6ae673b61",
+  "scope": {
+    "site": "civ:surface-v1:2131249359:-2:2",
+    "seed": 2131249359,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    -1182,
+    10,
+    1790
+  ],
+  "settlement": "Larkhollow",
+  "fixtures": [
+    {
+      "at": [
+        6,
+        2,
+        5
+      ],
+      "asset": "pack1:007",
+      "orientation": 0,
+      "numericId": 15,
+      "variant": "lower",
+      "point": [
+        -1176,
+        12,
+        1795
+      ]
+    },
+    {
+      "at": [
+        20,
+        2,
+        19
+      ],
+      "asset": "pack1:010",
+      "orientation": 0,
+      "numericId": 18,
+      "variant": "lower",
+      "point": [
+        -1162,
+        12,
+        1809
+      ]
+    }
+  ],
+  "deliveries": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:carpenter:enchanted-forest:medium:1",
+      "itemId": "artifice:material:splitwood-slat",
+      "cycle": 1,
+      "quantity": 1,
+      "recipeId": "artifice:recipe:splitwood-slat",
+      "consumed": [
+        {
+          "itemId": "artifice:material:dry-twig",
+          "quantity": 2
+        }
+      ]
+    }
+  ],
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "reportSha256": "5d8098c0cc4558f3f532ad1c14ebac4041add5e12faa4b7ea53761b278c4242d",
+  "nativeSha256": "c3a4a981a030a75c2119c305cd01c66435c4b45408d495efdaa0e0d8a690c1fd",
+  "nativePairSha256": "81d976e417799966bf97c76451d68845c847994439e78a804655b31b7ec1dfa0",
+  "manifestSha256": "53cd2ab5bba01b366c78db26fc0e617db25b0053b9317e82025e42fb5c2db4df"
+}

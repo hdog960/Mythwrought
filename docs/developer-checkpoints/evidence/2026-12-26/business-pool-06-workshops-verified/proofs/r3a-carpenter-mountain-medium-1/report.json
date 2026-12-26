@@ -1,0 +1,800 @@
+{
+  "schema": "mythwrought.material-workshop-job.v1",
+  "scope": {
+    "site": "civ:surface-v1:2131249359:-4:1",
+    "seed": 2131249359,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3a:carpenter:mountain:medium:1",
+    "sourceVersion": "12f856adf41a7e96de69f0ebc30f1f688ae6198711bda4cdc9d3913617c8a93f",
+    "origin": [
+      -2841,
+      11,
+      1138
+    ],
+    "turns": 0
+  },
+  "name": "Slatefield",
+  "expected": [
+    "01230c6e8035d2f480075a26ffbf54a88e9d17861afb5e8676a3e28eaa32c921",
+    "3fafabc8779d6426e5574e241f256373b384c0e15b796cdbe64822861bc0d0a6"
+  ],
+  "role": "carpenter",
+  "workerId": "civ:surface-v1:2131249359:-4:1:r3a-carpenter-mountain-medium-1:carpenter",
+  "displayName": "Carpenter",
+  "fixtures": [
+    {
+      "at": [
+        6,
+        2,
+        6
+      ],
+      "asset": "pack1:007",
+      "orientation": 0,
+      "numericId": 15,
+      "variant": "lower",
+      "point": [
+        -2835,
+        13,
+        1144
+      ]
+    },
+    {
+      "at": [
+        22,
+        2,
+        24
+      ],
+      "asset": "pack1:007",
+      "orientation": 0,
+      "numericId": 15,
+      "variant": "lower",
+      "point": [
+        -2819,
+        13,
+        1162
+      ]
+    }
+  ],
+  "supply": {
+    "canonicalId": "r3a:carpenter:mountain:medium:1",
+    "itemId": "artifice:material:splitwood-slat",
+    "crafting": {
+      "schemaVersion": 1,
+      "id": "artifice:recipe:splitwood-slat",
+      "stationRef": "artifice:candidate-station:handcraft",
+      "ingredients": [
+        {
+          "itemId": "artifice:material:dry-twig",
+          "quantity": 2
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "artifice:material:splitwood-slat",
+          "quantity": 1
+        }
+      ],
+      "durationTicks": 9,
+      "requirements": {
+        "status": "pending-owner-mapping"
+      },
+      "unlock": {
+        "kind": "candidate-starter"
+      },
+      "authority": "isolated-candidate"
+    },
+    "capacity": 8,
+    "foundingLots": 8
+  },
+  "pairSha256": "f95e508dc812ae35f3a07b9b615b23d85bfcab7bdce34b769096c3162990b13b",
+  "nativeSha256": "121251c7d84038fd68c44b55e6d369d48599b7b36516656e37f2a67b5514e445",
+  "manifestSha256": "53cd2ab5bba01b366c78db26fc0e617db25b0053b9317e82025e42fb5c2db4df",
+  "runnerSha256": "a855642b3be5237e7c0ea1aa484ff6ad7f787ad53e31bf31baf12ade7925ec86",
+  "browser": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779"
+  },
+  "node": "v24.22.3",
+  "candidateOnly": true,
+  "admitted": false,
+  "installed": true,
+  "verified": true,
+  "steps": [
+    {
+      "message": "Installed exact workshop, road and owner banks with no prior deliveries or trades",
+      "seconds": 70.6
+    },
+    {
+      "message": "Captured the mounted workshop from natural ground",
+      "seconds": 89.7
+    },
+    {
+      "message": "Customer walked the last steps to the service cell",
+      "seconds": 97.3
+    },
+    {
+      "message": "The registered worker completed a material workday and staffed the counter",
+      "seconds": 184.8
+    },
+    {
+      "message": "Confirmed the stock purchase and sale",
+      "seconds": 199.3
+    },
+    {
+      "message": "Settings Save verified and origin stopped",
+      "seconds": 210
+    },
+    {
+      "message": "Offline browser restored the saved workday, stock, placement and paving",
+      "seconds": 245.6
+    },
+    {
+      "message": "A fresh offline browser recovered the same worker, workday, stock, paid ledger and owners",
+      "seconds": 252.1
+    }
+  ],
+  "errors": [],
+  "trades": [
+    {
+      "side": "buy",
+      "units": 120,
+      "quote": "Commerce\nClose\nBuy Splitwood Slat\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "cfd9677e-9572-4863-ae7e-e0e7ef055e22",
+        "quoteId": "cfd9677e-9572-4863-ae7e-e0e7ef055e22",
+        "merchantId": "r3a:carpenter:mountain:medium:1",
+        "itemId": "artifice:material:splitwood-slat",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "worker": {
+        "id": "civ:surface-v1:2131249359:-4:1:r3a-carpenter-mountain-medium-1:carpenter",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "deliver-splitwood-slats",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-z8w2j3-3",
+          "position": [
+            -2819.5000978157227,
+            13,
+            1162.3839277045297
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "merchantAccount": {
+        "wallet": 880,
+        "funds": 1120,
+        "stock": 0,
+        "revision": 2,
+        "lastSupplyCycle": 1
+      },
+      "stock": {
+        "artifice:material:splitwood-slat": 1
+      }
+    },
+    {
+      "side": "sell",
+      "units": 80,
+      "quote": "Commerce\nClose\nSell Splitwood Slat\nReview offer\n\n80 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "150d00af-f2fe-46a1-b50a-f5cff9eaa353",
+        "quoteId": "150d00af-f2fe-46a1-b50a-f5cff9eaa353",
+        "merchantId": "r3a:carpenter:mountain:medium:1",
+        "itemId": "artifice:material:splitwood-slat",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      },
+      "worker": {
+        "id": "civ:surface-v1:2131249359:-4:1:r3a-carpenter-mountain-medium-1:carpenter",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "deliver-splitwood-slats",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-z8w2j3-3",
+          "position": [
+            -2819.5000978157227,
+            13,
+            1162.3839277045297
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "merchantAccount": {
+        "wallet": 960,
+        "funds": 1040,
+        "stock": 1,
+        "revision": 3,
+        "lastSupplyCycle": 1
+      },
+      "stock": {}
+    }
+  ],
+  "preset": "economy",
+  "warmOwners": {
+    "receipt": {
+      "placementSha256": "01230c6e8035d2f480075a26ffbf54a88e9d17861afb5e8676a3e28eaa32c921",
+      "pavedStageSha256": "3fafabc8779d6426e5574e241f256373b384c0e15b796cdbe64822861bc0d0a6",
+      "plots": [
+        {
+          "canonicalId": "r3a:carpenter:mountain:medium:1",
+          "sourceVersion": "12f856adf41a7e96de69f0ebc30f1f688ae6198711bda4cdc9d3913617c8a93f",
+          "origin": [
+            -2841,
+            11,
+            1138
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "banks": {
+      "base": "8af0ffce0e2d79047a4c3d66c8a29d03b729b6cbc901cce1152091b4b740c44c",
+      "profile": "0ceceb03035b442fde68a8ae498e53fd591bd7f15350df4b4c8f13377ed4b6bd",
+      "pack2": "d75dc02c7e11439b55914bd5e21fd0855381b4e269ac992c64a661f6e7f17590",
+      "manual14": "3c8ecda7156cebd10d9818c3fe49efcd2caced22bd5e8357b5955ad49c0770b7",
+      "pack5": "8441822d50aa2554d7db1273baf7e347f1f5d2549e89c59cbdee5bbb7281f0fe",
+      "pack3": "17dc4dd26db7ff1a33bea90385333f9832e0729bfc47458760cd087324d5d3f4"
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71
+    ]
+  },
+  "frontage": {
+    "point": [
+      -2827,
+      9,
+      1180
+    ],
+    "target": [
+      -2826,
+      15.5,
+      1167.5
+    ],
+    "witness": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "-176,72",
+        "-177,72",
+        "-178,72",
+        "sky:-176,72,0",
+        "sky:-177,72,0",
+        "sky:-178,72,0"
+      ],
+      "offscreen": [],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0,
+        "pitch": 5.551115123125783e-17
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 66
+    },
+    "consecutive": 4,
+    "sha256": "f6f231a5389832191652f706e8e27b2ec96c7e2dcb24c2cd8c4cfb54c041d5eb"
+  },
+  "customerWalk": {
+    "initialization": "separate grounded start beside public station",
+    "completed": [
+      {
+        "point": [
+          -2819.5,
+          13,
+          1165.5
+        ],
+        "reached": {
+          "x": -2819.5,
+          "z": 1165.5,
+          "feet": 13.000996249999998,
+          "yaw": 2.770701364777131,
+          "seed": 2131249359,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -2819.5,
+          13,
+          1164.5
+        ],
+        "reached": {
+          "x": -2819.5,
+          "z": 1164.5290357726037,
+          "feet": 13.000996249999998,
+          "yaw": 3.141592653589793,
+          "seed": 2131249359,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -2819.5,
+          13,
+          1163.5
+        ],
+        "reached": {
+          "x": -2819.5,
+          "z": 1163.4962645663193,
+          "feet": 13.000996249999998,
+          "yaw": 3.141592653589793,
+          "seed": 2131249359,
+          "creative": false,
+          "onGround": true
+        }
+      }
+    ]
+  },
+  "walkedIn": 3,
+  "warm": {
+    "serving": {
+      "p": {
+        "x": -2819.5,
+        "z": 1163.4929760958562,
+        "feet": 13.000996249999998,
+        "yaw": 3.141592653589793,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:2131249359:-4:1:r3a-carpenter-mountain-medium-1:carpenter",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "deliver-splitwood-slats",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-z8w2j3-3",
+          "position": [
+            -2819.5000978157227,
+            13,
+            1162.3839277045297
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "history": [
+        {
+          "w": {
+            "id": "civ:surface-v1:2131249359:-4:1:r3a-carpenter-mountain-medium-1:carpenter",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "carry-splitwood-slats",
+            "restored": false,
+            "completedCycles": 0,
+            "actor": {
+              "id": "mob-z8w2j3-3",
+              "position": [
+                -2825.5000083058685,
+                13,
+                1148.4670080666153
+              ],
+              "state": "active",
+              "grounded": true
+            }
+          },
+          "available": false,
+          "ms": 57576.5
+        },
+        {
+          "w": {
+            "id": "civ:surface-v1:2131249359:-4:1:r3a-carpenter-mountain-medium-1:carpenter",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "deliver-splitwood-slats",
+            "restored": false,
+            "completedCycles": 0,
+            "actor": {
+              "id": "mob-z8w2j3-3",
+              "position": [
+                -2819.5000978157227,
+                13,
+                1162.3839277045297
+              ],
+              "state": "idle",
+              "grounded": true
+            }
+          },
+          "available": false,
+          "ms": 75006.6000000001
+        },
+        {
+          "w": {
+            "id": "civ:surface-v1:2131249359:-4:1:r3a-carpenter-mountain-medium-1:carpenter",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "return-to-preparation",
+            "restored": false,
+            "completedCycles": 0,
+            "actor": {
+              "id": "mob-z8w2j3-3",
+              "position": [
+                -2819.5000842413906,
+                13,
+                1162.2612610386143
+              ],
+              "state": "active",
+              "grounded": true
+            }
+          },
+          "available": false,
+          "ms": 80959.19999999972
+        },
+        {
+          "w": {
+            "id": "civ:surface-v1:2131249359:-4:1:r3a-carpenter-mountain-medium-1:carpenter",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "prepare-splitwood-slats",
+            "restored": false,
+            "completedCycles": 0,
+            "actor": {
+              "id": "mob-z8w2j3-3",
+              "position": [
+                -2833.3800488095803,
+                13,
+                1144.500000000485
+              ],
+              "state": "idle",
+              "grounded": true
+            }
+          },
+          "available": false,
+          "ms": 108245
+        },
+        {
+          "w": {
+            "id": "civ:surface-v1:2131249359:-4:1:r3a-carpenter-mountain-medium-1:carpenter",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "carry-splitwood-slats",
+            "restored": false,
+            "completedCycles": 1,
+            "actor": {
+              "id": "mob-z8w2j3-3",
+              "position": [
+                -2833.0733821429126,
+                13,
+                1144.5000000003156
+              ],
+              "state": "active",
+              "grounded": true
+            }
+          },
+          "available": false,
+          "ms": 115195.19999999972
+        },
+        {
+          "w": {
+            "id": "civ:surface-v1:2131249359:-4:1:r3a-carpenter-mountain-medium-1:carpenter",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "deliver-splitwood-slats",
+            "restored": false,
+            "completedCycles": 1,
+            "actor": {
+              "id": "mob-z8w2j3-3",
+              "position": [
+                -2819.5000978157227,
+                13,
+                1162.3839277045297
+              ],
+              "state": "idle",
+              "grounded": true
+            }
+          },
+          "available": true,
+          "ms": 143709.3999999999
+        }
+      ]
+    },
+    "startedMs": 1798241843179,
+    "closedMs": 1798242051575
+  },
+  "workerSha256": "8a9c78fe8c3f627b8c2eebc462ae71ff1b56cfff083b99619f205b0b2ac925cf",
+  "quoteSha256": "2e241dbf1ae53fe56b6be61e9478ef434e17e18077fdaa75e4e3fc4a1e5e6736",
+  "tradeSha256": "3c9970b3b6d5219573cb2bd6dcc75957d34b732d1491047ca68cf2f073e13c84",
+  "settingsSave": "World edits verified and saved",
+  "saveSha256": "c6d8019a9c25a6d9bedc76558877d980f7d5ece287dc602ae17990bf0372181c",
+  "restock": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:carpenter:mountain:medium:1",
+      "itemId": "artifice:material:splitwood-slat",
+      "cycle": 1,
+      "quantity": 1,
+      "recipeId": "artifice:recipe:splitwood-slat",
+      "consumed": [
+        {
+          "itemId": "artifice:material:dry-twig",
+          "quantity": 2
+        }
+      ]
+    }
+  ],
+  "account": {
+    "wallet": 960,
+    "funds": 1040,
+    "stock": 1,
+    "revision": 3,
+    "lastSupplyCycle": 1
+  },
+  "inventory": {},
+  "saved": {
+    "ledgerSha256": "f9d27f1ae5fd6078f64e9631415896e44aa466f358e593bf8d562d86b437ba47",
+    "workdaySha256": "7a4039c10b4e0146867f16d8628d4687cde22644a7df97ab4084093536eeeb1a",
+    "cycle": 1,
+    "ownership": [
+      "01230c6e8035d2f480075a26ffbf54a88e9d17861afb5e8676a3e28eaa32c921",
+      "3fafabc8779d6426e5574e241f256373b384c0e15b796cdbe64822861bc0d0a6"
+    ]
+  },
+  "originClosed": "ECONNREFUSED",
+  "coldOwners": {
+    "receipt": {
+      "placementSha256": "01230c6e8035d2f480075a26ffbf54a88e9d17861afb5e8676a3e28eaa32c921",
+      "pavedStageSha256": "3fafabc8779d6426e5574e241f256373b384c0e15b796cdbe64822861bc0d0a6",
+      "plots": [
+        {
+          "canonicalId": "r3a:carpenter:mountain:medium:1",
+          "sourceVersion": "12f856adf41a7e96de69f0ebc30f1f688ae6198711bda4cdc9d3913617c8a93f",
+          "origin": [
+            -2841,
+            11,
+            1138
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "banks": {
+      "base": "8af0ffce0e2d79047a4c3d66c8a29d03b729b6cbc901cce1152091b4b740c44c",
+      "profile": "0ceceb03035b442fde68a8ae498e53fd591bd7f15350df4b4c8f13377ed4b6bd",
+      "pack2": "d75dc02c7e11439b55914bd5e21fd0855381b4e269ac992c64a661f6e7f17590",
+      "manual14": "3c8ecda7156cebd10d9818c3fe49efcd2caced22bd5e8357b5955ad49c0770b7",
+      "pack5": "8441822d50aa2554d7db1273baf7e347f1f5d2549e89c59cbdee5bbb7281f0fe",
+      "pack3": "17dc4dd26db7ff1a33bea90385333f9832e0729bfc47458760cd087324d5d3f4"
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71
+    ]
+  },
+  "coldWorkerSha256": "e69f1f943b0aee5cd4b60bd58467a85ae45592f2d3312133a92c2ccf5bf0f8fe",
+  "cold": {
+    "restored": {
+      "id": "civ:surface-v1:2131249359:-4:1:r3a-carpenter-mountain-medium-1:carpenter",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "deliver-splitwood-slats",
+      "restored": true,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-z8w2j3-6",
+        "position": [
+          -2819.5000978157227,
+          13,
+          1162.3839277045297
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "customer": {
+      "x": -2819.5,
+      "z": 1163.5,
+      "feet": 13.000996249999998,
+      "yaw": 3.141592653589793,
+      "seed": 2131249359,
+      "creative": false,
+      "onGround": true
+    },
+    "observation": {
+      "w": {
+        "id": "civ:surface-v1:2131249359:-4:1:r3a-carpenter-mountain-medium-1:carpenter",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "deliver-splitwood-slats",
+        "restored": true,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-z8w2j3-6",
+          "position": [
+            -2819.5000978157227,
+            13,
+            1162.3839277045297
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "p": {
+        "x": -2819.5,
+        "z": 1163.5,
+        "feet": 13.000996249999998,
+        "yaw": 3.141592653589793,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "phase": "reopened",
+      "tradeAvailable": true
+    },
+    "fromServiceWorker": true,
+    "exactLedger": true,
+    "exactWorkday": true,
+    "glError": 0,
+    "contextLost": false,
+    "startedMs": 1798242053833
+  },
+  "jobReady": true,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:42529",
+    "profileAbsentMs": 1798241841613,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798241843179,
+        "requests": [
+          {
+            "requestId": "24302F73CE1FDBA7184B98F3D73D7569",
+            "method": "GET",
+            "url": "http://127.0.0.1:42529/preboot",
+            "ms": 1798241843239
+          },
+          {
+            "requestId": "D5B96617A6F5F30FDA5D3E7AE37A1F4F",
+            "method": "GET",
+            "url": "http://127.0.0.1:42529/?alpha-preview",
+            "ms": 1798241881327
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "24302F73CE1FDBA7184B98F3D73D7569",
+            "url": "http://127.0.0.1:42529/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798241843243
+          },
+          {
+            "requestId": "D5B96617A6F5F30FDA5D3E7AE37A1F4F",
+            "url": "http://127.0.0.1:42529/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798241881336
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:42529/preboot",
+            "ms": 1798241843282
+          },
+          {
+            "url": "http://127.0.0.1:42529/?alpha-preview",
+            "ms": 1798241881379
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:42529/preboot",
+            "ms": 1798241843213
+          },
+          {
+            "url": "http://127.0.0.1:42529/?alpha-preview",
+            "ms": 1798241881301
+          }
+        ],
+        "closedMs": 1798242051575,
+        "sessions": [
+          {
+            "name": "Session_13442715445005752",
+            "bytes": 16834,
+            "sha256": "b72e3304e6559422f13e8b80921b1fa8a449d0737f4e2c0e8ba69b92f8d665c6",
+            "createdMs": 1798241845004.9092,
+            "modifiedMs": 1798242050670.0632,
+            "visits": [
+              "http://127.0.0.1:42529/preboot",
+              "http://127.0.0.1:42529/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798242053833,
+        "requests": [
+          {
+            "requestId": "1DA68DAAAF9D70E2A4FA2F00B38EF2B6",
+            "method": "GET",
+            "url": "http://127.0.0.1:42529/?alpha-preview",
+            "ms": 1798242053877
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "1DA68DAAAF9D70E2A4FA2F00B38EF2B6",
+            "url": "http://127.0.0.1:42529/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798242053977
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:42529/?alpha-preview",
+            "ms": 1798242053993
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:42529/?alpha-preview",
+            "ms": 1798242053868
+          }
+        ],
+        "closedMs": 1798242093683,
+        "sessions": [
+          {
+            "name": "Session_13442715445005752",
+            "bytes": 16834,
+            "sha256": "b72e3304e6559422f13e8b80921b1fa8a449d0737f4e2c0e8ba69b92f8d665c6",
+            "createdMs": 1798241845004.9092,
+            "modifiedMs": 1798242050670.0632,
+            "visits": [
+              "http://127.0.0.1:42529/preboot",
+              "http://127.0.0.1:42529/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442715655513929",
+            "bytes": 19178,
+            "sha256": "28cac49f51cdb90a7c105f7535a6dd9d9fb6b65e7eddbe642c0480890491d1f4",
+            "createdMs": 1798242055510.0706,
+            "modifiedMs": 1798242093518.1377,
+            "visits": [
+              "http://127.0.0.1:42529/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "c97eb74d02572c455e5e5190730207848d21145f0cd803bd1f6bf0cd0f19f300"
+      }
+    ]
+  },
+  "wallSeconds": 252.092
+}

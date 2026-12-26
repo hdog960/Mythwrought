@@ -1,0 +1,82 @@
+{
+  "schema": "mythwrought.material-workshop-one-site.v1",
+  "id": "r3a:mining-workshop:snow:small:2",
+  "version": "58107fd8bbdf7f9f58cfec4438b38f64e6b414415e6b60903281d2d909a87149",
+  "role": "mining-workshop",
+  "workerId": "civ:surface-v1:1775983142:-3:2:r3a-mining-workshop-snow-small-2:mining-workshop",
+  "source": {
+    "path": "src/building-pool/roadmap-3a/m4-mining-second-variants.mjs",
+    "blob": "27279ff765ff080652bbc031bf9648d09817b5b0"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "placementContractSha256": "f885eb876af0228b182953cf76a3f24647be7a7195dd47d40bcd1d8c9e94b07d",
+  "scope": {
+    "site": "civ:surface-v1:1775983142:-3:2",
+    "seed": 1775983142,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    -1824,
+    6,
+    1987
+  ],
+  "settlement": "Iceacre",
+  "fixtures": [
+    {
+      "at": [
+        9,
+        2,
+        28
+      ],
+      "asset": "pack4:057",
+      "orientation": 0,
+      "numericId": 170,
+      "point": [
+        -1815,
+        8,
+        2015
+      ]
+    },
+    {
+      "at": [
+        25,
+        2,
+        37
+      ],
+      "asset": "pack1:007",
+      "orientation": 0,
+      "numericId": 15,
+      "variant": "lower",
+      "point": [
+        -1799,
+        8,
+        2024
+      ]
+    }
+  ],
+  "deliveries": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:mining-workshop:snow:small:2",
+      "itemId": "artifice:material:flint-flake",
+      "cycle": 1,
+      "quantity": 2,
+      "recipeId": "artifice:recipe:flint-flake",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "reportSha256": "809ed8ffe324c0d5cc99a295a624c60b54d8f2af0c4ce6a86c6285ff00271dd9",
+  "nativeSha256": "4ad1a92b2011a8c5a5e010849c17f58805f16faaac8bfaa26038a355ce44061a",
+  "nativePairSha256": "c7f7ec0d394d36a7e3f030229be3942c76e0dd1871c6174327a63a40c705dd32",
+  "manifestSha256": "4d0a8cf7185273cd03d2e6b7169974bf2d44781c4d0df70a3854fcf7afea75e1"
+}

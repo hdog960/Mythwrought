@@ -1,0 +1,82 @@
+{
+  "schema": "mythwrought.material-workshop-one-site.v1",
+  "id": "r3a:mining-workshop:temperate:small:1",
+  "version": "aaf6b617ec764df583b5822410d2f1a72c87d749e8ba489106002b5d88a9bdba",
+  "role": "mining-workshop",
+  "workerId": "civ:surface-v1:17666723:-3:-4:r3a-mining-workshop-temperate-small-1:mining-workshop",
+  "source": {
+    "path": "src/building-pool/roadmap-3a/m1-workshop-exemplars.mjs",
+    "blob": "e762e0f67478fee0827e6ac18a237326b4cc2656"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "placementContractSha256": "87536485df2bfcc9d51a2cac81f97c95fdf76f55c8aed19aaec06e9e9f48e5b8",
+  "scope": {
+    "site": "civ:surface-v1:17666723:-3:-4",
+    "seed": 17666723,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    -1936,
+    7,
+    -2677
+  ],
+  "settlement": "Cloverstead",
+  "fixtures": [
+    {
+      "at": [
+        15,
+        2,
+        6
+      ],
+      "asset": "pack1:002",
+      "orientation": 0,
+      "numericId": 10,
+      "variant": "lower",
+      "point": [
+        -1921,
+        9,
+        -2671
+      ]
+    },
+    {
+      "at": [
+        17,
+        2,
+        14
+      ],
+      "asset": "pack4:057",
+      "orientation": 0,
+      "numericId": 170,
+      "point": [
+        -1919,
+        9,
+        -2663
+      ]
+    }
+  ],
+  "deliveries": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:mining-workshop:temperate:small:1",
+      "itemId": "artifice:material:flint-flake",
+      "cycle": 1,
+      "quantity": 2,
+      "recipeId": "artifice:recipe:flint-flake",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "reportSha256": "e0d4cc05c07f0df682dce6cb63920712a47754f798d2eb369789d32959c2a2e7",
+  "nativeSha256": "6ca27b9a82af52a58eb9e7085cea38d5fa769e1a358fbc45fb163f9576107f34",
+  "nativePairSha256": "39f8cf91a1de8435c7a1184076a6cd7b50ed6778a105a9b175f5f726cd25ab83",
+  "manifestSha256": "7d5d7c6313fb069820e2e94eb1e416ece80859dc615273b2cdbd17d7999fcc3f"
+}

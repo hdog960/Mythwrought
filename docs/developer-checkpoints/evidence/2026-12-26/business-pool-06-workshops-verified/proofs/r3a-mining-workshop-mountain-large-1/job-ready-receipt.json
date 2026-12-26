@@ -1,0 +1,82 @@
+{
+  "schema": "mythwrought.material-workshop-one-site.v1",
+  "id": "r3a:mining-workshop:mountain:large:1",
+  "version": "331dcde8031c709536d949af07711ca09c6da65fc2a4877ab65241248148cfd0",
+  "role": "mining-workshop",
+  "workerId": "civ:surface-v1:1417612859:7:5:r3a-mining-workshop-mountain-large-1:mining-workshop",
+  "source": {
+    "path": "src/building-pool/roadmap-3a/m1-regional-workshops.mjs",
+    "blob": "6d2fa5d39483f6f4340269a7ba9d68e56736b3cc"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "placementContractSha256": "bc81c9ea674e7e390aeec7b34cd4c98605c8fbbb901e0e3629c1e417ecf84a04",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:7:5",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    5857,
+    17,
+    4072
+  ],
+  "settlement": "Stonecross",
+  "fixtures": [
+    {
+      "at": [
+        6,
+        2,
+        5
+      ],
+      "asset": "pack1:007",
+      "orientation": 0,
+      "numericId": 15,
+      "variant": "lower",
+      "point": [
+        5863,
+        19,
+        4077
+      ]
+    },
+    {
+      "at": [
+        27,
+        2,
+        31
+      ],
+      "asset": "pack4:057",
+      "orientation": 0,
+      "numericId": 170,
+      "point": [
+        5884,
+        19,
+        4103
+      ]
+    }
+  ],
+  "deliveries": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:mining-workshop:mountain:large:1",
+      "itemId": "artifice:material:flint-flake",
+      "cycle": 1,
+      "quantity": 2,
+      "recipeId": "artifice:recipe:flint-flake",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "reportSha256": "f28b59106d682410db9e5f03a11084ad93e9dc18c2e0e9781b809cf2376eb9df",
+  "nativeSha256": "771b32f8303f5831c6bad67cfd11bef06e76e8ad0d976cd7326f7c86abbc41b6",
+  "nativePairSha256": "7a1ea7bccdcdb448728cf7ed84a197c97de5026ff0b1f31dd8230fb3d515515a",
+  "manifestSha256": "0217b7907c8f69389e8525b14b4f6cff400a811b43cd695c34f5fab41b3ef36f"
+}

@@ -1,0 +1,83 @@
+{
+  "schema": "mythwrought.material-workshop-one-site.v1",
+  "id": "r3:mining-workshop:enchanted-forest:large:1",
+  "version": "3f39e60b659df137f5b097c3eafd27612fd8c4a252901579ac5c084fccdc2660",
+  "role": "mining-workshop",
+  "workerId": "civ:surface-v1:2131249359:2:-5:r3-mining-workshop-enchanted-forest-large-1:mining-workshop",
+  "producerId": "r3a:mining-workshop:enchanted-forest:large:1",
+  "source": {
+    "path": "src/building-pool/roadmap-3a/m1-regional-workshops.mjs",
+    "blob": "6d2fa5d39483f6f4340269a7ba9d68e56736b3cc"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "placementContractSha256": "f4398e8046e83efcaa03f7832d0a4e78dede5f94c9967cb2db60cf29e394cfbf",
+  "scope": {
+    "site": "civ:surface-v1:2131249359:2:-5",
+    "seed": 2131249359,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    1753,
+    9,
+    -3486
+  ],
+  "settlement": "Elderreach",
+  "fixtures": [
+    {
+      "at": [
+        6,
+        2,
+        5
+      ],
+      "asset": "pack1:007",
+      "orientation": 0,
+      "numericId": 15,
+      "variant": "lower",
+      "point": [
+        1759,
+        11,
+        -3481
+      ]
+    },
+    {
+      "at": [
+        29,
+        2,
+        27
+      ],
+      "asset": "pack4:057",
+      "orientation": 0,
+      "numericId": 170,
+      "point": [
+        1782,
+        11,
+        -3459
+      ]
+    }
+  ],
+  "deliveries": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3:mining-workshop:enchanted-forest:large:1",
+      "itemId": "artifice:material:flint-flake",
+      "cycle": 1,
+      "quantity": 2,
+      "recipeId": "artifice:recipe:flint-flake",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "reportSha256": "fd267ecacf779c8101fae84cf6f6a64a6c0c6aae694086055c624abf88f6e7b4",
+  "nativeSha256": "c5c77fc15e7831530fcd4acec84491f50687bfaeff7067d3bf02e5b0d85e440c",
+  "nativePairSha256": "d7ebc1a6a1a61c9849ee4bfbf44e57316d863cf149446841cb0e680fca58f083",
+  "manifestSha256": "245fd1f43e21040cce514282d10ddb7f21b8380e9ebe3d9ca9f8b9da5593e629"
+}

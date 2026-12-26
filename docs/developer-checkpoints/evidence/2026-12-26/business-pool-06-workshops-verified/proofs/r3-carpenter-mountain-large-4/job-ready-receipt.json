@@ -1,0 +1,83 @@
+{
+  "schema": "mythwrought.material-workshop-one-site.v1",
+  "id": "r3:carpenter:mountain:large:4",
+  "version": "22057eea7dcb77782c0072f09cf7839256979c1d338187c4ff57d0d200f22287",
+  "role": "carpenter",
+  "workerId": "civ:surface-v1:27193:12:-6:r3-carpenter-mountain-large-4:carpenter",
+  "producerId": "r3a:carpenter:mountain:large:4",
+  "source": {
+    "path": "src/building-pool/roadmap-3a/m3-craft-fourth-variants.mjs",
+    "blob": "31baf35160e58ff954046bcac6bfa62066e62489"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "placementContractSha256": "e15a74e49ff6f482626bb8f004a6150d54ee1027d8831495c7ccfe59f3299224",
+  "scope": {
+    "site": "civ:surface-v1:27193:12:-6",
+    "seed": 27193,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    9675,
+    6,
+    -4381
+  ],
+  "settlement": "Shalewell",
+  "fixtures": [
+    {
+      "at": [
+        4,
+        2,
+        18
+      ],
+      "asset": "pack4:057",
+      "orientation": 0,
+      "numericId": 170,
+      "point": [
+        9679,
+        8,
+        -4363
+      ]
+    },
+    {
+      "at": [
+        42,
+        2,
+        17
+      ],
+      "asset": "pack2:013",
+      "orientation": 0,
+      "numericId": 59,
+      "pack2": true,
+      "point": [
+        9717,
+        8,
+        -4364
+      ]
+    }
+  ],
+  "deliveries": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3:carpenter:mountain:large:4",
+      "itemId": "artifice:material:splitwood-slat",
+      "cycle": 1,
+      "quantity": 1,
+      "recipeId": "artifice:recipe:splitwood-slat",
+      "consumed": [
+        {
+          "itemId": "artifice:material:dry-twig",
+          "quantity": 2
+        }
+      ]
+    }
+  ],
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "reportSha256": "202a768be8a29f68fb1de6b2643f371dcce5e6da64943b1c93e957330208170b",
+  "nativeSha256": "87ba25af8e485ffca5b2320f82431fdd30f03cf946c61b8a3942163761817af0",
+  "nativePairSha256": "f22c23e29ebef031a6284e1cb90355ca1fa65ff304fcff93f8fcf51451756034",
+  "manifestSha256": "153617e1d7f13937cd591fdd4c52b76a481e5f8a1ed69d6e1d25e90c0e099c6b"
+}
