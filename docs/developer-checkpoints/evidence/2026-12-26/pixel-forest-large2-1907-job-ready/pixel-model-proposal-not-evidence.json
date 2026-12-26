@@ -1,0 +1,41 @@
+{
+  "id": "r3:watchtower:enchanted-forest:large:2",
+  "native_preflight_inputs": {
+    "owner_snapshot": "verified_1065_enchanted_forest",
+    "camera_module": "generic_current",
+    "visual_plan_status": "generated",
+    "uncovered_owners_count": 0,
+    "source_pairing": "pinned_guard_door_south"
+  },
+  "guarded_placement": {
+    "coordinates": [15, 2, 54],
+    "dimensions": { "width": 2, "height": 3 },
+    "facing": "south",
+    "biome_compatibility": "enchanted-forest",
+    "asset_pack": "pack5:084_scholar-oak-stack"
+  },
+  "role_tests": [
+    {
+      "test_name": "climb_descend_staffed_posts",
+      "status": "pending_execution",
+      "description": "Actual lookout climbs and descends both staffed posts."
+    },
+    {
+      "test_name": "player_stairs_navigation",
+      "status": "pending_execution",
+      "description": "Actual player stairs traversal verification."
+    },
+    {
+      "test_name": "save_cold_stop_origin",
+      "status": "pending_execution",
+      "description": "Execute Save command and verify stopped-origin cold state."
+    }
+  ],
+  "persistence": {
+    "immutable_geometry_routes": true,
+    "original_protection_intact": true,
+    "workday_recorded": false,
+    "correction_type": "scoped_evidence_based",
+    "revision_tracking": "enabled"
+  }
+}
