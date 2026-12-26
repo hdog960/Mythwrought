@@ -34,6 +34,7 @@ const approvedVillageHealerRows=new WeakSet();
 const approvedVillageCivicClerkRows=new WeakSet();
 const approvedReviewedGeneralStoreRows=new WeakSet();
 const approvedVillageButcherRows=new WeakSet();
+const approvedVillageBakeryRows=new WeakSet();
 const approvedVillageTempleRows=new WeakSet();
 const approvedResidenceRows=new WeakMap();
 const rootlanternId='r1:stable:enchanted-forest:medium:002';
@@ -74,6 +75,10 @@ export async function openOriginalServiceProduction(directory, { builderHead, bu
 /** Authenticate the assembled catalog through the live reader and write a reproducible service packet. */
 export async function writeOriginalServiceProduction({ output, builderHead, builderTree, catalog, packet, geometry, entries, payloads,
   candidateReceiving, candidateOnly = false }) {
+  if(!candidateOnly){
+    const {villageBakeries}=await import('../../src/civilization/original-village-bakeries.mjs');
+    for(const entry of entries)if(villageBakeries.some(source=>source.canonicalId===entry.canonicalId))assert(approvedVillageBakeryRows.has(entry),'Village bakery requires typed real two-site worker and exterior verification');
+  }
   for(const entry of entries)if(entry.canonicalId===athenaeumLibraryId&&!candidateOnly)
     assert.ok(approvedAthenaeumLibraryRows.has(entry),'Twin-Wing Athenaeum requires the typed exact two-site librarian owner writer');
   if(!candidateOnly)for(const entry of entries)if(entry.canonicalId==='r2:temple:temperate:small:01')
@@ -366,6 +371,13 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       recordRole(row,pins);approvedReviewedGeneralStoreRows.add(row);
     }
     const {villageButchers}=await import('../../src/civilization/original-village-butchers.mjs');
+    const {villageBakeries}=await import('../../src/civilization/original-village-bakeries.mjs');
+    if(villageBakeries.some(s=>s.canonicalId===entry.canonicalId)){
+      const {verifyReviewedVillageBakery}=await import('./reviewed-village-bakery.mjs');
+      assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
+      const pins=await verifyReviewedVillageBakery({entry,prefab,sites,artifacts:review.reviewedVillageBakeryArtifacts,readArtifact:review.readStaffedArtifact});
+      recordRole(row,pins);approvedVillageBakeryRows.add(row);
+    }
     if(villageButchers.some(s=>s.canonicalId===entry.canonicalId)){
       const {verifyReviewedVillageButcher}=await import('./reviewed-village-butcher.mjs');
       assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
@@ -606,3 +618,4 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
   timings.liveCatalogReadbackAndExportMs=elapsed(exportStarted);
   return withReport(written);
 }
+

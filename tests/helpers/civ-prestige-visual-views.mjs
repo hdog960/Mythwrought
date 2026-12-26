@@ -83,7 +83,7 @@ function groundedSeat(world,x,z,yMin,yMax){
  * column, so a view can leave part of the source offscreen for another view. Greedy cover keeps only predictions with
  * no visible ineligible owner. Returns the planned views and any owners no candidate could cover.
  */
-export function planSourceRelativeViews(world,rows,{maxViews=MAX_VIEWS,aspect=16/9,distances=[4,8,12,18,26],bearings=16,band=[-10,14],coverageMode="strict"}={}){
+export function planSourceRelativeViews(world,rows,{maxViews=MAX_VIEWS,aspect=16/9,distances=[4,8,12,18,26],bearings=16,band=[-10,14],coverageMode="strict",seatFilter=()=>true}={}){
  const owners=sourceOwnerKeys(rows),lo=[0,1,2].map(i=>Math.min(...rows.map(r=>r.at[i]))),hi=[0,1,2].map(i=>Math.max(...rows.map(r=>r.at[i]))+1);
  const centroid=list=>[0,1,2].map(i=>list.reduce((n,r)=>n+r.at[i]+.5,0)/list.length);
  const columns=new Map();for(const r of rows){const k=Math.floor(r.at[0]/16)+','+Math.floor(r.at[2]/16);columns.set(k,[...(columns.get(k)??[]),r]);}
@@ -92,7 +92,7 @@ export function planSourceRelativeViews(world,rows,{maxViews=MAX_VIEWS,aspect=16
  for(let b=0;b<bearings;b++)for(const d of distances){
   const a=2*Math.PI*b/bearings,x=Math.floor(center[0]+Math.sin(a)*(radius+d)),z=Math.floor(center[1]+Math.cos(a)*(radius+d));
   const seat=groundedSeat(world,x,z,lo[1]+band[0],lo[1]+band[1]);
-  if(!seat||seen.has(seat.join()))continue;seen.add(seat.join());
+  if(!seat||!seatFilter(seat)||seen.has(seat.join()))continue;seen.add(seat.join());
   for(const [name,target] of targets){const p=predictStockView(world,rows,{seat,target,aspect});
    const countable=p.visible.filter(k=>!p.ineligible.includes(k));if(countable.length&&(coverageMode==='complete-union'||!p.ineligible.length))candidates.push({label:name+'@'+seat.join(','),...p,countable});}
  }
@@ -133,4 +133,5 @@ export async function capturePrestigeVisualViews(page,{rows,views,reviewImage,sc
  }
  return {occupancy,captured,...qualifyVisualViews(rows,captured,{maxViews})};
 }
+
 

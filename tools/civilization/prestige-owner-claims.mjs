@@ -104,12 +104,14 @@ function archivedClaim(snapshot,pairs,candidate,contract,pairSha256,claimSha256)
     return execFileSync('git',['cat-file','blob',commit+':'+path],{maxBuffer:16*1024*1024});
   }
   const receipt=evidence(claim.source),receiptSha256=digest(receipt),job=JSON.parse(receipt),scope=job.scope;
+  const bakery=job.schema==='mythwrought.verified-village-bakery-job-site.v1'&&owner.split(':')[1]==='bakery';
+  if(bakery)assert(job.installedFunctional===true&&job.cataloged===false&&job.source===owner&&job.nativeReportSha256&&job.pairSha256===pairSha256,'Unbound bakery proof');
   assert(job.verifiedFunctional===true&&job.admitted===false&&integer(job.ordinarySitesVerified)&&job.ordinarySitesVerified>0&&
-    job.id===owner&&job.version===version&&job.nativePairSha256===pairSha256&&scope?.seed===seed&&
+    (bakery?job.source:job.id)===owner&&job.version===version&&job.nativePairSha256===pairSha256&&scope?.seed===seed&&
     (scope.site===site||point(scope.region,2)),'Unbound archived job receipt');
   assert.deepEqual(job.origin??scope.origin,origin);
   assert.equal(digest(evidence(row.pairPath)),pairSha256,'Changed committed pair');
-  const path=row.pairPath.replace(/\/(native-)?pair\.json$/,(_,prefix)=>prefix?'/native-report.json':'/native.json');
+  const path=row.pairPath.replace(/\/(native-)?pair\.json$/,(_,prefix)=>prefix||bakery?'/native-report.json':'/native.json');
   assert.notEqual(path,row.pairPath,'Missing archived native report');
   const bytes=evidence(path),nativeReportSha256=digest(bytes),report=JSON.parse(bytes);
   assert(Array.isArray(report.results),'Missing archived native results');
@@ -318,3 +320,4 @@ export function ownerFileOptions(args){
   const index=createPrestigeOwnerIndex(read());
   return {queueRevision,forSeed:index.forSeed,recheck:index.recheck,stamp:index.stamp,checkCurrent:()=>{read();}};
 }
+

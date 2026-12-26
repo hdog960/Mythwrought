@@ -46,7 +46,7 @@ const archivedBuild = key => {
   const originalRunner = 'da1cba6978a25c7db95882e0e892a2850560aaf0943daf2aa2ab549700943646';
   switch (key) {
     case 'dunemillet': case 'honeybrook': case 'saffronflint':
-      return { runner: originalRunner, registry: '28c889e654cde77a395b866659ab688f3cece3261d44ddb70459e38d054c9a85' };
+      return { runner: originalRunner, registry: '28c889e654cde77a395b866659ab688f3cece3261d44ddb70459e38d054c9a85', commerce: '274285d48e1b8673b6dc245c7e44936f78e2fcd7db751d8f640de4c0585f09c8' };
     case 'rimegrain': case 'frostloaf':
       return { runner: originalRunner, registry: 'f2d39190064da41d3a0d2cb9d8fabce42d458ddf649659f03fdf8db3a2ad07fe',
         wares: 'fdb525e3748117091faedada19379df878f06832afc8ee6691abc3a762f6eb6e' };
@@ -345,6 +345,8 @@ export function verifyVillageBakerySite({ native, pair, manifest, report, ledger
     let expected = sha(readCode(path));
     if (archived && path === registry) expected = historical.registry;
     if (historical?.wares && path === 'src/civilization/original-shop-wares.mjs') expected = historical.wares;
+    // Exact archived receipt and historical delivery implementation are both pinned; later workshop-only additions preserve Bread behavior.
+    if (historical?.commerce && path === 'src/age-of-discovery/commerce-settlement.mjs') expected = historical.commerce;
     equal(build.assets['./' + path], expected, 'Changed sealed dependency ' + path);
   }
   const cycles = verifyService(run, workday, context);
@@ -396,3 +398,4 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
     screenshots: Object.fromEntries(pictures.map(name => [name, read(name)])) });
   console.log(JSON.stringify(receipt, null, 2));
 }
+
