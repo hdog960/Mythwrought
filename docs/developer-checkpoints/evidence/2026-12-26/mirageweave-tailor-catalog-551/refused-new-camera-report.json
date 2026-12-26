@@ -1,0 +1,301 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:17666723:6:3",
+    "seed": 17666723,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:tailor:desert:medium:03",
+    "sourceVersion": "f99128fc44a32e77556943179c54554a775efcf6b39738731670d10c70c6974c",
+    "origin": [
+      4998,
+      11,
+      2602
+    ],
+    "turns": 0
+  },
+  "pairSha256": "f1822251fa826611ff83bd0ebdc65778748f531e633763853d9a8c674f5eb0c3",
+  "manifestSha256": "c1a21382bafbc9fd6ae0613c0212d5cece428e451f2a5fd1ba34890e5145db7c",
+  "reportPin": "08d021a442302e27c71c05c0f5520b27c238943439d27ea92beec77c9c309b66",
+  "candidateOnly": true,
+  "verified": false,
+  "installed": false,
+  "admitted": false,
+  "errors": [],
+  "steps": [
+    {
+      "message": "exact sealed store, paved street and saved owners opened by the installed game",
+      "seconds": 36.466
+    }
+  ],
+  "trades": [],
+  "refills": [],
+  "held": {
+    "receipt": {
+      "placementSha256": "be2f80211da8a181fb120618b3f5a90bb6f04701bf63a28046f6126123ddda89",
+      "pavedStageSha256": "ce9b0500375381dc369cac57d65a0343309f755ef13d81b189b7096327c4f4b2",
+      "plots": [
+        {
+          "canonicalId": "r2:tailor:desert:medium:03",
+          "sourceVersion": "f99128fc44a32e77556943179c54554a775efcf6b39738731670d10c70c6974c",
+          "origin": [
+            4998,
+            11,
+            2602
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "physical": [
+      71,
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          5006,
+          13,
+          2621
+        ],
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 0,
+        "anchor": [
+          5006,
+          13,
+          2621
+        ]
+      },
+      {
+        "at": [
+          5008,
+          13,
+          2625
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 2,
+        "anchor": [
+          5008,
+          13,
+          2625
+        ]
+      },
+      {
+        "at": [
+          5045,
+          13,
+          2613
+        ],
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          5017,
+          13,
+          2614
+        ],
+        "numericId": 171,
+        "orientation": 0
+      },
+      {
+        "at": [
+          5024,
+          13,
+          2621
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          5032,
+          13,
+          2626
+        ],
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          5052,
+          13,
+          2626
+        ],
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          5004,
+          13,
+          2626
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          5045,
+          13,
+          2630
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          5001,
+          13,
+          2622
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 3,
+        "open": true
+      },
+      {
+        "at": [
+          5001,
+          14,
+          2622
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 3,
+        "open": true
+      },
+      {
+        "at": [
+          5001,
+          13,
+          2623
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 3,
+        "open": true
+      },
+      {
+        "at": [
+          5001,
+          14,
+          2623
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 3,
+        "open": true
+      }
+    ],
+    "owners": {
+      "base": "2bc40d94149c1a67cd53391b75041dd41a06a6ad499360b89272efdfb3a67eff",
+      "profile": "b1dbd1e159c69ff4db510b745b05975871520b90f57e658e4fc68d24580bd0e6",
+      "pack2": "2139d91a52a8d0ab5120847e2dfa5df0f3a90e44005c87d197815cfed1661c01",
+      "manual14": "4ea710cd052e48d8987c05c4c65b9948d5df4c10366254f3c992e9b86ad09a67",
+      "pack5": "d63c9e4405ab901c987290d0d9e57aa9fe200e306b62fb1b93e27b15040e5557",
+      "pack3": "4c60fc03c0b49ff867173ef99c0570f3d5c513451967dd2ab63ed48c698ac6b6"
+    }
+  },
+  "storageWarm": [],
+  "viewAttempts": [
+    {
+      "name": "front.png",
+      "candidate": {
+        "at": [
+          4984,
+          12,
+          2622
+        ],
+        "reach": 17,
+        "side": 0,
+        "clear": 8,
+        "score": 800,
+        "forecast": true
+      }
+    }
+  ],
+  "failure": "AssertionError [ERR_ASSERTION]: Lost customer or lease\n    at checkView (file:///D:/Mythwrought-Local-Workforce-DOT/mirageweave-tailor-1227/installed-stage/tests/helpers/civ-store-views.mjs:96:3)\n    at file:///D:/Mythwrought-Local-Workforce-DOT/mirageweave-tailor-1227/installed-stage/tests/helpers/civ-store-views.mjs:157:31\n    at Array.map (<anonymous>)\n    at judgeStoreBurst (file:///D:/Mythwrought-Local-Workforce-DOT/mirageweave-tailor-1227/installed-stage/tests/helpers/civ-store-views.mjs:157:24)\n    at drawn (file:///D:/Mythwrought-Local-Workforce-DOT/mirageweave-tailor-1227/installed-stage/tests/civ-mirageweave-views-browser.mjs:237:41)\n    at async shopFront (file:///D:/Mythwrought-Local-Workforce-DOT/mirageweave-tailor-1227/installed-stage/tests/civ-mirageweave-views-browser.mjs:298:18)\n    at async file:///D:/Mythwrought-Local-Workforce-DOT/mirageweave-tailor-1227/installed-stage/tests/civ-mirageweave-views-browser.mjs:322:3",
+  "failureState": {
+    "pose": {
+      "x": 4984.5,
+      "z": 2622.5,
+      "feet": 12.001601743,
+      "yaw": 1.5707963267948966,
+      "seed": 17666723,
+      "creative": false,
+      "onGround": true
+    },
+    "clerk": null,
+    "status": "Move, look, mine and place · ☰ for help",
+    "dialog": ""
+  },
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:51845",
+    "profileAbsentMs": 1798288186627,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "8bd10620329989962117dcb459a355b230b105ddbdbad72e6a08341c424321c8",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798288187139,
+        "requests": [
+          {
+            "requestId": "59C74CE24D2194E772DF86ED0559CD3B",
+            "method": "GET",
+            "url": "http://127.0.0.1:51845/preboot",
+            "ms": 1798288187152
+          },
+          {
+            "requestId": "3457AFC65DB623DCF2D45CA771D447BC",
+            "method": "GET",
+            "url": "http://127.0.0.1:51845/?alpha-preview",
+            "ms": 1798288205370
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "59C74CE24D2194E772DF86ED0559CD3B",
+            "url": "http://127.0.0.1:51845/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798288187169
+          },
+          {
+            "requestId": "3457AFC65DB623DCF2D45CA771D447BC",
+            "url": "http://127.0.0.1:51845/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798288205373
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:51845/preboot",
+            "ms": 1798288187172
+          },
+          {
+            "url": "http://127.0.0.1:51845/?alpha-preview",
+            "ms": 1798288205376
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:51845/preboot",
+            "ms": 1798288187144
+          },
+          {
+            "url": "http://127.0.0.1:51845/?alpha-preview",
+            "ms": 1798288205361
+          }
+        ]
+      }
+    ]
+  },
+  "wallSeconds": 38.226
+}
