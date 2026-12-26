@@ -1,0 +1,881 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1417612859,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1417612859:1:5",
+    "classification": "village",
+    "biome": "desert",
+    "center": [
+      1213,
+      8,
+      4305
+    ],
+    "radius": 16,
+    "minY": 4,
+    "maxY": 9,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      257,
+      258,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 70,
+  "terrainCenter": [
+    1213,
+    4305
+  ],
+  "bankProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r2:bank:desert:small:01",
+      "sourceVersion": "ddc86b978739be49dcf5afc191ef807f571944aea49b7136734ecb61cdb1dd5a",
+      "role": "clerk",
+      "state": "native-placement",
+      "centers": 3,
+      "attempts": 82,
+      "indexedRefusals": 57,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "surface-rise": 18,
+        "foundation-depth": 21,
+        "plot-surface": 39,
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          1192,
+          11,
+          4276
+        ],
+        "turns": 0,
+        "foundations": 2658,
+        "stageSha256": "c344b1368ee86198827fd4493433ac8997e31f770aef69ed5a6feea5af0455ce",
+        "mountedEntrances": [
+          {
+            "at": [
+              1207,
+              13,
+              4281
+            ],
+            "facing": "north",
+            "road": true
+          },
+          {
+            "at": [
+              1208,
+              13,
+              4281
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "role": "clerk",
+          "clerk": {
+            "route": [
+              [
+                1207.5,
+                13,
+                4289.5
+              ],
+              [
+                1208.5,
+                13,
+                4289.5
+              ],
+              [
+                1209.5,
+                13,
+                4289.5
+              ],
+              [
+                1210.5,
+                13,
+                4289.5
+              ],
+              [
+                1211.5,
+                13,
+                4289.5
+              ],
+              [
+                1212.5,
+                13,
+                4289.5
+              ],
+              [
+                1212.5,
+                13,
+                4290.5
+              ],
+              [
+                1212.5,
+                13,
+                4291.5
+              ],
+              [
+                1212.5,
+                13,
+                4292.5
+              ],
+              [
+                1213.5,
+                13,
+                4292.5
+              ],
+              [
+                1214.5,
+                13,
+                4292.5
+              ],
+              [
+                1215.5,
+                13,
+                4292.5
+              ],
+              [
+                1216.5,
+                13,
+                4292.5
+              ],
+              [
+                1217.5,
+                13,
+                4292.5
+              ],
+              [
+                1218.5,
+                13,
+                4292.575
+              ],
+              [
+                1219.5,
+                13,
+                4292.575
+              ],
+              [
+                1220.5,
+                13,
+                4292.575
+              ],
+              [
+                1221.5,
+                13,
+                4292.5
+              ],
+              [
+                1222.5,
+                13,
+                4292.5
+              ],
+              [
+                1223.5,
+                13,
+                4292.5
+              ],
+              [
+                1224.5,
+                13,
+                4292.5
+              ],
+              [
+                1225.5,
+                13,
+                4292.5
+              ],
+              [
+                1226.5,
+                13,
+                4292.5
+              ],
+              [
+                1227.5,
+                13,
+                4292.5
+              ],
+              [
+                1227.5,
+                13,
+                4293.5
+              ],
+              [
+                1227.5,
+                13,
+                4294.5
+              ],
+              [
+                1227.5,
+                13,
+                4295.5
+              ]
+            ],
+            "customerRoute": [
+              [
+                1207.5,
+                13,
+                4291.5
+              ],
+              [
+                1208.5,
+                13,
+                4291.5
+              ],
+              [
+                1209.5,
+                13,
+                4291.5
+              ],
+              [
+                1210.5,
+                13,
+                4291.5
+              ],
+              [
+                1211.5,
+                13,
+                4291.5
+              ],
+              [
+                1212.5,
+                13,
+                4291.5
+              ],
+              [
+                1212.5,
+                13,
+                4292.5
+              ],
+              [
+                1212.5,
+                13,
+                4293.5
+              ],
+              [
+                1213.5,
+                13,
+                4293.5
+              ],
+              [
+                1214.5,
+                13,
+                4293.5
+              ],
+              [
+                1215.5,
+                13,
+                4293.5
+              ],
+              [
+                1216.5,
+                13,
+                4293.5
+              ],
+              [
+                1217.5,
+                13,
+                4293.5
+              ],
+              [
+                1218.5,
+                13,
+                4293.575
+              ],
+              [
+                1219.5,
+                13,
+                4293.575
+              ],
+              [
+                1220.5,
+                13,
+                4293.575
+              ],
+              [
+                1221.5,
+                13,
+                4293.5
+              ],
+              [
+                1222.5,
+                13,
+                4293.5
+              ],
+              [
+                1223.5,
+                13,
+                4293.5
+              ],
+              [
+                1224.5,
+                13,
+                4293.5
+              ],
+              [
+                1225.5,
+                13,
+                4293.5
+              ],
+              [
+                1226.5,
+                13,
+                4293.5
+              ],
+              [
+                1226.5,
+                13,
+                4294.5
+              ],
+              [
+                1226.5,
+                13,
+                4295.5
+              ],
+              [
+                1226.5,
+                13,
+                4296.5
+              ],
+              [
+                1226.5,
+                13,
+                4297.5
+              ],
+              [
+                1227.5,
+                13,
+                4297.5
+              ]
+            ],
+            "publicCourses": [
+              [
+                [
+                  1207.575,
+                  13,
+                  4281.5
+                ],
+                [
+                  1207.575,
+                  13,
+                  4282.5
+                ],
+                [
+                  1207.575,
+                  13,
+                  4283.5
+                ],
+                [
+                  1207.5,
+                  13,
+                  4284.5
+                ],
+                [
+                  1207.5,
+                  13,
+                  4285.5
+                ],
+                [
+                  1206.5,
+                  13,
+                  4285.5
+                ],
+                [
+                  1206.5,
+                  13,
+                  4286.5
+                ],
+                [
+                  1206.5,
+                  13,
+                  4287.5
+                ],
+                [
+                  1206.5,
+                  13,
+                  4288.5
+                ],
+                [
+                  1206.5,
+                  13,
+                  4289.5
+                ],
+                [
+                  1206.5,
+                  13,
+                  4290.5
+                ],
+                [
+                  1206.5,
+                  13,
+                  4291.5
+                ],
+                [
+                  1207.5,
+                  13,
+                  4291.5
+                ]
+              ],
+              [
+                [
+                  1208.575,
+                  13,
+                  4281.5
+                ],
+                [
+                  1208.575,
+                  13,
+                  4282.5
+                ],
+                [
+                  1208.575,
+                  13,
+                  4283.5
+                ],
+                [
+                  1208.5,
+                  13,
+                  4284.5
+                ],
+                [
+                  1208.5,
+                  13,
+                  4285.5
+                ],
+                [
+                  1207.5,
+                  13,
+                  4285.5
+                ],
+                [
+                  1206.5,
+                  13,
+                  4285.5
+                ],
+                [
+                  1206.5,
+                  13,
+                  4286.5
+                ],
+                [
+                  1206.5,
+                  13,
+                  4287.5
+                ],
+                [
+                  1206.5,
+                  13,
+                  4288.5
+                ],
+                [
+                  1206.5,
+                  13,
+                  4289.5
+                ],
+                [
+                  1206.5,
+                  13,
+                  4290.5
+                ],
+                [
+                  1206.5,
+                  13,
+                  4291.5
+                ],
+                [
+                  1207.5,
+                  13,
+                  4291.5
+                ]
+              ]
+            ],
+            "records": [
+              1207,
+              13,
+              4291
+            ],
+            "council": [
+              1227,
+              13,
+              4297
+            ],
+            "floor": 59,
+            "fixtures": [
+              {
+                "at": [
+                  1207,
+                  13,
+                  4290
+                ],
+                "numericId": 216,
+                "orientation": 0,
+                "variant": "ledger-service",
+                "pack5": "pack5:086"
+              },
+              {
+                "at": [
+                  1213,
+                  13,
+                  4290
+                ],
+                "numericId": 165,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  1227,
+                  13,
+                  4296
+                ],
+                "numericId": 171,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  1211,
+                  13,
+                  4307
+                ],
+                "numericId": 170,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  1207,
+                  13,
+                  4281
+                ],
+                "numericId": 67,
+                "orientation": 0,
+                "pack2": true,
+                "open": true
+              },
+              {
+                "at": [
+                  1207,
+                  14,
+                  4281
+                ],
+                "numericId": 67,
+                "orientation": 0,
+                "pack2": true,
+                "open": true
+              },
+              {
+                "at": [
+                  1208,
+                  13,
+                  4281
+                ],
+                "numericId": 67,
+                "orientation": 0,
+                "pack2": true,
+                "open": true
+              },
+              {
+                "at": [
+                  1208,
+                  14,
+                  4281
+                ],
+                "numericId": 67,
+                "orientation": 0,
+                "pack2": true,
+                "open": true
+              },
+              {
+                "at": [
+                  1219,
+                  13,
+                  4292
+                ],
+                "numericId": 67,
+                "orientation": 1,
+                "pack2": true,
+                "open": true
+              },
+              {
+                "at": [
+                  1219,
+                  14,
+                  4292
+                ],
+                "numericId": 67,
+                "orientation": 1,
+                "pack2": true,
+                "open": true
+              },
+              {
+                "at": [
+                  1219,
+                  13,
+                  4293
+                ],
+                "numericId": 67,
+                "orientation": 1,
+                "pack2": true,
+                "open": true
+              },
+              {
+                "at": [
+                  1219,
+                  14,
+                  4293
+                ],
+                "numericId": 67,
+                "orientation": 1,
+                "pack2": true,
+                "open": true
+              },
+              {
+                "at": [
+                  1210,
+                  13,
+                  4300
+                ],
+                "numericId": 67,
+                "orientation": 2,
+                "pack2": true,
+                "open": true
+              },
+              {
+                "at": [
+                  1210,
+                  14,
+                  4300
+                ],
+                "numericId": 67,
+                "orientation": 2,
+                "pack2": true,
+                "open": true
+              },
+              {
+                "at": [
+                  1211,
+                  13,
+                  4300
+                ],
+                "numericId": 67,
+                "orientation": 2,
+                "pack2": true,
+                "open": true
+              },
+              {
+                "at": [
+                  1211,
+                  14,
+                  4300
+                ],
+                "numericId": 67,
+                "orientation": 2,
+                "pack2": true,
+                "open": true
+              },
+              {
+                "at": [
+                  1219,
+                  13,
+                  4303
+                ],
+                "numericId": 67,
+                "orientation": 3,
+                "pack2": true,
+                "open": true
+              },
+              {
+                "at": [
+                  1219,
+                  14,
+                  4303
+                ],
+                "numericId": 67,
+                "orientation": 3,
+                "pack2": true,
+                "open": true
+              },
+              {
+                "at": [
+                  1219,
+                  13,
+                  4304
+                ],
+                "numericId": 67,
+                "orientation": 3,
+                "pack2": true,
+                "open": true
+              },
+              {
+                "at": [
+                  1219,
+                  14,
+                  4304
+                ],
+                "numericId": 67,
+                "orientation": 3,
+                "pack2": true,
+                "open": true
+              }
+            ],
+            "outbound": {
+              "ok": true,
+              "reached": 27,
+              "ticks": 854,
+              "position": [
+                1227.4999186534722,
+                13,
+                4295.384288174917
+              ],
+              "grounded": true
+            },
+            "returning": {
+              "ok": true,
+              "reached": 27,
+              "ticks": 854,
+              "position": [
+                1207.5837818792133,
+                13,
+                4289.5000006473
+              ],
+              "grounded": true
+            }
+          }
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:1417612859:1:5",
+            "seed": 1417612859,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "village",
+          "plot": {
+            "canonicalId": "r2:bank:desert:small:01",
+            "sourceVersion": "ddc86b978739be49dcf5afc191ef807f571944aea49b7136734ecb61cdb1dd5a",
+            "origin": [
+              1192,
+              11,
+              4276
+            ],
+            "turns": 0
+          },
+          "contractSha256": "c78c04457d6e29cf77674ab4799b5c298919d383635f34f95cfac3ef99880dda",
+          "placementSha256": "c344b1368ee86198827fd4493433ac8997e31f770aef69ed5a6feea5af0455ce",
+          "mountedImageSha256": "b98e3f80d02a704b91fd3e49529682460311499b79077a4f1ce6866d9cbd2c27",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                1207,
+                13,
+                4281
+              ],
+              "facing": "north"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": 1207,
+              "feet": 9,
+              "z": 4272
+            },
+            "approachRoadEnd": {
+              "x": 1207,
+              "feet": 9,
+              "z": 4272
+            },
+            "course": [
+              {
+                "x": 1207,
+                "feet": 9,
+                "z": 4272
+              },
+              {
+                "x": 1207.1,
+                "feet": 9,
+                "z": 4272
+              },
+              {
+                "x": 1207.1,
+                "feet": 9,
+                "z": 4273
+              },
+              {
+                "x": 1207.1,
+                "feet": 9,
+                "z": 4274
+              },
+              {
+                "x": 1207.1,
+                "feet": 9,
+                "z": 4275
+              },
+              {
+                "x": 1207.1,
+                "feet": 9,
+                "z": 4276
+              },
+              {
+                "x": 1207.1,
+                "feet": 9,
+                "z": 4277
+              },
+              {
+                "x": 1207.1,
+                "feet": 10,
+                "z": 4278
+              },
+              {
+                "x": 1207.1,
+                "feet": 11,
+                "z": 4279
+              },
+              {
+                "x": 1207.1,
+                "feet": 12,
+                "z": 4280
+              },
+              {
+                "x": 1207.1,
+                "feet": 13,
+                "z": 4281
+              },
+              {
+                "x": 1207,
+                "feet": 13,
+                "z": 4282
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 144,
+              "reached": 12,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 224,
+              "reached": 12,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "9272ad18132f4a6c186f3ffe63be4ea8785a4ed78b614419f4b6bd9497bf33c4"
+        },
+        "pavedStageSha256": "9272ad18132f4a6c186f3ffe63be4ea8785a4ed78b614419f4b6bd9497bf33c4"
+      }
+    }
+  ],
+  "worldMilliseconds": 6336,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 13398
+}

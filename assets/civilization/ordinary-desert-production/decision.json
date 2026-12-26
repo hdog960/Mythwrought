@@ -2,31 +2,31 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 505,
+  "priorProductionVersions": 506,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r4:castle-palace:temperate:medium:01",
-      "sourceVersion": "e5a99a4cf8dbdf287578214920074764175f184e9dbea242a9f064e7801421db",
-      "biome": "temperate",
+      "canonicalId": "r2:bank:desert:small:01",
+      "sourceVersion": "ddc86b978739be49dcf5afc191ef807f571944aea49b7136734ecb61cdb1dd5a",
+      "biome": "desert",
       "source": {
-        "path": "src/building-pool/roadmap-4a/m1-blueprints.mjs",
-        "blob": "14ecb6fcfbe5cfeea97976670d14afb93bc6fe45"
+        "path": "src/building-pool/builder-4/session07-commerce.mjs",
+        "blob": "8f89da8d6885f6d79726d612cdd43c0435194d78"
       },
-      "role": "passive-public-access",
-      "placementContractSha256": "aab1f9aa2de8c28137b5c4bd6e6bc31050b41ba947a104db2c6ed98ad4433e93",
-      "prefabDependenciesSha256": "aafaff32a7e913b799cee5f01badb97ee9b93778230f85a1d237707667d18231",
+      "role": "clerk",
+      "placementContractSha256": "c78c04457d6e29cf77674ab4799b5c298919d383635f34f95cfac3ef99880dda",
+      "prefabDependenciesSha256": "440b93353bcf57a524ae6f6e44bab07b97c1c5ed9e841f338527b972abd57da5",
       "classes": [
         "village"
       ],
-      "native": "sha256:bf145a2618f995b9da7ea10d5d820bda3aa9be29234bb78084e8c9f7c1207dd9#r4:castle-palace:temperate:medium:01",
-      "originalVisual": "sha256:bf145a2618f995b9da7ea10d5d820bda3aa9be29234bb78084e8c9f7c1207dd9#r4:castle-palace:temperate:medium:01",
-      "functional": "sha256:cc76ddb3622185697ebc79c4afd79712850f8a1178cc6de5bb85dfc31af9a1a7#r4:castle-palace:temperate:medium:01",
-      "placementReceipt": "sha256:32bd4ab07b5d9ddc539a807ed4da688d7a134fc3f1fa9117c8e561aaabbc2ad6#r4:castle-palace:temperate:medium:01",
-      "prefabQualificationReceiptSha256": "b024588099991b16e48bc496be710605ecf81d4bed2ad26f1979e32cdeef9f36",
+      "native": "sha256:19e8eeec3b373c43d0166d584399fab5fa63a29c5e4faa2c035663e38b074412#r2:bank:desert:small:01",
+      "originalVisual": "sha256:19e8eeec3b373c43d0166d584399fab5fa63a29c5e4faa2c035663e38b074412#r2:bank:desert:small:01",
+      "functional": "sha256:8ef791a47f6a0f71848bdb2ae16ae4c772d1a0595f43b98e22a25092093f4237#r2:bank:desert:small:01",
+      "placementReceipt": "sha256:cf97dee262de1c32a6012221547faf8935543d4eaf44550bb9cc936e716cc24a#r2:bank:desert:small:01",
+      "prefabQualificationReceiptSha256": "7383acacf065c4c8021b8568b0ca80706c0f0aec4fe15ecc5b82bfce2caa6187",
       "siteQualificationReceiptsSha256": [
-        "32bd4ab07b5d9ddc539a807ed4da688d7a134fc3f1fa9117c8e561aaabbc2ad6",
-        "3fa16a8932be1cfe7a556f42a23b0d289347d4d92ffeb18fa2276825c8838533"
+        "cf97dee262de1c32a6012221547faf8935543d4eaf44550bb9cc936e716cc24a",
+        "d33eac40c9d1e92f3fe4664b15296a21523b972786e98f3edcbaddf8d797ffc9"
       ]
     }
   ]
