@@ -49,7 +49,15 @@ export function checkPalaceVisit(report, {pair, source, native, contract, audit,
   // Prove the seed and geology were reused without carrying over any other building.
   const prior = readFileSync(join(donorFolder,'pair.json'));
   assert.deepEqual(native.sourcePlacementStage,{scope,archiveSha256:sha(prior),slot:'before'});
-  assert.deepEqual(P.before,openVillagePlacementStage(JSON.parse(prior).placement,scope).stage.before);
+  const donorBefore=openVillagePlacementStage(JSON.parse(prior).placement,scope).stage.before;
+  // A newer donor may contain an additional schema-only empty bank. Never discard an actual stored value.
+  const sharedBefore={...donorBefore};
+  for(const key of Object.keys(sharedBefore))if(!Object.hasOwn(P.before,key)){
+    assert.equal(key,'constructionFence','Unexpected donor-only bank');
+    assert.deepEqual(sharedBefore[key],[null],'Nonempty donor construction fence');
+    delete sharedBefore[key];
+  }
+  assert.deepEqual(P.before,sharedBefore);
   assert.deepEqual(JSON.parse(P.before.base[0]).edits,[]);
   assert(Object.entries(P.before).every(([name,bank])=>['base','profile'].includes(name)||bank.every(v=>v===null)));
   const [entry] = source.openings.filter(o=>o.kind==='entrance');
