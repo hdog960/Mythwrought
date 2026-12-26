@@ -1,0 +1,174 @@
+{
+  "schema": "mythwrought.dot-verified-job-ready.v1",
+  "id": "r1:tavern:snow:medium:001",
+  "version": "e0b93a4830dd206d67207ffc0b45e7b2b8f3459bcc17ec09c0594a908278bae0",
+  "agent": "Personal Pool 01",
+  "role": "publican",
+  "job": "Actual authored publican duty, paid Dry Twig sale at the approved Saffroncup terms, one replenishment per later shift, unchanged source, Settings Save and stopped-origin offline recovery verified.",
+  "verifiedFunctional": true,
+  "installedFunctional": true,
+  "verifiedOnPrivateMergedReceiver": true,
+  "candidateOnly": true,
+  "admitted": false,
+  "cataloged": false,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "reportSha256": "8091f5406c0465aa45bd0d0622aee7697ffbde41591e11974d5b3e4012899e48",
+  "nativePairSha256": "cba498cd31ec9c8b721aac880c4c00980a2ce61feeb411cbd5a5899e54372128",
+  "nativeReportSha256": "572673d7d9268ed3d9cc7a34e4b5de10c12ae624c4c9d5b27b8c26b0e700f902",
+  "manifestSha256": "8ea32a5e97f97a2e594afe0918ee5ea142ba58844d24275d94562b7faa67cce0",
+  "placementContractSha256": "8cd496dc88f5635cabe1734b7310d4b93cc86e173108cac203400749830105f1",
+  "scope": {
+    "site": "civ:surface-v1:181:-1:0",
+    "seed": 181,
+    "generator": "mythwrought-world-ascension-v120",
+    "origin": [
+      -406,
+      8,
+      339
+    ]
+  },
+  "origin": [
+    -406,
+    8,
+    339
+  ],
+  "worker": "civ:surface-v1:181:-1:0:hearthspruce-lantern:publican",
+  "ownerRevision": 1049,
+  "ownerGeometrySha256": "05a97534b4b9436fb699b4b09ba47d8aeb0882bc09ba8813f7dc5daf8cb8f401",
+  "independentPixelCredit": false,
+  "independentGizmoCredit": false,
+  "originalReceipt": {
+    "id": "r1:tavern:snow:medium:001",
+    "version": "e0b93a4830dd206d67207ffc0b45e7b2b8f3459bcc17ec09c0594a908278bae0",
+    "title": "Hearthspruce Lantern Taproom",
+    "site": "civ:surface-v1:181:-1:0",
+    "origin": [
+      -406,
+      8,
+      339
+    ],
+    "worker": "civ:surface-v1:181:-1:0:hearthspruce-lantern:publican",
+    "policy": "adventure:ad6:saffroncup-v1",
+    "placement": "8cd496dc88f5635cabe1734b7310d4b93cc86e173108cac203400749830105f1",
+    "source": {
+      "path": "src/building-pool/unified/guesthouses-and-taprooms.mjs",
+      "blob": "18bbd6bb8906dab61ea1641464084fb4f7ae5ff1"
+    },
+    "doors": 9,
+    "fixtures": [
+      {
+        "at": [
+          14,
+          1,
+          5
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 0
+      }
+    ],
+    "approachStops": 16,
+    "walkTicks": [
+      126,
+      126
+    ],
+    "trade": {
+      "kind": "adventure-trade",
+      "pendingRevision": "3a35c33e-f56a-48dc-80fd-246e478f40c2",
+      "quoteId": "3a35c33e-f56a-48dc-80fd-246e478f40c2",
+      "merchantId": "r1:tavern:snow:medium:001",
+      "itemId": "artifice:material:dry-twig",
+      "side": "buy",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 120
+    },
+    "restock": {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r1:tavern:snow:medium:001",
+      "itemId": "artifice:material:dry-twig",
+      "cycle": 2,
+      "quantity": 1
+    },
+    "save": "World edits verified and saved",
+    "cold": {
+      "wallet": 880,
+      "funds": 1120,
+      "stock": 8,
+      "items": 1,
+      "cycle": 2
+    },
+    "workday": "f693cbec0750d34ad55f86eb867db745c2cfb08f5562e96f876905f5d2e254ba",
+    "ledger": "e12f464b459f748d65ce5dfd7352d56ee9fb9c173b52f27492df7cc7fc5853a9",
+    "location": "hearth-live02",
+    "port": "http://127.0.0.1:60687",
+    "nativeMs": 17915,
+    "preflightMs": 10507,
+    "sessionWallMs": 109473.0619,
+    "installedMs": 98849,
+    "stages": [
+      {
+        "phase": "installed sealed service worker and mounted the native pair",
+        "elapsedMs": 17910,
+        "atUtc": "2026-12-26T15:16:23.072Z"
+      },
+      {
+        "phase": "exact site, paved road and all owner banks open offline from the installed build",
+        "elapsedMs": 29389,
+        "atUtc": "2026-12-26T15:16:34.551Z"
+      },
+      {
+        "phase": "every visible section of the tavern front drawn from natural ground",
+        "elapsedMs": 38141,
+        "atUtc": "2026-12-26T15:16:43.303Z"
+      },
+      {
+        "phase": "customer walked to the tavern counter on the verified public route",
+        "elapsedMs": 43991,
+        "atUtc": "2026-12-26T15:16:49.153Z"
+      },
+      {
+        "phase": "publican back at the authored counter after shift 1",
+        "elapsedMs": 49727,
+        "atUtc": "2026-12-26T15:16:54.889Z"
+      },
+      {
+        "phase": "bought one Dry Twig for 120 coins from the publican",
+        "elapsedMs": 56306,
+        "atUtc": "2026-12-26T15:17:01.468Z"
+      },
+      {
+        "phase": "next completed workday replenished one Dry Twig exactly once with paid inventory and purse unchanged",
+        "elapsedMs": 72297,
+        "atUtc": "2026-12-26T15:17:17.469Z"
+      },
+      {
+        "phase": "normal Settings Save kept the paid ledger, the bought item and the workday",
+        "elapsedMs": 76852,
+        "atUtc": "2026-12-26T15:17:22.024Z"
+      },
+      {
+        "phase": "cold offline reopen kept the same publican, stock, ledger, road and building",
+        "elapsedMs": 98847,
+        "atUtc": "2026-12-26T15:17:44.020Z"
+      }
+    ],
+    "frontReady": true,
+    "profile": "C:\\Users\\Hunter\\Documents\\Codex\\2026-12-25\\hunter-has-explicitly-redirected-five-new\\work\\proof\\hearth-live02\\profile",
+    "owner": {
+      "queueRevision": 1048,
+      "snapshotSha256": "546731004a15eaf5d9ee93464eed12be270f50fa89f4db0f93f949a0bf0c87cf",
+      "archiveSha256": "e088010e66ebcf566bb6cb8bb1237a967344945223ec5f641d7fc066f21baafb",
+      "geometrySha256": "a67b099c75662cc11a1f2a4e0fd82b30b9f61f58019712f92dc55e9441fba4c7",
+      "state": "pending-root-reservation",
+      "advanced": false,
+      "conflicts": [],
+      "unresolved": [],
+      "existing": [],
+      "hints": [],
+      "grantsPlacementAuthority": false
+    },
+    "report": "8091f5406c0465aa45bd0d0622aee7697ffbde41591e11974d5b3e4012899e48"
+  }
+}

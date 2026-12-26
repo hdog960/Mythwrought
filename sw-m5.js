@@ -92,6 +92,8 @@ const SOURCE_ASSETS=[
   "./src/civilization/reviewed-watchtower-variant2-surfaces.mjs",
   "./assets/civilization/ordinary-desert-production/services/d86e872ade0496d22ea69bff8b21d9ea0b8fac076f3a83e5c6d660dade300358.json.gz",
   "./src/civilization/ordinary-village-bakery.mjs",
+  "./src/civilization/original-village-publicans.mjs",
+  "./src/civilization/ordinary-village-publican.mjs",
   "./src/civilization/ordinary-village-butcher.mjs",
   "./src/civilization/ordinary-village-lumberyard.mjs",
   "./src/civilization/original-village-lumberyards.mjs",

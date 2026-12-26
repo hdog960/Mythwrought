@@ -1,0 +1,174 @@
+{
+  "schema": "mythwrought.dot-verified-job-ready.v1",
+  "id": "r1:tavern:desert:large:001",
+  "version": "4f19e927fe34b41c153705511cee9db2139582ab912ed3a2b0d8c5875bd734e0",
+  "agent": "Personal Pool 01",
+  "role": "publican",
+  "job": "Actual authored publican duty, paid Dry Twig sale at the approved Saffroncup terms, one replenishment per later shift, unchanged source, Settings Save and stopped-origin offline recovery verified.",
+  "verifiedFunctional": true,
+  "installedFunctional": true,
+  "verifiedOnPrivateMergedReceiver": true,
+  "candidateOnly": true,
+  "admitted": false,
+  "cataloged": false,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "reportSha256": "c7297aedb78f862b5f7c2dd654fad24307d6f3f28ffeecdf5b2df1ed7d725803",
+  "nativePairSha256": "cfc998223a1a36e63cbd143365372a08a671c61dc61e792e922e161cfb06f563",
+  "nativeReportSha256": "1ccfe134a1f5a1bb7d9a7d370853ce277cefbad0143254dc4f355db66344fcfd",
+  "manifestSha256": "8ea32a5e97f97a2e594afe0918ee5ea142ba58844d24275d94562b7faa67cce0",
+  "placementContractSha256": "8964d36434581691f5ebca7ea1c626377cea1e4ebdc344bb0f96a5ec7302d054",
+  "scope": {
+    "site": "civ:surface-v1:1467945716:-2:2",
+    "seed": 1467945716,
+    "generator": "mythwrought-world-ascension-v120",
+    "origin": [
+      -958,
+      9,
+      1914
+    ]
+  },
+  "origin": [
+    -958,
+    9,
+    1914
+  ],
+  "worker": "civ:surface-v1:1467945716:-2:2:ochrebowl-sun-court:publican",
+  "ownerRevision": 1049,
+  "ownerGeometrySha256": "cc65888278c80bc5ac51125427959c4843daaa4a9abfaf98ff5814918e81d043",
+  "independentPixelCredit": false,
+  "independentGizmoCredit": false,
+  "originalReceipt": {
+    "id": "r1:tavern:desert:large:001",
+    "version": "4f19e927fe34b41c153705511cee9db2139582ab912ed3a2b0d8c5875bd734e0",
+    "title": "Ochrebowl Sun Court Tavern",
+    "site": "civ:surface-v1:1467945716:-2:2",
+    "origin": [
+      -958,
+      9,
+      1914
+    ],
+    "worker": "civ:surface-v1:1467945716:-2:2:ochrebowl-sun-court:publican",
+    "policy": "adventure:ad6:saffroncup-v1",
+    "placement": "8964d36434581691f5ebca7ea1c626377cea1e4ebdc344bb0f96a5ec7302d054",
+    "source": {
+      "path": "src/building-pool/unified/guesthouses-and-taprooms.mjs",
+      "blob": "18bbd6bb8906dab61ea1641464084fb4f7ae5ff1"
+    },
+    "doors": 11,
+    "fixtures": [
+      {
+        "at": [
+          20,
+          1,
+          5
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 0
+      }
+    ],
+    "approachStops": 18,
+    "walkTicks": [
+      126,
+      126
+    ],
+    "trade": {
+      "kind": "adventure-trade",
+      "pendingRevision": "c6c89b8e-34fb-44e5-86fa-53ed42c72f8d",
+      "quoteId": "c6c89b8e-34fb-44e5-86fa-53ed42c72f8d",
+      "merchantId": "r1:tavern:desert:large:001",
+      "itemId": "artifice:material:dry-twig",
+      "side": "buy",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 120
+    },
+    "restock": {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r1:tavern:desert:large:001",
+      "itemId": "artifice:material:dry-twig",
+      "cycle": 2,
+      "quantity": 1
+    },
+    "save": "World edits verified and saved",
+    "cold": {
+      "wallet": 880,
+      "funds": 1120,
+      "stock": 8,
+      "items": 1,
+      "cycle": 2
+    },
+    "workday": "99023aa9cea00bf400a400bd4727fc35382841cdbb398afff489dcb90b40fd5e",
+    "ledger": "edc3960bcc9ab2e3575b22e35f71a03f6edfd819d912b456da9656e0847b74e6",
+    "location": "ochre-live02",
+    "port": "http://127.0.0.1:57993",
+    "nativeMs": 15443,
+    "preflightMs": 12424,
+    "sessionWallMs": 97754.4418,
+    "installedMs": 85230,
+    "stages": [
+      {
+        "phase": "installed sealed service worker and mounted the native pair",
+        "elapsedMs": 17468,
+        "atUtc": "2026-12-26T15:18:14.089Z"
+      },
+      {
+        "phase": "exact site, paved road and all owner banks open offline from the installed build",
+        "elapsedMs": 27533,
+        "atUtc": "2026-12-26T15:18:24.155Z"
+      },
+      {
+        "phase": "every visible section of the tavern front drawn from natural ground",
+        "elapsedMs": 39377,
+        "atUtc": "2026-12-26T15:18:35.999Z"
+      },
+      {
+        "phase": "customer walked to the tavern counter on the verified public route",
+        "elapsedMs": 45476,
+        "atUtc": "2026-12-26T15:18:42.097Z"
+      },
+      {
+        "phase": "publican back at the authored counter after shift 1",
+        "elapsedMs": 48366,
+        "atUtc": "2026-12-26T15:18:44.987Z"
+      },
+      {
+        "phase": "bought one Dry Twig for 120 coins from the publican",
+        "elapsedMs": 53672,
+        "atUtc": "2026-12-26T15:18:50.293Z"
+      },
+      {
+        "phase": "next completed workday replenished one Dry Twig exactly once with paid inventory and purse unchanged",
+        "elapsedMs": 67181,
+        "atUtc": "2026-12-26T15:19:03.802Z"
+      },
+      {
+        "phase": "normal Settings Save kept the paid ledger, the bought item and the workday",
+        "elapsedMs": 70624,
+        "atUtc": "2026-12-26T15:19:07.246Z"
+      },
+      {
+        "phase": "cold offline reopen kept the same publican, stock, ledger, road and building",
+        "elapsedMs": 85229,
+        "atUtc": "2026-12-26T15:19:21.850Z"
+      }
+    ],
+    "frontReady": true,
+    "profile": "C:\\Users\\Hunter\\Documents\\Codex\\2026-12-25\\hunter-has-explicitly-redirected-five-new\\work\\proof\\ochre-live02\\profile",
+    "owner": {
+      "queueRevision": 1048,
+      "snapshotSha256": "546731004a15eaf5d9ee93464eed12be270f50fa89f4db0f93f949a0bf0c87cf",
+      "archiveSha256": "e088010e66ebcf566bb6cb8bb1237a967344945223ec5f641d7fc066f21baafb",
+      "geometrySha256": "d6c235df509e6ee025db41cddfe49a8e8b4d01518adf75377b955b67101155fd",
+      "state": "pending-root-reservation",
+      "advanced": false,
+      "conflicts": [],
+      "unresolved": [],
+      "existing": [],
+      "hints": [],
+      "grantsPlacementAuthority": false
+    },
+    "report": "c7297aedb78f862b5f7c2dd654fad24307d6f3f28ffeecdf5b2df1ed7d725803"
+  }
+}

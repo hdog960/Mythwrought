@@ -236,7 +236,9 @@ export async function openOrdinarySettlement(ports, scope, options = {}) {
     .then(m=>({owns:m.villageButcherForPlot,open:m.openVillageButcher})));
   const withBakery=await attachVillageMerchant(ports,scope,options,withButcher,()=>import('./ordinary-village-bakery.mjs')
     .then(m=>({owns:m.villageBakeryForPlot,open:m.openVillageBakery})));
-  const withYard=await attachVillageMerchant(ports,scope,options,withBakery,()=>import('./ordinary-village-lumberyard.mjs')
+  const withPublican=await attachVillageMerchant(ports,scope,options,withBakery,()=>import('./ordinary-village-publican.mjs')
+    .then(m=>({owns:m.villagePublicanForPlot,open:m.openVillagePublican})),['village','town']);
+  const withYard=await attachVillageMerchant(ports,scope,options,withPublican,()=>import('./ordinary-village-lumberyard.mjs')
     .then(m=>({owns:m.villageLumberyardForPlot,open:m.openVillageLumberyard})),['village','town']);
   let withWorkshops = withYard;
   for (const occupation of ['carpenter', 'mining-workshop']) {

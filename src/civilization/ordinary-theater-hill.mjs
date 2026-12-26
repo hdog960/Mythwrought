@@ -1,3 +1,4 @@
+import {originalVillagePublicans} from './original-village-publicans.mjs';
 import {smallBarracksSource} from './small-barracks-sources.mjs';
 import {bankHillSource,bankSource,eldercoinApproach,fableApproach} from './bank-source.mjs';
 import {villageLumberyards} from './original-village-lumberyards.mjs';
@@ -25,7 +26,7 @@ import {originalFrostspireBath,originalRimevaultBath} from './original-frostspir
 import {originalMossbasinBath} from './original-forest-bathhouses.mjs';
 // A reviewed double-door or single-door butcher is as exact as a registered one: its row pins the original, the payload and the contract.
 const reviewedButchers=()=>generalStoreSources.filter(s=>s.category==='butcher').map(s=>({...s,placementContractSha256:s.placementSha256}));
-const exactHearthHillPolicies=()=>[originalStonefallBath,originalFrostspireBath,originalMossbasinBath,originalRimevaultBath,...exactTownBathHillPolicies,...originalRegionalStableShelters,...originalRegionalInns,...originalSnowTownGrainBarns,...originalTownGrainBarns,...villageButchers,...villageBakeries,...reviewedButchers()].filter(p=>p.placementContractSha256);
+const exactHearthHillPolicies=()=>[originalStonefallBath,originalFrostspireBath,originalMossbasinBath,originalRimevaultBath,...exactTownBathHillPolicies,...originalRegionalStableShelters,...originalRegionalInns,...originalSnowTownGrainBarns,...originalTownGrainBarns,...villageButchers,...villageBakeries,...originalVillagePublicans,...reviewedButchers()].filter(p=>p.placementContractSha256);
 import {originalInstitutionPlacement} from './original-institution.mjs';
 import {allowsNewAlphaBuilding} from './alpha-building-scope.mjs';
 import {planSnowTreeClearance} from './prestige-snow-bearing.mjs';
@@ -352,7 +353,7 @@ export async function authorizeOrdinaryInstitutionHill(site,blueprint,contract){
        serialized!==js(blueprint)||expectedContract!==js(contract))return null;
     return {source:serialized,contract:expectedContract};
   }
-  if(exactStable){const digest=async s=>[...new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');return source.id===contract.canonicalId&&['stable','inn','farm-barn','butcher','bakery','bathhouse'].includes(source.category)&&source.category===exactStable.canonicalId.split(':')[1]&&allowsNewAlphaBuilding(contract)&&await digest(serialized)===(exactStable.payloadSha256??contract.sourceVersion)&&await digest(expectedContract)===exactStable.placementContractSha256&&serialized===js(blueprint)&&expectedContract===js(contract)?{source:serialized,contract:expectedContract}:null;}
+  if(exactStable){const digest=async s=>[...new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');return source.id===contract.canonicalId&&['stable','inn','farm-barn','butcher','bakery','bathhouse','tavern'].includes(source.category)&&source.category===exactStable.canonicalId.split(':')[1]&&allowsNewAlphaBuilding(contract)&&await digest(serialized)===(exactStable.payloadSha256??contract.sourceVersion)&&await digest(expectedContract)===exactStable.placementContractSha256&&serialized===js(blueprint)&&expectedContract===js(contract)?{source:serialized,contract:expectedContract}:null;}
   const gate=deriveOriginalGatehouseGate(source,contract.sourceVersion);
   const lookout=lookoutSources.find(s=>s.canonicalId===source.id&&s.sourceVersion===contract.sourceVersion&&s.biome===site.biome&&s.settlement===site.classification);
   const craft = allowsNewAlphaBuilding(contract) && matchesModuleProducer(contract, source.id) &&

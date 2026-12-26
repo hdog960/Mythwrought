@@ -1,0 +1,184 @@
+{
+  "schema": "mythwrought.dot-verified-job-ready.v1",
+  "id": "r1:tavern:snow:medium:002",
+  "version": "3af882d8dbbd724e34cc2cd93cb9bcff2ca64ae0d07bfc27c5b3956ea27bc803",
+  "agent": "Personal Pool 01",
+  "role": "publican",
+  "job": "Actual authored publican duty, paid Dry Twig sale at the approved Saffroncup terms, one replenishment per later shift, unchanged source, Settings Save and stopped-origin offline recovery verified.",
+  "verifiedFunctional": true,
+  "installedFunctional": true,
+  "verifiedOnPrivateMergedReceiver": true,
+  "candidateOnly": true,
+  "admitted": false,
+  "cataloged": false,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "reportSha256": "bda69a1842f8eb60285840b8f7008030698c37f01c1a627a5270b72f4c0617b0",
+  "nativePairSha256": "af88a1635471f7335ba35fad00f50c322f3fe217a735cadc6bc8274eb7766db5",
+  "nativeReportSha256": "9c0209ece1647e852db097c2eae6eb01ee608e4280d4eb03598d390861561e76",
+  "manifestSha256": "9796d197cc1ced14c073fb47d36f8e46554081308b20d077a811ccc9f1ff5cc8",
+  "placementContractSha256": "f8ea2ac4d611b2793c6c9e02680d030e777fb8511edbb0dce4a977edbea1e415",
+  "scope": {
+    "site": "civ:surface-v1:43:1:2",
+    "seed": 43,
+    "generator": "mythwrought-world-ascension-v120",
+    "origin": [
+      1152,
+      10,
+      1950
+    ]
+  },
+  "origin": [
+    1152,
+    10,
+    1950
+  ],
+  "worker": "civ:surface-v1:43:1:2:glacier-road:publican",
+  "ownerRevision": 1049,
+  "ownerGeometrySha256": "a7cfa5f6798e1ac46dd74a2f7a04aaff7d75b46f0e33937a170fb04554be8292",
+  "independentPixelCredit": false,
+  "independentGizmoCredit": false,
+  "originalReceipt": {
+    "id": "r1:tavern:snow:medium:002",
+    "version": "3af882d8dbbd724e34cc2cd93cb9bcff2ca64ae0d07bfc27c5b3956ea27bc803",
+    "title": "Glacier Road Lodge",
+    "site": "civ:surface-v1:43:1:2",
+    "origin": [
+      1152,
+      10,
+      1950
+    ],
+    "worker": "civ:surface-v1:43:1:2:glacier-road:publican",
+    "policy": "adventure:ad6:saffroncup-v1",
+    "placement": "f8ea2ac4d611b2793c6c9e02680d030e777fb8511edbb0dce4a977edbea1e415",
+    "source": {
+      "path": "src/building-pool/roadmap-1a/legacy-buildings.mjs",
+      "blob": "b0c07602dd5625aed10d42f566bb60e18fa661dc"
+    },
+    "doors": 2,
+    "fixtures": [
+      {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 0
+      },
+      {
+        "at": [
+          10,
+          1,
+          2
+        ],
+        "asset": "pack5:090",
+        "variant": "ashstone-bake-oven",
+        "orientation": 0
+      }
+    ],
+    "approachStops": 15,
+    "walkTicks": [
+      128,
+      128
+    ],
+    "trade": {
+      "kind": "adventure-trade",
+      "pendingRevision": "4d081e82-3912-4d51-9669-855f3a84bdbe",
+      "quoteId": "4d081e82-3912-4d51-9669-855f3a84bdbe",
+      "merchantId": "r1:tavern:snow:medium:002",
+      "itemId": "artifice:material:dry-twig",
+      "side": "buy",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 120
+    },
+    "restock": {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r1:tavern:snow:medium:002",
+      "itemId": "artifice:material:dry-twig",
+      "cycle": 2,
+      "quantity": 1
+    },
+    "save": "World edits verified and saved",
+    "cold": {
+      "wallet": 880,
+      "funds": 1120,
+      "stock": 8,
+      "items": 1,
+      "cycle": 2
+    },
+    "workday": "788790ea74a1211acdbb36130c8898383e0a45cc3d9a25b31a71d111efdc8f8d",
+    "ledger": "b6fcf69f7cc465c912658a89754817d51e010bef1cd2ad6a9dfa1190b047f6e1",
+    "location": "glacier-live01",
+    "port": "http://127.0.0.1:63020",
+    "nativeMs": 17757,
+    "preflightMs": 9689,
+    "sessionWallMs": 99128.7437,
+    "installedMs": 89357,
+    "stages": [
+      {
+        "phase": "installed sealed service worker and mounted the native pair",
+        "elapsedMs": 15784,
+        "atUtc": "2026-12-26T14:59:39.908Z"
+      },
+      {
+        "phase": "exact site, paved road and all owner banks open offline from the installed build",
+        "elapsedMs": 27190,
+        "atUtc": "2026-12-26T14:59:51.314Z"
+      },
+      {
+        "phase": "every visible section of the tavern front drawn from natural ground",
+        "elapsedMs": 34302,
+        "atUtc": "2026-12-26T14:59:58.426Z"
+      },
+      {
+        "phase": "customer walked to the tavern counter on the verified public route",
+        "elapsedMs": 39447,
+        "atUtc": "2026-12-26T15:00:03.571Z"
+      },
+      {
+        "phase": "publican back at the authored counter after shift 1",
+        "elapsedMs": 48977,
+        "atUtc": "2026-12-26T15:00:13.102Z"
+      },
+      {
+        "phase": "bought one Dry Twig for 120 coins from the publican",
+        "elapsedMs": 54429,
+        "atUtc": "2026-12-26T15:00:18.553Z"
+      },
+      {
+        "phase": "next completed workday replenished one Dry Twig exactly once with paid inventory and purse unchanged",
+        "elapsedMs": 69056,
+        "atUtc": "2026-12-26T15:00:33.193Z"
+      },
+      {
+        "phase": "normal Settings Save kept the paid ledger, the bought item and the workday",
+        "elapsedMs": 72169,
+        "atUtc": "2026-12-26T15:00:36.305Z"
+      },
+      {
+        "phase": "cold offline reopen kept the same publican, stock, ledger, road and building",
+        "elapsedMs": 89356,
+        "atUtc": "2026-12-26T15:00:53.493Z"
+      }
+    ],
+    "frontReady": true,
+    "profile": "C:\\Users\\Hunter\\Documents\\Codex\\2026-12-25\\hunter-has-explicitly-redirected-five-new\\work\\proof\\glacier-live01\\profile",
+    "owner": {
+      "queueRevision": 1047,
+      "snapshotSha256": "71591c3b77cb7f2689a4c7f3bf92c396cf7ef21c13d9bee5cc69f9eb9228a597",
+      "archiveSha256": "ae38b877c3978934648ea357e5e6a1345abdaf5b1c341ffa62c8a3cd0d9a7950",
+      "geometrySha256": "69f29de6dfa0a27dfd58c8c0785713008d1d35c4a965c5bd293da5618599946a",
+      "state": "pending-root-reservation",
+      "advanced": false,
+      "conflicts": [],
+      "unresolved": [],
+      "existing": [],
+      "hints": [],
+      "grantsPlacementAuthority": false
+    },
+    "report": "bda69a1842f8eb60285840b8f7008030698c37f01c1a627a5270b72f4c0617b0"
+  }
+}

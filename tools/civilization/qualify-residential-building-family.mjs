@@ -16,6 +16,7 @@ import { housePositions, placeHouse, validateHearthManual14Budget } from '../../
 import { originalFiberBarns } from '../../src/civilization/original-fiber-barns.mjs';
 import { originalForestBathhouses } from '../../src/civilization/original-forest-bathhouses.mjs';
 import { originalRegionalInns } from '../../src/civilization/original-regional-inns.mjs';
+import { villagePublicanForPlot } from '../../src/civilization/original-village-publicans.mjs';
 import { originalScreeledgeBath } from '../../src/civilization/original-screeledge-bath.mjs';
 import { mountSettlementConstruction } from '../../src/civilization/settlement-materializer.mjs';
 import { inspectVillageGuestRooms } from '../../src/civilization/village-lodging.mjs';
@@ -431,6 +432,29 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
           }
           catch (error) { result.receptionRefusal = String(error.message).split('\n')[0]; }
         }
+      } else if (category === 'tavern' && villagePublicanForPlot({ canonicalId, sourceVersion, turns })) {
+        check = 'original-publican-counter-and-workday';
+        const plot = { ...plan, canonicalId, sourceVersion, turns }, binding = villagePublicanForPlot(plot);
+        assert.equal(sha(JSON.stringify(contract)), binding.placementSha256);
+        assert.deepEqual(contract.entrances, [{ at: binding.door, facing: 'north', road: true }]);
+        const serviceRoom = blueprint.rooms.find(room => room.id === (binding.serviceRoom ?? 'taproom'));
+        assert.ok(serviceRoom && blueprint.placements.some(c => c.asset === 'pack5:086' && c.room === serviceRoom.id &&
+          String(c.at) === String(binding.fixtures[0].at) && c.orientation === 'north'));
+        assert.ok([...binding.route, binding.publicCell].every(point => point.every((v, i) =>
+          v >= serviceRoom.min[i] && v < serviceRoom.max[i]) && blueprint.walkable.some(cell => cell.join() === point.join())));
+        const failures = [];
+        const [work] = inspectVillageWorkplaces(cold, [plot], [binding], { onRefusal: reason => failures.push(reason) });
+        assert.ok(work, JSON.stringify(failures));
+        const query = createWorldQuery(createM7MobCollisionReader(cold), { resident: () => true, sectionAt: runtimeSectionForY });
+        const verifiedMovementTicks = [work.route, work.route.toReversed()].map(path => {
+          const movement = walkResidentRoute(query, path, cold.seed, resident);
+          assert.ok(movement.ok && movement.grounded, JSON.stringify(movement));
+          return movement.ticks;
+        });
+        result.workday = { occupation: binding.occupation, appearance: binding.appearance, liveCoverage: true,
+          visitor: { room: serviceRoom.id, cell: binding.publicCell, floor: binding.floor },
+          staff: { room: serviceRoom.id, cell: binding.route[0] }, nativeBinding: binding, verifiedMovementTicks,
+          route: work.route.map(point => point.map((v, i) => v - plan.origin[i])) };
       } else if (category === 'stable') {
         try { result.shelter = verifyOriginalStableShelter(cold, blueprint, plan, overlay); }
         catch (error) { result.shelterRefusal = String(error.message).split('\n')[0]; }

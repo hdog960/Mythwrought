@@ -1,6 +1,7 @@
 import {smallBarracksSource, smallBarracksSurfaces} from './small-barracks-sources.mjs';
 import { bankHillSource, bankSource, prepareBankDoors } from './bank-source.mjs';
 import {villageLumberyards} from './original-village-lumberyards.mjs';
+import { villagePublicanForPlot } from './original-village-publicans.mjs';
 import {materialWorkshops, matchesModuleProducer} from './original-material-workshops.mjs';
 import {smallForgeCandidates} from './original-blacksmith-workplace.mjs';
 import {mountainMerchantContactInScope} from './mountain-merchant-tree-projection.mjs';
@@ -591,7 +592,9 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
       const overlay = institution ? originalInstitutionPlacement(blueprint, plan.sourceVersion).overlay :
         buildHearthsDoorSuccessor(blueprint);
       const house = { plan, overlay, approach: approaches[0], approachFill, ...housePositions(overlay, plan) };
-      if (ordinaryInstitutionHill && (institution || ['stable','inn','farm-barn','bathhouse'].includes(blueprint.category))) institutionHillBlueprint = blueprint;
+      if (ordinaryInstitutionHill && (institution || ['stable','inn','farm-barn','bathhouse'].includes(blueprint.category) ||
+          blueprint.category === 'tavern' && villagePublicanForPlot(plan)?.settlement === site.classification))
+        institutionHillBlueprint = blueprint;
       if (planned.hillside) hillsideHearth = house;
       positioned.push(house);
     } else {
