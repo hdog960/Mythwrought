@@ -1,0 +1,3912 @@
+{
+  "schema": "mythwrought.village-bakery-installed-job.v1",
+  "canonicalId": "r2:bakery:temperate:small:01",
+  "sourceVersion": "a861d3d8298863f4ec5d67c445b04f8b138b7d98d3e1e2d518387bedb16fb8da",
+  "placementContractSha256": "4acbb79e55b92ad70ea722ecb881e3afc4f440cdd5c2e62c705295f6e2e93703",
+  "scope": {
+    "site": "civ:surface-v1:43:1:-1",
+    "seed": 43,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "settlement": "Oakwick",
+  "plot": {
+    "canonicalId": "r2:bakery:temperate:small:01",
+    "sourceVersion": "a861d3d8298863f4ec5d67c445b04f8b138b7d98d3e1e2d518387bedb16fb8da",
+    "origin": [
+      1143,
+      7,
+      -382
+    ],
+    "turns": 0
+  },
+  "pairSha256": "4f11de2688bd8bc603c610b0754b7136fe44566bd6a09b9d480840ca462ef447",
+  "nativeReportSha256": "e25db39df2ee066e40570f8723b7952f0405fb1f6954f40a98c65a4cf8ef51fc",
+  "manifestSha256": "bb6efa2287a9b35722847d71291de31783becf7d92d0f3a075d30904820aada8",
+  "runnerSha256": "da1cba6978a25c7db95882e0e892a2850560aaf0943daf2aa2ab549700943646",
+  "candidateOnly": true,
+  "admitted": false,
+  "installed": true,
+  "verified": true,
+  "jobReady": true,
+  "steps": [
+    {
+      "phase": "installed sealed service worker and mounted the native pair",
+      "seconds": 54.1
+    },
+    {
+      "phase": "exact site, paved road and all six owner banks open offline from the installed build",
+      "seconds": 77.9
+    },
+    {
+      "phase": "shop front seen from natural ground, not every section drawn: camera-selection",
+      "seconds": 116
+    },
+    {
+      "phase": "customer walked to the bakery counter on the verified public route",
+      "seconds": 124.2
+    },
+    {
+      "phase": "baker back at the authored counter after shift 1",
+      "seconds": 196.8
+    },
+    {
+      "phase": "bought at 120, sold back at 80 and bought again at 120 coins",
+      "seconds": 285.8
+    },
+    {
+      "phase": "next completed workday delivered one more Bread without changing the paid inventory or purse",
+      "seconds": 389.8
+    },
+    {
+      "phase": "normal Settings Save kept the paid ledger, the bought item and the workday",
+      "seconds": 416
+    },
+    {
+      "phase": "cold offline reopen kept the same baker, stock, ledger, road and building",
+      "seconds": 481.9
+    }
+  ],
+  "errors": [],
+  "trades": [
+    {
+      "quote": "120 coins",
+      "text": "Commerce\nClose\nBuy Bread\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "6dcd0366-1cc8-4b57-b9f4-70be4ac3bf89",
+        "quoteId": "6dcd0366-1cc8-4b57-b9f4-70be4ac3bf89",
+        "merchantId": "r2:bakery:temperate:small:01",
+        "itemId": "artifice:material:bread",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "worker": {
+        "id": "civ:surface-v1:43:1:-1:honeybrook:baker",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "attend-bakery-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-17-3",
+          "position": [
+            1149.5122614650923,
+            9,
+            -365.3977721858112
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "customer": {
+        "x": 1151.5,
+        "z": -365.49265126706865,
+        "feet": 9.000996249999998,
+        "yaw": -1.5744706767248686,
+        "seed": 43,
+        "creative": false,
+        "onGround": true
+      },
+      "before": {
+        "wallet": 1000,
+        "funds": 1000,
+        "stock": 1,
+        "bread": 0,
+        "cycle": 1
+      },
+      "after": {
+        "wallet": 880,
+        "funds": 1120,
+        "stock": 0,
+        "bread": 1,
+        "cycle": 1
+      },
+      "ledgerSha256": "81c1ea87cc9fd681f6f529ed54ae0be59a6eec4b4c065a9c123f9e788b40a1fd"
+    },
+    {
+      "quote": "80 coins",
+      "text": "Commerce\nClose\nSell Bread\nReview offer\n\n80 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "2a9cbbef-b0b3-4a9a-b987-e73263678779",
+        "quoteId": "2a9cbbef-b0b3-4a9a-b987-e73263678779",
+        "merchantId": "r2:bakery:temperate:small:01",
+        "itemId": "artifice:material:bread",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      },
+      "worker": {
+        "id": "civ:surface-v1:43:1:-1:honeybrook:baker",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "attend-bakery-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-17-3",
+          "position": [
+            1149.5122614650923,
+            9,
+            -365.3977721858112
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "customer": {
+        "x": 1151.5,
+        "z": -365.49265126706865,
+        "feet": 9.000996249999998,
+        "yaw": -1.5744706767248686,
+        "seed": 43,
+        "creative": false,
+        "onGround": true
+      },
+      "before": {
+        "wallet": 880,
+        "funds": 1120,
+        "stock": 0,
+        "bread": 1,
+        "cycle": 1
+      },
+      "after": {
+        "wallet": 960,
+        "funds": 1040,
+        "stock": 1,
+        "bread": 0,
+        "cycle": 1
+      },
+      "ledgerSha256": "db4c903df1ca1d1f2dd01b7a5a32354357e738c3671058ef3fa2732c25b9314b"
+    },
+    {
+      "quote": "120 coins",
+      "text": "Commerce\nClose\nBuy Bread\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "51b753a6-0cd3-476f-861d-b1acf43b8a28",
+        "quoteId": "51b753a6-0cd3-476f-861d-b1acf43b8a28",
+        "merchantId": "r2:bakery:temperate:small:01",
+        "itemId": "artifice:material:bread",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "worker": {
+        "id": "civ:surface-v1:43:1:-1:honeybrook:baker",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "attend-bakery-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-17-3",
+          "position": [
+            1149.5122614650923,
+            9,
+            -365.3977721858112
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "customer": {
+        "x": 1151.5,
+        "z": -365.49265126706865,
+        "feet": 9.000996249999998,
+        "yaw": -1.5744706767248686,
+        "seed": 43,
+        "creative": false,
+        "onGround": true
+      },
+      "before": {
+        "wallet": 960,
+        "funds": 1040,
+        "stock": 1,
+        "bread": 0,
+        "cycle": 1
+      },
+      "after": {
+        "wallet": 840,
+        "funds": 1160,
+        "stock": 0,
+        "bread": 1,
+        "cycle": 1
+      },
+      "ledgerSha256": "c8b98cd96d7f2de05ca3606423597e4343f84f8610f9414cd31002c172b9611d"
+    }
+  ],
+  "screenshots": {
+    "front.png": "264bb9b4d3c005eab14a9c965da6ba54f83dafa503cdc91a7e91801216d731f3",
+    "counter.png": "886d03d70f96ecc9d38b8e8608bdd563d9c6cc1953d198ee12b6f3ca3fc98632",
+    "buy-quote.png": "e65bfd304f4382702e8d9e7d66f24199ab24cb707fb823f0d11ecda6f621a93a",
+    "sell-quote.png": "227d321e09f7c20789e23451d4be5bcc41dd0c2bdedf082d059d87d1cd04fc09",
+    "trade.png": "3bfaf30a6ba74de19f821c7719ef314c80a430b340e5e27c5ab29e81cc4496c4",
+    "restocked.png": "4e63802db84c102eb7f8bee0cc4d9691abc810b318b39ff3a62bcb5756ddf515",
+    "saved.png": "e200f41ada680962191772078afd5552aa8b9f519b25946d5c5dfc4c379c5267",
+    "cold-counter.png": "ed57100b5e00be3d35862e312ba75ddc4c68fb4e53556bc346f3ee303dec3c01"
+  },
+  "occupation": "baker",
+  "building": "Honeybrook Lanterncourt Bakery",
+  "workerId": "civ:surface-v1:43:1:-1:honeybrook:baker",
+  "route": [
+    [
+      1170.5,
+      9,
+      -357.5
+    ],
+    [
+      1169.5,
+      9,
+      -357.5
+    ],
+    [
+      1169.5,
+      9,
+      -358.5
+    ],
+    [
+      1169.5,
+      9,
+      -359.5
+    ],
+    [
+      1168.5,
+      9,
+      -359.5
+    ],
+    [
+      1167.5,
+      9,
+      -359.5
+    ],
+    [
+      1166.5,
+      9,
+      -359.5
+    ],
+    [
+      1165.5,
+      9,
+      -359.5
+    ],
+    [
+      1164.5,
+      9,
+      -359.5
+    ],
+    [
+      1163.5,
+      9,
+      -359.5
+    ],
+    [
+      1162.5,
+      9,
+      -359.5
+    ],
+    [
+      1161.5,
+      9,
+      -359.5
+    ],
+    [
+      1160.5,
+      9,
+      -359.5
+    ],
+    [
+      1159.5,
+      9,
+      -359.5
+    ],
+    [
+      1158.5,
+      9,
+      -359.5
+    ],
+    [
+      1157.5,
+      9,
+      -359.5
+    ],
+    [
+      1157.5,
+      9,
+      -360.5
+    ],
+    [
+      1157.5,
+      9,
+      -361.5
+    ],
+    [
+      1157.5,
+      9,
+      -362.5
+    ],
+    [
+      1157.5,
+      9,
+      -363.5
+    ],
+    [
+      1157.5,
+      9,
+      -364.5
+    ],
+    [
+      1156.5,
+      9,
+      -364.5
+    ],
+    [
+      1155.5,
+      9,
+      -364.5
+    ],
+    [
+      1154.5,
+      9,
+      -364.5
+    ],
+    [
+      1153.5,
+      9,
+      -364.5
+    ],
+    [
+      1152.5,
+      9,
+      -364.5
+    ],
+    [
+      1151.5,
+      9,
+      -364.5
+    ],
+    [
+      1150.5,
+      9,
+      -364.5
+    ],
+    [
+      1149.5,
+      9,
+      -364.5
+    ],
+    [
+      1149.5,
+      9,
+      -365.5
+    ]
+  ],
+  "counter": [
+    1151,
+    9,
+    -366
+  ],
+  "fixtures": [
+    {
+      "asset": "pack5:086",
+      "at": [
+        7,
+        2,
+        16
+      ],
+      "orientation": 3,
+      "variant": "ledger-service"
+    },
+    {
+      "asset": "pack5:087",
+      "at": [
+        11,
+        2,
+        18
+      ],
+      "orientation": 1,
+      "variant": "stepped-market-tray"
+    },
+    {
+      "asset": "pack5:090",
+      "at": [
+        27,
+        2,
+        23
+      ],
+      "orientation": 0,
+      "variant": "ashstone-bake-oven"
+    },
+    {
+      "at": [
+        27,
+        2,
+        9
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        31,
+        2,
+        26
+      ],
+      "numericId": 172,
+      "orientation": 0
+    }
+  ],
+  "item": {
+    "id": "artifice:material:bread",
+    "name": "Bread",
+    "stackMax": 16
+  },
+  "policy": "adventure:ad6:honeybrook-bread-workday-v1",
+  "capacity": 8,
+  "browser": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779"
+  },
+  "browserVersion": "156.0.8078.79",
+  "boots": [
+    {
+      "originStopped": false,
+      "fromServiceWorker": true,
+      "offline": true,
+      "htmlSha256": "25ab646fd80a7bb1b4c9c991effb5ca7f71bd9dfaa43ce9f292d4c9d49fe18b8"
+    },
+    {
+      "originStopped": true,
+      "fromServiceWorker": true,
+      "offline": true,
+      "htmlSha256": "25ab646fd80a7bb1b4c9c991effb5ca7f71bd9dfaa43ce9f292d4c9d49fe18b8"
+    }
+  ],
+  "held": {
+    "receipt": {
+      "placementSha256": "0504fe99c23d9224e1b864d5c4321cf5bd1d90c0ec594039750b6561df601694",
+      "pavedStageSha256": "25a1f9c215d5344aeb33fb05206006b9ea3a44e02f1d88db8e7d05c8e99e86ee",
+      "plots": [
+        {
+          "canonicalId": "r2:bakery:temperate:small:01",
+          "sourceVersion": "a861d3d8298863f4ec5d67c445b04f8b138b7d98d3e1e2d518387bedb16fb8da",
+          "origin": [
+            1143,
+            7,
+            -382
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          1150,
+          9,
+          -366
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 3,
+        "anchor": [
+          1150,
+          9,
+          -366
+        ]
+      },
+      {
+        "at": [
+          1154,
+          9,
+          -364
+        ],
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 1,
+        "anchor": [
+          1154,
+          9,
+          -364
+        ]
+      },
+      {
+        "at": [
+          1170,
+          9,
+          -359
+        ],
+        "asset": "pack5:090",
+        "variant": "ashstone-bake-oven",
+        "orientation": 0,
+        "anchor": [
+          1170,
+          9,
+          -359
+        ]
+      },
+      {
+        "at": [
+          1170,
+          9,
+          -373
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1174,
+          9,
+          -356
+        ],
+        "numericId": 172,
+        "orientation": 0
+      }
+    ],
+    "doors": [
+      {
+        "point": [
+          1146,
+          9,
+          -368
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 3,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "point": [
+          1146,
+          9,
+          -367
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 3,
+          "variant": "standard",
+          "open": true
+        }
+      }
+    ],
+    "banks": {
+      "base": "c11e3c43d02703963fbdf391fdb9bc4ea89f83a70fd828827e203a15c139a657",
+      "profile": "f5bb7c815a2478b72a47ce6b7ce331a437c98ad34e4db3a1e015f87068cc7e49",
+      "pack2": "8af5235b5e99248b457344b898b4f6fb0c87c6254827d71628210090abd39ed2",
+      "manual14": "19f6253a468f13b3ac6c2200b575b2ecb76ea5bac9c2c4d2aa83575de4cbc1b6",
+      "pack5": "fd5b22a62919a8c4701f56becb0d559390ae48de76ea22f3f545d3378f31a5be",
+      "pack3": "065d46726510693a3a0325962e9736a4633a18624782abef1e3f4ee1d4465c22"
+    }
+  },
+  "front": {
+    "ready": false,
+    "reason": "camera-selection",
+    "expected": [
+      "71,-23",
+      "71,-24",
+      "72,-22",
+      "72,-23",
+      "72,-24"
+    ],
+    "offscreen": [],
+    "ineligible": [
+      "73,-22",
+      "73,-23",
+      "73,-24"
+    ],
+    "missing": [
+      "72,-22"
+    ],
+    "pending": [
+      "72,-22"
+    ],
+    "notDrawn": [
+      "72,-22"
+    ],
+    "aimError": {
+      "yaw": 0,
+      "pitch": 0.0004847045671800554
+    },
+    "legal": true,
+    "aimed": true,
+    "fresh": true,
+    "healthy": true,
+    "frame": 54,
+    "from": [
+      1128,
+      7,
+      -365
+    ]
+  },
+  "customerWalk": {
+    "fullWalk": false,
+    "from": [
+      1151,
+      9,
+      -368
+    ],
+    "stops": 2,
+    "completed": 2,
+    "blocked": null,
+    "arrived": {
+      "x": 1151.5,
+      "z": -365.495939741232,
+      "feet": 9.000996249999998,
+      "yaw": 0,
+      "seed": 43,
+      "creative": false,
+      "onGround": true
+    },
+    "steps": [
+      {
+        "point": [
+          1151.5,
+          9,
+          -366.5
+        ],
+        "reached": {
+          "x": 1151.5,
+          "z": -366.5287356149363,
+          "feet": 9.000996249999998,
+          "yaw": 0,
+          "seed": 43,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          1151.5,
+          9,
+          -365.5
+        ],
+        "reached": {
+          "x": 1151.5,
+          "z": -365.495939741232,
+          "feet": 9.000996249999998,
+          "yaw": 0,
+          "seed": 43,
+          "creative": false,
+          "onGround": true
+        }
+      }
+    ]
+  },
+  "firstShift": {
+    "id": "civ:surface-v1:43:1:-1:honeybrook:baker",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "attend-bakery-counter",
+    "restored": false,
+    "completedCycles": 1,
+    "actor": {
+      "id": "mob-17-3",
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "initial": {
+    "wallet": 1000,
+    "funds": 1000,
+    "stock": 1,
+    "bread": 0,
+    "cycle": 1
+  },
+  "surroundings": {
+    "health": 100,
+    "creatures": [
+      {
+        "species": "cow",
+        "position": [
+          1143.1214432254717,
+          7.000060486111111,
+          -361.5028080861644
+        ],
+        "distance": 9.3
+      }
+    ]
+  },
+  "restockMovement": {
+    "out": {
+      "completed": [
+        {
+          "point": [
+            1151.5,
+            9,
+            -366.5
+          ],
+          "reached": {
+            "x": 1151.5,
+            "z": -366.39372319044804,
+            "feet": 9.000996249999998,
+            "yaw": 3.141592653589793,
+            "seed": 43,
+            "creative": false,
+            "onGround": true
+          }
+        }
+      ]
+    },
+    "off": {
+      "worker": {
+        "id": "civ:surface-v1:43:1:-1:honeybrook:baker",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bakery-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-17-3",
+          "position": [
+            1170.337937354418,
+            9,
+            -357.508142799085
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "customer": {
+        "x": 1151.5,
+        "z": -366.3969853063335,
+        "feet": 9.000996249999998,
+        "yaw": 3.141592653589793,
+        "seed": 43,
+        "creative": false,
+        "onGround": true
+      },
+      "tradeAvailable": false
+    },
+    "back": {
+      "completed": [
+        {
+          "point": [
+            1151.5,
+            9,
+            -365.5
+          ],
+          "reached": {
+            "x": 1151.5,
+            "z": -365.49586636778554,
+            "feet": 9.000996249999998,
+            "yaw": 0,
+            "seed": 43,
+            "creative": false,
+            "onGround": true
+          }
+        }
+      ]
+    }
+  },
+  "refill": {
+    "before": {
+      "wallet": 840,
+      "funds": 1160,
+      "stock": 0,
+      "bread": 1,
+      "cycle": 1
+    },
+    "after": {
+      "wallet": 840,
+      "funds": 1160,
+      "stock": 1,
+      "bread": 1,
+      "cycle": 2
+    },
+    "worker": {
+      "id": "civ:surface-v1:43:1:-1:honeybrook:baker",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "attend-bakery-counter",
+      "restored": false,
+      "completedCycles": 2,
+      "actor": {
+        "id": "mob-17-3",
+        "position": [
+          1149.5122614650923,
+          9,
+          -365.3977721858112
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "receipt": {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r2:bakery:temperate:small:01",
+      "itemId": "artifice:material:bread",
+      "cycle": 2,
+      "quantity": 1
+    },
+    "ledgerSha256": "7512c266f88a5f810044b5dc87ad4c77ccbb472cc00e56564a0c990364d07c4b"
+  },
+  "warmTrace": [
+    {
+      "elapsedMs": 65006,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 0,
+      "position": [
+        1169.8253333333334,
+        9,
+        -357.5
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 66020,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 0,
+      "position": [
+        1169.5202319715763,
+        9,
+        -358.29353258324016
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 67201,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 0,
+      "position": [
+        1169.3174708242057,
+        9,
+        -359.4289809720249
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 68345,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 0,
+      "position": [
+        1169.2563676464863,
+        9,
+        -359.43428940403163
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 69351,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 0,
+      "position": [
+        1168.706439047012,
+        9,
+        -359.4820652920926
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 70400,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 0,
+      "position": [
+        1167.1575770607417,
+        9,
+        -359.49958183613506
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 71652,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 0,
+      "position": [
+        1165.6957246106795,
+        9,
+        -359.49998709036413
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 72743,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 0,
+      "position": [
+        1164.9807536617475,
+        9,
+        -359.499997273102
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 73850,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 0,
+      "position": [
+        1164.2156855528376,
+        9,
+        -359.49999968651576
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 74901,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 0,
+      "position": [
+        1162.6341521306442,
+        9,
+        -359.499999994011
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 75950,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 0,
+      "position": [
+        1160.7612884197802,
+        9,
+        -359.4999999998936
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 77000,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 0,
+      "position": [
+        1158.7259964779253,
+        9,
+        -359.4999999999994
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 78051,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 0,
+      "position": [
+        1157.5249385247196,
+        9,
+        -360.23281478976554
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 79100,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 0,
+      "position": [
+        1157.500447953267,
+        9,
+        -361.8425163008991
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 80221,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 0,
+      "position": [
+        1157.50000403632,
+        9,
+        -363.83527745000805
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 81350,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 0,
+      "position": [
+        1156.1094120532832,
+        9,
+        -364.495361841299
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 82412,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 0,
+      "position": [
+        1154.4314899119856,
+        9,
+        -364.4999415197491
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 83450,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 0,
+      "position": [
+        1152.796640840178,
+        9,
+        -364.49999840020814
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 84525,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 0,
+      "position": [
+        1151.429451047323,
+        9,
+        -364.499999960583
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 85551,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 0,
+      "position": [
+        1150.8161177139898,
+        9,
+        -364.4999999865938
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 86608,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 0,
+      "position": [
+        1149.7343274012378,
+        9,
+        -364.49999999915445
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 87654,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 0,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858113
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 88700,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 0,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858113
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 89750,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 0,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858113
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 90800,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 0,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858113
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 91850,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 0,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858113
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 92900,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 0,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858113
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 93050,
+      "intent": "return-to-oven",
+      "completedCycles": 0,
+      "position": [
+        1149.5080735073448,
+        9,
+        -365.09113411665743
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 94100,
+      "intent": "return-to-oven",
+      "completedCycles": 0,
+      "position": [
+        1150.70599765801,
+        9,
+        -364.50816006439493
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 95150,
+      "intent": "return-to-oven",
+      "completedCycles": 0,
+      "position": [
+        1152.271801208148,
+        9,
+        -364.50018743692056
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 96200,
+      "intent": "return-to-oven",
+      "completedCycles": 0,
+      "position": [
+        1154.3793100849514,
+        9,
+        -364.5000008838752
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 97258,
+      "intent": "return-to-oven",
+      "completedCycles": 0,
+      "position": [
+        1156.1838496835035,
+        9,
+        -364.50000001822104
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 98300,
+      "intent": "return-to-oven",
+      "completedCycles": 0,
+      "position": [
+        1157.445789574956,
+        9,
+        -363.95192896630306
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 99350,
+      "intent": "return-to-oven",
+      "completedCycles": 0,
+      "position": [
+        1157.499464924466,
+        9,
+        -362.0969601976901
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 100440,
+      "intent": "return-to-oven",
+      "completedCycles": 0,
+      "position": [
+        1157.4999759632872,
+        9,
+        -360.75755474927007
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 101450,
+      "intent": "return-to-oven",
+      "completedCycles": 0,
+      "position": [
+        1157.6222375351276,
+        9,
+        -359.57355675766615
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 102500,
+      "intent": "return-to-oven",
+      "completedCycles": 0,
+      "position": [
+        1159.1359075905013,
+        9,
+        -359.5027755229332
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 103593,
+      "intent": "return-to-oven",
+      "completedCycles": 0,
+      "position": [
+        1161.4060247686348,
+        9,
+        -359.5000059096965
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 104600,
+      "intent": "return-to-oven",
+      "completedCycles": 0,
+      "position": [
+        1163.2750348398845,
+        9,
+        -359.50000009379136
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 105650,
+      "intent": "return-to-oven",
+      "completedCycles": 0,
+      "position": [
+        1165.0816724292733,
+        9,
+        -359.50000000151186
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 106700,
+      "intent": "return-to-oven",
+      "completedCycles": 0,
+      "position": [
+        1166.894552003007,
+        9,
+        -359.50000000002046
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 107995,
+      "intent": "return-to-oven",
+      "completedCycles": 0,
+      "position": [
+        1168.8151688755486,
+        9,
+        -359.5000000000003
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 109100,
+      "intent": "return-to-oven",
+      "completedCycles": 0,
+      "position": [
+        1169.4958442187972,
+        9,
+        -357.98725651307456
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 109850,
+      "intent": "bake-bread",
+      "completedCycles": 0,
+      "position": [
+        1170.3992677920075,
+        9,
+        -357.5087387880673
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 110900,
+      "intent": "bake-bread",
+      "completedCycles": 0,
+      "position": [
+        1170.3992677920075,
+        9,
+        -357.5087387880673
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 111950,
+      "intent": "bake-bread",
+      "completedCycles": 0,
+      "position": [
+        1170.3992677920075,
+        9,
+        -357.5087387880673
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 113051,
+      "intent": "bake-bread",
+      "completedCycles": 0,
+      "position": [
+        1170.3992677920075,
+        9,
+        -357.5087387880673
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 114200,
+      "intent": "bake-bread",
+      "completedCycles": 0,
+      "position": [
+        1170.3992677920075,
+        9,
+        -357.5087387880673
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 115295,
+      "intent": "bake-bread",
+      "completedCycles": 0,
+      "position": [
+        1170.3992677920075,
+        9,
+        -357.5087387880673
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 116300,
+      "intent": "bake-bread",
+      "completedCycles": 0,
+      "position": [
+        1170.3992677920075,
+        9,
+        -357.5087387880673
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 117353,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1170.215276479239,
+        9,
+        -357.5069508211204
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 118456,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1170.1539460416495,
+        9,
+        -357.50635483213813
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 119600,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1169.5101743673672,
+        9,
+        -358.5216438374073
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 120703,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1168.9509806133285,
+        9,
+        -359.4607819617471
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 121850,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1167.3416207688997,
+        9,
+        -359.4994635878559
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 122900,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1165.5941015753076,
+        9,
+        -359.4999937777169
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 123950,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1164.7967682419862,
+        9,
+        -359.4999983122444
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 125000,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1163.1841601761253,
+        9,
+        -359.4999999693724
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 126050,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1161.4359567060812,
+        9,
+        -359.49999999961807
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 127100,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1159.6221108445125,
+        9,
+        -359.4999999999956
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 128199,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1157.5819381707895,
+        9,
+        -359.6221357968844
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 129200,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1157.5031096408939,
+        9,
+        -361.13540563233875
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 130250,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1157.5000354801489,
+        9,
+        -362.9976734413793
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 131300,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1156.9499226319367,
+        9,
+        -364.4623547236348
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 132350,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1155.2799052084997,
+        9,
+        -364.4995270725818
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 133400,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1153.2873075068417,
+        9,
+        -364.49999575403
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 134451,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1151.7249646515897,
+        9,
+        -364.4999999063658
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 135500,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.8569940679051,
+        9,
+        -364.4999999987118
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 136294,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 137300,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 138350,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 139400,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 140450,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 141500,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 142550,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 143603,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 144650,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 145700,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 146750,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 147805,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 149003,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 150052,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 151101,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 152150,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 153207,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 154251,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 155305,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 156350,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 157400,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 158450,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 159599,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 160702,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 161751,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 162819,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 163840,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 164903,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 165952,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 167003,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 168053,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 169100,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 170151,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 171226,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 172449,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 173450,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 174504,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 175550,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 176610,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 177650,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 178700,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 179750,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 180800,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 181851,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 182904,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 183951,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 185000,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 186127,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 187250,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 188300,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 189356,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 190401,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 191452,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 192502,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 193551,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 194601,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 195655,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 196700,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 197752,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 198800,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 199850,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 200900,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 201951,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 203000,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 204052,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 205100,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 206150,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 207269,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 208400,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 209450,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 210495,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 211553,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 212948,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 213964,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 215000,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 216050,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 217101,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 218209,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 219350,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 220400,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 221450,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 222500,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 223600,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 224600,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 225658,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 226700,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 227750,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 228800,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 229850,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 231627,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 232721,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 233755,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 236807,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 237951,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 239005,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 240053,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 1,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 240803,
+      "intent": "return-to-oven",
+      "completedCycles": 1,
+      "position": [
+        1149.5105862819933,
+        9,
+        -365.2751169581497
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 241851,
+      "intent": "return-to-oven",
+      "completedCycles": 1,
+      "position": [
+        1150.3548276707188,
+        9,
+        -364.5163147367669
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 242914,
+      "intent": "return-to-oven",
+      "completedCycles": 1,
+      "position": [
+        1152.3843066010825,
+        9,
+        -364.5000950277354
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 243950,
+      "intent": "return-to-oven",
+      "completedCycles": 1,
+      "position": [
+        1153.7125946738242,
+        9,
+        -364.5000057665798
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 245000,
+      "intent": "return-to-oven",
+      "completedCycles": 1,
+      "position": [
+        1155.9385163501702,
+        9,
+        -364.50000003236073
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 246050,
+      "intent": "return-to-oven",
+      "completedCycles": 1,
+      "position": [
+        1157.4165704661154,
+        9,
+        -364.19551609265204
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 247100,
+      "intent": "return-to-oven",
+      "completedCycles": 1,
+      "position": [
+        1157.4990800986925,
+        9,
+        -362.5262933585575
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 248150,
+      "intent": "return-to-oven",
+      "completedCycles": 1,
+      "position": [
+        1157.4999931704313,
+        9,
+        -360.3489924816818
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 249200,
+      "intent": "return-to-oven",
+      "completedCycles": 1,
+      "position": [
+        1158.7065867313497,
+        9,
+        -359.50604829066793
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 250250,
+      "intent": "return-to-oven",
+      "completedCycles": 1,
+      "position": [
+        1159.5974249738679,
+        9,
+        -359.50054821291604
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 251300,
+      "intent": "return-to-oven",
+      "completedCycles": 1,
+      "position": [
+        1160.2720915160867,
+        9,
+        -359.5001384287965
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 252613,
+      "intent": "return-to-oven",
+      "completedCycles": 1,
+      "position": [
+        1161.8353581019617,
+        9,
+        -359.5000035904211
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 253700,
+      "intent": "return-to-oven",
+      "completedCycles": 1,
+      "position": [
+        1161.896691435294,
+        9,
+        -359.50000325909605
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 254750,
+      "intent": "return-to-oven",
+      "completedCycles": 1,
+      "position": [
+        1161.9580247686265,
+        9,
+        -359.50000292777105
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 255821,
+      "intent": "return-to-oven",
+      "completedCycles": 1,
+      "position": [
+        1162.1420247686237,
+        9,
+        -359.50000193379594
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 256850,
+      "intent": "return-to-oven",
+      "completedCycles": 1,
+      "position": [
+        1162.2033581019562,
+        9,
+        -359.50000160247095
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 257904,
+      "intent": "return-to-oven",
+      "completedCycles": 1,
+      "position": [
+        1162.326024768621,
+        9,
+        -359.5000009398209
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 258952,
+      "intent": "return-to-oven",
+      "completedCycles": 1,
+      "position": [
+        1162.416368173218,
+        9,
+        -359.50000045178234
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 260001,
+      "intent": "return-to-oven",
+      "completedCycles": 1,
+      "position": [
+        1162.4777015065513,
+        9,
+        -359.50000042621156
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 261093,
+      "intent": "return-to-oven",
+      "completedCycles": 1,
+      "position": [
+        1162.600368173218,
+        9,
+        -359.50000037507
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 262100,
+      "intent": "return-to-oven",
+      "completedCycles": 1,
+      "position": [
+        1163.2750348398845,
+        9,
+        -359.50000009379136
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 263165,
+      "intent": "return-to-oven",
+      "completedCycles": 1,
+      "position": [
+        1163.3363681732178,
+        9,
+        -359.5000000682206
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 264203,
+      "intent": "return-to-oven",
+      "completedCycles": 1,
+      "position": [
+        1163.3865486000977,
+        9,
+        -359.5000000472996
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 265250,
+      "intent": "return-to-oven",
+      "completedCycles": 1,
+      "position": [
+        1164.1225486000976,
+        9,
+        -359.50000001603416
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 266300,
+      "intent": "return-to-oven",
+      "completedCycles": 1,
+      "position": [
+        1164.183881933431,
+        9,
+        -359.50000001342875
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 267350,
+      "intent": "return-to-oven",
+      "completedCycles": 1,
+      "position": [
+        1165.5027239954072,
+        9,
+        -359.50000000038597
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 268415,
+      "intent": "return-to-oven",
+      "completedCycles": 1,
+      "position": [
+        1166.1773906620738,
+        9,
+        -359.5000000001248
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 269450,
+      "intent": "return-to-oven",
+      "completedCycles": 1,
+      "position": [
+        1167.8446730576825,
+        9,
+        -359.5000000000017
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 270500,
+      "intent": "return-to-oven",
+      "completedCycles": 1,
+      "position": [
+        1168.508502208882,
+        9,
+        -359.5000000000003
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 271551,
+      "intent": "return-to-oven",
+      "completedCycles": 1,
+      "position": [
+        1169.1831688755485,
+        9,
+        -359.50000000000017
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 272601,
+      "intent": "return-to-oven",
+      "completedCycles": 1,
+      "position": [
+        1169.4522621537963,
+        9,
+        -359.01145676359744
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 273650,
+      "intent": "return-to-oven",
+      "completedCycles": 1,
+      "position": [
+        1169.4522621537963,
+        9,
+        -359.01145676359744
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 274701,
+      "intent": "return-to-oven",
+      "completedCycles": 1,
+      "position": [
+        1169.4979365757945,
+        9,
+        -357.7419321023718
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 275301,
+      "intent": "bake-bread",
+      "completedCycles": 1,
+      "position": [
+        1170.3992677920075,
+        9,
+        -357.5087387880673
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 276351,
+      "intent": "bake-bread",
+      "completedCycles": 1,
+      "position": [
+        1170.3992677920075,
+        9,
+        -357.5087387880673
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 277402,
+      "intent": "bake-bread",
+      "completedCycles": 1,
+      "position": [
+        1170.3992677920075,
+        9,
+        -357.5087387880673
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 278451,
+      "intent": "bake-bread",
+      "completedCycles": 1,
+      "position": [
+        1170.3992677920075,
+        9,
+        -357.5087387880673
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 279500,
+      "intent": "bake-bread",
+      "completedCycles": 1,
+      "position": [
+        1170.3992677920075,
+        9,
+        -357.5087387880673
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 280551,
+      "intent": "bake-bread",
+      "completedCycles": 1,
+      "position": [
+        1170.3992677920075,
+        9,
+        -357.5087387880673
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 281605,
+      "intent": "bake-bread",
+      "completedCycles": 1,
+      "position": [
+        1170.3992677920075,
+        9,
+        -357.5087387880673
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 282651,
+      "intent": "bake-bread",
+      "completedCycles": 1,
+      "position": [
+        1170.3992677920075,
+        9,
+        -357.5087387880673
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 282992,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1170.337937354418,
+        9,
+        -357.508142799085
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 284001,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1170.215276479239,
+        9,
+        -357.5069508211204
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 285058,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1170.09261560406,
+        9,
+        -357.50575884315583
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 286106,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1170.09261560406,
+        9,
+        -357.50575884315583
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 287807,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1169.969954728881,
+        9,
+        -357.50456686519124
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 288950,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1169.5057097776448,
+        9,
+        -358.9509539567263
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 290074,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1168.294200164541,
+        9,
+        -359.4936724805413
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 291088,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1167.6254144986576,
+        9,
+        -359.4990008026741
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 292100,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1166.9736208436452,
+        9,
+        -359.49969813485876
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 293150,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1166.4317549396274,
+        9,
+        -359.49993838952247
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 294201,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1164.6207104255561,
+        9,
+        -359.49999931350567
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 295250,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1162.8161601761253,
+        9,
+        -359.4999999858466
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 296327,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1160.6999567060814,
+        9,
+        -359.4999999999184
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 297350,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1160.6386366495497,
+        9,
+        -359.4999999999434
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 298403,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1159.4619968521954,
+        9,
+        -359.4999999999973
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 299455,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1158.7873301855288,
+        9,
+        -359.4999999999992
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 300501,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1157.5933380931797,
+        9,
+        -359.49999999999994
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 301571,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1157.506248214416,
+        9,
+        -360.7674190166089
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 302600,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1157.50028080452,
+        9,
+        -362.087849573957
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 303664,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1157.500003663897,
+        9,
+        -363.8966107822287
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 304703,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1156.8276831039084,
+        9,
+        -364.47258257279987
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 305750,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1156.293406724404,
+        9,
+        -364.49396148089465
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 306802,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1154.1248232459327,
+        9,
+        -364.4999607727147
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 307850,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1152.338297984923,
+        9,
+        -364.499999651086
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 308905,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1151.6636313182564,
+        9,
+        -364.4999999318938
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 309950,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1150.592994067905,
+        9,
+        -364.4999999960562
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 311001,
+      "intent": "walk-to-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1149.5980301791062,
+        9,
+        -364.6826905790659
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 312050,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 313151,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 314302,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 315389,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 316400,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 317450,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 318500,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 319550,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 320600,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 321650,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 322709,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 323760,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 324809,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 325850,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 326900,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 327951,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 329001,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 330057,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 331100,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 332150,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 333204,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    },
+    {
+      "elapsedMs": 334250,
+      "intent": "attend-bakery-counter",
+      "completedCycles": 2,
+      "position": [
+        1149.5122614650923,
+        9,
+        -365.3977721858112
+      ],
+      "grounded": true
+    }
+  ],
+  "saved": "World edits verified and saved",
+  "restocks": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r2:bakery:temperate:small:01",
+      "itemId": "artifice:material:bread",
+      "cycle": 1,
+      "quantity": 1
+    },
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r2:bakery:temperate:small:01",
+      "itemId": "artifice:material:bread",
+      "cycle": 2,
+      "quantity": 1
+    }
+  ],
+  "account": {
+    "wallet": 840,
+    "funds": 1160,
+    "stock": 1,
+    "revision": 5,
+    "lastSupplyCycle": 2
+  },
+  "inventory": {
+    "artifice:material:bread": 1
+  },
+  "warm": {
+    "ledgerSha256": "7512c266f88a5f810044b5dc87ad4c77ccbb472cc00e56564a0c990364d07c4b",
+    "workdaySha256": "3f33ab7d1a07b3b4cbdb0ba7bff7689e969dc2ccec546b52d66172504ba8da30",
+    "completedCycles": 2
+  },
+  "cold": {
+    "origin": "ECONNREFUSED",
+    "fromServiceWorker": true,
+    "ledgerSha256": "7512c266f88a5f810044b5dc87ad4c77ccbb472cc00e56564a0c990364d07c4b",
+    "workdaySha256": "3f33ab7d1a07b3b4cbdb0ba7bff7689e969dc2ccec546b52d66172504ba8da30",
+    "exactOwners": true,
+    "balances": {
+      "wallet": 840,
+      "funds": 1160,
+      "stock": 1,
+      "bread": 1,
+      "cycle": 2
+    },
+    "restoredTrace": [
+      {
+        "elapsedMs": 32983,
+        "intent": "attend-bakery-counter",
+        "completedCycles": 2,
+        "position": [
+          1149.5122614650923,
+          9,
+          -365.3977721858112
+        ],
+        "grounded": true
+      },
+      {
+        "elapsedMs": 34022,
+        "intent": "attend-bakery-counter",
+        "completedCycles": 2,
+        "position": [
+          1149.5122614650923,
+          9,
+          -365.3977721858112
+        ],
+        "grounded": true
+      },
+      {
+        "elapsedMs": 35072,
+        "intent": "attend-bakery-counter",
+        "completedCycles": 2,
+        "position": [
+          1149.5122614650923,
+          9,
+          -365.3977721858112
+        ],
+        "grounded": true
+      },
+      {
+        "elapsedMs": 36122,
+        "intent": "attend-bakery-counter",
+        "completedCycles": 2,
+        "position": [
+          1149.5122614650923,
+          9,
+          -365.3977721858112
+        ],
+        "grounded": true
+      },
+      {
+        "elapsedMs": 40094,
+        "intent": "attend-bakery-counter",
+        "completedCycles": 2,
+        "position": [
+          1149.5122614650923,
+          9,
+          -365.3977721858112
+        ],
+        "grounded": true
+      }
+    ],
+    "worker": {
+      "id": "civ:surface-v1:43:1:-1:honeybrook:baker",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "attend-bakery-counter",
+      "restored": true,
+      "completedCycles": 2,
+      "actor": {
+        "id": "mob-17-6",
+        "position": [
+          1149.5122614650923,
+          9,
+          -365.3977721858112
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "customer": {
+      "x": 1151.5,
+      "z": -365.5,
+      "feet": 9.000996249999998,
+      "yaw": 3.141592653589793,
+      "seed": 43,
+      "creative": false,
+      "onGround": true
+    },
+    "glError": 0,
+    "contextLost": false
+  },
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:37573",
+    "profileAbsentMs": 1798253976569,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "0f43185ebcb56490edb87268216603bbe15a5410af28146244b759fc8d801906",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798253979384,
+        "requests": [
+          {
+            "requestId": "5A7B805187CFEA702DE48B0F7E08A277",
+            "method": "GET",
+            "url": "http://127.0.0.1:37573/preboot",
+            "ms": 1798253979499
+          },
+          {
+            "requestId": "5A2579F6B821768CDC008A19250F3681",
+            "method": "GET",
+            "url": "http://127.0.0.1:37573/?alpha-preview",
+            "ms": 1798254030776
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "5A7B805187CFEA702DE48B0F7E08A277",
+            "url": "http://127.0.0.1:37573/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798253980265
+          },
+          {
+            "requestId": "5A2579F6B821768CDC008A19250F3681",
+            "url": "http://127.0.0.1:37573/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798254030813
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:37573/preboot",
+            "ms": 1798253980279
+          },
+          {
+            "url": "http://127.0.0.1:37573/?alpha-preview",
+            "ms": 1798254030874
+          }
+        ],
+        "closedMs": 1798254403323,
+        "sessions": [
+          {
+            "name": "Session_13442727580658894",
+            "bytes": 16181,
+            "sha256": "06241fdcc00bf83e7dba2fac6ed24627bbfe8fe16c9ec51701ea2f3047528f9f",
+            "createdMs": 1798253980655.2285,
+            "modifiedMs": 1798254395724.9229,
+            "visits": [
+              "http://127.0.0.1:37573/preboot",
+              "http://127.0.0.1:37573/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798254407374,
+        "requests": [
+          {
+            "requestId": "BE0AD0376236B024823B7F17E94F0041",
+            "method": "GET",
+            "url": "http://127.0.0.1:37573/?alpha-preview",
+            "ms": 1798254407923
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "BE0AD0376236B024823B7F17E94F0041",
+            "url": "http://127.0.0.1:37573/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798254408012
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:37573/?alpha-preview",
+            "ms": 1798254408079
+          }
+        ],
+        "closedMs": 1798254458446,
+        "sessions": [
+          {
+            "name": "Session_13442727580658894",
+            "bytes": 16181,
+            "sha256": "06241fdcc00bf83e7dba2fac6ed24627bbfe8fe16c9ec51701ea2f3047528f9f",
+            "createdMs": 1798253980655.2285,
+            "modifiedMs": 1798254395724.9229,
+            "visits": [
+              "http://127.0.0.1:37573/preboot",
+              "http://127.0.0.1:37573/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442728008051765",
+            "bytes": 19974,
+            "sha256": "8aff91d1af6db16dba082e42b04bbbed2de4f255e98b16f1b664178ee1922b7d",
+            "createdMs": 1798254408049.1626,
+            "modifiedMs": 1798254456138.2517,
+            "visits": [
+              "http://127.0.0.1:37573/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "85f68e5772954d945f02581afd7f4267cbdd7b68b989c85794b131001a53a68f"
+      }
+    ]
+  },
+  "wallSeconds": 481.9
+}

@@ -1,0 +1,64 @@
+{
+  "schema": "mythwrought.original-service-production.v1",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "priorProductionVersions": 520,
+  "status": "pending-canonical-review",
+  "candidateVersions": 3,
+  "entries": [
+    {
+      "canonicalId": "r2:bakery:desert:small:02",
+      "sourceVersion": "97a31b81ad8e3035c32a2eaa9ccf9f055001c342e00eda3caeb4edc4a2e9ef39",
+      "biome": "desert",
+      "source": {
+        "path": "src/building-pool/builder-5/session01-commerce.mjs",
+        "blob": "23402f7ea162f9ff0df9d04a9939cf4e828fd1ef"
+      },
+      "role": "baker",
+      "classes": [
+        "village"
+      ],
+      "turns": 0,
+      "native": "sha256:b06cb9e9861b78115c153c03a1359bf0cdeb6e47d88389c13bae304879468fea#r2:bakery:desert:small:02",
+      "functional": "sha256:0000000000000000000000000000000000000000000000000000000000000000#pending-installed-run",
+      "originalVisual": "sha256:0000000000000000000000000000000000000000000000000000000000000000#pending-installed-run",
+      "placementContractSha256": "692dcd94609c128ed6354d4a2322130ee26bff2fdf72597f762b316131660f6d"
+    },
+    {
+      "canonicalId": "r2:bakery:temperate:small:01",
+      "sourceVersion": "a861d3d8298863f4ec5d67c445b04f8b138b7d98d3e1e2d518387bedb16fb8da",
+      "biome": "temperate",
+      "source": {
+        "path": "src/building-pool/builder-a/session26-commerce.mjs",
+        "blob": "a2854459641461bd31f08f6eacca4d94879ef890"
+      },
+      "role": "baker",
+      "classes": [
+        "village"
+      ],
+      "turns": 0,
+      "native": "sha256:e25db39df2ee066e40570f8723b7952f0405fb1f6954f40a98c65a4cf8ef51fc#r2:bakery:temperate:small:01",
+      "functional": "sha256:0000000000000000000000000000000000000000000000000000000000000000#pending-installed-run",
+      "originalVisual": "sha256:0000000000000000000000000000000000000000000000000000000000000000#pending-installed-run",
+      "placementContractSha256": "4acbb79e55b92ad70ea722ecb881e3afc4f440cdd5c2e62c705295f6e2e93703"
+    },
+    {
+      "canonicalId": "r2:bakery:desert:small:03",
+      "sourceVersion": "681a8d5f2495d9c84a956cf582fc5598c72dba445c89689df12485c74f86a8ba",
+      "biome": "desert",
+      "source": {
+        "path": "src/building-pool/builder-d-enlightenment/en32-buildings.mjs",
+        "blob": "7630930e622525152e2aff9698dd2f07ab3d961d"
+      },
+      "role": "baker",
+      "classes": [
+        "village"
+      ],
+      "turns": 0,
+      "native": "sha256:b11fc4c10e013bc8f46afb40727c1e5bb060abb6262aa68ac92c7220fd2b46ff#r2:bakery:desert:small:03",
+      "functional": "sha256:0000000000000000000000000000000000000000000000000000000000000000#pending-installed-run",
+      "originalVisual": "sha256:0000000000000000000000000000000000000000000000000000000000000000#pending-installed-run",
+      "placementContractSha256": "242449d23b57df468f2e69187ce5536ee22b9f0cf2282d8b0c37cdf90ccddfd9"
+    }
+  ]
+}

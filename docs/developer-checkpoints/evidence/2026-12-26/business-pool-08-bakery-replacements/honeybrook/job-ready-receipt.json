@@ -1,0 +1,143 @@
+{
+  "schema": "mythwrought.verified-village-bakery-job-site.v1",
+  "verifiedFunctional": true,
+  "installedFunctional": true,
+  "candidateOnly": true,
+  "admitted": false,
+  "cataloged": false,
+  "independentPixelCredit": false,
+  "source": "r2:bakery:temperate:small:01",
+  "version": "a861d3d8298863f4ec5d67c445b04f8b138b7d98d3e1e2d518387bedb16fb8da",
+  "contract": "4acbb79e55b92ad70ea722ecb881e3afc4f440cdd5c2e62c705295f6e2e93703",
+  "placementContractSha256": "4acbb79e55b92ad70ea722ecb881e3afc4f440cdd5c2e62c705295f6e2e93703",
+  "building": "Honeybrook Lanterncourt Bakery",
+  "occupation": "baker",
+  "worker": "civ:surface-v1:43:1:-1:honeybrook:baker",
+  "scope": {
+    "site": "civ:surface-v1:43:1:-1",
+    "seed": 43,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:bakery:temperate:small:01",
+    "sourceVersion": "a861d3d8298863f4ec5d67c445b04f8b138b7d98d3e1e2d518387bedb16fb8da",
+    "origin": [
+      1143,
+      7,
+      -382
+    ],
+    "turns": 0
+  },
+  "name": "Oakwick",
+  "origin": [
+    1143,
+    7,
+    -382
+  ],
+  "fixtures": [
+    {
+      "asset": "pack5:086",
+      "at": [
+        7,
+        2,
+        16
+      ],
+      "orientation": 3,
+      "variant": "ledger-service"
+    },
+    {
+      "asset": "pack5:087",
+      "at": [
+        11,
+        2,
+        18
+      ],
+      "orientation": 1,
+      "variant": "stepped-market-tray"
+    },
+    {
+      "asset": "pack5:090",
+      "at": [
+        27,
+        2,
+        23
+      ],
+      "orientation": 0,
+      "variant": "ashstone-bake-oven"
+    },
+    {
+      "at": [
+        27,
+        2,
+        9
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        31,
+        2,
+        26
+      ],
+      "numericId": 172,
+      "orientation": 0
+    }
+  ],
+  "stockPolicyRevision": "adventure:ad6:honeybrook-bread-workday-v1",
+  "itemId": "artifice:material:bread",
+  "itemName": "Bread",
+  "prices": {
+    "buy": 120,
+    "sell": 80
+  },
+  "capacity": 8,
+  "account": {
+    "wallet": 840,
+    "funds": 1160,
+    "stock": 1,
+    "revision": 5,
+    "lastSupplyCycle": 2
+  },
+  "inventory": {
+    "artifice:material:bread": 1
+  },
+  "cycles": {
+    "first": 1,
+    "next": 2
+  },
+  "reportSha256": "01244bf9bd62379e037daac618f4c154d383b408009313cc83d71b9a6f37e100",
+  "nativeReportSha256": "e25db39df2ee066e40570f8723b7952f0405fb1f6954f40a98c65a4cf8ef51fc",
+  "nativePairSha256": "4f11de2688bd8bc603c610b0754b7136fe44566bd6a09b9d480840ca462ef447",
+  "pairSha256": "4f11de2688bd8bc603c610b0754b7136fe44566bd6a09b9d480840ca462ef447",
+  "manifestSha256": "bb6efa2287a9b35722847d71291de31783becf7d92d0f3a075d30904820aada8",
+  "ledgerSha256": "7512c266f88a5f810044b5dc87ad4c77ccbb472cc00e56564a0c990364d07c4b",
+  "workdaySha256": "3f33ab7d1a07b3b4cbdb0ba7bff7689e969dc2ccec546b52d66172504ba8da30",
+  "pins": {
+    "native": "e25db39df2ee066e40570f8723b7952f0405fb1f6954f40a98c65a4cf8ef51fc",
+    "pair": "4f11de2688bd8bc603c610b0754b7136fe44566bd6a09b9d480840ca462ef447",
+    "manifest": "bb6efa2287a9b35722847d71291de31783becf7d92d0f3a075d30904820aada8",
+    "report": "01244bf9bd62379e037daac618f4c154d383b408009313cc83d71b9a6f37e100",
+    "ledger": "7512c266f88a5f810044b5dc87ad4c77ccbb472cc00e56564a0c990364d07c4b",
+    "workday": "3f33ab7d1a07b3b4cbdb0ba7bff7689e969dc2ccec546b52d66172504ba8da30",
+    "coldLedger": "7512c266f88a5f810044b5dc87ad4c77ccbb472cc00e56564a0c990364d07c4b",
+    "coldWorkday": "3f33ab7d1a07b3b4cbdb0ba7bff7689e969dc2ccec546b52d66172504ba8da30",
+    "visitAudit": "f38440019e02f3596ab4c2ded8bed7f28bd8cdf434c46e036f65cc41b341ab41",
+    "runner": "da1cba6978a25c7db95882e0e892a2850560aaf0943daf2aa2ab549700943646",
+    "counter": "886d03d70f96ecc9d38b8e8608bdd563d9c6cc1953d198ee12b6f3ca3fc98632",
+    "coldCounter": "ed57100b5e00be3d35862e312ba75ddc4c68fb4e53556bc346f3ee303dec3c01"
+  },
+  "screenshots": {
+    "front.png": "264bb9b4d3c005eab14a9c965da6ba54f83dafa503cdc91a7e91801216d731f3",
+    "counter.png": "886d03d70f96ecc9d38b8e8608bdd563d9c6cc1953d198ee12b6f3ca3fc98632",
+    "buy-quote.png": "e65bfd304f4382702e8d9e7d66f24199ab24cb707fb823f0d11ecda6f621a93a",
+    "sell-quote.png": "227d321e09f7c20789e23451d4be5bcc41dd0c2bdedf082d059d87d1cd04fc09",
+    "trade.png": "3bfaf30a6ba74de19f821c7719ef314c80a430b340e5e27c5ab29e81cc4496c4",
+    "restocked.png": "4e63802db84c102eb7f8bee0cc4d9691abc810b318b39ff3a62bcb5756ddf515",
+    "saved.png": "e200f41ada680962191772078afd5552aa8b9f519b25946d5c5dfc4c379c5267",
+    "cold-counter.png": "ed57100b5e00be3d35862e312ba75ddc4c68fb4e53556bc346f3ee303dec3c01"
+  },
+  "wallSeconds": 481.9,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2
+}

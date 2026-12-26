@@ -1,0 +1,162 @@
+{
+  "schema": "mythwrought.verified-village-bakery-job-site.v1",
+  "verifiedFunctional": true,
+  "installedFunctional": true,
+  "candidateOnly": true,
+  "admitted": false,
+  "cataloged": false,
+  "independentPixelCredit": false,
+  "source": "r2:bakery:desert:small:02",
+  "version": "97a31b81ad8e3035c32a2eaa9ccf9f055001c342e00eda3caeb4edc4a2e9ef39",
+  "contract": "692dcd94609c128ed6354d4a2322130ee26bff2fdf72597f762b316131660f6d",
+  "placementContractSha256": "692dcd94609c128ed6354d4a2322130ee26bff2fdf72597f762b316131660f6d",
+  "building": "Dunemillet Bent-Court Bakehouse",
+  "occupation": "baker",
+  "worker": "civ:surface-v1:181:-6:6:dunemillet:baker",
+  "scope": {
+    "site": "civ:surface-v1:181:-6:6",
+    "seed": 181,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:bakery:desert:small:02",
+    "sourceVersion": "97a31b81ad8e3035c32a2eaa9ccf9f055001c342e00eda3caeb4edc4a2e9ef39",
+    "origin": [
+      -4311,
+      9,
+      4985
+    ],
+    "turns": 0
+  },
+  "name": "Dunestead",
+  "origin": [
+    -4311,
+    9,
+    4985
+  ],
+  "fixtures": [
+    {
+      "asset": "pack5:087",
+      "at": [
+        17,
+        2,
+        9
+      ],
+      "orientation": 1,
+      "variant": "stepped-market-tray"
+    },
+    {
+      "asset": "pack5:087",
+      "at": [
+        43,
+        2,
+        9
+      ],
+      "orientation": 1,
+      "variant": "stepped-market-tray"
+    },
+    {
+      "asset": "pack5:086",
+      "at": [
+        8,
+        2,
+        11
+      ],
+      "orientation": 3,
+      "variant": "ledger-service"
+    },
+    {
+      "asset": "pack5:090",
+      "at": [
+        25,
+        2,
+        29
+      ],
+      "orientation": 0,
+      "variant": "ashstone-bake-oven"
+    },
+    {
+      "at": [
+        40,
+        2,
+        12
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        14,
+        2,
+        31
+      ],
+      "numericId": 172,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25,
+        2,
+        34
+      ],
+      "numericId": 172,
+      "orientation": 0
+    }
+  ],
+  "stockPolicyRevision": "adventure:ad6:dunemillet-bread-workday-v1",
+  "itemId": "artifice:material:bread",
+  "itemName": "Bread",
+  "prices": {
+    "buy": 120,
+    "sell": 80
+  },
+  "capacity": 8,
+  "account": {
+    "wallet": 840,
+    "funds": 1160,
+    "stock": 1,
+    "revision": 5,
+    "lastSupplyCycle": 2
+  },
+  "inventory": {
+    "artifice:material:bread": 1
+  },
+  "cycles": {
+    "first": 1,
+    "next": 2
+  },
+  "reportSha256": "8eea9648791ab9300ac2afeacce0e89016579295229656dac658be2c0a18fffa",
+  "nativeReportSha256": "b06cb9e9861b78115c153c03a1359bf0cdeb6e47d88389c13bae304879468fea",
+  "nativePairSha256": "faaf886c57880b752002b86f441fc760f0f0717080b622316a3a54ef9803dc5b",
+  "pairSha256": "faaf886c57880b752002b86f441fc760f0f0717080b622316a3a54ef9803dc5b",
+  "manifestSha256": "bb6efa2287a9b35722847d71291de31783becf7d92d0f3a075d30904820aada8",
+  "ledgerSha256": "20b9c203966b2886b9939ae4d0310bd9194c7fd97cec569cf29a7debea61062a",
+  "workdaySha256": "38c2fb0b2cdf864d9231298f6ad8ae4d6c4fc1dc278efdf0cbc435229b2b5928",
+  "pins": {
+    "native": "b06cb9e9861b78115c153c03a1359bf0cdeb6e47d88389c13bae304879468fea",
+    "pair": "faaf886c57880b752002b86f441fc760f0f0717080b622316a3a54ef9803dc5b",
+    "manifest": "bb6efa2287a9b35722847d71291de31783becf7d92d0f3a075d30904820aada8",
+    "report": "8eea9648791ab9300ac2afeacce0e89016579295229656dac658be2c0a18fffa",
+    "ledger": "20b9c203966b2886b9939ae4d0310bd9194c7fd97cec569cf29a7debea61062a",
+    "workday": "38c2fb0b2cdf864d9231298f6ad8ae4d6c4fc1dc278efdf0cbc435229b2b5928",
+    "coldLedger": "20b9c203966b2886b9939ae4d0310bd9194c7fd97cec569cf29a7debea61062a",
+    "coldWorkday": "38c2fb0b2cdf864d9231298f6ad8ae4d6c4fc1dc278efdf0cbc435229b2b5928",
+    "visitAudit": "666f83785f008f83ea08f82370ee5a6abd9b7c158c565d4686c1e755c080b592",
+    "runner": "da1cba6978a25c7db95882e0e892a2850560aaf0943daf2aa2ab549700943646",
+    "counter": "445a7543708cde39762b2736ea2e663ffb563c209be919c9217a4b26d1da8c07",
+    "coldCounter": "237a45a78348e3909fe369d1e9e56bcef49fb53ad31687760c8447f08e8feb77"
+  },
+  "screenshots": {
+    "front.png": "4c6dd8e7a8be1380dbc69c1b8cabd201bd4ad6ac34120248d7e47ed905c1e6da",
+    "counter.png": "445a7543708cde39762b2736ea2e663ffb563c209be919c9217a4b26d1da8c07",
+    "buy-quote.png": "7c76616dd0e6d2563acbd1a82a237a2f843b3274a9c85a89a093d43864eec895",
+    "sell-quote.png": "b0319c20dd53fdba45ed4ae2911d5527b9b5d4cb0bffea7aa890769aeb7a453c",
+    "trade.png": "ad4d63b75626ca7bbde612206ed255ed3c08294405dd27ed6fbf83057988fe24",
+    "restocked.png": "9c216981a8a39f1f0c800eae4eef075d0b4e2e112e1a69a44ad1dfa3fa028f60",
+    "saved.png": "806d40646e8b2d0e8320409eeb58e57564f6feed2939f0aecb02ff81f487ea66",
+    "cold-counter.png": "237a45a78348e3909fe369d1e9e56bcef49fb53ad31687760c8447f08e8feb77"
+  },
+  "wallSeconds": 481.7,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2
+}

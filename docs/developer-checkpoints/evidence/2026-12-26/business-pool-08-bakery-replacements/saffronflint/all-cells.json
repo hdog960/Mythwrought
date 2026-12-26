@@ -1,0 +1,482 @@
+{
+  "schema": "mythwrought.bakery-cell-comparison.v1",
+  "authority": false,
+  "scope": {
+    "site": "civ:surface-v1:86:-5:-1",
+    "seed": 86,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "canonicalId": "r2:bakery:desert:small:03",
+  "sourceVersion": "681a8d5f2495d9c84a956cf582fc5598c72dba445c89689df12485c74f86a8ba",
+  "origin": [
+    -3575,
+    12,
+    -353
+  ],
+  "turns": 0,
+  "pairSha256": "d6edf494e1d24fcd5318aaa1b0c0535a392dc47cb386f87fb4a41216b612b200",
+  "placementSha256": "73ee8c8a5ce5b7d558d1363c6999afc4f5c75b1a7d762e333966f4a34b7ded83",
+  "pavedStageSha256": "7d8790f90c1a4ce69ab26259844b0aa23dfc9633d1abd9bca751ddaa4679c45b",
+  "banks": {
+    "base": "750658a5633013ac4a15d870fdcb27ca7185e0add73f31b4a9c741b67891ab03",
+    "profile": "9b92db7db30ac8afcee6821aa68a42c22ad79bab19f1a4ab2d683455a7616fa9",
+    "pack2": "08c638baf1db944b7116c679be0a97ed69ddbfdbb6a52371d92fa4780e429d7c",
+    "manual14": "6e279d21334d02fa68c3ada664bdd3d5b69a712b92e91d973c77a6ca5016e7a5",
+    "pack5": "54b37d7f334c90d84b4273ec47328fc01153615536e1d6401f4b221c791a76be",
+    "pack3": "a5e9cbd11a324026714f5f34ed19f93764b1c811bb0da730f0818413e8b23d54"
+  },
+  "authored": 3947,
+  "matched": 3947,
+  "matchedSha256": "348fa541b4e01068233dd639c7e38a9d062246a832eb9b413f00c3ebf6bcc60f",
+  "byPack": {
+    "pack1": 790,
+    "pack2": 2320,
+    "pack5": 5,
+    "pack4": 42,
+    "pack3": 790
+  },
+  "byKind": {
+    "foundation": 790,
+    "floor": 790,
+    "wall": 740,
+    "fixture": 7,
+    "decor": 4,
+    "window": 36,
+    "roof": 1580
+  },
+  "byAsset": {
+    "pack1:002": 790,
+    "pack2:013": 2320,
+    "pack5:086": 1,
+    "pack5:087": 1,
+    "pack4:035": 4,
+    "pack5:091": 2,
+    "pack4:057": 2,
+    "pack5:090": 1,
+    "pack4:030": 36,
+    "pack3:023": 790
+  },
+  "furnishings": [
+    {
+      "kind": "fixture",
+      "role": "service-counter",
+      "local": [
+        13,
+        2,
+        7
+      ],
+      "world": [
+        -3562,
+        14,
+        -346
+      ],
+      "asset": "pack5:086",
+      "numericId": 216,
+      "orientation": 3,
+      "variant": "ledger-service",
+      "registeredWorkplaceFixture": true,
+      "physicalSha256": "33fb9485c5e4172e1ff6526231016d00508caa3159a86a26b4665d11c967fcf1"
+    },
+    {
+      "kind": "fixture",
+      "role": "bread-display",
+      "local": [
+        28,
+        2,
+        7
+      ],
+      "world": [
+        -3547,
+        14,
+        -346
+      ],
+      "asset": "pack5:087",
+      "numericId": 217,
+      "orientation": 1,
+      "variant": "stepped-market-tray",
+      "registeredWorkplaceFixture": true,
+      "physicalSha256": "8349c470d30f110081a8d75bd182facfd360b7ed152f764b819df630a582f9b5"
+    },
+    {
+      "kind": "decor",
+      "role": "unlit-lantern",
+      "local": [
+        19,
+        2,
+        10
+      ],
+      "world": [
+        -3556,
+        14,
+        -343
+      ],
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0,
+      "variant": null,
+      "registeredWorkplaceFixture": false,
+      "physicalSha256": "f0f9d038ac3043420cc5c61dcbeb4b4be69ed7632e3cf17723febe2f4ff2e1e7"
+    },
+    {
+      "kind": "fixture",
+      "role": "food-preparation",
+      "local": [
+        7,
+        2,
+        18
+      ],
+      "world": [
+        -3568,
+        14,
+        -335
+      ],
+      "asset": "pack5:091",
+      "numericId": 221,
+      "orientation": 0,
+      "variant": "cartographers-oak-desk",
+      "registeredWorkplaceFixture": true,
+      "physicalSha256": "20dd79b4afeaa9def72bda9c573383841fdc2ec152a7c77caa42d589cbf2592e"
+    },
+    {
+      "kind": "fixture",
+      "role": "food-preparation",
+      "local": [
+        26,
+        2,
+        18
+      ],
+      "world": [
+        -3549,
+        14,
+        -335
+      ],
+      "asset": "pack5:091",
+      "numericId": 221,
+      "orientation": 0,
+      "variant": "cartographers-oak-desk",
+      "registeredWorkplaceFixture": true,
+      "physicalSha256": "20dd79b4afeaa9def72bda9c573383841fdc2ec152a7c77caa42d589cbf2592e"
+    },
+    {
+      "kind": "decor",
+      "role": "unlit-lantern",
+      "local": [
+        32,
+        2,
+        19
+      ],
+      "world": [
+        -3543,
+        14,
+        -334
+      ],
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0,
+      "variant": null,
+      "registeredWorkplaceFixture": false,
+      "physicalSha256": "f0f9d038ac3043420cc5c61dcbeb4b4be69ed7632e3cf17723febe2f4ff2e1e7"
+    },
+    {
+      "kind": "decor",
+      "role": "unlit-lantern",
+      "local": [
+        11,
+        2,
+        24
+      ],
+      "world": [
+        -3564,
+        14,
+        -329
+      ],
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0,
+      "variant": null,
+      "registeredWorkplaceFixture": false,
+      "physicalSha256": "f0f9d038ac3043420cc5c61dcbeb4b4be69ed7632e3cf17723febe2f4ff2e1e7"
+    },
+    {
+      "kind": "fixture",
+      "role": "storage",
+      "local": [
+        37,
+        2,
+        25
+      ],
+      "world": [
+        -3538,
+        14,
+        -328
+      ],
+      "asset": "pack4:057",
+      "numericId": 170,
+      "orientation": 0,
+      "variant": null,
+      "registeredWorkplaceFixture": true,
+      "physicalSha256": "f9236090ea077f9f1daeeacf8033ef3998d72dbf3d9615cbfca7f5e23bf1aa5f"
+    },
+    {
+      "kind": "fixture",
+      "role": "oven",
+      "local": [
+        17,
+        2,
+        27
+      ],
+      "world": [
+        -3558,
+        14,
+        -326
+      ],
+      "asset": "pack5:090",
+      "numericId": 220,
+      "orientation": 0,
+      "variant": "ashstone-bake-oven",
+      "registeredWorkplaceFixture": true,
+      "physicalSha256": "0fecf229c85ecc0c9b02fdf6ab8d11bb37f4c7a7b5337ccd4fbdf65b56956c7f"
+    },
+    {
+      "kind": "decor",
+      "role": "unlit-lantern",
+      "local": [
+        19,
+        2,
+        36
+      ],
+      "world": [
+        -3556,
+        14,
+        -317
+      ],
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0,
+      "variant": null,
+      "registeredWorkplaceFixture": false,
+      "physicalSha256": "f0f9d038ac3043420cc5c61dcbeb4b4be69ed7632e3cf17723febe2f4ff2e1e7"
+    },
+    {
+      "kind": "fixture",
+      "role": "storage",
+      "local": [
+        27,
+        2,
+        37
+      ],
+      "world": [
+        -3548,
+        14,
+        -316
+      ],
+      "asset": "pack4:057",
+      "numericId": 170,
+      "orientation": 0,
+      "variant": null,
+      "registeredWorkplaceFixture": true,
+      "physicalSha256": "f9236090ea077f9f1daeeacf8033ef3998d72dbf3d9615cbfca7f5e23bf1aa5f"
+    }
+  ],
+  "assemblies": [
+    {
+      "facing": "north",
+      "asset": "pack2:020",
+      "state": {
+        "id": 67,
+        "rotation": 0,
+        "variant": "standard",
+        "open": true
+      },
+      "physicalSha256": "ef97616856d25d9f28cb37bf6696e643a4b819b630394d71cf2d6a7473e58c51",
+      "cells": [
+        {
+          "local": [
+            19,
+            2,
+            5
+          ],
+          "world": [
+            -3556,
+            14,
+            -348
+          ]
+        },
+        {
+          "local": [
+            19,
+            3,
+            5
+          ],
+          "world": [
+            -3556,
+            15,
+            -348
+          ]
+        }
+      ]
+    },
+    {
+      "facing": "north",
+      "asset": "pack2:020",
+      "state": {
+        "id": 67,
+        "rotation": 0,
+        "variant": "standard",
+        "open": true
+      },
+      "physicalSha256": "ef97616856d25d9f28cb37bf6696e643a4b819b630394d71cf2d6a7473e58c51",
+      "cells": [
+        {
+          "local": [
+            20,
+            2,
+            5
+          ],
+          "world": [
+            -3555,
+            14,
+            -348
+          ]
+        },
+        {
+          "local": [
+            20,
+            3,
+            5
+          ],
+          "world": [
+            -3555,
+            15,
+            -348
+          ]
+        }
+      ]
+    }
+  ],
+  "roadCells": 5,
+  "extraOverlayCells": 0,
+  "roofClearances": [],
+  "physical": [
+    {
+      "asset": "pack1:002",
+      "numericId": 10,
+      "orientation": 0,
+      "variant": "lower",
+      "pack": 1,
+      "visibleBoxes": 1,
+      "collisionBoxes": 1,
+      "physicalSha256": "60eb19328a1f1dcd043b78f5cdc2eff82f1f9ec7a3023b2e706a5b2b920098c1"
+    },
+    {
+      "asset": "pack2:013",
+      "numericId": 59,
+      "orientation": 0,
+      "variant": null,
+      "pack": 2,
+      "state": {
+        "id": 59,
+        "rotation": 0
+      },
+      "visibleBoxes": 1,
+      "collisionBoxes": 1,
+      "physicalSha256": "398ed5634dd48b1a658ef8689112499783b44592d6576e1aaa2493a27d8b091a"
+    },
+    {
+      "asset": "pack5:086",
+      "numericId": 216,
+      "orientation": 3,
+      "variant": "ledger-service",
+      "pack": 5,
+      "visibleBoxes": 26,
+      "collisionBoxes": 26,
+      "physicalSha256": "33fb9485c5e4172e1ff6526231016d00508caa3159a86a26b4665d11c967fcf1"
+    },
+    {
+      "asset": "pack5:087",
+      "numericId": 217,
+      "orientation": 1,
+      "variant": "stepped-market-tray",
+      "pack": 5,
+      "visibleBoxes": 23,
+      "collisionBoxes": 23,
+      "physicalSha256": "8349c470d30f110081a8d75bd182facfd360b7ed152f764b819df630a582f9b5"
+    },
+    {
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0,
+      "variant": null,
+      "pack": 4,
+      "visibleBoxes": 18,
+      "collisionBoxes": 16,
+      "physicalSha256": "f0f9d038ac3043420cc5c61dcbeb4b4be69ed7632e3cf17723febe2f4ff2e1e7"
+    },
+    {
+      "asset": "pack5:091",
+      "numericId": 221,
+      "orientation": 0,
+      "variant": "cartographers-oak-desk",
+      "pack": 5,
+      "visibleBoxes": 19,
+      "collisionBoxes": 19,
+      "physicalSha256": "20dd79b4afeaa9def72bda9c573383841fdc2ec152a7c77caa42d589cbf2592e"
+    },
+    {
+      "asset": "pack4:057",
+      "numericId": 170,
+      "orientation": 0,
+      "variant": null,
+      "pack": 4,
+      "visibleBoxes": 34,
+      "collisionBoxes": 26,
+      "physicalSha256": "f9236090ea077f9f1daeeacf8033ef3998d72dbf3d9615cbfca7f5e23bf1aa5f"
+    },
+    {
+      "asset": "pack5:090",
+      "numericId": 220,
+      "orientation": 0,
+      "variant": "ashstone-bake-oven",
+      "pack": 5,
+      "visibleBoxes": 18,
+      "collisionBoxes": 18,
+      "physicalSha256": "0fecf229c85ecc0c9b02fdf6ab8d11bb37f4c7a7b5337ccd4fbdf65b56956c7f"
+    },
+    {
+      "asset": "pack4:030",
+      "numericId": 159,
+      "orientation": 0,
+      "variant": null,
+      "pack": 4,
+      "visibleBoxes": 5,
+      "collisionBoxes": 5,
+      "physicalSha256": "e69ab2564745db633b5808b32043ea3f2fffa93788705bd22045fbb9c8af1656"
+    },
+    {
+      "asset": "pack3:023",
+      "numericId": 109,
+      "orientation": 0,
+      "variant": null,
+      "pack": 3,
+      "visibleBoxes": 9,
+      "collisionBoxes": 9,
+      "physicalSha256": "5ee855d31303571a3c50a09f7c14e1c09294ea6166c3795648d95cbc030cd743"
+    },
+    {
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "variant": null,
+      "pack": 2,
+      "state": {
+        "id": 67,
+        "rotation": 0,
+        "variant": "standard",
+        "open": true
+      },
+      "visibleBoxes": 3,
+      "collisionBoxes": 3,
+      "physicalSha256": "ef97616856d25d9f28cb37bf6696e643a4b819b630394d71cf2d6a7473e58c51"
+    }
+  ]
+}

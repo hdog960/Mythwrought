@@ -1,0 +1,163 @@
+{
+  "schema": "mythwrought.verified-village-bakery-job-site.v1",
+  "verifiedFunctional": true,
+  "installedFunctional": true,
+  "candidateOnly": true,
+  "admitted": false,
+  "cataloged": false,
+  "independentPixelCredit": false,
+  "source": "r2:bakery:desert:small:03",
+  "version": "681a8d5f2495d9c84a956cf582fc5598c72dba445c89689df12485c74f86a8ba",
+  "contract": "242449d23b57df468f2e69187ce5536ee22b9f0cf2282d8b0c37cdf90ccddfd9",
+  "placementContractSha256": "242449d23b57df468f2e69187ce5536ee22b9f0cf2282d8b0c37cdf90ccddfd9",
+  "building": "Saffronflint Sun-Court Bakehouse",
+  "occupation": "baker",
+  "worker": "civ:surface-v1:86:-5:-1:saffronflint:baker",
+  "scope": {
+    "site": "civ:surface-v1:86:-5:-1",
+    "seed": 86,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:bakery:desert:small:03",
+    "sourceVersion": "681a8d5f2495d9c84a956cf582fc5598c72dba445c89689df12485c74f86a8ba",
+    "origin": [
+      -3575,
+      12,
+      -353
+    ],
+    "turns": 0
+  },
+  "name": "Ochrehollow",
+  "origin": [
+    -3575,
+    12,
+    -353
+  ],
+  "fixtures": [
+    {
+      "asset": "pack5:086",
+      "at": [
+        13,
+        2,
+        7
+      ],
+      "orientation": 3,
+      "variant": "ledger-service"
+    },
+    {
+      "asset": "pack5:087",
+      "at": [
+        28,
+        2,
+        7
+      ],
+      "orientation": 1,
+      "variant": "stepped-market-tray"
+    },
+    {
+      "asset": "pack5:090",
+      "at": [
+        17,
+        2,
+        27
+      ],
+      "orientation": 0,
+      "variant": "ashstone-bake-oven"
+    },
+    {
+      "asset": "pack5:091",
+      "at": [
+        7,
+        2,
+        18
+      ],
+      "orientation": 0,
+      "variant": "cartographers-oak-desk"
+    },
+    {
+      "asset": "pack5:091",
+      "at": [
+        26,
+        2,
+        18
+      ],
+      "orientation": 0,
+      "variant": "cartographers-oak-desk"
+    },
+    {
+      "at": [
+        37,
+        2,
+        25
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        27,
+        2,
+        37
+      ],
+      "numericId": 170,
+      "orientation": 0
+    }
+  ],
+  "stockPolicyRevision": "adventure:ad6:saffronflint-bread-workday-v1",
+  "itemId": "artifice:material:bread",
+  "itemName": "Bread",
+  "prices": {
+    "buy": 120,
+    "sell": 80
+  },
+  "capacity": 8,
+  "account": {
+    "wallet": 840,
+    "funds": 1160,
+    "stock": 1,
+    "revision": 5,
+    "lastSupplyCycle": 2
+  },
+  "inventory": {
+    "artifice:material:bread": 1
+  },
+  "cycles": {
+    "first": 1,
+    "next": 2
+  },
+  "reportSha256": "1551fa8342ab27bf12c7a095f4aca46866c9ba4e0cfdda1487815201b930057e",
+  "nativeReportSha256": "b11fc4c10e013bc8f46afb40727c1e5bb060abb6262aa68ac92c7220fd2b46ff",
+  "nativePairSha256": "d6edf494e1d24fcd5318aaa1b0c0535a392dc47cb386f87fb4a41216b612b200",
+  "pairSha256": "d6edf494e1d24fcd5318aaa1b0c0535a392dc47cb386f87fb4a41216b612b200",
+  "manifestSha256": "bb6efa2287a9b35722847d71291de31783becf7d92d0f3a075d30904820aada8",
+  "ledgerSha256": "898ea4f9d76d60ab01994290588d2d623eb405605f6919746d82e2eb0fec2bf6",
+  "workdaySha256": "1f24fc4217eb6d210c6b8b24bbeecd2dc54749c06943d16b3bec55c757955527",
+  "pins": {
+    "native": "b11fc4c10e013bc8f46afb40727c1e5bb060abb6262aa68ac92c7220fd2b46ff",
+    "pair": "d6edf494e1d24fcd5318aaa1b0c0535a392dc47cb386f87fb4a41216b612b200",
+    "manifest": "bb6efa2287a9b35722847d71291de31783becf7d92d0f3a075d30904820aada8",
+    "report": "1551fa8342ab27bf12c7a095f4aca46866c9ba4e0cfdda1487815201b930057e",
+    "ledger": "898ea4f9d76d60ab01994290588d2d623eb405605f6919746d82e2eb0fec2bf6",
+    "workday": "1f24fc4217eb6d210c6b8b24bbeecd2dc54749c06943d16b3bec55c757955527",
+    "coldLedger": "898ea4f9d76d60ab01994290588d2d623eb405605f6919746d82e2eb0fec2bf6",
+    "coldWorkday": "1f24fc4217eb6d210c6b8b24bbeecd2dc54749c06943d16b3bec55c757955527",
+    "visitAudit": "e59677302d89e66d7d5ff9aef33391539aceb09fec2d7702eae18c7ab260fffa",
+    "runner": "da1cba6978a25c7db95882e0e892a2850560aaf0943daf2aa2ab549700943646",
+    "counter": "9bbac4e0328e72677a29519e536e6d741d4e2813b7a875afb72fca2b6471808b",
+    "coldCounter": "515e472df7c21b128db043239ff711ef2255c0cc875184df0ee44991b1fb4cd1"
+  },
+  "screenshots": {
+    "front.png": "9a96d60d58bb06a6c642bba69e4d0ffbddd4a6381de6a2d49002468605c8c75f",
+    "counter.png": "9bbac4e0328e72677a29519e536e6d741d4e2813b7a875afb72fca2b6471808b",
+    "buy-quote.png": "613c24e1d3acb7df6686dbc1415f55c9e95449c94e6075797fe61c082c24b2a9",
+    "sell-quote.png": "c2bc7f4b53a3bf61a9c6acd8136d817beed5c8e22b4bbf7e26dc7b0561227bba",
+    "trade.png": "e76d63f95022c40c63baf876f1523dd119d9eb106576427e1cd94223dde4eb98",
+    "restocked.png": "42a016ddf1985532c303951d03ff6898a9fb162ba8b8fda0c58ed3c96b79a140",
+    "saved.png": "e200f41ada680962191772078afd5552aa8b9f519b25946d5c5dfc4c379c5267",
+    "cold-counter.png": "515e472df7c21b128db043239ff711ef2255c0cc875184df0ee44991b1fb4cd1"
+  },
+  "wallSeconds": 947.3,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2
+}
