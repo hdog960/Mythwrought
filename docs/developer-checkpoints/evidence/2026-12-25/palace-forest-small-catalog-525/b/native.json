@@ -1,0 +1,309 @@
+{
+  "ownerObservation": {
+    "queueRevision": 985,
+    "snapshotSha256": "315367852ef7bfa99284b718445ad3e9c7ca56be9ab8c5cdba4da78e78280675",
+    "archiveSha256": "e44daf5ae15ee02f6b8fc3cc97dddf5fe5c15c2e495b4dab710c39289ed541bf"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1417612859,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1417612859:1:-2",
+    "classification": "village",
+    "biome": "enchanted-forest",
+    "center": [
+      1087,
+      6,
+      -1163
+    ],
+    "radius": 16,
+    "minY": 3,
+    "maxY": 8,
+    "bearingSamples": 20,
+    "surfaceMaterials": [
+      403,
+      404,
+      405
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 64,
+  "villageInstitutionProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r4:castle-palace:enchanted-forest:small:01",
+      "sourceVersion": "a9a172099fcc56505eb4349e0efb37f0a86f28edd9878aeea25c4293ce716552",
+      "role": "optional-institution",
+      "state": "native-placement",
+      "centers": 0,
+      "attempts": 0,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {},
+      "mountedRefusals": [],
+      "institutionHillRefusals": [
+        {
+          "pose": {
+            "origin": [
+              1121,
+              8,
+              -1183
+            ],
+            "turns": 0
+          },
+          "reason": "reserved-generated-tree",
+          "at": [
+            1113,
+            15,
+            -1172
+          ],
+          "owner": null
+        }
+      ],
+      "accepted": {
+        "origin": [
+          1027,
+          11,
+          -1164
+        ],
+        "turns": 0,
+        "foundations": 0,
+        "stageSha256": "74d9df31961ef3db8a2d1a8a4a2d1195a8ac04f8312ef9686e86120cdf569350",
+        "mountedEntrances": [
+          {
+            "at": [
+              1039,
+              12,
+              -1164
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "kind": "entrance-hall",
+              "entranceToRoom": 16,
+              "steps": 1,
+              "forward": 237,
+              "reverse": 234
+            },
+            {
+              "kind": "grand-chamber",
+              "entranceToRoom": 22,
+              "steps": 1,
+              "forward": 327,
+              "reverse": 324
+            },
+            {
+              "kind": "tower-or-wing",
+              "entranceToRoom": 12,
+              "steps": 4,
+              "forward": 165,
+              "reverse": 244
+            }
+          ],
+          "fixtures": [
+            {
+              "at": [
+                1030,
+                13,
+                -1152
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1048,
+                13,
+                -1152
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1030,
+                13,
+                -1147
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1048,
+                13,
+                -1147
+              ],
+              "id": 159
+            }
+          ]
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:1417612859:1:-2",
+            "seed": 1417612859,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "village",
+          "plot": {
+            "canonicalId": "r4:castle-palace:enchanted-forest:small:01",
+            "sourceVersion": "a9a172099fcc56505eb4349e0efb37f0a86f28edd9878aeea25c4293ce716552",
+            "origin": [
+              1027,
+              11,
+              -1164
+            ],
+            "turns": 0
+          },
+          "contractSha256": "bca5ca00b9992a83029036c8119e8e93b256fc0b91e242351113693ddbb44e03",
+          "placementSha256": "74d9df31961ef3db8a2d1a8a4a2d1195a8ac04f8312ef9686e86120cdf569350",
+          "mountedImageSha256": "a599081e0aead274cef582db1fbff0a9def04688ed384a0d67a6714927eb0bfd",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                1039,
+                12,
+                -1164
+              ],
+              "facing": "north"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": 1039,
+              "feet": 11,
+              "z": -1169
+            },
+            "approachRoadEnd": {
+              "x": 1039,
+              "feet": 11,
+              "z": -1169
+            },
+            "course": [
+              {
+                "x": 1039,
+                "feet": 11,
+                "z": -1169
+              },
+              {
+                "x": 1039.1,
+                "feet": 11,
+                "z": -1169
+              },
+              {
+                "x": 1039.1,
+                "feet": 11,
+                "z": -1168
+              },
+              {
+                "x": 1039.1,
+                "feet": 11,
+                "z": -1167
+              },
+              {
+                "x": 1039.1,
+                "feet": 11,
+                "z": -1166
+              },
+              {
+                "x": 1039.1,
+                "feet": 11,
+                "z": -1165
+              },
+              {
+                "x": 1039.1,
+                "feet": 12,
+                "z": -1164
+              },
+              {
+                "x": 1039,
+                "feet": 12,
+                "z": -1163
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 106,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "0e187d9352bcc4230415c3f271f16aa5b090322a3a6c0715d375c35d6583139b"
+        },
+        "ownerReview": {
+          "queueRevision": 985,
+          "snapshotSha256": "315367852ef7bfa99284b718445ad3e9c7ca56be9ab8c5cdba4da78e78280675",
+          "archiveSha256": "e44daf5ae15ee02f6b8fc3cc97dddf5fe5c15c2e495b4dab710c39289ed541bf",
+          "geometrySha256": "5f8ad8f599034959d1f4c7c25adcd3f18da0e602a889c8317edce03aff6b9619",
+          "state": "pending-root-reservation",
+          "advanced": false,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [
+            "r4:healers-house:enchanted-forest:small:02",
+            "r4:civic-hall:enchanted-forest:medium:03"
+          ],
+          "grantsPlacementAuthority": false
+        },
+        "institutionRoad": {
+          "end": [
+            1035,
+            11,
+            -1169
+          ],
+          "counts": {},
+          "course": [
+            [
+              1039,
+              11,
+              -1169
+            ],
+            [
+              1038,
+              11,
+              -1169
+            ],
+            [
+              1037,
+              11,
+              -1169
+            ],
+            [
+              1036,
+              11,
+              -1169
+            ],
+            [
+              1035,
+              11,
+              -1169
+            ]
+          ],
+          "retainedStart": null
+        },
+        "pavedStageSha256": "0e187d9352bcc4230415c3f271f16aa5b090322a3a6c0715d375c35d6583139b"
+      }
+    }
+  ],
+  "worldMilliseconds": 7091,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 22830
+}
