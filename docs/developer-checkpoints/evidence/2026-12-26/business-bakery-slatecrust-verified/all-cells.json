@@ -1,0 +1,917 @@
+{
+  "schema": "mythwrought.bakery-cell-comparison.v1",
+  "authority": false,
+  "scope": {
+    "site": "civ:surface-v1:19:9:4",
+    "seed": 19,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "canonicalId": "r2:bakery:mountain:small:02",
+  "sourceVersion": "56629bf286acbbc8a9ae3c4301d5a12dc3bffe31b8abc8dac95b35cd2e77e0b2",
+  "origin": [
+    7348,
+    14,
+    3232
+  ],
+  "turns": 0,
+  "pairSha256": "aaadec926f3277000d96d69a5de4fbb6e7367bb79e67611e06e6ac122cc0c7f8",
+  "placementSha256": "f2d761d438e4cdc41763ebe12ecdb245fad38f2d03439ee82f8b5b2d951fa921",
+  "pavedStageSha256": "382270a8ce3a3a0216240875817592aaa772122ac5255bdcc358fc4d47077b36",
+  "banks": {
+    "base": "f71df16583a1095f3e1f3192295248c8b8f757488e46f7d8e5f41024261bffef",
+    "profile": "9fdefc18b0619d51a15a8f2fccda3629de842841d76b8808912db7c32ff38602",
+    "pack2": "b719957603c64fdfe957d1fae691e25a1fc30d785b1d06592b1a93188b0c9b1e",
+    "manual14": "3af7b4f8123acc95b6c0d35245fa9160a4fc4daf21041b1a4592feb4d4e3d8c4",
+    "pack5": "08b991c33e341b7cd495f939897ff0ea66d5ed2c346b795e33e139b82a2fc176",
+    "pack3": "f2390751b593373b8909b8f465542c54f6148414e89653d2753327ed998629e1"
+  },
+  "authored": 4868,
+  "matched": 4868,
+  "matchedSha256": "a5d473661e97b09c669e4818ebe1658463ec8120c65d934faec12831948b97c9",
+  "byPack": {
+    "pack1": 1838,
+    "pack2": 2004,
+    "pack5": 2,
+    "pack4": 22,
+    "pack3": 1002
+  },
+  "byKind": {
+    "foundation": 1002,
+    "floor": 1002,
+    "wall": 836,
+    "fixture": 5,
+    "decor": 1,
+    "window": 18,
+    "roof": 2004
+  },
+  "byAsset": {
+    "pack1:004": 1838,
+    "pack2:013": 2004,
+    "pack5:087": 1,
+    "pack4:035": 1,
+    "pack5:086": 1,
+    "pack4:058": 1,
+    "pack4:064": 1,
+    "pack4:057": 1,
+    "pack4:030": 18,
+    "pack3:025": 1002
+  },
+  "furnishings": [
+    {
+      "kind": "fixture",
+      "role": "sales-floor",
+      "local": [
+        22,
+        2,
+        10
+      ],
+      "world": [
+        7370,
+        16,
+        3242
+      ],
+      "asset": "pack5:087",
+      "numericId": 217,
+      "orientation": 0,
+      "variant": "stepped-market-tray",
+      "registeredWorkplaceFixture": true,
+      "physicalSha256": "4399622c718403ba506498cccfe7c475c8c01890e97cbf34f00e3195b73beef5"
+    },
+    {
+      "kind": "decor",
+      "local": [
+        26,
+        2,
+        10
+      ],
+      "world": [
+        7374,
+        16,
+        3242
+      ],
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0,
+      "variant": null,
+      "registeredWorkplaceFixture": true,
+      "physicalSha256": "f0f9d038ac3043420cc5c61dcbeb4b4be69ed7632e3cf17723febe2f4ff2e1e7"
+    },
+    {
+      "kind": "fixture",
+      "role": "service-counter",
+      "local": [
+        9,
+        2,
+        16
+      ],
+      "world": [
+        7357,
+        16,
+        3248
+      ],
+      "asset": "pack5:086",
+      "numericId": 216,
+      "orientation": 0,
+      "variant": "ledger-service",
+      "registeredWorkplaceFixture": true,
+      "physicalSha256": "49f61db1523118fef4ea1120f45e4f16b70367988d9e083be6792419238e6157"
+    },
+    {
+      "kind": "fixture",
+      "role": "food-preparation",
+      "local": [
+        22,
+        2,
+        24
+      ],
+      "world": [
+        7370,
+        16,
+        3256
+      ],
+      "asset": "pack4:058",
+      "numericId": 171,
+      "orientation": 0,
+      "variant": null,
+      "registeredWorkplaceFixture": true,
+      "physicalSha256": "e828dfda189448f3e1285fac2db381af8975aa8942aaec90a5016ae9c5ccd5f7"
+    },
+    {
+      "kind": "fixture",
+      "role": "oven",
+      "local": [
+        40,
+        2,
+        29
+      ],
+      "world": [
+        7388,
+        16,
+        3261
+      ],
+      "asset": "pack4:064",
+      "numericId": 177,
+      "orientation": 0,
+      "variant": null,
+      "registeredWorkplaceFixture": true,
+      "physicalSha256": "00393e388be7181c3b2313bc13bbeff743bf8ad76470751f8d9450aae8a61e2a"
+    },
+    {
+      "kind": "fixture",
+      "role": "storage",
+      "local": [
+        29,
+        2,
+        35
+      ],
+      "world": [
+        7377,
+        16,
+        3267
+      ],
+      "asset": "pack4:057",
+      "numericId": 170,
+      "orientation": 0,
+      "variant": null,
+      "registeredWorkplaceFixture": true,
+      "physicalSha256": "f9236090ea077f9f1daeeacf8033ef3998d72dbf3d9615cbfca7f5e23bf1aa5f"
+    }
+  ],
+  "assemblies": [
+    {
+      "external": true,
+      "facing": "north",
+      "asset": "pack2:020",
+      "state": {
+        "id": 67,
+        "rotation": 0,
+        "variant": "standard",
+        "open": true
+      },
+      "physicalSha256": "ef97616856d25d9f28cb37bf6696e643a4b819b630394d71cf2d6a7473e58c51",
+      "cells": [
+        {
+          "local": [
+            21,
+            2,
+            4
+          ],
+          "world": [
+            7369,
+            16,
+            3236
+          ]
+        },
+        {
+          "local": [
+            21,
+            3,
+            4
+          ],
+          "world": [
+            7369,
+            17,
+            3236
+          ]
+        }
+      ]
+    },
+    {
+      "external": true,
+      "facing": "north",
+      "asset": "pack2:020",
+      "state": {
+        "id": 67,
+        "rotation": 0,
+        "variant": "standard",
+        "open": true
+      },
+      "physicalSha256": "ef97616856d25d9f28cb37bf6696e643a4b819b630394d71cf2d6a7473e58c51",
+      "cells": [
+        {
+          "local": [
+            22,
+            2,
+            4
+          ],
+          "world": [
+            7370,
+            16,
+            3236
+          ]
+        },
+        {
+          "local": [
+            22,
+            3,
+            4
+          ],
+          "world": [
+            7370,
+            17,
+            3236
+          ]
+        }
+      ]
+    },
+    {
+      "external": false,
+      "facing": "west",
+      "asset": "pack2:020",
+      "state": {
+        "id": 67,
+        "rotation": 3,
+        "variant": "standard",
+        "open": true
+      },
+      "physicalSha256": "28dc6e078110c793d3aec053960ad137d10920e244c1a6b6be92b624e2cfa2e6",
+      "cells": [
+        {
+          "local": [
+            15,
+            2,
+            12
+          ],
+          "world": [
+            7363,
+            16,
+            3244
+          ]
+        },
+        {
+          "local": [
+            15,
+            3,
+            12
+          ],
+          "world": [
+            7363,
+            17,
+            3244
+          ]
+        }
+      ]
+    },
+    {
+      "external": false,
+      "facing": "west",
+      "asset": "pack2:020",
+      "state": {
+        "id": 67,
+        "rotation": 3,
+        "variant": "standard",
+        "open": true
+      },
+      "physicalSha256": "28dc6e078110c793d3aec053960ad137d10920e244c1a6b6be92b624e2cfa2e6",
+      "cells": [
+        {
+          "local": [
+            15,
+            2,
+            13
+          ],
+          "world": [
+            7363,
+            16,
+            3245
+          ]
+        },
+        {
+          "local": [
+            15,
+            3,
+            13
+          ],
+          "world": [
+            7363,
+            17,
+            3245
+          ]
+        }
+      ]
+    },
+    {
+      "external": false,
+      "facing": "south",
+      "asset": "pack2:020",
+      "state": {
+        "id": 67,
+        "rotation": 2,
+        "variant": "standard",
+        "open": true
+      },
+      "physicalSha256": "24510d16b21fac259aa886db11f8f509d4f3a6e486c8c6250a972cdb237ad16b",
+      "cells": [
+        {
+          "local": [
+            22,
+            2,
+            17
+          ],
+          "world": [
+            7370,
+            16,
+            3249
+          ]
+        },
+        {
+          "local": [
+            22,
+            3,
+            17
+          ],
+          "world": [
+            7370,
+            17,
+            3249
+          ]
+        }
+      ]
+    },
+    {
+      "external": false,
+      "facing": "south",
+      "asset": "pack2:020",
+      "state": {
+        "id": 67,
+        "rotation": 2,
+        "variant": "standard",
+        "open": true
+      },
+      "physicalSha256": "24510d16b21fac259aa886db11f8f509d4f3a6e486c8c6250a972cdb237ad16b",
+      "cells": [
+        {
+          "local": [
+            23,
+            2,
+            17
+          ],
+          "world": [
+            7371,
+            16,
+            3249
+          ]
+        },
+        {
+          "local": [
+            23,
+            3,
+            17
+          ],
+          "world": [
+            7371,
+            17,
+            3249
+          ]
+        }
+      ]
+    },
+    {
+      "external": false,
+      "facing": "east",
+      "asset": "pack2:020",
+      "state": {
+        "id": 67,
+        "rotation": 1,
+        "variant": "standard",
+        "open": true
+      },
+      "physicalSha256": "aeaa9cfce1b2e3618f69da6096d5c0cf98a16d812ad54a73f5428cb41c939d7d",
+      "cells": [
+        {
+          "local": [
+            15,
+            2,
+            20
+          ],
+          "world": [
+            7363,
+            16,
+            3252
+          ]
+        },
+        {
+          "local": [
+            15,
+            3,
+            20
+          ],
+          "world": [
+            7363,
+            17,
+            3252
+          ]
+        }
+      ]
+    },
+    {
+      "external": false,
+      "facing": "east",
+      "asset": "pack2:020",
+      "state": {
+        "id": 67,
+        "rotation": 1,
+        "variant": "standard",
+        "open": true
+      },
+      "physicalSha256": "aeaa9cfce1b2e3618f69da6096d5c0cf98a16d812ad54a73f5428cb41c939d7d",
+      "cells": [
+        {
+          "local": [
+            15,
+            2,
+            21
+          ],
+          "world": [
+            7363,
+            16,
+            3253
+          ]
+        },
+        {
+          "local": [
+            15,
+            3,
+            21
+          ],
+          "world": [
+            7363,
+            17,
+            3253
+          ]
+        }
+      ]
+    },
+    {
+      "external": false,
+      "facing": "east",
+      "asset": "pack2:020",
+      "state": {
+        "id": 67,
+        "rotation": 1,
+        "variant": "standard",
+        "open": true
+      },
+      "physicalSha256": "aeaa9cfce1b2e3618f69da6096d5c0cf98a16d812ad54a73f5428cb41c939d7d",
+      "cells": [
+        {
+          "local": [
+            30,
+            2,
+            23
+          ],
+          "world": [
+            7378,
+            16,
+            3255
+          ]
+        },
+        {
+          "local": [
+            30,
+            3,
+            23
+          ],
+          "world": [
+            7378,
+            17,
+            3255
+          ]
+        }
+      ]
+    },
+    {
+      "external": false,
+      "facing": "east",
+      "asset": "pack2:020",
+      "state": {
+        "id": 67,
+        "rotation": 1,
+        "variant": "standard",
+        "open": true
+      },
+      "physicalSha256": "aeaa9cfce1b2e3618f69da6096d5c0cf98a16d812ad54a73f5428cb41c939d7d",
+      "cells": [
+        {
+          "local": [
+            30,
+            2,
+            24
+          ],
+          "world": [
+            7378,
+            16,
+            3256
+          ]
+        },
+        {
+          "local": [
+            30,
+            3,
+            24
+          ],
+          "world": [
+            7378,
+            17,
+            3256
+          ]
+        }
+      ]
+    },
+    {
+      "external": false,
+      "facing": "south",
+      "asset": "pack2:020",
+      "state": {
+        "id": 67,
+        "rotation": 2,
+        "variant": "standard",
+        "open": true
+      },
+      "physicalSha256": "24510d16b21fac259aa886db11f8f509d4f3a6e486c8c6250a972cdb237ad16b",
+      "cells": [
+        {
+          "local": [
+            25,
+            2,
+            30
+          ],
+          "world": [
+            7373,
+            16,
+            3262
+          ]
+        },
+        {
+          "local": [
+            25,
+            3,
+            30
+          ],
+          "world": [
+            7373,
+            17,
+            3262
+          ]
+        }
+      ]
+    },
+    {
+      "external": false,
+      "facing": "south",
+      "asset": "pack2:020",
+      "state": {
+        "id": 67,
+        "rotation": 2,
+        "variant": "standard",
+        "open": true
+      },
+      "physicalSha256": "24510d16b21fac259aa886db11f8f509d4f3a6e486c8c6250a972cdb237ad16b",
+      "cells": [
+        {
+          "local": [
+            26,
+            2,
+            30
+          ],
+          "world": [
+            7374,
+            16,
+            3262
+          ]
+        },
+        {
+          "local": [
+            26,
+            3,
+            30
+          ],
+          "world": [
+            7374,
+            17,
+            3262
+          ]
+        }
+      ]
+    },
+    {
+      "external": false,
+      "facing": "south",
+      "asset": "pack2:020",
+      "state": {
+        "id": 67,
+        "rotation": 2,
+        "variant": "standard",
+        "open": true
+      },
+      "physicalSha256": "24510d16b21fac259aa886db11f8f509d4f3a6e486c8c6250a972cdb237ad16b",
+      "cells": [
+        {
+          "local": [
+            33,
+            2,
+            30
+          ],
+          "world": [
+            7381,
+            16,
+            3262
+          ]
+        },
+        {
+          "local": [
+            33,
+            3,
+            30
+          ],
+          "world": [
+            7381,
+            17,
+            3262
+          ]
+        }
+      ]
+    },
+    {
+      "external": false,
+      "facing": "south",
+      "asset": "pack2:020",
+      "state": {
+        "id": 67,
+        "rotation": 2,
+        "variant": "standard",
+        "open": true
+      },
+      "physicalSha256": "24510d16b21fac259aa886db11f8f509d4f3a6e486c8c6250a972cdb237ad16b",
+      "cells": [
+        {
+          "local": [
+            34,
+            2,
+            30
+          ],
+          "world": [
+            7382,
+            16,
+            3262
+          ]
+        },
+        {
+          "local": [
+            34,
+            3,
+            30
+          ],
+          "world": [
+            7382,
+            17,
+            3262
+          ]
+        }
+      ]
+    }
+  ],
+  "roadCells": 3,
+  "extraOverlayCells": 0,
+  "roofClearances": [],
+  "physical": [
+    {
+      "asset": "pack1:004",
+      "numericId": 12,
+      "orientation": 0,
+      "variant": "lower",
+      "pack": 1,
+      "visibleBoxes": 1,
+      "collisionBoxes": 1,
+      "physicalSha256": "ca4a4437e7a00081773636e950a19cad61b5c4201ab12f41c9726d852c3b817c"
+    },
+    {
+      "asset": "pack2:013",
+      "numericId": 59,
+      "orientation": 0,
+      "variant": null,
+      "pack": 2,
+      "state": {
+        "id": 59,
+        "rotation": 0
+      },
+      "visibleBoxes": 1,
+      "collisionBoxes": 1,
+      "physicalSha256": "398ed5634dd48b1a658ef8689112499783b44592d6576e1aaa2493a27d8b091a"
+    },
+    {
+      "asset": "pack5:087",
+      "numericId": 217,
+      "orientation": 0,
+      "variant": "stepped-market-tray",
+      "pack": 5,
+      "visibleBoxes": 23,
+      "collisionBoxes": 23,
+      "physicalSha256": "4399622c718403ba506498cccfe7c475c8c01890e97cbf34f00e3195b73beef5"
+    },
+    {
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0,
+      "variant": null,
+      "pack": 4,
+      "visibleBoxes": 18,
+      "collisionBoxes": 16,
+      "physicalSha256": "f0f9d038ac3043420cc5c61dcbeb4b4be69ed7632e3cf17723febe2f4ff2e1e7"
+    },
+    {
+      "asset": "pack5:086",
+      "numericId": 216,
+      "orientation": 0,
+      "variant": "ledger-service",
+      "pack": 5,
+      "visibleBoxes": 26,
+      "collisionBoxes": 26,
+      "physicalSha256": "49f61db1523118fef4ea1120f45e4f16b70367988d9e083be6792419238e6157"
+    },
+    {
+      "asset": "pack4:058",
+      "numericId": 171,
+      "orientation": 0,
+      "variant": null,
+      "pack": 4,
+      "visibleBoxes": 13,
+      "collisionBoxes": 12,
+      "physicalSha256": "e828dfda189448f3e1285fac2db381af8975aa8942aaec90a5016ae9c5ccd5f7"
+    },
+    {
+      "asset": "pack4:064",
+      "numericId": 177,
+      "orientation": 0,
+      "variant": null,
+      "pack": 4,
+      "visibleBoxes": 21,
+      "collisionBoxes": 13,
+      "physicalSha256": "00393e388be7181c3b2313bc13bbeff743bf8ad76470751f8d9450aae8a61e2a"
+    },
+    {
+      "asset": "pack4:057",
+      "numericId": 170,
+      "orientation": 0,
+      "variant": null,
+      "pack": 4,
+      "visibleBoxes": 34,
+      "collisionBoxes": 26,
+      "physicalSha256": "f9236090ea077f9f1daeeacf8033ef3998d72dbf3d9615cbfca7f5e23bf1aa5f"
+    },
+    {
+      "asset": "pack4:030",
+      "numericId": 159,
+      "orientation": 0,
+      "variant": null,
+      "pack": 4,
+      "visibleBoxes": 5,
+      "collisionBoxes": 5,
+      "physicalSha256": "e69ab2564745db633b5808b32043ea3f2fffa93788705bd22045fbb9c8af1656"
+    },
+    {
+      "asset": "pack4:030",
+      "numericId": 159,
+      "orientation": 3,
+      "variant": null,
+      "pack": 4,
+      "visibleBoxes": 5,
+      "collisionBoxes": 5,
+      "physicalSha256": "21631b7d1fd372a9950dc4af11483e57f340ce832866a7cac067477502be7932"
+    },
+    {
+      "asset": "pack4:030",
+      "numericId": 159,
+      "orientation": 1,
+      "variant": null,
+      "pack": 4,
+      "visibleBoxes": 5,
+      "collisionBoxes": 5,
+      "physicalSha256": "deb77dbf3d87ad038f242445111cf539da61aacf702e78098d30917e3cb3f32d"
+    },
+    {
+      "asset": "pack4:030",
+      "numericId": 159,
+      "orientation": 2,
+      "variant": null,
+      "pack": 4,
+      "visibleBoxes": 5,
+      "collisionBoxes": 5,
+      "physicalSha256": "dee6f5623584c6f05d558a1e42d10c592100490a6d0d4b4cecc073027e81bf1c"
+    },
+    {
+      "asset": "pack3:025",
+      "numericId": 111,
+      "orientation": 0,
+      "variant": null,
+      "pack": 3,
+      "visibleBoxes": 7,
+      "collisionBoxes": 7,
+      "physicalSha256": "b080a41a5fbe6d0746d6cd05a3a3584c09e6e6a02e9525fdf804b769934d1f41"
+    },
+    {
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "variant": null,
+      "pack": 2,
+      "state": {
+        "id": 67,
+        "rotation": 0,
+        "variant": "standard",
+        "open": true
+      },
+      "visibleBoxes": 3,
+      "collisionBoxes": 3,
+      "physicalSha256": "ef97616856d25d9f28cb37bf6696e643a4b819b630394d71cf2d6a7473e58c51"
+    },
+    {
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 3,
+      "variant": null,
+      "pack": 2,
+      "state": {
+        "id": 67,
+        "rotation": 3,
+        "variant": "standard",
+        "open": true
+      },
+      "visibleBoxes": 3,
+      "collisionBoxes": 3,
+      "physicalSha256": "28dc6e078110c793d3aec053960ad137d10920e244c1a6b6be92b624e2cfa2e6"
+    },
+    {
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 2,
+      "variant": null,
+      "pack": 2,
+      "state": {
+        "id": 67,
+        "rotation": 2,
+        "variant": "standard",
+        "open": true
+      },
+      "visibleBoxes": 3,
+      "collisionBoxes": 3,
+      "physicalSha256": "24510d16b21fac259aa886db11f8f509d4f3a6e486c8c6250a972cdb237ad16b"
+    },
+    {
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 1,
+      "variant": null,
+      "pack": 2,
+      "state": {
+        "id": 67,
+        "rotation": 1,
+        "variant": "standard",
+        "open": true
+      },
+      "visibleBoxes": 3,
+      "collisionBoxes": 3,
+      "physicalSha256": "aeaa9cfce1b2e3618f69da6096d5c0cf98a16d812ad54a73f5428cb41c939d7d"
+    }
+  ]
+}

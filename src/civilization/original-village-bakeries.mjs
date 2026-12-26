@@ -188,6 +188,57 @@ const originals = [
       {at: [27, 2, 37], numericId: 170, orientation: 0},
     ],
   },
+  {
+    key: 'slatecrust', canonicalId: 'r2:bakery:mountain:small:02',
+    sourceVersion: '56629bf286acbbc8a9ae3c4301d5a12dc3bffe31b8abc8dac95b35cd2e77e0b2',
+    placementContractSha256: 'c37e617e46bb9e5d62991a413a75b642b6a59f995d6b34b8c0b02f828ad0b865',
+    building: 'Slatecrust Cross-Ridge Bakery',
+    route: course([40, 2, 28], [38, 2, 28], [38, 2, 23], [17, 2, 23], [17, 2, 20], [13, 2, 20], [13, 2, 15], [9, 2, 15]),
+    extents: {x: 49, y: 8, z: 47},
+    contractDimensions: [49, 8, 47], floor: 59, publicCell: [9, 2, 17],
+    paired: {
+      entrances: [
+        {at: [21, 2, 4], facing: 'north', road: true},
+        {at: [22, 2, 4], facing: 'north', road: true},
+      ],
+      corridors: [
+        {entry: [21, 2, 4], facing: 'north', clearSourceColumns: [[21, 3], [21, 2], [21, 1], [21, 0]], boundaryExit: [21, -1]},
+        {entry: [22, 2, 4], facing: 'north', clearSourceColumns: [[22, 3], [22, 2], [22, 1], [22, 0]], boundaryExit: [22, -1]},
+      ],
+      publicCourses: [
+        {entry: [21, 2, 4], facing: 'north',
+          route: course([21, 2, 4], [21, 2, 8], [18, 2, 8], [18, 2, 12], [11, 2, 12], [11, 2, 17], [9, 2, 17])},
+        {entry: [22, 2, 4], facing: 'north',
+          route: course([22, 2, 4], [22, 2, 8], [18, 2, 8], [18, 2, 12], [11, 2, 12], [11, 2, 17], [9, 2, 17])},
+      ],
+      doors: [
+        {at: [21, 2, 4], facing: 'north', external: true},
+        {at: [22, 2, 4], facing: 'north', external: true},
+        {at: [15, 2, 12], facing: 'west', external: false},
+        {at: [15, 2, 13], facing: 'west', external: false},
+        {at: [22, 2, 17], facing: 'south', external: false},
+        {at: [23, 2, 17], facing: 'south', external: false},
+        {at: [15, 2, 20], facing: 'east', external: false},
+        {at: [15, 2, 21], facing: 'east', external: false},
+        {at: [30, 2, 23], facing: 'east', external: false},
+        {at: [30, 2, 24], facing: 'east', external: false},
+        {at: [25, 2, 30], facing: 'south', external: false},
+        {at: [26, 2, 30], facing: 'south', external: false},
+        {at: [33, 2, 30], facing: 'south', external: false},
+        {at: [34, 2, 30], facing: 'south', external: false},
+      ],
+    },
+    // The original Hearthstone insert is the oven. The preparation bench has no separate service.
+    hearth: [40, 2, 29],
+    fixtures: [
+      {asset: 'pack5:087', at: [22, 2, 10], orientation: 0, variant: 'stepped-market-tray'},
+      {at: [26, 2, 10], numericId: 165, orientation: 0},
+      {asset: 'pack5:086', at: [9, 2, 16], orientation: 0, variant: 'ledger-service'},
+      {at: [22, 2, 24], numericId: 171, orientation: 0},
+      {at: [40, 2, 29], numericId: 177, orientation: 0},
+      {at: [29, 2, 35], numericId: 170, orientation: 0},
+    ],
+  },
 ];
 export const villageBakeries = Object.freeze(originals.map(row => Object.freeze({
   ...row, publicCourse: row.paired.publicCourses[0].route,

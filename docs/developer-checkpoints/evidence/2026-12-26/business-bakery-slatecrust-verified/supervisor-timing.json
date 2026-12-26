@@ -1,0 +1,30 @@
+{
+  "budgetMs": 90000,
+  "phases": [
+    {
+      "phase": "worker-startup",
+      "atMs": 1393
+    },
+    {
+      "phase": "verify-source",
+      "atMs": 1558
+    },
+    {
+      "phase": "discover-stock-village",
+      "atMs": 3889
+    },
+    {
+      "phase": "verify-stock-village-descriptor",
+      "atMs": 16717
+    },
+    {
+      "phase": "discover-and-audit-ordinary-village",
+      "atMs": 17346
+    },
+    {
+      "phase": "verify-and-seal-native-pair",
+      "atMs": 78782
+    }
+  ],
+  "elapsedMs": 79455
+}

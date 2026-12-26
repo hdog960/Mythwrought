@@ -56,9 +56,11 @@ assert.ok(entry?.settlements?.includes('village') && entry.sourceVersion === row
   sha(entry.placement) === row.placementContractSha256, 'Expected the candidate-only catalog row');
 const roads = final.road.map(({ at }) => at.join(',')), at = local => local.map((value, axis) => value + plot.origin[axis]);
 const blueprint = await stock.catalog.loadBlueprint(row.canonicalId, { settlement: 'village', version: row.sourceVersion });
-const ovenCells = blueprint.voxels.filter(v => ['oven', 'unlit-oven'].includes(v.role) && v.material === 'pack5:090');
+const ovenCells = blueprint.voxels.filter(v => row.hearth ? v.role === 'oven' && v.material === 'pack4:064' :
+  ['oven', 'unlit-oven'].includes(v.role) && v.material === 'pack5:090');
 assert.ok(ovenCells.length && ovenCells.every(({ x, y, z }) =>
-  row.fixtures.some(f => f.asset === 'pack5:090' && f.at.join() === [x, y, z].join())), 'Missing authored oven');
+  row.fixtures.some(f => (row.hearth ? f.numericId === 177 && f.at.join() === row.hearth.join() : f.asset === 'pack5:090') &&
+    f.at.join() === [x, y, z].join())), 'Missing authored oven');
 const counter = at(row.publicCell), workerId = scope.site + ':' + row.key + ':baker';
 const centre = ([x, y, z]) => [x + .5, y, z + .5];
 const { at: door, facing } = placed.mountedEntrances[0];
@@ -240,10 +242,14 @@ async function held() {
         return cell && (pack5 ? { at: point, asset: cell.symbolicId, variant: cell.variant, orientation: cell.rotation, anchor: cell.anchor } :
           { at: point, numericId: cell.numericId, orientation: cell.orientation });
       }) };
-  }, { seed: scope.seed, road: final.road.map(paver => paver.at), doors: placed.mountedEntrances.map(e => e.at),
+  }, { seed: scope.seed, road: final.road.map(paver => paver.at), doors: row.paired.doors.map(d => at(d.at)),
     fixtures: row.fixtures.map(f => ({ point: at(f.at), pack5: f.asset?.startsWith('pack5:') })) });
   assert.deepEqual(live.road, final.road.map(() => 71));
-  assert.ok(live.doors.length === 2 && live.doors.every(door => door.state?.open === true), 'Both authored leaves must still open');
+  assert.ok(live.doors.length === row.paired.doors.length && live.doors.every(({point,block,state}, i) => {
+    const door = row.paired.doors[i];
+    return point.join() === at(door.at).join() && state?.open === true && block === state.id &&
+      state.rotation === ['north', 'east', 'south', 'west'].indexOf(door.facing);
+  }), 'All authored exterior and interior leaves must still open');
   assert.deepEqual(live.fixtures, row.fixtures.map(f => f.asset ?
     { ...f, at: at(f.at), anchor: at(f.at) } : { ...f, at: at(f.at) }));
   const base = raw => { const saved = JSON.parse(raw); return { ...saved, edits: [...saved.edits].sort((a, b) =>

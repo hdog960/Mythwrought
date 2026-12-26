@@ -42,7 +42,16 @@ for (const row of villageBakeries) {
     assert.equal(villageBakeryForPlot({ canonicalId, sourceVersion: '0'.repeat(64), turns }), undefined);
     assert.deepEqual([row.occupation, row.displayName, row.intents.rest[row.publicShift], row.intents.rest[1]],
       ['baker', 'Baker', 'attend-bakery-counter', 'bake-bread']);
-    assert.equal(distance(route[0], fixtures.find(f => f.asset === 'pack5:090' && f.variant === 'ashstone-bake-oven').at), 1);
+    if (row.hearth) {
+      const [x, y, z] = row.hearth;
+      assert.deepEqual(fixtures.find(f => f.numericId === 177), {at: row.hearth, numericId: 177, orientation: 0});
+      assert.deepEqual(route[0], [x, y, z - 1]);
+      const crossings = path => path.filter(p => paired.doors.some(d => !d.external && distance(p, d.at) === 0));
+      assert.deepEqual(crossings(route), [[30, 2, 23], [15, 2, 20]]);
+      for (const path of paired.publicCourses) assert.deepEqual(crossings(path.route), [[15, 2, 12]]);
+    } else {
+      assert.equal(distance(route[0], fixtures.find(f => f.asset === 'pack5:090' && f.variant === 'ashstone-bake-oven').at), 1);
+    }
     const counter = fixtures.find(f => f.asset === 'pack5:086' && f.variant === 'ledger-service');
     assert.deepEqual(route.at(-1).map((v, i) => (v + publicCell[i]) / 2), counter.at);
     assert.equal(distance(publicCell, counter.at), 1);

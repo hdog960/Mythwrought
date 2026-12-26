@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { alphaBuildingScope } from '../../assets/civilization/alpha-1515-scope.mjs';
+import { resolvePack2BuilderAsset } from '../../src/builder-assets/pack2.mjs';
 import { deliveryStockForPolicy, planCommerceSettlement } from '../../src/age-of-discovery/commerce-settlement.mjs';
 import { gameplayTransition } from '../../src/age-of-integration/gameplay-transactions.mjs';
 import { privateCivilizationActor as actorId, privateCommerceInventoryCapacity, readPrivateInventory,
@@ -27,9 +28,36 @@ import { verifyCompanionPins } from './read-tracked-pool-receipt.mjs';
 const sha = value => createHash('sha256').update(typeof value === 'string' || Buffer.isBuffer(value) ? value : JSON.stringify(value)).digest('hex');
 const readCode = path => readFileSync(new URL('../../' + path, import.meta.url));
 const pin = /^[a-f0-9]{64}$/;
+// Earlier seals used the five-source runner. Require the entire original receipt,
+// including all raw companion hashes, before accepting any historic asset digest.
+const archivedReceipt = Object.freeze({
+  dunemillet: '340c77bf7920f06246041455289f35d55066b9465296e3f1940520f9f4d83acb',
+  honeybrook: 'a445aebde2fc23bce7a9a0673604b3f33d784318484067a9a746c41afb262cae',
+  saffronflint: 'f4c0ed3c6b59eb03a23acaa9f9ab0797687f3c52189ecd46b5c06b2cf7c2b028',
+  rimegrain: '23c33c9f6ca776bf33db8dd2e9e041ded163f1e4a6559e61a49a66d170b0b2a1',
+  frostloaf: '7abcd40d389e06650c18720f2177af2736218c1e7b1777cf4bc0449caa0d8395',
+});
 const pictures = ['front.png', 'counter.png', 'buy-quote.png', 'sell-quote.png', 'trade.png', 'restocked.png', 'saved.png', 'cold-counter.png'];
 const center = ([x, y, z]) => [x + .5, y, z + .5];
 const near = (position, [x, y, z]) => Math.hypot(position[0] - x, position[2] - z) <= .18 && Math.abs(position[1] - y) <= .025;
+
+// The stock doorway fitter can offset only a straight three-cell crossing
+// laterally, on its 1/40-cell grid. No other part of the route may change.
+function checkDoorwayFits(doors, path, route, at, publicWalk) {
+  equal(path.length, route.length);
+  const expected = route.map(at);
+  for (const door of doors) {
+    const i = route.findIndex(p => p.join() === door.at.join());
+    if (i < 0) continue;
+    const axis = ['west', 'east'].includes(door.facing) ? 2 : 0;
+    const start = door.external ? 0 : i - 1;
+    assert.ok(door.external ? publicWalk && i === 0 : i >= 2 && i + 2 < path.length);
+    const shift = path[i][axis] - expected[i][axis];
+    assert.ok(Math.abs(shift) <= .2500001 && Math.abs(shift * 40 - Math.round(shift * 40)) < 1e-7);
+    for (let j = start; j < start + 3; j++) expected[j][axis] += shift;
+  }
+  equal(path, expected);
+}
 
 function verifyNative(survey, pair, run) {
   const { placement, paving } = JSON.parse(pair), scope = villagePlacementStageScope(placement);
@@ -49,8 +77,10 @@ function verifyNative(survey, pair, run) {
   [alphaBuildingScope.builderHead, alphaBuildingScope.builderTree, scope.seed, scope.generator, scope.site, 'village',
     row.biome, 1, true, false, row.canonicalId, row.sourceVersion, 'native-placement', plot.origin, 0, sha(placement), sha(paving)]);
   equal(run.settlement, describeProceduralSettlement(survey.site).name);
-  const course = row.route.map(p => center(at(p))), counter = at(row.publicCell);
+  const counter = at(row.publicCell);
   const { nativeWorkday, publicCourse, pairedPublicCourses, role } = accepted.interiors;
+  const course = nativeWorkday.route;
+  checkDoorwayFits(row.paired.doors, course, row.route, point => center(at(point)), false);
   equal([role, nativeWorkday.route, nativeWorkday.publicCell, nativeWorkday.fixtures], ['baker', course, counter, row.fixtures]);
   equal([run.scope, run.plot, run.route, run.counter, run.fixtures], [scope, plot, course, counter, row.fixtures]);
   const entrance = accepted.publicApproachCourse;
@@ -67,20 +97,9 @@ function verifyNative(survey, pair, run) {
     assert.ok(walk.course.length > 1 && [walk.forward, walk.reverse].every(dir =>
       dir.ok && dir.frames > 0 && dir.reached === walk.course.length), 'Incomplete two-way street or doorway proof');
   }
-  // Only the three cells around each open leaf may be shifted laterally to fit the real collision body.
   for (const [i, { course: path }] of pairedPublicCourses.entries()) {
-    const { facing, route } = row.paired.publicCourses[i], axis = ['west', 'east'].includes(facing) ? 2 : 0;
-    equal(path.length, route.length);
-    let shift;
-    for (const [j, { x, feet, z }] of path.entries()) {
-      const expected = at(route[j]), delta = [x, feet, z].map((v, d) => v - expected[d]);
-      if (j < 3) {
-        shift ??= delta[axis];
-        assert.ok(Math.abs(shift) <= .2500001 && Math.abs(delta[axis] - shift) < 1e-7);
-        delta[axis] = 0;
-      }
-      equal(delta, [0, 0, 0]);
-    }
+    const { route } = row.paired.publicCourses[i];
+    checkDoorwayFits(row.paired.doors, path.map(({x, feet, z}) => [x, feet, z]), route, at, true);
     equal(at(route.at(-1)), counter);
   }
 
@@ -90,9 +109,11 @@ function verifyNative(survey, pair, run) {
   const banks = Object.fromEntries(Object.entries(paved.staged).map(([key, bytes]) => [key, sha(key === 'base' ? base : bytes)]));
   const blocks = new Map(JSON.parse(paved.staged.pack2[0]).cells.map(cell => [cell.slice(0, 3).join(), cell]));
   for (const cell of paved.road) equal(blocks.get(cell.at.join()), [...cell.at, 71, cell.state]);
-  const doors = accepted.mountedEntrances.map(({ at: point }) => {
+  const doors = row.paired.doors.map(({ at: local, facing }) => {
+    const point = at(local), rotation = ['north', 'east', 'south', 'west'].indexOf(facing);
     const [, , , block, state] = blocks.get(point.join());
-    assert.ok(block === state.id && state.open === true);
+    const asset = resolvePack2BuilderAsset('pack2:020', rotation, {open: true});
+    equal([block, state], [asset.blockId, asset.state]);
     equal(blocks.get([point[0], point[1] + 1, point[2]].join()).slice(3), [block, state]);
     return { point, block, state };
   });
@@ -107,8 +128,16 @@ function verifyNative(survey, pair, run) {
     equal([cell.numericId, cell.orientation], [f.numericId, f.orientation]);
     return { ...f, at: point };
   });
-  const oven = fixtures.find(f => f.asset === 'pack5:090');
-  assert.ok(oven && oven.variant === 'ashstone-bake-oven' && Math.hypot(...center(oven.at).map((v, i) => v - course[0][i])) === 1);
+  if (row.hearth) {
+    const [x, y, z] = at(row.hearth);
+    equal(fixtures.find(f => f.numericId === 177), {at: [x, y, z], numericId: 177, orientation: 0});
+    equal(course[0], center([x, y, z - 1]));
+    const wall = manual.find(cell => cell.at.join() === [x, y, z + 1].join());
+    equal([row.key, wall?.asset, wall?.numericId, wall?.orientation], ['slatecrust', 'pack1:004', 12, 0]);
+  } else {
+    const oven = fixtures.find(f => f.asset === 'pack5:090');
+    assert.ok(oven && oven.variant === 'ashstone-bake-oven' && Math.hypot(...center(oven.at).map((v, i) => v - course[0][i])) === 1);
+  }
   assert.ok(fixtures.some(f => f.asset === 'pack5:086' && f.variant === 'ledger-service'));
   equal(run.held, { receipt: { placementSha256: sha(placement), pavedStageSha256: sha(paving), plots: [plot] },
     road: paved.road.map(() => 71), fixtures, doors, banks });
@@ -274,14 +303,24 @@ export function verifyVillageBakerySite({ native, pair, manifest, report, ledger
     hashes.pair, hashes.native, hashes.manifest, true, false, true, true, true, [], undefined, 'World edits verified and saved']);
   // The first two installed runs used level travel and a shorter boot timeout.
   const current = sha(readCode('tests/civ-village-bakery-browser.mjs'));
-  if (run.runnerSha256 !== current) {
+  const archived = run.runnerSha256 === 'da1cba6978a25c7db95882e0e892a2850560aaf0943daf2aa2ab549700943646' &&
+    Object.hasOwn(archivedReceipt, row.key);
+  if (run.runnerSha256 !== current && !archived) {
     assert.ok(['dunemillet', 'honeybrook'].includes(row.key));
     equal(run.runnerSha256, '170a248f01882f6dd8181130f8adf381da272e517a2fd655cad77f7ede8aa633');
   }
   for (const path of ['assets/civilization/alpha-1515-scope.mjs', 'src/civilization/original-village-bakeries.mjs',
     'src/civilization/ordinary-village-bakery.mjs', 'src/civilization/original-shop-wares.mjs',
-    'src/civilization/stock-settlement-commerce.mjs', 'src/age-of-discovery/commerce-settlement.mjs'])
-    equal(build.assets['./' + path], sha(readCode(path)), 'Changed sealed dependency ' + path);
+    'src/civilization/stock-settlement-commerce.mjs', 'src/age-of-discovery/commerce-settlement.mjs']) {
+    const snow = row.key === 'rimegrain' || row.key === 'frostloaf';
+    let expected = sha(readCode(path));
+    if (archived && path === 'src/civilization/original-village-bakeries.mjs')
+      expected = snow ? 'f2d39190064da41d3a0d2cb9d8fabce42d458ddf649659f03fdf8db3a2ad07fe' :
+        '28c889e654cde77a395b866659ab688f3cece3261d44ddb70459e38d054c9a85';
+    if (archived && snow && path === 'src/civilization/original-shop-wares.mjs')
+      expected = 'fdb525e3748117091faedada19379df878f06832afc8ee6691abc3a762f6eb6e';
+    equal(build.assets['./' + path], expected, 'Changed sealed dependency ' + path);
+  }
   const cycles = verifyService(run, workday, context);
   const { account, inventory, item } = verifyLedger(run, ledger, context, cycles);
   assert.ok(coldLedger.equals(ledger) && coldWorkday.equals(workday), 'Cold ledger or workday differs from the saved data');
@@ -317,6 +356,7 @@ export function verifyVillageBakerySite({ native, pair, manifest, report, ledger
   };
   const companions = { 'report.json': report, 'pair.json': pair, 'private-manifest.json': manifest };
   assert.ok(verifyCompanionPins(receipt, name => companions[name]));
+  if (archived) equal(sha(JSON.stringify(receipt, null, 2) + '\n'), archivedReceipt[row.key], 'Changed archived bakery proof');
   return receipt;
 }
 

@@ -1,0 +1,151 @@
+{
+  "schema": "mythwrought.verified-village-bakery-job-site.v1",
+  "verifiedFunctional": true,
+  "installedFunctional": true,
+  "candidateOnly": true,
+  "admitted": false,
+  "cataloged": false,
+  "independentPixelCredit": false,
+  "source": "r2:bakery:mountain:small:02",
+  "version": "56629bf286acbbc8a9ae3c4301d5a12dc3bffe31b8abc8dac95b35cd2e77e0b2",
+  "contract": "c37e617e46bb9e5d62991a413a75b642b6a59f995d6b34b8c0b02f828ad0b865",
+  "placementContractSha256": "c37e617e46bb9e5d62991a413a75b642b6a59f995d6b34b8c0b02f828ad0b865",
+  "building": "Slatecrust Cross-Ridge Bakery",
+  "occupation": "baker",
+  "worker": "civ:surface-v1:19:9:4:slatecrust:baker",
+  "scope": {
+    "site": "civ:surface-v1:19:9:4",
+    "seed": 19,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:bakery:mountain:small:02",
+    "sourceVersion": "56629bf286acbbc8a9ae3c4301d5a12dc3bffe31b8abc8dac95b35cd2e77e0b2",
+    "origin": [
+      7348,
+      14,
+      3232
+    ],
+    "turns": 0
+  },
+  "name": "Granitestead",
+  "origin": [
+    7348,
+    14,
+    3232
+  ],
+  "fixtures": [
+    {
+      "asset": "pack5:087",
+      "at": [
+        22,
+        2,
+        10
+      ],
+      "orientation": 0,
+      "variant": "stepped-market-tray"
+    },
+    {
+      "at": [
+        26,
+        2,
+        10
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "asset": "pack5:086",
+      "at": [
+        9,
+        2,
+        16
+      ],
+      "orientation": 0,
+      "variant": "ledger-service"
+    },
+    {
+      "at": [
+        22,
+        2,
+        24
+      ],
+      "numericId": 171,
+      "orientation": 0
+    },
+    {
+      "at": [
+        40,
+        2,
+        29
+      ],
+      "numericId": 177,
+      "orientation": 0
+    },
+    {
+      "at": [
+        29,
+        2,
+        35
+      ],
+      "numericId": 170,
+      "orientation": 0
+    }
+  ],
+  "stockPolicyRevision": "adventure:ad6:slatecrust-bread-workday-v1",
+  "itemId": "artifice:material:bread",
+  "itemName": "Bread",
+  "prices": {
+    "buy": 120,
+    "sell": 80
+  },
+  "capacity": 8,
+  "account": {
+    "wallet": 840,
+    "funds": 1160,
+    "stock": 1,
+    "revision": 5,
+    "lastSupplyCycle": 2
+  },
+  "inventory": {
+    "artifice:material:bread": 1
+  },
+  "cycles": {
+    "first": 1,
+    "next": 2
+  },
+  "reportSha256": "c1ee6f505867a3dd588d0724deadf110a4456af48377d8032c408a1561139a0a",
+  "nativeReportSha256": "fbd8be8a26000023e8f14090a4ea9f3254bb367f554b1152ad8649f543ae55d7",
+  "nativePairSha256": "aaadec926f3277000d96d69a5de4fbb6e7367bb79e67611e06e6ac122cc0c7f8",
+  "pairSha256": "aaadec926f3277000d96d69a5de4fbb6e7367bb79e67611e06e6ac122cc0c7f8",
+  "manifestSha256": "24f55ae0329976a937b74f94c049b443bdc3a69361fd743079d05b1b61b754c4",
+  "ledgerSha256": "ebe2dab3b48d00a81b5fb895d4045b20b81300130fb0d560f9295f7b15eed666",
+  "workdaySha256": "73493d033cdea6bb1f0126fd4d2e6597e60ea7fda925af7a394a3cbd1b31a339",
+  "pins": {
+    "native": "fbd8be8a26000023e8f14090a4ea9f3254bb367f554b1152ad8649f543ae55d7",
+    "pair": "aaadec926f3277000d96d69a5de4fbb6e7367bb79e67611e06e6ac122cc0c7f8",
+    "manifest": "24f55ae0329976a937b74f94c049b443bdc3a69361fd743079d05b1b61b754c4",
+    "report": "c1ee6f505867a3dd588d0724deadf110a4456af48377d8032c408a1561139a0a",
+    "ledger": "ebe2dab3b48d00a81b5fb895d4045b20b81300130fb0d560f9295f7b15eed666",
+    "workday": "73493d033cdea6bb1f0126fd4d2e6597e60ea7fda925af7a394a3cbd1b31a339",
+    "coldLedger": "ebe2dab3b48d00a81b5fb895d4045b20b81300130fb0d560f9295f7b15eed666",
+    "coldWorkday": "73493d033cdea6bb1f0126fd4d2e6597e60ea7fda925af7a394a3cbd1b31a339",
+    "visitAudit": "e6e06b6cb33ab490bdd6091a0f5ea7e2127ae17daac341eccc17d007c19054a5",
+    "runner": "00924e5aca36f6da8c25c80c55d5bfa355a2619339b76490fd29e094371faaca",
+    "counter": "6ff89ac299ff4380f4bd98bd888effb724babc3d0c4b0e1262f3c9fef1406565",
+    "coldCounter": "c977c154ac0d64c1e6409b3b1dfe05f0f2d2fb56a3f4b8aa581e6149c4d39a7a"
+  },
+  "screenshots": {
+    "front.png": "4c4b5d3d84b71b588e303101d06e4872480c7b339f836caa479c92f044f7796a",
+    "counter.png": "6ff89ac299ff4380f4bd98bd888effb724babc3d0c4b0e1262f3c9fef1406565",
+    "buy-quote.png": "6166da91ac03960fb83ae0a168c28a8aa25e84f496699c8dd73dd8f57840d1aa",
+    "sell-quote.png": "6bc7befb360ef7b6df610e4c3af36a87578130fa3b838015dede022446a31c25",
+    "trade.png": "37fd39b42aab3290ac27349887d890ba2b434c86fa01a8e076d74cb782755dc8",
+    "restocked.png": "183a13de579c2f1bf74facda90dc6619e68c73e9743478eacb2c2383cf1cb0e1",
+    "saved.png": "8574a2dad14ee05206fcd06e0f7ac29a5aa551e74e0acec34c4a5675a3c84723",
+    "cold-counter.png": "c977c154ac0d64c1e6409b3b1dfe05f0f2d2fb56a3f4b8aa581e6149c4d39a7a"
+  },
+  "wallSeconds": 1063.8,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2
+}
