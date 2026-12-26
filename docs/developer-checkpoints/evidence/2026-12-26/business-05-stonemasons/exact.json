@@ -1,0 +1,8570 @@
+[
+  {
+    "id": "r3:stonemason:desert:medium:4",
+    "version": "b350ab5a8b578691875d1b2056299388c0f7285d04253ab55291550db618f82f",
+    "producerId": "r3a:stonemason:desert:medium:4",
+    "owner": "Business Lane 05",
+    "worker": "civ:surface-v1:180:3:3:desert-stonemason-medium-4:stonemason",
+    "role": "stonemason",
+    "classification": "town",
+    "site": "civ:surface-v1:180:3:3",
+    "origin": [
+      2543,
+      13,
+      2672
+    ],
+    "settingsSave": true,
+    "originStopped": true,
+    "coldRestored": true,
+    "duty": [
+      "carry-stone-to-carving-block",
+      "attend-carving-block",
+      "return-to-stone-crate",
+      "prepare-stone-grit"
+    ],
+    "paid": [
+      [
+        "buy",
+        1,
+        120
+      ],
+      [
+        "sell",
+        1,
+        80
+      ]
+    ],
+    "restock": [
+      {
+        "kind": "adventure-merchant-restock",
+        "merchantId": "r3:stonemason:desert:medium:4",
+        "itemId": "artifice:material:stone-grit",
+        "cycle": 1,
+        "quantity": 3,
+        "recipeId": "artifice:recipe:stone-grit",
+        "consumed": [
+          {
+            "itemId": "artifice:material:flint-shard",
+            "quantity": 1
+          }
+        ]
+      }
+    ],
+    "station": [
+      2578.5,
+      14.5,
+      2687.5
+    ],
+    "publicCell": [
+      2578,
+      14.5,
+      2688
+    ],
+    "route": {
+      "route": [
+        [
+          2546.5,
+          14.5,
+          2687.5
+        ],
+        [
+          2546.5,
+          14.5,
+          2686.5
+        ],
+        [
+          2546.5,
+          14.5,
+          2685.5
+        ],
+        [
+          2546.5,
+          14.5,
+          2684.5
+        ],
+        [
+          2546.5,
+          14.5,
+          2683.5
+        ],
+        [
+          2546.5,
+          14.5,
+          2682.5
+        ],
+        [
+          2546.5,
+          14.5,
+          2681.5
+        ],
+        [
+          2546.5,
+          14.5,
+          2680.5
+        ],
+        [
+          2547.5,
+          14.5,
+          2680.5
+        ],
+        [
+          2548.5,
+          14.5,
+          2680.5
+        ],
+        [
+          2549.5,
+          14.5,
+          2680.5
+        ],
+        [
+          2550.5,
+          14.5,
+          2680.5
+        ],
+        [
+          2551.5,
+          14.5,
+          2680.5
+        ],
+        [
+          2552.5,
+          14.5,
+          2680.5
+        ],
+        [
+          2553.5,
+          14.5,
+          2680.5
+        ],
+        [
+          2554.5,
+          14.5,
+          2680.5
+        ],
+        [
+          2555.5,
+          14.5,
+          2680.5
+        ],
+        [
+          2556.5,
+          14.5,
+          2680.5
+        ],
+        [
+          2557.5,
+          14.5,
+          2680.5
+        ],
+        [
+          2558.5,
+          14.5,
+          2680.5
+        ],
+        [
+          2559.5,
+          14.5,
+          2680.5
+        ],
+        [
+          2560.5,
+          14.5,
+          2680.5
+        ],
+        [
+          2561.5,
+          14.5,
+          2680.5
+        ],
+        [
+          2562.5,
+          14.5,
+          2680.5
+        ],
+        [
+          2563.5,
+          14.5,
+          2680.5
+        ],
+        [
+          2564.5,
+          14.5,
+          2680.5
+        ],
+        [
+          2565.5,
+          14.5,
+          2680.5
+        ],
+        [
+          2566.5,
+          14.5,
+          2680.5
+        ],
+        [
+          2567.5,
+          14.5,
+          2680.5
+        ],
+        [
+          2568.5,
+          14.5,
+          2680.5
+        ],
+        [
+          2569.5,
+          14.5,
+          2680.5
+        ],
+        [
+          2570.5,
+          14.5,
+          2680.5
+        ],
+        [
+          2571.5,
+          14.5,
+          2680.5
+        ],
+        [
+          2572.5,
+          14.5,
+          2680.5
+        ],
+        [
+          2573.5,
+          14.5,
+          2680.5
+        ],
+        [
+          2574.5,
+          14.5,
+          2680.5
+        ],
+        [
+          2575.5,
+          14.5,
+          2680.5
+        ],
+        [
+          2576.5,
+          14.5,
+          2680.5
+        ],
+        [
+          2577.5,
+          14.5,
+          2680.5
+        ],
+        [
+          2578.5,
+          14.5,
+          2680.5
+        ],
+        [
+          2578.5,
+          14.5,
+          2681.5
+        ],
+        [
+          2578.5,
+          14.5,
+          2682.5
+        ],
+        [
+          2578.5,
+          14.5,
+          2683.5
+        ],
+        [
+          2578.5,
+          14.5,
+          2684.5
+        ],
+        [
+          2578.5,
+          14.5,
+          2685.5
+        ],
+        [
+          2578.5,
+          14.5,
+          2686.5
+        ],
+        [
+          2578.5,
+          14.5,
+          2687.5
+        ]
+      ],
+      "publicCell": [
+        2578,
+        14.5,
+        2688
+      ]
+    },
+    "fixtures": [
+      {
+        "name": "nonoperative rough stone crate",
+        "position": [
+          4,
+          2,
+          15
+        ],
+        "assetRef": "pack4:057",
+        "active": false
+      },
+      {
+        "name": "unpowered measured-ashlar table",
+        "position": [
+          36,
+          2,
+          15
+        ],
+        "assetRef": "pack1:007",
+        "active": false
+      }
+    ],
+    "ledgerSha256": "6ff06273be616486662983019704bc7445a8de2b032edd35fe8c0188797bd0b6",
+    "workdaySha256": "0606ae304102fde6686ad104c4ac774893d5e19b58272203822b4ffacff1fa93",
+    "coldAuditSha256": "89b37f4fc6b7ec770ea387e666d091c17eeb0dc46f51ba0134ff3cfbfe6fd746",
+    "runnerSha256": "3d4cb96466b0c2fa43dc2cdef8236d1ae1459c76b8c941d9f97517ced4278fec",
+    "separateOfflineProof": false,
+    "source": {
+      "path": "src/building-pool/roadmap-3a/m3-craft-fourth-variants.mjs",
+      "blob": "31baf35160e58ff954046bcac6bfa62066e62489"
+    },
+    "payloadSha256": "b350ab5a8b578691875d1b2056299388c0f7285d04253ab55291550db618f82f",
+    "contractSha256": "9f607cdfe128db2b111f6d66796588fc33bc8b4d8bd3dc323b87a857ffc5d96a",
+    "historicalOnlyGameplay": true,
+    "ordinarySitesVerified": 1,
+    "admitted": false,
+    "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/business-05-stonemasons/proofs/r3-stonemason-desert-medium-4/job-ready-receipt.json",
+    "receiptSha256": "fe23b89860b21e49efe8b4caf574c0a1836fa3ba489040bc45e2a00491a840f5",
+    "reportSha256": "a68635c2b0749cc10d86b1323146cbf5a9055f27fd0e74bc2725f51d593f58fc",
+    "nativePairSha256": "7a455d926c45c55477298148833467c303a600bafc0ad6af27d20136f020ca80",
+    "manifestSha256": "8a76c817c23c16b4457bd2884d2504898983fd00a479e0b9f781e4f07a286f2e",
+    "nativeReportSha256": "b6ee3931b7827c3b7be94f5f3b1d00cbee517decdf2b86d49cfde7ad3de7d264",
+    "screenshots": {
+      "buy.png": "fdf4e9e276e10d33dfca23a3af0e33bb4cbe2c3ff418f41d2a3cefcd1f1b6756",
+      "cold-worker.png": "2f33002649846cc88f47699964b435eeb28a3163bd351390e5209195879f2123",
+      "front.png": "ace07b1efffa1cca732346c4af6b6d3491802218dfa67583827517cf4fa9e74b",
+      "save.png": "6e429a52c7ea30c4c008235a2b14cf9af597f913cac3ec0359fd5271a7339de8",
+      "sell.png": "671ce4532d66af56012ae8c1b3a2456370aa5cff85a93ca68b160e4da4096165",
+      "worker.png": "9e2b0f59fc7a37ce4261d637932f6889ab9027363ac618c581b2a95244ca5a24"
+    },
+    "settlement": "Saffronbridge",
+    "historicalBuild": "20261225-v156249429"
+  },
+  {
+    "id": "r3:stonemason:enchanted-forest:medium:2",
+    "version": "c346c37f2492890e6c2b744cc47e2169de47f33c7cb141c41253701a8ed94a18",
+    "producerId": "r3a:stonemason:enchanted-forest:medium:2",
+    "owner": "Business Lane 05",
+    "worker": "civ:surface-v1:2131249359:3:-1:enchanted-forest-stonemason-medium-2:stonemason",
+    "role": "stonemason",
+    "classification": "town",
+    "site": "civ:surface-v1:2131249359:3:-1",
+    "origin": [
+      2649,
+      7,
+      -495
+    ],
+    "settingsSave": true,
+    "originStopped": true,
+    "coldRestored": true,
+    "duty": [
+      "carry-stone-to-carving-block",
+      "attend-carving-block",
+      "return-to-stone-crate",
+      "prepare-stone-grit"
+    ],
+    "paid": [
+      [
+        "buy",
+        1,
+        120
+      ],
+      [
+        "sell",
+        1,
+        80
+      ]
+    ],
+    "restock": [
+      {
+        "kind": "adventure-merchant-restock",
+        "merchantId": "r3:stonemason:enchanted-forest:medium:2",
+        "itemId": "artifice:material:stone-grit",
+        "cycle": 1,
+        "quantity": 3,
+        "recipeId": "artifice:recipe:stone-grit",
+        "consumed": [
+          {
+            "itemId": "artifice:material:flint-shard",
+            "quantity": 1
+          }
+        ]
+      }
+    ],
+    "station": [
+      2654.5,
+      8.5,
+      -458.5
+    ],
+    "publicCell": [
+      2654,
+      8.5,
+      -458
+    ],
+    "route": {
+      "route": [
+        [
+          2683.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2682.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2681.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2680.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2679.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2678.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2677.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2676.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2675.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2674.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2673.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2672.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2671.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2670.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2669.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2668.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2667.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2666.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2665.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2664.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2663.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2662.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2661.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2660.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2659.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2658.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2657.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2656.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2655.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2654.5,
+          8.5,
+          -458.5
+        ]
+      ],
+      "publicCell": [
+        2654,
+        8.5,
+        -458
+      ]
+    },
+    "fixtures": [
+      {
+        "name": "rough-cut stone storage crate",
+        "position": [
+          34,
+          2,
+          37
+        ],
+        "assetRef": "pack4:057",
+        "active": false
+      },
+      {
+        "name": "cold stone carving block",
+        "position": [
+          5,
+          2,
+          35
+        ],
+        "assetRef": "pack1:007",
+        "active": false
+      }
+    ],
+    "ledgerSha256": "d925aa78249688e33e11374f5be66a46d88e8f8fa6159e29748579dd6218e19d",
+    "workdaySha256": "40ee7a935bc336d31dfe17fbb74489f488731ea164d41f8ac23693e2c0036c9b",
+    "coldAuditSha256": "de3198ff42c1f9a23a66b4a10a44215ba32ba0b900f146f188f8bc485e6eed64",
+    "runnerSha256": "3d4cb96466b0c2fa43dc2cdef8236d1ae1459c76b8c941d9f97517ced4278fec",
+    "separateOfflineProof": false,
+    "source": {
+      "path": "src/building-pool/roadmap-3a/m3-craft-second-variants.mjs",
+      "blob": "1843380e6599b4c635d027f088f6726f0cdbe657"
+    },
+    "payloadSha256": "c346c37f2492890e6c2b744cc47e2169de47f33c7cb141c41253701a8ed94a18",
+    "contractSha256": "dd534085363fb9d63ef87f9c95c809f4bcb6607d2975908e4f33bbe9853baef8",
+    "historicalOnlyGameplay": true,
+    "ordinarySitesVerified": 1,
+    "admitted": false,
+    "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/business-05-stonemasons/proofs/r3-stonemason-enchanted-forest-medium-2/job-ready-receipt.json",
+    "receiptSha256": "08fe2e6ae744ba5ec4052f0873564697fa596c546dab1b08a9433d2591f48890",
+    "reportSha256": "5a6c2f6dab186d859928e260bd462395347d187f825157a3f3e59dd78178f26b",
+    "nativePairSha256": "8a2c1c3c4ccb3846e31dc746b1a5f6f65d2e4393ec5184eb8a9930143b000a8e",
+    "manifestSha256": "8a76c817c23c16b4457bd2884d2504898983fd00a479e0b9f781e4f07a286f2e",
+    "nativeReportSha256": "74f0974de000f322a5a150754500656ce819bb33b46fe87c7eb79affdcf61004",
+    "screenshots": {
+      "buy.png": "723a88a1e69ae0ab7b204036bfb00028050316ea751d6362147bac49d766eb1d",
+      "cold-worker.png": "9d69382683f6b1dcfb42e0e3a8572c0f4d2f64420edc5c0c18fba4c6aad682dd",
+      "front.png": "868b3c0e085690f3f302fb0c0b2af7bac451f05413820bcd8d09a662b0ef2a3e",
+      "save.png": "4a0cae8293c104900a5080c71373568b71bcc3ccbe2192de76458fe84085495b",
+      "sell.png": "cd7cc772bbb0d165d841c9201a93e75cbce2891f87159ad4d9e49b0f9cfc1046",
+      "worker.png": "748e7243e6568bed7aa1046af21f116293a2db5693e18bffd4f19ea3fc853983"
+    },
+    "settlement": "Larkspan",
+    "historicalBuild": "20261225-v156249429"
+  },
+  {
+    "id": "r3:stonemason:mountain:large:4",
+    "version": "a2d226399d1ff67960e5e93b806eea38410ac457ee0c1af8514ab2eafcb5e093",
+    "producerId": "r3a:stonemason:mountain:large:4",
+    "owner": "Business Lane 05",
+    "worker": "civ:surface-v1:1417612859:7:5:mountain-stonemason-large-4:stonemason",
+    "role": "stonemason",
+    "classification": "town",
+    "site": "civ:surface-v1:1417612859:7:5",
+    "origin": [
+      5852,
+      14,
+      4060
+    ],
+    "settingsSave": true,
+    "originStopped": true,
+    "coldRestored": true,
+    "duty": [
+      "carry-stone-to-carving-block",
+      "attend-carving-block",
+      "return-to-stone-crate",
+      "prepare-stone-grit"
+    ],
+    "paid": [
+      [
+        "buy",
+        1,
+        120
+      ],
+      [
+        "sell",
+        1,
+        80
+      ]
+    ],
+    "restock": [
+      {
+        "kind": "adventure-merchant-restock",
+        "merchantId": "r3:stonemason:mountain:large:4",
+        "itemId": "artifice:material:stone-grit",
+        "cycle": 1,
+        "quantity": 3,
+        "recipeId": "artifice:recipe:stone-grit",
+        "consumed": [
+          {
+            "itemId": "artifice:material:flint-shard",
+            "quantity": 1
+          }
+        ]
+      }
+    ],
+    "station": [
+      5897.5,
+      15.5,
+      4075.5
+    ],
+    "publicCell": [
+      5896,
+      15.5,
+      4075
+    ],
+    "route": {
+      "route": [
+        [
+          5856.5,
+          15.5,
+          4076.5
+        ],
+        [
+          5856.5,
+          15.5,
+          4075.5
+        ],
+        [
+          5856.5,
+          15.5,
+          4074.5
+        ],
+        [
+          5856.5,
+          15.5,
+          4073.5
+        ],
+        [
+          5856.5,
+          15.5,
+          4072.5
+        ],
+        [
+          5856.5,
+          15.5,
+          4071.5
+        ],
+        [
+          5856.5,
+          15.5,
+          4070.5
+        ],
+        [
+          5857.5,
+          15.5,
+          4070.5
+        ],
+        [
+          5858.5,
+          15.5,
+          4070.5
+        ],
+        [
+          5859.5,
+          15.5,
+          4070.5
+        ],
+        [
+          5860.5,
+          15.5,
+          4070.5
+        ],
+        [
+          5861.5,
+          15.5,
+          4070.5
+        ],
+        [
+          5862.5,
+          15.5,
+          4070.5
+        ],
+        [
+          5863.5,
+          15.5,
+          4070.5
+        ],
+        [
+          5864.5,
+          15.5,
+          4070.5
+        ],
+        [
+          5865.5,
+          15.5,
+          4070.5
+        ],
+        [
+          5866.5,
+          15.5,
+          4070.5
+        ],
+        [
+          5867.5,
+          15.5,
+          4070.5
+        ],
+        [
+          5868.5,
+          15.5,
+          4070.5
+        ],
+        [
+          5869.5,
+          15.5,
+          4070.5
+        ],
+        [
+          5870.5,
+          15.5,
+          4070.5
+        ],
+        [
+          5871.5,
+          15.5,
+          4070.5
+        ],
+        [
+          5872.5,
+          15.5,
+          4070.5
+        ],
+        [
+          5873.5,
+          15.5,
+          4070.5
+        ],
+        [
+          5874.5,
+          15.5,
+          4070.5
+        ],
+        [
+          5875.5,
+          15.5,
+          4070.5
+        ],
+        [
+          5876.5,
+          15.5,
+          4070.5
+        ],
+        [
+          5877.5,
+          15.5,
+          4070.5
+        ],
+        [
+          5878.5,
+          15.5,
+          4070.5
+        ],
+        [
+          5879.5,
+          15.5,
+          4070.5
+        ],
+        [
+          5880.5,
+          15.5,
+          4070.5
+        ],
+        [
+          5881.5,
+          15.5,
+          4070.5
+        ],
+        [
+          5882.5,
+          15.5,
+          4070.5
+        ],
+        [
+          5883.5,
+          15.5,
+          4070.5
+        ],
+        [
+          5884.5,
+          15.5,
+          4070.5
+        ],
+        [
+          5885.5,
+          15.5,
+          4070.5
+        ],
+        [
+          5886.5,
+          15.5,
+          4070.5
+        ],
+        [
+          5887.5,
+          15.5,
+          4070.5
+        ],
+        [
+          5888.5,
+          15.5,
+          4070.5
+        ],
+        [
+          5889.5,
+          15.5,
+          4070.5
+        ],
+        [
+          5890.5,
+          15.5,
+          4070.5
+        ],
+        [
+          5891.5,
+          15.5,
+          4070.5
+        ],
+        [
+          5892.5,
+          15.5,
+          4070.5
+        ],
+        [
+          5893.5,
+          15.5,
+          4070.5
+        ],
+        [
+          5894.5,
+          15.5,
+          4070.5
+        ],
+        [
+          5895.5,
+          15.5,
+          4070.5
+        ],
+        [
+          5896.5,
+          15.5,
+          4070.5
+        ],
+        [
+          5897.5,
+          15.5,
+          4070.5
+        ],
+        [
+          5897.5,
+          15.5,
+          4071.5
+        ],
+        [
+          5897.5,
+          15.5,
+          4072.5
+        ],
+        [
+          5897.5,
+          15.5,
+          4073.5
+        ],
+        [
+          5897.5,
+          15.5,
+          4074.5
+        ],
+        [
+          5897.5,
+          15.5,
+          4075.5
+        ]
+      ],
+      "publicCell": [
+        5896,
+        15.5,
+        4075
+      ]
+    },
+    "fixtures": [
+      {
+        "name": "nonoperative rough stone crate",
+        "position": [
+          4,
+          2,
+          17
+        ],
+        "assetRef": "pack4:057",
+        "active": false
+      },
+      {
+        "name": "unpowered measured-ashlar table",
+        "position": [
+          45,
+          2,
+          16
+        ],
+        "assetRef": "pack1:007",
+        "active": false
+      }
+    ],
+    "ledgerSha256": "303a6d7faf1462e97b9c33897f553752f41746997b809b59e18e7bb4fb8eb1d8",
+    "workdaySha256": "1d089f027d5810305cbaf313c1e82b756adae943fb83f80813b3b204d2ab4506",
+    "coldAuditSha256": "e362a0b27454302b378b4be5734dca8e0e9f081a9f84f7b1bec53bb1a9636a71",
+    "runnerSha256": "3d4cb96466b0c2fa43dc2cdef8236d1ae1459c76b8c941d9f97517ced4278fec",
+    "separateOfflineProof": true,
+    "source": {
+      "path": "src/building-pool/roadmap-3a/m3-craft-fourth-variants.mjs",
+      "blob": "31baf35160e58ff954046bcac6bfa62066e62489"
+    },
+    "payloadSha256": "a2d226399d1ff67960e5e93b806eea38410ac457ee0c1af8514ab2eafcb5e093",
+    "contractSha256": "d15e22cd9edff7ba5a81f70121b0b2b798e4eae231997bd4c2778902cf442b8c",
+    "historicalOnlyGameplay": true,
+    "ordinarySitesVerified": 1,
+    "admitted": false,
+    "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/business-05-stonemasons/proofs/r3-stonemason-mountain-large-4/job-ready-receipt.json",
+    "receiptSha256": "9fc8f62ccd1964d6f969ddad4d790f94dee7e731c1e027e846a58cdf5e96a9c7",
+    "reportSha256": "58034b7fdb55c676694e49d228ba6c73922a91a670bbe8440f56ac3781d9e254",
+    "nativePairSha256": "c90f974aaf6fdd91bedfc3e422a9113dc476fdd18e87d8d1d77e5c9fc28bd0bf",
+    "manifestSha256": "1b0a18b891e7882122193e217425bf165a18fb99bae091500b3c266684ccaeef",
+    "nativeReportSha256": "919b57cbd2762e5be18fa810a836baaa69ff1b1246c10a9afb0936501b2781f8",
+    "screenshots": {
+      "buy.png": "7b0495c0fd43e9dbc149b16203e8c5f7189ba008eb3bb83f2fc41f58194f02ae",
+      "cold-worker.png": "e45915aa79731850de746b8e13e22dba5401526514adeba8ff2f6908fce8d29f",
+      "front.png": "af15161f9bd25c2177a18aff27330b703af679377509b66c29eb8a007b01dc71",
+      "initial-cold.png": "9104768520fe9c2f04ddab7a1dc379bdb5f2537f60616f76c0e1bf00d1eb90a9",
+      "save.png": "ab163d7909199e9828392bf2ad932bcbc4d3f5c25044b4dcfc3fd1131561b73e",
+      "sell.png": "c1787153d68ed41a073b5396afe8a75bcd5dd489b068f5f1f6dc23d18ed8c500",
+      "worker.png": "81e36070311115394012e3226dce33083a27befd54ad4d447f6ab0c421ba2f39"
+    },
+    "settlement": "Stonecross",
+    "historicalBuild": "20261225-v156249439"
+  },
+  {
+    "id": "r3:stonemason:mountain:small:2",
+    "version": "489afb9c863e55ccb789d7658c5a498b6369b3f9e190585c3c92717fe99e5e68",
+    "producerId": "r3a:stonemason:mountain:small:2",
+    "owner": "Business Lane 05",
+    "worker": "civ:surface-v1:1417612859:7:5:mountain-stonemason-small-2:stonemason",
+    "role": "stonemason",
+    "classification": "town",
+    "site": "civ:surface-v1:1417612859:7:5",
+    "origin": [
+      5856,
+      18,
+      4072
+    ],
+    "settingsSave": true,
+    "originStopped": true,
+    "coldRestored": true,
+    "duty": [
+      "carry-stone-to-carving-block",
+      "attend-carving-block",
+      "return-to-stone-crate",
+      "prepare-stone-grit"
+    ],
+    "paid": [
+      [
+        "buy",
+        1,
+        120
+      ],
+      [
+        "sell",
+        1,
+        80
+      ]
+    ],
+    "restock": [
+      {
+        "kind": "adventure-merchant-restock",
+        "merchantId": "r3:stonemason:mountain:small:2",
+        "itemId": "artifice:material:stone-grit",
+        "cycle": 1,
+        "quantity": 3,
+        "recipeId": "artifice:recipe:stone-grit",
+        "consumed": [
+          {
+            "itemId": "artifice:material:flint-shard",
+            "quantity": 1
+          }
+        ]
+      }
+    ],
+    "station": [
+      5862.5,
+      19.5,
+      4101.5
+    ],
+    "publicCell": [
+      5862,
+      19.5,
+      4102
+    ],
+    "route": {
+      "route": [
+        [
+          5883.5,
+          19.5,
+          4101.5
+        ],
+        [
+          5882.5,
+          19.5,
+          4101.5
+        ],
+        [
+          5881.5,
+          19.5,
+          4101.5
+        ],
+        [
+          5880.5,
+          19.5,
+          4101.5
+        ],
+        [
+          5879.5,
+          19.5,
+          4101.5
+        ],
+        [
+          5878.5,
+          19.5,
+          4101.5
+        ],
+        [
+          5877.5,
+          19.5,
+          4101.5
+        ],
+        [
+          5876.5,
+          19.5,
+          4101.5
+        ],
+        [
+          5875.5,
+          19.5,
+          4101.5
+        ],
+        [
+          5874.5,
+          19.5,
+          4101.5
+        ],
+        [
+          5873.5,
+          19.5,
+          4101.5
+        ],
+        [
+          5872.5,
+          19.5,
+          4101.5
+        ],
+        [
+          5871.5,
+          19.5,
+          4101.5
+        ],
+        [
+          5870.5,
+          19.5,
+          4101.5
+        ],
+        [
+          5869.5,
+          19.5,
+          4101.5
+        ],
+        [
+          5868.5,
+          19.5,
+          4101.5
+        ],
+        [
+          5867.5,
+          19.5,
+          4101.5
+        ],
+        [
+          5866.5,
+          19.5,
+          4101.5
+        ],
+        [
+          5865.5,
+          19.5,
+          4101.5
+        ],
+        [
+          5864.5,
+          19.5,
+          4101.5
+        ],
+        [
+          5863.5,
+          19.5,
+          4101.5
+        ],
+        [
+          5862.5,
+          19.5,
+          4101.5
+        ]
+      ],
+      "publicCell": [
+        5862,
+        19.5,
+        4102
+      ]
+    },
+    "fixtures": [
+      {
+        "name": "rough-cut stone storage crate",
+        "position": [
+          28,
+          2,
+          29
+        ],
+        "assetRef": "pack4:057",
+        "active": false
+      },
+      {
+        "name": "cold stone carving block",
+        "position": [
+          5,
+          2,
+          29
+        ],
+        "assetRef": "pack1:007",
+        "active": false
+      }
+    ],
+    "ledgerSha256": "ca7ba2c1001490e90cc0c94ee8d73f9d7ce3be4a08d05a3fb53f51fe6819ed72",
+    "workdaySha256": "4e8e90b06fbc27bee6cb30db13545db16d1da6f7ef5b103255e60824da5dc046",
+    "coldAuditSha256": "790954deddb0709cd3e400e786eef1cb7aa6fe360abe1e7fa9dd7324641d3c13",
+    "runnerSha256": "5e10a9ea7d87e5594713bc3e3daa3e8b0747f0f9b1b3ba0d859a2aefba2b8d95",
+    "separateOfflineProof": false,
+    "source": {
+      "path": "src/building-pool/roadmap-3a/m3-craft-second-variants.mjs",
+      "blob": "1843380e6599b4c635d027f088f6726f0cdbe657"
+    },
+    "payloadSha256": "489afb9c863e55ccb789d7658c5a498b6369b3f9e190585c3c92717fe99e5e68",
+    "contractSha256": "0c5966abf260a0e706da2b00c15011f2e08b29367386831549da0cdb7a3f832a",
+    "historicalOnlyGameplay": true,
+    "ordinarySitesVerified": 1,
+    "admitted": false,
+    "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/business-05-stonemasons/proofs/r3-stonemason-mountain-small-2/job-ready-receipt.json",
+    "receiptSha256": "eed1b90b6c3fd65f490c951ec70cc2a4a285bca42ff5da8da7851883d2d1dd24",
+    "reportSha256": "0bb155ef785b6fa3851f107280e1ee5367fd73b57d3f71c15d94202809732616",
+    "nativePairSha256": "b3616ffacffbf99442c65ca84766bb58c2a3b3068b9730215eff9de27b156f69",
+    "manifestSha256": "c3d108520ab1d0d219f51990c87c480e84707dbea41fd061e8347120d6ab10cf",
+    "nativeReportSha256": "8aed51eb700f5a1caf12c993ec020de097d64e2b160c6c8f9586d70018f24bfc",
+    "screenshots": {
+      "buy.png": "f50c2c37a5c1e3ed3f3478d396a6570fb21361c0feb207a53df72a974b97545b",
+      "cold-worker.png": "c0e062f02bfc3e07279d285f020aed37eb0ce80a4d107f3ec439a84b84abe083",
+      "front.png": "09e10e04b47943f6d5290afb8930d31968793442ec03ab3a25acdc37c9e50edd",
+      "save.png": "2c55ef5a9ed4de5ecaef5d3929340b681e37ae1e5028840054cc07246afbf12c",
+      "sell.png": "3a32ec6d899aa137a4313a6fd9ec48ec03f5447ce4c02a014013a2c8f7a02b1e",
+      "worker.png": "a4e5e1f6aac24c8da48d4495efb0ae49c297ce3b78f14d57eed12a27d1eb1414"
+    },
+    "settlement": "Stonecross",
+    "historicalBuild": "20261225-v156249419"
+  },
+  {
+    "id": "r3:stonemason:snow:large:2",
+    "version": "14026f119345b63e094a39c6c30c65574b395c534c8db42ff6469c2562275490",
+    "producerId": "r3a:stonemason:snow:large:2",
+    "owner": "Business Lane 05",
+    "worker": "civ:surface-v1:2131249359:8:5:snow-stonemason-large-2:stonemason",
+    "role": "stonemason",
+    "classification": "town",
+    "site": "civ:surface-v1:2131249359:8:5",
+    "origin": [
+      6471,
+      10,
+      4189
+    ],
+    "settingsSave": true,
+    "originStopped": true,
+    "coldRestored": true,
+    "duty": [
+      "carry-stone-to-carving-block",
+      "attend-carving-block"
+    ],
+    "paid": [
+      [
+        "buy",
+        1,
+        120
+      ],
+      [
+        "sell",
+        1,
+        80
+      ]
+    ],
+    "restock": [
+      {
+        "kind": "adventure-merchant-restock",
+        "merchantId": "r3:stonemason:snow:large:2",
+        "itemId": "artifice:material:stone-grit",
+        "cycle": 1,
+        "quantity": 3,
+        "recipeId": "artifice:recipe:stone-grit",
+        "consumed": [
+          {
+            "itemId": "artifice:material:flint-shard",
+            "quantity": 1
+          }
+        ]
+      }
+    ],
+    "station": [
+      6476.5,
+      11.5,
+      4231.5
+    ],
+    "publicCell": [
+      6476,
+      11.5,
+      4232
+    ],
+    "route": {
+      "route": [
+        [
+          6513.5,
+          11.5,
+          4231.5
+        ],
+        [
+          6512.5,
+          11.5,
+          4231.5
+        ],
+        [
+          6511.5,
+          11.5,
+          4231.5
+        ],
+        [
+          6510.5,
+          11.5,
+          4231.5
+        ],
+        [
+          6509.5,
+          11.5,
+          4231.5
+        ],
+        [
+          6508.5,
+          11.5,
+          4231.5
+        ],
+        [
+          6507.5,
+          11.5,
+          4231.5
+        ],
+        [
+          6506.5,
+          11.5,
+          4231.5
+        ],
+        [
+          6505.5,
+          11.5,
+          4231.5
+        ],
+        [
+          6504.5,
+          11.5,
+          4231.5
+        ],
+        [
+          6503.5,
+          11.5,
+          4231.5
+        ],
+        [
+          6502.5,
+          11.5,
+          4231.5
+        ],
+        [
+          6501.5,
+          11.5,
+          4231.5
+        ],
+        [
+          6500.5,
+          11.5,
+          4231.5
+        ],
+        [
+          6499.5,
+          11.5,
+          4231.5
+        ],
+        [
+          6498.5,
+          11.5,
+          4231.5
+        ],
+        [
+          6497.5,
+          11.5,
+          4231.5
+        ],
+        [
+          6496.5,
+          11.5,
+          4231.5
+        ],
+        [
+          6495.5,
+          11.5,
+          4231.5
+        ],
+        [
+          6494.5,
+          11.5,
+          4231.5
+        ],
+        [
+          6493.5,
+          11.5,
+          4231.5
+        ],
+        [
+          6492.5,
+          11.5,
+          4231.5
+        ],
+        [
+          6491.5,
+          11.5,
+          4231.5
+        ],
+        [
+          6490.5,
+          11.5,
+          4231.5
+        ],
+        [
+          6489.5,
+          11.5,
+          4231.5
+        ],
+        [
+          6488.5,
+          11.5,
+          4231.5
+        ],
+        [
+          6487.5,
+          11.5,
+          4231.5
+        ],
+        [
+          6486.5,
+          11.5,
+          4231.5
+        ],
+        [
+          6485.5,
+          11.5,
+          4231.5
+        ],
+        [
+          6484.5,
+          11.5,
+          4231.5
+        ],
+        [
+          6483.5,
+          11.5,
+          4231.5
+        ],
+        [
+          6482.5,
+          11.5,
+          4231.5
+        ],
+        [
+          6481.5,
+          11.5,
+          4231.5
+        ],
+        [
+          6480.5,
+          11.5,
+          4231.5
+        ],
+        [
+          6479.5,
+          11.5,
+          4231.5
+        ],
+        [
+          6478.5,
+          11.5,
+          4231.5
+        ],
+        [
+          6477.5,
+          11.5,
+          4231.5
+        ],
+        [
+          6476.5,
+          11.5,
+          4231.5
+        ]
+      ],
+      "publicCell": [
+        6476,
+        11.5,
+        4232
+      ]
+    },
+    "fixtures": [
+      {
+        "name": "rough-cut stone storage crate",
+        "position": [
+          42,
+          2,
+          43
+        ],
+        "assetRef": "pack4:057",
+        "active": false
+      },
+      {
+        "name": "cold stone carving block",
+        "position": [
+          5,
+          2,
+          41
+        ],
+        "assetRef": "pack1:007",
+        "active": false
+      }
+    ],
+    "ledgerSha256": "40704482de6efd43e7055f386cdd29a6b74780b821dd968f05204ab2d5fe810f",
+    "workdaySha256": "c3fd092ebc20546c84b6383b58b21c8850055d625ff69102c0c2612be890e0a7",
+    "coldAuditSha256": "fea14fbb40b30b0c78677c9db73fcca61b1af33269cc8c892ed70d2bac62a072",
+    "runnerSha256": "3d4cb96466b0c2fa43dc2cdef8236d1ae1459c76b8c941d9f97517ced4278fec",
+    "separateOfflineProof": false,
+    "source": {
+      "path": "src/building-pool/roadmap-3a/m3-craft-second-variants.mjs",
+      "blob": "1843380e6599b4c635d027f088f6726f0cdbe657"
+    },
+    "payloadSha256": "14026f119345b63e094a39c6c30c65574b395c534c8db42ff6469c2562275490",
+    "contractSha256": "1f5923d2a03fa1b7072d76f251a971941603456dd6ec64855f340edc1b680a8e",
+    "historicalOnlyGameplay": true,
+    "ordinarySitesVerified": 1,
+    "admitted": false,
+    "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/business-05-stonemasons/proofs/r3-stonemason-snow-large-2/job-ready-receipt.json",
+    "receiptSha256": "a61b4c206fcab2cae9ef40e05484c509eaf95a670c986ccdc9aa57c0b77996eb",
+    "reportSha256": "0669a30d36f6a935c06981334f2dc2abddfb015ff990357615ca1776950c11e4",
+    "nativePairSha256": "4535dc293a49dd517458de1b87546ada6ce692a56730662e3dd907887b5a3a6a",
+    "manifestSha256": "1b0a18b891e7882122193e217425bf165a18fb99bae091500b3c266684ccaeef",
+    "nativeReportSha256": "7bafcfb29b79ea30a2faf9286ae5130bf76d783acd89fced9f0e5c8c0be74dc1",
+    "screenshots": {
+      "buy.png": "bc3a9532c3b4a1d7f9e1a44119fb64f03bcc26ef0e7ef9384c588f4c34608189",
+      "cold-worker.png": "b1193e38d12d91cd1067401d051644b1d3aadac54aafbf866222971d885f1aa3",
+      "front.png": "831eabc2e7aea7411b77225bb0789b5af4acc7a25527f7bca1eb28b702466dc4",
+      "save.png": "2bda10341de7d1b6b710e6be4c212ffdefec1e71777b3231b86f56d071d0909c",
+      "sell.png": "a956832c114abeb620f3d41c1e2ad812eb37e39d8bf1d5d779cc8aad731f61fa",
+      "worker.png": "0d07d36b1cac9c55beb05fd553c3cf5c066b332b878051901956393feed1d128"
+    },
+    "settlement": "Wintercross",
+    "historicalBuild": "20261225-v156249439"
+  },
+  {
+    "id": "r3:stonemason:snow:small:4",
+    "version": "91125dd4e62eb319f11cc92616f77c1205eb131b0db216098c8bf8a8617292e8",
+    "producerId": "r3a:stonemason:snow:small:4",
+    "owner": "Business Lane 05",
+    "worker": "civ:surface-v1:2131249359:8:5:snow-stonemason-small-4:stonemason",
+    "role": "stonemason",
+    "classification": "town",
+    "site": "civ:surface-v1:2131249359:8:5",
+    "origin": [
+      6476,
+      10,
+      4199
+    ],
+    "settingsSave": true,
+    "originStopped": true,
+    "coldRestored": true,
+    "duty": [
+      "carry-stone-to-carving-block",
+      "attend-carving-block",
+      "return-to-stone-crate",
+      "prepare-stone-grit"
+    ],
+    "paid": [
+      [
+        "buy",
+        1,
+        120
+      ],
+      [
+        "sell",
+        1,
+        80
+      ]
+    ],
+    "restock": [
+      {
+        "kind": "adventure-merchant-restock",
+        "merchantId": "r3:stonemason:snow:small:4",
+        "itemId": "artifice:material:stone-grit",
+        "cycle": 1,
+        "quantity": 3,
+        "recipeId": "artifice:recipe:stone-grit",
+        "consumed": [
+          {
+            "itemId": "artifice:material:flint-shard",
+            "quantity": 1
+          }
+        ]
+      }
+    ],
+    "station": [
+      6507.5,
+      11.5,
+      4212.5
+    ],
+    "publicCell": [
+      6508,
+      11.5,
+      4212
+    ],
+    "route": {
+      "route": [
+        [
+          6482.5,
+          11.5,
+          4214.5
+        ],
+        [
+          6482.5,
+          11.5,
+          4215.5
+        ],
+        [
+          6482.5,
+          11.5,
+          4216.5
+        ],
+        [
+          6482.5,
+          11.5,
+          4217.5
+        ],
+        [
+          6482.5,
+          11.5,
+          4218.5
+        ],
+        [
+          6483.5,
+          11.5,
+          4218.5
+        ],
+        [
+          6484.5,
+          11.5,
+          4218.5
+        ],
+        [
+          6485.5,
+          11.5,
+          4218.5
+        ],
+        [
+          6486.5,
+          11.5,
+          4218.5
+        ],
+        [
+          6487.5,
+          11.5,
+          4218.5
+        ],
+        [
+          6488.5,
+          11.5,
+          4218.5
+        ],
+        [
+          6489.5,
+          11.5,
+          4218.5
+        ],
+        [
+          6490.5,
+          11.5,
+          4218.5
+        ],
+        [
+          6491.5,
+          11.5,
+          4218.5
+        ],
+        [
+          6492.5,
+          11.5,
+          4218.5
+        ],
+        [
+          6493.5,
+          11.5,
+          4218.5
+        ],
+        [
+          6494.5,
+          11.5,
+          4218.5
+        ],
+        [
+          6495.5,
+          11.5,
+          4218.5
+        ],
+        [
+          6496.5,
+          11.5,
+          4218.5
+        ],
+        [
+          6497.5,
+          11.5,
+          4218.5
+        ],
+        [
+          6498.5,
+          11.5,
+          4218.5
+        ],
+        [
+          6499.5,
+          11.5,
+          4218.5
+        ],
+        [
+          6500.5,
+          11.5,
+          4218.5
+        ],
+        [
+          6501.5,
+          11.5,
+          4218.5
+        ],
+        [
+          6502.5,
+          11.5,
+          4218.5
+        ],
+        [
+          6502.5,
+          11.5,
+          4217.5
+        ],
+        [
+          6502.5,
+          11.5,
+          4216.5
+        ],
+        [
+          6502.5,
+          11.5,
+          4215.5
+        ],
+        [
+          6502.5,
+          11.5,
+          4214.5
+        ],
+        [
+          6502.5,
+          11.5,
+          4213.5
+        ],
+        [
+          6502.5,
+          11.5,
+          4212.5
+        ],
+        [
+          6503.5,
+          11.5,
+          4212.5
+        ],
+        [
+          6504.5,
+          11.5,
+          4212.5
+        ],
+        [
+          6505.5,
+          11.5,
+          4212.5
+        ],
+        [
+          6506.5,
+          11.5,
+          4212.5
+        ],
+        [
+          6507.5,
+          11.5,
+          4212.5
+        ]
+      ],
+      "publicCell": [
+        6508,
+        11.5,
+        4212
+      ]
+    },
+    "fixtures": [
+      {
+        "name": "nonoperative rough stone crate",
+        "position": [
+          5,
+          2,
+          15
+        ],
+        "assetRef": "pack4:057",
+        "active": false
+      },
+      {
+        "name": "unpowered measured-ashlar table",
+        "position": [
+          31,
+          2,
+          14
+        ],
+        "assetRef": "pack1:007",
+        "active": false
+      }
+    ],
+    "ledgerSha256": "80fdc812ad90b357a47b35fb2ee36724f6fbfbed1cbd36b859682c1075369046",
+    "workdaySha256": "ed8648024a0802fc02ac4addba16a1e4ff6b1de04d6a3bf7e8f5b626e5863d8e",
+    "coldAuditSha256": "9ab642494a1f1f14b41605f0b550d985624e23f32e934072ae00ccc3b78b724b",
+    "runnerSha256": "3d4cb96466b0c2fa43dc2cdef8236d1ae1459c76b8c941d9f97517ced4278fec",
+    "separateOfflineProof": false,
+    "source": {
+      "path": "src/building-pool/roadmap-3a/m3-craft-fourth-variants.mjs",
+      "blob": "31baf35160e58ff954046bcac6bfa62066e62489"
+    },
+    "payloadSha256": "91125dd4e62eb319f11cc92616f77c1205eb131b0db216098c8bf8a8617292e8",
+    "contractSha256": "f169a289fb02f6af73c3ded9b7e22576468b3ebedcf323bdde43e2465e1492e7",
+    "historicalOnlyGameplay": true,
+    "ordinarySitesVerified": 1,
+    "admitted": false,
+    "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/business-05-stonemasons/proofs/r3-stonemason-snow-small-4/job-ready-receipt.json",
+    "receiptSha256": "599017d611827d372951ff52bde847c0ea85fa58a7c1458c6d65ee47e0108eed",
+    "reportSha256": "72340416ac6a6c8686dedf5306da275276e2dc0c513dc96e32f09bb063f725dd",
+    "nativePairSha256": "887067870e394281c25a85a4e894a81662ea38c178c0354d4f452d4f6cb65628",
+    "manifestSha256": "8a76c817c23c16b4457bd2884d2504898983fd00a479e0b9f781e4f07a286f2e",
+    "nativeReportSha256": "aa4e8032ecd9bd42ccc866e42d7e17cc03062655c5cdcdbb51655d941f62412c",
+    "screenshots": {
+      "buy.png": "61f411154c5886395821f3921d0574ef58a6603ed2596b1e24f34d8362d2a76c",
+      "cold-worker.png": "acbc2decb2c13870a9d639fff73566b6734506cdcadfe5853e41bba7731ea99b",
+      "front.png": "331a92c731226ad06a62a8e3333ffe662e1923ba85b948a95017431d9b012df4",
+      "save.png": "b719997906d2da72f523001dfc5e5f3c6cc4675b128be01b93eacf690a3f5e11",
+      "sell.png": "87fd918079eb1b873a8d5d5828518a271a71a1e7e80f7e50d7b9c876a0d4fbd2",
+      "worker.png": "37898254213fec79ce3560e2ff777090da83f656ba34ca11db4d1afd76a3fab9"
+    },
+    "settlement": "Wintercross",
+    "historicalBuild": "20261225-v156249429"
+  },
+  {
+    "id": "r3:stonemason:temperate:large:4",
+    "version": "0f390980aa762f814ad51765aac3075ada110fc371c7c7ae86f6c3f9a5e09c61",
+    "producerId": "r3a:stonemason:temperate:large:4",
+    "owner": "Business Lane 05",
+    "worker": "civ:surface-v1:2131249359:-1:4:temperate-stonemason-large-4:stonemason",
+    "role": "stonemason",
+    "classification": "town",
+    "site": "civ:surface-v1:2131249359:-1:4",
+    "origin": [
+      -306,
+      9,
+      3420
+    ],
+    "settingsSave": true,
+    "originStopped": true,
+    "coldRestored": true,
+    "duty": [
+      "carry-stone-to-carving-block",
+      "attend-carving-block",
+      "return-to-stone-crate",
+      "prepare-stone-grit"
+    ],
+    "paid": [
+      [
+        "buy",
+        1,
+        120
+      ],
+      [
+        "sell",
+        1,
+        80
+      ]
+    ],
+    "restock": [
+      {
+        "kind": "adventure-merchant-restock",
+        "merchantId": "r3:stonemason:temperate:large:4",
+        "itemId": "artifice:material:stone-grit",
+        "cycle": 1,
+        "quantity": 3,
+        "recipeId": "artifice:recipe:stone-grit",
+        "consumed": [
+          {
+            "itemId": "artifice:material:flint-shard",
+            "quantity": 1
+          }
+        ]
+      }
+    ],
+    "station": [
+      -263.5,
+      10.5,
+      3435.5
+    ],
+    "publicCell": [
+      -265,
+      10.5,
+      3435
+    ],
+    "route": {
+      "route": [
+        [
+          -302.5,
+          10.5,
+          3437.5
+        ],
+        [
+          -302.5,
+          10.5,
+          3436.5
+        ],
+        [
+          -302.5,
+          10.5,
+          3435.5
+        ],
+        [
+          -302.5,
+          10.5,
+          3434.5
+        ],
+        [
+          -302.5,
+          10.5,
+          3433.5
+        ],
+        [
+          -302.5,
+          10.5,
+          3432.5
+        ],
+        [
+          -302.5,
+          10.5,
+          3431.5
+        ],
+        [
+          -302.5,
+          10.5,
+          3430.5
+        ],
+        [
+          -301.5,
+          10.5,
+          3430.5
+        ],
+        [
+          -300.5,
+          10.5,
+          3430.5
+        ],
+        [
+          -299.5,
+          10.5,
+          3430.5
+        ],
+        [
+          -298.5,
+          10.5,
+          3430.5
+        ],
+        [
+          -297.5,
+          10.5,
+          3430.5
+        ],
+        [
+          -296.5,
+          10.5,
+          3430.5
+        ],
+        [
+          -295.5,
+          10.5,
+          3430.5
+        ],
+        [
+          -294.5,
+          10.5,
+          3430.5
+        ],
+        [
+          -293.5,
+          10.5,
+          3430.5
+        ],
+        [
+          -292.5,
+          10.5,
+          3430.5
+        ],
+        [
+          -291.5,
+          10.5,
+          3430.5
+        ],
+        [
+          -290.5,
+          10.5,
+          3430.5
+        ],
+        [
+          -289.5,
+          10.5,
+          3430.5
+        ],
+        [
+          -288.5,
+          10.5,
+          3430.5
+        ],
+        [
+          -287.5,
+          10.5,
+          3430.5
+        ],
+        [
+          -286.5,
+          10.5,
+          3430.5
+        ],
+        [
+          -285.5,
+          10.5,
+          3430.5
+        ],
+        [
+          -284.5,
+          10.5,
+          3430.5
+        ],
+        [
+          -283.5,
+          10.5,
+          3430.5
+        ],
+        [
+          -282.5,
+          10.5,
+          3430.5
+        ],
+        [
+          -281.5,
+          10.5,
+          3430.5
+        ],
+        [
+          -280.5,
+          10.5,
+          3430.5
+        ],
+        [
+          -279.5,
+          10.5,
+          3430.5
+        ],
+        [
+          -278.5,
+          10.5,
+          3430.5
+        ],
+        [
+          -277.5,
+          10.5,
+          3430.5
+        ],
+        [
+          -276.5,
+          10.5,
+          3430.5
+        ],
+        [
+          -275.5,
+          10.5,
+          3430.5
+        ],
+        [
+          -274.5,
+          10.5,
+          3430.5
+        ],
+        [
+          -273.5,
+          10.5,
+          3430.5
+        ],
+        [
+          -272.5,
+          10.5,
+          3430.5
+        ],
+        [
+          -271.5,
+          10.5,
+          3430.5
+        ],
+        [
+          -270.5,
+          10.5,
+          3430.5
+        ],
+        [
+          -269.5,
+          10.5,
+          3430.5
+        ],
+        [
+          -268.5,
+          10.5,
+          3430.5
+        ],
+        [
+          -267.5,
+          10.5,
+          3430.5
+        ],
+        [
+          -266.5,
+          10.5,
+          3430.5
+        ],
+        [
+          -265.5,
+          10.5,
+          3430.5
+        ],
+        [
+          -264.5,
+          10.5,
+          3430.5
+        ],
+        [
+          -263.5,
+          10.5,
+          3430.5
+        ],
+        [
+          -263.5,
+          10.5,
+          3431.5
+        ],
+        [
+          -263.5,
+          10.5,
+          3432.5
+        ],
+        [
+          -263.5,
+          10.5,
+          3433.5
+        ],
+        [
+          -263.5,
+          10.5,
+          3434.5
+        ],
+        [
+          -263.5,
+          10.5,
+          3435.5
+        ]
+      ],
+      "publicCell": [
+        -265,
+        10.5,
+        3435
+      ]
+    },
+    "fixtures": [
+      {
+        "name": "nonoperative rough stone crate",
+        "position": [
+          4,
+          2,
+          17
+        ],
+        "assetRef": "pack4:057",
+        "active": false
+      },
+      {
+        "name": "unpowered measured-ashlar table",
+        "position": [
+          42,
+          2,
+          16
+        ],
+        "assetRef": "pack1:007",
+        "active": false
+      }
+    ],
+    "ledgerSha256": "c27a8e7002de6ae357f8f8d2c3a4a298275ed542a0fce4441d52565f459fcbda",
+    "workdaySha256": "3515243bce4e3e3911a6a8fcc606a7fb2e6d36cf376be3c31acbdc812ec2f479",
+    "coldAuditSha256": "e9cc643041f24c512a44aa4613cfc014d3ccd060b36ba0ea72e9b1373a49e3ac",
+    "runnerSha256": "5474d7fc9d27170ee0838ca7531cf799038fab3bd3d3171815e76bdb7cf9fd88",
+    "separateOfflineProof": false,
+    "source": {
+      "path": "src/building-pool/roadmap-3a/m3-craft-fourth-variants.mjs",
+      "blob": "31baf35160e58ff954046bcac6bfa62066e62489"
+    },
+    "payloadSha256": "0f390980aa762f814ad51765aac3075ada110fc371c7c7ae86f6c3f9a5e09c61",
+    "contractSha256": "ccd5ca9c4eeda065d383ebac2d23337c851a2f9cd2aa2ea3397d92db7042d811",
+    "historicalOnlyGameplay": true,
+    "ordinarySitesVerified": 1,
+    "admitted": false,
+    "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/business-05-stonemasons/proofs/r3-stonemason-temperate-large-4/job-ready-receipt.json",
+    "receiptSha256": "93e5b3395dbdf75abf1d906f509fc55bd1c9dd7a25ced96b0b0ce70e1336a78d",
+    "reportSha256": "4e8fb3fa652085a9dbab1eb6e634c7f401d363af0777d3b3d4bccd69a63ad4a1",
+    "nativePairSha256": "d3c7fc2755c4d4d11ffc9d58d6123eb427dbe534f3d2605be83b7454df26ed09",
+    "manifestSha256": "1b0a18b891e7882122193e217425bf165a18fb99bae091500b3c266684ccaeef",
+    "nativeReportSha256": "2ebf87256b544e2da2b75d6985c4457c41ca68c3578eb3bcbf6471cbbfe46477",
+    "screenshots": {
+      "buy.png": "9f5907a6889a3d8c0033047bd7ec91ec09704275248bf16721e9fe6341040d10",
+      "cold-worker.png": "e18b96a768525bfe01c6a17934253ea2339656d2200b5f5d92627bb8a27f44f5",
+      "front.png": "b0bb66f7960d56167ca0a2880e0b38e7f03b53a93b892d029f53b43f3a49424a",
+      "save.png": "6147b9b05eec98bc64e0971f8df4181bb55e1e98e36530c48244cbd49af8ef0e",
+      "sell.png": "d1139c13f881014c60291d12a91c5c14bbbc4f07e29a33a809bc53ac0a338a55",
+      "worker.png": "8ed9bbfadaf8089f6484cecd06cf69b00d87619b956f4f15bf5a158a67e4e024"
+    },
+    "settlement": "Cloverway",
+    "historicalBuild": "20261225-v156249439"
+  },
+  {
+    "id": "r3:stonemason:temperate:small:2",
+    "version": "7e8d082adc7da1107d64bea31d404300300e8303b68a3978db52cff5de7b3896",
+    "producerId": "r3a:stonemason:temperate:small:2",
+    "owner": "Business Lane 05",
+    "worker": "civ:surface-v1:2131249359:-1:4:temperate-stonemason-small-2:stonemason",
+    "role": "stonemason",
+    "classification": "town",
+    "site": "civ:surface-v1:2131249359:-1:4",
+    "origin": [
+      -300,
+      9,
+      3434
+    ],
+    "settingsSave": true,
+    "originStopped": true,
+    "coldRestored": true,
+    "duty": [
+      "attend-carving-block",
+      "return-to-stone-crate",
+      "prepare-stone-grit",
+      "carry-stone-to-carving-block"
+    ],
+    "paid": [
+      [
+        "buy",
+        1,
+        120
+      ],
+      [
+        "sell",
+        1,
+        80
+      ]
+    ],
+    "restock": [
+      {
+        "kind": "adventure-merchant-restock",
+        "merchantId": "r3:stonemason:temperate:small:2",
+        "itemId": "artifice:material:stone-grit",
+        "cycle": 1,
+        "quantity": 3,
+        "recipeId": "artifice:recipe:stone-grit",
+        "consumed": [
+          {
+            "itemId": "artifice:material:flint-shard",
+            "quantity": 1
+          }
+        ]
+      }
+    ],
+    "station": [
+      -293.5,
+      10.5,
+      3458.5
+    ],
+    "publicCell": [
+      -294,
+      10.5,
+      3459
+    ],
+    "route": {
+      "route": [
+        [
+          -276.5,
+          10.5,
+          3460.5
+        ],
+        [
+          -276.5,
+          10.5,
+          3459.5
+        ],
+        [
+          -276.5,
+          10.5,
+          3458.5
+        ],
+        [
+          -277.5,
+          10.5,
+          3458.5
+        ],
+        [
+          -278.5,
+          10.5,
+          3458.5
+        ],
+        [
+          -279.5,
+          10.5,
+          3458.5
+        ],
+        [
+          -280.5,
+          10.5,
+          3458.5
+        ],
+        [
+          -281.5,
+          10.5,
+          3458.5
+        ],
+        [
+          -282.5,
+          10.5,
+          3458.5
+        ],
+        [
+          -283.5,
+          10.5,
+          3458.5
+        ],
+        [
+          -284.5,
+          10.5,
+          3458.5
+        ],
+        [
+          -285.5,
+          10.5,
+          3458.5
+        ],
+        [
+          -286.5,
+          10.5,
+          3458.5
+        ],
+        [
+          -287.5,
+          10.5,
+          3458.5
+        ],
+        [
+          -288.5,
+          10.5,
+          3458.5
+        ],
+        [
+          -289.5,
+          10.5,
+          3458.5
+        ],
+        [
+          -290.5,
+          10.5,
+          3458.5
+        ],
+        [
+          -291.5,
+          10.5,
+          3458.5
+        ],
+        [
+          -292.5,
+          10.5,
+          3458.5
+        ],
+        [
+          -293.5,
+          10.5,
+          3458.5
+        ]
+      ],
+      "publicCell": [
+        -294,
+        10.5,
+        3459
+      ]
+    },
+    "fixtures": [
+      {
+        "name": "rough-cut stone storage crate",
+        "position": [
+          24,
+          2,
+          26
+        ],
+        "assetRef": "pack4:057",
+        "active": false
+      },
+      {
+        "name": "cold stone carving block",
+        "position": [
+          5,
+          2,
+          24
+        ],
+        "assetRef": "pack1:007",
+        "active": false
+      }
+    ],
+    "ledgerSha256": "8451209b89463e9ac5da43c3779164d7bce68bce0a978541f76a4197fc97f845",
+    "workdaySha256": "be42ef63ae510f63d188097c981a8cfec8a31c3fb69954aca863faab58554ae3",
+    "coldAuditSha256": "0b0bd1e2d0c2486427fd60b189630dee3ce52d8a55c587aab2358cd35143d064",
+    "runnerSha256": "2391e0027a925565572ccdd10a5a9c91558d3e5bb6232548de3e7f2fea1b41cc",
+    "separateOfflineProof": false,
+    "source": {
+      "path": "src/building-pool/roadmap-3a/m3-craft-second-variants.mjs",
+      "blob": "1843380e6599b4c635d027f088f6726f0cdbe657"
+    },
+    "payloadSha256": "7e8d082adc7da1107d64bea31d404300300e8303b68a3978db52cff5de7b3896",
+    "contractSha256": "730aa5de83b7a25cf44202a3f15ecac33446e2969bdc1c3c5d02bc20404e6dcb",
+    "historicalOnlyGameplay": true,
+    "ordinarySitesVerified": 1,
+    "admitted": false,
+    "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/business-05-stonemasons/proofs/r3-stonemason-temperate-small-2/job-ready-receipt.json",
+    "receiptSha256": "5b0086d929806a2231ad602f5ff080396c1be3b82601158831f7e092d71f731d",
+    "reportSha256": "750fc006b4ebfa6312354655a9b677747029450b51f49825f67778ad55a75c3c",
+    "nativePairSha256": "bf6d8798565327368d1f4789fa2b8bdfaf74afd1e5839ce21090618f5787de7d",
+    "manifestSha256": "1235d4f2a4a9328f661443cd58b010e8ed8d7929ef4c35cf3acc399291146bda",
+    "nativeReportSha256": "f9d0c1c7a1f1d6c6b471bdabfebdbf1c88a4399d41ce9de57169b09337a73259",
+    "screenshots": {
+      "buy.png": "2338ae742854660d00dcd4cedf77e000972ca46995349425a0bbd9ca1265d2a8",
+      "cold-worker.png": "a97c76f8b4b1152d3b762b4202ce591a10aa6e97a32781ad0484f6abaa8dfeab",
+      "front.png": "fef4e81b9eac4bdc059bfe7c2384b239ffd036e6e06c004c7998447080efd510",
+      "save.png": "b17ab4fe953f98cb7916df157b851ba43e8f52f3a711d3d1521547aca67a00fc",
+      "sell.png": "9f0b8e6b21ed8bc0b0cdd048030ea162e80eb730e13845b317a06ade1fca91ef",
+      "worker.png": "65d56a3a454210f7a8779705b4eaae77dbfa495c00e948005605ce2dbe4d0306"
+    },
+    "settlement": "Cloverway",
+    "historicalBuild": "20261225-v156249409"
+  },
+  {
+    "id": "r3a:stonemason:desert:large:1",
+    "version": "8e9d3c9d3d5e82b4b289fa56b85f54ad1a52fae4ec58933ab8eb4d09ca940d0b",
+    "producerId": "r3a:stonemason:desert:large:1",
+    "owner": "Business Lane 05",
+    "worker": "civ:surface-v1:180:3:3:desert-stonemason-large-1:stonemason",
+    "role": "stonemason",
+    "classification": "town",
+    "site": "civ:surface-v1:180:3:3",
+    "origin": [
+      2542,
+      13,
+      2675
+    ],
+    "settingsSave": true,
+    "originStopped": true,
+    "coldRestored": true,
+    "duty": "attend-finishing-bay",
+    "paid": [
+      [
+        "buy",
+        1,
+        120
+      ],
+      [
+        "sell",
+        1,
+        80
+      ]
+    ],
+    "restock": [
+      {
+        "kind": "adventure-merchant-restock",
+        "merchantId": "r3a:stonemason:desert:large:1",
+        "itemId": "artifice:material:stone-grit",
+        "cycle": 1,
+        "quantity": 3,
+        "recipeId": "artifice:recipe:stone-grit",
+        "consumed": [
+          {
+            "itemId": "artifice:material:flint-shard",
+            "quantity": 1
+          }
+        ]
+      }
+    ],
+    "station": [
+      2569.5,
+      15,
+      2699.5
+    ],
+    "publicCell": [
+      2569,
+      15,
+      2700
+    ],
+    "route": {
+      "route": [
+        [
+          2549.5,
+          15,
+          2680.5
+        ],
+        [
+          2550.5,
+          15,
+          2680.5
+        ],
+        [
+          2551.5,
+          15,
+          2680.5
+        ],
+        [
+          2552.5,
+          15,
+          2680.5
+        ],
+        [
+          2553.5,
+          15,
+          2680.5
+        ],
+        [
+          2554.5,
+          15,
+          2680.5
+        ],
+        [
+          2555.5,
+          15,
+          2680.5
+        ],
+        [
+          2556.5,
+          15,
+          2680.5
+        ],
+        [
+          2557.5,
+          15,
+          2680.5
+        ],
+        [
+          2558.5,
+          15,
+          2680.5
+        ],
+        [
+          2558.5,
+          15,
+          2681.5
+        ],
+        [
+          2558.5,
+          15,
+          2682.5
+        ],
+        [
+          2558.5,
+          15,
+          2683.5
+        ],
+        [
+          2558.5,
+          15,
+          2684.5
+        ],
+        [
+          2558.5,
+          15,
+          2685.5
+        ],
+        [
+          2558.5,
+          15,
+          2686.5
+        ],
+        [
+          2558.5,
+          15,
+          2687.5
+        ],
+        [
+          2558.5,
+          15,
+          2688.5
+        ],
+        [
+          2558.5,
+          15,
+          2689.5
+        ],
+        [
+          2558.5,
+          15,
+          2690.5
+        ],
+        [
+          2558.5,
+          15,
+          2691.5
+        ],
+        [
+          2558.5,
+          15,
+          2692.5
+        ],
+        [
+          2558.5,
+          15,
+          2693.5
+        ],
+        [
+          2558.5,
+          15,
+          2694.5
+        ],
+        [
+          2558.5,
+          15,
+          2695.5
+        ],
+        [
+          2558.5,
+          15,
+          2696.5
+        ],
+        [
+          2558.5,
+          15,
+          2697.5
+        ],
+        [
+          2558.5,
+          15,
+          2698.5
+        ],
+        [
+          2558.5,
+          15,
+          2699.5
+        ],
+        [
+          2559.5,
+          15,
+          2699.5
+        ],
+        [
+          2560.5,
+          15,
+          2699.5
+        ],
+        [
+          2561.5,
+          15,
+          2699.5
+        ],
+        [
+          2562.5,
+          15,
+          2699.5
+        ],
+        [
+          2563.5,
+          15,
+          2699.5
+        ],
+        [
+          2564.5,
+          15,
+          2699.5
+        ],
+        [
+          2565.5,
+          15,
+          2699.5
+        ],
+        [
+          2566.5,
+          15,
+          2699.5
+        ],
+        [
+          2567.5,
+          15,
+          2699.5
+        ],
+        [
+          2568.5,
+          15,
+          2699.5
+        ],
+        [
+          2569.5,
+          15,
+          2699.5
+        ]
+      ],
+      "publicCell": [
+        2569,
+        15,
+        2700
+      ]
+    },
+    "fixtures": [
+      {
+        "name": "stone-column-yard non-operating worktable",
+        "position": [
+          6,
+          2,
+          5
+        ],
+        "assetRef": "pack1:007",
+        "unresolvedDependency": "Dry-run theoretical fitting only; gameplay/crafting absent",
+        "active": false
+      },
+      {
+        "name": "colonnaded-cutting-court stock marker",
+        "position": [
+          28,
+          2,
+          24
+        ],
+        "assetRef": "pack1:010",
+        "unresolvedDependency": "Dry-run theoretical fitting only; gameplay/crafting absent",
+        "active": false
+      }
+    ],
+    "ledgerSha256": "1f89c141a5c378af63fcb6260010179a5b33e5db40c14ca1f57bcdd619fd18d4",
+    "workdaySha256": "b3a9f5ffcb49bc72b826a98507ae25432e17619a4a29018d2fd38fe546d6afed",
+    "coldAuditSha256": "a858e00c81174a9e24825e66f0b345cc6fc358902b48f0b4f36d001527f2da68",
+    "runnerSha256": "2391e0027a925565572ccdd10a5a9c91558d3e5bb6232548de3e7f2fea1b41cc",
+    "separateOfflineProof": false,
+    "source": {
+      "path": "src/building-pool/roadmap-3a/m1-regional-workshops.mjs",
+      "blob": "6d2fa5d39483f6f4340269a7ba9d68e56736b3cc"
+    },
+    "payloadSha256": "8e9d3c9d3d5e82b4b289fa56b85f54ad1a52fae4ec58933ab8eb4d09ca940d0b",
+    "contractSha256": "77b004fa10830e2c1f24e4d5b2f8e32b97bf7e9133d31ac6025457cc6fa54bba",
+    "historicalOnlyGameplay": true,
+    "ordinarySitesVerified": 1,
+    "admitted": false,
+    "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/business-05-stonemasons/proofs/r3a-stonemason-desert-large-1/job-ready-receipt.json",
+    "receiptSha256": "70a9e64e011fe17f2d74650d7b9c07ac297b41212f9be84678515d90ecb194ad",
+    "reportSha256": "a8c57f7c125db88edcd5ba7dd98ed4c5cf12764541a7f91639676fc9db6ed9a7",
+    "nativePairSha256": "007bd1932a7d64861cfc28e6ab978bc63a4c47c825540d004f9807230eff7e16",
+    "manifestSha256": "49d0d35be50ce65ad61f1e41e26ac9a4a865d51fbcada5070e145cd9734da2f5",
+    "nativeReportSha256": "98945e351f5d28f37353076b4d3ef197941a40be89bc40824250ef644e52c1c5",
+    "screenshots": {
+      "buy.png": "afa2d7efff82bc403c9d566e48ce8ff9d6e39562757da110d795eda093b06a41",
+      "cold-worker.png": "65135974e3b64886c1b6c196f5615df8f243acdb53e778d5c6aace001256e3cf",
+      "front.png": "22684403d21d3b7829fa374d51d0eb5989d850067db51c997e430c75b7b878f4",
+      "save.png": "ea3399969c5af423e66bb29eb7517955d420fdafce9429bfb6598901560cbd74",
+      "sell.png": "7957576483661bba1b4e4083e5328b6dd526b5b196bf4554528fc99a2208c41b",
+      "worker.png": "c9e334cc1edd8365851b2d4590d799da7613ae77dcee2b3bec6e51e70e52e1e0"
+    },
+    "settlement": "Saffronbridge",
+    "historicalBuild": "20261225-v156249305"
+  },
+  {
+    "id": "r3a:stonemason:desert:large:2",
+    "version": "1d3f756090987573edcc034d94eadf4212b2d7f4f1b5f257ad508a72e6187635",
+    "producerId": "r3a:stonemason:desert:large:2",
+    "owner": "Business Lane 05",
+    "worker": "civ:surface-v1:180:3:3:desert-stonemason-large-2:stonemason",
+    "role": "stonemason",
+    "classification": "town",
+    "site": "civ:surface-v1:180:3:3",
+    "origin": [
+      2537,
+      13,
+      2667
+    ],
+    "settingsSave": true,
+    "originStopped": true,
+    "coldRestored": true,
+    "duty": [
+      "carry-stone-to-carving-block",
+      "attend-carving-block"
+    ],
+    "paid": [
+      [
+        "buy",
+        1,
+        120
+      ],
+      [
+        "sell",
+        1,
+        80
+      ]
+    ],
+    "restock": [
+      {
+        "kind": "adventure-merchant-restock",
+        "merchantId": "r3a:stonemason:desert:large:2",
+        "itemId": "artifice:material:stone-grit",
+        "cycle": 1,
+        "quantity": 3,
+        "recipeId": "artifice:recipe:stone-grit",
+        "consumed": [
+          {
+            "itemId": "artifice:material:flint-shard",
+            "quantity": 1
+          }
+        ]
+      }
+    ],
+    "station": [
+      2542.5,
+      14.5,
+      2708.5
+    ],
+    "publicCell": [
+      2542,
+      14.5,
+      2709
+    ],
+    "route": {
+      "route": [
+        [
+          2578.5,
+          14.5,
+          2708.5
+        ],
+        [
+          2577.5,
+          14.5,
+          2708.5
+        ],
+        [
+          2576.5,
+          14.5,
+          2708.5
+        ],
+        [
+          2575.5,
+          14.5,
+          2708.5
+        ],
+        [
+          2574.5,
+          14.5,
+          2708.5
+        ],
+        [
+          2573.5,
+          14.5,
+          2708.5
+        ],
+        [
+          2572.5,
+          14.5,
+          2708.5
+        ],
+        [
+          2571.5,
+          14.5,
+          2708.5
+        ],
+        [
+          2570.5,
+          14.5,
+          2708.5
+        ],
+        [
+          2569.5,
+          14.5,
+          2708.5
+        ],
+        [
+          2568.5,
+          14.5,
+          2708.5
+        ],
+        [
+          2567.5,
+          14.5,
+          2708.5
+        ],
+        [
+          2566.5,
+          14.5,
+          2708.5
+        ],
+        [
+          2565.5,
+          14.5,
+          2708.5
+        ],
+        [
+          2564.5,
+          14.5,
+          2708.5
+        ],
+        [
+          2563.5,
+          14.5,
+          2708.5
+        ],
+        [
+          2562.5,
+          14.5,
+          2708.5
+        ],
+        [
+          2561.5,
+          14.5,
+          2708.5
+        ],
+        [
+          2560.5,
+          14.5,
+          2708.5
+        ],
+        [
+          2559.5,
+          14.5,
+          2708.5
+        ],
+        [
+          2558.5,
+          14.5,
+          2708.5
+        ],
+        [
+          2557.5,
+          14.5,
+          2708.5
+        ],
+        [
+          2556.5,
+          14.5,
+          2708.5
+        ],
+        [
+          2555.5,
+          14.5,
+          2708.5
+        ],
+        [
+          2554.5,
+          14.5,
+          2708.5
+        ],
+        [
+          2553.5,
+          14.5,
+          2708.5
+        ],
+        [
+          2552.5,
+          14.5,
+          2708.5
+        ],
+        [
+          2551.5,
+          14.5,
+          2708.5
+        ],
+        [
+          2550.5,
+          14.5,
+          2708.5
+        ],
+        [
+          2549.5,
+          14.5,
+          2708.5
+        ],
+        [
+          2548.5,
+          14.5,
+          2708.5
+        ],
+        [
+          2547.5,
+          14.5,
+          2708.5
+        ],
+        [
+          2546.5,
+          14.5,
+          2708.5
+        ],
+        [
+          2545.5,
+          14.5,
+          2708.5
+        ],
+        [
+          2544.5,
+          14.5,
+          2708.5
+        ],
+        [
+          2543.5,
+          14.5,
+          2708.5
+        ],
+        [
+          2542.5,
+          14.5,
+          2708.5
+        ]
+      ],
+      "publicCell": [
+        2542,
+        14.5,
+        2709
+      ]
+    },
+    "fixtures": [
+      {
+        "name": "rough-cut stone storage crate",
+        "position": [
+          41,
+          2,
+          42
+        ],
+        "assetRef": "pack4:057",
+        "active": false
+      },
+      {
+        "name": "cold stone carving block",
+        "position": [
+          5,
+          2,
+          40
+        ],
+        "assetRef": "pack1:007",
+        "active": false
+      }
+    ],
+    "ledgerSha256": "62ff7932c530709be6a994bc0f3c376adfad1b9c92efa28471a6937a359e0943",
+    "workdaySha256": "f713aa1f5cfa9a59bb821c5ed8d4706fea4c7ef4d5cead4fe3634c3074bb52cf",
+    "coldAuditSha256": "e437d1ad9d29cb99c489645c0539a6ced92cd0052dcba7bc9b55e490e09a06fa",
+    "runnerSha256": "3d4cb96466b0c2fa43dc2cdef8236d1ae1459c76b8c941d9f97517ced4278fec",
+    "separateOfflineProof": false,
+    "source": {
+      "path": "src/building-pool/roadmap-3a/m3-craft-second-variants.mjs",
+      "blob": "1843380e6599b4c635d027f088f6726f0cdbe657"
+    },
+    "payloadSha256": "1d3f756090987573edcc034d94eadf4212b2d7f4f1b5f257ad508a72e6187635",
+    "contractSha256": "66abea2aa7e6386e90489bcde7d58253a4816070b698feebf58007c9bf4553b5",
+    "historicalOnlyGameplay": true,
+    "ordinarySitesVerified": 1,
+    "admitted": false,
+    "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/business-05-stonemasons/proofs/r3a-stonemason-desert-large-2/job-ready-receipt.json",
+    "receiptSha256": "7dfbe47b124812f385fc2a0d4ad00b46ebdbe98712c415435435b4e0ff6fbf89",
+    "reportSha256": "bfe937b1d0833425bfd3b69201deb1b9f79678bb9b374d59644c3eedb68d5542",
+    "nativePairSha256": "d32026e7448504dfce8c371dd9c460620356324c3be5943723f80836742f866d",
+    "manifestSha256": "8a76c817c23c16b4457bd2884d2504898983fd00a479e0b9f781e4f07a286f2e",
+    "nativeReportSha256": "b9afcc51673053707f8d64f4f8be455ab033328b17282842f7af91caf26225b9",
+    "screenshots": {
+      "buy.png": "9ded9ba10678683f98501043da6d2ce18427a8e51c111cd95490e2605549b05c",
+      "cold-worker.png": "12fb79620f489ed40b9a2ebd1d76770ef703e203dd7650eac76d6b5485012e65",
+      "front.png": "fc41adfb798d7e966935948b3391112b6fa928d844d6bab9a97f8a5d86c5d3f9",
+      "save.png": "7e2c5c7dcf96611816ad3fa023558a6a96a395d638b1b1a641e9dd4ea09dff7d",
+      "sell.png": "0832f740f9a69028385aa6476b3c130da6ccadcb8d9d2604be3d59c1df639a25",
+      "worker.png": "2435e85592cc27a74cbcdddc2556714b1418d260ff407601ad00320e3124972d"
+    },
+    "settlement": "Saffronbridge",
+    "historicalBuild": "20261225-v156249429"
+  },
+  {
+    "id": "r3a:stonemason:desert:medium:1",
+    "version": "cefb2edecd0e277a0600878092add0a6249bbf19555e54deb96856302d47d098",
+    "producerId": "r3a:stonemason:desert:medium:1",
+    "owner": "Business Lane 05",
+    "worker": "civ:surface-v1:180:3:3:desert-stonemason-medium-1:stonemason",
+    "role": "stonemason",
+    "classification": "town",
+    "site": "civ:surface-v1:180:3:3",
+    "origin": [
+      2543,
+      13,
+      2676
+    ],
+    "settingsSave": true,
+    "originStopped": true,
+    "coldRestored": true,
+    "duty": "attend-finishing-bay",
+    "paid": [
+      [
+        "buy",
+        1,
+        120
+      ],
+      [
+        "sell",
+        1,
+        80
+      ]
+    ],
+    "restock": [
+      {
+        "kind": "adventure-merchant-restock",
+        "merchantId": "r3a:stonemason:desert:medium:1",
+        "itemId": "artifice:material:stone-grit",
+        "cycle": 1,
+        "quantity": 3,
+        "recipeId": "artifice:recipe:stone-grit",
+        "consumed": [
+          {
+            "itemId": "artifice:material:flint-shard",
+            "quantity": 1
+          }
+        ]
+      }
+    ],
+    "station": [
+      2563.5,
+      15,
+      2698.5
+    ],
+    "publicCell": [
+      2563,
+      15,
+      2699
+    ],
+    "route": {
+      "route": [
+        [
+          2550.5,
+          15,
+          2681.5
+        ],
+        [
+          2551.5,
+          15,
+          2681.5
+        ],
+        [
+          2552.5,
+          15,
+          2681.5
+        ],
+        [
+          2553.5,
+          15,
+          2681.5
+        ],
+        [
+          2554.5,
+          15,
+          2681.5
+        ],
+        [
+          2555.5,
+          15,
+          2681.5
+        ],
+        [
+          2556.5,
+          15,
+          2681.5
+        ],
+        [
+          2557.5,
+          15,
+          2681.5
+        ],
+        [
+          2557.5,
+          15,
+          2682.5
+        ],
+        [
+          2557.5,
+          15,
+          2683.5
+        ],
+        [
+          2557.5,
+          15,
+          2684.5
+        ],
+        [
+          2557.5,
+          15,
+          2685.5
+        ],
+        [
+          2557.5,
+          15,
+          2686.5
+        ],
+        [
+          2557.5,
+          15,
+          2687.5
+        ],
+        [
+          2557.5,
+          15,
+          2688.5
+        ],
+        [
+          2557.5,
+          15,
+          2689.5
+        ],
+        [
+          2557.5,
+          15,
+          2690.5
+        ],
+        [
+          2557.5,
+          15,
+          2691.5
+        ],
+        [
+          2557.5,
+          15,
+          2692.5
+        ],
+        [
+          2557.5,
+          15,
+          2693.5
+        ],
+        [
+          2557.5,
+          15,
+          2694.5
+        ],
+        [
+          2557.5,
+          15,
+          2695.5
+        ],
+        [
+          2557.5,
+          15,
+          2696.5
+        ],
+        [
+          2557.5,
+          15,
+          2697.5
+        ],
+        [
+          2557.5,
+          15,
+          2698.5
+        ],
+        [
+          2558.5,
+          15,
+          2698.5
+        ],
+        [
+          2559.5,
+          15,
+          2698.5
+        ],
+        [
+          2560.5,
+          15,
+          2698.5
+        ],
+        [
+          2561.5,
+          15,
+          2698.5
+        ],
+        [
+          2562.5,
+          15,
+          2698.5
+        ],
+        [
+          2563.5,
+          15,
+          2698.5
+        ]
+      ],
+      "publicCell": [
+        2563,
+        15,
+        2699
+      ]
+    },
+    "fixtures": [
+      {
+        "name": "primary stonemason preparation bench",
+        "position": [
+          6,
+          2,
+          5
+        ],
+        "assetRef": "pack1:007",
+        "active": false,
+        "requiresPhysicalFit": true,
+        "noInteractiveCrafting": true
+      },
+      {
+        "name": "sandstone-inlay-gallery stock marker",
+        "position": [
+          21,
+          2,
+          22
+        ],
+        "assetRef": "pack1:007",
+        "active": false,
+        "requiresPhysicalFit": true,
+        "noInteractiveCrafting": true
+      }
+    ],
+    "ledgerSha256": "98e30a5f53e5c8b623b9505dee751598c9401382f13e2d8a328d1722dcdb3af4",
+    "workdaySha256": "9ddc5ad4f29e9fdc36968104d50fb1d0f3ac0f6bcbee1ef60e2e6f1d182f38b3",
+    "coldAuditSha256": "a46e012d9905cb8d213b7901315a56c2431e5b4fd3d6cc16a2389784f09fbdda",
+    "runnerSha256": "2391e0027a925565572ccdd10a5a9c91558d3e5bb6232548de3e7f2fea1b41cc",
+    "separateOfflineProof": false,
+    "source": {
+      "path": "src/building-pool/roadmap-3a/m1-coverage-workshops.mjs",
+      "blob": "d9213bf8ade9c135d8fe74f98d2f029cddf96713"
+    },
+    "payloadSha256": "cefb2edecd0e277a0600878092add0a6249bbf19555e54deb96856302d47d098",
+    "contractSha256": "eadff0afc8f4a7280c624e73f0ded3ce81b2fea789db7ffa6c3461171ac2c9d7",
+    "historicalOnlyGameplay": true,
+    "ordinarySitesVerified": 1,
+    "admitted": false,
+    "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/business-05-stonemasons/proofs/r3a-stonemason-desert-medium-1/job-ready-receipt.json",
+    "receiptSha256": "f8c6364dcb8408850ff627fd90d76a802df077015acc3675c9e860e6049a2d64",
+    "reportSha256": "8a0e2fac46e5acdfa5bf4b3a15a2ba97b3e345aa70bf563822fb1b4cb72fd402",
+    "nativePairSha256": "423ad3caf438450aca01ae8cf07432501f509f724e8f3af8c6f529970264c3b7",
+    "manifestSha256": "49d0d35be50ce65ad61f1e41e26ac9a4a865d51fbcada5070e145cd9734da2f5",
+    "nativeReportSha256": "e4e019ec3d4db5604188320c0be1412707d8e1c940a21c1525508ab4726b72d8",
+    "screenshots": {
+      "buy.png": "95a2cb0ed2d7d6e7af5faf693e3d54a90b0809700bdc1bd0b7ca1362d8ff83a0",
+      "cold-worker.png": "386cc537b13f4f6fec83c6c37f0d3f8238047a5807b1cf0acd84d1bd1b798ea0",
+      "front.png": "2048fa8c39b8d036bd039178a89fd020cbc7466c84eca25875d63b3ce590b297",
+      "save.png": "6c9a44f9adcb27a431406674535e9cf2fe070016ac0c57784e58786cbf92532a",
+      "sell.png": "7fd20823ad769bbaadca7eeca1dc292ff552d94614fcbfc3ac861facd2f3788b",
+      "worker.png": "39613c0485a35d7d6bd0b7926458657417a0b1119b0462d2796eb6b742325af1"
+    },
+    "settlement": "Saffronbridge",
+    "historicalBuild": "20261225-v156249305"
+  },
+  {
+    "id": "r3a:stonemason:desert:small:1",
+    "version": "8cf9a0e50767b6592c731b861c9ee419b44320fd54c11418da2b8c6dd485b70a",
+    "producerId": "r3a:stonemason:desert:small:1",
+    "owner": "Business Lane 05",
+    "worker": "civ:surface-v1:180:3:3:desert-stonemason-small-1:stonemason",
+    "role": "stonemason",
+    "classification": "town",
+    "site": "civ:surface-v1:180:3:3",
+    "origin": [
+      2550,
+      12,
+      2677
+    ],
+    "settingsSave": true,
+    "originStopped": true,
+    "coldRestored": true,
+    "duty": "attend-finishing-bay",
+    "paid": [
+      [
+        "buy",
+        1,
+        120
+      ],
+      [
+        "sell",
+        1,
+        80
+      ]
+    ],
+    "restock": [
+      {
+        "kind": "adventure-merchant-restock",
+        "merchantId": "r3a:stonemason:desert:small:1",
+        "itemId": "artifice:material:stone-grit",
+        "cycle": 1,
+        "quantity": 3,
+        "recipeId": "artifice:recipe:stone-grit",
+        "consumed": [
+          {
+            "itemId": "artifice:material:flint-shard",
+            "quantity": 1
+          }
+        ]
+      },
+      {
+        "kind": "adventure-merchant-restock",
+        "merchantId": "r3a:stonemason:desert:small:1",
+        "itemId": "artifice:material:stone-grit",
+        "cycle": 2,
+        "quantity": 3,
+        "recipeId": "artifice:recipe:stone-grit",
+        "consumed": [
+          {
+            "itemId": "artifice:material:flint-shard",
+            "quantity": 1
+          }
+        ]
+      }
+    ],
+    "station": [
+      2564.5,
+      14,
+      2698.5
+    ],
+    "publicCell": [
+      2564,
+      14,
+      2699
+    ],
+    "route": {
+      "route": [
+        [
+          2557.5,
+          14,
+          2684.5
+        ],
+        [
+          2558.5,
+          14,
+          2684.5
+        ],
+        [
+          2559.5,
+          14,
+          2684.5
+        ],
+        [
+          2560.5,
+          14,
+          2684.5
+        ],
+        [
+          2561.5,
+          14,
+          2684.5
+        ],
+        [
+          2561.5,
+          14,
+          2685.5
+        ],
+        [
+          2561.5,
+          14,
+          2686.5
+        ],
+        [
+          2561.5,
+          14,
+          2687.5
+        ],
+        [
+          2561.5,
+          14,
+          2688.5
+        ],
+        [
+          2561.5,
+          14,
+          2689.5
+        ],
+        [
+          2561.5,
+          14,
+          2690.5
+        ],
+        [
+          2561.5,
+          14,
+          2691.5
+        ],
+        [
+          2561.5,
+          14,
+          2692.5
+        ],
+        [
+          2561.5,
+          14,
+          2693.5
+        ],
+        [
+          2561.5,
+          14,
+          2694.5
+        ],
+        [
+          2561.5,
+          14,
+          2695.5
+        ],
+        [
+          2561.5,
+          14,
+          2696.5
+        ],
+        [
+          2561.5,
+          14,
+          2697.5
+        ],
+        [
+          2561.5,
+          14,
+          2698.5
+        ],
+        [
+          2562.5,
+          14,
+          2698.5
+        ],
+        [
+          2563.5,
+          14,
+          2698.5
+        ],
+        [
+          2564.5,
+          14,
+          2698.5
+        ]
+      ],
+      "publicCell": [
+        2564,
+        14,
+        2699
+      ]
+    },
+    "fixtures": [
+      {
+        "name": "primary stonemason preparation bench",
+        "position": [
+          6,
+          2,
+          7
+        ],
+        "assetRef": "pack1:007",
+        "active": false,
+        "requiresPhysicalFit": true,
+        "noInteractiveCrafting": true
+      },
+      {
+        "name": "sunbaked-stonecutters stock marker",
+        "position": [
+          15,
+          2,
+          21
+        ],
+        "assetRef": "pack1:007",
+        "active": false,
+        "requiresPhysicalFit": true,
+        "noInteractiveCrafting": true
+      }
+    ],
+    "ledgerSha256": "4de36aba5d3fb38a02535a7ffbbe7370d5d4d92273b3edc50d78548f89e9c404",
+    "workdaySha256": "92d21c17f0c343037e9c4c4153a99857fcd049e72f5acc8637d71a211682aaff",
+    "coldAuditSha256": "850d72ba941689b2f57f04142150d9dc732c7fecd11136b566d5b28df5794dcd",
+    "runnerSha256": "2391e0027a925565572ccdd10a5a9c91558d3e5bb6232548de3e7f2fea1b41cc",
+    "separateOfflineProof": false,
+    "source": {
+      "path": "src/building-pool/roadmap-3a/m1-coverage-workshops.mjs",
+      "blob": "d9213bf8ade9c135d8fe74f98d2f029cddf96713"
+    },
+    "payloadSha256": "8cf9a0e50767b6592c731b861c9ee419b44320fd54c11418da2b8c6dd485b70a",
+    "contractSha256": "f32e3c07728e9f754cc7282a1b6ae12c15c122ccdf3fa8facc1d60e3dcfeb0d4",
+    "historicalOnlyGameplay": true,
+    "ordinarySitesVerified": 1,
+    "admitted": false,
+    "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/business-05-stonemasons/proofs/r3a-stonemason-desert-small-1/job-ready-receipt.json",
+    "receiptSha256": "533acddeb7836454ce0e7e0c847d82339fc24c4b1c0f4d06d89d7acc2bcfb2ac",
+    "reportSha256": "12157a47d45afec3c7898885f10066cf2754e2bf768a6b786bef5a0316f0de2f",
+    "nativePairSha256": "78fc44368d4e8c5226c90b9938cf6ee0c799faea72fd0438bde1cec6095e9644",
+    "manifestSha256": "49d0d35be50ce65ad61f1e41e26ac9a4a865d51fbcada5070e145cd9734da2f5",
+    "nativeReportSha256": "bcb39ca49796a22ae4863bb9e9050d25935172df7bedf0da373892475ac993c0",
+    "screenshots": {
+      "buy.png": "4c3556c50afc9b225ccd31b87d4885e1aa01336b4e8b8f395019c833fad28526",
+      "cold-worker.png": "6f794f9e32aa3469d1dc7e8ce8af19190d69fb07b9e1cd797d6441c4d22f4976",
+      "front.png": "0b38b30badcb9969aa77f429c06c754c4e373bc5588feb1f489146123a1f38d1",
+      "save.png": "41ba8c32e6e3ae58e575261f64ab966da0ecae097d981076cbaf731715172b2c",
+      "sell.png": "008497ad454b3c46616446131bfa510c5978f953dc47aeef3a0d89ce5fa58cce",
+      "worker.png": "7da7848a997afc274d93ae670e7bb042fd5a1270247da6bd1dfde1a8662f95d9"
+    },
+    "settlement": "Saffronbridge",
+    "historicalBuild": "20261225-v156249305"
+  },
+  {
+    "id": "r3a:stonemason:desert:small:2",
+    "version": "54ce63a6b0aeeccaacfe9acb491e1fede49bad5137adefdd79d7aeb94943f719",
+    "producerId": "r3a:stonemason:desert:small:2",
+    "owner": "Business Lane 05",
+    "worker": "civ:surface-v1:180:3:3:desert-stonemason-small-2:stonemason",
+    "role": "stonemason",
+    "classification": "town",
+    "site": "civ:surface-v1:180:3:3",
+    "origin": [
+      2543,
+      13,
+      2673
+    ],
+    "settingsSave": true,
+    "originStopped": true,
+    "coldRestored": true,
+    "duty": [
+      "attend-carving-block",
+      "return-to-stone-crate",
+      "prepare-stone-grit",
+      "carry-stone-to-carving-block"
+    ],
+    "paid": [
+      [
+        "buy",
+        1,
+        120
+      ],
+      [
+        "sell",
+        1,
+        80
+      ]
+    ],
+    "restock": [
+      {
+        "kind": "adventure-merchant-restock",
+        "merchantId": "r3a:stonemason:desert:small:2",
+        "itemId": "artifice:material:stone-grit",
+        "cycle": 1,
+        "quantity": 3,
+        "recipeId": "artifice:recipe:stone-grit",
+        "consumed": [
+          {
+            "itemId": "artifice:material:flint-shard",
+            "quantity": 1
+          }
+        ]
+      }
+    ],
+    "station": [
+      2548.5,
+      14.5,
+      2699.5
+    ],
+    "publicCell": [
+      2548,
+      14.5,
+      2700
+    ],
+    "route": {
+      "route": [
+        [
+          2568.5,
+          14.5,
+          2699.5
+        ],
+        [
+          2567.5,
+          14.5,
+          2699.5
+        ],
+        [
+          2566.5,
+          14.5,
+          2699.5
+        ],
+        [
+          2565.5,
+          14.5,
+          2699.5
+        ],
+        [
+          2564.5,
+          14.5,
+          2699.5
+        ],
+        [
+          2563.5,
+          14.5,
+          2699.5
+        ],
+        [
+          2562.5,
+          14.5,
+          2699.5
+        ],
+        [
+          2561.5,
+          14.5,
+          2699.5
+        ],
+        [
+          2560.5,
+          14.5,
+          2699.5
+        ],
+        [
+          2559.5,
+          14.5,
+          2699.5
+        ],
+        [
+          2558.5,
+          14.5,
+          2699.5
+        ],
+        [
+          2557.5,
+          14.5,
+          2699.5
+        ],
+        [
+          2556.5,
+          14.5,
+          2699.5
+        ],
+        [
+          2555.5,
+          14.5,
+          2699.5
+        ],
+        [
+          2554.5,
+          14.5,
+          2699.5
+        ],
+        [
+          2553.5,
+          14.5,
+          2699.5
+        ],
+        [
+          2552.5,
+          14.5,
+          2699.5
+        ],
+        [
+          2551.5,
+          14.5,
+          2699.5
+        ],
+        [
+          2550.5,
+          14.5,
+          2699.5
+        ],
+        [
+          2549.5,
+          14.5,
+          2699.5
+        ],
+        [
+          2548.5,
+          14.5,
+          2699.5
+        ]
+      ],
+      "publicCell": [
+        2548,
+        14.5,
+        2700
+      ]
+    },
+    "fixtures": [
+      {
+        "name": "rough-cut stone storage crate",
+        "position": [
+          25,
+          2,
+          27
+        ],
+        "assetRef": "pack4:057",
+        "active": false
+      },
+      {
+        "name": "cold stone carving block",
+        "position": [
+          5,
+          2,
+          25
+        ],
+        "assetRef": "pack1:007",
+        "active": false
+      }
+    ],
+    "ledgerSha256": "ac3abdcea8161e3345abaf0ab28d8f5390ad27ca07c46a51697ca5c2bd9c3dd9",
+    "workdaySha256": "f0f20b71302aba1aff5760db10033d7747e51ae30eafcc6ad4769e61ea61a699",
+    "coldAuditSha256": "84f122e32fc946715a434223e342544ba86c68b8626dbd42cbec4e6a23762b38",
+    "runnerSha256": "2391e0027a925565572ccdd10a5a9c91558d3e5bb6232548de3e7f2fea1b41cc",
+    "separateOfflineProof": false,
+    "source": {
+      "path": "src/building-pool/roadmap-3a/m3-craft-second-variants.mjs",
+      "blob": "1843380e6599b4c635d027f088f6726f0cdbe657"
+    },
+    "payloadSha256": "54ce63a6b0aeeccaacfe9acb491e1fede49bad5137adefdd79d7aeb94943f719",
+    "contractSha256": "8c120f03d007015404a95f1ad7adeba5473c9bd9422b4016ed0c6a61d8049ea0",
+    "historicalOnlyGameplay": true,
+    "ordinarySitesVerified": 1,
+    "admitted": false,
+    "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/business-05-stonemasons/proofs/r3a-stonemason-desert-small-2/job-ready-receipt.json",
+    "receiptSha256": "7ff63fa5e8367263e418606eea4bc6f06181c44d37cd58afe9aa12a862ecd861",
+    "reportSha256": "c4d32ea32f206e0e53a49d54b16aaafb3acc991cececea24b11707310a0d8046",
+    "nativePairSha256": "19cb59709145cc850ac52e8a319efb699dbb3e4b4f3ace8d9dc1fce986859f1c",
+    "manifestSha256": "1235d4f2a4a9328f661443cd58b010e8ed8d7929ef4c35cf3acc399291146bda",
+    "nativeReportSha256": "b711b394c57ccc1ca7db6ecadc2370671b9d2eef82fe8f48819e90a51479a990",
+    "screenshots": {
+      "buy.png": "63d642af5f3c844b5ee9456f22014a1f8efce31a97d11435e9a36d61f4f94d2b",
+      "cold-worker.png": "77eeed1d92921648c2f98035439b53bfc1ae795430b4bc020b9d4e93f869f31c",
+      "front.png": "8d3a251e181c2201c1cbc1600076ed8f74e608ee047d4609a38449d35d7c8062",
+      "save.png": "4b77de078709d9a93a8f68d31bfd7de1645f5d429443565337b9b218e250c44c",
+      "sell.png": "350bc2c7603b6af6a41317358972b48fe3fa750d3643100cd879eeba6d0b2a6b",
+      "worker.png": "afae516bce41f2a58d238cb51abf2aae899a5dbea8acf1f62f8bcc722819f932"
+    },
+    "settlement": "Saffronbridge",
+    "historicalBuild": "20261225-v156249409"
+  },
+  {
+    "id": "r3a:stonemason:enchanted-forest:large:1",
+    "version": "20061e84e3c18af9efc736b35029e0efb138e073166a50058d167c18e51ae924",
+    "producerId": "r3a:stonemason:enchanted-forest:large:1",
+    "owner": "Business Lane 05",
+    "worker": "civ:surface-v1:2131249359:3:-1:enchanted-forest-stonemason-large-1:stonemason",
+    "role": "stonemason",
+    "classification": "town",
+    "site": "civ:surface-v1:2131249359:3:-1",
+    "origin": [
+      2647,
+      7,
+      -490
+    ],
+    "settingsSave": true,
+    "originStopped": true,
+    "coldRestored": true,
+    "duty": "attend-finishing-bay",
+    "paid": [
+      [
+        "buy",
+        1,
+        120
+      ],
+      [
+        "sell",
+        1,
+        80
+      ]
+    ],
+    "restock": [
+      {
+        "kind": "adventure-merchant-restock",
+        "merchantId": "r3a:stonemason:enchanted-forest:large:1",
+        "itemId": "artifice:material:stone-grit",
+        "cycle": 1,
+        "quantity": 3,
+        "recipeId": "artifice:recipe:stone-grit",
+        "consumed": [
+          {
+            "itemId": "artifice:material:flint-shard",
+            "quantity": 1
+          }
+        ]
+      }
+    ],
+    "station": [
+      2675.5,
+      9,
+      -457.5
+    ],
+    "publicCell": [
+      2675,
+      9,
+      -457
+    ],
+    "route": {
+      "route": [
+        [
+          2654.5,
+          9,
+          -483.5
+        ],
+        [
+          2655.5,
+          9,
+          -483.5
+        ],
+        [
+          2656.5,
+          9,
+          -483.5
+        ],
+        [
+          2657.5,
+          9,
+          -483.5
+        ],
+        [
+          2658.5,
+          9,
+          -483.5
+        ],
+        [
+          2659.5,
+          9,
+          -483.5
+        ],
+        [
+          2660.5,
+          9,
+          -483.5
+        ],
+        [
+          2661.5,
+          9,
+          -483.5
+        ],
+        [
+          2662.5,
+          9,
+          -483.5
+        ],
+        [
+          2663.5,
+          9,
+          -483.5
+        ],
+        [
+          2664.5,
+          9,
+          -483.5
+        ],
+        [
+          2665.5,
+          9,
+          -483.5
+        ],
+        [
+          2665.5,
+          9,
+          -482.5
+        ],
+        [
+          2665.5,
+          9,
+          -481.5
+        ],
+        [
+          2665.5,
+          9,
+          -480.5
+        ],
+        [
+          2665.5,
+          9,
+          -479.5
+        ],
+        [
+          2665.5,
+          9,
+          -478.5
+        ],
+        [
+          2665.5,
+          9,
+          -477.5
+        ],
+        [
+          2665.5,
+          9,
+          -476.5
+        ],
+        [
+          2665.5,
+          9,
+          -475.5
+        ],
+        [
+          2665.5,
+          9,
+          -474.5
+        ],
+        [
+          2665.5,
+          9,
+          -473.5
+        ],
+        [
+          2665.5,
+          9,
+          -472.5
+        ],
+        [
+          2665.5,
+          9,
+          -471.5
+        ],
+        [
+          2665.5,
+          9,
+          -470.5
+        ],
+        [
+          2665.5,
+          9,
+          -469.5
+        ],
+        [
+          2665.5,
+          9,
+          -468.5
+        ],
+        [
+          2665.5,
+          9,
+          -467.5
+        ],
+        [
+          2665.5,
+          9,
+          -466.5
+        ],
+        [
+          2665.5,
+          9,
+          -465.5
+        ],
+        [
+          2665.5,
+          9,
+          -464.5
+        ],
+        [
+          2665.5,
+          9,
+          -463.5
+        ],
+        [
+          2665.5,
+          9,
+          -462.5
+        ],
+        [
+          2665.5,
+          9,
+          -461.5
+        ],
+        [
+          2665.5,
+          9,
+          -460.5
+        ],
+        [
+          2665.5,
+          9,
+          -459.5
+        ],
+        [
+          2665.5,
+          9,
+          -458.5
+        ],
+        [
+          2665.5,
+          9,
+          -457.5
+        ],
+        [
+          2666.5,
+          9,
+          -457.5
+        ],
+        [
+          2667.5,
+          9,
+          -457.5
+        ],
+        [
+          2668.5,
+          9,
+          -457.5
+        ],
+        [
+          2669.5,
+          9,
+          -457.5
+        ],
+        [
+          2670.5,
+          9,
+          -457.5
+        ],
+        [
+          2671.5,
+          9,
+          -457.5
+        ],
+        [
+          2672.5,
+          9,
+          -457.5
+        ],
+        [
+          2673.5,
+          9,
+          -457.5
+        ],
+        [
+          2674.5,
+          9,
+          -457.5
+        ],
+        [
+          2675.5,
+          9,
+          -457.5
+        ]
+      ],
+      "publicCell": [
+        2675,
+        9,
+        -457
+      ]
+    },
+    "fixtures": [
+      {
+        "name": "primary stonemason preparation bench",
+        "position": [
+          6,
+          2,
+          6
+        ],
+        "assetRef": "pack1:007",
+        "active": false,
+        "requiresPhysicalFit": true,
+        "noInteractiveCrafting": true
+      },
+      {
+        "name": "enchanted-monolith-yard stock marker",
+        "position": [
+          29,
+          2,
+          32
+        ],
+        "assetRef": "pack1:007",
+        "active": false,
+        "requiresPhysicalFit": true,
+        "noInteractiveCrafting": true
+      }
+    ],
+    "ledgerSha256": "d2634e3cf478f714bdb27e4dce3dd14447e91ded74c80c6d57cbc2a6f7a94901",
+    "workdaySha256": "a8067a3f72e3c2ae1beda0c62b1cfa94a03b5d2ddfb8266f4517c5d5980040ae",
+    "coldAuditSha256": "648d1ad9116929338567a82c7c4ec6bd0f7c64f220a3682c434292dc0fb6bc22",
+    "runnerSha256": "2391e0027a925565572ccdd10a5a9c91558d3e5bb6232548de3e7f2fea1b41cc",
+    "separateOfflineProof": false,
+    "source": {
+      "path": "src/building-pool/roadmap-3a/m1-coverage-workshops.mjs",
+      "blob": "d9213bf8ade9c135d8fe74f98d2f029cddf96713"
+    },
+    "payloadSha256": "20061e84e3c18af9efc736b35029e0efb138e073166a50058d167c18e51ae924",
+    "contractSha256": "212d6e0a42fe066ef0e9196725e3e97232793190444d35f865c7ec46cf8096b5",
+    "historicalOnlyGameplay": true,
+    "ordinarySitesVerified": 1,
+    "admitted": false,
+    "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/business-05-stonemasons/proofs/r3a-stonemason-enchanted-forest-large-1/job-ready-receipt.json",
+    "receiptSha256": "7833182aa35f270f19eb8323c93956ddf2f20cf334a70e88f332db63ea2b2f90",
+    "reportSha256": "38702a88121d0e0a8487428de393d3f92550cb334d926cb45981dd9bdf6529f7",
+    "nativePairSha256": "512b93835f01b0bbd695d6ab166ce5e60d9b0b5bfec6c57d79d33266f3f3416b",
+    "manifestSha256": "18015cba781dba1e0a87c5f0579111ad0023b4326f5e8f3d99f10ca5e9ac8796",
+    "nativeReportSha256": "86bc546669e8940e5465d0844050e969d4154b99f8016313fa0d5a7fb46e9565",
+    "screenshots": {
+      "buy.png": "9f52bf9766a0d6747bd10d7d42d731dd7589c19473b7a7568e081a305668f2f4",
+      "cold-worker.png": "f60c3908c144530e2ada10827c0c7dcbd266b9f589c582f262b3e5d76dab6720",
+      "front.png": "21b2004efa94f9ce4745b5886f8567de1d87fc3d85ca4724081cc41dedbe25e2",
+      "save.png": "2ca9acef2ec3955b26f5d1714f98a1b2f5aa25f0ad03266c21c519a4fcf4b632",
+      "sell.png": "fdff3352e2e4b672e74985411fbc4e17d89d08990d27e5050708adad86dc1639",
+      "worker.png": "0910508f4a005cc67809c21ed3022fbfd25e337a520efc0c6191d8a61ed2ae41"
+    },
+    "settlement": "Larkspan",
+    "historicalBuild": "20261225-v156249307"
+  },
+  {
+    "id": "r3a:stonemason:enchanted-forest:large:2",
+    "version": "06f9ee44fe9ba2e52ae712df0f6d361d050868cdbf9e9fabee3a3c31bdab7d8d",
+    "producerId": "r3a:stonemason:enchanted-forest:large:2",
+    "owner": "Business Lane 05",
+    "worker": "civ:surface-v1:2131249359:3:-1:enchanted-forest-stonemason-large-2:stonemason",
+    "role": "stonemason",
+    "classification": "town",
+    "site": "civ:surface-v1:2131249359:3:-1",
+    "origin": [
+      2660,
+      8,
+      -498
+    ],
+    "settingsSave": true,
+    "originStopped": true,
+    "coldRestored": true,
+    "duty": [
+      "carry-stone-to-carving-block",
+      "attend-carving-block",
+      "return-to-stone-crate",
+      "prepare-stone-grit"
+    ],
+    "paid": [
+      [
+        "buy",
+        1,
+        120
+      ],
+      [
+        "sell",
+        1,
+        80
+      ]
+    ],
+    "restock": [
+      {
+        "kind": "adventure-merchant-restock",
+        "merchantId": "r3a:stonemason:enchanted-forest:large:2",
+        "itemId": "artifice:material:stone-grit",
+        "cycle": 1,
+        "quantity": 3,
+        "recipeId": "artifice:recipe:stone-grit",
+        "consumed": [
+          {
+            "itemId": "artifice:material:flint-shard",
+            "quantity": 1
+          }
+        ]
+      }
+    ],
+    "station": [
+      2665.5,
+      9.5,
+      -454.5
+    ],
+    "publicCell": [
+      2665,
+      9.5,
+      -454
+    ],
+    "route": {
+      "route": [
+        [
+          2703.5,
+          9.5,
+          -454.5
+        ],
+        [
+          2702.5,
+          9.5,
+          -454.5
+        ],
+        [
+          2701.5,
+          9.5,
+          -454.5
+        ],
+        [
+          2700.5,
+          9.5,
+          -454.5
+        ],
+        [
+          2699.5,
+          9.5,
+          -454.5
+        ],
+        [
+          2698.5,
+          9.5,
+          -454.5
+        ],
+        [
+          2697.5,
+          9.5,
+          -454.5
+        ],
+        [
+          2696.5,
+          9.5,
+          -454.5
+        ],
+        [
+          2695.5,
+          9.5,
+          -454.5
+        ],
+        [
+          2694.5,
+          9.5,
+          -454.5
+        ],
+        [
+          2693.5,
+          9.5,
+          -454.5
+        ],
+        [
+          2692.5,
+          9.5,
+          -454.5
+        ],
+        [
+          2691.5,
+          9.5,
+          -454.5
+        ],
+        [
+          2690.5,
+          9.5,
+          -454.5
+        ],
+        [
+          2689.5,
+          9.5,
+          -454.5
+        ],
+        [
+          2688.5,
+          9.5,
+          -454.5
+        ],
+        [
+          2687.5,
+          9.5,
+          -454.5
+        ],
+        [
+          2686.5,
+          9.5,
+          -454.5
+        ],
+        [
+          2685.5,
+          9.5,
+          -454.5
+        ],
+        [
+          2684.5,
+          9.5,
+          -454.5
+        ],
+        [
+          2683.5,
+          9.5,
+          -454.5
+        ],
+        [
+          2682.5,
+          9.5,
+          -454.5
+        ],
+        [
+          2681.5,
+          9.5,
+          -454.5
+        ],
+        [
+          2680.5,
+          9.5,
+          -454.5
+        ],
+        [
+          2679.5,
+          9.5,
+          -454.5
+        ],
+        [
+          2678.5,
+          9.5,
+          -454.5
+        ],
+        [
+          2677.5,
+          9.5,
+          -454.5
+        ],
+        [
+          2676.5,
+          9.5,
+          -454.5
+        ],
+        [
+          2675.5,
+          9.5,
+          -454.5
+        ],
+        [
+          2674.5,
+          9.5,
+          -454.5
+        ],
+        [
+          2673.5,
+          9.5,
+          -454.5
+        ],
+        [
+          2672.5,
+          9.5,
+          -454.5
+        ],
+        [
+          2671.5,
+          9.5,
+          -454.5
+        ],
+        [
+          2670.5,
+          9.5,
+          -454.5
+        ],
+        [
+          2669.5,
+          9.5,
+          -454.5
+        ],
+        [
+          2668.5,
+          9.5,
+          -454.5
+        ],
+        [
+          2667.5,
+          9.5,
+          -454.5
+        ],
+        [
+          2666.5,
+          9.5,
+          -454.5
+        ],
+        [
+          2665.5,
+          9.5,
+          -454.5
+        ]
+      ],
+      "publicCell": [
+        2665,
+        9.5,
+        -454
+      ]
+    },
+    "fixtures": [
+      {
+        "name": "rough-cut stone storage crate",
+        "position": [
+          43,
+          2,
+          44
+        ],
+        "assetRef": "pack4:057",
+        "active": false
+      },
+      {
+        "name": "cold stone carving block",
+        "position": [
+          5,
+          2,
+          42
+        ],
+        "assetRef": "pack1:007",
+        "active": false
+      }
+    ],
+    "ledgerSha256": "4e2259e4388ab44c847a5dc8820ed4d6ac1e63fe668d806978f6893830ea4825",
+    "workdaySha256": "bb03e15be35599f83d33a7cab46d5c3d1fe7e0d9f12b81209f3909c06f9a500e",
+    "coldAuditSha256": "1f8aba7d49e2e72694f886ce5763003312969006b36cf44fe14a845b8793d6b6",
+    "runnerSha256": "3d4cb96466b0c2fa43dc2cdef8236d1ae1459c76b8c941d9f97517ced4278fec",
+    "separateOfflineProof": false,
+    "source": {
+      "path": "src/building-pool/roadmap-3a/m3-craft-second-variants.mjs",
+      "blob": "1843380e6599b4c635d027f088f6726f0cdbe657"
+    },
+    "payloadSha256": "06f9ee44fe9ba2e52ae712df0f6d361d050868cdbf9e9fabee3a3c31bdab7d8d",
+    "contractSha256": "9c38fcdfc70433fd514c6193db7b0f55174e996f640a80271510999d6cb01e82",
+    "historicalOnlyGameplay": true,
+    "ordinarySitesVerified": 1,
+    "admitted": false,
+    "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/business-05-stonemasons/proofs/r3a-stonemason-enchanted-forest-large-2/job-ready-receipt.json",
+    "receiptSha256": "da46c78b2f026adb8cd4f425bb3535e5b08ae44a148c9481c47cde5e34bc7b15",
+    "reportSha256": "2477b31fa643e2dc0a2f5bacc81376e857961086f410a0df1ec8c0bd91da9ec8",
+    "nativePairSha256": "d0016ca341a1532f56c0b9c3316af2924d90eaa1afe0fb8dd7f452d48d796009",
+    "manifestSha256": "1b0a18b891e7882122193e217425bf165a18fb99bae091500b3c266684ccaeef",
+    "nativeReportSha256": "b3413cee6f18aa82655e4774873e33a4138b9a9c744047dcbd6ecf3790f96810",
+    "screenshots": {
+      "buy.png": "3ef322d7e60716e7b10294b18942e996ae001d97b38833594a6b98dc7c7ac6d7",
+      "cold-worker.png": "ab0bb513570ff815e0463d685186c936d5d4eb86f0e0e97e76cdc363194708c7",
+      "front.png": "1a70ac1b821b252ab15e9d76ef5b3f916aeb464db0105c80711638e55edd13c5",
+      "save.png": "2bda10341de7d1b6b710e6be4c212ffdefec1e71777b3231b86f56d071d0909c",
+      "sell.png": "b0d54a271b7a4e71ea95c7c8d6f0bfc9129137cec6ba419c5639f87724484478",
+      "worker.png": "5eab24e1a1e34947e5c7c8ddf3275d8b8b779c03e7c267f205c16296e88c1a09"
+    },
+    "settlement": "Larkspan",
+    "historicalBuild": "20261225-v156249439"
+  },
+  {
+    "id": "r3a:stonemason:enchanted-forest:medium:1",
+    "version": "cbc0331a4e3349cde9a06fdc33818ed03d0ec49b6958d24b045f1f43c829a52f",
+    "producerId": "r3a:stonemason:enchanted-forest:medium:1",
+    "owner": "Business Lane 05",
+    "worker": "civ:surface-v1:2131249359:-2:3:enchanted-forest-stonemason-medium-1:stonemason",
+    "role": "stonemason",
+    "classification": "town",
+    "site": "civ:surface-v1:2131249359:-2:3",
+    "origin": [
+      -1343,
+      10,
+      2465
+    ],
+    "settingsSave": true,
+    "originStopped": true,
+    "coldRestored": true,
+    "duty": "attend-finishing-bay",
+    "paid": [
+      [
+        "buy",
+        1,
+        120
+      ],
+      [
+        "sell",
+        1,
+        80
+      ]
+    ],
+    "restock": [
+      {
+        "kind": "adventure-merchant-restock",
+        "merchantId": "r3a:stonemason:enchanted-forest:medium:1",
+        "itemId": "artifice:material:stone-grit",
+        "cycle": 1,
+        "quantity": 3,
+        "recipeId": "artifice:recipe:stone-grit",
+        "consumed": [
+          {
+            "itemId": "artifice:material:flint-shard",
+            "quantity": 1
+          }
+        ]
+      }
+    ],
+    "station": [
+      -1321.5,
+      12,
+      2486.5
+    ],
+    "publicCell": [
+      -1322,
+      12,
+      2487
+    ],
+    "route": {
+      "route": [
+        [
+          -1335.5,
+          12,
+          2470.5
+        ],
+        [
+          -1334.5,
+          12,
+          2470.5
+        ],
+        [
+          -1333.5,
+          12,
+          2470.5
+        ],
+        [
+          -1332.5,
+          12,
+          2470.5
+        ],
+        [
+          -1331.5,
+          12,
+          2470.5
+        ],
+        [
+          -1330.5,
+          12,
+          2470.5
+        ],
+        [
+          -1329.5,
+          12,
+          2470.5
+        ],
+        [
+          -1328.5,
+          12,
+          2470.5
+        ],
+        [
+          -1328.5,
+          12,
+          2471.5
+        ],
+        [
+          -1328.5,
+          12,
+          2472.5
+        ],
+        [
+          -1328.5,
+          12,
+          2473.5
+        ],
+        [
+          -1328.5,
+          12,
+          2474.5
+        ],
+        [
+          -1328.5,
+          12,
+          2475.5
+        ],
+        [
+          -1328.5,
+          12,
+          2476.5
+        ],
+        [
+          -1328.5,
+          12,
+          2477.5
+        ],
+        [
+          -1328.5,
+          12,
+          2478.5
+        ],
+        [
+          -1328.5,
+          12,
+          2479.5
+        ],
+        [
+          -1328.5,
+          12,
+          2480.5
+        ],
+        [
+          -1328.5,
+          12,
+          2481.5
+        ],
+        [
+          -1328.5,
+          12,
+          2482.5
+        ],
+        [
+          -1328.5,
+          12,
+          2483.5
+        ],
+        [
+          -1328.5,
+          12,
+          2484.5
+        ],
+        [
+          -1328.5,
+          12,
+          2485.5
+        ],
+        [
+          -1328.5,
+          12,
+          2486.5
+        ],
+        [
+          -1327.5,
+          12,
+          2486.5
+        ],
+        [
+          -1326.5,
+          12,
+          2486.5
+        ],
+        [
+          -1325.5,
+          12,
+          2486.5
+        ],
+        [
+          -1324.5,
+          12,
+          2486.5
+        ],
+        [
+          -1323.5,
+          12,
+          2486.5
+        ],
+        [
+          -1322.5,
+          12,
+          2486.5
+        ],
+        [
+          -1321.5,
+          12,
+          2486.5
+        ]
+      ],
+      "publicCell": [
+        -1322,
+        12,
+        2487
+      ]
+    },
+    "fixtures": [
+      {
+        "name": "primary stonemason preparation bench",
+        "position": [
+          6,
+          2,
+          5
+        ],
+        "assetRef": "pack1:007",
+        "active": false,
+        "requiresPhysicalFit": true,
+        "noInteractiveCrafting": true
+      },
+      {
+        "name": "rune-carving-atelier stock marker",
+        "position": [
+          22,
+          2,
+          21
+        ],
+        "assetRef": "pack1:007",
+        "active": false,
+        "requiresPhysicalFit": true,
+        "noInteractiveCrafting": true
+      }
+    ],
+    "ledgerSha256": "4f9b02447e62572ed7fc7ed4c1e8486ebf4cc247ad51207d180be8a5ff67d421",
+    "workdaySha256": "d2da7d8543c7d77cd7e46e2579045c601eb152137402c108729b9a2c843700ae",
+    "coldAuditSha256": "ad6816d6599962285adb31f6af144917b71bb8da61e3c7c55505a589ffc81215",
+    "runnerSha256": "2391e0027a925565572ccdd10a5a9c91558d3e5bb6232548de3e7f2fea1b41cc",
+    "separateOfflineProof": false,
+    "source": {
+      "path": "src/building-pool/roadmap-3a/m1-coverage-workshops.mjs",
+      "blob": "d9213bf8ade9c135d8fe74f98d2f029cddf96713"
+    },
+    "payloadSha256": "cbc0331a4e3349cde9a06fdc33818ed03d0ec49b6958d24b045f1f43c829a52f",
+    "contractSha256": "cd3a4d847788816e52e608d706f417195483b7f89781cf167e4775bb00c9a98f",
+    "historicalOnlyGameplay": true,
+    "ordinarySitesVerified": 1,
+    "admitted": false,
+    "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/business-05-stonemasons/proofs/r3a-stonemason-enchanted-forest-medium-1/job-ready-receipt.json",
+    "receiptSha256": "d0cc28668c96bdf2fdc6fed3029d473c5a01e719f3f75330ab89bf688fd5e66b",
+    "reportSha256": "2829663a4e992d25d7281d3e7dfc3baacf4edd5c3df0f7e1abf0d5799b3c6644",
+    "nativePairSha256": "ffaa94defd53d7088fb7bc2a49723489f76e0223504ec3b15d7d9ed8f67f5b99",
+    "manifestSha256": "36ef4a3c1003790703cbaee7ec4d4413bff69adba73e84b533c19bd5a9757b3e",
+    "nativeReportSha256": "8f85198d361e5deee88e6c8e5d425c9eb5f156cc2e0034cf34f116b7b436997b",
+    "screenshots": {
+      "buy.png": "3cdc8d7d3f310b38885ec4beeb9dcfbc284c39d6deb5da787c9e4e625e39f7e5",
+      "cold-worker.png": "5af9bf7b653246e9d1e47e6130b8b652f0c016b4898548a5bf01e82a60e735b3",
+      "front.png": "44a015430aa0a2ef5a22600676501483570717acbfe9ba2d3e5cedfa324a1e31",
+      "save.png": "df48470fb8fe5ea9b00f6f91adcd0303a9357b57e56d5fdb2cad4b2206445842",
+      "sell.png": "fcb22befc977ca76437db673a1f9ca8aef4435eef44ce272cb33a0adf9098c3f",
+      "worker.png": "fc4d6471db675fccd903466d9d9176406d8783cf01ddb188f50a0ed4dc9596ef"
+    },
+    "settlement": "Glimmerway",
+    "historicalBuild": "20261225-v156249306"
+  },
+  {
+    "id": "r3a:stonemason:enchanted-forest:small:1",
+    "version": "2ef8ddeb067aa8d1cfe8c144933a85da0b3861e270163315d942873f7521bd1d",
+    "producerId": "r3a:stonemason:enchanted-forest:small:1",
+    "owner": "Business Lane 05",
+    "worker": "civ:surface-v1:2131249359:-2:3:enchanted-forest-stonemason-small-1:stonemason",
+    "role": "stonemason",
+    "classification": "town",
+    "site": "civ:surface-v1:2131249359:-2:3",
+    "origin": [
+      -1336,
+      10,
+      2464
+    ],
+    "settingsSave": true,
+    "originStopped": true,
+    "coldRestored": true,
+    "duty": "attend-finishing-bay",
+    "paid": [
+      [
+        "buy",
+        1,
+        120
+      ],
+      [
+        "sell",
+        1,
+        80
+      ]
+    ],
+    "restock": [
+      {
+        "kind": "adventure-merchant-restock",
+        "merchantId": "r3a:stonemason:enchanted-forest:small:1",
+        "itemId": "artifice:material:stone-grit",
+        "cycle": 1,
+        "quantity": 3,
+        "recipeId": "artifice:recipe:stone-grit",
+        "consumed": [
+          {
+            "itemId": "artifice:material:flint-shard",
+            "quantity": 1
+          }
+        ]
+      }
+    ],
+    "station": [
+      -1322.5,
+      12,
+      2485.5
+    ],
+    "publicCell": [
+      -1323,
+      12,
+      2486
+    ],
+    "route": {
+      "route": [
+        [
+          -1328.5,
+          12,
+          2471.5
+        ],
+        [
+          -1327.5,
+          12,
+          2471.5
+        ],
+        [
+          -1326.5,
+          12,
+          2471.5
+        ],
+        [
+          -1325.5,
+          12,
+          2471.5
+        ],
+        [
+          -1325.5,
+          12,
+          2472.5
+        ],
+        [
+          -1325.5,
+          12,
+          2473.5
+        ],
+        [
+          -1325.5,
+          12,
+          2474.5
+        ],
+        [
+          -1325.5,
+          12,
+          2475.5
+        ],
+        [
+          -1325.5,
+          12,
+          2476.5
+        ],
+        [
+          -1325.5,
+          12,
+          2477.5
+        ],
+        [
+          -1325.5,
+          12,
+          2478.5
+        ],
+        [
+          -1325.5,
+          12,
+          2479.5
+        ],
+        [
+          -1325.5,
+          12,
+          2480.5
+        ],
+        [
+          -1325.5,
+          12,
+          2481.5
+        ],
+        [
+          -1325.5,
+          12,
+          2482.5
+        ],
+        [
+          -1325.5,
+          12,
+          2483.5
+        ],
+        [
+          -1325.5,
+          12,
+          2484.5
+        ],
+        [
+          -1325.5,
+          12,
+          2485.5
+        ],
+        [
+          -1324.5,
+          12,
+          2485.5
+        ],
+        [
+          -1323.5,
+          12,
+          2485.5
+        ],
+        [
+          -1322.5,
+          12,
+          2485.5
+        ]
+      ],
+      "publicCell": [
+        -1323,
+        12,
+        2486
+      ]
+    },
+    "fixtures": [
+      {
+        "name": "primary stonemason preparation bench",
+        "position": [
+          6,
+          2,
+          7
+        ],
+        "assetRef": "pack1:007",
+        "active": false,
+        "requiresPhysicalFit": true,
+        "noInteractiveCrafting": true
+      },
+      {
+        "name": "glimmerstone-cutter stock marker",
+        "position": [
+          14,
+          2,
+          21
+        ],
+        "assetRef": "pack1:007",
+        "active": false,
+        "requiresPhysicalFit": true,
+        "noInteractiveCrafting": true
+      }
+    ],
+    "ledgerSha256": "b7db208522afee1443a5e94290a15a573e35d1b11098ce75549d6673f152cbd3",
+    "workdaySha256": "f8e479ebd1ca57e44e92fa8dd37e78eb653186adb61388df9d76e914b7b0af95",
+    "coldAuditSha256": "804b4763e520fd55925d313064de0b5e8e7ac207ee308b0ee480a38de7b079ca",
+    "runnerSha256": "2391e0027a925565572ccdd10a5a9c91558d3e5bb6232548de3e7f2fea1b41cc",
+    "separateOfflineProof": false,
+    "source": {
+      "path": "src/building-pool/roadmap-3a/m1-coverage-workshops.mjs",
+      "blob": "d9213bf8ade9c135d8fe74f98d2f029cddf96713"
+    },
+    "payloadSha256": "2ef8ddeb067aa8d1cfe8c144933a85da0b3861e270163315d942873f7521bd1d",
+    "contractSha256": "0d00679e3592a9cbc02109885c419d1cca184f4d2db6f69a0d2a85225096e811",
+    "historicalOnlyGameplay": true,
+    "ordinarySitesVerified": 1,
+    "admitted": false,
+    "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/business-05-stonemasons/proofs/r3a-stonemason-enchanted-forest-small-1/job-ready-receipt.json",
+    "receiptSha256": "f47801f13277b831fd26f7f0ff7b9b21534fb87e5b16c7cb06a1cbf778598f85",
+    "reportSha256": "f4dfcfda8f0c76f2647953263a18da8bd222bf39b296ab872964db5c24d1af91",
+    "nativePairSha256": "42a1523836869b8e892c89345a282d7ef5eadecb63ba19c0b9a2657f0b5b2c94",
+    "manifestSha256": "49d0d35be50ce65ad61f1e41e26ac9a4a865d51fbcada5070e145cd9734da2f5",
+    "nativeReportSha256": "89862279929d5fbbbbd591e78eba1ffeded1708e544e553c4ef1be0a652365b2",
+    "screenshots": {
+      "buy.png": "95a14bb3632938474fa057f46dc44d321ac83334498abafd932663f7f396f2ee",
+      "cold-worker.png": "4c540b7eb6b04bad17139f6786c6e24c05ea8445f6f0fd131bf52169760ee490",
+      "front.png": "60e345fe9b4eacbcbc5ba0e70a2e68d80c490d683938fe8f94b25088f5555508",
+      "save.png": "59423cc33e772063ee04034610a42c66f8e1679fe9ce1eb91265327e4504f3c0",
+      "sell.png": "4e98cd693922b8a1c4762ebc6035e9f27fcdb708597830668ca3291b8bad02b4",
+      "worker.png": "5e10d60ca15976575de8d0eb70d3ca92c927319346f32ef35e5e3c845b1c88ed"
+    },
+    "settlement": "Glimmerway",
+    "historicalBuild": "20261225-v156249305"
+  },
+  {
+    "id": "r3a:stonemason:enchanted-forest:small:2",
+    "version": "db62536cea56b6b6a2b760572c094e72fb5983e0c6927ccad54b8421b3679b5e",
+    "producerId": "r3a:stonemason:enchanted-forest:small:2",
+    "owner": "Business Lane 05",
+    "worker": "civ:surface-v1:2131249359:3:-1:enchanted-forest-stonemason-small-2:stonemason",
+    "role": "stonemason",
+    "classification": "town",
+    "site": "civ:surface-v1:2131249359:3:-1",
+    "origin": [
+      2650,
+      7,
+      -488
+    ],
+    "settingsSave": true,
+    "originStopped": true,
+    "coldRestored": true,
+    "duty": [
+      "attend-carving-block",
+      "return-to-stone-crate",
+      "prepare-stone-grit",
+      "carry-stone-to-carving-block"
+    ],
+    "paid": [
+      [
+        "buy",
+        1,
+        120
+      ],
+      [
+        "sell",
+        1,
+        80
+      ]
+    ],
+    "restock": [
+      {
+        "kind": "adventure-merchant-restock",
+        "merchantId": "r3a:stonemason:enchanted-forest:small:2",
+        "itemId": "artifice:material:stone-grit",
+        "cycle": 1,
+        "quantity": 3,
+        "recipeId": "artifice:recipe:stone-grit",
+        "consumed": [
+          {
+            "itemId": "artifice:material:flint-shard",
+            "quantity": 1
+          }
+        ]
+      }
+    ],
+    "station": [
+      2655.5,
+      8.5,
+      -458.5
+    ],
+    "publicCell": [
+      2655,
+      8.5,
+      -458
+    ],
+    "route": {
+      "route": [
+        [
+          2676.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2675.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2674.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2673.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2672.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2671.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2670.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2669.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2668.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2667.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2666.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2665.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2664.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2663.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2662.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2661.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2660.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2659.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2658.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2657.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2656.5,
+          8.5,
+          -458.5
+        ],
+        [
+          2655.5,
+          8.5,
+          -458.5
+        ]
+      ],
+      "publicCell": [
+        2655,
+        8.5,
+        -458
+      ]
+    },
+    "fixtures": [
+      {
+        "name": "rough-cut stone storage crate",
+        "position": [
+          27,
+          2,
+          29
+        ],
+        "assetRef": "pack4:057",
+        "active": false
+      },
+      {
+        "name": "cold stone carving block",
+        "position": [
+          5,
+          2,
+          28
+        ],
+        "assetRef": "pack1:007",
+        "active": false
+      }
+    ],
+    "ledgerSha256": "2ebfdf840dfba1b42e45a27027a0f54f9e9afec3e9b11892f819def647f6ec2d",
+    "workdaySha256": "5d5eb521ac28143ce5b55325033bee2ba1b594c8b9a8a94abb83d4e8dc543b40",
+    "coldAuditSha256": "db1eef716a3c65306b0eeb6f226d9f1c136cc0a0b54f66365d9cf4b12cac28c4",
+    "runnerSha256": "5e10a9ea7d87e5594713bc3e3daa3e8b0747f0f9b1b3ba0d859a2aefba2b8d95",
+    "separateOfflineProof": false,
+    "source": {
+      "path": "src/building-pool/roadmap-3a/m3-craft-second-variants.mjs",
+      "blob": "1843380e6599b4c635d027f088f6726f0cdbe657"
+    },
+    "payloadSha256": "db62536cea56b6b6a2b760572c094e72fb5983e0c6927ccad54b8421b3679b5e",
+    "contractSha256": "f4bdeb111ad23f29237eacab999fe4e857d94236230084d8d7e0fcea795c1b63",
+    "historicalOnlyGameplay": true,
+    "ordinarySitesVerified": 1,
+    "admitted": false,
+    "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/business-05-stonemasons/proofs/r3a-stonemason-enchanted-forest-small-2/job-ready-receipt.json",
+    "receiptSha256": "7f0a5583680681e3af63aef332009465421ec7e8c37d06db41162b963c0dc850",
+    "reportSha256": "606ebb7ab9001d9742418bc19ee026ba682a60b2834b524020967d3a19405b18",
+    "nativePairSha256": "31a1041390a052149f64930bdd0e2fbf6655fab7662359d30ad4b8a0990f4714",
+    "manifestSha256": "c3d108520ab1d0d219f51990c87c480e84707dbea41fd061e8347120d6ab10cf",
+    "nativeReportSha256": "0a9b2026e6229793ba9d68e9cf7fc8373218e9db1d0c31c00b47baf6c2405d9c",
+    "screenshots": {
+      "buy.png": "ba553862df15704b678832702814886f8a58b438d2b90c931adec7789f41cbba",
+      "cold-worker.png": "1342c7ae20aba1e39706542cfe83c6c379b0e5eac5f88692c2f442ac7b2290f1",
+      "front.png": "fb37783dce38b57c770a91946c9557a1221d387b2ebf8570a03209c39fd092e3",
+      "save.png": "a1be73253e10681ad4f97cf2c31a4ffb6450598884c8232f9bcc525d1dfee660",
+      "sell.png": "ccc2529e0fbdeeaea77e592df6426b41646fd155cd6d3174b12e254b5c5f4562",
+      "worker.png": "c71c36a374dba707e615ea38218ff6d43ba67a118f98522302e5c7afcec899ef"
+    },
+    "settlement": "Larkspan",
+    "historicalBuild": "20261225-v156249419"
+  },
+  {
+    "id": "r3a:stonemason:mountain:large:1",
+    "version": "e153a85d5b273eee7d1ab773d0feade4f5ab1f751a0afb28374270041ad0d3f8",
+    "producerId": "r3a:stonemason:mountain:large:1",
+    "owner": "Business Lane 05",
+    "worker": "civ:surface-v1:1417612859:7:5:mountain-stonemason-large-1:stonemason",
+    "role": "stonemason",
+    "classification": "town",
+    "site": "civ:surface-v1:1417612859:7:5",
+    "origin": [
+      5853,
+      17,
+      4070
+    ],
+    "settingsSave": true,
+    "originStopped": true,
+    "coldRestored": true,
+    "duty": "attend-finishing-bay",
+    "paid": [
+      [
+        "buy",
+        1,
+        120
+      ],
+      [
+        "sell",
+        1,
+        80
+      ]
+    ],
+    "restock": [
+      {
+        "kind": "adventure-merchant-restock",
+        "merchantId": "r3a:stonemason:mountain:large:1",
+        "itemId": "artifice:material:stone-grit",
+        "cycle": 1,
+        "quantity": 3,
+        "recipeId": "artifice:recipe:stone-grit",
+        "consumed": [
+          {
+            "itemId": "artifice:material:flint-shard",
+            "quantity": 1
+          }
+        ]
+      }
+    ],
+    "station": [
+      5882.5,
+      19,
+      4100.5
+    ],
+    "publicCell": [
+      5882,
+      19,
+      4101
+    ],
+    "route": {
+      "route": [
+        [
+          5860.5,
+          19,
+          4076.5
+        ],
+        [
+          5861.5,
+          19,
+          4076.5
+        ],
+        [
+          5862.5,
+          19,
+          4076.5
+        ],
+        [
+          5863.5,
+          19,
+          4076.5
+        ],
+        [
+          5864.5,
+          19,
+          4076.5
+        ],
+        [
+          5865.5,
+          19,
+          4076.5
+        ],
+        [
+          5866.5,
+          19,
+          4076.5
+        ],
+        [
+          5867.5,
+          19,
+          4076.5
+        ],
+        [
+          5868.5,
+          19,
+          4076.5
+        ],
+        [
+          5869.5,
+          19,
+          4076.5
+        ],
+        [
+          5870.5,
+          19,
+          4076.5
+        ],
+        [
+          5871.5,
+          19,
+          4076.5
+        ],
+        [
+          5871.5,
+          19,
+          4077.5
+        ],
+        [
+          5871.5,
+          19,
+          4078.5
+        ],
+        [
+          5871.5,
+          19,
+          4079.5
+        ],
+        [
+          5871.5,
+          19,
+          4080.5
+        ],
+        [
+          5871.5,
+          19,
+          4081.5
+        ],
+        [
+          5871.5,
+          19,
+          4082.5
+        ],
+        [
+          5871.5,
+          19,
+          4083.5
+        ],
+        [
+          5871.5,
+          19,
+          4084.5
+        ],
+        [
+          5871.5,
+          19,
+          4085.5
+        ],
+        [
+          5871.5,
+          19,
+          4086.5
+        ],
+        [
+          5871.5,
+          19,
+          4087.5
+        ],
+        [
+          5871.5,
+          19,
+          4088.5
+        ],
+        [
+          5871.5,
+          19,
+          4089.5
+        ],
+        [
+          5871.5,
+          19,
+          4090.5
+        ],
+        [
+          5871.5,
+          19,
+          4091.5
+        ],
+        [
+          5871.5,
+          19,
+          4092.5
+        ],
+        [
+          5871.5,
+          19,
+          4093.5
+        ],
+        [
+          5871.5,
+          19,
+          4094.5
+        ],
+        [
+          5871.5,
+          19,
+          4095.5
+        ],
+        [
+          5871.5,
+          19,
+          4096.5
+        ],
+        [
+          5871.5,
+          19,
+          4097.5
+        ],
+        [
+          5871.5,
+          19,
+          4098.5
+        ],
+        [
+          5871.5,
+          19,
+          4099.5
+        ],
+        [
+          5871.5,
+          19,
+          4100.5
+        ],
+        [
+          5872.5,
+          19,
+          4100.5
+        ],
+        [
+          5873.5,
+          19,
+          4100.5
+        ],
+        [
+          5874.5,
+          19,
+          4100.5
+        ],
+        [
+          5875.5,
+          19,
+          4100.5
+        ],
+        [
+          5876.5,
+          19,
+          4100.5
+        ],
+        [
+          5877.5,
+          19,
+          4100.5
+        ],
+        [
+          5878.5,
+          19,
+          4100.5
+        ],
+        [
+          5879.5,
+          19,
+          4100.5
+        ],
+        [
+          5880.5,
+          19,
+          4100.5
+        ],
+        [
+          5881.5,
+          19,
+          4100.5
+        ],
+        [
+          5882.5,
+          19,
+          4100.5
+        ]
+      ],
+      "publicCell": [
+        5882,
+        19,
+        4101
+      ]
+    },
+    "fixtures": [
+      {
+        "name": "primary stonemason preparation bench",
+        "position": [
+          6,
+          2,
+          6
+        ],
+        "assetRef": "pack1:007",
+        "active": false,
+        "requiresPhysicalFit": true,
+        "noInteractiveCrafting": true
+      },
+      {
+        "name": "escarpment-stoneworks stock marker",
+        "position": [
+          30,
+          2,
+          30
+        ],
+        "assetRef": "pack1:007",
+        "active": false,
+        "requiresPhysicalFit": true,
+        "noInteractiveCrafting": true
+      }
+    ],
+    "ledgerSha256": "9fc26995844f500f46cef5c646aa7077c7895b9755052361a491a31bbd835106",
+    "workdaySha256": "cac0fa5e51f90ba4d5e186618356a4686e902db337b50dd265eaa67df1ddc509",
+    "coldAuditSha256": "af22a96232d48f0339cdd4329e5550e672a195421579ed3769432d2010d3222d",
+    "runnerSha256": "42a27b7ed3967bebb15a99f12ed60f2e3f9466361084049153c922fcce075ec9",
+    "separateOfflineProof": false,
+    "source": {
+      "path": "src/building-pool/roadmap-3a/m1-coverage-workshops.mjs",
+      "blob": "d9213bf8ade9c135d8fe74f98d2f029cddf96713"
+    },
+    "payloadSha256": "e153a85d5b273eee7d1ab773d0feade4f5ab1f751a0afb28374270041ad0d3f8",
+    "contractSha256": "30bff8589c76bb4fe19d3ef9b6b5b0c09a36294f9d6e638696214b53275b3924",
+    "historicalOnlyGameplay": true,
+    "ordinarySitesVerified": 1,
+    "admitted": false,
+    "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/business-05-stonemasons/proofs/r3a-stonemason-mountain-large-1/job-ready-receipt.json",
+    "receiptSha256": "1e7f819f19365a3659fb1de8799d62640962bd396d6d6e2ff1500904f081ca0e",
+    "reportSha256": "49f7cd2a88f2d6fa38bf339797b2104e643d446f360940320eafc47636aa8665",
+    "nativePairSha256": "ca80f09c7ac4567b93adc0b27f22811168695d667c708b8833ea58a4fd8f50cb",
+    "manifestSha256": "dafe9f78a6f49c181549d7f4549596663ff9add68500c2b5abf046f9e06f19f3",
+    "nativeReportSha256": "603a4ae9274bc88bdf08cc41b1c052a5a208a3a6b361737862d282ab2d7ba120",
+    "screenshots": {
+      "buy.png": "1d4c7201d31c0dd797952b2ce2a2799a9520dae956d7779c21c2ec1197c49419",
+      "cold-worker.png": "2840dfa750e3cbf018488f60e297e4f9a71ec8dd7dce524099d94425c535bae4",
+      "front.png": "7aab2e430d3c5df8cd9f00c2c52b3216b8d8a49161a99d95eee1a2ef37ad6bba",
+      "save.png": "9c389f154fbb7ded76a90ade5c71505c6486b9227ddfdd3e515820c9b2f2d27a",
+      "sell.png": "99014ede801c5987abbe3bdbe6bafedb14481be84c4852cb704eb13672872251",
+      "worker.png": "29929db2a65769f2b02a30b581774f39cf1659a51f1435a1947ada1913fa3a19"
+    },
+    "settlement": "Stonecross",
+    "historicalBuild": "20261225-v156249308"
+  },
+  {
+    "id": "r3a:stonemason:mountain:medium:1",
+    "version": "f2794ae50a1b88b3d7dc915aef56e7c197d276d4211f4ec93f9f82d24da5d397",
+    "producerId": "r3a:stonemason:mountain:medium:1",
+    "owner": "Business Lane 05",
+    "worker": "civ:surface-v1:1417612859:7:5:mountain-stonemason-medium-1:stonemason",
+    "role": "stonemason",
+    "classification": "town",
+    "site": "civ:surface-v1:1417612859:7:5",
+    "origin": [
+      5858,
+      18,
+      4075
+    ],
+    "settingsSave": true,
+    "originStopped": true,
+    "coldRestored": true,
+    "duty": "attend-finishing-bay",
+    "paid": [
+      [
+        "buy",
+        1,
+        120
+      ],
+      [
+        "sell",
+        1,
+        80
+      ]
+    ],
+    "restock": [
+      {
+        "kind": "adventure-merchant-restock",
+        "merchantId": "r3a:stonemason:mountain:medium:1",
+        "itemId": "artifice:material:stone-grit",
+        "cycle": 1,
+        "quantity": 3,
+        "recipeId": "artifice:recipe:stone-grit",
+        "consumed": [
+          {
+            "itemId": "artifice:material:flint-shard",
+            "quantity": 1
+          }
+        ]
+      }
+    ],
+    "station": [
+      5879.5,
+      20,
+      4093.5
+    ],
+    "publicCell": [
+      5879,
+      20,
+      4094
+    ],
+    "route": {
+      "route": [
+        [
+          5865.5,
+          20,
+          4080.5
+        ],
+        [
+          5866.5,
+          20,
+          4080.5
+        ],
+        [
+          5867.5,
+          20,
+          4080.5
+        ],
+        [
+          5868.5,
+          20,
+          4080.5
+        ],
+        [
+          5869.5,
+          20,
+          4080.5
+        ],
+        [
+          5870.5,
+          20,
+          4080.5
+        ],
+        [
+          5871.5,
+          20,
+          4080.5
+        ],
+        [
+          5871.5,
+          20,
+          4081.5
+        ],
+        [
+          5871.5,
+          20,
+          4082.5
+        ],
+        [
+          5871.5,
+          20,
+          4083.5
+        ],
+        [
+          5871.5,
+          20,
+          4084.5
+        ],
+        [
+          5871.5,
+          20,
+          4085.5
+        ],
+        [
+          5871.5,
+          20,
+          4086.5
+        ],
+        [
+          5871.5,
+          20,
+          4087.5
+        ],
+        [
+          5871.5,
+          20,
+          4088.5
+        ],
+        [
+          5871.5,
+          20,
+          4089.5
+        ],
+        [
+          5871.5,
+          20,
+          4090.5
+        ],
+        [
+          5871.5,
+          20,
+          4091.5
+        ],
+        [
+          5871.5,
+          20,
+          4092.5
+        ],
+        [
+          5871.5,
+          20,
+          4093.5
+        ],
+        [
+          5872.5,
+          20,
+          4093.5
+        ],
+        [
+          5873.5,
+          20,
+          4093.5
+        ],
+        [
+          5874.5,
+          20,
+          4093.5
+        ],
+        [
+          5875.5,
+          20,
+          4093.5
+        ],
+        [
+          5876.5,
+          20,
+          4093.5
+        ],
+        [
+          5877.5,
+          20,
+          4093.5
+        ],
+        [
+          5878.5,
+          20,
+          4093.5
+        ],
+        [
+          5879.5,
+          20,
+          4093.5
+        ]
+      ],
+      "publicCell": [
+        5879,
+        20,
+        4094
+      ]
+    },
+    "fixtures": [
+      {
+        "name": "granite-block-platform non-operating worktable",
+        "position": [
+          6,
+          2,
+          5
+        ],
+        "assetRef": "pack1:007",
+        "unresolvedDependency": "Dry-run theoretical fitting only; gameplay/crafting absent",
+        "active": false
+      },
+      {
+        "name": "cliffstone-atelier stock marker",
+        "position": [
+          22,
+          2,
+          18
+        ],
+        "assetRef": "pack1:010",
+        "unresolvedDependency": "Dry-run theoretical fitting only; gameplay/crafting absent",
+        "active": false
+      }
+    ],
+    "ledgerSha256": "186c3ae687e4e07226697cb561eba7925aa986d5d54600c2d7a0a5af88a55e5e",
+    "workdaySha256": "742fa0ee8aa674efd5f09222cbe744c09fa2357ba7c58b01fb21c2587f08984f",
+    "coldAuditSha256": "8f3db08be99fb87db0d05149776233dd19584a88dd9eef941797c19324961b5a",
+    "runnerSha256": "2391e0027a925565572ccdd10a5a9c91558d3e5bb6232548de3e7f2fea1b41cc",
+    "separateOfflineProof": false,
+    "source": {
+      "path": "src/building-pool/roadmap-3a/m1-regional-workshops.mjs",
+      "blob": "6d2fa5d39483f6f4340269a7ba9d68e56736b3cc"
+    },
+    "payloadSha256": "f2794ae50a1b88b3d7dc915aef56e7c197d276d4211f4ec93f9f82d24da5d397",
+    "contractSha256": "91e4ec537f1aaf71986f3cffc429c0b3fe71125790ed5966067d8005b1609612",
+    "historicalOnlyGameplay": true,
+    "ordinarySitesVerified": 1,
+    "admitted": false,
+    "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/business-05-stonemasons/proofs/r3a-stonemason-mountain-medium-1/job-ready-receipt.json",
+    "receiptSha256": "f29923af9912a7854f9f11b54d17af2ed431d02c5768d5327ebdc0f9d440757e",
+    "reportSha256": "0475db9181e8dd613e9a068db7a77b7069ea467a3c8a60f15e8fe5beb9651144",
+    "nativePairSha256": "64c0a64be48214dee9845fdb53fbff5c8450a48ee6f3844a914033c642cd238b",
+    "manifestSha256": "dafe9f78a6f49c181549d7f4549596663ff9add68500c2b5abf046f9e06f19f3",
+    "nativeReportSha256": "1422604bb2715f79af349244de71687fc2bef486351ce7ee8f678d0b4ed814d6",
+    "screenshots": {
+      "buy.png": "e2721a4113bcbee5c3be80b34aa681803655416f104afcdc6cffde1493ba0e90",
+      "cold-worker.png": "d71b38f0f64347237827647cc6575fc352354458a70a99298fb361235b453bfc",
+      "front.png": "064d165ba0b6a874b5f5b7cb2e3354de4a776cd5f81faeb0a41f9368d40e3632",
+      "save.png": "56bb60e992dda484cb218a7b6d0f53cf936a05aea8c30d9c9e08ee487ab453c4",
+      "sell.png": "357ec76411522592748f27d104415e062e014aba328b9ac0789063d58d519310",
+      "worker.png": "4555438ce0a2a469df7c8c3c6754fd8bf48544eed717ac5008a05af877b8ca5b"
+    },
+    "settlement": "Stonecross",
+    "historicalBuild": "20261225-v156249308"
+  },
+  {
+    "id": "r3a:stonemason:mountain:medium:2",
+    "version": "48677be5b00f8dde098e490eb96c731103b33db16e1d6b35b511b3bfad3ae1ac",
+    "producerId": "r3a:stonemason:mountain:medium:2",
+    "owner": "Business Lane 05",
+    "worker": "civ:surface-v1:1417612859:7:5:mountain-stonemason-medium-2:stonemason",
+    "role": "stonemason",
+    "classification": "town",
+    "site": "civ:surface-v1:1417612859:7:5",
+    "origin": [
+      5852,
+      17,
+      4067
+    ],
+    "settingsSave": true,
+    "originStopped": true,
+    "coldRestored": true,
+    "duty": [
+      "carry-stone-to-carving-block",
+      "attend-carving-block",
+      "return-to-stone-crate",
+      "prepare-stone-grit"
+    ],
+    "paid": [
+      [
+        "buy",
+        1,
+        120
+      ],
+      [
+        "sell",
+        1,
+        80
+      ]
+    ],
+    "restock": [
+      {
+        "kind": "adventure-merchant-restock",
+        "merchantId": "r3a:stonemason:mountain:medium:2",
+        "itemId": "artifice:material:stone-grit",
+        "cycle": 1,
+        "quantity": 3,
+        "recipeId": "artifice:recipe:stone-grit",
+        "consumed": [
+          {
+            "itemId": "artifice:material:flint-shard",
+            "quantity": 1
+          }
+        ]
+      }
+    ],
+    "station": [
+      5857.5,
+      18.5,
+      4104.5
+    ],
+    "publicCell": [
+      5857,
+      18.5,
+      4105
+    ],
+    "route": {
+      "route": [
+        [
+          5887.5,
+          18.5,
+          4104.5
+        ],
+        [
+          5886.5,
+          18.5,
+          4104.5
+        ],
+        [
+          5885.5,
+          18.5,
+          4104.5
+        ],
+        [
+          5884.5,
+          18.5,
+          4104.5
+        ],
+        [
+          5883.5,
+          18.5,
+          4104.5
+        ],
+        [
+          5882.5,
+          18.5,
+          4104.5
+        ],
+        [
+          5881.5,
+          18.5,
+          4104.5
+        ],
+        [
+          5880.5,
+          18.5,
+          4104.5
+        ],
+        [
+          5879.5,
+          18.5,
+          4104.5
+        ],
+        [
+          5878.5,
+          18.5,
+          4104.5
+        ],
+        [
+          5877.5,
+          18.5,
+          4104.5
+        ],
+        [
+          5876.5,
+          18.5,
+          4104.5
+        ],
+        [
+          5875.5,
+          18.5,
+          4104.5
+        ],
+        [
+          5874.5,
+          18.5,
+          4104.5
+        ],
+        [
+          5873.5,
+          18.5,
+          4104.5
+        ],
+        [
+          5872.5,
+          18.5,
+          4104.5
+        ],
+        [
+          5871.5,
+          18.5,
+          4104.5
+        ],
+        [
+          5870.5,
+          18.5,
+          4104.5
+        ],
+        [
+          5869.5,
+          18.5,
+          4104.5
+        ],
+        [
+          5868.5,
+          18.5,
+          4104.5
+        ],
+        [
+          5867.5,
+          18.5,
+          4104.5
+        ],
+        [
+          5866.5,
+          18.5,
+          4104.5
+        ],
+        [
+          5865.5,
+          18.5,
+          4104.5
+        ],
+        [
+          5864.5,
+          18.5,
+          4104.5
+        ],
+        [
+          5863.5,
+          18.5,
+          4104.5
+        ],
+        [
+          5862.5,
+          18.5,
+          4104.5
+        ],
+        [
+          5861.5,
+          18.5,
+          4104.5
+        ],
+        [
+          5860.5,
+          18.5,
+          4104.5
+        ],
+        [
+          5859.5,
+          18.5,
+          4104.5
+        ],
+        [
+          5858.5,
+          18.5,
+          4104.5
+        ],
+        [
+          5857.5,
+          18.5,
+          4104.5
+        ]
+      ],
+      "publicCell": [
+        5857,
+        18.5,
+        4105
+      ]
+    },
+    "fixtures": [
+      {
+        "name": "rough-cut stone storage crate",
+        "position": [
+          35,
+          2,
+          38
+        ],
+        "assetRef": "pack4:057",
+        "active": false
+      },
+      {
+        "name": "cold stone carving block",
+        "position": [
+          5,
+          2,
+          36
+        ],
+        "assetRef": "pack1:007",
+        "active": false
+      }
+    ],
+    "ledgerSha256": "d6aa2e54f4d4c8be6f91af51c3ebfb012f975ded7bc63d93fe9602af64b52c92",
+    "workdaySha256": "b8020ac5b50757a5944ff01ebc16c5ce950d1b62b37ba38e21980fc604b48fa9",
+    "coldAuditSha256": "0a1a37b4694d6b29f7f05e49725ee39092d61fffb1b417a2ed9dc138c0337c4e",
+    "runnerSha256": "3d4cb96466b0c2fa43dc2cdef8236d1ae1459c76b8c941d9f97517ced4278fec",
+    "separateOfflineProof": false,
+    "source": {
+      "path": "src/building-pool/roadmap-3a/m3-craft-second-variants.mjs",
+      "blob": "1843380e6599b4c635d027f088f6726f0cdbe657"
+    },
+    "payloadSha256": "48677be5b00f8dde098e490eb96c731103b33db16e1d6b35b511b3bfad3ae1ac",
+    "contractSha256": "4662078c595de0f28a88971906fa9f3802831d93df3cc9cb00893b4b1c51dbf8",
+    "historicalOnlyGameplay": true,
+    "ordinarySitesVerified": 1,
+    "admitted": false,
+    "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/business-05-stonemasons/proofs/r3a-stonemason-mountain-medium-2/job-ready-receipt.json",
+    "receiptSha256": "33f73054b5eb694fd6bffcf0dd3629108e5165a2fdcdf3f92f0444ece27be7ad",
+    "reportSha256": "84eccda6ac7288f8fbd0daaec50b59eaf7cfb386d6f853ff4b8274e8c34bc34b",
+    "nativePairSha256": "d726961a6a3acf62787473e4b46b2c1783b79174f5bdfbf8abeefa0e1e429400",
+    "manifestSha256": "8a76c817c23c16b4457bd2884d2504898983fd00a479e0b9f781e4f07a286f2e",
+    "nativeReportSha256": "c1729463a395b106d7f8e8a88718b803ff5e91d6d09eb6352f458d72aa2f122c",
+    "screenshots": {
+      "buy.png": "389615fadc148920c14a9eb95a8a2126491312d7ad2837445377a6de5e2c1054",
+      "cold-worker.png": "9a534451f373fd925420d3f53de2e1979e7c36af627618e0846ba93e5653b9a1",
+      "front.png": "5717177d24e1795734e98144c76cffe0fe8d77e3c6897fbdbe9dce9511c4084e",
+      "save.png": "860dc65a4c153829f2f7c7dc21ebb10db747adca718e85c3873cf6b11649c326",
+      "sell.png": "80e56f9c0168612279d705b63ed857621322505796760b225793e8c87dd374a9",
+      "worker.png": "667d4c23ca7108f67fb205d184ee0489b0dac16438061afc4d29a6d6ad8d21ac"
+    },
+    "settlement": "Stonecross",
+    "historicalBuild": "20261225-v156249429"
+  },
+  {
+    "id": "r3a:stonemason:mountain:small:1",
+    "version": "c9c0d1471e670e16a2750c669f09e617398f08324731d308c44e30eb75e6b47c",
+    "producerId": "r3a:stonemason:mountain:small:1",
+    "owner": "Business Lane 05",
+    "worker": "civ:surface-v1:1417612859:7:5:mountain-stonemason-small-1:stonemason",
+    "role": "stonemason",
+    "classification": "town",
+    "site": "civ:surface-v1:1417612859:7:5",
+    "origin": [
+      5853,
+      18,
+      4068
+    ],
+    "settingsSave": true,
+    "originStopped": true,
+    "coldRestored": true,
+    "duty": "attend-finishing-bay",
+    "paid": [
+      [
+        "buy",
+        1,
+        120
+      ],
+      [
+        "sell",
+        1,
+        80
+      ]
+    ],
+    "restock": [
+      {
+        "kind": "adventure-merchant-restock",
+        "merchantId": "r3a:stonemason:mountain:small:1",
+        "itemId": "artifice:material:stone-grit",
+        "cycle": 1,
+        "quantity": 3,
+        "recipeId": "artifice:recipe:stone-grit",
+        "consumed": [
+          {
+            "itemId": "artifice:material:flint-shard",
+            "quantity": 1
+          }
+        ]
+      }
+    ],
+    "station": [
+      5869.5,
+      20,
+      4086.5
+    ],
+    "publicCell": [
+      5869,
+      20,
+      4087
+    ],
+    "route": {
+      "route": [
+        [
+          5860.5,
+          20,
+          4074.5
+        ],
+        [
+          5861.5,
+          20,
+          4074.5
+        ],
+        [
+          5862.5,
+          20,
+          4074.5
+        ],
+        [
+          5863.5,
+          20,
+          4074.5
+        ],
+        [
+          5864.5,
+          20,
+          4074.5
+        ],
+        [
+          5865.5,
+          20,
+          4074.5
+        ],
+        [
+          5865.5,
+          20,
+          4075.5
+        ],
+        [
+          5865.5,
+          20,
+          4076.5
+        ],
+        [
+          5865.5,
+          20,
+          4077.5
+        ],
+        [
+          5865.5,
+          20,
+          4078.5
+        ],
+        [
+          5865.5,
+          20,
+          4079.5
+        ],
+        [
+          5865.5,
+          20,
+          4080.5
+        ],
+        [
+          5865.5,
+          20,
+          4081.5
+        ],
+        [
+          5865.5,
+          20,
+          4082.5
+        ],
+        [
+          5865.5,
+          20,
+          4083.5
+        ],
+        [
+          5865.5,
+          20,
+          4084.5
+        ],
+        [
+          5865.5,
+          20,
+          4085.5
+        ],
+        [
+          5865.5,
+          20,
+          4086.5
+        ],
+        [
+          5866.5,
+          20,
+          4086.5
+        ],
+        [
+          5867.5,
+          20,
+          4086.5
+        ],
+        [
+          5868.5,
+          20,
+          4086.5
+        ],
+        [
+          5869.5,
+          20,
+          4086.5
+        ]
+      ],
+      "publicCell": [
+        5869,
+        20,
+        4087
+      ]
+    },
+    "fixtures": [
+      {
+        "name": "primary stonemason preparation bench",
+        "position": [
+          6,
+          2,
+          6
+        ],
+        "assetRef": "pack1:007",
+        "active": false,
+        "requiresPhysicalFit": true,
+        "noInteractiveCrafting": true
+      },
+      {
+        "name": "highpass-quarry-shed stock marker",
+        "position": [
+          17,
+          2,
+          18
+        ],
+        "assetRef": "pack1:007",
+        "active": false,
+        "requiresPhysicalFit": true,
+        "noInteractiveCrafting": true
+      }
+    ],
+    "ledgerSha256": "422cc99a40006a7d242808d8f353e9762dcdb1a851f2a094c23892798b2dfde7",
+    "workdaySha256": "eb0a8f5991eb40e3aacb35e4b67638367f4a94388acf06c84fc9d88be2fc862c",
+    "coldAuditSha256": "8710dd739f82b25847a021efd29156f0029f6dd26755b22699af975d57319d73",
+    "runnerSha256": "2391e0027a925565572ccdd10a5a9c91558d3e5bb6232548de3e7f2fea1b41cc",
+    "separateOfflineProof": false,
+    "source": {
+      "path": "src/building-pool/roadmap-3a/m1-coverage-workshops.mjs",
+      "blob": "d9213bf8ade9c135d8fe74f98d2f029cddf96713"
+    },
+    "payloadSha256": "c9c0d1471e670e16a2750c669f09e617398f08324731d308c44e30eb75e6b47c",
+    "contractSha256": "9925136b8561566fb3208c66776a437b17a347afc2cb66a37ba16e7f33833397",
+    "historicalOnlyGameplay": true,
+    "ordinarySitesVerified": 1,
+    "admitted": false,
+    "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/business-05-stonemasons/proofs/r3a-stonemason-mountain-small-1/job-ready-receipt.json",
+    "receiptSha256": "c3d3b0f0d0cb902cd0869dbb25fb81e96e95fc42ff77f4ff4857557370342fc8",
+    "reportSha256": "b4b0ae941fbda06420faf4a3e97b7f3bbb4ff564bd95ebd81e01c1251121dd71",
+    "nativePairSha256": "1ac40f1e15a2de253b732fe0b42432ad23b7d99991e73d29cf5854ec90b1fb39",
+    "manifestSha256": "dafe9f78a6f49c181549d7f4549596663ff9add68500c2b5abf046f9e06f19f3",
+    "nativeReportSha256": "8d6059bd5644042741e7b2510678179dc4538645745e23be7435573abad29493",
+    "screenshots": {
+      "buy.png": "2680ecb2e4ac3267f05658d76f8aff173fd66d1e0aa03d35bfcbbd46ebaef3d8",
+      "cold-worker.png": "28f34695a7d2b4ebac156efc7c6ce7e77c7bcbd14d140862849143b9b456a024",
+      "front.png": "e658859ed8510919290ac6b2ad119db66e567b42452045a38c2afb4f74e501dd",
+      "save.png": "1cc7a1573d3507255e19ec6d1ec08419fb44f288559e935d66775116b29a81d4",
+      "sell.png": "c9da043ceb346425a5f420c50d518f683880be79b013690f6cb032378541c2da",
+      "worker.png": "1660e5cdff73d683e94708fcc59123409746689653c7156bd2d672c3af41eac0"
+    },
+    "settlement": "Stonecross",
+    "historicalBuild": "20261225-v156249308"
+  },
+  {
+    "id": "r3a:stonemason:snow:large:1",
+    "version": "1c25e42177f5633d0371af11e08c23c98bde054dba04c509a650f5c70bbe97cf",
+    "producerId": "r3a:stonemason:snow:large:1",
+    "owner": "Business Lane 05",
+    "worker": "civ:surface-v1:2131249359:8:5:snow-stonemason-large-1:stonemason",
+    "role": "stonemason",
+    "classification": "town",
+    "site": "civ:surface-v1:2131249359:8:5",
+    "origin": [
+      6476,
+      10,
+      4202
+    ],
+    "settingsSave": true,
+    "originStopped": true,
+    "coldRestored": true,
+    "duty": "attend-finishing-bay",
+    "paid": [
+      [
+        "buy",
+        1,
+        120
+      ],
+      [
+        "sell",
+        1,
+        80
+      ]
+    ],
+    "restock": [
+      {
+        "kind": "adventure-merchant-restock",
+        "merchantId": "r3a:stonemason:snow:large:1",
+        "itemId": "artifice:material:stone-grit",
+        "cycle": 1,
+        "quantity": 3,
+        "recipeId": "artifice:recipe:stone-grit",
+        "consumed": [
+          {
+            "itemId": "artifice:material:flint-shard",
+            "quantity": 1
+          }
+        ]
+      }
+    ],
+    "station": [
+      6503.5,
+      12,
+      4231.5
+    ],
+    "publicCell": [
+      6503,
+      12,
+      4232
+    ],
+    "route": {
+      "route": [
+        [
+          6483.5,
+          12,
+          4207.5
+        ],
+        [
+          6484.5,
+          12,
+          4207.5
+        ],
+        [
+          6485.5,
+          12,
+          4207.5
+        ],
+        [
+          6486.5,
+          12,
+          4207.5
+        ],
+        [
+          6487.5,
+          12,
+          4207.5
+        ],
+        [
+          6488.5,
+          12,
+          4207.5
+        ],
+        [
+          6489.5,
+          12,
+          4207.5
+        ],
+        [
+          6490.5,
+          12,
+          4207.5
+        ],
+        [
+          6491.5,
+          12,
+          4207.5
+        ],
+        [
+          6492.5,
+          12,
+          4207.5
+        ],
+        [
+          6493.5,
+          12,
+          4207.5
+        ],
+        [
+          6493.5,
+          12,
+          4208.5
+        ],
+        [
+          6493.5,
+          12,
+          4209.5
+        ],
+        [
+          6493.5,
+          12,
+          4210.5
+        ],
+        [
+          6493.5,
+          12,
+          4211.5
+        ],
+        [
+          6493.5,
+          12,
+          4212.5
+        ],
+        [
+          6493.5,
+          12,
+          4213.5
+        ],
+        [
+          6493.5,
+          12,
+          4214.5
+        ],
+        [
+          6493.5,
+          12,
+          4215.5
+        ],
+        [
+          6493.5,
+          12,
+          4216.5
+        ],
+        [
+          6493.5,
+          12,
+          4217.5
+        ],
+        [
+          6493.5,
+          12,
+          4218.5
+        ],
+        [
+          6493.5,
+          12,
+          4219.5
+        ],
+        [
+          6493.5,
+          12,
+          4220.5
+        ],
+        [
+          6493.5,
+          12,
+          4221.5
+        ],
+        [
+          6493.5,
+          12,
+          4222.5
+        ],
+        [
+          6493.5,
+          12,
+          4223.5
+        ],
+        [
+          6493.5,
+          12,
+          4224.5
+        ],
+        [
+          6493.5,
+          12,
+          4225.5
+        ],
+        [
+          6493.5,
+          12,
+          4226.5
+        ],
+        [
+          6493.5,
+          12,
+          4227.5
+        ],
+        [
+          6493.5,
+          12,
+          4228.5
+        ],
+        [
+          6493.5,
+          12,
+          4229.5
+        ],
+        [
+          6493.5,
+          12,
+          4230.5
+        ],
+        [
+          6493.5,
+          12,
+          4231.5
+        ],
+        [
+          6494.5,
+          12,
+          4231.5
+        ],
+        [
+          6495.5,
+          12,
+          4231.5
+        ],
+        [
+          6496.5,
+          12,
+          4231.5
+        ],
+        [
+          6497.5,
+          12,
+          4231.5
+        ],
+        [
+          6498.5,
+          12,
+          4231.5
+        ],
+        [
+          6499.5,
+          12,
+          4231.5
+        ],
+        [
+          6500.5,
+          12,
+          4231.5
+        ],
+        [
+          6501.5,
+          12,
+          4231.5
+        ],
+        [
+          6502.5,
+          12,
+          4231.5
+        ],
+        [
+          6503.5,
+          12,
+          4231.5
+        ]
+      ],
+      "publicCell": [
+        6503,
+        12,
+        4232
+      ]
+    },
+    "fixtures": [
+      {
+        "name": "primary stonemason preparation bench",
+        "position": [
+          6,
+          2,
+          5
+        ],
+        "assetRef": "pack1:007",
+        "active": false,
+        "requiresPhysicalFit": true,
+        "noInteractiveCrafting": true
+      },
+      {
+        "name": "frost-column-works stock marker",
+        "position": [
+          28,
+          2,
+          29
+        ],
+        "assetRef": "pack1:007",
+        "active": false,
+        "requiresPhysicalFit": true,
+        "noInteractiveCrafting": true
+      }
+    ],
+    "ledgerSha256": "9e2e6c5e70218d85c2030c6e6661bc903595f0623282e6f8d1767105242e0f83",
+    "workdaySha256": "abe619475f330c3f2023843838b0fdd730d029d5f7c87302e43a2d9e1765130b",
+    "coldAuditSha256": "ddddd87a502575fa0d8f9588881a76df3752701606232ad267fbef3e5bd13b50",
+    "runnerSha256": "2391e0027a925565572ccdd10a5a9c91558d3e5bb6232548de3e7f2fea1b41cc",
+    "separateOfflineProof": false,
+    "source": {
+      "path": "src/building-pool/roadmap-3a/m1-coverage-workshops.mjs",
+      "blob": "d9213bf8ade9c135d8fe74f98d2f029cddf96713"
+    },
+    "payloadSha256": "1c25e42177f5633d0371af11e08c23c98bde054dba04c509a650f5c70bbe97cf",
+    "contractSha256": "83a07a3ace5a2604cbced79e2c881082f7969efc18e5e7c43096f57cb642557d",
+    "historicalOnlyGameplay": true,
+    "ordinarySitesVerified": 1,
+    "admitted": false,
+    "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/business-05-stonemasons/proofs/r3a-stonemason-snow-large-1/job-ready-receipt.json",
+    "receiptSha256": "d886854b4c943ba95a991bda2afd7491755ce5a176212cce6583594ecebb0775",
+    "reportSha256": "d1a49a0543dc231a3711f16aaba2e2288e003a28f9f00f30f49bd5839503ba43",
+    "nativePairSha256": "db66055740cf56fbc516b0c8be352c54079b97b973be4fb619f40ee8b9cc6263",
+    "manifestSha256": "18015cba781dba1e0a87c5f0579111ad0023b4326f5e8f3d99f10ca5e9ac8796",
+    "nativeReportSha256": "daa01763b7e9f73ab9a3a756fe34cf1aba11918e551c87fdea86bd6c26879dd5",
+    "screenshots": {
+      "buy.png": "cec51b7bee9a30a39ad3842ca0f6a9a039d5e1bae67db0f6bc1725c0ffa06317",
+      "cold-worker.png": "c66d2f4936c1571c6e3f9f7000a0c47064e0da05ecc49618b0f3f2241c060f5a",
+      "front.png": "3b8e230755a6c254fe690abfbf2d28b9d63ded981788c49e05d035a39de85361",
+      "save.png": "2ca9acef2ec3955b26f5d1714f98a1b2f5aa25f0ad03266c21c519a4fcf4b632",
+      "sell.png": "cfee77c4030d7faf740708175d70956caa363c57f85e0ccee034f54046c52e7e",
+      "worker.png": "1d13bd841bd877d37b08a7b9623243ff1afb9811f674f3be53f0e676db6b52f0"
+    },
+    "settlement": "Wintercross",
+    "historicalBuild": "20261225-v156249307"
+  },
+  {
+    "id": "r3a:stonemason:snow:medium:1",
+    "version": "3c31ad1fc4d2314712997f994a687b93de11cea0dfc1cdd5a82a1cf7ac0b4162",
+    "producerId": "r3a:stonemason:snow:medium:1",
+    "owner": "Business Lane 05",
+    "worker": "civ:surface-v1:2131249359:9:-4:snow-stonemason-medium-1:stonemason",
+    "role": "stonemason",
+    "classification": "town",
+    "site": "civ:surface-v1:2131249359:9:-4",
+    "origin": [
+      7412,
+      12,
+      -2693
+    ],
+    "settingsSave": true,
+    "originStopped": true,
+    "coldRestored": true,
+    "duty": "attend-finishing-bay",
+    "paid": [
+      [
+        "buy",
+        1,
+        120
+      ],
+      [
+        "sell",
+        1,
+        80
+      ]
+    ],
+    "restock": [
+      {
+        "kind": "adventure-merchant-restock",
+        "merchantId": "r3a:stonemason:snow:medium:1",
+        "itemId": "artifice:material:stone-grit",
+        "cycle": 1,
+        "quantity": 3,
+        "recipeId": "artifice:recipe:stone-grit",
+        "consumed": [
+          {
+            "itemId": "artifice:material:flint-shard",
+            "quantity": 1
+          }
+        ]
+      }
+    ],
+    "station": [
+      7429.5,
+      14,
+      -2672.5
+    ],
+    "publicCell": [
+      7429,
+      14,
+      -2672
+    ],
+    "route": {
+      "route": [
+        [
+          7419.5,
+          14,
+          -2687.5
+        ],
+        [
+          7420.5,
+          14,
+          -2687.5
+        ],
+        [
+          7421.5,
+          14,
+          -2687.5
+        ],
+        [
+          7422.5,
+          14,
+          -2687.5
+        ],
+        [
+          7423.5,
+          14,
+          -2687.5
+        ],
+        [
+          7423.5,
+          14,
+          -2686.5
+        ],
+        [
+          7423.5,
+          14,
+          -2685.5
+        ],
+        [
+          7423.5,
+          14,
+          -2684.5
+        ],
+        [
+          7423.5,
+          14,
+          -2683.5
+        ],
+        [
+          7423.5,
+          14,
+          -2682.5
+        ],
+        [
+          7423.5,
+          14,
+          -2681.5
+        ],
+        [
+          7423.5,
+          14,
+          -2680.5
+        ],
+        [
+          7423.5,
+          14,
+          -2679.5
+        ],
+        [
+          7423.5,
+          14,
+          -2678.5
+        ],
+        [
+          7423.5,
+          14,
+          -2677.5
+        ],
+        [
+          7423.5,
+          14,
+          -2676.5
+        ],
+        [
+          7423.5,
+          14,
+          -2675.5
+        ],
+        [
+          7423.5,
+          14,
+          -2674.5
+        ],
+        [
+          7423.5,
+          14,
+          -2673.5
+        ],
+        [
+          7423.5,
+          14,
+          -2672.5
+        ],
+        [
+          7424.5,
+          14,
+          -2672.5
+        ],
+        [
+          7425.5,
+          14,
+          -2672.5
+        ],
+        [
+          7426.5,
+          14,
+          -2672.5
+        ],
+        [
+          7427.5,
+          14,
+          -2672.5
+        ],
+        [
+          7428.5,
+          14,
+          -2672.5
+        ],
+        [
+          7429.5,
+          14,
+          -2672.5
+        ]
+      ],
+      "publicCell": [
+        7429,
+        14,
+        -2672
+      ]
+    },
+    "fixtures": [
+      {
+        "name": "enclosed-carving-gallery non-operating worktable",
+        "position": [
+          6,
+          2,
+          5
+        ],
+        "assetRef": "pack1:007",
+        "unresolvedDependency": "Dry-run theoretical fitting only; gameplay/crafting absent",
+        "active": false
+      },
+      {
+        "name": "frost-quarry-gallery stock marker",
+        "position": [
+          18,
+          2,
+          20
+        ],
+        "assetRef": "pack1:010",
+        "unresolvedDependency": "Dry-run theoretical fitting only; gameplay/crafting absent",
+        "active": false
+      }
+    ],
+    "ledgerSha256": "a63aca5a40278e1ab2bcd839836c9630f21668b6f94e2b6774de4c558b49d54a",
+    "workdaySha256": "c6d3bae6c78a3dfa33f1bd93ab04a48d20b6598f707d15e795b230d6041b5dff",
+    "coldAuditSha256": "e387bc32be29d7248d45cf0c665cbe7b57aff8b5db959c2189802f65a38359f9",
+    "runnerSha256": "2391e0027a925565572ccdd10a5a9c91558d3e5bb6232548de3e7f2fea1b41cc",
+    "separateOfflineProof": false,
+    "source": {
+      "path": "src/building-pool/roadmap-3a/m1-regional-workshops.mjs",
+      "blob": "6d2fa5d39483f6f4340269a7ba9d68e56736b3cc"
+    },
+    "payloadSha256": "3c31ad1fc4d2314712997f994a687b93de11cea0dfc1cdd5a82a1cf7ac0b4162",
+    "contractSha256": "30f8da41634c8d6e6ebb6c35272a74f553763f34e9d662d556eb21e83d8f5efe",
+    "historicalOnlyGameplay": true,
+    "ordinarySitesVerified": 1,
+    "admitted": false,
+    "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/business-05-stonemasons/proofs/r3a-stonemason-snow-medium-1/job-ready-receipt.json",
+    "receiptSha256": "bd905a308c7ffadf66bd5326cd404f91f56781079f6c03b11574dba31f2fe58a",
+    "reportSha256": "25f913facea8f229c17a9fa997c8f73a85df1d01b028a956087242028d3069e9",
+    "nativePairSha256": "ba174a8d9c38cb8bef47f94a12a79e6e8c6f27c0407b2e82746c06a03bee6183",
+    "manifestSha256": "18015cba781dba1e0a87c5f0579111ad0023b4326f5e8f3d99f10ca5e9ac8796",
+    "nativeReportSha256": "dd97cd318a1fd7765c7c25487e733124610d4bf93c51172f347e69d0bb1ac8da",
+    "screenshots": {
+      "buy.png": "9fbd202b90638109b92a343172d2ed8d220fe674518996a1928313ca46724238",
+      "cold-worker.png": "ac07474360f94afd7db947b3684a350c6c9a8590f88eca5923d9e5166f0b88ee",
+      "front.png": "2ee860b87af8eea54c2d5a515cb9da39cdde4bd61d36bf1fd82f2ce517619328",
+      "save.png": "0c6b4301a0dc8a0048eaeaafcceaef1175f65e5333f37f3e83940c66bc2ceb50",
+      "sell.png": "9381e5a6ead7407d84458338c1ed27882bc6c221de04244a39b5e6681b10cd2a",
+      "worker.png": "e928e64ea9aa4d6d918dd0d8b7a2154388c2a400d3c5652439b6fc48fb4d2057"
+    },
+    "settlement": "Icebridge",
+    "historicalBuild": "20261225-v156249307"
+  },
+  {
+    "id": "r3a:stonemason:snow:medium:2",
+    "version": "e4555bea6afbe8c1a6767179ea37ac2c36b5c01727750701cfe5bba5799ff655",
+    "producerId": "r3a:stonemason:snow:medium:2",
+    "owner": "Business Lane 05",
+    "worker": "civ:surface-v1:2131249359:8:5:snow-stonemason-medium-2:stonemason",
+    "role": "stonemason",
+    "classification": "town",
+    "site": "civ:surface-v1:2131249359:8:5",
+    "origin": [
+      6475,
+      10,
+      4199
+    ],
+    "settingsSave": true,
+    "originStopped": true,
+    "coldRestored": true,
+    "duty": [
+      "carry-stone-to-carving-block",
+      "attend-carving-block",
+      "return-to-stone-crate",
+      "prepare-stone-grit"
+    ],
+    "paid": [
+      [
+        "buy",
+        1,
+        120
+      ],
+      [
+        "sell",
+        1,
+        80
+      ]
+    ],
+    "restock": [
+      {
+        "kind": "adventure-merchant-restock",
+        "merchantId": "r3a:stonemason:snow:medium:2",
+        "itemId": "artifice:material:stone-grit",
+        "cycle": 1,
+        "quantity": 3,
+        "recipeId": "artifice:recipe:stone-grit",
+        "consumed": [
+          {
+            "itemId": "artifice:material:flint-shard",
+            "quantity": 1
+          }
+        ]
+      }
+    ],
+    "station": [
+      6481.5,
+      11.5,
+      4233.5
+    ],
+    "publicCell": [
+      6481,
+      11.5,
+      4234
+    ],
+    "route": {
+      "route": [
+        [
+          6507.5,
+          11.5,
+          4235.5
+        ],
+        [
+          6507.5,
+          11.5,
+          4234.5
+        ],
+        [
+          6507.5,
+          11.5,
+          4233.5
+        ],
+        [
+          6506.5,
+          11.5,
+          4233.5
+        ],
+        [
+          6505.5,
+          11.5,
+          4233.5
+        ],
+        [
+          6504.5,
+          11.5,
+          4233.5
+        ],
+        [
+          6503.5,
+          11.5,
+          4233.5
+        ],
+        [
+          6502.5,
+          11.5,
+          4233.5
+        ],
+        [
+          6501.5,
+          11.5,
+          4233.5
+        ],
+        [
+          6500.5,
+          11.5,
+          4233.5
+        ],
+        [
+          6499.5,
+          11.5,
+          4233.5
+        ],
+        [
+          6498.5,
+          11.5,
+          4233.5
+        ],
+        [
+          6497.5,
+          11.5,
+          4233.5
+        ],
+        [
+          6496.5,
+          11.5,
+          4233.5
+        ],
+        [
+          6495.5,
+          11.5,
+          4233.5
+        ],
+        [
+          6494.5,
+          11.5,
+          4233.5
+        ],
+        [
+          6493.5,
+          11.5,
+          4233.5
+        ],
+        [
+          6492.5,
+          11.5,
+          4233.5
+        ],
+        [
+          6491.5,
+          11.5,
+          4233.5
+        ],
+        [
+          6490.5,
+          11.5,
+          4233.5
+        ],
+        [
+          6489.5,
+          11.5,
+          4233.5
+        ],
+        [
+          6488.5,
+          11.5,
+          4233.5
+        ],
+        [
+          6487.5,
+          11.5,
+          4233.5
+        ],
+        [
+          6486.5,
+          11.5,
+          4233.5
+        ],
+        [
+          6485.5,
+          11.5,
+          4233.5
+        ],
+        [
+          6484.5,
+          11.5,
+          4233.5
+        ],
+        [
+          6483.5,
+          11.5,
+          4233.5
+        ],
+        [
+          6482.5,
+          11.5,
+          4233.5
+        ],
+        [
+          6481.5,
+          11.5,
+          4233.5
+        ]
+      ],
+      "publicCell": [
+        6481,
+        11.5,
+        4234
+      ]
+    },
+    "fixtures": [
+      {
+        "name": "rough-cut stone storage crate",
+        "position": [
+          33,
+          2,
+          36
+        ],
+        "assetRef": "pack4:057",
+        "active": false
+      },
+      {
+        "name": "cold stone carving block",
+        "position": [
+          5,
+          2,
+          34
+        ],
+        "assetRef": "pack1:007",
+        "active": false
+      }
+    ],
+    "ledgerSha256": "2765014b9b4c43a501877be500dac306f256978954f51453be04dde0965cb205",
+    "workdaySha256": "3c093e7d44cb6617f8cf045a674e387e5ff97d02ec04d0933d91da98aebb7a11",
+    "coldAuditSha256": "07b6f8067757b4f3b8dfd69222f627eac33e39f17fdf8cab5b9de692b8629730",
+    "runnerSha256": "3d4cb96466b0c2fa43dc2cdef8236d1ae1459c76b8c941d9f97517ced4278fec",
+    "separateOfflineProof": false,
+    "source": {
+      "path": "src/building-pool/roadmap-3a/m3-craft-second-variants.mjs",
+      "blob": "1843380e6599b4c635d027f088f6726f0cdbe657"
+    },
+    "payloadSha256": "e4555bea6afbe8c1a6767179ea37ac2c36b5c01727750701cfe5bba5799ff655",
+    "contractSha256": "48ed60d5019fcbbe8044660deffa8bb01c6c9616f617353ca51185c6599fd235",
+    "historicalOnlyGameplay": true,
+    "ordinarySitesVerified": 1,
+    "admitted": false,
+    "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/business-05-stonemasons/proofs/r3a-stonemason-snow-medium-2/job-ready-receipt.json",
+    "receiptSha256": "b20bb0223013576e2ebb4b5342bac179bd69a4c4db3d62ad10f7933cddd732cd",
+    "reportSha256": "0018fb7bf5b33bc37906b3b19fd0c0a8cce65b6ba963d57516c1d23209526b61",
+    "nativePairSha256": "5a0ffc0e963df3e6508cebede199cb9e79d885c49ce5b15a2dbb31add5c3f0f8",
+    "manifestSha256": "8a76c817c23c16b4457bd2884d2504898983fd00a479e0b9f781e4f07a286f2e",
+    "nativeReportSha256": "3b1c7fec2d22188bb92a8a28775a7b8e462d4c2a8882e565cdd39a0a84368c01",
+    "screenshots": {
+      "buy.png": "1990af34b579f1981334f1784a391477bfdbbd481a2c83bf6fc7f00b5145df6f",
+      "cold-worker.png": "a1e55ebb1d74fe81f5160bbb82b269f5c7cdc79c379ec011afae366e0cc668a9",
+      "front.png": "139d040f44262272738be1557d52c1f6e6b78170ff3fc15906e2a829e2179d63",
+      "save.png": "860dc65a4c153829f2f7c7dc21ebb10db747adca718e85c3873cf6b11649c326",
+      "sell.png": "0d4e970474591a3a54cc7946bb6496e90ad67154b1195366b485ab95e81c3c17",
+      "worker.png": "0bbeae59a9c3248bfac5220e3e1013942182c173281a64c649e29a61262929c7"
+    },
+    "settlement": "Wintercross",
+    "historicalBuild": "20261225-v156249429"
+  },
+  {
+    "id": "r3a:stonemason:snow:small:1",
+    "version": "2f3c8564ca93a36b8db1370fe94a955925da8bed6d8960fb324c646f2c5d7177",
+    "producerId": "r3a:stonemason:snow:small:1",
+    "owner": "Business Lane 05",
+    "worker": "civ:surface-v1:2131249359:9:-4:snow-stonemason-small-1:stonemason",
+    "role": "stonemason",
+    "classification": "town",
+    "site": "civ:surface-v1:2131249359:9:-4",
+    "origin": [
+      7410,
+      12,
+      -2693
+    ],
+    "settingsSave": true,
+    "originStopped": true,
+    "coldRestored": true,
+    "duty": "attend-finishing-bay",
+    "paid": [
+      [
+        "buy",
+        1,
+        120
+      ],
+      [
+        "sell",
+        1,
+        80
+      ]
+    ],
+    "restock": [
+      {
+        "kind": "adventure-merchant-restock",
+        "merchantId": "r3a:stonemason:snow:small:1",
+        "itemId": "artifice:material:stone-grit",
+        "cycle": 1,
+        "quantity": 3,
+        "recipeId": "artifice:recipe:stone-grit",
+        "consumed": [
+          {
+            "itemId": "artifice:material:flint-shard",
+            "quantity": 1
+          }
+        ]
+      }
+    ],
+    "station": [
+      7425.5,
+      14,
+      -2672.5
+    ],
+    "publicCell": [
+      7425,
+      14,
+      -2672
+    ],
+    "route": {
+      "route": [
+        [
+          7417.5,
+          14,
+          -2686.5
+        ],
+        [
+          7418.5,
+          14,
+          -2686.5
+        ],
+        [
+          7419.5,
+          14,
+          -2686.5
+        ],
+        [
+          7420.5,
+          14,
+          -2686.5
+        ],
+        [
+          7421.5,
+          14,
+          -2686.5
+        ],
+        [
+          7421.5,
+          14,
+          -2685.5
+        ],
+        [
+          7421.5,
+          14,
+          -2684.5
+        ],
+        [
+          7421.5,
+          14,
+          -2683.5
+        ],
+        [
+          7421.5,
+          14,
+          -2682.5
+        ],
+        [
+          7421.5,
+          14,
+          -2681.5
+        ],
+        [
+          7421.5,
+          14,
+          -2680.5
+        ],
+        [
+          7421.5,
+          14,
+          -2679.5
+        ],
+        [
+          7421.5,
+          14,
+          -2678.5
+        ],
+        [
+          7421.5,
+          14,
+          -2677.5
+        ],
+        [
+          7421.5,
+          14,
+          -2676.5
+        ],
+        [
+          7421.5,
+          14,
+          -2675.5
+        ],
+        [
+          7421.5,
+          14,
+          -2674.5
+        ],
+        [
+          7421.5,
+          14,
+          -2673.5
+        ],
+        [
+          7421.5,
+          14,
+          -2672.5
+        ],
+        [
+          7422.5,
+          14,
+          -2672.5
+        ],
+        [
+          7423.5,
+          14,
+          -2672.5
+        ],
+        [
+          7424.5,
+          14,
+          -2672.5
+        ],
+        [
+          7425.5,
+          14,
+          -2672.5
+        ]
+      ],
+      "publicCell": [
+        7425,
+        14,
+        -2672
+      ]
+    },
+    "fixtures": [
+      {
+        "name": "primary stonemason preparation bench",
+        "position": [
+          6,
+          2,
+          6
+        ],
+        "assetRef": "pack1:007",
+        "active": false,
+        "requiresPhysicalFit": true,
+        "noInteractiveCrafting": true
+      },
+      {
+        "name": "icegranite-carving-shelter stock marker",
+        "position": [
+          16,
+          2,
+          20
+        ],
+        "assetRef": "pack1:007",
+        "active": false,
+        "requiresPhysicalFit": true,
+        "noInteractiveCrafting": true
+      }
+    ],
+    "ledgerSha256": "7c484093d70a9489a77e5dbd9bf76f322f6cfdbc27625c5d02a9440110009341",
+    "workdaySha256": "87e0d0fce440ee49b987956d88268a5e58d87d0282bfb0f4c169e2563661907b",
+    "coldAuditSha256": "1f19111d11f0c885f62a9456319bd040883b140bd91e680bd66485fbba3e68bb",
+    "runnerSha256": "2391e0027a925565572ccdd10a5a9c91558d3e5bb6232548de3e7f2fea1b41cc",
+    "separateOfflineProof": false,
+    "source": {
+      "path": "src/building-pool/roadmap-3a/m1-coverage-workshops.mjs",
+      "blob": "d9213bf8ade9c135d8fe74f98d2f029cddf96713"
+    },
+    "payloadSha256": "2f3c8564ca93a36b8db1370fe94a955925da8bed6d8960fb324c646f2c5d7177",
+    "contractSha256": "387026c50447054035a1b378472079a2ce210532bbe09edea9402dced9e08bf0",
+    "historicalOnlyGameplay": true,
+    "ordinarySitesVerified": 1,
+    "admitted": false,
+    "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/business-05-stonemasons/proofs/r3a-stonemason-snow-small-1/job-ready-receipt.json",
+    "receiptSha256": "3282e802df245c58b2ffa4247bf466aa317bde84452305ad41129bdb8d103ceb",
+    "reportSha256": "a444245ddda63d2cdf371aa2d4f2a07c92101e005e7d185d1df59807a670f06b",
+    "nativePairSha256": "eb13f8a7cf5eb6caa2c6b361689f68c5c2707080035b0531c6c6e8a87bf91477",
+    "manifestSha256": "36ef4a3c1003790703cbaee7ec4d4413bff69adba73e84b533c19bd5a9757b3e",
+    "nativeReportSha256": "894a2bb8abd3c17021680f72d659176d37cec73c1e655e9e2f61c47a417814b7",
+    "screenshots": {
+      "buy.png": "4d9a9d79450c52dbf057efea97a70d51531df8c0a35598bca5337f6e8f2545bd",
+      "cold-worker.png": "c387c90a84c560d6d4abe168de930a7d156ecb013411ce53f54e6c9097d88dc5",
+      "front.png": "3425ed7f1a417b02bad1ef252885bb0da2c8ff2c506efc2d30f18bd80f68111d",
+      "save.png": "9e2aa36c818b4c66fff0249da525bc1fce6347d4dcd4cff7892462baa806a15f",
+      "sell.png": "891be56d4568fff3c4bdf124998b61da53cd4cf7b8414bed55381a0eaaa3925d",
+      "worker.png": "d499ff31b7cfb5e246c150a9a7519f06773256bf258e5c97800341d3597a4280"
+    },
+    "settlement": "Icebridge",
+    "historicalBuild": "20261225-v156249306"
+  },
+  {
+    "id": "r3a:stonemason:temperate:large:1",
+    "version": "295e2129ebe12d317401cd7928b34d73435dd9bf69823b6336fd60e992e701f1",
+    "producerId": "r3a:stonemason:temperate:large:1",
+    "owner": "Business Lane 05",
+    "worker": "civ:surface-v1:2131249359:-1:4:temperate-stonemason-large-1:stonemason",
+    "role": "stonemason",
+    "classification": "town",
+    "site": "civ:surface-v1:2131249359:-1:4",
+    "origin": [
+      -306,
+      9,
+      3430
+    ],
+    "settingsSave": true,
+    "originStopped": true,
+    "coldRestored": true,
+    "duty": "attend-finishing-bay",
+    "paid": [
+      [
+        "buy",
+        1,
+        120
+      ],
+      [
+        "sell",
+        1,
+        80
+      ]
+    ],
+    "restock": [
+      {
+        "kind": "adventure-merchant-restock",
+        "merchantId": "r3a:stonemason:temperate:large:1",
+        "itemId": "artifice:material:stone-grit",
+        "cycle": 1,
+        "quantity": 3,
+        "recipeId": "artifice:recipe:stone-grit",
+        "consumed": [
+          {
+            "itemId": "artifice:material:flint-shard",
+            "quantity": 1
+          }
+        ]
+      }
+    ],
+    "station": [
+      -280.5,
+      11,
+      3461.5
+    ],
+    "publicCell": [
+      -281,
+      11,
+      3462
+    ],
+    "route": {
+      "route": [
+        [
+          -298.5,
+          11,
+          3436.5
+        ],
+        [
+          -297.5,
+          11,
+          3436.5
+        ],
+        [
+          -296.5,
+          11,
+          3436.5
+        ],
+        [
+          -295.5,
+          11,
+          3436.5
+        ],
+        [
+          -294.5,
+          11,
+          3436.5
+        ],
+        [
+          -293.5,
+          11,
+          3436.5
+        ],
+        [
+          -292.5,
+          11,
+          3436.5
+        ],
+        [
+          -291.5,
+          11,
+          3436.5
+        ],
+        [
+          -290.5,
+          11,
+          3436.5
+        ],
+        [
+          -289.5,
+          11,
+          3436.5
+        ],
+        [
+          -289.5,
+          11,
+          3437.5
+        ],
+        [
+          -289.5,
+          11,
+          3438.5
+        ],
+        [
+          -289.5,
+          11,
+          3439.5
+        ],
+        [
+          -289.5,
+          11,
+          3440.5
+        ],
+        [
+          -289.5,
+          11,
+          3441.5
+        ],
+        [
+          -289.5,
+          11,
+          3442.5
+        ],
+        [
+          -289.5,
+          11,
+          3443.5
+        ],
+        [
+          -289.5,
+          11,
+          3444.5
+        ],
+        [
+          -289.5,
+          11,
+          3445.5
+        ],
+        [
+          -289.5,
+          11,
+          3446.5
+        ],
+        [
+          -289.5,
+          11,
+          3447.5
+        ],
+        [
+          -289.5,
+          11,
+          3448.5
+        ],
+        [
+          -289.5,
+          11,
+          3449.5
+        ],
+        [
+          -289.5,
+          11,
+          3450.5
+        ],
+        [
+          -289.5,
+          11,
+          3451.5
+        ],
+        [
+          -289.5,
+          11,
+          3452.5
+        ],
+        [
+          -289.5,
+          11,
+          3453.5
+        ],
+        [
+          -289.5,
+          11,
+          3454.5
+        ],
+        [
+          -289.5,
+          11,
+          3455.5
+        ],
+        [
+          -289.5,
+          11,
+          3456.5
+        ],
+        [
+          -289.5,
+          11,
+          3457.5
+        ],
+        [
+          -289.5,
+          11,
+          3458.5
+        ],
+        [
+          -289.5,
+          11,
+          3459.5
+        ],
+        [
+          -289.5,
+          11,
+          3460.5
+        ],
+        [
+          -289.5,
+          11,
+          3461.5
+        ],
+        [
+          -288.5,
+          11,
+          3461.5
+        ],
+        [
+          -287.5,
+          11,
+          3461.5
+        ],
+        [
+          -286.5,
+          11,
+          3461.5
+        ],
+        [
+          -285.5,
+          11,
+          3461.5
+        ],
+        [
+          -284.5,
+          11,
+          3461.5
+        ],
+        [
+          -283.5,
+          11,
+          3461.5
+        ],
+        [
+          -282.5,
+          11,
+          3461.5
+        ],
+        [
+          -281.5,
+          11,
+          3461.5
+        ],
+        [
+          -280.5,
+          11,
+          3461.5
+        ]
+      ],
+      "publicCell": [
+        -281,
+        11,
+        3462
+      ]
+    },
+    "fixtures": [
+      {
+        "name": "primary stonemason preparation bench",
+        "position": [
+          6,
+          2,
+          6
+        ],
+        "assetRef": "pack1:007",
+        "active": false,
+        "requiresPhysicalFit": true,
+        "noInteractiveCrafting": true
+      },
+      {
+        "name": "guildstone-column-yard stock marker",
+        "position": [
+          26,
+          2,
+          31
+        ],
+        "assetRef": "pack1:007",
+        "active": false,
+        "requiresPhysicalFit": true,
+        "noInteractiveCrafting": true
+      }
+    ],
+    "ledgerSha256": "592c44cecefd1b9f7134cc612f49172704d3b0d44f8d17495aeab7a92e864e4f",
+    "workdaySha256": "c16680fa7a136dc8dec240fadbcc82a4e635f748e4b254eb056e62f16902c98f",
+    "coldAuditSha256": "356b354730a37114aa69c27da5d17cd71b3265006ae0ba1a7c3a5a7b0128f540",
+    "runnerSha256": "2391e0027a925565572ccdd10a5a9c91558d3e5bb6232548de3e7f2fea1b41cc",
+    "separateOfflineProof": false,
+    "source": {
+      "path": "src/building-pool/roadmap-3a/m1-coverage-workshops.mjs",
+      "blob": "d9213bf8ade9c135d8fe74f98d2f029cddf96713"
+    },
+    "payloadSha256": "295e2129ebe12d317401cd7928b34d73435dd9bf69823b6336fd60e992e701f1",
+    "contractSha256": "f49bbb614fb25ece750cf25c54e2ea8fe85d7c67764b25e392b227ee32c534e3",
+    "historicalOnlyGameplay": true,
+    "ordinarySitesVerified": 1,
+    "admitted": false,
+    "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/business-05-stonemasons/proofs/r3a-stonemason-temperate-large-1/job-ready-receipt.json",
+    "receiptSha256": "41e3fe86b2e5bc4eb2abfbbfc689a9cb15635ed7f3740351a673dd528f4190ad",
+    "reportSha256": "ac8da42900dfbb76fba82d9a2e5d549259bc58ad71fab350df04ccd2fb00da03",
+    "nativePairSha256": "0d5efca09dfd871982df41c86530d4de49e0741bd52d5109cf690fb1d1cfbe45",
+    "manifestSha256": "49d0d35be50ce65ad61f1e41e26ac9a4a865d51fbcada5070e145cd9734da2f5",
+    "nativeReportSha256": "124648450355ad649b9023fd958958f5de794e8e6e9ccabd1a32a384351dc272",
+    "screenshots": {
+      "buy.png": "edfa4d019d5a8a606c24cdf571b9cb9e47be48a85302f2857a2748f4df551f21",
+      "cold-worker.png": "2c0f1cf8676ee9196fe9d85fa9e4885950af2eff90d7e6ef10a4faa0d8e0e5c7",
+      "front.png": "66e0ace8cb2887e2e5387ae19a50d2740e9cb060e175dbc37dba44afad2d6230",
+      "save.png": "10e29480a8e6f74a0b5b77c3c6a96da43642ca9eb694af9c70250254052e55b8",
+      "sell.png": "05347b0b6b02a75b9e2a26546a64dfd8ad93db3444fc854134c9234a834197c2",
+      "worker.png": "ba91e976dfde9a63ee8dbc3f143ce41cceee6861fa49aba1314aa6532623f45a"
+    },
+    "settlement": "Cloverway",
+    "historicalBuild": "20261225-v156249305"
+  },
+  {
+    "id": "r3a:stonemason:temperate:medium:1",
+    "version": "f1673bd983d99caca44a2470df363cd1898c4553ff68c540a3f2f26f5e38479f",
+    "producerId": "r3a:stonemason:temperate:medium:1",
+    "owner": "Business Lane 05",
+    "worker": "civ:surface-v1:2131249359:-1:4:temperate-stonemason-medium-1:stonemason",
+    "role": "stonemason",
+    "classification": "town",
+    "site": "civ:surface-v1:2131249359:-1:4",
+    "origin": [
+      -300,
+      9,
+      3436
+    ],
+    "settingsSave": true,
+    "originStopped": true,
+    "coldRestored": true,
+    "duty": "attend-finishing-bay",
+    "paid": [
+      [
+        "buy",
+        1,
+        120
+      ],
+      [
+        "sell",
+        1,
+        80
+      ]
+    ],
+    "restock": [
+      {
+        "kind": "adventure-merchant-restock",
+        "merchantId": "r3a:stonemason:temperate:medium:1",
+        "itemId": "artifice:material:stone-grit",
+        "cycle": 1,
+        "quantity": 3,
+        "recipeId": "artifice:recipe:stone-grit",
+        "consumed": [
+          {
+            "itemId": "artifice:material:flint-shard",
+            "quantity": 1
+          }
+        ]
+      }
+    ],
+    "station": [
+      -281.5,
+      11,
+      3457.5
+    ],
+    "publicCell": [
+      -282,
+      11,
+      3458
+    ],
+    "route": {
+      "route": [
+        [
+          -292.5,
+          11,
+          3441.5
+        ],
+        [
+          -291.5,
+          11,
+          3441.5
+        ],
+        [
+          -290.5,
+          11,
+          3441.5
+        ],
+        [
+          -289.5,
+          11,
+          3441.5
+        ],
+        [
+          -288.5,
+          11,
+          3441.5
+        ],
+        [
+          -287.5,
+          11,
+          3441.5
+        ],
+        [
+          -286.5,
+          11,
+          3441.5
+        ],
+        [
+          -286.5,
+          11,
+          3442.5
+        ],
+        [
+          -286.5,
+          11,
+          3443.5
+        ],
+        [
+          -286.5,
+          11,
+          3444.5
+        ],
+        [
+          -286.5,
+          11,
+          3445.5
+        ],
+        [
+          -286.5,
+          11,
+          3446.5
+        ],
+        [
+          -286.5,
+          11,
+          3447.5
+        ],
+        [
+          -286.5,
+          11,
+          3448.5
+        ],
+        [
+          -286.5,
+          11,
+          3449.5
+        ],
+        [
+          -286.5,
+          11,
+          3450.5
+        ],
+        [
+          -286.5,
+          11,
+          3451.5
+        ],
+        [
+          -286.5,
+          11,
+          3452.5
+        ],
+        [
+          -286.5,
+          11,
+          3453.5
+        ],
+        [
+          -286.5,
+          11,
+          3454.5
+        ],
+        [
+          -286.5,
+          11,
+          3455.5
+        ],
+        [
+          -286.5,
+          11,
+          3456.5
+        ],
+        [
+          -286.5,
+          11,
+          3457.5
+        ],
+        [
+          -285.5,
+          11,
+          3457.5
+        ],
+        [
+          -284.5,
+          11,
+          3457.5
+        ],
+        [
+          -283.5,
+          11,
+          3457.5
+        ],
+        [
+          -282.5,
+          11,
+          3457.5
+        ],
+        [
+          -281.5,
+          11,
+          3457.5
+        ]
+      ],
+      "publicCell": [
+        -282,
+        11,
+        3458
+      ]
+    },
+    "fixtures": [
+      {
+        "name": "primary stonemason preparation bench",
+        "position": [
+          6,
+          2,
+          5
+        ],
+        "assetRef": "pack1:007",
+        "active": false,
+        "requiresPhysicalFit": true,
+        "noInteractiveCrafting": true
+      },
+      {
+        "name": "townstone-carving-house stock marker",
+        "position": [
+          19,
+          2,
+          21
+        ],
+        "assetRef": "pack1:007",
+        "active": false,
+        "requiresPhysicalFit": true,
+        "noInteractiveCrafting": true
+      }
+    ],
+    "ledgerSha256": "ddd9796815382c0b249cc6514364cf8e9c0eba63b8fb2be85db08dc8e4521e5c",
+    "workdaySha256": "5aca523aa1e8a725b0f022271990dbc5a8f74ef29bd7e57637779d6c29a4e4e3",
+    "coldAuditSha256": "6c6cddf1190ffa7faac768a271cd52fa5b7906c6509eec68a924b9b164edcc4d",
+    "runnerSha256": "2391e0027a925565572ccdd10a5a9c91558d3e5bb6232548de3e7f2fea1b41cc",
+    "separateOfflineProof": false,
+    "source": {
+      "path": "src/building-pool/roadmap-3a/m1-coverage-workshops.mjs",
+      "blob": "d9213bf8ade9c135d8fe74f98d2f029cddf96713"
+    },
+    "payloadSha256": "f1673bd983d99caca44a2470df363cd1898c4553ff68c540a3f2f26f5e38479f",
+    "contractSha256": "fb045ceb854076a78634e8c7e6a1183457f4bf6dae497198b5aeaa6b681d26f6",
+    "historicalOnlyGameplay": true,
+    "ordinarySitesVerified": 1,
+    "admitted": false,
+    "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/business-05-stonemasons/proofs/r3a-stonemason-temperate-medium-1/job-ready-receipt.json",
+    "receiptSha256": "c172cc497c7d8539fb79296c48c48511f395f02da99948cd42590bbbbd303813",
+    "reportSha256": "0edd316592257edfd0a8ecf90f27204476d5827354327e9b3a068e0658487bd7",
+    "nativePairSha256": "8664848031f441bd5f81dd237f88c18b01b5b1c87090d8fd51c66fab04374812",
+    "manifestSha256": "49d0d35be50ce65ad61f1e41e26ac9a4a865d51fbcada5070e145cd9734da2f5",
+    "nativeReportSha256": "a466b23e3ae13e7c75110f041fcc1436489356f80f4b0468f3ea8319bb317846",
+    "screenshots": {
+      "buy.png": "b1f08d67b3d961f8a44d03ae776afcf838c090b5cc111c9e8539d27bcea3cc5c",
+      "cold-worker.png": "72faaf08887ada50ababd60bed925d4d29941ddad93d1f8350e132c7961c7b83",
+      "front.png": "a7abe0e5760eb6e4b864c5d990b799dfd58f6baa282714856f9964b1ecb5b495",
+      "save.png": "c5e9aa7a23f3c35e09a58a0d4d150dc47f56a8a1732ec73b360205d36c6ccc42",
+      "sell.png": "4223847c6700bee4c9936bf556344c45728827f00d07b9e6bf4162ab13130e2f",
+      "worker.png": "c951c6a10de441ef45e131cfde60f71c528a7f41f3a3abd4d887f6f0eb01047c"
+    },
+    "settlement": "Cloverway",
+    "historicalBuild": "20261225-v156249305"
+  },
+  {
+    "id": "r3a:stonemason:temperate:medium:2",
+    "version": "c8ac85957fb1c1c29e5f2d0e13403a92aa7b646f8105ae0e3f0f93575455240a",
+    "producerId": "r3a:stonemason:temperate:medium:2",
+    "owner": "Business Lane 05",
+    "worker": "civ:surface-v1:2131249359:-1:4:temperate-stonemason-medium-2:stonemason",
+    "role": "stonemason",
+    "classification": "town",
+    "site": "civ:surface-v1:2131249359:-1:4",
+    "origin": [
+      -307,
+      9,
+      3428
+    ],
+    "settingsSave": true,
+    "originStopped": true,
+    "coldRestored": true,
+    "duty": [
+      "carry-stone-to-carving-block",
+      "attend-carving-block",
+      "return-to-stone-crate",
+      "prepare-stone-grit"
+    ],
+    "paid": [
+      [
+        "buy",
+        1,
+        120
+      ],
+      [
+        "sell",
+        1,
+        80
+      ]
+    ],
+    "restock": [
+      {
+        "kind": "adventure-merchant-restock",
+        "merchantId": "r3a:stonemason:temperate:medium:2",
+        "itemId": "artifice:material:stone-grit",
+        "cycle": 1,
+        "quantity": 3,
+        "recipeId": "artifice:recipe:stone-grit",
+        "consumed": [
+          {
+            "itemId": "artifice:material:flint-shard",
+            "quantity": 1
+          }
+        ]
+      }
+    ],
+    "station": [
+      -301.5,
+      10.5,
+      3461.5
+    ],
+    "publicCell": [
+      -302,
+      10.5,
+      3462
+    ],
+    "route": {
+      "route": [
+        [
+          -275.5,
+          10.5,
+          3461.5
+        ],
+        [
+          -276.5,
+          10.5,
+          3461.5
+        ],
+        [
+          -277.5,
+          10.5,
+          3461.5
+        ],
+        [
+          -278.5,
+          10.5,
+          3461.5
+        ],
+        [
+          -279.5,
+          10.5,
+          3461.5
+        ],
+        [
+          -280.5,
+          10.5,
+          3461.5
+        ],
+        [
+          -281.5,
+          10.5,
+          3461.5
+        ],
+        [
+          -282.5,
+          10.5,
+          3461.5
+        ],
+        [
+          -283.5,
+          10.5,
+          3461.5
+        ],
+        [
+          -284.5,
+          10.5,
+          3461.5
+        ],
+        [
+          -285.5,
+          10.5,
+          3461.5
+        ],
+        [
+          -286.5,
+          10.5,
+          3461.5
+        ],
+        [
+          -287.5,
+          10.5,
+          3461.5
+        ],
+        [
+          -288.5,
+          10.5,
+          3461.5
+        ],
+        [
+          -289.5,
+          10.5,
+          3461.5
+        ],
+        [
+          -290.5,
+          10.5,
+          3461.5
+        ],
+        [
+          -291.5,
+          10.5,
+          3461.5
+        ],
+        [
+          -292.5,
+          10.5,
+          3461.5
+        ],
+        [
+          -293.5,
+          10.5,
+          3461.5
+        ],
+        [
+          -294.5,
+          10.5,
+          3461.5
+        ],
+        [
+          -295.5,
+          10.5,
+          3461.5
+        ],
+        [
+          -296.5,
+          10.5,
+          3461.5
+        ],
+        [
+          -297.5,
+          10.5,
+          3461.5
+        ],
+        [
+          -298.5,
+          10.5,
+          3461.5
+        ],
+        [
+          -299.5,
+          10.5,
+          3461.5
+        ],
+        [
+          -300.5,
+          10.5,
+          3461.5
+        ],
+        [
+          -301.5,
+          10.5,
+          3461.5
+        ]
+      ],
+      "publicCell": [
+        -302,
+        10.5,
+        3462
+      ]
+    },
+    "fixtures": [
+      {
+        "name": "rough-cut stone storage crate",
+        "position": [
+          31,
+          2,
+          34
+        ],
+        "assetRef": "pack4:057",
+        "active": false
+      },
+      {
+        "name": "cold stone carving block",
+        "position": [
+          5,
+          2,
+          32
+        ],
+        "assetRef": "pack1:007",
+        "active": false
+      }
+    ],
+    "ledgerSha256": "34ed4ec43069214e44e33976ced408563a0f0875b3cf4321e6863e70dc0437b6",
+    "workdaySha256": "f6f06020531cffb849a3cc26fe19f02813f3b96acb94e8a3a12fc56c2acfc322",
+    "coldAuditSha256": "2d88b4194119a2e199b06ca80839758c0c98a44bf5907367036dfc23837fe8ec",
+    "runnerSha256": "5e10a9ea7d87e5594713bc3e3daa3e8b0747f0f9b1b3ba0d859a2aefba2b8d95",
+    "separateOfflineProof": false,
+    "source": {
+      "path": "src/building-pool/roadmap-3a/m3-craft-second-variants.mjs",
+      "blob": "1843380e6599b4c635d027f088f6726f0cdbe657"
+    },
+    "payloadSha256": "c8ac85957fb1c1c29e5f2d0e13403a92aa7b646f8105ae0e3f0f93575455240a",
+    "contractSha256": "f5bae976a5e3ea983c16d4b2c3e182fe97bd407d663393167bdfe6a81bbb2aa0",
+    "historicalOnlyGameplay": true,
+    "ordinarySitesVerified": 1,
+    "admitted": false,
+    "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/business-05-stonemasons/proofs/r3a-stonemason-temperate-medium-2/job-ready-receipt.json",
+    "receiptSha256": "fcdb241be288784cfdcb2878b32bef7682cd47d3fa7dce2b214cc2c0766c80c6",
+    "reportSha256": "1009660360be26e09614f789a8ac391dcb90f2aca28e366cd091ce3a7956322a",
+    "nativePairSha256": "0ca5f4894d15ab727e7206cde9d1aae36fcca7bd048b2aee749935ea7c8d2bce",
+    "manifestSha256": "c3d108520ab1d0d219f51990c87c480e84707dbea41fd061e8347120d6ab10cf",
+    "nativeReportSha256": "f6e086fb72658380c4cf38d6d82480f35a8d350cb43c2be958fda7b8c2e34f60",
+    "screenshots": {
+      "buy.png": "24f4d347c214d382a6cc013b8023baa153dee229711bf1c05f5a0c5596daaef5",
+      "cold-worker.png": "89110f58b0f5872080bd74c0ec7b2b5ff0b98afc58dc7b9995db0532050ecd11",
+      "front.png": "a40556e61b8836f00767e36bdba4444cd2d1858932f55517281e49ce3eebdffb",
+      "save.png": "a1be73253e10681ad4f97cf2c31a4ffb6450598884c8232f9bcc525d1dfee660",
+      "sell.png": "d3ecdcbb4f942bfeb6aba3fe668488ee65dab1c02a3be5ae1c3dd5a370577bf7",
+      "worker.png": "e0b0cb14557cbc8d018787655a2c3de65969304a9f3de375882579db68468a6c"
+    },
+    "settlement": "Cloverway",
+    "historicalBuild": "20261225-v156249419"
+  },
+  {
+    "id": "r3a:stonemason:temperate:small:1",
+    "version": "af887d573420dae09944e5043553db1303f4c772699e5b7360c88c5ebdd0f671",
+    "producerId": "r3a:stonemason:temperate:small:1",
+    "owner": "Business Lane 05",
+    "worker": "civ:surface-v1:2131249359:-1:4:temperate-stonemason-small-1:stonemason",
+    "role": "stonemason",
+    "classification": "town",
+    "site": "civ:surface-v1:2131249359:-1:4",
+    "origin": [
+      -300,
+      8,
+      3436
+    ],
+    "settingsSave": true,
+    "originStopped": true,
+    "coldRestored": true,
+    "duty": "attend-finishing-bay",
+    "paid": [
+      [
+        "buy",
+        1,
+        120
+      ],
+      [
+        "sell",
+        1,
+        80
+      ]
+    ],
+    "restock": [
+      {
+        "kind": "adventure-merchant-restock",
+        "merchantId": "r3a:stonemason:temperate:small:1",
+        "itemId": "artifice:material:stone-grit",
+        "cycle": 1,
+        "quantity": 3,
+        "recipeId": "artifice:recipe:stone-grit",
+        "consumed": [
+          {
+            "itemId": "artifice:material:flint-shard",
+            "quantity": 1
+          }
+        ]
+      }
+    ],
+    "station": [
+      -283.5,
+      10,
+      3448.5
+    ],
+    "publicCell": [
+      -284,
+      10,
+      3449
+    ],
+    "route": {
+      "route": [
+        [
+          -295.5,
+          10,
+          3443.5
+        ],
+        [
+          -294.5,
+          10,
+          3443.5
+        ],
+        [
+          -293.5,
+          10,
+          3443.5
+        ],
+        [
+          -292.5,
+          10,
+          3443.5
+        ],
+        [
+          -291.5,
+          10,
+          3443.5
+        ],
+        [
+          -290.5,
+          10,
+          3443.5
+        ],
+        [
+          -289.5,
+          10,
+          3443.5
+        ],
+        [
+          -289.5,
+          10,
+          3444.5
+        ],
+        [
+          -289.5,
+          10,
+          3445.5
+        ],
+        [
+          -289.5,
+          10,
+          3446.5
+        ],
+        [
+          -289.5,
+          10,
+          3447.5
+        ],
+        [
+          -289.5,
+          10,
+          3448.5
+        ],
+        [
+          -288.5,
+          10,
+          3448.5
+        ],
+        [
+          -287.5,
+          10,
+          3448.5
+        ],
+        [
+          -286.5,
+          10,
+          3448.5
+        ],
+        [
+          -285.5,
+          10,
+          3448.5
+        ],
+        [
+          -284.5,
+          10,
+          3448.5
+        ],
+        [
+          -283.5,
+          10,
+          3448.5
+        ]
+      ],
+      "publicCell": [
+        -284,
+        10,
+        3449
+      ]
+    },
+    "fixtures": [
+      {
+        "name": "non-operating carving table",
+        "position": [
+          3,
+          2,
+          7
+        ],
+        "assetRef": "pack1:007",
+        "unresolvedDependency": "Tool interaction and slab orientation pending",
+        "active": false
+      },
+      {
+        "name": "unfinished stone column",
+        "position": [
+          17,
+          2,
+          12
+        ],
+        "assetRef": "pack1:010",
+        "unresolvedDependency": "Physical collision and load support require approval",
+        "active": false
+      }
+    ],
+    "ledgerSha256": "61ebb5bd238d152254297e1366879afbbe38df62a7b22c298077aad3b126b4f5",
+    "workdaySha256": "1077971c5b60c6350bccfa30889a03cf1aeee8b9beb5e356628b4a3a7216ad95",
+    "coldAuditSha256": "e678e3828ac09b4e8eb9e503037b7ef7870eefde92358bb2d6b57b5a40495c41",
+    "runnerSha256": "2391e0027a925565572ccdd10a5a9c91558d3e5bb6232548de3e7f2fea1b41cc",
+    "separateOfflineProof": false,
+    "source": {
+      "path": "src/building-pool/roadmap-3a/m1-workshop-exemplars.mjs",
+      "blob": "e762e0f67478fee0827e6ac18a237326b4cc2656"
+    },
+    "payloadSha256": "af887d573420dae09944e5043553db1303f4c772699e5b7360c88c5ebdd0f671",
+    "contractSha256": "fab32e1c7705e29916ab4cfd18f1f71b645274c46b42b5ccf5857d5804d08fef",
+    "historicalOnlyGameplay": true,
+    "ordinarySitesVerified": 1,
+    "admitted": false,
+    "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/business-05-stonemasons/proofs/r3a-stonemason-temperate-small-1/job-ready-receipt.json",
+    "receiptSha256": "963ffc420f18b016f84bfcd860d2922fa73f4055603f89af560a585928be8f63",
+    "reportSha256": "476f1e4ce8805ab609a418a148e6e7b1b118cb8fdaacc7c262584076e0ea6305",
+    "nativePairSha256": "497b68e6bd92b29d003511a453fba108dfd539e5161c7c48c6b0c23ec5efa7d5",
+    "manifestSha256": "49d0d35be50ce65ad61f1e41e26ac9a4a865d51fbcada5070e145cd9734da2f5",
+    "nativeReportSha256": "808cd1ce3f33145b582d2923abf8868a14f9a73d52bcae246063406d2c4f4554",
+    "screenshots": {
+      "buy.png": "dfa20bf375473a085e4f92d637e1b00c3a1a8ce748bbff91fce175c11459a79f",
+      "cold-worker.png": "c1a12fe206f25f229ac195d0867ff678f253d256f09fac99b9c509a6b404e9cc",
+      "front.png": "a974d35c8d66ebc7c9baacc32ae23a3b67975442b5208ac3013341089a0dd7fa",
+      "save.png": "59423cc33e772063ee04034610a42c66f8e1679fe9ce1eb91265327e4504f3c0",
+      "sell.png": "3d81e9b2523f26ea622e70a1d1ec7d75c77a2f96e043af559f54618a3aa230b3",
+      "worker.png": "4a3700a70496b82feeb89d41ca09379131ed5859f5cc0ea9b5a9e4956aa8961d"
+    },
+    "settlement": "Cloverway",
+    "historicalBuild": "20261225-v156249305"
+  }
+]

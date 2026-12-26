@@ -1,0 +1,96 @@
+{
+  "schema": "mythwrought.business-pool05-stonemason.v1",
+  "id": "r3a:stonemason:snow:large:1",
+  "version": "1c25e42177f5633d0371af11e08c23c98bde054dba04c509a650f5c70bbe97cf",
+  "role": "stonemason",
+  "worker": "civ:surface-v1:2131249359:8:5:snow-stonemason-large-1:stonemason",
+  "scope": {
+    "site": "civ:surface-v1:2131249359:8:5",
+    "seed": 2131249359,
+    "generator": "mythwrought-world-ascension-v120",
+    "name": "Wintercross",
+    "origin": [
+      6476,
+      10,
+      4202
+    ],
+    "turns": 0,
+    "classification": "town"
+  },
+  "fixtures": [
+    {
+      "name": "primary stonemason preparation bench",
+      "position": [
+        6,
+        2,
+        5
+      ],
+      "assetRef": "pack1:007",
+      "active": false,
+      "requiresPhysicalFit": true,
+      "noInteractiveCrafting": true
+    },
+    {
+      "name": "frost-column-works stock marker",
+      "position": [
+        28,
+        2,
+        29
+      ],
+      "assetRef": "pack1:007",
+      "active": false,
+      "requiresPhysicalFit": true,
+      "noInteractiveCrafting": true
+    }
+  ],
+  "stock": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:stonemason:snow:large:1",
+      "itemId": "artifice:material:stone-grit",
+      "cycle": 1,
+      "quantity": 3,
+      "recipeId": "artifice:recipe:stone-grit",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "side": "buy",
+      "quantity": 1,
+      "totalUnits": 120,
+      "itemId": "artifice:material:stone-grit"
+    },
+    {
+      "side": "sell",
+      "quantity": 1,
+      "totalUnits": 80,
+      "itemId": "artifice:material:stone-grit"
+    }
+  ],
+  "account": {
+    "wallet": 960,
+    "funds": 1040,
+    "stock": 3,
+    "revision": 3,
+    "lastSupplyCycle": 1
+  },
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "verifiedFunctional": true,
+  "admitted": false,
+  "cataloged": false,
+  "reportSha256": "d1a49a0543dc231a3711f16aaba2e2288e003a28f9f00f30f49bd5839503ba43",
+  "nativePairSha256": "db66055740cf56fbc516b0c8be352c54079b97b973be4fb619f40ee8b9cc6263",
+  "manifestSha256": "18015cba781dba1e0a87c5f0579111ad0023b4326f5e8f3d99f10ca5e9ac8796",
+  "nativeReportSha256": "daa01763b7e9f73ab9a3a756fe34cf1aba11918e551c87fdea86bd6c26879dd5",
+  "workdaySha256": "abe619475f330c3f2023843838b0fdd730d029d5f7c87302e43a2d9e1765130b",
+  "ledgerSha256": "9e2e6c5e70218d85c2030c6e6661bc903595f0623282e6f8d1767105242e0f83",
+  "verificationSha256": "8af164b08ae3372e2b10e2281a8657e35de5188b1d4c30974c838f1dbd5ccfa5",
+  "runnerSha256": "2391e0027a925565572ccdd10a5a9c91558d3e5bb6232548de3e7f2fea1b41cc"
+}

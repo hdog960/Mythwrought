@@ -1,0 +1,273 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1417612859,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1417612859:7:5",
+    "classification": "town",
+    "biome": "mountain",
+    "center": [
+      5880,
+      16,
+      4104
+    ],
+    "radius": 30,
+    "minY": 6,
+    "maxY": 17,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      400,
+      401,
+      402,
+      502,
+      503,
+      504,
+      505,
+      506
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 32,
+  "terrainCenter": [
+    5872,
+    4088
+  ],
+  "townModuleProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r3:stonemason:mountain:small:2",
+      "sourceVersion": "489afb9c863e55ccb789d7658c5a498b6369b3f9e190585c3c92717fe99e5e68",
+      "producerId": "r3a:stonemason:mountain:small:2",
+      "role": "craft",
+      "state": "native-placement",
+      "centers": 9,
+      "attempts": 13,
+      "indexedRefusals": 9,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "unconnected-plot": 3,
+        "foundation-depth": 7,
+        "surface-rise": 2
+      },
+      "mountedRefusals": [
+        {
+          "origin": [
+            5856,
+            18,
+            4071
+          ],
+          "turns": 0,
+          "type": "Error",
+          "reason": "Upper section exceeds inherited 864 KiB budget",
+          "sectionKey": "sky:367,256,0",
+          "stack": "Error: Upper section exceeds inherited 864 KiB budget\n    at Object.validateUpperFurnishings (file:///workspace/alt/src/civilization/settlement-materializer.mjs:375:23)\n    at place (file:///workspace/alt/src/civilization/settlement-materializer.mjs:753:12)\n    at saveNative (file:///workspace/alt/src/civilization/settlement-materializer.mjs:767:5)\n    at stageExpanded (file:///workspace/alt/src/civilization/settlement-materializer.mjs:901:5)\n    at async file:///workspace/alt/tools/civilization/audit-original-city-service-terrain.mjs:938:21",
+          "renderBudget": {
+            "phase": "section-resident",
+            "bytes": 1088834,
+            "cap": 884736
+          }
+        }
+      ],
+      "accepted": {
+        "origin": [
+          5856,
+          18,
+          4072
+        ],
+        "turns": 0,
+        "foundations": 673,
+        "stageSha256": "7ac7c66a006181a75863a15661e84f3c71e187aa2a3ec0677d405c7aba0d533f",
+        "mountedEntrances": [
+          {
+            "at": [
+              5871,
+              20,
+              4106
+            ],
+            "facing": "south",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "id": "assembly",
+              "accessNode": "assembly"
+            },
+            {
+              "id": "finishing",
+              "accessNode": "finishing"
+            },
+            {
+              "id": "tool-wing",
+              "accessNode": "tool-wing"
+            },
+            {
+              "id": "load-yard",
+              "accessNode": "load-yard"
+            }
+          ],
+          "courses": [
+            {
+              "from": "entry",
+              "to": "assembly",
+              "positions": 8,
+              "movementTicks": [
+                101,
+                101
+              ]
+            },
+            {
+              "from": "assembly",
+              "to": "finishing",
+              "positions": 24,
+              "movementTicks": [
+                327,
+                327
+              ]
+            },
+            {
+              "from": "finishing",
+              "to": "tool-wing",
+              "positions": 17,
+              "movementTicks": [
+                229,
+                230
+              ]
+            },
+            {
+              "from": "assembly",
+              "to": "load-yard",
+              "positions": 26,
+              "movementTicks": [
+                357,
+                356
+              ]
+            }
+          ]
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:1417612859:7:5",
+            "seed": 1417612859,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "town",
+          "plot": {
+            "canonicalId": "r3:stonemason:mountain:small:2",
+            "sourceVersion": "489afb9c863e55ccb789d7658c5a498b6369b3f9e190585c3c92717fe99e5e68",
+            "origin": [
+              5856,
+              18,
+              4072
+            ],
+            "turns": 0
+          },
+          "contractSha256": "0c5966abf260a0e706da2b00c15011f2e08b29367386831549da0cdb7a3f832a",
+          "placementSha256": "7ac7c66a006181a75863a15661e84f3c71e187aa2a3ec0677d405c7aba0d533f",
+          "mountedImageSha256": "4b4599e5e389687e849fbeb465ae04c51b80e0e124e7daa48dcb1df632f9ba8d",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                5871,
+                20,
+                4106
+              ],
+              "facing": "south"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": 5871,
+              "feet": 16,
+              "z": 4111
+            },
+            "approachRoadEnd": {
+              "x": 5871,
+              "feet": 16,
+              "z": 4111
+            },
+            "course": [
+              {
+                "x": 5871,
+                "feet": 16,
+                "z": 4111
+              },
+              {
+                "x": 5871.1,
+                "feet": 16,
+                "z": 4111
+              },
+              {
+                "x": 5871.1,
+                "feet": 16,
+                "z": 4110
+              },
+              {
+                "x": 5871.1,
+                "feet": 17,
+                "z": 4109
+              },
+              {
+                "x": 5871.1,
+                "feet": 18,
+                "z": 4108
+              },
+              {
+                "x": 5871.1,
+                "feet": 19,
+                "z": 4107
+              },
+              {
+                "x": 5871.1,
+                "feet": 19.5,
+                "z": 4106
+              },
+              {
+                "x": 5871,
+                "feet": 19.5,
+                "z": 4105
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 158,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "69a3ab8a42b7b69e77e01fdcd9068eb8aff96417109593a341629654b9563a70"
+        },
+        "pavedStageSha256": "69a3ab8a42b7b69e77e01fdcd9068eb8aff96417109593a341629654b9563a70"
+      }
+    }
+  ],
+  "worldMilliseconds": 4457,
+  "sourcePlacementStage": {
+    "scope": {
+      "site": "civ:surface-v1:1417612859:7:5",
+      "seed": 1417612859,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "archiveSha256": "c728133903e6d656cd858b2852fa0c29a9899c40912137079876c9ef3acd8b09",
+    "slot": "before"
+  },
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 28818
+}

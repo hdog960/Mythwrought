@@ -1,0 +1,96 @@
+{
+  "schema": "mythwrought.business-pool05-stonemason.v1",
+  "id": "r3a:stonemason:mountain:large:1",
+  "version": "e153a85d5b273eee7d1ab773d0feade4f5ab1f751a0afb28374270041ad0d3f8",
+  "role": "stonemason",
+  "worker": "civ:surface-v1:1417612859:7:5:mountain-stonemason-large-1:stonemason",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:7:5",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120",
+    "name": "Stonecross",
+    "origin": [
+      5853,
+      17,
+      4070
+    ],
+    "turns": 0,
+    "classification": "town"
+  },
+  "fixtures": [
+    {
+      "name": "primary stonemason preparation bench",
+      "position": [
+        6,
+        2,
+        6
+      ],
+      "assetRef": "pack1:007",
+      "active": false,
+      "requiresPhysicalFit": true,
+      "noInteractiveCrafting": true
+    },
+    {
+      "name": "escarpment-stoneworks stock marker",
+      "position": [
+        30,
+        2,
+        30
+      ],
+      "assetRef": "pack1:007",
+      "active": false,
+      "requiresPhysicalFit": true,
+      "noInteractiveCrafting": true
+    }
+  ],
+  "stock": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:stonemason:mountain:large:1",
+      "itemId": "artifice:material:stone-grit",
+      "cycle": 1,
+      "quantity": 3,
+      "recipeId": "artifice:recipe:stone-grit",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "side": "buy",
+      "quantity": 1,
+      "totalUnits": 120,
+      "itemId": "artifice:material:stone-grit"
+    },
+    {
+      "side": "sell",
+      "quantity": 1,
+      "totalUnits": 80,
+      "itemId": "artifice:material:stone-grit"
+    }
+  ],
+  "account": {
+    "wallet": 960,
+    "funds": 1040,
+    "stock": 3,
+    "revision": 3,
+    "lastSupplyCycle": 1
+  },
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "verifiedFunctional": true,
+  "admitted": false,
+  "cataloged": false,
+  "reportSha256": "49f7cd2a88f2d6fa38bf339797b2104e643d446f360940320eafc47636aa8665",
+  "nativePairSha256": "ca80f09c7ac4567b93adc0b27f22811168695d667c708b8833ea58a4fd8f50cb",
+  "manifestSha256": "dafe9f78a6f49c181549d7f4549596663ff9add68500c2b5abf046f9e06f19f3",
+  "nativeReportSha256": "603a4ae9274bc88bdf08cc41b1c052a5a208a3a6b361737862d282ab2d7ba120",
+  "workdaySha256": "cac0fa5e51f90ba4d5e186618356a4686e902db337b50dd265eaa67df1ddc509",
+  "ledgerSha256": "9fc26995844f500f46cef5c646aa7077c7895b9755052361a491a31bbd835106",
+  "verificationSha256": "1b0172a31462763b8cf5efacdc0b870b1047724279d0f48e63182651127b2f47",
+  "runnerSha256": "42a27b7ed3967bebb15a99f12ed60f2e3f9466361084049153c922fcce075ec9"
+}

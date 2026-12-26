@@ -1,0 +1,248 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:180:3:3",
+    "classification": "town",
+    "biome": "desert",
+    "center": [
+      2592,
+      6,
+      2734
+    ],
+    "radius": 30,
+    "minY": 5,
+    "maxY": 11,
+    "bearingSamples": 24,
+    "surfaceMaterials": [
+      257,
+      258,
+      260,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 32,
+  "terrainCenter": [
+    2564,
+    2693
+  ],
+  "townModuleProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r3a:stonemason:desert:small:2",
+      "sourceVersion": "54ce63a6b0aeeccaacfe9acb491e1fede49bad5137adefdd79d7aeb94943f719",
+      "role": "craft",
+      "state": "native-placement",
+      "centers": 12,
+      "attempts": 4,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          2543,
+          13,
+          2673
+        ],
+        "turns": 0,
+        "foundations": 1148,
+        "stageSha256": "d9bae422d1ccc2c646d12c958e059222e02d2096e6308f17a522268758b83be1",
+        "mountedEntrances": [
+          {
+            "at": [
+              2557,
+              15,
+              2704
+            ],
+            "facing": "south",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "id": "assembly",
+              "accessNode": "assembly"
+            },
+            {
+              "id": "finishing",
+              "accessNode": "finishing"
+            },
+            {
+              "id": "tool-wing",
+              "accessNode": "tool-wing"
+            },
+            {
+              "id": "load-yard",
+              "accessNode": "load-yard"
+            }
+          ],
+          "courses": [
+            {
+              "from": "entry",
+              "to": "assembly",
+              "positions": 8,
+              "movementTicks": [
+                101,
+                101
+              ]
+            },
+            {
+              "from": "assembly",
+              "to": "finishing",
+              "positions": 21,
+              "movementTicks": [
+                284,
+                284
+              ]
+            },
+            {
+              "from": "finishing",
+              "to": "tool-wing",
+              "positions": 16,
+              "movementTicks": [
+                215,
+                216
+              ]
+            },
+            {
+              "from": "assembly",
+              "to": "load-yard",
+              "positions": 23,
+              "movementTicks": [
+                314,
+                314
+              ]
+            }
+          ]
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:180:3:3",
+            "seed": 180,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "town",
+          "plot": {
+            "canonicalId": "r3a:stonemason:desert:small:2",
+            "sourceVersion": "54ce63a6b0aeeccaacfe9acb491e1fede49bad5137adefdd79d7aeb94943f719",
+            "origin": [
+              2543,
+              13,
+              2673
+            ],
+            "turns": 0
+          },
+          "contractSha256": "8c120f03d007015404a95f1ad7adeba5473c9bd9422b4016ed0c6a61d8049ea0",
+          "placementSha256": "d9bae422d1ccc2c646d12c958e059222e02d2096e6308f17a522268758b83be1",
+          "mountedImageSha256": "ad3e664e075971ee8137739176425187ce2cc005fdfe145f5ccb86de2749dff8",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                2557,
+                15,
+                2704
+              ],
+              "facing": "south"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": 2557,
+              "feet": 11,
+              "z": 2709
+            },
+            "approachRoadEnd": {
+              "x": 2557,
+              "feet": 11,
+              "z": 2709
+            },
+            "course": [
+              {
+                "x": 2557,
+                "feet": 11,
+                "z": 2709
+              },
+              {
+                "x": 2557.1,
+                "feet": 11,
+                "z": 2709
+              },
+              {
+                "x": 2557.1,
+                "feet": 11,
+                "z": 2708
+              },
+              {
+                "x": 2557.1,
+                "feet": 12,
+                "z": 2707
+              },
+              {
+                "x": 2557.1,
+                "feet": 13,
+                "z": 2706
+              },
+              {
+                "x": 2557.1,
+                "feet": 14,
+                "z": 2705
+              },
+              {
+                "x": 2557.1,
+                "feet": 14.5,
+                "z": 2704
+              },
+              {
+                "x": 2557,
+                "feet": 14.5,
+                "z": 2703
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 158,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "205cc16131ea069c79b9ddcc945bdab3b3d1afc7b451f21d2ad36f46449643fd"
+        },
+        "pavedStageSha256": "205cc16131ea069c79b9ddcc945bdab3b3d1afc7b451f21d2ad36f46449643fd"
+      }
+    }
+  ],
+  "worldMilliseconds": 9788,
+  "sourcePlacementStage": {
+    "scope": {
+      "site": "civ:surface-v1:180:3:3",
+      "seed": 180,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "archiveSha256": "78fc44368d4e8c5226c90b9938cf6ee0c799faea72fd0438bde1cec6095e9644",
+    "slot": "before"
+  },
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 13381
+}

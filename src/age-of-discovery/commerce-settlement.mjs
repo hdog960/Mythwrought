@@ -3,6 +3,7 @@ import {rimecroftFeedPolicy,rimecroftFeedProduction,regionalLivestockFeedProduct
 // AD5/AD6 pure trade proposal. The host must authenticate the quote, access, actual item/denomination, balances and inventory and atomically commit all deltas with replay protection; no settlement authority here.
 import {originalDesertHearthWorkplaces} from '../../assets/civilization/ordinary-desert-production/hearth-workplaces.mjs';
 import {priceQuote} from './commerce-quote.mjs';
+import { stonemasons } from '../civilization/original-stonemasons.mjs';
 import {recipes as artificeRecipes} from '../age-of-artifice/cp/craft.mjs';
 import {originalRegionalGrainBarns, originalTownGrainBarns} from '../civilization/original-grain-barns.mjs';
 import {originalFiberBarns} from '../civilization/original-fiber-barns.mjs';
@@ -79,8 +80,14 @@ const workshopDeliveries = materialWorkshops.map(({ canonicalId, occupation, sto
   const capacity = 8;
   return [stockPolicyRevision, Object.freeze({ canonicalId, itemId, crafting, capacity, foundingLots: capacity / quantity })];
 });
+// The same finite handcraft supply as the forge, using the existing Stone Grit recipe.
+const gritRecipe = artificeRecipes.find(recipe => recipe.id === 'artifice:recipe:stone-grit');
 const staffedDeliveries = new Map([
   ...workshopDeliveries,
+  ...stonemasons.map(({ canonicalId, stockPolicyRevision }) => [stockPolicyRevision, Object.freeze({
+    canonicalId, itemId: gritRecipe.outputs[0].itemId, crafting: gritRecipe,
+    foundingLots: foundingForgeLots, capacity: foundingForgeLots * gritRecipe.outputs[0].quantity,
+  })]),
   [cinnabarProduceStockPolicy, cinnabarDelivery],
   ...[[desertLumberyardStockPolicy, 'r3:lumberyard:desert:small:1'],
     [forestLumberyardStockPolicy, 'r3:lumberyard:enchanted-forest:small:1'],

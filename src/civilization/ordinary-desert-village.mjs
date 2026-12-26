@@ -250,7 +250,9 @@ export async function openOrdinarySettlement(ports, scope, options = {}) {
       };
     }, ['village', 'town']);
   }
-  const withForge=await attachSmallForge(ports,scope,options,withWorkshops);
+  const withMason=await attachVillageMerchant(ports,scope,options,withWorkshops,()=>import('./ordinary-stonemason.mjs')
+    .then(m=>({owns:m.stonemasonForPlot,open:m.openStonemason})),['town']);
+  const withForge=await attachSmallForge(ports,scope,options,withMason);
   const withLookout=await attachDesertWatchtowerLookout(ports,scope,options,withForge);
   const withGrain=await attachRegisteredTownGrain(ports,scope,options,withLookout);
   const withBaths=await attachRegisteredTownBaths(ports,scope,options,withGrain);

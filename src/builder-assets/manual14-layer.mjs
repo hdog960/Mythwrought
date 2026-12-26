@@ -12,6 +12,8 @@ import {inspectBodyFit} from '../voxel-shape-fit.mjs';
 import {saveConstructionPair,saveFingerprint} from '../persistence.mjs';
 import {MANUAL_FIVE_PACK_CATALOG,resolveManualFivePackAsset} from './manual-five-pack.mjs';
 import {manual14ChunkKey,validateManual14ChunkBudgets,Manual14ChunkBudgetExceeded} from './manual14-mesh.mjs';
+import {MASONRY_IDS} from '../block-packs/pack-1/core-masonry.mjs';
+import {PAIRED_STONE_SLAB} from '../block-packs/pack-1/stone-shapes.mjs';
 import {OPEN_FLUE_MASONRY,PACK4_CIVIC_IDS} from '../block-packs/pack-4/hearth-civic.mjs';
 
 export const MANUAL14_FORMAT='mythwrought.manual-block-packs-1-and-4.v1';
@@ -64,6 +66,16 @@ function chimneyCoursesTouch(lower,upper){
   Math.min(base[3],course[3])-Math.max(base[0],course[0])>1e-6&&
   Math.min(base[5],course[5])-Math.max(base[2],course[2])>1e-6));
 }
+// Only an explicitly anchored pair can use a Manual 1 brick instead of world
+// stone. decodeRecord checks the downward offset. Read the actual backing
+// from the same candidate generation, including unloaded sections on restore.
+function hasStoneBrickBearing(entry,read){
+ if(entry.variant!==PAIRED_STONE_SLAB||!entry.supportAt)return false;
+ const brick=read(entry.supportAt);
+ if(brick?.numericId!==MASONRY_IDS.STONE_BRICKS||brick.asset!=='pack1:002')return false;
+ const boxes=brick.shape.collisionBoxes;
+ return boxes.length===1&&[0,0,0,1,1,1].every((v,i)=>boxes[0][i]===v);
+}
 function groupSections(entries){
  const groups=new Map();
  for(const entry of entries){
@@ -102,7 +114,8 @@ function verifyPhysicalRecords(world, rows, read, {externalCell=null,externalBac
    throw Error('Blocked by an existing saved/foreign physical cell');
   for(const support of entry.supports)if(world.ownsForgottenDepthsConstructionCell?.(...support)||!solidAt(support))
    throw Error('Missing certified structural mount at '+key(support));
-  if(entry.shape.supportPolicy==='stone-bearing'&&entry.supports.some(support=>world.get(...support)!==BLOCK.STONE))
+  if(entry.shape.supportPolicy==='stone-bearing'&&entry.supports.some(support=>world.get(...support)!==BLOCK.STONE)&&
+     !hasStoneBrickBearing(entry,read))
    throw Error('The paired stone slab requires its stone bearing');
   if(entry.numericId===PACK4_CIVIC_IDS.ASHEN_CHIMNEY){
    const [x,y,z]=entry.at, below=read([x,y-1,z]);

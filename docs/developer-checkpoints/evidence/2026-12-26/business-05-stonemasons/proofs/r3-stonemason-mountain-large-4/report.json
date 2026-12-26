@@ -1,0 +1,418 @@
+{
+  "render": "economy",
+  "viewport": [
+    820,
+    460
+  ],
+  "waitingViewport": [
+    300,
+    200
+  ],
+  "schema": "mythwrought.stonemason-storage-reopen.v1",
+  "originalRunSha256": "749f5e108a641ef7330b7fec08c309aa77125d05a270bff01bac1d3b0bbd693f",
+  "archiveSha256": "dd92d28a7a9b9ca0990481c59c7363b2b39c829170b9c6a65057d46d75cdacb7",
+  "input": {
+    "originalRunSha256": "749f5e108a641ef7330b7fec08c309aa77125d05a270bff01bac1d3b0bbd693f",
+    "origin": "http://127.0.0.1:37025",
+    "history": {
+      "sha256": "d1227da020d4903095cdd32b61c40fab226fb975831007716e028f5b248353d7",
+      "rows": [
+        {
+          "id": 1,
+          "url": "http://127.0.0.1:37025/preboot",
+          "visitUs": 1798243916633303,
+          "core": 1
+        },
+        {
+          "id": 2,
+          "url": "http://127.0.0.1:37025/?alpha-preview",
+          "visitUs": 1798243954082645,
+          "core": 1
+        },
+        {
+          "id": 3,
+          "url": "http://127.0.0.1:37025/?alpha-preview",
+          "visitUs": 1798244147907364,
+          "core": 1
+        }
+      ]
+    },
+    "sessions": [
+      {
+        "name": "Session_13442717518314548",
+        "bytes": 16900,
+        "sha256": "35c467d65fe1ad257372d25581ce7c53a1e5e5022edd734dcf202fa2bd170907",
+        "createdMs": 1798243918309.775,
+        "modifiedMs": 1798244144447.5774,
+        "visits": [
+          "http://127.0.0.1:37025/preboot",
+          "http://127.0.0.1:37025/?alpha-preview"
+        ]
+      },
+      {
+        "name": "Session_13442717749075942",
+        "bytes": 19235,
+        "sha256": "cd9bc6037c875057f90cf65bacdf34b0c5b45d0141650271b9eb0b64ea540a1d",
+        "createdMs": 1798244149071.6626,
+        "modifiedMs": 1798244177352.181,
+        "visits": [
+          "http://127.0.0.1:37025/?alpha-preview"
+        ]
+      }
+    ],
+    "localEntries": 26,
+    "databaseEntries": 4,
+    "storageSha256": "dd92d28a7a9b9ca0990481c59c7363b2b39c829170b9c6a65057d46d75cdacb7",
+    "ledgerSha256": "303a6d7faf1462e97b9c33897f553752f41746997b809b59e18e7bb4fb8eb1d8",
+    "workdaySha256": "1d089f027d5810305cbaf313c1e82b756adae943fb83f80813b3b204d2ab4506"
+  },
+  "workdayReplayed": false,
+  "scope": {
+    "site": "civ:surface-v1:1417612859:7:5",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3:stonemason:mountain:large:4",
+    "sourceVersion": "a2d226399d1ff67960e5e93b806eea38410ac457ee0c1af8514ab2eafcb5e093",
+    "origin": [
+      5852,
+      14,
+      4060
+    ],
+    "turns": 0
+  },
+  "expected": [
+    "aac68ab74e2daf342c10a223107fb4eeaa70d954ea25d0ebfe0085985e381788",
+    "8a3141ffd660eacc25873114b5c44cfa414eab03e392ccd7a43f9a4987b72194"
+  ],
+  "pairSha256": "c90f974aaf6fdd91bedfc3e422a9113dc476fdd18e87d8d1d77e5c9fc28bd0bf",
+  "nativeSha256": "919b57cbd2762e5be18fa810a836baaa69ff1b1246c10a9afb0936501b2781f8",
+  "manifestSha256": "1b0a18b891e7882122193e217425bf165a18fb99bae091500b3c266684ccaeef",
+  "candidateOnly": true,
+  "admitted": false,
+  "installed": true,
+  "errors": [],
+  "steps": [
+    {
+      "message": "warm start",
+      "seconds": 1.268
+    },
+    {
+      "message": "service worker activated",
+      "seconds": 8.301
+    },
+    {
+      "message": "all game storage records restored byte for byte",
+      "seconds": 8.494
+    },
+    {
+      "message": "installed reader recovered signed road, placement, paid ledger and saved workday",
+      "seconds": 28.684
+    },
+    {
+      "message": "cold start",
+      "seconds": 30.085
+    },
+    {
+      "message": "a separate offline start recovered the same worker, workday, ledger, workshop and road",
+      "seconds": 47.204
+    }
+  ],
+  "warm": {
+    "startedMs": 1798244414985,
+    "closedMs": 1798244442411
+  },
+  "name": "Stonecross",
+  "fixtures": [
+    {
+      "at": [
+        4,
+        0,
+        17
+      ],
+      "numericId": 10,
+      "orientation": 0,
+      "variant": "lower"
+    },
+    {
+      "at": [
+        4,
+        1,
+        17
+      ],
+      "numericId": 15,
+      "orientation": 0,
+      "variant": "paired-stone-slab"
+    },
+    {
+      "at": [
+        45,
+        0,
+        16
+      ],
+      "numericId": 10,
+      "orientation": 0,
+      "variant": "lower"
+    },
+    {
+      "at": [
+        45,
+        1,
+        16
+      ],
+      "numericId": 15,
+      "orientation": 0,
+      "variant": "paired-stone-slab"
+    },
+    {
+      "at": [
+        4,
+        2,
+        17
+      ],
+      "numericId": 170,
+      "orientation": 0,
+      "variant": null
+    },
+    {
+      "at": [
+        45,
+        2,
+        16
+      ],
+      "numericId": 15,
+      "orientation": 0,
+      "variant": "lower"
+    }
+  ],
+  "job": "stonemason",
+  "crafting": {
+    "schemaVersion": 1,
+    "id": "artifice:recipe:stone-grit",
+    "stationRef": "artifice:candidate-station:handcraft",
+    "ingredients": [
+      {
+        "itemId": "artifice:material:flint-shard",
+        "quantity": 1
+      }
+    ],
+    "outputs": [
+      {
+        "itemId": "artifice:material:stone-grit",
+        "quantity": 3
+      }
+    ],
+    "durationTicks": 7,
+    "requirements": {
+      "status": "pending-owner-mapping"
+    },
+    "unlock": {
+      "kind": "candidate-starter"
+    },
+    "authority": "isolated-candidate"
+  },
+  "beforeBootSha256": "9a5151a429a42aa224d3bdbe314e16cd1bec3172a519f02f044894130f3009b0",
+  "saved": {
+    "ledgerSha256": "303a6d7faf1462e97b9c33897f553752f41746997b809b59e18e7bb4fb8eb1d8",
+    "workdaySha256": "1d089f027d5810305cbaf313c1e82b756adae943fb83f80813b3b204d2ab4506",
+    "cycle": 1,
+    "ownership": [
+      "aac68ab74e2daf342c10a223107fb4eeaa70d954ea25d0ebfe0085985e381788",
+      "8a3141ffd660eacc25873114b5c44cfa414eab03e392ccd7a43f9a4987b72194"
+    ]
+  },
+  "originClosed": "ECONNREFUSED",
+  "firstGrounded": {
+    "id": "civ:surface-v1:1417612859:7:5:mountain-stonemason-large-4:stonemason",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "attend-carving-block",
+    "restored": true,
+    "completedCycles": 1,
+    "actor": {
+      "id": "mob-ng0d2z-d",
+      "position": [
+        5897.499999475465,
+        15.5,
+        4075.41631748911
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "coldWorkerSha256": "e45915aa79731850de746b8e13e22dba5401526514adeba8ff2f6908fce8d29f",
+  "cold": {
+    "exactLedger": true,
+    "exactWorkday": true,
+    "fromServiceWorker": true,
+    "restored": {
+      "id": "civ:surface-v1:1417612859:7:5:mountain-stonemason-large-4:stonemason",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "attend-carving-block",
+      "restored": true,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-ng0d2z-d",
+        "position": [
+          5897.499999475465,
+          15.5,
+          4075.41631748911
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "customer": {
+      "x": 5896.5,
+      "z": 4075.5,
+      "feet": 15.501186662333343,
+      "yaw": 3.141592653589793,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    },
+    "glError": 0,
+    "contextLost": false,
+    "startedMs": 1798244443803
+  },
+  "verified": true,
+  "offlineReopenVerified": true,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:37025",
+    "profileAbsentMs": 1798244414029,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798244414985,
+        "requests": [
+          {
+            "requestId": "21AF4C9648033CA2CD4A8DFB139426D2",
+            "method": "GET",
+            "url": "http://127.0.0.1:37025/preboot",
+            "ms": 1798244415016
+          },
+          {
+            "requestId": "5C91F598CDD28829B317E22FCE485EFE",
+            "method": "GET",
+            "url": "http://127.0.0.1:37025/?alpha-preview",
+            "ms": 1798244422232
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "21AF4C9648033CA2CD4A8DFB139426D2",
+            "url": "http://127.0.0.1:37025/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798244415024
+          },
+          {
+            "requestId": "5C91F598CDD28829B317E22FCE485EFE",
+            "url": "http://127.0.0.1:37025/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798244422237
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:37025/preboot",
+            "ms": 1798244415025
+          },
+          {
+            "url": "http://127.0.0.1:37025/?alpha-preview",
+            "ms": 1798244422267
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:37025/preboot",
+            "ms": 1798244414998
+          },
+          {
+            "url": "http://127.0.0.1:37025/?alpha-preview",
+            "ms": 1798244422226
+          }
+        ],
+        "closedMs": 1798244442410,
+        "sessions": [
+          {
+            "name": "Session_13442718017075140",
+            "bytes": 10199,
+            "sha256": "3d8b6225a03a7f8e96acc51ce866b4e005ea61c3884041d616a2be87f8c82c8b",
+            "createdMs": 1798244417073.6208,
+            "modifiedMs": 1798244442152.9363,
+            "visits": [
+              "http://127.0.0.1:37025/preboot",
+              "http://127.0.0.1:37025/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798244443803,
+        "requests": [
+          {
+            "requestId": "1428B8D368BFDA4D8572E3900C302B69",
+            "method": "GET",
+            "url": "http://127.0.0.1:37025/?alpha-preview",
+            "ms": 1798244443828
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "1428B8D368BFDA4D8572E3900C302B69",
+            "url": "http://127.0.0.1:37025/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798244443855
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:37025/?alpha-preview",
+            "ms": 1798244443867
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:37025/?alpha-preview",
+            "ms": 1798244443817
+          }
+        ],
+        "closedMs": 1798244460920,
+        "sessions": [
+          {
+            "name": "Session_13442718017075140",
+            "bytes": 10199,
+            "sha256": "3d8b6225a03a7f8e96acc51ce866b4e005ea61c3884041d616a2be87f8c82c8b",
+            "createdMs": 1798244417073.6208,
+            "modifiedMs": 1798244442152.9363,
+            "visits": [
+              "http://127.0.0.1:37025/preboot",
+              "http://127.0.0.1:37025/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442718045699257",
+            "bytes": 18520,
+            "sha256": "f40168589f1480e9fa6e1caef8b4a251d9792d53cc5691aa14c268fa604fce5f",
+            "createdMs": 1798244445696.9993,
+            "modifiedMs": 1798244460685.2646,
+            "visits": [
+              "http://127.0.0.1:37025/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "424cb71993e5e719ddcd0e3da9ffa2f85e9b4c0bd7e2ad947c4b94b1ec085586"
+      }
+    ]
+  },
+  "wallSeconds": 47.204
+}

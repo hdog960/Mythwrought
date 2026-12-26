@@ -339,6 +339,9 @@ export function createLiveMobSession({
     }
     if(!citizen.actorId){
       const {species}=owner, point=workday.start;
+      // A restored worker at a section boundary can arrive before the floor underneath.
+      // Wait for the same support point used by grounded() before considering a restart.
+      if(owner.waitForResidentFloor && workday.restored && !queryResident([point[0],point[1]-.035,point[2]]))return;
       const space=query.volume(point,species.body);
       if(space==='unknown')return;
       if(space!=='clear'||!query.grounded(point,species.body)){

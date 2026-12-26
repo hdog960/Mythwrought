@@ -1,0 +1,110 @@
+{
+  "schema": "mythwrought.business-pool05-stonemason.v1",
+  "id": "r3a:stonemason:desert:small:1",
+  "version": "8cf9a0e50767b6592c731b861c9ee419b44320fd54c11418da2b8c6dd485b70a",
+  "role": "stonemason",
+  "worker": "civ:surface-v1:180:3:3:desert-stonemason-small-1:stonemason",
+  "scope": {
+    "site": "civ:surface-v1:180:3:3",
+    "seed": 180,
+    "generator": "mythwrought-world-ascension-v120",
+    "name": "Saffronbridge",
+    "origin": [
+      2550,
+      12,
+      2677
+    ],
+    "turns": 0,
+    "classification": "town"
+  },
+  "fixtures": [
+    {
+      "name": "primary stonemason preparation bench",
+      "position": [
+        6,
+        2,
+        7
+      ],
+      "assetRef": "pack1:007",
+      "active": false,
+      "requiresPhysicalFit": true,
+      "noInteractiveCrafting": true
+    },
+    {
+      "name": "sunbaked-stonecutters stock marker",
+      "position": [
+        15,
+        2,
+        21
+      ],
+      "assetRef": "pack1:007",
+      "active": false,
+      "requiresPhysicalFit": true,
+      "noInteractiveCrafting": true
+    }
+  ],
+  "stock": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:stonemason:desert:small:1",
+      "itemId": "artifice:material:stone-grit",
+      "cycle": 1,
+      "quantity": 3,
+      "recipeId": "artifice:recipe:stone-grit",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:stonemason:desert:small:1",
+      "itemId": "artifice:material:stone-grit",
+      "cycle": 2,
+      "quantity": 3,
+      "recipeId": "artifice:recipe:stone-grit",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "side": "buy",
+      "quantity": 1,
+      "totalUnits": 120,
+      "itemId": "artifice:material:stone-grit"
+    },
+    {
+      "side": "sell",
+      "quantity": 1,
+      "totalUnits": 80,
+      "itemId": "artifice:material:stone-grit"
+    }
+  ],
+  "account": {
+    "wallet": 960,
+    "funds": 1040,
+    "stock": 6,
+    "revision": 4,
+    "lastSupplyCycle": 2
+  },
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "verifiedFunctional": true,
+  "admitted": false,
+  "cataloged": false,
+  "reportSha256": "12157a47d45afec3c7898885f10066cf2754e2bf768a6b786bef5a0316f0de2f",
+  "nativePairSha256": "78fc44368d4e8c5226c90b9938cf6ee0c799faea72fd0438bde1cec6095e9644",
+  "manifestSha256": "49d0d35be50ce65ad61f1e41e26ac9a4a865d51fbcada5070e145cd9734da2f5",
+  "nativeReportSha256": "bcb39ca49796a22ae4863bb9e9050d25935172df7bedf0da373892475ac993c0",
+  "workdaySha256": "92d21c17f0c343037e9c4c4153a99857fcd049e72f5acc8637d71a211682aaff",
+  "ledgerSha256": "4de36aba5d3fb38a02535a7ffbbe7370d5d4d92273b3edc50d78548f89e9c404",
+  "verificationSha256": "53808db23102ffbd581e06ab48c6e41f1f45ccf8d8dc4a4413b2f16e3ef94223",
+  "runnerSha256": "2391e0027a925565572ccdd10a5a9c91558d3e5bb6232548de3e7f2fea1b41cc"
+}

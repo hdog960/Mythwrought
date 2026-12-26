@@ -1,3 +1,4 @@
+import { matchesMasonSource } from '../../src/civilization/stonemason-identities.mjs';
 import assert from 'node:assert/strict';
 import { tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
@@ -11,17 +12,20 @@ import { lookoutSources, inspectPlacedWatchtowerLookout } from '../../src/civili
 
 export {originalModulePlacement} from '../../src/civilization/original-module-placement-contract.mjs';
 
-// Registered yards and material workshops may have side lanes leaving the spine at right angles. The Builder clears each
+// Registered yards and workshops may have side lanes leaving the spine at right angles. The Builder clears each
 // lane as a box, so a link may turn only where both of its legs stay inside those boxes. Every other original keeps
 // straight links only.
 function authoredCorner(blueprint, plan, a, b) {
-  if (a.y !== b.y || ![forestLumberyardWorkday, ...villageLumberyards, ...materialWorkshops].some(({ canonicalId, sourceVersion }) =>
+  const mason = plan.turns === 0 && matchesMasonSource(plan.canonicalId, blueprint, plan.sourceVersion);
+  if (a.y !== b.y || !mason && ![forestLumberyardWorkday, ...villageLumberyards, ...materialWorkshops].some(({ canonicalId, sourceVersion }) =>
     plan.canonicalId === canonicalId && plan.sourceVersion === sourceVersion && matchesModuleProducer(plan, blueprint.id))) return null;
   const cleared = (x, z) => blueprint.clearances.some(lane => a.y === lane.y && x >= lane.x && x < lane.x + lane.width &&
     z >= lane.z && z < lane.z + lane.depth);
   const open = (from, to) => Array.from({ length: Math.abs(to.x - from.x) + Math.abs(to.z - from.z) + 1 }, (_, i) =>
     [from.x + Math.sign(to.x - from.x) * i, from.z + Math.sign(to.z - from.z) * i]).every(cell => cleared(...cell));
-  return [{ x: a.x, y: a.y, z: b.z }, { x: b.x, y: a.y, z: a.z }].find(corner => open(a, corner) && open(corner, b)) ?? null;
+  const corners = [{ x: a.x, y: a.y, z: b.z }, { x: b.x, y: a.y, z: a.z }]
+    .filter(corner => open(a, corner) && open(corner, b));
+  return mason && corners.length !== 1 ? null : corners[0] ?? null;
 }
 
 export function verifyOriginalModuleNavigation(world, blueprint, plan) {

@@ -1,0 +1,94 @@
+{
+  "schema": "mythwrought.business-pool05-stonemason.v1",
+  "id": "r3a:stonemason:mountain:medium:1",
+  "version": "f2794ae50a1b88b3d7dc915aef56e7c197d276d4211f4ec93f9f82d24da5d397",
+  "role": "stonemason",
+  "worker": "civ:surface-v1:1417612859:7:5:mountain-stonemason-medium-1:stonemason",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:7:5",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120",
+    "name": "Stonecross",
+    "origin": [
+      5858,
+      18,
+      4075
+    ],
+    "turns": 0,
+    "classification": "town"
+  },
+  "fixtures": [
+    {
+      "name": "granite-block-platform non-operating worktable",
+      "position": [
+        6,
+        2,
+        5
+      ],
+      "assetRef": "pack1:007",
+      "unresolvedDependency": "Dry-run theoretical fitting only; gameplay/crafting absent",
+      "active": false
+    },
+    {
+      "name": "cliffstone-atelier stock marker",
+      "position": [
+        22,
+        2,
+        18
+      ],
+      "assetRef": "pack1:010",
+      "unresolvedDependency": "Dry-run theoretical fitting only; gameplay/crafting absent",
+      "active": false
+    }
+  ],
+  "stock": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:stonemason:mountain:medium:1",
+      "itemId": "artifice:material:stone-grit",
+      "cycle": 1,
+      "quantity": 3,
+      "recipeId": "artifice:recipe:stone-grit",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "side": "buy",
+      "quantity": 1,
+      "totalUnits": 120,
+      "itemId": "artifice:material:stone-grit"
+    },
+    {
+      "side": "sell",
+      "quantity": 1,
+      "totalUnits": 80,
+      "itemId": "artifice:material:stone-grit"
+    }
+  ],
+  "account": {
+    "wallet": 960,
+    "funds": 1040,
+    "stock": 3,
+    "revision": 3,
+    "lastSupplyCycle": 1
+  },
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "verifiedFunctional": true,
+  "admitted": false,
+  "cataloged": false,
+  "reportSha256": "0475db9181e8dd613e9a068db7a77b7069ea467a3c8a60f15e8fe5beb9651144",
+  "nativePairSha256": "64c0a64be48214dee9845fdb53fbff5c8450a48ee6f3844a914033c642cd238b",
+  "manifestSha256": "dafe9f78a6f49c181549d7f4549596663ff9add68500c2b5abf046f9e06f19f3",
+  "nativeReportSha256": "1422604bb2715f79af349244de71687fc2bef486351ce7ee8f678d0b4ed814d6",
+  "workdaySha256": "742fa0ee8aa674efd5f09222cbe744c09fa2357ba7c58b01fb21c2587f08984f",
+  "ledgerSha256": "186c3ae687e4e07226697cb561eba7925aa986d5d54600c2d7a0a5af88a55e5e",
+  "verificationSha256": "ee14ad95c449da8e8bf56d4ea955c477667627b8019cc5b1c2e21603e63e6387",
+  "runnerSha256": "2391e0027a925565572ccdd10a5a9c91558d3e5bb6232548de3e7f2fea1b41cc"
+}

@@ -1,0 +1,96 @@
+{
+  "schema": "mythwrought.business-pool05-stonemason.v1",
+  "id": "r3a:stonemason:enchanted-forest:large:1",
+  "version": "20061e84e3c18af9efc736b35029e0efb138e073166a50058d167c18e51ae924",
+  "role": "stonemason",
+  "worker": "civ:surface-v1:2131249359:3:-1:enchanted-forest-stonemason-large-1:stonemason",
+  "scope": {
+    "site": "civ:surface-v1:2131249359:3:-1",
+    "seed": 2131249359,
+    "generator": "mythwrought-world-ascension-v120",
+    "name": "Larkspan",
+    "origin": [
+      2647,
+      7,
+      -490
+    ],
+    "turns": 0,
+    "classification": "town"
+  },
+  "fixtures": [
+    {
+      "name": "primary stonemason preparation bench",
+      "position": [
+        6,
+        2,
+        6
+      ],
+      "assetRef": "pack1:007",
+      "active": false,
+      "requiresPhysicalFit": true,
+      "noInteractiveCrafting": true
+    },
+    {
+      "name": "enchanted-monolith-yard stock marker",
+      "position": [
+        29,
+        2,
+        32
+      ],
+      "assetRef": "pack1:007",
+      "active": false,
+      "requiresPhysicalFit": true,
+      "noInteractiveCrafting": true
+    }
+  ],
+  "stock": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:stonemason:enchanted-forest:large:1",
+      "itemId": "artifice:material:stone-grit",
+      "cycle": 1,
+      "quantity": 3,
+      "recipeId": "artifice:recipe:stone-grit",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "side": "buy",
+      "quantity": 1,
+      "totalUnits": 120,
+      "itemId": "artifice:material:stone-grit"
+    },
+    {
+      "side": "sell",
+      "quantity": 1,
+      "totalUnits": 80,
+      "itemId": "artifice:material:stone-grit"
+    }
+  ],
+  "account": {
+    "wallet": 960,
+    "funds": 1040,
+    "stock": 3,
+    "revision": 3,
+    "lastSupplyCycle": 1
+  },
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "verifiedFunctional": true,
+  "admitted": false,
+  "cataloged": false,
+  "reportSha256": "38702a88121d0e0a8487428de393d3f92550cb334d926cb45981dd9bdf6529f7",
+  "nativePairSha256": "512b93835f01b0bbd695d6ab166ce5e60d9b0b5bfec6c57d79d33266f3f3416b",
+  "manifestSha256": "18015cba781dba1e0a87c5f0579111ad0023b4326f5e8f3d99f10ca5e9ac8796",
+  "nativeReportSha256": "86bc546669e8940e5465d0844050e969d4154b99f8016313fa0d5a7fb46e9565",
+  "workdaySha256": "a8067a3f72e3c2ae1beda0c62b1cfa94a03b5d2ddfb8266f4517c5d5980040ae",
+  "ledgerSha256": "d2634e3cf478f714bdb27e4dce3dd14447e91ded74c80c6d57cbc2a6f7a94901",
+  "verificationSha256": "95eebc0802a5118437420a9b27444ba39f965e99585a1548159ec392a4c3fb99",
+  "runnerSha256": "2391e0027a925565572ccdd10a5a9c91558d3e5bb6232548de3e7f2fea1b41cc"
+}

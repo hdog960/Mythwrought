@@ -1,0 +1,860 @@
+{
+  "render": "economy",
+  "viewport": [
+    820,
+    460
+  ],
+  "waitingViewport": [
+    300,
+    200
+  ],
+  "schema": "mythwrought.town-stonemason-job.v1",
+  "scope": {
+    "site": "civ:surface-v1:180:3:3",
+    "seed": 180,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3a:stonemason:desert:large:2",
+    "sourceVersion": "1d3f756090987573edcc034d94eadf4212b2d7f4f1b5f257ad508a72e6187635",
+    "origin": [
+      2537,
+      13,
+      2667
+    ],
+    "turns": 0
+  },
+  "expected": [
+    "10fb11bd263863d228c130b28a818e5796f0e6a7a2747f5ae309e12be2d23116",
+    "f8f8bc621b3b129aac09f6298ae751ec4744b8266c44a5473105fe835102ca57"
+  ],
+  "pairSha256": "d32026e7448504dfce8c371dd9c460620356324c3be5943723f80836742f866d",
+  "nativeSha256": "b9afcc51673053707f8d64f4f8be455ab033328b17282842f7af91caf26225b9",
+  "manifestSha256": "8a76c817c23c16b4457bd2884d2504898983fd00a479e0b9f781e4f07a286f2e",
+  "candidateOnly": true,
+  "admitted": false,
+  "installed": true,
+  "errors": [],
+  "steps": [
+    {
+      "message": "warm start",
+      "seconds": 1.951
+    },
+    {
+      "message": "service worker activated",
+      "seconds": 10.895
+    },
+    {
+      "message": "committed native pair",
+      "seconds": 33.516
+    },
+    {
+      "message": "exact sealed workshop, paved street and saved owners opened by the installed game; nothing delivered or sold yet",
+      "seconds": 61.522
+    },
+    {
+      "message": "the workshop front drew from a standing place outside",
+      "seconds": 76.611
+    },
+    {
+      "message": "customer walked the last two cells to service",
+      "seconds": 140.423
+    },
+    {
+      "message": "observed the first complete workday",
+      "seconds": 147.87
+    },
+    {
+      "message": "the worker finished a real shift, delivered one lot, and traded: buy 120, sell 80",
+      "seconds": 155.594
+    },
+    {
+      "message": "stock after trades: 3 on the shelf after 1 deliveries",
+      "seconds": 155.676
+    },
+    {
+      "message": "the normal Settings Save kept the paid and delivered records",
+      "seconds": 161.601
+    },
+    {
+      "message": "cold start",
+      "seconds": 163.313
+    },
+    {
+      "message": "a separate offline start recovered the same worker, workday, ledger, workshop and road",
+      "seconds": 187.895
+    }
+  ],
+  "trades": [
+    {
+      "side": "buy",
+      "units": 120,
+      "quote": "Commerce\nClose\nBuy Stone Grit\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "466dfc2f-1c6e-4f3f-92de-489badb6f0af",
+        "quoteId": "466dfc2f-1c6e-4f3f-92de-489badb6f0af",
+        "merchantId": "r3a:stonemason:desert:large:2",
+        "itemId": "artifice:material:stone-grit",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "worker": {
+        "id": "civ:surface-v1:180:3:3:desert-stonemason-large-2:stonemason",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "attend-carving-block",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            2542.5960802890145,
+            14.5,
+            2708.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "side": "sell",
+      "units": 80,
+      "quote": "Commerce\nClose\nBuy Stone Grit\nReview offer\nSell Stone Grit\nReview offer\n\n80 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "ac52edfe-398a-46d6-b512-35740cd32ded",
+        "quoteId": "ac52edfe-398a-46d6-b512-35740cd32ded",
+        "merchantId": "r3a:stonemason:desert:large:2",
+        "itemId": "artifice:material:stone-grit",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      },
+      "worker": {
+        "id": "civ:surface-v1:180:3:3:desert-stonemason-large-2:stonemason",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "attend-carving-block",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            2542.5960802890145,
+            14.5,
+            2708.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    }
+  ],
+  "name": "Saffronbridge",
+  "fixtures": [
+    {
+      "at": [
+        41,
+        0,
+        42
+      ],
+      "numericId": 10,
+      "orientation": 0,
+      "variant": "lower"
+    },
+    {
+      "at": [
+        41,
+        1,
+        42
+      ],
+      "numericId": 15,
+      "orientation": 0,
+      "variant": "paired-stone-slab"
+    },
+    {
+      "at": [
+        5,
+        0,
+        40
+      ],
+      "numericId": 10,
+      "orientation": 0,
+      "variant": "lower"
+    },
+    {
+      "at": [
+        5,
+        1,
+        40
+      ],
+      "numericId": 15,
+      "orientation": 0,
+      "variant": "paired-stone-slab"
+    },
+    {
+      "at": [
+        41,
+        2,
+        42
+      ],
+      "numericId": 170,
+      "orientation": 0,
+      "variant": null
+    },
+    {
+      "at": [
+        5,
+        2,
+        40
+      ],
+      "numericId": 15,
+      "orientation": 0,
+      "variant": "lower"
+    }
+  ],
+  "job": "stonemason",
+  "crafting": {
+    "schemaVersion": 1,
+    "id": "artifice:recipe:stone-grit",
+    "stationRef": "artifice:candidate-station:handcraft",
+    "ingredients": [
+      {
+        "itemId": "artifice:material:flint-shard",
+        "quantity": 1
+      }
+    ],
+    "outputs": [
+      {
+        "itemId": "artifice:material:stone-grit",
+        "quantity": 3
+      }
+    ],
+    "durationTicks": 7,
+    "requirements": {
+      "status": "pending-owner-mapping"
+    },
+    "unlock": {
+      "kind": "candidate-starter"
+    },
+    "authority": "isolated-candidate"
+  },
+  "footpath": [
+    [
+      2559.5,
+      12.004999999999997,
+      2718.5
+    ],
+    [
+      2559.6,
+      12.004999999999997,
+      2718.5
+    ],
+    [
+      2559.6,
+      12.004999999999997,
+      2717.5
+    ],
+    [
+      2559.6,
+      12.004999999999997,
+      2716.5
+    ],
+    [
+      2559.6,
+      13.004999999999997,
+      2715.5
+    ],
+    [
+      2559.6,
+      14.004999999999997,
+      2714.5
+    ],
+    [
+      2559.6,
+      14.504999999999997,
+      2713.5
+    ],
+    [
+      2559.5,
+      14.504999999999997,
+      2712.5
+    ],
+    [
+      2559.5,
+      14.504999999999919,
+      2711.5
+    ],
+    [
+      2559.5,
+      14.504999999999919,
+      2710.5
+    ],
+    [
+      2559.5,
+      14.504999999999919,
+      2709.5
+    ],
+    [
+      2558.5,
+      14.504999999999919,
+      2709.5
+    ],
+    [
+      2557.5,
+      14.504999999999919,
+      2709.5
+    ],
+    [
+      2556.5,
+      14.504999999999919,
+      2709.5
+    ],
+    [
+      2555.5,
+      14.504999999999919,
+      2709.5
+    ],
+    [
+      2554.5,
+      14.504999999999919,
+      2709.5
+    ],
+    [
+      2553.5,
+      14.504999999999919,
+      2709.5
+    ],
+    [
+      2552.5,
+      14.504999999999919,
+      2709.5
+    ],
+    [
+      2551.5,
+      14.504999999999919,
+      2709.5
+    ],
+    [
+      2550.5,
+      14.504999999999919,
+      2709.5
+    ],
+    [
+      2549.5,
+      14.504999999999919,
+      2709.5
+    ],
+    [
+      2548.5,
+      14.504999999999919,
+      2709.5
+    ],
+    [
+      2547.5,
+      14.504999999999919,
+      2709.5
+    ],
+    [
+      2546.5,
+      14.504999999999919,
+      2709.5
+    ],
+    [
+      2545.5,
+      14.504999999999919,
+      2709.5
+    ],
+    [
+      2544.5,
+      14.504999999999919,
+      2709.5
+    ],
+    [
+      2543.5,
+      14.504999999999919,
+      2709.5
+    ],
+    [
+      2542.5,
+      14.504999999999919,
+      2709.5
+    ]
+  ],
+  "frontage": {
+    "view": {
+      "at": [
+        2559,
+        11,
+        2726
+      ],
+      "clear": 8,
+      "score": 800
+    },
+    "target": [
+      2560,
+      17.4,
+      2713.5
+    ],
+    "required": [
+      "158,168",
+      "158,169",
+      "159,168",
+      "159,169",
+      "160,168",
+      "160,169",
+      "161,168",
+      "161,169",
+      "sky:158,168,0",
+      "sky:158,169,0",
+      "sky:159,168,0",
+      "sky:159,169,0",
+      "sky:160,168,0",
+      "sky:160,169,0",
+      "sky:161,168,0",
+      "sky:161,169,0"
+    ],
+    "witness": {
+      "frame": 79,
+      "missing": [],
+      "pending": [],
+      "faults": [],
+      "pose": {
+        "x": 2559.5,
+        "z": 2726.5,
+        "feet": 11.000996249999998,
+        "yaw": 3.1031500635686053,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "ready": true,
+      "n": 4,
+      "reason": "capture-for-review",
+      "drawnInView": 16
+    },
+    "sha256": "fc41adfb798d7e966935948b3391112b6fa928d844d6bab9a97f8a5d86c5d3f9"
+  },
+  "aisle": {
+    "observed": {
+      "w": {
+        "id": "civ:surface-v1:180:3:3:desert-stonemason-large-2:stonemason",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "carry-stone-to-carving-block",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            2561.4905694997738,
+            14.5,
+            2708.5
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "p": {
+        "x": 2560.5,
+        "z": 2706.5,
+        "feet": 14.500000518761093,
+        "yaw": 0,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    "at": [
+      2560.5,
+      14.5,
+      2706.5
+    ]
+  },
+  "gameWalk": [
+    {
+      "point": [
+        2544.5,
+        14.504999999999919,
+        2709.5
+      ],
+      "reached": {
+        "x": 2544.5,
+        "z": 2709.5,
+        "feet": 14.500000345508584,
+        "yaw": 0,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        2543.5,
+        14.504999999999919,
+        2709.5
+      ],
+      "reached": {
+        "x": 2543.528689288681,
+        "z": 2709.5,
+        "feet": 14.500000345508584,
+        "yaw": -1.5707963267948966,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        2542.5,
+        14.504999999999919,
+        2709.5
+      ],
+      "reached": {
+        "x": 2542.587694159868,
+        "z": 2709.5,
+        "feet": 14.500000345508584,
+        "yaw": -1.5707963267948966,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      }
+    }
+  ],
+  "walkedIn": 3,
+  "samples": [
+    {
+      "t": 1798244196532,
+      "intent": "carry-stone-to-carving-block",
+      "position": [
+        2549.277977084261,
+        14.5,
+        2708.5
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798244199961,
+      "intent": "carry-stone-to-carving-block",
+      "position": [
+        2543.2518711633547,
+        14.5,
+        2708.5
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798244203481,
+      "intent": "attend-carving-block",
+      "position": [
+        2542.5960802890145,
+        14.5,
+        2708.5
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798244206959,
+      "intent": "attend-carving-block",
+      "position": [
+        2542.5960802890145,
+        14.5,
+        2708.5
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798244210457,
+      "intent": "attend-carving-block",
+      "position": [
+        2542.5960802890145,
+        14.5,
+        2708.5
+      ],
+      "grounded": true,
+      "cycles": 1
+    }
+  ],
+  "warm": {
+    "serving": {
+      "p": {
+        "x": 2542.582781734242,
+        "z": 2709.5,
+        "feet": 14.500000345508584,
+        "yaw": 0,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:180:3:3:desert-stonemason-large-2:stonemason",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "attend-carving-block",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            2542.5960802890145,
+            14.5,
+            2708.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    "startedMs": 1798244054399,
+    "closedMs": 1798244214105
+  },
+  "workerSha256": "2435e85592cc27a74cbcdddc2556714b1418d260ff407601ad00320e3124972d",
+  "buySha256": "9ded9ba10678683f98501043da6d2ce18427a8e51c111cd95490e2605549b05c",
+  "sellSha256": "0832f740f9a69028385aa6476b3c130da6ccadcb8d9d2604be3d59c1df639a25",
+  "restock": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:stonemason:desert:large:2",
+      "itemId": "artifice:material:stone-grit",
+      "cycle": 1,
+      "quantity": 3,
+      "recipeId": "artifice:recipe:stone-grit",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "firstPaid": {
+    "receipts": [
+      {
+        "kind": "adventure-trade",
+        "pendingRevision": "466dfc2f-1c6e-4f3f-92de-489badb6f0af",
+        "quoteId": "466dfc2f-1c6e-4f3f-92de-489badb6f0af",
+        "merchantId": "r3a:stonemason:desert:large:2",
+        "itemId": "artifice:material:stone-grit",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      {
+        "kind": "adventure-trade",
+        "pendingRevision": "ac52edfe-398a-46d6-b512-35740cd32ded",
+        "quoteId": "ac52edfe-398a-46d6-b512-35740cd32ded",
+        "merchantId": "r3a:stonemason:desert:large:2",
+        "itemId": "artifice:material:stone-grit",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      }
+    ]
+  },
+  "account": {
+    "wallet": 960,
+    "funds": 1040,
+    "stock": 3,
+    "revision": 3,
+    "lastSupplyCycle": 1
+  },
+  "settingsSave": "World edits verified and saved",
+  "saveSha256": "7e2c5c7dcf96611816ad3fa023558a6a96a395d638b1b1a641e9dd4ea09dff7d",
+  "saved": {
+    "ledgerSha256": "62ff7932c530709be6a994bc0f3c376adfad1b9c92efa28471a6937a359e0943",
+    "workdaySha256": "f713aa1f5cfa9a59bb821c5ed8d4706fea4c7ef4d5cead4fe3634c3074bb52cf",
+    "cycle": 1,
+    "ownership": [
+      "10fb11bd263863d228c130b28a818e5796f0e6a7a2747f5ae309e12be2d23116",
+      "f8f8bc621b3b129aac09f6298ae751ec4744b8266c44a5473105fe835102ca57"
+    ]
+  },
+  "originClosed": "ECONNREFUSED",
+  "firstGrounded": {
+    "id": "civ:surface-v1:180:3:3:desert-stonemason-large-2:stonemason",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "attend-carving-block",
+    "restored": true,
+    "completedCycles": 1,
+    "actor": {
+      "id": "mob-50-4",
+      "position": [
+        2542.5960802890145,
+        14.5,
+        2708.5
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "coldWorkerSha256": "12fb79620f489ed40b9a2ebd1d76770ef703e203dd7650eac76d6b5485012e65",
+  "cold": {
+    "exactLedger": true,
+    "exactWorkday": true,
+    "fromServiceWorker": true,
+    "restored": {
+      "id": "civ:surface-v1:180:3:3:desert-stonemason-large-2:stonemason",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "attend-carving-block",
+      "restored": true,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-50-4",
+        "position": [
+          2542.5960802890145,
+          14.5,
+          2708.5
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "customer": {
+      "x": 2542.5,
+      "z": 2709.5,
+      "feet": 14.500727369000002,
+      "yaw": 3.141592653589793,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    "glError": 0,
+    "contextLost": false,
+    "startedMs": 1798244215803
+  },
+  "verified": true,
+  "jobReady": true,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:42839",
+    "profileAbsentMs": 1798244053002,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "0f43185ebcb56490edb87268216603bbe15a5410af28146244b759fc8d801906",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798244054399,
+        "requests": [
+          {
+            "requestId": "73D5BF8F66AA89ECF6B20ACCD285EDB2",
+            "method": "GET",
+            "url": "http://127.0.0.1:42839/preboot",
+            "ms": 1798244054574
+          },
+          {
+            "requestId": "3C62CE64F54FFB8D2265E4215664A303",
+            "method": "GET",
+            "url": "http://127.0.0.1:42839/?alpha-preview",
+            "ms": 1798244086059
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "73D5BF8F66AA89ECF6B20ACCD285EDB2",
+            "url": "http://127.0.0.1:42839/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798244054595
+          },
+          {
+            "requestId": "3C62CE64F54FFB8D2265E4215664A303",
+            "url": "http://127.0.0.1:42839/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798244086062
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:42839/preboot",
+            "ms": 1798244054600
+          },
+          {
+            "url": "http://127.0.0.1:42839/?alpha-preview",
+            "ms": 1798244086078
+          }
+        ],
+        "closedMs": 1798244214104,
+        "sessions": [
+          {
+            "name": "Session_13442717656372045",
+            "bytes": 16954,
+            "sha256": "d8fe821357328108051cb03d5f44824a01d437e794d3c3e92223144b056bfd7f",
+            "createdMs": 1798244056371.6985,
+            "modifiedMs": 1798244212924.8127,
+            "visits": [
+              "http://127.0.0.1:42839/preboot",
+              "http://127.0.0.1:42839/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798244215803,
+        "requests": [
+          {
+            "requestId": "18003B745F42299103A0BBE0A4AFD3FB",
+            "method": "GET",
+            "url": "http://127.0.0.1:42839/?alpha-preview",
+            "ms": 1798244215861
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "18003B745F42299103A0BBE0A4AFD3FB",
+            "url": "http://127.0.0.1:42839/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798244215926
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:42839/?alpha-preview",
+            "ms": 1798244215961
+          }
+        ],
+        "closedMs": 1798244240392,
+        "sessions": [
+          {
+            "name": "Session_13442717656372045",
+            "bytes": 16954,
+            "sha256": "d8fe821357328108051cb03d5f44824a01d437e794d3c3e92223144b056bfd7f",
+            "createdMs": 1798244056371.6985,
+            "modifiedMs": 1798244212924.8127,
+            "visits": [
+              "http://127.0.0.1:42839/preboot",
+              "http://127.0.0.1:42839/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442717817807618",
+            "bytes": 19235,
+            "sha256": "2c2ba07f0a07042303fdf2ea52359ff982e2847cc26b05fed6dc5c9287d4e27a",
+            "createdMs": 1798244217804.9033,
+            "modifiedMs": 1798244240249.3137,
+            "visits": [
+              "http://127.0.0.1:42839/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "e68f946b00d8a2db4b096816ee514d9ccf4f8e553e15cdb22189a4661b31b4e6"
+      }
+    ]
+  },
+  "wallSeconds": 187.895
+}

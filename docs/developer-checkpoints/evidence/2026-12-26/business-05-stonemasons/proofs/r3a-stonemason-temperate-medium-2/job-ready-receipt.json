@@ -1,0 +1,92 @@
+{
+  "schema": "mythwrought.business-pool05-stonemason.v1",
+  "id": "r3a:stonemason:temperate:medium:2",
+  "version": "c8ac85957fb1c1c29e5f2d0e13403a92aa7b646f8105ae0e3f0f93575455240a",
+  "role": "stonemason",
+  "worker": "civ:surface-v1:2131249359:-1:4:temperate-stonemason-medium-2:stonemason",
+  "scope": {
+    "site": "civ:surface-v1:2131249359:-1:4",
+    "seed": 2131249359,
+    "generator": "mythwrought-world-ascension-v120",
+    "name": "Cloverway",
+    "origin": [
+      -307,
+      9,
+      3428
+    ],
+    "turns": 0,
+    "classification": "town"
+  },
+  "fixtures": [
+    {
+      "name": "rough-cut stone storage crate",
+      "position": [
+        31,
+        2,
+        34
+      ],
+      "assetRef": "pack4:057",
+      "active": false
+    },
+    {
+      "name": "cold stone carving block",
+      "position": [
+        5,
+        2,
+        32
+      ],
+      "assetRef": "pack1:007",
+      "active": false
+    }
+  ],
+  "stock": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:stonemason:temperate:medium:2",
+      "itemId": "artifice:material:stone-grit",
+      "cycle": 1,
+      "quantity": 3,
+      "recipeId": "artifice:recipe:stone-grit",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "side": "buy",
+      "quantity": 1,
+      "totalUnits": 120,
+      "itemId": "artifice:material:stone-grit"
+    },
+    {
+      "side": "sell",
+      "quantity": 1,
+      "totalUnits": 80,
+      "itemId": "artifice:material:stone-grit"
+    }
+  ],
+  "account": {
+    "wallet": 960,
+    "funds": 1040,
+    "stock": 3,
+    "revision": 3,
+    "lastSupplyCycle": 1
+  },
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "verifiedFunctional": true,
+  "admitted": false,
+  "cataloged": false,
+  "reportSha256": "1009660360be26e09614f789a8ac391dcb90f2aca28e366cd091ce3a7956322a",
+  "nativePairSha256": "0ca5f4894d15ab727e7206cde9d1aae36fcca7bd048b2aee749935ea7c8d2bce",
+  "manifestSha256": "c3d108520ab1d0d219f51990c87c480e84707dbea41fd061e8347120d6ab10cf",
+  "nativeReportSha256": "f6e086fb72658380c4cf38d6d82480f35a8d350cb43c2be958fda7b8c2e34f60",
+  "workdaySha256": "f6f06020531cffb849a3cc26fe19f02813f3b96acb94e8a3a12fc56c2acfc322",
+  "ledgerSha256": "34ed4ec43069214e44e33976ced408563a0f0875b3cf4321e6863e70dc0437b6",
+  "verificationSha256": "374fab503274902f0c48f14ec5cbe48fd61a7e02d997c7745f7927f3379b5b3e",
+  "runnerSha256": "5e10a9ea7d87e5594713bc3e3daa3e8b0747f0f9b1b3ba0d859a2aefba2b8d95"
+}

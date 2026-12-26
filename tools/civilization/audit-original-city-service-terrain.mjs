@@ -7,6 +7,8 @@ import { bankFixtureVariant, bankApproachLength, bankHillSource, bankPlacement, 
 import { bankClerkSources, inspectBankClerk } from '../../src/civilization/original-bank.mjs';
 import { freshModuleRoofScreen } from './fresh-module-roof-screen.mjs';
 import {createHillRefusalIndex,rankOrdinaryHillParcels} from './rank-ordinary-hill-parcels.mjs';
+import { isAlternateMasonId, matchesMasonSource } from '../../src/civilization/stonemason-identities.mjs';
+import { stonemasons } from '../../src/civilization/original-stonemasons.mjs';
 import {lookoutSources} from '../../src/civilization/original-watchtower-lookout.mjs';
 import {createSourceLookoutRetreatAlignment} from './lookout-retreat-alignment.mjs';
 import {chooseInstitutionHillBase} from '../../src/civilization/institution-hill-base-pick.mjs';
@@ -769,7 +771,10 @@ for (const canonicalId of ids) {
   const classRole = representedSettlementFunctions(classification, [entry?.category])[0];
   const exactTownLookout=townModuleProbe&&entry?.category==='watchtower'&&requestedTurn===0&&lookoutSources.some(r=>r.canonicalId===canonicalId&&r.sourceVersion===source?.version&&r.biome===site.biome&&r.settlement===classification);
   const exactVillageGatehouse=villageModuleProbe && entry?.category==="gatehouse" && requestedTurn===0 && registeredVillageGatehouse(canonicalId,source?.version??null,site.biome);
-  const exactVillageCraft=moduleProbe&&['blacksmith','lumberyard','carpenter','mining-workshop'].includes(entry?.category)&&requestedTurn===0&&registeredVillageCraft(canonicalId,source?.version??null,site.biome,classification);
+  const exactTownMason = townModuleProbe && entry?.category === 'stonemason' && requestedTurn === 0 &&
+    stonemasons.some(row => row.canonicalId === canonicalId && row.sourceVersion === source?.version &&
+      row.biome === site.biome && row.classification === classification);
+  const exactVillageCraft=exactTownMason || moduleProbe&&['blacksmith','lumberyard','carpenter','mining-workshop'].includes(entry?.category)&&requestedTurn===0&&registeredVillageCraft(canonicalId,source?.version??null,site.biome,classification);
   const bank = bankProbe && bankClerkSources.find(b => b.canonicalId === canonicalId && b.sourceVersion === source?.version);
   const exactBarracks=villageModuleProbe&&entry?.category==='barracks'&&requestedTurn===0&&smallBarracksSource(canonicalId,source?.version??null,site.biome);
   const role = bank ? 'clerk' : exactBarracks ? 'barracks-guard' : exactVillageCraft ? 'craft' : exactVillageGatehouse ? 'gatehouse-guard' : exactTownLookout ? 'watchtower-lookout' : auxiliary ? 'auxiliary' : tradeShop ? 'commerce' : classRole ??
@@ -795,6 +800,7 @@ for (const canonicalId of ids) {
   const producerId = authoredBlueprint.id;
   // The native placement contract addresses the canonical slot. The original
   // producer payload and its verified archive identity stay intact.
+  if (isAlternateMasonId(canonicalId)) assert(matchesMasonSource(canonicalId, authoredBlueprint, sourceVersion));
   const mappedWorkshop = workshopForProducer(producerId, sourceVersion);
   if (mappedWorkshop) {
     assert.equal(mappedWorkshop.canonicalId, canonicalId);
