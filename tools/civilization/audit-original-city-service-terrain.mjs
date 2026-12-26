@@ -6,6 +6,7 @@ import { bankClerkSources, inspectBankClerk } from '../../src/civilization/origi
 import { freshModuleRoofScreen } from './fresh-module-roof-screen.mjs';
 import {createHillRefusalIndex,rankOrdinaryHillParcels} from './rank-ordinary-hill-parcels.mjs';
 import {lookoutSources} from '../../src/civilization/original-watchtower-lookout.mjs';
+import {createSourceLookoutRetreatAlignment} from './lookout-retreat-alignment.mjs';
 import {chooseInstitutionHillBase} from '../../src/civilization/institution-hill-base-pick.mjs';
 import {inspectRegisteredSchool} from "../../src/civilization/ordinary-registered-school.mjs";
 import {fitAuthoredWorkerDoorways} from '../../src/civilization/worker-doorway-course.mjs';
@@ -799,6 +800,7 @@ for (const canonicalId of ids) {
   }
   const blueprint = mappedWorkshop || producerId === canonicalId ? authoredBlueprint : { ...authoredBlueprint, id: canonicalId };
   const producer = producerId === canonicalId ? {} : { producerId };
+  const canAlignRetreat=exactTownLookout?createSourceLookoutRetreatAlignment(blueprint):null;
   let institution, contract, hearthEntry, homeTemplates, buildingOverlay, moduleCells,general,roofScreen;
   try {
     if (moduleProbe && !isOriginalModuleBlueprint(blueprint)) throw Error('Expected an original Town craft module');
@@ -1056,6 +1058,7 @@ for (const canonicalId of ids) {
     if (retryModuleBatch && !isFixedOrigin(plan.origin)) return 'changed-retained-foundation';
     const [x, y, z] = plan.origin;
     if (maxBaseY !== undefined && y > maxBaseY || minBaseY !== undefined && y < minBaseY) return 'outside-probed-base-elevation';
+    if(exactTownLookout&&!canAlignRetreat(y))return 'no-source-aligned-upper-retreat';
     if (!materialHeights.length) return;
     if (materialHeights.some(height => !physicalCellY(y + height))) return 'original-fixture-height';
     const alignment = retryModuleBatch ? [plan.turns, x, y, z].join(',') :
@@ -1216,7 +1219,7 @@ for (const canonicalId of ids) {
         const ground=bearing(cx,cz);
         if(!ground||ground.water){hillSurvey.unusableCenters=(hillSurvey.unusableCenters??0)+1;continue;}
         const x0=cx-Math.floor(w/2),z0=cz-Math.floor(d/2);
-        const selection=chooseInstitutionHillBase(terrain,{x:x0,z:z0,width:w,depth:d,preferredBaseY:ground.topY+1,permitSparse:supportsOrdinaryInstitutionHillBiome(site.biome)});
+        const selection=chooseInstitutionHillBase(terrain,{x:x0,z:z0,width:w,depth:d,preferredBaseY:ground.topY+1,permitSparse:supportsOrdinaryInstitutionHillBiome(site.biome),...(exactTownLookout&&{allowsBaseY:y=>(minBaseY===undefined||y>=minBaseY)&&(maxBaseY===undefined||y<=maxBaseY)&&canAlignRetreat(y)})});
         if(!selection){institutionHillRefusals.push({pose:{origin:[x0,ground.topY+1,z0],turns},reason:'no-authorized-bearing-base'});continue;}
         const pose={origin:[x0,selection.baseY,z0],turns},held=promising.length;
         const repeated=probes=>{

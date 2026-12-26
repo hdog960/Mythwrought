@@ -5,6 +5,7 @@ import {chunkWindow} from '../../src/voxel.mjs';
 import {sectionChunkRadius,sectionWindow} from '../../src/depth.mjs';
 import {physicalRegionAt,runtimeMeshKey,runtimeSectionForY} from '../../src/world-height.mjs';
 import {planHeightStream} from '../../src/world-height-stream.mjs';
+import {alignedRetreatIndices} from './lookout-retreat-alignment.mjs';
 
 // Include the swept body and support probe, not just the owner's feet at each waypoint.
 function corridor(course) {
@@ -37,13 +38,10 @@ export function planLookoutRetreat(world,blueprint,plot,playerCourse) {
   if(!course||!Array.isArray(playerCourse)||offset<0||!course.every((p,i)=>
       Array.isArray(playerCourse[i+offset])&&playerCourse[i+offset].length===3&&
       p.every((n,j)=>playerCourse[i+offset][j]===n)))throw Error('Unverified mounted lookout course');
-  const owners=corridor(course),base=course[0],top=course.at(-1);
-  const min=base[1]+Math.min(5,(top[1]-base[1])/2);
+  const owners=corridor(course);
   // Walk down the real staircase. Exclude an upper corridor that merely remains near the post.
-  for(let i=course.length-3;i>0;i--){
+  for(const i of alignedRetreatIndices(course)){
     const [x,y,z]=course[i];
-    if(runtimeSectionForY(y)!==1||y>=32||y<min||y>=top[1]||course[i+1][1]<=y||
-        Math.hypot(x-base[0],y-base[1],z-base[2])>25)continue;
     // Test the incoming stop and offset controls around the stock .14 arrival radius.
     // A shortlist is never proof of residency. Observe the actual GPU owners during duty.
     if(!selected(world,course[i+1],owners)||!selected(world,[x,y,z],owners))continue;

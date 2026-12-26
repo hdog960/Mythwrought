@@ -26,11 +26,20 @@ export function assertWatchtowerPlanAvailable(source,runnerPath){
    assert(plan.views?.length>0&&!plan.uncovered?.length,'Incomplete exterior plan before browser launch');
  }
 }
+export function assertWatchtowerRunnerDependencies(source,runnerPath){
+ const root=dirname(runnerPath);
+ // The archived runner is a separate installation: do not defer missing imports
+ // or the custody helper's byte-read dependency until the browser task is dispatched.
+ const imports=[...source.matchAll(/(?:from\s*|import\(\s*)['"](\.\/[^'"]+)['"]/g)].map(m=>m[1]);
+ const closure=new Set([...imports,'./tests/helpers/civ-prestige-cold-custody.mjs','./tests/civ-prestige-initial-road-browser.mjs','./nonblock-stage-assets.json']);
+ for(const rel of closure)assert(existsSync(resolve(root,rel)),'Missing exact watchtower runtime dependency before browser launch: '+rel);
+ return [...closure].sort();
+}
 export function assertFreshWatchtowerAttempt(out){assert(!existsSync(resolve(out)),'Attempt output already exists; preserve historical report and choose a fresh attempt directory');}
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const [input,pin,runnerOut,attemptOut]=process.argv.slice(2);assert(attemptOut,'INPUT ARCHIVED_SHA256 NEW_RUNNER NEW_ATTEMPT_DIRECTORY');
  assertFreshWatchtowerAttempt(attemptOut);
- const source=prepareWatchtowerAttemptRunner(readFileSync(input),pin);assertWatchtowerPlanAvailable(source,runnerOut);writeFileSync(runnerOut,source,{flag:'wx'});
+ const source=prepareWatchtowerAttemptRunner(readFileSync(input),pin);assertWatchtowerPlanAvailable(source,runnerOut);assertWatchtowerRunnerDependencies(source,runnerOut);writeFileSync(runnerOut,source,{flag:'wx'});
  console.log(JSON.stringify({runnerSha256:sha(Buffer.from(source)),attemptOut,profile:resolve(attemptOut,'chrome-profile')}));
 }
 
