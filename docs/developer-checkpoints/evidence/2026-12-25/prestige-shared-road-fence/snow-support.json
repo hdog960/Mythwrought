@@ -1,0 +1,129 @@
+{
+  "id": "r3:watchtower:snow:large:2",
+  "version": "4cbe55a481e480009f4dc2ed16a4980b249b1f169e1539d886b1a1f7701218e3",
+  "builder": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "sourcePath": "src/building-pool/roadmap-3b/m2-watchtower-variant2-medium-large.mjs",
+  "sourceBlob": "d8f50ee663bf94eb538eb31a341fbce615bb4174",
+  "site": "civ:surface-v1:180:-3:-7",
+  "origin": [
+    -1954,
+    8,
+    -5039
+  ],
+  "rows": 9780,
+  "surface": "pack5:081",
+  "variant": "moonwoven-glaze-sandstone-backed",
+  "support": {
+    "floor on builtin:stone": 2003,
+    "roof on pack1:002": 95,
+    "roof on empty": 969,
+    "regional-inset on pack5:081 floor": 1,
+    "regional-inset on pack5:081 regional-inset": 2
+  },
+  "firstStructuralRow": [
+    3,
+    1,
+    0
+  ],
+  "firstWorld": [
+    -1951,
+    9,
+    -5039
+  ],
+  "insets": [
+    [
+      3,
+      2,
+      16
+    ],
+    [
+      3,
+      3,
+      16
+    ],
+    [
+      3,
+      4,
+      16
+    ]
+  ],
+  "geometryOnly": {
+    "fullWallColumnsToFloor": 91,
+    "interrupted": [
+      {
+        "at": [
+          15,
+          19,
+          0
+        ],
+        "gaps": [
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "at": [
+          15,
+          19,
+          57
+        ],
+        "gaps": [
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "at": [
+          16,
+          19,
+          0
+        ],
+        "gaps": [
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "at": [
+          16,
+          19,
+          57
+        ],
+        "gaps": [
+          2,
+          3,
+          4
+        ]
+      }
+    ],
+    "connectedDeckCells": 1064,
+    "maximumGridDistance": 15,
+    "spanAuthority": false
+  },
+  "physicalControlsOnly": {
+    "builtinStone": {
+      "ok": false,
+      "reason": "Missing world attachment"
+    },
+    "emptyDeck": {
+      "ok": false,
+      "reason": "Missing world attachment"
+    },
+    "windSandstone": {
+      "ok": true
+    },
+    "stackedInset": {
+      "ok": false,
+      "reason": "Missing world attachment"
+    },
+    "thinTopHeights": {
+      "moonwoven-glaze": 0.128,
+      "sunburst-encaustic": 0.15
+    }
+  },
+  "sourceAfter": "4cbe55a481e480009f4dc2ed16a4980b249b1f169e1539d886b1a1f7701218e3",
+  "ms": 682.201
+}

@@ -534,12 +534,14 @@ export function isDerivedVillageRoadStage(record) {
 export function villagePlacementIncludesPack3(record) {
   const { version } = JSON.parse(record);
   return version === pack3StageVersion || [terrainRunStageVersion, terrainRunRoadStageVersion, terrainDeltaStageVersion,
-    constructionFenceStageVersion].includes(version) &&
+    constructionFenceStageVersion, sharedRoadBankStageVersion].includes(version) &&
     Object.hasOwn(decodeStage(record).stage?.before ?? {}, 'pack3');
 }
 
 export function villagePlacementIncludesConstructionFence(record) {
-  return JSON.parse(record).version === constructionFenceStageVersion;
+  const { version } = JSON.parse(record);
+  return version === constructionFenceStageVersion || version === sharedRoadBankStageVersion &&
+    Object.hasOwn(decodeStage(record).stage?.before ?? {}, 'constructionFence');
 }
 
 export function villagePlacementStageScope(record) {

@@ -1,0 +1,232 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:27193:-2:-6",
+    "seed": 27193,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3:watchtower:desert:large:2",
+    "sourceVersion": "d18a926a85bb496fcfe568f9ca408632e9ce78cd2a9064354d0da35580d0b2b4",
+    "origin": [
+      -1267,
+      11,
+      -4182
+    ],
+    "turns": 0
+  },
+  "purpose": "Native placement-owner regression in disposable storage only",
+  "node": "v24.22.3",
+  "pairSha256": "9608be1e478d99e9d41adaf7761c06a7ff623163661e67e5ac61526d1744df11",
+  "placement": {
+    "sha256": "f05e3b0ab27c1106965621c2d8993185085fa7a3e3dacf1049acfc7c27165ddc",
+    "version": 12,
+    "pack3": true,
+    "fence": true,
+    "ownerCurrent": true,
+    "writerCurrent": true,
+    "ms": 506.335,
+    "readbackEverySlot": true
+  },
+  "paving": {
+    "sha256": "7b7b7752b330bff8c27ce40a591ac03686d274e2b089e2d9b9f3cc87c2886769",
+    "version": 13,
+    "pack3": false,
+    "fence": false,
+    "ownerCurrent": true,
+    "writerCurrent": null,
+    "refused": "The fenced village paving could not be applied",
+    "noPartialWrites": true,
+    "ms": 286.586
+  },
+  "pavers": 5,
+  "shared": [
+    "profile",
+    "manual14",
+    "pack5",
+    "pack3",
+    "constructionFence"
+  ],
+  "placementBefore": {
+    "base": [
+      {
+        "bytes": 36,
+        "sha256": "fda68cf711058050ff552d0ad0d11675e259d20f766996585eaeeb83ece564cd"
+      },
+      {
+        "bytes": 99,
+        "sha256": "acd4585917c1870d248deaceec77a5590923341d14acef57059e4afb60560e62"
+      },
+      null
+    ],
+    "profile": [
+      {
+        "bytes": 169,
+        "sha256": "4e3515f10885fec9c98c76701751ffb39a23141ccc457967c41eeea66737f57a"
+      },
+      {
+        "bytes": 169,
+        "sha256": "4e3515f10885fec9c98c76701751ffb39a23141ccc457967c41eeea66737f57a"
+      }
+    ],
+    "pack2": [
+      null,
+      null,
+      null
+    ],
+    "manual14": [
+      null,
+      null
+    ],
+    "pack5": [
+      null,
+      null,
+      null
+    ],
+    "pack3": [
+      null,
+      null
+    ],
+    "constructionFence": [
+      null
+    ]
+  },
+  "placementAfter": {
+    "base": [
+      {
+        "bytes": 95433,
+        "sha256": "4edc932812948796efba3797f9326735d303a480ab6563eeb044e08b00a3afe5"
+      },
+      {
+        "bytes": 95496,
+        "sha256": "84fc52359929b934b3530e998ece7f49f3463220e6d7488fdc165ea205aacdc9"
+      },
+      {
+        "bytes": 36,
+        "sha256": "fda68cf711058050ff552d0ad0d11675e259d20f766996585eaeeb83ece564cd"
+      }
+    ],
+    "profile": [
+      {
+        "bytes": 169,
+        "sha256": "4e3515f10885fec9c98c76701751ffb39a23141ccc457967c41eeea66737f57a"
+      },
+      {
+        "bytes": 169,
+        "sha256": "4e3515f10885fec9c98c76701751ffb39a23141ccc457967c41eeea66737f57a"
+      }
+    ],
+    "pack2": [
+      null,
+      null,
+      null
+    ],
+    "manual14": [
+      {
+        "bytes": 423215,
+        "sha256": "f9a74e144b63416c440e0b4e0b2359333b599618e4e7618d7fbf5ce283328857"
+      },
+      {
+        "bytes": 183,
+        "sha256": "2078db2b7fbe3d1c69da46301d0974123d39774774616d40c15c819ab4214d7a"
+      }
+    ],
+    "pack5": [
+      {
+        "bytes": 137713,
+        "sha256": "b2af7d329b930d1146b3ba9903d2335a754ac1f4d2d25d996277f807a571e63b"
+      },
+      {
+        "bytes": 148166,
+        "sha256": "5891b730fbe48a4bc5a95ed0608be59de5ac6b5607c8739cdf16e5fe8fe73760"
+      },
+      null
+    ],
+    "pack3": [
+      {
+        "bytes": 100542,
+        "sha256": "9be1c99a738a8975814212eaa9bf21b82a9b326f1e35b90d8bee66bb4ea1c4e0"
+      },
+      null
+    ],
+    "constructionFence": [
+      {
+        "bytes": 174,
+        "sha256": "0da10ed799ee68a601a08e09b04d8def9ec799f9a6292bec433fd0fd8e272662"
+      }
+    ]
+  },
+  "pavingTarget": {
+    "base": [
+      {
+        "bytes": 95523,
+        "sha256": "dbd5229c54b50905137a6d7b3f0bafb74ffc36713a1d9e1bb2eb492be29e735d"
+      },
+      {
+        "bytes": 95586,
+        "sha256": "401035416e7a5a1779ee367928b2406a8015692916e4992ba6c25390f9360a1f"
+      },
+      {
+        "bytes": 95433,
+        "sha256": "4edc932812948796efba3797f9326735d303a480ab6563eeb044e08b00a3afe5"
+      }
+    ],
+    "pack2": [
+      {
+        "bytes": 281,
+        "sha256": "f547606497e76ea64eeee2b70ab7d8b13ddac3509d2b5b39a26ec8715b87945d"
+      },
+      {
+        "bytes": 368,
+        "sha256": "a26ede8360d627bc6624d22e5f8b2604f2965a43afe051662c0ce06dad8d5767"
+      },
+      null
+    ],
+    "profile": [
+      {
+        "bytes": 169,
+        "sha256": "4e3515f10885fec9c98c76701751ffb39a23141ccc457967c41eeea66737f57a"
+      },
+      {
+        "bytes": 169,
+        "sha256": "4e3515f10885fec9c98c76701751ffb39a23141ccc457967c41eeea66737f57a"
+      }
+    ],
+    "manual14": [
+      {
+        "bytes": 423215,
+        "sha256": "f9a74e144b63416c440e0b4e0b2359333b599618e4e7618d7fbf5ce283328857"
+      },
+      {
+        "bytes": 183,
+        "sha256": "2078db2b7fbe3d1c69da46301d0974123d39774774616d40c15c819ab4214d7a"
+      }
+    ],
+    "pack5": [
+      {
+        "bytes": 137713,
+        "sha256": "b2af7d329b930d1146b3ba9903d2335a754ac1f4d2d25d996277f807a571e63b"
+      },
+      {
+        "bytes": 148166,
+        "sha256": "5891b730fbe48a4bc5a95ed0608be59de5ac6b5607c8739cdf16e5fe8fe73760"
+      },
+      null
+    ],
+    "pack3": [
+      {
+        "bytes": 100542,
+        "sha256": "9be1c99a738a8975814212eaa9bf21b82a9b326f1e35b90d8bee66bb4ea1c4e0"
+      },
+      null
+    ],
+    "constructionFence": [
+      {
+        "bytes": 174,
+        "sha256": "0da10ed799ee68a601a08e09b04d8def9ec799f9a6292bec433fd0fd8e272662"
+      }
+    ]
+  },
+  "sameHandoffEverySlot": true,
+  "sameHandoffJsonOrder": true,
+  "totalMs": 1290.168
+}
