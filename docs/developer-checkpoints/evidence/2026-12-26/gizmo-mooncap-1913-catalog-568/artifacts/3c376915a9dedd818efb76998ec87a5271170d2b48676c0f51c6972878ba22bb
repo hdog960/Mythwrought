@@ -1,0 +1,371 @@
+{
+  "ownerObservation": {
+    "queueRevision": 1068,
+    "snapshotSha256": "8718126be3076e33372172f7fae43cb11e7dc2bb75ff9ee320fc4f31442697b3",
+    "archiveSha256": "7ba7e2dd5b0c6791fbcd693c0a4dd1d58e04e859b939e4db6bf19269691825ab"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 27070,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:27070:-1:1",
+    "classification": "village",
+    "biome": "enchanted-forest",
+    "center": [
+      -487,
+      8,
+      1222
+    ],
+    "radius": 16,
+    "minY": 6,
+    "maxY": 11,
+    "bearingSamples": 20,
+    "surfaceMaterials": [
+      403,
+      405
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 64,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r1:tavern:enchanted-forest:small:001",
+      "sourceVersion": "52ab075bb90a420432d062037485d59f7533f06700a36ec18c00fc5ea5292f49",
+      "role": "auxiliary",
+      "state": "native-placement",
+      "centers": 8,
+      "attempts": 11,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "unconnected-plot": 3,
+        "clearance": 7
+      },
+      "mountedRefusals": [
+        {
+          "origin": [
+            -475,
+            12,
+            1211
+          ],
+          "turns": 0,
+          "type": "AssertionError",
+          "reason": "{\"state\":\"no-walkable-exterior-road\"}",
+          "stack": "AssertionError [ERR_ASSERTION]: {\"state\":\"no-walkable-exterior-road\"}\n    at file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/tools/civilization/audit-original-city-service-terrain.mjs:1469:18"
+        },
+        {
+          "origin": [
+            -476,
+            12,
+            1211
+          ],
+          "turns": 0,
+          "type": "AssertionError",
+          "reason": "{\"state\":\"no-walkable-exterior-road\"}",
+          "stack": "AssertionError [ERR_ASSERTION]: {\"state\":\"no-walkable-exterior-road\"}\n    at file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/tools/civilization/audit-original-city-service-terrain.mjs:1469:18"
+        }
+      ],
+      "accepted": {
+        "origin": [
+          -474,
+          12,
+          1211
+        ],
+        "turns": 0,
+        "foundations": 16,
+        "stageSha256": "61cc3851c04ae656f62ff639494ba30f60b8b8c53655215e5038a20fa4a22770",
+        "mountedEntrances": [
+          {
+            "at": [
+              -467,
+              13,
+              1212
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "occupation": "publican",
+          "route": [
+            [
+              -468.5,
+              13,
+              1215.5
+            ],
+            [
+              -469.5,
+              13,
+              1215.5
+            ],
+            [
+              -470.5,
+              13,
+              1215.5
+            ],
+            [
+              -471.5,
+              13,
+              1215.5
+            ],
+            [
+              -471.5,
+              13,
+              1214.5
+            ]
+          ],
+          "publicCell": [
+            -470,
+            13,
+            1214
+          ],
+          "fixtures": [
+            {
+              "at": [
+                2,
+                1,
+                2
+              ],
+              "asset": "pack5:086",
+              "variant": "ledger-service",
+              "orientation": 0
+            },
+            {
+              "at": [
+                8,
+                1,
+                2
+              ],
+              "asset": "pack5:090",
+              "variant": "ashstone-bake-oven",
+              "orientation": 0
+            }
+          ],
+          "stockPolicyRevision": "adventure:ad6:saffroncup-v1",
+          "verifiedMovementTicks": [
+            128,
+            128
+          ],
+          "outward": {
+            "ok": true,
+            "reached": 5,
+            "ticks": 128,
+            "position": [
+              -471.48830577149863,
+              13,
+              1214.6018750961723
+            ],
+            "grounded": true
+          },
+          "returning": {
+            "ok": true,
+            "reached": 5,
+            "ticks": 128,
+            "position": [
+              -468.61574822902577,
+              13,
+              1215.4999169000832
+            ],
+            "grounded": true
+          }
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:27070:-1:1",
+            "seed": 27070,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "village",
+          "plot": {
+            "canonicalId": "r1:tavern:enchanted-forest:small:001",
+            "sourceVersion": "52ab075bb90a420432d062037485d59f7533f06700a36ec18c00fc5ea5292f49",
+            "origin": [
+              -474,
+              12,
+              1211
+            ],
+            "turns": 0
+          },
+          "contractSha256": "39109428ba773586e0432307661264d2bbbfab408641ef917ac9415d5ff9c007",
+          "placementSha256": "61cc3851c04ae656f62ff639494ba30f60b8b8c53655215e5038a20fa4a22770",
+          "mountedImageSha256": "7b69a357801b1a438f7c492ba43107789d86647ad00e3f7251eee289bc846aeb",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                -467,
+                13,
+                1212
+              ],
+              "facing": "north"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": -469,
+              "feet": 11,
+              "z": 1208
+            },
+            "approachRoadEnd": {
+              "x": -469,
+              "feet": 11,
+              "z": 1208
+            },
+            "course": [
+              {
+                "x": -469,
+                "feet": 11,
+                "z": 1208
+              },
+              {
+                "x": -469,
+                "feet": 11,
+                "z": 1208
+              },
+              {
+                "x": -468,
+                "feet": 11,
+                "z": 1208
+              },
+              {
+                "x": -466.9,
+                "feet": 11,
+                "z": 1208
+              },
+              {
+                "x": -466.9,
+                "feet": 11,
+                "z": 1209
+              },
+              {
+                "x": -466.9,
+                "feet": 12,
+                "z": 1210
+              },
+              {
+                "x": -466.9,
+                "feet": 13,
+                "z": 1212
+              },
+              {
+                "x": -467,
+                "feet": 13,
+                "z": 1213
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 105,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 148,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "6faa1181a7d38931bf34de8ce78647418fe7de620fb7d97d8fcaa59c6fb4a335"
+        },
+        "ownerReview": {
+          "queueRevision": 1068,
+          "snapshotSha256": "8718126be3076e33372172f7fae43cb11e7dc2bb75ff9ee320fc4f31442697b3",
+          "archiveSha256": "7ba7e2dd5b0c6791fbcd693c0a4dd1d58e04e859b939e4db6bf19269691825ab",
+          "geometrySha256": "f5758f44b4223ab2321e5bb07bd1184a579f8e548b2427e1042d302e68bf54fa",
+          "state": "pending-root-reservation",
+          "advanced": false,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "institutionRoad": {
+          "course": [
+            [
+              -469,
+              11,
+              1208
+            ],
+            [
+              -470,
+              11,
+              1208
+            ],
+            [
+              -470,
+              11,
+              1207
+            ],
+            [
+              -471,
+              11,
+              1207
+            ],
+            [
+              -471,
+              10,
+              1206
+            ],
+            [
+              -472,
+              10,
+              1206
+            ],
+            [
+              -472,
+              10,
+              1205
+            ],
+            [
+              -472,
+              9,
+              1204
+            ],
+            [
+              -471,
+              10,
+              1204
+            ],
+            [
+              -471,
+              9,
+              1203
+            ],
+            [
+              -470,
+              9,
+              1203
+            ],
+            [
+              -470,
+              9,
+              1202
+            ],
+            [
+              -469,
+              9,
+              1202
+            ]
+          ],
+          "retainedStart": null
+        },
+        "pavedStageSha256": "6faa1181a7d38931bf34de8ce78647418fe7de620fb7d97d8fcaa59c6fb4a335"
+      }
+    }
+  ],
+  "hearthEvidenceSha256": "f6e5a542305d6346e7d7aa0e4f815ee0ffa14b7820ae98917190d7336dce7b6f",
+  "worldMilliseconds": 10211,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 19260
+}
