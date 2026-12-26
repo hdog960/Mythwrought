@@ -1590,7 +1590,7 @@ for (const canonicalId of ids) {
           if(owners){
             // A single facade omits the other 17 approaches and three cross-links.
             // Preserve the ordinary owner course on every other source.
-            const course = bank?.canonicalId === 'r2:bank:enchanted-forest:small:02' && hill
+            const course = (bank?.canonicalId === 'r2:bank:enchanted-forest:small:02' && hill || role==='gatehouse-guard') && Array.isArray(scopedRoad.institutionRoad?.network)
               ? scopedRoad.institutionRoad.network.flat() : scopedRoad.institutionRoad?.course;
             const geometry=nativeOwnerGeometry({placement:stage.record,paving:scopedRoad.record},contract,course);
             const check=owners.review(geometry);

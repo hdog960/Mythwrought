@@ -1,0 +1,85 @@
+{
+  "schema": "pixel.gatehouse.exact-job-intake.v1",
+  "worker": "Pixel supervised DOT",
+  "canonicalBase": "030e30cf49c42f78fe270ef4d0924e33ee63be11",
+  "officialBaseCount": 581,
+  "scope": {
+    "site": "civ:surface-v1:180:1:-2",
+    "seed": 180,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3:gatehouse:desert:small:1",
+    "sourceVersion": "05196ccf9f51d9a9d5e72946a432c482c92e05e81dd0cd2c604809b452fe8c65",
+    "origin": [
+      1144,
+      8,
+      -1238
+    ],
+    "turns": 0
+  },
+  "startedUtc": "2026-12-26T21:43:44.6968563Z",
+  "elapsedSeconds": 124.26,
+  "ownerReview": {
+    "queueRevision": 1086,
+    "snapshotSha256": "e1e394a8694a5144aba7652775372e65e6731930b8c305aaa995c5a85607a684",
+    "archiveSha256": "b0a07000d33559a9de65236bd9ff2633c4f211d59ba6567ca5a5ecbb671decba",
+    "geometrySha256": "612719def96e855503d409d2669df2ed61f09b10872a70d8ad00c6d3282fdcfc",
+    "state": "pending-root-reservation",
+    "advanced": false,
+    "conflicts": [],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  },
+  "policy": {
+    "occupation": "gatehouse-guard",
+    "trade": false,
+    "fullGatePanels": 24,
+    "workplace": "guard room plus gateway",
+    "brickVariant": "hearth-running-bond",
+    "brickCells": 1678,
+    "stairSupports": 90,
+    "noSourceGeometryChange": true
+  },
+  "verification": {
+    "native": true,
+    "actualGuardRoom": "staff-guard-room",
+    "actualGateway": "watch-gateway",
+    "normalSettingsSave": true,
+    "offline": "ECONNREFUSED",
+    "coldRestored": true,
+    "allGatePanelsClosedOpened": true,
+    "stockOneSite": "pass",
+    "negativeChangedColdGate": true,
+    "staticTests": 2,
+    "ownerNetworkTest": 1
+  },
+  "visual": {
+    "actualExterior": true,
+    "fullExteriorAccepted": false,
+    "fixturePhotoPending": true,
+    "visualOnlyLater": true
+  },
+  "candidateOnly": true,
+  "admitted": false,
+  "approval": false,
+  "pins": {
+    "installed-a/report.json": "6eed9024413e0a2018e13fec01ab5fc45ac459d72aba383cdaa5da8e8a283b19",
+    "installed-a/verified-site.json": "6a25370d5cf9484fc8f497490df5100bee910734b6913ab597b5f52b81f1ba2d",
+    "installed-a/gatehouse-exterior.png": "3a0e616867130d905573ecd92a9045b0fc31b1f99c18ef09185f6596fc69b43e",
+    "gatehouse-native-c.json": "c5aa849948b1f4a51fae890b9f7d8d69970a0c3e2f5b27c97a791bc30702af86",
+    "gatehouse-native-c.json.r3-gatehouse-desert-small-1.module.json": "85c251dd5be60422aef0e71fd83066157aa231f294d02c7055327d586f4d7f31",
+    "gatehouse-installed-setup.json": "781c460b152dd9199f74899d7c44cb0e4b23152dfec366e8fe702b724665cf5a",
+    "private-manifest.json": "5d6bb77e30507f276c73047a35ccefa21ba3184864caefa480440f260ecf4b91",
+    "candidate-only-581/decision.json": "9a519787b86962efbb4c213d67fbadc2c6939d2f5adc739c9c921279e33dc801",
+    "pending-exact-brick-bindings.json": "ca7de4f495f6fda18d66f8f565076932bb94e4783217095b1889d0f52da04df0",
+    "src/civilization/desert-gatehouse-brick-bindings.mjs": "1e84754d3cc69549fbd445e2ef34b2e356b08c070626d94ed15d4a9d3e882963",
+    "src/civilization/settlement-materializer.mjs": "134d797f13e378ef8d3143875d0290f16cadea82cee61ae63d624d579e18c5eb",
+    "tools/civilization/audit-original-city-service-terrain.mjs": "8af867bf664012930f4d9965b0e316acd0531f8871a4196f0a0ace35fd09fe74",
+    "gatehouse-brick.test.mjs": "079fce60caaabe633cdbac54412d983ef2de22541600d5d48fcce0b6e76e601b",
+    "gatehouse-road-owner.test.mjs": "60ec235c8b93f819a708021f0938cc57bd952a52a6046613913e71e97f689472",
+    "installed-started-utc.txt": "52a819a76a982b54159d9be6c572128e673adedccd3c7d16cccf067c5cb980b8"
+  }
+}

@@ -1,3 +1,4 @@
+import {desertGatehouseBrickBindings} from './desert-gatehouse-brick-bindings.mjs';
 import {smallBarracksSource, smallBarracksSurfaces} from './small-barracks-sources.mjs';
 import { bankHillSource, bankSource, prepareBankDoors } from './bank-source.mjs';
 import {villageLumberyards} from './original-village-lumberyards.mjs';
@@ -174,7 +175,7 @@ function declaredModuleWallTrim(blueprint,sourceVersion){
 export function originalModuleStaticPlacements(blueprint, sourceVersion) {
   const { width, height, depth } = blueprint.envelope;
   const watchtowerSurfaces=reviewedVariant2WatchtowerSurfaceBindings(blueprint,sourceVersion);
-  const barracksSurfaces=smallBarracksSurfaces(blueprint,sourceVersion);
+  const barracksSurfaces=smallBarracksSurfaces(blueprint,sourceVersion)??desertGatehouseBrickBindings(blueprint,sourceVersion);
   const trimBindings=!barracksSurfaces&&!watchtowerSurfaces&&blueprint.modules.some(({cells})=>cells.some(row=>row[3]===moduleWallTrim))?
     declaredModuleWallTrim(blueprint,sourceVersion):null;
   const brickVersion = desertLumberyardBrickVersions.get(blueprint.id);
