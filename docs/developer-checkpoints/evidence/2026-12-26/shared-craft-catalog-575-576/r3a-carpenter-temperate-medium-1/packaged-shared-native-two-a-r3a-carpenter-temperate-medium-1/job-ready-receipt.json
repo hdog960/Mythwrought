@@ -1,0 +1,83 @@
+{
+  "schema": "mythwrought.material-workshop-one-site.v1",
+  "id": "r3a:carpenter:temperate:medium:1",
+  "version": "e37dc170892a89e85a99e757a5eed136323aac2c8fda610d1eeac74aedeb8878",
+  "role": "carpenter",
+  "workerId": "civ:surface-v1:167826651:-5:-4:r3a-carpenter-temperate-medium-1:carpenter",
+  "source": {
+    "path": "src/building-pool/roadmap-3a/m1-coverage-workshops.mjs",
+    "blob": "d9213bf8ade9c135d8fe74f98d2f029cddf96713"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "placementContractSha256": "2d3fd575db5fa75d85dc953ff3d2d02cf1ed201795896f848392421c61ff691c",
+  "scope": {
+    "site": "civ:surface-v1:167826651:-5:-4",
+    "seed": 167826651,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    -3479,
+    10,
+    -2695
+  ],
+  "settlement": "Meadowacre",
+  "fixtures": [
+    {
+      "at": [
+        6,
+        2,
+        5
+      ],
+      "asset": "pack1:007",
+      "orientation": 0,
+      "numericId": 15,
+      "variant": "lower",
+      "point": [
+        -3473,
+        12,
+        -2690
+      ]
+    },
+    {
+      "at": [
+        18,
+        2,
+        22
+      ],
+      "asset": "pack1:007",
+      "orientation": 0,
+      "numericId": 15,
+      "variant": "lower",
+      "point": [
+        -3461,
+        12,
+        -2673
+      ]
+    }
+  ],
+  "deliveries": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:carpenter:temperate:medium:1",
+      "itemId": "artifice:material:splitwood-slat",
+      "cycle": 1,
+      "quantity": 1,
+      "recipeId": "artifice:recipe:splitwood-slat",
+      "consumed": [
+        {
+          "itemId": "artifice:material:dry-twig",
+          "quantity": 2
+        }
+      ]
+    }
+  ],
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "reportSha256": "ba9d21a27c8d67014f71cf77c8a809e43ad221bcfc1272a233d260ee5f91a835",
+  "nativeSha256": "8c5efa9a4b04d49d1de119f810ac2c7888c3331c7215ce436aa705f31ab2ec20",
+  "nativePairSha256": "8bfebbb692b6bc3069bca35d5478488ae18e14d3956e9865a95f05b03a94ce0b",
+  "manifestSha256": "1ec790dc650eafe19aaad25c23e02c72ccab002ef6738980120ba9eb8e9d8b30"
+}

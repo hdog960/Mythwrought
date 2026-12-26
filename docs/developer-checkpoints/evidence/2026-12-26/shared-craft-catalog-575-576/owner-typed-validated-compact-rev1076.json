@@ -1,0 +1,83 @@
+{
+  "kind": "actual-typed-intake-ready-for-root-review",
+  "ownerRevision": 1076,
+  "canonicalHead": "bd685a5ba77e0a138fd85bdae28695837ebe494b",
+  "validators": [
+    {
+      "id": "r3a:carpenter:temperate:medium:1",
+      "assessment": {
+        "state": "ready-for-owner-write",
+        "siteReceiptSha256": [
+          "890ff245c2084a9e880da7030df1d81dd08f9b2cbbdc13965163ac54c71c1643",
+          "d0afd06a9a0d66193436ddea9d1cceedc887383bf981ffd8883faec8fd0fb487"
+        ],
+        "prefabReceiptSha256": "f69f20ab6f978c637e15038eb272f7496c1081b7939529b8d9dfeca73f9dafd4",
+        "writerEvidence": {
+          "native": "sha256:bac2920622176bdc68aff60936dbfbb1b4c007a96593dc10b03e224de26938ca#r3a:carpenter:temperate:medium:1",
+          "originalVisual": "sha256:bac2920622176bdc68aff60936dbfbb1b4c007a96593dc10b03e224de26938ca#r3a:carpenter:temperate:medium:1",
+          "functional": "sha256:ba9d21a27c8d67014f71cf77c8a809e43ad221bcfc1272a233d260ee5f91a835#r3a:carpenter:temperate:medium:1",
+          "placementReceipt": "sha256:890ff245c2084a9e880da7030df1d81dd08f9b2cbbdc13965163ac54c71c1643#r3a:carpenter:temperate:medium:1"
+        }
+      },
+      "siteVisuals": [
+        {
+          "site": "civ:surface-v1:167826651:-5:-4",
+          "owners": 16,
+          "siteSeparateProfile": true,
+          "sourceVersion": "e37dc170892a89e85a99e757a5eed136323aac2c8fda610d1eeac74aedeb8878",
+          "recipe": "artifice:recipe:splitwood-slat",
+          "produced": 1
+        },
+        {
+          "site": "civ:surface-v1:1775983142:-5:-1",
+          "owners": 9,
+          "siteSeparateProfile": true,
+          "sourceVersion": "e37dc170892a89e85a99e757a5eed136323aac2c8fda610d1eeac74aedeb8878",
+          "recipe": "artifice:recipe:splitwood-slat",
+          "produced": 1
+        }
+      ],
+      "admitted": false
+    },
+    {
+      "id": "r3a:mining-workshop:temperate:small:1",
+      "assessment": {
+        "state": "ready-for-owner-write",
+        "siteReceiptSha256": [
+          "82a2b2468fbb82b8dd919c96ee6533c7c1890f7289d4b9d3b1427a041c35bee4",
+          "e985bf6c546cee86d41d5696c6cc3e3da2cb1ee6cf0cf0087de2fd9e4207dc32"
+        ],
+        "prefabReceiptSha256": "c7efc51e6493e6b73c5af9f4b01b013f0b48d5145181b3a0d06607812b7e6533",
+        "writerEvidence": {
+          "native": "sha256:e2c02848ed26f7a9287618541d608471496ecdd8c6734d0b7fc96c1bdf349e4a#r3a:mining-workshop:temperate:small:1",
+          "originalVisual": "sha256:e2c02848ed26f7a9287618541d608471496ecdd8c6734d0b7fc96c1bdf349e4a#r3a:mining-workshop:temperate:small:1",
+          "functional": "sha256:2b11970d573b2320b5de129a0edbc248a44cfd013daa982574ba6edcbacf13fc#r3a:mining-workshop:temperate:small:1",
+          "placementReceipt": "sha256:82a2b2468fbb82b8dd919c96ee6533c7c1890f7289d4b9d3b1427a041c35bee4#r3a:mining-workshop:temperate:small:1"
+        }
+      },
+      "siteVisuals": [
+        {
+          "site": "civ:surface-v1:167826651:-5:-4",
+          "owners": 6,
+          "siteSeparateProfile": true,
+          "sourceVersion": "aaf6b617ec764df583b5822410d2f1a72c87d749e8ba489106002b5d88a9bdba",
+          "recipe": "artifice:recipe:flint-flake",
+          "produced": 2
+        },
+        {
+          "site": "civ:surface-v1:1775983142:-5:-1",
+          "owners": 4,
+          "siteSeparateProfile": true,
+          "sourceVersion": "aaf6b617ec764df583b5822410d2f1a72c87d749e8ba489106002b5d88a9bdba",
+          "recipe": "artifice:recipe:flint-flake",
+          "produced": 2
+        }
+      ],
+      "admitted": false
+    }
+  ],
+  "sharedNativeSetupOnly": true,
+  "independentInstalledProfiles": true,
+  "notJointlyInstalled": true,
+  "admitted": false
+}

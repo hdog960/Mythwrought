@@ -2,69 +2,57 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 573,
-  "newlyAdmitted": 1,
+  "priorProductionVersions": 574,
+  "newlyAdmitted": 2,
   "entries": [
     {
-      "canonicalId": "r1:tavern:desert:large:001",
-      "sourceVersion": "4f19e927fe34b41c153705511cee9db2139582ab912ed3a2b0d8c5875bd734e0",
-      "biome": "desert",
+      "canonicalId": "r3a:carpenter:temperate:medium:1",
+      "sourceVersion": "e37dc170892a89e85a99e757a5eed136323aac2c8fda610d1eeac74aedeb8878",
+      "biome": "temperate",
       "source": {
-        "path": "src/building-pool/unified/guesthouses-and-taprooms.mjs",
-        "blob": "18bbd6bb8906dab61ea1641464084fb4f7ae5ff1"
+        "path": "src/building-pool/roadmap-3a/m1-coverage-workshops.mjs",
+        "blob": "d9213bf8ade9c135d8fe74f98d2f029cddf96713"
       },
-      "role": "publican",
-      "placementContractSha256": "8964d36434581691f5ebca7ea1c626377cea1e4ebdc344bb0f96a5ec7302d054",
-      "prefabDependenciesSha256": "5ffb6b56b7c00a90e4d9fe80d8d612fa9bc31e1ce4d789787a6f422c47a05a04",
+      "role": "carpenter",
       "classes": [
-        "town"
+        "village"
       ],
-      "native": "sha256:92b3dd9a4c4ff1734f46d5da472d04b12694a9c153a424138f1cedcf96d2d070#r1:tavern:desert:large:001",
-      "originalVisual": "sha256:92b3dd9a4c4ff1734f46d5da472d04b12694a9c153a424138f1cedcf96d2d070#r1:tavern:desert:large:001",
-      "functional": "sha256:c7297aedb78f862b5f7c2dd654fad24307d6f3f28ffeecdf5b2df1ed7d725803#r1:tavern:desert:large:001",
-      "placementReceipt": "sha256:cc730e6230772c17b2fb7c0b5676933eb1dea7eaf2435572cfb7f94924b1e4aa#r1:tavern:desert:large:001",
-      "prefabQualificationReceiptSha256": "0c308b9a40ba70e6ef51ad9af2436a5e91c8c9ba263ec9af87a59ba83e7130b9",
+      "turns": 0,
+      "placementContractSha256": "2d3fd575db5fa75d85dc953ff3d2d02cf1ed201795896f848392421c61ff691c",
+      "prefabDependenciesSha256": "7be6ada2c0a42ea97848788b653bd0446f86308570687535afc5c099472bfcf5",
+      "native": "sha256:bac2920622176bdc68aff60936dbfbb1b4c007a96593dc10b03e224de26938ca#r3a:carpenter:temperate:medium:1",
+      "originalVisual": "sha256:bac2920622176bdc68aff60936dbfbb1b4c007a96593dc10b03e224de26938ca#r3a:carpenter:temperate:medium:1",
+      "functional": "sha256:ba9d21a27c8d67014f71cf77c8a809e43ad221bcfc1272a233d260ee5f91a835#r3a:carpenter:temperate:medium:1",
+      "placementReceipt": "sha256:890ff245c2084a9e880da7030df1d81dd08f9b2cbbdc13965163ac54c71c1643#r3a:carpenter:temperate:medium:1",
+      "prefabQualificationReceiptSha256": "f69f20ab6f978c637e15038eb272f7496c1081b7939529b8d9dfeca73f9dafd4",
       "siteQualificationReceiptsSha256": [
-        "cc730e6230772c17b2fb7c0b5676933eb1dea7eaf2435572cfb7f94924b1e4aa",
-        "5a6c9a8dd81c324b5a9d5d385a8deda939604bd6a2b29a3d667c0b4b3631f79f"
+        "890ff245c2084a9e880da7030df1d81dd08f9b2cbbdc13965163ac54c71c1643",
+        "d0afd06a9a0d66193436ddea9d1cceedc887383bf981ffd8883faec8fd0fb487"
+      ]
+    },
+    {
+      "canonicalId": "r3a:mining-workshop:temperate:small:1",
+      "sourceVersion": "aaf6b617ec764df583b5822410d2f1a72c87d749e8ba489106002b5d88a9bdba",
+      "biome": "temperate",
+      "source": {
+        "path": "src/building-pool/roadmap-3a/m1-workshop-exemplars.mjs",
+        "blob": "e762e0f67478fee0827e6ac18a237326b4cc2656"
+      },
+      "role": "mining-workshop",
+      "classes": [
+        "village"
       ],
-      "staffedJobEvidenceSha256": [
-        "c7297aedb78f862b5f7c2dd654fad24307d6f3f28ffeecdf5b2df1ed7d725803",
-        "cfc998223a1a36e63cbd143365372a08a671c61dc61e792e922e161cfb06f563",
-        "8ea32a5e97f97a2e594afe0918ee5ea142ba58844d24275d94562b7faa67cce0",
-        "1ccfe134a1f5a1bb7d9a7d370853ce277cefbad0143254dc4f355db66344fcfd",
-        "d8396c9fb56e3c2f8dc1078ff309fcc71a7613a12ed5f5cefc0db2dee864dcfc",
-        "dbbe0631de856834998ad56fb0a266dac2889990e78a8da125f7bd45059f2962",
-        "a4948faada6fc8d17b5658f3147be49b7b9df00f361a3caab6c58a3a1e886a4a",
-        "539e029a359e0772dbc3a57d88e3da6fe213d3ffeb6db2431283a7e7662fcd69",
-        "851f77943b3a42577e3fe4229357c85678abab9db1ee5ee35fe887eda46449a9",
-        "39f34513ad0914d419f5528e0958615e97e9f715aa9eb0501495bebbc2767f37",
-        "6ebc31e20436d01e20dbb924827fad4fb9fad106055a65eaf752930b7191ebe5",
-        "99023aa9cea00bf400a400bd4727fc35382841cdbb398afff489dcb90b40fd5e",
-        "edc3960bcc9ab2e3575b22e35f71a03f6edfd819d912b456da9656e0847b74e6",
-        "99023aa9cea00bf400a400bd4727fc35382841cdbb398afff489dcb90b40fd5e",
-        "edc3960bcc9ab2e3575b22e35f71a03f6edfd819d912b456da9656e0847b74e6",
-        "96bc550bf44085be270212fee9113f274a59ad326b9b6ceb53bc8983044f3754",
-        "e3c5af3f3006759f8d922a20e61515b66bd54968af716451be9cb220df064740",
-        "cafeb13b76ca3f3fd8f5e62b95f286b7178c9ffb1b49d0ba25ca21728a87360d",
-        "b81cdd8493f7048b03814643111d069adb4a6790d0b87bbe12fe691dc03a9f77",
-        "7f423207bddccbf34ce1fa8f2887092a3ec341a394f310b5581673f721179a10",
-        "a437a9036a886e5d18abc3be8547bccf24e16f879c1f4746b5a3e25bd4a28771",
-        "a35d0e9d135dfb98ad1c35f632fa9926eaa6ad7eaa2ebc45f9d39cf6468fdb4b",
-        "a6163ac7e9152cf6c66b78fad189d99154dfdfc3d33c72ea4cbf545099b50982",
-        "de3559f9aece5fc176df07ee2cf04c71bec8ec2e55318f05ddca06fe126ee14b",
-        "39a11de79984bc6549623a71fc662074e8bb14266d8f4b8431987e1c1716362d",
-        "3c281e16b14a777e87616f03ccf8ebf05ecb8ac37df43b4177ffcaba6dee3b97",
-        "acc8b5b3a65b2bbf110db70bb8c4aab24cbb82c2b452ede8b8bf2e75dc1f6fe4",
-        "cab6cec0cadcfba30a13e25f39e352abd94d3cdd63b86dfabecd210fc44357bc",
-        "e4edb4220eefd792a5d9987ffd72608fdd9a9add0fb38fb217d959cf931d9dce",
-        "cab6cec0cadcfba30a13e25f39e352abd94d3cdd63b86dfabecd210fc44357bc",
-        "e4edb4220eefd792a5d9987ffd72608fdd9a9add0fb38fb217d959cf931d9dce",
-        "59198c90dba770a389a6ded437ae2d3a2ce2ac84a031e4de6037cca7f44f02f1",
-        "bf7dbd5c0671b6ea2f15f669a9a6d861b8c006e40f24f53704850a33d8609ac1",
-        "3e11c91e377ec9cbe6a41c0c78b31a3e92e1ac470988375e11693604212f8ef2",
-        "712531ae7f8e6849a1577a0b5b1a9d1c2eaf411879e6fb7703df37c25e30dd95",
-        "a6ebeb9621423408270618e52425340cc4e12a2419b9c3a5cd10638876679f14"
+      "turns": 0,
+      "placementContractSha256": "87536485df2bfcc9d51a2cac81f97c95fdf76f55c8aed19aaec06e9e9f48e5b8",
+      "prefabDependenciesSha256": "2cbc74c43225cc4f5b308e93a5e2251cd3f5792bf38d96f2bca20299502599a0",
+      "native": "sha256:e2c02848ed26f7a9287618541d608471496ecdd8c6734d0b7fc96c1bdf349e4a#r3a:mining-workshop:temperate:small:1",
+      "originalVisual": "sha256:e2c02848ed26f7a9287618541d608471496ecdd8c6734d0b7fc96c1bdf349e4a#r3a:mining-workshop:temperate:small:1",
+      "functional": "sha256:2b11970d573b2320b5de129a0edbc248a44cfd013daa982574ba6edcbacf13fc#r3a:mining-workshop:temperate:small:1",
+      "placementReceipt": "sha256:82a2b2468fbb82b8dd919c96ee6533c7c1890f7289d4b9d3b1427a041c35bee4#r3a:mining-workshop:temperate:small:1",
+      "prefabQualificationReceiptSha256": "c7efc51e6493e6b73c5af9f4b01b013f0b48d5145181b3a0d06607812b7e6533",
+      "siteQualificationReceiptsSha256": [
+        "82a2b2468fbb82b8dd919c96ee6533c7c1890f7289d4b9d3b1427a041c35bee4",
+        "e985bf6c546cee86d41d5696c6cc3e3da2cb1ee6cf0cf0087de2fd9e4207dc32"
       ]
     }
   ]

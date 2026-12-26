@@ -1,0 +1,82 @@
+{
+  "schema": "mythwrought.material-workshop-one-site.v1",
+  "id": "r3a:mining-workshop:temperate:small:1",
+  "version": "aaf6b617ec764df583b5822410d2f1a72c87d749e8ba489106002b5d88a9bdba",
+  "role": "mining-workshop",
+  "workerId": "civ:surface-v1:1775983142:-5:-1:r3a-mining-workshop-temperate-small-1:mining-workshop",
+  "source": {
+    "path": "src/building-pool/roadmap-3a/m1-workshop-exemplars.mjs",
+    "blob": "e762e0f67478fee0827e6ac18a237326b4cc2656"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "placementContractSha256": "87536485df2bfcc9d51a2cac81f97c95fdf76f55c8aed19aaec06e9e9f48e5b8",
+  "scope": {
+    "site": "civ:surface-v1:1775983142:-5:-1",
+    "seed": 1775983142,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    -3415,
+    9,
+    -287
+  ],
+  "settlement": "Meadowacre",
+  "fixtures": [
+    {
+      "at": [
+        15,
+        2,
+        6
+      ],
+      "asset": "pack1:002",
+      "orientation": 0,
+      "numericId": 10,
+      "variant": "lower",
+      "point": [
+        -3400,
+        11,
+        -281
+      ]
+    },
+    {
+      "at": [
+        17,
+        2,
+        14
+      ],
+      "asset": "pack4:057",
+      "orientation": 0,
+      "numericId": 170,
+      "point": [
+        -3398,
+        11,
+        -273
+      ]
+    }
+  ],
+  "deliveries": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:mining-workshop:temperate:small:1",
+      "itemId": "artifice:material:flint-flake",
+      "cycle": 1,
+      "quantity": 2,
+      "recipeId": "artifice:recipe:flint-flake",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "reportSha256": "58e882f22ff86c9a67ab34e90e43b95b9d7c22100bf6de46001daed425033789",
+  "nativeSha256": "a189757d732ffd2849c9469757f09160aeb4d3c3170e2e66d1cad22e11bf99bb",
+  "nativePairSha256": "ab6a22f911fcddc0e5eda00ba173d555e80bd51cd0882d37114066fda4a3fb41",
+  "manifestSha256": "1ec790dc650eafe19aaad25c23e02c72ccab002ef6738980120ba9eb8e9d8b30"
+}

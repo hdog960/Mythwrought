@@ -1,0 +1,82 @@
+{
+  "schema": "mythwrought.material-workshop-one-site.v1",
+  "id": "r3a:mining-workshop:temperate:small:1",
+  "version": "aaf6b617ec764df583b5822410d2f1a72c87d749e8ba489106002b5d88a9bdba",
+  "role": "mining-workshop",
+  "workerId": "civ:surface-v1:167826651:-5:-4:r3a-mining-workshop-temperate-small-1:mining-workshop",
+  "source": {
+    "path": "src/building-pool/roadmap-3a/m1-workshop-exemplars.mjs",
+    "blob": "e762e0f67478fee0827e6ac18a237326b4cc2656"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "placementContractSha256": "87536485df2bfcc9d51a2cac81f97c95fdf76f55c8aed19aaec06e9e9f48e5b8",
+  "scope": {
+    "site": "civ:surface-v1:167826651:-5:-4",
+    "seed": 167826651,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    -3435,
+    10,
+    -2700
+  ],
+  "settlement": "Meadowacre",
+  "fixtures": [
+    {
+      "at": [
+        15,
+        2,
+        6
+      ],
+      "asset": "pack1:002",
+      "orientation": 0,
+      "numericId": 10,
+      "variant": "lower",
+      "point": [
+        -3420,
+        12,
+        -2694
+      ]
+    },
+    {
+      "at": [
+        17,
+        2,
+        14
+      ],
+      "asset": "pack4:057",
+      "orientation": 0,
+      "numericId": 170,
+      "point": [
+        -3418,
+        12,
+        -2686
+      ]
+    }
+  ],
+  "deliveries": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:mining-workshop:temperate:small:1",
+      "itemId": "artifice:material:flint-flake",
+      "cycle": 1,
+      "quantity": 2,
+      "recipeId": "artifice:recipe:flint-flake",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "reportSha256": "2b11970d573b2320b5de129a0edbc248a44cfd013daa982574ba6edcbacf13fc",
+  "nativeSha256": "f7a6c81a3f8311f44427f283f2318515555f495b5fed09e847cbd9da140fe452",
+  "nativePairSha256": "df707b9e92d994a4b3dca27fd91278e388d2e6e5d2b96b1ab10db1726cd8d50f",
+  "manifestSha256": "1ec790dc650eafe19aaad25c23e02c72ccab002ef6738980120ba9eb8e9d8b30"
+}

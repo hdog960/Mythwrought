@@ -1,0 +1,130 @@
+{
+  "reportSha256": "0f25a93165d675fb774e48e15f3e88e6beb5daeec5772d6c6cdeef7f21227cbe",
+  "sourceVersion": "aaf6b617ec764df583b5822410d2f1a72c87d749e8ba489106002b5d88a9bdba",
+  "scope": {
+    "site": "civ:surface-v1:1775983142:-5:-1",
+    "seed": 1775983142,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "viewReviews": [
+    {
+      "label": "column:-213,-17@-3405,8,-252",
+      "image": "view-1.png",
+      "imageSha256": "4ad812d3d2801ce133f8ef1053c475ad535158b00437c9629aa269fc488d271f",
+      "review": {
+        "accepted": true,
+        "reviewer": "direct actual image inspection by Prestige pilot reviewer; root final review remains required",
+        "note": "Close facade crops left edge, clear masonry and roof portions."
+      }
+    },
+    {
+      "label": "south@-3413,8,-251",
+      "image": "view-2.png",
+      "imageSha256": "174df4779c8b4f9cb3c88d1e3690f6564e2804e1bdd98183fd381f50b2abf782",
+      "review": {
+        "accepted": true,
+        "reviewer": "direct actual image inspection by Prestige pilot reviewer; root final review remains required",
+        "note": "Wider left-oblique view shows complete original facade, windows, footprint, and roof."
+      }
+    },
+    {
+      "label": "south@-3397,9,-251",
+      "image": "view-3.png",
+      "imageSha256": "ce011ed5aba48f29bbdd2ca39b7ab02124c67f96dd696e6565c5228420bdac79",
+      "review": {
+        "accepted": true,
+        "reviewer": "direct actual image inspection by Prestige pilot reviewer; root final review remains required",
+        "note": "Wider right-oblique view shows full wall and roof silhouette and connected approach."
+      }
+    }
+  ],
+  "qualification": {
+    "ok": true,
+    "reason": "all-source-owners-reviewed",
+    "owners": [
+      "-213,-17",
+      "-213,-18",
+      "-214,-17",
+      "-214,-18"
+    ],
+    "covered": [
+      "-213,-17",
+      "-213,-18",
+      "-214,-17",
+      "-214,-18"
+    ],
+    "uncovered": [],
+    "views": [
+      {
+        "label": "column:-213,-17@-3405,8,-252",
+        "seat": [
+          -3405,
+          8,
+          -252
+        ],
+        "target": [
+          -3400.4655172413795,
+          13.274847870182557,
+          -266.87525354969574
+        ],
+        "reason": "view-ready",
+        "expected": [
+          "-213,-17",
+          "-213,-18",
+          "-214,-17",
+          "-214,-18"
+        ],
+        "ineligible": [],
+        "offscreen": [],
+        "frame": 52
+      },
+      {
+        "label": "south@-3413,8,-251",
+        "seat": [
+          -3413,
+          8,
+          -251
+        ],
+        "target": [
+          -3404.5,
+          14.5,
+          -275
+        ],
+        "reason": "view-ready",
+        "expected": [
+          "-213,-17",
+          "-213,-18",
+          "-214,-17",
+          "-214,-18"
+        ],
+        "ineligible": [],
+        "offscreen": [],
+        "frame": 70
+      },
+      {
+        "label": "south@-3397,9,-251",
+        "seat": [
+          -3397,
+          9,
+          -251
+        ],
+        "target": [
+          -3404.5,
+          14.5,
+          -275
+        ],
+        "reason": "view-ready",
+        "expected": [
+          "-213,-17",
+          "-213,-18",
+          "-214,-17",
+          "-214,-18"
+        ],
+        "ineligible": [],
+        "offscreen": [],
+        "frame": 88
+      }
+    ]
+  },
+  "rootFinalReviewRequired": true
+}

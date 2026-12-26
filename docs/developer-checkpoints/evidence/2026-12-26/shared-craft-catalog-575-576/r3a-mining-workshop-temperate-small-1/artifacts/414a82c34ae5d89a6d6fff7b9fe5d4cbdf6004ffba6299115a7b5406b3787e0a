@@ -1,0 +1,140 @@
+{
+  "reportSha256": "3be09dc2315de3b4505b6f87562a7f3e6c9197cb73fb5e9c037cee2c887e3df7",
+  "sourceVersion": "aaf6b617ec764df583b5822410d2f1a72c87d749e8ba489106002b5d88a9bdba",
+  "scope": {
+    "site": "civ:surface-v1:167826651:-5:-4",
+    "seed": 167826651,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "viewReviews": [
+    {
+      "label": "column:-214,-168@-3425,9,-2659",
+      "image": "view-1.png",
+      "imageSha256": "ebd7e9493819817749d5a4dcfc95d83ce52123ae52fe513510ee9d9240675836",
+      "review": {
+        "accepted": true,
+        "reviewer": "direct actual image inspection by Prestige pilot reviewer; root final review remains required",
+        "note": "Actual front view crops left edge; source visible, no foreground obstruction."
+      }
+    },
+    {
+      "label": "west@-3447,9,-2680",
+      "image": "view-2.png",
+      "imageSha256": "bfb2b14ef71ea4d91ebed788f2551367884122e47f24c14a018e973af40622ff",
+      "review": {
+        "accepted": true,
+        "reviewer": "direct actual image inspection by Prestige pilot reviewer; root final review remains required",
+        "note": "West wall and whole roof edges visible; grounded stone/blue foundation in frame."
+      }
+    },
+    {
+      "label": "east@-3402,8,-2680",
+      "image": "view-3.png",
+      "imageSha256": "1c958e01d22464923360a0e3b2231bbaad53ee23f2783dfde1d8e707c81633e6",
+      "review": {
+        "accepted": true,
+        "reviewer": "direct actual image inspection by Prestige pilot reviewer; root final review remains required",
+        "note": "East opposite wall and high roof visible, windows clear; full exterior geometry via union."
+      }
+    }
+  ],
+  "qualification": {
+    "ok": true,
+    "reason": "all-source-owners-reviewed",
+    "owners": [
+      "-214,-168",
+      "-214,-169",
+      "-215,-168",
+      "-215,-169",
+      "sky:-214,-168,0",
+      "sky:-215,-168,0"
+    ],
+    "covered": [
+      "-214,-168",
+      "-214,-169",
+      "-215,-168",
+      "-215,-169",
+      "sky:-214,-168,0",
+      "sky:-215,-168,0"
+    ],
+    "uncovered": [],
+    "views": [
+      {
+        "label": "column:-214,-168@-3425,9,-2659",
+        "seat": [
+          -3425,
+          9,
+          -2659
+        ],
+        "target": [
+          -3418.428870292887,
+          14.205020920502092,
+          -2681.4267782426778
+        ],
+        "reason": "view-ready",
+        "expected": [
+          "-214,-168",
+          "-214,-169",
+          "-215,-168",
+          "-215,-169",
+          "sky:-214,-168,0",
+          "sky:-215,-168,0"
+        ],
+        "ineligible": [],
+        "offscreen": [],
+        "frame": 82
+      },
+      {
+        "label": "west@-3447,9,-2680",
+        "seat": [
+          -3447,
+          9,
+          -2680
+        ],
+        "target": [
+          -3424.5,
+          15.5,
+          -2688
+        ],
+        "reason": "view-ready",
+        "expected": [
+          "-214,-168",
+          "-214,-169",
+          "-215,-168",
+          "-215,-169",
+          "sky:-214,-168,0",
+          "sky:-215,-168,0"
+        ],
+        "ineligible": [],
+        "offscreen": [],
+        "frame": 105
+      },
+      {
+        "label": "east@-3402,8,-2680",
+        "seat": [
+          -3402,
+          8,
+          -2680
+        ],
+        "target": [
+          -3424.5,
+          15.5,
+          -2688
+        ],
+        "reason": "view-ready",
+        "expected": [
+          "-214,-168",
+          "-214,-169",
+          "-215,-168",
+          "-215,-169",
+          "sky:-214,-168,0",
+          "sky:-215,-168,0"
+        ],
+        "ineligible": [],
+        "offscreen": [],
+        "frame": 129
+      }
+    ]
+  },
+  "rootFinalReviewRequired": true
+}

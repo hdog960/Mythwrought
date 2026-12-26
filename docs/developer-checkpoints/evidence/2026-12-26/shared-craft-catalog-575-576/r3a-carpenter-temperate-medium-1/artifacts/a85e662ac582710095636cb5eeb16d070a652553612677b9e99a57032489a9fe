@@ -1,0 +1,157 @@
+{
+  "reportSha256": "9b1a699368b87c71a0778a4091c9a1922f06bf394283263fc6843ec1e561a0bc",
+  "sourceVersion": "e37dc170892a89e85a99e757a5eed136323aac2c8fda610d1eeac74aedeb8878",
+  "scope": {
+    "site": "civ:surface-v1:1775983142:-5:-1",
+    "seed": 1775983142,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "viewReviews": [
+    {
+      "label": "source@-3451,7,-313",
+      "image": "view-1.png",
+      "imageSha256": "8dcdc4a8811dce8db62baeb6189d4cf23d7f8fc573aee602ce6b09123ba14487",
+      "review": {
+        "accepted": true,
+        "reviewer": "direct actual image inspection by Prestige pilot reviewer; root final review remains required",
+        "note": "Side wall with window opening and foundation, upper roof corner crops; covered by wider supplemental view."
+      }
+    },
+    {
+      "label": "south@-3485,5,-300",
+      "image": "view-2.png",
+      "imageSha256": "02df76df54adbebf91bc694ab98049f3588ac9c77e598ec32532ec201318f436",
+      "review": {
+        "accepted": true,
+        "reviewer": "direct actual image inspection by Prestige pilot reviewer; root final review remains required",
+        "note": "Front wall with stepped foundation and visible roof framing, top crops; supplemental view confirms silhouette."
+      }
+    },
+    {
+      "label": "south@-3465,7,-300",
+      "image": "view-3.png",
+      "imageSha256": "4cc0ff5516f0b427f730b70df958af018e07f181711db313c97381f116f7702b",
+      "review": {
+        "accepted": true,
+        "reviewer": "direct actual image inspection by Prestige pilot reviewer; root final review remains required",
+        "note": "Wide opposite front-oblique view shows complete source body, roof silhouette and terrain footing in frame."
+      }
+    }
+  ],
+  "qualification": {
+    "ok": true,
+    "reason": "all-source-owners-reviewed",
+    "owners": [
+      "-217,-20",
+      "-217,-21",
+      "-217,-22",
+      "-218,-20",
+      "-218,-21",
+      "-218,-22",
+      "sky:-218,-20,0",
+      "sky:-218,-21,0",
+      "sky:-218,-22,0"
+    ],
+    "covered": [
+      "-217,-20",
+      "-217,-21",
+      "-217,-22",
+      "-218,-20",
+      "-218,-21",
+      "-218,-22",
+      "sky:-218,-20,0",
+      "sky:-218,-21,0",
+      "sky:-218,-22,0"
+    ],
+    "uncovered": [],
+    "views": [
+      {
+        "label": "source@-3451,7,-313",
+        "seat": [
+          -3451,
+          7,
+          -313
+        ],
+        "target": [
+          -3475.3695372750644,
+          11.910025706940875,
+          -325.6246786632391
+        ],
+        "reason": "view-ready",
+        "expected": [
+          "-217,-20",
+          "-217,-21",
+          "-217,-22",
+          "-218,-20",
+          "-218,-21",
+          "-218,-22",
+          "sky:-218,-20,0",
+          "sky:-218,-21,0",
+          "sky:-218,-22,0"
+        ],
+        "ineligible": [],
+        "offscreen": [],
+        "frame": 82
+      },
+      {
+        "label": "south@-3485,5,-300",
+        "seat": [
+          -3485,
+          5,
+          -300
+        ],
+        "target": [
+          -3474.5,
+          14,
+          -326
+        ],
+        "reason": "view-ready",
+        "expected": [
+          "-217,-20",
+          "-217,-21",
+          "-218,-20",
+          "-218,-21",
+          "sky:-218,-20,0",
+          "sky:-218,-21,0"
+        ],
+        "ineligible": [
+          "-217,-22",
+          "-218,-22",
+          "sky:-218,-22,0"
+        ],
+        "offscreen": [],
+        "frame": 98
+      },
+      {
+        "label": "south@-3465,7,-300",
+        "seat": [
+          -3465,
+          7,
+          -300
+        ],
+        "target": [
+          -3474.5,
+          14,
+          -326
+        ],
+        "reason": "view-ready",
+        "expected": [
+          "-217,-20",
+          "-217,-21",
+          "-218,-20",
+          "-218,-21",
+          "sky:-218,-20,0",
+          "sky:-218,-21,0"
+        ],
+        "ineligible": [
+          "-217,-22",
+          "-218,-22",
+          "sky:-218,-22,0"
+        ],
+        "offscreen": [],
+        "frame": 116
+      }
+    ]
+  },
+  "rootFinalReviewRequired": true
+}

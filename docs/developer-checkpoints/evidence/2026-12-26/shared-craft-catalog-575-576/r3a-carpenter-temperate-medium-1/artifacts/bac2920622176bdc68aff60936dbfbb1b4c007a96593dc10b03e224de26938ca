@@ -1,0 +1,60 @@
+{
+  "schema": "detached-material-workshop-prefab-assertion-input.v1",
+  "subject": {
+    "canonicalId": "r3a:carpenter:temperate:medium:1",
+    "sourceVersion": "e37dc170892a89e85a99e757a5eed136323aac2c8fda610d1eeac74aedeb8878",
+    "role": "carpenter",
+    "placementContractSha256": "2d3fd575db5fa75d85dc953ff3d2d02cf1ed201795896f848392421c61ff691c",
+    "prefabDependenciesSha256": "7be6ada2c0a42ea97848788b653bd0446f86308570687535afc5c099472bfcf5"
+  },
+  "source": {
+    "artifactSha256": "e37dc170892a89e85a99e757a5eed136323aac2c8fda610d1eeac74aedeb8878",
+    "assertion": "structure"
+  },
+  "native": [
+    {
+      "artifactSha256": "8c5efa9a4b04d49d1de119f810ac2c7888c3331c7215ce436aa705f31ab2ec20",
+      "assertion": "collision"
+    },
+    {
+      "artifactSha256": "64d7e45a61299aa2a619c47de8881f65d002a9181a24b1faa366a5a32185d12d",
+      "assertion": "collision"
+    }
+  ],
+  "pairs": [
+    {
+      "artifactSha256": "8bfebbb692b6bc3069bca35d5478488ae18e14d3956e9865a95f05b03a94ce0b",
+      "assertion": "foundationContract"
+    },
+    {
+      "artifactSha256": "127240f5a4dcf2c1d668cfb7a4a0260b12a3e20c00fc94c0798d39afa1712dc9",
+      "assertion": "foundationContract"
+    }
+  ],
+  "functional": [
+    {
+      "artifactSha256": "ba9d21a27c8d67014f71cf77c8a809e43ad221bcfc1272a233d260ee5f91a835",
+      "assertion": "authoredRole"
+    },
+    {
+      "artifactSha256": "f6f356cd89ec5005fecbc163d121568ee932ca0a236398d805503b924158e9da",
+      "assertion": "authoredRole"
+    }
+  ],
+  "visual": [
+    {
+      "artifactSha256": "6fcfeda90171e2cf261145eca0cfec374915d78f4625ea2ae6ab7e7fc828af76",
+      "assertion": "visual"
+    },
+    {
+      "artifactSha256": "a85e662ac582710095636cb5eeb16d070a652553612677b9e99a57032489a9fe",
+      "assertion": "visual"
+    }
+  ],
+  "manifest": {
+    "artifactSha256": "1ec790dc650eafe19aaad25c23e02c72ccab002ef6738980120ba9eb8e9d8b30",
+    "assertion": "renderBudget"
+  },
+  "approved": false,
+  "notes": "All typed checks require owner scoped assertion verifier; evidence is candidate-only, not admission."
+}
