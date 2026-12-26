@@ -101,6 +101,11 @@ export const villageButcherWares = Object.freeze([['r2:butcher:desert:small:02',
 export const reviewedButcherWares = Object.freeze([['r2:butcher:temperate:small:04', 'willowknife'],
   ['r2:butcher:mountain:medium:01', 'basaltcut'], ['r2:butcher:snow:medium:03', 'rimebarrow'],
   ['r2:butcher:desert:medium:03', 'saffronhook'],
+  ['r2:butcher:enchanted-forest:medium:01', 'briarshade'], ['r2:butcher:temperate:medium:04', 'oakharvest'],
+  ['r2:butcher:enchanted-forest:small:02', 'greenthorn'], ['r2:butcher:temperate:medium:01', 'orchard-provisions'],
+  ['r2:butcher:enchanted-forest:medium:02', 'mosscleaver'],
+  ['r2:butcher:snow:medium:04', 'palecreek'], ['r2:butcher:mountain:small:04', 'thornhook'],
+  ['r2:butcher:snow:large:01', 'icevault'], ['r2:butcher:enchanted-forest:large:02', 'bramblewake'], ['r2:butcher:enchanted-forest:large:04', 'mossglen'],
 ].map(([canonicalId, key]) => Object.freeze({ canonicalId, policy: 'adventure:ad6:' + key + '-workday-v1', item: saltedProvisions,
   capacity: 8 })));
 

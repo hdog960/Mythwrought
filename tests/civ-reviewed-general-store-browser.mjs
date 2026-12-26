@@ -311,6 +311,11 @@ try {
   await wait(() => { const p = window.__mythwroughtTest.m5ObservedPose(); return p.onGround && !p.creative; });
   report.walkedIn = (await walk(walkIn)).completed.length;
   step('the customer walked from the paved road through the door to the counter');
+  // A settlement can finish opening a moment after the customer arrives. Start watching once the game has registered this clerk.
+  const arrived = performance.now();
+  await wait(([site, id]) => window.__mythwroughtTest.ordinaryVillageAcceptance(site).citizens.includes(id), [scope.site, workerId], 30000);
+  report.registeredAfterMs = Math.round(performance.now() - arrived);
+  await checkPlayer();
   report.warm = { startedMs: custody.data.launches[0].startedMs, workers: [await serving(1)] };
   report.counterSha256 = await picture('counter.png', [station[0], station[1] + 1.4, station[2]]);
   await openTrade();

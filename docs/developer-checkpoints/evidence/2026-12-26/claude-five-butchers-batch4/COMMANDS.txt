@@ -1,0 +1,20 @@
+TREE = development f971f5fa15 (or newer) plus butchers-batch-4-patch.txt. BUILDER = frozen Builder adcdef7351e4c18a0129c50624cad4f7889e828b.
+
+Check all five jobs again from this folder only (writes nothing):
+  node tools/verify-jobs.mjs TREE
+  Calls verifyReviewedGeneralStoreJob from tools/civilization/reviewed-general-store.mjs, checks every pin in each receipt, and confirms
+  that a ledger with one changed price is refused. Output from my run: verify-result.jsonl
+
+How they were made, all with repository tools:
+  Survey   node tools/civilization/audit-original-city-service-terrain.mjs BUILDER OUT.json SEED mythwrought-world-ascension-v120 RX,RZ ID
+             --village-general-store-bank=BANK.json --terrain-reach=REACH --turn=0 --capture-public-approach-course --terrain-center=X,Z
+             Palecreek    17666723 1,-1     reach 34   center 1024,-235      12 s
+             Icevault     17666723 4,-3     reach 34   center 3400,-1901     14 s
+             Bramblewake  2131249359 -3,3   reach 34   center -1922,2742     19 s
+             Mossglen     17666723 1,5      reach 34   center 1160,4262      16 s
+             Thornhook    2131249359 3,0    reach 112  no center             25 s
+  Build    node tools/civilization/prepare-general-store-candidate.mjs BUILDER NEW_DIR NATIVE_REPORT... in a detached copy of TREE.
+             Two private builds of the same game source: seal 48564a43 holds four shops, seal 22774855 holds Thornhook.
+  Job      node tests/civ-reviewed-general-store-browser.mjs SEAL PAIR NATIVE_REPORT NEW_DIR
+             The exact runner used is in each folder. Icevault used the tip's runner unchanged. The other four used it with the
+             registration wait from the patch. Linux Chrome, software graphics, 932x520.

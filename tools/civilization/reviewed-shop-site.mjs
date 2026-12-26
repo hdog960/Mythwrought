@@ -12,7 +12,7 @@ export function registeredSettlement(id,version,placementPin){
   assert(row.sourceVersion===version && (placementPin===undefined||row.placementSha256===placementPin),
     'Shop registration differs from the source or contract');
   const kind=row.settlement??'village';
-  assert(kind==='village'||kind==='town'&&row.size==='large'&&['magic-shop','potion-shop'].includes(row.category),
+  assert(kind==='village'||kind==='town'&&row.size==='large'&&['magic-shop','potion-shop','butcher'].includes(row.category),
     'Unsupported native shop registration');
   return kind;
 }

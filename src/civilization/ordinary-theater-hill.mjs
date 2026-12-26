@@ -22,7 +22,9 @@ const exactTownBathHillPolicies = Object.freeze([
  Object.freeze({...originalBriarloopBath,settlement:'town',placementContractSha256:'46c4884920a570b87ca9986277891681e6a133a362f57ea31fcb158b539ae2b3'})
 ]);
 import {originalFrostspireBath} from './original-frostspire-bath.mjs';
-const exactHearthHillPolicies=()=>[originalStonefallBath,originalFrostspireBath,...exactTownBathHillPolicies,...originalRegionalStableShelters,...originalRegionalInns,...originalSnowTownGrainBarns,...originalTownGrainBarns,...villageButchers,...villageBakeries].filter(p=>p.placementContractSha256);
+// A reviewed double-door or single-door butcher is as exact as a registered one: its row pins the original, the payload and the contract.
+const reviewedButchers=()=>generalStoreSources.filter(s=>s.category==='butcher').map(s=>({...s,placementContractSha256:s.placementSha256}));
+const exactHearthHillPolicies=()=>[originalStonefallBath,originalFrostspireBath,...exactTownBathHillPolicies,...originalRegionalStableShelters,...originalRegionalInns,...originalSnowTownGrainBarns,...originalTownGrainBarns,...villageButchers,...villageBakeries,...reviewedButchers()].filter(p=>p.placementContractSha256);
 import {originalInstitutionPlacement} from './original-institution.mjs';
 import {allowsNewAlphaBuilding} from './alpha-building-scope.mjs';
 import {planSnowTreeClearance} from './prestige-snow-bearing.mjs';
@@ -199,11 +201,11 @@ function derive(world,input){
  const {proofs:localProofs,...serializableTrees}=trees;return {ok:true,rows:{trees:serializableTrees,brush,...(input.institution&&{cuts:excavation.cuts}),...(merchantGrade&&{merchantGrade}),...(institutionGrade&&{institutionGrade})},view:raised};
 }
 
-// Only an exact registered bakery can use the west-facing paired-door lane.
+// Only an exact registered bakery or reviewed butcher can use the west-facing paired-door lane.
 function westBakeryPair(contract, pose) {
- return pose.turns === 0 && contract.entrances[0]?.facing === 'west' && villageBakeries.some(row =>
+ return pose.turns === 0 && contract.entrances[0]?.facing === 'west' && [...villageBakeries,...reviewedButchers()].some(row =>
    row.canonicalId === contract.canonicalId && row.sourceVersion === contract.sourceVersion &&
-   js(row.contractDimensions) === js(contract.dimensions) && js(row.paired.entrances) === js(contract.entrances));
+   js(row.contractDimensions) === js(contract.dimensions) && js(row.paired?.entrances) === js(contract.entrances));
 }
 
 // The exact arcade has lanes on all four boundaries. Other door lanes keep their registered direction.
@@ -349,7 +351,7 @@ export async function authorizeOrdinaryInstitutionHill(site,blueprint,contract){
        serialized!==js(blueprint)||expectedContract!==js(contract))return null;
     return {source:serialized,contract:expectedContract};
   }
-  if(exactStable){const digest=async s=>[...new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');return source.id===contract.canonicalId&&['stable','inn','farm-barn','butcher','bakery','bathhouse'].includes(source.category)&&source.category===exactStable.canonicalId.split(':')[1]&&allowsNewAlphaBuilding(contract)&&await digest(serialized)===contract.sourceVersion&&await digest(expectedContract)===exactStable.placementContractSha256&&serialized===js(blueprint)&&expectedContract===js(contract)?{source:serialized,contract:expectedContract}:null;}
+  if(exactStable){const digest=async s=>[...new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');return source.id===contract.canonicalId&&['stable','inn','farm-barn','butcher','bakery','bathhouse'].includes(source.category)&&source.category===exactStable.canonicalId.split(':')[1]&&allowsNewAlphaBuilding(contract)&&await digest(serialized)===(exactStable.payloadSha256??contract.sourceVersion)&&await digest(expectedContract)===exactStable.placementContractSha256&&serialized===js(blueprint)&&expectedContract===js(contract)?{source:serialized,contract:expectedContract}:null;}
   const gate=deriveOriginalGatehouseGate(source,contract.sourceVersion);
   const lookout=lookoutSources.find(s=>s.canonicalId===source.id&&s.sourceVersion===contract.sourceVersion&&s.biome===site.biome&&s.settlement===site.classification);
   const craft = allowsNewAlphaBuilding(contract) && matchesModuleProducer(contract, source.id) &&
