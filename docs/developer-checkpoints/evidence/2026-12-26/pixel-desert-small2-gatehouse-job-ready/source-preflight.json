@@ -1,0 +1,102 @@
+{
+  "revision": 1088,
+  "registry": {
+    "commit": "2177694cd0c5b7c82b9e1757752d874177c93cb4",
+    "approvedCount": 582,
+    "alphaTarget": 1515
+  },
+  "rows": [
+    {
+      "id": "r3:gatehouse:desert:small:2",
+      "version": "dee6a8a66d75055df51dc060055dfd543056d2987532840afbabad1a9678bd5d",
+      "sourceBlob": "f1e066b24b273bae4d94124e7edf6088b079616a",
+      "producer": "src/building-pool/master-builder/session31-gatehouses.mjs",
+      "geometry": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "width": 51,
+        "height": 24,
+        "depth": 57
+      },
+      "area": 2907,
+      "guard": {
+        "canonicalId": "r3:gatehouse:desert:small:2",
+        "room": "guard-room",
+        "gateway": "through-gateway",
+        "level": 2,
+        "cells": [
+          [
+            15,
+            25
+          ],
+          [
+            16,
+            25
+          ],
+          [
+            17,
+            25
+          ],
+          [
+            18,
+            25
+          ],
+          [
+            19,
+            25
+          ],
+          [
+            20,
+            25
+          ]
+        ]
+      },
+      "pack5": {
+        "stair-support:pack5:080": 132,
+        "wall:pack5:080": 3208
+      },
+      "openings": [
+        {
+          "id": "south-gate",
+          "facing": "south",
+          "x": 15,
+          "y": 2,
+          "z": 56,
+          "width": 5,
+          "height": 4
+        },
+        {
+          "id": "north-gate",
+          "facing": "north",
+          "x": 15,
+          "y": 2,
+          "z": 0,
+          "width": 5,
+          "height": 4
+        }
+      ],
+      "features": [
+        {
+          "name": "through gateway",
+          "position": [
+            15,
+            2,
+            0
+          ],
+          "assetRef": "pack1:007"
+        },
+        {
+          "name": "future movable gate",
+          "position": [
+            15,
+            2,
+            56
+          ],
+          "assetRef": null,
+          "unresolvedDependency": "Gate actuator and guard staffing are not implemented"
+        }
+      ]
+    }
+  ]
+}

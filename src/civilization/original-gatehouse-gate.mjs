@@ -45,6 +45,7 @@ export const desertSmallGatehouseGateSource = Object.freeze({
   canonicalId: 'r3:gatehouse:desert:small:1',
   sourceVersion: '05196ccf9f51d9a9d5e72946a432c482c92e05e81dd0cd2c604809b452fe8c65',
 });
+export const desertSmall2GatehouseGateSource=Object.freeze({canonicalId:"r3:gatehouse:desert:small:2",sourceVersion:"dee6a8a66d75055df51dc060055dfd543056d2987532840afbabad1a9678bd5d"});
 export const snowSmall2GatehouseGateSource = Object.freeze({
   canonicalId: 'r3:gatehouse:snow:small:2',
   sourceVersion: '4699990bc024183b0c7360433e5546c80c36ed59268751e8fd8bbc9d6befd8a9',
@@ -56,7 +57,7 @@ export const forestSmall2GatehouseGateSource = Object.freeze({
 /** Every exact Village gatehouse after the first Temperate one. The site survey and both job reviewers read this list. */
 export const sharedGatehouseGateSources = Object.freeze([mountainSmallGatehouseGateSource, snowSmallGatehouseGateSource,
   forestSmallGatehouseGateSource, mountainSmall2GatehouseGateSource, temperateSmall2GatehouseGateSource,
-  desertSmallGatehouseGateSource, snowSmall2GatehouseGateSource, forestSmall2GatehouseGateSource]);
+  desertSmallGatehouseGateSource, desertSmall2GatehouseGateSource, snowSmall2GatehouseGateSource, forestSmall2GatehouseGateSource]);
 const gateSources = [temperateSmallGatehouseGateSource, ...sharedGatehouseGateSources];
 const isGateSource = (canonicalId, sourceVersion) =>
   gateSources.some(source => source.canonicalId === canonicalId && source.sourceVersion === sourceVersion);

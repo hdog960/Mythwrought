@@ -54,6 +54,7 @@ export const desertSmallGatehouseGuardSource = Object.freeze({
   sourceVersion: '05196ccf9f51d9a9d5e72946a432c482c92e05e81dd0cd2c604809b452fe8c65',
   turns: Object.freeze([0]),
 });
+export const desertSmall2GatehouseGuardSource=Object.freeze({canonicalId:"r3:gatehouse:desert:small:2",sourceVersion:"dee6a8a66d75055df51dc060055dfd543056d2987532840afbabad1a9678bd5d",turns:Object.freeze([0])});
 export const snowSmall2GatehouseGuardSource = Object.freeze({
   canonicalId: 'r3:gatehouse:snow:small:2',
   sourceVersion: '4699990bc024183b0c7360433e5546c80c36ed59268751e8fd8bbc9d6befd8a9',
@@ -72,6 +73,7 @@ const guardSources = new Map([
   ['temperate-small-2', { source: temperateSmall2GatehouseGuardSource, registryGeneration: 'civ-temperate-small-2-gatehouse-guard', habitat: 'meadow' }],
   ['mountain-small-2', { source: mountainSmall2GatehouseGuardSource, registryGeneration: 'civ-mountain-small-2-gatehouse-guard', habitat: 'mountain' }],
   ['desert', { source: desertSmallGatehouseGuardSource, registryGeneration: 'civ-desert-gatehouse-guard', habitat: 'desert' }],
+  ['desert-small-2', {source:desertSmall2GatehouseGuardSource,registryGeneration:'civ-desert-small-2-gatehouse-guard',habitat:'desert'}],
   ['snow-small-2', { source: snowSmall2GatehouseGuardSource, registryGeneration: 'civ-snow-small-2-gatehouse-guard', habitat: 'snow' }],
   ['forest-small-2', { source: forestSmall2GatehouseGuardSource, registryGeneration: 'civ-forest-small-2-gatehouse-guard', habitat: 'enchanted-forest' }],
 ]);
