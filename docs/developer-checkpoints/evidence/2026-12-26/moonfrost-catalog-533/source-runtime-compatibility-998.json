@@ -1,0 +1,38 @@
+{
+  "schema": "mythwrought.source-scoped-runtime-diff-review.v1",
+  "source": "r2:magic-shop:snow:small:01",
+  "version": "e096d25ec584ec44669c255171d7eec53a2023df6d4a70e151637fd17fdb7818",
+  "oldBase": "eb0a334bcf393ca32693d66b8e4fd523f6df1d34",
+  "currentBase": "c082d35d9a6dfc0f03c38094805c3f48c45644ab",
+  "oldManifest": "37af797bba80158cfc7be9c084437b09c3afe368e4f0c9f89509fb1b9028ad0f",
+  "changedRelevantFiles": [
+    {
+      "path": "src/civilization/ordinary-desert-village.mjs",
+      "old": "190f452b2f5c447cf080dac41690c5ad771bce2a026f594ff5ad9e4df9a23e18",
+      "current": "d45f60b762925f251f06d1199fad4d4bd174c35a863a1528b89503218974764f"
+    },
+    {
+      "path": "src/civilization/ordinary-reviewed-general-store.mjs",
+      "old": "a431192b3b5e9781c4ffdea5ab05eac2d4f6f4070a3f02e39b9785c25ae83ca3",
+      "current": "cc4b16b6216da83fb1acaf835e40510cfa6befa096a90572dde3f1dd9eb0c7ce"
+    },
+    {
+      "path": "src/civilization/original-arcane-retail.mjs",
+      "old": "090b47732bcfa503baad51beee9f8797e55a0889bc055915a70c751f60362bea",
+      "current": "986d09f420ff6b3d1fcae7ae61cd1b0fe8f197722548aeb4b6abbc82962d5381"
+    },
+    {
+      "path": "src/civilization/original-general-store.mjs",
+      "old": "e88f27d2d11ca337f7d249ef3fd6d54eff2f45c6d45bf182a3463fb268a97d20",
+      "current": "8b6381f6ad31a72cdfbfccecf8902dbc503c33b25b9e9e77ccee0dfbc254835a"
+    }
+  ],
+  "sourceRegistrationSha256": "2cf43ffee191ed5329ac0e74a642f4c192b803141257c10ee0a6cc1747145080",
+  "roleSha256": "71817921a6db1d32408ee4b4e78737e3e500c5859b0a26b83e72dabb0b850b88",
+  "stockSha256": "4d70e84c2d7bde71aba458e9659b5643235e968991419324af2a312205090644",
+  "policySha256": "577ec5c6a9a6dd7e16269d07520eb979c769ff0d12c443ec5b9dac714fdeab9e",
+  "receiverSha256": "2cf43ffee191ed5329ac0e74a642f4c192b803141257c10ee0a6cc1747145080",
+  "sameExistingVillageSource": true,
+  "pinnedVillageClass": "village",
+  "review": "Both immutable archived actual browser seals retained; exact original registration, authored role, stock ware, policy and receiving matcher independently recomputed against each build and equal. New source-specific apparatus branches apply only to other IDs. The ordinary receiver now also accepts Town but existing Village class is unchanged. No actual proof relabelled as current build."
+}
