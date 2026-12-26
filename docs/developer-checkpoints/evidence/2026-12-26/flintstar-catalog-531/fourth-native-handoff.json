@@ -1,0 +1,648 @@
+{
+  "commit": "6ccdbefbdf3c6c8517ba47747cbfc5d8744bb2e9",
+  "seed": 27194,
+  "requestSha256": "de961471fff26f1d6aea7f46bfba4ac1fb82ce8ef31382fe15c41eb02421da45",
+  "ownerObservation": {
+    "queueRevision": 994,
+    "snapshotSha256": "73e847c3c8ae0b9f4e28e601a96415c7c871c1f140997fa55447f3f969d46a75",
+    "archiveSha256": "21452c53367395894450c22b1927c49ad23f6281334dcd63b9fe4060c440ac05"
+  },
+  "stats": {
+    "approvals": 530,
+    "reviews": 144,
+    "reviewSites": 288,
+    "activeClaims": 0,
+    "admitted": 288,
+    "active": 0,
+    "retainedCourses": 90
+  },
+  "originals": [
+    {
+      "observation": {
+        "queueRevision": 994,
+        "snapshotSha256": "73e847c3c8ae0b9f4e28e601a96415c7c871c1f140997fa55447f3f969d46a75",
+        "archiveSha256": "21452c53367395894450c22b1927c49ad23f6281334dcd63b9fe4060c440ac05",
+        "geometrySha256": "36e8b308e44faf919a6a43720b9e0b99db8b5b9469267b9a5cb438020db52591",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r2:bank:mountain:small:02",
+            "version": "eeac1c2f57b4542d734142ced9d5116c06302a3ba0fb7d43ace0ccb50ed77158",
+            "origin": [
+              -1316,
+              10,
+              482
+            ],
+            "turns": 0,
+            "pairSha256": "65b166d0d026644850122bef404fd82704fe9c8a45b6b396728389bdc4483453",
+            "reason": "plot-road",
+            "at": [
+              -1302,
+              6,
+              477
+            ]
+          },
+          {
+            "owner": "r2:bank:mountain:small:02",
+            "version": "eeac1c2f57b4542d734142ced9d5116c06302a3ba0fb7d43ace0ccb50ed77158",
+            "origin": [
+              -1316,
+              10,
+              482
+            ],
+            "turns": 0,
+            "pairSha256": "65b166d0d026644850122bef404fd82704fe9c8a45b6b396728389bdc4483453",
+            "reason": "plot-plot"
+          },
+          {
+            "owner": "r4:civic-hall:mountain:small:02",
+            "version": "7a3e61ba466bbfb0f66cc36755b75257716b8b7a4e56089e0be04d16682db866",
+            "origin": [
+              -1307,
+              9,
+              476
+            ],
+            "turns": 0,
+            "pairSha256": "7915c340ce902c9e84b8fc3971243a0a9c778ec41c75c66ac5c7738e539b44f5",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r1:house:mountain:medium:001",
+          "r1:house:mountain:medium:017",
+          "r4:healers-house:mountain:small:01",
+          "r4:healers-house:mountain:small:02",
+          "r4:healers-house:mountain:medium:01",
+          "r4:healers-house:mountain:medium:02",
+          "r4:library:mountain:small:01",
+          "r4:library:mountain:small:02",
+          "r4:library:mountain:medium:01",
+          "r4:library:mountain:medium:02",
+          "r4:civic-hall:mountain:small:02",
+          "r3:gatehouse:mountain:small:2"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "blockers": [
+        {
+          "owner": "r4:civic-hall:mountain:small:02",
+          "version": "7a3e61ba466bbfb0f66cc36755b75257716b8b7a4e56089e0be04d16682db866",
+          "origin": [
+            -1307,
+            9,
+            476
+          ],
+          "pairSha256": "7915c340ce902c9e84b8fc3971243a0a9c778ec41c75c66ac5c7738e539b44f5"
+        },
+        {
+          "owner": "r2:bank:mountain:small:02",
+          "version": "eeac1c2f57b4542d734142ced9d5116c06302a3ba0fb7d43ace0ccb50ed77158",
+          "origin": [
+            -1316,
+            10,
+            482
+          ],
+          "pairSha256": "65b166d0d026644850122bef404fd82704fe9c8a45b6b396728389bdc4483453"
+        }
+      ],
+      "clear": false,
+      "grantsPlacementAuthority": false
+    }
+  ],
+  "setupMs": 23394.8404,
+  "trials": [
+    {
+      "source": "r2:magic-shop:mountain:small:01",
+      "region": {
+        "seed": 27194,
+        "region": [
+          0,
+          -25
+        ],
+        "site": {
+          "id": "civ:surface-v1:27194:0:-25",
+          "classification": "village",
+          "biome": "mountain",
+          "center": [
+            406,
+            7,
+            -18743
+          ],
+          "radius": 16,
+          "minY": 5,
+          "maxY": 10,
+          "bearingSamples": 25,
+          "surfaceMaterials": [
+            1,
+            400,
+            401,
+            503
+          ],
+          "waterSamples": 0
+        },
+        "elapsedMs": 63.707100000003265
+      },
+      "state": "no-window",
+      "init": 2353
+    },
+    {
+      "source": "r2:magic-shop:mountain:small:01",
+      "region": {
+        "seed": 27194,
+        "region": [
+          -8,
+          -2
+        ],
+        "site": {
+          "id": "civ:surface-v1:27194:-8:-2",
+          "classification": "village",
+          "biome": "mountain",
+          "center": [
+            -5758,
+            8,
+            -1238
+          ],
+          "radius": 16,
+          "minY": 5,
+          "maxY": 11,
+          "bearingSamples": 25,
+          "surfaceMaterials": [
+            1,
+            400,
+            401,
+            402
+          ],
+          "waterSamples": 0
+        },
+        "elapsedMs": 453.78310000000056
+      },
+      "state": "no-window",
+      "init": 3108
+    },
+    {
+      "source": "r2:magic-shop:mountain:small:01",
+      "region": {
+        "seed": 27194,
+        "region": [
+          24,
+          31
+        ],
+        "site": {
+          "id": "civ:surface-v1:27194:24:31",
+          "classification": "village",
+          "biome": "mountain",
+          "center": [
+            18757,
+            14,
+            24282
+          ],
+          "radius": 16,
+          "minY": 11,
+          "maxY": 16,
+          "bearingSamples": 24,
+          "surfaceMaterials": [
+            400,
+            503,
+            504,
+            505,
+            506
+          ],
+          "waterSamples": 0
+        },
+        "elapsedMs": 47.21060000000216
+      },
+      "state": "no-window",
+      "init": 1463
+    },
+    {
+      "source": "r2:magic-shop:mountain:small:01",
+      "region": {
+        "seed": 27194,
+        "region": [
+          10,
+          32
+        ],
+        "site": {
+          "id": "civ:surface-v1:27194:10:32",
+          "classification": "village",
+          "biome": "mountain",
+          "center": [
+            8145,
+            12,
+            24869
+          ],
+          "radius": 16,
+          "minY": 6,
+          "maxY": 14,
+          "bearingSamples": 25,
+          "surfaceMaterials": [
+            3,
+            401,
+            503,
+            505,
+            506
+          ],
+          "waterSamples": 0
+        },
+        "elapsedMs": 38.652900000000955
+      },
+      "state": "no-window",
+      "init": 6465
+    },
+    {
+      "source": "r2:magic-shop:mountain:small:01",
+      "region": {
+        "seed": 27194,
+        "region": [
+          -26,
+          -34
+        ],
+        "site": {
+          "id": "civ:surface-v1:27194:-26:-34",
+          "classification": "village",
+          "biome": "mountain",
+          "center": [
+            -19657,
+            17,
+            -25739
+          ],
+          "radius": 16,
+          "minY": 9,
+          "maxY": 17,
+          "bearingSamples": 25,
+          "surfaceMaterials": [
+            3,
+            272,
+            400,
+            402,
+            502,
+            505
+          ],
+          "waterSamples": 0
+        },
+        "elapsedMs": 57.293399999998655
+      },
+      "state": "no-window",
+      "init": 1730
+    },
+    {
+      "source": "r2:magic-shop:mountain:small:01",
+      "region": {
+        "seed": 27194,
+        "region": [
+          17,
+          20
+        ],
+        "site": {
+          "id": "civ:surface-v1:27194:17:20",
+          "classification": "village",
+          "biome": "mountain",
+          "center": [
+            13508,
+            15,
+            15790
+          ],
+          "radius": 16,
+          "minY": 9,
+          "maxY": 16,
+          "bearingSamples": 24,
+          "surfaceMaterials": [
+            402,
+            504,
+            505,
+            506
+          ],
+          "waterSamples": 0
+        },
+        "elapsedMs": 30.541699999997945
+      },
+      "state": "no-window",
+      "init": 11383
+    },
+    {
+      "source": "r2:magic-shop:mountain:small:01",
+      "region": {
+        "seed": 27194,
+        "region": [
+          -22,
+          34
+        ],
+        "site": {
+          "id": "civ:surface-v1:27194:-22:34",
+          "classification": "village",
+          "biome": "mountain",
+          "center": [
+            -16599,
+            10,
+            26556
+          ],
+          "radius": 16,
+          "minY": 7,
+          "maxY": 14,
+          "bearingSamples": 24,
+          "surfaceMaterials": [
+            400,
+            401,
+            402,
+            503,
+            506
+          ],
+          "waterSamples": 0
+        },
+        "elapsedMs": 30.736899999999878
+      },
+      "state": "no-window",
+      "init": 9405
+    },
+    {
+      "source": "r2:magic-shop:mountain:small:01",
+      "region": {
+        "seed": 27194,
+        "region": [
+          7,
+          23
+        ],
+        "site": {
+          "id": "civ:surface-v1:27194:7:23",
+          "classification": "village",
+          "biome": "mountain",
+          "center": [
+            5791,
+            8,
+            18134
+          ],
+          "radius": 16,
+          "minY": 6,
+          "maxY": 10,
+          "bearingSamples": 22,
+          "surfaceMaterials": [
+            1,
+            400,
+            401
+          ],
+          "waterSamples": 0
+        },
+        "elapsedMs": 87.91589999999997
+      },
+      "state": "no-window",
+      "init": 8382
+    },
+    {
+      "source": "r2:magic-shop:mountain:small:01",
+      "region": {
+        "seed": 27194,
+        "region": [
+          -26,
+          -30
+        ],
+        "site": {
+          "id": "civ:surface-v1:27194:-26:-30",
+          "classification": "village",
+          "biome": "mountain",
+          "center": [
+            -19576,
+            14,
+            -22727
+          ],
+          "radius": 16,
+          "minY": 5,
+          "maxY": 13,
+          "bearingSamples": 24,
+          "surfaceMaterials": [
+            400,
+            402,
+            504,
+            505
+          ],
+          "waterSamples": 0
+        },
+        "elapsedMs": 65.82020000000193
+      },
+      "state": "no-window",
+      "init": 2501
+    },
+    {
+      "source": "r2:magic-shop:mountain:small:01",
+      "region": {
+        "seed": 27194,
+        "region": [
+          -33,
+          17
+        ],
+        "site": {
+          "id": "civ:surface-v1:27194:-33:17",
+          "classification": "village",
+          "biome": "mountain",
+          "center": [
+            -25020,
+            10,
+            13513
+          ],
+          "radius": 16,
+          "minY": 6,
+          "maxY": 14,
+          "bearingSamples": 24,
+          "surfaceMaterials": [
+            3,
+            401,
+            402,
+            503,
+            504,
+            505
+          ],
+          "waterSamples": 0
+        },
+        "elapsedMs": 244.501400000001
+      },
+      "state": "no-window",
+      "init": 2922
+    },
+    {
+      "source": "r2:magic-shop:mountain:small:01",
+      "region": {
+        "seed": 27194,
+        "region": [
+          33,
+          -12
+        ],
+        "site": {
+          "id": "civ:surface-v1:27194:33:-12",
+          "classification": "village",
+          "biome": "mountain",
+          "center": [
+            25823,
+            8,
+            -8796
+          ],
+          "radius": 16,
+          "minY": 5,
+          "maxY": 13,
+          "bearingSamples": 23,
+          "surfaceMaterials": [
+            1,
+            400
+          ],
+          "waterSamples": 0
+        },
+        "elapsedMs": 32.15380000000005
+      },
+      "state": "pending-root-reservation",
+      "init": 5440,
+      "args": [
+        "--max-semi-space-size=64",
+        "tools/civilization/audit-original-city-service-terrain.mjs",
+        "D:/Mythwrought-Builder-Pinned-Theater-DotReview",
+        "D:\\Mythwrought-Local-Workforce-DOT\\flintstar-0442-catalog\\fourth-native\\ce42ccaab40d729c8433eae4a25a6cf4382a01f2cd795dcd1b513eedd9eaafe7_33,-12\\native-report.json",
+        "27194",
+        "mythwrought-world-ascension-v120",
+        "33,-12",
+        "r2:magic-shop:mountain:small:01",
+        "--village-general-store-bank=D:\\Mythwrought-Local-Workforce-DOT\\flintstar-0442-catalog\\fourth-native\\ce42ccaab40d729c8433eae4a25a6cf4382a01f2cd795dcd1b513eedd9eaafe7_33,-12\\bank.json",
+        "--capture-public-approach-course",
+        "--turn=0",
+        "--terrain-center=25817,-8819",
+        "--terrain-reach=32",
+        "--geometry-directory=D:\\Mythwrought-Local-Workforce-DOT\\flintstar-0442-catalog\\fourth-native\\geometry",
+        "--queue-revision=994",
+        "--owner-snapshot=D:/Mythwrought-Local-Workforce-DOT/mythwrought-claims-rev994.json",
+        "--owner-sha256=73e847c3c8ae0b9f4e28e601a96415c7c871c1f140997fa55447f3f969d46a75",
+        "--owner-pairs=D:/Mythwrought-Local-Workforce-DOT/owner-pairs-rev994.json",
+        "--owner-pairs-sha256=21452c53367395894450c22b1927c49ad23f6281334dcd63b9fe4060c440ac05"
+      ],
+      "pick": {
+        "center": [
+          25817,
+          -8819
+        ],
+        "turns": 0,
+        "score": 3.2675924520600317,
+        "low": 5,
+        "high": 9,
+        "missing": 0,
+        "samples": 6609,
+        "eligibleWindows": 42
+      },
+      "elapsed": 18366,
+      "reportSha256": "4f1c0519e7ecbc8496c33331ebb6b163f42925594fd52480f3f6dc586915eb09",
+      "candidate": {
+        "owner": "r2:magic-shop:mountain:small:01",
+        "version": "ce42ccaab40d729c8433eae4a25a6cf4382a01f2cd795dcd1b513eedd9eaafe7",
+        "seed": 27194,
+        "site": "civ:surface-v1:27194:33:-12",
+        "origin": [
+          25801,
+          10,
+          -8836
+        ],
+        "turns": 0,
+        "dimensions": [
+          38,
+          10,
+          35
+        ],
+        "road": [
+          [
+            25797,
+            8,
+            -8827
+          ],
+          [
+            25797,
+            8,
+            -8828
+          ],
+          [
+            25797,
+            8,
+            -8829
+          ],
+          [
+            25797,
+            8,
+            -8830
+          ],
+          [
+            25797,
+            8,
+            -8831
+          ]
+        ],
+        "placementSha256": "8829a6cdbf70aea7cb6e11c023befc5638d9540a49bfc2c8f46584fde15faf30",
+        "pavingSha256": "227e8f2bbabe871fbbfdff98c6e2fb0d2786f9aeb71fda4492b4ff2caf539c0b",
+        "pairSha256": "d379034f7213a14661ee93af897008b0cc669ac4cf99b292c95d6bc54a4ea559"
+      },
+      "grade": null,
+      "review": {
+        "observation": {
+          "queueRevision": 994,
+          "snapshotSha256": "73e847c3c8ae0b9f4e28e601a96415c7c871c1f140997fa55447f3f969d46a75",
+          "archiveSha256": "21452c53367395894450c22b1927c49ad23f6281334dcd63b9fe4060c440ac05",
+          "geometrySha256": "b11042dbb1ee7c1be2bc684a1516cb1e2e7afeca01d8c8af6ca75ebff4e1ea3b",
+          "state": "pending-root-reservation",
+          "advanced": false,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [],
+        "clear": true,
+        "grantsPlacementAuthority": false
+      }
+    }
+  ],
+  "proposals": [
+    {
+      "owner": "r2:magic-shop:mountain:small:01",
+      "version": "ce42ccaab40d729c8433eae4a25a6cf4382a01f2cd795dcd1b513eedd9eaafe7",
+      "seed": 27194,
+      "site": "civ:surface-v1:27194:33:-12",
+      "origin": [
+        25801,
+        10,
+        -8836
+      ],
+      "turns": 0,
+      "dimensions": [
+        38,
+        10,
+        35
+      ],
+      "road": [
+        [
+          25797,
+          8,
+          -8827
+        ],
+        [
+          25797,
+          8,
+          -8828
+        ],
+        [
+          25797,
+          8,
+          -8829
+        ],
+        [
+          25797,
+          8,
+          -8830
+        ],
+        [
+          25797,
+          8,
+          -8831
+        ]
+      ],
+      "placementSha256": "8829a6cdbf70aea7cb6e11c023befc5638d9540a49bfc2c8f46584fde15faf30",
+      "pavingSha256": "227e8f2bbabe871fbbfdff98c6e2fb0d2786f9aeb71fda4492b4ff2caf539c0b",
+      "pairSha256": "d379034f7213a14661ee93af897008b0cc669ac4cf99b292c95d6bc54a4ea559"
+    }
+  ],
+  "grantsPlacementAuthority": false
+}
