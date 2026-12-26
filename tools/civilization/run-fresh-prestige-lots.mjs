@@ -2,6 +2,8 @@
 // REQUEST_JSON REQUEST_SHA256 BUILDER NEW_DIRECTORY [all five pinned owner flags]
 import assert from 'node:assert/strict';
 import {closeSync,mkdirSync,openSync,readFileSync,readdirSync,writeFileSync} from 'node:fs';
+import {pathToFileURL} from 'node:url';
+import {openPinnedBuilderSources} from './pinned-builder-sources.mjs';
 import {dirname,join,resolve} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {createMountainV8CandidateWorld} from '../../src/manual-biomes/mountain-v8-new-world-admission.mjs';
@@ -43,6 +45,7 @@ for(const row of roster){
 mkdirSync(out);
 const geometry=join(out,'geometry');
 mkdirSync(geometry);
+let forestPlanner;
 for(const source of sources){
   const {row,contract}=source,data=readFileSync(row.geometry);
   assert.equal(digest(data),row.version);
@@ -50,6 +53,12 @@ for(const source of sources){
     const blueprint=JSON.parse(data);
     assert(await prepareReviewedGeneralStore(blueprint,row.version),'Unverified shop geometry');
     source.shopScreen=shopLotScreen(blueprint,contract);
+    if(blueprint.biome==='enchanted-forest'&&!forestPlanner){
+      const {builderHead,builderTree}=await openPinnedBuilderSources(builder);
+      assert.deepEqual([builderHead,builderTree],[request.builderHead,request.builderTree]);
+      ({planBuildingPlacement:forestPlanner}=await import(pathToFileURL(resolve(builder,'src/building-pool/unified/placement.mjs'))));
+      assert.equal(typeof forestPlanner,'function');
+    }
   }
   writeFileSync(join(geometry,row.version+'.json'),data,{flag:'wx'});
 }
@@ -81,7 +90,9 @@ for(const {row,contract,first,shopScreen} of sources){
     const trial={source:row.id,region:r,state:'no-window'};
     trials.push(trial);
     const hill=row.receiver==='institution';
-    const pick=nominateFreshLot(world,site,contract,mask,{hill,reach:105,step:5,deadline:begin+15000,
+    const forest=site.biome==='enchanted-forest'&&shopScreen&&forestPlanner;
+    const pick=nominateFreshLot(world,site,contract,mask,{hill,reach:forest?192:105,step:5,deadline:begin+15000,
+      ...(forest&&{forestPlanner,stats:trial.forest={}}),
       shopScreen:shopScreen&&(pose=>{
         const issue=shopScreen(pose);
         if(issue){

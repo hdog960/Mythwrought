@@ -1,4 +1,8 @@
 // Detached nominations only. All actual work goes through the existing native receiver.
+import {v6BiomeAt} from '../../src/manual-biomes/v6-balanced-biomes.mjs';
+import {terrainHeight} from '../../src/voxel.mjs';
+import {createPlotClearanceCache,scanHearthPlot} from '../../src/civilization/village-plot.mjs';
+import {reviewedGeneralStoreApproachLength} from '../../src/civilization/original-general-store.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
@@ -44,14 +48,133 @@ export function lotOwners(seed,observed,committed,proposals=[]){
   return {seed,stamp:observed.stamp,occupied,review};
 }
 
+// Generated climate and relief only order work. Enchanted tree candidates
+// start at weight .65 (environment-v7). Older groves and landmarks still
+// exist below it. A low score never establishes bearing or authorizes a cut.
+function forestWindows(site,contract,seed,reach,deadline){
+  const [cx,,cz]=site.center,grid=new Map(),windows=[];
+  const sample=(x,z)=>{
+    const k=key(x,z);
+    if(!grid.has(k)){
+      const b=v6BiomeAt(x,z,seed);
+      grid.set(k,b?.name==='enchanted'?{weight:b.weight,y:terrainHeight(x,z,seed)}:null);
+    }
+    return grid.get(k);
+  };
+  for(const turns of contract.orientations){
+    const [w,d]=size(contract,turns);
+    for(let i=-reach;i<=reach;i+=4)for(let j=-reach;j<=reach;j+=4){
+      if(performance.now()>=deadline)return [];
+      const x=cx+i,z=cz+j;
+      let low=Infinity,high=-Infinity,trees=0;
+      for(let a=0;a<w;a+=4)for(let b=0;b<d;b+=4){
+        const c=sample(x+a,z+b);
+        if(!c){trees+=10;continue;}
+        trees+=.2*c.weight+(c.weight>=.65?1.5:0);
+        low=Math.min(low,c.y);high=Math.max(high,c.y);
+      }
+      const score=trees+4*Math.max(0,high-low-contract.maxSurfaceRise)+Math.hypot(i,j)*.001;
+      windows.push({x,z,w,d,turns,score});
+    }
+  }
+  return windows.sort((a,b)=>a.score-b.score);
+}
+
+// Read-only terrain proposals. Only the natural Village trade planner is
+// available here. No passive frontage, hill brush, tree removal or cut flags.
+export function* forestShopTerrain(world,site,contract,{
+  reach,deadline,planBuildingPlacement,shopScreen,occupied,stats
+}){
+  const seed=world.seed,region=site.id.split(':').slice(-2).map(Number);
+  assert(site.classification==='village'&&site.biome==='enchanted-forest'&&site.waterSamples===0&&
+    site.id==='civ:surface-v1:'+seed+':'+region.join(':')&&fitsBiome(contract,site.biome));
+  assert(Number.isInteger(reach)&&reach>=32&&reach<=192&&Number.isFinite(deadline)&&
+    [planBuildingPlacement,shopScreen,occupied].every(f=>typeof f==='function'));
+  const [cx,,cz]=site.center,s=contract.setbacks,n=2*reach+1;
+  const reserved=(x,z)=>!settlementRegionContains(...region,x,z)||occupied(x,z);
+  const clearance=createPlotClearanceCache(world),columns=new Map(),excluded=new Map();
+  Object.assign(stats,{columns:0,skipped:0,attempts:0,refusals:{}});
+  const expired=Symbol('deadline');
+  const check=()=>{if(performance.now()>=deadline)throw expired;};
+  const bearingColumnAt=(x,z)=>{
+    check();
+    const k=key(x,z);
+    if(!columns.has(k)){
+      columns.set(k,readSettlementPlotBearing(world,x,z,site.biome));
+      stats.columns++;
+    }
+    return columns.get(k);
+  };
+  const windows=forestWindows(site,contract,seed,reach,deadline);
+  try{
+    check();
+    for(const {x,z,w,d,turns,score} of windows){
+      if(!excluded.has(turns))excluded.set(turns,new Uint8Array(n*n));
+      const skip=excluded.get(turns);
+      // A failed actual bearing rules out every no-cut rectangle containing
+      // that column. Never extend a clearance, lane or owner refusal this way.
+      function column(u,v){
+        const contact=bearingColumnAt(u,v);
+        if(!contact||contact.water){
+          const a=u-cx+reach,b=v-cz+reach;
+          const left=Math.max(0,a-w-s+1),right=Math.min(n,a+s+1);
+          if(left<right)for(let j=Math.max(0,b-d-s+1);j<=Math.min(n-1,b+s);j++)
+            skip.fill(1,j*n+left,j*n+right);
+        }
+        return contact;
+      }
+      // Cover all unit phases of this window, including the negative edge.
+      for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+        check();
+        const u=x+i,v=z+j,a=u-cx+reach,b=v-cz+reach;
+        if(a>=n||b>=n)continue;
+        if(skip[b*n+a]){stats.skipped++;continue;}
+        const center=[u+Math.floor(w/2),v+Math.floor(d/2)];
+        const mid=column(...center);
+        if(!mid||mid.water||!bufferedBiome(seed,site.biome,u,v,w,d))continue;
+        const search=scanHearthPlot(world,site,contract,planBuildingPlacement,'village',{
+          centers:[[center[0],site.center[1],center[1]]],radius:1,stride:1,tradeApproach:true,
+          clearance,isReserved:reserved,bearingColumnAt:column,
+          screenFoundation:(x,z,t)=>x===u&&z===v&&t===turns?undefined:'other-pose',
+          screenPose:pose=>shopScreen(pose)?'shop-route-window':undefined
+        });
+        let r;do{r=search.next();}while(!r.done);
+        check();stats.attempts++;
+        const {candidate,refusals}=r.value;
+        if(candidate){
+          assert.equal(candidate.approaches.length,contract.entrances.length);
+          assert(candidate.approaches.every(lane=>lane.length===reviewedGeneralStoreApproachLength(contract)));
+          yield {center,turns,score,plan:candidate.plan,approaches:candidate.approaches};
+        }else for(const [reason,count] of Object.entries(refusals))
+          if(reason!=='other-pose')stats.refusals[reason]=(stats.refusals[reason]??0)+count;
+      }
+    }
+  }catch(e){if(e!==expired)throw e;stats.deadline=true;}
+}
+
 // Sparse real bearing only ranks windows. A missing sample can be a canopy.
 // Every actual shift, full foundation, brush, approach and paver is checked again.
-export function nominateFreshLot(world,site,contract,owners,{reach=120,step=5,deadline=Infinity,hill=false,shopScreen}={}){
+export function nominateFreshLot(world,site,contract,owners,{reach=120,step=5,deadline=Infinity,hill=false,shopScreen,forestPlanner,stats={}}={}){
   const {seed}=world, [cx,,cz]=site.center, region=site.id.split(':').slice(-2).map(Number);
   assert.equal(site.id,'civ:surface-v1:'+seed+':'+region.join(':'));
   assert.equal(owners.seed,seed);
   assert(fitsBiome(contract,site.biome)&&site.waterSamples===0);
   assert(Number.isSafeInteger(step)&&step>=1&&step<=8&&Number.isSafeInteger(reach)&&reach>=32&&reach<=192);
+  if(forestPlanner){
+    assert(!hill&&shopScreen);
+    const plots=forestShopTerrain(world,site,contract,{reach,deadline,shopScreen,stats,
+      planBuildingPlacement:forestPlanner,occupied:owners.occupied});
+    for(const {center,turns,score,plan,approaches} of plots){
+      const road=approaches.flat();
+      const check=owners.review({owner:contract.canonicalId,version:contract.sourceVersion,
+        seed,site:site.id,origin:plan.origin,turns,dimensions:contract.dimensions,road});
+      if(!check.clear){stats.ownerRefusals=(stats.ownerRefusals??0)+1;continue;}
+      if(performance.now()>=deadline)return null;
+      return {center,turns,score,origin:plan.origin,approachLengths:approaches.map(l=>l.length),
+        foundations:plan.foundationCells,samples:stats.columns,grantsPlacementAuthority:false};
+    }
+    return null;
+  }
   const n=Math.floor(reach/step),grid=new Map();
   const column=(x,z)=>{
     const k=key(x,z);
