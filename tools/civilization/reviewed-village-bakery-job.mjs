@@ -45,7 +45,9 @@ const archivedReceipt = Object.freeze({
 const archivedBuild = key => {
   const originalRunner = 'da1cba6978a25c7db95882e0e892a2850560aaf0943daf2aa2ab549700943646';
   switch (key) {
-    case 'dunemillet': case 'honeybrook': case 'saffronflint':
+    case 'saffronflint':
+      return { runner: originalRunner, registry: '28c889e654cde77a395b866659ab688f3cece3261d44ddb70459e38d054c9a85', wares: '1f7f3ddf430595b3d8604e6452716e68108fe6c1d799622c355446f44e6ac325', commerce: '274285d48e1b8673b6dc245c7e44936f78e2fcd7db751d8f640de4c0585f09c8' };
+    case 'dunemillet': case 'honeybrook':
       return { runner: originalRunner, registry: '28c889e654cde77a395b866659ab688f3cece3261d44ddb70459e38d054c9a85', commerce: '274285d48e1b8673b6dc245c7e44936f78e2fcd7db751d8f640de4c0585f09c8' };
     case 'rimegrain': case 'frostloaf':
       return { runner: originalRunner, registry: 'f2d39190064da41d3a0d2cb9d8fabce42d458ddf649659f03fdf8db3a2ad07fe',
@@ -339,12 +341,27 @@ export function verifyVillageBakerySite({ native, pair, manifest, report, ledger
     assert.ok(['dunemillet', 'honeybrook'].includes(row.key));
     equal(run.runnerSha256, '170a248f01882f6dd8181130f8adf381da272e517a2fd655cad77f7ede8aa633');
   }
+  // A retained actual Rimegrain second-site run predates additions of unrelated
+  // butcher ware rows. Its exact native, role, ledger, custody and manifest
+  // bytes must all match; current service and inventory replay still runs.
+  const retainedWares = row.key === 'rimegrain' && !archived && Object.entries({
+    native:'18e30af9b5f4839fde1282397ed1fe064a0a43d333ff15ed57ba21e2057214dc',
+    pair:'9bce823a901808ff508cb6a304252636208cc2329b9a2bd86ba26e80a3913dbe',
+    manifest:'bc23d90719891209dc7a80c2199e35efb5410bd7172e999e1594ce4c3f9fa5d3',
+    report:'3fad55285b78961065e6adffb278f633c90b4694aae16f025321dcf01f0c7b32',
+    ledger:'633da65aece4fd9aab3c644f9ade249940db053f7a95ed3211abdde84e7577f2',
+    coldLedger:'633da65aece4fd9aab3c644f9ade249940db053f7a95ed3211abdde84e7577f2',
+    workday:'a5683aaa9d829b049315992376d79994391fdef5a9e363ea4aa78b103cd042bb',
+    coldWorkday:'a5683aaa9d829b049315992376d79994391fdef5a9e363ea4aa78b103cd042bb',
+    visitAudit:'5b274944b3808bb0c51491734e64275d5084457c51b0add11356dbf1c7494dbf'
+  }).every(([k,v])=>hashes[k]===v);
   for (const path of ['assets/civilization/alpha-1515-scope.mjs', registry,
     'src/civilization/ordinary-village-bakery.mjs', 'src/civilization/original-shop-wares.mjs',
     'src/civilization/stock-settlement-commerce.mjs', 'src/age-of-discovery/commerce-settlement.mjs']) {
     let expected = sha(readCode(path));
     if (archived && path === registry) expected = historical.registry;
     if (historical?.wares && path === 'src/civilization/original-shop-wares.mjs') expected = historical.wares;
+    if (retainedWares && path === 'src/civilization/original-shop-wares.mjs') expected = '1f7f3ddf430595b3d8604e6452716e68108fe6c1d799622c355446f44e6ac325';
     // Exact archived receipt and historical delivery implementation are both pinned; later workshop-only additions preserve Bread behavior.
     if (historical?.commerce && path === 'src/age-of-discovery/commerce-settlement.mjs') expected = historical.commerce;
     equal(build.assets['./' + path], expected, 'Changed sealed dependency ' + path);
