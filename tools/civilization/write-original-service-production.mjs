@@ -146,6 +146,8 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
     assert.ok(approvedSnowSmallForgeRows.has(entry),'Snow Small Forge requires genuine typed two-site workday and stock owner review');
   for(const entry of entries)if(registeredMountainForgeIds.has(entry.canonicalId)&&!candidateOnly)
     assert.ok(approvedRegisteredMountainForgeRows.has(entry),'Registered Mountain Forge requires genuine typed two-site workday and stock owner review');
+  for(const entry of entries)if(registeredFamilyForgeIds.has(entry.canonicalId)&&!candidateOnly)
+    assert.ok(approvedFamilyForgeRows.has(entry),'Family Forge requires genuine typed two-site workday and stock owner review');
   for(const entry of entries)if(entry.canonicalId===temperateSmallForgeId&&!candidateOnly)
     assert.ok(approvedTemperateSmallForgeRows.has(entry),'Temperate Small Forge requires genuine typed two-site workday and stock owner review');
   for(const entry of entries)if(entry.canonicalId===barracksId&&!candidateOnly)
@@ -256,6 +258,8 @@ const approvedSnowForgeRows=new WeakSet();
 const snowForgeId='r3:blacksmith:snow:medium:1';
 const temperateSmallForgeId='r3:blacksmith:temperate:small:1',approvedTemperateSmallForgeRows=new WeakSet();
 const snowSmallForgeId='r3:blacksmith:snow:small:1',approvedSnowSmallForgeRows=new WeakSet();
+import {familyForgeCandidates} from '../../src/civilization/original-blacksmith-family-candidates.mjs';
+const registeredFamilyForgeIds=new Set(familyForgeCandidates.map(r=>r.canonicalId)),approvedFamilyForgeRows=new WeakSet();
 const registeredMountainForgeIds=new Set(['r3:blacksmith:mountain:small:1','r3:blacksmith:mountain:medium:1']),approvedRegisteredMountainForgeRows=new WeakSet();
 const snowLibraryId='r4:library:snow:medium:01';
 const approvedSnowCivicHallRows=new WeakSet();
@@ -425,6 +429,12 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
       const pins=await verifyReviewedRegisteredMountainForge({entry,prefab,sites,artifacts:review.reviewedRegisteredMountainForgeArtifacts,readArtifact:review.readStaffedArtifact});
       recordRole(row,pins); approvedRegisteredMountainForgeRows.add(row);row.functional='sha256:'+pins[0]+'#'+entry.canonicalId;
+    }
+    if(registeredFamilyForgeIds.has(entry.canonicalId)){
+      const {verifyReviewedFamilyForge}=await import('./reviewed-family-forge.mjs');
+      assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
+      const pins=await verifyReviewedFamilyForge({entry,prefab,sites,artifacts:review.reviewedFamilyForgeArtifacts,readArtifact:review.readStaffedArtifact});
+      recordRole(row,pins);approvedFamilyForgeRows.add(row);row.functional='sha256:'+pins[0]+'#'+entry.canonicalId;
     }
     if(entry.canonicalId===temperateSmallForgeId){
       const {verifyReviewedTemperateSmallForge}=await import('./reviewed-temperate-small-forge-job.mjs');

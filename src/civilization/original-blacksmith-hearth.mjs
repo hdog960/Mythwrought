@@ -11,6 +11,7 @@ export const isSupportedSnowBlacksmithSource = (id, version) =>
   id === snowBlacksmithSource.canonicalId &&
   (version === snowBlacksmithSource.sourceVersion || version === snowBlacksmithSupportedSource.sourceVersion);
 const originalHearths = new Map([
+  ...familyForgeCandidates.map(row=>[row.canonicalId,row.sourceVersion]),
   ["r3:blacksmith:snow:small:1", "ad509fff5a7509c92ea4d39707a5cb59ce89f9adfe5fba9833427fc1da8a9bcc"],
   ['r3:blacksmith:temperate:small:1', '5286d94566be0da942364102b5b42b937f212f347eda4baa52a080c06e3f8dd9'],
   ['r3:blacksmith:mountain:small:1', '0d8bafbe2b478072e40ab02afec10face0278b9b2088ed9eb139f693a9f98798'],
@@ -29,7 +30,8 @@ export const hasOriginalBlacksmithHearth = (id, version) => originalHearths.get(
 
 /** Reuse the original Builder hearth and bind the declared anvil to its stone deck. */
 export function originalBlacksmithHearthPlacements(blueprint, sourceVersion, placements) {
-  if (!hasOriginalBlacksmithHearth(blueprint.id, sourceVersion)) return placements;
+  const registeredFamily=familyForgeForProducer(blueprint.id,sourceVersion);
+  if (!hasOriginalBlacksmithHearth(registeredFamily?.canonicalId??blueprint.id, sourceVersion)) return placements;
   const hearths = placements.filter(row => row.asset === fireplace);
   const courses = placements.filter(row => row.asset === chimney);
   if (hearths.length !== 1 || courses.length !== 3) throw Error('Original forge hearth or courses changed');
@@ -48,7 +50,8 @@ export function originalBlacksmithHearthPlacements(blueprint, sourceVersion, pla
   const anvil = blueprint.features.find(({ name, assetRef }) => name === 'anvil' && assetRef === 'pack5:088');
   const [anvilX, anvilY, anvilZ] = anvil?.position ?? [];
   const bearing = placements.find(({ at }) => key(at) === key([anvilX, anvilY - 1, anvilZ]));
-  if (bearing?.asset !== 'pack1:007' || bearing.variant ||
+  const woodDeck=registeredFamily?.deck==='full-wood';
+  if (bearing?.asset !== (woodDeck?'pack2:013':'pack1:007') || bearing.variant ||
       !placements.some(row => row.asset === 'pack5:088' && key(row.at) === key(anvil.position)) ||
       !blueprint.modules.some(({ role, cells }) => role === 'foundation' && cells.some(([x, y, z, asset]) =>
         x === anvilX && y === anvilY - 2 && z === anvilZ && asset === 'builtin:stone')))
@@ -71,8 +74,10 @@ export function originalBlacksmithHearthPlacements(blueprint, sourceVersion, pla
 
   return [...placements.map(row => {
     if (row === hearth) return { ...row, orientation: backed ? 'east' : 'north', variant: OPEN_FLUE_MASONRY };
-    if (row === bearing) return { ...row, variant: PAIRED_STONE_SLAB };
+    if (row === bearing&&!woodDeck) return { ...row, variant: PAIRED_STONE_SLAB };
     if (row.asset === chimney && row.at[1] < top) return { ...row, variant: OPEN_FLUE_MASONRY };
     return row;
   }), ...additions];
 }
+
+import {familyForgeCandidates,familyForgeForProducer} from './original-blacksmith-family-candidates.mjs';

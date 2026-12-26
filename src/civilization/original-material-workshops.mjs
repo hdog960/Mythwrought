@@ -539,7 +539,7 @@ export const materialWorkshopForPlot = plot => plot?.turns === 0 ? materialWorks
 
 // Some frozen Builder slots have an explicit producer ID distinct from the
 // Alpha catalog ID. Only these exact rows may place the unchanged producer bytes.
-const mapped = materialWorkshops.filter(row => row.producerId);
+const mapped = [...materialWorkshops.filter(row => row.producerId),...familyForgeCandidates.filter(row=>row.producerId!==row.canonicalId)];
 export const workshopForProducer = (producerId, sourceVersion) =>
   mapped.find(row => row.producerId === producerId && row.sourceVersion === sourceVersion);
 
@@ -548,3 +548,5 @@ export function matchesModuleProducer({ canonicalId, sourceVersion }, producerId
   return row ? row.sourceVersion === sourceVersion && row.producerId === producerId :
     canonicalId === producerId && !mapped.some(r => r.producerId === canonicalId);
 }
+
+import {familyForgeCandidates} from './original-blacksmith-family-candidates.mjs';

@@ -33,6 +33,7 @@ const smallDesertForge = 'r3:blacksmith:desert:small:1';
 // The one Snow original whose authored forge bay, stock bay, anvil and hearth match the Desert smithy course.
 export const snowMediumForge = snowBlacksmithSource.canonicalId;
 const smithBiomes = {
+  'enchanted-forest': { registryGeneration:'civ-enchanted-forest-blacksmith', label:'Enchanted Forest Blacksmith', stockPolicy:familyForgeStockPolicy, revision:'enchanted-forest-blacksmith' },
   temperate: { registryGeneration: 'civ-temperate-blacksmith', label: 'Temperate Blacksmith', stockPolicy: temperateBlacksmithStockPolicy, revision: 'temperate-blacksmith' },
   desert: { registryGeneration: 'civ-desert-blacksmith', label: 'Desert Blacksmith', stockPolicy: desertBlacksmithStockPolicy },
   snow: { registryGeneration: 'civ-snow-blacksmith', label: 'Snow Blacksmith', stockPolicy: snowBlacksmithStockPolicy },
@@ -52,8 +53,8 @@ const coppermarketForge = Object.freeze({
 
 /** Derive the stockroom, smith's anvil stance and visitor's stance from the authored workshop deck. */
 export function inspectOriginalBlacksmithWorkplace(world, blueprint, plot) {
-  if (blueprint.id !== plot.canonicalId || !(hasOriginalBlacksmithHearth(blueprint.id, plot.sourceVersion) ||
-      isSupportedSnowBlacksmithSource(blueprint.id, plot.sourceVersion) && plot.turns === 0)) return null;
+  if (!matchesModuleProducer(plot,blueprint.id) || !(hasOriginalBlacksmithHearth(plot.canonicalId, plot.sourceVersion) ||
+      isSupportedSnowBlacksmithSource(plot.canonicalId, plot.sourceVersion) && plot.turns === 0)) return null;
   const { modules, features, navigation, spaces, envelope } = blueprint;
   const forge = spaces.find(space => space.kind === 'forge');
   const store = spaces.find(space => space.kind === 'storage');
@@ -61,8 +62,10 @@ export function inspectOriginalBlacksmithWorkplace(world, blueprint, plot) {
   const work = navigation.nodes.find(node => node.id === forge?.accessNode);
   if (!stock || !work || !navigation.edges.some(edge => edge.kind === 'level' && edge.from === work.id && edge.to === stock.id) ||
       stock.y !== work.y || stock.x !== work.x && stock.z !== work.z) return null;
+  const fullWood=familyForgeForId(plot.canonicalId)?.deck==='full-wood';
+  const deckAsset=fullWood?'pack2:013':'pack1:007', serviceFloor=fullWood?59:floor, height=fullWood?stock.y:stock.y-.5;
   const at = tradePlacementTransform({ extents: { x: envelope.width, z: envelope.depth } }, plot);
-  const center = ([x, z]) => at([x + .5, stock.y - .5, z + .5], 0);
+  const center = ([x, z]) => at([x + .5, height, z + .5], 0);
   const feature = (name, asset) => features.find(row => row.name === name && row.assetRef === asset)?.position;
   const sourceAnvil = feature('anvil', 'pack5:088'), sourceHearth = feature('forge-mouth', 'pack4:064');
   if (!sourceAnvil || !sourceHearth) return null;
@@ -70,17 +73,17 @@ export function inspectOriginalBlacksmithWorkplace(world, blueprint, plot) {
   const anvilShape = world.pack5Layer?.cell(anvil), hearthShape = world.manual14Layer?.get(hearth);
   if (anvilShape?.symbolicId !== 'pack5:088' || anvilShape.variant !== 'blackiron-horn' ||
       !anvilShape.anchor.every((value, axis) => value === anvil[axis]) ||
-      world.manual14Layer?.get([anvil[0], anvil[1] - 1, anvil[2]])?.variant !== PAIRED_STONE_SLAB ||
+      (fullWood?world.get(anvil[0],anvil[1]-1,anvil[2])!==59||world.getPack2State?.(anvil[0],anvil[1]-1,anvil[2])?.id!==59:world.manual14Layer?.get([anvil[0], anvil[1] - 1, anvil[2]])?.variant !== PAIRED_STONE_SLAB) ||
       hearthShape?.asset !== 'pack4:064' || hearthShape.variant !== OPEN_FLUE_MASONRY) return null;
 
-  const deck = new Set(modules.flatMap(({ cells }) => cells.filter(([, y, , asset]) => y === stock.y - 1 && asset === floor.asset)
+  const deck = new Set(modules.flatMap(({ cells }) => cells.filter(([, y, , asset]) => y === stock.y - 1 && asset === deckAsset)
     .map(([x, , z]) => pointKey([x, z]))));
   const query = createWorldQuery(createM7MobCollisionReader(world), { resident: () => true,
     observe: ([x, feet, z]) => ({ hazard: waterImmersion(world, { x, feet, z }) > 0 }) });
   const usable = local => {
     if (!deck.has(pointKey(local))) return false;
     const point = center(local);
-    return matchesServiceFloor(world, point, floor) && query.grounded(point, smith.body) &&
+    return matchesServiceFloor(world, point, serviceFloor) && query.grounded(point, smith.body) &&
       !collides(world, ...point) && collides(world, point[0], point[1] - .002, point[2]);
   };
   const connected = (from, to) => {
@@ -114,7 +117,7 @@ export function inspectOriginalBlacksmithWorkplace(world, blueprint, plot) {
   for (let point = station; point !== end; point = prior.get(pointKey(point))) finalLeg.push(point);
   const stitched = [...central, ...finalLeg.reverse()];
   const publicPoint = center(guest);
-  return { anvil, hearth, floor, local: stitched.map(([px, pz]) => [px, stock.y - .5, pz]),
+  return { anvil, hearth, floor:serviceFloor, local: stitched.map(([px, pz]) => [px, height, pz]),
     route: stitched.map(center), publicCell: [Math.floor(publicPoint[0]), publicPoint[1], Math.floor(publicPoint[2])] };
 }
 
@@ -182,7 +185,7 @@ export const snowSmallForgeCandidate=Object.freeze({canonicalId:'r3:blacksmith:s
 // One more exact Village forge of the same authored family. It names its own authored south entrance.
 export const mountainSmallForgeCandidate=Object.freeze({canonicalId:'r3:blacksmith:mountain:small:1',sourceVersion:'0d8bafbe2b478072e40ab02afec10face0278b9b2088ed9eb139f693a9f98798',biome:'mountain',classification:'village',turns:0,entrance:Object.freeze([8,2,18]),placementContractSha256:'ce17d79bcfaa144bbac356d2101c158b6f5248e611f2931204b581a29d753cfd'});
 export const mountainMediumForgeCandidate=Object.freeze({canonicalId:'r3:blacksmith:mountain:medium:1',sourceVersion:'67b8c49fc7a09aa84a7451b7a207dd49d54c537763af78e30006e58b6205bec5',biome:'mountain',size:'medium',classification:'village',turns:0,entrance:Object.freeze([10,2,22]),placementContractSha256:'121f47759c9eb8db64efc3843ee300198c29c3d8488580716c5af09533d029fe'});
-export const smallForgeCandidates=Object.freeze([temperateSmallForgeCandidate,snowSmallForgeCandidate,mountainSmallForgeCandidate,mountainMediumForgeCandidate]);
+export const smallForgeCandidates=Object.freeze([temperateSmallForgeCandidate,snowSmallForgeCandidate,mountainSmallForgeCandidate,mountainMediumForgeCandidate,...familyForgeCandidates]);
 const registeredSmallForge=canonicalId=>smallForgeCandidates.find(row=>row.canonicalId===canonicalId);
 export const readTemperateSmallForgeCustody=(args)=>readSmallForgeCustody(args,temperateSmallForgeCandidate);
 export const readSnowSmallForgeCustody=(args)=>readSmallForgeCustody(args,snowSmallForgeCandidate);
@@ -347,10 +350,10 @@ async function openBlacksmithVenue(ports, receipts, plot, mounted, catalog) {
   // Desert and Snow forges keep the ledger revision they were saved with.
   const revision = smithBiomes[biome].revision ?? 'desert-blacksmith';
   const id = scope.site + ':blacksmith';
-  const stockPolicyRevision = smithBiomes[biome].stockPolicy(canonicalId);
+  const stockPolicyRevision = familyForgeStockPolicy(canonicalId)??smithBiomes[biome].stockPolicy(canonicalId);
   const supply = deliveryStockForPolicy(stockPolicyRevision);
   if (!supply) return null;
-  const readPublic = () => observeGroundedService({ getWorld, readPlayer, isCurrent: participates, point: publicCell, floor,
+  const readPublic = () => observeGroundedService({ getWorld, readPlayer, isCurrent: participates, point: publicCell, floor:mounted.course.floor,
     source: { id: settlementLandmarkId(scope.site, 'blacksmith'), label, canonicalId, sourceVersion, anvil },
   })?.read();
   const indexedDB = mountainV8DatabaseFactory(ports.indexedDB);
@@ -377,3 +380,6 @@ async function openBlacksmithVenue(ports, receipts, plot, mounted, catalog) {
       stockPolicyRevision, stockCapacity: supply.capacity, stock: 0 } });
   return commerce ? { citizen, observe, commerce } : null;
 }
+
+import {familyForgeCandidates,familyForgeStockPolicy,familyForgeForId} from './original-blacksmith-family-candidates.mjs';
+import {matchesModuleProducer} from './original-material-workshops.mjs';

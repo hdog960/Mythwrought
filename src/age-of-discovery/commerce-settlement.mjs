@@ -67,7 +67,7 @@ const cinnabarDelivery = Object.freeze({
 });
 const flintRecipe = artificeRecipes.find(recipe => recipe.id === 'artifice:recipe:flint-flake');
 const foundingForgeLots = 4;
-const blacksmithDeliveries = [...blacksmithPolicies, ...snowBlacksmithPolicies, ...temperateBlacksmithPolicies, ...mountainBlacksmithPolicies].map(([canonicalId, policy]) =>
+const blacksmithDeliveries = [...blacksmithPolicies, ...snowBlacksmithPolicies, ...temperateBlacksmithPolicies, ...mountainBlacksmithPolicies, ...familyForgeCandidates.map(row=>[row.canonicalId,row.stockPolicyRevision])].map(([canonicalId, policy]) =>
   [policy, Object.freeze({ canonicalId, itemId: flintRecipe.outputs[0].itemId, crafting: flintRecipe,
     foundingLots: foundingForgeLots, capacity: foundingForgeLots * flintRecipe.outputs[0].quantity })]);
 // Reuse the eight-unit lumber and forge shelves with the actual handcraft
@@ -137,3 +137,5 @@ export function planCommerceSettlement(request,frame,verify){
  return {ok:true,plan:{scope:{...frame.scope},attemptId:request.attemptId,accessId:frame.accessId,expectedAggregateRevision:frame.aggregateRevision,expectedStockRevision:q.revision,catalogRevision:frame.catalogRevision,valuationRevision:frame.valuationRevision,stockPolicyRevision:frame.stockPolicyRevision,currencyRef:frame.currencyRef,merchantId:q.merchantId,itemId:q.itemId,side:q.side,quantity,totalUnits:units,playerCurrencyDelta:-sign*units,merchantCurrencyDelta:sign*units,playerItemDelta:sign*quantity,merchantStockDelta:-sign*quantity}};
  }catch{return fail("unavailable");}
 }
+
+import {familyForgeCandidates} from '../civilization/original-blacksmith-family-candidates.mjs';

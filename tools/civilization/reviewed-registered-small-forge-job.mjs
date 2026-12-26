@@ -10,9 +10,9 @@ const sha=v=>createHash('sha256').update(typeof v==='string'||Buffer.isBuffer(v)
 const receiver=['original-blacksmith-workplace','original-blacksmith-hearth','ordinary-desert-village','settlement-materializer'];
 /** ARTIFACTS holds the pins of pair, native, manifest, witness, report, ledger, workday, coldAudit, front, anvil and coldAnvil; READ_ARTIFACT returns the bytes of a pin. */
 export async function verifyRegisteredSmallForgeJob({canonicalId,sourceVersion,artifacts:a,readArtifact}){
-  const wanted=smallForgeCandidates.find(c=>c.canonicalId===canonicalId&&c.sourceVersion===sourceVersion),policy=mountainBlacksmithStockPolicy(canonicalId);assert.ok(wanted&&policy,'Not a registered Mountain forge');
+  const wanted=smallForgeCandidates.find(c=>c.canonicalId===canonicalId&&c.sourceVersion===sourceVersion),policy=familyForgeStockPolicy(canonicalId)??mountainBlacksmithStockPolicy(canonicalId);assert.ok(wanted&&policy,'Not a registered forge');
   const read=async pin=>{assert.match(pin??'',/^[a-f0-9]{64}$/);const bytes=Buffer.from(await readArtifact(pin));assert.equal(sha(bytes),pin,'Wrong forge evidence');return bytes;},open=async pin=>JSON.parse(await read(pin));
-  const source=await open(sourceVersion),supply=deliveryStockForPolicy(policy),recipe=supply.crafting;assert.deepEqual([source.id,source.biome,source.type],[canonicalId,wanted.biome,'blacksmith']);assert.deepEqual([supply.canonicalId,supply.capacity,supply.foundingLots],[canonicalId,8,4]);
+  const source=await open(sourceVersion),supply=deliveryStockForPolicy(policy),recipe=supply.crafting;assert.deepEqual([source.id,source.biome,source.type],[wanted.producerId??canonicalId,wanted.biome,'blacksmith']);assert.deepEqual([supply.canonicalId,supply.capacity,supply.foundingLots],[canonicalId,8,4]);
   // The signed placement, its road and the native report describe one site.
   const {placement,paving}=await open(a.pair),scope=villagePlacementStageScope(placement),pins=[sha(placement),sha(paving)];assert.ok(consecutiveVillageRoadStages(placement,paving,scope));const {stage}=openVillagePlacementStage(paving,scope),[plot]=stage.plots;
   assert.deepEqual([stage.plots.length,plot.canonicalId,plot.sourceVersion,plot.turns],[1,canonicalId,sourceVersion,0]);
@@ -40,3 +40,6 @@ export async function verifyRegisteredSmallForgeJob({canonicalId,sourceVersion,a
   assert.deepEqual([r.frontage.sha256,r.anvilSha256,r.coldAnvilSha256],[a.front,a.anvil,a.coldAnvil]);for(const pin of [a.front,a.anvil,a.coldAnvil])assert.equal((await read(pin)).subarray(0,8).toString('hex'),'89504e470d0a1a0a');
   return {scope,plot,forged:forged.length,cycles:day.movement.completedCycles};
 }
+
+import {familyForgeStockPolicy} from '../../src/civilization/original-blacksmith-family-candidates.mjs';
+

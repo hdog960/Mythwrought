@@ -341,8 +341,11 @@ async function attachSmallForge(ports,scope,{catalog,readCatalog,roads},settleme
   if(world?.seed!==scope.seed||!isCurrent())return settlement;
   const {receipt:placement,paving,placementSha256,pavedStageSha256}=await inspectCombinedVillagePlacement({indexedDB:ports.indexedDB,identity:scope,isCurrent,includePaving:true});
   const plots=paving&&isCurrent()?readVillageCohortPlacements(placement.request.evidence,placement.outcome):null;
-  const wanted=(classification==='village'?['r3:blacksmith:temperate:small:1','r3:blacksmith:mountain:small:1','r3:blacksmith:mountain:medium:1']:['r3:blacksmith:snow:small:1'])
-    .find(id=>plots?.some(plot=>plot.canonicalId===id));
+  const existing=(classification==='village'?['r3:blacksmith:temperate:small:1','r3:blacksmith:mountain:small:1','r3:blacksmith:mountain:medium:1']:['r3:blacksmith:snow:small:1']).find(id=>plots?.some(plot=>plot.canonicalId===id));
+  const candidates=familyForgeCandidates.filter(row=>row.classification===classification&&plots?.some(plot=>plot.canonicalId===row.canonicalId&&plot.sourceVersion===row.sourceVersion));
+  // The citizen has site-scoped identity. The pilot never attaches two smiths to the same site. Preserve the old receiver if present.
+  const allSmiths=plots?.filter(plot=>plot.canonicalId.split(':')[1]==='blacksmith')??[];
+  const wanted=existing??(candidates.length===1&&allSmiths.length===1?candidates[0].canonicalId:null);
   if(!wanted)return settlement;
   const {openPlacedRegisteredSmallForge:openForge}=await import('./original-blacksmith-workplace.mjs');
   const forge=await openForge({...ports,isCurrent},{scope,placement,paving,placementSha256,pavedStageSha256},{roads,catalog:catalog??await Promise.resolve().then(readCatalog).catch(()=>null)},wanted).catch(()=>null);
@@ -736,3 +739,5 @@ async function openOrdinarySettlementRoles(ports, scope, { catalog, readCatalog,
     readAnimalShelter: openOrdinaryDesertAnimalShelter({world,receipts,plots,isCurrent,classification}),
     readLodgingOffer: lodging?.readOffer, readGuestRest: lodging?.readRest, observe, isCurrent });
 }
+
+import {familyForgeCandidates} from './original-blacksmith-family-candidates.mjs';
