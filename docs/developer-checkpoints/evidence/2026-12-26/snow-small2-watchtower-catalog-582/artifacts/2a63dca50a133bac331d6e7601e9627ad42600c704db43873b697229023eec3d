@@ -1,0 +1,1117 @@
+{
+  "ownerObservation": {
+    "queueRevision": 1086,
+    "snapshotSha256": "e1e394a8694a5144aba7652775372e65e6731930b8c305aaa995c5a85607a684",
+    "archiveSha256": "b0a07000d33559a9de65236bd9ff2633c4f211d59ba6567ca5a5ecbb671decba"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:180:-3:-7",
+    "classification": "town",
+    "biome": "snow",
+    "center": [
+      -1862,
+      11,
+      -5069
+    ],
+    "radius": 30,
+    "minY": 5,
+    "maxY": 11,
+    "bearingSamples": 20,
+    "surfaceMaterials": [
+      3,
+      272,
+      279
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 64,
+  "minBaseY": 9,
+  "townModuleProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r3:watchtower:snow:small:2",
+      "sourceVersion": "ac42186fb42798999500f02de09dc04f570316abdbdd8161a4a37c56f55beffa",
+      "role": "watchtower-lookout",
+      "state": "native-placement",
+      "centers": 0,
+      "attempts": 0,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {},
+      "mountedRefusals": [],
+      "institutionHillRefusals": [
+        {
+          "pose": {
+            "origin": [
+              -1864,
+              9,
+              -5107
+            ],
+            "turns": 0
+          },
+          "reason": "unattributed-snow-needle",
+          "at": [
+            -1865,
+            17,
+            -5100
+          ],
+          "owner": null
+        },
+        {
+          "pose": {
+            "origin": [
+              -1893,
+              7,
+              -5124
+            ],
+            "turns": 0
+          },
+          "reason": "unattributed-snow-needle",
+          "at": [
+            -1868,
+            17,
+            -5097
+          ],
+          "owner": null
+        },
+        {
+          "pose": {
+            "origin": [
+              -1919,
+              8,
+              -5125
+            ],
+            "turns": 0
+          },
+          "reason": "unattributed-snow-needle",
+          "at": [
+            -1909,
+            16,
+            -5095
+          ],
+          "owner": null
+        },
+        {
+          "pose": {
+            "origin": [
+              -1892,
+              9,
+              -5088
+            ],
+            "turns": 0
+          },
+          "reason": "Snow candidate intersects protected or unreviewed terrain (district-feature) at -1880,12,-5080",
+          "at": [
+            -1884,
+            17,
+            -5081
+          ],
+          "owner": null
+        },
+        {
+          "pose": {
+            "origin": [
+              -1877,
+              9,
+              -5088
+            ],
+            "turns": 0
+          },
+          "reason": "Snow candidate intersects protected or unreviewed terrain (district-feature) at -1880,12,-5080",
+          "at": [
+            -1878,
+            18,
+            -5081
+          ],
+          "owner": null
+        },
+        {
+          "pose": {
+            "origin": [
+              -1874,
+              9,
+              -5076
+            ],
+            "turns": 0
+          },
+          "reason": "Snow candidate intersects protected or unreviewed terrain (district-feature) at -1862,15,-5080",
+          "at": [
+            -1865,
+            17,
+            -5077
+          ],
+          "owner": null
+        },
+        {
+          "pose": {
+            "origin": [
+              -1862,
+              9,
+              -5125
+            ],
+            "turns": 0
+          },
+          "reason": "unattributed-snow-needle",
+          "at": [
+            -1863,
+            17,
+            -5100
+          ],
+          "owner": null
+        },
+        {
+          "pose": {
+            "origin": [
+              -1907,
+              7,
+              -5123
+            ],
+            "turns": 0
+          },
+          "reason": "no-projected-native-fit",
+          "refusals": {
+            "outside-probed-base-elevation": 1,
+            "different-hill-pose": 8
+          }
+        },
+        {
+          "pose": {
+            "origin": [
+              -1824,
+              8,
+              -5082
+            ],
+            "turns": 0
+          },
+          "reason": "Snow candidate intersects protected or unreviewed terrain (reserved) at -1797,15,-5080",
+          "at": [
+            -1804,
+            16,
+            -5081
+          ],
+          "owner": null
+        }
+      ],
+      "accepted": {
+        "origin": [
+          -1865,
+          9,
+          -5051
+        ],
+        "turns": 0,
+        "foundations": 0,
+        "stageSha256": "6a60f786f8549973077e6c9be562093d89ab4a48c52ee93f5a961fb6bf2d6ea2",
+        "mountedEntrances": [
+          {
+            "at": [
+              -1855,
+              11,
+              -5022
+            ],
+            "facing": "south",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "id": "ground-guard",
+              "accessNode": "base"
+            },
+            {
+              "id": "stair-chamber",
+              "accessNode": "step-0"
+            },
+            {
+              "id": "upper-terrace",
+              "accessNode": "lookout"
+            }
+          ],
+          "courses": [
+            {
+              "from": "entry",
+              "to": "lookout",
+              "positions": 61,
+              "movementTicks": [
+                858,
+                972
+              ]
+            }
+          ],
+          "watchtowerLookout": {
+            "source": {
+              "canonicalId": "r3:watchtower:snow:small:2",
+              "sourceVersion": "ac42186fb42798999500f02de09dc04f570316abdbdd8161a4a37c56f55beffa",
+              "biome": "snow",
+              "settlement": "town",
+              "turns": [
+                0
+              ],
+              "registryGeneration": "civ-snow-small-2-watchtower-lookout"
+            },
+            "posts": {
+              "canonicalId": "r3:watchtower:snow:small:2",
+              "room": "ground-guard",
+              "floor": "upper-terrace",
+              "post": "base",
+              "watch": "lookout",
+              "nodes": [
+                "base",
+                "step-0",
+                "step-1",
+                "step-2",
+                "step-3",
+                "step-4",
+                "step-5",
+                "step-6",
+                "step-7",
+                "step-8",
+                "step-9",
+                "step-10",
+                "landing",
+                "lookout"
+              ],
+              "stairs": 10,
+              "corner": null,
+              "cells": [
+                [
+                  10,
+                  2,
+                  4
+                ],
+                [
+                  9,
+                  2,
+                  4
+                ],
+                [
+                  8,
+                  2,
+                  4
+                ],
+                [
+                  7,
+                  2,
+                  4
+                ],
+                [
+                  6,
+                  2,
+                  4
+                ],
+                [
+                  5,
+                  2,
+                  4
+                ],
+                [
+                  4,
+                  2,
+                  4
+                ],
+                [
+                  4,
+                  2,
+                  5
+                ],
+                [
+                  4,
+                  3,
+                  6
+                ],
+                [
+                  4,
+                  4,
+                  7
+                ],
+                [
+                  4,
+                  5,
+                  8
+                ],
+                [
+                  4,
+                  6,
+                  9
+                ],
+                [
+                  4,
+                  7,
+                  10
+                ],
+                [
+                  4,
+                  8,
+                  11
+                ],
+                [
+                  4,
+                  9,
+                  12
+                ],
+                [
+                  4,
+                  10,
+                  13
+                ],
+                [
+                  4,
+                  11,
+                  14
+                ],
+                [
+                  4,
+                  12,
+                  15
+                ],
+                [
+                  5,
+                  12,
+                  15
+                ],
+                [
+                  6,
+                  12,
+                  15
+                ],
+                [
+                  7,
+                  12,
+                  15
+                ],
+                [
+                  8,
+                  12,
+                  15
+                ],
+                [
+                  9,
+                  12,
+                  15
+                ],
+                [
+                  10,
+                  12,
+                  15
+                ],
+                [
+                  10,
+                  12,
+                  14
+                ],
+                [
+                  10,
+                  12,
+                  13
+                ],
+                [
+                  10,
+                  12,
+                  12
+                ],
+                [
+                  10,
+                  12,
+                  11
+                ],
+                [
+                  10,
+                  12,
+                  10
+                ],
+                [
+                  10,
+                  12,
+                  9
+                ],
+                [
+                  10,
+                  12,
+                  8
+                ],
+                [
+                  10,
+                  12,
+                  7
+                ],
+                [
+                  10,
+                  12,
+                  6
+                ],
+                [
+                  10,
+                  12,
+                  5
+                ],
+                [
+                  10,
+                  12,
+                  4
+                ],
+                [
+                  10,
+                  12,
+                  3
+                ]
+              ]
+            },
+            "course": [
+              [
+                -1854.5,
+                11,
+                -5046.5
+              ],
+              [
+                -1855.5,
+                11,
+                -5046.5
+              ],
+              [
+                -1856.5,
+                11,
+                -5046.5
+              ],
+              [
+                -1857.5,
+                11,
+                -5046.5
+              ],
+              [
+                -1858.5,
+                11,
+                -5046.5
+              ],
+              [
+                -1859.5,
+                11,
+                -5046.5
+              ],
+              [
+                -1860.5,
+                11,
+                -5046.5
+              ],
+              [
+                -1860.5,
+                11,
+                -5045.5
+              ],
+              [
+                -1860.5,
+                12,
+                -5044.5
+              ],
+              [
+                -1860.5,
+                13,
+                -5043.5
+              ],
+              [
+                -1860.5,
+                14,
+                -5042.5
+              ],
+              [
+                -1860.5,
+                15,
+                -5041.5
+              ],
+              [
+                -1860.5,
+                16,
+                -5040.5
+              ],
+              [
+                -1860.5,
+                17,
+                -5039.5
+              ],
+              [
+                -1860.5,
+                18,
+                -5038.5
+              ],
+              [
+                -1860.5,
+                19,
+                -5037.5
+              ],
+              [
+                -1860.5,
+                20,
+                -5036.5
+              ],
+              [
+                -1860.5,
+                21,
+                -5035.5
+              ],
+              [
+                -1859.5,
+                21,
+                -5035.5
+              ],
+              [
+                -1858.5,
+                21,
+                -5035.5
+              ],
+              [
+                -1857.5,
+                21,
+                -5035.5
+              ],
+              [
+                -1856.5,
+                21,
+                -5035.5
+              ],
+              [
+                -1855.5,
+                21,
+                -5035.5
+              ],
+              [
+                -1854.5,
+                21,
+                -5035.5
+              ],
+              [
+                -1854.5,
+                21,
+                -5036.5
+              ],
+              [
+                -1854.5,
+                21,
+                -5037.5
+              ],
+              [
+                -1854.5,
+                21,
+                -5038.5
+              ],
+              [
+                -1854.5,
+                21,
+                -5039.5
+              ],
+              [
+                -1854.5,
+                21,
+                -5040.5
+              ],
+              [
+                -1854.5,
+                21,
+                -5041.5
+              ],
+              [
+                -1854.5,
+                21,
+                -5042.5
+              ],
+              [
+                -1854.5,
+                21,
+                -5043.5
+              ],
+              [
+                -1854.5,
+                21,
+                -5044.5
+              ],
+              [
+                -1854.5,
+                21,
+                -5045.5
+              ],
+              [
+                -1854.5,
+                21,
+                -5046.5
+              ],
+              [
+                -1854.5,
+                21,
+                -5047.5
+              ]
+            ],
+            "playerCourse": [
+              {
+                "x": -1855,
+                "feet": 11,
+                "z": -5022
+              },
+              {
+                "x": -1855,
+                "feet": 11,
+                "z": -5023
+              },
+              {
+                "x": -1855,
+                "feet": 11,
+                "z": -5024
+              },
+              {
+                "x": -1855,
+                "feet": 11,
+                "z": -5025
+              },
+              {
+                "x": -1855,
+                "feet": 11,
+                "z": -5026
+              },
+              {
+                "x": -1855,
+                "feet": 11,
+                "z": -5027
+              },
+              {
+                "x": -1855,
+                "feet": 11,
+                "z": -5028
+              },
+              {
+                "x": -1855,
+                "feet": 11,
+                "z": -5029
+              },
+              {
+                "x": -1855,
+                "feet": 11,
+                "z": -5030
+              },
+              {
+                "x": -1855,
+                "feet": 11,
+                "z": -5031
+              },
+              {
+                "x": -1855,
+                "feet": 11,
+                "z": -5032
+              },
+              {
+                "x": -1855,
+                "feet": 11,
+                "z": -5033
+              },
+              {
+                "x": -1855,
+                "feet": 11,
+                "z": -5034
+              },
+              {
+                "x": -1855,
+                "feet": 11,
+                "z": -5035
+              },
+              {
+                "x": -1855,
+                "feet": 11,
+                "z": -5036
+              },
+              {
+                "x": -1855,
+                "feet": 11,
+                "z": -5037
+              },
+              {
+                "x": -1855,
+                "feet": 11,
+                "z": -5038
+              },
+              {
+                "x": -1855,
+                "feet": 11,
+                "z": -5039
+              },
+              {
+                "x": -1855,
+                "feet": 11,
+                "z": -5040
+              },
+              {
+                "x": -1855,
+                "feet": 11,
+                "z": -5041
+              },
+              {
+                "x": -1855,
+                "feet": 11,
+                "z": -5042
+              },
+              {
+                "x": -1855,
+                "feet": 11,
+                "z": -5043
+              },
+              {
+                "x": -1855,
+                "feet": 11,
+                "z": -5044
+              },
+              {
+                "x": -1855,
+                "feet": 11,
+                "z": -5045
+              },
+              {
+                "x": -1855,
+                "feet": 11,
+                "z": -5046
+              },
+              {
+                "x": -1855,
+                "feet": 11,
+                "z": -5047
+              },
+              {
+                "x": -1856,
+                "feet": 11,
+                "z": -5047
+              },
+              {
+                "x": -1857,
+                "feet": 11,
+                "z": -5047
+              },
+              {
+                "x": -1858,
+                "feet": 11,
+                "z": -5047
+              },
+              {
+                "x": -1859,
+                "feet": 11,
+                "z": -5047
+              },
+              {
+                "x": -1860,
+                "feet": 11,
+                "z": -5047
+              },
+              {
+                "x": -1861,
+                "feet": 11,
+                "z": -5047
+              },
+              {
+                "x": -1861,
+                "feet": 11,
+                "z": -5046
+              },
+              {
+                "x": -1861,
+                "feet": 12,
+                "z": -5045
+              },
+              {
+                "x": -1861,
+                "feet": 13,
+                "z": -5044
+              },
+              {
+                "x": -1861,
+                "feet": 14,
+                "z": -5043
+              },
+              {
+                "x": -1861,
+                "feet": 15,
+                "z": -5042
+              },
+              {
+                "x": -1861,
+                "feet": 16,
+                "z": -5041
+              },
+              {
+                "x": -1861,
+                "feet": 17,
+                "z": -5040
+              },
+              {
+                "x": -1861,
+                "feet": 18,
+                "z": -5039
+              },
+              {
+                "x": -1861,
+                "feet": 19,
+                "z": -5038
+              },
+              {
+                "x": -1861,
+                "feet": 20,
+                "z": -5037
+              },
+              {
+                "x": -1861,
+                "feet": 21,
+                "z": -5036
+              },
+              {
+                "x": -1860,
+                "feet": 21,
+                "z": -5036
+              },
+              {
+                "x": -1859,
+                "feet": 21,
+                "z": -5036
+              },
+              {
+                "x": -1858,
+                "feet": 21,
+                "z": -5036
+              },
+              {
+                "x": -1857,
+                "feet": 21,
+                "z": -5036
+              },
+              {
+                "x": -1856,
+                "feet": 21,
+                "z": -5036
+              },
+              {
+                "x": -1855,
+                "feet": 21,
+                "z": -5036
+              },
+              {
+                "x": -1855,
+                "feet": 21,
+                "z": -5037
+              },
+              {
+                "x": -1855,
+                "feet": 21,
+                "z": -5038
+              },
+              {
+                "x": -1855,
+                "feet": 21,
+                "z": -5039
+              },
+              {
+                "x": -1855,
+                "feet": 21,
+                "z": -5040
+              },
+              {
+                "x": -1855,
+                "feet": 21,
+                "z": -5041
+              },
+              {
+                "x": -1855,
+                "feet": 21,
+                "z": -5042
+              },
+              {
+                "x": -1855,
+                "feet": 21,
+                "z": -5043
+              },
+              {
+                "x": -1855,
+                "feet": 21,
+                "z": -5044
+              },
+              {
+                "x": -1855,
+                "feet": 21,
+                "z": -5045
+              },
+              {
+                "x": -1855,
+                "feet": 21,
+                "z": -5046
+              },
+              {
+                "x": -1855,
+                "feet": 21,
+                "z": -5047
+              },
+              {
+                "x": -1855,
+                "feet": 21,
+                "z": -5048
+              }
+            ]
+          }
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:180:-3:-7",
+            "seed": 180,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "town",
+          "plot": {
+            "canonicalId": "r3:watchtower:snow:small:2",
+            "sourceVersion": "ac42186fb42798999500f02de09dc04f570316abdbdd8161a4a37c56f55beffa",
+            "origin": [
+              -1865,
+              9,
+              -5051
+            ],
+            "turns": 0
+          },
+          "contractSha256": "912c3dd94c829da51a33ab101117162c2b33e8ce7dd5356bd32197e85856e11f",
+          "placementSha256": "6a60f786f8549973077e6c9be562093d89ab4a48c52ee93f5a961fb6bf2d6ea2",
+          "mountedImageSha256": "182eae7e607ec4e44ec2e9d0d3df8ff9dd6fe156b5db431dc2613eb4ae7590a0",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                -1855,
+                11,
+                -5022
+              ],
+              "facing": "south"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": -1855,
+              "feet": 7,
+              "z": -5017
+            },
+            "approachRoadEnd": {
+              "x": -1855,
+              "feet": 7,
+              "z": -5017
+            },
+            "course": [
+              {
+                "x": -1855,
+                "feet": 7,
+                "z": -5017
+              },
+              {
+                "x": -1854.9,
+                "feet": 7,
+                "z": -5017
+              },
+              {
+                "x": -1854.9,
+                "feet": 7,
+                "z": -5018
+              },
+              {
+                "x": -1854.9,
+                "feet": 8,
+                "z": -5019
+              },
+              {
+                "x": -1854.9,
+                "feet": 9,
+                "z": -5020
+              },
+              {
+                "x": -1854.9,
+                "feet": 10,
+                "z": -5021
+              },
+              {
+                "x": -1854.9,
+                "feet": 11,
+                "z": -5022
+              },
+              {
+                "x": -1855,
+                "feet": 11,
+                "z": -5023
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 163,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "254fd282205b59f31407ef6c71e8bb8a2e60de3924f0b73cd01ccd9035b943f6"
+        },
+        "ownerReview": {
+          "queueRevision": 1086,
+          "snapshotSha256": "e1e394a8694a5144aba7652775372e65e6731930b8c305aaa995c5a85607a684",
+          "archiveSha256": "b0a07000d33559a9de65236bd9ff2633c4f211d59ba6567ca5a5ecbb671decba",
+          "geometrySha256": "53cd21cf77904397e70989856354b63c1c52a04f4bed83e3e7d5d5dfdcf0b0c1",
+          "state": "pending-root-reservation",
+          "advanced": false,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "institutionRoad": {
+          "end": [
+            -1859,
+            7,
+            -5017
+          ],
+          "counts": {},
+          "course": [
+            [
+              -1855,
+              7,
+              -5017
+            ],
+            [
+              -1856,
+              7,
+              -5017
+            ],
+            [
+              -1857,
+              7,
+              -5017
+            ],
+            [
+              -1858,
+              7,
+              -5017
+            ],
+            [
+              -1859,
+              7,
+              -5017
+            ]
+          ],
+          "retainedStart": null
+        },
+        "pavedStageSha256": "254fd282205b59f31407ef6c71e8bb8a2e60de3924f0b73cd01ccd9035b943f6"
+      }
+    }
+  ],
+  "worldMilliseconds": 11494,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 26985
+}
