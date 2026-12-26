@@ -1,0 +1,4431 @@
+[
+  {
+    "id": "r4:guildhall:desert:large:01",
+    "version": "9093383b0cd5ec60738f3fe677050330934a653f99ed99e5aa212bb38eb64026",
+    "receiptSha256": "87a52193212417f8a9999719275b04b560ea61b04c207f7f273e2a0d5f81c3b3",
+    "state": "placement-held",
+    "review": {
+      "observation": {
+        "queueRevision": 1003,
+        "snapshotSha256": "9bb9311aeae17fb67d0b61d9c705e5a974054717b6be603d83441dd3322d8095",
+        "archiveSha256": "bf0386b9c25120d3a7e3e74ece53709f2d15136e579b5dc060e8b3a375b9ba6e",
+        "geometrySha256": "ed80299b2d062beb31c793e085e0fd3d3b0dfb31dd05646973716a34d2e672bb",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r4:civic-hall:desert:large:02",
+            "version": "08fe5fd19a154379db20d104e93e64ed72b12de2a82156a361f20df8922c1281",
+            "origin": [
+              -4301,
+              14,
+              -2703
+            ],
+            "turns": 0,
+            "pairSha256": "ec3634e27305f36888ebd599ef56570da325acfb92cdc3156fbe2eb0027cef1d",
+            "reason": "plot-road",
+            "at": [
+              -4271,
+              10,
+              -2706
+            ]
+          },
+          {
+            "owner": "r4:civic-hall:desert:large:02",
+            "version": "08fe5fd19a154379db20d104e93e64ed72b12de2a82156a361f20df8922c1281",
+            "origin": [
+              -4301,
+              14,
+              -2703
+            ],
+            "turns": 0,
+            "pairSha256": "ec3634e27305f36888ebd599ef56570da325acfb92cdc3156fbe2eb0027cef1d",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r4:civic-hall:desert:large:02"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "blockers": [
+        {
+          "owner": "r4:civic-hall:desert:large:02",
+          "version": "08fe5fd19a154379db20d104e93e64ed72b12de2a82156a361f20df8922c1281",
+          "origin": [
+            -4301,
+            14,
+            -2703
+          ],
+          "pairSha256": "ec3634e27305f36888ebd599ef56570da325acfb92cdc3156fbe2eb0027cef1d"
+        }
+      ],
+      "clear": false,
+      "grantsPlacementAuthority": false
+    },
+    "candidate": {
+      "owner": "r4:guildhall:desert:large:01",
+      "version": "9093383b0cd5ec60738f3fe677050330934a653f99ed99e5aa212bb38eb64026",
+      "seed": 1417612859,
+      "site": "civ:surface-v1:1417612859:-6:-4",
+      "origin": [
+        -4299,
+        14,
+        -2708
+      ],
+      "turns": 0,
+      "dimensions": [
+        59,
+        10,
+        49
+      ],
+      "road": [
+        [
+          -4272,
+          10,
+          -2710
+        ],
+        [
+          -4272,
+          10,
+          -2711
+        ],
+        [
+          -4272,
+          10,
+          -2712
+        ],
+        [
+          -4272,
+          11,
+          -2713
+        ],
+        [
+          -4272,
+          11,
+          -2714
+        ]
+      ],
+      "placementSha256": "be2e42aaa1051dfaf9643e57552bda031b785c4c515c52fb744b4572873fab55",
+      "pavingSha256": "d37b3237df574c9fc79e8f38002439b6cf76e1112eee7462dcae579a1d496e0b"
+    },
+    "contractSha256": "a7668c04c053450da926793a162ef06ba1e241970f90cb7af1f5fc77cd61a934",
+    "pairSha256": "c7de3c794b53e905986fe647e049b7bcc622f171bbbc4bd12af723f9787d2b33",
+    "queueRevision": 1003
+  },
+  {
+    "id": "r4:guildhall:enchanted-forest:medium:01",
+    "version": "172626777dd8e686bdfc47667e7b9a8866ad5c2385c22bc9c1e9a541350a9e36",
+    "receiptSha256": "491159fa8dca6c8be7aa75123e9843137cdd56c54c987cd93c32bb83c90a79a0",
+    "state": "placement-held",
+    "review": {
+      "observation": {
+        "queueRevision": 1003,
+        "snapshotSha256": "9bb9311aeae17fb67d0b61d9c705e5a974054717b6be603d83441dd3322d8095",
+        "archiveSha256": "bf0386b9c25120d3a7e3e74ece53709f2d15136e579b5dc060e8b3a375b9ba6e",
+        "geometrySha256": "295ef8a105c45c0126b484ce0d0604cb81c3f290105af14148656ab4ee923f53",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r4:guildhall:enchanted-forest:small:01",
+            "version": "9a6d51904003427bc7d253c0ee84d43c416f83f5e9c21e0175c5bdbfb06c0da8",
+            "origin": [
+              -1938,
+              9,
+              2689
+            ],
+            "turns": 0,
+            "pairSha256": "98a09b92f9217f803176878cff32224d4bed5b52a33b6d8aed1268f14cc579d6",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r4:civic-hall:enchanted-forest:small:01"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "blockers": [
+        {
+          "owner": "r4:guildhall:enchanted-forest:small:01",
+          "version": "9a6d51904003427bc7d253c0ee84d43c416f83f5e9c21e0175c5bdbfb06c0da8",
+          "origin": [
+            -1938,
+            9,
+            2689
+          ],
+          "pairSha256": "98a09b92f9217f803176878cff32224d4bed5b52a33b6d8aed1268f14cc579d6"
+        }
+      ],
+      "clear": false,
+      "grantsPlacementAuthority": false
+    },
+    "candidate": {
+      "owner": "r4:guildhall:enchanted-forest:medium:01",
+      "version": "172626777dd8e686bdfc47667e7b9a8866ad5c2385c22bc9c1e9a541350a9e36",
+      "seed": 167826651,
+      "site": "civ:surface-v1:167826651:-3:3",
+      "origin": [
+        -1956,
+        9,
+        2689
+      ],
+      "turns": 0,
+      "dimensions": [
+        40,
+        10,
+        34
+      ],
+      "road": [
+        [
+          -1945,
+          6,
+          2686
+        ],
+        [
+          -1946,
+          6,
+          2686
+        ],
+        [
+          -1947,
+          6,
+          2686
+        ]
+      ],
+      "placementSha256": "9f7b993fc0067ca34719f4c103b3875a381ec3b7412d3d8fbdb17d3effcdc6e3",
+      "pavingSha256": "9a245af9406fd03896c761e0a095d7a33f5e1b8a4310f1e9db5295ba4fa782e4"
+    },
+    "contractSha256": "969b3fb576d4a733e57c49b0d72def610df18fe002379228853c02513ae5817b",
+    "pairSha256": "1edf1d62deddddcbe6e19f910427be380b055ba6c5a277e4131f872bc6d41aa0",
+    "queueRevision": 1003
+  },
+  {
+    "id": "r4:guildhall:snow:large:01",
+    "version": "469dd4ad0a685dedc385cafe1745065535d52f9b29611aeda6a2402fc122e038",
+    "receiptSha256": "503b7393eddf98ce1cdbb05ec6ff7e60108f5c099c378eeba5e5c74e2c46f44c",
+    "state": "placement-held",
+    "review": {
+      "observation": {
+        "queueRevision": 1003,
+        "snapshotSha256": "9bb9311aeae17fb67d0b61d9c705e5a974054717b6be603d83441dd3322d8095",
+        "archiveSha256": "bf0386b9c25120d3a7e3e74ece53709f2d15136e579b5dc060e8b3a375b9ba6e",
+        "geometrySha256": "56c3fc235578a6c235a80080c535f0122205d95e8a90c9bf9f4dcff2eac7672f",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r1:inn:snow:large:003",
+            "version": "6fe9b5b76699ef6a99d51f480d2fb9cebc0235ed5e42049102b55f0bfa79be19",
+            "origin": [
+              1927,
+              8,
+              7251
+            ],
+            "turns": 3,
+            "pairSha256": "33bdbf2868016f0c96781f5342be00a588709d55b8d1615176b0c0820f2333b9",
+            "reason": "plot-road",
+            "at": [
+              1923,
+              9,
+              7275
+            ]
+          },
+          {
+            "owner": "r1:inn:snow:large:003",
+            "version": "6fe9b5b76699ef6a99d51f480d2fb9cebc0235ed5e42049102b55f0bfa79be19",
+            "origin": [
+              1927,
+              8,
+              7251
+            ],
+            "turns": 3,
+            "pairSha256": "33bdbf2868016f0c96781f5342be00a588709d55b8d1615176b0c0820f2333b9",
+            "reason": "plot-plot"
+          },
+          {
+            "owner": "r3:blacksmith:snow:small:1",
+            "version": "ad509fff5a7509c92ea4d39707a5cb59ce89f9adfe5fba9833427fc1da8a9bcc",
+            "origin": [
+              1900,
+              9,
+              7298
+            ],
+            "turns": 0,
+            "pairSha256": "cc0744c6433d86eab8b4481f81bb7245c18371ef54dd89555fd70ca4e1853baf",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r3:blacksmith:snow:small:1",
+          "r1:farm-barn:snow:large:004"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "blockers": [
+        {
+          "owner": "r3:blacksmith:snow:small:1",
+          "version": "ad509fff5a7509c92ea4d39707a5cb59ce89f9adfe5fba9833427fc1da8a9bcc",
+          "origin": [
+            1900,
+            9,
+            7298
+          ],
+          "pairSha256": "cc0744c6433d86eab8b4481f81bb7245c18371ef54dd89555fd70ca4e1853baf"
+        },
+        {
+          "owner": "r1:inn:snow:large:003",
+          "version": "6fe9b5b76699ef6a99d51f480d2fb9cebc0235ed5e42049102b55f0bfa79be19",
+          "origin": [
+            1927,
+            8,
+            7251
+          ],
+          "pairSha256": "33bdbf2868016f0c96781f5342be00a588709d55b8d1615176b0c0820f2333b9"
+        }
+      ],
+      "clear": false,
+      "grantsPlacementAuthority": false
+    },
+    "candidate": {
+      "owner": "r4:guildhall:snow:large:01",
+      "version": "469dd4ad0a685dedc385cafe1745065535d52f9b29611aeda6a2402fc122e038",
+      "seed": 27051,
+      "site": "civ:surface-v1:27051:2:9",
+      "origin": [
+        1899,
+        8,
+        7247
+      ],
+      "turns": 0,
+      "dimensions": [
+        60,
+        12,
+        53
+      ],
+      "road": [
+        [
+          1927,
+          6,
+          7245
+        ],
+        [
+          1926,
+          6,
+          7245
+        ]
+      ],
+      "placementSha256": "e7b5d852e0ebfce99aa66e19b4d1bf2ccbf3f3f24e2a98c1304e585ba45f3692",
+      "pavingSha256": "505b3954e1f60ed4deffc7178f9b628184bd72e8d299f6f74eb6d19cd716a0c3"
+    },
+    "contractSha256": "3c9606c5b0fb9271e4d3cc8e80863cdfb1ae3e79250cb3f36820358ea197ed54",
+    "pairSha256": "2e4a13a041c944a2245582083b15c7444797522547a86a20b2ff5c91fa347bcd",
+    "queueRevision": 1003
+  },
+  {
+    "id": "r4:guildhall:temperate:large:01",
+    "version": "eaeaba74352b196a2cedaae04dfada3325dccd0fcd27880f5c2a92ec9f4ed5e8",
+    "receiptSha256": "dc65029da13874ebe41169ea67e934f2d2cc798a59591348a6ca7c6ab3f446e0",
+    "state": "placement-held",
+    "review": {
+      "observation": {
+        "queueRevision": 1003,
+        "snapshotSha256": "9bb9311aeae17fb67d0b61d9c705e5a974054717b6be603d83441dd3322d8095",
+        "archiveSha256": "bf0386b9c25120d3a7e3e74ece53709f2d15136e579b5dc060e8b3a375b9ba6e",
+        "geometrySha256": "3a5047ae9cb6a6017c1fafbb90b51d5582933868b7884896a12412a6686bb7e0",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r4:schoolhouse:temperate:large:01",
+            "version": "f7782efb9a22bfcb5796df02b5a7c9fd800a9f7f0a67eada05b98a50e3992df6",
+            "origin": [
+              3286,
+              7,
+              -1220
+            ],
+            "turns": 0,
+            "pairSha256": "6f4c9726d660a64a6e33fac5bc050cd29e7179714338977929fa2a038d973f1c",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r4:schoolhouse:temperate:large:01"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "blockers": [
+        {
+          "owner": "r4:schoolhouse:temperate:large:01",
+          "version": "f7782efb9a22bfcb5796df02b5a7c9fd800a9f7f0a67eada05b98a50e3992df6",
+          "origin": [
+            3286,
+            7,
+            -1220
+          ],
+          "pairSha256": "6f4c9726d660a64a6e33fac5bc050cd29e7179714338977929fa2a038d973f1c"
+        }
+      ],
+      "clear": false,
+      "grantsPlacementAuthority": false
+    },
+    "candidate": {
+      "owner": "r4:guildhall:temperate:large:01",
+      "version": "eaeaba74352b196a2cedaae04dfada3325dccd0fcd27880f5c2a92ec9f4ed5e8",
+      "seed": 1775983142,
+      "site": "civ:surface-v1:1775983142:4:-2",
+      "origin": [
+        3288,
+        9,
+        -1191
+      ],
+      "turns": 0,
+      "dimensions": [
+        53,
+        10,
+        45
+      ],
+      "road": [
+        [
+          3311,
+          8,
+          -1193
+        ],
+        [
+          3311,
+          8,
+          -1194
+        ],
+        [
+          3311,
+          8,
+          -1195
+        ],
+        [
+          3311,
+          9,
+          -1196
+        ],
+        [
+          3311,
+          9,
+          -1197
+        ]
+      ],
+      "placementSha256": "5893635009a76b4a3419c9be7bb81431b05b4c94cda2548d999079e6d9ab8ba8",
+      "pavingSha256": "bb2a7a3fd9be05c361cd13af7bd2624e71c86eb606be4588fa2f30655044a8d7"
+    },
+    "contractSha256": "1753265605e02557663fd1bc9397eb2973a36703104768bda0f793dd0d2a7a3f",
+    "pairSha256": "8a6e7e6a3bf1b31e6896290aa56f5481a02d03cec337353af804e5ced451a28f",
+    "queueRevision": 1003
+  },
+  {
+    "id": "r2:bank:desert:medium:02",
+    "version": "6db9215c249b9afa97c5d0d3560948b50f8a7f864cc0adfd390dc9ef6fc395b6",
+    "receiptSha256": "9ec1ce7d15c30e8faf37560ea08b350e703eca8d6d41b453178f6c497bc662bd",
+    "state": "placement-held",
+    "review": {
+      "observation": {
+        "queueRevision": 1003,
+        "snapshotSha256": "9bb9311aeae17fb67d0b61d9c705e5a974054717b6be603d83441dd3322d8095",
+        "archiveSha256": "bf0386b9c25120d3a7e3e74ece53709f2d15136e579b5dc060e8b3a375b9ba6e",
+        "geometrySha256": "21f1766ef2f406a3c8cd2b3bb7fabe693f1c099fcc838cdee5785b244971584d",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r2:bank:desert:small:01",
+            "version": "ddc86b978739be49dcf5afc191ef807f571944aea49b7136734ecb61cdb1dd5a",
+            "origin": [
+              452,
+              14,
+              382
+            ],
+            "turns": 0,
+            "pairSha256": "d7218ef002506b66a45528d2b906d1384aee3d68a5d19a29ecd309b128ef0d06",
+            "reason": "plot-road",
+            "at": [
+              467,
+              12,
+              377
+            ]
+          },
+          {
+            "owner": "r2:bank:desert:small:01",
+            "version": "ddc86b978739be49dcf5afc191ef807f571944aea49b7136734ecb61cdb1dd5a",
+            "origin": [
+              452,
+              14,
+              382
+            ],
+            "turns": 0,
+            "pairSha256": "d7218ef002506b66a45528d2b906d1384aee3d68a5d19a29ecd309b128ef0d06",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r2:general-store:desert:small:02",
+          "r2:bookshop:desert:small:04"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "blockers": [
+        {
+          "owner": "r2:bank:desert:small:01",
+          "version": "ddc86b978739be49dcf5afc191ef807f571944aea49b7136734ecb61cdb1dd5a",
+          "origin": [
+            452,
+            14,
+            382
+          ],
+          "pairSha256": "d7218ef002506b66a45528d2b906d1384aee3d68a5d19a29ecd309b128ef0d06"
+        }
+      ],
+      "clear": false,
+      "grantsPlacementAuthority": false
+    },
+    "candidate": {
+      "owner": "r2:bank:desert:medium:02",
+      "version": "6db9215c249b9afa97c5d0d3560948b50f8a7f864cc0adfd390dc9ef6fc395b6",
+      "seed": 27193,
+      "site": "civ:surface-v1:27193:0:0",
+      "origin": [
+        452,
+        14,
+        363
+      ],
+      "turns": 0,
+      "dimensions": [
+        64,
+        10,
+        55
+      ],
+      "road": [
+        [
+          475,
+          10,
+          358
+        ],
+        [
+          475,
+          10,
+          357
+        ],
+        [
+          475,
+          9,
+          356
+        ],
+        [
+          475,
+          9,
+          355
+        ],
+        [
+          475,
+          9,
+          354
+        ]
+      ],
+      "placementSha256": "3c23256d2d0c2a2e3f56f64c8a5373558600792959c7e9ae4d2532268bbaa46b",
+      "pavingSha256": "e5025d1ee79e9348a18c8c4e4c001135a6aeae580f67ae3e4ef6eb7c9dd9a6ab"
+    },
+    "contractSha256": "bbb8ac1d8c75d7b0e0966acd108674fa9da8557474e1bd10de7159b83c64289e",
+    "pairSha256": "68ad86b114278d6c82dd0eaa6b6e45fd5466cbdc4cce29b550f225790348c16b",
+    "queueRevision": 1003
+  },
+  {
+    "id": "r4:guildhall:desert:large:02",
+    "version": "de0e47e29398fa540ae6a674041828c16889c871a1814c3769d38604ae00a992",
+    "receiptSha256": "3726faf6602d6f68cd66c635e22f19a2917e4a03a09422ec2da20224e39b321e",
+    "state": "placement-held",
+    "review": {
+      "observation": {
+        "queueRevision": 1003,
+        "snapshotSha256": "9bb9311aeae17fb67d0b61d9c705e5a974054717b6be603d83441dd3322d8095",
+        "archiveSha256": "bf0386b9c25120d3a7e3e74ece53709f2d15136e579b5dc060e8b3a375b9ba6e",
+        "geometrySha256": "cfd914b26fe113402818ecb684a2caf22412548d2e0d7181e58d3a8b9d85d27c",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r4:civic-hall:desert:large:02",
+            "version": "08fe5fd19a154379db20d104e93e64ed72b12de2a82156a361f20df8922c1281",
+            "origin": [
+              -4301,
+              14,
+              -2703
+            ],
+            "turns": 0,
+            "pairSha256": "ec3634e27305f36888ebd599ef56570da325acfb92cdc3156fbe2eb0027cef1d",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r4:civic-hall:desert:large:02"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "blockers": [
+        {
+          "owner": "r4:civic-hall:desert:large:02",
+          "version": "08fe5fd19a154379db20d104e93e64ed72b12de2a82156a361f20df8922c1281",
+          "origin": [
+            -4301,
+            14,
+            -2703
+          ],
+          "pairSha256": "ec3634e27305f36888ebd599ef56570da325acfb92cdc3156fbe2eb0027cef1d"
+        }
+      ],
+      "clear": false,
+      "grantsPlacementAuthority": false
+    },
+    "candidate": {
+      "owner": "r4:guildhall:desert:large:02",
+      "version": "de0e47e29398fa540ae6a674041828c16889c871a1814c3769d38604ae00a992",
+      "seed": 1417612859,
+      "site": "civ:surface-v1:1417612859:-6:-4",
+      "origin": [
+        -4324,
+        10,
+        -2704
+      ],
+      "turns": 0,
+      "dimensions": [
+        64,
+        12,
+        55
+      ],
+      "road": [
+        [
+          -4293,
+          8,
+          -2707
+        ],
+        [
+          -4293,
+          8,
+          -2708
+        ],
+        [
+          -4294,
+          8,
+          -2708
+        ]
+      ],
+      "placementSha256": "f38fb40907d98f7a46d7c838dba6a39375b82a47667ec86c8fdbb91202b3a696",
+      "pavingSha256": "03683029ff5178156a6e7cf83e4d73798924d644e0cfbaf062999098648245ce"
+    },
+    "contractSha256": "e3a9d0eafd9e603d541ff7e8dc5e8f2e6522caf6ea6cbf58a24d4874bcf6a9e7",
+    "pairSha256": "d043c5275a44f190391893a774cfa0307085c11a0ad410e1c8250d67bb5f21e1",
+    "queueRevision": 1003
+  },
+  {
+    "id": "r4:guildhall:mountain:large:01",
+    "version": "3be491bdc6a22869da9ecc760ebdc8b42d81f017723c2867a7f22fd9df73095f",
+    "receiptSha256": "e54d6e5821218c4f8bad1f29fe7a7f6ba5b2ef4a026d3c535ac18224fb569a71",
+    "state": "placement-held",
+    "review": {
+      "observation": {
+        "queueRevision": 1003,
+        "snapshotSha256": "9bb9311aeae17fb67d0b61d9c705e5a974054717b6be603d83441dd3322d8095",
+        "archiveSha256": "bf0386b9c25120d3a7e3e74ece53709f2d15136e579b5dc060e8b3a375b9ba6e",
+        "geometrySha256": "b2e932a5dfdb556f6e58814ddd6e5e3c1598f19c53dbf858ba41fad9e198fb00",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r4:civic-hall:mountain:large:02",
+            "version": "26f5530be0d13e3122c4e9f93da6a8e4f178146ada3ca733dc0d45495aec548d",
+            "origin": [
+              5665,
+              13,
+              -6464
+            ],
+            "turns": 0,
+            "pairSha256": "5a3e122e0e987aa7b9b7ad84f2481f9f28ebb68d21de0a7f475061aa080030d4",
+            "reason": "road-road",
+            "at": [
+              5691,
+              7,
+              -6470
+            ]
+          },
+          {
+            "owner": "r4:civic-hall:mountain:large:02",
+            "version": "26f5530be0d13e3122c4e9f93da6a8e4f178146ada3ca733dc0d45495aec548d",
+            "origin": [
+              5665,
+              13,
+              -6464
+            ],
+            "turns": 0,
+            "pairSha256": "5a3e122e0e987aa7b9b7ad84f2481f9f28ebb68d21de0a7f475061aa080030d4",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r1:farm-barn:mountain:large:001",
+          "r4:civic-hall:mountain:large:02"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "blockers": [
+        {
+          "owner": "r4:civic-hall:mountain:large:02",
+          "version": "26f5530be0d13e3122c4e9f93da6a8e4f178146ada3ca733dc0d45495aec548d",
+          "origin": [
+            5665,
+            13,
+            -6464
+          ],
+          "pairSha256": "5a3e122e0e987aa7b9b7ad84f2481f9f28ebb68d21de0a7f475061aa080030d4"
+        }
+      ],
+      "clear": false,
+      "grantsPlacementAuthority": false
+    },
+    "candidate": {
+      "owner": "r4:guildhall:mountain:large:01",
+      "version": "3be491bdc6a22869da9ecc760ebdc8b42d81f017723c2867a7f22fd9df73095f",
+      "seed": 167826651,
+      "site": "civ:surface-v1:167826651:7:-9",
+      "origin": [
+        5663,
+        13,
+        -6464
+      ],
+      "turns": 0,
+      "dimensions": [
+        59,
+        10,
+        49
+      ],
+      "road": [
+        [
+          5691,
+          7,
+          -6470
+        ],
+        [
+          5690,
+          7,
+          -6470
+        ],
+        [
+          5690,
+          7,
+          -6469
+        ],
+        [
+          5689,
+          7,
+          -6469
+        ],
+        [
+          5688,
+          7,
+          -6469
+        ]
+      ],
+      "placementSha256": "0083123b8cd2558e977a8144c6d2d083dc485bd384665815b5ace333cef2b547",
+      "pavingSha256": "d95d6627c5d4f00404b4eefb58199b0a81605b4f01d50933cda2d1cf06e1bdae"
+    },
+    "contractSha256": "5acd69f7da6ba722a364a5ae2add34b2746db9d05bb5ac6f6dcb0c4cfca7adde",
+    "pairSha256": "84ca582ce84bb31fff9184b30fabeafa737d8e1d96c4edbf5021549cfcb0da95",
+    "queueRevision": 1003
+  },
+  {
+    "id": "r4:guildhall:mountain:small:01",
+    "version": "1601703cdffc514da44572bfd8bcc325c6009642eaad47aeb6825010a6878e41",
+    "receiptSha256": "a3c6a31cd6eb6a06f5f5fba58d55562169c78a0f8350f9f254a3fd17a2f83bce",
+    "state": "placement-held",
+    "review": {
+      "observation": {
+        "queueRevision": 1003,
+        "snapshotSha256": "9bb9311aeae17fb67d0b61d9c705e5a974054717b6be603d83441dd3322d8095",
+        "archiveSha256": "bf0386b9c25120d3a7e3e74ece53709f2d15136e579b5dc060e8b3a375b9ba6e",
+        "geometrySha256": "bc4868d383184a95900557a26472a21523ce8c7a67df0519f4e07b77c14e0396",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r4:guildhall:mountain:small:02",
+            "version": "22535a00032bbccdfab2849c34f46293c942cdcdfb15f5478ea6686623895393",
+            "origin": [
+              7398,
+              16,
+              4970
+            ],
+            "turns": 0,
+            "pairSha256": "6112e890495efa1f819b1377ba2bffbd0fb1a2bc67e89080c584d99a7c1db588",
+            "reason": "plot-road",
+            "at": [
+              7415,
+              15,
+              4968
+            ]
+          },
+          {
+            "owner": "r4:guildhall:mountain:small:02",
+            "version": "22535a00032bbccdfab2849c34f46293c942cdcdfb15f5478ea6686623895393",
+            "origin": [
+              7398,
+              16,
+              4970
+            ],
+            "turns": 0,
+            "pairSha256": "6112e890495efa1f819b1377ba2bffbd0fb1a2bc67e89080c584d99a7c1db588",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r4:civic-hall:mountain:small:01"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "blockers": [
+        {
+          "owner": "r4:guildhall:mountain:small:02",
+          "version": "22535a00032bbccdfab2849c34f46293c942cdcdfb15f5478ea6686623895393",
+          "origin": [
+            7398,
+            16,
+            4970
+          ],
+          "pairSha256": "6112e890495efa1f819b1377ba2bffbd0fb1a2bc67e89080c584d99a7c1db588"
+        }
+      ],
+      "clear": false,
+      "grantsPlacementAuthority": false
+    },
+    "candidate": {
+      "owner": "r4:guildhall:mountain:small:01",
+      "version": "1601703cdffc514da44572bfd8bcc325c6009642eaad47aeb6825010a6878e41",
+      "seed": 167826651,
+      "site": "civ:surface-v1:167826651:9:6",
+      "origin": [
+        7390,
+        18,
+        4963
+      ],
+      "turns": 0,
+      "dimensions": [
+        31,
+        9,
+        28
+      ],
+      "road": [
+        [
+          7405,
+          14,
+          4958
+        ],
+        [
+          7405,
+          14,
+          4957
+        ],
+        [
+          7405,
+          14,
+          4956
+        ],
+        [
+          7405,
+          14,
+          4955
+        ],
+        [
+          7405,
+          14,
+          4954
+        ]
+      ],
+      "placementSha256": "925ee7c5dac7c2c2f0854934d55aa7ad1f8b630d858bb19411005de7ac775792",
+      "pavingSha256": "0042c0fee334f56fd8186ec9605cd80a86b348bd3b7438d6c3b06fe02df70cac"
+    },
+    "contractSha256": "705bd602a2430855eecff4b02d5b470f9969b60187fb815007b8e3ee5223fd0f",
+    "pairSha256": "b62146ccf1210552b7911929dd1ffc385ced8b90a29019aa989068fe13da6519",
+    "queueRevision": 1003
+  },
+  {
+    "id": "r4:guildhall:temperate:large:02",
+    "version": "738cfd92df024ca08732c18420410b670ce9d195126d3122930515fdb57dc342",
+    "receiptSha256": "5f16e6016ee31f380d81a371bea478ca293aa03b5e4ceb12e8f2af83ca2744b9",
+    "state": "placement-held",
+    "review": {
+      "observation": {
+        "queueRevision": 1003,
+        "snapshotSha256": "9bb9311aeae17fb67d0b61d9c705e5a974054717b6be603d83441dd3322d8095",
+        "archiveSha256": "bf0386b9c25120d3a7e3e74ece53709f2d15136e579b5dc060e8b3a375b9ba6e",
+        "geometrySha256": "126ed71b16819374591d3da6edae48bf8ebabb3cd7e832a05644e7f10e1378c6",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r4:schoolhouse:temperate:large:01",
+            "version": "f7782efb9a22bfcb5796df02b5a7c9fd800a9f7f0a67eada05b98a50e3992df6",
+            "origin": [
+              3286,
+              7,
+              -1220
+            ],
+            "turns": 0,
+            "pairSha256": "6f4c9726d660a64a6e33fac5bc050cd29e7179714338977929fa2a038d973f1c",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r4:schoolhouse:temperate:large:01"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "blockers": [
+        {
+          "owner": "r4:schoolhouse:temperate:large:01",
+          "version": "f7782efb9a22bfcb5796df02b5a7c9fd800a9f7f0a67eada05b98a50e3992df6",
+          "origin": [
+            3286,
+            7,
+            -1220
+          ],
+          "pairSha256": "6f4c9726d660a64a6e33fac5bc050cd29e7179714338977929fa2a038d973f1c"
+        }
+      ],
+      "clear": false,
+      "grantsPlacementAuthority": false
+    },
+    "candidate": {
+      "owner": "r4:guildhall:temperate:large:02",
+      "version": "738cfd92df024ca08732c18420410b670ce9d195126d3122930515fdb57dc342",
+      "seed": 1775983142,
+      "site": "civ:surface-v1:1775983142:4:-2",
+      "origin": [
+        3284,
+        7,
+        -1217
+      ],
+      "turns": 0,
+      "dimensions": [
+        68,
+        12,
+        58
+      ],
+      "road": [
+        [
+          3316,
+          5,
+          -1219
+        ],
+        [
+          3315,
+          5,
+          -1219
+        ],
+        [
+          3314,
+          5,
+          -1219
+        ]
+      ],
+      "placementSha256": "935ae40e504de469e02ce11bb6e71addacee270eb418078b94e181dc6284eb9d",
+      "pavingSha256": "cef5a807c18285a7aaf7377cc8428eedb35faf8868c21ad0c41a51a3340533a6"
+    },
+    "contractSha256": "ac0fcb2e5b9fa0598e8fbf39e8a114bab3ff1a3a8cdd4cb1e4c9f37392991560",
+    "pairSha256": "45429d98d877a6851bf90f488b2cc303feb5aa76b76a68114f6d05db689d8e4e",
+    "queueRevision": 1003
+  },
+  {
+    "id": "r4:guildhall:enchanted-forest:large:01",
+    "version": "1faf87b47c1acf5479672e224255b797e342d95060ffd085455692ae94f94d90",
+    "receiptSha256": "b750005daacf3efd9e55e3b5c851acfb6f5f7efd89537e876e5f5191725747a3",
+    "state": "placement-held",
+    "review": {
+      "observation": {
+        "queueRevision": 1003,
+        "snapshotSha256": "9bb9311aeae17fb67d0b61d9c705e5a974054717b6be603d83441dd3322d8095",
+        "archiveSha256": "bf0386b9c25120d3a7e3e74ece53709f2d15136e579b5dc060e8b3a375b9ba6e",
+        "geometrySha256": "8d9640353f771803b6125a44a8e21ad1be7038f0a9fa6d1a533624f2a82e0922",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r4:schoolhouse:enchanted-forest:large:01",
+            "version": "397541cb68708068eaa4555734b54edd9bf691b65d3d373e74b54931e3ba0a99",
+            "origin": [
+              834,
+              8,
+              -8136
+            ],
+            "turns": 0,
+            "pairSha256": "e18ea5dc08b1fa77f4e1d25ba40e09348981ca00217593f9bc9e0bd9c59b63c6",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r4:schoolhouse:enchanted-forest:large:01"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "blockers": [
+        {
+          "owner": "r4:schoolhouse:enchanted-forest:large:01",
+          "version": "397541cb68708068eaa4555734b54edd9bf691b65d3d373e74b54931e3ba0a99",
+          "origin": [
+            834,
+            8,
+            -8136
+          ],
+          "pairSha256": "e18ea5dc08b1fa77f4e1d25ba40e09348981ca00217593f9bc9e0bd9c59b63c6"
+        }
+      ],
+      "clear": false,
+      "grantsPlacementAuthority": false
+    },
+    "candidate": {
+      "owner": "r4:guildhall:enchanted-forest:large:01",
+      "version": "1faf87b47c1acf5479672e224255b797e342d95060ffd085455692ae94f94d90",
+      "seed": 167826651,
+      "site": "civ:surface-v1:167826651:1:-11",
+      "origin": [
+        833,
+        8,
+        -8133
+      ],
+      "turns": 0,
+      "dimensions": [
+        58,
+        10,
+        47
+      ],
+      "road": [
+        [
+          860,
+          7,
+          -8135
+        ],
+        [
+          859,
+          6,
+          -8135
+        ]
+      ],
+      "placementSha256": "44cdd437159c32ba84c909d0eea28904332a0708adf3aebe582c168422423f39",
+      "pavingSha256": "dc3c1e1260917b12eccd460a7e9c1be072af17ca64b8ea6e5872f251b54835ef"
+    },
+    "contractSha256": "762034f57f826590aa990343011700e4022aef560ef97b99d357db9f477ff913",
+    "pairSha256": "47bc368acba3db45b7eaabd91a96842fb715008b5f1c4e31b5f7da0a60a320a9",
+    "queueRevision": 1003
+  },
+  {
+    "id": "r4:guildhall:enchanted-forest:large:02",
+    "version": "243add2414588ca4240e6b1d543b41267c4e38ead018f70ed369bcf108867da1",
+    "receiptSha256": "0c439cec9d55205a10145b4dd8784491bbf1da023acd7584fb6984ada6bf47c3",
+    "state": "placement-held",
+    "review": {
+      "observation": {
+        "queueRevision": 1003,
+        "snapshotSha256": "9bb9311aeae17fb67d0b61d9c705e5a974054717b6be603d83441dd3322d8095",
+        "archiveSha256": "bf0386b9c25120d3a7e3e74ece53709f2d15136e579b5dc060e8b3a375b9ba6e",
+        "geometrySha256": "b317e4d737bdf7997f8a42027ef19f15e48a9b077b8f2d2fc96b2e6cbf6daa44",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r4:schoolhouse:enchanted-forest:large:01",
+            "version": "397541cb68708068eaa4555734b54edd9bf691b65d3d373e74b54931e3ba0a99",
+            "origin": [
+              834,
+              8,
+              -8136
+            ],
+            "turns": 0,
+            "pairSha256": "e18ea5dc08b1fa77f4e1d25ba40e09348981ca00217593f9bc9e0bd9c59b63c6",
+            "reason": "road-road",
+            "at": [
+              861,
+              6,
+              -8140
+            ]
+          },
+          {
+            "owner": "r4:schoolhouse:enchanted-forest:large:01",
+            "version": "397541cb68708068eaa4555734b54edd9bf691b65d3d373e74b54931e3ba0a99",
+            "origin": [
+              834,
+              8,
+              -8136
+            ],
+            "turns": 0,
+            "pairSha256": "e18ea5dc08b1fa77f4e1d25ba40e09348981ca00217593f9bc9e0bd9c59b63c6",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r4:schoolhouse:enchanted-forest:large:01"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "blockers": [
+        {
+          "owner": "r4:schoolhouse:enchanted-forest:large:01",
+          "version": "397541cb68708068eaa4555734b54edd9bf691b65d3d373e74b54931e3ba0a99",
+          "origin": [
+            834,
+            8,
+            -8136
+          ],
+          "pairSha256": "e18ea5dc08b1fa77f4e1d25ba40e09348981ca00217593f9bc9e0bd9c59b63c6"
+        }
+      ],
+      "clear": false,
+      "grantsPlacementAuthority": false
+    },
+    "candidate": {
+      "owner": "r4:guildhall:enchanted-forest:large:02",
+      "version": "243add2414588ca4240e6b1d543b41267c4e38ead018f70ed369bcf108867da1",
+      "seed": 167826651,
+      "site": "civ:surface-v1:167826651:1:-11",
+      "origin": [
+        830,
+        8,
+        -8138
+      ],
+      "turns": 0,
+      "dimensions": [
+        65,
+        12,
+        56
+      ],
+      "road": [
+        [
+          861,
+          6,
+          -8140
+        ],
+        [
+          860,
+          6,
+          -8140
+        ]
+      ],
+      "placementSha256": "21cd9566798273f210c31a25a265447157d87c0b51e7ea4adf661947a48f4161",
+      "pavingSha256": "3efd3a3f710a3b9229bb91d364993eb3368ecebab104b8efd2a6bf30fdf9fa0f"
+    },
+    "contractSha256": "8a586c54254f9b7babcd9ce5026997bf8381aec03133b0a1d401938ed9595f83",
+    "pairSha256": "631316a9ae505705eb1ff35042290f6ac1b7e49aab97e34f33b746096837d2e1",
+    "queueRevision": 1003
+  },
+  {
+    "id": "r4:guildhall:mountain:large:02",
+    "version": "2236b1a273c32c81d9100253d43fd7f93ba8e9bb6ddb1dcc2e9ec1eb7a3b1d20",
+    "receiptSha256": "623fe6e30b7da9418dbeaf1e124098746a3cccb800fad98b2e3fe14cea1f08a2",
+    "state": "placement-held",
+    "review": {
+      "observation": {
+        "queueRevision": 1003,
+        "snapshotSha256": "9bb9311aeae17fb67d0b61d9c705e5a974054717b6be603d83441dd3322d8095",
+        "archiveSha256": "bf0386b9c25120d3a7e3e74ece53709f2d15136e579b5dc060e8b3a375b9ba6e",
+        "geometrySha256": "4b8426dbe131a6cbf58113462f5a1aa5280e922f079e425e5fb928e874c81c9c",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r4:civic-hall:mountain:large:02",
+            "version": "26f5530be0d13e3122c4e9f93da6a8e4f178146ada3ca733dc0d45495aec548d",
+            "origin": [
+              5665,
+              13,
+              -6464
+            ],
+            "turns": 0,
+            "pairSha256": "5a3e122e0e987aa7b9b7ad84f2481f9f28ebb68d21de0a7f475061aa080030d4",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r1:farm-barn:mountain:large:001",
+          "r4:civic-hall:mountain:large:02"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "blockers": [
+        {
+          "owner": "r4:civic-hall:mountain:large:02",
+          "version": "26f5530be0d13e3122c4e9f93da6a8e4f178146ada3ca733dc0d45495aec548d",
+          "origin": [
+            5665,
+            13,
+            -6464
+          ],
+          "pairSha256": "5a3e122e0e987aa7b9b7ad84f2481f9f28ebb68d21de0a7f475061aa080030d4"
+        }
+      ],
+      "clear": false,
+      "grantsPlacementAuthority": false
+    },
+    "candidate": {
+      "owner": "r4:guildhall:mountain:large:02",
+      "version": "2236b1a273c32c81d9100253d43fd7f93ba8e9bb6ddb1dcc2e9ec1eb7a3b1d20",
+      "seed": 167826651,
+      "site": "civ:surface-v1:167826651:7:-9",
+      "origin": [
+        5662,
+        13,
+        -6447
+      ],
+      "turns": 0,
+      "dimensions": [
+        65,
+        12,
+        56
+      ],
+      "road": [
+        [
+          5694,
+          14,
+          -6450
+        ],
+        [
+          5694,
+          14,
+          -6451
+        ],
+        [
+          5693,
+          14,
+          -6451
+        ]
+      ],
+      "placementSha256": "33658a5616f88af17e23a4ffb3ac3aa93a4d180ace56651a3a220ad7d468eec0",
+      "pavingSha256": "69e70cc612a35ef7f13d88a94f3644741a20947fe15bd992ca9e82de5a4c4b38"
+    },
+    "contractSha256": "349afa53aa619d3bda05bade7aa3f58514ba354527b5e438f350a39c44c248f7",
+    "pairSha256": "92350c482cb935bc21592804a0ac46e12748167016d69a28b10a80f1378fef9c",
+    "queueRevision": 1003
+  },
+  {
+    "id": "r4:guildhall:snow:large:02",
+    "version": "3ddc8b06c01d0b0596f1299ac49d24960bfc75a53befbdc4ac465fa3b8ca64c9",
+    "receiptSha256": "fdb6642ef50d60bbed5521de98e5d7b52fd661dd1aa6df972b2095ac5fde39c1",
+    "state": "pending-root-reservation",
+    "review": {
+      "observation": {
+        "queueRevision": 1003,
+        "snapshotSha256": "9bb9311aeae17fb67d0b61d9c705e5a974054717b6be603d83441dd3322d8095",
+        "archiveSha256": "bf0386b9c25120d3a7e3e74ece53709f2d15136e579b5dc060e8b3a375b9ba6e",
+        "geometrySha256": "1d2228d19e5f54f828b36b684bccaec672104e8b1ef0e65d5dd94c56f56ecdf8",
+        "state": "pending-root-reservation",
+        "advanced": false,
+        "conflicts": [],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r4:schoolhouse:snow:large:01"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "blockers": [],
+      "clear": true,
+      "grantsPlacementAuthority": false
+    },
+    "candidate": {
+      "owner": "r4:guildhall:snow:large:02",
+      "version": "3ddc8b06c01d0b0596f1299ac49d24960bfc75a53befbdc4ac465fa3b8ca64c9",
+      "seed": 167826651,
+      "site": "civ:surface-v1:167826651:4:7",
+      "origin": [
+        3313,
+        8,
+        5766
+      ],
+      "turns": 0,
+      "dimensions": [
+        63,
+        12,
+        52
+      ],
+      "road": [
+        [
+          3343,
+          8,
+          5764
+        ],
+        [
+          3342,
+          8,
+          5764
+        ],
+        [
+          3341,
+          9,
+          5764
+        ]
+      ],
+      "placementSha256": "0c54de62f2fd4ef2160c2f1fb7efabe4225571e88ba2e9f0a4da70e809dfb149",
+      "pavingSha256": "e447e53fbde2c5e957a483426cf70665af6f2bdac4f26448da5ecc685fa23225"
+    },
+    "contractSha256": "e5b554fa6bfcb57faa502ab0408b8b49fd0bc7020575bede910767faa415b366",
+    "pairSha256": "c9042934ebfb3074a62afbdbdb87ecb93ea1d2240a4a5689eac040b412b9c7c5",
+    "queueRevision": 1003
+  },
+  {
+    "id": "r2:bank:desert:medium:01",
+    "version": "b8ed9d219242d7b677008c70d7b48140b77971430fa6b9ec1b2667e8e41d52b6",
+    "receiptSha256": "a5dea7a0410657164a9035cc8d5bfac1dfa52caf9761fcab4638f9cbbd967a73",
+    "state": "placement-held",
+    "review": {
+      "observation": {
+        "queueRevision": 1003,
+        "snapshotSha256": "9bb9311aeae17fb67d0b61d9c705e5a974054717b6be603d83441dd3322d8095",
+        "archiveSha256": "bf0386b9c25120d3a7e3e74ece53709f2d15136e579b5dc060e8b3a375b9ba6e",
+        "geometrySha256": "70278eedf3926156561b4c3b42253d4142c4a19cd9d8a3cdd9699ca75cf167f4",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r4:civic-hall:desert:small:02",
+            "version": "95b041c27e2220982372bf215ef2fa3e7c21d68927b78e7b5741145a22e3742f",
+            "origin": [
+              -13445,
+              13,
+              4979
+            ],
+            "turns": 0,
+            "pairSha256": "093824c8cc549bda0da86a7c154105a36a5da5ffe7f4fd4ebc740d8deb53c571",
+            "reason": "plot-road",
+            "at": [
+              -13429,
+              9,
+              4976
+            ]
+          },
+          {
+            "owner": "r4:civic-hall:desert:small:02",
+            "version": "95b041c27e2220982372bf215ef2fa3e7c21d68927b78e7b5741145a22e3742f",
+            "origin": [
+              -13445,
+              13,
+              4979
+            ],
+            "turns": 0,
+            "pairSha256": "093824c8cc549bda0da86a7c154105a36a5da5ffe7f4fd4ebc740d8deb53c571",
+            "reason": "plot-plot"
+          },
+          {
+            "owner": "r1:inn:desert:medium:001",
+            "version": "9b45481c31e121ba13760988946a24cd596f6d5b340e693f74edb3f2ca58de4c",
+            "origin": [
+              -13443,
+              11,
+              4980
+            ],
+            "turns": 0,
+            "pairSha256": "281b411610ed1de45034576017be485e98eaaa1439e944f4e6c31a688f41c8c4",
+            "reason": "plot-road",
+            "at": [
+              -13432,
+              10,
+              4977
+            ]
+          },
+          {
+            "owner": "r1:inn:desert:medium:001",
+            "version": "9b45481c31e121ba13760988946a24cd596f6d5b340e693f74edb3f2ca58de4c",
+            "origin": [
+              -13443,
+              11,
+              4980
+            ],
+            "turns": 0,
+            "pairSha256": "281b411610ed1de45034576017be485e98eaaa1439e944f4e6c31a688f41c8c4",
+            "reason": "plot-plot"
+          },
+          {
+            "owner": "r1:inn:desert:small:001",
+            "version": "da648ee251566013f274d118ad25dd599da339a12207e563362658dd958c47f6",
+            "origin": [
+              -13449,
+              11,
+              4978
+            ],
+            "turns": 0,
+            "pairSha256": "1dd352a3aa93ea07276dc0e18d888b47fa1a1947cfbf57e01bb05575cbd9777a",
+            "reason": "plot-road",
+            "at": [
+              -13433,
+              10,
+              4975
+            ]
+          },
+          {
+            "owner": "r1:inn:desert:small:001",
+            "version": "da648ee251566013f274d118ad25dd599da339a12207e563362658dd958c47f6",
+            "origin": [
+              -13449,
+              11,
+              4978
+            ],
+            "turns": 0,
+            "pairSha256": "1dd352a3aa93ea07276dc0e18d888b47fa1a1947cfbf57e01bb05575cbd9777a",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r4:civic-hall:desert:small:02",
+          "r1:inn:desert:medium:001",
+          "r1:inn:desert:small:001"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "blockers": [
+        {
+          "owner": "r4:civic-hall:desert:small:02",
+          "version": "95b041c27e2220982372bf215ef2fa3e7c21d68927b78e7b5741145a22e3742f",
+          "origin": [
+            -13445,
+            13,
+            4979
+          ],
+          "pairSha256": "093824c8cc549bda0da86a7c154105a36a5da5ffe7f4fd4ebc740d8deb53c571"
+        },
+        {
+          "owner": "r1:inn:desert:medium:001",
+          "version": "9b45481c31e121ba13760988946a24cd596f6d5b340e693f74edb3f2ca58de4c",
+          "origin": [
+            -13443,
+            11,
+            4980
+          ],
+          "pairSha256": "281b411610ed1de45034576017be485e98eaaa1439e944f4e6c31a688f41c8c4"
+        },
+        {
+          "owner": "r1:inn:desert:small:001",
+          "version": "da648ee251566013f274d118ad25dd599da339a12207e563362658dd958c47f6",
+          "origin": [
+            -13449,
+            11,
+            4978
+          ],
+          "pairSha256": "1dd352a3aa93ea07276dc0e18d888b47fa1a1947cfbf57e01bb05575cbd9777a"
+        }
+      ],
+      "clear": false,
+      "grantsPlacementAuthority": false
+    },
+    "candidate": {
+      "owner": "r2:bank:desert:medium:01",
+      "version": "b8ed9d219242d7b677008c70d7b48140b77971430fa6b9ec1b2667e8e41d52b6",
+      "seed": 2131249359,
+      "site": "civ:surface-v1:2131249359:-18:6",
+      "origin": [
+        -13474,
+        10,
+        4972
+      ],
+      "turns": 0,
+      "dimensions": [
+        60,
+        10,
+        55
+      ],
+      "road": [
+        [
+          -13465,
+          5,
+          4967
+        ],
+        [
+          -13466,
+          5,
+          4967
+        ],
+        [
+          -13467,
+          6,
+          4967
+        ],
+        [
+          -13468,
+          6,
+          4967
+        ]
+      ],
+      "placementSha256": "a33b6494b2e41dc53184c1c4ef1203100feef63e36963bdef981db0dd862ef92",
+      "pavingSha256": "2aee344f4041ab87d8db58993811698c365566b9d02a0c5c2f6a30d0d2b7885e"
+    },
+    "contractSha256": "2a9b9710c3f99d6d596550d42fe2a157f72d853d3cb8c9b08ee6f9f4118df990",
+    "pairSha256": "6ddab384f4edbd2bb2494c4ed8b04fa149cbb653bd3adecec703ee3ffbc1cf3d",
+    "queueRevision": 1003
+  },
+  {
+    "id": "r2:bank:mountain:medium:01",
+    "version": "b353c390bd007ccf333d40b8174a2955c8aa8f0978d011fe57bc3ff35116c839",
+    "receiptSha256": "89c3d93e13cde9fad1f36f2605b9e080c016d7f755b251637d3fa51f752ed970",
+    "state": "pending-root-reservation",
+    "review": {
+      "observation": {
+        "queueRevision": 1003,
+        "snapshotSha256": "9bb9311aeae17fb67d0b61d9c705e5a974054717b6be603d83441dd3322d8095",
+        "archiveSha256": "bf0386b9c25120d3a7e3e74ece53709f2d15136e579b5dc060e8b3a375b9ba6e",
+        "geometrySha256": "4d2335d5a40571f5d8c76bd62e4147a01bfd0434bfd53875ad11a7d6d838c8e1",
+        "state": "pending-root-reservation",
+        "advanced": false,
+        "conflicts": [],
+        "unresolved": [],
+        "existing": [],
+        "hints": [],
+        "grantsPlacementAuthority": false
+      },
+      "blockers": [],
+      "clear": true,
+      "grantsPlacementAuthority": false
+    },
+    "candidate": {
+      "owner": "r2:bank:mountain:medium:01",
+      "version": "b353c390bd007ccf333d40b8174a2955c8aa8f0978d011fe57bc3ff35116c839",
+      "seed": 167826651,
+      "site": "civ:surface-v1:167826651:-9:5",
+      "origin": [
+        -6721,
+        8,
+        4301
+      ],
+      "turns": 0,
+      "dimensions": [
+        65,
+        8,
+        61
+      ],
+      "road": [
+        [
+          -6691,
+          5,
+          4296
+        ],
+        [
+          -6691,
+          5,
+          4295
+        ],
+        [
+          -6691,
+          5,
+          4294
+        ],
+        [
+          -6691,
+          5,
+          4293
+        ],
+        [
+          -6692,
+          5,
+          4293
+        ],
+        [
+          -6693,
+          5,
+          4293
+        ],
+        [
+          -6694,
+          5,
+          4293
+        ],
+        [
+          -6695,
+          6,
+          4293
+        ],
+        [
+          -6695,
+          6,
+          4294
+        ],
+        [
+          -6695,
+          6,
+          4295
+        ],
+        [
+          -6695,
+          6,
+          4296
+        ]
+      ],
+      "placementSha256": "b7f00af84cb5325a34facadb05fdcdf0ad54ee593d2e1525d788a58810a440ee",
+      "pavingSha256": "89c2768985e737149dcb6c6780a2a05371404d344a0cf97d37b3fa5363d86aef"
+    },
+    "contractSha256": "c3b3aaf95cf1222c4e0a3840cf8846c000839183aba20be5d6ba457c46063c8b",
+    "pairSha256": "20f3128910762eda2cec2e7a97c0245f8c438bd484724b5c7494d82f7025389e",
+    "queueRevision": 1003
+  },
+  {
+    "id": "r2:bank:snow:medium:02",
+    "version": "a25b370549e598d3d83714cda2a91e67c2ed03c59911e800945b2ff7a5f8dff7",
+    "receiptSha256": "94359c4d36b2dd31e882c2ce33e22af93114d5a9061eaab60339d3c25938bd44",
+    "state": "placement-held",
+    "review": {
+      "observation": {
+        "queueRevision": 1003,
+        "snapshotSha256": "9bb9311aeae17fb67d0b61d9c705e5a974054717b6be603d83441dd3322d8095",
+        "archiveSha256": "bf0386b9c25120d3a7e3e74ece53709f2d15136e579b5dc060e8b3a375b9ba6e",
+        "geometrySha256": "74a76696ddd41f57e810f2233ecb486592cfba9886998111d80bbc121ab74def",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r4:schoolhouse:snow:small:02",
+            "version": "9b673919b476bc79a71cd90a73a317b7327bbb5cc8b5bc397e30edcc05bdae3e",
+            "origin": [
+              -5532,
+              10,
+              1380
+            ],
+            "turns": 0,
+            "pairSha256": "7fff9d05ef8c444dac0ff813f69c5dd1962855da7f531da8c34268f81438c80b",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r4:schoolhouse:snow:small:02"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "blockers": [
+        {
+          "owner": "r4:schoolhouse:snow:small:02",
+          "version": "9b673919b476bc79a71cd90a73a317b7327bbb5cc8b5bc397e30edcc05bdae3e",
+          "origin": [
+            -5532,
+            10,
+            1380
+          ],
+          "pairSha256": "7fff9d05ef8c444dac0ff813f69c5dd1962855da7f531da8c34268f81438c80b"
+        }
+      ],
+      "clear": false,
+      "grantsPlacementAuthority": false
+    },
+    "candidate": {
+      "owner": "r2:bank:snow:medium:02",
+      "version": "a25b370549e598d3d83714cda2a91e67c2ed03c59911e800945b2ff7a5f8dff7",
+      "seed": 1417612859,
+      "site": "civ:surface-v1:1417612859:-8:1",
+      "origin": [
+        -5518,
+        9,
+        1382
+      ],
+      "turns": 0,
+      "dimensions": [
+        61,
+        10,
+        52
+      ],
+      "road": [
+        [
+          -5505,
+          6,
+          1378
+        ],
+        [
+          -5506,
+          6,
+          1378
+        ],
+        [
+          -5507,
+          6,
+          1378
+        ]
+      ],
+      "placementSha256": "fb5418513b61121ee077882247fc8966a117ee4c8222594137a951656d3f208b",
+      "pavingSha256": "5ba24d720ecd1d3841a8c8fd5de64b7e52f9a9d5094aeadc66e555444df6fa40"
+    },
+    "contractSha256": "ff07356455cfd21ae2b861222a0bd888e4c2cc614a0a9cd1d002cd196034fc7f",
+    "pairSha256": "c70f2656942dd7da05151c3d74d703b5812aa107872c13c614089559b2751410",
+    "queueRevision": 1003
+  },
+  {
+    "id": "r2:bank:enchanted-forest:small:01",
+    "version": "46a0fae4562d7563b24ad505c4fed8578e9cf3f09adbb2f51d8c60b33d94471c",
+    "receiptSha256": "4be927eae093013f0ddbcb198e54fa8a65c7a3b4ee6ea3dad0d53ac8f4897a87",
+    "state": "placement-held",
+    "review": {
+      "observation": {
+        "queueRevision": 1003,
+        "snapshotSha256": "9bb9311aeae17fb67d0b61d9c705e5a974054717b6be603d83441dd3322d8095",
+        "archiveSha256": "bf0386b9c25120d3a7e3e74ece53709f2d15136e579b5dc060e8b3a375b9ba6e",
+        "geometrySha256": "37dcdefa5703d8895bc036481844cbee74646dbe974f4fa432fb0fc2f2140d35",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r1:inn:enchanted-forest:medium:005",
+            "version": "b7595a50c58a6a4dd08c01fc607208179491c940e3a25989a05ccf27842d6bc0",
+            "origin": [
+              -1196,
+              10,
+              1771
+            ],
+            "turns": 0,
+            "pairSha256": "9f63aceffcfa8ab64c983b22e5e5addae860067f6855bf3b76218d4eb913cacd",
+            "reason": "plot-road",
+            "at": [
+              -1165,
+              9,
+              1768
+            ]
+          },
+          {
+            "owner": "r1:inn:enchanted-forest:medium:005",
+            "version": "b7595a50c58a6a4dd08c01fc607208179491c940e3a25989a05ccf27842d6bc0",
+            "origin": [
+              -1196,
+              10,
+              1771
+            ],
+            "turns": 0,
+            "pairSha256": "9f63aceffcfa8ab64c983b22e5e5addae860067f6855bf3b76218d4eb913cacd",
+            "reason": "plot-plot"
+          },
+          {
+            "owner": "r3:gatehouse:enchanted-forest:small:1",
+            "version": "17049b054e307032349c88e7a715617c919778cdade5cd1aa62b60f8b08eff85",
+            "origin": [
+              -1201,
+              9,
+              1767
+            ],
+            "turns": 0,
+            "pairSha256": "f06f8e6560be0067c4a1b6171cd2846c21b8d00e0c60bff5b2ccdafaa49a8a44",
+            "reason": "plot-road",
+            "at": [
+              -1168,
+              7,
+              1761
+            ]
+          },
+          {
+            "owner": "r3:gatehouse:enchanted-forest:small:1",
+            "version": "17049b054e307032349c88e7a715617c919778cdade5cd1aa62b60f8b08eff85",
+            "origin": [
+              -1201,
+              9,
+              1767
+            ],
+            "turns": 0,
+            "pairSha256": "f06f8e6560be0067c4a1b6171cd2846c21b8d00e0c60bff5b2ccdafaa49a8a44",
+            "reason": "plot-plot"
+          },
+          {
+            "owner": "r4:guildhall:enchanted-forest:medium:03",
+            "version": "63749348a4565ca832fc35bb4fb53cb6f9cf27e142d82fd31a280d9b6cf8f520",
+            "origin": [
+              -1201,
+              9,
+              1756
+            ],
+            "turns": 0,
+            "pairSha256": "6cf68625aa4a9e7f559c5b71ad459d62c8df884bf47f344afc0218d99b4f056e",
+            "reason": "plot-plot"
+          },
+          {
+            "owner": "r4:healers-house:enchanted-forest:medium:01",
+            "version": "ef9d4e79e815498d403315a89b28dd82b1606d8c7e02730fbe803556c5be64bf",
+            "origin": [
+              -1170,
+              9,
+              1784
+            ],
+            "turns": 0,
+            "pairSha256": "5d2c8237593446e6fe3e6866e3d8b3fdc9ea9cee4b9fd58794f256aff68a53a1",
+            "reason": "plot-road",
+            "at": [
+              -1156,
+              7,
+              1780
+            ]
+          },
+          {
+            "owner": "r4:healers-house:enchanted-forest:medium:01",
+            "version": "ef9d4e79e815498d403315a89b28dd82b1606d8c7e02730fbe803556c5be64bf",
+            "origin": [
+              -1170,
+              9,
+              1784
+            ],
+            "turns": 0,
+            "pairSha256": "5d2c8237593446e6fe3e6866e3d8b3fdc9ea9cee4b9fd58794f256aff68a53a1",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r4:healers-house:enchanted-forest:medium:01",
+          "r1:inn:enchanted-forest:medium:003"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "blockers": [
+        {
+          "owner": "r4:healers-house:enchanted-forest:medium:01",
+          "version": "ef9d4e79e815498d403315a89b28dd82b1606d8c7e02730fbe803556c5be64bf",
+          "origin": [
+            -1170,
+            9,
+            1784
+          ],
+          "pairSha256": "5d2c8237593446e6fe3e6866e3d8b3fdc9ea9cee4b9fd58794f256aff68a53a1"
+        },
+        {
+          "owner": "r4:guildhall:enchanted-forest:medium:03",
+          "version": "63749348a4565ca832fc35bb4fb53cb6f9cf27e142d82fd31a280d9b6cf8f520",
+          "origin": [
+            -1201,
+            9,
+            1756
+          ],
+          "pairSha256": "6cf68625aa4a9e7f559c5b71ad459d62c8df884bf47f344afc0218d99b4f056e"
+        },
+        {
+          "owner": "r1:inn:enchanted-forest:medium:005",
+          "version": "b7595a50c58a6a4dd08c01fc607208179491c940e3a25989a05ccf27842d6bc0",
+          "origin": [
+            -1196,
+            10,
+            1771
+          ],
+          "pairSha256": "9f63aceffcfa8ab64c983b22e5e5addae860067f6855bf3b76218d4eb913cacd"
+        }
+      ],
+      "clear": false,
+      "grantsPlacementAuthority": false
+    },
+    "candidate": {
+      "owner": "r2:bank:enchanted-forest:small:01",
+      "version": "46a0fae4562d7563b24ad505c4fed8578e9cf3f09adbb2f51d8c60b33d94471c",
+      "seed": 2131249359,
+      "site": "civ:surface-v1:2131249359:-2:2",
+      "origin": [
+        -1189,
+        9,
+        1756
+      ],
+      "turns": 0,
+      "dimensions": [
+        49,
+        10,
+        46
+      ],
+      "road": [
+        [
+          -1170,
+          7,
+          1752
+        ],
+        [
+          -1171,
+          8,
+          1752
+        ],
+        [
+          -1172,
+          8,
+          1752
+        ]
+      ],
+      "placementSha256": "414e35106c20fac2f5edae4cfa534dd26772765acfc69e0e6f437da1f7436d3a",
+      "pavingSha256": "7b5282d8225078f9afc3983c6d56e2063912a5a5f77dd6ad4fcea67ec7928319"
+    },
+    "contractSha256": "ab99bba9f8ac4e8fe830372455a4d1795014f99e50e41efb9726e43842f8eb30",
+    "pairSha256": "700b6d3a06d12226e5bb5d44920a09a5e5055f550f5e0bbaf43ba0562cca4fc2",
+    "queueRevision": 1003
+  },
+  {
+    "id": "r2:bank:snow:small:02",
+    "version": "75da8c762e53ba0ae4a0af3bd65a9d80398473e1a088af6448f295052705580a",
+    "receiptSha256": "57a0e61039a634040a1eaa11984772f2c3ec4b4a80e395253499512681b3076e",
+    "state": "placement-held",
+    "review": {
+      "observation": {
+        "queueRevision": 1003,
+        "snapshotSha256": "9bb9311aeae17fb67d0b61d9c705e5a974054717b6be603d83441dd3322d8095",
+        "archiveSha256": "bf0386b9c25120d3a7e3e74ece53709f2d15136e579b5dc060e8b3a375b9ba6e",
+        "geometrySha256": "f05b80212f6c90fe53a931c8d3ab0999f13b7a7fc1af5c7c61344b6cd26196e8",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r4:schoolhouse:snow:small:02",
+            "version": "9b673919b476bc79a71cd90a73a317b7327bbb5cc8b5bc397e30edcc05bdae3e",
+            "origin": [
+              -5532,
+              10,
+              1380
+            ],
+            "turns": 0,
+            "pairSha256": "7fff9d05ef8c444dac0ff813f69c5dd1962855da7f531da8c34268f81438c80b",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r4:schoolhouse:snow:small:02"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "blockers": [
+        {
+          "owner": "r4:schoolhouse:snow:small:02",
+          "version": "9b673919b476bc79a71cd90a73a317b7327bbb5cc8b5bc397e30edcc05bdae3e",
+          "origin": [
+            -5532,
+            10,
+            1380
+          ],
+          "pairSha256": "7fff9d05ef8c444dac0ff813f69c5dd1962855da7f531da8c34268f81438c80b"
+        }
+      ],
+      "clear": false,
+      "grantsPlacementAuthority": false
+    },
+    "candidate": {
+      "owner": "r2:bank:snow:small:02",
+      "version": "75da8c762e53ba0ae4a0af3bd65a9d80398473e1a088af6448f295052705580a",
+      "seed": 1417612859,
+      "site": "civ:surface-v1:1417612859:-8:1",
+      "origin": [
+        -5508,
+        10,
+        1392
+      ],
+      "turns": 0,
+      "dimensions": [
+        48,
+        10,
+        42
+      ],
+      "road": [
+        [
+          -5490,
+          5,
+          1387
+        ],
+        [
+          -5491,
+          5,
+          1387
+        ],
+        [
+          -5492,
+          5,
+          1387
+        ]
+      ],
+      "placementSha256": "0695fb174922a25cdc80f2d2c377912bc5f82cd011610ada0aa703b90dbff9cf",
+      "pavingSha256": "98f893d95a4cfb414a4690e1986ff910b9b7bdafef922dfee3fc28011a13353d"
+    },
+    "contractSha256": "0f1eb9bf77352d4213cf7115893ae7d82ea25be057c31def440e27f477f80fa4",
+    "pairSha256": "f48dc9246a1003830e2a200efafb6d9641de41bcabe9672b31eba18c8a4dd9b7",
+    "queueRevision": 1003
+  },
+  {
+    "id": "r2:bank:temperate:large:01",
+    "version": "736f067e5c8d34006a15f38d22e51383156bc5b07ad17d019d609983bf8128bb",
+    "receiptSha256": "92c309cff22d56db868f5a9c83cb769050c1ac0b6f16e9cbb22a0d328e3bc852",
+    "state": "pending-root-reservation",
+    "review": {
+      "observation": {
+        "queueRevision": 1003,
+        "snapshotSha256": "9bb9311aeae17fb67d0b61d9c705e5a974054717b6be603d83441dd3322d8095",
+        "archiveSha256": "bf0386b9c25120d3a7e3e74ece53709f2d15136e579b5dc060e8b3a375b9ba6e",
+        "geometrySha256": "d115671365be0f4d0d7b86b3e7d3dd6402e19dd84d3573e361add7160efcc752",
+        "state": "pending-root-reservation",
+        "advanced": false,
+        "conflicts": [],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r4:healers-house:temperate:large:01",
+          "r4:healers-house:temperate:large:02",
+          "r4:library:temperate:medium:02",
+          "r4:library:temperate:large:01",
+          "r4:library:temperate:large:02"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "blockers": [],
+      "clear": true,
+      "grantsPlacementAuthority": false
+    },
+    "candidate": {
+      "owner": "r2:bank:temperate:large:01",
+      "version": "736f067e5c8d34006a15f38d22e51383156bc5b07ad17d019d609983bf8128bb",
+      "seed": 27051,
+      "site": "civ:surface-v1:27051:4:-3",
+      "origin": [
+        3121,
+        9,
+        -1968
+      ],
+      "turns": 0,
+      "dimensions": [
+        84,
+        10,
+        70
+      ],
+      "road": [
+        [
+          3160,
+          7,
+          -1973
+        ],
+        [
+          3160,
+          7,
+          -1974
+        ],
+        [
+          3160,
+          7,
+          -1975
+        ]
+      ],
+      "placementSha256": "8785a02283bae445f4582b370ae2fc0791d2e500cf1d76a928e13e70d0c6fd8d",
+      "pavingSha256": "27035d04f39a1abba18dc567ab355a7c5de3d6cdd4db36cd76ba8238499a8433"
+    },
+    "contractSha256": "2c7f31776ca9a7af1f7d0db6ea7e9b047e493991d5dd6454544eb041d27fae5e",
+    "pairSha256": "ccd058a54752808882ec2c852e5d0de2459cdcfb21bc4e271a20a061b5c00372",
+    "queueRevision": 1003
+  },
+  {
+    "id": "r2:bank:snow:medium:01",
+    "version": "3f5c2d64b74cf3ac27d514b668b5eb7bce456bff69a2fb9538e51c0b8d148e50",
+    "receiptSha256": "5bba774bbbf39da7f9e0eabe4b2e41172ffaf60496697b3e8b2d327b499dc953",
+    "state": "placement-held",
+    "review": {
+      "observation": {
+        "queueRevision": 1003,
+        "snapshotSha256": "9bb9311aeae17fb67d0b61d9c705e5a974054717b6be603d83441dd3322d8095",
+        "archiveSha256": "bf0386b9c25120d3a7e3e74ece53709f2d15136e579b5dc060e8b3a375b9ba6e",
+        "geometrySha256": "e4f07bb4a94e887aea23a9f08e45c368fb2ad2a752fd9cfbfc2a19af2a96ce1f",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r4:guildhall:snow:small:01",
+            "version": "b5654a8835c1175acc13dc6006a1ce21ffd03127bcd2efb89cf018f847fe2947",
+            "origin": [
+              3440,
+              9,
+              1905
+            ],
+            "turns": 0,
+            "pairSha256": "b65fa14ec9f44eb754864e5799ef3a07a97dd8ad3e6e59fbe56f4b30209d5c2e",
+            "reason": "plot-plot"
+          },
+          {
+            "owner": "r1:inn:snow:medium:001",
+            "version": "564a968532fd73569a45323b8f0e573663dfb6907c549ce44ad626ee4d017fec",
+            "origin": [
+              3448,
+              11,
+              1907
+            ],
+            "turns": 0,
+            "pairSha256": "99f91a4b48881169d9ee4e7fa8e658ab8a84c62494e6a4d5b9eebc1cea7c511c",
+            "reason": "plot-plot"
+          },
+          {
+            "owner": "r4:civic-hall:snow:medium:02",
+            "version": "c1fe928013bd0cd646e7578335852b859d07b0551a7b56d0aef66cd0f7ec19bb",
+            "origin": [
+              3437,
+              9,
+              1904
+            ],
+            "turns": 0,
+            "pairSha256": "c07dcc4dc54986c1a8f9a963a5db80ee38279d4a07c7094131b7baaa937739e6",
+            "reason": "plot-plot"
+          },
+          {
+            "owner": "r1:inn:snow:small:004",
+            "version": "8b4f5c373e8753f89a349472d76aa66ae9d80047af996da816861cf78c56477a",
+            "origin": [
+              3450,
+              11,
+              1907
+            ],
+            "turns": 0,
+            "pairSha256": "96d2ccd4b91ce0d58ee703ec6c95b50327796f4f06d7dd636277f9a48ac8b9f1",
+            "reason": "plot-plot"
+          },
+          {
+            "owner": "r4:healers-house:snow:medium:02",
+            "version": "df4116577de85d53d7a2f8f6137a7b0251c67001fa338e3052737b5ade8c7d34",
+            "origin": [
+              3437,
+              9,
+              1904
+            ],
+            "turns": 0,
+            "pairSha256": "777d5992b8961931081d90dd1924c1b9b21fd3499c9aaf09f5509b63ac81c444",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r4:civic-hall:snow:medium:02",
+          "r1:inn:snow:small:004",
+          "r1:inn:snow:medium:001",
+          "r4:healers-house:snow:medium:02"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "blockers": [
+        {
+          "owner": "r1:inn:snow:medium:001",
+          "version": "564a968532fd73569a45323b8f0e573663dfb6907c549ce44ad626ee4d017fec",
+          "origin": [
+            3448,
+            11,
+            1907
+          ],
+          "pairSha256": "99f91a4b48881169d9ee4e7fa8e658ab8a84c62494e6a4d5b9eebc1cea7c511c"
+        },
+        {
+          "owner": "r4:civic-hall:snow:medium:02",
+          "version": "c1fe928013bd0cd646e7578335852b859d07b0551a7b56d0aef66cd0f7ec19bb",
+          "origin": [
+            3437,
+            9,
+            1904
+          ],
+          "pairSha256": "c07dcc4dc54986c1a8f9a963a5db80ee38279d4a07c7094131b7baaa937739e6"
+        },
+        {
+          "owner": "r1:inn:snow:small:004",
+          "version": "8b4f5c373e8753f89a349472d76aa66ae9d80047af996da816861cf78c56477a",
+          "origin": [
+            3450,
+            11,
+            1907
+          ],
+          "pairSha256": "96d2ccd4b91ce0d58ee703ec6c95b50327796f4f06d7dd636277f9a48ac8b9f1"
+        },
+        {
+          "owner": "r4:guildhall:snow:small:01",
+          "version": "b5654a8835c1175acc13dc6006a1ce21ffd03127bcd2efb89cf018f847fe2947",
+          "origin": [
+            3440,
+            9,
+            1905
+          ],
+          "pairSha256": "b65fa14ec9f44eb754864e5799ef3a07a97dd8ad3e6e59fbe56f4b30209d5c2e"
+        },
+        {
+          "owner": "r4:healers-house:snow:medium:02",
+          "version": "df4116577de85d53d7a2f8f6137a7b0251c67001fa338e3052737b5ade8c7d34",
+          "origin": [
+            3437,
+            9,
+            1904
+          ],
+          "pairSha256": "777d5992b8961931081d90dd1924c1b9b21fd3499c9aaf09f5509b63ac81c444"
+        }
+      ],
+      "clear": false,
+      "grantsPlacementAuthority": false
+    },
+    "candidate": {
+      "owner": "r2:bank:snow:medium:01",
+      "version": "3f5c2d64b74cf3ac27d514b668b5eb7bce456bff69a2fb9538e51c0b8d148e50",
+      "seed": 167826651,
+      "site": "civ:surface-v1:167826651:4:2",
+      "origin": [
+        3430,
+        9,
+        1906
+      ],
+      "turns": 0,
+      "dimensions": [
+        21,
+        14,
+        20
+      ],
+      "road": [
+        [
+          3439,
+          9,
+          1901
+        ],
+        [
+          3438,
+          9,
+          1901
+        ],
+        [
+          3437,
+          9,
+          1901
+        ]
+      ],
+      "placementSha256": "bcde1a1578b26da547ea5f9b9f1c203d577dfefe5dfd365ebf48562623dda1ba",
+      "pavingSha256": "fab397fe5090ae77a4225b6e3a687f89e27a6bc2400789a7c9687113dcd53792"
+    },
+    "contractSha256": "df250683208bbf693d87c35dc4b175e39e7e6ee2135553e3c98a0a43f8a7a35b",
+    "pairSha256": "4ae49c0172294f7e8d46638b744c78994d7d55806ec886afd2f68e6d0125f0a0",
+    "queueRevision": 1003
+  },
+  {
+    "id": "r2:bank:mountain:small:01",
+    "version": "ab6d12d42568a9660aa843436072399d96fbf0e68a74d286703d5a073807635e",
+    "receiptSha256": "eef7b7326d7737c53b5bc2b64c4d85e9abf4f3ee93fecfe63e5e4ee23c406c5a",
+    "state": "placement-held",
+    "review": {
+      "observation": {
+        "queueRevision": 1003,
+        "snapshotSha256": "9bb9311aeae17fb67d0b61d9c705e5a974054717b6be603d83441dd3322d8095",
+        "archiveSha256": "bf0386b9c25120d3a7e3e74ece53709f2d15136e579b5dc060e8b3a375b9ba6e",
+        "geometrySha256": "9e7cc9358f6fae078ca448067eee6eb1c3fc7268e039b86e0c2122ff4c0f9643",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r4:guildhall:mountain:small:02",
+            "version": "22535a00032bbccdfab2849c34f46293c942cdcdfb15f5478ea6686623895393",
+            "origin": [
+              7398,
+              16,
+              4970
+            ],
+            "turns": 0,
+            "pairSha256": "6112e890495efa1f819b1377ba2bffbd0fb1a2bc67e89080c584d99a7c1db588",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r4:civic-hall:mountain:small:01"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "blockers": [
+        {
+          "owner": "r4:guildhall:mountain:small:02",
+          "version": "22535a00032bbccdfab2849c34f46293c942cdcdfb15f5478ea6686623895393",
+          "origin": [
+            7398,
+            16,
+            4970
+          ],
+          "pairSha256": "6112e890495efa1f819b1377ba2bffbd0fb1a2bc67e89080c584d99a7c1db588"
+        }
+      ],
+      "clear": false,
+      "grantsPlacementAuthority": false
+    },
+    "candidate": {
+      "owner": "r2:bank:mountain:small:01",
+      "version": "ab6d12d42568a9660aa843436072399d96fbf0e68a74d286703d5a073807635e",
+      "seed": 167826651,
+      "site": "civ:surface-v1:167826651:9:6",
+      "origin": [
+        7398,
+        18,
+        4972
+      ],
+      "turns": 0,
+      "dimensions": [
+        18,
+        13,
+        18
+      ],
+      "road": [
+        [
+          7407,
+          15,
+          4966
+        ],
+        [
+          7407,
+          15,
+          4965
+        ],
+        [
+          7407,
+          15,
+          4964
+        ],
+        [
+          7407,
+          15,
+          4963
+        ],
+        [
+          7407,
+          15,
+          4962
+        ]
+      ],
+      "placementSha256": "23fa18f10edb90ee56f54a7f68d7e2844b22946a12e044921d3ef011344bc43a",
+      "pavingSha256": "dd7e6a865c518a9d5bcda1a9073ede56ba07f7f1effd4bdaf4924130727b12e0"
+    },
+    "contractSha256": "3c90ff176fde26640fae9c4d3f022d4a1c5884ce7d850c861554d4ac7ca663a1",
+    "pairSha256": "ff4a6538ec56d2f58537a9e422406116cead63ff38f975800c1fecda6e50bffb",
+    "queueRevision": 1003
+  },
+  {
+    "id": "r2:bank:temperate:medium:01",
+    "version": "e2f40bac38ab139a9f2b8535accd6e7b259536b91b677e5c95d508b2c33e606e",
+    "receiptSha256": "af734dfd3fc04d5278e3e4374713baac3e973a24eccb1a1cf9cc1379e98c552e",
+    "state": "placement-held",
+    "review": {
+      "observation": {
+        "queueRevision": 1003,
+        "snapshotSha256": "9bb9311aeae17fb67d0b61d9c705e5a974054717b6be603d83441dd3322d8095",
+        "archiveSha256": "bf0386b9c25120d3a7e3e74ece53709f2d15136e579b5dc060e8b3a375b9ba6e",
+        "geometrySha256": "9563081811f44ad3b89b8d4076dff0d46becdd9eb62ae93945ceb61d21a13757",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r4:guildhall:temperate:small:02",
+            "version": "c67cd028069ab78dec0cf4d4932ddd6254e8cd9335d978d9879e1f5080bf02de",
+            "origin": [
+              -13477,
+              8,
+              -1929
+            ],
+            "turns": 0,
+            "pairSha256": "613656ab42d45fee8b1f571403f60b560ff8087af155eff71f05b5ba762a731d",
+            "reason": "plot-plot"
+          },
+          {
+            "owner": "r4:civic-hall:temperate:small:02",
+            "version": "baf41ba77eb9c244ea21f6297c3245a4f493b82fd4cd61cf3b7b7201df529530",
+            "origin": [
+              -13473,
+              8,
+              -1935
+            ],
+            "turns": 0,
+            "pairSha256": "12781c28e97314ab59545f405f1b0f2b94176b1a5933440125a75129561783da",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r4:civic-hall:temperate:small:02"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "blockers": [
+        {
+          "owner": "r4:civic-hall:temperate:small:02",
+          "version": "baf41ba77eb9c244ea21f6297c3245a4f493b82fd4cd61cf3b7b7201df529530",
+          "origin": [
+            -13473,
+            8,
+            -1935
+          ],
+          "pairSha256": "12781c28e97314ab59545f405f1b0f2b94176b1a5933440125a75129561783da"
+        },
+        {
+          "owner": "r4:guildhall:temperate:small:02",
+          "version": "c67cd028069ab78dec0cf4d4932ddd6254e8cd9335d978d9879e1f5080bf02de",
+          "origin": [
+            -13477,
+            8,
+            -1929
+          ],
+          "pairSha256": "613656ab42d45fee8b1f571403f60b560ff8087af155eff71f05b5ba762a731d"
+        }
+      ],
+      "clear": false,
+      "grantsPlacementAuthority": false
+    },
+    "candidate": {
+      "owner": "r2:bank:temperate:medium:01",
+      "version": "e2f40bac38ab139a9f2b8535accd6e7b259536b91b677e5c95d508b2c33e606e",
+      "seed": 1775983142,
+      "site": "civ:surface-v1:1775983142:-18:-3",
+      "origin": [
+        -13448,
+        7,
+        -1927
+      ],
+      "turns": 0,
+      "dimensions": [
+        22,
+        14,
+        20
+      ],
+      "road": [
+        [
+          -13437,
+          6,
+          -1933
+        ],
+        [
+          -13437,
+          6,
+          -1934
+        ],
+        [
+          -13437,
+          6,
+          -1935
+        ],
+        [
+          -13437,
+          6,
+          -1936
+        ],
+        [
+          -13437,
+          7,
+          -1937
+        ]
+      ],
+      "placementSha256": "2757b9fa1b82f54de80f0aefcbb70a55647118e75476c6078959b8e19ba4af78",
+      "pavingSha256": "1bfd4f1bca80fcdadb976554e2a3d45410a2cab0ff72ce79a83ac16859879240"
+    },
+    "contractSha256": "48512a48e432ea09f6eaab0c515092cb9557db10bac4b626c5fe4a4e7475fc52",
+    "pairSha256": "07db7064135e82c73e2b771ba5afe08921db92142a906154d0c048db2a8e7fc0",
+    "queueRevision": 1003
+  },
+  {
+    "id": "r2:bank:snow:large:02",
+    "version": "5e46ac1caae06bcdb5af0ea57eb9ef15084b46a5b18a6e6fb4ea882fb168bb2d",
+    "receiptSha256": "569931d3541eb448c345762eef9d799708b6c9f349d2ad2eb1467fec6c7e67e3",
+    "state": "placement-held",
+    "review": {
+      "observation": {
+        "queueRevision": 1003,
+        "snapshotSha256": "9bb9311aeae17fb67d0b61d9c705e5a974054717b6be603d83441dd3322d8095",
+        "archiveSha256": "bf0386b9c25120d3a7e3e74ece53709f2d15136e579b5dc060e8b3a375b9ba6e",
+        "geometrySha256": "c67ad8ef9889ea8c1c63a7c7fe1e3b991c5bfeca7362aa13019c9fbfba346afa",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r3:watchtower:snow:large:1",
+            "version": "7451a2f5f4b827dce39c9e4cc2b1e5d50cde97fdeff1f7a63e8295548cffa5a5",
+            "origin": [
+              7415,
+              12,
+              -2711
+            ],
+            "turns": 0,
+            "pairSha256": "b5fe89c1f3877e609959a2069fe1f303f110cf46f5267aff11936077dc7f60f6",
+            "reason": "plot-road",
+            "at": [
+              7427,
+              9,
+              -2677
+            ]
+          },
+          {
+            "owner": "r3:watchtower:snow:large:1",
+            "version": "7451a2f5f4b827dce39c9e4cc2b1e5d50cde97fdeff1f7a63e8295548cffa5a5",
+            "origin": [
+              7415,
+              12,
+              -2711
+            ],
+            "turns": 0,
+            "pairSha256": "b5fe89c1f3877e609959a2069fe1f303f110cf46f5267aff11936077dc7f60f6",
+            "reason": "plot-plot"
+          },
+          {
+            "owner": "r3:watchtower:snow:small:1",
+            "version": "16aa45cfd6cc9350bc40826f70c9907d072d25edbca2ac2bbceb2b8d94a6c3f6",
+            "origin": [
+              7414,
+              12,
+              -2688
+            ],
+            "turns": 0,
+            "pairSha256": "14a1918757dffd9757a1ab3067d481fceb49564b393f680dc46b42728acb4566",
+            "reason": "plot-road",
+            "at": [
+              7422,
+              8,
+              -2662
+            ]
+          },
+          {
+            "owner": "r3:watchtower:snow:small:1",
+            "version": "16aa45cfd6cc9350bc40826f70c9907d072d25edbca2ac2bbceb2b8d94a6c3f6",
+            "origin": [
+              7414,
+              12,
+              -2688
+            ],
+            "turns": 0,
+            "pairSha256": "14a1918757dffd9757a1ab3067d481fceb49564b393f680dc46b42728acb4566",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r3:watchtower:snow:small:1",
+          "r1:bathhouse:snow:large:001",
+          "r3:watchtower:snow:large:1"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "blockers": [
+        {
+          "owner": "r3:watchtower:snow:small:1",
+          "version": "16aa45cfd6cc9350bc40826f70c9907d072d25edbca2ac2bbceb2b8d94a6c3f6",
+          "origin": [
+            7414,
+            12,
+            -2688
+          ],
+          "pairSha256": "14a1918757dffd9757a1ab3067d481fceb49564b393f680dc46b42728acb4566"
+        },
+        {
+          "owner": "r3:watchtower:snow:large:1",
+          "version": "7451a2f5f4b827dce39c9e4cc2b1e5d50cde97fdeff1f7a63e8295548cffa5a5",
+          "origin": [
+            7415,
+            12,
+            -2711
+          ],
+          "pairSha256": "b5fe89c1f3877e609959a2069fe1f303f110cf46f5267aff11936077dc7f60f6"
+        }
+      ],
+      "clear": false,
+      "grantsPlacementAuthority": false
+    },
+    "candidate": {
+      "owner": "r2:bank:snow:large:02",
+      "version": "5e46ac1caae06bcdb5af0ea57eb9ef15084b46a5b18a6e6fb4ea882fb168bb2d",
+      "seed": 2131249359,
+      "site": "civ:surface-v1:2131249359:9:-4",
+      "origin": [
+        7407,
+        10,
+        -2689
+      ],
+      "turns": 0,
+      "dimensions": [
+        33,
+        20,
+        30
+      ],
+      "road": [
+        [
+          7423,
+          9,
+          -2695
+        ],
+        [
+          7423,
+          9,
+          -2696
+        ],
+        [
+          7423,
+          9,
+          -2697
+        ]
+      ],
+      "placementSha256": "474b6a87cdd2c1a301f136bee779ed749d2e8ec9f57bab96d548f1c4790a3c30",
+      "pavingSha256": "b20dbef2749f4a318ff3a923dd426e5dd329d0924f5d577dd1dc0a70249b50eb"
+    },
+    "contractSha256": "b68b5fc97ed33012781093c1c3a13f7b73792cd6c42d89d93354020ecf2625af",
+    "pairSha256": "f2daf84756e38fb504965b570778e5945f35a6f42cd6cb119e36d11b5ea4749f",
+    "queueRevision": 1003
+  },
+  {
+    "id": "r2:bank:temperate:large:03",
+    "version": "c91165683e31c277071efa44250271ac1d53cad861e5d09833386cacb741c6fb",
+    "receiptSha256": "84f061683b58a1da8dc4098ef8089fcfa21e2f6e3b89b74d73d7549eaab28a9c",
+    "state": "placement-held",
+    "review": {
+      "observation": {
+        "queueRevision": 1003,
+        "snapshotSha256": "9bb9311aeae17fb67d0b61d9c705e5a974054717b6be603d83441dd3322d8095",
+        "archiveSha256": "bf0386b9c25120d3a7e3e74ece53709f2d15136e579b5dc060e8b3a375b9ba6e",
+        "geometrySha256": "f29e641cbfb8ac8908b75196a1b4fc6ad2e5d0f1e21ef92edd50904d20d1825a",
+        "state": "pending-root-reservation",
+        "advanced": false,
+        "conflicts": [],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r4:healers-house:temperate:large:01",
+          "r4:healers-house:temperate:large:02",
+          "r4:library:temperate:medium:02",
+          "r4:library:temperate:large:01",
+          "r4:library:temperate:large:02"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "blockers": [
+        {
+          "owner": "r2:bank:temperate:large:01",
+          "version": "736f067e5c8d34006a15f38d22e51383156bc5b07ad17d019d609983bf8128bb",
+          "origin": [
+            3121,
+            9,
+            -1968
+          ]
+        }
+      ],
+      "clear": false,
+      "grantsPlacementAuthority": false
+    },
+    "candidate": {
+      "owner": "r2:bank:temperate:large:03",
+      "version": "c91165683e31c277071efa44250271ac1d53cad861e5d09833386cacb741c6fb",
+      "seed": 27051,
+      "site": "civ:surface-v1:27051:4:-3",
+      "origin": [
+        3130,
+        8,
+        -1959
+      ],
+      "turns": 0,
+      "dimensions": [
+        39,
+        21,
+        36
+      ],
+      "road": [
+        [
+          3149,
+          8,
+          -1965
+        ],
+        [
+          3149,
+          8,
+          -1966
+        ],
+        [
+          3149,
+          8,
+          -1967
+        ]
+      ],
+      "placementSha256": "3b836defb9145cf932d0d47b26ee4d14437efb419ba23322019b4a3759cb7210",
+      "pavingSha256": "4db51fd7d323687d76c7bc212990972fdd3ee448ab9b4c1f088f580e02a785e3"
+    },
+    "contractSha256": "a25989dc555f587451af14744b101c6d95414c27a7a02f69a16297ea6f02eea6",
+    "pairSha256": "2b9254d6d2cbd24e45bed05c16eea275632cb4a899a1f9adcc05192eba775d60",
+    "queueRevision": 1003
+  },
+  {
+    "id": "r2:bank:snow:small:01",
+    "version": "ac15ad8140d1a00c17e373689c0d2b45605201652294688b89fe69182b204b9e",
+    "receiptSha256": "e038f6f1c9afda47f81297a80329723654e0847e75606be3f1710ebd48c25acb",
+    "state": "placement-held",
+    "review": {
+      "observation": {
+        "queueRevision": 1003,
+        "snapshotSha256": "9bb9311aeae17fb67d0b61d9c705e5a974054717b6be603d83441dd3322d8095",
+        "archiveSha256": "bf0386b9c25120d3a7e3e74ece53709f2d15136e579b5dc060e8b3a375b9ba6e",
+        "geometrySha256": "c96c3898fcbccf9e76736911b8f268836c3cc0b2854a408bc7adafadc1e162b6",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r4:schoolhouse:snow:small:02",
+            "version": "9b673919b476bc79a71cd90a73a317b7327bbb5cc8b5bc397e30edcc05bdae3e",
+            "origin": [
+              -5532,
+              10,
+              1380
+            ],
+            "turns": 0,
+            "pairSha256": "7fff9d05ef8c444dac0ff813f69c5dd1962855da7f531da8c34268f81438c80b",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r4:schoolhouse:snow:small:02"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "blockers": [
+        {
+          "owner": "r4:schoolhouse:snow:small:02",
+          "version": "9b673919b476bc79a71cd90a73a317b7327bbb5cc8b5bc397e30edcc05bdae3e",
+          "origin": [
+            -5532,
+            10,
+            1380
+          ],
+          "pairSha256": "7fff9d05ef8c444dac0ff813f69c5dd1962855da7f531da8c34268f81438c80b"
+        }
+      ],
+      "clear": false,
+      "grantsPlacementAuthority": false
+    },
+    "candidate": {
+      "owner": "r2:bank:snow:small:01",
+      "version": "ac15ad8140d1a00c17e373689c0d2b45605201652294688b89fe69182b204b9e",
+      "seed": 1417612859,
+      "site": "civ:surface-v1:1417612859:-8:1",
+      "origin": [
+        -5486,
+        7,
+        1380
+      ],
+      "turns": 0,
+      "dimensions": [
+        28,
+        17,
+        37
+      ],
+      "road": [
+        [
+          -5473,
+          9,
+          1375
+        ],
+        [
+          -5474,
+          9,
+          1375
+        ],
+        [
+          -5475,
+          9,
+          1375
+        ]
+      ],
+      "placementSha256": "de0020aebd1c8c0a6e75fc6828eaf2251679b1070bced4015425db42d961a7dd",
+      "pavingSha256": "d5b571f382783683b102e5f2bbdcfd0052d1172a8e9d7e24ebdb08e0e04d5ba9"
+    },
+    "contractSha256": "2eed6e92989f5e2119b4820b13537f8d0c33967533b8bee58d7a7f9c59c5a3e3",
+    "pairSha256": "a59583384a63bbce26090ecc4f588a29b8aef3da29a88b21ac73282b144911e5",
+    "queueRevision": 1003
+  },
+  {
+    "id": "r2:bank:enchanted-forest:large:02",
+    "version": "9a72413639728b5491b1a42e30f0bf1b9ecc668907da4b0cf74b59c4b4ed6d65",
+    "receiptSha256": "c378daa568784ed310af97c14a328bc00515df1288b5a44c6a1858bdc6c9bc38",
+    "state": "pending-root-reservation",
+    "review": {
+      "observation": {
+        "queueRevision": 1003,
+        "snapshotSha256": "9bb9311aeae17fb67d0b61d9c705e5a974054717b6be603d83441dd3322d8095",
+        "archiveSha256": "bf0386b9c25120d3a7e3e74ece53709f2d15136e579b5dc060e8b3a375b9ba6e",
+        "geometrySha256": "122a8069b0cab345f49a65947b0a7c9678ed02246ec668d64da1d49c158599bf",
+        "state": "pending-root-reservation",
+        "advanced": false,
+        "conflicts": [],
+        "unresolved": [],
+        "existing": [],
+        "hints": [],
+        "grantsPlacementAuthority": false
+      },
+      "blockers": [],
+      "clear": true,
+      "grantsPlacementAuthority": false
+    },
+    "candidate": {
+      "owner": "r2:bank:enchanted-forest:large:02",
+      "version": "9a72413639728b5491b1a42e30f0bf1b9ecc668907da4b0cf74b59c4b4ed6d65",
+      "seed": 167826651,
+      "site": "civ:surface-v1:167826651:33:-23",
+      "origin": [
+        25796,
+        7,
+        -17363
+      ],
+      "turns": 0,
+      "dimensions": [
+        80,
+        10,
+        72
+      ],
+      "road": [
+        [
+          25820,
+          7,
+          -17287
+        ],
+        [
+          25820,
+          7,
+          -17286
+        ],
+        [
+          25820,
+          7,
+          -17285
+        ]
+      ],
+      "placementSha256": "f8c5026768473258c8c393d3b66da0d0c58d2fb743bbae2f47e3d3e1537938ac",
+      "pavingSha256": "81fa1551115399eca974e69482fca5947883b30b06131069bac4c1edbe22e40f"
+    },
+    "contractSha256": "3ee9058d30276dc32ce3c68ab53cc933ea075fc381bb2fd53f7ac464ed2302ed",
+    "pairSha256": "b922421ca1d0517058afb8df3626b85d950ad079d454ec0d17107e869d73e16d",
+    "queueRevision": 1003
+  },
+  {
+    "id": "r2:bank:mountain:large:01",
+    "version": "d9831a6966688058c815efdfbeca8f3fbab40a82d2477290f185848847df7faa",
+    "receiptSha256": "1913e0b9cdb6d470f2bca783b1b1f36009adca2894920149ac69e9f5da0d6a33",
+    "state": "placement-held",
+    "review": {
+      "observation": {
+        "queueRevision": 1003,
+        "snapshotSha256": "9bb9311aeae17fb67d0b61d9c705e5a974054717b6be603d83441dd3322d8095",
+        "archiveSha256": "bf0386b9c25120d3a7e3e74ece53709f2d15136e579b5dc060e8b3a375b9ba6e",
+        "geometrySha256": "34e6702f0924c98b4fa0a81d19de06ec6501905ed1d9f567db2c558ee15f0900",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r4:civic-hall:mountain:large:02",
+            "version": "26f5530be0d13e3122c4e9f93da6a8e4f178146ada3ca733dc0d45495aec548d",
+            "origin": [
+              5665,
+              13,
+              -6464
+            ],
+            "turns": 0,
+            "pairSha256": "5a3e122e0e987aa7b9b7ad84f2481f9f28ebb68d21de0a7f475061aa080030d4",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r1:farm-barn:mountain:large:001",
+          "r4:civic-hall:mountain:large:02"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "blockers": [
+        {
+          "owner": "r4:civic-hall:mountain:large:02",
+          "version": "26f5530be0d13e3122c4e9f93da6a8e4f178146ada3ca733dc0d45495aec548d",
+          "origin": [
+            5665,
+            13,
+            -6464
+          ],
+          "pairSha256": "5a3e122e0e987aa7b9b7ad84f2481f9f28ebb68d21de0a7f475061aa080030d4"
+        }
+      ],
+      "clear": false,
+      "grantsPlacementAuthority": false
+    },
+    "candidate": {
+      "owner": "r2:bank:mountain:large:01",
+      "version": "d9831a6966688058c815efdfbeca8f3fbab40a82d2477290f185848847df7faa",
+      "seed": 167826651,
+      "site": "civ:surface-v1:167826651:7:-9",
+      "origin": [
+        5666,
+        10,
+        -6443
+      ],
+      "turns": 0,
+      "dimensions": [
+        24,
+        15,
+        23
+      ],
+      "road": [
+        [
+          5677,
+          9,
+          -6449
+        ],
+        [
+          5677,
+          9,
+          -6450
+        ],
+        [
+          5677,
+          9,
+          -6451
+        ]
+      ],
+      "placementSha256": "6ce1ee1b138e95b48f867da968a3ca33ccc8ef0ec39274bf48b0c2f55ec567d3",
+      "pavingSha256": "086d05db350b01807b89858c29c94d1b7e401dea1d325ce034e1142d4e749a08"
+    },
+    "contractSha256": "a6df6e8004783163f887a26594d63f3c7ec6ade65012b651ebab84b8b7d00cb9",
+    "pairSha256": "c955ed3a1ef4103b1bcf7a22372186423545ef255bce51e863f8ad52a416fa8d",
+    "queueRevision": 1003
+  },
+  {
+    "id": "r2:bank:enchanted-forest:medium:01",
+    "version": "3a946ab81eec98d621c63517013140c94dfe1ba72c83c68b1d7a8e4c2c0b55d2",
+    "receiptSha256": "81f37e64c6104faa3ece0963f461fda35176bcedbd81db72397307fdb140913e",
+    "state": "placement-held",
+    "review": {
+      "observation": {
+        "queueRevision": 1003,
+        "snapshotSha256": "9bb9311aeae17fb67d0b61d9c705e5a974054717b6be603d83441dd3322d8095",
+        "archiveSha256": "bf0386b9c25120d3a7e3e74ece53709f2d15136e579b5dc060e8b3a375b9ba6e",
+        "geometrySha256": "75f00e57de634fc0075fec3ee1ae7134937e9e0d81ad81a2d2add7f181927c1a",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r1:inn:enchanted-forest:medium:005",
+            "version": "b7595a50c58a6a4dd08c01fc607208179491c940e3a25989a05ccf27842d6bc0",
+            "origin": [
+              -1196,
+              10,
+              1771
+            ],
+            "turns": 0,
+            "pairSha256": "9f63aceffcfa8ab64c983b22e5e5addae860067f6855bf3b76218d4eb913cacd",
+            "reason": "plot-plot"
+          },
+          {
+            "owner": "r3:gatehouse:enchanted-forest:small:1",
+            "version": "17049b054e307032349c88e7a715617c919778cdade5cd1aa62b60f8b08eff85",
+            "origin": [
+              -1201,
+              9,
+              1767
+            ],
+            "turns": 0,
+            "pairSha256": "f06f8e6560be0067c4a1b6171cd2846c21b8d00e0c60bff5b2ccdafaa49a8a44",
+            "reason": "plot-plot"
+          },
+          {
+            "owner": "r4:guildhall:enchanted-forest:medium:03",
+            "version": "63749348a4565ca832fc35bb4fb53cb6f9cf27e142d82fd31a280d9b6cf8f520",
+            "origin": [
+              -1201,
+              9,
+              1756
+            ],
+            "turns": 0,
+            "pairSha256": "6cf68625aa4a9e7f559c5b71ad459d62c8df884bf47f344afc0218d99b4f056e",
+            "reason": "plot-plot"
+          },
+          {
+            "owner": "r4:healers-house:enchanted-forest:medium:01",
+            "version": "ef9d4e79e815498d403315a89b28dd82b1606d8c7e02730fbe803556c5be64bf",
+            "origin": [
+              -1170,
+              9,
+              1784
+            ],
+            "turns": 0,
+            "pairSha256": "5d2c8237593446e6fe3e6866e3d8b3fdc9ea9cee4b9fd58794f256aff68a53a1",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r4:healers-house:enchanted-forest:medium:01",
+          "r1:inn:enchanted-forest:medium:003"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "blockers": [
+        {
+          "owner": "r4:healers-house:enchanted-forest:medium:01",
+          "version": "ef9d4e79e815498d403315a89b28dd82b1606d8c7e02730fbe803556c5be64bf",
+          "origin": [
+            -1170,
+            9,
+            1784
+          ],
+          "pairSha256": "5d2c8237593446e6fe3e6866e3d8b3fdc9ea9cee4b9fd58794f256aff68a53a1"
+        },
+        {
+          "owner": "r4:guildhall:enchanted-forest:medium:03",
+          "version": "63749348a4565ca832fc35bb4fb53cb6f9cf27e142d82fd31a280d9b6cf8f520",
+          "origin": [
+            -1201,
+            9,
+            1756
+          ],
+          "pairSha256": "6cf68625aa4a9e7f559c5b71ad459d62c8df884bf47f344afc0218d99b4f056e"
+        },
+        {
+          "owner": "r1:inn:enchanted-forest:medium:005",
+          "version": "b7595a50c58a6a4dd08c01fc607208179491c940e3a25989a05ccf27842d6bc0",
+          "origin": [
+            -1196,
+            10,
+            1771
+          ],
+          "pairSha256": "9f63aceffcfa8ab64c983b22e5e5addae860067f6855bf3b76218d4eb913cacd"
+        }
+      ],
+      "clear": false,
+      "grantsPlacementAuthority": false
+    },
+    "candidate": {
+      "owner": "r2:bank:enchanted-forest:medium:01",
+      "version": "3a946ab81eec98d621c63517013140c94dfe1ba72c83c68b1d7a8e4c2c0b55d2",
+      "seed": 2131249359,
+      "site": "civ:surface-v1:2131249359:-2:2",
+      "origin": [
+        -1175,
+        10,
+        1783
+      ],
+      "turns": 0,
+      "dimensions": [
+        20,
+        13,
+        19
+      ],
+      "road": [
+        [
+          -1165,
+          7,
+          1778
+        ],
+        [
+          -1164,
+          7,
+          1778
+        ],
+        [
+          -1163,
+          7,
+          1778
+        ],
+        [
+          -1162,
+          7,
+          1778
+        ],
+        [
+          -1161,
+          7,
+          1778
+        ]
+      ],
+      "placementSha256": "4021bfcbe7a4f94ee3a96fdcaf621c2867c5ed79565a63dde7d69684b6a58883",
+      "pavingSha256": "f33c0d47d7250e03d26ad0ee06f5d20187098fbfa3324dd5e24b10b09eb82c19"
+    },
+    "contractSha256": "f37ef49db5d5f0d63d9ed0aee309f72850b70bcf6231f0474e9b42f168285135",
+    "pairSha256": "f192d526c0deffdeabf5b901b0131ae49da68ce8fcb2660ce06a53b90b276452",
+    "queueRevision": 1003
+  },
+  {
+    "id": "r2:bank:temperate:medium:03",
+    "version": "a7b78eb95d035136adf88f8ba603dd863e76996a56fe7e0df6e76c052f6d8732",
+    "receiptSha256": "c2050c0578836584e32701d6d746b15eb8070cd48e81119e8b1ef058c553f674",
+    "state": "placement-held",
+    "review": {
+      "observation": {
+        "queueRevision": 1003,
+        "snapshotSha256": "9bb9311aeae17fb67d0b61d9c705e5a974054717b6be603d83441dd3322d8095",
+        "archiveSha256": "bf0386b9c25120d3a7e3e74ece53709f2d15136e579b5dc060e8b3a375b9ba6e",
+        "geometrySha256": "af45c9ead97c91613e8fc8d95d66e908fd34e75cc538869f84d4720def3260ca",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r3:lumberyard:temperate:medium:2",
+            "version": "df9b894f19baefb6bbb57af979ef08c11fb94f800eb975519af2a3166523ebb1",
+            "origin": [
+              3389,
+              7,
+              259
+            ],
+            "turns": 0,
+            "pairSha256": "86ca8a5fb70e061d6fd71abbe76677bb2a07fae2ff1e8d3f707b956a014a6df5",
+            "reason": "plot-road",
+            "at": [
+              3407,
+              6,
+              298
+            ]
+          },
+          {
+            "owner": "r3:lumberyard:temperate:medium:2",
+            "version": "df9b894f19baefb6bbb57af979ef08c11fb94f800eb975519af2a3166523ebb1",
+            "origin": [
+              3389,
+              7,
+              259
+            ],
+            "turns": 0,
+            "pairSha256": "86ca8a5fb70e061d6fd71abbe76677bb2a07fae2ff1e8d3f707b956a014a6df5",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [],
+        "grantsPlacementAuthority": false
+      },
+      "blockers": [],
+      "clear": false,
+      "grantsPlacementAuthority": false
+    },
+    "candidate": {
+      "owner": "r2:bank:temperate:medium:03",
+      "version": "a7b78eb95d035136adf88f8ba603dd863e76996a56fe7e0df6e76c052f6d8732",
+      "seed": 17666723,
+      "site": "civ:surface-v1:17666723:4:0",
+      "origin": [
+        3377,
+        6,
+        248
+      ],
+      "turns": 0,
+      "dimensions": [
+        52,
+        19,
+        51
+      ],
+      "road": [
+        [
+          3399,
+          4,
+          243
+        ],
+        [
+          3398,
+          4,
+          243
+        ]
+      ],
+      "placementSha256": "acef48ec71167bb385fe8f06a6ac9bf97aa757ffc4631248cbc1785de36ac510",
+      "pavingSha256": "32166cfa23e7e10274138a1459449a7cb8b23fbba057e0b0edf19ac820bdd57e"
+    },
+    "contractSha256": "e0172bfd7d8140484cc3db5600f8af0089edf4e586daddebb9a642a9b4a84d2a",
+    "pairSha256": "4bce889b52f3e471fbe134cf8aea6270507dae0504d43913b22930aa0673ea43",
+    "queueRevision": 1003
+  },
+  {
+    "id": "r2:bank:temperate:small:02",
+    "version": "98c5542e9f280682be4557b9a2b2caffe16f1bf610a20f49059408c4de1320d9",
+    "receiptSha256": "db4c00f2fedf473d988238a8ffbb91f982b4d173feadbe3efb5952a52b47ad76",
+    "state": "placement-held",
+    "review": {
+      "observation": {
+        "queueRevision": 1003,
+        "snapshotSha256": "9bb9311aeae17fb67d0b61d9c705e5a974054717b6be603d83441dd3322d8095",
+        "archiveSha256": "bf0386b9c25120d3a7e3e74ece53709f2d15136e579b5dc060e8b3a375b9ba6e",
+        "geometrySha256": "ed9b8445a7f67aff071f2b8175379605bd64fb5c8880db5cef0fa0cc03fb0e85",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r3:lumberyard:temperate:small:1",
+            "version": "07aaec83cf51726a04843e8712fc7bce6b9ddc815d1b047be8693603ef80ae85",
+            "origin": [
+              -398,
+              6,
+              1007
+            ],
+            "turns": 0,
+            "pairSha256": "563bcd04c8fa760e433314a03be88fa22373161ec5874f79123fe9782d52eb4c",
+            "reason": "plot-road",
+            "at": [
+              -385,
+              5,
+              1032
+            ]
+          },
+          {
+            "owner": "r3:lumberyard:temperate:small:1",
+            "version": "07aaec83cf51726a04843e8712fc7bce6b9ddc815d1b047be8693603ef80ae85",
+            "origin": [
+              -398,
+              6,
+              1007
+            ],
+            "turns": 0,
+            "pairSha256": "563bcd04c8fa760e433314a03be88fa22373161ec5874f79123fe9782d52eb4c",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [],
+        "grantsPlacementAuthority": false
+      },
+      "blockers": [],
+      "clear": false,
+      "grantsPlacementAuthority": false
+    },
+    "candidate": {
+      "owner": "r2:bank:temperate:small:02",
+      "version": "98c5542e9f280682be4557b9a2b2caffe16f1bf610a20f49059408c4de1320d9",
+      "seed": 1775983142,
+      "site": "civ:surface-v1:1775983142:-1:1",
+      "origin": [
+        -421,
+        6,
+        998
+      ],
+      "turns": 0,
+      "dimensions": [
+        43,
+        29,
+        44
+      ],
+      "road": [
+        [
+          -402,
+          7,
+          993
+        ],
+        [
+          -403,
+          7,
+          993
+        ],
+        [
+          -404,
+          7,
+          993
+        ]
+      ],
+      "placementSha256": "380bb7bcf0809c250e514c67617b08e0919f307fd499f1c69975070bfa158a65",
+      "pavingSha256": "0dfe85af236b9a6ecb052e823fc59fef23d714cb2bf7894f95ed80f851f4fe6d"
+    },
+    "contractSha256": "012f9a779977379e810f9b3b997ae9ef85a30ec0dae8c23610e3ba3db511bf89",
+    "pairSha256": "0ec99f641fd99b482d0381f737e2c59b37543ea6fd1663b153876ab8bf9fe5c2",
+    "queueRevision": 1003
+  },
+  {
+    "id": "r2:bank:enchanted-forest:small:02",
+    "version": "00c25f3b7bceb27af94662a73163a24725ecd3680166710a73f638998cd3b884",
+    "receiptSha256": "e39faa88ef01908187db89275deaedd3d9d4a7ad23b7a81b2237cd73c899ac57",
+    "state": "pending-root-reservation",
+    "review": {
+      "observation": {
+        "queueRevision": 1003,
+        "snapshotSha256": "9bb9311aeae17fb67d0b61d9c705e5a974054717b6be603d83441dd3322d8095",
+        "archiveSha256": "bf0386b9c25120d3a7e3e74ece53709f2d15136e579b5dc060e8b3a375b9ba6e",
+        "geometrySha256": "26ce35c33c846dad8c06ab800bce74de15ed4a021da6e0fc99b6fc770953c7e6",
+        "state": "pending-root-reservation",
+        "advanced": false,
+        "conflicts": [],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r4:schoolhouse:enchanted-forest:small:01"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "blockers": [],
+      "clear": true,
+      "grantsPlacementAuthority": false
+    },
+    "candidate": {
+      "owner": "r2:bank:enchanted-forest:small:02",
+      "version": "00c25f3b7bceb27af94662a73163a24725ecd3680166710a73f638998cd3b884",
+      "seed": 167826651,
+      "site": "civ:surface-v1:167826651:1:-3",
+      "origin": [
+        1370,
+        6,
+        -1813
+      ],
+      "turns": 0,
+      "dimensions": [
+        44,
+        23,
+        46
+      ],
+      "road": [
+        [
+          1391,
+          8,
+          -1819
+        ],
+        [
+          1391,
+          9,
+          -1820
+        ],
+        [
+          1391,
+          9,
+          -1821
+        ],
+        [
+          1392,
+          8,
+          -1819
+        ],
+        [
+          1392,
+          9,
+          -1820
+        ],
+        [
+          1392,
+          9,
+          -1821
+        ],
+        [
+          1392,
+          9,
+          -1822
+        ],
+        [
+          1385,
+          8,
+          -1819
+        ],
+        [
+          1386,
+          8,
+          -1819
+        ],
+        [
+          1387,
+          8,
+          -1819
+        ],
+        [
+          1388,
+          8,
+          -1819
+        ],
+        [
+          1389,
+          8,
+          -1819
+        ],
+        [
+          1390,
+          8,
+          -1819
+        ],
+        [
+          1388,
+          7,
+          -1818
+        ],
+        [
+          1389,
+          8,
+          -1818
+        ],
+        [
+          1390,
+          8,
+          -1818
+        ],
+        [
+          1395,
+          8,
+          -1819
+        ],
+        [
+          1395,
+          9,
+          -1820
+        ],
+        [
+          1395,
+          9,
+          -1821
+        ],
+        [
+          1395,
+          9,
+          -1822
+        ],
+        [
+          1394,
+          9,
+          -1822
+        ],
+        [
+          1393,
+          9,
+          -1822
+        ],
+        [
+          1396,
+          8,
+          -1819
+        ],
+        [
+          1396,
+          9,
+          -1820
+        ],
+        [
+          1396,
+          9,
+          -1821
+        ],
+        [
+          1396,
+          9,
+          -1822
+        ],
+        [
+          1397,
+          8,
+          -1819
+        ],
+        [
+          1397,
+          8,
+          -1820
+        ],
+        [
+          1397,
+          9,
+          -1821
+        ],
+        [
+          1397,
+          9,
+          -1822
+        ],
+        [
+          1419,
+          7,
+          -1793
+        ],
+        [
+          1420,
+          7,
+          -1793
+        ],
+        [
+          1421,
+          7,
+          -1793
+        ],
+        [
+          1422,
+          7,
+          -1793
+        ],
+        [
+          1422,
+          7,
+          -1792
+        ],
+        [
+          1422,
+          7,
+          -1791
+        ],
+        [
+          1422,
+          7,
+          -1790
+        ],
+        [
+          1419,
+          7,
+          -1792
+        ],
+        [
+          1420,
+          7,
+          -1792
+        ],
+        [
+          1421,
+          7,
+          -1792
+        ],
+        [
+          1419,
+          7,
+          -1786
+        ],
+        [
+          1420,
+          7,
+          -1786
+        ],
+        [
+          1421,
+          7,
+          -1786
+        ],
+        [
+          1422,
+          7,
+          -1786
+        ],
+        [
+          1422,
+          7,
+          -1787
+        ],
+        [
+          1422,
+          7,
+          -1788
+        ],
+        [
+          1419,
+          7,
+          -1785
+        ],
+        [
+          1420,
+          7,
+          -1785
+        ],
+        [
+          1421,
+          7,
+          -1785
+        ],
+        [
+          1422,
+          7,
+          -1785
+        ],
+        [
+          1400,
+          5,
+          -1762
+        ],
+        [
+          1400,
+          6,
+          -1761
+        ],
+        [
+          1400,
+          6,
+          -1760
+        ],
+        [
+          1401,
+          5,
+          -1762
+        ],
+        [
+          1364,
+          8,
+          -1793
+        ],
+        [
+          1363,
+          8,
+          -1793
+        ],
+        [
+          1362,
+          7,
+          -1793
+        ],
+        [
+          1361,
+          7,
+          -1793
+        ],
+        [
+          1361,
+          7,
+          -1792
+        ],
+        [
+          1361,
+          7,
+          -1791
+        ],
+        [
+          1364,
+          7,
+          -1792
+        ],
+        [
+          1363,
+          8,
+          -1792
+        ],
+        [
+          1362,
+          8,
+          -1792
+        ],
+        [
+          1365,
+          7,
+          -1787
+        ],
+        [
+          1365,
+          7,
+          -1788
+        ],
+        [
+          1365,
+          7,
+          -1789
+        ],
+        [
+          1364,
+          7,
+          -1789
+        ],
+        [
+          1363,
+          7,
+          -1789
+        ],
+        [
+          1364,
+          7,
+          -1785
+        ],
+        [
+          1364,
+          7,
+          -1786
+        ],
+        [
+          1364,
+          7,
+          -1787
+        ],
+        [
+          1364,
+          7,
+          -1788
+        ],
+        [
+          1398,
+          9,
+          -1822
+        ],
+        [
+          1399,
+          8,
+          -1822
+        ],
+        [
+          1400,
+          8,
+          -1822
+        ],
+        [
+          1401,
+          8,
+          -1822
+        ],
+        [
+          1402,
+          8,
+          -1822
+        ],
+        [
+          1403,
+          8,
+          -1822
+        ],
+        [
+          1404,
+          7,
+          -1822
+        ],
+        [
+          1405,
+          7,
+          -1822
+        ],
+        [
+          1406,
+          7,
+          -1822
+        ],
+        [
+          1407,
+          7,
+          -1822
+        ],
+        [
+          1408,
+          7,
+          -1822
+        ],
+        [
+          1409,
+          6,
+          -1822
+        ],
+        [
+          1410,
+          6,
+          -1822
+        ],
+        [
+          1411,
+          6,
+          -1822
+        ],
+        [
+          1412,
+          6,
+          -1822
+        ],
+        [
+          1413,
+          7,
+          -1822
+        ],
+        [
+          1414,
+          7,
+          -1822
+        ],
+        [
+          1415,
+          7,
+          -1822
+        ],
+        [
+          1416,
+          7,
+          -1822
+        ],
+        [
+          1417,
+          7,
+          -1822
+        ],
+        [
+          1417,
+          7,
+          -1821
+        ],
+        [
+          1417,
+          7,
+          -1820
+        ],
+        [
+          1417,
+          7,
+          -1819
+        ],
+        [
+          1417,
+          7,
+          -1818
+        ],
+        [
+          1417,
+          7,
+          -1817
+        ],
+        [
+          1417,
+          7,
+          -1816
+        ],
+        [
+          1417,
+          7,
+          -1815
+        ],
+        [
+          1417,
+          7,
+          -1814
+        ],
+        [
+          1417,
+          7,
+          -1813
+        ],
+        [
+          1417,
+          7,
+          -1812
+        ],
+        [
+          1417,
+          7,
+          -1811
+        ],
+        [
+          1417,
+          7,
+          -1810
+        ],
+        [
+          1418,
+          7,
+          -1810
+        ],
+        [
+          1419,
+          7,
+          -1810
+        ],
+        [
+          1420,
+          7,
+          -1810
+        ],
+        [
+          1420,
+          7,
+          -1809
+        ],
+        [
+          1420,
+          7,
+          -1808
+        ],
+        [
+          1420,
+          7,
+          -1807
+        ],
+        [
+          1420,
+          7,
+          -1806
+        ],
+        [
+          1421,
+          7,
+          -1806
+        ],
+        [
+          1421,
+          7,
+          -1805
+        ],
+        [
+          1422,
+          7,
+          -1805
+        ],
+        [
+          1422,
+          7,
+          -1804
+        ],
+        [
+          1422,
+          7,
+          -1803
+        ],
+        [
+          1422,
+          8,
+          -1802
+        ],
+        [
+          1422,
+          8,
+          -1801
+        ],
+        [
+          1422,
+          7,
+          -1800
+        ],
+        [
+          1422,
+          7,
+          -1799
+        ],
+        [
+          1422,
+          7,
+          -1798
+        ],
+        [
+          1422,
+          7,
+          -1797
+        ],
+        [
+          1422,
+          7,
+          -1796
+        ],
+        [
+          1422,
+          7,
+          -1795
+        ],
+        [
+          1422,
+          7,
+          -1794
+        ],
+        [
+          1421,
+          7,
+          -1789
+        ],
+        [
+          1420,
+          7,
+          -1789
+        ],
+        [
+          1419,
+          7,
+          -1789
+        ],
+        [
+          1419,
+          7,
+          -1788
+        ],
+        [
+          1419,
+          7,
+          -1787
+        ],
+        [
+          1419,
+          7,
+          -1784
+        ],
+        [
+          1418,
+          7,
+          -1784
+        ],
+        [
+          1417,
+          7,
+          -1784
+        ],
+        [
+          1416,
+          7,
+          -1784
+        ],
+        [
+          1415,
+          7,
+          -1784
+        ],
+        [
+          1415,
+          7,
+          -1783
+        ],
+        [
+          1415,
+          7,
+          -1782
+        ],
+        [
+          1415,
+          7,
+          -1781
+        ],
+        [
+          1415,
+          7,
+          -1780
+        ],
+        [
+          1415,
+          7,
+          -1779
+        ],
+        [
+          1415,
+          6,
+          -1778
+        ],
+        [
+          1415,
+          6,
+          -1777
+        ],
+        [
+          1415,
+          6,
+          -1776
+        ],
+        [
+          1415,
+          6,
+          -1775
+        ],
+        [
+          1415,
+          6,
+          -1774
+        ],
+        [
+          1415,
+          5,
+          -1773
+        ],
+        [
+          1415,
+          5,
+          -1772
+        ],
+        [
+          1415,
+          5,
+          -1771
+        ],
+        [
+          1415,
+          5,
+          -1770
+        ],
+        [
+          1415,
+          4,
+          -1769
+        ],
+        [
+          1415,
+          4,
+          -1768
+        ],
+        [
+          1415,
+          4,
+          -1767
+        ],
+        [
+          1415,
+          5,
+          -1766
+        ],
+        [
+          1414,
+          5,
+          -1766
+        ],
+        [
+          1413,
+          5,
+          -1766
+        ],
+        [
+          1412,
+          5,
+          -1766
+        ],
+        [
+          1411,
+          4,
+          -1766
+        ],
+        [
+          1410,
+          4,
+          -1766
+        ],
+        [
+          1409,
+          4,
+          -1766
+        ],
+        [
+          1408,
+          4,
+          -1766
+        ],
+        [
+          1407,
+          4,
+          -1766
+        ],
+        [
+          1406,
+          4,
+          -1766
+        ],
+        [
+          1405,
+          4,
+          -1766
+        ],
+        [
+          1404,
+          4,
+          -1766
+        ],
+        [
+          1403,
+          4,
+          -1766
+        ],
+        [
+          1402,
+          4,
+          -1766
+        ],
+        [
+          1402,
+          4,
+          -1765
+        ],
+        [
+          1402,
+          4,
+          -1764
+        ],
+        [
+          1402,
+          5,
+          -1763
+        ],
+        [
+          1402,
+          5,
+          -1762
+        ],
+        [
+          1399,
+          6,
+          -1762
+        ],
+        [
+          1399,
+          5,
+          -1763
+        ],
+        [
+          1399,
+          5,
+          -1764
+        ],
+        [
+          1399,
+          4,
+          -1765
+        ],
+        [
+          1399,
+          4,
+          -1766
+        ],
+        [
+          1398,
+          4,
+          -1766
+        ],
+        [
+          1397,
+          4,
+          -1766
+        ],
+        [
+          1396,
+          4,
+          -1766
+        ],
+        [
+          1395,
+          4,
+          -1766
+        ],
+        [
+          1394,
+          4,
+          -1766
+        ],
+        [
+          1393,
+          4,
+          -1766
+        ],
+        [
+          1392,
+          4,
+          -1766
+        ],
+        [
+          1391,
+          4,
+          -1766
+        ],
+        [
+          1390,
+          3,
+          -1766
+        ],
+        [
+          1389,
+          3,
+          -1766
+        ],
+        [
+          1388,
+          3,
+          -1766
+        ],
+        [
+          1387,
+          4,
+          -1766
+        ],
+        [
+          1386,
+          4,
+          -1766
+        ],
+        [
+          1385,
+          4,
+          -1766
+        ],
+        [
+          1384,
+          4,
+          -1766
+        ],
+        [
+          1383,
+          4,
+          -1766
+        ],
+        [
+          1382,
+          4,
+          -1766
+        ],
+        [
+          1381,
+          4,
+          -1766
+        ],
+        [
+          1380,
+          5,
+          -1766
+        ],
+        [
+          1379,
+          5,
+          -1766
+        ],
+        [
+          1378,
+          5,
+          -1766
+        ],
+        [
+          1377,
+          5,
+          -1766
+        ],
+        [
+          1376,
+          5,
+          -1766
+        ],
+        [
+          1375,
+          5,
+          -1766
+        ],
+        [
+          1374,
+          6,
+          -1766
+        ],
+        [
+          1373,
+          6,
+          -1766
+        ],
+        [
+          1372,
+          6,
+          -1766
+        ],
+        [
+          1371,
+          6,
+          -1766
+        ],
+        [
+          1370,
+          6,
+          -1766
+        ],
+        [
+          1369,
+          6,
+          -1766
+        ],
+        [
+          1368,
+          7,
+          -1766
+        ],
+        [
+          1368,
+          7,
+          -1767
+        ],
+        [
+          1368,
+          7,
+          -1768
+        ],
+        [
+          1368,
+          6,
+          -1769
+        ],
+        [
+          1368,
+          6,
+          -1770
+        ],
+        [
+          1368,
+          6,
+          -1771
+        ],
+        [
+          1368,
+          6,
+          -1772
+        ],
+        [
+          1368,
+          6,
+          -1773
+        ],
+        [
+          1368,
+          7,
+          -1774
+        ],
+        [
+          1368,
+          7,
+          -1775
+        ],
+        [
+          1368,
+          7,
+          -1776
+        ],
+        [
+          1368,
+          7,
+          -1777
+        ],
+        [
+          1368,
+          7,
+          -1778
+        ],
+        [
+          1368,
+          7,
+          -1779
+        ],
+        [
+          1368,
+          7,
+          -1780
+        ],
+        [
+          1368,
+          7,
+          -1781
+        ],
+        [
+          1368,
+          7,
+          -1782
+        ],
+        [
+          1368,
+          7,
+          -1783
+        ],
+        [
+          1368,
+          7,
+          -1784
+        ],
+        [
+          1367,
+          7,
+          -1784
+        ],
+        [
+          1366,
+          7,
+          -1784
+        ],
+        [
+          1365,
+          7,
+          -1784
+        ],
+        [
+          1364,
+          7,
+          -1784
+        ]
+      ],
+      "placementSha256": "2c4781eec664bf9da3fef0499f57347c079550ffeaa609c72db143dba8e0ac6e",
+      "pavingSha256": "10fa774077eb3375505c9fb22c3ee03b2e220f29de19ec1f6dc17f912dfdfee5"
+    },
+    "contractSha256": "a31bc1f574f2ed61d52243e07cb8772e697aac91b2fabe76aaeacad942751331",
+    "pairSha256": "b1e53ec0232a2c0ae9cbf4aad458cf6306d83f12f153504a42095f6ca6de6b87",
+    "queueRevision": 1003
+  }
+]

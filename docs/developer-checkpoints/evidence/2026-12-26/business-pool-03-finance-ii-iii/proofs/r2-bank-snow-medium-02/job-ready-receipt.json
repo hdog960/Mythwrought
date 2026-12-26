@@ -1,0 +1,724 @@
+{
+  "schema": "mythwrought.ledger-clerk-job-ready.v1",
+  "id": "r2:bank:snow:medium:02",
+  "version": "a25b370549e598d3d83714cda2a91e67c2ed03c59911e800945b2ff7a5f8dff7",
+  "ordinarySitesVerified": 1,
+  "admitted": false,
+  "verifiedFunctional": true,
+  "cataloged": false,
+  "role": "clerk",
+  "workerId": "civ:surface-v1:1417612859:-8:1:bank:clerk",
+  "service": "Check the bank ledger",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:-8:1",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "settlement": {
+    "id": "civ:surface-v1:1417612859:-8:1",
+    "biome": "snow",
+    "classification": "village",
+    "name": "Hoarhollow"
+  },
+  "origin": [
+    -5518,
+    9,
+    1382
+  ],
+  "turns": 0,
+  "routeStops": 37,
+  "fixtures": [
+    {
+      "at": [
+        -5469,
+        11,
+        1392
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -5507,
+        11,
+        1395
+      ],
+      "numericId": 216,
+      "orientation": 0,
+      "variant": "ledger-service",
+      "pack5": "pack5:086"
+    },
+    {
+      "at": [
+        -5510,
+        11,
+        1397
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -5498,
+        11,
+        1397
+      ],
+      "numericId": 217,
+      "orientation": 0,
+      "variant": "curio-arcade",
+      "pack5": "pack5:087"
+    },
+    {
+      "at": [
+        -5470,
+        11,
+        1397
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -5476,
+        11,
+        1398
+      ],
+      "numericId": 216,
+      "orientation": 0,
+      "variant": "ledger-service",
+      "pack5": "pack5:086"
+    },
+    {
+      "at": [
+        -5496,
+        11,
+        1399
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -5479,
+        11,
+        1402
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -5507,
+        11,
+        1419
+      ],
+      "numericId": 172,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -5469,
+        11,
+        1421
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -5466,
+        11,
+        1422
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -5505,
+        11,
+        1423
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -5485,
+        11,
+        1423
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -5483,
+        11,
+        1425
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -5508,
+        12,
+        1387
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -5498,
+        12,
+        1387
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -5478,
+        12,
+        1387
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -5473,
+        12,
+        1387
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -5468,
+        12,
+        1387
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -5482,
+        12,
+        1389
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        -5466,
+        12,
+        1391
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        -5513,
+        12,
+        1392
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        -5493,
+        12,
+        1392
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        -5482,
+        12,
+        1394
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        -5489,
+        12,
+        1395
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -5484,
+        12,
+        1395
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -5466,
+        12,
+        1396
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        -5513,
+        12,
+        1397
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        -5491,
+        12,
+        1401
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        -5486,
+        12,
+        1401
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        -5466,
+        12,
+        1401
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        -5513,
+        12,
+        1402
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        -5493,
+        12,
+        1402
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        -5482,
+        12,
+        1404
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        -5511,
+        12,
+        1406
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        -5501,
+        12,
+        1406
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        -5496,
+        12,
+        1406
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        -5466,
+        12,
+        1406
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        -5508,
+        12,
+        1407
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        -5503,
+        12,
+        1407
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        -5477,
+        12,
+        1409
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        -5467,
+        12,
+        1409
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        -5476,
+        12,
+        1411
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        -5470,
+        12,
+        1413
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        -5502,
+        12,
+        1414
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        -5511,
+        12,
+        1416
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        -5476,
+        12,
+        1416
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        -5500,
+        12,
+        1418
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -5495,
+        12,
+        1418
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -5490,
+        12,
+        1418
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -5485,
+        12,
+        1418
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -5480,
+        12,
+        1418
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -5465,
+        12,
+        1418
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -5511,
+        12,
+        1421
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        -5463,
+        12,
+        1422
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        -5500,
+        12,
+        1423
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        -5495,
+        12,
+        1423
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        -5490,
+        12,
+        1423
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        -5502,
+        12,
+        1424
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        -5511,
+        12,
+        1426
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        -5508,
+        12,
+        1427
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        -5503,
+        12,
+        1427
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        -5488,
+        12,
+        1427
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        -5463,
+        12,
+        1427
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        -5485,
+        12,
+        1428
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        -5480,
+        12,
+        1428
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        -5475,
+        12,
+        1428
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        -5470,
+        12,
+        1428
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        -5465,
+        12,
+        1428
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        -5504,
+        11,
+        1387
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        -5504,
+        12,
+        1387
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        -5503,
+        11,
+        1387
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        -5503,
+        12,
+        1387
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    }
+  ],
+  "settingsSave": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "reportSha256": "51211986ddf483caa994bf9e444d376000b99c8d8d4d9c110dbe15d3564a8284",
+  "nativePairSha256": "c70f2656942dd7da05151c3d74d703b5812aa107872c13c614089559b2751410",
+  "nativeReportSha256": "fc1086390904d18db3d63aaf3887127afde3cfd9d29b04f60b368142d76bb1ba",
+  "manifestSha256": "6819a14ca95c57ab37dad2135d9adf3cb56a4568a640bd4a9dbcc0e4b10ef431",
+  "runnerSha256": "b3a0614e512fffb3f7564db0362161bc7c92cf7a6c263edac998b0ebec8d4988",
+  "placementContractSha256": "ff07356455cfd21ae2b861222a0bd888e4c2cc614a0a9cd1d002cd196034fc7f",
+  "placementSha256": "fb5418513b61121ee077882247fc8966a117ee4c8222594137a951656d3f208b",
+  "pavingSha256": "5ba24d720ecd1d3841a8c8fd5de64b7e52f9a9d5094aeadc66e555444df6fa40",
+  "ledgerSha256": "621b869b10480490f1aa6ab4d997f1e7be7e7a7dc74c08dd0211a251ac0fd979",
+  "workdaySha256": "ceff38a389148e419077029defea518811b78085f8a823d8e4bb1b41a1df1998",
+  "coldAuditSha256": "41eaf3a19dc56b1baf60571fcfe49a6e1b68155db3a6df6158cd529a08cca61d",
+  "screenshots": {
+    "front": "2ee26d2a1b757150f07b535a973b52921df60e0ef870dabbfc7c91a5eb438b17",
+    "interior": "c273f4f659109d1a3a253dbaea36582cb1ab30915437da7a8acddf9b64fa4033",
+    "journal": "ae8fd89361a582d740ca8c95409654f9befe463b01e74daba8a8aecca3f854b5",
+    "settings-save": "d80ced5fecddb25abbfc2194c7b8e659dbe11e641780c94dc15f7ed721486c36",
+    "cold-front": "517e8edc8276368efb98bfc5f66f2289d40d886d8d8912bc32970b9d28e35f93",
+    "cold-clerk": "b4b109134d25f382526e979db4065423c906c3f7bf056f291e148a741b124ad1"
+  }
+}

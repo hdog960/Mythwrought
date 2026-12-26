@@ -1,4 +1,4 @@
-import {bankSource} from './bank-source.mjs';
+import {bankHillSource,bankSource,eldercoinApproach,fableApproach} from './bank-source.mjs';
 import {villageLumberyards} from './original-village-lumberyards.mjs';
 import {smallForgeCandidates} from './original-blacksmith-workplace.mjs';
 import {prepareReviewedGeneralStore,generalStoreSources} from './original-general-store.mjs';
@@ -52,7 +52,15 @@ export const supportsOrdinaryInstitutionHillBiome=biome=>['desert','enchanted-fo
 // Exact Alpha large institutions and the authenticated Desert Town school are allowed; no City or unrelated source.
 export function supportsOrdinaryInstitutionHillSite(site,contract){
  if(exactHearthHillPolicies().some(p=>p.placementContractSha256&&p.canonicalId===contract?.canonicalId&&p.sourceVersion===contract?.sourceVersion&&(p.settlement??'village')===site?.classification&&p.canonicalId.split(':')[2]===site.biome))return true;
+ const bank = bankHillSource(contract);
+ if (bank) return site?.classification === (bank.size === 'large' ? 'town' : 'village') &&
+   site.biome === bank.biome && allowsNewAlphaBuilding(contract);
  if(site?.classification==='village')return true;
+ if (site?.classification === 'town' && typeof contract?.canonicalId === 'string' && contract.canonicalId.startsWith('r4:guildhall:')) {
+  return allowsNewAlphaBuilding(contract) && contract.canonicalId.split(':')[2] === site.biome &&
+    /^r4:guildhall:[a-z-]+:large:\d+$/.test(contract.canonicalId) &&
+    (Object.hasOwn(contract, 'orientations') ? js(contract.orientations) === '[0]' : contract.turns === 0);
+ }
  if(site?.classification==='town'&&lookoutSources.some(s=>s.canonicalId===contract?.canonicalId&&s.sourceVersion===contract?.sourceVersion&&s.biome===site.biome&&s.settlement==='town'))return allowsNewAlphaBuilding(contract);
  if(site?.classification==='town'&&villageLumberyards.some(r=>r.classification==='town'&&r.canonicalId===contract?.canonicalId&&r.sourceVersion===contract?.sourceVersion&&r.biome===site.biome))return allowsNewAlphaBuilding(contract);
  return site?.classification==='town'&&Boolean(contract)&&allowsNewAlphaBuilding(contract)&&(/^r4:(?:civic-hall|schoolhouse|library|healers-house):[^:]+:large:\d+$/.test(contract?.canonicalId??'')||(site.biome==='desert'&&contract?.canonicalId==='r4:schoolhouse:desert:medium:02'&&contract?.sourceVersion==='12bb9525eff083b537f219cbc92bcce9f1a4dbdc4203da03c5e49ef0b63832a5'));
@@ -196,24 +204,32 @@ function westBakeryPair(contract, pose) {
    js(row.contractDimensions) === js(contract.dimensions) && js(row.paired.entrances) === js(contract.entrances));
 }
 
-// Both the original adjacent pair and exact opposite exterior gatehouse thresholds may
-// contribute hill clearance probes. Both five-step road approaches remain verified.
+// The exact arcade has lanes on all four boundaries. Other door lanes keep their registered direction.
+const arcadeNormals={north:[0,-1],east:[1,0],south:[0,1],west:[-1,0]};
+function hillLaneVector(dx,dz,facing,arcade){
+ if(arcade)return arcadeNormals[facing];
+ return facing==='south'?[-dx,-dz]:[dx,dz];
+}
 export function ordinaryTheaterHillDoorLanes(contract,pose){
  const doors=contract?.entrances,origin=pose?.origin,[w,,d]=contract?.dimensions??[];
+ const arcade=contract?.canonicalId==='r2:bank:enchanted-forest:small:02';
+ if(arcade&&!(pose?.turns===0&&fableApproach(contract)))return null;
  const stockBarn=Array.isArray(doors)&&doors.length>=2&&doors.length<=8&&contract?.canonicalId?.includes(':farm-barn:')&&exactHearthHillPolicies().some(p=>p.canonicalId===contract.canonicalId&&p.sourceVersion===contract.sourceVersion)&&doors.every(q=>q.road===true&&q.facing==='north'&&q.at?.[1]===1&&q.at?.[2]===1)&&new Set(doors.map(q=>q.at[0])).size===doors.length;
- if(!Array.isArray(doors)||(![1,2].includes(doors.length)&&!stockBarn)||!Array.isArray(origin)||origin.length!==3||!origin.every(Number.isSafeInteger)||
+ if(!Array.isArray(doors)||(![1,2].includes(doors.length)&&!stockBarn&&!arcade)||!Array.isArray(origin)||origin.length!==3||!origin.every(Number.isSafeInteger)||
     !Number.isSafeInteger(w)||!Number.isSafeInteger(d)||!contract.orientations?.includes(pose.turns)||
     !doors.every(q=>Array.isArray(q.at)&&q.at.length===3&&q.at.every(Number.isSafeInteger)))return null;
  if(doors.length===2&&!stockBarn){const [a,b]=doors.map(q=>q.at);
   const adjacent=a[1]===b[1]&&a[2]===b[2]&&Math.abs(a[0]-b[0])===1&&doors.every(q=>!q.facing||q.facing==='north');
   const opposite=contract.canonicalId?.startsWith('r3:gatehouse:')&&doors.every(q=>q.road===true)&&a[1]===b[1]&&a[0]===b[0]&&
    doors.some(q=>q.at[2]===0&&q.facing==='north')&&doors.some(q=>q.at[2]===d-1&&q.facing==='south');
-  if(!adjacent&&!opposite&&!westBakeryPair(contract,pose))return null;
+  if(!adjacent&&!opposite&&!westBakeryPair(contract,pose)&&!(pose.turns===0&&eldercoinApproach(contract)))return null;
  }
  const [dx,dz]=westBakeryPair(contract,pose)?[-1,0]:[[0,-1],[1,0],[0,1],[-1,0]][pose.turns]??[];if(!Number.isSafeInteger(dx)||!Number.isSafeInteger(dz))return null;
  const [x,,z]=origin,lanes=new Set();
- for(const {at:[u,,v],facing} of doors){const [a,b]=orientFoundationContact(u,v,w,d,pose.turns),sign=facing==='south'?-1:1;
-   for(let i=1;i<=8;i++)lanes.add([x+a+dx*i*sign,z+b+dz*i*sign].join(','));}
+ for(const {at:[u,,v],facing} of doors){
+   const [a,b]=orientFoundationContact(u,v,w,d,pose.turns),[fx,fz]=hillLaneVector(dx,dz,facing,arcade);
+   for(let i=1;i<=8;i++)lanes.add([x+a+fx*i,z+b+fz*i].join(','));
+ }
  return lanes;
 }
 /** Only a cell that can intersect the exact institution envelope may seed a
@@ -228,11 +244,13 @@ export function ordinaryInstitutionHillProbeCeiling(contract,pose,x,z) {
  if(x>=ox-1&&x<=ox+width&&z>=oz-1&&z<=oz+depth)return Math.min(PHYSICAL_MAX_Y,oy+h-1);
  if(!lanes.has(key([x,z])))return null;
  const [dx,dz]=westBakeryPair(contract,pose)?[-1,0]:[[0,-1],[1,0],[0,1],[-1,0]][pose.turns];
+ // ordinaryTheaterHillDoorLanes authenticated this exact contract above.
+ const arcade=contract.canonicalId==='r2:bank:enchanted-forest:small:02';
  let top=-Infinity;
  for(const {at:[a,y,b],facing} of contract.entrances){
-  const [ex,ez]=orientFoundationContact(a,b,w,d,pose.turns), rx=x-ox-ex,rz=z-oz-ez,sign=facing==='south'?-1:1;
-  const steps=(rx*dx+rz*dz)*sign;
-  if(steps<1||steps>8||rx!==steps*dx*sign||rz!==steps*dz*sign)continue;
+  const [ex,ez]=orientFoundationContact(a,b,w,d,pose.turns),rx=x-ox-ex,rz=z-oz-ez;
+  const [fx,fz]=hillLaneVector(dx,dz,facing,arcade),steps=rx*fx+rz*fz;
+  if(steps<1||steps>8||rx!==steps*fx||rz!==steps*fz)continue;
   top=Math.max(top,Math.floor(oy+y+steps+BODY_HEIGHT-.000001));
  }
  return Number.isFinite(top)?Math.min(PHYSICAL_MAX_Y,top):null;
@@ -317,10 +335,11 @@ export async function authorizeOrdinaryInstitutionHill(site,blueprint,contract){
  try{
   const source=JSON.parse(serialized), exactStable=exactHearthHillPolicies().find(p=>p.placementContractSha256&&p.canonicalId===contract.canonicalId&&p.sourceVersion===contract.sourceVersion&&(p.settlement??'village')===site.classification&&p.canonicalId.split(':')[2]===site.biome);
   // The trade receiver already authenticates the paired bank doors. Only the
-  // matching Village, physical contract and original payload can issue a hill.
+  // matching settlement, physical contract and original payload can issue a hill.
   const bank=bankSource(contract);
   if(bank){
-    if(site.classification!=='village'||site.biome!=='mountain'||bank.biome!==site.biome||
+    if(site.classification!==(bank.size==='large'?'town':'village')||
+       (!bankHillSource(contract)&&site.biome!=='mountain')||bank.biome!==site.biome||
        source.category!=='bank'||source.id!==bank.canonicalId||!allowsNewAlphaBuilding(contract))return null;
     const digest=async text=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text))),
       b=>b.toString(16).padStart(2,'0')).join('');

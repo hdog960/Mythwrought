@@ -1,0 +1,159 @@
+{
+  "schema": "mythwrought.ledger-clerk-job-ready.v1",
+  "id": "r2:bank:temperate:small:02",
+  "version": "98c5542e9f280682be4557b9a2b2caffe16f1bf610a20f49059408c4de1320d9",
+  "ordinarySitesVerified": 1,
+  "admitted": false,
+  "verifiedFunctional": true,
+  "cataloged": false,
+  "role": "clerk",
+  "workerId": "civ:surface-v1:1775983142:-1:1:bank:clerk",
+  "service": "Check the bank ledger",
+  "scope": {
+    "site": "civ:surface-v1:1775983142:-1:1",
+    "seed": 1775983142,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "settlement": {
+    "id": "civ:surface-v1:1775983142:-1:1",
+    "biome": "temperate",
+    "classification": "village",
+    "name": "Oakwick"
+  },
+  "origin": [
+    -421,
+    6,
+    998
+  ],
+  "turns": 0,
+  "routeStops": 37,
+  "fixtures": [
+    {
+      "at": [
+        -396,
+        8,
+        1003
+      ],
+      "numericId": 216,
+      "orientation": 0,
+      "variant": "ledger-service",
+      "pack5": "pack5:086"
+    },
+    {
+      "at": [
+        -384,
+        8,
+        1017
+      ],
+      "numericId": 216,
+      "orientation": 0,
+      "variant": "ledger-service",
+      "pack5": "pack5:086"
+    },
+    {
+      "at": [
+        -413,
+        8,
+        1022
+      ],
+      "numericId": 221,
+      "orientation": 0,
+      "variant": "cartographers-oak-desk",
+      "pack5": "pack5:091"
+    },
+    {
+      "at": [
+        -408,
+        8,
+        1037
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -401,
+        18,
+        1003
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -389,
+        8,
+        1023
+      ],
+      "numericId": 224,
+      "orientation": 1,
+      "variant": "citadel-ironbound-leaves",
+      "pack5": "pack5:094"
+    },
+    {
+      "at": [
+        -401,
+        8,
+        998
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        -401,
+        9,
+        998
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        -400,
+        8,
+        998
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        -400,
+        9,
+        998
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    }
+  ],
+  "settingsSave": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "reportSha256": "3b0d0175a468be067a90d3a5bb7fc59306af898a626dcc006d9d2db939409bca",
+  "nativePairSha256": "0ec99f641fd99b482d0381f737e2c59b37543ea6fd1663b153876ab8bf9fe5c2",
+  "nativeReportSha256": "e844bc4dcb37f17f6d746490023dfdf59786e04da9ee4fdd31cda0e77ccf559a",
+  "manifestSha256": "42c80a6e7f9a564815de30d929b476ac674e372e047e6347e333a9b3f555c842",
+  "runnerSha256": "7410a5f791ff8771423d2c7b8313fb677eff77b49bb7ab5bc9a8b53dc520277e",
+  "placementContractSha256": "012f9a779977379e810f9b3b997ae9ef85a30ec0dae8c23610e3ba3db511bf89",
+  "placementSha256": "380bb7bcf0809c250e514c67617b08e0919f307fd499f1c69975070bfa158a65",
+  "pavingSha256": "0dfe85af236b9a6ecb052e823fc59fef23d714cb2bf7894f95ed80f851f4fe6d",
+  "ledgerSha256": "f4a9a1cbf4dee1b01e2a6bdc0ea93f8c9c705a1b75965de4484f609a31a24806",
+  "workdaySha256": "66d219efc8704d68c1b9127fb8b1ffc943e8acdd80b9fa6e53f7d673058a8b4e",
+  "coldAuditSha256": "e57396fe02ff71fb822b1fca5bae59390aba35b3ee41e884075f63127d399244",
+  "screenshots": {
+    "front": "bab1102613bc6799c3c2ba16150c08271aa4d8c27fa33ae90387465289a1e86a",
+    "interior": "793a2c16bf6e16d7160f7c4bef716291498328a780b88f8d3eecf758aaf8d34b",
+    "journal": "11eaa4d83af9ffc66d0961f48a5e50195afa734d6bbd1986c1982c49c9c60983",
+    "settings-save": "2c661417c3ab74009f324bf8c599e2973b1cd5710994b2ee4eab6e3e5dd1ea1d",
+    "cold-front": "3f477f09735d8fa0fa06dc45c4105a683e07f726e9fb918caac6cb375ce741dc",
+    "cold-clerk": "7f2cf81eca4d122a5bb60b88aa426737db5203bd365da70fbc8338b55bbe42f3"
+  }
+}

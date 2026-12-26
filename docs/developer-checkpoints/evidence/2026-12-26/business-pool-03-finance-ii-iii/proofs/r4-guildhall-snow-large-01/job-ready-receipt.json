@@ -1,0 +1,173 @@
+{
+  "schema": "mythwrought.ledger-clerk-job-ready.v1",
+  "id": "r4:guildhall:snow:large:01",
+  "version": "469dd4ad0a685dedc385cafe1745065535d52f9b29611aeda6a2402fc122e038",
+  "ordinarySitesVerified": 1,
+  "admitted": false,
+  "verifiedFunctional": true,
+  "cataloged": false,
+  "role": "clerk",
+  "workerId": "civ:surface-v1:27051:2:9:guildhall:clerk",
+  "service": "Sign the guild ledger",
+  "scope": {
+    "site": "civ:surface-v1:27051:2:9",
+    "seed": 27051,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "settlement": {
+    "id": "civ:surface-v1:27051:2:9",
+    "biome": "snow",
+    "classification": "town",
+    "name": "Wintercross"
+  },
+  "origin": [
+    1899,
+    8,
+    7247
+  ],
+  "turns": 0,
+  "routeStops": 22,
+  "fixtures": [
+    {
+      "at": [
+        1923,
+        10,
+        7255
+      ],
+      "numericId": 159,
+      "orientation": 2,
+      "pack2": false
+    },
+    {
+      "at": [
+        1933,
+        10,
+        7255
+      ],
+      "numericId": 159,
+      "orientation": 2,
+      "pack2": false
+    },
+    {
+      "at": [
+        1953,
+        10,
+        7265
+      ],
+      "numericId": 159,
+      "orientation": 1,
+      "pack2": false
+    },
+    {
+      "at": [
+        1905,
+        10,
+        7269
+      ],
+      "numericId": 159,
+      "orientation": 3,
+      "pack2": false
+    },
+    {
+      "at": [
+        1956,
+        10,
+        7284
+      ],
+      "numericId": 159,
+      "orientation": 1,
+      "pack2": false
+    },
+    {
+      "at": [
+        1930,
+        10,
+        7295
+      ],
+      "numericId": 159,
+      "orientation": 0,
+      "pack2": false
+    },
+    {
+      "at": [
+        1927,
+        9,
+        7263
+      ],
+      "numericId": 61,
+      "orientation": 0,
+      "pack2": true
+    },
+    {
+      "at": [
+        1930,
+        9,
+        7278
+      ],
+      "numericId": 61,
+      "orientation": 0,
+      "pack2": true
+    },
+    {
+      "at": [
+        1909,
+        9,
+        7272
+      ],
+      "numericId": 61,
+      "orientation": 0,
+      "pack2": true
+    },
+    {
+      "at": [
+        1946,
+        9,
+        7269
+      ],
+      "numericId": 61,
+      "orientation": 0,
+      "pack2": true
+    },
+    {
+      "at": [
+        1926,
+        9,
+        7293
+      ],
+      "numericId": 61,
+      "orientation": 0,
+      "pack2": true
+    },
+    {
+      "at": [
+        1950,
+        9,
+        7284
+      ],
+      "numericId": 61,
+      "orientation": 0,
+      "pack2": true
+    }
+  ],
+  "settingsSave": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "reportSha256": "19ccd12e8894bc6eebca0d010c8c1a265656f32f48d1cad0beb4ff2b9f22cf88",
+  "nativePairSha256": "2e4a13a041c944a2245582083b15c7444797522547a86a20b2ff5c91fa347bcd",
+  "nativeReportSha256": "b77e4a19d61e143ad9a4b798c10ccca3b82a2ee42c9312aa348d0c5215dacfbb",
+  "manifestSha256": "cb49f2ced8ad8078e487a381753b8e88d4a996a75f847dbfaad18c535a162046",
+  "runnerSha256": "b3a0614e512fffb3f7564db0362161bc7c92cf7a6c263edac998b0ebec8d4988",
+  "placementContractSha256": "3c9606c5b0fb9271e4d3cc8e80863cdfb1ae3e79250cb3f36820358ea197ed54",
+  "placementSha256": "e7b5d852e0ebfce99aa66e19b4d1bf2ccbf3f3f24e2a98c1304e585ba45f3692",
+  "pavingSha256": "505b3954e1f60ed4deffc7178f9b628184bd72e8d299f6f74eb6d19cd716a0c3",
+  "ledgerSha256": "b6fdbcb4da2e9a654c4df1f84cac9a85f6c3d354a8c6b7492f6f83d845036385",
+  "workdaySha256": "6517989ea276d149e01d083309979607283af1ff25a3e7b41a41e442a621662b",
+  "coldAuditSha256": "293a7857c99ec3f25546b2ed8a9b937e1f7c27648fc7bb6d6eeacecb00b1a567",
+  "screenshots": {
+    "front": "2ab72b32ccbe8e177bd2b75407f9eec260fc3e214f2ec9abec2e83a1f99b1396",
+    "interior": "63764c51fc8acec56a57cff17f139186fbd8260ba3948372c0a9eadea6da58e9",
+    "journal": "22f7901c4b1ea4e2b549a894bc34d65d8a60154b2f6ec39a63dadd7f2d0b4110",
+    "settings-save": "ebae240f07cbeb5333c5533ae8bf9077540779af34a6872fee5e697c2ddadb81",
+    "cold-front": "8db66f985caa7b929a7e2b0de5d093986d676c784df366a2f98f58c0fc2cefd3",
+    "cold-clerk": "325ae05f0221e4669ab6c24d9c19ce6406a7c225a6717cb89eea623c163830d3"
+  }
+}

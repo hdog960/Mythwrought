@@ -1,0 +1,640 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 27051,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:27051:2:9",
+    "classification": "town",
+    "biome": "snow",
+    "center": [
+      1945,
+      7,
+      7273
+    ],
+    "radius": 30,
+    "minY": 4,
+    "maxY": 11,
+    "bearingSamples": 20,
+    "surfaceMaterials": [
+      272,
+      276
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 60,
+  "terrainCenter": [
+    1945,
+    7273
+  ],
+  "townInstitutionProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r4:guildhall:snow:large:01",
+      "sourceVersion": "469dd4ad0a685dedc385cafe1745065535d52f9b29611aeda6a2402fc122e038",
+      "role": "optional-institution",
+      "state": "native-placement",
+      "centers": 0,
+      "attempts": 0,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {},
+      "mountedRefusals": [],
+      "institutionHillRefusals": [
+        {
+          "pose": {
+            "origin": [
+              1915,
+              8,
+              7247
+            ],
+            "turns": 0
+          },
+          "reason": "unattributed-snow-needle",
+          "at": [
+            1964,
+            9,
+            7264
+          ],
+          "owner": "fallenGiant"
+        }
+      ],
+      "accepted": {
+        "origin": [
+          1899,
+          8,
+          7247
+        ],
+        "turns": 0,
+        "foundations": 0,
+        "stageSha256": "e7b5d852e0ebfce99aa66e19b4d1bf2ccbf3f3f24e2a98c1304e585ba45f3692",
+        "mountedEntrances": [
+          {
+            "at": [
+              1928,
+              9,
+              7251
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "kind": "gathering-hall",
+              "entranceToRoom": 25,
+              "forward": 25,
+              "reverse": 25
+            },
+            {
+              "kind": "shared-facility",
+              "entranceToRoom": 34,
+              "forward": 34,
+              "reverse": 34
+            },
+            {
+              "kind": "workshop",
+              "entranceToRoom": 28,
+              "forward": 28,
+              "reverse": 28
+            },
+            {
+              "kind": "guild-ledger",
+              "entranceToRoom": 46,
+              "forward": 46,
+              "reverse": 46
+            },
+            {
+              "kind": "artisan-study",
+              "entranceToRoom": 50,
+              "forward": 50,
+              "reverse": 50
+            }
+          ],
+          "fixtures": [
+            {
+              "at": [
+                1923,
+                10,
+                7255
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1933,
+                10,
+                7255
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1953,
+                10,
+                7265
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1905,
+                10,
+                7269
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1956,
+                10,
+                7284
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1930,
+                10,
+                7295
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1927,
+                9,
+                7263
+              ],
+              "id": 61,
+              "rotation": 0
+            },
+            {
+              "at": [
+                1930,
+                9,
+                7278
+              ],
+              "id": 61,
+              "rotation": 0
+            },
+            {
+              "at": [
+                1909,
+                9,
+                7272
+              ],
+              "id": 61,
+              "rotation": 0
+            },
+            {
+              "at": [
+                1946,
+                9,
+                7269
+              ],
+              "id": 61,
+              "rotation": 0
+            },
+            {
+              "at": [
+                1926,
+                9,
+                7293
+              ],
+              "id": 61,
+              "rotation": 0
+            },
+            {
+              "at": [
+                1950,
+                9,
+                7284
+              ],
+              "id": 61,
+              "rotation": 0
+            }
+          ],
+          "clerk": {
+            "route": [
+              [
+                1922.5,
+                9,
+                7273.5
+              ],
+              [
+                1922.5,
+                9,
+                7274.5
+              ],
+              [
+                1922.5,
+                9,
+                7275.5
+              ],
+              [
+                1922.5,
+                9,
+                7276.5
+              ],
+              [
+                1922.5,
+                9,
+                7277.5
+              ],
+              [
+                1922.5,
+                9,
+                7278.5
+              ],
+              [
+                1922.5,
+                9,
+                7279.5
+              ],
+              [
+                1922.5,
+                9,
+                7280.5
+              ],
+              [
+                1922.5,
+                9,
+                7281.5
+              ],
+              [
+                1922.5,
+                9,
+                7282.5
+              ],
+              [
+                1922.5,
+                9,
+                7283.5
+              ],
+              [
+                1922.5,
+                9,
+                7284.5
+              ],
+              [
+                1922.5,
+                9,
+                7285.5
+              ],
+              [
+                1922.5,
+                9,
+                7286.5
+              ],
+              [
+                1922.5,
+                9,
+                7287.5
+              ],
+              [
+                1922.5,
+                9,
+                7288.5
+              ],
+              [
+                1921.5,
+                9,
+                7288.5
+              ],
+              [
+                1921.5,
+                9,
+                7289.5
+              ],
+              [
+                1921.5,
+                9,
+                7290.5
+              ],
+              [
+                1922.5,
+                9,
+                7290.5
+              ],
+              [
+                1922.5,
+                9,
+                7291.5
+              ],
+              [
+                1922.5,
+                9,
+                7292.5
+              ]
+            ],
+            "records": [
+              1922,
+              9,
+              7273
+            ],
+            "council": [
+              1922,
+              9,
+              7292
+            ],
+            "fixtures": [
+              {
+                "at": [
+                  1923,
+                  10,
+                  7255
+                ],
+                "numericId": 159,
+                "orientation": 2,
+                "pack2": false
+              },
+              {
+                "at": [
+                  1933,
+                  10,
+                  7255
+                ],
+                "numericId": 159,
+                "orientation": 2,
+                "pack2": false
+              },
+              {
+                "at": [
+                  1953,
+                  10,
+                  7265
+                ],
+                "numericId": 159,
+                "orientation": 1,
+                "pack2": false
+              },
+              {
+                "at": [
+                  1905,
+                  10,
+                  7269
+                ],
+                "numericId": 159,
+                "orientation": 3,
+                "pack2": false
+              },
+              {
+                "at": [
+                  1956,
+                  10,
+                  7284
+                ],
+                "numericId": 159,
+                "orientation": 1,
+                "pack2": false
+              },
+              {
+                "at": [
+                  1930,
+                  10,
+                  7295
+                ],
+                "numericId": 159,
+                "orientation": 0,
+                "pack2": false
+              },
+              {
+                "at": [
+                  1927,
+                  9,
+                  7263
+                ],
+                "numericId": 61,
+                "orientation": 0,
+                "pack2": true
+              },
+              {
+                "at": [
+                  1930,
+                  9,
+                  7278
+                ],
+                "numericId": 61,
+                "orientation": 0,
+                "pack2": true
+              },
+              {
+                "at": [
+                  1909,
+                  9,
+                  7272
+                ],
+                "numericId": 61,
+                "orientation": 0,
+                "pack2": true
+              },
+              {
+                "at": [
+                  1946,
+                  9,
+                  7269
+                ],
+                "numericId": 61,
+                "orientation": 0,
+                "pack2": true
+              },
+              {
+                "at": [
+                  1926,
+                  9,
+                  7293
+                ],
+                "numericId": 61,
+                "orientation": 0,
+                "pack2": true
+              },
+              {
+                "at": [
+                  1950,
+                  9,
+                  7284
+                ],
+                "numericId": 61,
+                "orientation": 0,
+                "pack2": true
+              }
+            ],
+            "outbound": {
+              "ok": true,
+              "reached": 22,
+              "ticks": 686,
+              "position": [
+                1922.4991390056052,
+                9,
+                7292.410028330791
+              ],
+              "grounded": true
+            },
+            "returning": {
+              "ok": true,
+              "reached": 22,
+              "ticks": 686,
+              "position": [
+                1922.4999999999998,
+                9,
+                7273.5933301669575
+              ],
+              "grounded": true
+            }
+          }
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:27051:2:9",
+            "seed": 27051,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "town",
+          "plot": {
+            "canonicalId": "r4:guildhall:snow:large:01",
+            "sourceVersion": "469dd4ad0a685dedc385cafe1745065535d52f9b29611aeda6a2402fc122e038",
+            "origin": [
+              1899,
+              8,
+              7247
+            ],
+            "turns": 0
+          },
+          "contractSha256": "3c9606c5b0fb9271e4d3cc8e80863cdfb1ae3e79250cb3f36820358ea197ed54",
+          "placementSha256": "e7b5d852e0ebfce99aa66e19b4d1bf2ccbf3f3f24e2a98c1304e585ba45f3692",
+          "mountedImageSha256": "30d32c48262e78725bfdbcd2c5493ef7780ff2ae701e6103b8e488fde2d837bd",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                1928,
+                9,
+                7251
+              ],
+              "facing": "north"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": 1928,
+              "feet": 8,
+              "z": 7246
+            },
+            "approachRoadEnd": {
+              "x": 1928,
+              "feet": 8,
+              "z": 7246
+            },
+            "course": [
+              {
+                "x": 1928,
+                "feet": 8,
+                "z": 7246
+              },
+              {
+                "x": 1928.1,
+                "feet": 8,
+                "z": 7246
+              },
+              {
+                "x": 1928.1,
+                "feet": 8,
+                "z": 7247
+              },
+              {
+                "x": 1928.1,
+                "feet": 8,
+                "z": 7248
+              },
+              {
+                "x": 1928.1,
+                "feet": 8,
+                "z": 7249
+              },
+              {
+                "x": 1928.1,
+                "feet": 8,
+                "z": 7250
+              },
+              {
+                "x": 1928.1,
+                "feet": 9,
+                "z": 7251
+              },
+              {
+                "x": 1928,
+                "feet": 9,
+                "z": 7252
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 106,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "505b3954e1f60ed4deffc7178f9b628184bd72e8d299f6f74eb6d19cd716a0c3"
+        },
+        "institutionRoad": {
+          "end": [
+            1925,
+            7,
+            7245
+          ],
+          "counts": {
+            "reserved": 1
+          },
+          "course": [
+            [
+              1928,
+              8,
+              7246
+            ],
+            [
+              1928,
+              7,
+              7245
+            ],
+            [
+              1927,
+              7,
+              7245
+            ],
+            [
+              1926,
+              7,
+              7245
+            ],
+            [
+              1925,
+              7,
+              7245
+            ]
+          ],
+          "retainedStart": null
+        },
+        "pavedStageSha256": "505b3954e1f60ed4deffc7178f9b628184bd72e8d299f6f74eb6d19cd716a0c3"
+      }
+    }
+  ],
+  "worldMilliseconds": 9204,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 41518
+}

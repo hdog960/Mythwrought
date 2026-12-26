@@ -5,7 +5,8 @@ import { resolve } from 'node:path';
 import test from 'node:test';
 import { allowsNewAlphaBuilding } from '../src/civilization/alpha-building-scope.mjs';
 import { inspectLedgerClerk, ledgerService, ledgerSource, ledgerSources, readLedgerPlacements } from '../src/civilization/ordinary-ledger-clerk.mjs';
-import { originalInstitutionPlacement } from '../src/civilization/original-institution.mjs';
+import { guildLedgerSpace, originalInstitutionPlacement } from '../src/civilization/original-institution.mjs';
+import { authorizeOrdinaryInstitutionHill, supportsOrdinaryInstitutionHillSite } from '../src/civilization/ordinary-theater-hill.mjs';
 import { draftVillagePlacementStorage } from '../src/civilization/placement-save-repair.mjs';
 import { consecutiveVillageRoadStages, openVillagePlacementStage, villagePlacementReceiptReference,
   villagePlacementStageScope } from '../src/civilization/placement-stage.mjs';
@@ -84,6 +85,45 @@ test('wrong catalog metadata or a changed placement contract cannot load a clerk
   await reject({ ...guild, settlements: ['village'], placement: {} });
 });
 
+test('town guild clerks are scoped by settlement, biome, source and orientation', async () => {
+  const town = { site: 'civ:surface-v1:1775983142:4:-2', seed: 1775983142, generator };
+  const exact = ledgerSources.find(r => r.canonicalId === 'r4:guildhall:temperate:large:01');
+  const site = { classification: 'town', biome: 'temperate' };
+  const row = { canonicalId: exact.canonicalId, sourceVersion: exact.sourceVersion, origin: [3288,9,-1191], turns: 0 };
+  assert.equal(exact.settlement, 'town');
+  assert(supportsOrdinaryInstitutionHillSite(site, row));
+  assert(supportsOrdinaryInstitutionHillSite(site, { ...row, orientations: [0] }));
+  for (const changes of [{ sourceVersion: unknown }, { turns: 1 }, { orientations: [0,1] }, { orientations: [] }])
+    assert.equal(supportsOrdinaryInstitutionHillSite(site, { ...row, ...changes }), false);
+  assert.equal(supportsOrdinaryInstitutionHillSite({ ...site, biome: 'snow' }, row), false);
+  assert.equal(supportsOrdinaryInstitutionHillSite({ ...site, classification: 'city' }, row), false);
+  let reads = 0;
+  const check = async (at, placement) => {
+    assert.deepEqual(await readLedgerPlacements(world, receipts(at, [placement]),
+      { get() { reads++; return undefined; } }, () => true), []);
+  };
+  await check(scope, { ...row, origin: plot.origin });
+  await check(town, { ...plot, origin: row.origin });
+  assert.equal(reads, 0);
+  await check(town, row);
+  assert.equal(reads, 1);
+});
+
+test('service requires a specific records bay, ledger or the original belfry waypoint', () => {
+  const source = { type: 'guildhall', id: 'r4:guildhall:enchanted-forest:medium:01' };
+  const bay = { kind: 'records-bridge', id: 'glass-link-ledger-bay' };
+  assert.equal(guildLedgerSpace({ ...source, spaces: [bay] }), bay);
+  assert.equal(guildLedgerSpace({ ...source, spaces: [{ ...bay, id: 'shared-facility' }] }), undefined);
+  assert.equal(guildLedgerSpace({ ...source, id: guild.canonicalId, spaces: [bay] }), undefined);
+  const arm = { type: 'guildhall', id: 'r4:guildhall:mountain:small:01',
+    architecturalNotes: { structuralSignature: ['cruciform',31,28,'west-guild-meeting','east-tools-shop','north-ledger-belfry'] },
+    navigation: [{ mode: 'walk', at: [15,1,22] }] };
+  assert.deepEqual(guildLedgerSpace(arm).access, arm.navigation[0].at);
+  assert.equal(guildLedgerSpace({ ...arm, navigation: [] }), undefined);
+  assert.equal(guildLedgerSpace({ ...arm, architecturalNotes: {} }), undefined);
+  assert.equal(guildLedgerSpace({ ...arm, type: 'library' }), undefined);
+});
+
 // Supply a private guildhall site directory to exercise the real recovered construction.
 if (process.env.GUILD_PROOF) test('the recovered guildhall needs the original tables and its live paved street', async () => {
   const read = file => JSON.parse(readFileSync(resolve(process.env.GUILD_PROOF, file)));
@@ -107,9 +147,15 @@ if (process.env.GUILD_PROOF) test('the recovered guildhall needs the original ta
   const contract = { canonicalId, sourceVersion, dimensions, foundations, entrances, orientations: [0], surfaceKinds,
     setbacks, maxFoundationDepth, maxFoundationCells, maxSurfaceRise };
   assert.equal(sha(JSON.stringify(contract)), source.placementSha256);
+  assert.equal(source.settlement, survey.site.classification);
+  if (source.settlement === 'town') {
+    assert(await authorizeOrdinaryInstitutionHill(survey.site, blueprint, contract));
+    assert.equal(await authorizeOrdinaryInstitutionHill(survey.site, { ...blueprint, cells: blueprint.cells.slice(1) }, contract), null);
+    assert.equal(await authorizeOrdinaryInstitutionHill(survey.site, blueprint, { ...contract, setbacks: 0 }), null);
+  }
   const custody = receipts(scope, [plot], sha(placement), sha(paving));
   const load = (data, current = () => true) => readLedgerPlacements(world, custody, {
-    get: () => ({ ...source, settlements: ['village'], placement: contract }), loadBlueprint: data,
+    get: () => ({ ...source, settlements: [source.settlement], placement: contract }), loadBlueprint: data,
   }, current);
   assert.deepEqual(await load(() => blueprint), [{ plot, source, blueprint }]);
   assert.deepEqual(await load(() => ({ ...blueprint, cells: blueprint.cells.slice(1) })), []);

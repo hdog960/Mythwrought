@@ -1,0 +1,148 @@
+{
+  "schema": "mythwrought.ledger-clerk-job-ready.v1",
+  "id": "r2:bank:mountain:small:01",
+  "version": "ab6d12d42568a9660aa843436072399d96fbf0e68a74d286703d5a073807635e",
+  "ordinarySitesVerified": 1,
+  "admitted": false,
+  "verifiedFunctional": true,
+  "cataloged": false,
+  "role": "clerk",
+  "workerId": "civ:surface-v1:167826651:9:6:bank:clerk",
+  "service": "Check the bank ledger",
+  "scope": {
+    "site": "civ:surface-v1:167826651:9:6",
+    "seed": 167826651,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "settlement": {
+    "id": "civ:surface-v1:167826651:9:6",
+    "biome": "mountain",
+    "classification": "village",
+    "name": "Slatefield"
+  },
+  "origin": [
+    7398,
+    18,
+    4972
+  ],
+  "turns": 0,
+  "routeStops": 15,
+  "fixtures": [
+    {
+      "at": [
+        7410,
+        20,
+        4976
+      ],
+      "numericId": 216,
+      "orientation": 0,
+      "variant": "ledger-service",
+      "pack5": "pack5:086"
+    },
+    {
+      "at": [
+        7401,
+        20,
+        4979
+      ],
+      "numericId": 221,
+      "orientation": 0,
+      "variant": "cartographers-oak-desk",
+      "pack5": "pack5:091"
+    },
+    {
+      "at": [
+        7412,
+        20,
+        4980
+      ],
+      "numericId": 216,
+      "orientation": 0,
+      "variant": "ledger-service",
+      "pack5": "pack5:086"
+    },
+    {
+      "at": [
+        7404,
+        20,
+        4987
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        7410,
+        20,
+        4987
+      ],
+      "numericId": 223,
+      "orientation": 0,
+      "variant": "sunspire-reliquary-plinth",
+      "pack5": "pack5:093"
+    },
+    {
+      "at": [
+        7407,
+        25,
+        4975
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        7408,
+        20,
+        4984
+      ],
+      "numericId": 224,
+      "orientation": 0,
+      "variant": "citadel-ironbound-leaves",
+      "pack5": "pack5:094"
+    },
+    {
+      "at": [
+        7407,
+        20,
+        4972
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        7407,
+        21,
+        4972
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    }
+  ],
+  "settingsSave": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "reportSha256": "bc8c1f72b584abfa44dc3609fa210c0af15359c4830d19502fdc10023ec417c7",
+  "nativePairSha256": "ff4a6538ec56d2f58537a9e422406116cead63ff38f975800c1fecda6e50bffb",
+  "nativeReportSha256": "0420886115d42022ee73d96893ecadd2c3b72405151d5cc6153f85ca3e7e685d",
+  "manifestSha256": "0cd76731987e45da16f83846b081f84e926ec4b961561c543d65557e8e445f13",
+  "runnerSha256": "db3c3fab4a6f2d6c16a6c82ad5a319198f1190653c55a3612260bab5973f803e",
+  "placementContractSha256": "3c90ff176fde26640fae9c4d3f022d4a1c5884ce7d850c861554d4ac7ca663a1",
+  "placementSha256": "23fa18f10edb90ee56f54a7f68d7e2844b22946a12e044921d3ef011344bc43a",
+  "pavingSha256": "dd7e6a865c518a9d5bcda1a9073ede56ba07f7f1effd4bdaf4924130727b12e0",
+  "ledgerSha256": "10935d82cbe200c4d54e4140131c21561b7a47bac810039f64ab5d4196b73a93",
+  "workdaySha256": "daa60cebfbe6987006e46d6b8f64966da63d3242da0bb35d0ad036f66d7e9485",
+  "coldAuditSha256": "46b1c0de4a9088e802459a6d6c4ec319ff4ddc8665d7fe9e71241e18987ca5ca",
+  "screenshots": {
+    "front": "c5c482a67aee73fe12ee64517756af82cce5daaa42c12a64276424ba0ae3541d",
+    "interior": "a1add6884bbadccf2704497514985829c1949537809372ab2b81701a5681e9a7",
+    "journal": "78fb21d17d7359752d43640fc5a1feb714837853a14af47ac7400891c4039f39",
+    "settings-save": "1933c3ab5f8e65953b48133b1dd9785fe4b61d5eaa4fada6927fb4b3bfc60bd7",
+    "cold-front": "f4854793e5d170ca5da3d6ab6124b9677c9450a55f8246676715627db16b000c",
+    "cold-clerk": "ebeafa5d201bfc7289e7ac9cf0e082d6ba05e379687b9ce3fc2b53c8f2119941"
+  }
+}

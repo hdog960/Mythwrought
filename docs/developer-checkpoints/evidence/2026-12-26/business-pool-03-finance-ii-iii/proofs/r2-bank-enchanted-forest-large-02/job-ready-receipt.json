@@ -1,0 +1,685 @@
+{
+  "schema": "mythwrought.ledger-clerk-job-ready.v1",
+  "id": "r2:bank:enchanted-forest:large:02",
+  "version": "9a72413639728b5491b1a42e30f0bf1b9ecc668907da4b0cf74b59c4b4ed6d65",
+  "ordinarySitesVerified": 1,
+  "admitted": false,
+  "verifiedFunctional": true,
+  "cataloged": false,
+  "role": "clerk",
+  "workerId": "civ:surface-v1:167826651:33:-23:bank:clerk",
+  "service": "Check the bank ledger",
+  "scope": {
+    "site": "civ:surface-v1:167826651:33:-23",
+    "seed": 167826651,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "settlement": {
+    "id": "civ:surface-v1:167826651:33:-23",
+    "biome": "enchanted-forest",
+    "classification": "town",
+    "name": "Larkspan"
+  },
+  "origin": [
+    25796,
+    7,
+    -17363
+  ],
+  "turns": 0,
+  "routeStops": 46,
+  "fixtures": [
+    {
+      "at": [
+        25833,
+        9,
+        -17347
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25845,
+        9,
+        -17344
+      ],
+      "numericId": 217,
+      "orientation": 0,
+      "variant": "curio-arcade",
+      "pack5": "pack5:087"
+    },
+    {
+      "at": [
+        25842,
+        9,
+        -17340
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25808,
+        9,
+        -17339
+      ],
+      "numericId": 217,
+      "orientation": 0,
+      "variant": "curio-arcade",
+      "pack5": "pack5:087"
+    },
+    {
+      "at": [
+        25816,
+        9,
+        -17331
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25812,
+        9,
+        -17330
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25835,
+        9,
+        -17326
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25828,
+        9,
+        -17323
+      ],
+      "numericId": 172,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25838,
+        9,
+        -17323
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25851,
+        9,
+        -17314
+      ],
+      "numericId": 216,
+      "orientation": 0,
+      "variant": "ledger-service",
+      "pack5": "pack5:086"
+    },
+    {
+      "at": [
+        25861,
+        9,
+        -17313
+      ],
+      "numericId": 217,
+      "orientation": 0,
+      "variant": "curio-arcade",
+      "pack5": "pack5:087"
+    },
+    {
+      "at": [
+        25812,
+        9,
+        -17308
+      ],
+      "numericId": 216,
+      "orientation": 0,
+      "variant": "ledger-service",
+      "pack5": "pack5:086"
+    },
+    {
+      "at": [
+        25856,
+        9,
+        -17308
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25835,
+        9,
+        -17307
+      ],
+      "numericId": 217,
+      "orientation": 0,
+      "variant": "curio-arcade",
+      "pack5": "pack5:087"
+    },
+    {
+      "at": [
+        25826,
+        9,
+        -17306
+      ],
+      "numericId": 172,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25820,
+        9,
+        -17302
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25830,
+        10,
+        -17355
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25837,
+        10,
+        -17355
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25844,
+        10,
+        -17355
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25827,
+        10,
+        -17352
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        25851,
+        10,
+        -17348
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        25808,
+        10,
+        -17347
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25815,
+        10,
+        -17347
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25820,
+        10,
+        -17345
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        25827,
+        10,
+        -17345
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        25804,
+        10,
+        -17343
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        25851,
+        10,
+        -17341
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        25820,
+        10,
+        -17338
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        25827,
+        10,
+        -17338
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        25804,
+        10,
+        -17336
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        25839,
+        10,
+        -17336
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        25846,
+        10,
+        -17336
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        25831,
+        10,
+        -17335
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        25837,
+        10,
+        -17334
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        25820,
+        10,
+        -17331
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        25804,
+        10,
+        -17329
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        25838,
+        10,
+        -17328
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25843,
+        10,
+        -17326
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        25806,
+        10,
+        -17324
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        25810,
+        10,
+        -17321
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        25824,
+        10,
+        -17321
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        25852,
+        10,
+        -17321
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25859,
+        10,
+        -17321
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25866,
+        10,
+        -17321
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25816,
+        10,
+        -17320
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        25837,
+        10,
+        -17320
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        25826,
+        10,
+        -17316
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        25868,
+        10,
+        -17316
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        25818,
+        10,
+        -17315
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25825,
+        10,
+        -17315
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25845,
+        10,
+        -17314
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        25844,
+        10,
+        -17313
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25868,
+        10,
+        -17309
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        25804,
+        10,
+        -17308
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        25848,
+        10,
+        -17303
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        25855,
+        10,
+        -17303
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        25862,
+        10,
+        -17303
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        25804,
+        10,
+        -17301
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        25839,
+        10,
+        -17301
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        25808,
+        10,
+        -17298
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        25815,
+        10,
+        -17298
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        25822,
+        10,
+        -17298
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        25829,
+        10,
+        -17298
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        25836,
+        10,
+        -17298
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        25820,
+        9,
+        -17298
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        25820,
+        10,
+        -17298
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        25821,
+        9,
+        -17298
+      ],
+      "numericId": 67,
+      "orientation": 2,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        25821,
+        10,
+        -17298
+      ],
+      "numericId": 67,
+      "orientation": 2,
+      "pack2": true,
+      "open": true
+    }
+  ],
+  "settingsSave": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "reportSha256": "5914db0bb35dba9a59770ab18f7a1c15767f128b3c86f47a9fb76ae2589819ea",
+  "nativePairSha256": "b922421ca1d0517058afb8df3626b85d950ad079d454ec0d17107e869d73e16d",
+  "nativeReportSha256": "6ae3843ca519c424fa676240c14ad17c88ea77af258515ca36a66c0db14a4f38",
+  "manifestSha256": "59a5ecfe5d62df7a19ef5f2657b75d96884a1cc012bbbb7f2aee0779274d82d0",
+  "runnerSha256": "7410a5f791ff8771423d2c7b8313fb677eff77b49bb7ab5bc9a8b53dc520277e",
+  "placementContractSha256": "3ee9058d30276dc32ce3c68ab53cc933ea075fc381bb2fd53f7ac464ed2302ed",
+  "placementSha256": "f8c5026768473258c8c393d3b66da0d0c58d2fb743bbae2f47e3d3e1537938ac",
+  "pavingSha256": "81fa1551115399eca974e69482fca5947883b30b06131069bac4c1edbe22e40f",
+  "ledgerSha256": "ccb79fb9d051a4bb335033e61e8bd29d857be537432c077158e6b7f087da3606",
+  "workdaySha256": "effa33be56ea8f214796b8bcfc74bddeac845654aa2ee02cdd464ac1a22b233b",
+  "coldAuditSha256": "3cd953aa620df13c5034fdbf1588b5904f498b8bf9c7cf044d53387b78e78426",
+  "screenshots": {
+    "front": "486171713d0c4d22c6e8855460945c7159548c41f1979bfa2bfebad0486d90af",
+    "interior": "7fd23a21f8d1725f77ea8a9691f54e5dde7d8c91eed2946d4fab52e4ff46bca6",
+    "journal": "b2ea04adc5091ce97c0daffd1621c543e94c2e04749e4eb81785f8eb994ba29d",
+    "settings-save": "1933c3ab5f8e65953b48133b1dd9785fe4b61d5eaa4fada6927fb4b3bfc60bd7",
+    "cold-front": "6f28ef17833a1a2ff1114974405512cfe6f4a0a6562d55d635366346d07453db",
+    "cold-clerk": "a9a92c52dc542bd01683f37d9a9b13a539157360b7339f5c8c6e25f11f068315"
+  }
+}

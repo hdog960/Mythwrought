@@ -25,6 +25,7 @@ const terrainRunRoadStageVersion = 10;
 const terrainDeltaStageVersion = 11;
 const constructionFenceStageVersion = 12;
 const sharedRoadBankStageVersion = 13;
+const fencedRoadJournalStageVersion = 14;
 const sharedRoadBankKeys = ['profile','pack2','manual14','pack5','pack3','constructionFence'];
 const stageFormats = [stageVersion, roadStageVersion, serviceStageVersion, extensionStageVersion];
 export const MAX_VILLAGE_PLACEMENT_STAGE_LENGTH = 2 * 1024 * 1024;
@@ -332,6 +333,16 @@ function unpackStage({ format, ...stage }, cohort = false, derivedRoad = false, 
   return stage;
 }
 
+// A Pack 2 journal puts raw before checksum, unlike the base journal.
+// The short representation is valid only for that precise native envelope.
+function roadJournal(primary, seed, raw = primary) {
+  if (typeof primary !== 'string') throw Error('Missing road primary');
+  const data = JSON.parse(primary);
+  if (data.kind !== 'mythwrought-pack2-overlay' || data.version !== 1 || data.seed !== seed)
+    throw Error('Invalid road primary');
+  return { version: 1, seed, raw, checksum: saveFingerprint(primary) };
+}
+
 function terrainRunRecord(stage, format, serialize = stageRecord) {
   const packed = packStage(stage, format);
   for (const image of [packed.before, packed.staged]) {
@@ -388,6 +399,22 @@ function terrainRunRecord(stage, format, serialize = stageRecord) {
       for(const key of sharedBanks)delete compact.staged[key];
       const encoded=stageRecord(sharedRoadBankStageVersion,{encoding,sharedBanks,pack2Compacted,packed:compact,constructionFence:Object.hasOwn(stage.before,'constructionFence')});
       if(encoded.length<=maxStageLength)return encoded;
+      // Keep every in-budget historical record byte-identical. Only a fenced
+      // road with two exact Pack 2 journals can use the additional encoding.
+      if (pack2Compacted && sharedBanks.includes('constructionFence')) {
+        const sides = ['before', 'staged'];
+        if (sides.every(key => {
+          const [primary, journal] = stage[key].pack2;
+          return JSON.stringify(roadJournal(primary, stage.seed)) === journal;
+        })) {
+          for (const key of sides)
+            compact[key].pack2[1] = roadJournal(stage[key].pack2[0], stage.seed, false);
+          const sealed = stageRecord(fencedRoadJournalStageVersion, {
+            encoding, sharedBanks, pack2Compacted, packed: compact, constructionFence: true,
+          });
+          if (sealed.length <= maxStageLength) return sealed;
+        }
+      }
     }
   }
   throw Error('Village stage exceeds its save budget');
@@ -487,17 +514,28 @@ function decodeStage(record) {
     const { version, checksum, raw } = JSON.parse(record);
     if ((!stageFormats.includes(version) && version !== compactStageVersion && version !== cohortStageVersion &&
         version !== derivedRoadStageVersion && version !== pack3StageVersion && version !== terrainRunStageVersion &&
-        version !== terrainRunRoadStageVersion && version !== terrainDeltaStageVersion && version !== constructionFenceStageVersion && version !== sharedRoadBankStageVersion) ||
+        version !== terrainRunRoadStageVersion && version !== terrainDeltaStageVersion && version !== constructionFenceStageVersion && version !== sharedRoadBankStageVersion && version !== fencedRoadJournalStageVersion) ||
         typeof raw !== 'string' || saveFingerprint(raw) !== checksum) return { state: 'invalid-stage' };
     const stage = JSON.parse(raw);
-    if(version===sharedRoadBankStageVersion){
+    if (version === sharedRoadBankStageVersion || version === fencedRoadJournalStageVersion) {
       const {encoding,sharedBanks,pack2Compacted,packed,constructionFence}=stage;
       if(Object.keys(stage).length!==5||typeof pack2Compacted!=='boolean'||pack2Compacted===sharedBanks?.includes('pack2')||![terrainRunStageVersion,terrainRunRoadStageVersion].includes(encoding)||!Array.isArray(sharedBanks)||!sharedBanks.length||new Set(sharedBanks).size!==sharedBanks.length||sharedBanks.some(k=>!sharedRoadBankKeys.includes(k)||!Object.hasOwn(packed?.before??{},k)||Object.hasOwn(packed?.staged??{},k))||packed?.format!==roadStageVersion||typeof constructionFence!=='boolean'||constructionFence!==Object.hasOwn(packed.before,'constructionFence'))throw Error('Invalid shared road banks');
+      const compactJournals = version === fencedRoadJournalStageVersion;
+      if (compactJournals && (!pack2Compacted || !constructionFence || !sharedBanks.includes('constructionFence')))
+        throw Error('Expected fenced Pack 2 road');
       if(pack2Compacted){
         const prior=packed.before.pack2[0];
         packed.before.pack2[2]=unpackBaseSpan(prior,packed.before.pack2[2]);
         packed.staged.pack2[0]=unpackBaseSpan(prior,packed.staged.pack2[0]);
         packed.staged.pack2[2]=unpackBaseSpan(prior,packed.staged.pack2[2]);
+        if (compactJournals) {
+          for (const image of [packed.before, packed.staged]) {
+            const [primary, marker] = image.pack2;
+            const expected = roadJournal(primary, packed.seed, false);
+            if (JSON.stringify(marker) !== JSON.stringify(expected)) throw Error('Invalid road journal reference');
+            image.pack2[1] = JSON.stringify({ ...expected, raw: primary });
+          }
+        }
         packed.before.pack2=expandBase(packed.before.pack2);
         packed.staged.pack2=expandBase(packed.staged.pack2,prior);
       }
@@ -534,13 +572,14 @@ export function isDerivedVillageRoadStage(record) {
 export function villagePlacementIncludesPack3(record) {
   const { version } = JSON.parse(record);
   return version === pack3StageVersion || [terrainRunStageVersion, terrainRunRoadStageVersion, terrainDeltaStageVersion,
-    constructionFenceStageVersion, sharedRoadBankStageVersion].includes(version) &&
+    constructionFenceStageVersion, sharedRoadBankStageVersion, fencedRoadJournalStageVersion].includes(version) &&
     Object.hasOwn(decodeStage(record).stage?.before ?? {}, 'pack3');
 }
 
 export function villagePlacementIncludesConstructionFence(record) {
   const { version } = JSON.parse(record);
-  return version === constructionFenceStageVersion || version === sharedRoadBankStageVersion &&
+  return version === constructionFenceStageVersion ||
+    (version === sharedRoadBankStageVersion || version === fencedRoadJournalStageVersion) &&
     Object.hasOwn(decodeStage(record).stage?.before ?? {}, 'constructionFence');
 }
 

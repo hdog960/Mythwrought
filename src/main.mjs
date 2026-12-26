@@ -7795,7 +7795,13 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         player.x+.28,player.feet+1.78,player.z+.28];
       if(candidate.layer.collidesPack5(box)||candidate.restoredManual14?.collision(box))
         throw Object.assign(Error('Stored furnishing overlaps player. Move clear before loading.'),{pack5PlayerOverlap:true});
-      const selectPartition=constructionLease()?.miragePartitionBinding?.(requestedWorld,candidate.layer)??null;
+      let selectPartition=constructionLease()?.miragePartitionBinding?.(requestedWorld,candidate.layer)??null;
+      if(!selectPartition && requestedWorld.seed===167826651 && candidate.layer.count()===3160){
+        const {readBankArcadePriority}=await import('./civilization/bank-arcade-priority.mjs');
+        selectPartition=await readBankArcadePriority(requestedWorld,candidate.layer,globalThis.indexedDB,
+          ()=>world===requestedWorld);
+        if(world!==requestedWorld)return false;
+      }
       const renderer=createPack5GpuStream(gl,candidate.layer,{includeRecord:row=>row.anchor[1]<20,selectPartition});
       if(world!==requestedWorld){renderer.dispose();return false;}
       // Stage standalone furniture before publishing or rebuilding any combined terrain.

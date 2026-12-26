@@ -1,4 +1,5 @@
 import {ownerFileOptions,nativeOwnerGeometry} from './prestige-owner-claims.mjs';
+import { bankFixtureVariant, bankApproachLength, bankHillSource, bankPlacement, expandedLedgerBank } from '../../src/civilization/bank-source.mjs';
 import { bankClerkSources, inspectBankClerk } from '../../src/civilization/original-bank.mjs';
 import {createHillRefusalIndex,rankOrdinaryHillParcels} from './rank-ordinary-hill-parcels.mjs';
 import {lookoutSources} from '../../src/civilization/original-watchtower-lookout.mjs';
@@ -146,7 +147,8 @@ const townInstitutionProbe = selection.includes('--town-institution-probe');
 const villageInstitutionProbe = selection.includes('--village-institution-probe');
 const institutionProbe = townInstitutionProbe || villageInstitutionProbe;
 // A registered Village butcher or bakery uses the same bank, placement, workplace and street proof as a reviewed general store.
-const bankProbe = selection.includes('--village-bank-probe');
+const townBankProbe = selection.includes('--town-bank-probe');
+const bankProbe = townBankProbe || selection.includes('--village-bank-probe');
 const villageMerchantSources=[...generalStoreSources,...villageButchers,...villageBakeries];
 const storeBankOption=selection.find(v=>v.startsWith('--village-general-store-bank='));
 const villageGeneralStoreProbe=Boolean(storeBankOption);
@@ -176,7 +178,7 @@ const townShop = villageGeneralStoreProbe && generalStoreSources.some(shop =>
   shop.settlement === 'town' && shop.size === 'large' && ['potion-shop','magic-shop'].includes(shop.category) &&
   shop.canonicalId === storeBank?.source?.canonicalId && shop.sourceVersion === storeBank.source.sourceVersion &&
   shop.placementSha256 === storeBank.source.placementContractSha256);
-const classification = townShop ? 'town' : bankProbe || villageInstitutionProbe || villageGeneralStoreProbe || villageModuleProbe ? 'village' : townTradeProbe || townModuleProbe || townInstitutionProbe || townShelterProbe || townHearth ? 'town' :
+const classification = townShop || townBankProbe ? 'town' : bankProbe || villageInstitutionProbe || villageGeneralStoreProbe || villageModuleProbe ? 'village' : townTradeProbe || townModuleProbe || townInstitutionProbe || townShelterProbe || townHearth ? 'town' :
   !cityHearth && (serviceReport || villageHomeOption) ? 'village' : 'city';
 const siteOption = selection.find(value => value.startsWith(forestReport ? '--forest-clearing=' :
   '--' + classification + '-site='));
@@ -206,7 +208,7 @@ const ids = selection.filter(value => ![directoryOption, geometryManifestOption,
   priorOption, siteOption, authoredTradeOption, diagnoseApproaches, wideCityOption, paveWorkplaces, reservedLotsOption,
   terrainReachFlag, terrainCenterFlag, maxBaseYFlag, minBaseYFlag, sourceStageFlag,storeBankOption,
   '--capture-public-approach-course', '--bounded-footing', '--school-courses', '--civic-course', '--town-trade-probe', '--town-module-probe', '--village-module-probe',
-  '--town-institution-probe', '--village-institution-probe', '--village-bank-probe'].includes(value));
+  '--town-institution-probe', '--village-institution-probe', '--village-bank-probe', '--town-bank-probe'].includes(value));
 let seed = Number(seedText), region = regionText?.split(',').map(Number);
 assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && seed === (seed | 0) &&
   region?.length === 2 && region.every(Number.isSafeInteger) && ids.length > 0 && ids.length <= 8 && new Set(ids).size === ids.length &&
@@ -221,7 +223,7 @@ assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && se
   Number(Boolean(reservedLotsOption)) + Number(boundedFooting) + Number(capturePublicApproach) +
   Number(Boolean(terrainReachFlag)) + Number(Boolean(maxBaseYFlag)) + Number(Boolean(minBaseYFlag)) + Number(Boolean(terrainCenterFlag)) +
   Number(bankProbe) + Number(townTradeProbe) + Number(townModuleProbe) + Number(villageModuleProbe) + Number(townInstitutionProbe) + Number(villageInstitutionProbe) + Number(villageGeneralStoreProbe) + Number(Boolean(sourceStageFlag)) &&
-  (!bankProbe || ids.length === 1 && bankClerkSources.some(s => s.canonicalId === ids[0]) && terrainReachFlag &&
+  (!bankProbe || ids.length === 1 && bankClerkSources.some(s => s.canonicalId === ids[0] && (s.size === 'large') === townBankProbe) && terrainReachFlag &&
     !institutionProbe && !villageGeneralStoreProbe && !townTradeProbe && !moduleProbe && !serviceReport &&
     !homeReport && !priorReport && !retainedReport && !sourceStageFlag && commonTurn === 0) &&
   (!villageGeneralStoreProbe || ids.length===1&&villageMerchantSources.some(s=>s.canonicalId===ids[0]&&(s.settlement??'village')===classification)&&terrainReachFlag&&!institutionProbe&&!townTradeProbe&&!moduleProbe&&!serviceReport&&!homeReport&&!priorReport&&!retainedReport&&!sourceStageFlag&&commonTurn===0&&storeBank?.site?.classification===classification) &&
@@ -415,10 +417,95 @@ const catalogRoot = new URL('http://localhost/assets/civilization/');
 let terrain, production, archiveReads = 0, transferReads = 0, rejectedBeforeRead = 0;
 const results = [], producerBlobs = new Map();
 
+// The four original arcades cannot use one straight line through the
+// building to reach the first approach. Verify every lane independently.
+// Paving below must then join their outer ends to one connected network.
+function allBankApproaches(world, candidate, bank) {
+  const { plan, approaches } = candidate;
+  if (bank?.canonicalId !== 'r2:bank:enchanted-forest:small:02')
+    return plan.entrances.every(e => hasWalkableSettlementEntrance(world, candidate, e));
+  return plan.entrances.length === 18 && approaches.length === 18 &&
+    plan.entrances.every((entry, i) => hasWalkableSettlementEntrance(world,
+      { plan: { ...plan, entrances: [entry] }, approaches: [approaches[i]] }, entry));
+}
+
+function prepareArcadeStreet(world, storage, survey, candidate, expandedManual14Store,
+    hill, reserved) {
+  const { site } = survey, { plan, approaches } = candidate;
+  const columns = new Map(), courses = [], hubs = [], cross = [];
+  const reject = (state, at) => ({ ok: false, state, at });
+  const ground = (x,z) => {
+    const key = x + ',' + z;
+    if (!columns.has(key)) columns.set(key, readSettlementPlotBearing(world,x,z,site.biome));
+    return columns.get(key);
+  };
+  const water = (x,z) => {
+    for (let dx=-1; dx<=1; dx++) for (let dz=-1; dz<=1; dz++)
+      if (ground(x+dx,z+dz)?.water) return true;
+    return false;
+  };
+  const blocked = (x,z) => outsideSearch(x,z) || reserved(x,z) || water(x,z);
+  const legal = (x,y,z) => !blocked(x,z) && !settlementCellProtected(world,x,y,z);
+  const join = (a,b) => {
+    if (!hill.current()) return null;
+    const search = scanVillageConnection(world, site, a, b, blocked, {
+      bearingColumnAt: ground, isCurrent: hill.current, detourMargin: 12,
+      canUseStep: (_, [x,y,z]) => legal(x,y-1,z),
+    });
+    let result = search.next();
+    while (!result.done && hill.current()) result = search.next();
+    const link = result.done && result.value;
+    return link?.forward.ok && link.reverse.ok && link.route.length >= 3 &&
+      link.route.at(-1).join() === b.join() && institutionRoadIntermediatesClear(link.route, legal)
+      ? link.route : null;
+  };
+  // All spurs on each side share a natural junction outside the five
+  // reserved steps. The same stock two-way search connects the junctions.
+  const dirs = { north:[0,-1], east:[1,0], south:[0,1], west:[-1,0] };
+  for (const [facing,[dx,dz]] of Object.entries(dirs)) {
+    const ends = plan.entrances.flatMap((e,i) => e.facing === facing ? [approaches[i].at(-1)] : []);
+    if (!ends.length) return reject('missing-arcade',facing);
+    const center = axis => Math.floor(ends.reduce((s,p) => s+p[axis],0)/ends.length);
+    let found = false;
+    for (const gap of [4,3,5,6]) {
+      const x=center(0)+dx*gap, z=center(2)+dz*gap, column=ground(x,z);
+      if (!column || !legal(x,column.topY,z)) continue;
+      const hub=[x,column.topY+1,z], spurs=[];
+      for (const end of ends) {
+        const course = join(end,hub);
+        if (!course) break;
+        spurs.push(course);
+      }
+      if (spurs.length !== ends.length) continue;
+      hubs.push(hub);
+      courses.push(...spurs);
+      found=true;
+      break;
+    }
+    if (!found) return reject('no-verified-arcade-street',facing);
+  }
+  for (let i=0; i<4 && cross.length<3; i++) {
+    const link = join(hubs[i],hubs[(i+1)%4]);
+    if (link) cross.push(link);
+  }
+  if (cross.length!==3 || courses.length!==18) return reject('disconnected-arcades',hubs);
+  const links = [...courses,...cross];
+  const { plan: paving } = prepareSurveyedRoadPlacement({
+    survey: { ...survey, links }, world, storage, expandedManual14Store, retainPack3Owner:true,
+    verifyNavigation:true, retainNaturalApproaches:true, isReserved: (x,z) => outsideSearch(x,z) || water(x,z),
+  });
+  return paving.ok ? { ...paving, institutionRoad: {
+    course:courses[0], courses, network:links, retainedStart:null,
+  }} : paving;
+}
+
 function prepareScopedAccess(world, storage, survey, candidate, expandedManual14Store, hill) {
   const { site } = survey;
   const ownReservation = hearthPlotReservation(candidate);
   const reserved = (x, z) => ownReservation(x, z) || occupiedLot(x, z);
+  if (hill && candidate.plan.canonicalId === 'r2:bank:enchanted-forest:small:02' &&
+      candidate.approaches.length === 18)
+    return prepareArcadeStreet(world, storage, survey, candidate, expandedManual14Store, hill, reserved);
   const start = candidate.approaches[0].at(-1);
   const [x, , z] = start;
   let refusal = { ok: false, state: 'no-walkable-exterior-road' };
@@ -547,7 +634,8 @@ function prepareScopedAccess(world, storage, survey, candidate, expandedManual14
       const distance=Math.abs(dx)+Math.abs(dz);
       if(distance>=4&&distance<=16)offsets.push({dx,dz,distance});
     }
-    offsets.sort((a,b)=>a.distance-b.distance||a.dx-b.dx||a.dz-b.dz);
+    // Pack 2 orders rows by x. Prefer a narrow changed span for equally short Town bank routes.
+    offsets.sort((a,b)=>a.distance-b.distance||(townBankProbe ? Math.abs(a.dx)-Math.abs(b.dx) : 0)||a.dx-b.dx||a.dz-b.dz);
     for(const {dx,dz} of offsets){
       if(!hill.current())return {ok:false,state:'institution-road-deadline',counts};
       const u=((hill.merchantGrade||hill.institutionGrade&&naturalPrefix.length)?roadStart[0]:x)+dx,v=((hill.merchantGrade||hill.institutionGrade&&naturalPrefix.length)?roadStart[2]:z)+dz;
@@ -717,6 +805,7 @@ for (const canonicalId of ids) {
       contract = authoredTrade.contract;
     } else if (Array.isArray(blueprint.voxels)) {
       contract = createPlacementContract(createTradeFixtureContract(blueprint, { sourceVersion, turns: 0, maxFoundationCells: 3000 }));
+      if (bank) contract = await bankPlacement(blueprint, contract, createPlacementContract);
     } else throw Error('Original source requires a different receiving construction owner');
   } catch (error) {
     results.push({ canonicalId, sourceVersion, ...producer, role, state: 'source-contract-exception', reason: error.message });
@@ -728,10 +817,16 @@ for (const canonicalId of ids) {
   const construction = hearth ?? institution?.overlay;
   const tradeOwnsVoxels = !construction && !moduleCells && !isOriginalMountainMarket(canonicalId) &&
     !(Array.isArray(blueprint.placements) && Array.isArray(blueprint.walkable)) && Array.isArray(blueprint.voxels);
-  const tradeManualCells = tradeOwnsVoxels ? originalTradeManual14Cells(blueprint, sourceVersion) : [];
-  if (tradeManualCells.length > MANUAL14_MAX_CELLS) {
+  const budgetSource = bank?.canonicalId === 'r2:bank:mountain:large:01' ?
+    { ...blueprint, voxels: blueprint.voxels.map(v => v.physicalVariant === 'unresolved' ?
+      { ...v, physicalVariant: bankFixtureVariant(bank, v) } : v) } : blueprint;
+  const tradeManualCells = tradeOwnsVoxels ? originalTradeManual14Cells(budgetSource, sourceVersion) : [];
+  // Only the exact registered turn-zero bank may use the existing fenced page owner here.
+  const expandedBank = bank && expandedLedgerBank(bank) && requestedTurn === 0;
+  const tradeLimit = expandedBank ? MANUAL14_EXPANDED_MAX_ROWS : MANUAL14_MAX_CELLS;
+  if (tradeManualCells.length > tradeLimit) {
     results.push({ canonicalId, sourceVersion, ...producer, role, state: 'intrinsic-construction-limit',
-      owner: 'manual14', cells: tradeManualCells.length, limit: MANUAL14_MAX_CELLS, attempts: 0 });
+      owner: expandedBank ? 'manual14-expanded' : 'manual14', cells: tradeManualCells.length, limit: tradeLimit, attempts: 0 });
     console.log(JSON.stringify(results.at(-1)));
     continue;
   }
@@ -912,7 +1007,8 @@ for (const canonicalId of ids) {
   const exactInnHill=Boolean(scopedService?.reception&&inn?.placementContractSha256&&blueprint.category==='inn'&&supportsOrdinaryInstitutionHillSite(site,contract));
   const exactGrainHill=Boolean(scopedService?.workday?.nativeBinding?.occupation==='barn-worker'&&blueprint.category==='farm-barn'&&supportsOrdinaryInstitutionHillSite(site,contract));
   const exactBathHill=Boolean(scopedService?.workday?.nativeBinding?.occupation==='bath-attendant'&&blueprint.category==='bathhouse'&&supportsOrdinaryInstitutionHillSite(site,contract));
-  const exactBankHill=Boolean(bank&&bank.biome===site.biome&&site.biome==='mountain'&&site.classification==='village');
+  const exactBankHill = Boolean(bank && bank.biome === site.biome && supportsOrdinaryInstitutionHillSite(site, contract) &&
+    (bankHillSource(bank) || site.biome === 'mountain' && site.classification === 'village'));
   const exactFoodShopHill=Boolean((butcherSource||bakerySource)&&supportsOrdinaryInstitutionHillSite(site,contract));
   if (!promising.length && ((institutionProbe && institution)||exactStableHill||exactInnHill||exactGrainHill||exactBathHill||exactFoodShopHill||exactBankHill||exactTownLookout||exactVillageCraft||exactVillageGatehouse||(villageGeneralStoreProbe && generalSource?.biome==="temperate")) && !fixedPose && !retainedWorld &&
       generator === 'mythwrought-world-ascension-v120' && supportsOrdinaryInstitutionHillBiome(site.biome)) {
@@ -927,13 +1023,59 @@ for (const canonicalId of ids) {
     const hillCandidates=exactVillageGatehouse?3:1;
     const clearHillCenters=exactVillageGatehouse&&terrain?nominateClearHillCenters(world,contract,terrain,{isReserved:outsideSearch})?.centers??[]:[];
     const ordinary=Boolean(institutionProbe&&institution||exactStableHill||exactInnHill||exactGrainHill||exactBathHill||exactFoodShopHill||exactBankHill||exactTownLookout||exactVillageCraft);
+    // Wide vaults can fail the section limit at almost every origin. Keep more
+    // nominations so those failures do not exhaust the short list. Every pose
+    // still receives the ordinary terrain, approach, mount and save checks.
+    const wideVault = exactBankHill && bank.paths && (bank.biome === 'temperate'||bank.canonicalId==='r2:bank:enchanted-forest:small:02') && width >= 43;
     const ranked=ordinary && terrain && terrainReachFlag ?
-      rankOrdinaryHillParcels(world,site,contract,terrain,{isReserved:outsideWindow,current,
-        owners,queueRevision:ownerFiles?.queueRevision}) : null;
+      rankOrdinaryHillParcels(world, site, contract, terrain, {
+        isReserved: outsideWindow, current, owners, queueRevision: ownerFiles?.queueRevision,
+        ...(wideVault && { limit: 192 }),
+      }) : null;
+    // Center the parcel on the requested survey point. A complete
+    // crown can extend beyond the footprint. Ordering grants no clearance.
+    if ((bank?.audit === 'C40' || wideVault) && terrainCenter && ranked) {
+      const distance = ({ center: [x,,z] }) =>
+        Math.max(Math.abs(x - terrainCenter[0]), Math.abs(z - terrainCenter[1]));
+      ranked.poses.sort((a,b) => distance(a) - distance(b));
+      // Include the actual requested center when a one-block shift could
+      // cross the stock section limit. It is only a proposal, just like
+      // the centers in the unranked path below.
+      // An owner snapshot makes the ranked owner mask authoritative for nominations.
+      if (!owners && wideVault && contract.orientations.includes(0) &&
+          !ranked.poses.some(p => !p.turns && !distance(p))) {
+        ranked.poses.unshift({ center: surveySite.center, turns: 0 });
+      }
+    }
     if(ranked)console.log(JSON.stringify({ordinaryHillSurvey:ranked}));
+    // Nomination only. Every proposed bank still requires a complete authorized hill and physical replay.
+    // Both recessed exterior lanes continue past the generic five-step hill screen.
+    // Prefer a natural landing for both leaves. This ranking cannot authorize an approach.
+    const bankCenters = !ranked && expandedBank && current() ? nominateClearHillCenters(world, contract, terrain,
+      { isReserved: outsideSearch, limit: townBankProbe ? 96 : 128, spacing: 1, stride: 1 })?.centers : undefined;
+    if (bankCenters) {
+      const cost = ([cx, baseY, cz]) => {
+        let slope = 0;
+        for (const { at: [localX], facing } of bank.entrances) {
+          const x = cx - Math.floor(width / 2) + localX;
+          let feet = baseY;
+          for (let i = 2; i <= 6; i++) {
+            const ground = bearing(x, cz - Math.floor(depth / 2) + (facing === 'south' ? depth - 1 + i : -i));
+            if (!ground || ground.water) return Infinity;
+            const next = ground.topY + 1, step = Math.abs(feet - next);
+            slope += step + (step > 1 ? 50 : 0);
+            feet = next;
+          }
+        }
+        return slope;
+      };
+      const costs = new Map(bankCenters.map(c => [c, cost(c)]));
+      bankCenters.sort((a, b) => costs.get(a) - costs.get(b));
+      bankCenters.splice(4);
+    }
     const legacyCenters=ordinary ? ordinaryInstitutionHillCenters(surveySite.center,centers,{outsideSearch}) :
       [...(terrainCenterFlag?[surveySite.center,...centers.filter(c=>c[0]!==surveySite.center[0]||c[2]!==surveySite.center[2])]:centers.length?centers:[surveySite.center]).slice(0,2),...clearHillCenters];
-    const parcels=ranked?.poses ?? legacyCenters.map(center=>({center}));
+    const parcels=ranked?.poses ?? (bankCenters ?? legacyCenters).map(center=>({center}));
     const excluded=ranked&&createHillRefusalIndex(site.biome);
     for(const {center,turns:rankedTurn} of parcels){
       if(!current())break;
@@ -953,6 +1095,13 @@ for (const canonicalId of ids) {
           return true;
         };
         if(repeated())continue;
+        if (wideVault) {
+          const reason = screenMaterialBudget(pose);
+          if (reason) {
+            institutionHillRefusals.push({ pose, reason });
+            continue;
+          }
+        }
         console.log(JSON.stringify({institutionHillHeightPick:{pose,selection}}));
         const [x,,z]=pose.origin, lanes=ordinaryTheaterHillDoorLanes(contract,pose), probes=[];
         if(!lanes)continue;
@@ -1012,14 +1161,23 @@ for (const canonicalId of ids) {
     }
   }
   let accepted, diagnosedApproach = false;
-  for (const candidate of promising) {
+  // A Town bank probe takes only its first legal lot into the independent cold replay.
+  for (const candidate of townBankProbe ? promising.slice(0, 1) : promising) {
     const { plan } = candidate;let capturedMerchantPlacement;
+    if (townBankProbe || bank?.paths) {
+      const projected = hillProofs.get(candidate);
+      assert(!projected || projected.proof && projected.current());
+      assert(bank && plan.entrances.length === bank.entrances.length && candidate.approaches.length === bank.entrances.length &&
+        candidate.approaches.every(route => route.length === bankApproachLength(contract, 5)));
+      console.log(JSON.stringify({ bankLot: plan.origin, elapsed: Math.round(performance.now()),
+        authorizedHill: Boolean(projected), approachSteps: candidate.approaches.map(route => route.length) }));
+    }
     try {
       const hill=hillProofs.get(candidate);
       const survey = { site, plots: [{ candidate }], isCurrent: hill?.current ?? (() => true), ...(hill && (hill.merchant?{ordinaryMerchantHill:hill.proof}:{ordinaryInstitutionHill:hill.proof})),...(!hill&&merchantTreeProjection?.contacts.length&&{trees:{kind:'ordinary-mountain-merchant',contacts:merchantTreeProjection.contacts,reservedAt:merchantTreeProjection.reservedAt,record:merchantTreeProjection.record,before:JSON.stringify(storeBank.before)}}) };
       const catalog = { loadBlueprint: (id, scope) => id === canonicalId && scope.version === sourceVersion &&
         scope.settlement === classification ? blueprint : null, ...((hill||merchantTreeProjection) && {get:id=>id===canonicalId?{canonicalId,sourceVersion,placement:contract,settlements:[classification]}:null}) };
-      const resolveManual14Source = moduleCells && (source => resolveOriginalManual14Construction({
+      const resolveManual14Source = (moduleCells || expandedBank) && (source => resolveOriginalManual14Construction({
         ...catalog,
         get: id => id === canonicalId ? { canonicalId, sourceVersion, placement: contract, settlements: [classification] } : null,
       }, source));
@@ -1050,6 +1208,10 @@ for (const canonicalId of ids) {
         diagnosedApproach = true;
       }
       assert.ok(publicApproach, 'Original public approach is unusable');
+      if (expandedBank) {
+        assert(plan.entrances.every(e => hasWalkableSettlementEntrance(cold, candidate, e)), 'Inaccessible mounted bank');
+        console.log(JSON.stringify({ bankPublic: plan.origin, elapsed: Math.round(performance.now()) }));
+      }
       let interiors;
       if (hearthEntry) {
         const plots = [{ canonicalId, sourceVersion, origin: plan.origin, turns: plan.turns }];
@@ -1134,7 +1296,7 @@ for (const canonicalId of ids) {
           interiors.schoolCourses = { workday: { ...workday, outbound, returning }, study: { ...study, forward, reverse } };
         }
       } else if (bank) {
-        assert(plan.entrances.every(e => hasWalkableSettlementEntrance(cold, candidate, e)), 'Both bank entrances must be walkable');
+        assert(allBankApproaches(cold,candidate,bank),'All bank entrances must be walkable');
         interiors = { role: 'clerk' };
       } else if(general){
         const plot={canonicalId,sourceVersion,origin:plan.origin,turns:plan.turns};
@@ -1169,6 +1331,7 @@ for (const canonicalId of ids) {
       if (retained) assert.equal(placementEvidence.stageSha256, retained.stageSha256, 'Retained placement bytes changed before road qualification');
       if (shelterReport || retainedWorkplace || inn || paveWorkplaces || moduleProbe || institutionProbe || villageGeneralStoreProbe || bank) {
         const scopedRoad = prepareScopedAccess(cold, readback.storage, survey, candidate, expandedManual14Store, hill);
+        let bankHillReopen;
         if (hill) {
           assert.ok(scopedRoad.ok && consecutiveVillageRoadStages(stage.record,scopedRoad.record,stage.scope),JSON.stringify({state:scopedRoad.state??"nonconsecutive-institution-road-banks",counts:scopedRoad.counts,start:scopedRoad.start,courses:scopedRoad.courses,actual:scopedRoad.actual}));
           const paved=openVillagePlacementStage(scopedRoad.record,stage.scope).stage;
@@ -1193,8 +1356,13 @@ for (const canonicalId of ids) {
             verifyOriginalModuleNavigation(reopened.world,blueprint,plan);
           }else if(exactTownLookout||exactVillageCraft){verifyOriginalModuleNavigation(reopened.world,blueprint,plan);}else if(exactInnHill){const plot={canonicalId,sourceVersion,origin:plan.origin,turns:plan.turns};const [desk]=inspectVillageWorkplaces(reopened.world,[plot],[inn]);const rooms=inspectVillageGuestRooms(reopened.world,plot);assert(desk?.publicCell&&rooms?.rooms.length===inn.rooms.length,'Cold exact inn job or guest rooms lost after hill and road');}else if(exactStableHill){assert(inspectRegionalStableShelter(reopened.world,[{canonicalId,sourceVersion,origin:plan.origin,turns:plan.turns}]),'Cold exact stable pens lost after hill and road');}else if(exactGrainHill){assert(inspectVillageWorkplaces(reopened.world,[{canonicalId,sourceVersion,origin:plan.origin,turns:plan.turns}],[scopedService.workday.nativeBinding]).length===1,'Cold exact grain workday lost after hill and road');}else if(exactBathHill){assert(inspectVillageWorkplaces(reopened.world,[{canonicalId,sourceVersion,origin:plan.origin,turns:plan.turns}],[scopedService.workday.nativeBinding]).length===1,'Cold exact bath workday lost after hill and road');}else if(!hill.merchant&&!butcherSource&&!bakerySource&&!exactBankHill)verifyOriginalInstitution(reopened.world,blueprint,institution,plan,hearthsDoorCrossing);
           assert.ok(hill.current(),'Institution hill deadline or source changed');
+          if (exactBankHill && bank.canonicalId === 'r2:bank:enchanted-forest:small:02')
+            assert(scopedRoad.institutionRoad.courses.length === 18 &&
+              verifyPavedVillageConnections(reopened.world, scopedRoad.institutionRoad.network).ok &&
+              allBankApproaches(reopened.world, candidate, bank), 'Disconnected original bank arcade');
+          if (exactBankHill) bankHillReopen = reopened;
         }
-        if (villageInstitutionProbe && blueprint.type === 'guildhall') {
+        if (institutionProbe && blueprint.type === 'guildhall') {
           assert.ok(scopedRoad.ok && consecutiveVillageRoadStages(stage.record, scopedRoad.record, stage.scope));
           const paved = openVillagePlacementStage(scopedRoad.record, stage.scope).stage;
           const bank = draftVillagePlacementStorage(seed, paved.staged);
@@ -1202,6 +1370,7 @@ for (const canonicalId of ids) {
           assert.equal(reopened.source, 'primary');
           mountSettlementConstruction(reopened.world, bank, { allowCompactPack1: true, includePack3: true, expandedManual14Store });
           const plot = paved.plots[0], source = ledgerSource(plot);
+          assert.equal(source?.settlement, classification);
           assert.equal(createHash('sha256').update(JSON.stringify(contract)).digest('hex'), source?.placementSha256);
           assert.ok(hasWalkableSettlementEntrance(reopened.world, candidate), 'Cold ledger approach refused');
           const work = inspectLedgerClerk(reopened.world, blueprint, plot, stage.scope, paved.road.map(row => row.at.join(',')));
@@ -1254,11 +1423,20 @@ for (const canonicalId of ids) {
         if (bank) {
           assert(scopedRoad.ok && consecutiveVillageRoadStages(stage.record, scopedRoad.record, stage.scope), 'Bank road refused');
           const paved = openVillagePlacementStage(scopedRoad.record, stage.scope).stage;
-          const draft = draftVillagePlacementStorage(seed, paved.staged);
-          const reopened = openM2World(draft, planM2WorldChoice(seedText));
-          assert.equal(reopened.source, 'primary');
-          mountSettlementConstruction(reopened.world, draft, { allowCompactPack1: true, includePack3: true, expandedManual14Store });
-          assert(plan.entrances.every(e => hasWalkableSettlementEntrance(reopened.world, candidate, e)), 'Inaccessible cold bank');
+          let reopened = bankHillReopen;
+          if (!reopened) {
+            const draft = draftVillagePlacementStorage(seed, paved.staged);
+            let coldPort = draft, coldExpanded;
+            if (paved.staged.constructionFence) {
+              coldExpanded = await openManual14ExpandedStore(draft, { seed, generator, resolveSource: resolveManual14Source, hasWriteAuthority: () => false });
+              assert.equal(coldExpanded.state, 'current', 'Cold expanded bank construction store refused');
+              coldPort = openManual14ConstructionWorldStorage(draft, { seed, generator, constructionFence: paved.staged.constructionFence[0], manual14: paved.staged.manual14 });
+            }
+            reopened = openM2World(coldPort, planM2WorldChoice(seedText));
+            assert.equal(reopened.source, 'primary');
+            mountSettlementConstruction(reopened.world, coldPort, { allowCompactPack1: true, includePack3: true, expandedManual14Store: coldExpanded });
+          }
+          assert(allBankApproaches(reopened.world,candidate,bank),'Inaccessible cold bank');
           const work = inspectBankClerk(reopened.world, blueprint, paved.plots[0], stage.scope, paved.road.map(r => r.at.join(',')));
           assert(work, 'Bank clerk, customer route, fixtures or paired street refused');
           const query = createWorldQuery(createM7MobCollisionReader(reopened.world), { resident: () => true, sectionAt: runtimeSectionForY });
@@ -1270,7 +1448,11 @@ for (const canonicalId of ids) {
         }
         if (scopedRoad.ok) {
           if(owners){
-            const geometry=nativeOwnerGeometry({placement:stage.record,paving:scopedRoad.record},contract,scopedRoad.institutionRoad?.course);
+            // A single facade omits the other 17 approaches and three cross-links.
+            // Preserve the ordinary owner course on every other source.
+            const course = bank?.canonicalId === 'r2:bank:enchanted-forest:small:02' && hill
+              ? scopedRoad.institutionRoad.network.flat() : scopedRoad.institutionRoad?.course;
+            const geometry=nativeOwnerGeometry({placement:stage.record,paving:scopedRoad.record},contract,course);
             const check=owners.review(geometry);
             assert.equal(check.state,'pending-root-reservation');
             ownerFiles.checkCurrent();
@@ -1312,7 +1494,7 @@ await writeFile(output, JSON.stringify({ ...(owners&&{ownerObservation:owners.st
   ...(commonTurn !== undefined && { requestedTurn: commonTurn }), ...(wideSurvey && { wideSurvey: true }),
   ...(terrainReachFlag && { terrainReach }), ...(terrainCenter && { terrainCenter }),
   ...(maxBaseYFlag && { maxBaseY }), ...(minBaseYFlag && { minBaseY }), ...(townTradeProbe && { townTradeProbe }),
-  ...(bankProbe && { bankProbe }), ...(townModuleProbe && { townModuleProbe }), ...(villageModuleProbe && { villageModuleProbe }), ...(townInstitutionProbe && { townInstitutionProbe }), ...(villageInstitutionProbe && { villageInstitutionProbe }), ...(townShelterProbe && { townShelterProbe }),
+  ...(bankProbe && { bankProbe }), ...(townBankProbe && { townBankProbe }), ...(townModuleProbe && { townModuleProbe }), ...(villageModuleProbe && { villageModuleProbe }), ...(townInstitutionProbe && { townInstitutionProbe }), ...(villageInstitutionProbe && { villageInstitutionProbe }), ...(townShelterProbe && { townShelterProbe }),
   ...(pristineTownShelterProbe && { pristineTownShelterProbe }),
   archiveReads, transferReads, rejectedBeforeRead, results,
   ...(geometryManifestSha256 && { geometryManifestSha256 }),

@@ -7,9 +7,26 @@ const originalInstitutionSchema = 'mythwrought.building-pool.roadmap-4b.v1';
 const legacyInstitutionTypes = new Set(['civic-hall', 'embassy', 'castle-palace']);
 const legacyBaseMaterials = { 'base:stone': 'live:stone', 'base:wood': 'live:wood', 'base:deepstone': 'live:deepstone' };
 
+// Authored records bridge in the twin lodges. Other shared workrooms are not ledgers.
+export function guildLedgerSpace(source) {
+  if (source.type !== 'guildhall') return undefined;
+  // Builder 4A M2's north ledger arm is one wing of the cross. Its
+  // walk graph has the center tile beneath the ridge, separate from the
+  // shared workshop. Read that existing waypoint without editing the source.
+  if (source.id === 'r4:guildhall:mountain:small:01') {
+    const signature = source.architecturalNotes?.structuralSignature;
+    if (signature?.[0] !== 'cruciform' || signature[5] !== 'north-ledger-belfry') return undefined;
+    const node = source.navigation?.find(n => n.mode === 'walk' && n.at.join() === '15,1,22');
+    return node && { kind: signature[5], access: node.at };
+  }
+  if (source.id === 'r4:guildhall:enchanted-forest:medium:01')
+    return source.spaces?.find(s => s.kind === 'records-bridge' && s.id === 'glass-link-ledger-bay');
+  return source.spaces?.find(s => s.kind === 'guild-ledger');
+}
+
 export const isOriginalInstitutionBlueprint = blueprint => blueprint.schema === originalInstitutionSchema ||
   blueprint.schema === legacyInstitutionSchema && (legacyInstitutionTypes.has(blueprint.type) ||
-    blueprint.type === 'guildhall' && blueprint.spaces?.some(space => space.kind === 'guild-ledger'));
+    Boolean(guildLedgerSpace(blueprint)));
 
 export function originalInstitutionPlacement(blueprint, sourceVersion) {
   if (!isOriginalInstitutionBlueprint(blueprint)) throw Error('Invalid original institution schema');

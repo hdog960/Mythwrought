@@ -1,3 +1,5 @@
+import { bankLanternSupport } from '../../src/civilization/bank-lantern-support.mjs';
+import { BLOCK } from '../../src/voxel.mjs';
 // node tools/civilization/reviewed-ledger-job.mjs SITE_DIRECTORY
 // Reopen one exact private placement and verify the associated installed service.
 // This produces a pool receipt only. It cannot add an entry to the catalog.
@@ -199,6 +201,16 @@ export async function verifyLedgerJob(directory) {
     assert.deepEqual(accepted.interiors.clerk, { ...job, outbound, returning });
     return job;
   }, { allowCompactPack1: true });
+  if (source.paths) {
+    const support = bankLanternSupport(blueprint, plot);
+    assert(support);
+    const at = support.at.map((n, i) => n + plot.origin[i]);
+    const lantern = support.lantern.map((n, i) => n + plot.origin[i]);
+    const observation = { at, wood: BLOCK.WOOD, lantern, lamp: 165 };
+    assert.deepEqual(run.lanternChecks, [observation, observation, observation]);
+    const path = 'src/civilization/bank-lantern-support.mjs';
+    assert.equal(JSON.parse(manifest).assets['./' + path], sha(await readFile(new URL('../../' + path, import.meta.url))));
+  }
   checkOwners(run, paved, plot, work.fixtures, placedPin, pavedPin);
   checkService(run, work, workday, ledger);
   return {

@@ -36,6 +36,8 @@ const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/services/ddc86b978739be49dcf5afc191ef807f571944aea49b7136734ecb61cdb1dd5a.json.gz",
   "./src/civilization/ordinary-ledger-clerk.mjs",
   "./src/civilization/original-bank.mjs",
+  "./src/civilization/bank-arcade-priority.mjs",
+  "./src/civilization/bank-lantern-support.mjs",
   "./src/civilization/bank-source.mjs",
   "./assets/civilization/ordinary-desert-production/services/e5a99a4cf8dbdf287578214920074764175f184e9dbea242a9f064e7801421db.json.gz",
   "./assets/civilization/ordinary-desert-production/services/7ba425f43ff1507ac13fb74fa94adf40ff689787dc47f4cc1e9b8df7774f863d.json.gz",

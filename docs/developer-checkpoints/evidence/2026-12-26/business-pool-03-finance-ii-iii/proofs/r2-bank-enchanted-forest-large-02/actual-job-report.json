@@ -1,0 +1,3541 @@
+{
+  "schema": "mythwrought.finance-clerk-installed.v1",
+  "scope": {
+    "site": "civ:surface-v1:167826651:33:-23",
+    "seed": 167826651,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "site": {
+    "id": "civ:surface-v1:167826651:33:-23",
+    "biome": "enchanted-forest",
+    "classification": "town",
+    "name": "Larkspan"
+  },
+  "plot": {
+    "canonicalId": "r2:bank:enchanted-forest:large:02",
+    "sourceVersion": "9a72413639728b5491b1a42e30f0bf1b9ecc668907da4b0cf74b59c4b4ed6d65",
+    "origin": [
+      25796,
+      7,
+      -17363
+    ],
+    "turns": 0
+  },
+  "canonicalId": "r2:bank:enchanted-forest:large:02",
+  "sourceVersion": "9a72413639728b5491b1a42e30f0bf1b9ecc668907da4b0cf74b59c4b4ed6d65",
+  "category": "bank",
+  "pairSha256": "b922421ca1d0517058afb8df3626b85d950ad079d454ec0d17107e869d73e16d",
+  "nativeReportSha256": "6ae3843ca519c424fa676240c14ad17c88ea77af258515ca36a66c0db14a4f38",
+  "manifestSha256": "59a5ecfe5d62df7a19ef5f2657b75d96884a1cc012bbbb7f2aee0779274d82d0",
+  "runnerSha256": "7410a5f791ff8771423d2c7b8313fb677eff77b49bb7ab5bc9a8b53dc520277e",
+  "version": "20261224-v1562505",
+  "placementContractSha256": "3ee9058d30276dc32ce3c68ab53cc933ea075fc381bb2fd53f7ac464ed2302ed",
+  "placementSha256": "f8c5026768473258c8c393d3b66da0d0c58d2fb743bbae2f47e3d3e1537938ac",
+  "pavingSha256": "81fa1551115399eca974e69482fca5947883b30b06131069bac4c1edbe22e40f",
+  "workerId": "civ:surface-v1:167826651:33:-23:bank:clerk",
+  "service": {
+    "name": "Check the bank ledger",
+    "title": "Bank ledger",
+    "arrival": "bank-counter",
+    "destination": "bank-ledger",
+    "arrivalLabel": "Bank Counter",
+    "destinationLabel": "Bank Ledger",
+    "instruction": "Check the records with the clerk in the office, then return to the counter.",
+    "recordedMessage": "Ledger visit registered in the Adventure Journal",
+    "intents": {
+      "travel": [
+        "walk-to-ledger",
+        "return-to-counter"
+      ],
+      "rest": [
+        "staff-ledger",
+        "staff-counter"
+      ]
+    }
+  },
+  "route": [
+    [
+      25812.5,
+      9,
+      -17308.5
+    ],
+    [
+      25812.5,
+      9,
+      -17309.5
+    ],
+    [
+      25812.5,
+      9,
+      -17310.5
+    ],
+    [
+      25813.5,
+      9,
+      -17310.5
+    ],
+    [
+      25814.5,
+      9,
+      -17310.5
+    ],
+    [
+      25815.5,
+      9,
+      -17310.5
+    ],
+    [
+      25816.5,
+      9,
+      -17310.5
+    ],
+    [
+      25817.5,
+      9,
+      -17310.5
+    ],
+    [
+      25818.5,
+      9,
+      -17310.5
+    ],
+    [
+      25819.5,
+      9,
+      -17310.5
+    ],
+    [
+      25820.5,
+      9,
+      -17310.5
+    ],
+    [
+      25821.5,
+      9,
+      -17310.5
+    ],
+    [
+      25822.5,
+      9,
+      -17310.5
+    ],
+    [
+      25823.5,
+      9,
+      -17310.5
+    ],
+    [
+      25824.5,
+      9,
+      -17310.5
+    ],
+    [
+      25825.5,
+      9,
+      -17310.5
+    ],
+    [
+      25826.5,
+      9,
+      -17310.5
+    ],
+    [
+      25827.5,
+      9,
+      -17310.5
+    ],
+    [
+      25828.5,
+      9,
+      -17310.5
+    ],
+    [
+      25829.5,
+      9,
+      -17310.5
+    ],
+    [
+      25830.5,
+      9,
+      -17310.5
+    ],
+    [
+      25831.5,
+      9,
+      -17310.5
+    ],
+    [
+      25832.5,
+      9,
+      -17310.5
+    ],
+    [
+      25833.5,
+      9,
+      -17310.5
+    ],
+    [
+      25834.5,
+      9,
+      -17310.5
+    ],
+    [
+      25835.5,
+      9,
+      -17310.5
+    ],
+    [
+      25836.5,
+      9,
+      -17310.5
+    ],
+    [
+      25837.5,
+      9,
+      -17310.5
+    ],
+    [
+      25838.5,
+      9,
+      -17310.5
+    ],
+    [
+      25839.5,
+      9,
+      -17310.5
+    ],
+    [
+      25840.5,
+      9,
+      -17310.5
+    ],
+    [
+      25841.5,
+      9,
+      -17310.5
+    ],
+    [
+      25842.5,
+      9,
+      -17310.5
+    ],
+    [
+      25843.5,
+      9,
+      -17310.5
+    ],
+    [
+      25844.5,
+      9,
+      -17310.5
+    ],
+    [
+      25845.5,
+      9,
+      -17310.5
+    ],
+    [
+      25846.5,
+      9,
+      -17310.5
+    ],
+    [
+      25847.5,
+      9,
+      -17310.5
+    ],
+    [
+      25848.5,
+      9,
+      -17310.5
+    ],
+    [
+      25849.5,
+      9,
+      -17310.5
+    ],
+    [
+      25850.5,
+      9,
+      -17310.5
+    ],
+    [
+      25850.5,
+      9,
+      -17311.5
+    ],
+    [
+      25850.5,
+      9,
+      -17312.5
+    ],
+    [
+      25850.5,
+      9,
+      -17313.5
+    ],
+    [
+      25850.5,
+      9,
+      -17314.5
+    ],
+    [
+      25851.5,
+      9,
+      -17314.5
+    ]
+  ],
+  "records": [
+    25812,
+    9,
+    -17307
+  ],
+  "council": 2,
+  "fixtures": [
+    {
+      "at": [
+        25833,
+        9,
+        -17347
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25845,
+        9,
+        -17344
+      ],
+      "numericId": 217,
+      "orientation": 0,
+      "variant": "curio-arcade",
+      "pack5": "pack5:087"
+    },
+    {
+      "at": [
+        25842,
+        9,
+        -17340
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25808,
+        9,
+        -17339
+      ],
+      "numericId": 217,
+      "orientation": 0,
+      "variant": "curio-arcade",
+      "pack5": "pack5:087"
+    },
+    {
+      "at": [
+        25816,
+        9,
+        -17331
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25812,
+        9,
+        -17330
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25835,
+        9,
+        -17326
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25828,
+        9,
+        -17323
+      ],
+      "numericId": 172,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25838,
+        9,
+        -17323
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25851,
+        9,
+        -17314
+      ],
+      "numericId": 216,
+      "orientation": 0,
+      "variant": "ledger-service",
+      "pack5": "pack5:086"
+    },
+    {
+      "at": [
+        25861,
+        9,
+        -17313
+      ],
+      "numericId": 217,
+      "orientation": 0,
+      "variant": "curio-arcade",
+      "pack5": "pack5:087"
+    },
+    {
+      "at": [
+        25812,
+        9,
+        -17308
+      ],
+      "numericId": 216,
+      "orientation": 0,
+      "variant": "ledger-service",
+      "pack5": "pack5:086"
+    },
+    {
+      "at": [
+        25856,
+        9,
+        -17308
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25835,
+        9,
+        -17307
+      ],
+      "numericId": 217,
+      "orientation": 0,
+      "variant": "curio-arcade",
+      "pack5": "pack5:087"
+    },
+    {
+      "at": [
+        25826,
+        9,
+        -17306
+      ],
+      "numericId": 172,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25820,
+        9,
+        -17302
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25830,
+        10,
+        -17355
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25837,
+        10,
+        -17355
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25844,
+        10,
+        -17355
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25827,
+        10,
+        -17352
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        25851,
+        10,
+        -17348
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        25808,
+        10,
+        -17347
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25815,
+        10,
+        -17347
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25820,
+        10,
+        -17345
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        25827,
+        10,
+        -17345
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        25804,
+        10,
+        -17343
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        25851,
+        10,
+        -17341
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        25820,
+        10,
+        -17338
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        25827,
+        10,
+        -17338
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        25804,
+        10,
+        -17336
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        25839,
+        10,
+        -17336
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        25846,
+        10,
+        -17336
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        25831,
+        10,
+        -17335
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        25837,
+        10,
+        -17334
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        25820,
+        10,
+        -17331
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        25804,
+        10,
+        -17329
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        25838,
+        10,
+        -17328
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25843,
+        10,
+        -17326
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        25806,
+        10,
+        -17324
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        25810,
+        10,
+        -17321
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        25824,
+        10,
+        -17321
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        25852,
+        10,
+        -17321
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25859,
+        10,
+        -17321
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25866,
+        10,
+        -17321
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25816,
+        10,
+        -17320
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        25837,
+        10,
+        -17320
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        25826,
+        10,
+        -17316
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        25868,
+        10,
+        -17316
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        25818,
+        10,
+        -17315
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25825,
+        10,
+        -17315
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25845,
+        10,
+        -17314
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        25844,
+        10,
+        -17313
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25868,
+        10,
+        -17309
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        25804,
+        10,
+        -17308
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        25848,
+        10,
+        -17303
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        25855,
+        10,
+        -17303
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        25862,
+        10,
+        -17303
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        25804,
+        10,
+        -17301
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        25839,
+        10,
+        -17301
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        25808,
+        10,
+        -17298
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        25815,
+        10,
+        -17298
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        25822,
+        10,
+        -17298
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        25829,
+        10,
+        -17298
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        25836,
+        10,
+        -17298
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        25820,
+        9,
+        -17298
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        25820,
+        10,
+        -17298
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        25821,
+        9,
+        -17298
+      ],
+      "numericId": 67,
+      "orientation": 2,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        25821,
+        10,
+        -17298
+      ],
+      "numericId": 67,
+      "orientation": 2,
+      "pack2": true,
+      "open": true
+    }
+  ],
+  "screenshots": {
+    "front": "486171713d0c4d22c6e8855460945c7159548c41f1979bfa2bfebad0486d90af",
+    "interior": "7fd23a21f8d1725f77ea8a9691f54e5dde7d8c91eed2946d4fab52e4ff46bca6",
+    "journal": "b2ea04adc5091ce97c0daffd1621c543e94c2e04749e4eb81785f8eb994ba29d",
+    "settings-save": "1933c3ab5f8e65953b48133b1dd9785fe4b61d5eaa4fada6927fb4b3bfc60bd7",
+    "cold-front": "6f28ef17833a1a2ff1114974405512cfe6f4a0a6562d55d635366346d07453db",
+    "cold-clerk": "a9a92c52dc542bd01683f37d9a9b13a539157360b7339f5c8c6e25f11f068315"
+  },
+  "elapsedMs": {
+    "mounted": 77888,
+    "warm": 118699,
+    "front": 183499,
+    "accepted": 328492,
+    "recorded": 368070,
+    "completed": 425272,
+    "saved": 445632,
+    "cold-front": 567786,
+    "cold": 596620
+  },
+  "errors": [],
+  "candidateOnly": true,
+  "admitted": false,
+  "verified": true,
+  "jobReady": true,
+  "browser": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "ce1ff960ce428a4a88b1b1c38516bdf1954a57fc24036161b7a0d8d0f8aec511"
+  },
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:37475",
+    "profileAbsentMs": 1798249055814,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798249060028,
+        "requests": [
+          {
+            "requestId": "005E9C71E9DB1731500E9A91D46A3039",
+            "method": "GET",
+            "url": "http://127.0.0.1:37475/preboot",
+            "ms": 1798249060059
+          },
+          {
+            "requestId": "EC170DDF1A6276DB47C0B2C7CCB6A029",
+            "method": "GET",
+            "url": "http://127.0.0.1:37475/?alpha-preview",
+            "ms": 1798249133688
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "005E9C71E9DB1731500E9A91D46A3039",
+            "url": "http://127.0.0.1:37475/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798249060103
+          },
+          {
+            "requestId": "EC170DDF1A6276DB47C0B2C7CCB6A029",
+            "url": "http://127.0.0.1:37475/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798249133696
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:37475/preboot",
+            "ms": 1798249060432
+          },
+          {
+            "url": "http://127.0.0.1:37475/?alpha-preview",
+            "ms": 1798249134055
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:37475/preboot",
+            "ms": 1798249060041
+          },
+          {
+            "url": "http://127.0.0.1:37475/?alpha-preview",
+            "ms": 1798249133653
+          }
+        ],
+        "closedMs": 1798249501345,
+        "sessions": [
+          {
+            "name": "Session_13442722660863930",
+            "bytes": 16830,
+            "sha256": "a847730b319abf9a2afc8b8d7557e4ade984ac29c58335341f81e8675162c275",
+            "createdMs": 1798249060858.3545,
+            "modifiedMs": 1798249500187.2007,
+            "visits": [
+              "http://127.0.0.1:37475/preboot",
+              "http://127.0.0.1:37475/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798249504403,
+        "requests": [
+          {
+            "requestId": "DABC7B38427A87091BFF2BA9379E6177",
+            "method": "GET",
+            "url": "http://127.0.0.1:37475/?alpha-preview",
+            "ms": 1798249504463
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "DABC7B38427A87091BFF2BA9379E6177",
+            "url": "http://127.0.0.1:37475/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798249504605
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:37475/?alpha-preview",
+            "ms": 1798249504626
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:37475/?alpha-preview",
+            "ms": 1798249504447
+          }
+        ],
+        "closedMs": 1798249652325,
+        "sessions": [
+          {
+            "name": "Session_13442722660863930",
+            "bytes": 16830,
+            "sha256": "a847730b319abf9a2afc8b8d7557e4ade984ac29c58335341f81e8675162c275",
+            "createdMs": 1798249060858.3545,
+            "modifiedMs": 1798249500187.2007,
+            "visits": [
+              "http://127.0.0.1:37475/preboot",
+              "http://127.0.0.1:37475/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442723105098710",
+            "bytes": 18874,
+            "sha256": "15210a25a8b88e903e7817ba80ed97bab75f4257d6fac81edf390aa27422055a",
+            "createdMs": 1798249505095.2908,
+            "modifiedMs": 1798249547396.093,
+            "visits": [
+              "http://127.0.0.1:37475/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "9c551e445a58b5aedcb439e5f4bf30314057c526e8d4185875f80a4469876cbc"
+      }
+    ]
+  },
+  "renderPreset": "economy",
+  "network": [
+    {
+      "online": true,
+      "blocked": true
+    },
+    {
+      "online": true,
+      "blocked": true
+    }
+  ],
+  "observedPresets": [
+    "economy",
+    "economy"
+  ],
+  "before": {
+    "receipt": {
+      "placementSha256": "f8c5026768473258c8c393d3b66da0d0c58d2fb743bbae2f47e3d3e1537938ac",
+      "pavedStageSha256": "81fa1551115399eca974e69482fca5947883b30b06131069bac4c1edbe22e40f",
+      "plots": [
+        {
+          "canonicalId": "r2:bank:enchanted-forest:large:02",
+          "sourceVersion": "9a72413639728b5491b1a42e30f0bf1b9ecc668907da4b0cf74b59c4b4ed6d65",
+          "origin": [
+            25796,
+            7,
+            -17363
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          25833,
+          9,
+          -17347
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25845,
+          9,
+          -17344
+        ],
+        "asset": "pack5:087",
+        "variant": "curio-arcade",
+        "orientation": 0
+      },
+      {
+        "at": [
+          25842,
+          9,
+          -17340
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25808,
+          9,
+          -17339
+        ],
+        "asset": "pack5:087",
+        "variant": "curio-arcade",
+        "orientation": 0
+      },
+      {
+        "at": [
+          25816,
+          9,
+          -17331
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25812,
+          9,
+          -17330
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25835,
+          9,
+          -17326
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25828,
+          9,
+          -17323
+        ],
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25838,
+          9,
+          -17323
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25851,
+          9,
+          -17314
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 0
+      },
+      {
+        "at": [
+          25861,
+          9,
+          -17313
+        ],
+        "asset": "pack5:087",
+        "variant": "curio-arcade",
+        "orientation": 0
+      },
+      {
+        "at": [
+          25812,
+          9,
+          -17308
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 0
+      },
+      {
+        "at": [
+          25856,
+          9,
+          -17308
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25835,
+          9,
+          -17307
+        ],
+        "asset": "pack5:087",
+        "variant": "curio-arcade",
+        "orientation": 0
+      },
+      {
+        "at": [
+          25826,
+          9,
+          -17306
+        ],
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25820,
+          9,
+          -17302
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25830,
+          10,
+          -17355
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25837,
+          10,
+          -17355
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25844,
+          10,
+          -17355
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25827,
+          10,
+          -17352
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          25851,
+          10,
+          -17348
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          25808,
+          10,
+          -17347
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25815,
+          10,
+          -17347
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25820,
+          10,
+          -17345
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          25827,
+          10,
+          -17345
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          25804,
+          10,
+          -17343
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          25851,
+          10,
+          -17341
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          25820,
+          10,
+          -17338
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          25827,
+          10,
+          -17338
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          25804,
+          10,
+          -17336
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          25839,
+          10,
+          -17336
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          25846,
+          10,
+          -17336
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          25831,
+          10,
+          -17335
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          25837,
+          10,
+          -17334
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          25820,
+          10,
+          -17331
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          25804,
+          10,
+          -17329
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          25838,
+          10,
+          -17328
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25843,
+          10,
+          -17326
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          25806,
+          10,
+          -17324
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          25810,
+          10,
+          -17321
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          25824,
+          10,
+          -17321
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          25852,
+          10,
+          -17321
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25859,
+          10,
+          -17321
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25866,
+          10,
+          -17321
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25816,
+          10,
+          -17320
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          25837,
+          10,
+          -17320
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          25826,
+          10,
+          -17316
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          25868,
+          10,
+          -17316
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          25818,
+          10,
+          -17315
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25825,
+          10,
+          -17315
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25845,
+          10,
+          -17314
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          25844,
+          10,
+          -17313
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25868,
+          10,
+          -17309
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          25804,
+          10,
+          -17308
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          25848,
+          10,
+          -17303
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          25855,
+          10,
+          -17303
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          25862,
+          10,
+          -17303
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          25804,
+          10,
+          -17301
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          25839,
+          10,
+          -17301
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          25808,
+          10,
+          -17298
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          25815,
+          10,
+          -17298
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          25822,
+          10,
+          -17298
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          25829,
+          10,
+          -17298
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          25836,
+          10,
+          -17298
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          25820,
+          9,
+          -17298
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25820,
+          10,
+          -17298
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25821,
+          9,
+          -17298
+        ],
+        "numericId": 67,
+        "orientation": 2
+      },
+      {
+        "at": [
+          25821,
+          10,
+          -17298
+        ],
+        "numericId": 67,
+        "orientation": 2
+      }
+    ],
+    "banks": {
+      "base": "796dfbee643753b4704ec8dbca0deebab6f9fd07ebd442a88ae5b25fdc5c2057",
+      "profile": "0ea9f92ef256038645acc8099f30bf01102dc2b3b9a9cfd891ec0cd478f5e22a",
+      "pack2": "566bd97a09e3d3c4825df4b204c194bfc5bdc5b1a5ade54c0ae7254a4b5fddc2",
+      "manual14": "40b067ecf1e52cd1a2d4db5072f925e738cbf0ae5572498b051077a707ce33e3",
+      "pack5": "794ac9cbcbd29140f51430c2000ff3dcbaaec48bda78ccab64c1fd5df5fb1056",
+      "pack3": "941b4b13319d0ce96a6f0110b156513465b554fa77ccd9af40b38cdbd4837882",
+      "constructionFence": "ec0ba1c0fb107361e33f25190713c157072cf2e3943219f1e3fcbd6d9c5f41d3"
+    }
+  },
+  "exterior": {
+    "target": [
+      25821,
+      11.3,
+      -17301
+    ],
+    "witness": {
+      "frame": 73,
+      "consecutive": 4,
+      "pose": {
+        "x": 25821.5,
+        "z": -17282.5,
+        "feet": 8.000996249999998,
+        "yaw": 3.141592653589793,
+        "seed": 167826651,
+        "creative": false,
+        "onGround": true
+      },
+      "required": [
+        "1612,-1083",
+        "1613,-1083",
+        "1614,-1083",
+        "1615,-1083",
+        "1612,-1082",
+        "1613,-1082",
+        "1614,-1082",
+        "1615,-1082"
+      ],
+      "drawn": [
+        "1613,-1081",
+        "1613,-1082",
+        "1612,-1081",
+        "1614,-1081",
+        "1613,-1080",
+        "1612,-1082",
+        "1614,-1082",
+        "1612,-1080",
+        "1614,-1080",
+        "1613,-1083",
+        "1611,-1081",
+        "1615,-1081",
+        "1613,-1079",
+        "1612,-1083",
+        "1614,-1083",
+        "1611,-1082",
+        "1615,-1082",
+        "1611,-1080",
+        "1615,-1080",
+        "1612,-1079",
+        "1614,-1079",
+        "1611,-1083",
+        "1615,-1083",
+        "1611,-1079"
+      ],
+      "faults": []
+    },
+    "sha256": "486171713d0c4d22c6e8855460945c7159548c41f1979bfa2bfebad0486d90af"
+  },
+  "recordsVisit": {
+    "clerk": {
+      "id": "civ:surface-v1:167826651:33:-23:bank:clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-counter",
+      "restored": false,
+      "actor": {
+        "id": "mob-2rx3vf-1",
+        "position": [
+          25812.500914226643,
+          9,
+          -17308.58740386917
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "visit": {
+      "id": "civ_x_-n_bank-counter",
+      "label": "Bank Counter",
+      "sourceRevision": 0,
+      "point": [
+        25812,
+        9,
+        -17307
+      ]
+    },
+    "pose": {
+      "x": 25812.5,
+      "z": -17306.5,
+      "feet": 9.000996249999998,
+      "yaw": 0,
+      "seed": 167826651,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "started": 1,
+  "shortWalk": {
+    "completed": [
+      {
+        "point": [
+          25851.5,
+          9,
+          -17312.5
+        ],
+        "reached": {
+          "x": 25851.5,
+          "z": -17312.47108286024,
+          "feet": 9.000996249999998,
+          "yaw": 3.141592653589793,
+          "seed": 167826651,
+          "creative": false,
+          "onGround": true
+        }
+      }
+    ]
+  },
+  "councilVisit": {
+    "clerk": {
+      "id": "civ:surface-v1:167826651:33:-23:bank:clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-ledger",
+      "restored": false,
+      "actor": {
+        "id": "mob-2rx3vf-1",
+        "position": [
+          25851.399376389003,
+          9,
+          -17314.490516147565
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "visit": {
+      "id": "civ_x_-n_bank-ledger",
+      "label": "Bank Ledger",
+      "sourceRevision": 0,
+      "point": [
+        25851,
+        9,
+        -17313
+      ]
+    },
+    "pose": {
+      "x": 25851.5,
+      "z": -17312.47108286024,
+      "feet": 9.000996249999998,
+      "yaw": 3.141592653589793,
+      "seed": 167826651,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "interior": {
+    "target": [
+      25851,
+      9,
+      -17314
+    ],
+    "witness": {
+      "frame": 636,
+      "consecutive": 4,
+      "pose": {
+        "x": 25851.5,
+        "z": -17312.47108286024,
+        "feet": 9.000996249999998,
+        "yaw": 3.141592653589793,
+        "seed": 167826651,
+        "creative": false,
+        "onGround": true
+      },
+      "required": [
+        "1614,-1085",
+        "1615,-1085",
+        "1613,-1085",
+        "1613,-1084",
+        "1614,-1084",
+        "1615,-1084",
+        "1613,-1083",
+        "1614,-1083",
+        "1615,-1083",
+        "1616,-1083",
+        "1613,-1082",
+        "1614,-1082",
+        "1615,-1082",
+        "1616,-1082"
+      ],
+      "drawn": [
+        "1613,-1081",
+        "1613,-1082",
+        "1614,-1081",
+        "1614,-1082",
+        "1613,-1083",
+        "1615,-1081",
+        "1614,-1083",
+        "1615,-1082",
+        "1615,-1083",
+        "1613,-1084",
+        "1614,-1084",
+        "1615,-1084",
+        "1616,-1082",
+        "1616,-1083",
+        "1616,-1081",
+        "1616,-1084",
+        "1615,-1085",
+        "1617,-1083",
+        "1614,-1085",
+        "1616,-1085",
+        "1617,-1082",
+        "1613,-1085",
+        "1617,-1085"
+      ],
+      "faults": []
+    },
+    "sha256": "7fd23a21f8d1725f77ea8a9691f54e5dde7d8c91eed2946d4fab52e4ff46bca6"
+  },
+  "returnVisit": {
+    "clerk": {
+      "id": "civ:surface-v1:167826651:33:-23:bank:clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-counter",
+      "restored": false,
+      "actor": {
+        "id": "mob-2rx3vf-1",
+        "position": [
+          25812.500914226643,
+          9,
+          -17308.58740386917
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "visit": {
+      "id": "civ_x_-n_bank-counter",
+      "label": "Bank Counter",
+      "sourceRevision": 0,
+      "point": [
+        25812,
+        9,
+        -17307
+      ]
+    },
+    "pose": {
+      "x": 25812.5,
+      "z": -17306.5,
+      "feet": 9.000996249999998,
+      "yaw": 0,
+      "seed": 167826651,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "journalSha256": "ccb79fb9d051a4bb335033e61e8bd29d857be537432c077158e6b7f087da3606",
+  "journalReceipts": [
+    {
+      "revision": 1,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "adventure:quest:accept",
+        "attemptId": "discovery:quest:bank-ledger-167826651-33--23",
+        "expectedRevision": 0,
+        "sourceRevision": "0",
+        "evidence": "{\"id\":\"civ_x_-n_bank-counter\",\"label\":\"Bank Counter\",\"sourceRevision\":0,\"point\":[25812,9,-17307]}"
+      },
+      "claim": "discovery:quest:bank-ledger-167826651-33--23",
+      "outcome": "{\"lesson\":\"discovery:quest:bank-ledger-167826651-33--23\",\"visit\":{\"id\":\"civ_x_-n_bank-counter\",\"label\":\"Bank Counter\",\"sourceRevision\":0,\"point\":[25812,9,-17307]},\"source\":\"adventure:quest:accept\"}"
+    },
+    {
+      "revision": 2,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "adventure:civic:register",
+        "attemptId": "civ_x_-n_bank-ledger",
+        "expectedRevision": 1,
+        "sourceRevision": "1",
+        "evidence": "{\"id\":\"civ_x_-n_bank-ledger\",\"label\":\"Bank Ledger\",\"sourceRevision\":1,\"point\":[25851,9,-17313]}"
+      },
+      "claim": "civ_x_-n_bank-ledger",
+      "outcome": "{\"lesson\":\"discovery:quest:bank-ledger-167826651-33--23\",\"visit\":{\"id\":\"civ_x_-n_bank-ledger\",\"label\":\"Bank Ledger\",\"sourceRevision\":1,\"point\":[25851,9,-17313]},\"source\":\"adventure:civic:register\"}"
+    },
+    {
+      "revision": 3,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "adventure:quest:complete",
+        "attemptId": "discovery:quest:bank-ledger-167826651-33--23:complete",
+        "expectedRevision": 2,
+        "sourceRevision": "2",
+        "evidence": "{\"id\":\"civ_x_-n_bank-counter\",\"label\":\"Bank Counter\",\"sourceRevision\":2,\"point\":[25812,9,-17307]}"
+      },
+      "claim": "discovery:quest:bank-ledger-167826651-33--23:complete",
+      "outcome": "{\"lesson\":\"discovery:quest:bank-ledger-167826651-33--23\",\"visit\":{\"id\":\"civ_x_-n_bank-counter\",\"label\":\"Bank Counter\",\"sourceRevision\":2,\"point\":[25812,9,-17307]},\"source\":\"adventure:quest:complete\"}"
+    }
+  ],
+  "settingsSave": "World edits verified and saved",
+  "saved": {
+    "receipt": {
+      "placementSha256": "f8c5026768473258c8c393d3b66da0d0c58d2fb743bbae2f47e3d3e1537938ac",
+      "pavedStageSha256": "81fa1551115399eca974e69482fca5947883b30b06131069bac4c1edbe22e40f",
+      "plots": [
+        {
+          "canonicalId": "r2:bank:enchanted-forest:large:02",
+          "sourceVersion": "9a72413639728b5491b1a42e30f0bf1b9ecc668907da4b0cf74b59c4b4ed6d65",
+          "origin": [
+            25796,
+            7,
+            -17363
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          25833,
+          9,
+          -17347
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25845,
+          9,
+          -17344
+        ],
+        "asset": "pack5:087",
+        "variant": "curio-arcade",
+        "orientation": 0
+      },
+      {
+        "at": [
+          25842,
+          9,
+          -17340
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25808,
+          9,
+          -17339
+        ],
+        "asset": "pack5:087",
+        "variant": "curio-arcade",
+        "orientation": 0
+      },
+      {
+        "at": [
+          25816,
+          9,
+          -17331
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25812,
+          9,
+          -17330
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25835,
+          9,
+          -17326
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25828,
+          9,
+          -17323
+        ],
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25838,
+          9,
+          -17323
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25851,
+          9,
+          -17314
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 0
+      },
+      {
+        "at": [
+          25861,
+          9,
+          -17313
+        ],
+        "asset": "pack5:087",
+        "variant": "curio-arcade",
+        "orientation": 0
+      },
+      {
+        "at": [
+          25812,
+          9,
+          -17308
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 0
+      },
+      {
+        "at": [
+          25856,
+          9,
+          -17308
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25835,
+          9,
+          -17307
+        ],
+        "asset": "pack5:087",
+        "variant": "curio-arcade",
+        "orientation": 0
+      },
+      {
+        "at": [
+          25826,
+          9,
+          -17306
+        ],
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25820,
+          9,
+          -17302
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25830,
+          10,
+          -17355
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25837,
+          10,
+          -17355
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25844,
+          10,
+          -17355
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25827,
+          10,
+          -17352
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          25851,
+          10,
+          -17348
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          25808,
+          10,
+          -17347
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25815,
+          10,
+          -17347
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25820,
+          10,
+          -17345
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          25827,
+          10,
+          -17345
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          25804,
+          10,
+          -17343
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          25851,
+          10,
+          -17341
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          25820,
+          10,
+          -17338
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          25827,
+          10,
+          -17338
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          25804,
+          10,
+          -17336
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          25839,
+          10,
+          -17336
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          25846,
+          10,
+          -17336
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          25831,
+          10,
+          -17335
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          25837,
+          10,
+          -17334
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          25820,
+          10,
+          -17331
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          25804,
+          10,
+          -17329
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          25838,
+          10,
+          -17328
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25843,
+          10,
+          -17326
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          25806,
+          10,
+          -17324
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          25810,
+          10,
+          -17321
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          25824,
+          10,
+          -17321
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          25852,
+          10,
+          -17321
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25859,
+          10,
+          -17321
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25866,
+          10,
+          -17321
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25816,
+          10,
+          -17320
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          25837,
+          10,
+          -17320
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          25826,
+          10,
+          -17316
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          25868,
+          10,
+          -17316
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          25818,
+          10,
+          -17315
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25825,
+          10,
+          -17315
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25845,
+          10,
+          -17314
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          25844,
+          10,
+          -17313
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25868,
+          10,
+          -17309
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          25804,
+          10,
+          -17308
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          25848,
+          10,
+          -17303
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          25855,
+          10,
+          -17303
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          25862,
+          10,
+          -17303
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          25804,
+          10,
+          -17301
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          25839,
+          10,
+          -17301
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          25808,
+          10,
+          -17298
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          25815,
+          10,
+          -17298
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          25822,
+          10,
+          -17298
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          25829,
+          10,
+          -17298
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          25836,
+          10,
+          -17298
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          25820,
+          9,
+          -17298
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25820,
+          10,
+          -17298
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25821,
+          9,
+          -17298
+        ],
+        "numericId": 67,
+        "orientation": 2
+      },
+      {
+        "at": [
+          25821,
+          10,
+          -17298
+        ],
+        "numericId": 67,
+        "orientation": 2
+      }
+    ],
+    "banks": {
+      "base": "796dfbee643753b4704ec8dbca0deebab6f9fd07ebd442a88ae5b25fdc5c2057",
+      "profile": "0ea9f92ef256038645acc8099f30bf01102dc2b3b9a9cfd891ec0cd478f5e22a",
+      "pack2": "566bd97a09e3d3c4825df4b204c194bfc5bdc5b1a5ade54c0ae7254a4b5fddc2",
+      "manual14": "40b067ecf1e52cd1a2d4db5072f925e738cbf0ae5572498b051077a707ce33e3",
+      "pack5": "794ac9cbcbd29140f51430c2000ff3dcbaaec48bda78ccab64c1fd5df5fb1056",
+      "pack3": "941b4b13319d0ce96a6f0110b156513465b554fa77ccd9af40b38cdbd4837882",
+      "constructionFence": "ec0ba1c0fb107361e33f25190713c157072cf2e3943219f1e3fcbd6d9c5f41d3"
+    }
+  },
+  "workdaySha256": "effa33be56ea8f214796b8bcfc74bddeac845654aa2ee02cdd464ac1a22b233b",
+  "movement": {
+    "shift": 1,
+    "waypoint": 44,
+    "wait": 0.3333333333333333,
+    "position": [
+      25812.500914226643,
+      9,
+      -17308.58740386917
+    ]
+  },
+  "originClosed": "ECONNREFUSED",
+  "coldWorkdaySha256": "effa33be56ea8f214796b8bcfc74bddeac845654aa2ee02cdd464ac1a22b233b",
+  "cold": {
+    "receipt": {
+      "placementSha256": "f8c5026768473258c8c393d3b66da0d0c58d2fb743bbae2f47e3d3e1537938ac",
+      "pavedStageSha256": "81fa1551115399eca974e69482fca5947883b30b06131069bac4c1edbe22e40f",
+      "plots": [
+        {
+          "canonicalId": "r2:bank:enchanted-forest:large:02",
+          "sourceVersion": "9a72413639728b5491b1a42e30f0bf1b9ecc668907da4b0cf74b59c4b4ed6d65",
+          "origin": [
+            25796,
+            7,
+            -17363
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          25833,
+          9,
+          -17347
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25845,
+          9,
+          -17344
+        ],
+        "asset": "pack5:087",
+        "variant": "curio-arcade",
+        "orientation": 0
+      },
+      {
+        "at": [
+          25842,
+          9,
+          -17340
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25808,
+          9,
+          -17339
+        ],
+        "asset": "pack5:087",
+        "variant": "curio-arcade",
+        "orientation": 0
+      },
+      {
+        "at": [
+          25816,
+          9,
+          -17331
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25812,
+          9,
+          -17330
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25835,
+          9,
+          -17326
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25828,
+          9,
+          -17323
+        ],
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25838,
+          9,
+          -17323
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25851,
+          9,
+          -17314
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 0
+      },
+      {
+        "at": [
+          25861,
+          9,
+          -17313
+        ],
+        "asset": "pack5:087",
+        "variant": "curio-arcade",
+        "orientation": 0
+      },
+      {
+        "at": [
+          25812,
+          9,
+          -17308
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 0
+      },
+      {
+        "at": [
+          25856,
+          9,
+          -17308
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25835,
+          9,
+          -17307
+        ],
+        "asset": "pack5:087",
+        "variant": "curio-arcade",
+        "orientation": 0
+      },
+      {
+        "at": [
+          25826,
+          9,
+          -17306
+        ],
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25820,
+          9,
+          -17302
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25830,
+          10,
+          -17355
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25837,
+          10,
+          -17355
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25844,
+          10,
+          -17355
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25827,
+          10,
+          -17352
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          25851,
+          10,
+          -17348
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          25808,
+          10,
+          -17347
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25815,
+          10,
+          -17347
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25820,
+          10,
+          -17345
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          25827,
+          10,
+          -17345
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          25804,
+          10,
+          -17343
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          25851,
+          10,
+          -17341
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          25820,
+          10,
+          -17338
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          25827,
+          10,
+          -17338
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          25804,
+          10,
+          -17336
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          25839,
+          10,
+          -17336
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          25846,
+          10,
+          -17336
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          25831,
+          10,
+          -17335
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          25837,
+          10,
+          -17334
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          25820,
+          10,
+          -17331
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          25804,
+          10,
+          -17329
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          25838,
+          10,
+          -17328
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25843,
+          10,
+          -17326
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          25806,
+          10,
+          -17324
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          25810,
+          10,
+          -17321
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          25824,
+          10,
+          -17321
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          25852,
+          10,
+          -17321
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25859,
+          10,
+          -17321
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25866,
+          10,
+          -17321
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25816,
+          10,
+          -17320
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          25837,
+          10,
+          -17320
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          25826,
+          10,
+          -17316
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          25868,
+          10,
+          -17316
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          25818,
+          10,
+          -17315
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25825,
+          10,
+          -17315
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25845,
+          10,
+          -17314
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          25844,
+          10,
+          -17313
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25868,
+          10,
+          -17309
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          25804,
+          10,
+          -17308
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          25848,
+          10,
+          -17303
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          25855,
+          10,
+          -17303
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          25862,
+          10,
+          -17303
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          25804,
+          10,
+          -17301
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          25839,
+          10,
+          -17301
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          25808,
+          10,
+          -17298
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          25815,
+          10,
+          -17298
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          25822,
+          10,
+          -17298
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          25829,
+          10,
+          -17298
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          25836,
+          10,
+          -17298
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          25820,
+          9,
+          -17298
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25820,
+          10,
+          -17298
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25821,
+          9,
+          -17298
+        ],
+        "numericId": 67,
+        "orientation": 2
+      },
+      {
+        "at": [
+          25821,
+          10,
+          -17298
+        ],
+        "numericId": 67,
+        "orientation": 2
+      }
+    ],
+    "banks": {
+      "base": "796dfbee643753b4704ec8dbca0deebab6f9fd07ebd442a88ae5b25fdc5c2057",
+      "profile": "0ea9f92ef256038645acc8099f30bf01102dc2b3b9a9cfd891ec0cd478f5e22a",
+      "pack2": "566bd97a09e3d3c4825df4b204c194bfc5bdc5b1a5ade54c0ae7254a4b5fddc2",
+      "manual14": "40b067ecf1e52cd1a2d4db5072f925e738cbf0ae5572498b051077a707ce33e3",
+      "pack5": "794ac9cbcbd29140f51430c2000ff3dcbaaec48bda78ccab64c1fd5df5fb1056",
+      "pack3": "941b4b13319d0ce96a6f0110b156513465b554fa77ccd9af40b38cdbd4837882",
+      "constructionFence": "ec0ba1c0fb107361e33f25190713c157072cf2e3943219f1e3fcbd6d9c5f41d3"
+    }
+  },
+  "coldJournalSha256": "ccb79fb9d051a4bb335033e61e8bd29d857be537432c077158e6b7f087da3606",
+  "coldExterior": {
+    "target": [
+      25821,
+      11.3,
+      -17301
+    ],
+    "witness": {
+      "frame": 73,
+      "consecutive": 4,
+      "pose": {
+        "x": 25821.5,
+        "z": -17282.5,
+        "feet": 8.000996249999998,
+        "yaw": 3.141592653589793,
+        "seed": 167826651,
+        "creative": false,
+        "onGround": true
+      },
+      "required": [
+        "1612,-1083",
+        "1613,-1083",
+        "1614,-1083",
+        "1615,-1083",
+        "1612,-1082",
+        "1613,-1082",
+        "1614,-1082",
+        "1615,-1082"
+      ],
+      "drawn": [
+        "1613,-1081",
+        "1613,-1082",
+        "1612,-1081",
+        "1614,-1081",
+        "1613,-1080",
+        "1612,-1082",
+        "1614,-1082",
+        "1612,-1080",
+        "1614,-1080",
+        "1613,-1083",
+        "1611,-1081",
+        "1615,-1081",
+        "1613,-1079",
+        "1612,-1083",
+        "1614,-1083",
+        "1611,-1082",
+        "1615,-1082",
+        "1611,-1080",
+        "1615,-1080",
+        "1612,-1079",
+        "1614,-1079",
+        "1611,-1083",
+        "1615,-1083",
+        "1611,-1079"
+      ],
+      "faults": []
+    },
+    "sha256": "6f28ef17833a1a2ff1114974405512cfe6f4a0a6562d55d635366346d07453db"
+  },
+  "coldClerk": {
+    "clerk": {
+      "id": "civ:surface-v1:167826651:33:-23:bank:clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-counter",
+      "restored": true,
+      "actor": {
+        "id": "mob-2rx3vf-8",
+        "position": [
+          25812.500914226643,
+          9,
+          -17308.58740386917
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "visit": {
+      "id": "civ_x_-n_bank-counter",
+      "label": "Bank Counter",
+      "sourceRevision": 0,
+      "point": [
+        25812,
+        9,
+        -17307
+      ]
+    },
+    "pose": {
+      "x": 25812.5,
+      "z": -17306.5,
+      "feet": 9.000996249999998,
+      "yaw": 0,
+      "seed": 167826651,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "clerkView": {
+    "target": [
+      25812,
+      9,
+      -17309
+    ],
+    "witness": {
+      "frame": 95,
+      "consecutive": 4,
+      "pose": {
+        "x": 25812.5,
+        "z": -17306.5,
+        "feet": 9.000996249999998,
+        "yaw": 3.141592653589793,
+        "seed": 167826651,
+        "creative": false,
+        "onGround": true
+      },
+      "required": [
+        "1612,-1084",
+        "1613,-1084",
+        "1614,-1084",
+        "1615,-1084",
+        "1612,-1083",
+        "1613,-1083",
+        "1614,-1083",
+        "1615,-1083",
+        "1612,-1082",
+        "1613,-1082",
+        "1614,-1082",
+        "1615,-1082"
+      ],
+      "drawn": [
+        "1613,-1081",
+        "1613,-1082",
+        "1612,-1081",
+        "1614,-1081",
+        "1613,-1080",
+        "1612,-1082",
+        "1614,-1082",
+        "1612,-1080",
+        "1614,-1080",
+        "1613,-1083",
+        "1611,-1081",
+        "1615,-1081",
+        "1612,-1083",
+        "1614,-1083",
+        "1611,-1082",
+        "1615,-1082",
+        "1611,-1080",
+        "1615,-1080",
+        "1611,-1083",
+        "1615,-1083",
+        "1613,-1084",
+        "1612,-1084",
+        "1614,-1084",
+        "1611,-1084",
+        "1615,-1084"
+      ],
+      "faults": []
+    },
+    "sha256": "a9a92c52dc542bd01683f37d9a9b13a539157360b7339f5c8c6e25f11f068315"
+  },
+  "graphics": {
+    "glError": 0,
+    "contextLost": false
+  },
+  "coldAuditSha256": "3cd953aa620df13c5034fdbf1588b5904f498b8bf9c7cf044d53387b78e78426"
+}

@@ -1,4 +1,4 @@
-import { bankSource, prepareBankDoors } from './bank-source.mjs';
+import { bankHillSource, bankSource, prepareBankDoors } from './bank-source.mjs';
 import {villageLumberyards} from './original-village-lumberyards.mjs';
 import {smallForgeCandidates} from './original-blacksmith-workplace.mjs';
 import {mountainMerchantContactInScope} from './mountain-merchant-tree-projection.mjs';
@@ -513,8 +513,10 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
       if(!await prepareAuthoredStageStairs(blueprint,plan.sourceVersion))throw new SettlementLayoutRefusal('Unverified authored stage stairs');
       requireCurrent();
     }
-    if (bankSource(plan)) {
-      if (site.classification !== 'village' || site.biome !== blueprint.biome || !await prepareBankDoors(blueprint, plan))
+    const bank = bankSource(plan);
+    if (bank) {
+      if (site.classification !== (bank.size === 'large' ? 'town' : 'village') || site.biome !== bank.biome ||
+          site.biome !== blueprint.biome || !await prepareBankDoors(blueprint, plan))
         throw new SettlementLayoutRefusal('Unverified original bank');
       requireCurrent();
     }
@@ -586,7 +588,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
       const orient = tradePlacementTransform(blueprint, plan);
       // The hill proof itself binds the exact registered trade source and contract before any terrain is read.
       if (ordinaryInstitutionHill && (blueprint.category === 'butcher' || blueprint.category === 'bakery' ||
-          blueprint.category === 'bank' && site.biome === 'mountain' && bankSource(plan))) institutionHillBlueprint = blueprint;
+          blueprint.category === 'bank' && (bankHillSource(plan) || site.biome === 'mountain' && bankSource(plan)))) institutionHillBlueprint = blueprint;
       positioned.push({ blueprint, plan, approaches, orient, candidate: planned });
     }
   }

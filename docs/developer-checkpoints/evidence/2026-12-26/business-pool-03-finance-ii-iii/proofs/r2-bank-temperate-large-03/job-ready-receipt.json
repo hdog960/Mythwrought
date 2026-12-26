@@ -1,0 +1,137 @@
+{
+  "schema": "mythwrought.ledger-clerk-job-ready.v1",
+  "id": "r2:bank:temperate:large:03",
+  "version": "c91165683e31c277071efa44250271ac1d53cad861e5d09833386cacb741c6fb",
+  "ordinarySitesVerified": 1,
+  "admitted": false,
+  "verifiedFunctional": true,
+  "cataloged": false,
+  "role": "clerk",
+  "workerId": "civ:surface-v1:27051:4:-3:bank:clerk",
+  "service": "Check the bank ledger",
+  "scope": {
+    "site": "civ:surface-v1:27051:4:-3",
+    "seed": 27051,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "settlement": {
+    "id": "civ:surface-v1:27051:4:-3",
+    "biome": "temperate",
+    "classification": "town",
+    "name": "Willowford"
+  },
+  "origin": [
+    3130,
+    8,
+    -1959
+  ],
+  "turns": 0,
+  "routeStops": 34,
+  "fixtures": [
+    {
+      "at": [
+        3161,
+        10,
+        -1955
+      ],
+      "numericId": 216,
+      "orientation": 0,
+      "variant": "ledger-service",
+      "pack5": "pack5:086"
+    },
+    {
+      "at": [
+        3133,
+        10,
+        -1950
+      ],
+      "numericId": 221,
+      "orientation": 0,
+      "variant": "cartographers-oak-desk",
+      "pack5": "pack5:091"
+    },
+    {
+      "at": [
+        3159,
+        10,
+        -1950
+      ],
+      "numericId": 216,
+      "orientation": 0,
+      "variant": "ledger-service",
+      "pack5": "pack5:086"
+    },
+    {
+      "at": [
+        3164,
+        10,
+        -1927
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        3149,
+        20,
+        -1956
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        3165,
+        10,
+        -1937
+      ],
+      "numericId": 224,
+      "orientation": 0,
+      "variant": "citadel-ironbound-leaves",
+      "pack5": "pack5:094"
+    },
+    {
+      "at": [
+        3149,
+        10,
+        -1959
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        3149,
+        11,
+        -1959
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    }
+  ],
+  "settingsSave": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "reportSha256": "7af2c6eb6cd8d0310d6e797fa5a2b58e35ebb3e48f439fc3f1d76a3b550126f8",
+  "nativePairSha256": "2b9254d6d2cbd24e45bed05c16eea275632cb4a899a1f9adcc05192eba775d60",
+  "nativeReportSha256": "f935910c8a94c80615fb6bd96f644ab15affa6c834b49898d497f21cc30cbd1c",
+  "manifestSha256": "4c7ebf9e8b5df0206dafc37de4acbacb9bdd5dd98400fb84d8330e817b1b868e",
+  "runnerSha256": "db3c3fab4a6f2d6c16a6c82ad5a319198f1190653c55a3612260bab5973f803e",
+  "placementContractSha256": "a25989dc555f587451af14744b101c6d95414c27a7a02f69a16297ea6f02eea6",
+  "placementSha256": "3b836defb9145cf932d0d47b26ee4d14437efb419ba23322019b4a3759cb7210",
+  "pavingSha256": "4db51fd7d323687d76c7bc212990972fdd3ee448ab9b4c1f088f580e02a785e3",
+  "ledgerSha256": "5bc1e66354475a7bdaa9651aef6f02a2d0de63932426f7759ed51a488fefc9be",
+  "workdaySha256": "880f9624152a270b7deda4a00c0b81444a216d7bba873e91e146b6cb190443a1",
+  "coldAuditSha256": "e7b6057adb6a85dbe8ca59f80b4be63802a5c9f18f0fed5a46e87ed37676d838",
+  "screenshots": {
+    "front": "2f852e458b88f1df9ce738e4924099465be439809206c2f9b125f9b5465ead9f",
+    "interior": "400465f090246f63338194a39ae11155cceee2e5168ac842afdab31fd768447d",
+    "journal": "354f0c2fe40011b87852387b9c3b76ecd1a20d7eb58af0bc38a804725711caae",
+    "settings-save": "4ba511d3b0a00c1e51ed073160ef31fa78c74e41152109575fd8f20ab2d247c0",
+    "cold-front": "9600cc79c495bc4180a3cb7457382a1250b1b7e81c61e2318fba72919f3a0e32",
+    "cold-clerk": "bfb30861e0238cea806c70f84cefca0fc277e221118a422abcffdff471983526"
+  }
+}

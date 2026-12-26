@@ -1,0 +1,148 @@
+{
+  "schema": "mythwrought.ledger-clerk-job-ready.v1",
+  "id": "r2:bank:snow:large:02",
+  "version": "5e46ac1caae06bcdb5af0ea57eb9ef15084b46a5b18a6e6fb4ea882fb168bb2d",
+  "ordinarySitesVerified": 1,
+  "admitted": false,
+  "verifiedFunctional": true,
+  "cataloged": false,
+  "role": "clerk",
+  "workerId": "civ:surface-v1:2131249359:9:-4:bank:clerk",
+  "service": "Check the bank ledger",
+  "scope": {
+    "site": "civ:surface-v1:2131249359:9:-4",
+    "seed": 2131249359,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "settlement": {
+    "id": "civ:surface-v1:2131249359:9:-4",
+    "biome": "snow",
+    "classification": "town",
+    "name": "Icebridge"
+  },
+  "origin": [
+    7407,
+    10,
+    -2689
+  ],
+  "turns": 0,
+  "routeStops": 25,
+  "fixtures": [
+    {
+      "at": [
+        7429,
+        12,
+        -2685
+      ],
+      "numericId": 216,
+      "orientation": 0,
+      "variant": "ledger-service",
+      "pack5": "pack5:086"
+    },
+    {
+      "at": [
+        7430,
+        12,
+        -2681
+      ],
+      "numericId": 216,
+      "orientation": 0,
+      "variant": "ledger-service",
+      "pack5": "pack5:086"
+    },
+    {
+      "at": [
+        7410,
+        12,
+        -2680
+      ],
+      "numericId": 221,
+      "orientation": 0,
+      "variant": "cartographers-oak-desk",
+      "pack5": "pack5:091"
+    },
+    {
+      "at": [
+        7412,
+        12,
+        -2663
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        7432,
+        12,
+        -2663
+      ],
+      "numericId": 223,
+      "orientation": 0,
+      "variant": "sunspire-reliquary-plinth",
+      "pack5": "pack5:093"
+    },
+    {
+      "at": [
+        7423,
+        21,
+        -2686
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        7436,
+        12,
+        -2674
+      ],
+      "numericId": 224,
+      "orientation": 0,
+      "variant": "citadel-ironbound-leaves",
+      "pack5": "pack5:094"
+    },
+    {
+      "at": [
+        7423,
+        12,
+        -2689
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        7423,
+        13,
+        -2689
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    }
+  ],
+  "settingsSave": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "reportSha256": "3d836a4729b312c62f47ea030794a3991b47cb9a2aaa63dfa253340b6b29343b",
+  "nativePairSha256": "f2daf84756e38fb504965b570778e5945f35a6f42cd6cb119e36d11b5ea4749f",
+  "nativeReportSha256": "72e1e315070375dfa82cf0513679d35ad0db281425b1854a5df0b5f9b9be96d4",
+  "manifestSha256": "4c7ebf9e8b5df0206dafc37de4acbacb9bdd5dd98400fb84d8330e817b1b868e",
+  "runnerSha256": "db3c3fab4a6f2d6c16a6c82ad5a319198f1190653c55a3612260bab5973f803e",
+  "placementContractSha256": "b68b5fc97ed33012781093c1c3a13f7b73792cd6c42d89d93354020ecf2625af",
+  "placementSha256": "474b6a87cdd2c1a301f136bee779ed749d2e8ec9f57bab96d548f1c4790a3c30",
+  "pavingSha256": "b20dbef2749f4a318ff3a923dd426e5dd329d0924f5d577dd1dc0a70249b50eb",
+  "ledgerSha256": "3bf4aa9dabda8e08f07955e4f73fe2f3838e05999ba287b1569dd57ed502810f",
+  "workdaySha256": "c28412d6817c74059f347abd238f344a0a72279bc7e767d534dbf276b280344d",
+  "coldAuditSha256": "d7c749b823f01e0970ef9db49ccf5ffc07b59027f7dd84c4182b3d0875e1f6dd",
+  "screenshots": {
+    "front": "82c93a40da0a11534e46963a6ee19d2d932ff7a88669502d766b0d2b09681768",
+    "interior": "f92fdee1d7f8be0a6fd0fbb0ded408a06b351945070a823050c5e9d988eeaca6",
+    "journal": "fdda153225ce040e7691f95272484ec501e340ad85b7efcffd1a7e176e8b004c",
+    "settings-save": "f22659f9b909a38342ecec2034d3cbd94ea6ac739383dfcaaa12edf079aa09d7",
+    "cold-front": "14344acaf1b3c4785ec9dd9a9c510ec3bb7afc68f7a873440f5e9dfc82970abc",
+    "cold-clerk": "75c6616694e88ffc0b5dfc7a25dd94a481a23dcea73f7ce3892b6de6014b448e"
+  }
+}

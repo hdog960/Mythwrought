@@ -1,3 +1,5 @@
+import { bankLanternSupport } from '../src/civilization/bank-lantern-support.mjs';
+import { BLOCK } from '../src/voxel.mjs';
 // node tests/civ-finance-clerk-browser.mjs RESULTS_DIRECTORY [--preflight]
 // The native report covers the full route. This test moves the observer between stops,
 // never moves the worker and uses the installed game for all three journal actions.
@@ -156,7 +158,18 @@ async function boot() {
 }
 
 // Inspect live blocks as well as persisted orientation. Pack 2 state is in the overlay.
+const support = bankLanternSupport(original, plot);
 async function owners() {
+  if (support) {
+    const at = support.at.map((n, i) => n + plot.origin[i]);
+    const lantern = support.lantern.map((n, i) => n + plot.origin[i]);
+    const observed = await page.evaluate(([a, b]) => {
+      const t = window.__mythwroughtTest;
+      return { at: a, wood: t.block(...a), lantern: b, lamp: t.block(...b) };
+    }, [at, lantern]);
+    assert.deepEqual(observed, { at, wood: BLOCK.WOOD, lantern, lamp: 165 });
+    (report.lanternChecks ??= []).push(observed);
+  }
   const receipt = await readOrdinaryPlacementReceipts(page, scope);
   assert.deepEqual(receipt, { placementSha256: expected[0], pavedStageSha256: expected[1], plots: [plot] });
   const live = await page.evaluate(async ({ scope, road, fixtures, options }) => {
@@ -211,12 +224,12 @@ async function screenshot(name) {
 }
 async function view(name, target, height = .5) {
   await aimStockVoxel(page, target, height);
-  const witness = await page.evaluate(async keys => {
+  const witness = await page.evaluate(async ({ keys, arcade }) => {
     const game = window.__mythwroughtTest, canvas = document.querySelector('#scene');
     game.startCivVisualWitness();
     try {
       let last = -1, previous = '', consecutive = 0, progress = null;
-      const until = performance.now() + 120000;
+      const until = performance.now() + (arcade ? 360000 : 120000);
       while (performance.now() < until) {
         await new Promise(requestAnimationFrame);
         const frame = Number(canvas.dataset.renderedFrames);
@@ -225,28 +238,40 @@ async function view(name, target, height = .5) {
         const visual = game.civVisualWitnessFrame(), pose = game.m5ObservedPose(), data = game.snapshot();
         const required = keys.filter(key => visual?.wanted?.includes(key));
         const faults = game.gpuUploadFaults();
-        if (faults.length || data.graphics.lost) throw Error('Renderer failed during clerk observation');
-        const ready = required.length && required.every(key => data.chunks.includes(key) && !data.pending.includes(key)) &&
+        if (faults.length || data.graphics.lost) throw Error('Renderer failed during clerk observation ' +
+          JSON.stringify({ frame, faults, lost: data.graphics.lost, required }));
+        const pack5 = arcade && {
+          pending: Number(canvas.dataset.pack5PendingPages), draws: Number(canvas.dataset.pack5DrawCalls),
+          instances: Number(canvas.dataset.pack5VisibleInstances), bytes: Number(canvas.dataset.pack5GpuBytes),
+          excluded: Number(canvas.dataset.pack5BudgetExcluded),
+        };
+        const ready = (!arcade || (pack5.pending === 0 && pack5.instances > 0 && pack5.draws > 0 &&
+          pack5.draws <= 80 && pack5.bytes <= 20*1024*1024)) && required.length && required.every(key => data.chunks.includes(key) && !data.pending.includes(key)) &&
           pose.onGround && !pose.creative && data.graphics.shaderReady;
         consecutive = ready ? (previous === required.join('|') ? consecutive + 1 : 1) : 0;
         previous = required.join('|');
         progress = { frame, required, onGround: pose.onGround, pending: data.pending,
           missing: required.filter(key => !data.chunks.includes(key)) };
-        if (consecutive >= 4) return { frame, consecutive, pose, required, drawn: visual.drawn, faults };
+        if (consecutive >= 4) return { frame, consecutive, pose, required, drawn: visual.drawn, faults, ...(arcade && { pack5 }) };
       }
       throw Error('Source chunks did not settle ' + JSON.stringify(progress));
     } finally { game.stopCivVisualWitness(); }
-  }, regionKeys);
+  }, { keys: regionKeys, arcade: canonicalId === 'r2:bank:enchanted-forest:small:02' });
   await screenshot(name);
   return { target, witness, sha256: report.screenshots[name] };
 }
 async function outside(name = 'front') {
   const [width, height] = original.bounds ?? [original.extents.x, original.extents.y];
-  const [ox, oy, oz] = plot.origin, center = ox + Math.floor(width / 2);
-  const candidates = await page.evaluate(({ center, oy, oz }) => {
+  const [ox, oy, oz] = plot.origin;
+  // Use the authenticated public entrance for the recessed south facade.
+  // Keep the original north view for earlier sources.
+  const south = category === 'bank' && entry.placement.entrances.every(e => e.facing === 'south') && entry.placement.entrances[0];
+  const center = ox + (south ? south.at[0] + 1 : Math.floor(width / 2));
+  const edge = oz + (south ? south.at[2] : 0), inward = south ? -1 : 1;
+  const candidates = await page.evaluate(({ center, oy, edge, inward }) => {
     const game = window.__mythwroughtTest, points = [];
     for (const back of [15, 12, 18, 10, 8]) for (const side of [0, -5, 5, -9, 9]) {
-      const x = center + side, z = oz - back;
+      const x = center + side, z = edge - back * inward;
       for (let y = oy + 6; y >= oy - 8; y--) {
         if (game.block(x, y, z) || game.block(x, y + 1, z) || [0, 76].includes(game.block(x, y - 1, z))) continue;
         let score = 0;
@@ -254,7 +279,7 @@ async function outside(name = 'front') {
           let clear = true;
           for (let i = 1; i < back; i++) {
             const t = i / back;
-            if (game.block(Math.floor(x + .5 + (dx - side) * t), Math.floor(y + 1.55 + (oy + 2 - y) * t), z + i)) clear = false;
+            if (game.block(Math.floor(x + .5 + (dx - side) * t), Math.floor(y + 1.55 + (oy + 2 - y) * t), z + i * inward)) clear = false;
           }
           if (clear) score++;
         }
@@ -263,11 +288,11 @@ async function outside(name = 'front') {
       }
     }
     return points.sort((a, b) => b.score - a.score).map(p => p.point);
-  }, { center, oy, oz });
+  }, { center, oy, edge, inward });
   const fallback = stage.road.map(({ at: [x, y, z] }) => [x + .5, y + 1, z + .5]);
   for (const point of [...candidates.slice(0, 4), ...fallback.slice(0, 3)]) {
     try { await stand(point); } catch { continue; }
-    return view(name, [center, oy + height * .43, oz + 3]);
+    return view(name, [center, oy + height * .43, edge + 3 * inward]);
   }
   throw Error('No safe grounded exterior view');
 }

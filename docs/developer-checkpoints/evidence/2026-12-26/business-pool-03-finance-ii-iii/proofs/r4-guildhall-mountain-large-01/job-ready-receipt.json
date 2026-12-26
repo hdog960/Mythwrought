@@ -1,0 +1,173 @@
+{
+  "schema": "mythwrought.ledger-clerk-job-ready.v1",
+  "id": "r4:guildhall:mountain:large:01",
+  "version": "3be491bdc6a22869da9ecc760ebdc8b42d81f017723c2867a7f22fd9df73095f",
+  "ordinarySitesVerified": 1,
+  "admitted": false,
+  "verifiedFunctional": true,
+  "cataloged": false,
+  "role": "clerk",
+  "workerId": "civ:surface-v1:167826651:7:-9:guildhall:clerk",
+  "service": "Sign the guild ledger",
+  "scope": {
+    "site": "civ:surface-v1:167826651:7:-9",
+    "seed": 167826651,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "settlement": {
+    "id": "civ:surface-v1:167826651:7:-9",
+    "biome": "mountain",
+    "classification": "town",
+    "name": "Slateford"
+  },
+  "origin": [
+    5663,
+    13,
+    -6464
+  ],
+  "turns": 0,
+  "routeStops": 30,
+  "fixtures": [
+    {
+      "at": [
+        5690,
+        15,
+        -6458
+      ],
+      "numericId": 159,
+      "orientation": 2,
+      "pack2": false
+    },
+    {
+      "at": [
+        5697,
+        15,
+        -6458
+      ],
+      "numericId": 159,
+      "orientation": 2,
+      "pack2": false
+    },
+    {
+      "at": [
+        5683,
+        15,
+        -6451
+      ],
+      "numericId": 159,
+      "orientation": 3,
+      "pack2": false
+    },
+    {
+      "at": [
+        5716,
+        15,
+        -6444
+      ],
+      "numericId": 159,
+      "orientation": 1,
+      "pack2": false
+    },
+    {
+      "at": [
+        5669,
+        15,
+        -6442
+      ],
+      "numericId": 159,
+      "orientation": 3,
+      "pack2": false
+    },
+    {
+      "at": [
+        5691,
+        15,
+        -6418
+      ],
+      "numericId": 159,
+      "orientation": 0,
+      "pack2": false
+    },
+    {
+      "at": [
+        5692,
+        14,
+        -6446
+      ],
+      "numericId": 61,
+      "orientation": 0,
+      "pack2": true
+    },
+    {
+      "at": [
+        5693,
+        14,
+        -6433
+      ],
+      "numericId": 61,
+      "orientation": 0,
+      "pack2": true
+    },
+    {
+      "at": [
+        5673,
+        14,
+        -6441
+      ],
+      "numericId": 61,
+      "orientation": 0,
+      "pack2": true
+    },
+    {
+      "at": [
+        5708,
+        14,
+        -6444
+      ],
+      "numericId": 61,
+      "orientation": 0,
+      "pack2": true
+    },
+    {
+      "at": [
+        5692,
+        14,
+        -6421
+      ],
+      "numericId": 61,
+      "orientation": 0,
+      "pack2": true
+    },
+    {
+      "at": [
+        5708,
+        14,
+        -6429
+      ],
+      "numericId": 61,
+      "orientation": 0,
+      "pack2": true
+    }
+  ],
+  "settingsSave": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "reportSha256": "156b9532617b5d03d6766ff6e6e41ff56a35debfba5a6a9f266ca27587fdccac",
+  "nativePairSha256": "84ca582ce84bb31fff9184b30fabeafa737d8e1d96c4edbf5021549cfcb0da95",
+  "nativeReportSha256": "3abfbbcc3ee50123eeafd162550f9d5efbb2264da3f14bbd9253604c0a771c9e",
+  "manifestSha256": "3b443efca368bd5f066aa32835880902d6d310d6c1bf47539f16d9bafd7788c8",
+  "runnerSha256": "b3a0614e512fffb3f7564db0362161bc7c92cf7a6c263edac998b0ebec8d4988",
+  "placementContractSha256": "5acd69f7da6ba722a364a5ae2add34b2746db9d05bb5ac6f6dcb0c4cfca7adde",
+  "placementSha256": "0083123b8cd2558e977a8144c6d2d083dc485bd384665815b5ace333cef2b547",
+  "pavingSha256": "d95d6627c5d4f00404b4eefb58199b0a81605b4f01d50933cda2d1cf06e1bdae",
+  "ledgerSha256": "477c1af148b6c90a583382c0696b7a4bf74dc7b1c9c13715da1fbd36b0a94900",
+  "workdaySha256": "8a769c979e0b2bbb3517af8d2fb9e44ab69529a6aa608b143c675477d7a49bb7",
+  "coldAuditSha256": "25df5b213f9bb130ba2cdb9578bc0f6057ca5f488b431cee64690bb1e7eb0c6f",
+  "screenshots": {
+    "front": "ce30f869868d21e3e141548a91025cd0a891a7e9d7cb8f01ae06e0e1d174f767",
+    "interior": "72e32a1db8fc9baf933c0087f68feae2765a353c8d118b511732f3f168b5c61c",
+    "journal": "33f19d6e7bf12cd262af468df9ca1fa0286b12b3254362db3196a2a2735e5eef",
+    "settings-save": "ebe5381860d4158503d937c5cd482eaf6e03ec8f0322073f85731c707ac334b0",
+    "cold-front": "cf2d9e2c08ed4a25388058db717558ebdbbc8156ef5f574c33c9a2681568a4c6",
+    "cold-clerk": "2c7b5aa714ccb7b2cd30223541680dad014c9530b8bbfd4d063d58fdcd33b7f9"
+  }
+}

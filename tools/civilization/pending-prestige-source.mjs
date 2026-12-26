@@ -366,24 +366,30 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
         requires:['prefab-receipt','two-installed-'+(villageHealer.settlement??'village')+'-healer-jobs','owner-review']},retainedRefusal:'requires-institution-placement-receiver'};
     }
     if (!fixture && category === 'bank') {
-      const { bankSource } = await import('../../src/civilization/bank-source.mjs');
+      const { bankPlacement, bankSource } = await import('../../src/civilization/bank-source.mjs');
       const source = bankSource(subject);
-      check(source?.biome === biome && size === 'small' && ordinaryClasses.includes('village'), 'unsupported-bank-source');
+      check(source?.biome === biome && size === source.size &&
+        (size === 'large' ? eligibleClasses.includes('town') : ordinaryClasses.includes('village')), 'unsupported-bank-source');
       const { createTradeFixtureContract } = await load('tools/building-pool/fixture-placement-contracts.mjs');
-      const placement = createPlacementContract(createTradeFixtureContract(blueprint, { sourceVersion, turns: 0, maxFoundationCells: 3000 }));
+      const stock = createPlacementContract(createTradeFixtureContract(blueprint, { sourceVersion, turns: 0, maxFoundationCells: 3000 }));
+      const placement = await bankPlacement(blueprint, stock, createPlacementContract);
       check(hash(placement) === source.placementSha256 && blueprint.voxels.length === original.placements,
         'incompatible-bank-contract');
       return { placement, readTransfer, report: { ...subject, category, biome, size, eligibleClasses, ordinaryClasses,
         sourcePath: original.sourcePath, sourceBlob: original.sourceBlob, contractSha256: hash(placement),
         dimensions: placement.dimensions, contacts: placement.foundations.length, turns: 0,
-        cells: blueprint.voxels.length, state: 'source-bound-only', basis: 'registered-village-bank',
-        requires: ['prefab-receipt', 'two-installed-village-clerk-jobs', 'owner-review'] },
+        cells: blueprint.voxels.length, state: 'source-bound-only', basis: size === 'large' ? 'registered-town-bank' : 'registered-village-bank',
+        requires: ['prefab-receipt', size === 'large' ? 'two-installed-town-clerk-jobs' : 'two-installed-village-clerk-jobs', 'owner-review'] },
         retainedRefusal: 'requires-bank-placement-receiver' };
     }
     if (!fixture && category === 'guildhall') {
       const { ledgerSource } = await import('../../src/civilization/ordinary-ledger-clerk.mjs');
       const source = ledgerSource({ ...subject, turns: 0 });
-      check(source?.biome === biome && source.size === size && ordinaryClasses.includes(source.settlement),
+      // As for the town civic clerk, bind only the specific placed institution.
+      // The full settlement generator's ordinaryClasses remain unchanged.
+      check(source?.biome === biome && source.size === size &&
+        (source.settlement === 'town' ? size === 'large' && eligibleClasses.includes('town') :
+          source.settlement === 'village' && ordinaryClasses.includes('village')),
         'unsupported-ledger-source');
       const { prepareOriginalInstitution } = await import('./original-institution-placement.mjs');
       const { contract, overlay } = prepareOriginalInstitution(blueprint, sourceVersion, createPlacementContract);
@@ -394,7 +400,7 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
         sourcePath: original.sourcePath, sourceBlob: original.sourceBlob, contractSha256: hash(placement),
         dimensions: placement.dimensions, contacts: placement.foundations.length, turns: 0,
         cells: overlay.staticPlacements.length, state: 'source-bound-only', basis: 'frozen-original-institution',
-        requires: ['prefab-receipt', 'two-installed-village-clerk-jobs', 'owner-review'] },
+        requires: ['prefab-receipt', 'two-installed-' + source.settlement + '-clerk-jobs', 'owner-review'] },
         retainedRefusal: 'requires-institution-placement-receiver' };
     }
     const {villageCivicHallSources,townCivicHallSources}=await import('../../src/civilization/original-civic-hall.mjs');

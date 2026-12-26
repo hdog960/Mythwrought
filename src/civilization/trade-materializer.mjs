@@ -1,5 +1,6 @@
 import { villageBakeryForPlot } from './original-village-bakeries.mjs';
-import { bankSource, readBankDoors } from './bank-source.mjs';
+import { bankLanternSupport, bankStructuralChoices, requiresBankLanternSupport } from './bank-lantern-support.mjs';
+import { bankFixtureVariant, bankSource, bankVault, readBankDoors, readBankFixtures } from './bank-source.mjs';
 import {readPreparedGeneralStore,generalStoreSources} from './original-general-store.mjs';
 import { readPreparedSunveilStructuralFloor, requiresSunveilStaging } from './sunveil-sanctuary-source-receiving.mjs';
 import {readPreparedAuthoredStageStairs, requiresAuthoredStageStairs} from './authored-stage-stair-receiving.mjs';
@@ -101,6 +102,13 @@ export function orientedTradeShape(material, orientation, turns, variant) {
 // Adapt the pinned Builder trade fixture to the receiving native save owners.
 export function placeVillageTrade(world, { manual14, pack3, pack5, registerUpperTradeCell }, blueprint, candidate, orient, cleared) {
   const { plan, approachFill } = candidate;
+  const bank = bankSource(plan);
+  const bankChoices = bank ? readBankFixtures(blueprint, plan) : null;
+  const support = bank && bankLanternSupport(blueprint, plan);
+  const bankWalls = bank ? bankStructuralChoices(blueprint, plan) : [];
+  requirePlacement(bankWalls, 'Unverified original bank plaster');
+  if (requiresBankLanternSupport(blueprint.id) || requiresBankLanternSupport(plan.canonicalId))
+    requirePlacement(bank && support, 'Unverified bank lantern source');
   const stageStairs=readPreparedAuthoredStageStairs(blueprint,plan.sourceVersion);
   requirePlacement(!requiresAuthoredStageStairs(blueprint)||stageStairs,'Unverified authored stage stairs');
   for (const { x, z, fromY, toYExclusive } of [...plan.foundation, ...approachFill]) for (let y = fromY; y < toYExclusive; y++) {
@@ -115,7 +123,7 @@ export function placeVillageTrade(world, { manual14, pack3, pack5, registerUpper
   requirePlacement(!generalStoreSources.some(s=>s.canonicalId===blueprint.id)||general,'Unverified reviewed general-store fixture source');
   const includedUpper=new Set(general?.skip.map(at=>at.join(','))??[]);
   const correctionMoves=new Map(general?.moves.map(row=>[row.from.join(','),row.to])??[]);
-  for(const row of general?.supports??[]){const at=orient(row.at);
+  for(const row of support ? [support] : general?.supports??[]){const at=orient(row.at);
     requirePlacement(world.get(...at)===BLOCK.AIR&&!world.manual14Layer?.get?.(at)&&!world.pack5Layer?.cell?.(at)&&!world.pack3Runtime?.get?.(at),'Original lantern support cell occupied');
     requirePlacement(world.set(...at,BLOCK.WOOD),'Original lantern wood support refused');registerUpperTradeCell?.(...at);}
   const sunveilFloor=readPreparedSunveilStructuralFloor(blueprint,plan.sourceVersion);
@@ -133,11 +141,12 @@ export function placeVillageTrade(world, { manual14, pack3, pack5, registerUpper
       plan.entrances[index].facing === facing && orient(at).every((n, axis) => plan.entrances[index].at[axis] === n)),
     'Changed paired bakery thresholds');
   }
-  const choices = bakery ? bakingFixtures : general?general.choices:blueprint.category === 'butcher' ? readOriginalButcherFixtures(blueprint) :
+  const choices = bank ? bankChoices : bakery ? bakingFixtures : general?general.choices:blueprint.category === 'butcher' ? readOriginalButcherFixtures(blueprint) :
     blueprint.category === 'market-square' ? readOriginalMarketFixtures(blueprint, cell => cell.physicalVariant === undefined) :
     blueprint.category === 'theater' ? readPreparedInactiveTheaterFixtures(blueprint, plan.sourceVersion) : null;
-  const fixtureChoices = [...(choices ?? []),...(stageStairs ?? [])];
+  const fixtureChoices = [...(choices ?? []), ...bankWalls, ...(stageStairs ?? [])];
   const fixtures = new Map(fixtureChoices.map(choice => [choice.at.join(','), choice]));
+  if (bankWalls.length) requirePlacement(fixtures.size === fixtureChoices.length, 'Overlapping bank wall or fixture');
   for (const voxel of blueprint.voxels) {
     const { x, y, z, orientation = 0, physicalVariant } = voxel;
     const material = solidWalls.has([x,y,z].join(','))?'pack2:013':voxel.material;
@@ -159,7 +168,7 @@ export function placeVillageTrade(world, { manual14, pack3, pack5, registerUpper
     const altarVariant = stockTempleAltarVariant(blueprint, voxel);
     const crate = general?.numericCrate;
     const resolvedCrate = crate && key === crate.at.join(',') && material === crate.asset;
-    const variant = resolvedCrate ? null : fixture?.variant ?? physicalVariant ?? altarVariant;
+    const variant = resolvedCrate ? null : fixture?.variant ?? (bank ? bankFixtureVariant(bank, voxel) : physicalVariant) ?? altarVariant;
     if (!variant && material.startsWith('pack5:'))
       requirePlacement(false, 'Missing original ' + material + ' variant and clear approach at ' + key + ' for ' + (voxel.role ?? voxel.kind));
     const shape = orientedTradeShape(material, fixture?.orientation ?? orientation, plan.turns, variant);
@@ -193,13 +202,24 @@ export function placeVillageTrade(world, { manual14, pack3, pack5, registerUpper
     }
   }
   requireFittedConstruction(manual14.placeMany(artisans));
+  if (bank?.paths) {
+    const vault = bankVault(blueprint, bank);
+    requirePlacement(vault, 'Unverified original bank vault');
+    for (const local of vault.footprint) {
+      const cell = orient(local);
+      requirePlacement(world.get(...cell) === BLOCK.AIR, 'Occupied original bank vault');
+      registerUpperTradeCell?.(...cell);
+    }
+    furnishings.push({ at: orient(vault.footprint[0]), material: vault.material,
+      orientation: vault.orientation, variant: vault.physicalVariant });
+  }
   for (const { at, material, orientation, variant } of furnishings) {
     const placed = pack5.layer.place(material, at, orientation, variant);
     requirePlacement(placed.ok, placed.reason);
   }
   const doors=blueprint.openings.filter(opening=>opening.type==='entrance');
   const doorCells=[];
-  const sourceDoors=bankSource(plan)?readBankDoors(blueprint,plan):bakery?bakery.paired.doors:general?.doors??doors.map(({x,y,z})=>({at:[x,y,z],facing:'north',external:true}));
+  const sourceDoors=bank?readBankDoors(blueprint,plan):bakery?bakery.paired.doors:general?.doors??doors.map(({x,y,z})=>({at:[x,y,z],facing:'north',external:true}));
   for(const d of sourceDoors){
     const authoredFacing=['north','east','south','west'].indexOf(d.facing);
     requirePlacement(authoredFacing>=0,'Unknown authenticated source door facing');
@@ -223,6 +243,12 @@ export function placeVillageTrade(world, { manual14, pack3, pack5, registerUpper
     const tops=physical.collisionBoxes.filter(box=>box[4]===2&&box[1]>=1.95&&box[3]-box[0]>.07&&box[5]-box[2]>.07);
     requirePlacement(tops.length===4,'Lantern wood backing has no actual upper post contact');
   }
+  if (support) {
+    const lamp = world.manual14Layer?.get?.(orient(support.lantern));
+    requirePlacement(world.get(...orient(support.at)) === BLOCK.WOOD &&
+      lamp?.numericId === resolveManualFivePackAsset('pack4:035', { orientation: 0 }).numericId &&
+      lamp.orientation === 0, 'Original bank lantern or wood support missing');
+  }
   pack5.save();
-  return { doors, doorCells, fixtureChoices,...(general&&{generalStoreCorrections:{moves:general.moves,supports:general.supports}}) };
+  return { doors, doorCells, fixtureChoices, ...(support && { bankLanternSupport: support }), ...(general&&{generalStoreCorrections:{moves:general.moves,supports:general.supports}}) };
 }
