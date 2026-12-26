@@ -1,0 +1,6104 @@
+{
+  "commit": "e30d4a1436d28bf9a68fee85f9acef02b3962d47",
+  "ownerObservation": {
+    "queueRevision": 992,
+    "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+    "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac"
+  },
+  "authenticatedCommittedSites": 286,
+  "committedRowsSha256": "b32bb8063b998bb22a30b18c77393b67b39eaa2e952353e4b290550667e8af23",
+  "grantsPlacementAuthority": false,
+  "sources": [
+    {
+      "name": "mountain-medium-01",
+      "id": "r4:guildhall:mountain:medium:01",
+      "version": "2fbba3fcc92a903603250cc4c8fb0d74c9c94b42afa2ac12e5ba6778d3eb0ab7",
+      "original": {
+        "owner": "r4:guildhall:mountain:medium:01",
+        "version": "2fbba3fcc92a903603250cc4c8fb0d74c9c94b42afa2ac12e5ba6778d3eb0ab7",
+        "seed": 167826651,
+        "site": "civ:surface-v1:167826651:9:6",
+        "origin": [
+          7396,
+          16,
+          4970
+        ],
+        "turns": 0,
+        "dimensions": [
+          40,
+          10,
+          36
+        ],
+        "road": [
+          [
+            7415,
+            15,
+            4967
+          ],
+          [
+            7414,
+            15,
+            4967
+          ],
+          [
+            7413,
+            15,
+            4967
+          ],
+          [
+            7416,
+            16,
+            4967
+          ],
+          [
+            7412,
+            16,
+            4967
+          ]
+        ],
+        "placementSha256": "392bd2f97dc888f614ddfd06c01271343829c1ff8c0d92840b707e95bbdd9980",
+        "pavingSha256": "ab797c29d9b717fc984c0dee395e7a0a25acc85c92729d64bb02050dbd7d9618"
+      },
+      "firstPairSha256": "6ff1bf482fa9cb6820fb8f1840e9b9681c85759d78758b44fa84295acc761f28",
+      "ownerEvidence": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "7b0fdaafd4aa822539483874f6b64174ce09154e31df8068c137816b2bd26f19",
+          "state": "owner-overlap",
+          "advanced": false,
+          "conflicts": [
+            {
+              "owner": "r4:guildhall:mountain:medium:01",
+              "version": "2fbba3fcc92a903603250cc4c8fb0d74c9c94b42afa2ac12e5ba6778d3eb0ab7",
+              "origin": [
+                7396,
+                16,
+                4970
+              ],
+              "turns": 0,
+              "pairSha256": "6ff1bf482fa9cb6820fb8f1840e9b9681c85759d78758b44fa84295acc761f28",
+              "reason": "road-road",
+              "at": [
+                7415,
+                15,
+                4967
+              ]
+            },
+            {
+              "owner": "r4:guildhall:mountain:medium:01",
+              "version": "2fbba3fcc92a903603250cc4c8fb0d74c9c94b42afa2ac12e5ba6778d3eb0ab7",
+              "origin": [
+                7396,
+                16,
+                4970
+              ],
+              "turns": 0,
+              "pairSha256": "6ff1bf482fa9cb6820fb8f1840e9b9681c85759d78758b44fa84295acc761f28",
+              "reason": "plot-plot"
+            },
+            {
+              "owner": "r4:guildhall:mountain:small:02",
+              "version": "22535a00032bbccdfab2849c34f46293c942cdcdfb15f5478ea6686623895393",
+              "origin": [
+                7398,
+                16,
+                4970
+              ],
+              "turns": 0,
+              "pairSha256": "6112e890495efa1f819b1377ba2bffbd0fb1a2bc67e89080c584d99a7c1db588",
+              "reason": "plot-plot"
+            }
+          ],
+          "unresolved": [],
+          "existing": [],
+          "hints": [
+            "r4:civic-hall:mountain:small:01"
+          ],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [
+          {
+            "owner": "r4:guildhall:mountain:small:02",
+            "version": "22535a00032bbccdfab2849c34f46293c942cdcdfb15f5478ea6686623895393",
+            "origin": [
+              7398,
+              16,
+              4970
+            ],
+            "pairSha256": "6112e890495efa1f819b1377ba2bffbd0fb1a2bc67e89080c584d99a7c1db588"
+          }
+        ],
+        "clear": false,
+        "grantsPlacementAuthority": false
+      }
+    },
+    {
+      "name": "mountain-medium-02",
+      "id": "r4:guildhall:mountain:medium:02",
+      "version": "f26f962c79449bdc9f7fbc7b29a147af0bbf1579d40decfc8733cdf12594c939",
+      "original": {
+        "owner": "r4:guildhall:mountain:medium:02",
+        "version": "f26f962c79449bdc9f7fbc7b29a147af0bbf1579d40decfc8733cdf12594c939",
+        "seed": 1417612859,
+        "site": "civ:surface-v1:1417612859:-2:0",
+        "origin": [
+          -1314,
+          8,
+          465
+        ],
+        "turns": 0,
+        "dimensions": [
+          52,
+          12,
+          47
+        ],
+        "road": [
+          [
+            -1293,
+            5,
+            462
+          ],
+          [
+            -1294,
+            5,
+            462
+          ],
+          [
+            -1295,
+            5,
+            462
+          ],
+          [
+            -1292,
+            7,
+            463
+          ],
+          [
+            -1292,
+            6,
+            462
+          ],
+          [
+            -1296,
+            6,
+            462
+          ]
+        ],
+        "placementSha256": "2ea2317af459e710daa033893b5704667679a1e0132e64443ed26110d01d1185",
+        "pavingSha256": "b7ec3b68e181c60f2dd4a36fa1a875c074b608671b98209ced65f352bfe24001"
+      },
+      "firstPairSha256": "eebb40611a689370385eb8e9236a26c991dadc2628c038bfcc58166266ebd56c",
+      "ownerEvidence": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "60615fc060320473dfcc72755e51df33c0161e42c28fb9e90b24122ce7ab8863",
+          "state": "owner-overlap",
+          "advanced": false,
+          "conflicts": [
+            {
+              "owner": "r2:bank:mountain:small:02",
+              "version": "eeac1c2f57b4542d734142ced9d5116c06302a3ba0fb7d43ace0ccb50ed77158",
+              "origin": [
+                -1316,
+                10,
+                482
+              ],
+              "turns": 0,
+              "pairSha256": "65b166d0d026644850122bef404fd82704fe9c8a45b6b396728389bdc4483453",
+              "reason": "plot-road",
+              "at": [
+                -1302,
+                6,
+                477
+              ]
+            },
+            {
+              "owner": "r2:bank:mountain:small:02",
+              "version": "eeac1c2f57b4542d734142ced9d5116c06302a3ba0fb7d43ace0ccb50ed77158",
+              "origin": [
+                -1316,
+                10,
+                482
+              ],
+              "turns": 0,
+              "pairSha256": "65b166d0d026644850122bef404fd82704fe9c8a45b6b396728389bdc4483453",
+              "reason": "plot-plot"
+            },
+            {
+              "owner": "r4:guildhall:mountain:medium:02",
+              "version": "f26f962c79449bdc9f7fbc7b29a147af0bbf1579d40decfc8733cdf12594c939",
+              "origin": [
+                -1314,
+                8,
+                465
+              ],
+              "turns": 0,
+              "pairSha256": "eebb40611a689370385eb8e9236a26c991dadc2628c038bfcc58166266ebd56c",
+              "reason": "road-road",
+              "at": [
+                -1293,
+                5,
+                462
+              ]
+            },
+            {
+              "owner": "r4:guildhall:mountain:medium:02",
+              "version": "f26f962c79449bdc9f7fbc7b29a147af0bbf1579d40decfc8733cdf12594c939",
+              "origin": [
+                -1314,
+                8,
+                465
+              ],
+              "turns": 0,
+              "pairSha256": "eebb40611a689370385eb8e9236a26c991dadc2628c038bfcc58166266ebd56c",
+              "reason": "plot-plot"
+            },
+            {
+              "owner": "r4:civic-hall:mountain:small:02",
+              "version": "7a3e61ba466bbfb0f66cc36755b75257716b8b7a4e56089e0be04d16682db866",
+              "origin": [
+                -1307,
+                9,
+                476
+              ],
+              "turns": 0,
+              "pairSha256": "7915c340ce902c9e84b8fc3971243a0a9c778ec41c75c66ac5c7738e539b44f5",
+              "reason": "plot-road",
+              "at": [
+                -1290,
+                7,
+                472
+              ]
+            },
+            {
+              "owner": "r4:civic-hall:mountain:small:02",
+              "version": "7a3e61ba466bbfb0f66cc36755b75257716b8b7a4e56089e0be04d16682db866",
+              "origin": [
+                -1307,
+                9,
+                476
+              ],
+              "turns": 0,
+              "pairSha256": "7915c340ce902c9e84b8fc3971243a0a9c778ec41c75c66ac5c7738e539b44f5",
+              "reason": "plot-plot"
+            }
+          ],
+          "unresolved": [],
+          "existing": [],
+          "hints": [
+            "r1:house:mountain:medium:001",
+            "r1:house:mountain:medium:017",
+            "r4:healers-house:mountain:small:01",
+            "r4:healers-house:mountain:small:02",
+            "r4:healers-house:mountain:medium:01",
+            "r4:healers-house:mountain:medium:02",
+            "r4:library:mountain:small:01",
+            "r4:library:mountain:small:02",
+            "r4:library:mountain:medium:01",
+            "r4:library:mountain:medium:02",
+            "r4:civic-hall:mountain:small:02",
+            "r3:gatehouse:mountain:small:2"
+          ],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [
+          {
+            "owner": "r4:civic-hall:mountain:small:02",
+            "version": "7a3e61ba466bbfb0f66cc36755b75257716b8b7a4e56089e0be04d16682db866",
+            "origin": [
+              -1307,
+              9,
+              476
+            ],
+            "pairSha256": "7915c340ce902c9e84b8fc3971243a0a9c778ec41c75c66ac5c7738e539b44f5"
+          },
+          {
+            "owner": "r2:bank:mountain:small:02",
+            "version": "eeac1c2f57b4542d734142ced9d5116c06302a3ba0fb7d43ace0ccb50ed77158",
+            "origin": [
+              -1316,
+              10,
+              482
+            ],
+            "pairSha256": "65b166d0d026644850122bef404fd82704fe9c8a45b6b396728389bdc4483453"
+          }
+        ],
+        "clear": false,
+        "grantsPlacementAuthority": false
+      }
+    },
+    {
+      "name": "snow-medium-01",
+      "id": "r4:guildhall:snow:medium:01",
+      "version": "1123549fccb5872c2cd59a51f9609e2e8292633ccac0e914920f0db420740ca8",
+      "original": {
+        "owner": "r4:guildhall:snow:medium:01",
+        "version": "1123549fccb5872c2cd59a51f9609e2e8292633ccac0e914920f0db420740ca8",
+        "seed": 167826651,
+        "site": "civ:surface-v1:167826651:4:2",
+        "origin": [
+          3437,
+          9,
+          1903
+        ],
+        "turns": 0,
+        "dimensions": [
+          38,
+          10,
+          35
+        ],
+        "road": [
+          [
+            3454,
+            7,
+            1901
+          ],
+          [
+            3453,
+            7,
+            1901
+          ],
+          [
+            3455,
+            9,
+            1902
+          ],
+          [
+            3455,
+            8,
+            1901
+          ],
+          [
+            3452,
+            8,
+            1901
+          ]
+        ],
+        "placementSha256": "4068cb7ca16ac485296bc0c6d1bc63dd9ffbdaf300f7cd2759a8734b92af7d25",
+        "pavingSha256": "ec0931c1a19f10330e64c2440db1c604b9bd1b30bdd83e82a83ee2514fa571b5"
+      },
+      "firstPairSha256": "466f9b767555adc94ef973b357a4a4b99e521c26729779ca3779b1ba0cc2016a",
+      "ownerEvidence": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "d4a72f167e44c126d7ebdf2e9b98ca7705429818fc1945f428cdf76f61fa6f94",
+          "state": "owner-overlap",
+          "advanced": false,
+          "conflicts": [
+            {
+              "owner": "r4:guildhall:snow:medium:01",
+              "version": "1123549fccb5872c2cd59a51f9609e2e8292633ccac0e914920f0db420740ca8",
+              "origin": [
+                3437,
+                9,
+                1903
+              ],
+              "turns": 0,
+              "pairSha256": "466f9b767555adc94ef973b357a4a4b99e521c26729779ca3779b1ba0cc2016a",
+              "reason": "road-road",
+              "at": [
+                3454,
+                7,
+                1901
+              ]
+            },
+            {
+              "owner": "r4:guildhall:snow:medium:01",
+              "version": "1123549fccb5872c2cd59a51f9609e2e8292633ccac0e914920f0db420740ca8",
+              "origin": [
+                3437,
+                9,
+                1903
+              ],
+              "turns": 0,
+              "pairSha256": "466f9b767555adc94ef973b357a4a4b99e521c26729779ca3779b1ba0cc2016a",
+              "reason": "plot-plot"
+            },
+            {
+              "owner": "r4:guildhall:snow:small:01",
+              "version": "b5654a8835c1175acc13dc6006a1ce21ffd03127bcd2efb89cf018f847fe2947",
+              "origin": [
+                3440,
+                9,
+                1905
+              ],
+              "turns": 0,
+              "pairSha256": "b65fa14ec9f44eb754864e5799ef3a07a97dd8ad3e6e59fbe56f4b30209d5c2e",
+              "reason": "road-road",
+              "at": [
+                3455,
+                9,
+                1902
+              ]
+            },
+            {
+              "owner": "r4:guildhall:snow:small:01",
+              "version": "b5654a8835c1175acc13dc6006a1ce21ffd03127bcd2efb89cf018f847fe2947",
+              "origin": [
+                3440,
+                9,
+                1905
+              ],
+              "turns": 0,
+              "pairSha256": "b65fa14ec9f44eb754864e5799ef3a07a97dd8ad3e6e59fbe56f4b30209d5c2e",
+              "reason": "plot-plot"
+            },
+            {
+              "owner": "r4:guildhall:snow:small:02",
+              "version": "c373ba3897b984c740b556e5c2590a66b9c281ff5d8d48003be3b785e2f20ccc",
+              "origin": [
+                3434,
+                10,
+                1899
+              ],
+              "turns": 0,
+              "pairSha256": "137378e7f2545d56c57ffd372901fd430e2f837f7deade757f8448b5b0099f2e",
+              "reason": "plot-plot"
+            },
+            {
+              "owner": "r1:inn:snow:medium:001",
+              "version": "564a968532fd73569a45323b8f0e573663dfb6907c549ce44ad626ee4d017fec",
+              "origin": [
+                3448,
+                11,
+                1907
+              ],
+              "turns": 0,
+              "pairSha256": "99f91a4b48881169d9ee4e7fa8e658ab8a84c62494e6a4d5b9eebc1cea7c511c",
+              "reason": "plot-road",
+              "at": [
+                3469,
+                10,
+                1904
+              ]
+            },
+            {
+              "owner": "r1:inn:snow:medium:001",
+              "version": "564a968532fd73569a45323b8f0e573663dfb6907c549ce44ad626ee4d017fec",
+              "origin": [
+                3448,
+                11,
+                1907
+              ],
+              "turns": 0,
+              "pairSha256": "99f91a4b48881169d9ee4e7fa8e658ab8a84c62494e6a4d5b9eebc1cea7c511c",
+              "reason": "plot-plot"
+            },
+            {
+              "owner": "r4:civic-hall:snow:medium:02",
+              "version": "c1fe928013bd0cd646e7578335852b859d07b0551a7b56d0aef66cd0f7ec19bb",
+              "origin": [
+                3437,
+                9,
+                1904
+              ],
+              "turns": 0,
+              "pairSha256": "c07dcc4dc54986c1a8f9a963a5db80ee38279d4a07c7094131b7baaa937739e6",
+              "reason": "plot-plot"
+            },
+            {
+              "owner": "r1:inn:snow:small:004",
+              "version": "8b4f5c373e8753f89a349472d76aa66ae9d80047af996da816861cf78c56477a",
+              "origin": [
+                3450,
+                11,
+                1907
+              ],
+              "turns": 0,
+              "pairSha256": "96d2ccd4b91ce0d58ee703ec6c95b50327796f4f06d7dd636277f9a48ac8b9f1",
+              "reason": "plot-road",
+              "at": [
+                3471,
+                10,
+                1904
+              ]
+            },
+            {
+              "owner": "r1:inn:snow:small:004",
+              "version": "8b4f5c373e8753f89a349472d76aa66ae9d80047af996da816861cf78c56477a",
+              "origin": [
+                3450,
+                11,
+                1907
+              ],
+              "turns": 0,
+              "pairSha256": "96d2ccd4b91ce0d58ee703ec6c95b50327796f4f06d7dd636277f9a48ac8b9f1",
+              "reason": "plot-plot"
+            },
+            {
+              "owner": "r4:healers-house:snow:medium:02",
+              "version": "df4116577de85d53d7a2f8f6137a7b0251c67001fa338e3052737b5ade8c7d34",
+              "origin": [
+                3437,
+                9,
+                1904
+              ],
+              "turns": 0,
+              "pairSha256": "777d5992b8961931081d90dd1924c1b9b21fd3499c9aaf09f5509b63ac81c444",
+              "reason": "plot-plot"
+            }
+          ],
+          "unresolved": [],
+          "existing": [],
+          "hints": [
+            "r4:civic-hall:snow:medium:02",
+            "r1:inn:snow:small:004",
+            "r1:inn:snow:medium:001",
+            "r4:healers-house:snow:medium:02"
+          ],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [
+          {
+            "owner": "r1:inn:snow:medium:001",
+            "version": "564a968532fd73569a45323b8f0e573663dfb6907c549ce44ad626ee4d017fec",
+            "origin": [
+              3448,
+              11,
+              1907
+            ],
+            "pairSha256": "99f91a4b48881169d9ee4e7fa8e658ab8a84c62494e6a4d5b9eebc1cea7c511c"
+          },
+          {
+            "owner": "r4:civic-hall:snow:medium:02",
+            "version": "c1fe928013bd0cd646e7578335852b859d07b0551a7b56d0aef66cd0f7ec19bb",
+            "origin": [
+              3437,
+              9,
+              1904
+            ],
+            "pairSha256": "c07dcc4dc54986c1a8f9a963a5db80ee38279d4a07c7094131b7baaa937739e6"
+          },
+          {
+            "owner": "r1:inn:snow:small:004",
+            "version": "8b4f5c373e8753f89a349472d76aa66ae9d80047af996da816861cf78c56477a",
+            "origin": [
+              3450,
+              11,
+              1907
+            ],
+            "pairSha256": "96d2ccd4b91ce0d58ee703ec6c95b50327796f4f06d7dd636277f9a48ac8b9f1"
+          },
+          {
+            "owner": "r4:guildhall:snow:small:01",
+            "version": "b5654a8835c1175acc13dc6006a1ce21ffd03127bcd2efb89cf018f847fe2947",
+            "origin": [
+              3440,
+              9,
+              1905
+            ],
+            "pairSha256": "b65fa14ec9f44eb754864e5799ef3a07a97dd8ad3e6e59fbe56f4b30209d5c2e"
+          },
+          {
+            "owner": "r4:healers-house:snow:medium:02",
+            "version": "df4116577de85d53d7a2f8f6137a7b0251c67001fa338e3052737b5ade8c7d34",
+            "origin": [
+              3437,
+              9,
+              1904
+            ],
+            "pairSha256": "777d5992b8961931081d90dd1924c1b9b21fd3499c9aaf09f5509b63ac81c444"
+          }
+        ],
+        "clear": false,
+        "grantsPlacementAuthority": false
+      }
+    },
+    {
+      "name": "snow-medium-02-c",
+      "id": "r4:guildhall:snow:medium:02",
+      "version": "a9b65536063aba015e075f4596e677e1c1b96f22100e7e5b86700fd455abb637",
+      "original": {
+        "owner": "r4:guildhall:snow:medium:02",
+        "version": "a9b65536063aba015e075f4596e677e1c1b96f22100e7e5b86700fd455abb637",
+        "seed": 1417612859,
+        "site": "civ:surface-v1:1417612859:-8:1",
+        "origin": [
+          -5515,
+          9,
+          1384
+        ],
+        "turns": 0,
+        "dimensions": [
+          54,
+          12,
+          49
+        ],
+        "road": [
+          [
+            -5489,
+            6,
+            1381
+          ],
+          [
+            -5490,
+            6,
+            1381
+          ],
+          [
+            -5491,
+            6,
+            1381
+          ],
+          [
+            -5492,
+            6,
+            1381
+          ],
+          [
+            -5488,
+            8,
+            1382
+          ],
+          [
+            -5488,
+            7,
+            1381
+          ],
+          [
+            -5492,
+            7,
+            1382
+          ]
+        ],
+        "placementSha256": "882dfbf6bddba6567e069b6051bdf008d724fd238e0a6a771ed21ad2f8d6062c",
+        "pavingSha256": "ac954e656c6af36d9113301fce7c088e937d4a1dc7c7618be98c6dd368a12b23"
+      },
+      "firstPairSha256": "6fc94f798d6bed7e76ea0f9dac95c213bb512a661fcc4a2ddadf613897872ab5",
+      "ownerEvidence": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "2c57a4f56391300bf71cbd4f96dad07d120f323170f55a1cb0b39db61538222e",
+          "state": "owner-overlap",
+          "advanced": false,
+          "conflicts": [
+            {
+              "owner": "r4:guildhall:snow:medium:02",
+              "version": "a9b65536063aba015e075f4596e677e1c1b96f22100e7e5b86700fd455abb637",
+              "origin": [
+                -5515,
+                9,
+                1384
+              ],
+              "turns": 0,
+              "pairSha256": "6fc94f798d6bed7e76ea0f9dac95c213bb512a661fcc4a2ddadf613897872ab5",
+              "reason": "road-road",
+              "at": [
+                -5489,
+                6,
+                1381
+              ]
+            },
+            {
+              "owner": "r4:guildhall:snow:medium:02",
+              "version": "a9b65536063aba015e075f4596e677e1c1b96f22100e7e5b86700fd455abb637",
+              "origin": [
+                -5515,
+                9,
+                1384
+              ],
+              "turns": 0,
+              "pairSha256": "6fc94f798d6bed7e76ea0f9dac95c213bb512a661fcc4a2ddadf613897872ab5",
+              "reason": "plot-plot"
+            },
+            {
+              "owner": "r4:schoolhouse:snow:small:02",
+              "version": "9b673919b476bc79a71cd90a73a317b7327bbb5cc8b5bc397e30edcc05bdae3e",
+              "origin": [
+                -5532,
+                10,
+                1380
+              ],
+              "turns": 0,
+              "pairSha256": "7fff9d05ef8c444dac0ff813f69c5dd1962855da7f531da8c34268f81438c80b",
+              "reason": "plot-plot"
+            }
+          ],
+          "unresolved": [],
+          "existing": [],
+          "hints": [
+            "r4:schoolhouse:snow:small:02"
+          ],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [
+          {
+            "owner": "r4:schoolhouse:snow:small:02",
+            "version": "9b673919b476bc79a71cd90a73a317b7327bbb5cc8b5bc397e30edcc05bdae3e",
+            "origin": [
+              -5532,
+              10,
+              1380
+            ],
+            "pairSha256": "7fff9d05ef8c444dac0ff813f69c5dd1962855da7f531da8c34268f81438c80b"
+          }
+        ],
+        "clear": false,
+        "grantsPlacementAuthority": false
+      }
+    },
+    {
+      "name": "snow-small-02-b",
+      "id": "r4:guildhall:snow:small:02",
+      "version": "c373ba3897b984c740b556e5c2590a66b9c281ff5d8d48003be3b785e2f20ccc",
+      "original": {
+        "owner": "r4:guildhall:snow:small:02",
+        "version": "c373ba3897b984c740b556e5c2590a66b9c281ff5d8d48003be3b785e2f20ccc",
+        "seed": 167826651,
+        "site": "civ:surface-v1:167826651:4:2",
+        "origin": [
+          3434,
+          10,
+          1899
+        ],
+        "turns": 0,
+        "dimensions": [
+          44,
+          12,
+          43
+        ],
+        "road": [
+          [
+            3455,
+            6,
+            1895
+          ],
+          [
+            3454,
+            6,
+            1895
+          ],
+          [
+            3453,
+            6,
+            1895
+          ],
+          [
+            3456,
+            9,
+            1897
+          ],
+          [
+            3456,
+            8,
+            1896
+          ],
+          [
+            3456,
+            7,
+            1895
+          ],
+          [
+            3452,
+            7,
+            1895
+          ]
+        ],
+        "placementSha256": "4b00b68680574b575208704180ae17b0c46604841e12c86501183c1863f9f612",
+        "pavingSha256": "368b61b1bebd9d9a2d6d7de17769aa4b679dee5dc5c77a93cbe0512ca4cf6c45"
+      },
+      "firstPairSha256": "137378e7f2545d56c57ffd372901fd430e2f837f7deade757f8448b5b0099f2e",
+      "ownerEvidence": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "77fd46393a15609abfe0a67021c4f98ed6e408f45eb846f79e745c497b75964b",
+          "state": "owner-overlap",
+          "advanced": false,
+          "conflicts": [
+            {
+              "owner": "r4:guildhall:snow:medium:01",
+              "version": "1123549fccb5872c2cd59a51f9609e2e8292633ccac0e914920f0db420740ca8",
+              "origin": [
+                3437,
+                9,
+                1903
+              ],
+              "turns": 0,
+              "pairSha256": "466f9b767555adc94ef973b357a4a4b99e521c26729779ca3779b1ba0cc2016a",
+              "reason": "plot-road",
+              "at": [
+                3454,
+                7,
+                1901
+              ]
+            },
+            {
+              "owner": "r4:guildhall:snow:medium:01",
+              "version": "1123549fccb5872c2cd59a51f9609e2e8292633ccac0e914920f0db420740ca8",
+              "origin": [
+                3437,
+                9,
+                1903
+              ],
+              "turns": 0,
+              "pairSha256": "466f9b767555adc94ef973b357a4a4b99e521c26729779ca3779b1ba0cc2016a",
+              "reason": "plot-plot"
+            },
+            {
+              "owner": "r4:guildhall:snow:small:01",
+              "version": "b5654a8835c1175acc13dc6006a1ce21ffd03127bcd2efb89cf018f847fe2947",
+              "origin": [
+                3440,
+                9,
+                1905
+              ],
+              "turns": 0,
+              "pairSha256": "b65fa14ec9f44eb754864e5799ef3a07a97dd8ad3e6e59fbe56f4b30209d5c2e",
+              "reason": "plot-road",
+              "at": [
+                3455,
+                7,
+                1902
+              ]
+            },
+            {
+              "owner": "r4:guildhall:snow:small:01",
+              "version": "b5654a8835c1175acc13dc6006a1ce21ffd03127bcd2efb89cf018f847fe2947",
+              "origin": [
+                3440,
+                9,
+                1905
+              ],
+              "turns": 0,
+              "pairSha256": "b65fa14ec9f44eb754864e5799ef3a07a97dd8ad3e6e59fbe56f4b30209d5c2e",
+              "reason": "plot-plot"
+            },
+            {
+              "owner": "r4:guildhall:snow:small:02",
+              "version": "c373ba3897b984c740b556e5c2590a66b9c281ff5d8d48003be3b785e2f20ccc",
+              "origin": [
+                3434,
+                10,
+                1899
+              ],
+              "turns": 0,
+              "pairSha256": "137378e7f2545d56c57ffd372901fd430e2f837f7deade757f8448b5b0099f2e",
+              "reason": "road-road",
+              "at": [
+                3455,
+                6,
+                1895
+              ]
+            },
+            {
+              "owner": "r4:guildhall:snow:small:02",
+              "version": "c373ba3897b984c740b556e5c2590a66b9c281ff5d8d48003be3b785e2f20ccc",
+              "origin": [
+                3434,
+                10,
+                1899
+              ],
+              "turns": 0,
+              "pairSha256": "137378e7f2545d56c57ffd372901fd430e2f837f7deade757f8448b5b0099f2e",
+              "reason": "plot-plot"
+            },
+            {
+              "owner": "r1:inn:snow:medium:001",
+              "version": "564a968532fd73569a45323b8f0e573663dfb6907c549ce44ad626ee4d017fec",
+              "origin": [
+                3448,
+                11,
+                1907
+              ],
+              "turns": 0,
+              "pairSha256": "99f91a4b48881169d9ee4e7fa8e658ab8a84c62494e6a4d5b9eebc1cea7c511c",
+              "reason": "plot-road",
+              "at": [
+                3469,
+                10,
+                1904
+              ]
+            },
+            {
+              "owner": "r1:inn:snow:medium:001",
+              "version": "564a968532fd73569a45323b8f0e573663dfb6907c549ce44ad626ee4d017fec",
+              "origin": [
+                3448,
+                11,
+                1907
+              ],
+              "turns": 0,
+              "pairSha256": "99f91a4b48881169d9ee4e7fa8e658ab8a84c62494e6a4d5b9eebc1cea7c511c",
+              "reason": "plot-plot"
+            },
+            {
+              "owner": "r4:civic-hall:snow:medium:02",
+              "version": "c1fe928013bd0cd646e7578335852b859d07b0551a7b56d0aef66cd0f7ec19bb",
+              "origin": [
+                3437,
+                9,
+                1904
+              ],
+              "turns": 0,
+              "pairSha256": "c07dcc4dc54986c1a8f9a963a5db80ee38279d4a07c7094131b7baaa937739e6",
+              "reason": "plot-road",
+              "at": [
+                3454,
+                8,
+                1902
+              ]
+            },
+            {
+              "owner": "r4:civic-hall:snow:medium:02",
+              "version": "c1fe928013bd0cd646e7578335852b859d07b0551a7b56d0aef66cd0f7ec19bb",
+              "origin": [
+                3437,
+                9,
+                1904
+              ],
+              "turns": 0,
+              "pairSha256": "c07dcc4dc54986c1a8f9a963a5db80ee38279d4a07c7094131b7baaa937739e6",
+              "reason": "plot-plot"
+            },
+            {
+              "owner": "r1:inn:snow:small:004",
+              "version": "8b4f5c373e8753f89a349472d76aa66ae9d80047af996da816861cf78c56477a",
+              "origin": [
+                3450,
+                11,
+                1907
+              ],
+              "turns": 0,
+              "pairSha256": "96d2ccd4b91ce0d58ee703ec6c95b50327796f4f06d7dd636277f9a48ac8b9f1",
+              "reason": "plot-road",
+              "at": [
+                3471,
+                10,
+                1904
+              ]
+            },
+            {
+              "owner": "r1:inn:snow:small:004",
+              "version": "8b4f5c373e8753f89a349472d76aa66ae9d80047af996da816861cf78c56477a",
+              "origin": [
+                3450,
+                11,
+                1907
+              ],
+              "turns": 0,
+              "pairSha256": "96d2ccd4b91ce0d58ee703ec6c95b50327796f4f06d7dd636277f9a48ac8b9f1",
+              "reason": "plot-plot"
+            },
+            {
+              "owner": "r4:healers-house:snow:medium:02",
+              "version": "df4116577de85d53d7a2f8f6137a7b0251c67001fa338e3052737b5ade8c7d34",
+              "origin": [
+                3437,
+                9,
+                1904
+              ],
+              "turns": 0,
+              "pairSha256": "777d5992b8961931081d90dd1924c1b9b21fd3499c9aaf09f5509b63ac81c444",
+              "reason": "plot-road",
+              "at": [
+                3448,
+                7,
+                1900
+              ]
+            },
+            {
+              "owner": "r4:healers-house:snow:medium:02",
+              "version": "df4116577de85d53d7a2f8f6137a7b0251c67001fa338e3052737b5ade8c7d34",
+              "origin": [
+                3437,
+                9,
+                1904
+              ],
+              "turns": 0,
+              "pairSha256": "777d5992b8961931081d90dd1924c1b9b21fd3499c9aaf09f5509b63ac81c444",
+              "reason": "plot-plot"
+            }
+          ],
+          "unresolved": [],
+          "existing": [],
+          "hints": [
+            "r4:civic-hall:snow:medium:02",
+            "r1:inn:snow:small:004",
+            "r1:inn:snow:medium:001",
+            "r4:healers-house:snow:medium:02"
+          ],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [
+          {
+            "owner": "r1:inn:snow:medium:001",
+            "version": "564a968532fd73569a45323b8f0e573663dfb6907c549ce44ad626ee4d017fec",
+            "origin": [
+              3448,
+              11,
+              1907
+            ],
+            "pairSha256": "99f91a4b48881169d9ee4e7fa8e658ab8a84c62494e6a4d5b9eebc1cea7c511c"
+          },
+          {
+            "owner": "r4:civic-hall:snow:medium:02",
+            "version": "c1fe928013bd0cd646e7578335852b859d07b0551a7b56d0aef66cd0f7ec19bb",
+            "origin": [
+              3437,
+              9,
+              1904
+            ],
+            "pairSha256": "c07dcc4dc54986c1a8f9a963a5db80ee38279d4a07c7094131b7baaa937739e6"
+          },
+          {
+            "owner": "r1:inn:snow:small:004",
+            "version": "8b4f5c373e8753f89a349472d76aa66ae9d80047af996da816861cf78c56477a",
+            "origin": [
+              3450,
+              11,
+              1907
+            ],
+            "pairSha256": "96d2ccd4b91ce0d58ee703ec6c95b50327796f4f06d7dd636277f9a48ac8b9f1"
+          },
+          {
+            "owner": "r4:guildhall:snow:small:01",
+            "version": "b5654a8835c1175acc13dc6006a1ce21ffd03127bcd2efb89cf018f847fe2947",
+            "origin": [
+              3440,
+              9,
+              1905
+            ],
+            "pairSha256": "b65fa14ec9f44eb754864e5799ef3a07a97dd8ad3e6e59fbe56f4b30209d5c2e"
+          },
+          {
+            "owner": "r4:healers-house:snow:medium:02",
+            "version": "df4116577de85d53d7a2f8f6137a7b0251c67001fa338e3052737b5ade8c7d34",
+            "origin": [
+              3437,
+              9,
+              1904
+            ],
+            "pairSha256": "777d5992b8961931081d90dd1924c1b9b21fd3499c9aaf09f5509b63ac81c444"
+          }
+        ],
+        "clear": false,
+        "grantsPlacementAuthority": false
+      }
+    },
+    {
+      "name": "temperate-medium-01",
+      "id": "r4:guildhall:temperate:medium:01",
+      "version": "0b24c2bd1cebccd84c1a32e046956c1b045b7e980c70346e8d9c638aa4b5ec52",
+      "original": {
+        "owner": "r4:guildhall:temperate:medium:01",
+        "version": "0b24c2bd1cebccd84c1a32e046956c1b045b7e980c70346e8d9c638aa4b5ec52",
+        "seed": 1417612859,
+        "site": "civ:surface-v1:1417612859:-4:-1",
+        "origin": [
+          -2620,
+          9,
+          -396
+        ],
+        "turns": 0,
+        "dimensions": [
+          37,
+          10,
+          32
+        ],
+        "road": [
+          [
+            -2603,
+            6,
+            -398
+          ],
+          [
+            -2603,
+            6,
+            -399
+          ],
+          [
+            -2603,
+            6,
+            -400
+          ],
+          [
+            -2603,
+            6,
+            -401
+          ],
+          [
+            -2603,
+            6,
+            -402
+          ]
+        ],
+        "placementSha256": "17459bce662c424226ade40a94d63885fec83182dd8648684f8de196d97a9fd5",
+        "pavingSha256": "600e632d7df23e3795c67464382f149515fbe3c37ed8dacf52366958addbbbcb"
+      },
+      "firstPairSha256": "ca8285f8d83a1a0b8354cf963f862019fce6db2da25841a46e96e66ab816344b",
+      "ownerEvidence": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "3b91e5c19a21c79e1074edc5bcfdeeea4421ad62f23f3261864a3dce6f24f943",
+          "state": "owner-overlap",
+          "advanced": false,
+          "conflicts": [
+            {
+              "owner": "r4:guildhall:temperate:medium:01",
+              "version": "0b24c2bd1cebccd84c1a32e046956c1b045b7e980c70346e8d9c638aa4b5ec52",
+              "origin": [
+                -2620,
+                9,
+                -396
+              ],
+              "turns": 0,
+              "pairSha256": "ca8285f8d83a1a0b8354cf963f862019fce6db2da25841a46e96e66ab816344b",
+              "reason": "road-road",
+              "at": [
+                -2603,
+                6,
+                -398
+              ]
+            },
+            {
+              "owner": "r4:guildhall:temperate:medium:01",
+              "version": "0b24c2bd1cebccd84c1a32e046956c1b045b7e980c70346e8d9c638aa4b5ec52",
+              "origin": [
+                -2620,
+                9,
+                -396
+              ],
+              "turns": 0,
+              "pairSha256": "ca8285f8d83a1a0b8354cf963f862019fce6db2da25841a46e96e66ab816344b",
+              "reason": "plot-plot"
+            },
+            {
+              "owner": "r4:guildhall:temperate:small:02",
+              "version": "c67cd028069ab78dec0cf4d4932ddd6254e8cd9335d978d9879e1f5080bf02de",
+              "origin": [
+                -2623,
+                10,
+                -396
+              ],
+              "turns": 0,
+              "pairSha256": "4109fb37d5f1b84d6381d072a625a3116a1bf1ea0476ca286cbfd83c6ed9a82b",
+              "reason": "plot-plot"
+            },
+            {
+              "owner": "r4:civic-hall:temperate:medium:02",
+              "version": "bf9d5490d39cc6512349551d7d43c079108f1c5453c71445e5e34e4a75c41305",
+              "origin": [
+                -2624,
+                10,
+                -396
+              ],
+              "turns": 0,
+              "pairSha256": "f21c476f3424ba4785a8716286918fe170b2c1c85bfe38fcd36bcff100d693ef",
+              "reason": "plot-plot"
+            }
+          ],
+          "unresolved": [],
+          "existing": [],
+          "hints": [
+            "r4:healers-house:temperate:small:01",
+            "r4:healers-house:temperate:small:02",
+            "r4:healers-house:temperate:medium:02",
+            "r4:library:temperate:small:01",
+            "r4:library:temperate:small:02",
+            "r4:schoolhouse:temperate:small:01",
+            "r4:civic-hall:temperate:small:01",
+            "r4:civic-hall:temperate:medium:02"
+          ],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [
+          {
+            "owner": "r4:civic-hall:temperate:medium:02",
+            "version": "bf9d5490d39cc6512349551d7d43c079108f1c5453c71445e5e34e4a75c41305",
+            "origin": [
+              -2624,
+              10,
+              -396
+            ],
+            "pairSha256": "f21c476f3424ba4785a8716286918fe170b2c1c85bfe38fcd36bcff100d693ef"
+          },
+          {
+            "owner": "r4:guildhall:temperate:small:02",
+            "version": "c67cd028069ab78dec0cf4d4932ddd6254e8cd9335d978d9879e1f5080bf02de",
+            "origin": [
+              -2623,
+              10,
+              -396
+            ],
+            "pairSha256": "4109fb37d5f1b84d6381d072a625a3116a1bf1ea0476ca286cbfd83c6ed9a82b"
+          }
+        ],
+        "clear": false,
+        "grantsPlacementAuthority": false
+      }
+    },
+    {
+      "name": "temperate-medium-02",
+      "id": "r4:guildhall:temperate:medium:02",
+      "version": "46a46b5c9fc596832cc65715d4ef81519931b7d75d3707bbb1c80f3e6db57feb",
+      "original": {
+        "owner": "r4:guildhall:temperate:medium:02",
+        "version": "46a46b5c9fc596832cc65715d4ef81519931b7d75d3707bbb1c80f3e6db57feb",
+        "seed": 1775983142,
+        "site": "civ:surface-v1:1775983142:-18:-3",
+        "origin": [
+          -13487,
+          8,
+          -1942
+        ],
+        "turns": 0,
+        "dimensions": [
+          51,
+          12,
+          44
+        ],
+        "road": [
+          [
+            -13462,
+            6,
+            -1945
+          ],
+          [
+            -13462,
+            6,
+            -1946
+          ],
+          [
+            -13462,
+            6,
+            -1947
+          ],
+          [
+            -13462,
+            6,
+            -1948
+          ],
+          [
+            -13462,
+            6,
+            -1949
+          ]
+        ],
+        "placementSha256": "0accd67e8a103a2665c5e0d39f9420e5b56967b694b9b3f3d1903b936cf0aed1",
+        "pavingSha256": "b0ac00c70a9fc803ea01eefa80d4ccb36e4f46e72538735ac4de8eb0d1e017eb"
+      },
+      "firstPairSha256": "3c017d03f7812ed9639f513ea7208ed312d3c472b6c08f23edb30ecc1b7e19f2",
+      "ownerEvidence": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "336a30438187208de4f30c3bac5aebb92398abe63757b80d2dcd4189fd9ef79d",
+          "state": "owner-overlap",
+          "advanced": false,
+          "conflicts": [
+            {
+              "owner": "r4:guildhall:temperate:medium:02",
+              "version": "46a46b5c9fc596832cc65715d4ef81519931b7d75d3707bbb1c80f3e6db57feb",
+              "origin": [
+                -13487,
+                8,
+                -1942
+              ],
+              "turns": 0,
+              "pairSha256": "3c017d03f7812ed9639f513ea7208ed312d3c472b6c08f23edb30ecc1b7e19f2",
+              "reason": "road-road",
+              "at": [
+                -13462,
+                6,
+                -1945
+              ]
+            },
+            {
+              "owner": "r4:guildhall:temperate:medium:02",
+              "version": "46a46b5c9fc596832cc65715d4ef81519931b7d75d3707bbb1c80f3e6db57feb",
+              "origin": [
+                -13487,
+                8,
+                -1942
+              ],
+              "turns": 0,
+              "pairSha256": "3c017d03f7812ed9639f513ea7208ed312d3c472b6c08f23edb30ecc1b7e19f2",
+              "reason": "plot-plot"
+            },
+            {
+              "owner": "r4:guildhall:temperate:small:02",
+              "version": "c67cd028069ab78dec0cf4d4932ddd6254e8cd9335d978d9879e1f5080bf02de",
+              "origin": [
+                -13477,
+                8,
+                -1929
+              ],
+              "turns": 0,
+              "pairSha256": "613656ab42d45fee8b1f571403f60b560ff8087af155eff71f05b5ba762a731d",
+              "reason": "plot-road",
+              "at": [
+                -13461,
+                6,
+                -1932
+              ]
+            },
+            {
+              "owner": "r4:guildhall:temperate:small:02",
+              "version": "c67cd028069ab78dec0cf4d4932ddd6254e8cd9335d978d9879e1f5080bf02de",
+              "origin": [
+                -13477,
+                8,
+                -1929
+              ],
+              "turns": 0,
+              "pairSha256": "613656ab42d45fee8b1f571403f60b560ff8087af155eff71f05b5ba762a731d",
+              "reason": "plot-plot"
+            },
+            {
+              "owner": "r4:civic-hall:temperate:small:02",
+              "version": "baf41ba77eb9c244ea21f6297c3245a4f493b82fd4cd61cf3b7b7201df529530",
+              "origin": [
+                -13473,
+                8,
+                -1935
+              ],
+              "turns": 0,
+              "pairSha256": "12781c28e97314ab59545f405f1b0f2b94176b1a5933440125a75129561783da",
+              "reason": "plot-road",
+              "at": [
+                -13461,
+                6,
+                -1941
+              ]
+            },
+            {
+              "owner": "r4:civic-hall:temperate:small:02",
+              "version": "baf41ba77eb9c244ea21f6297c3245a4f493b82fd4cd61cf3b7b7201df529530",
+              "origin": [
+                -13473,
+                8,
+                -1935
+              ],
+              "turns": 0,
+              "pairSha256": "12781c28e97314ab59545f405f1b0f2b94176b1a5933440125a75129561783da",
+              "reason": "plot-plot"
+            }
+          ],
+          "unresolved": [],
+          "existing": [],
+          "hints": [
+            "r4:civic-hall:temperate:small:02"
+          ],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [
+          {
+            "owner": "r4:civic-hall:temperate:small:02",
+            "version": "baf41ba77eb9c244ea21f6297c3245a4f493b82fd4cd61cf3b7b7201df529530",
+            "origin": [
+              -13473,
+              8,
+              -1935
+            ],
+            "pairSha256": "12781c28e97314ab59545f405f1b0f2b94176b1a5933440125a75129561783da"
+          },
+          {
+            "owner": "r4:guildhall:temperate:small:02",
+            "version": "c67cd028069ab78dec0cf4d4932ddd6254e8cd9335d978d9879e1f5080bf02de",
+            "origin": [
+              -13477,
+              8,
+              -1929
+            ],
+            "pairSha256": "613656ab42d45fee8b1f571403f60b560ff8087af155eff71f05b5ba762a731d"
+          }
+        ],
+        "clear": false,
+        "grantsPlacementAuthority": false
+      }
+    },
+    {
+      "name": "highrock",
+      "id": "r2:potion-shop:mountain:small:01",
+      "version": "1c005d13d257659e371ed2cac4168cf5c6d73c289e7f9712b3ae6343f5ecb530",
+      "original": {
+        "owner": "r2:potion-shop:mountain:small:01",
+        "version": "1c005d13d257659e371ed2cac4168cf5c6d73c289e7f9712b3ae6343f5ecb530",
+        "seed": 1775983142,
+        "site": "civ:surface-v1:1775983142:-3:-1",
+        "origin": [
+          -1953,
+          11,
+          -281
+        ],
+        "turns": 0,
+        "dimensions": [
+          28,
+          15,
+          31
+        ],
+        "road": [
+          [
+            -1940,
+            10,
+            -288
+          ],
+          [
+            -1940,
+            10,
+            -289
+          ],
+          [
+            -1940,
+            10,
+            -290
+          ],
+          [
+            -1940,
+            9,
+            -291
+          ]
+        ],
+        "placementSha256": "b59f41a0d50e50485405c7a3c3125a8eff9a59f50e7b255ccb6a43008bd3107b",
+        "pavingSha256": "b857bcc14ab30e052bfbf3357d886395c68e9bdd738179b5eadfc0cff222c15f"
+      },
+      "firstPairSha256": "cf52ce3a955b04ada6fa6518211f2718275139be5ef9e39935ee467a6a260718",
+      "ownerEvidence": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "3bb22c1ebb3250686789a30e02e0e95a036be49c0cd8fa9e78409eadf55dd6bc",
+          "state": "owner-overlap",
+          "advanced": false,
+          "conflicts": [
+            {
+              "owner": "r3:blacksmith:mountain:small:1",
+              "version": "0d8bafbe2b478072e40ab02afec10face0278b9b2088ed9eb139f693a9f98798",
+              "origin": [
+                -1952,
+                10,
+                -272
+              ],
+              "turns": 0,
+              "pairSha256": "688ffd9be63eb51767ba05264b4c08eca333f6d81e073c8594e3fe44d76c1c0e",
+              "reason": "plot-plot"
+            }
+          ],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [],
+        "clear": false,
+        "grantsPlacementAuthority": false
+      },
+      "arcane": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-25/business-pool-02-arcane-nine-verified/highrock/current-owner-DOT.json",
+        "sha256": "64ab5467afcb6de9ef435c4f26d122999d3beae7497dfe177403dc557d293c1a",
+        "queueRevision": 986,
+        "state": "owner-overlap",
+        "conflicts": [
+          {
+            "owner": "r3:blacksmith:mountain:small:1",
+            "version": "0d8bafbe2b478072e40ab02afec10face0278b9b2088ed9eb139f693a9f98798",
+            "origin": [
+              -1952,
+              10,
+              -272
+            ],
+            "turns": 0,
+            "pairSha256": "688ffd9be63eb51767ba05264b4c08eca333f6d81e073c8594e3fe44d76c1c0e",
+            "reason": "plot-plot"
+          }
+        ]
+      }
+    },
+    {
+      "name": "moonfrost",
+      "id": "r2:magic-shop:snow:small:01",
+      "version": "e096d25ec584ec44669c255171d7eec53a2023df6d4a70e151637fd17fdb7818",
+      "original": {
+        "owner": "r2:magic-shop:snow:small:01",
+        "version": "e096d25ec584ec44669c255171d7eec53a2023df6d4a70e151637fd17fdb7818",
+        "seed": 17666723,
+        "site": "civ:surface-v1:17666723:2:-4",
+        "origin": [
+          1876,
+          7,
+          -2809
+        ],
+        "turns": 0,
+        "dimensions": [
+          23,
+          15,
+          31
+        ],
+        "road": [
+          [
+            1887,
+            5,
+            -2815
+          ],
+          [
+            1888,
+            5,
+            -2815
+          ],
+          [
+            1889,
+            5,
+            -2815
+          ],
+          [
+            1890,
+            5,
+            -2815
+          ],
+          [
+            1891,
+            5,
+            -2815
+          ],
+          [
+            1892,
+            5,
+            -2815
+          ],
+          [
+            1893,
+            6,
+            -2815
+          ]
+        ],
+        "placementSha256": "11504af8d87df9232ae70eff5a91f18fd7b3f2e073f57adabfa8eacd3ab105b3",
+        "pavingSha256": "6cdd8d6b3f865ab0b05d03eafb9ac97d64a7f8905cb475eb955f615695f334e4"
+      },
+      "firstPairSha256": "c53a26074c6273b76fd04a6117206dbdb8dd749eed85c1aa75e96762e5050a0d",
+      "ownerEvidence": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "9814768ede965cb038b139cbb18ed374d3a5dc194b2ef607cb31c6617c0729c7",
+          "state": "owner-overlap",
+          "advanced": false,
+          "conflicts": [
+            {
+              "owner": "r2:tailor:snow:small:02",
+              "version": "b33d728349301b2226c27f0dbb7652588ae1d8ec6a7422b2b9f63718309d57c3",
+              "origin": [
+                1876,
+                8,
+                -2806
+              ],
+              "turns": 0,
+              "pairSha256": "3a8db65fd075947ee4ca580191c3f0ca29c3a158ffe8719163bfdfa1a1164c3d",
+              "reason": "plot-plot"
+            },
+            {
+              "owner": "r4:guildhall:snow:small:01",
+              "version": "b5654a8835c1175acc13dc6006a1ce21ffd03127bcd2efb89cf018f847fe2947",
+              "origin": [
+                1876,
+                8,
+                -2803
+              ],
+              "turns": 0,
+              "pairSha256": "fdca8c2829dda33a10b51a7c215e33c0393d5713865ed540b25c0ac6341e9f9d",
+              "reason": "plot-road",
+              "at": [
+                1892,
+                5,
+                -2807
+              ]
+            },
+            {
+              "owner": "r4:guildhall:snow:small:01",
+              "version": "b5654a8835c1175acc13dc6006a1ce21ffd03127bcd2efb89cf018f847fe2947",
+              "origin": [
+                1876,
+                8,
+                -2803
+              ],
+              "turns": 0,
+              "pairSha256": "fdca8c2829dda33a10b51a7c215e33c0393d5713865ed540b25c0ac6341e9f9d",
+              "reason": "plot-plot"
+            }
+          ],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [
+          {
+            "owner": "r4:guildhall:snow:small:01",
+            "version": "b5654a8835c1175acc13dc6006a1ce21ffd03127bcd2efb89cf018f847fe2947",
+            "origin": [
+              1876,
+              8,
+              -2803
+            ],
+            "pairSha256": "fdca8c2829dda33a10b51a7c215e33c0393d5713865ed540b25c0ac6341e9f9d"
+          }
+        ],
+        "clear": false,
+        "grantsPlacementAuthority": false
+      },
+      "arcane": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-25/business-pool-02-arcane-nine-verified/moonfrost/current-owner-DOT.json",
+        "sha256": "2e1ebf3356680b870b917715ce7fce7d936c30a859497df899f6eb835c9a7a7c",
+        "queueRevision": 986,
+        "state": "owner-overlap",
+        "conflicts": [
+          {
+            "owner": "r2:tailor:snow:small:02",
+            "version": "b33d728349301b2226c27f0dbb7652588ae1d8ec6a7422b2b9f63718309d57c3",
+            "origin": [
+              1876,
+              8,
+              -2806
+            ],
+            "turns": 0,
+            "pairSha256": "3a8db65fd075947ee4ca580191c3f0ca29c3a158ffe8719163bfdfa1a1164c3d",
+            "reason": "plot-plot"
+          },
+          {
+            "owner": "r4:guildhall:snow:small:01",
+            "version": "b5654a8835c1175acc13dc6006a1ce21ffd03127bcd2efb89cf018f847fe2947",
+            "origin": [
+              1876,
+              8,
+              -2803
+            ],
+            "turns": 0,
+            "pairSha256": "fdca8c2829dda33a10b51a7c215e33c0393d5713865ed540b25c0ac6341e9f9d",
+            "reason": "plot-road",
+            "at": [
+              1892,
+              5,
+              -2807
+            ]
+          },
+          {
+            "owner": "r4:guildhall:snow:small:01",
+            "version": "b5654a8835c1175acc13dc6006a1ce21ffd03127bcd2efb89cf018f847fe2947",
+            "origin": [
+              1876,
+              8,
+              -2803
+            ],
+            "turns": 0,
+            "pairSha256": "fdca8c2829dda33a10b51a7c215e33c0393d5713865ed540b25c0ac6341e9f9d",
+            "reason": "plot-plot"
+          }
+        ]
+      }
+    },
+    {
+      "name": "frostglass",
+      "id": "r2:potion-shop:snow:medium:01",
+      "version": "6529898bea86f78e628fb5952c4726056e8ed86d3589136f6638bf968ed7d2b6",
+      "original": {
+        "owner": "r2:potion-shop:snow:medium:01",
+        "version": "6529898bea86f78e628fb5952c4726056e8ed86d3589136f6638bf968ed7d2b6",
+        "seed": 1417612859,
+        "site": "civ:surface-v1:1417612859:6:-7",
+        "origin": [
+          4850,
+          8,
+          -5138
+        ],
+        "turns": 0,
+        "dimensions": [
+          18,
+          12,
+          19
+        ],
+        "road": [
+          [
+            4859,
+            7,
+            -5144
+          ],
+          [
+            4859,
+            7,
+            -5145
+          ],
+          [
+            4859,
+            6,
+            -5146
+          ],
+          [
+            4859,
+            6,
+            -5147
+          ],
+          [
+            4859,
+            6,
+            -5148
+          ]
+        ],
+        "placementSha256": "7e6ca451a90d91844318800b01096b01fca8649e69a7776fb7790fff7256ebcb",
+        "pavingSha256": "7d56babcd39c1403bd7788186ae7b58c0e4fe8432cae6fabc1b2e0d04e98f820"
+      },
+      "firstPairSha256": "9bb17030abbf5d9e74ac2ae151b379457daa915ba03dd37ff11f9a4c84226f23",
+      "ownerEvidence": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "36c42ff2ded6a79faf76cf14c4f082c67b322e217d2eeb9ce01841b1f15752a3",
+          "state": "owner-overlap",
+          "advanced": false,
+          "conflicts": [
+            {
+              "owner": "r2:tailor:snow:small:02",
+              "version": "b33d728349301b2226c27f0dbb7652588ae1d8ec6a7422b2b9f63718309d57c3",
+              "origin": [
+                4847,
+                9,
+                -5145
+              ],
+              "turns": 0,
+              "pairSha256": "f9683090dcf42882ad1314dc6f7bd85064fc8e999fdaa3bfd0c91fb49cceed73",
+              "reason": "plot-plot"
+            }
+          ],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [],
+        "clear": false,
+        "grantsPlacementAuthority": false
+      },
+      "arcane": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-25/business-pool-02-arcane-nine-verified/frostglass/current-owner-DOT.json",
+        "sha256": "7839bdf5811082703734569b64065be72ac946a0b58dd056378d1c606652054f",
+        "queueRevision": 986,
+        "state": "owner-overlap",
+        "conflicts": [
+          {
+            "owner": "r2:tailor:snow:small:02",
+            "version": "b33d728349301b2226c27f0dbb7652588ae1d8ec6a7422b2b9f63718309d57c3",
+            "origin": [
+              4847,
+              9,
+              -5145
+            ],
+            "turns": 0,
+            "pairSha256": "f9683090dcf42882ad1314dc6f7bd85064fc8e999fdaa3bfd0c91fb49cceed73",
+            "reason": "plot-plot"
+          }
+        ]
+      }
+    },
+    {
+      "name": "whisperwood",
+      "id": "r2:magic-shop:enchanted-forest:medium:01",
+      "version": "b5a8f8367ff269b54dac1682eda0664305a92148bc0e680f69b4cf0e75d4f4ce",
+      "original": {
+        "owner": "r2:magic-shop:enchanted-forest:medium:01",
+        "version": "b5a8f8367ff269b54dac1682eda0664305a92148bc0e680f69b4cf0e75d4f4ce",
+        "seed": 2131249359,
+        "site": "civ:surface-v1:2131249359:-2:2",
+        "origin": [
+          -1183,
+          10,
+          1791
+        ],
+        "turns": 0,
+        "dimensions": [
+          19,
+          13,
+          18
+        ],
+        "road": [
+          [
+            -1173,
+            7,
+            1786
+          ],
+          [
+            -1172,
+            7,
+            1786
+          ],
+          [
+            -1171,
+            7,
+            1786
+          ],
+          [
+            -1170,
+            7,
+            1786
+          ],
+          [
+            -1169,
+            7,
+            1786
+          ]
+        ],
+        "placementSha256": "074efd886e34bdaf29aef274e347a56de7e5197c1b7058ea4a8639b99fa3ac22",
+        "pavingSha256": "0a75e0286a360b241cd44649651e3dc59d423f2dd7922c626fbfe0a6cabbbb09"
+      },
+      "firstPairSha256": "645f3fb104a73efee2ed556a9424538c7e45cd7cf2739aa2a143d1a75c8cb1c0",
+      "ownerEvidence": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "633c1d1639405f3184bb8fb75ae36d0fef87111731f9d09755688af14319e0f0",
+          "state": "owner-overlap",
+          "advanced": false,
+          "conflicts": [
+            {
+              "owner": "r1:inn:enchanted-forest:medium:005",
+              "version": "b7595a50c58a6a4dd08c01fc607208179491c940e3a25989a05ccf27842d6bc0",
+              "origin": [
+                -1196,
+                10,
+                1771
+              ],
+              "turns": 0,
+              "pairSha256": "9f63aceffcfa8ab64c983b22e5e5addae860067f6855bf3b76218d4eb913cacd",
+              "reason": "plot-plot"
+            },
+            {
+              "owner": "r3:gatehouse:enchanted-forest:small:1",
+              "version": "17049b054e307032349c88e7a715617c919778cdade5cd1aa62b60f8b08eff85",
+              "origin": [
+                -1201,
+                9,
+                1767
+              ],
+              "turns": 0,
+              "pairSha256": "f06f8e6560be0067c4a1b6171cd2846c21b8d00e0c60bff5b2ccdafaa49a8a44",
+              "reason": "plot-road",
+              "at": [
+                -1167,
+                8,
+                1806
+              ]
+            },
+            {
+              "owner": "r3:gatehouse:enchanted-forest:small:1",
+              "version": "17049b054e307032349c88e7a715617c919778cdade5cd1aa62b60f8b08eff85",
+              "origin": [
+                -1201,
+                9,
+                1767
+              ],
+              "turns": 0,
+              "pairSha256": "f06f8e6560be0067c4a1b6171cd2846c21b8d00e0c60bff5b2ccdafaa49a8a44",
+              "reason": "plot-plot"
+            },
+            {
+              "owner": "r4:guildhall:enchanted-forest:medium:03",
+              "version": "63749348a4565ca832fc35bb4fb53cb6f9cf27e142d82fd31a280d9b6cf8f520",
+              "origin": [
+                -1201,
+                9,
+                1756
+              ],
+              "turns": 0,
+              "pairSha256": "6cf68625aa4a9e7f559c5b71ad459d62c8df884bf47f344afc0218d99b4f056e",
+              "reason": "plot-plot"
+            },
+            {
+              "owner": "r4:healers-house:enchanted-forest:medium:01",
+              "version": "ef9d4e79e815498d403315a89b28dd82b1606d8c7e02730fbe803556c5be64bf",
+              "origin": [
+                -1170,
+                9,
+                1784
+              ],
+              "turns": 0,
+              "pairSha256": "5d2c8237593446e6fe3e6866e3d8b3fdc9ea9cee4b9fd58794f256aff68a53a1",
+              "reason": "plot-plot"
+            }
+          ],
+          "unresolved": [],
+          "existing": [],
+          "hints": [
+            "r4:healers-house:enchanted-forest:medium:01",
+            "r1:inn:enchanted-forest:medium:003"
+          ],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [
+          {
+            "owner": "r4:healers-house:enchanted-forest:medium:01",
+            "version": "ef9d4e79e815498d403315a89b28dd82b1606d8c7e02730fbe803556c5be64bf",
+            "origin": [
+              -1170,
+              9,
+              1784
+            ],
+            "pairSha256": "5d2c8237593446e6fe3e6866e3d8b3fdc9ea9cee4b9fd58794f256aff68a53a1"
+          },
+          {
+            "owner": "r4:guildhall:enchanted-forest:medium:03",
+            "version": "63749348a4565ca832fc35bb4fb53cb6f9cf27e142d82fd31a280d9b6cf8f520",
+            "origin": [
+              -1201,
+              9,
+              1756
+            ],
+            "pairSha256": "6cf68625aa4a9e7f559c5b71ad459d62c8df884bf47f344afc0218d99b4f056e"
+          },
+          {
+            "owner": "r1:inn:enchanted-forest:medium:005",
+            "version": "b7595a50c58a6a4dd08c01fc607208179491c940e3a25989a05ccf27842d6bc0",
+            "origin": [
+              -1196,
+              10,
+              1771
+            ],
+            "pairSha256": "9f63aceffcfa8ab64c983b22e5e5addae860067f6855bf3b76218d4eb913cacd"
+          }
+        ],
+        "clear": false,
+        "grantsPlacementAuthority": false
+      },
+      "arcane": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-25/business-pool-02-arcane-nine-verified/whisperwood/current-owner-DOT.json",
+        "sha256": "e907a92a78655e1d81349776bdc0f849b654a3b80e7e040fa2ef2c3d8225a0ec",
+        "queueRevision": 986,
+        "state": "owner-overlap",
+        "conflicts": [
+          {
+            "owner": "r1:inn:enchanted-forest:medium:005",
+            "version": "b7595a50c58a6a4dd08c01fc607208179491c940e3a25989a05ccf27842d6bc0",
+            "origin": [
+              -1196,
+              10,
+              1771
+            ],
+            "turns": 0,
+            "pairSha256": "9f63aceffcfa8ab64c983b22e5e5addae860067f6855bf3b76218d4eb913cacd",
+            "reason": "plot-plot"
+          },
+          {
+            "owner": "r3:gatehouse:enchanted-forest:small:1",
+            "version": "17049b054e307032349c88e7a715617c919778cdade5cd1aa62b60f8b08eff85",
+            "origin": [
+              -1201,
+              9,
+              1767
+            ],
+            "turns": 0,
+            "pairSha256": "f06f8e6560be0067c4a1b6171cd2846c21b8d00e0c60bff5b2ccdafaa49a8a44",
+            "reason": "plot-road",
+            "at": [
+              -1167,
+              8,
+              1806
+            ]
+          },
+          {
+            "owner": "r3:gatehouse:enchanted-forest:small:1",
+            "version": "17049b054e307032349c88e7a715617c919778cdade5cd1aa62b60f8b08eff85",
+            "origin": [
+              -1201,
+              9,
+              1767
+            ],
+            "turns": 0,
+            "pairSha256": "f06f8e6560be0067c4a1b6171cd2846c21b8d00e0c60bff5b2ccdafaa49a8a44",
+            "reason": "plot-plot"
+          },
+          {
+            "owner": "r4:guildhall:enchanted-forest:medium:03",
+            "version": "63749348a4565ca832fc35bb4fb53cb6f9cf27e142d82fd31a280d9b6cf8f520",
+            "origin": [
+              -1201,
+              9,
+              1756
+            ],
+            "turns": 0,
+            "pairSha256": "6cf68625aa4a9e7f559c5b71ad459d62c8df884bf47f344afc0218d99b4f056e",
+            "reason": "plot-plot"
+          },
+          {
+            "owner": "r4:healers-house:enchanted-forest:medium:01",
+            "version": "ef9d4e79e815498d403315a89b28dd82b1606d8c7e02730fbe803556c5be64bf",
+            "origin": [
+              -1170,
+              9,
+              1784
+            ],
+            "turns": 0,
+            "pairSha256": "5d2c8237593446e6fe3e6866e3d8b3fdc9ea9cee4b9fd58794f256aff68a53a1",
+            "reason": "plot-plot"
+          }
+        ]
+      }
+    },
+    {
+      "name": "talus",
+      "id": "r2:potion-shop:mountain:medium:02",
+      "version": "01b91c104b1c23bc58760228cf1e5d5a8e6f52c5153a78c861695273662a6922",
+      "original": {
+        "owner": "r2:potion-shop:mountain:medium:02",
+        "version": "01b91c104b1c23bc58760228cf1e5d5a8e6f52c5153a78c861695273662a6922",
+        "seed": 1775983142,
+        "site": "civ:surface-v1:1775983142:-3:-1",
+        "origin": [
+          -1954,
+          11,
+          -278
+        ],
+        "turns": 0,
+        "dimensions": [
+          25,
+          15,
+          28
+        ],
+        "road": [
+          [
+            -1942,
+            10,
+            -284
+          ],
+          [
+            -1942,
+            10,
+            -285
+          ],
+          [
+            -1942,
+            10,
+            -286
+          ],
+          [
+            -1942,
+            10,
+            -287
+          ],
+          [
+            -1942,
+            10,
+            -288
+          ]
+        ],
+        "placementSha256": "bf058b18ed8bf5a45870a179084c991ae30c85f8071064b59e163ed45ac28e4b",
+        "pavingSha256": "e9d08a58367abf9ac89c57f367def7db145f645ce434afd2e538be50cd7b6db2"
+      },
+      "firstPairSha256": "138899e988d26e67e900a8659344d3715a961e1614d511823ff24ae14a7ad4b5",
+      "ownerEvidence": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "3b4dd6c73950ad37afee90b91476eac9f93898a7eec33eb1cc596e032cd12d95",
+          "state": "owner-overlap",
+          "advanced": false,
+          "conflicts": [
+            {
+              "owner": "r3:blacksmith:mountain:small:1",
+              "version": "0d8bafbe2b478072e40ab02afec10face0278b9b2088ed9eb139f693a9f98798",
+              "origin": [
+                -1952,
+                10,
+                -272
+              ],
+              "turns": 0,
+              "pairSha256": "688ffd9be63eb51767ba05264b4c08eca333f6d81e073c8594e3fe44d76c1c0e",
+              "reason": "plot-plot"
+            }
+          ],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [],
+        "clear": false,
+        "grantsPlacementAuthority": false
+      },
+      "arcane": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-25/business-pool-02-arcane-nine-verified/talus/current-owner-DOT.json",
+        "sha256": "fb13718d1927eb04720d20ac30b36c7abe74611a2757b087af1f898c1d17f6d3",
+        "queueRevision": 986,
+        "state": "owner-overlap",
+        "conflicts": [
+          {
+            "owner": "r3:blacksmith:mountain:small:1",
+            "version": "0d8bafbe2b478072e40ab02afec10face0278b9b2088ed9eb139f693a9f98798",
+            "origin": [
+              -1952,
+              10,
+              -272
+            ],
+            "turns": 0,
+            "pairSha256": "688ffd9be63eb51767ba05264b4c08eca333f6d81e073c8594e3fe44d76c1c0e",
+            "reason": "plot-plot"
+          }
+        ]
+      }
+    },
+    {
+      "name": "willowmere",
+      "id": "r2:magic-shop:temperate:small:01",
+      "version": "50756ae426c9636c9daf713fb0ad8462d1b71dde5de00d427931083c6dd2e99a",
+      "original": {
+        "owner": "r2:magic-shop:temperate:small:01",
+        "version": "50756ae426c9636c9daf713fb0ad8462d1b71dde5de00d427931083c6dd2e99a",
+        "seed": 1417612859,
+        "site": "civ:surface-v1:1417612859:-3:-4",
+        "origin": [
+          -1930,
+          9,
+          -2595
+        ],
+        "turns": 0,
+        "dimensions": [
+          23,
+          16,
+          36
+        ],
+        "road": [
+          [
+            -1919,
+            5,
+            -2601
+          ],
+          [
+            -1919,
+            5,
+            -2602
+          ],
+          [
+            -1919,
+            5,
+            -2603
+          ],
+          [
+            -1919,
+            5,
+            -2604
+          ],
+          [
+            -1919,
+            5,
+            -2605
+          ]
+        ],
+        "placementSha256": "a80a7a8ec81b322ffa69f73e48de8b076de05b22186b7765e527fbec49872d11",
+        "pavingSha256": "e8121299dbb96698da1fc53e8919daba8935f2d453836d9fbed5c369c40d3939"
+      },
+      "firstPairSha256": "fdc12f7270647223a39cf2458a8dd30d207300e70ac62b1325ef93424e7292fa",
+      "ownerEvidence": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "dda397d455171ba66192e88aebb6cf8d61623c44c3fc619fbf42df49331b8ab7",
+          "state": "owner-overlap",
+          "advanced": false,
+          "conflicts": [
+            {
+              "owner": "r2:general-store:temperate:small:04",
+              "version": "80bff41b9f454e59452976726005e455cf7c358dcdedb5fe9db4bf8afc845a08",
+              "origin": [
+                -1944,
+                7,
+                -2582
+              ],
+              "turns": 0,
+              "pairSha256": "8ba59695c8130082a8589bd83c9026dc96447212f536f1a3792b9fb251f3531f",
+              "reason": "plot-road",
+              "at": [
+                -1922,
+                8,
+                -2586
+              ]
+            },
+            {
+              "owner": "r2:general-store:temperate:small:04",
+              "version": "80bff41b9f454e59452976726005e455cf7c358dcdedb5fe9db4bf8afc845a08",
+              "origin": [
+                -1944,
+                7,
+                -2582
+              ],
+              "turns": 0,
+              "pairSha256": "8ba59695c8130082a8589bd83c9026dc96447212f536f1a3792b9fb251f3531f",
+              "reason": "plot-plot"
+            }
+          ],
+          "unresolved": [],
+          "existing": [],
+          "hints": [
+            "r2:general-store:temperate:small:04"
+          ],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [
+          {
+            "owner": "r2:general-store:temperate:small:04",
+            "version": "80bff41b9f454e59452976726005e455cf7c358dcdedb5fe9db4bf8afc845a08",
+            "origin": [
+              -1944,
+              7,
+              -2582
+            ],
+            "pairSha256": "8ba59695c8130082a8589bd83c9026dc96447212f536f1a3792b9fb251f3531f"
+          }
+        ],
+        "clear": false,
+        "grantsPlacementAuthority": false
+      },
+      "arcane": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-25/business-pool-02-arcane-nine-verified/willowmere/current-owner-DOT.json",
+        "sha256": "9f08817203cad030612251ddfd82d12513b102c56e5d9457a18dde84164c72da",
+        "queueRevision": 986,
+        "state": "owner-overlap",
+        "conflicts": [
+          {
+            "owner": "r2:general-store:temperate:small:04",
+            "version": "80bff41b9f454e59452976726005e455cf7c358dcdedb5fe9db4bf8afc845a08",
+            "origin": [
+              -1944,
+              7,
+              -2582
+            ],
+            "turns": 0,
+            "pairSha256": "8ba59695c8130082a8589bd83c9026dc96447212f536f1a3792b9fb251f3531f",
+            "reason": "plot-road",
+            "at": [
+              -1922,
+              8,
+              -2586
+            ]
+          },
+          {
+            "owner": "r2:general-store:temperate:small:04",
+            "version": "80bff41b9f454e59452976726005e455cf7c358dcdedb5fe9db4bf8afc845a08",
+            "origin": [
+              -1944,
+              7,
+              -2582
+            ],
+            "turns": 0,
+            "pairSha256": "8ba59695c8130082a8589bd83c9026dc96447212f536f1a3792b9fb251f3531f",
+            "reason": "plot-plot"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sunveil-relic-court",
+      "id": "r2:magic-shop:desert:small:01",
+      "version": "13cbe539b150d1f05f4f2e2dac34ce0ab95e5060a5496757927c4dcb872fe43b",
+      "original": {
+        "owner": "r2:magic-shop:desert:small:01",
+        "version": "13cbe539b150d1f05f4f2e2dac34ce0ab95e5060a5496757927c4dcb872fe43b",
+        "seed": 27193,
+        "site": "civ:surface-v1:27193:0:0",
+        "origin": [
+          451,
+          14,
+          352
+        ],
+        "turns": 0,
+        "dimensions": [
+          49,
+          8,
+          47
+        ],
+        "road": [
+          [
+            447,
+            9,
+            376
+          ],
+          [
+            447,
+            9,
+            375
+          ],
+          [
+            447,
+            9,
+            374
+          ],
+          [
+            447,
+            9,
+            373
+          ],
+          [
+            447,
+            8,
+            372
+          ]
+        ],
+        "placementSha256": "adf13d5ac0b7d9bd17b36d2ea905dca9f6871e1d1d86b394df9b516d5bc26fab",
+        "pavingSha256": "de60f44b1d74a1fbad9095a9a955c7f9cf49d94ee402f1431b805231fa74a9fe"
+      },
+      "firstPairSha256": "1a95ad94631112c0fe6910837a3913f46b01ac7a8c5eddc3d42a58b5effd9694",
+      "ownerEvidence": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "96241d55bb1c650edf7105ecc8eef3596952e3d171442e85f671ab640b5ace48",
+          "state": "owner-overlap",
+          "advanced": false,
+          "conflicts": [
+            {
+              "owner": "r2:bank:desert:small:01",
+              "version": "ddc86b978739be49dcf5afc191ef807f571944aea49b7136734ecb61cdb1dd5a",
+              "origin": [
+                452,
+                14,
+                382
+              ],
+              "turns": 0,
+              "pairSha256": "d7218ef002506b66a45528d2b906d1384aee3d68a5d19a29ecd309b128ef0d06",
+              "reason": "plot-road",
+              "at": [
+                467,
+                12,
+                377
+              ]
+            },
+            {
+              "owner": "r2:bank:desert:small:01",
+              "version": "ddc86b978739be49dcf5afc191ef807f571944aea49b7136734ecb61cdb1dd5a",
+              "origin": [
+                452,
+                14,
+                382
+              ],
+              "turns": 0,
+              "pairSha256": "d7218ef002506b66a45528d2b906d1384aee3d68a5d19a29ecd309b128ef0d06",
+              "reason": "plot-plot"
+            }
+          ],
+          "unresolved": [],
+          "existing": [],
+          "hints": [
+            "r2:general-store:desert:small:02",
+            "r2:bookshop:desert:small:04"
+          ],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [
+          {
+            "owner": "r2:bank:desert:small:01",
+            "version": "ddc86b978739be49dcf5afc191ef807f571944aea49b7136734ecb61cdb1dd5a",
+            "origin": [
+              452,
+              14,
+              382
+            ],
+            "pairSha256": "d7218ef002506b66a45528d2b906d1384aee3d68a5d19a29ecd309b128ef0d06"
+          }
+        ],
+        "clear": false,
+        "grantsPlacementAuthority": false
+      },
+      "arcane": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-25/business-pool-02-arcane-nine-verified/sunveil-relic-court/current-owner-DOT.json",
+        "sha256": "0ed3e8a2c1b5c20429326a379b24a7c7305bf95c8ef3bc95e936ca9de4bcaaa9",
+        "queueRevision": 986,
+        "state": "owner-overlap",
+        "conflicts": [
+          {
+            "owner": "r2:bank:desert:small:01",
+            "version": "ddc86b978739be49dcf5afc191ef807f571944aea49b7136734ecb61cdb1dd5a",
+            "origin": [
+              452,
+              14,
+              382
+            ],
+            "turns": 0,
+            "pairSha256": "d7218ef002506b66a45528d2b906d1384aee3d68a5d19a29ecd309b128ef0d06",
+            "reason": "plot-road",
+            "at": [
+              467,
+              12,
+              377
+            ]
+          },
+          {
+            "owner": "r2:bank:desert:small:01",
+            "version": "ddc86b978739be49dcf5afc191ef807f571944aea49b7136734ecb61cdb1dd5a",
+            "origin": [
+              452,
+              14,
+              382
+            ],
+            "turns": 0,
+            "pairSha256": "d7218ef002506b66a45528d2b906d1384aee3d68a5d19a29ecd309b128ef0d06",
+            "reason": "plot-plot"
+          }
+        ]
+      }
+    },
+    {
+      "name": "flintstar",
+      "id": "r2:magic-shop:mountain:small:01",
+      "version": "ce42ccaab40d729c8433eae4a25a6cf4382a01f2cd795dcd1b513eedd9eaafe7",
+      "original": {
+        "owner": "r2:magic-shop:mountain:small:01",
+        "version": "ce42ccaab40d729c8433eae4a25a6cf4382a01f2cd795dcd1b513eedd9eaafe7",
+        "seed": 1417612859,
+        "site": "civ:surface-v1:1417612859:-2:0",
+        "origin": [
+          -1311,
+          9,
+          477
+        ],
+        "turns": 0,
+        "dimensions": [
+          38,
+          10,
+          35
+        ],
+        "road": [
+          [
+            -1315,
+            8,
+            486
+          ],
+          [
+            -1315,
+            8,
+            485
+          ],
+          [
+            -1315,
+            8,
+            484
+          ],
+          [
+            -1315,
+            8,
+            483
+          ],
+          [
+            -1315,
+            8,
+            482
+          ]
+        ],
+        "placementSha256": "8d341a9dd36efc2a14ef3640d48d68f0f516451cd7e3ed10269b97160fd7593b",
+        "pavingSha256": "83c7f14cf41f3a348aea1425b92d6c9ffd3e0b098875779746bd4a7eb5ab2c23"
+      },
+      "firstPairSha256": "ee53063f313c60da9fb98fbdb1629735ad55ef68ec7b1828cb71cf022aad0b41",
+      "ownerEvidence": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "36e8b308e44faf919a6a43720b9e0b99db8b5b9469267b9a5cb438020db52591",
+          "state": "owner-overlap",
+          "advanced": false,
+          "conflicts": [
+            {
+              "owner": "r2:bank:mountain:small:02",
+              "version": "eeac1c2f57b4542d734142ced9d5116c06302a3ba0fb7d43ace0ccb50ed77158",
+              "origin": [
+                -1316,
+                10,
+                482
+              ],
+              "turns": 0,
+              "pairSha256": "65b166d0d026644850122bef404fd82704fe9c8a45b6b396728389bdc4483453",
+              "reason": "plot-road",
+              "at": [
+                -1302,
+                6,
+                477
+              ]
+            },
+            {
+              "owner": "r2:bank:mountain:small:02",
+              "version": "eeac1c2f57b4542d734142ced9d5116c06302a3ba0fb7d43ace0ccb50ed77158",
+              "origin": [
+                -1316,
+                10,
+                482
+              ],
+              "turns": 0,
+              "pairSha256": "65b166d0d026644850122bef404fd82704fe9c8a45b6b396728389bdc4483453",
+              "reason": "plot-plot"
+            },
+            {
+              "owner": "r4:guildhall:mountain:medium:02",
+              "version": "f26f962c79449bdc9f7fbc7b29a147af0bbf1579d40decfc8733cdf12594c939",
+              "origin": [
+                -1314,
+                8,
+                465
+              ],
+              "turns": 0,
+              "pairSha256": "eebb40611a689370385eb8e9236a26c991dadc2628c038bfcc58166266ebd56c",
+              "reason": "plot-plot"
+            },
+            {
+              "owner": "r4:civic-hall:mountain:small:02",
+              "version": "7a3e61ba466bbfb0f66cc36755b75257716b8b7a4e56089e0be04d16682db866",
+              "origin": [
+                -1307,
+                9,
+                476
+              ],
+              "turns": 0,
+              "pairSha256": "7915c340ce902c9e84b8fc3971243a0a9c778ec41c75c66ac5c7738e539b44f5",
+              "reason": "plot-plot"
+            }
+          ],
+          "unresolved": [],
+          "existing": [],
+          "hints": [
+            "r1:house:mountain:medium:001",
+            "r1:house:mountain:medium:017",
+            "r4:healers-house:mountain:small:01",
+            "r4:healers-house:mountain:small:02",
+            "r4:healers-house:mountain:medium:01",
+            "r4:healers-house:mountain:medium:02",
+            "r4:library:mountain:small:01",
+            "r4:library:mountain:small:02",
+            "r4:library:mountain:medium:01",
+            "r4:library:mountain:medium:02",
+            "r4:civic-hall:mountain:small:02",
+            "r3:gatehouse:mountain:small:2"
+          ],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [
+          {
+            "owner": "r4:civic-hall:mountain:small:02",
+            "version": "7a3e61ba466bbfb0f66cc36755b75257716b8b7a4e56089e0be04d16682db866",
+            "origin": [
+              -1307,
+              9,
+              476
+            ],
+            "pairSha256": "7915c340ce902c9e84b8fc3971243a0a9c778ec41c75c66ac5c7738e539b44f5"
+          },
+          {
+            "owner": "r2:bank:mountain:small:02",
+            "version": "eeac1c2f57b4542d734142ced9d5116c06302a3ba0fb7d43ace0ccb50ed77158",
+            "origin": [
+              -1316,
+              10,
+              482
+            ],
+            "pairSha256": "65b166d0d026644850122bef404fd82704fe9c8a45b6b396728389bdc4483453"
+          }
+        ],
+        "clear": false,
+        "grantsPlacementAuthority": false
+      },
+      "arcane": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-25/business-pool-02-arcane-nine-verified/flintstar/current-owner-DOT.json",
+        "sha256": "0f43c6053f355c88a7b9e9c2a8e4e62403f063bf468957b99826d79ca3eaa7ce",
+        "queueRevision": 986,
+        "state": "owner-overlap",
+        "conflicts": [
+          {
+            "owner": "r2:bank:mountain:small:02",
+            "version": "eeac1c2f57b4542d734142ced9d5116c06302a3ba0fb7d43ace0ccb50ed77158",
+            "origin": [
+              -1316,
+              10,
+              482
+            ],
+            "turns": 0,
+            "pairSha256": "65b166d0d026644850122bef404fd82704fe9c8a45b6b396728389bdc4483453",
+            "reason": "plot-road",
+            "at": [
+              -1302,
+              6,
+              477
+            ]
+          },
+          {
+            "owner": "r2:bank:mountain:small:02",
+            "version": "eeac1c2f57b4542d734142ced9d5116c06302a3ba0fb7d43ace0ccb50ed77158",
+            "origin": [
+              -1316,
+              10,
+              482
+            ],
+            "turns": 0,
+            "pairSha256": "65b166d0d026644850122bef404fd82704fe9c8a45b6b396728389bdc4483453",
+            "reason": "plot-plot"
+          },
+          {
+            "owner": "r4:guildhall:mountain:medium:02",
+            "version": "f26f962c79449bdc9f7fbc7b29a147af0bbf1579d40decfc8733cdf12594c939",
+            "origin": [
+              -1314,
+              8,
+              465
+            ],
+            "turns": 0,
+            "pairSha256": "eebb40611a689370385eb8e9236a26c991dadc2628c038bfcc58166266ebd56c",
+            "reason": "plot-plot"
+          },
+          {
+            "owner": "r4:civic-hall:mountain:small:02",
+            "version": "7a3e61ba466bbfb0f66cc36755b75257716b8b7a4e56089e0be04d16682db866",
+            "origin": [
+              -1307,
+              9,
+              476
+            ],
+            "turns": 0,
+            "pairSha256": "7915c340ce902c9e84b8fc3971243a0a9c778ec41c75c66ac5c7738e539b44f5",
+            "reason": "plot-plot"
+          }
+        ]
+      }
+    },
+    {
+      "name": "amberstill",
+      "id": "r2:potion-shop:desert:medium:02",
+      "version": "5efb3765e94c69ca743e872324bb1f7e69205e9cd6ed1ec635662aa488282732",
+      "original": {
+        "owner": "r2:potion-shop:desert:medium:02",
+        "version": "5efb3765e94c69ca743e872324bb1f7e69205e9cd6ed1ec635662aa488282732",
+        "seed": 27193,
+        "site": "civ:surface-v1:27193:0:0",
+        "origin": [
+          449,
+          14,
+          361
+        ],
+        "turns": 0,
+        "dimensions": [
+          64,
+          10,
+          59
+        ],
+        "road": [
+          [
+            466,
+            9,
+            356
+          ],
+          [
+            466,
+            9,
+            355
+          ],
+          [
+            466,
+            9,
+            354
+          ],
+          [
+            466,
+            9,
+            353
+          ],
+          [
+            466,
+            9,
+            352
+          ]
+        ],
+        "placementSha256": "e326941b127f7fdbb722f9afc363c86c398bb32c355e6f2826b18476fcdfd0d1",
+        "pavingSha256": "b8602e090047fe6666a9a34b8fb4973b4a1ca617a90f136cfdbd6c6849ec2bd6"
+      },
+      "firstPairSha256": "f42e906b15b95f7514f814a98ab65fa5d90d583bc2fc61118dbb93f1f5ef65f2",
+      "ownerEvidence": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "eb9e7f542b91839af2e5389e8de4fa8c0492535cec65af688d540cf904aa4a45",
+          "state": "owner-overlap",
+          "advanced": false,
+          "conflicts": [
+            {
+              "owner": "r2:bank:desert:small:01",
+              "version": "ddc86b978739be49dcf5afc191ef807f571944aea49b7136734ecb61cdb1dd5a",
+              "origin": [
+                452,
+                14,
+                382
+              ],
+              "turns": 0,
+              "pairSha256": "d7218ef002506b66a45528d2b906d1384aee3d68a5d19a29ecd309b128ef0d06",
+              "reason": "plot-road",
+              "at": [
+                467,
+                12,
+                377
+              ]
+            },
+            {
+              "owner": "r2:bank:desert:small:01",
+              "version": "ddc86b978739be49dcf5afc191ef807f571944aea49b7136734ecb61cdb1dd5a",
+              "origin": [
+                452,
+                14,
+                382
+              ],
+              "turns": 0,
+              "pairSha256": "d7218ef002506b66a45528d2b906d1384aee3d68a5d19a29ecd309b128ef0d06",
+              "reason": "plot-plot"
+            }
+          ],
+          "unresolved": [],
+          "existing": [],
+          "hints": [
+            "r2:general-store:desert:small:02",
+            "r2:bookshop:desert:small:04"
+          ],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [
+          {
+            "owner": "r2:bank:desert:small:01",
+            "version": "ddc86b978739be49dcf5afc191ef807f571944aea49b7136734ecb61cdb1dd5a",
+            "origin": [
+              452,
+              14,
+              382
+            ],
+            "pairSha256": "d7218ef002506b66a45528d2b906d1384aee3d68a5d19a29ecd309b128ef0d06"
+          }
+        ],
+        "clear": false,
+        "grantsPlacementAuthority": false
+      },
+      "arcane": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-25/business-pool-02-arcane-nine-verified/amberstill/current-owner-DOT.json",
+        "sha256": "2d08e66e5b28727009a2b31f670a14836102a09608988faeac459750a870b111",
+        "queueRevision": 986,
+        "state": "owner-overlap",
+        "conflicts": [
+          {
+            "owner": "r2:bank:desert:small:01",
+            "version": "ddc86b978739be49dcf5afc191ef807f571944aea49b7136734ecb61cdb1dd5a",
+            "origin": [
+              452,
+              14,
+              382
+            ],
+            "turns": 0,
+            "pairSha256": "d7218ef002506b66a45528d2b906d1384aee3d68a5d19a29ecd309b128ef0d06",
+            "reason": "plot-road",
+            "at": [
+              467,
+              12,
+              377
+            ]
+          },
+          {
+            "owner": "r2:bank:desert:small:01",
+            "version": "ddc86b978739be49dcf5afc191ef807f571944aea49b7136734ecb61cdb1dd5a",
+            "origin": [
+              452,
+              14,
+              382
+            ],
+            "turns": 0,
+            "pairSha256": "d7218ef002506b66a45528d2b906d1384aee3d68a5d19a29ecd309b128ef0d06",
+            "reason": "plot-plot"
+          }
+        ]
+      }
+    }
+  ],
+  "records": [
+    {
+      "name": "mountain-medium-01",
+      "seed": 27194,
+      "nativeBase": "e75338bd06c0a9fb82b6cbcd0bdf9db2ccd6708e",
+      "dir": "proofs/mountain-medium-01/27194_10,32",
+      "pair": "native-report.json.r4-guildhall-mountain-medium-01.institution.json",
+      "pairSha256": "4738518cb8185efced2b00c376e35ec6adb526a05e8a0356e998743a9838a3c2",
+      "reportSha256": "f91b5b9abc74c6e95ebbd9b597a88adea83700cdae6994ef9bfc57159fe44e6a",
+      "trialSha256": "7e3a8bacd55987f0e38f9c70549707d5ac6fe18c9e4c9f3c9aaf6c797ab6406d",
+      "logSha256": "6dd5fd104c948a2d1a1c3aaa1a48218c22834eba25776395c7e53481bd53cba9",
+      "contractSha256": "4e8082f1c8dcafef4f54ba17327b6d2f3951b638734933ef3b2b9db911f0ba18",
+      "candidate": {
+        "owner": "r4:guildhall:mountain:medium:01",
+        "version": "2fbba3fcc92a903603250cc4c8fb0d74c9c94b42afa2ac12e5ba6778d3eb0ab7",
+        "seed": 27194,
+        "site": "civ:surface-v1:27194:10:32",
+        "origin": [
+          8027,
+          17,
+          24857
+        ],
+        "turns": 0,
+        "dimensions": [
+          40,
+          10,
+          36
+        ],
+        "road": [
+          [
+            8046,
+            16,
+            24854
+          ],
+          [
+            8045,
+            16,
+            24854
+          ],
+          [
+            8044,
+            17,
+            24854
+          ],
+          [
+            8047,
+            17,
+            24854
+          ],
+          [
+            8043,
+            18,
+            24854
+          ]
+        ],
+        "placementSha256": "59542ce7014c8efcec959ae91267f289510c2a7ad61c1825df02fdbb20fb76c7",
+        "pavingSha256": "fa55b48618c673051869e5176a7f3ba6e447cb10cb2c4fa89c898c5ca5668f50"
+      },
+      "halfOpenXZ": [
+        8027,
+        24857,
+        8067,
+        24893
+      ],
+      "footprintSha256": "e77cf2c57b5d957e84b5023f2d33f3a9a0b30e86568b519991f270227b5c7ce9",
+      "pairRoadSha256": "275b1cb78433b1663134ffc8e479e789296b0a11472e01ef0ab618efed218274",
+      "roadSha256": "8215ca777365ae6515ad42d5e1d3980745cf7322dc9f15b0c01c10a9d42959cc",
+      "grade": {
+        "baseY": 17,
+        "padY": 16,
+        "low": 10,
+        "high": 17,
+        "maxCut": 1,
+        "maxFill": 6,
+        "terrainEditsEstimate": 1572,
+        "unknown": 0,
+        "shift": 4
+      },
+      "elapsedMs": 36799,
+      "preNativeMs": 1819,
+      "nativeMs": 33934,
+      "review": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "3bbc6c7a82e428f0818d5794d20252c16e4cea8335c43ac85e6cb8b7a3ca6968",
+          "state": "pending-root-reservation",
+          "advanced": true,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [],
+        "clear": true,
+        "grantsPlacementAuthority": false
+      }
+    },
+    {
+      "name": "mountain-medium-01",
+      "seed": 27379,
+      "nativeBase": "7a12b12e46f0ccda9636977d7500a2142214b3d3",
+      "dir": "proofs/mountain-medium-01/27379_-15,27",
+      "pair": "native-report.json.r4-guildhall-mountain-medium-01.institution.json",
+      "pairSha256": "f14204e8b59e5863bf72f8499bb931aba9fd2c52aea4ed6864fad33d0bbf9077",
+      "reportSha256": "6bb1be6513ccefd7078fa827158fda1fe8ab8808731f575eea50952188c04436",
+      "trialSha256": "acf2b1f0b0b14b752bd808be46e45709b5b460376938999cff9f3fdecc832d3d",
+      "logSha256": "4fa382f35cec07ad2526b8b773a164285b1b5c63dc770370ad39e6e0786702bc",
+      "contractSha256": "4e8082f1c8dcafef4f54ba17327b6d2f3951b638734933ef3b2b9db911f0ba18",
+      "candidate": {
+        "owner": "r4:guildhall:mountain:medium:01",
+        "version": "2fbba3fcc92a903603250cc4c8fb0d74c9c94b42afa2ac12e5ba6778d3eb0ab7",
+        "seed": 27379,
+        "site": "civ:surface-v1:27379:-15:27",
+        "origin": [
+          -11153,
+          14,
+          21165
+        ],
+        "turns": 0,
+        "dimensions": [
+          40,
+          10,
+          36
+        ],
+        "road": [
+          [
+            -11134,
+            14,
+            21162
+          ],
+          [
+            -11135,
+            14,
+            21162
+          ],
+          [
+            -11136,
+            14,
+            21162
+          ],
+          [
+            -11133,
+            15,
+            21162
+          ],
+          [
+            -11137,
+            15,
+            21162
+          ]
+        ],
+        "placementSha256": "63d38d7959803c72673b2848977990d5fe939e810262fb0f7dc40cd15a789d58",
+        "pavingSha256": "12fb481fc4a2abf722161df644d850a0931a29d86c3860aebbf869e854257e6e"
+      },
+      "halfOpenXZ": [
+        -11153,
+        21165,
+        -11113,
+        21201
+      ],
+      "footprintSha256": "277c2a2d66f1f2fae2eb627b3e2428a945dfac4746b72ff9ae24c225bc780f97",
+      "pairRoadSha256": "4e88461fe3fb7b0a206222ec75661af410a148f70e3c693d26abef133a476400",
+      "roadSha256": "6d051ee2b1a8a20658ec9ff3d4c9f64d398f4316eab1e4227d2a2064e74952c4",
+      "grade": {
+        "baseY": 14,
+        "padY": 13,
+        "low": 8,
+        "high": 17,
+        "maxCut": 4,
+        "maxFill": 5,
+        "terrainEditsEstimate": 1971,
+        "unknown": 34,
+        "shift": 1
+      },
+      "elapsedMs": 23080,
+      "preNativeMs": 3596,
+      "nativeMs": 18725,
+      "review": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "0c999af06996fc5dd3b4fa4a77a827b0b491b0fc0854440b991186981dcd9385",
+          "state": "pending-root-reservation",
+          "advanced": true,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [],
+        "clear": true,
+        "grantsPlacementAuthority": false
+      }
+    },
+    {
+      "name": "mountain-medium-02",
+      "seed": 27194,
+      "nativeBase": "e75338bd06c0a9fb82b6cbcd0bdf9db2ccd6708e",
+      "dir": "proofs/mountain-medium-02/27194_24,31",
+      "pair": "native-report.json.r4-guildhall-mountain-medium-02.institution.json",
+      "pairSha256": "94346f52dfb593a4ca078477eba9fd3d197e7b729f6a5e6110bcad02e9574ae1",
+      "reportSha256": "1dc19d623602415ad8d7b3223bd9efc46bda7dbfe97c1d630c5c4ff79aada090",
+      "trialSha256": "ba7bc04af5efd7007049ed75cbc16ddadfc2faac7006f60af3351035489e3f7c",
+      "logSha256": "dbaa10e263bf1ca5738b2eee1425bae7540cba29c579044191bbf5a65ed3e58d",
+      "contractSha256": "c62098980be367d37374cca627085e00c27767512cbf35cb4665c29567c88095",
+      "candidate": {
+        "owner": "r4:guildhall:mountain:medium:02",
+        "version": "f26f962c79449bdc9f7fbc7b29a147af0bbf1579d40decfc8733cdf12594c939",
+        "seed": 27194,
+        "site": "civ:surface-v1:27194:24:31",
+        "origin": [
+          18708,
+          12,
+          24182
+        ],
+        "turns": 0,
+        "dimensions": [
+          52,
+          12,
+          47
+        ],
+        "road": [
+          [
+            18729,
+            11,
+            24180
+          ],
+          [
+            18728,
+            10,
+            24180
+          ],
+          [
+            18727,
+            10,
+            24180
+          ],
+          [
+            18730,
+            12,
+            24180
+          ],
+          [
+            18726,
+            11,
+            24180
+          ]
+        ],
+        "placementSha256": "f2c7a3c54ec9a4a4aae3911cb89634aa1975b4a0de34cfbd17fbcfb7a8405073",
+        "pavingSha256": "40f06739e8e76be31efe7b3a8fcc603c81a7b48c109e81d8713a83c2d84c7182"
+      },
+      "halfOpenXZ": [
+        18708,
+        24182,
+        18760,
+        24229
+      ],
+      "footprintSha256": "2cad2809a38bed25ab15c246121fa4c8d351fc0bcb80755ee036df4b6ba734dc",
+      "pairRoadSha256": "60f8c257d9a2195ad0d79744a7b2f999c5510608343bc67f86e3cf3ce73a79f5",
+      "roadSha256": "b788a566be8e82de8169daac870f3c1594d3b797bda21f713cd592e8bf0f3f2f",
+      "grade": {
+        "baseY": 12,
+        "padY": 11,
+        "low": 2,
+        "high": 16,
+        "maxCut": 5,
+        "maxFill": 9,
+        "terrainEditsEstimate": 6316,
+        "unknown": 50,
+        "shift": 8
+      },
+      "elapsedMs": 35874,
+      "preNativeMs": 1564,
+      "nativeMs": 33260,
+      "review": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "2107a2e3857845260234b4deb10ad67cb8065bd1635942311dacd3038113da56",
+          "state": "pending-root-reservation",
+          "advanced": true,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [],
+        "clear": true,
+        "grantsPlacementAuthority": false
+      }
+    },
+    {
+      "name": "mountain-medium-02",
+      "seed": 27379,
+      "nativeBase": "e75338bd06c0a9fb82b6cbcd0bdf9db2ccd6708e",
+      "dir": "proofs/mountain-medium-02/27379_1,24",
+      "pair": "native-report.json.r4-guildhall-mountain-medium-02.institution.json",
+      "pairSha256": "f6dfa45a1df8318638c0883d28d926669fc4d0f8252a30e873c40f012fbf69ed",
+      "reportSha256": "59e2dad39bb7aaabc12005936852bfae5dc2b5aaf330e15caa447d40bad02077",
+      "trialSha256": "83fa198a53f24a54d6ebf59ce7cf1fb0ba3640c60ae632bc89036f0f187c9f77",
+      "logSha256": "5346085e5aea2d13429037bdd0b6039d6bcda194e87f3e9baa08c8f33c9b7b2a",
+      "contractSha256": "c62098980be367d37374cca627085e00c27767512cbf35cb4665c29567c88095",
+      "candidate": {
+        "owner": "r4:guildhall:mountain:medium:02",
+        "version": "f26f962c79449bdc9f7fbc7b29a147af0bbf1579d40decfc8733cdf12594c939",
+        "seed": 27379,
+        "site": "civ:surface-v1:27379:1:24",
+        "origin": [
+          1124,
+          16,
+          18656
+        ],
+        "turns": 0,
+        "dimensions": [
+          52,
+          12,
+          47
+        ],
+        "road": [
+          [
+            1145,
+            15,
+            18654
+          ],
+          [
+            1144,
+            15,
+            18654
+          ],
+          [
+            1143,
+            15,
+            18654
+          ],
+          [
+            1146,
+            16,
+            18654
+          ],
+          [
+            1142,
+            16,
+            18654
+          ]
+        ],
+        "placementSha256": "876c95eda12a574de5dc59f88d1ae618511d7eae39b1154e07edac065be2e202",
+        "pavingSha256": "836ca64da7fe74026a6742d2a00806fa27bdc85e0dcdfba550a8bad4a641dc3d"
+      },
+      "halfOpenXZ": [
+        1124,
+        18656,
+        1176,
+        18703
+      ],
+      "footprintSha256": "bd4bf9b23583749bf094f6b934a51a62d19ad12452de1015f5ff6e0c58af5d04",
+      "pairRoadSha256": "02c81c10c42f904d7a19f258f7dafb15cd26c0b9520bbbfde8c3baedfac54665",
+      "roadSha256": "725ea630737981919ce4e46a43071a90677e2725802ae550e8c803690b49f4b1",
+      "grade": {
+        "baseY": 16,
+        "padY": 15,
+        "low": 5,
+        "high": 17,
+        "maxCut": 2,
+        "maxFill": 10,
+        "terrainEditsEstimate": 4118,
+        "unknown": 68,
+        "shift": 1
+      },
+      "elapsedMs": 38628,
+      "preNativeMs": 3345,
+      "nativeMs": 33937,
+      "review": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "6017169e2f2d8471f55d9affb990f10af9b8b43ae27e45b3a17c46260fe399b4",
+          "state": "pending-root-reservation",
+          "advanced": true,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [],
+        "clear": true,
+        "grantsPlacementAuthority": false
+      }
+    },
+    {
+      "name": "snow-medium-01",
+      "seed": 27194,
+      "nativeBase": "e75338bd06c0a9fb82b6cbcd0bdf9db2ccd6708e",
+      "dir": "proofs/snow-medium-01/27194_-20,15",
+      "pair": "native-report.json.r4-guildhall-snow-medium-01.institution.json",
+      "pairSha256": "ab0bed7611a2f46eb75d166406f8c26ebeac53790c4373550785bf9d689f169c",
+      "reportSha256": "2ba3d5a7b564af3aa3054383b86aad935e4ce06307a3183aaf60bbd28765397f",
+      "trialSha256": "acde952c9a3480a3ad8892d5354e604f9ffd01c68fbf81473101d577d267bf79",
+      "logSha256": "617b94f74508ca01bd1ac2458320f0ec5d8a0c265dcab123838869511d63bf0b",
+      "contractSha256": "6db62a2a4e8cabbe7179a33a0a28e264bf78810e0976a726045b5f1a1e8f9a5b",
+      "candidate": {
+        "owner": "r4:guildhall:snow:medium:01",
+        "version": "1123549fccb5872c2cd59a51f9609e2e8292633ccac0e914920f0db420740ca8",
+        "seed": 27194,
+        "site": "civ:surface-v1:27194:-20:15",
+        "origin": [
+          -14947,
+          9,
+          11947
+        ],
+        "turns": 0,
+        "dimensions": [
+          38,
+          10,
+          35
+        ],
+        "road": [
+          [
+            -14929,
+            8,
+            11945
+          ],
+          [
+            -14930,
+            8,
+            11945
+          ],
+          [
+            -14931,
+            8,
+            11945
+          ],
+          [
+            -14929,
+            9,
+            11946
+          ],
+          [
+            -14932,
+            9,
+            11945
+          ]
+        ],
+        "placementSha256": "5237c410729f2c63f1ee14283a0a39ee8a2e94c4e97db84c980151a549d01aa0",
+        "pavingSha256": "64a4252a6a8eece58b6c966894bfec3cf5621e8d86f3d351dabaf787a1cfb106"
+      },
+      "halfOpenXZ": [
+        -14947,
+        11947,
+        -14909,
+        11982
+      ],
+      "footprintSha256": "0f8a340928ef1eeea171999da2aca7e67e84c61d2975dc31ce36213195264c31",
+      "pairRoadSha256": "50f6121c6dd2eb4e247d7073cb9a216fe82877e537f41c579ffe7c7abb583e89",
+      "roadSha256": "2772cf2a7025dde9848129974c40741aeed6726969278a900a8a745924faa628",
+      "grade": {
+        "baseY": 9,
+        "padY": 8,
+        "low": 6,
+        "high": 10,
+        "maxCut": 2,
+        "maxFill": 2,
+        "terrainEditsEstimate": 916,
+        "unknown": 24,
+        "shift": 0
+      },
+      "elapsedMs": 21345,
+      "preNativeMs": 1339,
+      "nativeMs": 19189,
+      "review": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "1e8646ea13f39d2b88055e5323a4f3f74df2937ac3787bf66e5ef524ab3a9e43",
+          "state": "pending-root-reservation",
+          "advanced": true,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [],
+        "clear": true,
+        "grantsPlacementAuthority": false
+      }
+    },
+    {
+      "name": "snow-medium-01",
+      "seed": 27379,
+      "nativeBase": "e75338bd06c0a9fb82b6cbcd0bdf9db2ccd6708e",
+      "dir": "proofs/snow-medium-01/27379_26,-24",
+      "pair": "native-report.json.r4-guildhall-snow-medium-01.institution.json",
+      "pairSha256": "26951365c9abfb9fc1363b9721be2b580f0414c3f41f2bd10058c8457b835bed",
+      "reportSha256": "2638a0cd4d35e793dedd47307a3b74457b19eec7b6ebd45db2f520eb99aeb739",
+      "trialSha256": "20a0b5f19abea1ba7884b6830ac7ea26151977dd23a162761075345c3f480b30",
+      "logSha256": "2fbbff3bd5db0d6e9b203ba73a7903f0b9e6d0e67f6bc2acfc0a6fc856dbaf1d",
+      "contractSha256": "6db62a2a4e8cabbe7179a33a0a28e264bf78810e0976a726045b5f1a1e8f9a5b",
+      "candidate": {
+        "owner": "r4:guildhall:snow:medium:01",
+        "version": "1123549fccb5872c2cd59a51f9609e2e8292633ccac0e914920f0db420740ca8",
+        "seed": 27379,
+        "site": "civ:surface-v1:27379:26:-24",
+        "origin": [
+          20344,
+          11,
+          -18058
+        ],
+        "turns": 0,
+        "dimensions": [
+          38,
+          10,
+          35
+        ],
+        "road": [
+          [
+            20362,
+            10,
+            -18060
+          ],
+          [
+            20361,
+            10,
+            -18060
+          ],
+          [
+            20360,
+            10,
+            -18060
+          ],
+          [
+            20362,
+            11,
+            -18059
+          ],
+          [
+            20359,
+            11,
+            -18060
+          ]
+        ],
+        "placementSha256": "71cc3341c408cb45b9b9df5b96071a904f0e65b85d02f49b02e54597f3f06118",
+        "pavingSha256": "ae190650e15afee971f7766a63ad946533496e013adc0f8aac13c23db69d4dc7"
+      },
+      "halfOpenXZ": [
+        20344,
+        -18058,
+        20382,
+        -18023
+      ],
+      "footprintSha256": "1dd0174dfe1c16f4cf97abb9bc4257223bda3b95a333e63c0356e830c47f017d",
+      "pairRoadSha256": "f8dc399895161d1ad0e7a33f7f6484af8fedf932a3c1f2d7cf5c626f019e6f34",
+      "roadSha256": "a6c3423e3c805a3bbcd717ad9509c5bd88234de1b03b486e7b78b5f940bd53fe",
+      "grade": {
+        "baseY": 11,
+        "padY": 10,
+        "low": 6,
+        "high": 12,
+        "maxCut": 2,
+        "maxFill": 4,
+        "terrainEditsEstimate": 1354,
+        "unknown": 93,
+        "shift": 1
+      },
+      "elapsedMs": 29287,
+      "preNativeMs": 1380,
+      "nativeMs": 26652,
+      "review": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "8b44b2953a741147d4078ba61eb0420b83f1f47db82add985af828dc81a89e91",
+          "state": "pending-root-reservation",
+          "advanced": true,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [],
+        "clear": true,
+        "grantsPlacementAuthority": false
+      }
+    },
+    {
+      "name": "snow-medium-02-c",
+      "seed": 27194,
+      "nativeBase": "e75338bd06c0a9fb82b6cbcd0bdf9db2ccd6708e",
+      "dir": "proofs/snow-medium-02-c/27194_-7,-9",
+      "pair": "native-report.json.r4-guildhall-snow-medium-02.institution.json",
+      "pairSha256": "2f220d1c5acf18e795180be760dd96478abca8cbd100d30dc6ac0c6d8272f43b",
+      "reportSha256": "25998b8174876ed46cbb76b776bf4aab6324b26012790f3e01389c2e4109ff09",
+      "trialSha256": "647ad2534ed4290e418d23e11e99e652f3b182f69da54e8594a0b455f034c5f1",
+      "logSha256": "13765c8be625bb24cfa89bd14994ac71dd559ee3c39ecbc202c2d67dc4e591fc",
+      "contractSha256": "274102f0c9b409cf4196d259cafd3865093b54ee2e8879b60577efeb9dda1db1",
+      "candidate": {
+        "owner": "r4:guildhall:snow:medium:02",
+        "version": "a9b65536063aba015e075f4596e677e1c1b96f22100e7e5b86700fd455abb637",
+        "seed": 27194,
+        "site": "civ:surface-v1:27194:-7:-9",
+        "origin": [
+          -5096,
+          9,
+          -6528
+        ],
+        "turns": 0,
+        "dimensions": [
+          54,
+          12,
+          49
+        ],
+        "road": [
+          [
+            -5070,
+            7,
+            -6530
+          ],
+          [
+            -5071,
+            7,
+            -6530
+          ],
+          [
+            -5072,
+            7,
+            -6530
+          ],
+          [
+            -5069,
+            8,
+            -6530
+          ],
+          [
+            -5073,
+            8,
+            -6530
+          ]
+        ],
+        "placementSha256": "6968e74d4da6e6ddc52e5660e34cb9c1ce8211d57b31c5c4bb1df59f3c1b6842",
+        "pavingSha256": "e333ec818004be4b0d02f782f0ba7703d1d7c8387afea687a2b460e8246a4e3e"
+      },
+      "halfOpenXZ": [
+        -5096,
+        -6528,
+        -5042,
+        -6479
+      ],
+      "footprintSha256": "76feb6bb9a3512318ebed49ba3bafd44df2170764936f58d838cbee1a9ae7249",
+      "pairRoadSha256": "0a48edfa2b3c4cab5f9653bb776ca7c5fc357be0d2d4be55613168e213c4c139",
+      "roadSha256": "23b8c9213a37c696f5d2e21a20ecb060be40cd787ed9df3981482628f91c3e91",
+      "grade": {
+        "baseY": 9,
+        "padY": 8,
+        "low": 2,
+        "high": 10,
+        "maxCut": 2,
+        "maxFill": 6,
+        "terrainEditsEstimate": 2377,
+        "unknown": 331,
+        "shift": 0
+      },
+      "elapsedMs": 40642,
+      "preNativeMs": 1441,
+      "nativeMs": 38304,
+      "review": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "4652ffb3d570ba0a8db41af2d962f6f09bf74068ebfd4caddbcbb8dac44c5d0a",
+          "state": "pending-root-reservation",
+          "advanced": true,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [],
+        "clear": true,
+        "grantsPlacementAuthority": false
+      }
+    },
+    {
+      "name": "snow-medium-02-c",
+      "seed": 27379,
+      "nativeBase": "e75338bd06c0a9fb82b6cbcd0bdf9db2ccd6708e",
+      "dir": "proofs/snow-medium-02-c/27379_-13,20",
+      "pair": "native-report.json.r4-guildhall-snow-medium-02.institution.json",
+      "pairSha256": "434032cfe48ecdbe98dd04fb8e995340e8fc1c1ece7b2b8ff752d714bc2cb75f",
+      "reportSha256": "f59da1271d08dbf46d4f66d0f1cd5a87b38f03348cc72ceabf9719cd54205ae3",
+      "trialSha256": "e5703c2beb85244599ac6c5b570b3dd4e5842e9157b7a38a5aaef1747b0c4217",
+      "logSha256": "e7285a51adda703d0cb61ff379846c0671372fbd8d8edf0583355209e79b7e29",
+      "contractSha256": "274102f0c9b409cf4196d259cafd3865093b54ee2e8879b60577efeb9dda1db1",
+      "candidate": {
+        "owner": "r4:guildhall:snow:medium:02",
+        "version": "a9b65536063aba015e075f4596e677e1c1b96f22100e7e5b86700fd455abb637",
+        "seed": 27379,
+        "site": "civ:surface-v1:27379:-13:20",
+        "origin": [
+          -9661,
+          9,
+          15793
+        ],
+        "turns": 0,
+        "dimensions": [
+          54,
+          12,
+          49
+        ],
+        "road": [
+          [
+            -9635,
+            8,
+            15791
+          ],
+          [
+            -9636,
+            9,
+            15791
+          ],
+          [
+            -9637,
+            9,
+            15791
+          ],
+          [
+            -9634,
+            8,
+            15791
+          ],
+          [
+            -9638,
+            10,
+            15791
+          ]
+        ],
+        "placementSha256": "e05eac0c33e534c66ec86b0353d0b0b2eac6049d2bbfe645c2f872aba96303ea",
+        "pavingSha256": "afa15e07e4ca0aeebd2c2c4505c79e1d8a91eee6ab73ae73df9524d6a88b5018"
+      },
+      "halfOpenXZ": [
+        -9661,
+        15793,
+        -9607,
+        15842
+      ],
+      "footprintSha256": "6106eea8ff07ce1e1f31ee9daa41276a2875b6c710508f964e267fbf395c252a",
+      "pairRoadSha256": "c00de0a36d82ffc83b04dc9644200356529f868037e94d7689d7c64323fa3702",
+      "roadSha256": "4f7b8b59c4f8de345630b01697a508f67cb6ad95d3a780bdf916d513c1df27cf",
+      "grade": {
+        "baseY": 9,
+        "padY": 8,
+        "low": 0,
+        "high": 11,
+        "maxCut": 3,
+        "maxFill": 8,
+        "terrainEditsEstimate": 3127,
+        "unknown": 558,
+        "shift": 6
+      },
+      "elapsedMs": 39621,
+      "preNativeMs": 1820,
+      "nativeMs": 36466,
+      "review": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "d5a973ac295208adc34e80a8a0050ac5c525a99e2768daa31d25ae0f7be37b8a",
+          "state": "pending-root-reservation",
+          "advanced": true,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [],
+        "clear": true,
+        "grantsPlacementAuthority": false
+      }
+    },
+    {
+      "name": "snow-small-02-b",
+      "seed": 27194,
+      "nativeBase": "e75338bd06c0a9fb82b6cbcd0bdf9db2ccd6708e",
+      "dir": "proofs/snow-small-02-b/27194_1,7",
+      "pair": "native-report.json.r4-guildhall-snow-small-02.institution.json",
+      "pairSha256": "ed043b5fbebba12c8f08233e896ac9280ce9d3f94f884908ae72972a827add7f",
+      "reportSha256": "e098a151cd74548693b7a0dc3b2025c00bd7c0bdd65ff4b137cd3b137a23fa0f",
+      "trialSha256": "707db205500de59eeeabbc69ab425d1c1997ac4b226b6e0f4d4190f84693a92f",
+      "logSha256": "dbe5ef409daf30ca29f717d6dce74525da762f236a5755dde4cec90edb43a4c7",
+      "contractSha256": "9f62df3d25ce503fb70cf1c152035c094663332f6c0267782ed2bb763adfe22e",
+      "candidate": {
+        "owner": "r4:guildhall:snow:small:02",
+        "version": "c373ba3897b984c740b556e5c2590a66b9c281ff5d8d48003be3b785e2f20ccc",
+        "seed": 27194,
+        "site": "civ:surface-v1:27194:1:7",
+        "origin": [
+          1041,
+          9,
+          5753
+        ],
+        "turns": 0,
+        "dimensions": [
+          44,
+          12,
+          43
+        ],
+        "road": [
+          [
+            1063,
+            8,
+            5750
+          ],
+          [
+            1063,
+            8,
+            5749
+          ],
+          [
+            1063,
+            9,
+            5748
+          ],
+          [
+            1063,
+            9,
+            5747
+          ],
+          [
+            1063,
+            9,
+            5746
+          ],
+          [
+            1062,
+            9,
+            5746
+          ],
+          [
+            1061,
+            8,
+            5746
+          ],
+          [
+            1060,
+            8,
+            5746
+          ],
+          [
+            1059,
+            7,
+            5746
+          ],
+          [
+            1058,
+            7,
+            5746
+          ],
+          [
+            1057,
+            7,
+            5746
+          ],
+          [
+            1057,
+            7,
+            5747
+          ],
+          [
+            1057,
+            7,
+            5748
+          ],
+          [
+            1057,
+            7,
+            5749
+          ],
+          [
+            1057,
+            8,
+            5750
+          ],
+          [
+            1057,
+            8,
+            5751
+          ],
+          [
+            1058,
+            8,
+            5751
+          ],
+          [
+            1063,
+            9,
+            5751
+          ],
+          [
+            1059,
+            9,
+            5751
+          ]
+        ],
+        "placementSha256": "19d3a59a3861d7a60402fb8e6dc977b5e4cc801843c26d89a74688765ec271c6",
+        "pavingSha256": "df0aa53df55f16bdd625d16b51a5daf597cd102eaa6c691e95f60a5dfc8fba77"
+      },
+      "halfOpenXZ": [
+        1041,
+        5753,
+        1085,
+        5796
+      ],
+      "footprintSha256": "cdb035c375b70b57418195a02d4b36fb27a64407574c6fa46350ac2090ae3d7f",
+      "pairRoadSha256": "212db9285969a28c9616c495b209e69b6b7db5dd53d870db31dae6514b3f8907",
+      "roadSha256": "b6a30babe70b3beaa4d29f687d85e43cb67d2e552160d75599766c140c2401ef",
+      "grade": {
+        "baseY": 9,
+        "padY": 8,
+        "low": 1,
+        "high": 11,
+        "maxCut": 3,
+        "maxFill": 7,
+        "terrainEditsEstimate": 2273,
+        "unknown": 273,
+        "shift": 5
+      },
+      "elapsedMs": 35216,
+      "preNativeMs": 1487,
+      "nativeMs": 32164,
+      "review": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "e2aeb5e09dd68b4252d50534ec4b97ccfffacb34c1af1ca0667ad9b0696477d4",
+          "state": "pending-root-reservation",
+          "advanced": true,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [],
+        "clear": true,
+        "grantsPlacementAuthority": false
+      }
+    },
+    {
+      "name": "snow-small-02-b",
+      "seed": 27379,
+      "nativeBase": "e75338bd06c0a9fb82b6cbcd0bdf9db2ccd6708e",
+      "dir": "proofs/snow-small-02-b/27379_32,25",
+      "pair": "native-report.json.r4-guildhall-snow-small-02.institution.json",
+      "pairSha256": "2fd8d0f2fa817268b20f77e4627d1c67911159fecbbf120d8d57542e0e1225dd",
+      "reportSha256": "0e32a137c30ef40f8280dd2a82bf9f4f5474a48ac61a410e6f3649df68019a46",
+      "trialSha256": "8cce0532924fb88fceb8bf9138ad4680a3a1941a70ae13713c7dc5d5c7410ed7",
+      "logSha256": "3f489edcb502be8e0e4c0fdac7fc3b72d8f300a046010e9b7ad4748b36a826ae",
+      "contractSha256": "9f62df3d25ce503fb70cf1c152035c094663332f6c0267782ed2bb763adfe22e",
+      "candidate": {
+        "owner": "r4:guildhall:snow:small:02",
+        "version": "c373ba3897b984c740b556e5c2590a66b9c281ff5d8d48003be3b785e2f20ccc",
+        "seed": 27379,
+        "site": "civ:surface-v1:27379:32:25",
+        "origin": [
+          24909,
+          11,
+          19517
+        ],
+        "turns": 0,
+        "dimensions": [
+          44,
+          12,
+          43
+        ],
+        "road": [
+          [
+            24930,
+            10,
+            19515
+          ],
+          [
+            24929,
+            10,
+            19515
+          ],
+          [
+            24928,
+            10,
+            19515
+          ],
+          [
+            24931,
+            10,
+            19515
+          ],
+          [
+            24927,
+            11,
+            19515
+          ]
+        ],
+        "placementSha256": "e4ae8c9cbcbff596bb926af96d850a37176a0e6ad24130f34b9108d1e7a5e4e0",
+        "pavingSha256": "89563a5a3be8ba7eff1602428a1b1b3d5799538392d87f424dd6d916079f5be1"
+      },
+      "halfOpenXZ": [
+        24909,
+        19517,
+        24953,
+        19560
+      ],
+      "footprintSha256": "cc921b80c79ae5607c8d23d166f077885b8e96248f8a7f19f8ba9168a3e83a18",
+      "pairRoadSha256": "d0f9fa6d06a7a9f337d2beb0d845c98faad9443ceaeb1a672ca1b4be34a338e4",
+      "roadSha256": "d11f9c8e15fc0c16491c1c151b57d1aac53c522d738d78f57b194754d71e448e",
+      "grade": {
+        "baseY": 11,
+        "padY": 10,
+        "low": 3,
+        "high": 12,
+        "maxCut": 2,
+        "maxFill": 7,
+        "terrainEditsEstimate": 2284,
+        "unknown": 342,
+        "shift": 6
+      },
+      "elapsedMs": 32620,
+      "preNativeMs": 1273,
+      "nativeMs": 30423,
+      "review": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "dc1528d88dbb49cd57a519ab1eaeb712761e62f90f0e7e87501db78103797f2b",
+          "state": "pending-root-reservation",
+          "advanced": true,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [],
+        "clear": true,
+        "grantsPlacementAuthority": false
+      }
+    },
+    {
+      "name": "temperate-medium-01",
+      "seed": 27194,
+      "nativeBase": "e75338bd06c0a9fb82b6cbcd0bdf9db2ccd6708e",
+      "dir": "proofs/temperate-medium-01/27194_-3,-3",
+      "pair": "native-report.json.r4-guildhall-temperate-medium-01.institution.json",
+      "pairSha256": "10a7996c47243884d61ab2ea188cf31c11ca638a0bff04c2611ded24f661d475",
+      "reportSha256": "40678890f2ae377079b820596dc468edbff7689f0e1ddb79e2d56159431c3a97",
+      "trialSha256": "f2704e5c0d70af91438f448e417b12640942f8b8b3e592ceda678755cd548fd4",
+      "logSha256": "ec20c75363f1750ed4ebbc5585bc81b1d27bb38eb074c0e71a8a0e82bf5aba9f",
+      "contractSha256": "1c1091fb4988007dcc30c7e21cccb56ed60a5b99c59221b7b52cf3f6b603b55c",
+      "candidate": {
+        "owner": "r4:guildhall:temperate:medium:01",
+        "version": "0b24c2bd1cebccd84c1a32e046956c1b045b7e980c70346e8d9c638aa4b5ec52",
+        "seed": 27194,
+        "site": "civ:surface-v1:27194:-3:-3",
+        "origin": [
+          -1968,
+          6,
+          -2107
+        ],
+        "turns": 0,
+        "dimensions": [
+          37,
+          10,
+          32
+        ],
+        "road": [
+          [
+            -1951,
+            5,
+            -2109
+          ],
+          [
+            -1952,
+            5,
+            -2109
+          ],
+          [
+            -1953,
+            5,
+            -2109
+          ],
+          [
+            -1951,
+            6,
+            -2108
+          ],
+          [
+            -1954,
+            6,
+            -2109
+          ]
+        ],
+        "placementSha256": "0ed14e78716c1cd75259750d2f11f0053abf9e4b8151797403e4b11698f726be",
+        "pavingSha256": "f7c7be85ba94de15975dcb75dd71429a1bb957a4ca0b924fcc86ec0e0ba32e04"
+      },
+      "halfOpenXZ": [
+        -1968,
+        -2107,
+        -1931,
+        -2075
+      ],
+      "footprintSha256": "ee0fe4e71c213650039551be85080b18edb56d1ee94c5a42775659202cfd9d46",
+      "pairRoadSha256": "c4c6b15446b6b27967fa99f9c3390a2ad253a65d30cfaf53cfc7df66df716e6f",
+      "roadSha256": "2b00af743fdb271ae4dfdae488398f30b8426781f13a63ab08a1593b7d685032",
+      "grade": {
+        "baseY": 6,
+        "padY": 5,
+        "low": 0,
+        "high": 7,
+        "maxCut": 2,
+        "maxFill": 5,
+        "terrainEditsEstimate": 1077,
+        "unknown": 129,
+        "shift": 5
+      },
+      "elapsedMs": 26616,
+      "preNativeMs": 1105,
+      "nativeMs": 24630,
+      "review": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "8828b47e70a57188aa7fb7f458fc3e7fc1db567be78129d532e4c29eb7415447",
+          "state": "pending-root-reservation",
+          "advanced": true,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [],
+        "clear": true,
+        "grantsPlacementAuthority": false
+      }
+    },
+    {
+      "name": "temperate-medium-01",
+      "seed": 27379,
+      "nativeBase": "e75338bd06c0a9fb82b6cbcd0bdf9db2ccd6708e",
+      "dir": "proofs/temperate-medium-01/27379_-29,-32",
+      "pair": "native-report.json.r4-guildhall-temperate-medium-01.institution.json",
+      "pairSha256": "3c899c4033fe3136bc0709da2e7b761828954a9bd836da9fcba64b37784fa9f5",
+      "reportSha256": "b940c426be23354a32a258019ad0aca7745c1ed678ee19067f99a596f4e9df4e",
+      "trialSha256": "8b23e5730d014aad82fca0c94749a7d355cbd67584ec249737d2c2425a1af161",
+      "logSha256": "b5d4f8912461dca006485f40ad5d06c14b4c19c3f81cc59e90e152812f24abbc",
+      "contractSha256": "1c1091fb4988007dcc30c7e21cccb56ed60a5b99c59221b7b52cf3f6b603b55c",
+      "candidate": {
+        "owner": "r4:guildhall:temperate:medium:01",
+        "version": "0b24c2bd1cebccd84c1a32e046956c1b045b7e980c70346e8d9c638aa4b5ec52",
+        "seed": 27379,
+        "site": "civ:surface-v1:27379:-29:-32",
+        "origin": [
+          -22007,
+          7,
+          -24203
+        ],
+        "turns": 0,
+        "dimensions": [
+          37,
+          10,
+          32
+        ],
+        "road": [
+          [
+            -21990,
+            6,
+            -24205
+          ],
+          [
+            -21991,
+            6,
+            -24205
+          ],
+          [
+            -21992,
+            6,
+            -24205
+          ],
+          [
+            -21990,
+            7,
+            -24204
+          ],
+          [
+            -21993,
+            7,
+            -24205
+          ]
+        ],
+        "placementSha256": "573a9b32ccc98af0f253b50ad3686ee727518a1bd8805b0dc43c80999a5f2c99",
+        "pavingSha256": "c5f12a6e69fc9a1a1bab165f37b715c936c8972bef8a5d54677fe44e0d0b378e"
+      },
+      "halfOpenXZ": [
+        -22007,
+        -24203,
+        -21970,
+        -24171
+      ],
+      "footprintSha256": "2e7113c672d5a2996052935ef4f08f65dc056ab3edce36a1244967236f43785c",
+      "pairRoadSha256": "90676252b90a5d267bccf5b4eff50e09f2a89a6eb46ace74ef57dc74a84399a3",
+      "roadSha256": "fb1e6621d7facb91ff7917832a0bec53167bd97a5efd3c1ca047a0b9de084f56",
+      "grade": {
+        "baseY": 7,
+        "padY": 6,
+        "low": 2,
+        "high": 7,
+        "maxCut": 1,
+        "maxFill": 4,
+        "terrainEditsEstimate": 542,
+        "unknown": 70,
+        "shift": 0
+      },
+      "elapsedMs": 21470,
+      "preNativeMs": 1598,
+      "nativeMs": 19115,
+      "review": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "a0fe4a2a19f14a5e8f805a046584d26da84c2b3fe968e224a33e00812a3d07dc",
+          "state": "pending-root-reservation",
+          "advanced": true,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [],
+        "clear": true,
+        "grantsPlacementAuthority": false
+      }
+    },
+    {
+      "name": "temperate-medium-02",
+      "seed": 27194,
+      "nativeBase": "e75338bd06c0a9fb82b6cbcd0bdf9db2ccd6708e",
+      "dir": "proofs/temperate-medium-02/27194_-6,-24",
+      "pair": "native-report.json.r4-guildhall-temperate-medium-02.institution.json",
+      "pairSha256": "a1ea312430dd13c3dea304a87a24fb33f5f9919515d8554078e82c12e99db119",
+      "reportSha256": "d202ac1eec9af051bd4f649be44466681be8f866ab218fe47fa81446c2aa3ec4",
+      "trialSha256": "ba6d15a47490a8e3a0d3a7432a4f2d62585248056b2178b9d2f5e2525258441a",
+      "logSha256": "2bd1035f1bb164606d75533b0eb5cf9968e65a5147915f94982969bf2ac0dc1e",
+      "contractSha256": "65e65448837f7a815b206d83b8e65220a4b0eb290b701aca4a3b5da361dc2669",
+      "candidate": {
+        "owner": "r4:guildhall:temperate:medium:02",
+        "version": "46a46b5c9fc596832cc65715d4ef81519931b7d75d3707bbb1c80f3e6db57feb",
+        "seed": 27194,
+        "site": "civ:surface-v1:27194:-6:-24",
+        "origin": [
+          -4285,
+          9,
+          -18077
+        ],
+        "turns": 0,
+        "dimensions": [
+          51,
+          12,
+          44
+        ],
+        "road": [
+          [
+            -4260,
+            7,
+            -18080
+          ],
+          [
+            -4260,
+            7,
+            -18081
+          ],
+          [
+            -4260,
+            7,
+            -18082
+          ],
+          [
+            -4260,
+            7,
+            -18083
+          ],
+          [
+            -4260,
+            7,
+            -18084
+          ],
+          [
+            -4261,
+            7,
+            -18084
+          ],
+          [
+            -4262,
+            8,
+            -18084
+          ],
+          [
+            -4262,
+            8,
+            -18085
+          ],
+          [
+            -4262,
+            8,
+            -18086
+          ],
+          [
+            -4262,
+            8,
+            -18087
+          ],
+          [
+            -4262,
+            8,
+            -18088
+          ],
+          [
+            -4262,
+            8,
+            -18089
+          ],
+          [
+            -4262,
+            8,
+            -18090
+          ],
+          [
+            -4262,
+            8,
+            -18091
+          ],
+          [
+            -4262,
+            8,
+            -18092
+          ],
+          [
+            -4262,
+            8,
+            -18093
+          ],
+          [
+            -4262,
+            8,
+            -18094
+          ],
+          [
+            -4263,
+            8,
+            -18094
+          ],
+          [
+            -4264,
+            8,
+            -18094
+          ],
+          [
+            -4265,
+            8,
+            -18094
+          ],
+          [
+            -4266,
+            8,
+            -18094
+          ],
+          [
+            -4267,
+            8,
+            -18094
+          ],
+          [
+            -4268,
+            8,
+            -18094
+          ],
+          [
+            -4268,
+            7,
+            -18095
+          ],
+          [
+            -4267,
+            6,
+            -18095
+          ],
+          [
+            -4266,
+            6,
+            -18095
+          ],
+          [
+            -4265,
+            6,
+            -18095
+          ],
+          [
+            -4264,
+            6,
+            -18095
+          ],
+          [
+            -4263,
+            6,
+            -18095
+          ],
+          [
+            -4262,
+            5,
+            -18095
+          ],
+          [
+            -4261,
+            5,
+            -18095
+          ],
+          [
+            -4260,
+            5,
+            -18095
+          ],
+          [
+            -4259,
+            5,
+            -18095
+          ],
+          [
+            -4258,
+            5,
+            -18095
+          ],
+          [
+            -4257,
+            4,
+            -18095
+          ],
+          [
+            -4257,
+            4,
+            -18094
+          ],
+          [
+            -4257,
+            4,
+            -18093
+          ],
+          [
+            -4257,
+            4,
+            -18092
+          ],
+          [
+            -4257,
+            4,
+            -18091
+          ],
+          [
+            -4258,
+            5,
+            -18091
+          ],
+          [
+            -4259,
+            5,
+            -18091
+          ],
+          [
+            -4260,
+            5,
+            -18091
+          ],
+          [
+            -4260,
+            5,
+            -18090
+          ],
+          [
+            -4260,
+            5,
+            -18089
+          ],
+          [
+            -4260,
+            5,
+            -18088
+          ],
+          [
+            -4260,
+            5,
+            -18087
+          ],
+          [
+            -4260,
+            5,
+            -18086
+          ]
+        ],
+        "placementSha256": "301dc9dd5facbbbf185c83350bf26d9177723d0454d5e128eef13840c2dbcf9e",
+        "pavingSha256": "a347a5d71f09aee706e7f2fff47ca1d8aec7b8e9215490fd5a2b74fd65eddece"
+      },
+      "halfOpenXZ": [
+        -4285,
+        -18077,
+        -4234,
+        -18033
+      ],
+      "footprintSha256": "d7d3fed26774911975c0b542f9bf2f820f2dfd27c00aed76c80b66aa7428ae54",
+      "pairRoadSha256": "ab1dc493d43517490b3d0d61c4785c34647d0c7a75e7a3ec32f3585dfd1fa79d",
+      "roadSha256": "ab1dc493d43517490b3d0d61c4785c34647d0c7a75e7a3ec32f3585dfd1fa79d",
+      "grade": null,
+      "elapsedMs": 22115,
+      "preNativeMs": 828,
+      "nativeMs": 19824,
+      "review": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "558e6003953ea72d3fec0162098ea9bb6e1794ecdb58f6fcbf4f2d53ebe338fa",
+          "state": "pending-root-reservation",
+          "advanced": true,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [],
+        "clear": true,
+        "grantsPlacementAuthority": false
+      }
+    },
+    {
+      "name": "temperate-medium-02",
+      "seed": 27379,
+      "nativeBase": "e75338bd06c0a9fb82b6cbcd0bdf9db2ccd6708e",
+      "dir": "proofs/temperate-medium-02/27379_16,-5",
+      "pair": "native-report.json.r4-guildhall-temperate-medium-02.institution.json",
+      "pairSha256": "158f5c602085e36b72318f9caf68e0cbd30fe0a14dcea45818badb195b685e0d",
+      "reportSha256": "b28775b701017d7a5949aa8b41195bbd1961b1376550bd6a5262486b458dad1d",
+      "trialSha256": "4a6a72262113a66079a64ed36da75ec0d5046a64009afe1e6b5cbabe1e12c731",
+      "logSha256": "83a41b30f309a820806cff7e4275c992eb37b6fbef41f8766965eb010ed8b6f6",
+      "contractSha256": "65e65448837f7a815b206d83b8e65220a4b0eb290b701aca4a3b5da361dc2669",
+      "candidate": {
+        "owner": "r4:guildhall:temperate:medium:02",
+        "version": "46a46b5c9fc596832cc65715d4ef81519931b7d75d3707bbb1c80f3e6db57feb",
+        "seed": 27379,
+        "site": "civ:surface-v1:27379:16:-5",
+        "origin": [
+          12746,
+          8,
+          -3648
+        ],
+        "turns": 0,
+        "dimensions": [
+          51,
+          12,
+          44
+        ],
+        "road": [
+          [
+            12770,
+            8,
+            -3650
+          ],
+          [
+            12769,
+            8,
+            -3650
+          ],
+          [
+            12768,
+            8,
+            -3650
+          ],
+          [
+            12771,
+            8,
+            -3650
+          ],
+          [
+            12767,
+            9,
+            -3650
+          ]
+        ],
+        "placementSha256": "dc0c8ebff114522f179f231724f18624d19d72b257996f4f7ed0ccd24b0a5e70",
+        "pavingSha256": "4080f579839507499ea6e7f673625f1a45c91c5a796e3218e0cc0cc354733052"
+      },
+      "halfOpenXZ": [
+        12746,
+        -3648,
+        12797,
+        -3604
+      ],
+      "footprintSha256": "3a4d1e23bc427eda761c6edb1d2f550876ab57b181561ae5dc1336eb5eea0a7e",
+      "pairRoadSha256": "18d10c7ae6cd06523968a241cc11dc5e480c7ef6994cd5dd922e5d7ab64af508",
+      "roadSha256": "acaa78a673f4ed83044536d9b622684fd193d8714284a9945b73499ac0ca513b",
+      "grade": {
+        "baseY": 8,
+        "padY": 7,
+        "low": 1,
+        "high": 9,
+        "maxCut": 2,
+        "maxFill": 6,
+        "terrainEditsEstimate": 2767,
+        "unknown": 79,
+        "shift": 4
+      },
+      "elapsedMs": 31658,
+      "preNativeMs": 2045,
+      "nativeMs": 28324,
+      "review": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "09fe9b69248d479a35f98b4bdfe99706979fdacbfbb0323f061b2e00d405dca9",
+          "state": "pending-root-reservation",
+          "advanced": true,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [],
+        "clear": true,
+        "grantsPlacementAuthority": false
+      }
+    },
+    {
+      "name": "highrock",
+      "seed": 27194,
+      "nativeBase": "7a12b12e46f0ccda9636977d7500a2142214b3d3",
+      "dir": "proofs/highrock/27194_17,20",
+      "pair": "native-report.json.r2-potion-shop-mountain-small-01.general-store.json",
+      "pairSha256": "e7fe4ef1866360edf6bcc70bf503130898d172c8d648059194e5bf341e489258",
+      "reportSha256": "bf001ec1e397df15937a3b1b55db2e04f7765c5862eedfc571b6e5af5ce67a25",
+      "trialSha256": "421c650376cec753c58cc7680f90805659698ece3b390ec70954fe375d4ea422",
+      "logSha256": "ecbd78c8241dc290d9bce3fa63c6bc41c43a8f5b3db281233e7363020d06d153",
+      "contractSha256": "0ce669b96fa13098399af3438e1d786e15179441beb5b221f2def94f8b960fb3",
+      "candidate": {
+        "owner": "r2:potion-shop:mountain:small:01",
+        "version": "1c005d13d257659e371ed2cac4168cf5c6d73c289e7f9712b3ae6343f5ecb530",
+        "seed": 27194,
+        "site": "civ:surface-v1:27194:17:20",
+        "origin": [
+          13524,
+          18,
+          15863
+        ],
+        "turns": 0,
+        "dimensions": [
+          28,
+          15,
+          31
+        ],
+        "road": [
+          [
+            13537,
+            16,
+            15857
+          ],
+          [
+            13537,
+            16,
+            15856
+          ],
+          [
+            13537,
+            17,
+            15855
+          ],
+          [
+            13537,
+            17,
+            15854
+          ],
+          [
+            13537,
+            17,
+            15853
+          ]
+        ],
+        "placementSha256": "3b4655994fb309a93e776db23636155e2c58abd39a066eebdd48be7f664e35cb",
+        "pavingSha256": "2a62fde8be6f56bbab3b94b4fc9b1cc2a9e06b7aab42459db6c1a7f8fceaf4ff"
+      },
+      "halfOpenXZ": [
+        13524,
+        15863,
+        13552,
+        15894
+      ],
+      "footprintSha256": "fae6587e66a9c36ec315fe0557d0d5a9f17613ee3a04b00a33a48c74d2885885",
+      "pairRoadSha256": "bb1a01e0469a2bf5c5e1d60f5913e7d187f682ca4edfda0e07b5ae2f19d6ae37",
+      "roadSha256": "bb1a01e0469a2bf5c5e1d60f5913e7d187f682ca4edfda0e07b5ae2f19d6ae37",
+      "grade": null,
+      "elapsedMs": 29483,
+      "preNativeMs": 13667,
+      "nativeMs": 15007,
+      "review": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "0a21c9bdc93e5ceb4a6e0fadcc9df92d8bb2779276d3e59cc8ec1861b9e63c7e",
+          "state": "pending-root-reservation",
+          "advanced": true,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [],
+        "clear": true,
+        "grantsPlacementAuthority": false
+      }
+    },
+    {
+      "name": "highrock",
+      "seed": 27379,
+      "nativeBase": "7a12b12e46f0ccda9636977d7500a2142214b3d3",
+      "dir": "proofs/highrock/27379_23,8",
+      "pair": "native-report.json.r2-potion-shop-mountain-small-01.general-store.json",
+      "pairSha256": "23da3490293a33ddd6208fece54642184b27c55b7f6de71c4810f87f51c3d1ea",
+      "reportSha256": "cf98dd949390b5ef58f2b54d0c3d0e4691e19b5a135eedfd7c9f134f7c074d20",
+      "trialSha256": "d48f94f2e82d2bf287ee7803f5d3edfda01605a9e7bb5c7cc3a9b692ae9854c1",
+      "logSha256": "5f2a6f1ae91f72bf573dd2d4f82752cc4359109e8f833949eba7ff755aa796cb",
+      "contractSha256": "0ce669b96fa13098399af3438e1d786e15179441beb5b221f2def94f8b960fb3",
+      "candidate": {
+        "owner": "r2:potion-shop:mountain:small:01",
+        "version": "1c005d13d257659e371ed2cac4168cf5c6d73c289e7f9712b3ae6343f5ecb530",
+        "seed": 27379,
+        "site": "civ:surface-v1:27379:23:8",
+        "origin": [
+          17978,
+          18,
+          6408
+        ],
+        "turns": 0,
+        "dimensions": [
+          28,
+          15,
+          31
+        ],
+        "road": [
+          [
+            17991,
+            16,
+            6402
+          ],
+          [
+            17991,
+            16,
+            6401
+          ],
+          [
+            17991,
+            15,
+            6400
+          ],
+          [
+            17991,
+            15,
+            6399
+          ],
+          [
+            17991,
+            15,
+            6398
+          ]
+        ],
+        "placementSha256": "3d80809e3b96ac3899e4587ff6a1bdd9c6d55fa4defdbd592949afc7a5c56b9a",
+        "pavingSha256": "b307030a82a7994d8ee2cd85d7f651aa69d3883983f9f0af6ce014b725ff7014"
+      },
+      "halfOpenXZ": [
+        17978,
+        6408,
+        18006,
+        6439
+      ],
+      "footprintSha256": "a397226337b56011d5c2a2d39a0f01afba088633d945412cb336836e17912296",
+      "pairRoadSha256": "ad445359699d6eed06319e88c757aa765bea40e6b5994471b08c5fa48a23db08",
+      "roadSha256": "ad445359699d6eed06319e88c757aa765bea40e6b5994471b08c5fa48a23db08",
+      "grade": null,
+      "elapsedMs": 20238,
+      "preNativeMs": 6112,
+      "nativeMs": 13334,
+      "review": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "72f1fe0af569087e38fe64ea595f0462440c40a71376c5b3afa4764d605453f1",
+          "state": "pending-root-reservation",
+          "advanced": true,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [],
+        "clear": true,
+        "grantsPlacementAuthority": false
+      }
+    },
+    {
+      "name": "moonfrost",
+      "seed": 27194,
+      "nativeBase": "7a12b12e46f0ccda9636977d7500a2142214b3d3",
+      "dir": "proofs/moonfrost/27194_-12,-2",
+      "pair": "native-report.json.r2-magic-shop-snow-small-01.general-store.json",
+      "pairSha256": "661fa0407fa12955d0124207c353125ed1a5b948dd7ffa732585f1988c875ebc",
+      "reportSha256": "aed7ed76881a4b65e74aaee9a588d940f8ce0ee1818c2b3046c5211cf8d3bbdc",
+      "trialSha256": "ef7e73bcf29baca37eb22c720e7b78b51b855c3aa225035dd0e2415de481385f",
+      "logSha256": "6d5d87fc21e9aa90ba8ccae1829223ac2a3c1f15fe5f6f0dd49bb8b082c709d6",
+      "contractSha256": "70320240e75e6046e53a1cf8f9092e5e16f3e1d32b1fa89e576103d9a85ca59c",
+      "candidate": {
+        "owner": "r2:magic-shop:snow:small:01",
+        "version": "e096d25ec584ec44669c255171d7eec53a2023df6d4a70e151637fd17fdb7818",
+        "seed": 27194,
+        "site": "civ:surface-v1:27194:-12:-2",
+        "origin": [
+          -8972,
+          9,
+          -1241
+        ],
+        "turns": 0,
+        "dimensions": [
+          23,
+          15,
+          31
+        ],
+        "road": [
+          [
+            -8961,
+            9,
+            -1247
+          ],
+          [
+            -8961,
+            9,
+            -1248
+          ],
+          [
+            -8961,
+            9,
+            -1249
+          ],
+          [
+            -8961,
+            9,
+            -1250
+          ],
+          [
+            -8961,
+            9,
+            -1251
+          ]
+        ],
+        "placementSha256": "c5f9269d5a36f4641fcfc48b864b26109e10283838a1ab67122d0f706003d80e",
+        "pavingSha256": "092f23a7b5520749f30197736534abebcde79111104e15598e4d3e0dcc70c185"
+      },
+      "halfOpenXZ": [
+        -8972,
+        -1241,
+        -8949,
+        -1210
+      ],
+      "footprintSha256": "8cfb94c327a2b5ee222e7fe420cdfcf65bc155653d94875282fafe951d184f82",
+      "pairRoadSha256": "70f64a6d148bbb8451eb3d1e84ef722fe8d2d98a082e57e82fff66d8d07f005f",
+      "roadSha256": "70f64a6d148bbb8451eb3d1e84ef722fe8d2d98a082e57e82fff66d8d07f005f",
+      "grade": null,
+      "elapsedMs": 26122,
+      "preNativeMs": 2418,
+      "nativeMs": 22464,
+      "review": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "ad8af793d2ab8b9f75a093ee522aa9b962adebc7fa1a894f306dbd61126d5f05",
+          "state": "pending-root-reservation",
+          "advanced": true,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [],
+        "clear": true,
+        "grantsPlacementAuthority": false
+      }
+    },
+    {
+      "name": "moonfrost",
+      "seed": 27379,
+      "nativeBase": "7a12b12e46f0ccda9636977d7500a2142214b3d3",
+      "dir": "proofs/moonfrost/27379_-29,-20",
+      "pair": "native-report.json.r2-magic-shop-snow-small-01.general-store.json",
+      "pairSha256": "8c0d568908f2009171caeed32507d872564cc267de2043bc1844a85663c7b87e",
+      "reportSha256": "7b7ecbf68bc5cd2b660a807c1cdbd2e6fad6db74a3b1af6b625851e4819ca500",
+      "trialSha256": "7e08c7c7803a645403174bbe766791c8c13f43cc4b3780cd138b87b6b329d167",
+      "logSha256": "1e0099e21b1d4a46d960369c1ddefc744754fb52ea7d44ad6a998a5f59f5e0bb",
+      "contractSha256": "70320240e75e6046e53a1cf8f9092e5e16f3e1d32b1fa89e576103d9a85ca59c",
+      "candidate": {
+        "owner": "r2:magic-shop:snow:small:01",
+        "version": "e096d25ec584ec44669c255171d7eec53a2023df6d4a70e151637fd17fdb7818",
+        "seed": 27379,
+        "site": "civ:surface-v1:27379:-29:-20",
+        "origin": [
+          -21818,
+          7,
+          -14799
+        ],
+        "turns": 0,
+        "dimensions": [
+          23,
+          15,
+          31
+        ],
+        "road": [
+          [
+            -21807,
+            5,
+            -14805
+          ],
+          [
+            -21807,
+            5,
+            -14806
+          ],
+          [
+            -21807,
+            5,
+            -14807
+          ],
+          [
+            -21807,
+            6,
+            -14808
+          ],
+          [
+            -21807,
+            6,
+            -14809
+          ]
+        ],
+        "placementSha256": "b5e9db5b16903c933d373f809257fd80f102a65af192673525f13f1cc030e558",
+        "pavingSha256": "8634d64ee07b091cb5510d660eb5dc32d78baffe65439d2fe1402642c23cd63f"
+      },
+      "halfOpenXZ": [
+        -21818,
+        -14799,
+        -21795,
+        -14768
+      ],
+      "footprintSha256": "15b542400692539bbbdcd70a5e7320706a4dea4c403b06421905849b9a71f662",
+      "pairRoadSha256": "e3bc782878df181021d5bc180003d15825f0c737f451d8a83f54b2256d3ffdcf",
+      "roadSha256": "e3bc782878df181021d5bc180003d15825f0c737f451d8a83f54b2256d3ffdcf",
+      "grade": null,
+      "elapsedMs": 15282,
+      "preNativeMs": 2082,
+      "nativeMs": 12032,
+      "review": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "c3e1632fcde90b7c5c084a767d19d14b88a7823e48c40d67fe9acb4fb828df6d",
+          "state": "pending-root-reservation",
+          "advanced": true,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [],
+        "clear": true,
+        "grantsPlacementAuthority": false
+      }
+    },
+    {
+      "name": "frostglass",
+      "seed": 27194,
+      "nativeBase": "7a12b12e46f0ccda9636977d7500a2142214b3d3",
+      "dir": "proofs/frostglass/27194_-15,-23",
+      "pair": "native-report.json.r2-potion-shop-snow-medium-01.general-store.json",
+      "pairSha256": "d1af2d727f997a9975d7dfde82899397b730edbdb1626d60037ce15f5bdb3460",
+      "reportSha256": "5bf8034d6eedf62f345cd4807854213527cecf35486bef74764c02c1aa164a0d",
+      "trialSha256": "b85c856df5e696221ecf3487a9a0f623a57f382544e9c45357d36f812e94069a",
+      "logSha256": "d2efb3a59c96f72e44aca62bf5c54029daf44deb0d41690a4a8128864e68616d",
+      "contractSha256": "5100b44e2df3e923b571e0619093455b9985882e55e7b3d1d13518a8e47a5f6f",
+      "candidate": {
+        "owner": "r2:potion-shop:snow:medium:01",
+        "version": "6529898bea86f78e628fb5952c4726056e8ed86d3589136f6638bf968ed7d2b6",
+        "seed": 27194,
+        "site": "civ:surface-v1:27194:-15:-23",
+        "origin": [
+          -11258,
+          11,
+          -17169
+        ],
+        "turns": 0,
+        "dimensions": [
+          18,
+          12,
+          19
+        ],
+        "road": [
+          [
+            -11249,
+            11,
+            -17175
+          ],
+          [
+            -11249,
+            11,
+            -17176
+          ],
+          [
+            -11249,
+            11,
+            -17177
+          ],
+          [
+            -11249,
+            11,
+            -17178
+          ],
+          [
+            -11249,
+            11,
+            -17179
+          ]
+        ],
+        "placementSha256": "ba6e37e6eeefadc930a7d45f37a052ccd17bb1c2fc2ce0ec99d1b07d32b88622",
+        "pavingSha256": "9823e4775278869beebfea064346be8a4c58719a6abab84fcb757404446b0fa7"
+      },
+      "halfOpenXZ": [
+        -11258,
+        -17169,
+        -11240,
+        -17150
+      ],
+      "footprintSha256": "bc276b31b23f5024df5ccb8653238ccfdb7e94f0710e7348737422a8306f08f7",
+      "pairRoadSha256": "aadd0ee7a7a16d926eaf17f6d8d08dc678b132f2b063dcf7c64af531158b9751",
+      "roadSha256": "aadd0ee7a7a16d926eaf17f6d8d08dc678b132f2b063dcf7c64af531158b9751",
+      "grade": null,
+      "elapsedMs": 19413,
+      "preNativeMs": 3976,
+      "nativeMs": 14372,
+      "review": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "72122e808640afe4d4712ea6dea1c6d4158996553364ea147c8fbf92dc0af269",
+          "state": "pending-root-reservation",
+          "advanced": true,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [],
+        "clear": true,
+        "grantsPlacementAuthority": false
+      }
+    },
+    {
+      "name": "frostglass",
+      "seed": 27379,
+      "nativeBase": "7a12b12e46f0ccda9636977d7500a2142214b3d3",
+      "dir": "proofs/frostglass/27379_23,-16",
+      "pair": "native-report.json.r2-potion-shop-snow-medium-01.general-store.json",
+      "pairSha256": "6579a1264016bd8a7af1930b2b3feac724f1df680ffca2d95931b39fb3e594ca",
+      "reportSha256": "340f6330ac1c259289f29581a133c8884b9c03eee3adad3fc17b75ffda228b27",
+      "trialSha256": "5d505c6616af2d8cca9fcdfe03543e2b75c9f7a59c9b6164c18c76f3c150207f",
+      "logSha256": "328c637b2347c3ec2a2e42589ca44e2b852ff4efa927158d7fe2d923636e71a1",
+      "contractSha256": "5100b44e2df3e923b571e0619093455b9985882e55e7b3d1d13518a8e47a5f6f",
+      "candidate": {
+        "owner": "r2:potion-shop:snow:medium:01",
+        "version": "6529898bea86f78e628fb5952c4726056e8ed86d3589136f6638bf968ed7d2b6",
+        "seed": 27379,
+        "site": "civ:surface-v1:27379:23:-16",
+        "origin": [
+          18106,
+          9,
+          -11971
+        ],
+        "turns": 0,
+        "dimensions": [
+          18,
+          12,
+          19
+        ],
+        "road": [
+          [
+            18116,
+            8,
+            -11976
+          ],
+          [
+            18117,
+            8,
+            -11976
+          ],
+          [
+            18118,
+            8,
+            -11976
+          ],
+          [
+            18119,
+            8,
+            -11976
+          ],
+          [
+            18120,
+            8,
+            -11976
+          ]
+        ],
+        "placementSha256": "36d2b4d0fbd0847ffb122be75d915ce4279392ef82c2434c4698ad04bb45b012",
+        "pavingSha256": "a7f13ac386a269edb582097f6016fb4a1ed59c0d159d453f49b59d95fdfbb8a7"
+      },
+      "halfOpenXZ": [
+        18106,
+        -11971,
+        18124,
+        -11952
+      ],
+      "footprintSha256": "9c75d217aa826dfe18becc390f57d93b883c6c6eb79ad8b06329ef848c3581df",
+      "pairRoadSha256": "49ce1b1b5b1f0d788abc1352fe53ada5ccb254b7a0f50039e9268ccbdabc77e0",
+      "roadSha256": "49ce1b1b5b1f0d788abc1352fe53ada5ccb254b7a0f50039e9268ccbdabc77e0",
+      "grade": null,
+      "elapsedMs": 17092,
+      "preNativeMs": 3344,
+      "nativeMs": 12338,
+      "review": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "f72f3215a7714f39732905fbc4c2488da204194c069ed027ccc3695cc514211f",
+          "state": "pending-root-reservation",
+          "advanced": true,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [],
+        "clear": true,
+        "grantsPlacementAuthority": false
+      }
+    },
+    {
+      "name": "whisperwood",
+      "seed": 27194,
+      "nativeBase": "7a12b12e46f0ccda9636977d7500a2142214b3d3",
+      "dir": "proofs/whisperwood/27194_32,22",
+      "pair": "native-report.json.r2-magic-shop-enchanted-forest-medium-01.general-store.json",
+      "pairSha256": "62e5c4fddf263aded3780e25735ba22eec1a0b2ed41918ef50cebc409187deb1",
+      "reportSha256": "42876590c3b9df8d5c25fc53ec7e27b1bd39295b174d9afcdad8d58a748fc116",
+      "trialSha256": "a188e83ce34e60925a79bd653710b121a89cda64a4370a0f2ab5d36f0e05dfb2",
+      "logSha256": "e81eff88077928d2a14387fa98865f27585e0dac85c4ee06600ad2380f0c28eb",
+      "contractSha256": "bc3dd0c0e6fd943db337950aeff459c1b6daeb11cf0bfa717fb2b2b4cb9eb5d3",
+      "candidate": {
+        "owner": "r2:magic-shop:enchanted-forest:medium:01",
+        "version": "b5a8f8367ff269b54dac1682eda0664305a92148bc0e680f69b4cf0e75d4f4ce",
+        "seed": 27194,
+        "site": "civ:surface-v1:27194:32:22",
+        "origin": [
+          24974,
+          12,
+          17268
+        ],
+        "turns": 0,
+        "dimensions": [
+          19,
+          13,
+          18
+        ],
+        "road": [
+          [
+            24984,
+            9,
+            17263
+          ],
+          [
+            24985,
+            9,
+            17263
+          ],
+          [
+            24986,
+            9,
+            17263
+          ],
+          [
+            24987,
+            9,
+            17263
+          ],
+          [
+            24988,
+            10,
+            17263
+          ]
+        ],
+        "placementSha256": "28bea42c3f64807c86540e6db56c2c18e0e7844c1bea3d80a4a77e54bc512066",
+        "pavingSha256": "3bd87a7c9769ed452c8839e3bd6970852abb71936fa5540fc9f37411a01ee1c5"
+      },
+      "halfOpenXZ": [
+        24974,
+        17268,
+        24993,
+        17286
+      ],
+      "footprintSha256": "d5fa45a9584ce4322bf68826271afb54699c78da47eb2e739a8fa93f3e893f5e",
+      "pairRoadSha256": "c508e550a126fe9c289ebbffa139048328436c40d86971af978a0c98f77c95b2",
+      "roadSha256": "c508e550a126fe9c289ebbffa139048328436c40d86971af978a0c98f77c95b2",
+      "grade": null,
+      "elapsedMs": 30558,
+      "preNativeMs": 10531,
+      "nativeMs": 18501,
+      "review": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "f06b4c44eca89959b6b7254a5f9f03db0d3127c64cb2d0b42159c03345a701f2",
+          "state": "pending-root-reservation",
+          "advanced": true,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [],
+        "clear": true,
+        "grantsPlacementAuthority": false
+      }
+    },
+    {
+      "name": "whisperwood",
+      "seed": 27379,
+      "nativeBase": "7a12b12e46f0ccda9636977d7500a2142214b3d3",
+      "dir": "proofs/whisperwood/27379_-32,-18",
+      "pair": "native-report.json.r2-magic-shop-enchanted-forest-medium-01.general-store.json",
+      "pairSha256": "5c791cccbe3f637a01b311d6f5abae9d0d9a053bf341b39ec20ce3446e253667",
+      "reportSha256": "2383b82f2d43b893cad8fb2d7634296b760d205ce9cbe94624ff07eade201e93",
+      "trialSha256": "7983a0a1fe32c9742e4242fb5c09677bbbd2abeb7fa932bb67db7f7926968ae1",
+      "logSha256": "674eb3c848c4e5337c63fd6a273878e9328a4acb315562c165c8ac3e22081468",
+      "contractSha256": "bc3dd0c0e6fd943db337950aeff459c1b6daeb11cf0bfa717fb2b2b4cb9eb5d3",
+      "candidate": {
+        "owner": "r2:magic-shop:enchanted-forest:medium:01",
+        "version": "b5a8f8367ff269b54dac1682eda0664305a92148bc0e680f69b4cf0e75d4f4ce",
+        "seed": 27379,
+        "site": "civ:surface-v1:27379:-32:-18",
+        "origin": [
+          -24194,
+          13,
+          -13416
+        ],
+        "turns": 0,
+        "dimensions": [
+          19,
+          13,
+          18
+        ],
+        "road": [
+          [
+            -24185,
+            11,
+            -13422
+          ],
+          [
+            -24185,
+            11,
+            -13423
+          ],
+          [
+            -24185,
+            11,
+            -13424
+          ],
+          [
+            -24185,
+            11,
+            -13425
+          ]
+        ],
+        "placementSha256": "ab88efceb4ab58608489b312d98b9ca47a22a5ab62edf6ef88fe20945b2575c3",
+        "pavingSha256": "b597a5f3f202a471c4578e771e1259fc8d00ddfac20eb65464e9fd4c4d2c3a2f"
+      },
+      "halfOpenXZ": [
+        -24194,
+        -13416,
+        -24175,
+        -13398
+      ],
+      "footprintSha256": "f330582fd52939d674b905f8c672f7972a3810c7fc3ee35db991a256c8a07d21",
+      "pairRoadSha256": "ed99bd3fdf1c410e660a6ee43f46806bda0097760a2e7c536b5a12f892bbcd67",
+      "roadSha256": "ed99bd3fdf1c410e660a6ee43f46806bda0097760a2e7c536b5a12f892bbcd67",
+      "grade": null,
+      "elapsedMs": 28501,
+      "preNativeMs": 8798,
+      "nativeMs": 18778,
+      "review": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "b271a23c4422361c573b4804bdaf403f2b599483c311485fc4709b39c724966f",
+          "state": "pending-root-reservation",
+          "advanced": true,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [],
+        "clear": true,
+        "grantsPlacementAuthority": false
+      }
+    },
+    {
+      "name": "talus",
+      "seed": 27194,
+      "nativeBase": "7a12b12e46f0ccda9636977d7500a2142214b3d3",
+      "dir": "proofs/talus/27194_-26,-34",
+      "pair": "native-report.json.r2-potion-shop-mountain-medium-02.general-store.json",
+      "pairSha256": "af513f413c0b5a0647f588bed7c581ce19841cb175a1955c85f0a973f56c49b0",
+      "reportSha256": "d2b79e708adbb6d1d3824d9ec41aad11c65f25dcd7440fc35d04c06a9c63ed59",
+      "trialSha256": "478c6be7b8be496f6ada5c90cf19b0ed6bbd04ed2d60cbc2dd40576834ba6b11",
+      "logSha256": "9c34774077c8e3f09363f3f5c021b618acec37b86ed60a462a94fb5e9ee7ba30",
+      "contractSha256": "b11b324abaed7aab29140b44a261b2b017a4d35c368a481c85683c5e35bb998e",
+      "candidate": {
+        "owner": "r2:potion-shop:mountain:medium:02",
+        "version": "01b91c104b1c23bc58760228cf1e5d5a8e6f52c5153a78c861695273662a6922",
+        "seed": 27194,
+        "site": "civ:surface-v1:27194:-26:-34",
+        "origin": [
+          -19665,
+          18,
+          -25752
+        ],
+        "turns": 0,
+        "dimensions": [
+          25,
+          15,
+          28
+        ],
+        "road": [
+          [
+            -19653,
+            16,
+            -25758
+          ],
+          [
+            -19652,
+            16,
+            -25758
+          ],
+          [
+            -19651,
+            16,
+            -25758
+          ],
+          [
+            -19651,
+            15,
+            -25759
+          ],
+          [
+            -19651,
+            14,
+            -25760
+          ],
+          [
+            -19651,
+            14,
+            -25761
+          ],
+          [
+            -19651,
+            13,
+            -25762
+          ],
+          [
+            -19651,
+            13,
+            -25763
+          ],
+          [
+            -19652,
+            13,
+            -25763
+          ]
+        ],
+        "placementSha256": "308680a44395b073adac4f1d5f563112dc02410cffc552c14d9f8b6331724532",
+        "pavingSha256": "c8360bba970c23716fb72fd7c91b3a25b5e5f246cf724c7243b697e0369653a2"
+      },
+      "halfOpenXZ": [
+        -19665,
+        -25752,
+        -19640,
+        -25724
+      ],
+      "footprintSha256": "f00c766e762589bf2b2fa5892e18d827fe405dc41cb82d3f5bbf394736296761",
+      "pairRoadSha256": "b90f5e897510252ef056a7d69c961908c1fa0928c8f16c711f8342a5b0656eb4",
+      "roadSha256": "b90f5e897510252ef056a7d69c961908c1fa0928c8f16c711f8342a5b0656eb4",
+      "grade": null,
+      "elapsedMs": 19842,
+      "preNativeMs": 2012,
+      "nativeMs": 16936,
+      "review": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "7c838e8e297818837a4da78deb1b6f7a02df879358b8979f44f422c2d65031dd",
+          "state": "pending-root-reservation",
+          "advanced": true,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [],
+        "clear": true,
+        "grantsPlacementAuthority": false
+      }
+    },
+    {
+      "name": "talus",
+      "seed": 27379,
+      "nativeBase": "7a12b12e46f0ccda9636977d7500a2142214b3d3",
+      "dir": "proofs/talus/27379_-3,-6",
+      "pair": "native-report.json.r2-potion-shop-mountain-medium-02.general-store.json",
+      "pairSha256": "600ac53ad86512f7eed279b5fdd0baca247f548feb3b2f3af768c8d7f460dde0",
+      "reportSha256": "3928bda63bf6fb6c8273a046f66efaaa7aa15a07703cbfc1334a33834a782141",
+      "trialSha256": "540e568ef6e5b32f636b72b1169db234f2d4f91383ad44460e7e8237df752d48",
+      "logSha256": "77c152d162b3e9f4e277312ddf62ccc6a0703bcea6b1b1882dd4dffda90359a2",
+      "contractSha256": "b11b324abaed7aab29140b44a261b2b017a4d35c368a481c85683c5e35bb998e",
+      "candidate": {
+        "owner": "r2:potion-shop:mountain:medium:02",
+        "version": "01b91c104b1c23bc58760228cf1e5d5a8e6f52c5153a78c861695273662a6922",
+        "seed": 27379,
+        "site": "civ:surface-v1:27379:-3:-6",
+        "origin": [
+          -1946,
+          18,
+          -4321
+        ],
+        "turns": 0,
+        "dimensions": [
+          25,
+          15,
+          28
+        ],
+        "road": [
+          [
+            -1935,
+            17,
+            -4326
+          ],
+          [
+            -1935,
+            17,
+            -4325
+          ],
+          [
+            -1936,
+            17,
+            -4325
+          ],
+          [
+            -1937,
+            17,
+            -4325
+          ],
+          [
+            -1937,
+            17,
+            -4326
+          ],
+          [
+            -1938,
+            17,
+            -4326
+          ],
+          [
+            -1939,
+            17,
+            -4326
+          ]
+        ],
+        "placementSha256": "f2c1981e99bddf87b2ddd7832d5d0c1ff8bcb222f308fb92da2b37e7d633e0d2",
+        "pavingSha256": "502a02898897cc4a9e88dda9f35a2d80a5bd0eedc077445e5efc35d51aac6593"
+      },
+      "halfOpenXZ": [
+        -1946,
+        -4321,
+        -1921,
+        -4293
+      ],
+      "footprintSha256": "b9709dd04bde9fe4ecf02c206c0018e5541bb76555caf4f28d49bfbbdc8108f8",
+      "pairRoadSha256": "84e47c85e9c1d2136a0127a1b9388e23032284c97602b63aa4565e28069e03b2",
+      "roadSha256": "84e47c85e9c1d2136a0127a1b9388e23032284c97602b63aa4565e28069e03b2",
+      "grade": null,
+      "elapsedMs": 42335,
+      "preNativeMs": 13477,
+      "nativeMs": 27822,
+      "review": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "f0860e98aad24ba00b3146bf32b6f0fca6dbe482e378b95246bb81c5f434c3fc",
+          "state": "pending-root-reservation",
+          "advanced": true,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [],
+        "clear": true,
+        "grantsPlacementAuthority": false
+      }
+    },
+    {
+      "name": "willowmere",
+      "seed": 27194,
+      "nativeBase": "7a12b12e46f0ccda9636977d7500a2142214b3d3",
+      "dir": "proofs/willowmere/27194_-20,-6",
+      "pair": "native-report.json.r2-magic-shop-temperate-small-01.general-store.json",
+      "pairSha256": "58e626ca412b48f626ae46a85a3de552afb59e4c603e409581aa1055b7155ad4",
+      "reportSha256": "c10998d954e692ba124b281c5fce8b282d69dca1b844ad777ec767a93a53d64a",
+      "trialSha256": "fc3f9fc9c3a8590edf318ec19babfffda6c6818a092ba4718eb0c7ff125652de",
+      "logSha256": "ddbe503d62d10d8ceb59857aea346486a39d9e1033fc3d0f609b1c1ad3d99977",
+      "contractSha256": "aaf3f49d8dd05c23578a71e0c4c3f4cca28959d547d0daa168f905653a75d3e1",
+      "candidate": {
+        "owner": "r2:magic-shop:temperate:small:01",
+        "version": "50756ae426c9636c9daf713fb0ad8462d1b71dde5de00d427931083c6dd2e99a",
+        "seed": 27194,
+        "site": "civ:surface-v1:27194:-20:-6",
+        "origin": [
+          -15041,
+          9,
+          -4163
+        ],
+        "turns": 0,
+        "dimensions": [
+          23,
+          16,
+          36
+        ],
+        "road": [
+          [
+            -15030,
+            8,
+            -4169
+          ],
+          [
+            -15030,
+            8,
+            -4170
+          ],
+          [
+            -15030,
+            8,
+            -4171
+          ],
+          [
+            -15030,
+            8,
+            -4172
+          ],
+          [
+            -15030,
+            8,
+            -4173
+          ]
+        ],
+        "placementSha256": "f51d720bfa3aada48135402d01eb91358b582cef807b46eda7c90fb24f9c1a22",
+        "pavingSha256": "ade77914b0204972b268bbc78ee6320c62cd42cfea1d64772b7c224696e8c823"
+      },
+      "halfOpenXZ": [
+        -15041,
+        -4163,
+        -15018,
+        -4127
+      ],
+      "footprintSha256": "77fa33780ca3403acd57f606b5ef7255469804b5d737f547f18aa9a4b43604f6",
+      "pairRoadSha256": "4f7eedc97308c172faf44812e550e006d6269a1c6964f2db0863489fc007b879",
+      "roadSha256": "4f7eedc97308c172faf44812e550e006d6269a1c6964f2db0863489fc007b879",
+      "grade": null,
+      "elapsedMs": 16867,
+      "preNativeMs": 2180,
+      "nativeMs": 13590,
+      "review": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "2195ad29e42ac7cec2495b2d1b225a9d14b1691b5fc8b0cd01abae98f5f64235",
+          "state": "pending-root-reservation",
+          "advanced": true,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [],
+        "clear": true,
+        "grantsPlacementAuthority": false
+      }
+    },
+    {
+      "name": "willowmere",
+      "seed": 27379,
+      "nativeBase": "7a12b12e46f0ccda9636977d7500a2142214b3d3",
+      "dir": "proofs/willowmere/27379_20,27",
+      "pair": "native-report.json.r2-magic-shop-temperate-small-01.general-store.json",
+      "pairSha256": "af376f7fb68d0e2e59f26995f304c9eec12f66b851860d64efc443987decb57a",
+      "reportSha256": "ea01b67e3138fcc5e9d099b2ca7d07fe54412711b4c77a1e76a631e58b002c58",
+      "trialSha256": "2e057c2e71bfd49b6b883915665a28a83ebfcd1dbdb7a03573b3852ab9081f82",
+      "logSha256": "f51a141f28e133ac077f6ffb70626392225e8c7f984732b79b9f03628ba54af1",
+      "contractSha256": "aaf3f49d8dd05c23578a71e0c4c3f4cca28959d547d0daa168f905653a75d3e1",
+      "candidate": {
+        "owner": "r2:magic-shop:temperate:small:01",
+        "version": "50756ae426c9636c9daf713fb0ad8462d1b71dde5de00d427931083c6dd2e99a",
+        "seed": 27379,
+        "site": "civ:surface-v1:27379:20:27",
+        "origin": [
+          15721,
+          10,
+          21091
+        ],
+        "turns": 0,
+        "dimensions": [
+          23,
+          16,
+          36
+        ],
+        "road": [
+          [
+            15732,
+            7,
+            21085
+          ],
+          [
+            15732,
+            7,
+            21084
+          ],
+          [
+            15732,
+            6,
+            21083
+          ],
+          [
+            15732,
+            6,
+            21082
+          ],
+          [
+            15732,
+            6,
+            21081
+          ]
+        ],
+        "placementSha256": "d1d4578a393ff40bf44b4e8202679ccbea80344928cfc621711572145af8447b",
+        "pavingSha256": "c829a0e8e7d5261462cf1cd7c7d0c2b2e6174ce988d731c2a2c53633beba2cd7"
+      },
+      "halfOpenXZ": [
+        15721,
+        21091,
+        15744,
+        21127
+      ],
+      "footprintSha256": "8a641bd822072fb97a6433feeb58160dd59760113e616c45c57f23776f1ee2e5",
+      "pairRoadSha256": "2f60f7dc307fa4ed6bd9c68e8d449bc23d48759bfe15a3dad5cbc981c063dca4",
+      "roadSha256": "2f60f7dc307fa4ed6bd9c68e8d449bc23d48759bfe15a3dad5cbc981c063dca4",
+      "grade": null,
+      "elapsedMs": 21203,
+      "preNativeMs": 1779,
+      "nativeMs": 18291,
+      "review": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "4f5eb3eb3c7623690f1b055c4c26dc977100fd829e1b05372d522ded7c1ede69",
+          "state": "pending-root-reservation",
+          "advanced": true,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [],
+        "clear": true,
+        "grantsPlacementAuthority": false
+      }
+    },
+    {
+      "name": "sunveil-relic-court",
+      "seed": 27194,
+      "nativeBase": "7a12b12e46f0ccda9636977d7500a2142214b3d3",
+      "dir": "proofs/sunveil-relic-court/27194_-19,-15",
+      "pair": "native-report.json.r2-magic-shop-desert-small-01.general-store.json",
+      "pairSha256": "0473822718ba00681e89b5d46a7789414e39624fa53511ac1c9cccc9ddf69317",
+      "reportSha256": "d048db5a211616ad4c829f89c2dee79a46520ff48d38ccdf9381a54c2e9a5fec",
+      "trialSha256": "5b0ac251c5bcd975eb17e7aab8ae2104464ae54b7ee5988b2696866590695bb8",
+      "logSha256": "d69dde99924768e4cccd0105658e5b72b5e15fbe7b68b1aff777272e4e71f2bd",
+      "contractSha256": "fbfef90f17de115c049b4dfafb4f24951545b28caf1e729d7f818448a11d043c",
+      "candidate": {
+        "owner": "r2:magic-shop:desert:small:01",
+        "version": "13cbe539b150d1f05f4f2e2dac34ce0ab95e5060a5496757927c4dcb872fe43b",
+        "seed": 27194,
+        "site": "civ:surface-v1:27194:-19:-15",
+        "origin": [
+          -14186,
+          12,
+          -11198
+        ],
+        "turns": 0,
+        "dimensions": [
+          49,
+          8,
+          47
+        ],
+        "road": [
+          [
+            -14190,
+            9,
+            -11174
+          ],
+          [
+            -14190,
+            9,
+            -11175
+          ],
+          [
+            -14190,
+            9,
+            -11176
+          ],
+          [
+            -14190,
+            9,
+            -11177
+          ],
+          [
+            -14190,
+            9,
+            -11178
+          ]
+        ],
+        "placementSha256": "dce82a6705e2a3ca22c23b748cf738328775502013736ed4c8b01dbf870dea53",
+        "pavingSha256": "580fc02867bd82ec086be33f8162a704315a3a236fa33bc0d3a295e72c6d538c"
+      },
+      "halfOpenXZ": [
+        -14186,
+        -11198,
+        -14137,
+        -11151
+      ],
+      "footprintSha256": "2aec9740e91e712be67f0294702d3641670e3d9ed78b717e4ead1d6a0c718826",
+      "pairRoadSha256": "7468cf3e431bb4f42d6baed189e22bacb6557b058d1a7cfd91fb9a4ddab76065",
+      "roadSha256": "7468cf3e431bb4f42d6baed189e22bacb6557b058d1a7cfd91fb9a4ddab76065",
+      "grade": null,
+      "elapsedMs": 26646,
+      "preNativeMs": 2814,
+      "nativeMs": 22886,
+      "review": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "92dbc91a2a50e54578dab6251b71f14bae292d956b6d093c31fab4ada1b3fa3d",
+          "state": "pending-root-reservation",
+          "advanced": true,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [],
+        "clear": true,
+        "grantsPlacementAuthority": false
+      }
+    },
+    {
+      "name": "sunveil-relic-court",
+      "seed": 27379,
+      "nativeBase": "7a12b12e46f0ccda9636977d7500a2142214b3d3",
+      "dir": "proofs/sunveil-relic-court/27379_-27,-6",
+      "pair": "native-report.json.r2-magic-shop-desert-small-01.general-store.json",
+      "pairSha256": "013f1e7b3ac9540f53507ea0ada29c4831004a416dbeadedf9487ab9ea23db3b",
+      "reportSha256": "05184211bf4d251b04c48063de193bf0c63806141030ec1ec8459cc90cd4f350",
+      "trialSha256": "de545691fc40b14f088ca56a7585632d207426e37e222b39e4a29b96c9a34200",
+      "logSha256": "813486e508dce74eef59ccac376ce1b0dcf06997804940760d500532bf5b80e3",
+      "contractSha256": "fbfef90f17de115c049b4dfafb4f24951545b28caf1e729d7f818448a11d043c",
+      "candidate": {
+        "owner": "r2:magic-shop:desert:small:01",
+        "version": "13cbe539b150d1f05f4f2e2dac34ce0ab95e5060a5496757927c4dcb872fe43b",
+        "seed": 27379,
+        "site": "civ:surface-v1:27379:-27:-6",
+        "origin": [
+          -20453,
+          10,
+          -4176
+        ],
+        "turns": 0,
+        "dimensions": [
+          49,
+          8,
+          47
+        ],
+        "road": [
+          [
+            -20457,
+            7,
+            -4153
+          ],
+          [
+            -20457,
+            7,
+            -4154
+          ],
+          [
+            -20457,
+            7,
+            -4155
+          ],
+          [
+            -20457,
+            7,
+            -4156
+          ]
+        ],
+        "placementSha256": "08f8f60f67f15223407132aaea50f19000587810cd35dbf7b8fa6074ebb3355f",
+        "pavingSha256": "4c7a036f876d9267ac3953f878423571bc8a159a55af760117381e105ae0c347"
+      },
+      "halfOpenXZ": [
+        -20453,
+        -4176,
+        -20404,
+        -4129
+      ],
+      "footprintSha256": "20610258095e897fa4cb39ec832661e12da9878154209a7f1edf1e68857dd667",
+      "pairRoadSha256": "79a979b0475f003bd79613c6a76181b9a3aef76a3808359c1d06db7a649a8b19",
+      "roadSha256": "79a979b0475f003bd79613c6a76181b9a3aef76a3808359c1d06db7a649a8b19",
+      "grade": null,
+      "elapsedMs": 29835,
+      "preNativeMs": 1421,
+      "nativeMs": 27067,
+      "review": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "eb54d10aef3409ddf63e20202225459e5e73b320c0e388de7854a7270bc0f663",
+          "state": "pending-root-reservation",
+          "advanced": true,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [],
+        "clear": true,
+        "grantsPlacementAuthority": false
+      }
+    },
+    {
+      "name": "flintstar",
+      "seed": 27194,
+      "nativeBase": "7a12b12e46f0ccda9636977d7500a2142214b3d3",
+      "dir": "proofs/flintstar/27194_15,1",
+      "pair": "native-report.json.r2-magic-shop-mountain-small-01.general-store.json",
+      "pairSha256": "332477164bf91b453b4efb17e3d9066f19dd9c0e6b470461343cd508d18d5dc2",
+      "reportSha256": "f41d50ac9d9292e77ce37ee842abb2aa9be2505b4ed237654e9ac68f1e491ab8",
+      "trialSha256": "8a23e585ad8c3154e778833515a906b9f18f1e4ad9d0d834e4c119abb741f7f8",
+      "logSha256": "c20bf6a517d8495b79a766e2aaa59160bdc025e2be1403026cb213fb5fb2047d",
+      "contractSha256": "d5d7af1858273f4d4d53ffb43bbb2b5c9412853e933a5d76f6c3a7a798a78713",
+      "candidate": {
+        "owner": "r2:magic-shop:mountain:small:01",
+        "version": "ce42ccaab40d729c8433eae4a25a6cf4382a01f2cd795dcd1b513eedd9eaafe7",
+        "seed": 27194,
+        "site": "civ:surface-v1:27194:15:1",
+        "origin": [
+          11989,
+          9,
+          1234
+        ],
+        "turns": 0,
+        "dimensions": [
+          38,
+          10,
+          35
+        ],
+        "road": [
+          [
+            11985,
+            7,
+            1243
+          ],
+          [
+            11985,
+            7,
+            1242
+          ],
+          [
+            11985,
+            7,
+            1241
+          ],
+          [
+            11985,
+            7,
+            1240
+          ],
+          [
+            11985,
+            7,
+            1239
+          ]
+        ],
+        "placementSha256": "e0a3cf60eb15e5ab98a02526a31cec5fad3fb3c92f621a14b9ae6bc6a0de21e8",
+        "pavingSha256": "365978453710cff0a08287d9b5a2788e85ce52544fa93b77dacb3765c8975876"
+      },
+      "halfOpenXZ": [
+        11989,
+        1234,
+        12027,
+        1269
+      ],
+      "footprintSha256": "65c8dd1f66b14b85b024fedc4f3a11d9beeb6c1d9528deb4bb9a3c8e58191841",
+      "pairRoadSha256": "d08b11d3f87a8ef347e1dd768374ea23154010f5067372c41fcf3695402ce295",
+      "roadSha256": "d08b11d3f87a8ef347e1dd768374ea23154010f5067372c41fcf3695402ce295",
+      "grade": null,
+      "elapsedMs": 18509,
+      "preNativeMs": 3414,
+      "nativeMs": 14290,
+      "review": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "04a2326c1e936cc525d771c9b9554422c1601132362b466d769a480204dbc1e3",
+          "state": "pending-root-reservation",
+          "advanced": true,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [],
+        "clear": true,
+        "grantsPlacementAuthority": false
+      }
+    },
+    {
+      "name": "flintstar",
+      "seed": 27379,
+      "nativeBase": "7a12b12e46f0ccda9636977d7500a2142214b3d3",
+      "dir": "proofs/flintstar/27379_-22,11",
+      "pair": "native-report.json.r2-magic-shop-mountain-small-01.general-store.json",
+      "pairSha256": "34bd457971036e812bbf22ae8755cb23f88d1e8c3abfce700ce5d05dec490d9a",
+      "reportSha256": "72975dcd7dea267261a9a790834ce24f2f3b462738407cad60d4126234255764",
+      "trialSha256": "c8d0816660dcd1b02d1994b2c4c07b5b31be607f0e588f5a5583d8c357f6104c",
+      "logSha256": "2d59fc2fa01edeb9212aad6bfbab3c9c9c9c5e5533f37eefa9d687399dad5156",
+      "contractSha256": "d5d7af1858273f4d4d53ffb43bbb2b5c9412853e933a5d76f6c3a7a798a78713",
+      "candidate": {
+        "owner": "r2:magic-shop:mountain:small:01",
+        "version": "ce42ccaab40d729c8433eae4a25a6cf4382a01f2cd795dcd1b513eedd9eaafe7",
+        "seed": 27379,
+        "site": "civ:surface-v1:27379:-22:11",
+        "origin": [
+          -16667,
+          18,
+          8685
+        ],
+        "turns": 0,
+        "dimensions": [
+          38,
+          10,
+          35
+        ],
+        "road": [
+          [
+            -16671,
+            16,
+            8694
+          ],
+          [
+            -16671,
+            16,
+            8693
+          ],
+          [
+            -16671,
+            16,
+            8692
+          ],
+          [
+            -16671,
+            16,
+            8691
+          ],
+          [
+            -16671,
+            16,
+            8690
+          ]
+        ],
+        "placementSha256": "726d5fc502b976b1b23a37a4c7be03f6b07e1fe9b8e06e6a69178cad436c1b1f",
+        "pavingSha256": "68f607fc17ba43b05c8f6c0f8ef39e00a09a5878ff708982ac777bcd4c4947e7"
+      },
+      "halfOpenXZ": [
+        -16667,
+        8685,
+        -16629,
+        8720
+      ],
+      "footprintSha256": "8bfcb4f3d2ddf6ae67ef05f1646ffb1491cd9136ed2a0e408bbbb804eee35627",
+      "pairRoadSha256": "3f1eea590c22f473f51d3443a7da9bb345bb6b041f48e8a22cc504652f42ab98",
+      "roadSha256": "3f1eea590c22f473f51d3443a7da9bb345bb6b041f48e8a22cc504652f42ab98",
+      "grade": null,
+      "elapsedMs": 21135,
+      "preNativeMs": 5077,
+      "nativeMs": 14699,
+      "review": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "3c2fd4a8d4c6128664547a45966b62409aad18da422ac19ef7de84070da5198a",
+          "state": "pending-root-reservation",
+          "advanced": true,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [],
+        "clear": true,
+        "grantsPlacementAuthority": false
+      }
+    },
+    {
+      "name": "amberstill",
+      "seed": 27194,
+      "nativeBase": "7a12b12e46f0ccda9636977d7500a2142214b3d3",
+      "dir": "proofs/amberstill/27194_2,29",
+      "pair": "native-report.json.r2-potion-shop-desert-medium-02.general-store.json",
+      "pairSha256": "c90ef28a3ce80654573a99eab50b0841dc695d2ea6adbc8e62cd4c8b0e291073",
+      "reportSha256": "27d94401aa6a0b25903be3f0e272846465cca0da705be5b928d2cec94ce3f470",
+      "trialSha256": "1e29bff9de1dea4fd2657532a09efef6d411fc97740602294818097534028504",
+      "logSha256": "645b4d7c889a48450563c4472d192ecaed7e5b10c1c72bd100c2d8714afa151f",
+      "contractSha256": "870f1cad8133a99804eea72e1f79645d8cca8d684339732bd6adafbbd476b73a",
+      "candidate": {
+        "owner": "r2:potion-shop:desert:medium:02",
+        "version": "5efb3765e94c69ca743e872324bb1f7e69205e9cd6ed1ec635662aa488282732",
+        "seed": 27194,
+        "site": "civ:surface-v1:27194:2:29",
+        "origin": [
+          1861,
+          12,
+          22646
+        ],
+        "turns": 0,
+        "dimensions": [
+          64,
+          10,
+          59
+        ],
+        "road": [
+          [
+            1878,
+            9,
+            22641
+          ],
+          [
+            1878,
+            9,
+            22640
+          ],
+          [
+            1878,
+            9,
+            22639
+          ],
+          [
+            1878,
+            9,
+            22638
+          ],
+          [
+            1878,
+            10,
+            22637
+          ]
+        ],
+        "placementSha256": "a9dc725fedd56873c5c83caa8124eb9941fa8cfe7546b70771126c299a325deb",
+        "pavingSha256": "6999c56db03d3d8ae593ea24fe7f8dc023f1842c99c2938b4936496cdeef07f3"
+      },
+      "halfOpenXZ": [
+        1861,
+        22646,
+        1925,
+        22705
+      ],
+      "footprintSha256": "8417875b24f63e9894b94f98c44a4b11d27c672e60041a626a2b6669f033d161",
+      "pairRoadSha256": "7bb4c7848c3013d70c0cc8596371ee0bae4c4f9bb9d8e25e7fb52406c4f765aa",
+      "roadSha256": "7bb4c7848c3013d70c0cc8596371ee0bae4c4f9bb9d8e25e7fb52406c4f765aa",
+      "grade": null,
+      "elapsedMs": 34654,
+      "preNativeMs": 3511,
+      "nativeMs": 29515,
+      "review": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "038702ae3ce1ecdcecff8e2609a3ed461ccaa074e244fd460e93fe264ba5e8c4",
+          "state": "pending-root-reservation",
+          "advanced": true,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [],
+        "clear": true,
+        "grantsPlacementAuthority": false
+      }
+    },
+    {
+      "name": "amberstill",
+      "seed": 27379,
+      "nativeBase": "7a12b12e46f0ccda9636977d7500a2142214b3d3",
+      "dir": "proofs/amberstill/27379_32,10",
+      "pair": "native-report.json.r2-potion-shop-desert-medium-02.general-store.json",
+      "pairSha256": "fd98fa6bcfb9f5a75edf4b82a82e7560579b833ceaf39e68cb4191fef5376eef",
+      "reportSha256": "62c48e05525520046b4237c38a9c2c06c63cebd16e2333c9d0f3d6c7dfc21931",
+      "trialSha256": "f4e5ca58811ece9cbbbb804f798e59b3c3bb07df099c9c23257bc4850c78b28b",
+      "logSha256": "0dc604dafd04cdfc67c4557dd4701cf39582ba32ddb0e9b333b50fa9d23dab12",
+      "contractSha256": "870f1cad8133a99804eea72e1f79645d8cca8d684339732bd6adafbbd476b73a",
+      "candidate": {
+        "owner": "r2:potion-shop:desert:medium:02",
+        "version": "5efb3765e94c69ca743e872324bb1f7e69205e9cd6ed1ec635662aa488282732",
+        "seed": 27379,
+        "site": "civ:surface-v1:27379:32:10",
+        "origin": [
+          24942,
+          13,
+          8135
+        ],
+        "turns": 0,
+        "dimensions": [
+          64,
+          10,
+          59
+        ],
+        "road": [
+          [
+            24959,
+            11,
+            8130
+          ],
+          [
+            24959,
+            11,
+            8129
+          ],
+          [
+            24959,
+            11,
+            8128
+          ],
+          [
+            24959,
+            11,
+            8127
+          ],
+          [
+            24959,
+            11,
+            8126
+          ]
+        ],
+        "placementSha256": "77c9b6ed987dfe72932b8df9454d2b9c8023564b982b4eb1623663b129d6aa62",
+        "pavingSha256": "52e6090ac10090416017125e57c8206b66aee4b133babd6405cb20a25470dfb3"
+      },
+      "halfOpenXZ": [
+        24942,
+        8135,
+        25006,
+        8194
+      ],
+      "footprintSha256": "05e18efbde65cfb31ac97a27c498c7e112993964cf446afc03552b0c17602868",
+      "pairRoadSha256": "038a852ef165668e20def86b41d08f18295f92d126450c0a1bd3acfd62edbca8",
+      "roadSha256": "038a852ef165668e20def86b41d08f18295f92d126450c0a1bd3acfd62edbca8",
+      "grade": null,
+      "elapsedMs": 18376,
+      "preNativeMs": 909,
+      "nativeMs": 16747,
+      "review": {
+        "observation": {
+          "queueRevision": 992,
+          "snapshotSha256": "ba5065b3bcd809a91f631bc486ccea28f646fe5d43754d2c719c433de96f0102",
+          "archiveSha256": "c05aa72f08d9af42627c8f89b972f18ff6a943d880941c763449df1a40576eac",
+          "geometrySha256": "930760517c160a2891c15186af16c5f64187f3caa9229ae0e953e7c04ec7a4be",
+          "state": "pending-root-reservation",
+          "advanced": true,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "blockers": [],
+        "clear": true,
+        "grantsPlacementAuthority": false
+      }
+    }
+  ]
+}

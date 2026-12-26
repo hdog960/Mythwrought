@@ -88,7 +88,13 @@ import { openPinnedOriginalGeometryTransfers, readOriginalGeometryTransfer } fro
 import { walkResidentRoute } from './resident-route-traversal.mjs';
 import { storageForVillageImage } from './village-plot-replay.mjs';
 
-const [builder, output, seedText, generator, regionText, ...selection] = process.argv.slice(2);
+import {freshRegions,confirmFreshSite} from './prestige-fresh-regions.mjs';
+const [builder, output, requestedSeed, generator, regionText, ...selection] = process.argv.slice(2);
+let seedText=requestedSeed;
+const freshOnly=selection.includes('--fresh-preflight');
+const alternatives=selection.find(v=>v.startsWith('--fresh-alternates='));
+if(freshOnly)selection.splice(selection.indexOf('--fresh-preflight'),1);
+if(alternatives)selection.splice(selection.indexOf(alternatives),1);
 const ownerFiles=ownerFileOptions(selection);
 // Registered Village craft must always retain the actual entrance course consumed by the installed job verifier.
 if(selection.includes('--village-module-probe') && selection.some(id=>registeredVillageCraft(id)) && !selection.includes('--capture-public-approach-course')) selection.push('--capture-public-approach-course');
@@ -195,7 +201,7 @@ const ids = selection.filter(value => ![directoryOption, geometryManifestOption,
   terrainReachFlag, terrainCenterFlag, maxBaseYFlag, minBaseYFlag, sourceStageFlag,storeBankOption,
   '--capture-public-approach-course', '--bounded-footing', '--school-courses', '--civic-course', '--town-trade-probe', '--town-module-probe', '--village-module-probe',
   '--town-institution-probe', '--village-institution-probe', '--village-bank-probe'].includes(value));
-const seed = Number(seedText), region = regionText?.split(',').map(Number);
+let seed = Number(seedText), region = regionText?.split(',').map(Number);
 assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && seed === (seed | 0) &&
   region?.length === 2 && region.every(Number.isSafeInteger) && ids.length > 0 && ids.length <= 8 && new Set(ids).size === ids.length &&
   (!directoryOption || geometryDirectory) &&
@@ -245,6 +251,34 @@ const [{ builderHead, builderTree, git, inherited, sources }, { createPlacementC
   load('src/building-pool/builder-b-hearths/session08-door-successors.mjs'),
   load('tools/building-pool/fixture-placement-contracts.mjs'), load('tools/building-pool/trace-trade-navigation.mjs'),
 ]);
+// Never retarget a held bank, reserved lot, site index, prior refusal or fixed terrain window.
+const fresh = generator==='mythwrought-world-ascension-v120' && ids.length===1 &&
+  (institutionProbe||moduleProbe||townTradeProbe||bankProbe) &&
+  ![serviceReport,homeReport,storeBankOption,priorOption,retainedOption,sourceStageFlag,
+    reservedLotsOption,siteOption,turnReportOption,terrainCenterFlag].some(Boolean);
+assert(fresh||!(freshOnly||alternatives),'Fresh selection requires one unbound v120 probe');
+let nomination;
+if(fresh){
+  const [id]=ids,entry=inherited.get(id),version=sources.get(id)?.version;
+  assert(entry&&version,'Unknown fresh original');
+  const first=seedText+':'+regionText.replace(',',':');
+  const more=alternatives?alternatives.slice('--fresh-alternates='.length).split(','):[];
+  nomination=freshRegions([first,...more],classification,entry.biome);
+  ownerFiles?.checkCurrent();
+  const record={freshRegionPreflight:{canonicalId:id,sourceVersion:version,...nomination,
+    authority:false,worldOpened:false,placement:false}};
+  if(freshOnly||!nomination.selected){
+    console.log(JSON.stringify(record));
+    process.exitCode=nomination.selected?0:1;
+    // No world, bank generation, or output artifacts in this mode.
+    await new Promise(done=>process.stdout.write('',done));
+    process.exit(process.exitCode);
+  }
+  if(alternatives)assert(ownerFiles,'Fresh alternate dispatch requires the current owner inputs');
+  console.error(JSON.stringify(record));
+  ({seed,region}=nomination.selected);
+  seedText=String(seed);
+}
 const loadPinnedTransfer = geometryManifestOption && await openPinnedOriginalGeometryTransfers(geometryDirectory, {
   builderHead, builderTree, manifestSha256: geometryManifestSha256,
 });
@@ -351,6 +385,7 @@ const { world } = retainedWorld ?? archivedSource ?? await createMountainV8Candi
   allowSurveyedFrontierFallback: true, allowRotatedStairFallback: true });
 const worldMilliseconds = Math.round(performance.now() - worldStarted);
 const site = discoverProceduralSettlementSite(world, ...region, alternateSite);
+if(nomination)confirmFreshSite(nomination,site);
 if(villageGeneralStoreProbe){const sha=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');assert.deepEqual(site,storeBank.site,'Changed actual historical Village descriptor');assert.equal(sha(site),storeBank.siteSha256);assert.equal(storeBank.seed,seed);assert.equal(sha(storeBank.before),storeBank.beforeSha256);assert.deepEqual(readVillagePlacementSave(storage,seed,{includePack3:true}),storeBank.before,'Different actual six-bank pristine before');}
 assert.ok(site?.classification === classification && (!serviceBiome || site.biome === serviceBiome));
 const surveySite = terrainCenter ? { ...site, center: [terrainCenter[0], site.center[1], terrainCenter[1]] } : site;

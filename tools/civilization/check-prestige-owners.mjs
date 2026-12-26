@@ -2,7 +2,7 @@
 // still requires the live writer to compare its revision and reserve atomically.
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
-import {nativeOwnerGeometry,ownerFileOptions,readPinnedOwnerFile,validateOwnerSnapshot}
+import {nativeOwnerGeometry,ownerFileOptions,readPinnedOwnerBytes,readPinnedOwnerFile,validateOwnerSnapshot}
   from './prestige-owner-claims.mjs';
 
 const [command,...args]=process.argv.slice(2);
@@ -21,22 +21,31 @@ if(command==='collect'){
   console.log(JSON.stringify({schema:'mythwrought.owner-pairs.v1',commit:snapshot.registry.commit,
     queueRevision,snapshotSha256,stats,rows}));
 }else{
-  assert(command==='check','Expected collect or check');
+  const archived=command==='check-self';
+  assert(archived||command==='check','Expected collect, check or check-self');
   const inputs=ownerFileOptions(args);
-  assert(inputs&&(args.length===4||args.length===6),
-    'check PAIR PAIR_SHA256 CONTRACT CONTRACT_SHA256 [PREVIOUS_CHECK SHA256] plus pinned owner inputs');
+  const claimSha256=archived?args.splice(4,1)[0]:undefined;
+  assert(inputs&&(!archived||claimSha256)&&(args.length===4||args.length===6),
+    'check[-self] PAIR PAIR_SHA256 CONTRACT CONTRACT_SHA256 (CLAIM_SHA256 for self) [PREVIOUS_CHECK SHA256] plus pinned owner inputs');
   const [path,pairSha256,contractPath,contractSha256,previous,priorPin]=args;
-  const pair=readPinnedOwnerFile(path,pairSha256);
+  const bytes=readPinnedOwnerBytes(path,pairSha256);
   const contract=readPinnedOwnerFile(contractPath,contractSha256);
-  const candidate=nativeOwnerGeometry(pair,contract);
   const prior=previous===undefined?undefined:readPinnedOwnerFile(previous,priorPin);
   if(prior){
     assert.equal(prior.pairSha256,pairSha256);
     assert.equal(prior.contractSha256,contractSha256);
     assert.equal(prior.state,'pending-root-reservation','Previous check never reached intake');
   }
-  const check=inputs.forSeed(candidate.seed).review(candidate,prior);
+  let check;
+  if(archived||prior?.self){
+    check=inputs.recheck(bytes,contract,claimSha256??prior.self.claimSha256,prior);
+    readPinnedOwnerBytes(path,pairSha256);
+    readPinnedOwnerBytes(contractPath,contractSha256);
+  }else{
+    const candidate=nativeOwnerGeometry(JSON.parse(bytes),contract);
+    check={...inputs.forSeed(candidate.seed).review(candidate,prior),candidate};
+  }
   inputs.checkCurrent();
-  console.log(JSON.stringify({...check,candidate,pairSha256,contractSha256},null,2));
+  console.log(JSON.stringify({...check,pairSha256,contractSha256},null,2));
   if(check.state!=='pending-root-reservation')process.exitCode=2;
 }

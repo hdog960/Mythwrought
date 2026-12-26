@@ -4,6 +4,8 @@
 // hold the signed placement and road. This runner adds neither: when one is missing it stops before opening a browser.
 // The customer walks in from the paved road and trades with the clerk (buy, sell, buy), steps aside while the clerk finishes the next workday, and finds the
 // shelf restocked once. After the normal Settings Save the server stops, and a separate offline browser start must recover the same clerk and records.
+import {planShiftAside,observeWorkday} from '../tools/civilization/workday-observer.mjs';
+import {saveFingerprint} from '../src/persistence.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -97,10 +99,10 @@ if (course === authored) {
   for (const index of [0, 1]) course[index] = shifted(course[index], shift);
 }
 steps[steps.length - 1] = shifted(steps.at(-1), course[0][lateral] - door.at[lateral] - .5);
-const walkIn = [...steps, ...course], [x0, y0, z0] = counter;
-// Two clear cells away from the counter, never into the doorway, so the clerk can finish the workday.
-const aside = [[[-1, 0], [-2, 0]], [[1, 0], [2, 0]], [[0, -1], [-1, -1]], [[0, 1], [-1, 1]], [[0, -1], [1, -1]], [[0, 1], [1, 1]]].map(pair => pair.map(([ax, az]) => [x0 + ax, y0, z0 + az]))
-  .find(pair => pair.every(cell => stands(cell) && cell.join() !== door.at.join()));
+const walkIn = [...steps, ...course];
+const shiftPlan = planShiftAside(world, blueprint, plot, door.at);
+const { aside } = shiftPlan;
+assert.deepEqual(shiftPlan.counter, counter);
 assert.ok(aside && course.at(-1).map(Math.floor).join() === counter.join());
 // A standing place in front of the door with a clear view of the shop front.
 const target = [door.at[0] + .5, door.at[1] + 1.8, door.at[2] + .5], front = [];
@@ -122,7 +124,7 @@ for (let reach = 8; reach <= 15; reach++) for (let side = -6; side <= 6; side++)
 front.sort((a, b) => b.score - a.score);
 assert.ok(front[0]?.clear >= 5, 'No clear standing view of the shop front');
 if (mode) {
-  console.log(JSON.stringify({ ready: true, scope, plot, ware: ware.id, counter, station, workerId, walkIn: walkIn.length, front: front[0], regions: regions.length, pairSha256: sha(pairBytes), manifestSha256, installed: false }));
+  console.log(JSON.stringify({ ready: true, aside, routeOwners: shiftPlan.owners, bodyProtected: shiftPlan.protectedKeys, scope, plot, ware: ware.id, counter, station, workerId, walkIn: walkIn.length, front: front[0], regions: regions.length, pairSha256: sha(pairBytes), manifestSha256, installed: false }));
   process.exit(0);
 }
 
@@ -141,7 +143,7 @@ const server = createServer(async (request, response) => {
 await new Promise((ready, failed) => server.once('error', failed).listen(0, '127.0.0.1', ready));
 const origin = 'http://127.0.0.1:' + server.address().port, profile = out('profile'), started = performance.now();
 const { chromium } = createRequire(import.meta.url)('playwright'), custody = await startColdCustody(profile, origin);
-const report = { scope, plot, pairSha256: sha(pairBytes), manifestSha256, reportPin: sha(nativeBytes), candidateOnly: true, installed: false, admitted: false, errors: [], steps: [], trades: [], refills: [] };
+const report = { scope, plot, pairSha256: sha(pairBytes), manifestSha256, reportPin: sha(nativeBytes), candidateOnly: true, verified: false, installed: false, admitted: false, errors: [], steps: [], trades: [], refills: [] };
 const step = message => { report.steps.push({ message, seconds: Math.round(performance.now() - started) / 1000 }); console.log(report.steps.at(-1).seconds + 's ' + message); };
 let context, page, ledger, workday;
 const wait = (test, argument, timeout = 300000) => page.waitForFunction(test, argument, { timeout, polling: 100 }).then(handle => handle.jsonValue());
@@ -190,11 +192,11 @@ async function held() {
     owners: { base: sha(base(read.banks.base[0])), ...Object.fromEntries(Object.entries(read.banks).filter(([owner]) => owner !== 'base' && !unused.includes(owner)).map(([owner, bytes]) => [owner, sha(bytes)])) } } };
 }
 /** The clerk serving a grounded customer at the authored counter. */
-const serving = cycles => wait(({ site, job, id, intent, station, counter, cycles }) => {
-  const game = window.__mythwroughtTest, w = game?.ordinaryVillageWorkday(job, site), p = game?.m5ObservedPose();
-  return w?.id === id && w.actor?.grounded && w.intent === intent && w.completedCycles >= cycles && Math.hypot(w.actor.position[0] - station[0], w.actor.position[2] - station[2]) <= .18 &&
-    p.onGround && !p.creative && Math.floor(p.x) === counter[0] && Math.floor(p.z) === counter[2] && game.ordinaryVillageAcceptance(site).tradeAvailable && { p, w };
-}, { site: scope.site, job: role.occupation, id: workerId, intent: role.intents.rest[0], station, counter, cycles }, 900000);
+const watch = options => observeWorkday(page, { scope, plan: shiftPlan, ...options, log: event => {
+  (report.shiftObservations ??= []).push(event);
+  console.log(JSON.stringify(event));
+}});
+const serving = cycles => watch({cycles});
 const clerk = () => page.evaluate(([job, site]) => window.__mythwroughtTest.ordinaryVillageWorkday(job, site), [role.occupation, scope.site]);
 const walk = async (stops, pitch = 0) => {
   const result = await walkStockStopBatch(page, stops, pitch);
@@ -281,13 +283,33 @@ try {
   await panel().getByRole('button', { name: 'Close', exact: true }).tap();
   step('the clerk finished a real shift and traded ' + ware.name + ': buy 120, sell 80, buy 120');
   const { completedCycles: priorCycle } = report.trades.at(-1).worker;
-  report.restockMovement = { walk: await walk(aside.map(centre)) };
-  report.restockMovement.off = await wait(({ site, job, prior }) => {
-    const game = window.__mythwroughtTest, w = game.ordinaryVillageWorkday(job, site);
-    return w?.completedCycles > prior && w.actor?.grounded && { p: game.m5ObservedPose(), w, available: game.ordinaryVillageAcceptance(site).tradeAvailable };
-  }, { site: scope.site, job: role.occupation, prior: priorCycle }, 900000);
+  // Preserve the paid prefix before leaving the service tile. Never trigger another trade on timeout.
+  const priorWorkday = await readWorkday();
+  assert.equal(await readOrdinaryServiceLedger(page, scope), ledger);
+  await writeFile(out('prior-ledger.json'), ledger, {flag:'wx'});
+  await writeFile(out('prior-workday.json'), priorWorkday, {flag:'wx'});
+  const envelope = JSON.parse(priorWorkday), cursor = JSON.parse(envelope.payload);
+  assert.equal(saveFingerprint(envelope.payload), envelope.checksum);
+  assert.deepEqual([cursor.id, cursor.placement, cursor.movement.completedCycles, sha(ledger)],
+    [workerId, sha(placement), priorCycle, report.trades.at(-1).ledgerSha256]);
+  report.paidPrefix = {priorCycle, ledgerSha256:sha(ledger), workdaySha256:sha(priorWorkday)};
+  report.shiftPlan = shiftPlan;
+  report.restockMovement = {};
+  report.restockMovement.off = await watch({before: report.trades.at(-1).worker,
+    move: async (kind, stops) => {
+      const result = await walkStockStopBatch(page, stops.map(centre), 0, 16000);
+      report.restockMovement[kind] = result;
+      assert.ok(!result.blocked && result.completed.length === 2, 'Blocked observation walk');
+    }});
+  assert.equal(await readOrdinaryServiceLedger(page, scope), ledger);
+  const next = JSON.parse(await readWorkday()), movement = JSON.parse(next.payload);
+  assert.equal(saveFingerprint(next.payload), next.checksum);
+  assert.deepEqual([movement.id, movement.placement, movement.movement.completedCycles],
+    [workerId, sha(placement), priorCycle + 1]);
   report.restockMovement.back = await walk([centre(aside[0]), centre(counter)]);
-  await serving(priorCycle + 1);
+  const returned = await serving(priorCycle + 1);
+  assert.equal(returned.w.actor.id, report.trades.at(-1).worker.actor.id);
+  assert.equal(returned.w.completedCycles, priorCycle + 1);
   await openTrade();
   let restock, account;
   for (const until = Date.now() + 60000; !restock && Date.now() < until; await page.waitForTimeout(200)) {
@@ -345,7 +367,16 @@ try {
   Object.assign(report, { installed: true, verified: true, jobReady: true });
 } catch (error) {
   report.failure = String(error?.stack ?? error);
-  if (page && !page.isClosed()) {
+  if (error.diagnostic) report.workdayRefusal = error.diagnostic;
+  if (report.paidPrefix && !report.refills.length && custody.data.launches.length === 1 && context) {
+    // Keep a refused warm profile for the stock retained-site reader. Do not perform a Save here.
+    try {
+      await retireSavedTab(page, origin);
+      await context.close();
+      context = undefined;
+      await custody.closed('warm');
+    } catch (closeError) { report.retentionError = String(closeError); }
+  } else if (page && !page.isClosed()) {
     report.failureState = await page.evaluate(([job, site]) => ({ pose: window.__mythwroughtTest?.m5ObservedPose(), clerk: window.__mythwroughtTest?.ordinaryVillageWorkday(job, site), status: document.querySelector('#status')?.textContent,
       dialog: document.querySelector('dialog.stock-commerce-dialog')?.innerText }), [role.occupation, scope.site]).catch(() => null);
     await page.screenshot({ path: out('failure.png') }).catch(() => {});

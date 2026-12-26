@@ -1,6 +1,7 @@
 // Detached preflight only. A queue observation can exclude a pose, never authorize it.
 // Keep queue ownership separate from generated terrain reservations and player edits.
 import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {consecutiveVillageRoadStages,openVillagePlacementStage,villagePlacementStageScope}
@@ -53,15 +54,18 @@ export function nativeOwnerGeometry(pair,contract,roadCourse) {
   const proposal=pair.proposal?.road;
   if(proposal?.route)assert.deepEqual(proposal.cells,road,'Changed proposal pavement');
   for(const route of [proposal?.route,roadCourse]){
-    if(route===undefined)continue;
-    assert(Array.isArray(route)&&route.every(at=>point(at)),'Invalid road course');
-    const paved=new Set(road.map(({at:[x,,z]})=>key(x,z)));
-    const columns=new Set(route.map(([x,,z])=>key(x,z)));
-    assert([...paved].every(k=>columns.has(k)),'Road missing a paved column');
-    row.road.push(...route.filter(([x,,z])=>!paved.has(key(x,z))));
+    if(route!==undefined)addCourse(row,route,road.map(r=>r.at));
   }
   validate(row);
   return row;
+}
+
+function addCourse(row,route,pavers=row.road){
+  assert(Array.isArray(route)&&route.every(at=>point(at)),'Invalid road course');
+  const paved=new Set(pavers.map(([x,,z])=>key(x,z)));
+  const columns=new Set(route.map(([x,,z])=>key(x,z)));
+  assert([...paved].every(k=>columns.has(k)),'Road missing a paved column');
+  row.road.push(...route.filter(([x,,z])=>!paved.has(key(x,z))));
 }
 
 export function validateOwnerSnapshot(snapshot,queueRevision) {
@@ -70,11 +74,74 @@ export function validateOwnerSnapshot(snapshot,queueRevision) {
   assert(integer(queueRevision)&&queueRevision>=0&&snapshot.queueRevision===queueRevision,'Stale queue revision');
 }
 
+// Archived rechecks require a specific live row AND independent, committed job
+// evidence. Check uniqueness before the spatial index coalesces duplicate plots.
+function archivedClaim(snapshot,pairs,candidate,contract,pairSha256,claimSha256){
+  const same=r=>identity(r)===identity(candidate);
+  const live=snapshot.claims.filter(r=>positiveOwnerClaim(r)&&same(r));
+  const rows=pairs.filter(same);
+  assert(live.length===1&&rows.length===1&&
+    !snapshot.reservations.some(r=>positiveOwnerClaim(r)&&same(r)),'Missing or ambiguous self claim');
+  const [claim]=live,[row]=rows;
+  assert(hash(claim)===claimSha256&&['job-ready','verified-ready','catalog-in-progress','active'].includes(claim.stage)&&
+    row.kind==='active'&&row.stage!=='admitted','Expected the exact active job claim');
+  const {owner,version,seed,site,origin,dimensions,turns,road,placementSha256,pavingSha256}=candidate;
+  assert(point(claim.region,2)&&site==='civ:surface-v1:'+seed+':'+claim.region.join(':'),'Different claim site');
+  assert.deepEqual(row.region,claim.region);
+  assert.deepEqual(claim.dimensions,dimensions,'Different claim footprint');
+  const footprint=r=>hash([r.seed,r.origin,r.dimensions,r.turns,area(r)]);
+  const footprintSha256=footprint(candidate),pairRoadSha256=hash(road);
+  assert(row.pairSha256===pairSha256&&row.placementSha256===placementSha256&&
+    row.pavingSha256===pavingSha256&&footprint(row)===footprintSha256&&hash(row.road)===pairRoadSha256,
+    'Different archived pair, footprint or road');
+
+  // The revision names the Git tree. Never trust an editable working copy or
+  // infer a job from a neighbouring pair with the right source and position.
+  const commit=snapshot.registry.commit;
+  function evidence(path){
+    assert(/^[a-f0-9]{40}$/.test(commit)&&/^docs\/developer-checkpoints\/evidence\/[\w.\/-]+\.json$/.test(path)&&
+      !path.includes('..'),'Missing committed job evidence');
+    return execFileSync('git',['cat-file','blob',commit+':'+path],{maxBuffer:16*1024*1024});
+  }
+  const receipt=evidence(claim.source),receiptSha256=digest(receipt),job=JSON.parse(receipt),scope=job.scope;
+  assert(job.verifiedFunctional===true&&job.admitted===false&&integer(job.ordinarySitesVerified)&&job.ordinarySitesVerified>0&&
+    job.id===owner&&job.version===version&&job.nativePairSha256===pairSha256&&scope?.seed===seed&&
+    (scope.site===site||point(scope.region,2)),'Unbound archived job receipt');
+  assert.deepEqual(job.origin??scope.origin,origin);
+  assert.equal(digest(evidence(row.pairPath)),pairSha256,'Changed committed pair');
+  const path=row.pairPath.replace(/\/(native-)?pair\.json$/,(_,prefix)=>prefix?'/native-report.json':'/native.json');
+  assert.notEqual(path,row.pairPath,'Missing archived native report');
+  const bytes=evidence(path),nativeReportSha256=digest(bytes),report=JSON.parse(bytes);
+  assert(Array.isArray(report.results),'Missing archived native results');
+  const matches=report.results.filter(r=>r.canonicalId===owner&&r.sourceVersion===version&&r.state==='native-placement');
+  const accepted=matches[0]?.accepted,placementContractSha256=hash(contract);
+  assert(matches.length===1&&report.site.id===site&&report.seed===seed&&
+    report.generator==='mythwrought-world-ascension-v120'&&accepted?.stageSha256===placementSha256&&
+    accepted.pavedStageSha256===pavingSha256&&accepted.publicApproachCourse?.contractSha256===placementContractSha256,
+    'Different native report or source contract');
+  assert.deepEqual([accepted.origin,accepted.turns],[origin,turns]);
+  // Compare the exact pair road first. Retained ends from the matching native
+  // report can only add columns to check against all other owners.
+  if(accepted.institutionRoad)addCourse(candidate,accepted.institutionRoad.course);
+  const roadSha256=hash(road);
+  const expected={pairSha256,nativePairSha256:pairSha256,placementSha256,pavingSha256,footprintSha256,
+    pairRoadSha256,roadSha256,nativeReportSha256,receiptSha256,placementContractSha256,
+    seed,site,origin,dimensions,region:claim.region,turns,generator:report.generator};
+  for(const record of [claim,row,job,scope])for(const [key,value] of Object.entries(expected)){
+    if(record===claim&&key==='turns'&&record.turns===null)continue;
+    if(record[key]!==undefined)assert.deepEqual(record[key],value,'Different self evidence: '+key);
+  }
+  if(claim.road!==undefined)assert.deepEqual(claim.road,road);
+  return {claimSha256,receiptSha256,pairSha256,nativeReportSha256,footprintSha256,pairRoadSha256,roadSha256};
+}
+
 // Private copies make a running search independent of mutations to the export.
 // A missing turn has no inferred orientation. It can require owner review at
 // intake but is never a precise exclusion mask.
 export function createPrestigeOwnerIndex({ownerSnapshot,queueRevision,ownerPairs=[],snapshotSha256,archiveSha256}) {
   validateOwnerSnapshot(ownerSnapshot,queueRevision);
+  ownerSnapshot=structuredClone(ownerSnapshot);
+  ownerPairs=structuredClone(ownerPairs);
   const snapshots=new Map(), hints=new Map();
   const remember=row=>{
     const id=identity(row), previous=snapshots.get(id);
@@ -122,7 +189,7 @@ export function createPrestigeOwnerIndex({ownerSnapshot,queueRevision,ownerPairs
     if(!bySeed.has(r.seed))bySeed.set(r.seed,[]);
     bySeed.get(r.seed).push(r);
   }
-  function forSeed(seed){
+  function forSeed(seed,self){
     assert(integer(seed));
     const rows=bySeed.get(seed)??[], columns=new Map();
     function insert(x,z){
@@ -143,6 +210,7 @@ export function createPrestigeOwnerIndex({ownerSnapshot,queueRevision,ownerPairs
         r.road.some(([a,,b])=>contains(box,a,b)));
     };
     function review(candidate,prior){
+      if(prior?.self)assert.deepEqual(self,prior.self,'Archived claim identity changed');
       validate(candidate);
       assert.equal(candidate.seed,seed,'Different candidate seed');
       const geometrySha256=hash([identity(candidate),candidate.site,candidate.dimensions,candidate.turns,candidate.road,
@@ -159,7 +227,8 @@ export function createPrestigeOwnerIndex({ownerSnapshot,queueRevision,ownerPairs
         const reference={owner:r.owner,version:r.version,origin:[...r.origin],turns:r.turns,pairSha256:r.pairSha256};
         // Re-reservation may recognize only the same active evidence, never
         // another turn, an admission, or a different placement by that owner.
-        if(prior&&r.kind==='active'&&r.stage!=='admitted'&&identity(r)===identity(candidate)&&
+        if((self||prior)&&r.kind==='active'&&r.stage!=='admitted'&&identity(r)===identity(candidate)&&
+          (!prior?.pairSha256||prior.pairSha256===r.pairSha256)&&
           r.turns===candidate.turns&&hash(r.dimensions)===hash(candidate.dimensions)&&
           pin(candidate.placementSha256)&&pin(candidate.pavingSha256)&&
           r.placementSha256===candidate.placementSha256&&r.pavingSha256===candidate.pavingSha256&&
@@ -189,7 +258,15 @@ export function createPrestigeOwnerIndex({ownerSnapshot,queueRevision,ownerPairs
     masks.add(mask);
     return mask;
   }
-  return Object.freeze({stamp,forSeed,size:snapshots.size});
+  function recheck(bytes,contract,claimSha256,prior){
+    const candidate=nativeOwnerGeometry(JSON.parse(bytes),contract);
+    const self=archivedClaim(ownerSnapshot,ownerPairs,candidate,contract,digest(bytes),claimSha256);
+    if(prior?.pairSha256)assert.equal(prior.pairSha256,self.pairSha256,'Changed pair since preflight');
+    const result=forSeed(candidate.seed,self).review(candidate,prior);
+    assert.equal(result.existing.length,1,'Unresolved archived owner');
+    return {...result,self,candidate};
+  }
+  return Object.freeze({stamp,forSeed:seed=>forSeed(seed),recheck,size:snapshots.size});
 }
 
 // Both rankers may use a precompiled per-seed mask or a caller's explicit
@@ -206,10 +283,13 @@ export function ownerMask(seed,{ownerSnapshot,queueRevision,ownerPairs,owners}){
   return createPrestigeOwnerIndex({ownerSnapshot,queueRevision,ownerPairs}).forSeed(seed);
 }
 
-export function readPinnedOwnerFile(path,sha256){
+export function readPinnedOwnerBytes(path,sha256){
   const bytes=readFileSync(path);
   assert.equal(digest(bytes),sha256,'Owner file changed or wrong SHA-256');
-  return JSON.parse(bytes);
+  return bytes;
+}
+export function readPinnedOwnerFile(path,sha256){
+  return JSON.parse(readPinnedOwnerBytes(path,sha256));
 }
 
 // Consume only the dedicated options. A partial opt-in must fail closed.
@@ -236,5 +316,5 @@ export function ownerFileOptions(args){
     return {ownerSnapshot:snapshot,ownerPairs:archive.rows,queueRevision,snapshotSha256,archiveSha256};
   };
   const index=createPrestigeOwnerIndex(read());
-  return {queueRevision,forSeed:index.forSeed,stamp:index.stamp,checkCurrent:()=>{read();}};
+  return {queueRevision,forSeed:index.forSeed,recheck:index.recheck,stamp:index.stamp,checkCurrent:()=>{read();}};
 }

@@ -2,7 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
-import {join} from 'node:path';
+import {join,posix} from 'node:path';
+import {execFileSync} from 'node:child_process';
+import {originalInstitutionPlacement} from '../src/civilization/original-institution.mjs';
 import {collectOwnerPairs} from '../tools/civilization/collect-prestige-owner-pairs.mjs';
 import {createPrestigeOwnerIndex,digest,nativeOwnerGeometry,ownerFileOptions,readPinnedOwnerFile}
   from '../tools/civilization/prestige-owner-claims.mjs';
@@ -28,9 +30,12 @@ function original(id){
   return candidate;
 }
 
+let collected;
+const collectedRows=async()=> (await (collected??=collectOwnerPairs(snapshot([activeHall])))).rows;
+
 test('recorded second stages meet the actual rotated lots and paved roads of other owners',async()=>{
   const s=snapshot([activeHall]);
-  const {rows}=await collectOwnerPairs(s);
+  const rows=await collectedRows();
   const current=index(s,rows);
   for(const [id,owner,origin] of [
     ['r1:inn:enchanted-forest:medium:003','r1:inn:enchanted-forest:medium:005',[-4243,10,-8084]],
@@ -141,8 +146,102 @@ test('re-reservation distinguishes precisely the same active stage from a second
   const mask=fresh([matching]);
   assert.equal(mask.review(candidate).state,'owner-overlap');
   assert.equal(mask.review(candidate,prior).existing.length,1);
+  const pinned={...prior,pairSha256:sealed.pairSha256};
+  assert.equal(mask.review(candidate,pinned).existing.length,1);
+  assert.equal(fresh([matching],{...sealed,pairSha256:'0'.repeat(64)}).review(candidate,pinned).state,'late-owner-overlap');
   const foreign={...matching,owner:'fixture/other',version:'c'.repeat(64)};
   assert.equal(fresh([matching,foreign]).review(candidate,prior).state,'late-owner-overlap');
   assert.equal(fresh([matching],{...sealed,pavingSha256:'d'.repeat(64)}).review(candidate,prior).state,'late-owner-overlap');
   assert.equal(fresh([matching],{...sealed,kind:'admitted'}).review(candidate,prior).state,'late-owner-overlap');
+});
+
+// Exact archived job evidence. Only the sequence of isolated queue observations
+// is a test fixture. A self-only observation does not clear a real first site.
+const archive=readPinnedOwnerFile(ledger+'../prestige-owner-preflight/owners953.json',
+  'cc5683d7613c9c1b026019545bcd508506c68879eb175a02e64a155ac77e313b');
+const commit=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+const hash=value=>digest(JSON.stringify(value));
+function finance(dir='mountain-medium-01'){
+  const base=posix.join(ledger,'../business-pool-03-finance',dir);
+  const source=base+'/job-ready-receipt.json',job=JSON.parse(readFileSync(source));
+  const row=archive.rows.find(r=>r.pairSha256===job.nativePairSha256);
+  const bytes=readFileSync(row.pairPath);
+  assert.equal(digest(bytes),job.nativePairSha256);
+  const original=readPinnedOwnerFile(base+'/original.json',job.version);
+  const {canonicalId,sourceVersion,dimensions,foundations,entrances,surfaceKinds,setbacks,maxFoundationDepth,
+    maxFoundationCells,maxSurfaceRise}=originalInstitutionPlacement(original,job.version).placement;
+  const contract={canonicalId,sourceVersion,dimensions,foundations,entrances,orientations:[0],surfaceKinds,
+    setbacks,maxFoundationDepth,maxFoundationCells,maxSurfaceRise};
+  assert.equal(hash(contract),job.placementContractSha256);
+  const {owner,version,seed,region,origin}=row;
+  const claim={owner,version,seed,region,origin,dimensions,turns:null,source,stage:'job-ready'};
+  const observe=(claims=[claim],rows=[row],revision=1)=>
+    index({...snapshot(claims,revision),registry:{commit}},rows);
+  return {row,bytes,contract,claim,observe,pin:hash(claim)};
+}
+
+test('archived recheck requires the exact active row, native pair, contract and complete road',()=>{
+  const {row,bytes,contract,claim,observe,pin}=finance();
+  const initial=observe(),result=initial.recheck(bytes,contract,pin);
+  const mask=initial.forSeed(row.seed);
+  assert.equal(mask.review(result.candidate).state,'owner-overlap');
+  assert.equal(result.state,'pending-root-reservation');
+  assert.equal(result.existing.length,1);
+  assert.equal(result.grantsPlacementAuthority,false);
+  assert.equal(result.self.roadSha256,hash(result.candidate.road));
+  assert.equal(result.self.pairRoadSha256,hash(row.road));
+  assert.equal(result.candidate.road.length,row.road.length+2);
+  const check=(claims,rows,raw=bytes,key=pin)=>observe(claims,rows).recheck(raw,contract,key);
+  assert.throws(()=>check([claim],[]),/ambiguous/);
+  assert.throws(()=>check([claim,claim]),/ambiguous/);
+  assert.throws(()=>check([claim],[row,row]),/ambiguous/);
+  assert.throws(()=>check([claim],[row],bytes,'f'.repeat(64)),/exact active/);
+  const changed=Buffer.concat([bytes,Buffer.from(' ')]);
+  assert.throws(()=>check([claim],[row],changed),/Different archived pair/);
+  assert.throws(()=>check([claim],[{...row,pairSha256:digest(changed)}],changed),/Unbound/);
+  for(const delta of [{stage:'admitted'},{stage:'reserved'},{source:undefined},{stage:'released'},
+    {region:[2,3]},{origin:[0,1,2]},{seed:7},{version:'a'.repeat(64)},{turns:1},{owner:'wrong'},
+    {footprintSha256:'b'.repeat(64)},{roadSha256:'c'.repeat(64)},{nativePairSha256:'d'.repeat(64)},
+    {receiptSha256:'e'.repeat(64)}]){
+    const other={...claim,...delta};
+    assert.throws(()=>check([other],[row],bytes,hash(other)));
+  }
+  const [[x,y,z],...rest]=row.road;
+  for(const delta of [{kind:'admitted'},{turns:1},{road:rest},{road:[[x,y+1,z],...rest]},
+    {road:[...row.road,[0,0,0]]},{placementSha256:'3'.repeat(64)},{pavingSha256:'4'.repeat(64)}])
+    assert.throws(()=>check([claim],[{...row,...delta}]));
+  assert.throws(()=>initial.recheck(bytes,{...contract,dimensions:[2,4,6]},pin),/footprint/);
+  assert.throws(()=>initial.recheck(bytes,{...contract,setbacks:0},pin),/contract/);
+});
+
+test('self recheck keeps revision fences, claim identity, unresolved holds and later endpoint conflicts',()=>{
+  const {row,bytes,contract,claim,observe,pin}=finance();
+  const original=observe(),prior=original.recheck(bytes,contract,pin);
+  const fresh=(foreign,rev=2)=>observe([claim,foreign],[row],rev).recheck(bytes,contract,pin,prior);
+  const other={...claim,owner:'fixture/late',origin:[0,9,0],turns:0};
+  const late={...other,road:[prior.candidate.road.at(-1)]};
+  assert.equal(fresh(other).state,'pending-root-reservation');
+  const [x,y,z]=claim.origin;
+  assert.equal(fresh({...claim,origin:[x+1,y,z],turns:0}).state,'late-owner-overlap');
+  const conflict=fresh(late);
+  assert.equal(conflict.state,'late-owner-overlap');
+  assert.equal(conflict.conflicts[0].reason,'road-road');
+  assert.equal(fresh({...other,origin:claim.origin,turns:null}).state,'unresolved-owner-turn');
+  assert.equal(fresh({...other,origin:claim.origin,stage:'admitted'}).state,'late-owner-overlap');
+  assert.throws(()=>fresh(other,1),/without a revision/);
+  assert.throws(()=>fresh(other,0),/rolled back/);
+  const replacement={...claim,claimId:'replacement'};
+  assert.throws(()=>observe([replacement],[row],2).recheck(bytes,contract,hash(replacement),prior),/identity/);
+  assert.throws(()=>original.forSeed(row.seed).review(prior.candidate,prior),/identity/);
+});
+
+test('all seven archived finance first sites still conflict with independently admitted owners',async()=>{
+  const admitted=(await collectedRows()).filter(r=>r.kind==='admitted');
+  for(const dir of ['mountain-medium-01','mountain-medium-02','snow-medium-01','snow-medium-02-c',
+    'snow-small-02-b','temperate-medium-01','temperate-medium-02']){
+    const {row,bytes,contract,claim,observe,pin}=finance(dir);
+    const report=observe([claim],[row,...admitted]).recheck(bytes,contract,pin);
+    assert.equal(report.state,'owner-overlap',dir);
+    assert(report.conflicts.some(c=>c.owner!==claim.owner&&c.reason==='plot-plot'),dir);
+  }
 });

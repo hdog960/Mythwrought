@@ -1,0 +1,225 @@
+// Detached nominations only. All actual work goes through the existing native receiver.
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {settlementBiomeAt,settlementRegionContains,readSettlementPlotBearing} from '../../src/civilization/site-discovery.mjs';
+import {orientFoundationContact} from '../../src/civilization/settlement-foundation-centers.mjs';
+import {openVillagePlacementStage,villagePlacementStageScope} from '../../src/civilization/placement-stage.mjs';
+import {nativeOwnerGeometry,digest,readPinnedOwnerFile,ownerMask} from './prestige-owner-claims.mjs';
+
+export const hash=value=>digest(JSON.stringify(value));
+export const head=()=>execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+const size=(c,t)=>t%2?[c.dimensions[2],c.dimensions[0]]:[c.dimensions[0],c.dimensions[2]];
+const key=(x,z)=>x+','+z;
+const fitsBiome=(contract,biome)=>contract.canonicalId.split(':')[2]===biome&&
+  contract.surfaceKinds.some(b=>(b==='enchanted'?'enchanted-forest':b)===biome);
+export function bufferedBiome(seed,biome,x,z,w,d){
+  const a=Math.ceil(w/5),b=Math.ceil(d/5);
+  for(let u=x-a;u<x+w+a;u++)for(let v=z-b;v<z+d+b;v++)
+    if(settlementBiomeAt(u,v,seed)!==biome)return false;
+  return true;
+}
+
+// Keep the queue observation, reviewed Git sites and tentative local proposals
+// separate. Local evidence must never become a reservation or a queue revision.
+export function lotOwners(seed,observed,committed,proposals=[]){
+  ownerMask(seed,{owners:observed,queueRevision:observed.stamp.queueRevision});
+  const known=structuredClone([...committed,...proposals].filter(r=>r.seed===seed)).map(row=>{
+    assert([0,1,2,3].includes(row.turns)&&row.road?.length,'Unresolved local evidence');
+    const [x,,z]=row.origin,[w,d]=size(row,row.turns);
+    return {row,x,z,w,d,road:new Set(row.road.map(([a,,b])=>key(a,b)))};
+  });
+  const hits=(r,a,b)=>a>=r.x&&a<r.x+r.w&&b>=r.z&&b<r.z+r.d||r.road.has(key(a,b));
+  const occupied=(x,z)=>observed.occupied(x,z)||known.some(r=>hits(r,x,z));
+  function review(candidate,prior){
+    const observation=observed.review(candidate,prior);
+    const [x,,z]=candidate.origin,[w,d]=size(candidate,candidate.turns);
+    const blockers=known.filter(r=>(x<r.x+r.w&&x+w>r.x&&z<r.z+r.d&&z+d>r.z)||
+      r.row.road.some(([a,,b])=>x<=a&&a<x+w&&z<=b&&b<z+d)||
+      candidate.road.some(([a,,b])=>hits(r,a,b))).map(({row})=>({owner:row.owner,version:row.version,
+        origin:row.origin,pairSha256:row.pairSha256}));
+    return {observation,blockers,clear:!blockers.length&&observation.state==='pending-root-reservation',
+      grantsPlacementAuthority:false};
+  }
+  return {seed,stamp:observed.stamp,occupied,review};
+}
+
+// Sparse real bearing only ranks windows. A missing sample can be a canopy.
+// Every actual shift, full foundation, brush, approach and paver is checked again.
+export function nominateFreshLot(world,site,contract,owners,{reach=120,step=5,deadline=Infinity,hill=false}={}){
+  const {seed}=world, [cx,,cz]=site.center, region=site.id.split(':').slice(-2).map(Number);
+  assert.equal(site.id,'civ:surface-v1:'+seed+':'+region.join(':'));
+  assert.equal(owners.seed,seed);
+  assert(fitsBiome(contract,site.biome)&&site.waterSamples===0);
+  assert(Number.isSafeInteger(step)&&step>=1&&step<=8&&Number.isSafeInteger(reach)&&reach>=32&&reach<=192);
+  const n=Math.floor(reach/step),grid=new Map();
+  const column=(x,z)=>{
+    const k=key(x,z);
+    if(!grid.has(k)){
+      let y=null;
+      if(settlementRegionContains(...region,x,z)&&!owners.occupied(x,z)&&settlementBiomeAt(x,z,seed)===site.biome){
+        const bearing=readSettlementPlotBearing(world,x,z,site.biome);
+        y=bearing?.water?null:bearing?.topY;
+      }
+      grid.set(k,y);
+    }
+    return grid.get(k);
+  };
+  const choices=[];
+  for(const turns of contract.orientations){
+    const [w,d]=size(contract,turns),margin=contract.setbacks;
+    const [width,,depth]=contract.dimensions;
+    const doors=contract.entrances.filter(e=>e.road).map(({at:[a,y,b],facing})=>{
+      const [u,v]=orientFoundationContact(a,b,width,depth,turns);
+      const i=['north','east','south','west'].indexOf(facing);
+      assert(i>=0);
+      const [dx,dz]=[[0,-1],[1,0],[0,1],[-1,0]][(i+turns)%4];
+      return {u,v,y,dx,dz};
+    });
+    assert(doors.length);
+    for(let i=-n;i<=n;i++)for(let j=-n;j<=n;j++){
+      if(performance.now()>=deadline)return null;
+      const x=cx+i*step,z=cz+j*step;
+      let count=0,missing=0,sum=0,squares=0,low=Infinity,high=-Infinity,bad=false;
+      scan:for(let u=0;u<w;u+=step)for(let v=0;v<d;v+=step){
+        const y=column(x+u,z+v);
+        if(y===null||(!hill&&y===undefined)){bad=true;break scan;}
+        if(y===undefined){missing++;continue;}
+        low=Math.min(low,y);high=Math.max(high,y);
+        if(high-low>(hill?15:contract.maxSurfaceRise)){bad=true;break scan;}
+        sum+=y;squares+=y*y;count++;
+      }
+      if(bad||!count||missing>(missing+count)*.2)continue;
+      const mean=sum/count;
+      // The receiver can shift a short distance. Prefer room to do so, then
+      // enforce the full 20% buffer again at the actual staged origin.
+      const nearEdge=[x-Math.ceil(w/5)-10,x+w+Math.ceil(w/5)+9].some(a=>
+        [z-Math.ceil(d/5)-10,z+d+Math.ceil(d/5)+9].some(b=>settlementBiomeAt(a,b,seed)!==site.biome));
+      const score=squares/count-mean*mean+missing*35/count+(high-low)*.25+Math.hypot(i,j)*.002+(nearEdge?10:0);
+      choices.push({x,z,w,d,turns,margin,doors,score,mean,low,high,missing});
+    }
+  }
+  choices.sort((a,b)=>a.score-b.score);
+  let best;
+  next:for(const c of choices){
+    if(performance.now()>=deadline)break;
+    if(best&&c.score>=best.score)break;
+    const {x,z,w,d,turns,doors,mean,margin,low,high,missing}=c;
+    if(!bufferedBiome(seed,site.biome,x,z,w,d))continue;
+    for(let u=x-margin;u<x+w+margin;u++)for(let v=z-margin;v<z+d+margin;v++)
+      if(!settlementRegionContains(...region,u,v)||owners.occupied(u,v))continue next;
+    // A natural merchant lot needs a complete dry rectangle. Stop on the first
+    // hole and reuse cached columns across overlapping windows and turns.
+    if(!hill){
+      let floor=low,ceiling=high;
+      for(let u=x-margin;u<x+w+margin;u++)for(let v=z-margin;v<z+d+margin;v++){
+        if(performance.now()>=deadline)break next;
+        const y=column(u,v);
+        if(!Number.isSafeInteger(y))continue next;
+        floor=Math.min(floor,y);ceiling=Math.max(ceiling,y);
+        if(ceiling-floor>contract.maxFoundationDepth)continue next;
+      }
+    }
+    let score=c.score;
+    const road=[];
+    for(const door of doors){
+      let last=mean+door.y;
+      for(let k=1;k<=6;k++){
+        const a=x+door.u+k*door.dx,b=z+door.v+k*door.dz,y=column(a,b);
+        if(y===null||(!hill&&y===undefined))continue next;
+        road.push([a,y??0,b]);
+        score+=y===undefined?1:Math.max(0,Math.abs(last-y)-1);
+        last=y??last;
+      }
+    }
+    // An unresolved turn can block a parcel even when it has no exact mask.
+    if(!owners.review({owner:contract.canonicalId,version:contract.sourceVersion,seed,site:site.id,
+      origin:[x,Math.round(mean)+1,z],turns,dimensions:contract.dimensions,road}).clear)continue;
+    if(!best||score<best.score)best={center:[x+Math.floor(w/2),z+Math.floor(d/2)],turns,
+      score,low,high,missing,samples:grid.size,eligibleWindows:choices.length};
+  }
+  return best??null;
+}
+
+export function verifySource(row){
+  const read=(path,pin)=>{
+    assert(/^docs\/developer-checkpoints\/evidence\/[\w./-]+\.json$/.test(path)&&!path.includes('..'));
+    const bytes=execFileSync('git',['cat-file','blob','HEAD:'+path],{maxBuffer:16*1024*1024});
+    assert.equal(digest(bytes),pin);
+    return JSON.parse(bytes);
+  };
+  const job=read(row.receipt,row.receiptSha256);
+  const contract=readPinnedOwnerFile(row.contractPath,row.contractSha256);
+  assert.equal(digest(readFileSync(row.geometry)),row.version);
+  const report=read(row.receipt.replace(/job-ready-receipt.json$/,'native-report.json'),
+    job.nativeReportSha256??job.nativeSha256??job.pins?.native);
+  assert((job.verifiedFunctional===true||job.installedFunctional===true)&&job.admitted===false&&job.ordinarySitesVerified===1);
+  assert.deepEqual([job.id??job.canonicalId,job.version,job.nativePairSha256??job.pins?.pair,job.placementContractSha256??job.contract],
+    [row.id,row.version,row.firstPairSha256,row.contractSha256]);
+  assert.equal(hash(contract),row.contractSha256);
+  const first=boundGeometry(read(row.firstPair,row.firstPairSha256),report,contract);
+  assert.deepEqual([first.owner,first.version,first.site,first.seed,first.origin,first.dimensions],
+    [row.id,row.version,job.scope.site,job.scope.seed,job.origin,row.dimensions]);
+  assert.deepEqual([first.site,first.origin],[row.blockedSite,row.blockedOrigin]);
+  if(job.turns!==undefined)assert.equal(first.turns,job.turns);
+  return {first,contract};
+}
+
+function boundGeometry(pair,report,contract){
+  assert(report.saveUnchanged===true&&report.productionQualified===false&&report.results.length===1);
+  const [result]=report.results,a=result.accepted;
+  assert.equal(result.state,'native-placement');
+  const g=nativeOwnerGeometry(pair,contract,a.institutionRoad?.course);
+  const approach=a.publicApproachCourse;
+  assert.deepEqual(approach.scope,villagePlacementStageScope(pair.placement));
+  assert.deepEqual(approach.plot,{canonicalId:g.owner,sourceVersion:g.version,origin:g.origin,turns:g.turns});
+  assert.deepEqual([g.seed,g.site,g.origin,g.turns,g.placementSha256,g.pavingSha256],
+    [report.seed,report.site.id,a.origin,a.turns,a.stageSha256,a.pavedStageSha256]);
+  assert.deepEqual([result.canonicalId,result.sourceVersion,approach.contractSha256,
+    approach.placementSha256,approach.companionPavingSha256],
+    [g.owner,g.version,hash(contract),g.placementSha256,g.pavingSha256]);
+  return g;
+}
+
+export function verifyReplacement({pair,report,contract,first,owners,elapsedMs,before}){
+  assert(Number.isFinite(elapsedMs)&&elapsedMs>0&&elapsedMs<=90000,'Lot deadline exceeded');
+  const g=boundGeometry(pair,report,contract);
+  assert.equal(report.site.classification,'village');
+  assert.equal(report.site.waterSamples,0);
+  assert.notEqual(g.seed,first.seed,'Original seed');
+  assert.deepEqual(report.ownerObservation,owners.stamp,'Inconsistent snapshot pins');
+  assert.deepEqual([g.owner,g.version,g.dimensions],[first.owner,first.version,first.dimensions]);
+  const {stage}=openVillagePlacementStage(pair.placement,villagePlacementStageScope(pair.placement));
+  assert.deepEqual(stage.before,before,'Different starting save');
+  const [w,d]=size(g,g.turns);
+  assert(fitsBiome(contract,report.site.biome)&&
+    bufferedBiome(g.seed,report.site.biome,g.origin[0],g.origin[2],w,d),'Biome buffer');
+  const review=owners.review(g);
+  assert(review.clear,'Conflicting or unresolved owner');
+  assert.deepEqual(review.observation,report.results[0].accepted.ownerReview,'Changed owner evidence');
+  return {candidate:g,review,elapsedMs,grantsPlacementAuthority:false};
+}
+
+// Order only real dry primary villages. Never retry a failed source/region in this pass.
+export function orderFreshSites(sites,first,skip=[]){
+  const seen=new Set(skip);
+  const score=s=>2*(25-s.bearingSamples)+s.maxY-s.minY+s.surfaceMaterials.length*.3;
+  return sites.filter(({site,seed})=>{
+    if(!site||seed===first.seed||site.classification!=='village'||site.waterSamples!==0||
+      site.biome!==first.owner.split(':')[2]||seen.has(site.id))return false;
+    seen.add(site.id);
+    return true;
+  }).sort((a,b)=>score(a.site)-score(b.site));
+}
+
+export function checkHillLog(log,accepted){
+  if(!accepted.institutionRoad)return null;
+  const picks=log.split('\n').filter(line=>line.startsWith('{"institutionHillHeightPick":'))
+    .map(line=>JSON.parse(line).institutionHillHeightPick)
+    .filter(({pose})=>pose.turns===accepted.turns&&hash(pose.origin)===hash(accepted.origin));
+  const grade=picks.at(-1)?.selection;
+  assert(grade&&grade.baseY===accepted.origin[1]&&grade.padY===grade.baseY-1&&
+    Number.isInteger(grade.maxCut)&&grade.maxCut>=0&&grade.maxCut<=5&&
+    Number.isInteger(grade.maxFill)&&grade.maxFill>=0&&grade.maxFill<=10,'Missing or unsafe hill pick');
+  return grade;
+}
