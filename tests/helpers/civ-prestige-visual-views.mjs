@@ -2,7 +2,7 @@
 // visualFrameHandoff unchanged; views only split WHERE the camera stands, never WHICH owners count.
 import {physicalRegionAt,runtimeMeshKey} from '../../src/world-height.mjs';
 import {planHeightStream} from '../../src/world-height-stream.mjs';
-import {chunkWindow,collides} from '../../src/voxel.mjs';
+import {chunkWindow,collides,raycast} from '../../src/voxel.mjs';
 import {sectionWindow,sectionChunkRadius} from '../../src/depth.mjs';
 import {forwardVector} from '../../src/camera.mjs';
 import {veilreachProductionVP} from '../../src/veilreach/native-volume-appearance.mjs';
@@ -84,8 +84,8 @@ function groundedSeat(world,x,z,yMin,yMax){
  * column, so a view can leave part of the source offscreen for another view. Greedy cover keeps only predictions with
  * no visible ineligible owner. Returns the planned views and any owners no candidate could cover.
  */
-export function planSourceRelativeViews(world,rows,{maxViews=MAX_VIEWS,aspect=16/9,distances=[4,8,12,18,26],bearings=16,band=[-10,14],coverageMode="strict",seatFilter=()=>true}={}){
- const owners=sourceOwnerKeys(rows),lo=[0,1,2].map(i=>Math.min(...rows.map(r=>r.at[i]))),hi=[0,1,2].map(i=>Math.max(...rows.map(r=>r.at[i]))+1);
+export function planSourceRelativeViews(world,rows,{maxViews=MAX_VIEWS,aspect=16/9,distances=[4,8,12,18,26],bearings=16,band=[-10,14],coverageMode="strict",seatFilter=()=>true,maxCountablePerView=Infinity,requireSourceSight=true}={}){
+ const sourceCells=new Set(rows.map(r=>r.at.join())),owners=sourceOwnerKeys(rows),lo=[0,1,2].map(i=>Math.min(...rows.map(r=>r.at[i]))),hi=[0,1,2].map(i=>Math.max(...rows.map(r=>r.at[i]))+1);
  const centroid=list=>[0,1,2].map(i=>list.reduce((n,r)=>n+r.at[i]+.5,0)/list.length);
  const columns=new Map();for(const r of rows){const k=Math.floor(r.at[0]/16)+','+Math.floor(r.at[2]/16);columns.set(k,[...(columns.get(k)??[]),r]);}
  const targets=[['source',centroid(rows)],...[...columns].sort().map(([k,list])=>['column:'+k,centroid(list)])];
@@ -94,8 +94,8 @@ export function planSourceRelativeViews(world,rows,{maxViews=MAX_VIEWS,aspect=16
   const a=2*Math.PI*b/bearings,x=Math.floor(center[0]+Math.sin(a)*(radius+d)),z=Math.floor(center[1]+Math.cos(a)*(radius+d));
   const seat=groundedSeat(world,x,z,lo[1]+band[0],lo[1]+band[1]);
   if(!seat||!seatFilter(seat)||seen.has(seat.join()))continue;seen.add(seat.join());
-  for(const [name,target] of targets){const p=predictStockView(world,rows,{seat,target,aspect});
-   const countable=p.visible.filter(k=>!p.ineligible.includes(k));if(countable.length&&(coverageMode==='complete-union'||!p.ineligible.length))candidates.push({label:name+'@'+seat.join(','),...p,countable});}
+  for(const [name,target] of targets){if(requireSourceSight){const {camera}=stockCamera(seat,target,aspect),direction=target.map((v,i)=>v-camera.eye[i]),hit=raycast(world,camera.eye,direction,Math.hypot(...direction));if(!hit||!sourceCells.has(hit.hit.join()))continue;}const p=predictStockView(world,rows,{seat,target,aspect});
+   const countable=p.visible.filter(k=>!p.ineligible.includes(k));if(countable.length&&countable.length<=maxCountablePerView&&(coverageMode==='complete-union'||!p.ineligible.length))candidates.push({label:name+'@'+seat.join(','),...p,countable});}
  }
  const views=[],covered=new Set();
  while(views.length<maxViews){
@@ -134,6 +134,9 @@ export async function capturePrestigeVisualViews(page,{rows,views,reviewImage,sc
  }
  return {occupancy,captured,...qualifyVisualViews(rows,captured,{maxViews})};
 }
+
+
+
 
 
 

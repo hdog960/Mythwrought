@@ -54,7 +54,7 @@ const archivedBuild = key => {
         wares: 'fdb525e3748117091faedada19379df878f06832afc8ee6691abc3a762f6eb6e', commerce: '274285d48e1b8673b6dc245c7e44936f78e2fcd7db751d8f640de4c0585f09c8' };
     case 'slatecrust':
       return { runner: '00924e5aca36f6da8c25c80c55d5bfa355a2619339b76490fd29e094371faaca',
-        registry: '7d0981f2c5f7f38bc1f9a6f5faf74707b3c9369138d050f7c774240db4d7c32d' };
+        registry: '7d0981f2c5f7f38bc1f9a6f5faf74707b3c9369138d050f7c774240db4d7c32d', wares: '1f7f3ddf430595b3d8604e6452716e68108fe6c1d799622c355446f44e6ac325', commerce: '274285d48e1b8673b6dc245c7e44936f78e2fcd7db751d8f640de4c0585f09c8' };
     case 'frostmill':
       return { runner: originalRunner, registry: 'ddf2733ba46d7672b10930eb0b599999b03baf87fcf98837bc5a3056d96772f6' };
     case 'honeygrain': case 'mossgrain':
@@ -415,4 +415,6 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
     screenshots: Object.fromEntries(pictures.map(name => [name, read(name)])) });
   console.log(JSON.stringify(receipt, null, 2));
 }
+
+
 

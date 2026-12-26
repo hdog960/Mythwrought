@@ -912,8 +912,9 @@ for (const canonicalId of ids) {
   const expandedInn = hearth && blueprint.category === 'inn' && requestedTurn === 0 &&
     hearth.staticPlacements.filter(cell => /^pack[14]:/.test(cell.asset)).length > MANUAL14_MAX_CELLS;
   // An exact reviewed butcher that outgrows the ordinary owner uses the same fenced pages.
-  const expandedShop = generalStoreSources.includes(generalSource) && generalSource.category === 'butcher' &&
-    requestedTurn === 0 && tradeManualCells.length > MANUAL14_MAX_CELLS;
+  const expandedShop = requestedTurn === 0 && tradeManualCells.length > MANUAL14_MAX_CELLS &&
+    ((generalStoreSources.includes(generalSource) && generalSource.category === 'butcher') ||
+     (villageBakeries.includes(generalSource) && generalSource.manual14Rows === tradeManualCells.length));
   const tradeLimit = expandedBank || expandedShop ? MANUAL14_EXPANDED_MAX_ROWS : MANUAL14_MAX_CELLS;
   if (tradeManualCells.length > tradeLimit) {
     results.push({ canonicalId, sourceVersion, ...producer, role, state: 'intrinsic-construction-limit',
@@ -1648,6 +1649,7 @@ await writeFile(output, JSON.stringify({ ...(owners&&{ownerObservation:owners.st
   ...(archivedSource && { sourcePlacementStage: { scope: archivedSource.scope, archiveSha256: archivedSource.sha256, slot: 'before' } }),
   saveUnchanged: true, productionQualified: false,
   milliseconds: Math.round(performance.now() - began) }, null, 2) + '\n', { flag: 'wx' });
+
 
 
 
