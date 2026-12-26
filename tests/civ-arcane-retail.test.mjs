@@ -101,7 +101,7 @@ test('all arcane shop routes preserve their fixtures and clear every declared en
     }
     const apparatus = source.arcaneFixtures?.filter(f => f.asset === 'pack5:089') ?? [];
     const expected = {
-      whitecap:['iron-tripod-cauldron'], thistleford:['iron-tripod-cauldron'],
+      duskbrook:['alchemists-spiral-stand'], whitecap:['iron-tripod-cauldron'], thistleford:['iron-tripod-cauldron'],
       ironpine:['iron-tripod-cauldron'], wintervale:['iron-tripod-cauldron'],
       'moonmoss-alchemy':['iron-tripod-cauldron'], highrock:['iron-tripod-cauldron'], frostglass:['alchemists-spiral-stand'],
     };

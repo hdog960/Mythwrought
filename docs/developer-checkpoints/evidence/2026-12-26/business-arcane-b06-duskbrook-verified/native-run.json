@@ -1,0 +1,38 @@
+{
+  "key": "duskbrook",
+  "index": 3,
+  "archive": "../six-data/dusk.json",
+  "site": "civ:surface-v1:27193:-58:45",
+  "source": {
+    "canonicalId": "r2:potion-shop:enchanted-forest:large:03",
+    "sourceVersion": "a740aa37b57e709c34194728130f6d2c15d9f9e599b803d358e692b2f82344d1",
+    "placementContractSha256": "60549beb64529c9b6d4d11acd9643d4a26e21b1b74f3ff345f0faec6f88f45ad"
+  },
+  "bankSha256": "ba4843add7eb097ca35e1c062d1f34e8d75927ff53449cbf649b810e683f91a7",
+  "auditSha256": "b77fe7be7af5884b60b07495662feb0a9e3a032a5b1582e4cb4176f3e82d9182",
+  "node": "v24.22.3",
+  "cli": [
+    "tools/civilization/audit-original-city-service-terrain.mjs",
+    "/workspace/builder",
+    "/workspace/six-data/native/d7/native-report.json",
+    "27193",
+    "mythwrought-world-ascension-v120",
+    "-58,45",
+    "r2:potion-shop:enchanted-forest:large:03",
+    "--turn=0",
+    "--terrain-reach=32",
+    "--terrain-center=-43925,35054",
+    "--village-general-store-bank=/workspace/six-data/native/d7/bank.json",
+    "--capture-public-approach-course",
+    "--geometry-directory=/workspace/six-data/pinned",
+    "--queue-revision=0",
+    "--owner-snapshot=/workspace/six-data/snapshot.json",
+    "--owner-sha256=74eb752177645ed55b46f5dd2e02e0ede56c5581fa9bc5d5098591d4ac296c32",
+    "--owner-pairs=/workspace/six-data/collected.json",
+    "--owner-pairs-sha256=9be3fc504ff457b9b7516d8f511b98c9eea5e64665c840ca26ddcb5b3d8cb19a"
+  ],
+  "timeoutMs": 90000,
+  "elapsedMs": 31067,
+  "exitCode": 0,
+  "signal": null
+}

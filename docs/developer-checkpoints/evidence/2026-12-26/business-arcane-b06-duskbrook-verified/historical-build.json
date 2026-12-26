@@ -1,0 +1,27 @@
+{
+  "base": "fd9ceccdd1dfa055193fb01d3566aff94cd22bd3",
+  "afterPatchTree": "5f65c1595fd736bfb82dc656c2c9f935ab2e50dd",
+  "patchSha256": "ed5029e90c9c50a14178a101b967d33ba2b6ac3668f2103d5003bd20f824c104",
+  "files": [
+    "nonblock-stage-assets.json",
+    "src/civilization/original-arcane-retail.mjs",
+    "tests/civ-arcane-retail.test.mjs",
+    "tests/civ-reviewed-paired-general-store.test.mjs"
+  ],
+  "proofBase": "fd9ceccdd1dfa055193fb01d3566aff94cd22bd3",
+  "nativeBase": "fd9ceccdd1dfa055193fb01d3566aff94cd22bd3",
+  "beforePrivateStageTree": "5f65c1595fd736bfb82dc656c2c9f935ab2e50dd",
+  "privateDecisionSha256": "a3a9c5f78f301d5840a9a981d587323d62ffda6a26cfb1413c881c25852c1899",
+  "proofManifestSha256": "78a21e703473dad98da8ed9df70188b3e9aabbc06edd0a52b2fed8b249ddb0c3",
+  "privateStageChanges": [
+    "./assets/civilization/ordinary-desert-production/catalog-pins.mjs",
+    "./assets/civilization/ordinary-desert-production/catalog.json.gz",
+    "./assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+    "./assets/civilization/ordinary-desert-production/services/a740aa37b57e709c34194728130f6d2c15d9f9e599b803d358e692b2f82344d1.json.gz",
+    "./sw-m5.js"
+  ],
+  "productionCacheSha256": "ae50dd57bd84e78a525b3b64d519bca7e524000370f85dd29223da42641d7e3e",
+  "nativeAuditSha256": "b77fe7be7af5884b60b07495662feb0a9e3a032a5b1582e4cb4176f3e82d9182",
+  "runnerSha256": "b8a758b997c9371b372735b8ed825f2e714dee6fe09351ae413be02ab033f067",
+  "custodySha256": "8bd10620329989962117dcb459a355b230b105ddbdbad72e6a08341c424321c8"
+}
