@@ -33,7 +33,7 @@ const storageCounts={'sunveil-exchange':4,'sunveil-exchange-medium':4,'highcrag-
 export const storageStands=(source,bp)=>storageRoles[source.key]?bp.voxels.filter(v=>Object.hasOwn(stands,v.material)&&storageRoles[source.key].includes(v.role)):[];
 async function verifyStoreSites({source,sites,artifacts,readArtifact}){
  const read=async k=>{assert.match(k??'',pin);const b=await readArtifact(k);assert(b&&sha(b)===k,'wrong merchant evidence '+k);return Buffer.from(b);},open=async k=>JSON.parse(await read(k));
- const bp=await open(source.sourceVersion),prepared=await prepareReviewedGeneralStore(bp,source.sourceVersion);assert(prepared);const role=prepared.role,result=[];
+ const bp=await open(source.payloadSha256??source.sourceVersion),prepared=await prepareReviewedGeneralStore(bp,source.sourceVersion);assert(prepared);const role=prepared.role,result=[];
  for(const site of sites){
   const {scope:s,evidence:e}=site,a=artifacts.find(x=>x.site===s.site);assert(a);assert.deepEqual([s.classification,s.biome,s.turns,s.placementAuthority,s.servicePath],['village',source.biome,0,'ordinary','ordinary']);
   const native=await open(e.bearing.artifactSha256),n=native.results.find(x=>x.canonicalId===source.canonicalId);assert.equal(e.road.artifactSha256,e.bearing.artifactSha256);assert(native.saveUnchanged&&n.state==='native-placement'&&n.accepted.interiors.publicCourse.forward.ok&&n.accepted.interiors.publicCourse.reverse.ok);assert.deepEqual([native.site.id,native.seed,native.generator,n.sourceVersion,n.accepted.origin,n.accepted.turns,n.accepted.stageSha256,n.accepted.pavedStageSha256],[s.site,s.seed,s.generator,source.sourceVersion,s.origin,s.turns,s.placementSha256,s.pavingSha256]);

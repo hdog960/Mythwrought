@@ -81,6 +81,14 @@ export const villageButcherWares = Object.freeze([['r2:butcher:desert:small:02',
 ].map(([canonicalId, key]) => Object.freeze({ canonicalId, policy: 'adventure:ad6:' + key + '-workday-v1', item: saltedProvisions,
   capacity: 8 })));
 
+// Butchers with double doors open through the reviewed shop receiver. Same Salted Provisions, terms and finite supply as the
+// small butchers above, each under its own merchant id and policy.
+export const reviewedButcherWares = Object.freeze([['r2:butcher:temperate:small:04', 'willowknife'],
+  ['r2:butcher:mountain:medium:01', 'basaltcut'], ['r2:butcher:snow:medium:03', 'rimebarrow'],
+  ['r2:butcher:desert:medium:03', 'saffronhook'],
+].map(([canonicalId, key]) => Object.freeze({ canonicalId, policy: 'adventure:ad6:' + key + '-workday-v1', item: saltedProvisions,
+  capacity: 8 })));
+
 // Each original shop or stall owns its workday stock. Both bookshops have travel shelves.
 export const originalShopWares = Object.freeze([
   Object.freeze({ canonicalId: 'r2:bookshop:desert:medium:04', policy: 'adventure:ad6:ochreprint-workday-v1',
@@ -109,4 +117,5 @@ export const originalShopWares = Object.freeze([
   ...reviewedSnowTailorWares,
   ...reviewedJewelerWares,
   ...villageButcherWares,
+  ...reviewedButcherWares,
 ]);

@@ -8,7 +8,7 @@ test('outer ordinary store dispatch uses the same exact registered source matche
 import {deliveryStockForPolicy} from '../src/age-of-discovery/commerce-settlement.mjs';import {BLOCK} from '../src/voxel.mjs';import {groundCell} from '../src/block-packs/pack-2/ground.mjs';
 for(const source of generalStoreSources.filter(s=>s.paired))test(source.key+' registered paired recessed lane uses both genuine stock leaves and authentic pavers',()=>{
  const contract={canonicalId:source.canonicalId,sourceVersion:source.sourceVersion,dimensions:source.contractDimensions,entrances:source.paired.entrances,setbacks:1};
- assert.equal(reviewedGeneralStoreApproachLength(contract),{'cragberry-east-gate':15,'maplebrook-crossway':9,'dunequill-split-souk':8,sunquill:6,silkshade:7,winterthread:6}[source.key]);
+ assert.equal(reviewedGeneralStoreApproachLength(contract),{'cragberry-east-gate':15,'maplebrook-crossway':9,'dunequill-split-souk':8,sunquill:6,silkshade:7,winterthread:6,willowknife:7,basaltcut:5,rimebarrow:5,saffronhook:8}[source.key]);
  assert.equal(reviewedGeneralStoreApproachLength({...contract,sourceVersion:'0'.repeat(64)}),5);
  assert.equal(reviewedGeneralStoreApproachLength({...contract,entrances:[{...contract.entrances[0],facing:'south'},contract.entrances[1]]}),5);
  assert.deepEqual(deliveryStockForPolicy(source.stockPolicyRevision),{canonicalId:source.canonicalId,itemId:source.itemId,capacity:8,...((source.dailyTopUp??!source.finiteDelivery)&&{dailyTopUp:true})});

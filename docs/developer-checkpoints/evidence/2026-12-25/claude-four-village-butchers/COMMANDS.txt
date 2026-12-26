@@ -1,0 +1,19 @@
+TREE = c164b1291 (or newer) plus village-butchers-2-patch.txt. BUILDER = frozen Builder adcdef7351e4c18a0129c50624cad4f7889e828b.
+
+Check all four jobs again from this folder only (writes nothing):
+  node tools/verify-jobs.mjs TREE
+  It calls verifyReviewedGeneralStoreJob from tools/civilization/reviewed-general-store.mjs, checks every pin in each receipt, and
+  confirms that a ledger with one changed price is refused. Output from my run: verify-result.jsonl
+
+How they were made, all with repository tools:
+  Survey   node tools/civilization/audit-original-city-service-terrain.mjs BUILDER OUT.json SEED mythwrought-world-ascension-v120 RX,RZ ID
+             --village-general-store-bank=BANK.json --terrain-reach=112 --turn=0 --capture-public-approach-course
+  Build    node tools/civilization/prepare-general-store-candidate.mjs BUILDER NEW_DIR NATIVE_REPORT... in a detached copy, one build for
+             all four, seal 265c4e1590b82dd2aa065dfe6c5031522d42251aaebcc0fdc6c59e0209d7ba05
+  Job      node tests/civ-reviewed-general-store-browser.mjs SEAL PAIR NATIVE_REPORT NEW_DIR (unchanged; copy in each folder)
+             Linux Chrome, software graphics, 932x520
+
+Folder names follow the pool reader: private-manifest.json, original-source.json, site-1/native-pair.json, site-1/actual-job-report.json.
+saffronhook/original-source.json hashes to its pinned payload (e516bc17...), because that original's version also covers compiled cells.
+rimebarrow/site-1/front-clear-view.png is an extra picture from the same build and placement, taken after the job. It is not part of the
+receipt; the runner's own front.png is partly behind a tree.
