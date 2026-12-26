@@ -1,3 +1,4 @@
+import { bankSource, readBankDoors } from './bank-source.mjs';
 import {readPreparedGeneralStore,generalStoreSources} from './original-general-store.mjs';
 import { readPreparedSunveilStructuralFloor, requiresSunveilStaging } from './sunveil-sanctuary-source-receiving.mjs';
 import {readPreparedAuthoredStageStairs, requiresAuthoredStageStairs} from './authored-stage-stair-receiving.mjs';
@@ -182,7 +183,7 @@ export function placeVillageTrade(world, { manual14, pack3, pack5, registerUpper
   }
   const doors=blueprint.openings.filter(opening=>opening.type==='entrance');
   const doorCells=[];
-  const sourceDoors=general?.doors??doors.map(({x,y,z})=>({at:[x,y,z],facing:'north',external:true}));
+  const sourceDoors=bankSource(plan)?readBankDoors(blueprint,plan):general?.doors??doors.map(({x,y,z})=>({at:[x,y,z],facing:'north',external:true}));
   for(const d of sourceDoors){
     const authoredFacing=['north','east','south','west'].indexOf(d.facing);
     requirePlacement(authoredFacing>=0,'Unknown authenticated source door facing');

@@ -1,0 +1,266 @@
+{
+  "schema": "mythwrought.ledger-clerk-job-ready.v1",
+  "id": "r2:bank:desert:small:01",
+  "version": "ddc86b978739be49dcf5afc191ef807f571944aea49b7136734ecb61cdb1dd5a",
+  "ordinarySitesVerified": 1,
+  "admitted": false,
+  "verifiedFunctional": true,
+  "cataloged": false,
+  "role": "clerk",
+  "workerId": "civ:surface-v1:27193:0:0:bank:clerk",
+  "service": "Check the bank ledger",
+  "scope": {
+    "site": "civ:surface-v1:27193:0:0",
+    "seed": 27193,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "settlement": {
+    "id": "civ:surface-v1:27193:0:0",
+    "biome": "desert",
+    "classification": "village",
+    "name": "Umberbrook"
+  },
+  "origin": [
+    452,
+    14,
+    382
+  ],
+  "turns": 0,
+  "routeStops": 27,
+  "fixtures": [
+    {
+      "at": [
+        467,
+        16,
+        396
+      ],
+      "numericId": 216,
+      "orientation": 0,
+      "variant": "ledger-service",
+      "pack5": "pack5:086"
+    },
+    {
+      "at": [
+        473,
+        16,
+        396
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        487,
+        16,
+        402
+      ],
+      "numericId": 171,
+      "orientation": 0
+    },
+    {
+      "at": [
+        471,
+        16,
+        413
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        467,
+        16,
+        387
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        467,
+        17,
+        387
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        468,
+        16,
+        387
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        468,
+        17,
+        387
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        479,
+        16,
+        398
+      ],
+      "numericId": 67,
+      "orientation": 1,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        479,
+        17,
+        398
+      ],
+      "numericId": 67,
+      "orientation": 1,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        479,
+        16,
+        399
+      ],
+      "numericId": 67,
+      "orientation": 1,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        479,
+        17,
+        399
+      ],
+      "numericId": 67,
+      "orientation": 1,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        470,
+        16,
+        406
+      ],
+      "numericId": 67,
+      "orientation": 2,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        470,
+        17,
+        406
+      ],
+      "numericId": 67,
+      "orientation": 2,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        471,
+        16,
+        406
+      ],
+      "numericId": 67,
+      "orientation": 2,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        471,
+        17,
+        406
+      ],
+      "numericId": 67,
+      "orientation": 2,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        479,
+        16,
+        409
+      ],
+      "numericId": 67,
+      "orientation": 3,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        479,
+        17,
+        409
+      ],
+      "numericId": 67,
+      "orientation": 3,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        479,
+        16,
+        410
+      ],
+      "numericId": 67,
+      "orientation": 3,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        479,
+        17,
+        410
+      ],
+      "numericId": 67,
+      "orientation": 3,
+      "pack2": true,
+      "open": true
+    }
+  ],
+  "settingsSave": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "reportSha256": "8ef791a47f6a0f71848bdb2ae16ae4c772d1a0595f43b98e22a25092093f4237",
+  "nativePairSha256": "d7218ef002506b66a45528d2b906d1384aee3d68a5d19a29ecd309b128ef0d06",
+  "nativeReportSha256": "380a065703356f41fecd2ef3792de487f89818f440c9c5787711ce0d0c3cf9ba",
+  "manifestSha256": "4ebe3cd6557de792b3e3e4d7e4ac7b01f6e614be8b3ee8b162a8f53c0dbfc7a1",
+  "runnerSha256": "034cc068aac0aa58036696e4908ec49fc7f321f0835886f6cfb60fe694ba1db6",
+  "placementContractSha256": "c78c04457d6e29cf77674ab4799b5c298919d383635f34f95cfac3ef99880dda",
+  "placementSha256": "ab06bfa185631493aeef523250b5729756dac7f9b7b13d4052fed07633bdad95",
+  "pavingSha256": "6cdcbc4592950e9e43764ddcd10ac4d4867146c9f451ef4c596149299f6b36ae",
+  "ledgerSha256": "a092e334d80ec1e23c8aaa86f6f0591254cb5e36aa85f028bebab75c1ce9d117",
+  "workdaySha256": "8e372461d4d030ad5d5d0190fe6fc43c3049db824dc3040268028f811224f75b",
+  "coldAuditSha256": "4f835e6e8b12aecf98bb72bb7542a9093685edc85022986ce21412fb7b76d3bf",
+  "screenshots": {
+    "front": "66fd053b45b664b588117db9812577abd04870cd1597a4210e26cb78c0db8baf",
+    "interior": "d2e6b3a1e551e282c3a586026aefc1c0efca0d17f14064691bbea6d7070fccb0",
+    "journal": "63cf199e992dcabc8b7c892e1742f394dfb94e541b7d452d3dcd83e3c809f980",
+    "settings-save": "082c0dcdef511641f55690e1542f377ebcfcbe92f61f953f6048c483bab427f0",
+    "cold-clerk": "79b1de75f974b1e0ba1a4486aa95f6afe83fe41b2d4f926cf6cdd4212b33c8b4"
+  }
+}

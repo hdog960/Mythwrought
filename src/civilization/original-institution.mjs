@@ -8,20 +8,21 @@ const legacyInstitutionTypes = new Set(['civic-hall', 'embassy', 'castle-palace'
 const legacyBaseMaterials = { 'base:stone': 'live:stone', 'base:wood': 'live:wood', 'base:deepstone': 'live:deepstone' };
 
 export const isOriginalInstitutionBlueprint = blueprint => blueprint.schema === originalInstitutionSchema ||
-  blueprint.schema === legacyInstitutionSchema && legacyInstitutionTypes.has(blueprint.type);
+  blueprint.schema === legacyInstitutionSchema && (legacyInstitutionTypes.has(blueprint.type) ||
+    blueprint.type === 'guildhall' && blueprint.spaces?.some(space => space.kind === 'guild-ledger'));
 
 export function originalInstitutionPlacement(blueprint, sourceVersion) {
   if (!isOriginalInstitutionBlueprint(blueprint)) throw Error('Invalid original institution schema');
   const legacy = blueprint.schema === legacyInstitutionSchema;
-  const embassy = legacy && blueprint.type === 'embassy';
+  const timberFurniture = legacy && (blueprint.type === 'embassy' || blueprint.type === 'guildhall');
   const entries = blueprint.openings.filter(row => row.kind === 'entrance');
   // The legacy schema records the direction of travel into the institution.
   if (entries.length !== 1 || entries[0].facing !== (legacy ? 'south' : 'north')) throw Error('Invalid original institution entrance');
   const dependencies = legacy ? blueprint.dependencies.filter(({ ref }) => ref.startsWith('pack4:') ||
-    embassy && ref === 'pack2:015') : blueprint.dependencies;
+    timberFurniture && ref === 'pack2:015') : blueprint.dependencies;
   const materials = dependencies.map(({ ref }) => {
     const physical = resolveManualFivePackAsset(ref);
-    if (physical.sourcePack !== 4 && !(embassy && physical.sourcePack === 2 && ref === 'pack2:015'))
+    if (physical.sourcePack !== 4 && !(timberFurniture && physical.sourcePack === 2 && ref === 'pack2:015'))
       throw Error('Invalid original institution fixture source');
     return { ref, numericId: physical.numericId, support: physical.supportPolicy,
       ...(physical.sourcePack === 2 && { pack: 2 }) };

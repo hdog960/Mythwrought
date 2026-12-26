@@ -1,3 +1,4 @@
+import { bankSource, prepareBankDoors } from './bank-source.mjs';
 import {villageLumberyards} from './original-village-lumberyards.mjs';
 import {smallForgeCandidates} from './original-blacksmith-workplace.mjs';
 import {mountainMerchantContactInScope} from './mountain-merchant-tree-projection.mjs';
@@ -510,6 +511,11 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
     }
     if(requiresAuthoredStageStairs(blueprint)){
       if(!await prepareAuthoredStageStairs(blueprint,plan.sourceVersion))throw new SettlementLayoutRefusal('Unverified authored stage stairs');
+      requireCurrent();
+    }
+    if (bankSource(plan)) {
+      if (site.classification !== 'village' || site.biome !== blueprint.biome || !await prepareBankDoors(blueprint, plan))
+        throw new SettlementLayoutRefusal('Unverified original bank');
       requireCurrent();
     }
     if(generalStoreSources.some(s=>s.canonicalId===blueprint.id)){

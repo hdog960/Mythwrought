@@ -4223,7 +4223,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       observedInstitutions.add(visit.id);
     institutionPresent=visit?.id??null;
     updateCinnabarQuest?.(visit);
-    const ordinaryLessons=ordinaryStock.flatMap(owner=>[owner.schoolLesson,owner.libraryLesson,owner.civicLesson].filter(Boolean));
+    const ordinaryLessons=ordinaryStock.flatMap(owner=>[owner.schoolLesson,owner.libraryLesson,owner.civicLesson,...(owner.ledgerLessons??[])].filter(Boolean));
     const school=stockSettlement?.schoolLesson??ordinaryLessons.find(lesson=>lesson.observe())??
       (studySource&&ordinaryLessons.includes(studySource)?studySource:null);
     if(school!==studySource){
@@ -4231,7 +4231,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       studySource=school;
       closeSchoolStudy=school?mountStockInstitutionQuest(school.connect,school.observe,
         ()=>stockSettlement?.schoolLesson===school||ordinaryStock.some(owner=>
-          owner.schoolLesson===school||owner.libraryLesson===school||owner.civicLesson===school),{
+          owner.schoolLesson===school||owner.libraryLesson===school||owner.civicLesson===school||owner.ledgerLessons?.includes(school)),{
           setUpdate(update){updateSchoolStudy=update;},
           trackingHint:school.trackingHint??'Visit the astronomy library in the south wing, then return to the classroom.',
           recordedMessage:school.recordedMessage??'Astronomy study recorded in the Adventure Journal',
@@ -9239,6 +9239,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           saveLease:villagePlayLease?.isCurrent()===true,surveying:Boolean(ordinarySurvey),
           deferred:ordinaryDeferred?.id??null,surveyStarts:ordinarySurveyStarts,
           phase:canvas.dataset.ordinaryVillagePhase});
+      },
+      ordinaryLedgerClerk(site, category) {
+        const owner = ordinaryStock.find(row => row.site === site && row.ledgerLessons);
+        const clerk = owner?.citizens.find(c => c.id === site + ':' + category + ':clerk');
+        return clerk ? { clerk: mobSession?.citizenStatus?.(clerk.id) ?? null, visit: owner.observe() } : null;
       },
       ordinaryCivicHall(site){
         const owner=ordinaryStock.find(row=>row.site===site&&row.civicLesson),clerk=owner?.citizens.find(c=>c.id===site+':civic-hall:clerk');

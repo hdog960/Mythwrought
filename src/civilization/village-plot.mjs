@@ -1,3 +1,4 @@
+import { bankApproachLength } from './bank-source.mjs';
 import {reviewedGeneralStoreApproachLength} from './original-general-store.mjs';
 import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
 import { STEP_HEIGHT } from '../physics.mjs';
@@ -63,7 +64,7 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
   const readRevision = createMobSourceRevision(world);
   let revision = readRevision();
   const gradeApproach = tradeApproach || supportApproach;
-  const sourceApproachLength=reviewedGeneralStoreApproachLength(contract,approachLength);
+  const sourceApproachLength = bankApproachLength(contract, reviewedGeneralStoreApproachLength(contract, approachLength));
   const surfaceKind = builderSurfaceKind(site.biome, contract);
   function surfaceAt(x, z) {
     if (isReserved(x, z)) return null;

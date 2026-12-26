@@ -343,7 +343,7 @@ async function attachRegisteredLibraries(ports,scope,{catalog,readCatalog,roads}
   if(world?.seed!==scope.seed||!isCurrent())return settlement;
   const {receipt:placement,paving,placementSha256,pavedStageSha256}=await inspectCombinedVillagePlacement({indexedDB:ports.indexedDB,identity:scope,isCurrent,includePaving:true});
   const plots=paving&&isCurrent()?readVillageCohortPlacements(placement.request.evidence,placement.outcome):null;
-  if(!plots?.some(plot=>/^r4:(library|schoolhouse|civic-hall):/.test(plot.canonicalId)))return settlement;
+  if(!plots?.some(plot=>/^(?:r4:(?:library|schoolhouse|civic-hall|guildhall)|r2:bank):/.test(plot.canonicalId)))return settlement;
   const intake={scope,placement,paving,placementSha256,pavedStageSha256};
   const actualCatalog=catalog??await Promise.resolve().then(readCatalog).catch(()=>null);
   const libraries=plots.some(plot=>plot.canonicalId.startsWith('r4:library:'))?
@@ -352,12 +352,16 @@ async function attachRegisteredLibraries(ports,scope,{catalog,readCatalog,roads}
     await import('./ordinary-registered-school.mjs').then(m=>m.openRegisteredSchools({...ports,isCurrent},intake,{roads,catalog:actualCatalog})).catch(()=>[]):[];
   const civic=plots.some(plot=>plot.canonicalId.startsWith('r4:civic-hall:'))&&['village','town'].includes(settlementClassForSite(scope.site))?
     await import('./original-civic-hall.mjs').then(m=>m.openPlacedVillageCivicHall({...ports,isCurrent},intake,{roads,catalog:actualCatalog})).catch(()=>null):null;
-  if(!(libraries.length||schools.length||civic)||!isCurrent())return settlement;
-  const observe=()=>[...libraries,...schools].reduce((visit,role)=>visit??role.observe(),null)??civic?.lesson.observe()??null;
-  const citizens=[...libraries.map(role=>role.citizen),...schools.flatMap(role=>role.citizens),...(civic?[civic.citizen]:[])];
-  if(!settlement)return Object.freeze({site:scope.site,citizens,isCurrent,observe,...(civic&&{civicLesson:civic.lesson}),isTradeAvailable:()=>false});
+  const clerks = plots.some(plot => /^(?:r4:guildhall|r2:bank):/.test(plot.canonicalId)) ?
+    await import('./ordinary-ledger-clerk.mjs').then(m => m.openLedgerClerks({ ...ports, isCurrent }, intake,
+      { roads, catalog: actualCatalog })).catch(() => []) : [];
+  if (!(libraries.length || schools.length || civic || clerks.length) || !isCurrent()) return settlement;
+  const ledgerLessons = Object.freeze(clerks.map(role => role.lesson));
+  const observe=()=>[...libraries,...schools,...ledgerLessons].reduce((visit,role)=>visit??role.observe(),null)??civic?.lesson.observe()??null;
+  const citizens=[...clerks.map(role=>role.citizen),...libraries.map(role=>role.citizen),...schools.flatMap(role=>role.citizens),...(civic?[civic.citizen]:[])];
+  if(!settlement)return Object.freeze({site:scope.site,citizens,isCurrent,observe,...(clerks.length && {ledgerLessons}),...(civic&&{civicLesson:civic.lesson}),isTradeAvailable:()=>false});
   const descriptors=Object.getOwnPropertyDescriptors(settlement),previous=settlement.observe;
-  return Object.freeze(Object.defineProperties({}, {...descriptors,citizens:{enumerable:true,value:Object.freeze([...settlement.citizens??[],...citizens])},observe:{enumerable:true,value:()=>previous?.()??observe()},...(civic&&{civicLesson:{enumerable:true,value:civic.lesson}})}));
+  return Object.freeze(Object.defineProperties({}, {...descriptors,citizens:{enumerable:true,value:Object.freeze([...settlement.citizens??[],...citizens])},observe:{enumerable:true,value:()=>previous?.()??observe()},...(clerks.length && {ledgerLessons:{enumerable:true,value:ledgerLessons}}),...(civic&&{civicLesson:{enumerable:true,value:civic.lesson}})}));
 }
 // An exact registered healers-house adds its healer and ward to whatever the Village already opened.
 // It never replaces a stock clinic, and a healer that cannot open never costs the Village its other roles.

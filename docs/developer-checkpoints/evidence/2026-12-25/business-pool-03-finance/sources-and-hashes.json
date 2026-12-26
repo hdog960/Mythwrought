@@ -1,0 +1,2340 @@
+{
+  "development": "c164b129146402885f78ed0dd5f2d0c346171995",
+  "patchedTree": "2a511fdd5928ae4852a53ccfbdac157dbb5463be",
+  "patchSha256": "5720ba7b4b43130398fd89cd6b914b5ad9f03dbc34971000a40b1154fcf4f0b4",
+  "alphaSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+  "admissionsGzipSha256": "bdb431403968045aaeabd4ab45e16b17b2fbcca285272b37ffc8a61929d22540",
+  "baselineApproved": 503,
+  "alphaTotal": 1515,
+  "developmentManifestSha256": "87ad285b6add3832f5d803a17c8218c0fe6b5580b2e3ee2cd02836b62d17142b",
+  "builder": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "published": false,
+  "admitted": false,
+  "lastCheckedHead": "7ffcc320252e37d67c28c8246e13ca1b2717704e",
+  "latest": {
+    "development": "7ffcc320252e37d67c28c8246e13ca1b2717704e",
+    "patch": "Finance-Guilds-7ffcc320.patch",
+    "patchSha256": "e9d1ed4ace4a69b6b2c6d4440bc55b329accd885adc5815142797edee847bcb6",
+    "manifestSha256": "cca18397f4b2a7625b821f4511e7ce9320de4b108219cc08fca6482558e1143f",
+    "admissionsGzipSha256": "b43ecb73ac96e522f68393afd52ef1e047e9df84108148962bcb8693a8117ac4",
+    "approvedCount": 504
+  },
+  "oneSiteVerified": 19,
+  "ready": [
+    {
+      "id": "r2:bank:desert:small:01",
+      "sourceVersion": "ddc86b978739be49dcf5afc191ef807f571944aea49b7136734ecb61cdb1dd5a",
+      "classification": "village",
+      "site": "civ:surface-v1:27193:0:0",
+      "origin": [
+        452,
+        14,
+        382
+      ],
+      "turns": 0,
+      "nativeReportSha256": "380a065703356f41fecd2ef3792de487f89818f440c9c5787711ce0d0c3cf9ba",
+      "nativePairSha256": "d7218ef002506b66a45528d2b906d1384aee3d68a5d19a29ecd309b128ef0d06",
+      "verifiedFunctional": true,
+      "folder": "ready/bank-desert",
+      "builderSource": {
+        "path": "src/building-pool/builder-4/session07-commerce.mjs",
+        "blob": "8f89da8d6885f6d79726d612cdd43c0435194d78"
+      },
+      "privateStage": "stage2",
+      "physicalFixtures": [
+        {
+          "ref": "pack5:086",
+          "variant": "ledger-service",
+          "role": "public-hall",
+          "at": [
+            467,
+            16,
+            396
+          ]
+        },
+        {
+          "ref": "pack4:058",
+          "variant": null,
+          "role": "administrative-office",
+          "at": [
+            487,
+            16,
+            402
+          ]
+        },
+        {
+          "ref": "pack4:057",
+          "variant": null,
+          "role": "vault",
+          "at": [
+            471,
+            16,
+            413
+          ]
+        }
+      ],
+      "arrival": [
+        467,
+        16,
+        397
+      ],
+      "destination": [
+        487,
+        16,
+        403
+      ],
+      "routePoints": 27,
+      "outboundTicks": 854,
+      "returnTicks": 854,
+      "name": "Umberbrook",
+      "title": "Duneledger Offset Treasury",
+      "role": "clerk",
+      "worker": "civ:surface-v1:27193:0:0:bank:clerk",
+      "appearance": "aw:root-archivist",
+      "service": "Check the bank ledger",
+      "settingsSave": "World edits verified and saved",
+      "originStopped": "ECONNREFUSED",
+      "journalActions": [
+        "adventure:quest:accept",
+        "adventure:civic:register",
+        "adventure:quest:complete"
+      ],
+      "observedPresets": [
+        "economy",
+        "economy"
+      ],
+      "elapsedMs": {
+        "mounted": 26661,
+        "warm": 44069,
+        "front": 55262,
+        "accepted": 87153,
+        "recorded": 107872,
+        "completed": 128218,
+        "saved": 131371,
+        "cold": 219298
+      },
+      "receiptSha256": "145544d71d1e5f7c298df593cad854ef9737b4ad424bed0085e05dbee6a8e157",
+      "screenshots": {
+        "front": "66fd053b45b664b588117db9812577abd04870cd1597a4210e26cb78c0db8baf",
+        "interior": "d2e6b3a1e551e282c3a586026aefc1c0efca0d17f14064691bbea6d7070fccb0",
+        "journal": "63cf199e992dcabc8b7c892e1742f394dfb94e541b7d452d3dcd83e3c809f980",
+        "settings-save": "082c0dcdef511641f55690e1542f377ebcfcbe92f61f953f6048c483bab427f0",
+        "cold-clerk": "79b1de75f974b1e0ba1a4486aa95f6afe83fe41b2d4f926cf6cdd4212b33c8b4"
+      },
+      "reportSha256": "8ef791a47f6a0f71848bdb2ae16ae4c772d1a0595f43b98e22a25092093f4237",
+      "manifestSha256": "4ebe3cd6557de792b3e3e4d7e4ac7b01f6e614be8b3ee8b162a8f53c0dbfc7a1",
+      "runnerSha256": "034cc068aac0aa58036696e4908ec49fc7f321f0835886f6cfb60fe694ba1db6",
+      "placementContractSha256": "c78c04457d6e29cf77674ab4799b5c298919d383635f34f95cfac3ef99880dda",
+      "placementSha256": "ab06bfa185631493aeef523250b5729756dac7f9b7b13d4052fed07633bdad95",
+      "pavingSha256": "6cdcbc4592950e9e43764ddcd10ac4d4867146c9f451ef4c596149299f6b36ae",
+      "ledgerSha256": "a092e334d80ec1e23c8aaa86f6f0591254cb5e36aa85f028bebab75c1ce9d117",
+      "workdaySha256": "8e372461d4d030ad5d5d0190fe6fc43c3049db824dc3040268028f811224f75b",
+      "coldAuditSha256": "4f835e6e8b12aecf98bb72bb7542a9093685edc85022986ce21412fb7b76d3bf"
+    },
+    {
+      "id": "r2:bank:mountain:small:02",
+      "sourceVersion": "eeac1c2f57b4542d734142ced9d5116c06302a3ba0fb7d43ace0ccb50ed77158",
+      "classification": "village",
+      "site": "civ:surface-v1:1417612859:-2:0",
+      "origin": [
+        -1316,
+        10,
+        482
+      ],
+      "turns": 0,
+      "nativeReportSha256": "02da629c3641bb0f1b30ae9e42a78b1bef9522968afbd95f855edf28b895b381",
+      "nativePairSha256": "65b166d0d026644850122bef404fd82704fe9c8a45b6b396728389bdc4483453",
+      "verifiedFunctional": true,
+      "folder": "ready/bank-mountain",
+      "builderSource": {
+        "path": "src/building-pool/builder-3/session03-commerce.mjs",
+        "blob": "44c04dce1eb6fe150fef7ab1fe3307ed40313c95"
+      },
+      "privateStage": "stage2",
+      "physicalFixtures": [
+        {
+          "ref": "pack5:086",
+          "variant": "ledger-service",
+          "role": "public-hall",
+          "at": [
+            -1300,
+            12,
+            493
+          ]
+        },
+        {
+          "ref": "pack5:086",
+          "variant": "ledger-service",
+          "role": "administrative-office",
+          "at": [
+            -1282,
+            12,
+            499
+          ]
+        },
+        {
+          "ref": "pack4:057",
+          "variant": null,
+          "role": "vault",
+          "at": [
+            -1294,
+            12,
+            510
+          ]
+        }
+      ],
+      "arrival": [
+        -1300,
+        12,
+        494
+      ],
+      "destination": [
+        -1282,
+        12,
+        500
+      ],
+      "routePoints": 25,
+      "outboundTicks": 786,
+      "returnTicks": 786,
+      "name": "Craggrove",
+      "title": "Cragledger Triple-Chamber Treasury",
+      "role": "clerk",
+      "worker": "civ:surface-v1:1417612859:-2:0:bank:clerk",
+      "appearance": "aw:root-archivist",
+      "service": "Check the bank ledger",
+      "settingsSave": "World edits verified and saved",
+      "originStopped": "ECONNREFUSED",
+      "journalActions": [
+        "adventure:quest:accept",
+        "adventure:civic:register",
+        "adventure:quest:complete"
+      ],
+      "observedPresets": [
+        "economy",
+        "economy"
+      ],
+      "elapsedMs": {
+        "mounted": 20213,
+        "warm": 33749,
+        "front": 40036,
+        "accepted": 70261,
+        "recorded": 89589,
+        "completed": 109859,
+        "saved": 114899,
+        "cold": 204266
+      },
+      "receiptSha256": "7542b414e14f121c338727c25e9c3c36ce739bf07c62c54d4c85704d3840ff65",
+      "screenshots": {
+        "front": "86ebe1b8b50425395dc44d808435fe6efd8399f5ce91e18ebb0ca9ca0932c16e",
+        "interior": "62ba1d7dbaac426aeb101b021e122bae7237314cbf9243acde154d700000b6fa",
+        "journal": "ae8fd89361a582d740ca8c95409654f9befe463b01e74daba8a8aecca3f854b5",
+        "settings-save": "ea044ac974c3a1084a9f88ee59f26b08658073c7b9117b1b1672f9c372565d77",
+        "cold-clerk": "52130b83dc726b9e4f4bb4c425182f7d5cff888c1e76eb66ceff12f380d58c2a"
+      },
+      "reportSha256": "ffb5bc0f9e63ef70c944dcf3e035364c2130ed9643d6550d8f788c2fec79020e",
+      "manifestSha256": "4ebe3cd6557de792b3e3e4d7e4ac7b01f6e614be8b3ee8b162a8f53c0dbfc7a1",
+      "runnerSha256": "034cc068aac0aa58036696e4908ec49fc7f321f0835886f6cfb60fe694ba1db6",
+      "placementContractSha256": "90c9c29e6e9d8eabfd360227259e0576350cae1bed7e39c7c397c87b77ea41dc",
+      "placementSha256": "2679d2d55697ac97cb866537fe49fb367cea3d174cb26cadf9248aa24bc9b5a0",
+      "pavingSha256": "5102d9ae7a0d0c7873580375b72073816bb4c08d7979260c2c45554b30cce065",
+      "ledgerSha256": "d3377141e009e40314774eaf4d052748e42eb673e98ede58a1a8e27d2eeb04df",
+      "workdaySha256": "71abb4103e0148a278ab1801ca885a4df93f9041eaad0f97831a0461c779e072",
+      "coldAuditSha256": "362dfb922ce24a01a27cd93ecf241ec01277d7af281071a860475ee94d52d569"
+    },
+    {
+      "id": "r4:guildhall:desert:medium:01",
+      "sourceVersion": "29755b9ed4027418e4d3dd2d3951368a275f8c98e00dbc80ec6931d863077905",
+      "classification": "village",
+      "site": "civ:surface-v1:1775983142:-3:0",
+      "origin": [
+        -2003,
+        13,
+        449
+      ],
+      "turns": 0,
+      "nativeReportSha256": "2bc828ba5a616d801a85b755f1ea9cfc786313981c520535c5513ce0ec4dd417",
+      "nativePairSha256": "2fdada66d595f49829c4c946792a6c78bf5491b5b8d8685bb52753cec5a15bfe",
+      "verifiedFunctional": true,
+      "folder": "ready/desert-medium-01",
+      "builderSource": {
+        "path": "src/building-pool/roadmap-4a/m2-tranche.mjs",
+        "blob": "3fb675eef7ed022c986739ae6e97bed0f9d60658"
+      },
+      "privateStage": "stage3",
+      "physicalFixtures": [
+        {
+          "ref": "pack2:015",
+          "at": [
+            -1988,
+            14,
+            465
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            -1981,
+            14,
+            469
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            -1997,
+            14,
+            469
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            -1975,
+            14,
+            468
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            -1980,
+            14,
+            480
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            -1966,
+            14,
+            478
+          ]
+        }
+      ],
+      "arrival": [
+        -1986,
+        14,
+        467
+      ],
+      "destination": [
+        -1983,
+        14,
+        480
+      ],
+      "routePoints": 17,
+      "outboundTicks": 528,
+      "returnTicks": 528,
+      "name": "Sunfield",
+      "title": "desert-caravan-escrow-split",
+      "role": "clerk",
+      "worker": "civ:surface-v1:1775983142:-3:0:guildhall:clerk",
+      "appearance": "aw:root-archivist",
+      "service": "Sign the guild ledger",
+      "settingsSave": "World edits verified and saved",
+      "originStopped": "ECONNREFUSED",
+      "journalActions": [
+        "adventure:quest:accept",
+        "adventure:civic:register",
+        "adventure:quest:complete"
+      ],
+      "observedPresets": [
+        "economy",
+        "economy"
+      ],
+      "elapsedMs": {
+        "mounted": 18384,
+        "warm": 34142,
+        "front": 38580,
+        "accepted": 63385,
+        "recorded": 77926,
+        "completed": 91523,
+        "saved": 93557,
+        "cold-front": 176339,
+        "cold": 186756
+      },
+      "receiptSha256": "c1dbc64e0cec84e69467cf72f9684d305504f7cebc265a0966b1695120515b40",
+      "screenshots": {
+        "front": "ae904c8955bc788e58290bd66f774d2301db49ee4bd3de2ac6969b2a84921aa7",
+        "interior": "1f99f5375bffab8058b9fe0d9a63bba9cc614a62e16e1ccad140ff037425d08a",
+        "journal": "f4b5a2473ba05640b0c70f6326eaf64dfa6f6ad3e4f4d1fedfc0495dd7abd70a",
+        "settings-save": "97b326b65ba20eea5e961249a4542c006225ccb61a658bea676cbdc51b760590",
+        "cold-front": "a25614bc3a78f5b67dfc463421284b129c2e450bdb8a3ef6c8127f2bd187de7a",
+        "cold-clerk": "31c601b313f35d30b10ee1c35d18e07bb12908416a0427219d078367fa2b3029"
+      },
+      "reportSha256": "42efe7b4a321c44743866bffa8ce62a8af68155d136067f36272183a6fac12dc",
+      "manifestSha256": "108ce95cb2f06823d6328194164f84cc970aecf175a8a125a8bc09e4dce25adc",
+      "runnerSha256": "b3a0614e512fffb3f7564db0362161bc7c92cf7a6c263edac998b0ebec8d4988",
+      "placementContractSha256": "5cfc7016a28846ece02fa6fc526bc9c9b0fe3c3d579e3ae49639997523dff050",
+      "placementSha256": "94b4d8ccdd9af9a4b7b5a631e9f03f2e8e120acf89fdb5274f1def8d30a405ca",
+      "pavingSha256": "d67e21042281bee9e22e1d2c0c68c4ddfea6a0fe92b7c3d2d406a4a04c6abcb0",
+      "ledgerSha256": "7172fbd29882efae9cf60d1b3991eee830af38b0ac2ada090c49ea1a0c5b5b9c",
+      "workdaySha256": "3ea740a65ec705b6660ebef3998141ea4b1b6d673a6c37ac530b902a8a133b18",
+      "coldAuditSha256": "d7b0e81eee46ba8ba6de02c1bea78a05b84bb57c33e6ab8a82026ac4f2375833"
+    },
+    {
+      "id": "r4:guildhall:desert:medium:02",
+      "sourceVersion": "0009eab9b94ba7fe9a05b981bd9c401786278d861fb1e16ff77372b4730469b7",
+      "classification": "village",
+      "site": "civ:surface-v1:1417612859:1:5",
+      "origin": [
+        1196,
+        10,
+        4269
+      ],
+      "turns": 0,
+      "nativeReportSha256": "ce228cb5cd6430c655b10738258cdb844a9cc5db15089690f55ed57a2d31d606",
+      "nativePairSha256": "febcfe16a66ef54a0edec2bab83048037ef641e27d5d997a965bf677a9b24a2e",
+      "verifiedFunctional": true,
+      "folder": "ready/desert-medium-02",
+      "builderSource": {
+        "path": "src/building-pool/roadmap-4a/m2-profile-architecture.mjs",
+        "blob": "cf0126cedecdd5f9bd116a52962a3a54d8543740"
+      },
+      "privateStage": "stage4",
+      "physicalFixtures": [
+        {
+          "ref": "pack2:015",
+          "at": [
+            1216,
+            11,
+            4284
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            1205,
+            11,
+            4295
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            1233,
+            11,
+            4292
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            1221,
+            11,
+            4305
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            1229,
+            11,
+            4287
+          ]
+        }
+      ],
+      "arrival": [
+        1210,
+        11,
+        4287
+      ],
+      "destination": [
+        1223,
+        11,
+        4305
+      ],
+      "routePoints": 38,
+      "outboundTicks": 1218,
+      "returnTicks": 1218,
+      "name": "Copperfold",
+      "title": "desert-zigzag-escrow-exchange",
+      "role": "clerk",
+      "worker": "civ:surface-v1:1417612859:1:5:guildhall:clerk",
+      "appearance": "aw:root-archivist",
+      "service": "Sign the guild ledger",
+      "settingsSave": "World edits verified and saved",
+      "originStopped": "ECONNREFUSED",
+      "journalActions": [
+        "adventure:quest:accept",
+        "adventure:civic:register",
+        "adventure:quest:complete"
+      ],
+      "observedPresets": [
+        "economy",
+        "economy"
+      ],
+      "elapsedMs": {
+        "mounted": 24503,
+        "warm": 40427,
+        "front": 46900,
+        "accepted": 92877,
+        "recorded": 118195,
+        "completed": 143761,
+        "saved": 145597,
+        "cold-front": 226175,
+        "cold": 260995
+      },
+      "receiptSha256": "6b1be20f3b39edf642ed2f0b5a4e314cb4e771e85fc61c5be75aac0dfd0e56a0",
+      "screenshots": {
+        "front": "9a325fd64c69a2d865c8e7ce7798d6b9726e50620fd4e0215c38564eeb6cc65e",
+        "interior": "ad183e116af91efa5cf31d0b5fdc7a2bddb188a71baef22f14f83b3a0d789392",
+        "journal": "c325df88348a4824d46ce29edfdf90abc608572127030a97e56694b827e84ede",
+        "settings-save": "b1832d437ba3295646f1660b5f86db6267df9a46c0f0eda1ab9fd953083cf263",
+        "cold-front": "18b7e75dc999d32dbae63dbb062dfa895776e966081d9282b4d865346408a7ed",
+        "cold-clerk": "20a4376b5f7ebcc76a15d56590377b81bec106ed9ffe0b1df947d6053d263e69"
+      },
+      "reportSha256": "aeac049c5c9911573a6b3618617f073063992b25cf6658f1069c3c902187fa61",
+      "manifestSha256": "0a919814c8a63f3c97857dfaf92a277b03d5b6a62e3d234f0276a6e4db1a2318",
+      "runnerSha256": "b3a0614e512fffb3f7564db0362161bc7c92cf7a6c263edac998b0ebec8d4988",
+      "placementContractSha256": "75d3c8ffbc2b77b503d8188daadad6ee1579dc075346540711ec8079dc7b06e0",
+      "placementSha256": "02d6355e346633344342cfe7b6a42f6948d662a420c48d70bc47d5a2d7795735",
+      "pavingSha256": "1b92faeae3358ceac84ca67b728beb209e9b0af2a43a891b4a17eee0ff5ad7ac",
+      "ledgerSha256": "bda41d84520cb4fd929bf27077dcf20cd6872a777a6c044f5ec1f7a7d1baa6ea",
+      "workdaySha256": "e93f5e1c4cc53eaf07636a72f792d31a699ab791f03a4bc12cf1fd47b8baf3eb",
+      "coldAuditSha256": "568fbe4106703da9795956ff9fa161deb8eddac997a3dd56b8778682f78b9c43"
+    },
+    {
+      "id": "r4:guildhall:desert:small:01",
+      "sourceVersion": "4f03cf25f2ccd802ed132ef716c86c4af857e5bcc552102792bba92ba5fe735a",
+      "classification": "village",
+      "site": "civ:surface-v1:1775983142:-3:0",
+      "origin": [
+        -2015,
+        12,
+        356
+      ],
+      "turns": 0,
+      "nativeReportSha256": "7d632ab28d24b467c506d935a0a013f2351bf285f0b9e55030ef79d9d00e627c",
+      "nativePairSha256": "c704a68d975cde418660642bfd61ee467da3c845a581bbb48f3a4ca1fff5d493",
+      "verifiedFunctional": true,
+      "folder": "ready/desert-small-01",
+      "builderSource": {
+        "path": "src/building-pool/roadmap-4a/m2-regional.mjs",
+        "blob": "0906c749c481533950c037e6da9792362fa73ba8"
+      },
+      "privateStage": "stage2",
+      "physicalFixtures": [
+        {
+          "ref": "pack2:015",
+          "at": [
+            -2007,
+            13,
+            367
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            -2004,
+            13,
+            371
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            -1994,
+            13,
+            371
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            -1992,
+            13,
+            376
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            -2003,
+            13,
+            378
+          ]
+        }
+      ],
+      "arrival": [
+        -2009,
+        13,
+        370
+      ],
+      "destination": [
+        -1999,
+        13,
+        377
+      ],
+      "routePoints": 18,
+      "outboundTicks": 554,
+      "returnTicks": 554,
+      "name": "Sunfield",
+      "title": "desert-stepped-caravan-artisan-complex",
+      "role": "clerk",
+      "worker": "civ:surface-v1:1775983142:-3:0:guildhall:clerk",
+      "appearance": "aw:root-archivist",
+      "service": "Sign the guild ledger",
+      "settingsSave": "World edits verified and saved",
+      "originStopped": "ECONNREFUSED",
+      "journalActions": [
+        "adventure:quest:accept",
+        "adventure:civic:register",
+        "adventure:quest:complete"
+      ],
+      "observedPresets": [
+        "economy",
+        "economy"
+      ],
+      "elapsedMs": {
+        "mounted": 27042,
+        "warm": 41811,
+        "front": 46683,
+        "accepted": 68979,
+        "recorded": 83272,
+        "completed": 97642,
+        "saved": 100945,
+        "cold": 140735
+      },
+      "receiptSha256": "c41c00c0b6b05e5f1bab4a38ec58c66d8b3b7ab9c750d87ff8d5b2465f4d38f7",
+      "screenshots": {
+        "front": "84b05fbc99b9743b19040fc04206228714578b4ca20871f0eecfcce5b36d051a",
+        "interior": "f7e9a84b373a53837c7b19992569991d5bc384f6d85becf645b25e875f78c459",
+        "journal": "f4b5a2473ba05640b0c70f6326eaf64dfa6f6ad3e4f4d1fedfc0495dd7abd70a",
+        "settings-save": "97b326b65ba20eea5e961249a4542c006225ccb61a658bea676cbdc51b760590",
+        "cold-clerk": "6d680f846c6b2967af0c9121ddb140f440f3388c8d2835e24f6538fcad04db53"
+      },
+      "reportSha256": "ef919eab562480a310ca2cd9ec6f8283ee4c6ddc61615e74d230e52ae77e3354",
+      "manifestSha256": "4ebe3cd6557de792b3e3e4d7e4ac7b01f6e614be8b3ee8b162a8f53c0dbfc7a1",
+      "runnerSha256": "7579706fcb08634f8510720ace43e6e3f15a04495b2f73554fffce6d9d85540c",
+      "placementContractSha256": "fe3e9c9f75c6d43de4d0a4133aff02cb149a48617af4328fcba4c743ee908a02",
+      "placementSha256": "4844b44d01acc5c622c286e1efa16a09b25f96c331f7491628247fd895b8da3b",
+      "pavingSha256": "aeed8b8906ee9173f82a933c9b194f7146208706e253431660c3beb05cc6aed5",
+      "ledgerSha256": "e941b401e64f9deeafedc0d6b12b5107f41f5f3dc6d90f0b23fbce0142445c90",
+      "workdaySha256": "e20d6908d4da58341d0fc590f8bb70d3f443aa5ec4b3e41ea131003e1f6d45f5",
+      "coldAuditSha256": "c6af123bf1df4107c04aca3a5ea1ab2559fdf31cfe7cd1a16ef0397be318a9f0"
+    },
+    {
+      "id": "r4:guildhall:desert:small:02",
+      "sourceVersion": "5b8db3493f9853d6a7584c0f622909e9fc39a25bc8b753286779c8ea3f06704c",
+      "classification": "village",
+      "site": "civ:surface-v1:1417612859:1:5",
+      "origin": [
+        1207,
+        10,
+        4278
+      ],
+      "turns": 0,
+      "nativeReportSha256": "8007fe91324e62abef68674d3ed9d9339627e779c9993e9b32b8253ec65dcad9",
+      "nativePairSha256": "2f93d2fd024fef4c7135327d08da7f14935011d4aabe1c944189d762f8967741",
+      "verifiedFunctional": true,
+      "folder": "ready/desert-small-02",
+      "builderSource": {
+        "path": "src/building-pool/roadmap-4a/m2-silhouettes.mjs",
+        "blob": "ee4886e188b0139704dde1ee339ad9c4f61c9a7b"
+      },
+      "privateStage": "stage2",
+      "physicalFixtures": [
+        {
+          "ref": "pack2:015",
+          "at": [
+            1223,
+            11,
+            4293
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            1227,
+            11,
+            4298
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            1214,
+            11,
+            4297
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            1235,
+            11,
+            4295
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            1228,
+            11,
+            4306
+          ]
+        }
+      ],
+      "arrival": [
+        1225,
+        11,
+        4295
+      ],
+      "destination": [
+        1226,
+        11,
+        4305
+      ],
+      "routePoints": 12,
+      "outboundTicks": 362,
+      "returnTicks": 362,
+      "name": "Copperfold",
+      "title": "desert-dyers-double-sunshade",
+      "role": "clerk",
+      "worker": "civ:surface-v1:1417612859:1:5:guildhall:clerk",
+      "appearance": "aw:root-archivist",
+      "service": "Sign the guild ledger",
+      "settingsSave": "World edits verified and saved",
+      "originStopped": "ECONNREFUSED",
+      "journalActions": [
+        "adventure:quest:accept",
+        "adventure:civic:register",
+        "adventure:quest:complete"
+      ],
+      "observedPresets": null,
+      "elapsedMs": {
+        "mounted": 45363,
+        "warm": 73002,
+        "front": 92971,
+        "accepted": 126977,
+        "recorded": 141083,
+        "completed": 162924,
+        "saved": 172924,
+        "cold": 226801
+      },
+      "receiptSha256": "bbc371475a797016239f72ccf47ab4714e810275d2d7f5c77f251de10215d68c",
+      "screenshots": {
+        "front": "0e7de7b0c470074c31edcf8a48f66e9ac8554978380c3bf0297dc45ca50212a1",
+        "interior": "82b327aaee149686eba4ceab0e0a782ad1480d715925b2b4645cfe4e76e9293d",
+        "journal": "f3adfc2f52e9f47f0632ddd22a0057a317bcd8c72f90429b87d9e773f3b24726",
+        "settings-save": "b0e25b130eb6830503593a9892effc14ecd163945b98b6199675cd6a130caee0",
+        "cold-clerk": "25de822e3cb0f1dc5d94a41e2c906072c3a41f538dcca04ef2c5babe39e5afad"
+      },
+      "reportSha256": "c5ce4cfebfa86ebcd2dacf3c8fa0beeedefbaf8bace0f19244ccbf9057607e25",
+      "manifestSha256": "4ebe3cd6557de792b3e3e4d7e4ac7b01f6e614be8b3ee8b162a8f53c0dbfc7a1",
+      "runnerSha256": "00614f2a9079aa8e84436aaeda4b22b6533c3172e8db4f84f0be79cff8c475d7",
+      "placementContractSha256": "572c56a0d013b02ef85c10db054d3599167fde695ea1d4019b34407658a7b4dc",
+      "placementSha256": "6d8c1bf56950f9f4f914e4c1643dc947d958f35eb03a7a54843dacde9ababcff",
+      "pavingSha256": "a55868f3bca04a33a3026e30ab37c237fe3839f71f5a48ed95c642118456dd7b",
+      "ledgerSha256": "b9e1d59bfc6e635a9619d74e4ae1c778380a48ff25af4d532af51558346cea17",
+      "workdaySha256": "df909203cdf5c4590faeb6b5cc4170ff54a59615e98b86cde9679baac8d12f11",
+      "coldAuditSha256": "ae9664169bb924deacc12ea4a31a24ffe067a509ddce7432d75fdf732c302141"
+    },
+    {
+      "id": "r4:guildhall:enchanted-forest:medium:03",
+      "sourceVersion": "63749348a4565ca832fc35bb4fb53cb6f9cf27e142d82fd31a280d9b6cf8f520",
+      "classification": "village",
+      "site": "civ:surface-v1:2131249359:-2:2",
+      "origin": [
+        -1201,
+        9,
+        1756
+      ],
+      "turns": 0,
+      "nativeReportSha256": "520cbb5e76ff24afa8dde9e6caa1f66ead738a8876da518dcfdfc50248082b33",
+      "nativePairSha256": "6cf68625aa4a9e7f559c5b71ad459d62c8df884bf47f344afc0218d99b4f056e",
+      "verifiedFunctional": true,
+      "folder": "ready/enchanted-forest-medium-03-f",
+      "builderSource": {
+        "path": "src/building-pool/roadmap-4a/m2-guild-civic.mjs",
+        "blob": "860c244bb9909abae79be7be0b4e4a2f86dc8b82"
+      },
+      "privateStage": "stage5",
+      "physicalFixtures": [
+        {
+          "ref": "pack2:015",
+          "at": [
+            -1169,
+            10,
+            1770
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            -1189,
+            10,
+            1781
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            -1151,
+            10,
+            1783
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            -1170,
+            10,
+            1804
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            -1192,
+            10,
+            1798
+          ]
+        }
+      ],
+      "arrival": [
+        -1174,
+        10,
+        1771
+      ],
+      "destination": [
+        -1158,
+        10,
+        1803
+      ],
+      "routePoints": 49,
+      "outboundTicks": 1578,
+      "returnTicks": 1578,
+      "name": "Larkhollow",
+      "title": "enchanted-forest-rootloom-guild",
+      "role": "clerk",
+      "worker": "civ:surface-v1:2131249359:-2:2:guildhall:clerk",
+      "appearance": "aw:root-archivist",
+      "service": "Sign the guild ledger",
+      "settingsSave": "World edits verified and saved",
+      "originStopped": "ECONNREFUSED",
+      "journalActions": [
+        "adventure:quest:accept",
+        "adventure:civic:register",
+        "adventure:quest:complete"
+      ],
+      "observedPresets": [
+        "economy",
+        "economy"
+      ],
+      "elapsedMs": {
+        "mounted": 28975,
+        "warm": 48304,
+        "front": 52311,
+        "accepted": 110197,
+        "recorded": 142042,
+        "completed": 174575,
+        "saved": 180767,
+        "cold-front": 275025,
+        "cold": 311950
+      },
+      "receiptSha256": "3eec6eaf8bc7e4fa8b085eae51412c63009f509747f64d52155f5c087d936ec6",
+      "screenshots": {
+        "front": "1ae399e59c04cf55c6d6d01bc65e2774e23e067958c1e7bfe182b8dea77f997d",
+        "interior": "4b72821566e479e479475c6b95c911fb880f2cf6955758f887c9ab3d91dccbf8",
+        "journal": "b7416e5ddf07aa4dc4d6cbb870239bbae21b9ef92ab514160a218447d25fcf3a",
+        "settings-save": "fd7a807321123f69d90ef00788a87a9d33025eb566d1856d9245fdfa776b828b",
+        "cold-front": "1d90e211c75d51cde326846afa40c967eaaf5251e992af2266f64188a0f464f8",
+        "cold-clerk": "ea422736453710d2e20ebf25c7b21424ee678391bc54126e06dd5a70f16fe54f"
+      },
+      "reportSha256": "05eb559268fd27f4854a89040901cdf585852b9af883bbf4903e846447f1bcae",
+      "manifestSha256": "654d427970d8c797e77df0ab7e6bcaa86e3beb1b4dc240d0447271bcb7b7994d",
+      "runnerSha256": "b3a0614e512fffb3f7564db0362161bc7c92cf7a6c263edac998b0ebec8d4988",
+      "placementContractSha256": "f9078727f712a0bdfd776f440e5ad397d776311e4b3ad5a41ad57ac1a2599f91",
+      "placementSha256": "f1063ea26e47c8699edc40057175b0de5c36ce30725a79b66208f2c022c2bf02",
+      "pavingSha256": "2ce6a6e001f50b1e67e70bcc869b73d1ccf579b9d2225f0ff5167b81078cce21",
+      "ledgerSha256": "cf4119fa9650ef1ed65a66f68eac4af4d358f4e89ab6acd2172ef18125576ede",
+      "workdaySha256": "f1e8684f5ea1e20fd1a187b624214413cf1f46dd3bf568c5f87ff798a4cfdbc7",
+      "coldAuditSha256": "34513d747bcbc2655451b8f54e631548643593fc37eefb0059159462c6efa21f"
+    },
+    {
+      "id": "r4:guildhall:enchanted-forest:small:01",
+      "sourceVersion": "9a6d51904003427bc7d253c0ee84d43c416f83f5e9c21e0175c5bdbfb06c0da8",
+      "classification": "village",
+      "site": "civ:surface-v1:167826651:-3:3",
+      "origin": [
+        -1938,
+        9,
+        2689
+      ],
+      "turns": 0,
+      "nativeReportSha256": "92277c6e1c6699af333f3765996d2eea9f8dcf0fce430d56a39f5ffc25c604d6",
+      "nativePairSha256": "98a09b92f9217f803176878cff32224d4bed5b52a33b6d8aed1268f14cc579d6",
+      "verifiedFunctional": true,
+      "folder": "ready/enchanted-forest-small-01-b",
+      "builderSource": {
+        "path": "src/building-pool/roadmap-4a/m2-next.mjs",
+        "blob": "1ee1790c4b4ec0bd56ceebd4f49e248c69284fca"
+      },
+      "privateStage": "stage3",
+      "physicalFixtures": [
+        {
+          "ref": "pack2:015",
+          "at": [
+            -1921,
+            10,
+            2704
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            -1918,
+            10,
+            2711
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            -1931,
+            10,
+            2708
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            -1910,
+            10,
+            2710
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            -1916,
+            10,
+            2718
+          ]
+        }
+      ],
+      "arrival": [
+        -1924,
+        10,
+        2707
+      ],
+      "destination": [
+        -1917,
+        10,
+        2717
+      ],
+      "routePoints": 18,
+      "outboundTicks": 556,
+      "returnTicks": 556,
+      "name": "Glimmerstead",
+      "title": "forest-rotated-four-arm-woodworkers",
+      "role": "clerk",
+      "worker": "civ:surface-v1:167826651:-3:3:guildhall:clerk",
+      "appearance": "aw:root-archivist",
+      "service": "Sign the guild ledger",
+      "settingsSave": "World edits verified and saved",
+      "originStopped": "ECONNREFUSED",
+      "journalActions": [
+        "adventure:quest:accept",
+        "adventure:civic:register",
+        "adventure:quest:complete"
+      ],
+      "observedPresets": [
+        "economy",
+        "economy"
+      ],
+      "elapsedMs": {
+        "mounted": 24437,
+        "warm": 42319,
+        "front": 49446,
+        "accepted": 72735,
+        "recorded": 88655,
+        "completed": 103446,
+        "saved": 107545,
+        "cold-front": 189115,
+        "cold": 204774
+      },
+      "receiptSha256": "7dc233e42f5b8e90b0ec7b3dad181d9f05c4a0ff8d8c8964c1a647ba5c159977",
+      "screenshots": {
+        "front": "86af21ed82c586f17819f8a66d089461b9ebb5c36fc479b567f421762b5f646c",
+        "interior": "3f241e15d2c0b84542a8af14c7f705d9bca53323b31912469908d9c2785d2cf0",
+        "journal": "33f19d6e7bf12cd262af468df9ca1fa0286b12b3254362db3196a2a2735e5eef",
+        "settings-save": "6bf86ac42490be4cf9fbedd4914a219aa71619e518ba293909e8c95e3aa0f7f9",
+        "cold-front": "6ec1d7ff1a9ba96e368f6ae409cfef813ef1c9f00b8ce447d2ef283923629627",
+        "cold-clerk": "693918d78705a9d1ae83c51f448910b2d8cebd7672f2384342cab6f38b86bfce"
+      },
+      "reportSha256": "31e9425e3af8e0500375353e4ad2571bddc6c92b20230cd36c9e1c7759d3c2c1",
+      "manifestSha256": "108ce95cb2f06823d6328194164f84cc970aecf175a8a125a8bc09e4dce25adc",
+      "runnerSha256": "b3a0614e512fffb3f7564db0362161bc7c92cf7a6c263edac998b0ebec8d4988",
+      "placementContractSha256": "f54c7db911b3a1fc152bf15d3efe454c44db19cd527fd9b8bcb83bed87cf6ac8",
+      "placementSha256": "61b92b8568f8911199dab2b39bb48ac3949561c1205e88125e3d0b941e3c2cfe",
+      "pavingSha256": "6e4aa5e00f796d3e78f5b9157467413bfd8cac2a691d555bf46cd191dba24c63",
+      "ledgerSha256": "6c6c319ca748d1986a0bae84d59ae75967e54c8c5a646e6711f835206cd8213c",
+      "workdaySha256": "ab91a916e7f68a4fb064e21929f905e4bc56171596beef712652b10090d368a2",
+      "coldAuditSha256": "12d0f9537900a9da3aababfe1fdb74bea2c5efabcf03a57398e7e54eba4a500a"
+    },
+    {
+      "id": "r4:guildhall:enchanted-forest:small:02",
+      "sourceVersion": "b46ba9c92602fa7deda261d41625e67ada767b02077b535fc8595a85393fd304",
+      "classification": "village",
+      "site": "civ:surface-v1:167826651:-13:4",
+      "origin": [
+        -9430,
+        9,
+        3627
+      ],
+      "turns": 0,
+      "nativeReportSha256": "79b53c95a4b5a417f4e00dd1b6cb6907fa65401019fbffa111e56fa3379fadc7",
+      "nativePairSha256": "aa4233094269d45a333cd51f4c0e7b33f59e3170516b70f076a4ac33842e047d",
+      "verifiedFunctional": true,
+      "folder": "ready/enchanted-forest-small-02-d",
+      "builderSource": {
+        "path": "src/building-pool/roadmap-4a/m2-civic-works.mjs",
+        "blob": "a1c2453dcbee7d7b35adb45cbfd12efe0620920c"
+      },
+      "privateStage": "stage4",
+      "physicalFixtures": [
+        {
+          "ref": "pack2:015",
+          "at": [
+            -9407,
+            10,
+            3640
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            -9419,
+            10,
+            3653
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            -9395,
+            10,
+            3651
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            -9407,
+            10,
+            3662
+          ]
+        }
+      ],
+      "arrival": [
+        -9411,
+        10,
+        3641
+      ],
+      "destination": [
+        -9405,
+        10,
+        3663
+      ],
+      "routePoints": 29,
+      "outboundTicks": 926,
+      "returnTicks": 926,
+      "name": "Eldergrove",
+      "title": "enchanted-hollowroot-carvers-bent-hall",
+      "role": "clerk",
+      "worker": "civ:surface-v1:167826651:-13:4:guildhall:clerk",
+      "appearance": "aw:root-archivist",
+      "service": "Sign the guild ledger",
+      "settingsSave": "World edits verified and saved",
+      "originStopped": "ECONNREFUSED",
+      "journalActions": [
+        "adventure:quest:accept",
+        "adventure:civic:register",
+        "adventure:quest:complete"
+      ],
+      "observedPresets": [
+        "economy",
+        "economy"
+      ],
+      "elapsedMs": {
+        "mounted": 19900,
+        "warm": 38993,
+        "front": 45138,
+        "accepted": 81176,
+        "recorded": 102225,
+        "completed": 123939,
+        "saved": 127727,
+        "cold-front": 216768,
+        "cold": 251650
+      },
+      "receiptSha256": "e9ad03be150f20405b2402294d5e7f93a077db5af0f5ff68705c43d57a7834cc",
+      "screenshots": {
+        "front": "b420477439943d1bf6050fe7262d864eae7f89e6f892ed97f4ce98a5bd31b3fb",
+        "interior": "87243e36fd6f014d85b3f205bb7595411cd007bcb9afa1491f2da952251315ea",
+        "journal": "33f19d6e7bf12cd262af468df9ca1fa0286b12b3254362db3196a2a2735e5eef",
+        "settings-save": "580b502a47170b46a1958671febcf2aec8a163ebdb9733fe417efb06bc506d99",
+        "cold-front": "51822c267bf0b89824cc5c5496905c52dfd4a6d96ad82a742f0c86c0b419f86d",
+        "cold-clerk": "49a1974847151f8b5cc398e4ba446a82d078bcaf29195e4b548fd8090541fedd"
+      },
+      "reportSha256": "e1e21a9818f7e67aefb780d79462451fa41fb8daa956a675ff5fe1582cfc08f2",
+      "manifestSha256": "0a919814c8a63f3c97857dfaf92a277b03d5b6a62e3d234f0276a6e4db1a2318",
+      "runnerSha256": "b3a0614e512fffb3f7564db0362161bc7c92cf7a6c263edac998b0ebec8d4988",
+      "placementContractSha256": "85a76c255f62247dfe9177fdf0b119039e183657424e762659f9ab07efcaa980",
+      "placementSha256": "421de0cc69cdb0bb716f3c6c3e05913eda7692b3a2644bd44bfa8c039c89d190",
+      "pavingSha256": "b66a54300ecc80d342bcc232cb0155729ce89a73674d386221f6465573544107",
+      "ledgerSha256": "f48fb8e3c1ac03ceec08448f46a8e680796b09e002090ba5c71fc669769e5882",
+      "workdaySha256": "346b365b92c3ba87a7db7e83f54d11e4480d8c64d8396576ff602316138afd5f",
+      "coldAuditSha256": "70d209fad45b643b862173fb072066226480361519c0af7c4b9c1a3a46d2a40c"
+    },
+    {
+      "id": "r4:guildhall:mountain:medium:01",
+      "sourceVersion": "2fbba3fcc92a903603250cc4c8fb0d74c9c94b42afa2ac12e5ba6778d3eb0ab7",
+      "classification": "village",
+      "site": "civ:surface-v1:167826651:9:6",
+      "origin": [
+        7396,
+        16,
+        4970
+      ],
+      "turns": 0,
+      "nativeReportSha256": "f934ef37bd30796f07e0dd2a0ebc555b1862c8c7bf4d182c718e2bc6eff61d0d",
+      "nativePairSha256": "6ff1bf482fa9cb6820fb8f1840e9b9681c85759d78758b44fa84295acc761f28",
+      "verifiedFunctional": true,
+      "folder": "ready/mountain-medium-01",
+      "builderSource": {
+        "path": "src/building-pool/roadmap-4a/m2-expansion.mjs",
+        "blob": "07e37a38b87caf4173eb72bda40c824b0e5b104f"
+      },
+      "privateStage": "stage4",
+      "physicalFixtures": [
+        {
+          "ref": "pack2:015",
+          "at": [
+            7415,
+            17,
+            4984
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            7416,
+            17,
+            4991
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            7404,
+            17,
+            4988
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            7426,
+            17,
+            4986
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            7417,
+            17,
+            4999
+          ]
+        }
+      ],
+      "arrival": [
+        7417,
+        17,
+        4987
+      ],
+      "destination": [
+        7424,
+        17,
+        4998
+      ],
+      "routePoints": 19,
+      "outboundTicks": 580,
+      "returnTicks": 580,
+      "name": "Slatefield",
+      "title": "long-spine-crossbar",
+      "role": "clerk",
+      "worker": "civ:surface-v1:167826651:9:6:guildhall:clerk",
+      "appearance": "aw:root-archivist",
+      "service": "Sign the guild ledger",
+      "settingsSave": "World edits verified and saved",
+      "originStopped": "ECONNREFUSED",
+      "journalActions": [
+        "adventure:quest:accept",
+        "adventure:civic:register",
+        "adventure:quest:complete"
+      ],
+      "observedPresets": [
+        "economy",
+        "economy"
+      ],
+      "elapsedMs": {
+        "mounted": 20509,
+        "warm": 37126,
+        "front": 41930,
+        "accepted": 65545,
+        "recorded": 80214,
+        "completed": 95399,
+        "saved": 98185,
+        "cold-front": 195434,
+        "cold": 230318
+      },
+      "receiptSha256": "19f4a87b618e687feaf5ea8eeefd58a066b3dba465663a90afca7a7e48fd594e",
+      "screenshots": {
+        "front": "f285a1647d54d31cbefb5efbdbdb9a46dc4e95cb7764b9509b1b04ace7a2cc57",
+        "interior": "98bcb6777e62a53cf9e5aaeef6d0a0d77ebceb1dd2e97abff67e84b5c354ea25",
+        "journal": "7b53fd1049746fcbe07ea547c82b08fec92996942af0df978271e4d18cac214c",
+        "settings-save": "6bf86ac42490be4cf9fbedd4914a219aa71619e518ba293909e8c95e3aa0f7f9",
+        "cold-front": "4571d3c13dde31843e6a437a0940785dd0dbfb44f1e19b82bbf481adc6f6e9dc",
+        "cold-clerk": "aeece818d243f633d733394008c27adf1602a7c911969b0fe382e205d679b9f4"
+      },
+      "reportSha256": "18c5d9fef702a9a814887e91e8f7028c0709f024d27ebed2a9b4f37a56624a54",
+      "manifestSha256": "0a919814c8a63f3c97857dfaf92a277b03d5b6a62e3d234f0276a6e4db1a2318",
+      "runnerSha256": "b3a0614e512fffb3f7564db0362161bc7c92cf7a6c263edac998b0ebec8d4988",
+      "placementContractSha256": "4e8082f1c8dcafef4f54ba17327b6d2f3951b638734933ef3b2b9db911f0ba18",
+      "placementSha256": "392bd2f97dc888f614ddfd06c01271343829c1ff8c0d92840b707e95bbdd9980",
+      "pavingSha256": "ab797c29d9b717fc984c0dee395e7a0a25acc85c92729d64bb02050dbd7d9618",
+      "ledgerSha256": "2ed2f7083505da87a29f15e179c9f1c4b898113dfbcc3ada66ec492d0e15afa9",
+      "workdaySha256": "bae0cdfff744519fa06eb6152395c62cf159da877ea58459572f0ddb6b0dc2e2",
+      "coldAuditSha256": "5a2975654033a7898e76ea0ec3099eee2467bd01a0304af9eb57cdbea52ad8ab"
+    },
+    {
+      "id": "r4:guildhall:mountain:medium:02",
+      "sourceVersion": "f26f962c79449bdc9f7fbc7b29a147af0bbf1579d40decfc8733cdf12594c939",
+      "classification": "village",
+      "site": "civ:surface-v1:1417612859:-2:0",
+      "origin": [
+        -1314,
+        8,
+        465
+      ],
+      "turns": 0,
+      "nativeReportSha256": "2dc2e782de8b54958eeb4587c61ee55ef4c0c695790658abae6176600c7f5fc1",
+      "nativePairSha256": "eebb40611a689370385eb8e9236a26c991dadc2628c038bfcc58166266ebd56c",
+      "verifiedFunctional": true,
+      "folder": "ready/mountain-medium-02",
+      "builderSource": {
+        "path": "src/building-pool/roadmap-4a/m2-courtyard-architecture.mjs",
+        "blob": "affdc213f3e59e25aa1ce3b9f0260faa571defe3"
+      },
+      "privateStage": "stage4",
+      "physicalFixtures": [
+        {
+          "ref": "pack2:015",
+          "at": [
+            -1292,
+            9,
+            479
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            -1305,
+            9,
+            490
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            -1274,
+            9,
+            490
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            -1284,
+            9,
+            504
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            -1278,
+            9,
+            499
+          ]
+        }
+      ],
+      "arrival": [
+        -1290,
+        9,
+        483
+      ],
+      "destination": [
+        -1293,
+        9,
+        503
+      ],
+      "routePoints": 34,
+      "outboundTicks": 1090,
+      "returnTicks": 1090,
+      "name": "Craggrove",
+      "title": "mountain-split-quarry-tally-Z",
+      "role": "clerk",
+      "worker": "civ:surface-v1:1417612859:-2:0:guildhall:clerk",
+      "appearance": "aw:root-archivist",
+      "service": "Sign the guild ledger",
+      "settingsSave": "World edits verified and saved",
+      "originStopped": "ECONNREFUSED",
+      "journalActions": [
+        "adventure:quest:accept",
+        "adventure:civic:register",
+        "adventure:quest:complete"
+      ],
+      "observedPresets": [
+        "economy",
+        "economy"
+      ],
+      "elapsedMs": {
+        "mounted": 23539,
+        "warm": 37426,
+        "front": 41889,
+        "accepted": 82358,
+        "recorded": 106699,
+        "completed": 132574,
+        "saved": 135578,
+        "cold-front": 221920,
+        "cold": 234408
+      },
+      "receiptSha256": "4944929a02afa787c4b4b7a14a344413c1d57507c95fa2b885f595adb554e9f0",
+      "screenshots": {
+        "front": "527a5fb0a0bdae37e496b17ac1219f38f426d316265ee83402f579fdc4f10e12",
+        "interior": "227b989d4dbc1c348cfe87adae1aa6ad37efa383ce493456c66839f60322ae94",
+        "journal": "64875bbb526a8ad997a6b17992c3d5fc1be11fd69685d81e95bf4a87dc090c75",
+        "settings-save": "b1832d437ba3295646f1660b5f86db6267df9a46c0f0eda1ab9fd953083cf263",
+        "cold-front": "b6cac26c9bf3f8c30b6faca1d3aaada5d659e2bc572fac3fca9f93dffc7fc584",
+        "cold-clerk": "1b4d157ac0e156be10384a91937ca3e092e0ad37a1dfb979044aeece2f37f82b"
+      },
+      "reportSha256": "9a6f391d3ec39e77194c24ac132d66cd79480a6cca94f2409d0189927e87ea1f",
+      "manifestSha256": "0a919814c8a63f3c97857dfaf92a277b03d5b6a62e3d234f0276a6e4db1a2318",
+      "runnerSha256": "b3a0614e512fffb3f7564db0362161bc7c92cf7a6c263edac998b0ebec8d4988",
+      "placementContractSha256": "c62098980be367d37374cca627085e00c27767512cbf35cb4665c29567c88095",
+      "placementSha256": "2ea2317af459e710daa033893b5704667679a1e0132e64443ed26110d01d1185",
+      "pavingSha256": "b7ec3b68e181c60f2dd4a36fa1a875c074b608671b98209ced65f352bfe24001",
+      "ledgerSha256": "47c31bcd0375b6cada9fd809d5310735661e938ccee7e80bbec8a2ae04f27852",
+      "workdaySha256": "1a119f750d0b40726366a8ef6d67ae81a4944b031356fc322122c13d75005b7e",
+      "coldAuditSha256": "c8e789490dd68343f77339ea071bd29af890940a0e888babc9ae9328d839e1ad"
+    },
+    {
+      "id": "r4:guildhall:mountain:small:02",
+      "sourceVersion": "22535a00032bbccdfab2849c34f46293c942cdcdfb15f5478ea6686623895393",
+      "classification": "village",
+      "site": "civ:surface-v1:167826651:9:6",
+      "origin": [
+        7398,
+        16,
+        4970
+      ],
+      "turns": 0,
+      "nativeReportSha256": "133827cef6d69b4fc3566e868940541ebb420a2431c2e6d8eb8c353531b415cc",
+      "nativePairSha256": "6112e890495efa1f819b1377ba2bffbd0fb1a2bc67e89080c584d99a7c1db588",
+      "verifiedFunctional": true,
+      "folder": "ready/mountain-small-02",
+      "builderSource": {
+        "path": "src/building-pool/roadmap-4a/m2-silhouettes.mjs",
+        "blob": "ee4886e188b0139704dde1ee339ad9c4f61c9a7b"
+      },
+      "privateStage": "stage3",
+      "physicalFixtures": [
+        {
+          "ref": "pack2:015",
+          "at": [
+            7415,
+            17,
+            4987
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            7419,
+            17,
+            4994
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            7405,
+            17,
+            4989
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            7428,
+            17,
+            4987
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            7422,
+            17,
+            5000
+          ]
+        }
+      ],
+      "arrival": [
+        7418,
+        17,
+        4988
+      ],
+      "destination": [
+        7425,
+        17,
+        4999
+      ],
+      "routePoints": 19,
+      "outboundTicks": 582,
+      "returnTicks": 584,
+      "name": "Slatefield",
+      "title": "mountain-cliffside-counter-roofs",
+      "role": "clerk",
+      "worker": "civ:surface-v1:167826651:9:6:guildhall:clerk",
+      "appearance": "aw:root-archivist",
+      "service": "Sign the guild ledger",
+      "settingsSave": "World edits verified and saved",
+      "originStopped": "ECONNREFUSED",
+      "journalActions": [
+        "adventure:quest:accept",
+        "adventure:civic:register",
+        "adventure:quest:complete"
+      ],
+      "observedPresets": [
+        "economy",
+        "economy"
+      ],
+      "elapsedMs": {
+        "mounted": 29093,
+        "warm": 43958,
+        "front": 48675,
+        "accepted": 72776,
+        "recorded": 87449,
+        "completed": 102068,
+        "saved": 103741,
+        "cold-front": 200734,
+        "cold": 234631
+      },
+      "receiptSha256": "741e3fa51a01a64717dbcdd3a824808217bf747edf94f09f7c29636a55ea7d76",
+      "screenshots": {
+        "front": "fd7be13633599fbcdde532c5b2d38726f2ecc1b89d50e9b174280b5e9093d64d",
+        "interior": "2686ccd2a7b392027472992fcc7465030184e193b95b96dda70528fe2a70a200",
+        "journal": "7b53fd1049746fcbe07ea547c82b08fec92996942af0df978271e4d18cac214c",
+        "settings-save": "6bf86ac42490be4cf9fbedd4914a219aa71619e518ba293909e8c95e3aa0f7f9",
+        "cold-front": "d31b71f57dec83dee70cb4668268624f2c9e5830da447907b56545f631bf79eb",
+        "cold-clerk": "3ff4b86e4282cd67b5065e09bf1e64e482e50cfb1e2414482918e63726a7a384"
+      },
+      "reportSha256": "f451e8f6a588fb524c16e63ab283e2dd961b9fae17ba31bfe282d14ea823970a",
+      "manifestSha256": "108ce95cb2f06823d6328194164f84cc970aecf175a8a125a8bc09e4dce25adc",
+      "runnerSha256": "b3a0614e512fffb3f7564db0362161bc7c92cf7a6c263edac998b0ebec8d4988",
+      "placementContractSha256": "4dc2bc6f92f295b8edb0ec2988d1209f716221227afbc7e1b67a291140045aba",
+      "placementSha256": "eb0e189116568963ca79e5dca86117dc6f9c8f6f09237b0296e3ebe4e92605ce",
+      "pavingSha256": "92dee47375f4fca1b8571ae9eae3eaabfcf2f42d99729c07796f23c6d5bebecd",
+      "ledgerSha256": "8e587ebd5a9a3a88c0746089faf629f4c33feed639f26f10870626f0f63758d6",
+      "workdaySha256": "843e59a8e036c842fc2dd05c78e3dc5317b3dbf547e1bd40873b62b4d93b3c70",
+      "coldAuditSha256": "2aef61284dcfdd019222497e2e2234984d14a382176eaa4788b01435c169144b"
+    },
+    {
+      "id": "r4:guildhall:snow:medium:01",
+      "sourceVersion": "1123549fccb5872c2cd59a51f9609e2e8292633ccac0e914920f0db420740ca8",
+      "classification": "village",
+      "site": "civ:surface-v1:167826651:4:2",
+      "origin": [
+        3437,
+        9,
+        1903
+      ],
+      "turns": 0,
+      "nativeReportSha256": "6eb1dd24342398a8b05a24e8f3ff7e3414a1534b4807294a6a7ef088cce8a21a",
+      "nativePairSha256": "466f9b767555adc94ef973b357a4a4b99e521c26729779ca3779b1ba0cc2016a",
+      "verifiedFunctional": true,
+      "folder": "ready/snow-medium-01",
+      "builderSource": {
+        "path": "src/building-pool/roadmap-4a/m2-expansion.mjs",
+        "blob": "07e37a38b87caf4173eb72bda40c824b0e5b104f"
+      },
+      "privateStage": "stage3",
+      "physicalFixtures": [
+        {
+          "ref": "pack2:015",
+          "at": [
+            3454,
+            10,
+            1919
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            3457,
+            10,
+            1923
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            3442,
+            10,
+            1921
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            3469,
+            10,
+            1921
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            3453,
+            10,
+            1929
+          ]
+        }
+      ],
+      "arrival": [
+        3455,
+        10,
+        1920
+      ],
+      "destination": [
+        3456,
+        10,
+        1929
+      ],
+      "routePoints": 11,
+      "outboundTicks": 328,
+      "returnTicks": 328,
+      "name": "Hoarhollow",
+      "title": "four-vault-snow-hall",
+      "role": "clerk",
+      "worker": "civ:surface-v1:167826651:4:2:guildhall:clerk",
+      "appearance": "aw:root-archivist",
+      "service": "Sign the guild ledger",
+      "settingsSave": "World edits verified and saved",
+      "originStopped": "ECONNREFUSED",
+      "journalActions": [
+        "adventure:quest:accept",
+        "adventure:civic:register",
+        "adventure:quest:complete"
+      ],
+      "observedPresets": [
+        "economy",
+        "economy"
+      ],
+      "elapsedMs": {
+        "mounted": 31488,
+        "warm": 53784,
+        "front": 59028,
+        "accepted": 74890,
+        "recorded": 85293,
+        "completed": 95695,
+        "saved": 97559,
+        "cold-front": 179849,
+        "cold": 187521
+      },
+      "receiptSha256": "d5a61bf949f9ab15c352221ce636d27f7ee968636f2f976e97041ee0a0594fc4",
+      "screenshots": {
+        "front": "a3227528ce08ff47d60f0bd932a4df580cc8998b7a7e48cbd312e5e33321ae79",
+        "interior": "1c47654a72cf469c1835ba6db890c030302c061b719c929178c5fe92521f1f0a",
+        "journal": "33f19d6e7bf12cd262af468df9ca1fa0286b12b3254362db3196a2a2735e5eef",
+        "settings-save": "580b502a47170b46a1958671febcf2aec8a163ebdb9733fe417efb06bc506d99",
+        "cold-front": "98d8d03328d893952ef0e5b7e52770b23eb2c4e40dba51f4088fd0e5cf8cc0d0",
+        "cold-clerk": "d2d1a462d67a462d11df9acbe51c2b5a8287527cab45e553634c44aa90f89333"
+      },
+      "reportSha256": "02049aa545fe3f4ca1fe3717806f5652bd235cd2f6d861a11e973d341f66cb5f",
+      "manifestSha256": "108ce95cb2f06823d6328194164f84cc970aecf175a8a125a8bc09e4dce25adc",
+      "runnerSha256": "b3a0614e512fffb3f7564db0362161bc7c92cf7a6c263edac998b0ebec8d4988",
+      "placementContractSha256": "6db62a2a4e8cabbe7179a33a0a28e264bf78810e0976a726045b5f1a1e8f9a5b",
+      "placementSha256": "4068cb7ca16ac485296bc0c6d1bc63dd9ffbdaf300f7cd2759a8734b92af7d25",
+      "pavingSha256": "ec0931c1a19f10330e64c2440db1c604b9bd1b30bdd83e82a83ee2514fa571b5",
+      "ledgerSha256": "f890b2f7ea0626c79e4362a955e5e16ad79539b47c9b5ce122c3897c7795c4ce",
+      "workdaySha256": "15cac670e626bc9ecece834e60b7e833326160ef1d0e89c9b11f60bc6a09c451",
+      "coldAuditSha256": "421b5fa0830d1bbe4ca97e487a04dee066dc52266a35a43dcc1308c50d9de123"
+    },
+    {
+      "id": "r4:guildhall:snow:medium:02",
+      "sourceVersion": "a9b65536063aba015e075f4596e677e1c1b96f22100e7e5b86700fd455abb637",
+      "classification": "village",
+      "site": "civ:surface-v1:1417612859:-8:1",
+      "origin": [
+        -5515,
+        9,
+        1384
+      ],
+      "turns": 0,
+      "nativeReportSha256": "a0a5dd6478e46ebce9d3895713aab78447381c5711b307523621f20ccf1824b3",
+      "nativePairSha256": "6fc94f798d6bed7e76ea0f9dac95c213bb512a661fcc4a2ddadf613897872ab5",
+      "verifiedFunctional": true,
+      "folder": "ready/snow-medium-02-c",
+      "builderSource": {
+        "path": "src/building-pool/roadmap-4a/m2-district-architecture.mjs",
+        "blob": "ae655ce6aac9dc22f391b28970e49c75c9baa792"
+      },
+      "privateStage": "stage4",
+      "physicalFixtures": [
+        {
+          "ref": "pack2:015",
+          "at": [
+            -5489,
+            10,
+            1399
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            -5503,
+            10,
+            1409
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            -5471,
+            10,
+            1407
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            -5486,
+            10,
+            1427
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            -5497,
+            10,
+            1423
+          ]
+        }
+      ],
+      "arrival": [
+        -5487,
+        10,
+        1402
+      ],
+      "destination": [
+        -5490,
+        10,
+        1426
+      ],
+      "routePoints": 38,
+      "outboundTicks": 1218,
+      "returnTicks": 1218,
+      "name": "Hoarhollow",
+      "title": "snow-three-wing-runner-guild",
+      "role": "clerk",
+      "worker": "civ:surface-v1:1417612859:-8:1:guildhall:clerk",
+      "appearance": "aw:root-archivist",
+      "service": "Sign the guild ledger",
+      "settingsSave": "World edits verified and saved",
+      "originStopped": "ECONNREFUSED",
+      "journalActions": [
+        "adventure:quest:accept",
+        "adventure:civic:register",
+        "adventure:quest:complete"
+      ],
+      "observedPresets": [
+        "economy",
+        "economy"
+      ],
+      "elapsedMs": {
+        "mounted": 25843,
+        "warm": 42450,
+        "front": 52881,
+        "accepted": 96206,
+        "recorded": 122374,
+        "completed": 147197,
+        "saved": 148878,
+        "cold-front": 235442,
+        "cold": 263244
+      },
+      "receiptSha256": "0f09e7ade50d1570e5c58b8b186a6c16e19c4239f48b44dec7218d105dacfcb3",
+      "screenshots": {
+        "front": "2bb379b906ed8b4557c1899249a99eb0b85be6bccf8d61cb124ab895fe902f72",
+        "interior": "aba825fefa0ea8d3072ee9ca2ad02023f882ded5cbebb6566174995d01224115",
+        "journal": "f841f15fb200a099d697bc4c7b9844ca4c12b52b68c247e7a13e4269d1dcc59d",
+        "settings-save": "b1832d437ba3295646f1660b5f86db6267df9a46c0f0eda1ab9fd953083cf263",
+        "cold-front": "f997de9fd3d8d9f8161c5454abf3c8cdeb7faee6a52ddd16c96b1d835f0eaa04",
+        "cold-clerk": "f300bd364028d84edace4c1a04bd77f7f7699e7a3ef16cfe40ebfbc9dd3fe948"
+      },
+      "reportSha256": "5e6fc2fe8d6c75b0b6f55fb327ca417ef8811abcb81fbf830fde4b7ad15dab0c",
+      "manifestSha256": "0a919814c8a63f3c97857dfaf92a277b03d5b6a62e3d234f0276a6e4db1a2318",
+      "runnerSha256": "b3a0614e512fffb3f7564db0362161bc7c92cf7a6c263edac998b0ebec8d4988",
+      "placementContractSha256": "274102f0c9b409cf4196d259cafd3865093b54ee2e8879b60577efeb9dda1db1",
+      "placementSha256": "882dfbf6bddba6567e069b6051bdf008d724fd238e0a6a771ed21ad2f8d6062c",
+      "pavingSha256": "ac954e656c6af36d9113301fce7c088e937d4a1dc7c7618be98c6dd368a12b23",
+      "ledgerSha256": "0cf031cd9a719c50772db5549c2710c98932d706f25882b7447c2c295f54e454",
+      "workdaySha256": "33d5717d46623da1c21a6655d04985cfeb1ac581431e68d995b26e20f0074fd8",
+      "coldAuditSha256": "7314d00cef192eb0512a7ddc246baf59f5f6e7c01800e95d8407b18b6bdba16c"
+    },
+    {
+      "id": "r4:guildhall:snow:small:01",
+      "sourceVersion": "b5654a8835c1175acc13dc6006a1ce21ffd03127bcd2efb89cf018f847fe2947",
+      "classification": "village",
+      "site": "civ:surface-v1:167826651:4:2",
+      "origin": [
+        3440,
+        9,
+        1905
+      ],
+      "turns": 0,
+      "nativeReportSha256": "43ed4f362dbad52088e61445700293b953d34e087b12691075a1a8c24c48b5f6",
+      "nativePairSha256": "b65fa14ec9f44eb754864e5799ef3a07a97dd8ad3e6e59fbe56f4b30209d5c2e",
+      "verifiedFunctional": true,
+      "folder": "ready/snow-small-01",
+      "builderSource": {
+        "path": "src/building-pool/roadmap-4a/m2-next.mjs",
+        "blob": "1ee1790c4b4ec0bd56ceebd4f49e248c69284fca"
+      },
+      "privateStage": "stage2",
+      "physicalFixtures": [
+        {
+          "ref": "pack2:015",
+          "at": [
+            3456,
+            10,
+            1918
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            3457,
+            10,
+            1926
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            3446,
+            10,
+            1921
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            3465,
+            10,
+            1922
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            3456,
+            10,
+            1930
+          ]
+        }
+      ],
+      "arrival": [
+        3453,
+        10,
+        1922
+      ],
+      "destination": [
+        3457,
+        10,
+        1930
+      ],
+      "routePoints": 13,
+      "outboundTicks": 388,
+      "returnTicks": 388,
+      "name": "Hoarhollow",
+      "title": "snow-two-hearth-wings",
+      "role": "clerk",
+      "worker": "civ:surface-v1:167826651:4:2:guildhall:clerk",
+      "appearance": "aw:root-archivist",
+      "service": "Sign the guild ledger",
+      "settingsSave": "World edits verified and saved",
+      "originStopped": "ECONNREFUSED",
+      "journalActions": [
+        "adventure:quest:accept",
+        "adventure:civic:register",
+        "adventure:quest:complete"
+      ],
+      "observedPresets": null,
+      "elapsedMs": {
+        "mounted": 42174,
+        "warm": 69534,
+        "front": 94654,
+        "accepted": 136139,
+        "recorded": 150493,
+        "completed": 168780,
+        "saved": 177133,
+        "cold": 225591
+      },
+      "receiptSha256": "bf35f86c3855dbe03adfacc3696b15a11965ab1f629453e2284850794468d881",
+      "screenshots": {
+        "front": "3a75fbbd5464bebe2c840a370abc2e2ad9fbd57275a613bcaa57dd2f07c6c251",
+        "interior": "e9f12177320638a5cbefd058a7f870a6a7b2aa80f92f941c2827c85723bd4581",
+        "journal": "f50385ffc67fab2b82aad5c1348b734482c4e1576228ecf13ab70d5d858a6cac",
+        "settings-save": "6eb29bd237ae3ce0b5127ef82b12d1685fdc4eb72f2a17dc8dd0731bbbc518b4",
+        "cold-clerk": "757d31c5fe8cc1b68191e624432326d1ec02d582b0b36164f8ef70dbdd191797"
+      },
+      "reportSha256": "c6bd59ff1e3bb9836e8768d25f6c197de00db4585b1e5e1ff3da81cd2ea5955e",
+      "manifestSha256": "4ebe3cd6557de792b3e3e4d7e4ac7b01f6e614be8b3ee8b162a8f53c0dbfc7a1",
+      "runnerSha256": "b777a36eeb6f23c6551fe184f10a5924d40532358542e2ca2685dd184d4daf75",
+      "placementContractSha256": "677fb11458dc0a877ec30a2aef9695c029df464bc3eb3077559505d68ded90d7",
+      "placementSha256": "44de127105eca5224f693ae5517fb2b0a705d1238901b919128c17c4feb94738",
+      "pavingSha256": "b03d42ed03b480046863765917d701debdff8e8817e5c2ba068e90061a006aef",
+      "ledgerSha256": "25e39c4948784b7c0d7fe8c2a91ab7fc5f35efa795d8b0503f3e051024d26e78",
+      "workdaySha256": "e8ad5bc3ca181d5ff6e71d9b40733035791b0fdd03ce5a83d58b3adc27011729",
+      "coldAuditSha256": "04baa2c4782f7573360f9348f3b03b8d534b1989b8fe26eb9c7ce000639711ec"
+    },
+    {
+      "id": "r4:guildhall:snow:small:02",
+      "sourceVersion": "c373ba3897b984c740b556e5c2590a66b9c281ff5d8d48003be3b785e2f20ccc",
+      "classification": "village",
+      "site": "civ:surface-v1:167826651:4:2",
+      "origin": [
+        3434,
+        10,
+        1899
+      ],
+      "turns": 0,
+      "nativeReportSha256": "42f6d62be28147a6381af8738f7fbbcbbd6f1394e1abad4fe21bb1b88d89f792",
+      "nativePairSha256": "137378e7f2545d56c57ffd372901fd430e2f837f7deade757f8448b5b0099f2e",
+      "verifiedFunctional": true,
+      "folder": "ready/snow-small-02-b",
+      "builderSource": {
+        "path": "src/building-pool/roadmap-4a/m2-civic-works.mjs",
+        "blob": "a1c2453dcbee7d7b35adb45cbfd12efe0620920c"
+      },
+      "privateStage": "stage3",
+      "physicalFixtures": [
+        {
+          "ref": "pack2:015",
+          "at": [
+            3456,
+            11,
+            1913
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            3443,
+            11,
+            1927
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            3468,
+            11,
+            1919
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            3457,
+            11,
+            1935
+          ]
+        }
+      ],
+      "arrival": [
+        3451,
+        11,
+        1914
+      ],
+      "destination": [
+        3450,
+        11,
+        1936
+      ],
+      "routePoints": 28,
+      "outboundTicks": 872,
+      "returnTicks": 872,
+      "name": "Hoarhollow",
+      "title": "snow-forked-keelwrights-warming-hall",
+      "role": "clerk",
+      "worker": "civ:surface-v1:167826651:4:2:guildhall:clerk",
+      "appearance": "aw:root-archivist",
+      "service": "Sign the guild ledger",
+      "settingsSave": "World edits verified and saved",
+      "originStopped": "ECONNREFUSED",
+      "journalActions": [
+        "adventure:quest:accept",
+        "adventure:civic:register",
+        "adventure:quest:complete"
+      ],
+      "observedPresets": [
+        "economy",
+        "economy"
+      ],
+      "elapsedMs": {
+        "mounted": 34306,
+        "warm": 49743,
+        "front": 54258,
+        "accepted": 88664,
+        "recorded": 109358,
+        "completed": 129264,
+        "saved": 133003,
+        "cold-front": 227335,
+        "cold": 261227
+      },
+      "receiptSha256": "ac48075e255395fd682b4376132ca5caa687182187ed29677d3f52c21e25365e",
+      "screenshots": {
+        "front": "9354b3cdc95de029b5555c836c16e71da575fb6edbd5390cdf809dbccef9b98b",
+        "interior": "7989cb09cc897359a9498492546dba2748699c37d6e11fce0c5e6f3e20271392",
+        "journal": "33f19d6e7bf12cd262af468df9ca1fa0286b12b3254362db3196a2a2735e5eef",
+        "settings-save": "580b502a47170b46a1958671febcf2aec8a163ebdb9733fe417efb06bc506d99",
+        "cold-front": "29240b85005207294ef234c0b7589feb1d77a72661b497793a2ac81baf132dcd",
+        "cold-clerk": "13ad3b5b736a6ec0b679b8ed46f5a9410e8253dcf327b12e71684fd811baf30f"
+      },
+      "reportSha256": "77b636459eb0be09711238571695b148d3afe703ad031db5b0245cb3623cae2e",
+      "manifestSha256": "108ce95cb2f06823d6328194164f84cc970aecf175a8a125a8bc09e4dce25adc",
+      "runnerSha256": "b3a0614e512fffb3f7564db0362161bc7c92cf7a6c263edac998b0ebec8d4988",
+      "placementContractSha256": "9f62df3d25ce503fb70cf1c152035c094663332f6c0267782ed2bb763adfe22e",
+      "placementSha256": "4b00b68680574b575208704180ae17b0c46604841e12c86501183c1863f9f612",
+      "pavingSha256": "368b61b1bebd9d9a2d6d7de17769aa4b679dee5dc5c77a93cbe0512ca4cf6c45",
+      "ledgerSha256": "a0c07451ec8a3ef160f8116de6049d1b7e0c04966331426fa0894594e3305b5f",
+      "workdaySha256": "1109e665923345226997b7045753588d5e3d32b4852ff7d2551d1d5224679ed4",
+      "coldAuditSha256": "2d11118bd86c603d3d95e9018def98010cf836fa5cd626b93f36a35bb6310f0e"
+    },
+    {
+      "id": "r4:guildhall:temperate:medium:01",
+      "sourceVersion": "0b24c2bd1cebccd84c1a32e046956c1b045b7e980c70346e8d9c638aa4b5ec52",
+      "classification": "village",
+      "site": "civ:surface-v1:1417612859:-4:-1",
+      "origin": [
+        -2620,
+        9,
+        -396
+      ],
+      "turns": 0,
+      "nativeReportSha256": "cfc88e1263de8faa8f5bcfdfe3a9661a56260ade10056b67af7e0e993c70d46e",
+      "nativePairSha256": "ca8285f8d83a1a0b8354cf963f862019fce6db2da25841a46e96e66ab816344b",
+      "verifiedFunctional": true,
+      "folder": "ready/temperate-medium-01",
+      "builderSource": {
+        "path": "src/building-pool/roadmap-4a/m2-expansion.mjs",
+        "blob": "07e37a38b87caf4173eb72bda40c824b0e5b104f"
+      },
+      "privateStage": "stage3",
+      "physicalFixtures": [
+        {
+          "ref": "pack2:015",
+          "at": [
+            -2607,
+            10,
+            -382
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            -2603,
+            10,
+            -378
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            -2594,
+            10,
+            -372
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            -2590,
+            10,
+            -370
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            -2603,
+            10,
+            -370
+          ]
+        }
+      ],
+      "arrival": [
+        -2610,
+        10,
+        -379
+      ],
+      "destination": [
+        -2604,
+        10,
+        -370
+      ],
+      "routePoints": 18,
+      "outboundTicks": 548,
+      "returnTicks": 548,
+      "name": "Willowfield",
+      "title": "asymmetric-trades-t",
+      "role": "clerk",
+      "worker": "civ:surface-v1:1417612859:-4:-1:guildhall:clerk",
+      "appearance": "aw:root-archivist",
+      "service": "Sign the guild ledger",
+      "settingsSave": "World edits verified and saved",
+      "originStopped": "ECONNREFUSED",
+      "journalActions": [
+        "adventure:quest:accept",
+        "adventure:civic:register",
+        "adventure:quest:complete"
+      ],
+      "observedPresets": [
+        "economy",
+        "economy"
+      ],
+      "elapsedMs": {
+        "mounted": 17939,
+        "warm": 31229,
+        "front": 34658,
+        "accepted": 57737,
+        "recorded": 71607,
+        "completed": 86586,
+        "saved": 88737,
+        "cold-front": 170785,
+        "cold": 184498
+      },
+      "receiptSha256": "f7d8fae13103e7f07c64c13d624927989b9a6af454ec1244992f95a2adf168d8",
+      "screenshots": {
+        "front": "f35285012f4742f1cc1eb854ecb1437821ad9cb7c712b18848f7aae09f6f755a",
+        "interior": "47ca94072df7147ddcaf281a9414ce571b2c2f10296459cd1937b3f65e40fe9a",
+        "journal": "64875bbb526a8ad997a6b17992c3d5fc1be11fd69685d81e95bf4a87dc090c75",
+        "settings-save": "b1832d437ba3295646f1660b5f86db6267df9a46c0f0eda1ab9fd953083cf263",
+        "cold-front": "1481b89b6ce66a9c94e214bf947f3d4758a30951a50544c9d2bf3015e8ecec04",
+        "cold-clerk": "1b0627e78f2fda1219dcbd95813feabaec0aa006c4bff8343b062c2ea7c3d87d"
+      },
+      "reportSha256": "3c7bd5ffc43dc668ce4f53622e56e3aa9fac615263e63a7a8ee55850f4115afb",
+      "manifestSha256": "108ce95cb2f06823d6328194164f84cc970aecf175a8a125a8bc09e4dce25adc",
+      "runnerSha256": "b3a0614e512fffb3f7564db0362161bc7c92cf7a6c263edac998b0ebec8d4988",
+      "placementContractSha256": "1c1091fb4988007dcc30c7e21cccb56ed60a5b99c59221b7b52cf3f6b603b55c",
+      "placementSha256": "17459bce662c424226ade40a94d63885fec83182dd8648684f8de196d97a9fd5",
+      "pavingSha256": "600e632d7df23e3795c67464382f149515fbe3c37ed8dacf52366958addbbbcb",
+      "ledgerSha256": "5536eb7fb6db5357d3a22515fc0640c7e6a58584eddfa0a720034edef170a064",
+      "workdaySha256": "ff5fab2ab4780246eb5741a62e546e6c5c1fa4a1121c1d2f60ab2789d9b2835a",
+      "coldAuditSha256": "72055abae8bcaa03575250b2cb53eeac3b04250cd4d6369cb44d1415aae59c99"
+    },
+    {
+      "id": "r4:guildhall:temperate:medium:02",
+      "sourceVersion": "46a46b5c9fc596832cc65715d4ef81519931b7d75d3707bbb1c80f3e6db57feb",
+      "classification": "village",
+      "site": "civ:surface-v1:1775983142:-18:-3",
+      "origin": [
+        -13487,
+        8,
+        -1942
+      ],
+      "turns": 0,
+      "nativeReportSha256": "99384136f240d8d0323912b929362cd72be50c8c0a8eb2b8d0351ea44f689255",
+      "nativePairSha256": "3c017d03f7812ed9639f513ea7208ed312d3c472b6c08f23edb30ecc1b7e19f2",
+      "verifiedFunctional": true,
+      "folder": "ready/temperate-medium-02",
+      "builderSource": {
+        "path": "src/building-pool/roadmap-4a/m2-profile-architecture.mjs",
+        "blob": "cf0126cedecdd5f9bd116a52962a3a54d8543740"
+      },
+      "privateStage": "stage4",
+      "physicalFixtures": [
+        {
+          "ref": "pack2:015",
+          "at": [
+            -13462,
+            9,
+            -1927
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            -13461,
+            9,
+            -1913
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            -13477,
+            9,
+            -1916
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            -13446,
+            9,
+            -1916
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            -13460,
+            9,
+            -1905
+          ]
+        }
+      ],
+      "arrival": [
+        -13457,
+        9,
+        -1921
+      ],
+      "destination": [
+        -13454,
+        9,
+        -1906
+      ],
+      "routePoints": 19,
+      "outboundTicks": 588,
+      "returnTicks": 588,
+      "name": "Meadowacre",
+      "title": "joiners-gear-wheel-rotunda",
+      "role": "clerk",
+      "worker": "civ:surface-v1:1775983142:-18:-3:guildhall:clerk",
+      "appearance": "aw:root-archivist",
+      "service": "Sign the guild ledger",
+      "settingsSave": "World edits verified and saved",
+      "originStopped": "ECONNREFUSED",
+      "journalActions": [
+        "adventure:quest:accept",
+        "adventure:civic:register",
+        "adventure:quest:complete"
+      ],
+      "observedPresets": [
+        "economy",
+        "economy"
+      ],
+      "elapsedMs": {
+        "mounted": 22100,
+        "warm": 37332,
+        "front": 42228,
+        "accepted": 66679,
+        "recorded": 81705,
+        "completed": 96482,
+        "saved": 98891,
+        "cold-front": 192791,
+        "cold": 215820
+      },
+      "receiptSha256": "f2e8dd729f10ff6747cc2da0207bf184c9fb5ba6aecdc714255d2ae459349d85",
+      "screenshots": {
+        "front": "b566b8ecd72fdd702d3c90622f91960e9ae1f7c204544dcd966643748375392b",
+        "interior": "6043eed2a0748ca3a771975c240b9da740a5a6f387c65bac7329853c74d84cf1",
+        "journal": "f4b5a2473ba05640b0c70f6326eaf64dfa6f6ad3e4f4d1fedfc0495dd7abd70a",
+        "settings-save": "97b326b65ba20eea5e961249a4542c006225ccb61a658bea676cbdc51b760590",
+        "cold-front": "6a2774f77b75ee87457e4c357127cdba382dd9176e1a342c0a87708460792d4b",
+        "cold-clerk": "3774cefe3e0cacc9fc5565877fd40a91ed5df720894726c91001bfd6e57cd478"
+      },
+      "reportSha256": "c99409b671440ca06a507876f031536ca145d4e55782a513654b7edbe7f64683",
+      "manifestSha256": "0a919814c8a63f3c97857dfaf92a277b03d5b6a62e3d234f0276a6e4db1a2318",
+      "runnerSha256": "b3a0614e512fffb3f7564db0362161bc7c92cf7a6c263edac998b0ebec8d4988",
+      "placementContractSha256": "65e65448837f7a815b206d83b8e65220a4b0eb290b701aca4a3b5da361dc2669",
+      "placementSha256": "0accd67e8a103a2665c5e0d39f9420e5b56967b694b9b3f3d1903b936cf0aed1",
+      "pavingSha256": "b0ac00c70a9fc803ea01eefa80d4ccb36e4f46e72538735ac4de8eb0d1e017eb",
+      "ledgerSha256": "0ef06840595f666497c317e5b35f1d825d0d3e30e9a87e623d423d0c11680f9c",
+      "workdaySha256": "68dfb758646f15fdb889607f58c8eb7df8e18e95d791bba63efd81c2df3c70d4",
+      "coldAuditSha256": "62aa4da57d7ee85747d5065e47ec3d940e2552c8799079e9186418407b437921"
+    },
+    {
+      "id": "r4:guildhall:temperate:small:02",
+      "sourceVersion": "c67cd028069ab78dec0cf4d4932ddd6254e8cd9335d978d9879e1f5080bf02de",
+      "classification": "village",
+      "site": "civ:surface-v1:1775983142:-18:-3",
+      "origin": [
+        -13477,
+        8,
+        -1929
+      ],
+      "turns": 0,
+      "nativeReportSha256": "30cd3dab331e6e7484dfd58acc0598a2268e694785d708be37076fae4eaa66a2",
+      "nativePairSha256": "613656ab42d45fee8b1f571403f60b560ff8087af155eff71f05b5ba762a731d",
+      "verifiedFunctional": true,
+      "folder": "ready/temperate-small-02",
+      "builderSource": {
+        "path": "src/building-pool/roadmap-4a/m2-next.mjs",
+        "blob": "1ee1790c4b4ec0bd56ceebd4f49e248c69284fca"
+      },
+      "privateStage": "stage2",
+      "physicalFixtures": [
+        {
+          "ref": "pack2:015",
+          "at": [
+            -13462,
+            9,
+            -1914
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            -13459,
+            9,
+            -1909
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            -13470,
+            9,
+            -1911
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            -13450,
+            9,
+            -1910
+          ]
+        },
+        {
+          "ref": "pack2:015",
+          "at": [
+            -13460,
+            9,
+            -1903
+          ]
+        }
+      ],
+      "arrival": [
+        -13460,
+        9,
+        -1913
+      ],
+      "destination": [
+        -13460,
+        9,
+        -1904
+      ],
+      "routePoints": 10,
+      "outboundTicks": 298,
+      "returnTicks": 298,
+      "name": "Meadowacre",
+      "title": "temperate-joiners-offset-t",
+      "role": "clerk",
+      "worker": "civ:surface-v1:1775983142:-18:-3:guildhall:clerk",
+      "appearance": "aw:root-archivist",
+      "service": "Sign the guild ledger",
+      "settingsSave": "World edits verified and saved",
+      "originStopped": "ECONNREFUSED",
+      "journalActions": [
+        "adventure:quest:accept",
+        "adventure:civic:register",
+        "adventure:quest:complete"
+      ],
+      "observedPresets": null,
+      "elapsedMs": {
+        "mounted": 19370,
+        "warm": 35468,
+        "front": 45215,
+        "accepted": 80656,
+        "recorded": 99531,
+        "completed": 111415,
+        "saved": 117949,
+        "cold": 169046
+      },
+      "receiptSha256": "3313231f9b6dc6d58573c82d3bee782b90b69182aea1e8d380bb62f493a52de7",
+      "screenshots": {
+        "front": "939caf644bc13709c606f63540866eb14238340f532678ad9a22fbbf58d83b66",
+        "interior": "bb1fbea4935419dfd9d1d4f92b2cb9a6c3bed8f4b868adfa511353c3e3e7ba75",
+        "journal": "f4b5a2473ba05640b0c70f6326eaf64dfa6f6ad3e4f4d1fedfc0495dd7abd70a",
+        "settings-save": "97b326b65ba20eea5e961249a4542c006225ccb61a658bea676cbdc51b760590",
+        "cold-clerk": "bf0a4d778bc0b0f5d4c36dbdf3d6d097688d48f96c93070b2d5a7fc6f21da71a"
+      },
+      "reportSha256": "a19a9601817b4e90563f02e857cccf79bd4ed0d08870e9a9bd30c8d340f678a9",
+      "manifestSha256": "4ebe3cd6557de792b3e3e4d7e4ac7b01f6e614be8b3ee8b162a8f53c0dbfc7a1",
+      "runnerSha256": "00614f2a9079aa8e84436aaeda4b22b6533c3172e8db4f84f0be79cff8c475d7",
+      "placementContractSha256": "be86e2d6ea8de60eab429e8115a411ee2617f800a7784528421f13ead15b6046",
+      "placementSha256": "ce0af26078580b359f2d19ecfe5fb7596616b5bdee73ef77dc39432afda32d06",
+      "pavingSha256": "a3210450152837e783244cd79d38f4a843233ee5a91603b8e7b2dad87c81f9ad",
+      "ledgerSha256": "1c75cac809d80fe72c003903cac7166ec558ab113a9ee7adb7bdb3bde0884d6d",
+      "workdaySha256": "7644f70de52d77abf97fe86ed54a6745504973283e0797512f8b28e49c9c9ba9",
+      "coldAuditSha256": "b59e6d6073690318818d82bc7453b94fd376de6a48a2347ba216df4d0f5f22d9"
+    }
+  ],
+  "privateBuilds": {
+    "stage2": {
+      "manifest": "4ebe3cd6557de792b3e3e4d7e4ac7b01f6e614be8b3ee8b162a8f53c0dbfc7a1",
+      "decisionSha256": "2295484ed03108832fee5f619618474b5db32e608b1add6b68a0ae7465475d49",
+      "runOrder": [
+        "ready/temperate-small-02",
+        "ready/desert-small-01",
+        "ready/snow-small-01",
+        "ready/desert-small-02",
+        "ready/bank-desert",
+        "ready/bank-mountain"
+      ]
+    },
+    "stage3": {
+      "manifest": "108ce95cb2f06823d6328194164f84cc970aecf175a8a125a8bc09e4dce25adc",
+      "decisionSha256": "116d0efdde5f54d7e43b3f9fd96288175a7c9f3601e2d27e09eb4191039d5071",
+      "runOrder": [
+        "ready/mountain-small-02",
+        "ready/enchanted-forest-small-01-b",
+        "ready/snow-small-02-b",
+        "ready/snow-medium-01",
+        "ready/desert-medium-01",
+        "ready/temperate-medium-01"
+      ]
+    },
+    "stage4": {
+      "manifest": "0a919814c8a63f3c97857dfaf92a277b03d5b6a62e3d234f0276a6e4db1a2318",
+      "decisionSha256": "e87010219a1ad76a5ab4d42a799ba9ea5fd3a4928e35de51533da9120b5fd0d7",
+      "runOrder": [
+        "ready/enchanted-forest-small-02-d",
+        "ready/mountain-medium-01",
+        "ready/temperate-medium-02",
+        "ready/desert-medium-02",
+        "ready/mountain-medium-02",
+        "ready/snow-medium-02-c"
+      ]
+    },
+    "stage5": {
+      "manifest": "654d427970d8c797e77df0ab7e6bcaa86e3beb1b4dc240d0447271bcb7b7994d",
+      "decisionSha256": "920ef6cccdb3b82f3306838515721117d3e233403996b8212e5d8ed11dd5bdc0",
+      "runOrder": [
+        "ready/enchanted-forest-medium-03-f"
+      ]
+    }
+  }
+}
