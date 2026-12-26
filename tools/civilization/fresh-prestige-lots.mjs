@@ -46,7 +46,7 @@ export function lotOwners(seed,observed,committed,proposals=[]){
 
 // Sparse real bearing only ranks windows. A missing sample can be a canopy.
 // Every actual shift, full foundation, brush, approach and paver is checked again.
-export function nominateFreshLot(world,site,contract,owners,{reach=120,step=5,deadline=Infinity,hill=false}={}){
+export function nominateFreshLot(world,site,contract,owners,{reach=120,step=5,deadline=Infinity,hill=false,shopScreen}={}){
   const {seed}=world, [cx,,cz]=site.center, region=site.id.split(':').slice(-2).map(Number);
   assert.equal(site.id,'civ:surface-v1:'+seed+':'+region.join(':'));
   assert.equal(owners.seed,seed);
@@ -119,6 +119,9 @@ export function nominateFreshLot(world,site,contract,owners,{reach=120,step=5,de
         floor=Math.min(floor,y);ceiling=Math.max(ceiling,y);
         if(ceiling-floor>contract.maxFoundationDepth)continue next;
       }
+      // Same no-cut elevation as the native clearance rectangle. A later
+      // shift, grading or different elevation is screened at its actual pose.
+      if(shopScreen?.({origin:[x,ceiling+1,z],turns}))continue next;
     }
     let score=c.score;
     const road=[];

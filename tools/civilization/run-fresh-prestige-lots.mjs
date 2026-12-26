@@ -7,6 +7,8 @@ import {spawnSync} from 'node:child_process';
 import {createMountainV8CandidateWorld} from '../../src/manual-biomes/mountain-v8-new-world-admission.mjs';
 import {readVillagePlacementSave} from '../../src/civilization/placement-save-repair.mjs';
 import {inspectPrimarySettlementSite} from '../../src/civilization/site-discovery.mjs';
+import {generalStoreSources,prepareReviewedGeneralStore} from '../../src/civilization/original-general-store.mjs';
+import {shopLotScreen} from './workday-observer.mjs';
 import {collectOwnerPairs} from './collect-prestige-owner-pairs.mjs';
 import {ownerFileOptions,readPinnedOwnerFile,digest} from './prestige-owner-claims.mjs';
 import {head,hash,lotOwners,orderFreshSites,verifySource,nominateFreshLot,verifyReplacement,checkHillLog}
@@ -41,9 +43,14 @@ for(const row of roster){
 mkdirSync(out);
 const geometry=join(out,'geometry');
 mkdirSync(geometry);
-for(const {row} of sources){
-  const data=readFileSync(row.geometry);
+for(const source of sources){
+  const {row,contract}=source,data=readFileSync(row.geometry);
   assert.equal(digest(data),row.version);
+  if(row.receiver==='general-store'&&generalStoreSources.some(r=>r.canonicalId===row.id)){
+    const blueprint=JSON.parse(data);
+    assert(await prepareReviewedGeneralStore(blueprint,row.version),'Unverified shop geometry');
+    source.shopScreen=shopLotScreen(blueprint,contract);
+  }
   writeFileSync(join(geometry,row.version+'.json'),data,{flag:'wx'});
 }
 const generator='mythwrought-world-ascension-v120',values=new Map();
@@ -66,7 +73,7 @@ for(const region of regions){
 }
 save(join(out,'survey.json'),sites);
 const observed=input.forSeed(seed);
-for(const {row,contract,first} of sources){
+for(const {row,contract,first,shopScreen} of sources){
   const mask=lotOwners(seed,observed,rows,proposals);
   for(const r of orderFreshSites(sites,first,row.skip)){
     fence();
@@ -74,7 +81,15 @@ for(const {row,contract,first} of sources){
     const trial={source:row.id,region:r,state:'no-window'};
     trials.push(trial);
     const hill=row.receiver==='institution';
-    const pick=nominateFreshLot(world,site,contract,mask,{hill,reach:105,step:5,deadline:begin+15000});
+    const pick=nominateFreshLot(world,site,contract,mask,{hill,reach:105,step:5,deadline:begin+15000,
+      shopScreen:shopScreen&&(pose=>{
+        const issue=shopScreen(pose);
+        if(issue){
+          trial.seatRefusals=(trial.seatRefusals??0)+1;
+          trial.firstSeatRefusal??={...pose,...issue};
+        }
+        return issue;
+      })});
     trial.init=elapsed();
     if(!pick||trial.init>=87500)continue;
     const dir=join(out,row.version+'_'+region.join(',')),reportPath=join(dir,'native-report.json');

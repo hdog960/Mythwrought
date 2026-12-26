@@ -2,6 +2,7 @@
 import {isDeepStrictEqual as same} from 'node:util';
 import {setTimeout as sleep} from 'node:timers/promises';
 import {collides,chunkWindow} from '../../src/voxel.mjs';
+import {tradePlacementTransform} from '../../src/civilization/trade-materializer.mjs';
 import {inspectVillageWorkplaces} from '../../src/civilization/desert-village-workplaces.mjs';
 import {readPreparedGeneralStore} from '../../src/civilization/original-general-store.mjs';
 import {ELDERWOOD_WORKERS} from '../../src/world-ascension/aetherwilds-workplace-actors.mjs';
@@ -38,8 +39,7 @@ function firstUnprotected(world,[x,feet,z],owners) {
   return owners.find(({key,cell})=>{
     if(!keys.has(key))return true;
     const swap=turns.find(t=>t.key===key);
-    if(runtimeSectionForY(cell[1])===0&&runtimeSectionForY(feet)===0&&
-       [0,2].some(i=>Math.abs(Math.floor(cell[i]/16)-Math.floor((i===0?x:z)/16))>1))return true;
+    if(outsideGroundWindow([x,feet,z],cell))return true;
     return swap&&![x,feet+1.55,z].every((n,i)=>n>=swap.padded[i]+.14&&n<=swap.padded[i+3]-.14);
   });
 }
@@ -49,17 +49,18 @@ function firstUnprotected(world,[x,feet,z],owners) {
 const point=p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite);
 const distance=(p,q)=>Math.hypot(...p.map((n,i)=>n-q[i]));
 
-// Keep the two original stock steps each way. Reject a candidate before a paid action.
-export function planShiftAside(world,blueprint,plot,door) {
-  const role=readPreparedGeneralStore(blueprint,plot.sourceVersion)?.role;
-  const [mounted]=role?inspectVillageWorkplaces(world,[plot],[role]):[];
-  if(!mounted?.publicCell||role.publicShift!==0||!role.stockPolicyRevision)throw Error('unverified-shop-route');
-  return rankShiftSeats(world,mounted,role,door);
+// This necessary guard does not depend on future terrain meshes or view direction.
+function outsideGroundWindow([x,feet,z],[u,y,v]){
+  return runtimeSectionForY(y)===0&&runtimeSectionForY(feet)===0&&
+    (Math.abs(Math.floor(u/16)-Math.floor(x/16))>1||Math.abs(Math.floor(v/16)-Math.floor(z/16))>1);
 }
 
-// Planning only. Both native and installed callers obtain the fitted route from
-// the same verified workplace above. Count a seat only if the entire walk fits.
-export function rankShiftSeats(world,{route:course,publicCell:counter},role,door) {
+function groundObstacle(world,r){
+  if(collides(world,...r))return 'blocked';
+  if(!collides(world,r[0],r[1]-.002,r[2]))return 'ungrounded';
+}
+
+function walkChoices(course,counter,role,door,obstacle){
   const owners=routeOwners(course,role.appearance);
   const [x,y,z]=counter;
   const choices=[],rejected={},checked=new Map();
@@ -67,10 +68,7 @@ export function rankShiftSeats(world,{route:course,publicCell:counter},role,door
   function obstruction(r){
     const key=r.join();
     if(!checked.has(key)){
-      const owner=firstUnprotected(world,r,owners);
-      checked.set(key,owner?'unprotected:'+owner.key:collides(world,...r)?'blocked':
-        !collides(world,r[0],r[1]-.002,r[2])?'ungrounded':
-        course.some(c=>distance(c,r)<=.7)?'worker-path':null);
+      checked.set(key,obstacle(r,owners)??(course.some(c=>distance(c,r)<=.7)?'worker-path':null));
     }
     return checked.get(key);
   }
@@ -92,6 +90,59 @@ export function rankShiftSeats(world,{route:course,publicCell:counter},role,door
     choices.push({aside,point:path[2],protectedKeys:owners.map(o=>o.key).filter(k=>body.includes(k))});
   }
   choices.sort((a,b)=>b.protectedKeys.length-a.protectedKeys.length);
+  return {owners,choices,rejected};
+}
+
+// Negative screen only. An empty result still needs the real paved-world check.
+// Before mounting, never use the terrain under a future floor as that floor.
+function screenPaths(role,course,counter,door,world){
+  const {owners,choices,rejected}=walkChoices(course,counter,role,door,(r,owners)=>{
+    const gap=owners.find(o=>outsideGroundWindow(r,o.cell));
+    return gap?'unprotected:'+gap.key:world&&groundObstacle(world,r);
+  });
+  if(!choices.length)return {job:role.key+':'+role.occupation,counter,owners:owners.map(o=>o.key),rejected};
+}
+
+export function shopLotScreen(blueprint,contract){
+  const role=readPreparedGeneralStore(blueprint,contract.sourceVersion)?.role;
+  if(!role||role.canonicalId!==contract.canonicalId||role.publicShift!==0||!role.stockPolicyRevision)
+    throw Error('unverified-shop-route');
+  // A fitted doorway may move three points laterally. The mounted workplace
+  // supplies those actual coordinates. Never predict them from a source cell.
+  const adjustable=role.routeOffset||role.paired?.doors.some(d=>role.route.some(c=>same(c,d.at)));
+  return plan=>{
+    if(adjustable||plan.turns!==role.turns)return;
+    const at=tradePlacementTransform(role,plan);
+    const course=role.route.map(c=>{const [x,y,z]=at(c);return [x+.5,y,z+.5];});
+    return screenPaths(role,course,at(role.publicCell),plan.entrances?.[0]?.at);
+  };
+}
+
+export function checkMountedShopSeats(world,{route,publicCell},role,door){
+  // Only the interior is fixed at this step. Any walk that could reach the
+  // future road must wait for the mandatory reopened, paved-world check.
+  const [x,,z]=role.publicCell;
+  if(x<2||z<2||x+2>=role.extents.x||z+2>=role.extents.z)return;
+  if(typeof world?.get!=='function')throw Error('unmounted-shop');
+  const refusal=screenPaths(role,route,publicCell,door,world);
+  if(refusal)throw Error('no-grounded-resident-aside '+JSON.stringify(refusal));
+}
+
+// Keep the two original stock steps each way. Reject a candidate before a paid action.
+export function planShiftAside(world,blueprint,plot,door) {
+  const role=readPreparedGeneralStore(blueprint,plot.sourceVersion)?.role;
+  const [mounted]=role?inspectVillageWorkplaces(world,[plot],[role]):[];
+  if(!mounted?.publicCell||role.publicShift!==0||!role.stockPolicyRevision)throw Error('unverified-shop-route');
+  return rankShiftSeats(world,mounted,role,door);
+}
+
+// Planning only. Both native and installed callers obtain the fitted route from
+// the same verified workplace above. Count a seat only if the entire walk fits.
+export function rankShiftSeats(world,{route:course,publicCell:counter},role,door) {
+  const {owners,choices,rejected}=walkChoices(course,counter,role,door,(r,owners)=>{
+    const gap=firstUnprotected(world,r,owners);
+    return gap?'unprotected:'+gap.key:groundObstacle(world,r);
+  });
   const job=role.key+':'+role.occupation;
   if(!choices.length){
     const diagnostic={job,counter,owners:owners.map(o=>o.key),rejected};

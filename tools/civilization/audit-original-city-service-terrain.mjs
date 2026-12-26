@@ -11,7 +11,7 @@ import {claimedColumns} from './plan-initial-prestige-frontage.mjs';
 import {hillRefusalOwner,nominateClearHillCenters} from './clear-hill-centers.mjs';
 import {sharedGatehouseGateSources} from '../../src/civilization/original-gatehouse-gate.mjs';
 import {generalStoreSources,prepareReviewedGeneralStore,reviewedGeneralStorePlacement} from '../../src/civilization/original-general-store.mjs';
-import {planShiftAside} from './workday-observer.mjs';
+import {planShiftAside,shopLotScreen,checkMountedShopSeats} from './workday-observer.mjs';
 import {reviewedGeneralStoreStreet} from '../../src/civilization/ordinary-reviewed-general-store.mjs';
 import {customerCourse} from './reviewed-general-store.mjs';
 import {smallForgeCandidates} from '../../src/civilization/original-blacksmith-workplace.mjs';
@@ -830,6 +830,16 @@ for (const canonicalId of ids) {
   const manualCells = moduleCells ?? construction?.staticPlacements.filter(cell => /^pack[14]:/.test(cell.asset)) ?? tradeManualCells;
   const materialHeights = [...new Set([...roof, ...manualCells].map(({ at }) => at[1]))], materialAlignments = new Map();
   const retrySectionRefusals = new Map();
+  // Only reject an exact, otherwise eligible pose before it spends a mount slot.
+  const shopScreen=general&&!bakerySource&&!butcherSource&&shopLotScreen(blueprint,contract);
+  let seatRefusals=0,firstSeatRefusal;
+  function unsuitableSeat({plan}){
+    const issue=shopScreen&&shopScreen(plan);
+    if(!issue)return false;
+    firstSeatRefusal??={origin:plan.origin,turns:plan.turns,...issue};
+    seatRefusals++;
+    return true;
+  }
   function screenMaterialBudget(plan) {
     if (retryModuleBatch && !isFixedOrigin(plan.origin)) return 'changed-retained-foundation';
     const [x, y, z] = plan.origin;
@@ -878,6 +888,7 @@ for (const canonicalId of ids) {
         if (seenPlots.has(key)) return 'already-tested-pose';
         seenPlots.add(key);
         if (priorRefusals.has(key)) return 'retained-public-approach-refusal';
+        if(unsuitableSeat(candidate))return 'shop-route-window';
         // A gatehouse can fail only after its two road exits are joined. Do not spend all four real mounts on adjacent copies of the same parcel.
         if(role==='gatehouse-guard'&&promising.some(p=>Math.hypot(p.plan.origin[0]-candidate.plan.origin[0],p.plan.origin[2]-candidate.plan.origin[2])<12)){if(gatehouseFallback.length<4)gatehouseFallback.push(candidate);return 'deferred-gatehouse-street-neighborhood';}
         promising.push(candidate);
@@ -968,6 +979,7 @@ for (const canonicalId of ids) {
           screenFoundation:(a,c,t)=>a===x&&c===z&&t===turns?undefined:'different-hill-pose',
           acceptPlacement(candidate){
             if(JSON.stringify(candidate.plan.origin)!==JSON.stringify(pose.origin))return 'changed-hill-base';
+            if(unsuitableSeat(candidate))return 'shop-route-window';
             promising.push(candidate);hillProofs.set(candidate,{proof:proof.proof,current,dimensions:contract.dimensions,...(proof.rows.institutionGrade&&{institutionGrade:proof.rows.institutionGrade}),...(merchant&&{merchant:true,merchantGrade:proof.rows.merchantGrade})});return true;
           },
         });
@@ -991,7 +1003,9 @@ for (const canonicalId of ids) {
         merchantHillMeasurement={trees:proof.rows.trees.cells.length,cuts:proof.rows.cuts.length,brush:proof.rows.brush.edits.length,grade:proof.rows.merchantGrade};
         if(retainedMerchantHill){assert.deepEqual(pose.origin,retainedMerchantHill.origin);assert.deepEqual(merchantHillMeasurement,retainedMerchantHill.measurement);}
         if(exactVillageGatehouse||process.env.MW_INSTITUTION_ROAD_TRACE==="1")console.log(JSON.stringify({gatehouseApproaches:inspectExactTradePlotApproaches(proof.view,site,contract,pose,{isReserved:outsideSearch,onApproachRefusal:row=>console.log(JSON.stringify({gatehouseApproachRefusal:row,pose}))})}));
-        const scan=scanHearthPlot(proof.view,site,contract,planBuildingPlacement,classification,{centers:[[surveySite.center[0],selection.baseY,surveySite.center[2]]],radius:1,stride:1,tradeApproach:true,isReserved:outsideSearch,screenPose:screenMaterialBudget,screenFoundation:(a,b,t)=>a===x&&b===z&&t===0?undefined:'different-merchant-hill-pose',acceptPlacement(candidate){if(JSON.stringify(candidate.plan.origin)!==JSON.stringify(pose.origin))return 'different-merchant-hill-height';promising.push(candidate);hillProofs.set(candidate,{proof:proof.proof,current,dimensions:contract.dimensions,merchant:true,merchantGrade:proof.rows.merchantGrade});return true;}});
+        const scan=scanHearthPlot(proof.view,site,contract,planBuildingPlacement,classification,{centers:[[surveySite.center[0],selection.baseY,surveySite.center[2]]],radius:1,stride:1,tradeApproach:true,isReserved:outsideSearch,screenPose:screenMaterialBudget,screenFoundation:(a,b,t)=>a===x&&b===z&&t===0?undefined:'different-merchant-hill-pose',acceptPlacement(candidate){if(JSON.stringify(candidate.plan.origin)!==JSON.stringify(pose.origin))return 'different-merchant-hill-height';
+          if(unsuitableSeat(candidate))return 'shop-route-window';
+          promising.push(candidate);hillProofs.set(candidate,{proof:proof.proof,current,dimensions:contract.dimensions,merchant:true,merchantGrade:proof.rows.merchantGrade});return true;}});
         let step;do{step=scan.next();}while(!step.done&&current());
         if(!promising.length)institutionHillRefusals.push({pose,selection,reason:'no-projected-merchant-native-fit',refusals:step.done?step.value.refusals:null});
       }
@@ -1138,6 +1152,7 @@ for (const canonicalId of ids) {
           const forward=traverseRetainedDescent(cold,course),reverse=traverseRetainedDescent(cold,course.toReversed());assert(forward.ok&&reverse.ok,JSON.stringify({reason:'Mounted public source corridor refused',forward,reverse}));return{forward,reverse,...(generalSource.paired&&{course})};
         });
         if(generalSource.paired)assert(plan.entrances.every(e=>hasWalkableSettlementEntrance(cold,candidate,e)),'Both exact original paired leaves must have real access');
+        if(shopScreen)checkMountedShopSeats(cold,workday,general.role,plan.entrances[0].at);
         interiors={role:general.role.occupation,nativeWorkday:{route:workday.route,publicCell:workday.publicCell,fixtures:general.role.fixtures,sourceOwnedUpper:general.skip,lanternMoves:general.moves,lanternSupports:general.supports},publicCourse:publicCourses[0],...(generalSource.paired&&{pairedPublicCourses:publicCourses})};
       } else if (isOriginalModuleBlueprint(blueprint)) interiors = verifyOriginalModuleNavigation(cold, blueprint, plan);
       else if (Array.isArray(blueprint.voxels)) {
@@ -1285,6 +1300,7 @@ for (const canonicalId of ids) {
   const result = { canonicalId, sourceVersion, ...producer, role, ...(authoredTrade && { authoredTrade: authoredTrade.evidence }),
     state: accepted ? 'native-placement' : 'exception', centers: centers.length,
     attempts, indexedRefusals, screenedPoseRefusals, ...(boundedFooting && { footingProbes, impossibleFootings }), refusals, mountedRefusals, ...(institutionHillRefusals.length&&{institutionHillRefusals}),
+    ...(seatRefusals&&{seatRefusals,firstSeatRefusal}),
     ...(retryModuleBatch && { retriedModuleOrigins: moduleRetryOrigins, sectionRefusals: [...retrySectionRefusals.values()] }),
     ...(refusedTurns.length && { refusedTurns }),...(retainedMerchantHill&&{retainedMerchantHillEvidenceSha256:retainedMerchantHill.sha256}),...(merchantHillMeasurement&&{merchantHillMeasurement}),...(merchantTreeProjection&&{merchantTreeProjection:{contacts:merchantTreeProjection.contacts,trees:merchantTreeProjection.plan?.trees??[],cells:merchantTreeProjection.plan?.cells.length??0,tops:merchantTreeProjection.tops}}), accepted };
   results.push(result);
