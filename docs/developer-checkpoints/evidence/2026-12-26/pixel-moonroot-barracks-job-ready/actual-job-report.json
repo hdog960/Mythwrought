@@ -1,0 +1,446 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:180:-3:2",
+    "seed": 180,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3:barracks:enchanted-forest:small:1",
+    "sourceVersion": "578b5d77675fd09d3c2b492a11913599854697d0e6678429b19fce07be185ce4",
+    "origin": [
+      -1946,
+      9,
+      2020
+    ],
+    "turns": 0
+  },
+  "pairSha256": "d404ea30f0a62c79ffa809717de45c3798bedc55df144c339770802ace966747",
+  "manifestSha256": "471a6d608782c2d62307f2a12cfb99b2b6160e111e8fab95d6c973c3e9135347",
+  "candidateOnly": true,
+  "admitted": false,
+  "steps": [
+    {
+      "text": "exact original mounted and paved saved banks",
+      "seconds": 51.286256699999996
+    },
+    {
+      "text": "same genuine grounded guard at original field-office duty post",
+      "seconds": 77.2036669
+    },
+    {
+      "text": "same genuine guard returned to original muster post",
+      "seconds": 159.79941280000003
+    },
+    {
+      "text": "normal Settings Save verified, no paid trade",
+      "seconds": 162.5116283
+    },
+    {
+      "text": "stopped-origin offline exact guard, workday, roads and ledger recovered",
+      "seconds": 185.2476484
+    }
+  ],
+  "errors": [],
+  "held": {
+    "receipt": {
+      "placementSha256": "85c173917927d2a4f840cc6614d4cb9df111786d1a77364cd2673d714bda16fd",
+      "pavedStageSha256": "3d4059f6763fe7af353c4089413f504ba36a8b785f37e392cde98237cee14113",
+      "plots": [
+        {
+          "canonicalId": "r3:barracks:enchanted-forest:small:1",
+          "sourceVersion": "578b5d77675fd09d3c2b492a11913599854697d0e6678429b19fce07be185ce4",
+          "origin": [
+            -1946,
+            9,
+            2020
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "owners": {
+      "base": "264f158a7348d095f6f883883c36a049b8b48bd16c7e96304492cf4d35498f43",
+      "profile": "6545c76ac58dbc7c36e27c09f32183e93c0c34422e6c06530e73e6e1cfe084ce",
+      "pack2": "87a91c8a78fcb81cfe36d7dfb34b74d29db0310cd1c167b2280589534d36a8b6",
+      "manual14": "8f8f0cc480d1138d93dbad7bce0c325cd3ce5db30a896c07df182e875402be0d",
+      "pack5": "f7bb916b3574801e019ad2dc2faeb585ea6cde368a007c57b016cab8021a3d01",
+      "pack3": "ce4f918e694df6ea6a3359fc735831e8f299da8d5a6c65456dfc9dc0207c55fa"
+    }
+  },
+  "observer": {
+    "x": -1920.5,
+    "z": 2037.5,
+    "feet": 11.001535642,
+    "yaw": 3.141592653589793,
+    "seed": 180,
+    "creative": false,
+    "onGround": true
+  },
+  "defense": [],
+  "guardOnDuty": {
+    "id": "civ:surface-v1:180:-3:2:barracks:guard",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "on-duty",
+    "restored": false,
+    "actor": {
+      "id": "mob-50-1",
+      "position": [
+        -1918.5846601756466,
+        11,
+        2050.4999999999973
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "guardVisual": {
+    "name": "guard-post.png",
+    "target": [
+      -1918.5846601756466,
+      12,
+      2050.4999999999973
+    ],
+    "pose": {
+      "x": -1913.5,
+      "z": 2050.5,
+      "feet": 11.01,
+      "yaw": 3.141592653589793,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    "witness": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "-120,127",
+        "-120,128",
+        "-121,126",
+        "-121,127",
+        "-121,128",
+        "-122,126",
+        "-122,127",
+        "-122,128"
+      ],
+      "offscreen": [
+        "-120,126",
+        "sky:-120,126,0",
+        "sky:-120,127,0"
+      ],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0,
+        "pitch": 0
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 1366
+    },
+    "pngSha256": "b620d3e926b451cb58fdd56f81151a0efa910939b66becbef856fac7d43d9e29"
+  },
+  "observerAfterVisual": {
+    "x": -1920.5,
+    "z": 2037.5,
+    "feet": 11.001601742999995,
+    "yaw": -1.5707963267954332,
+    "seed": 180,
+    "creative": false,
+    "onGround": true
+  },
+  "guardMuster": {
+    "id": "civ:surface-v1:180:-3:2:barracks:guard",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "muster",
+    "restored": false,
+    "actor": {
+      "id": "mob-50-1",
+      "position": [
+        -1928.4999999999998,
+        11,
+        2021.583322380551
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "saved": {
+    "receipt": {
+      "placementSha256": "85c173917927d2a4f840cc6614d4cb9df111786d1a77364cd2673d714bda16fd",
+      "pavedStageSha256": "3d4059f6763fe7af353c4089413f504ba36a8b785f37e392cde98237cee14113",
+      "plots": [
+        {
+          "canonicalId": "r3:barracks:enchanted-forest:small:1",
+          "sourceVersion": "578b5d77675fd09d3c2b492a11913599854697d0e6678429b19fce07be185ce4",
+          "origin": [
+            -1946,
+            9,
+            2020
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "owners": {
+      "base": "264f158a7348d095f6f883883c36a049b8b48bd16c7e96304492cf4d35498f43",
+      "profile": "6545c76ac58dbc7c36e27c09f32183e93c0c34422e6c06530e73e6e1cfe084ce",
+      "pack2": "87a91c8a78fcb81cfe36d7dfb34b74d29db0310cd1c167b2280589534d36a8b6",
+      "manual14": "8f8f0cc480d1138d93dbad7bce0c325cd3ce5db30a896c07df182e875402be0d",
+      "pack5": "f7bb916b3574801e019ad2dc2faeb585ea6cde368a007c57b016cab8021a3d01",
+      "pack3": "ce4f918e694df6ea6a3359fc735831e8f299da8d5a6c65456dfc9dc0207c55fa"
+    }
+  },
+  "day": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"civ:surface-v1:180:-3:2:barracks:guard\\\",\\\"placement\\\":\\\"85c173917927d2a4f840cc6614d4cb9df111786d1a77364cd2673d714bda16fd\\\",\\\"movement\\\":{\\\"shift\\\":1,\\\"waypoint\\\":38,\\\"wait\\\":0.26666666666666666,\\\"position\\\":[-1928.4999999999998,11,2021.583322380551]}}\",\"checksum\":\"ebde505a\"}",
+  "ledgerSha256": "f89b3ebcd138d825931bacb1917f93c3fe26b13c591e6654fe998996c476b1fd",
+  "originClosed": "ECONNREFUSED",
+  "coldServiceWorker": true,
+  "cold": {
+    "receipt": {
+      "placementSha256": "85c173917927d2a4f840cc6614d4cb9df111786d1a77364cd2673d714bda16fd",
+      "pavedStageSha256": "3d4059f6763fe7af353c4089413f504ba36a8b785f37e392cde98237cee14113",
+      "plots": [
+        {
+          "canonicalId": "r3:barracks:enchanted-forest:small:1",
+          "sourceVersion": "578b5d77675fd09d3c2b492a11913599854697d0e6678429b19fce07be185ce4",
+          "origin": [
+            -1946,
+            9,
+            2020
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "owners": {
+      "base": "264f158a7348d095f6f883883c36a049b8b48bd16c7e96304492cf4d35498f43",
+      "profile": "6545c76ac58dbc7c36e27c09f32183e93c0c34422e6c06530e73e6e1cfe084ce",
+      "pack2": "87a91c8a78fcb81cfe36d7dfb34b74d29db0310cd1c167b2280589534d36a8b6",
+      "manual14": "8f8f0cc480d1138d93dbad7bce0c325cd3ce5db30a896c07df182e875402be0d",
+      "pack5": "f7bb916b3574801e019ad2dc2faeb585ea6cde368a007c57b016cab8021a3d01",
+      "pack3": "ce4f918e694df6ea6a3359fc735831e8f299da8d5a6c65456dfc9dc0207c55fa"
+    }
+  },
+  "coldBytesBeforeObserver": true,
+  "coldObserver": {
+    "x": -1920.5,
+    "z": 2037.5,
+    "feet": 10.999990052316281,
+    "yaw": 3.141592653589793,
+    "seed": 180,
+    "creative": false,
+    "onGround": true
+  },
+  "coldGuard": {
+    "id": "civ:surface-v1:180:-3:2:barracks:guard",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "muster",
+    "restored": true,
+    "actor": {
+      "id": "mob-50-13",
+      "position": [
+        -1928.4999999999998,
+        11,
+        2021.583322380551
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "coldGpu": {
+    "glError": 0,
+    "contextLost": false
+  },
+  "installed": true,
+  "verified": true,
+  "exterior": {
+    "name": "exterior.png",
+    "target": [
+      -1927,
+      16,
+      2037
+    ],
+    "pose": {
+      "x": -1929.5,
+      "z": 2059.5,
+      "feet": 10.01,
+      "yaw": 3.141592653589793,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    "witness": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "-120,126",
+        "-120,127",
+        "-120,128",
+        "-121,126",
+        "-121,127",
+        "-121,128",
+        "-122,126",
+        "-122,127",
+        "-122,128",
+        "sky:-120,126,0",
+        "sky:-120,127,0"
+      ],
+      "offscreen": [],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0,
+        "pitch": 2.7755575615628914e-17
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 89
+    },
+    "pngSha256": "e496d1b9d589f6d618e6532406c2aa4bc3c2e6e68f7d1b3ad26711d266aa0e18"
+  },
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:51594",
+    "profileAbsentMs": 1798325142290,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "8bd10620329989962117dcb459a355b230b105ddbdbad72e6a08341c424321c8",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798325143136,
+        "requests": [
+          {
+            "requestId": "2977D92FD33F02CEC517FA686513D74E",
+            "method": "GET",
+            "url": "http://127.0.0.1:51594/preboot",
+            "ms": 1798325143157
+          },
+          {
+            "requestId": "83D81740A6C8A3F385B811E50DBCFFE0",
+            "method": "GET",
+            "url": "http://127.0.0.1:51594/?alpha-preview",
+            "ms": 1798325172696
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "2977D92FD33F02CEC517FA686513D74E",
+            "url": "http://127.0.0.1:51594/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798325143173
+          },
+          {
+            "requestId": "83D81740A6C8A3F385B811E50DBCFFE0",
+            "url": "http://127.0.0.1:51594/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798325172702
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:51594/preboot",
+            "ms": 1798325143259
+          },
+          {
+            "url": "http://127.0.0.1:51594/?alpha-preview",
+            "ms": 1798325172708
+          }
+        ],
+        "closedMs": 1798325305222,
+        "sessions": [
+          {
+            "name": "Session_13442798745351529",
+            "bytes": 16077,
+            "sha256": "cfab9429d01b67e57fb735eea597ed7c817491047c3677b66cbf2c52a41343f3",
+            "createdMs": 1798325145351.1208,
+            "modifiedMs": 1798325304856.208,
+            "visits": [
+              "http://127.0.0.1:51594/preboot",
+              "http://127.0.0.1:51594/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798325305848,
+        "requests": [
+          {
+            "requestId": "CBB99BA866F0AACBCADBD735CE53BA21",
+            "method": "GET",
+            "url": "http://127.0.0.1:51594/?alpha-preview",
+            "ms": 1798325305859
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "CBB99BA866F0AACBCADBD735CE53BA21",
+            "url": "http://127.0.0.1:51594/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798325305885
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:51594/?alpha-preview",
+            "ms": 1798325305890
+          }
+        ],
+        "closedMs": 1798325329416,
+        "sessions": [
+          {
+            "name": "Session_13442798745351529",
+            "bytes": 16077,
+            "sha256": "cfab9429d01b67e57fb735eea597ed7c817491047c3677b66cbf2c52a41343f3",
+            "createdMs": 1798325145351.1208,
+            "modifiedMs": 1798325304856.208,
+            "visits": [
+              "http://127.0.0.1:51594/preboot",
+              "http://127.0.0.1:51594/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442798908173979",
+            "bytes": 10612,
+            "sha256": "4dd45013e2dc0e0e2dbb28a0c0674240ef51c382cabda68804ed06e8b6225f44",
+            "createdMs": 1798325308173.4143,
+            "modifiedMs": 1798325329179.1892,
+            "visits": [
+              "http://127.0.0.1:51594/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "c5c9813ba1c1b416b100868ec336e521f719c0b84b5a8b9158b0d087e812f221"
+      }
+    ]
+  },
+  "wallSeconds": 187.16065220000002
+}

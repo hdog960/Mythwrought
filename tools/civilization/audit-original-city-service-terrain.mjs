@@ -1607,7 +1607,7 @@ for (const canonicalId of ids) {
           await writeFile(artifact + (shelterReport ? '.shelter.json' : inn ? '.inn.json' : moduleProbe ? '.module.json' :
             bank ? '.bank.json' : bakerySource ? '.bakery.json' : butcherSource ? '.butcher.json' : villageGeneralStoreProbe ? '.general-store.json' : institutionProbe ? '.institution.json' : '.workplace.json'),
             JSON.stringify({ placement: stage.record, paving: scopedRoad.record }) + '\n', { flag: 'wx' });
-          if (hill || publican) placementEvidence.institutionRoad = scopedRoad.institutionRoad;
+          if (hill || publican || role==='gatehouse-guard') placementEvidence.institutionRoad = scopedRoad.institutionRoad;
           placementEvidence.pavedStageSha256 = createHash('sha256').update(scopedRoad.record).digest('hex');
           if (capturedApproach && consecutiveVillageRoadStages(stage.record, scopedRoad.record, stage.scope))
             capturedApproach.publicApproachCourse.companionPavingSha256 = placementEvidence.pavedStageSha256;

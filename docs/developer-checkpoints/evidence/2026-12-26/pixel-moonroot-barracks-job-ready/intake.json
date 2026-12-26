@@ -1,0 +1,135 @@
+{
+  "schema": "mythwrought.job-intake-candidate.v1",
+  "status": "verified-functional-job-candidate",
+  "canonicalId": "r3:barracks:enchanted-forest:small:1",
+  "sourceVersion": "578b5d77675fd09d3c2b492a11913599854697d0e6678429b19fce07be185ce4",
+  "sourceBlob": "6ab087e3ff9af2362cc9e9970bbe90e34ef2b1de",
+  "sourcePath": "src/building-pool/roadmap-3b/m3-barracks-small-first.mjs",
+  "role": "barracks-guard",
+  "class": "village",
+  "identity": {
+    "site": "civ:surface-v1:180:-3:2",
+    "seed": 180,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    -1946,
+    9,
+    2020
+  ],
+  "placementSha256": "85c173917927d2a4f840cc6614d4cb9df111786d1a77364cd2673d714bda16fd",
+  "pavingSha256": "3d4059f6763fe7af353c4089413f504ba36a8b785f37e392cde98237cee14113",
+  "contractSha256": "79bb69603d8625cac010b5c262be9e4f901c6ac3d195780bd81951240fc58673",
+  "nativeMilliseconds": 62722,
+  "actualWallSeconds": 187.16065220000002,
+  "actualStartedUtc": "2026-12-26T22:45:40.940Z",
+  "currentOwnerReview": {
+    "queueRevision": 1098,
+    "snapshotSha256": "3bf4bdb8b30f747e62fef4dbd29576e3ebeb4e444f419df9392a132de9590cb8",
+    "archiveSha256": "6630dd75d79fa267159701a0bf75e951b370c2a39468389b902b714b09d2b3a4",
+    "geometrySha256": "e890107d55ed441e8024e779f4d96f0c9cc68f45297e364fbc739b15cd3b3ecd",
+    "state": "pending-root-reservation",
+    "advanced": false,
+    "conflicts": [],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false,
+    "pairSha256": "d404ea30f0a62c79ffa809717de45c3798bedc55df144c339770802ace966747",
+    "contractSha256": "79bb69603d8625cac010b5c262be9e4f901c6ac3d195780bd81951240fc58673",
+    "candidate": {
+      "owner": "r3:barracks:enchanted-forest:small:1",
+      "version": "578b5d77675fd09d3c2b492a11913599854697d0e6678429b19fce07be185ce4",
+      "seed": 180,
+      "site": "civ:surface-v1:180:-3:2",
+      "origin": [
+        -1946,
+        9,
+        2020
+      ],
+      "turns": 0,
+      "dimensions": [
+        39,
+        15,
+        35
+      ],
+      "road": [
+        [
+          -1930,
+          9,
+          2059
+        ],
+        [
+          -1931,
+          9,
+          2059
+        ],
+        [
+          -1932,
+          10,
+          2059
+        ],
+        [
+          -1929,
+          10,
+          2059
+        ],
+        [
+          -1933,
+          11,
+          2059
+        ]
+      ],
+      "placementSha256": "85c173917927d2a4f840cc6614d4cb9df111786d1a77364cd2673d714bda16fd",
+      "pavingSha256": "3d4059f6763fe7af353c4089413f504ba36a8b785f37e392cde98237cee14113"
+    }
+  },
+  "verifiedFunctional": {
+    "verified": true,
+    "notAdmission": true,
+    "guardId": "civ:surface-v1:180:-3:2:barracks:guard",
+    "reportSha256": "0d70404310ddf32bfa8a9f2f160981350f907fc50ce4a4e278863e4f9c571326",
+    "ledgerSha256": "f89b3ebcd138d825931bacb1917f93c3fe26b13c591e6654fe998996c476b1fd",
+    "daySha256": "e60bca6a76b10a57b23577d6c24284e57e081d2bb7998662a9ff409f645c59f8",
+    "wallSeconds": 187.16065220000002
+  },
+  "currentCanonical": {
+    "head": "76f90c44e73b49be65d7e226d8d82d93e67cc000",
+    "runtimePins": {
+      "src/civilization/original-barracks-guard.mjs": "b3e8eb83060a50d949da8091238790e69b8d77709ae56fc2719bfb1543662fb0",
+      "src/civilization/barracks-guard-post.mjs": "db6db5d9fa76240dea2ad7d6ad74cb29526af941b17ff4a11eb3fea5142d86b2",
+      "src/civilization/small-barracks-sources.mjs": "b87e71b7df57904bcfc7dbbae0d82a27a3089cf1062820727fffadfcbfa99f07",
+      "src/main.mjs": "7a15c952896150b2272e717b6eb374c320ac82b7b8c6879ce9fa8ae0f95a2d4f"
+    },
+    "typedReceiverAlreadyCanonical": true,
+    "newRuntimePatchRequired": false
+  },
+  "evidence": {
+    "installed-a/report.json": "0d70404310ddf32bfa8a9f2f160981350f907fc50ce4a4e278863e4f9c571326",
+    "installed-a/ledger.json": "f89b3ebcd138d825931bacb1917f93c3fe26b13c591e6654fe998996c476b1fd",
+    "installed-a/workday.json": "e60bca6a76b10a57b23577d6c24284e57e081d2bb7998662a9ff409f645c59f8",
+    "installed-a/exterior.png": "e496d1b9d589f6d618e6532406c2aa4bc3c2e6e68f7d1b3ad26711d266aa0e18",
+    "installed-a/guard-post.png": "b620d3e926b451cb58fdd56f81151a0efa910939b66becbef856fac7d43d9e29",
+    "native-a.json": "32c45ce764bc7aed3df959e61ebf0561b6e0042a02331640b0355d9a1e0fcde6",
+    "native-a.json.r3-barracks-enchanted-forest-small-1.module.json": "d404ea30f0a62c79ffa809717de45c3798bedc55df144c339770802ace966747",
+    "native-a.json.r3-barracks-enchanted-forest-small-1.stage.json": "85c173917927d2a4f840cc6614d4cb9df111786d1a77364cd2673d714bda16fd",
+    "owner-recheck-1098.json": "8b6102ceae4516a7517cc5b9a5124dc032656cb167708b9b32bbac913e8cd650",
+    "barracks-installed-setup.json": "66ba2597e5b82623845c6457d3242722832a4cf24519a07efae2018583bf2617",
+    "verify-barracks-job.mjs": "5030fcce6ee8ed9b1d0ec81247ff3dda75e648dc49f936e4a15da6fe29eea123",
+    "verify-barracks-job.test.mjs": "7fa31f0c127e9fc646eacc5cd4ab2472b77e88a77092f417ef4ba191d95c4e06",
+    "guarded-observer-selection.mjs": "1929a042e742548eaa3f2ba2ae09bc20fc01e46cd786cf714ddd5497a7d5bcf2",
+    "guarded-observer-selection.test.mjs": "4670d0176a248364edb05ae5288432c50e4ec8fc87bd49b9bfdbd9d835542a08",
+    "barracks-covered-runner.mjs": "814dc42d291dadc1d9a45789354c8d053168a4485274feaafec2a9ceccc59717",
+    "source-preflight.json": "04d09afa02885b1b9a683d1998b98e5e2ac2100f71cba92e672e4706484605d7",
+    "nonblock-stage-assets.json": "471a6d608782c2d62307f2a12cfb99b2b6160e111e8fab95d6c973c3e9135347",
+    "overlay-summary.json": "9a15509f0bf2e9e907e2774fdca05b3c8e490eb6d0a2fc01ef475835790d5e5e"
+  },
+  "noCommerce": true,
+  "visualHold": "Direct guard image shows genuine guard and wood interior; exterior image is close frontage with roof and walls but not complete exterior union. Full catalog visual union + independent B site required.",
+  "requiresFreshOwnerBeforeIntegration": true,
+  "poolAdmission": false,
+  "catalogAdmission": false,
+  "independentPixelCredit": false,
+  "sourceMaterialUnchanged": true,
+  "sourceDimensionsUnchanged": true
+}
