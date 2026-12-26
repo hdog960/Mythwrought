@@ -1,0 +1,38 @@
+{
+  "key": "mintglass",
+  "index": 1,
+  "archive": "original-untouched-world",
+  "site": "civ:surface-v1:928130713:-2:-1",
+  "source": {
+    "canonicalId": "r2:potion-shop:temperate:small:04",
+    "sourceVersion": "4fbc3f4959dc619cc28e511930f0969e9843c029bc0ef38fe58818e5806385d4",
+    "placementContractSha256": "45e68da69d660db25f2c6679b1ba25b80935e0f0ed8ca7425f58a131a5fcfae0"
+  },
+  "bankSha256": "2e92f0a0ad0e68be896dc6d84bcc5c031f46509e9476fda733b73b6250ff5088",
+  "auditSha256": "d70872d04209e41049aaad30a59e4b279c0ebf37281ec6cb2d3607e202a550f0",
+  "node": "v24.22.3",
+  "cli": [
+    "tools/civilization/audit-original-city-service-terrain.mjs",
+    "/workspace/builder",
+    "/workspace/desert-five/native/m1/native-report.json",
+    "928130713",
+    "mythwrought-world-ascension-v120",
+    "-2,-1",
+    "r2:potion-shop:temperate:small:04",
+    "--turn=0",
+    "--terrain-reach=34",
+    "--terrain-center=-1172,-395",
+    "--village-general-store-bank=/workspace/desert-five/native/m1/bank.json",
+    "--capture-public-approach-course",
+    "--geometry-directory=/workspace/desert-five/pinned",
+    "--queue-revision=0",
+    "--owner-snapshot=/workspace/five-data/snapshot.json",
+    "--owner-sha256=5647a16d3d24953b8f6752e5a7f32c87d9fc64b6130944f3795c3f7123d02e01",
+    "--owner-pairs=/workspace/five-data/collected.json",
+    "--owner-pairs-sha256=b3fc02df64fdfd2fa3491663cf1ae9d707d04b8c820bd35107ae6889c192951f"
+  ],
+  "timeoutMs": 90000,
+  "elapsedMs": 39045,
+  "exitCode": 0,
+  "signal": null
+}

@@ -93,6 +93,12 @@ export async function startColdCustody(profile,origin){
       });
       await Promise.all([cdp.send('Page.enable'),cdp.send('Network.enable')]);
     },
+    async navigate(page,url,options){
+      const row=launches.at(-1);
+      assert(row && !row.closedMs && allowed.includes(url),'unexpected navigation intent');
+      (row.navigationStarts??=[]).push({url,ms:Date.now()});
+      return page.goto(url,options);
+    },
     async closed(label){
       const row=launches.at(-1);
       assert(row && row.label===label && !row.closedMs);
@@ -112,7 +118,7 @@ export function checkColdCustody(c,audit){
   // These exact earlier recorder builds retain the same strict request-based
   // History chronology when navigationStarts was not used. No arbitrary
   // recorder hash or alternate chronology is accepted.
-  const reviewedLegacy=new Set(['8410b48e6751d304b5cec87fc6481ccc46f5602ff5b8fb29f0afcc1ec66cb628','f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6']);
+  const reviewedLegacy=new Set(['8410b48e6751d304b5cec87fc6481ccc46f5602ff5b8fb29f0afcc1ec66cb628','f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6','0f43185ebcb56490edb87268216603bbe15a5410af28146244b759fc8d801906']);
   assert(c.helperSha256===helperSha256 || (reviewedLegacy.has(c.helperSha256)&&Array.isArray(c.launches)&&c.launches.every(row=>row.navigationStarts===undefined)),'unrecognized cold custody recorder');
   assert.equal(c.launcherSha256,launcherSha256);
   assert.equal(audit.launcherSha256,launcherSha256);
@@ -141,10 +147,15 @@ export function checkColdCustody(c,audit){
     assert.deepEqual(audit.sessions[i].visits,targets,'foreign Session visits');
     assert.equal(row.requests.length,targets.length);
     assert.equal(row.responses.length,targets.length);
+    if(row.navigationStarts!==undefined){
+      assert(Array.isArray(row.navigationStarts),'invalid navigation intents');
+      assert.deepEqual(row.navigationStarts.map(v=>v.url),targets,'unexpected navigation intent');
+    }
     for(const [j,url] of targets.entries()){
       const req=row.requests[j],res=row.responses[j];
       assert(req.requestId && req.requestId===res.requestId && req.method==='GET' && req.url===url);
       assert(res.url===url && res.status===200 && res.serviceWorker===(url===urls[1]),'wrong document response');
+      if(row.navigationStarts)advance(row.navigationStarts[j].ms);
       advance(req.ms);advance(res.ms);advance(row.visits[j].ms);
     }
     advance(row.closedMs);
@@ -155,11 +166,11 @@ export function checkColdCustody(c,audit){
   assert.match(history.sha256,/^[a-f0-9]{64}$/);
   assert.equal(history.sha256,c.launches[1].historySha256,'changed closed History');
   let index=0,previous=0;
-  for(const row of c.launches)for(const req of row.requests){
+  for(const row of c.launches)for(const [j,req] of row.requests.entries()){
     const {id,url,core,visitUs}=history.rows[index++];
     assert(id===index && url===req.url && core===1,'unexpected History visit');
     assert(Number.isSafeInteger(visitUs) && visitUs>previous &&
-      visitUs>=req.ms*1000 && visitUs<(row.closedMs+1)*1000,'unobserved History visit');
+      visitUs>=(row.navigationStarts?.[j]?.ms??req.ms)*1000 && visitUs<(row.closedMs+1)*1000,'unobserved History visit');
     previous=visitUs;
   }
 }

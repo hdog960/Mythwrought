@@ -1,0 +1,38 @@
+{
+  "key": "mossspring",
+  "index": 4,
+  "archive": "/workspace/forest-five/real-sites.jsonl",
+  "site": "civ:surface-v1:27193:-170:-23",
+  "source": {
+    "canonicalId": "r2:potion-shop:enchanted-forest:small:01",
+    "sourceVersion": "2475863460ed993ce01b3bad9af20ef5a9ae794f6ba7e8bafb1c5b7d000b8601",
+    "placementContractSha256": "24316886d2479c6d2a1f617f24ec367a13b7b8368823f6084c07c8d7a8b609e3"
+  },
+  "bankSha256": "9728fca7099fab19b1464cc822ff57b60a65a4b31ee8c6e2e5590d1b77b42076",
+  "auditSha256": "d70872d04209e41049aaad30a59e4b279c0ebf37281ec6cb2d3607e202a550f0",
+  "node": "v24.22.3",
+  "cli": [
+    "tools/civilization/audit-original-city-service-terrain.mjs",
+    "/workspace/builder",
+    "/workspace/forest-five/native/mossspring-fresh4/native-report.json",
+    "27193",
+    "mythwrought-world-ascension-v120",
+    "-170,-23",
+    "r2:potion-shop:enchanted-forest:small:01",
+    "--turn=0",
+    "--terrain-reach=40",
+    "--terrain-center=-130058,-17140",
+    "--village-general-store-bank=/workspace/forest-five/native/mossspring-fresh4/bank.json",
+    "--capture-public-approach-course",
+    "--geometry-directory=/workspace/forest-five/geometry",
+    "--queue-revision=0",
+    "--owner-snapshot=/workspace/five-data/snapshot.json",
+    "--owner-sha256=5647a16d3d24953b8f6752e5a7f32c87d9fc64b6130944f3795c3f7123d02e01",
+    "--owner-pairs=/workspace/five-data/collected.json",
+    "--owner-pairs-sha256=b3fc02df64fdfd2fa3491663cf1ae9d707d04b8c820bd35107ae6889c192951f"
+  ],
+  "timeoutMs": 90000,
+  "elapsedMs": 34622,
+  "exitCode": 0,
+  "signal": null
+}

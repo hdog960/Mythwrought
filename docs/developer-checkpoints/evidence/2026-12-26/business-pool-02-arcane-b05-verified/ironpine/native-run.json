@@ -1,0 +1,38 @@
+{
+  "key": "ironpine",
+  "index": 0,
+  "archive": "../mountain-five/towns.json-0-site.json",
+  "site": "civ:surface-v1:1417612859:10:27",
+  "source": {
+    "canonicalId": "r2:potion-shop:mountain:large:01",
+    "sourceVersion": "e13e19b6b69dea8df6f5b10a12de7e518728a82b518d2acc36211d1e687b0214",
+    "placementContractSha256": "03492f6ce669c77bc95e5774881a2e6a2f8c324c38b07a537e37ddef2e79b5b4"
+  },
+  "bankSha256": "753f70a8bfb9ca2845e85b5d36c1d38eb6a5eafa56b4c9f88b15d27805a2c08d",
+  "auditSha256": "a71f5c21013d6f5afe447bdb8d70df8ad25356914707e24e053ca770268ed58a",
+  "node": "v24.22.3",
+  "cli": [
+    "tools/civilization/audit-original-city-service-terrain.mjs",
+    "/workspace/builder",
+    "/workspace/five-data/native/iron-town3/native-report.json",
+    "1417612859",
+    "mythwrought-world-ascension-v120",
+    "10,27",
+    "r2:potion-shop:mountain:large:01",
+    "--turn=0",
+    "--terrain-reach=36",
+    "--terrain-center=7941,20997",
+    "--village-general-store-bank=/workspace/five-data/native/iron-town3/bank.json",
+    "--capture-public-approach-course",
+    "--geometry-directory=/workspace/five-data/pinned",
+    "--queue-revision=0",
+    "--owner-snapshot=/workspace/five-data/snapshot.json",
+    "--owner-sha256=5647a16d3d24953b8f6752e5a7f32c87d9fc64b6130944f3795c3f7123d02e01",
+    "--owner-pairs=/workspace/five-data/collected.json",
+    "--owner-pairs-sha256=b3fc02df64fdfd2fa3491663cf1ae9d707d04b8c820bd35107ae6889c192951f"
+  ],
+  "timeoutMs": 90000,
+  "elapsedMs": 68688,
+  "exitCode": 0,
+  "signal": null
+}

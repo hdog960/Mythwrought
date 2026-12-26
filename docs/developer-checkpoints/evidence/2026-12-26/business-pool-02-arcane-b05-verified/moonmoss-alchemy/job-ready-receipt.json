@@ -1,0 +1,203 @@
+{
+  "schema": "mythwrought.verified-potion-shop-job-site.v1",
+  "source": "r2:potion-shop:enchanted-forest:large:01",
+  "version": "71c3436b95ba8509b5be4d63a624516cc62cc3292897b74904fa05be48dc2d17",
+  "contract": "bc39bcddae337454eed78dd6a9a688135e6f3c7402e52779b8dfb9f9dc7f1f2b",
+  "role": "shopkeeper",
+  "ware": "artifice:material:frontier-meadow-dawn-dew",
+  "scope": {
+    "site": "civ:surface-v1:27193:44:-2",
+    "seed": 27193,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "pins": {
+    "pair": "3c1d506a26c17fa752f987049d9df4d9fa4b89d84ca6852bd76c413f8af25e85",
+    "native": "11589e741dc0ec0b988b62a108925043f796c5b4413f1472b3d06a6f7c3c705e",
+    "manifest": "03898a4fddde23004443982a86e81738adf51ae042cfd4af86a6c2f1ae102d81",
+    "report": "98e0ac516696731623659e2387647c8af4e51d6ccf2ca654f242411c6684c71d",
+    "ledger": "6799fa7a96d7ab0630de253b4b9f2ed71eb223ab23021dd51ae31b15b87c33c7",
+    "workdays": "3fba475b5a65f8cb3b23337ede5fe899d0b03b1d0eef7edccd123d945db9e4d5",
+    "coldAudit": "6a36218606d3f9269d711384ccdb24e717175df5709d6c81cc4e85e99db0d428",
+    "front": "f420041a53ec4f9e7315559ae03f1605fb93d6468ed5f3927540498bf63325fb",
+    "counter": "fe0c52895dd13a8c36a5b41ebb79bf7206761b723a47fa639b59c356bdb30bfe",
+    "coldCounter": "b994e63ffa49aa202d4d1df090108827fda973a5f6c1e3ef79d883c39bd29bfe"
+  },
+  "installedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "canonicalId": "r2:potion-shop:enchanted-forest:large:01",
+  "building": "Moonmoss Sealed Alchemy Galleries",
+  "directory": "jobs/moonmoss-alchemy",
+  "build": "wood-beta",
+  "runner": "wood-runner.mjs",
+  "proofBase": "e75338bd06c0a9fb82b6cbcd0bdf9db2ccd6708e",
+  "classAtSite": "town",
+  "ownerReportSha256": "45a1e7b19f906e5090d5caa973559c2241f4c6e8357dd381306de6f6cd318bc6",
+  "ownerReservation": "pending-root-reservation",
+  "fixtureCount": 11,
+  "workdaysSha256": "3fba475b5a65f8cb3b23337ede5fe899d0b03b1d0eef7edccd123d945db9e4d5",
+  "coldAuditSha256": "6a36218606d3f9269d711384ccdb24e717175df5709d6c81cc4e85e99db0d428",
+  "worker": "civ:surface-v1:27193:44:-2:moonmoss-alchemy:shopkeeper",
+  "settlement": "Glimmerway",
+  "site": "civ:surface-v1:27193:44:-2",
+  "origin": [
+    34019,
+    6,
+    -1025
+  ],
+  "placementContractSha256": "bc39bcddae337454eed78dd6a9a688135e6f3c7402e52779b8dfb9f9dc7f1f2b",
+  "reportSha256": "98e0ac516696731623659e2387647c8af4e51d6ccf2ca654f242411c6684c71d",
+  "nativePairSha256": "3c1d506a26c17fa752f987049d9df4d9fa4b89d84ca6852bd76c413f8af25e85",
+  "manifestSha256": "03898a4fddde23004443982a86e81738adf51ae042cfd4af86a6c2f1ae102d81",
+  "ledgerSha256": "6799fa7a96d7ab0630de253b4b9f2ed71eb223ab23021dd51ae31b15b87c33c7",
+  "nativeSha256": "11589e741dc0ec0b988b62a108925043f796c5b4413f1472b3d06a6f7c3c705e",
+  "stockAfter": 8,
+  "wallet": 840,
+  "publicCell": [
+    34036,
+    8,
+    -1022
+  ],
+  "workerStops": 24,
+  "jobFixtures": [
+    {
+      "at": [
+        3,
+        2,
+        8
+      ],
+      "asset": "pack5:089",
+      "variant": "iron-tripod-cauldron",
+      "orientation": 0,
+      "authoredUse": "unlit-cauldron"
+    },
+    {
+      "at": [
+        4,
+        2,
+        10
+      ],
+      "asset": "pack5:091",
+      "variant": "cartographers-oak-desk",
+      "orientation": 0,
+      "authoredUse": "desk"
+    },
+    {
+      "at": [
+        12,
+        2,
+        0
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        12,
+        3,
+        0
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        13,
+        2,
+        0
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        13,
+        3,
+        0
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        17,
+        2,
+        4
+      ],
+      "asset": "pack5:086",
+      "variant": "ledger-service",
+      "orientation": 2,
+      "authoredUse": "service-counter"
+    },
+    {
+      "at": [
+        10,
+        2,
+        6
+      ],
+      "asset": "pack5:087",
+      "variant": "curio-arcade",
+      "orientation": 3,
+      "authoredUse": "display-shelves"
+    },
+    {
+      "at": [
+        17,
+        2,
+        11
+      ],
+      "asset": "pack5:087",
+      "variant": "curio-arcade",
+      "orientation": 1,
+      "authoredUse": "display-shelves"
+    },
+    {
+      "at": [
+        6,
+        2,
+        18
+      ],
+      "asset": "pack4:057",
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        12,
+        2,
+        3
+      ],
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0
+    }
+  ],
+  "sourcePath": "src/building-pool/roadmap-2a/m1-regional-shops.mjs",
+  "sourceBlob": "af85fec7084a92f893ce48ade32ceddb5223bc7f",
+  "stockCycles": [
+    1,
+    2
+  ],
+  "elapsedBrowserSeconds": 653.427,
+  "id": "r2:potion-shop:enchanted-forest:large:01",
+  "verifiedFunctional": true,
+  "cataloged": false,
+  "workerFree": false,
+  "tradeSha256": "6baa1ba29c37872f4359869256c2e6f74d7881c4845eed0b90e07a7331ecdc4d",
+  "restockedSha256": "176bf4fa1bd285fe1e25cf1bd04600c8ae49a3bb576f534cf5b515e8980cfb75",
+  "settingsSaveSha256": "336d285bd75a2dd92dda641dc3ae9eddad1765a3d109595bc0e68488b7109304",
+  "nativeRunSha256": "b8c461a4867e6f33ef385b69dfd2ae27aa7cde7baf8909a0136219a35e84385a"
+}

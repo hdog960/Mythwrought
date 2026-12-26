@@ -46,7 +46,7 @@ async function control(t,reload){
     const page=context.pages()[0]??await context.newPage();
     await recorder.begin(page,label);
     if(label==='warm'){
-      await page.goto(urls[0]);
+      await recorder.navigate(page,urls[0]);
       await page.evaluate(async()=>{
         localStorage.marker='retained';
         await navigator.serviceWorker.register('/worker.js');
@@ -54,7 +54,7 @@ async function control(t,reload){
       });
     }
     await context.setOffline(true);
-    assert((await page.goto(urls[1])).fromServiceWorker());
+    assert((await recorder.navigate(page,urls[1])).fromServiceWorker());
     assert.equal(await page.title(),'offline');
     assert.equal(await page.evaluate(()=>localStorage.marker),'retained');
     if(label==='cold' && reload)assert((await page.reload()).fromServiceWorker());
@@ -92,6 +92,12 @@ async function control(t,reload){
   checkColdCustody(JSON.parse(JSON.stringify(c)),JSON.parse(JSON.stringify(audit)));
   t.diagnostic('Cold storage retained, origin stopped, visits '+audit.documentHistory.rows.map(r=>r.url.slice(origin.length)));
   assert.throws(()=>checkColdCustody(undefined,audit),/missing fresh browser custody/);
+  const early=structuredClone(audit);
+  early.documentHistory.rows[0].visitUs=c.launches[0].navigationStarts[0].ms*1000-1;
+  assert.throws(()=>checkColdCustody(c,early),/unobserved History visit/);
+  const falseIntent=structuredClone(c);
+  falseIntent.launches[0].navigationStarts[0].url=urls[1];
+  assert.throws(()=>checkColdCustody(falseIntent,audit),/unexpected navigation intent/);
   const foreign=structuredClone(audit);
   foreign.sessions[1].visits.unshift(urls[0]);
   assert.throws(()=>checkColdCustody(c,foreign),/foreign Session visits/);

@@ -230,7 +230,7 @@ export async function openOrdinarySettlement(ports, scope, options = {}) {
   const withHealer=await attachOrdinaryVillageHealer(ports,scope,options,settlement);
   const withInstitutions=await attachRegisteredLibraries(ports,scope,options,withHealer);
   const withStore=await attachVillageMerchant(ports,scope,options,withInstitutions,()=>import('./ordinary-reviewed-general-store.mjs')
-    .then(m=>({owns:m.reviewedGeneralStoreSourceForPlot,open:m.openReviewedGeneralStore})));
+    .then(m=>({owns:m.reviewedGeneralStoreSourceForPlot,open:m.openReviewedGeneralStore})),['village','town']);
   const withButcher=await attachVillageMerchant(ports,scope,options,withStore,()=>import('./ordinary-village-butcher.mjs')
     .then(m=>({owns:m.villageButcherForPlot,open:m.openVillageButcher})));
   const withBakery=await attachVillageMerchant(ports,scope,options,withButcher,()=>import('./ordinary-village-bakery.mjs')

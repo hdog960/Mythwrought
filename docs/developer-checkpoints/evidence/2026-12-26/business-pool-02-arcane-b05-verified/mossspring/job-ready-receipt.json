@@ -1,0 +1,283 @@
+{
+  "schema": "mythwrought.verified-potion-shop-job-site.v1",
+  "source": "r2:potion-shop:enchanted-forest:small:01",
+  "version": "2475863460ed993ce01b3bad9af20ef5a9ae794f6ba7e8bafb1c5b7d000b8601",
+  "contract": "24316886d2479c6d2a1f617f24ec367a13b7b8368823f6084c07c8d7a8b609e3",
+  "role": "shopkeeper",
+  "ware": "artifice:material:frontier-meadow-dawn-dew",
+  "scope": {
+    "site": "civ:surface-v1:27193:-170:-23",
+    "seed": 27193,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "pins": {
+    "pair": "ba3284583aa548c54c4abd71e63bffb064887211da704fbc5c07b4e201b124ec",
+    "native": "ba363b2a45956c2ed3e9f5ee8fb04df48d36ff5c8c5f5619514318f2568deb4d",
+    "manifest": "03898a4fddde23004443982a86e81738adf51ae042cfd4af86a6c2f1ae102d81",
+    "report": "06762b7805bdd9eda65c7fa9834ffb53852ad4e7cd991470e8f4c5d43d27e69f",
+    "ledger": "ef787372969400e098a052de3ea910449e22800e4e33ce51a7275dececaa15e8",
+    "workdays": "e2bed9e62933e9e83409bf641f9480e94bc760164302f314424f299cbb3708ac",
+    "coldAudit": "76b39fbacec2cccea4b3d8ad37ef1b55d80fec567f2054b770d9ece49506e6b5",
+    "front": "c5cc19a2f5849ecc78e144acb254000f80299d3afeedd334c1b6bbd85e671881",
+    "counter": "2aac4d0045cff554a2042f82bfeafb12b5620650c123847153b9c3a7231537f7",
+    "coldCounter": "350c34208ea661b2a33e246388bc244c5216ca6e1e93f5b157e06ac7a00b7157"
+  },
+  "installedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "canonicalId": "r2:potion-shop:enchanted-forest:small:01",
+  "building": "Mossspring Forked Alchemical Lodge",
+  "directory": "jobs/mossspring",
+  "build": "wood-beta",
+  "runner": "wood-runner.mjs",
+  "proofBase": "e75338bd06c0a9fb82b6cbcd0bdf9db2ccd6708e",
+  "classAtSite": "village",
+  "ownerReportSha256": "d7cf8b82a087fb67320720a4f9e430350714eb899a6c42b69cb64e5c4a2c1af8",
+  "ownerReservation": "pending-root-reservation",
+  "fixtureCount": 19,
+  "workdaysSha256": "e2bed9e62933e9e83409bf641f9480e94bc760164302f314424f299cbb3708ac",
+  "coldAuditSha256": "76b39fbacec2cccea4b3d8ad37ef1b55d80fec567f2054b770d9ece49506e6b5",
+  "worker": "civ:surface-v1:27193:-170:-23:mossspring:shopkeeper",
+  "settlement": "Moonacre",
+  "site": "civ:surface-v1:27193:-170:-23",
+  "origin": [
+    -130083,
+    8,
+    -17165
+  ],
+  "placementContractSha256": "24316886d2479c6d2a1f617f24ec367a13b7b8368823f6084c07c8d7a8b609e3",
+  "reportSha256": "06762b7805bdd9eda65c7fa9834ffb53852ad4e7cd991470e8f4c5d43d27e69f",
+  "nativePairSha256": "ba3284583aa548c54c4abd71e63bffb064887211da704fbc5c07b4e201b124ec",
+  "manifestSha256": "03898a4fddde23004443982a86e81738adf51ae042cfd4af86a6c2f1ae102d81",
+  "ledgerSha256": "ef787372969400e098a052de3ea910449e22800e4e33ce51a7275dececaa15e8",
+  "nativeSha256": "ba363b2a45956c2ed3e9f5ee8fb04df48d36ff5c8c5f5619514318f2568deb4d",
+  "stockAfter": 8,
+  "wallet": 840,
+  "publicCell": [
+    -130062,
+    10,
+    -17160
+  ],
+  "workerStops": 27,
+  "jobFixtures": [
+    {
+      "at": [
+        21,
+        2,
+        6
+      ],
+      "asset": "pack5:086",
+      "variant": "ledger-service",
+      "orientation": 2,
+      "authoredUse": "service-counter"
+    },
+    {
+      "at": [
+        28,
+        2,
+        6
+      ],
+      "asset": "pack5:087",
+      "variant": "curio-arcade",
+      "orientation": 1,
+      "authoredUse": "potion-display"
+    },
+    {
+      "at": [
+        15,
+        2,
+        18
+      ],
+      "asset": "pack5:087",
+      "variant": "curio-arcade",
+      "orientation": 3,
+      "authoredUse": "potion-display"
+    },
+    {
+      "at": [
+        33,
+        2,
+        18
+      ],
+      "asset": "pack5:087",
+      "variant": "curio-arcade",
+      "orientation": 1,
+      "authoredUse": "potion-display"
+    },
+    {
+      "at": [
+        5,
+        2,
+        25
+      ],
+      "asset": "pack5:089",
+      "variant": "iron-tripod-cauldron",
+      "orientation": 0,
+      "authoredUse": "alchemy-workspace"
+    },
+    {
+      "at": [
+        45,
+        2,
+        20
+      ],
+      "asset": "pack4:057",
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        22,
+        2,
+        29
+      ],
+      "asset": "pack4:057",
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        39,
+        2,
+        31
+      ],
+      "asset": "pack4:057",
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        10,
+        2,
+        37
+      ],
+      "asset": "pack4:057",
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        27,
+        2,
+        44
+      ],
+      "asset": "pack4:057",
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        26,
+        2,
+        11
+      ],
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        26,
+        2,
+        21
+      ],
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        42,
+        2,
+        27
+      ],
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        8,
+        2,
+        32
+      ],
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25,
+        2,
+        37
+      ],
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        24,
+        2,
+        3
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        24,
+        3,
+        3
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        25,
+        2,
+        3
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        25,
+        3,
+        3
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    }
+  ],
+  "sourcePath": "src/building-pool/builder-d-enlightenment/en36-buildings.mjs",
+  "sourceBlob": "6e82bed5734ae7bc6c38c30c8295fcea653143fd",
+  "stockCycles": [
+    1,
+    2
+  ],
+  "elapsedBrowserSeconds": 384.068,
+  "id": "r2:potion-shop:enchanted-forest:small:01",
+  "verifiedFunctional": true,
+  "cataloged": false,
+  "workerFree": false,
+  "tradeSha256": "ff264f74df1e5125bf21f4f2cc2ce8b9dc29b954c5a67c9eed13405f4e843ef0",
+  "restockedSha256": "bc488f03c281d1788d0bdeaa8afca9d8c2a990cf1b6c3d3d355cb0faad18d10e",
+  "settingsSaveSha256": "1f0dbe513de794bd4a63fba6b27d9855a649e98c2387cc68c9c19e5895bb0232",
+  "nativeRunSha256": "b6b6dfe8bcac0a271ee29c62cf223eeb6052f21c388a308b281f668e2e356855"
+}

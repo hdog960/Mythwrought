@@ -1,0 +1,324 @@
+{
+  "schema": "mythwrought.verified-potion-shop-job-site.v1",
+  "source": "r2:potion-shop:mountain:small:02",
+  "version": "b1f3be586f458b2ffa8314dbf27b83c3eb3da97471276acb05fdc36947a3ec1e",
+  "contract": "91c5c80a741c8c5180bd2f78a9807fe261238f5d6607f187e5f8159fcac3589a",
+  "role": "shopkeeper",
+  "ware": "artifice:material:frontier-meadow-dawn-dew",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:3:0",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "pins": {
+    "pair": "f7c2353746d8a2743caac9e58c8323fbee2db728f8e607fa82e54cc598cf0f19",
+    "native": "d435464ec22568ebe29417ddf7f59a76367a215daa6eb5a9ecb42e3b56fb2268",
+    "manifest": "2648abe3821ff89e29e6466051fc15d5f28446547b7bb73c4dd9e3d4f38e31c7",
+    "report": "287696b371ca1383f34d8d70f55286fb38a89cd6272fa01f55f92523a2895a0b",
+    "ledger": "286158bb1b6b52303d4ba5fd561800ec01a197403861c3466a91613f62a12c0a",
+    "workdays": "5172ae318aefb011591588c61390ad31aa93611d037cfcec194ffa10cfea87a4",
+    "coldAudit": "b602f7c89b9b13243910c3051db8632ca47e03866c2afad40ba89a0ed3391174",
+    "front": "02ce3343ac44bb9d80f7729a54e79ef96351d43d457090d5df3906dc1fca1116",
+    "counter": "c023a059ce2f749d001b5ad4455f9c765e83d0f936dc0c2c86e266fc0b53abbd",
+    "coldCounter": "7bcc91968facea97a7a64a1f7a96d3dd368507af70b0a919089a7fdd39a3337f"
+  },
+  "installedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "canonicalId": "r2:potion-shop:mountain:small:02",
+  "building": "Slatebloom Three-Terrace Apothecary",
+  "directory": "jobs/slatebloom",
+  "build": "five-beta",
+  "runner": "five-runner.mjs",
+  "proofBase": "7b74702a7bdb7448643674f89c0e47e0f0eda7f2",
+  "classAtSite": "village",
+  "ownerReportSha256": "5447fcf89d6c8b1d3d9cce6e728f80ed70d5d9d56d43fb0c1bf54473d06b0eb0",
+  "ownerReservation": "pending-root-reservation",
+  "fixtureCount": 21,
+  "workdaysSha256": "5172ae318aefb011591588c61390ad31aa93611d037cfcec194ffa10cfea87a4",
+  "coldAuditSha256": "b602f7c89b9b13243910c3051db8632ca47e03866c2afad40ba89a0ed3391174",
+  "worker": "civ:surface-v1:1417612859:3:0:slatebloom:shopkeeper",
+  "settlement": "Slatefield",
+  "site": "civ:surface-v1:1417612859:3:0",
+  "origin": [
+    2784,
+    12,
+    357
+  ],
+  "placementContractSha256": "91c5c80a741c8c5180bd2f78a9807fe261238f5d6607f187e5f8159fcac3589a",
+  "reportSha256": "287696b371ca1383f34d8d70f55286fb38a89cd6272fa01f55f92523a2895a0b",
+  "nativePairSha256": "f7c2353746d8a2743caac9e58c8323fbee2db728f8e607fa82e54cc598cf0f19",
+  "manifestSha256": "2648abe3821ff89e29e6466051fc15d5f28446547b7bb73c4dd9e3d4f38e31c7",
+  "ledgerSha256": "286158bb1b6b52303d4ba5fd561800ec01a197403861c3466a91613f62a12c0a",
+  "nativeSha256": "d435464ec22568ebe29417ddf7f59a76367a215daa6eb5a9ecb42e3b56fb2268",
+  "stockAfter": 8,
+  "wallet": 840,
+  "publicCell": [
+    2814,
+    14,
+    374
+  ],
+  "workerStops": 49,
+  "jobFixtures": [
+    {
+      "at": [
+        13,
+        2,
+        13
+      ],
+      "asset": "pack5:087",
+      "variant": "stepped-market-tray",
+      "orientation": 0,
+      "authoredUse": "sales-floor"
+    },
+    {
+      "at": [
+        30,
+        2,
+        16
+      ],
+      "asset": "pack5:086",
+      "variant": "ledger-service",
+      "orientation": 0,
+      "authoredUse": "service-counter"
+    },
+    {
+      "at": [
+        23,
+        2,
+        27
+      ],
+      "asset": "pack4:058",
+      "numericId": 171,
+      "orientation": 0
+    },
+    {
+      "at": [
+        39,
+        2,
+        33
+      ],
+      "asset": "pack4:057",
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        18,
+        2,
+        14
+      ],
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        11,
+        2,
+        6
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        11,
+        3,
+        6
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        12,
+        2,
+        6
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        12,
+        3,
+        6
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        22,
+        2,
+        15
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 1,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        22,
+        3,
+        15
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 1,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        22,
+        2,
+        16
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 1,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        22,
+        3,
+        16
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 1,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        18,
+        2,
+        20
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 2,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        18,
+        3,
+        20
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 2,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        19,
+        2,
+        20
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 2,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        19,
+        3,
+        20
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 2,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        33,
+        2,
+        28
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 1,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        33,
+        3,
+        28
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 1,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        33,
+        2,
+        29
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 1,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        33,
+        3,
+        29
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 1,
+      "pack2": true,
+      "open": true
+    }
+  ],
+  "sourcePath": "src/building-pool/builder-b-hearths/session52-commerce.mjs",
+  "sourceBlob": "8db6debcd515312155244af1c47b6fc4098cd4b7",
+  "stockCycles": [
+    1,
+    2
+  ],
+  "elapsedBrowserSeconds": 492.253,
+  "id": "r2:potion-shop:mountain:small:02",
+  "verifiedFunctional": true,
+  "cataloged": false,
+  "workerFree": false,
+  "tradeSha256": "74365d12239ea0630a4f7912f9d772be2f842421ae2ee3e4090810663c6825e6",
+  "restockedSha256": "e6a2d1a635977183681a16e800b091495d602c5030a4f1b42f5c154e2dce10aa",
+  "settingsSaveSha256": "50cbb7d8dd06529d2bfce167deed2a1d8b467a810dc42770bcdfb1f9105bcaaa",
+  "nativeRunSha256": "9617101fe71e201833080e9dd316b353d9a1060e7abc58cf0e2bc59e770d5a5c"
+}

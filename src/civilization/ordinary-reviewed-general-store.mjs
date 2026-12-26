@@ -60,11 +60,12 @@ export function readCommittedVillagePlots(world,receipts,isCurrent,classificatio
  return readVillageCohortPlacements(ref,placement.outcome);
 }
 export async function readReviewedGeneralStore(world,receipts,roads,catalog,isCurrent){
- const {scope}=receipts??{},plots=readCommittedVillagePlots(world,receipts,isCurrent),matches=plots?.filter(candidateSource)??[];if(matches.length!==1)return null;
+ const {scope}=receipts??{},classification=settlementClassForSite(scope?.site);
+ const plots=readCommittedVillagePlots(world,receipts,isCurrent,classification),matches=plots?.filter(candidateSource)??[];if(matches.length!==1)return null;
  const plot=matches[0],source=candidateSource(plot),entry=catalog?.get(plot.canonicalId);
  if(!plots.every(p=>p.canonicalId.split(':')[2]===source.biome)||entry?.canonicalId!==source.canonicalId||entry.sourceVersion!==source.sourceVersion||
-    entry.category!==reviewedShopCategory(source)||entry.biome!==source.biome||entry.size!==reviewedShopSize(source)||!entry.settlements?.includes('village')||await hash(entry.placement)!==source.placementSha256||!isCurrent())return null;
- const blueprint=await catalog.loadBlueprint(plot.canonicalId,{settlement:'village',version:plot.sourceVersion}),proof=await prepareReviewedGeneralStore(blueprint,plot.sourceVersion);
+    entry.category!==reviewedShopCategory(source)||entry.biome!==source.biome||entry.size!==reviewedShopSize(source)||classification!==(source.settlement??'village')||!entry.settlements?.includes(classification)||await hash(entry.placement)!==source.placementSha256||!isCurrent())return null;
+ const blueprint=await catalog.loadBlueprint(plot.canonicalId,{settlement:classification,version:plot.sourceVersion}),proof=await prepareReviewedGeneralStore(blueprint,plot.sourceVersion);
  if(!proof||!isCurrent()||!reviewedGeneralStoreStreet(world,scope,plot,roads))return null;
  return {source,plot,role:proof.role};
 }

@@ -1,0 +1,38 @@
+{
+  "key": "moonmoss-alchemy",
+  "index": 0,
+  "archive": "../five-data/forest-town.json",
+  "site": "civ:surface-v1:27193:44:-2",
+  "source": {
+    "canonicalId": "r2:potion-shop:enchanted-forest:large:01",
+    "sourceVersion": "71c3436b95ba8509b5be4d63a624516cc62cc3292897b74904fa05be48dc2d17",
+    "placementContractSha256": "bc39bcddae337454eed78dd6a9a688135e6f3c7402e52779b8dfb9f9dc7f1f2b"
+  },
+  "bankSha256": "de14d111e76b6a8e27c71e13ecb7f5caeba39265cb53cc609e6926c11157aef4",
+  "auditSha256": "2f23d0386441a7e0cf34348ba718d43ced490f1c7b0cb5bea526715c1045932d",
+  "node": "v24.22.3",
+  "cli": [
+    "tools/civilization/audit-original-city-service-terrain.mjs",
+    "/workspace/builder",
+    "/workspace/five-data/native/moonnative/native-report.json",
+    "27193",
+    "mythwrought-world-ascension-v120",
+    "44,-2",
+    "r2:potion-shop:enchanted-forest:large:01",
+    "--turn=0",
+    "--terrain-reach=40",
+    "--terrain-center=34031,-1014",
+    "--village-general-store-bank=/workspace/five-data/native/moonnative/bank.json",
+    "--capture-public-approach-course",
+    "--geometry-directory=/workspace/five-data/pinned",
+    "--queue-revision=0",
+    "--owner-snapshot=/workspace/five-data/snapshot.json",
+    "--owner-sha256=5647a16d3d24953b8f6752e5a7f32c87d9fc64b6130944f3795c3f7123d02e01",
+    "--owner-pairs=/workspace/five-data/collected.json",
+    "--owner-pairs-sha256=b3fc02df64fdfd2fa3491663cf1ae9d707d04b8c820bd35107ae6889c192951f"
+  ],
+  "timeoutMs": 90000,
+  "elapsedMs": 58307,
+  "exitCode": 0,
+  "signal": null
+}

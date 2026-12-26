@@ -1,0 +1,203 @@
+{
+  "schema": "mythwrought.verified-potion-shop-job-site.v1",
+  "source": "r2:potion-shop:mountain:large:01",
+  "version": "e13e19b6b69dea8df6f5b10a12de7e518728a82b518d2acc36211d1e687b0214",
+  "contract": "03492f6ce669c77bc95e5774881a2e6a2f8c324c38b07a537e37ddef2e79b5b4",
+  "role": "shopkeeper",
+  "ware": "artifice:material:frontier-meadow-dawn-dew",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:10:27",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "pins": {
+    "pair": "f8fd5ba3ee7b27ca392fdd4d4a9771aad5c63f9c54d1931034fdaf5f51b8e9a6",
+    "native": "f4ada3ba6829698c8b4562e4369336355f52ff80b585d0500553b717b3b6a722",
+    "manifest": "36968b18af2a00ab277d2800e163e3ebe8cdbd44d742649b42d0de5e88358afa",
+    "report": "ec89c8ea6e260701c3280cda3f10732a47e961e30d0a2e1c23007980ea4363ac",
+    "ledger": "ded1bf56c56454abef57201b19ebe292f2393c73ab75796e231fc59964cde778",
+    "workdays": "11a8c0af22ad9c7c24ec44738f11c6806840a23658df9ee64ab96e3a65da38b4",
+    "coldAudit": "a4b8ed4574075d63d323c1c2a94cb63836a5971a6cecea0917197f34d5a37e77",
+    "front": "39b36704639d847d64bc15773f803570c41ff40854c2ab2f5dee7bd89fe29e33",
+    "counter": "3cfa10883a65356a45046481bfeb2e8bbcdfa3cd7547b51352233a4fe2834244",
+    "coldCounter": "96bdea2036e5894ab4fac94ac0fc8bd9925996b95d0f21ea9249534df66b406b"
+  },
+  "installedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "canonicalId": "r2:potion-shop:mountain:large:01",
+  "building": "Ironpine Alpine Apothecary",
+  "directory": "jobs/ironpine",
+  "build": "valley-beta",
+  "runner": "valley-runner.mjs",
+  "proofBase": "7b74702a7bdb7448643674f89c0e47e0f0eda7f2",
+  "classAtSite": "town",
+  "ownerReportSha256": "782700c2f1896aa14a0c6e47c0321aef17f978f9c01248becf16f4b0dfc1109f",
+  "ownerReservation": "pending-root-reservation",
+  "fixtureCount": 11,
+  "workdaysSha256": "11a8c0af22ad9c7c24ec44738f11c6806840a23658df9ee64ab96e3a65da38b4",
+  "coldAuditSha256": "a4b8ed4574075d63d323c1c2a94cb63836a5971a6cecea0917197f34d5a37e77",
+  "worker": "civ:surface-v1:1417612859:10:27:ironpine:shopkeeper",
+  "settlement": "Flintmarket",
+  "site": "civ:surface-v1:1417612859:10:27",
+  "origin": [
+    7924,
+    7,
+    20986
+  ],
+  "placementContractSha256": "03492f6ce669c77bc95e5774881a2e6a2f8c324c38b07a537e37ddef2e79b5b4",
+  "reportSha256": "ec89c8ea6e260701c3280cda3f10732a47e961e30d0a2e1c23007980ea4363ac",
+  "nativePairSha256": "f8fd5ba3ee7b27ca392fdd4d4a9771aad5c63f9c54d1931034fdaf5f51b8e9a6",
+  "manifestSha256": "36968b18af2a00ab277d2800e163e3ebe8cdbd44d742649b42d0de5e88358afa",
+  "ledgerSha256": "ded1bf56c56454abef57201b19ebe292f2393c73ab75796e231fc59964cde778",
+  "nativeSha256": "f4ada3ba6829698c8b4562e4369336355f52ff80b585d0500553b717b3b6a722",
+  "stockAfter": 8,
+  "wallet": 840,
+  "publicCell": [
+    7942,
+    9,
+    20989
+  ],
+  "workerStops": 26,
+  "jobFixtures": [
+    {
+      "at": [
+        3,
+        2,
+        7
+      ],
+      "asset": "pack5:089",
+      "variant": "iron-tripod-cauldron",
+      "orientation": 0,
+      "authoredUse": "cold-cauldron"
+    },
+    {
+      "at": [
+        4,
+        2,
+        11
+      ],
+      "asset": "pack5:091",
+      "variant": "cartographers-oak-desk",
+      "orientation": 0,
+      "authoredUse": "work-desk"
+    },
+    {
+      "at": [
+        12,
+        2,
+        0
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        12,
+        3,
+        0
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        13,
+        2,
+        0
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        13,
+        3,
+        0
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        18,
+        2,
+        4
+      ],
+      "asset": "pack5:086",
+      "variant": "ledger-service",
+      "orientation": 2,
+      "authoredUse": "service-counter"
+    },
+    {
+      "at": [
+        12,
+        2,
+        7
+      ],
+      "asset": "pack5:087",
+      "variant": "curio-arcade",
+      "orientation": 1,
+      "authoredUse": "display-shelves"
+    },
+    {
+      "at": [
+        18,
+        2,
+        10
+      ],
+      "asset": "pack5:087",
+      "variant": "curio-arcade",
+      "orientation": 1,
+      "authoredUse": "display-shelves"
+    },
+    {
+      "at": [
+        5,
+        2,
+        18
+      ],
+      "asset": "pack4:057",
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        12,
+        2,
+        3
+      ],
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0
+    }
+  ],
+  "sourcePath": "src/building-pool/roadmap-2a/m1-category-arcades.mjs",
+  "sourceBlob": "48c4c8932a8cba7356ce259a3c9b64781b9c3025",
+  "stockCycles": [
+    1,
+    2
+  ],
+  "elapsedBrowserSeconds": 469.851,
+  "id": "r2:potion-shop:mountain:large:01",
+  "verifiedFunctional": true,
+  "cataloged": false,
+  "workerFree": false,
+  "tradeSha256": "bf46a9cfbbe1c1b8aa9e899decd0e2bfdb0a25113073e5868d72a20ba67f147b",
+  "restockedSha256": "367c5999071cc27c5d5433d684f42656979c31d4c2a28e30b61f3c8bcc5d0613",
+  "settingsSaveSha256": "50cbb7d8dd06529d2bfce167deed2a1d8b467a810dc42770bcdfb1f9105bcaaa",
+  "nativeRunSha256": "9e8e9e0fef5bb80c4f0577ccdd55f85db3fae5f6d858f6bdc49ad49c1665069b"
+}

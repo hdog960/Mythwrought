@@ -1,0 +1,38 @@
+{
+  "key": "wintervale",
+  "index": 10,
+  "archive": "../five-data/towns-190751831.json",
+  "site": "civ:surface-v1:190751831:-16:7",
+  "source": {
+    "canonicalId": "r2:potion-shop:snow:large:02",
+    "sourceVersion": "b9b03ee9ed704327063843915f30ae9cb6699101958b8f606fab2e50c0e50b92",
+    "placementContractSha256": "30550dd2600453cd9623ba9e815c708ce400bc0218f5df74454b69ee32d0f124"
+  },
+  "bankSha256": "720917054dfcc002480d62d6d85cb00060d125dcc910d59f9b0d40f422a3f09e",
+  "auditSha256": "2f23d0386441a7e0cf34348ba718d43ced490f1c7b0cb5bea526715c1045932d",
+  "node": "v24.22.3",
+  "cli": [
+    "tools/civilization/audit-original-city-service-terrain.mjs",
+    "/workspace/builder",
+    "/workspace/five-data/native/gap10/native-report.json",
+    "190751831",
+    "mythwrought-world-ascension-v120",
+    "-16,7",
+    "r2:potion-shop:snow:large:02",
+    "--turn=0",
+    "--terrain-reach=34",
+    "--terrain-center=-11567,5661",
+    "--village-general-store-bank=/workspace/five-data/native/gap10/bank.json",
+    "--capture-public-approach-course",
+    "--geometry-directory=/workspace/five-data/pinned",
+    "--queue-revision=0",
+    "--owner-snapshot=/workspace/five-data/snapshot.json",
+    "--owner-sha256=5647a16d3d24953b8f6752e5a7f32c87d9fc64b6130944f3795c3f7123d02e01",
+    "--owner-pairs=/workspace/five-data/collected.json",
+    "--owner-pairs-sha256=b3fc02df64fdfd2fa3491663cf1ae9d707d04b8c820bd35107ae6889c192951f"
+  ],
+  "timeoutMs": 90000,
+  "elapsedMs": 49937,
+  "exitCode": 0,
+  "signal": null
+}

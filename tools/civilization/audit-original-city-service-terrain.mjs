@@ -171,7 +171,12 @@ if(storeBank?.roadRetry){const {path,sha256,origin}=storeBank.roadRetry,raw=awai
  const old=JSON.parse(raw),row=old.results.find(r=>r.canonicalId===storeBank.source.canonicalId&&r.sourceVersion===storeBank.source.sourceVersion);
  assert.deepEqual(old.site,storeBank.site);assert.equal(old.saveUnchanged,true);assert.equal(row.state,'exception');assert.equal(row.attempts,1);
  assert.deepEqual(row.mountedRefusals,[{origin,turns:0,type:'AssertionError',reason:'Cold stock merchant entrance/road refused'}]);}
-const classification = bankProbe || villageInstitutionProbe || villageGeneralStoreProbe || villageModuleProbe ? 'village' : townTradeProbe || townModuleProbe || townInstitutionProbe || townShelterProbe || townHearth ? 'town' :
+// Shop banks derive the class from the pinned registration, never the supplied site.
+const townShop = villageGeneralStoreProbe && generalStoreSources.some(shop =>
+  shop.settlement === 'town' && shop.size === 'large' && ['potion-shop','magic-shop'].includes(shop.category) &&
+  shop.canonicalId === storeBank?.source?.canonicalId && shop.sourceVersion === storeBank.source.sourceVersion &&
+  shop.placementSha256 === storeBank.source.placementContractSha256);
+const classification = townShop ? 'town' : bankProbe || villageInstitutionProbe || villageGeneralStoreProbe || villageModuleProbe ? 'village' : townTradeProbe || townModuleProbe || townInstitutionProbe || townShelterProbe || townHearth ? 'town' :
   !cityHearth && (serviceReport || villageHomeOption) ? 'village' : 'city';
 const siteOption = selection.find(value => value.startsWith(forestReport ? '--forest-clearing=' :
   '--' + classification + '-site='));
@@ -219,7 +224,7 @@ assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && se
   (!bankProbe || ids.length === 1 && bankClerkSources.some(s => s.canonicalId === ids[0]) && terrainReachFlag &&
     !institutionProbe && !villageGeneralStoreProbe && !townTradeProbe && !moduleProbe && !serviceReport &&
     !homeReport && !priorReport && !retainedReport && !sourceStageFlag && commonTurn === 0) &&
-  (!villageGeneralStoreProbe || ids.length===1&&villageMerchantSources.some(s=>s.canonicalId===ids[0])&&terrainReachFlag&&!institutionProbe&&!townTradeProbe&&!moduleProbe&&!serviceReport&&!homeReport&&!priorReport&&!retainedReport&&!sourceStageFlag&&commonTurn===0&&storeBank?.site?.classification==='village') &&
+  (!villageGeneralStoreProbe || ids.length===1&&villageMerchantSources.some(s=>s.canonicalId===ids[0]&&(s.settlement??'village')===classification)&&terrainReachFlag&&!institutionProbe&&!townTradeProbe&&!moduleProbe&&!serviceReport&&!homeReport&&!priorReport&&!retainedReport&&!sourceStageFlag&&commonTurn===0&&storeBank?.site?.classification===classification) &&
   (!capturePublicApproach || ids.length === 1) &&
   (!sourceStageFlag || !priorReport && !retainedReport && sourceStageFlag.length > '--source-stage='.length) &&
   (!(schoolCourses || civicCourse) || classification === 'city' && !(schoolCourses && civicCourse)) &&

@@ -160,7 +160,7 @@ async function launch(label) {
 }
 async function enterWorld(cold = false) {
   await context.setOffline(true);
-  const response = await page.goto(origin + '/?alpha-preview', { waitUntil: 'domcontentloaded' });
+  const response = await custody.navigate(page, origin + '/?alpha-preview', { waitUntil: 'domcontentloaded' });
   assert.ok(response.fromServiceWorker() && sha(await response.body()) === assets['./']);
   const until = cold ? performance.now() + coldLimit : Infinity;
   await wait(({ seed, generator, cold }) => {
@@ -263,7 +263,7 @@ async function shopFront() {
 try {
   // 4. Warm: a customer's visit.
   await launch('warm');
-  await page.goto(origin + '/preboot');
+  await custody.navigate(page, origin + '/preboot');
   await page.evaluate(() => navigator.serviceWorker.register('/sw-m5.js', { scope: '/', updateViaCache: 'none' }).then(() => undefined));
   await wait(() => navigator.serviceWorker.controller?.state === 'activated');
   assert.ok(await recoverScopedSettlementFixture(page, { identity: scope, placement, paving, expected: [sha(placement), sha(paving)],

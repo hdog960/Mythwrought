@@ -1,3 +1,4 @@
+import { getCivicInterior } from '../block-packs/pack-5/civic-interiors.mjs';
 import {arcaneShops} from './original-arcane-retail.mjs';
 import {BLOCK} from '../voxel.mjs';
 import {resolveManualFivePackAsset} from '../builder-assets/manual-five-pack.mjs';
@@ -67,8 +68,37 @@ export async function prepareReviewedGeneralStore(blueprint,sourceVersion){
   !cells.has(atKey(p))&&!cells.has(atKey([p[0],p[1]+1,p[2]]));
  if(!source.route.every(clear)||!clear(source.publicCell)||source.route.slice(1).some((p,i)=>p.reduce((a,n,j)=>a+Math.abs(n-source.route[i][j]),0)!==1))return null;
  const counter=blueprint.voxels.filter(v=>v.material==='pack5:086'),shelves=blueprint.voxels.filter(v=>v.material==='pack5:087'),plaster=blueprint.voxels.filter(v=>v.material==='pack5:079');
+ // The Builder EN47 physical audit resolves this exact unlit laboratory
+ // fixture to a floor-mounted tripod. It has no crafting or heat function.
+ const mossspring=source.canonicalId==='r2:potion-shop:enchanted-forest:small:01'&&
+   sourceVersion==='2475863460ed993ce01b3bad9af20ef5a9ae794f6ba7e8bafb1c5b7d000b8601';
+ if(mossspring){
+  const pot=cells.get('5,2,25'),mounted=source.paired?.choices.filter(f=>f.asset==='pack5:089');
+  if(blueprint.voxels.filter(v=>v.material==='pack5:089').length!==1||pot?.kind!=='fixture'||pot.material!=='pack5:089'||
+     pot.role!=='alchemy-workspace'||cells.get('5,1,25')?.material!=='pack2:013'||cells.get('5,1,25').kind!=='floor'||
+     cells.has('5,3,25')||!clear([5,2,26])||mounted?.length!==1||atKey(mounted[0].at)!=='5,2,25'||
+     mounted[0].authoredUse!==pot.role||mounted[0].variant!=='iron-tripod-cauldron'||mounted[0].orientation!==0)return null;
+ }
+ // Like the Saffronflint work tables, this single-cell preparation
+ // desk has no independent inventory, interaction, trade or magic.
+ const preparationDesks=source.canonicalId==='r2:potion-shop:temperate:small:04'&&
+   sourceVersion==='4fbc3f4959dc619cc28e511930f0969e9843c029bc0ef38fe58818e5806385d4'?['14,2,18']:[];
+ if(preparationDesks.length){
+  if(blueprint.voxels.filter(v=>v.material==='pack5:091').length!==1)return null;
+  for(const key of preparationDesks){
+   const v=cells.get(key), c=source.paired.choices.find(c=>atKey(c.at)===key);
+   if(v?.kind!=='fixture'||v.material!=='pack5:091'||v.role!=='alchemy-workspace'||v.physicalVariant!==undefined||
+      !blueprint.rooms.some(({uses,bounds:r})=>uses?.includes(v.role)&&v.x>=r.x0&&v.x<=r.x1&&v.z>=r.z0&&v.z<=r.z1)||
+      c?.asset!==v.material||c.authoredUse!==v.role||c.orientation!==0||c.variant!=='cartographers-oak-desk'||
+      cells.get([v.x,1,v.z].join())?.kind!=='floor'||cells.get([v.x,1,v.z].join())?.material!=='pack2:013'||
+      cells.has([v.x,3,v.z].join())||!clear([v.x,2,v.z+1]))return null;
+   const desk=getCivicInterior(c.asset,c.variant),shape=resolveManualFivePackAsset(c.asset,c);
+   if([desk.inventory,desk.trade,desk.interaction,desk.magic].some(x=>x!==false)||
+      JSON.stringify(shape.occupiedOffsets)!=='[[0,0,0]]'||JSON.stringify(shape.supportOffsets)!=='[[0,-1,0]]')return null;
+  }
+ }
  if(counter.length!==source.counters||plaster.length!==source.plaster||shelves.length!==source.stacks*2+source.mixedStacks+source.singleShelves||
-   blueprint.voxels.some(v=>v.material.startsWith('pack5:')&&!['pack5:079','pack5:086','pack5:087',...(source.arcaneFixtures??[]).map(f=>f.asset),...(source.surfaces??[]).map(row=>row.asset)].includes(v.material)))return null;
+   blueprint.voxels.some(v=>v.material.startsWith('pack5:')&&!['pack5:079','pack5:086','pack5:087',...(mossspring?['pack5:089']:[]),...(preparationDesks.length?['pack5:091']:[]),...(source.arcaneFixtures??[]).map(f=>f.asset),...(source.surfaces??[]).map(row=>row.asset)].includes(v.material)))return null;
  const choices=[],skip=[],fixtures=[],retainedLanterns=source.lanternRetained??[];
  for(const at of retainedLanterns){const v=cells.get(atKey(at));if(v?.material!==source.lanternAsset||v.kind!=='decor'||!floors.includes(cells.get(atKey([at[0],at[1]-1,at[2]]))?.material))return null;}
  const retained=retainedLanterns.map(at=>({at,asset:source.lanternAsset,numericId:resolveManualFivePackAsset(source.lanternAsset,{orientation:0}).numericId,orientation:0}));
@@ -84,7 +114,7 @@ export async function prepareReviewedGeneralStore(blueprint,sourceVersion){
  if(source.paired&&!source.arcaneFixtures){
   const pair=source.paired;
   for(const c of pair.choices){const v=cells.get(atKey(c.at)),[x,y,z]=c.at,dir={0:[0,1],1:[-1,0],2:[0,-1],3:[1,0]}[c.orientation];if(v?.material!==c.asset||!dir||!clear([x+dir[0],y,z+dir[1]]))return null;choices.push(c);fixtures.push(c);}
-  if(choices.length!==counter.length+shelves.length||plaster.length)return null;
+  if(choices.length!==counter.length+shelves.length+preparationDesks.length+(mossspring?1:0)||plaster.length)return null;
   fixtures.push(...workstations);
   if(source.workstations&&blueprint.voxels.filter(v=>v.kind==='fixture').length!==choices.length+source.workstations.length)return null;
   fixtures.push(...retained);

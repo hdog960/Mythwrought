@@ -214,11 +214,12 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
     // and declared role only. Native placement, paid workday and owner review
     // remain independent; no candidate approval can be inferred here.
     // A medium butcher also has an archived Builder fixture for another turn or budget; its exact row pins its own contract.
-    if(['general-store','bookshop','tailor','jeweler','butcher','potion-shop','magic-shop'].includes(category)&&(!fixture||category==='butcher')&&ordinaryClasses.includes('village')){
+    const merchantClass = size === 'large' && ['potion-shop','magic-shop'].includes(category) ? 'town' : 'village';
+    if(['general-store','bookshop','tailor','jeweler','butcher','potion-shop','magic-shop'].includes(category)&&(!fixture||category==='butcher')&&(merchantClass==='town'?eligibleClasses:ordinaryClasses).includes(merchantClass)){
       const {generalStoreSources,prepareReviewedGeneralStore,reviewedGeneralStorePlacement,reviewedShopSize}=await import('../../src/civilization/original-general-store.mjs');
       const source=generalStoreSources.find(s=>s.canonicalId===canonicalId);
       if(source){
-        check(source.sourceVersion===sourceVersion&&source.biome===biome&&size===reviewedShopSize(source),'unsupported-reviewed-general-store-source');
+        check(source.sourceVersion===sourceVersion&&source.biome===biome&&size===reviewedShopSize(source)&&(source.settlement??'village')===merchantClass,'unsupported-reviewed-general-store-source');
         const prepared=await prepareReviewedGeneralStore(blueprint,sourceVersion);
         check(prepared&&prepared.authority===false,'unverified-reviewed-general-store-fixtures');
         const {createTradeFixtureContract}=await load('tools/building-pool/fixture-placement-contracts.mjs');
@@ -229,7 +230,7 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
         return {placement,readTransfer,report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,sourcePath:original.sourcePath,sourceBlob:original.sourceBlob,
           contractSha256:hash(placement),dimensions:placement.dimensions,contacts:placement.foundations.length,entrances:placement.entrances,turns:0,
           sourceRole:prepared.role,sourceFixtureChoices:prepared.choices,sourceOwnedUpper:prepared.skip,sourceLanternMoves:prepared.moves,sourceLanternSupports:prepared.supports,state:'source-bound-only',basis:'reviewed-original-general-store',
-          requires:['prefab-receipt','two-installed-village-merchant-jobs','owner-review']},retainedRefusal:'requires-general-store-native-receiver'};
+          requires:['prefab-receipt','two-installed-'+merchantClass+'-merchant-jobs','owner-review']},retainedRefusal:'requires-general-store-native-receiver'};
       }
     }
     // Both recessed lanes and the oven-to-counter route must match the exact registered original.

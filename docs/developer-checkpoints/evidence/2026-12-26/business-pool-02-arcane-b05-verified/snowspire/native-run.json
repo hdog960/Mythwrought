@@ -1,0 +1,38 @@
+{
+  "key": "snowspire",
+  "index": 2,
+  "archive": "../five-data/towns-190751831.json",
+  "site": "civ:surface-v1:190751831:-4:-11",
+  "source": {
+    "canonicalId": "r2:magic-shop:snow:large:01",
+    "sourceVersion": "59ea5d04cc5166f9144c66fd0abb71b0502fe87e4104b71f03b9e2095adef8d9",
+    "placementContractSha256": "92242d828e6fee20b6eab1e43f0c2e63fff4d68d52f7544c938e75bc2c4d781b"
+  },
+  "bankSha256": "a81fec66cd15c4b831aa8b26d44cff785c0e69872026d87d3a0ac63b32c8f68c",
+  "auditSha256": "2f23d0386441a7e0cf34348ba718d43ced490f1c7b0cb5bea526715c1045932d",
+  "node": "v24.22.3",
+  "cli": [
+    "tools/civilization/audit-original-city-service-terrain.mjs",
+    "/workspace/builder",
+    "/workspace/five-data/native/snowtown-2/native-report.json",
+    "190751831",
+    "mythwrought-world-ascension-v120",
+    "-4,-11",
+    "r2:magic-shop:snow:large:01",
+    "--turn=0",
+    "--terrain-reach=36",
+    "--terrain-center=-2747,-7972",
+    "--village-general-store-bank=/workspace/five-data/native/snowtown-2/bank.json",
+    "--capture-public-approach-course",
+    "--geometry-directory=/workspace/five-data/pinned",
+    "--queue-revision=0",
+    "--owner-snapshot=/workspace/five-data/snapshot.json",
+    "--owner-sha256=5647a16d3d24953b8f6752e5a7f32c87d9fc64b6130944f3795c3f7123d02e01",
+    "--owner-pairs=/workspace/five-data/collected.json",
+    "--owner-pairs-sha256=b3fc02df64fdfd2fa3491663cf1ae9d707d04b8c820bd35107ae6889c192951f"
+  ],
+  "timeoutMs": 90000,
+  "elapsedMs": 72774,
+  "exitCode": 0,
+  "signal": null
+}

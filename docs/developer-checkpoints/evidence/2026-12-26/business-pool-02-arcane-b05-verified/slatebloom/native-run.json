@@ -1,0 +1,38 @@
+{
+  "key": "slatebloom",
+  "index": 3,
+  "archive": "../mountain-five/existing.json-3-site.json",
+  "site": "civ:surface-v1:1417612859:3:0",
+  "source": {
+    "canonicalId": "r2:potion-shop:mountain:small:02",
+    "sourceVersion": "b1f3be586f458b2ffa8314dbf27b83c3eb3da97471276acb05fdc36947a3ec1e",
+    "placementContractSha256": "91c5c80a741c8c5180bd2f78a9807fe261238f5d6607f187e5f8159fcac3589a"
+  },
+  "bankSha256": "8f9ca68b3405626807ea59ad1a73b93b17b46c767db3e38dbb9e9b15cba8afd0",
+  "auditSha256": "d70872d04209e41049aaad30a59e4b279c0ebf37281ec6cb2d3607e202a550f0",
+  "node": "v24.22.3",
+  "cli": [
+    "tools/civilization/audit-original-city-service-terrain.mjs",
+    "/workspace/builder",
+    "/workspace/mountain-five/native/slatebloom-3/native-report.json",
+    "1417612859",
+    "mythwrought-world-ascension-v120",
+    "3,0",
+    "r2:potion-shop:mountain:small:02",
+    "--turn=0",
+    "--terrain-reach=32",
+    "--terrain-center=2808,380",
+    "--village-general-store-bank=/workspace/mountain-five/native/slatebloom-3/bank.json",
+    "--capture-public-approach-course",
+    "--geometry-directory=/workspace/third-paired/pinned",
+    "--queue-revision=0",
+    "--owner-snapshot=/workspace/five-data/snapshot.json",
+    "--owner-sha256=5647a16d3d24953b8f6752e5a7f32c87d9fc64b6130944f3795c3f7123d02e01",
+    "--owner-pairs=/workspace/five-data/collected.json",
+    "--owner-pairs-sha256=b3fc02df64fdfd2fa3491663cf1ae9d707d04b8c820bd35107ae6889c192951f"
+  ],
+  "timeoutMs": 90000,
+  "elapsedMs": 48509,
+  "exitCode": 0,
+  "signal": null
+}

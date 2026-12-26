@@ -1,0 +1,38 @@
+{
+  "key": "mossglyph",
+  "index": 0,
+  "archive": "/workspace/forest-five/real-sites.jsonl",
+  "site": "civ:surface-v1:27193:75:52",
+  "source": {
+    "canonicalId": "r2:magic-shop:enchanted-forest:small:02",
+    "sourceVersion": "843a3a43be1716a9011267f187ca8204d7fbfab62297fb95be30a04b9f56c990",
+    "placementContractSha256": "b9718ba887a82b7e3c8c7aebfb8af88599b15339d7258dc1836a23f02f9d4e3e"
+  },
+  "bankSha256": "caf94aa9ed1ca10e9cf4a10d6c4168428084dc098e8694473481c4cac7623f93",
+  "auditSha256": "d70872d04209e41049aaad30a59e4b279c0ebf37281ec6cb2d3607e202a550f0",
+  "node": "v24.22.3",
+  "cli": [
+    "tools/civilization/audit-original-city-service-terrain.mjs",
+    "/workspace/builder",
+    "/workspace/forest-five/native/mossglyph-fresh0/native-report.json",
+    "27193",
+    "mythwrought-world-ascension-v120",
+    "75,52",
+    "r2:magic-shop:enchanted-forest:small:02",
+    "--turn=0",
+    "--terrain-reach=32",
+    "--terrain-center=57814,40173",
+    "--village-general-store-bank=/workspace/forest-five/native/mossglyph-fresh0/bank.json",
+    "--capture-public-approach-course",
+    "--geometry-directory=/workspace/forest-five/geometry",
+    "--queue-revision=0",
+    "--owner-snapshot=/workspace/five-data/snapshot.json",
+    "--owner-sha256=5647a16d3d24953b8f6752e5a7f32c87d9fc64b6130944f3795c3f7123d02e01",
+    "--owner-pairs=/workspace/five-data/collected.json",
+    "--owner-pairs-sha256=b3fc02df64fdfd2fa3491663cf1ae9d707d04b8c820bd35107ae6889c192951f"
+  ],
+  "timeoutMs": 90000,
+  "elapsedMs": 53142,
+  "exitCode": 0,
+  "signal": null
+}

@@ -1,0 +1,144 @@
+{
+  "schema": "mythwrought.verified-magic-shop-job-site.v1",
+  "source": "r2:magic-shop:snow:large:01",
+  "version": "59ea5d04cc5166f9144c66fd0abb71b0502fe87e4104b71f03b9e2095adef8d9",
+  "contract": "92242d828e6fee20b6eab1e43f0c2e63fff4d68d52f7544c938e75bc2c4d781b",
+  "role": "shopkeeper",
+  "ware": "artifice:material:frontier-cliff-light-dust",
+  "scope": {
+    "site": "civ:surface-v1:190751831:-4:-11",
+    "seed": 190751831,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "pins": {
+    "pair": "55f9683537793002e2e860e198ce074fe808a5cb6a8aeff5d4a6089a2dbd6b59",
+    "native": "1d48a2156a93a50094bd928d0aae41c51ae86dabb776083b6024128b7ccc6821",
+    "manifest": "3d18ac5bf04bf897f23ca74f7589b46e985632ebcd0865be96721b31df253d7c",
+    "report": "4ed07ae735b7b884695f5a7665073edac25f4a0892e6c35edb59dc47002a4b61",
+    "ledger": "af3905065df94ae241dcf9c082c9a88dce3619e60d946fc90f9f5d0251077eec",
+    "workdays": "48eed2fd221392551ed1c95338e6d32ddf2775fdbd1b2d7604f00368bc35a7f0",
+    "coldAudit": "71e8eb1ef42692821ae771d03faa266aef2628c49106baec4cdd88b8f838e084",
+    "front": "b44271ef38a0c77e88dd5062563da2330b1750ca63fa37d9f0affd490d5ff98d",
+    "counter": "f62e5d05950f431448c26b7338b723db9e4106f84d7a94a2dfc21cfff1c44db3",
+    "coldCounter": "72885408b2c6e694805fa4464650fa9bfff4c7b46b7705b68fd531539c2baebc"
+  },
+  "installedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "canonicalId": "r2:magic-shop:snow:large:01",
+  "building": "Snowspire Relics & Unpowered Sigils",
+  "directory": "jobs/snowspire",
+  "build": "ice-beta",
+  "runner": "ice-runner.mjs",
+  "proofBase": "e75338bd06c0a9fb82b6cbcd0bdf9db2ccd6708e",
+  "classAtSite": "town",
+  "ownerReportSha256": "2b22af5f973af2861944dd0d7fd178f25dd0da50a7afd3fa9edb37d2211f3cd1",
+  "ownerReservation": "pending-root-reservation",
+  "fixtureCount": 6,
+  "workdaysSha256": "48eed2fd221392551ed1c95338e6d32ddf2775fdbd1b2d7604f00368bc35a7f0",
+  "coldAuditSha256": "71e8eb1ef42692821ae771d03faa266aef2628c49106baec4cdd88b8f838e084",
+  "worker": "civ:surface-v1:190751831:-4:-11:snowspire:shopkeeper",
+  "settlement": "Rimeford",
+  "site": "civ:surface-v1:190751831:-4:-11",
+  "origin": [
+    -2757,
+    9,
+    -7983
+  ],
+  "placementContractSha256": "92242d828e6fee20b6eab1e43f0c2e63fff4d68d52f7544c938e75bc2c4d781b",
+  "reportSha256": "4ed07ae735b7b884695f5a7665073edac25f4a0892e6c35edb59dc47002a4b61",
+  "nativePairSha256": "55f9683537793002e2e860e198ce074fe808a5cb6a8aeff5d4a6089a2dbd6b59",
+  "manifestSha256": "3d18ac5bf04bf897f23ca74f7589b46e985632ebcd0865be96721b31df253d7c",
+  "ledgerSha256": "af3905065df94ae241dcf9c082c9a88dce3619e60d946fc90f9f5d0251077eec",
+  "nativeSha256": "1d48a2156a93a50094bd928d0aae41c51ae86dabb776083b6024128b7ccc6821",
+  "stockAfter": 8,
+  "wallet": 840,
+  "publicCell": [
+    -2741,
+    11,
+    -7980
+  ],
+  "workerStops": 25,
+  "jobFixtures": [
+    {
+      "at": [
+        10,
+        2,
+        6
+      ],
+      "asset": "pack5:093",
+      "variant": "sunspire-reliquary-plinth",
+      "orientation": 0,
+      "authoredUse": "unpowered-star-plinth"
+    },
+    {
+      "at": [
+        3,
+        2,
+        7
+      ],
+      "asset": "pack5:091",
+      "variant": "cartographers-oak-desk",
+      "orientation": 0,
+      "authoredUse": "consultation"
+    },
+    {
+      "at": [
+        13,
+        2,
+        9
+      ],
+      "asset": "pack5:093",
+      "variant": "runesworn-stone-altar",
+      "orientation": 0,
+      "authoredUse": "relic-display"
+    },
+    {
+      "at": [
+        16,
+        2,
+        4
+      ],
+      "asset": "pack5:086",
+      "variant": "ledger-service",
+      "orientation": 2,
+      "authoredUse": "service-counter"
+    },
+    {
+      "at": [
+        4,
+        2,
+        18
+      ],
+      "asset": "pack4:057",
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        11,
+        2,
+        3
+      ],
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0
+    }
+  ],
+  "sourcePath": "src/building-pool/roadmap-2a/m1-additional-shops.mjs",
+  "sourceBlob": "92521fe9949a5e6cd030cbf2a149a970f388b8f2",
+  "stockCycles": [
+    1,
+    2
+  ],
+  "elapsedBrowserSeconds": 750.77,
+  "id": "r2:magic-shop:snow:large:01",
+  "verifiedFunctional": true,
+  "cataloged": false,
+  "workerFree": false,
+  "tradeSha256": "d7dddcbd5b5f4b70a97e3b5999c9af3838d1e00de9dafee680d395a111dd9748",
+  "restockedSha256": "1dd1f8a02a9899bda76dfb84e18d8a85a16c9404be34c2a1ba4f2c798e399f03",
+  "settingsSaveSha256": "24664ebef3817f2756b75e3e2c0cf701e2bc03f81a96d3ad0b5176abde122c64",
+  "nativeRunSha256": "f977f85fe82ba4c22068e39bfd60b0211d861a0f6c9182c975489032cb0a57b0"
+}

@@ -102,9 +102,10 @@ test('all arcane shop routes preserve their fixtures and clear every declared en
     const apparatus = source.arcaneFixtures?.filter(f => f.asset === 'pack5:089') ?? [];
     const expected = {
       whitecap:['iron-tripod-cauldron'], thistleford:['iron-tripod-cauldron'],
-      highrock:['iron-tripod-cauldron'], frostglass:['alchemists-spiral-stand'],
+      ironpine:['iron-tripod-cauldron'], wintervale:['iron-tripod-cauldron'],
+      'moonmoss-alchemy':['iron-tripod-cauldron'], highrock:['iron-tripod-cauldron'], frostglass:['alchemists-spiral-stand'],
     };
     assert.deepEqual(apparatus.map(f=>f.variant),expected[source.key] ?? []);
-    assert.ok(apparatus.every(f=>/^(unlit-|cold-apparatus|unpowered-)/.test(f.authoredUse)));
+    assert.ok(apparatus.every(f=>/^(unlit-|cold-apparatus|cold-cauldron$|unpowered-)/.test(f.authoredUse)));
   }
 });
