@@ -13,6 +13,10 @@ const approvedSource=(catalog,biome,source)=>{const entry=catalog?.get(source.ca
   return entry?.sourceVersion===source.sourceVersion&&entry.category==='gatehouse'&&entry.biome===biome&&
     entry.settlements?.includes('village')&&entry.placement?.orientations?.includes(0);};
 
+export function hasAnyApprovedOrdinaryGatehouse(catalog) {
+  return Object.keys(villageGatehouses).some(biome=>hasApprovedOrdinaryGatehouse(catalog,biome));
+}
+
 export function hasApprovedOrdinaryGatehouse(catalog,biome='temperate') {
   return (villageGatehouses[biome]??[]).some(source=>approvedSource(catalog,biome,source));
 }
