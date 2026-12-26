@@ -1,0 +1,1272 @@
+{
+ "scope": {
+  "site": "civ:surface-v1:27070:-4:1",
+  "seed": 27070,
+  "generator": "mythwrought-world-ascension-v120"
+ },
+ "plot": {
+  "canonicalId": "r1:inn:desert:large:001",
+  "sourceVersion": "9d2026c15178ab8dc62f071041277881e62d55714088f7b49ada87512ba05f39",
+  "origin": [
+   -2709,
+   8,
+   892
+  ],
+  "turns": 0
+ },
+ "source": "r1:inn:desert:large:001",
+ "sourceVersion": "9d2026c15178ab8dc62f071041277881e62d55714088f7b49ada87512ba05f39",
+ "pairSha256": "f9473e88c2a18df3876dc0b578ef1606e3d4595db1fa97ffccc82998bc3360d1",
+ "manifestSha256": "f4961697c339d31a5918899934b76b5b41cf5cf926ca67a3c8e384ddfffe8e2c",
+ "nativeSha256": "ecc691335dc417bf09a5316856030b397124d09ebc3a55570cbb69b766ab16d6",
+ "native": {
+  "workers": [
+   {
+    "contract": {
+     "key": "solhaven",
+     "canonicalId": "r1:inn:desert:large:001",
+     "sourceVersion": "9d2026c15178ab8dc62f071041277881e62d55714088f7b49ada87512ba05f39",
+     "turns": 0,
+     "settlement": "town",
+     "placementContractSha256": "46ed67dcba77bc73a60dc4e9cd70b9a65b922ced60061eb19dbb0dc963a844d7",
+     "extents": {
+      "x": 55,
+      "z": 49
+     },
+     "label": "Solhaven Merchant Caravan Inn",
+     "building": "Solhaven Merchant Caravan Inn",
+     "displayName": "Solhaven Innkeeper",
+     "occupation": "innkeeper",
+     "floor": 3,
+     "publicCell": [
+      23,
+      1,
+      4
+     ],
+     "route": [
+      [
+       24,
+       1,
+       3
+      ],
+      [
+       23,
+       1,
+       3
+      ]
+     ],
+     "publicShift": 0,
+     "fixture": {
+      "at": [
+       23,
+       3,
+       2
+      ],
+      "asset": "pack4:064",
+      "orientation": 2,
+      "numericId": 177
+     },
+     "rooms": [
+      {
+       "id": "west-guest-room",
+       "label": "West guest room",
+       "bed": [
+        7,
+        1,
+        5
+       ],
+       "stance": [
+        6.5,
+        1,
+        5.5
+       ],
+       "variant": "wanderer-quilt",
+       "rotation": 0
+      },
+      {
+       "id": "east-guest-room",
+       "label": "East guest room",
+       "bed": [
+        48,
+        1,
+        5
+       ],
+       "stance": [
+        47.5,
+        1,
+        5.5
+       ],
+       "variant": "wanderer-quilt",
+       "rotation": 0
+      },
+      {
+       "id": "family-guest-suite",
+       "label": "Family guest suite",
+       "bed": [
+        28,
+        1,
+        38
+       ],
+       "stance": [
+        27.5,
+        1,
+        38.5
+       ],
+       "variant": "wanderer-quilt",
+       "rotation": 0
+      }
+     ],
+     "intents": {
+      "travel": [
+       "walk-to-guest-reception",
+       "walk-to-arrival-hall"
+      ],
+      "rest": [
+       "staff-guest-reception",
+       "attend-arrival-hall"
+      ]
+     }
+    },
+    "route": [
+     [
+      -2684.5,
+      9,
+      895.5
+     ],
+     [
+      -2685.5,
+      9,
+      895.5
+     ]
+    ],
+    "publicCell": [
+     -2686,
+     9,
+     896
+    ]
+   }
+  ],
+  "rooms": {
+   "policy": {
+    "currencyRef": "adventure:coin",
+    "revision": "civ:lodging:v1",
+    "tariff": 120,
+    "bedAsset": "pack5:082",
+    "key": "solhaven",
+    "canonicalId": "r1:inn:desert:large:001",
+    "sourceVersion": "9d2026c15178ab8dc62f071041277881e62d55714088f7b49ada87512ba05f39",
+    "turns": 0,
+    "settlement": "town",
+    "placementContractSha256": "46ed67dcba77bc73a60dc4e9cd70b9a65b922ced60061eb19dbb0dc963a844d7",
+    "extents": {
+     "x": 55,
+     "z": 49
+    },
+    "label": "Solhaven Merchant Caravan Inn",
+    "building": "Solhaven Merchant Caravan Inn",
+    "displayName": "Solhaven Innkeeper",
+    "occupation": "innkeeper",
+    "floor": 3,
+    "publicCell": [
+     23,
+     1,
+     4
+    ],
+    "route": [
+     [
+      24,
+      1,
+      3
+     ],
+     [
+      23,
+      1,
+      3
+     ]
+    ],
+    "publicShift": 0,
+    "fixture": {
+     "at": [
+      23,
+      3,
+      2
+     ],
+     "asset": "pack4:064",
+     "orientation": 2,
+     "numericId": 177
+    },
+    "rooms": [
+     {
+      "id": "west-guest-room",
+      "label": "West guest room",
+      "bed": [
+       7,
+       1,
+       5
+      ],
+      "stance": [
+       6.5,
+       1,
+       5.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+     },
+     {
+      "id": "east-guest-room",
+      "label": "East guest room",
+      "bed": [
+       48,
+       1,
+       5
+      ],
+      "stance": [
+       47.5,
+       1,
+       5.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+     },
+     {
+      "id": "family-guest-suite",
+      "label": "Family guest suite",
+      "bed": [
+       28,
+       1,
+       38
+      ],
+      "stance": [
+       27.5,
+       1,
+       38.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+     }
+    ],
+    "intents": {
+     "travel": [
+      "walk-to-guest-reception",
+      "walk-to-arrival-hall"
+     ],
+     "rest": [
+      "staff-guest-reception",
+      "attend-arrival-hall"
+     ]
+    }
+   },
+   "rooms": [
+    {
+     "id": "west-guest-room",
+     "label": "West guest room",
+     "bed": [
+      -2702,
+      9,
+      897
+     ],
+     "stance": [
+      -2702.5,
+      9,
+      897.5
+     ],
+     "variant": "wanderer-quilt",
+     "rotation": 0
+    },
+    {
+     "id": "east-guest-room",
+     "label": "East guest room",
+     "bed": [
+      -2661,
+      9,
+      897
+     ],
+     "stance": [
+      -2661.5,
+      9,
+      897.5
+     ],
+     "variant": "wanderer-quilt",
+     "rotation": 0
+    },
+    {
+     "id": "family-guest-suite",
+     "label": "Family guest suite",
+     "bed": [
+      -2681,
+      9,
+      930
+     ],
+     "stance": [
+      -2681.5,
+      9,
+      930.5
+     ],
+     "variant": "wanderer-quilt",
+     "rotation": 0
+    }
+   ]
+  }
+ },
+ "role": {
+  "key": "solhaven",
+  "canonicalId": "r1:inn:desert:large:001",
+  "sourceVersion": "9d2026c15178ab8dc62f071041277881e62d55714088f7b49ada87512ba05f39",
+  "turns": 0,
+  "settlement": "town",
+  "placementContractSha256": "46ed67dcba77bc73a60dc4e9cd70b9a65b922ced60061eb19dbb0dc963a844d7",
+  "extents": {
+   "x": 55,
+   "z": 49
+  },
+  "label": "Solhaven Merchant Caravan Inn",
+  "building": "Solhaven Merchant Caravan Inn",
+  "displayName": "Solhaven Innkeeper",
+  "occupation": "innkeeper",
+  "floor": 3,
+  "publicCell": [
+   23,
+   1,
+   4
+  ],
+  "route": [
+   [
+    24,
+    1,
+    3
+   ],
+   [
+    23,
+    1,
+    3
+   ]
+  ],
+  "publicShift": 0,
+  "fixture": {
+   "at": [
+    23,
+    3,
+    2
+   ],
+   "asset": "pack4:064",
+   "orientation": 2,
+   "numericId": 177
+  },
+  "rooms": [
+   {
+    "id": "west-guest-room",
+    "label": "West guest room",
+    "bed": [
+     7,
+     1,
+     5
+    ],
+    "stance": [
+     6.5,
+     1,
+     5.5
+    ],
+    "variant": "wanderer-quilt",
+    "rotation": 0
+   },
+   {
+    "id": "east-guest-room",
+    "label": "East guest room",
+    "bed": [
+     48,
+     1,
+     5
+    ],
+    "stance": [
+     47.5,
+     1,
+     5.5
+    ],
+    "variant": "wanderer-quilt",
+    "rotation": 0
+   },
+   {
+    "id": "family-guest-suite",
+    "label": "Family guest suite",
+    "bed": [
+     28,
+     1,
+     38
+    ],
+    "stance": [
+     27.5,
+     1,
+     38.5
+    ],
+    "variant": "wanderer-quilt",
+    "rotation": 0
+   }
+  ],
+  "intents": {
+   "travel": [
+    "walk-to-guest-reception",
+    "walk-to-arrival-hall"
+   ],
+   "rest": [
+    "staff-guest-reception",
+    "attend-arrival-hall"
+   ]
+  }
+ },
+ "steps": [
+  {
+   "message": "exact sealed inn, paved street, desk and guest beds opened by the installed game",
+   "seconds": 27.934
+  },
+  {
+   "message": "the guest walked from the paved road through the front door toward the desk",
+   "seconds": 35.857
+  },
+  {
+   "message": "the innkeeper worked a whole shift and rented the west guest room for 120 coins",
+   "seconds": 53.473
+  },
+  {
+   "message": "the guest walked on, was refused in the east guest room, and rested once in the paid room",
+   "seconds": 76.545
+  },
+  {
+   "message": "the normal Settings Save kept the payment, the used stay and the innkeeper",
+   "seconds": 78.107
+  },
+  {
+   "message": "a separate offline start recovered the same innkeeper, payment, used stay, desk, beds and road",
+   "seconds": 94.38
+  }
+ ],
+ "errors": [],
+ "pictures": {
+  "exterior.png": {
+   "frame": 203,
+   "n": 4,
+   "reason": "capture-for-review",
+   "drawnInView": 4,
+   "pack5Pending": 0
+  },
+  "counter.png": {
+   "frame": 1407,
+   "n": 4,
+   "reason": "capture-for-review",
+   "drawnInView": 4,
+   "pack5Pending": 0
+  },
+  "interior.png": {
+   "frame": 2651,
+   "n": 4,
+   "reason": "capture-for-review",
+   "drawnInView": 4,
+   "pack5Pending": 0
+  },
+  "cold-counter.png": {
+   "frame": 197,
+   "n": 4,
+   "reason": "capture-for-review",
+   "drawnInView": 4,
+   "pack5Pending": 0
+  }
+ },
+ "candidateOnly": true,
+ "installed": true,
+ "admitted": false,
+ "warmOwners": {
+  "receipt": {
+   "placementSha256": "89e4a2d63ab5b9bce63d85676b15ccb2aa285775c1ea1086d2875dc8406a69ec",
+   "pavedStageSha256": "a5ba340e07310308fdbd5946ad6857022c733b353635fd19af50034f33973256",
+   "plots": [
+    {
+     "canonicalId": "r1:inn:desert:large:001",
+     "sourceVersion": "9d2026c15178ab8dc62f071041277881e62d55714088f7b49ada87512ba05f39",
+     "origin": [
+      -2709,
+      8,
+      892
+     ],
+     "turns": 0
+    }
+   ]
+  },
+  "road": [
+   71,
+   71
+  ],
+  "desk": {
+   "at": [
+    -2686,
+    11,
+    894
+   ],
+   "numericId": 177,
+   "asset": "pack4:064",
+   "sourcePack": 4,
+   "orientation": 2,
+   "variant": null,
+   "supportAt": null,
+   "supports": [
+    [
+     -2686,
+     11,
+     893
+    ]
+   ],
+   "shape": {
+    "symbol": "pack4:064",
+    "sourcePack": 4,
+    "numericId": 177,
+    "orientation": 2,
+    "variant": null,
+    "visibleBoxes": [
+     [
+      0.08,
+      0.08,
+      0.09,
+      0.92,
+      0.19,
+      0.88
+     ],
+     [
+      0.1,
+      0.19,
+      0,
+      0.9,
+      0.8,
+      0.19
+     ],
+     [
+      0.74,
+      0.19,
+      0.15,
+      0.91,
+      0.84,
+      0.82
+     ],
+     [
+      0.09,
+      0.19,
+      0.15,
+      0.26,
+      0.84,
+      0.82
+     ],
+     [
+      0.08,
+      0.76,
+      0.07,
+      0.92,
+      0.88,
+      0.87
+     ],
+     [
+      0.15,
+      0.88,
+      0.13,
+      0.85,
+      0.94,
+      0.78
+     ],
+     [
+      0.28,
+      0.19,
+      0.24,
+      0.72,
+      0.24,
+      0.34
+     ],
+     [
+      0.29,
+      0.24,
+      0.23,
+      0.71,
+      0.29,
+      0.33
+     ],
+     [
+      0.61,
+      0.24,
+      0.23,
+      0.69,
+      0.32,
+      0.33
+     ],
+     [
+      0.31,
+      0.24,
+      0.23,
+      0.39,
+      0.31,
+      0.33
+     ],
+     [
+      0.37,
+      0.35,
+      0.19,
+      0.63,
+      0.47,
+      0.21
+     ],
+     [
+      0.68,
+      0.21,
+      0.2,
+      0.72,
+      0.31,
+      0.64
+     ],
+     [
+      0.55,
+      0.21,
+      0.2,
+      0.59,
+      0.31,
+      0.64
+     ],
+     [
+      0.42,
+      0.21,
+      0.2,
+      0.46,
+      0.31,
+      0.64
+     ],
+     [
+      0.29,
+      0.21,
+      0.2,
+      0.33,
+      0.31,
+      0.64
+     ],
+     [
+      0.245,
+      0.36,
+      0.73,
+      0.755,
+      0.4,
+      0.81
+     ],
+     [
+      0.245,
+      0.59,
+      0.73,
+      0.755,
+      0.63,
+      0.81
+     ],
+     [
+      0.76,
+      0.28,
+      0.77,
+      0.9,
+      0.37,
+      0.83
+     ],
+     [
+      0.76,
+      0.56,
+      0.77,
+      0.9,
+      0.65,
+      0.83
+     ],
+     [
+      0.11,
+      0.28,
+      0.77,
+      0.25,
+      0.37,
+      0.83
+     ],
+     [
+      0.11,
+      0.56,
+      0.77,
+      0.25,
+      0.65,
+      0.83
+     ]
+    ],
+    "selectionBoxes": [
+     [
+      0.08,
+      0.08,
+      0.09,
+      0.92,
+      0.19,
+      0.88
+     ],
+     [
+      0.1,
+      0.19,
+      0,
+      0.9,
+      0.8,
+      0.19
+     ],
+     [
+      0.74,
+      0.19,
+      0.15,
+      0.91,
+      0.84,
+      0.82
+     ],
+     [
+      0.09,
+      0.19,
+      0.15,
+      0.26,
+      0.84,
+      0.82
+     ],
+     [
+      0.08,
+      0.76,
+      0.07,
+      0.92,
+      0.88,
+      0.87
+     ],
+     [
+      0.15,
+      0.88,
+      0.13,
+      0.85,
+      0.94,
+      0.78
+     ],
+     [
+      0.28,
+      0.19,
+      0.24,
+      0.72,
+      0.24,
+      0.34
+     ],
+     [
+      0.29,
+      0.24,
+      0.23,
+      0.71,
+      0.29,
+      0.33
+     ],
+     [
+      0.61,
+      0.24,
+      0.23,
+      0.69,
+      0.32,
+      0.33
+     ],
+     [
+      0.31,
+      0.24,
+      0.23,
+      0.39,
+      0.31,
+      0.33
+     ],
+     [
+      0.37,
+      0.35,
+      0.19,
+      0.63,
+      0.47,
+      0.21
+     ],
+     [
+      0.68,
+      0.21,
+      0.2,
+      0.72,
+      0.31,
+      0.64
+     ],
+     [
+      0.55,
+      0.21,
+      0.2,
+      0.59,
+      0.31,
+      0.64
+     ],
+     [
+      0.42,
+      0.21,
+      0.2,
+      0.46,
+      0.31,
+      0.64
+     ],
+     [
+      0.29,
+      0.21,
+      0.2,
+      0.33,
+      0.31,
+      0.64
+     ],
+     [
+      0.245,
+      0.36,
+      0.73,
+      0.755,
+      0.4,
+      0.81
+     ],
+     [
+      0.245,
+      0.59,
+      0.73,
+      0.755,
+      0.63,
+      0.81
+     ],
+     [
+      0.76,
+      0.28,
+      0.77,
+      0.9,
+      0.37,
+      0.83
+     ],
+     [
+      0.76,
+      0.56,
+      0.77,
+      0.9,
+      0.65,
+      0.83
+     ],
+     [
+      0.11,
+      0.28,
+      0.77,
+      0.25,
+      0.37,
+      0.83
+     ],
+     [
+      0.11,
+      0.56,
+      0.77,
+      0.25,
+      0.65,
+      0.83
+     ]
+    ],
+    "collisionBoxes": [
+     [
+      0.08,
+      0.08,
+      0.09,
+      0.92,
+      0.19,
+      0.88
+     ],
+     [
+      0.1,
+      0.19,
+      0,
+      0.9,
+      0.8,
+      0.19
+     ],
+     [
+      0.74,
+      0.19,
+      0.15,
+      0.91,
+      0.84,
+      0.82
+     ],
+     [
+      0.09,
+      0.19,
+      0.15,
+      0.26,
+      0.84,
+      0.82
+     ],
+     [
+      0.08,
+      0.76,
+      0.07,
+      0.92,
+      0.88,
+      0.87
+     ],
+     [
+      0.15,
+      0.88,
+      0.13,
+      0.85,
+      0.94,
+      0.78
+     ],
+     [
+      0.28,
+      0.19,
+      0.24,
+      0.72,
+      0.24,
+      0.34
+     ],
+     [
+      0.68,
+      0.21,
+      0.2,
+      0.72,
+      0.31,
+      0.64
+     ],
+     [
+      0.55,
+      0.21,
+      0.2,
+      0.59,
+      0.31,
+      0.64
+     ],
+     [
+      0.42,
+      0.21,
+      0.2,
+      0.46,
+      0.31,
+      0.64
+     ],
+     [
+      0.29,
+      0.21,
+      0.2,
+      0.33,
+      0.31,
+      0.64
+     ],
+     [
+      0.245,
+      0.36,
+      0.73,
+      0.755,
+      0.4,
+      0.81
+     ],
+     [
+      0.245,
+      0.59,
+      0.73,
+      0.755,
+      0.63,
+      0.81
+     ]
+    ],
+    "occupiedOffsets": [
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "supportOffsets": [
+     [
+      0,
+      0,
+      -1
+     ]
+    ],
+    "supportPolicy": "wall-face",
+    "physical": true,
+    "builderResolvable": true,
+    "livePlaceable": false,
+    "saveWritten": false
+   }
+  },
+  "beds": [
+   {
+    "symbolicId": "pack5:082",
+    "anchor": [
+     -2702,
+     9,
+     897
+    ],
+    "rotation": 0,
+    "variant": "wanderer-quilt"
+   },
+   {
+    "symbolicId": "pack5:082",
+    "anchor": [
+     -2661,
+     9,
+     897
+    ],
+    "rotation": 0,
+    "variant": "wanderer-quilt"
+   },
+   {
+    "symbolicId": "pack5:082",
+    "anchor": [
+     -2681,
+     9,
+     930
+    ],
+    "rotation": 0,
+    "variant": "wanderer-quilt"
+   }
+  ],
+  "banks": {
+   "base": "016e7c77045a0ad6c00efae24431bbb5dfc6c43962a0b7b30e9129524196e9ac",
+   "profile": "af0d87b37c458c298a21b5de44c94ed3acb662045179c907ae25b81464ecd3b3",
+   "pack2": "b5247f4a4cb0697130da83a615b9db190266e0792a0214772c31fbc6da4407c1",
+   "manual14": "26c23b89984350ae50d693e92120db02d869fdf6a638aec05bc26c0ef411856b",
+   "pack5": "e281a1635af8ac6a91d3f764ac36c6a4a28a028f75def70957933e8028f1c18b",
+   "pack3": "9e48dd4c910409710d4ca795bbc7cde053d78c33a51502857ff9effbbae47e22"
+  }
+ },
+ "exterior": "903ae41ae9bf847032db8742d28782b2a393b05ac1dab39e02b442898bff1403",
+ "walkedIn": {
+  "stops": 12,
+  "reached": {
+   "x": -2682.498571388294,
+   "z": 896.4827024887751,
+   "feet": 9.000771020999998,
+   "yaw": -0.06974698620295253,
+   "seed": 27070,
+   "creative": false,
+   "onGround": true
+  }
+ },
+ "shift": [
+  {
+   "intent": "staff-guest-reception",
+   "position": [
+    -2685.3967623174335,
+    9,
+    895.5
+   ],
+   "seconds": 24.894
+  },
+  {
+   "intent": "attend-arrival-hall",
+   "position": [
+    -2684.6114618734186,
+    9,
+    895.5
+   ],
+   "seconds": 30.255
+  },
+  {
+   "intent": "staff-guest-reception",
+   "position": [
+    -2685.3942402322386,
+    9,
+    895.5
+   ],
+   "seconds": 35.705
+  }
+ ],
+ "walkedToDesk": {
+  "stops": 2,
+  "reached": {
+   "x": -2685.4008722056783,
+   "z": 896.4996000292701,
+   "feet": 9.000771020999998,
+   "yaw": -1.566761448766274,
+   "seed": 27070,
+   "creative": false,
+   "onGround": true
+  }
+ },
+ "innkeeper": {
+  "id": "civ:surface-v1:27070:-4:1:solhaven:innkeeper",
+  "registrationRevision": 1,
+  "placementRevision": 1,
+  "intent": "staff-guest-reception",
+  "restored": false,
+  "actor": {
+   "id": "mob-kvy-1",
+   "position": [
+    -2685.3942402322386,
+    9,
+    895.5
+   ],
+   "state": "idle",
+   "grounded": true
+  }
+ },
+ "publicStance": {
+  "x": -2685.4059874637305,
+  "z": 896.4996206688245,
+  "feet": 9.000771020999998,
+  "yaw": -1.566761448766274,
+  "seed": 27070,
+  "creative": false,
+  "onGround": true
+ },
+ "counterSha256": "2a0b159ddcf7f9f9d0bc0457435fbe8b728d7b8fa73b28c8403df0e7a307d229",
+ "walkedToOther": {
+  "stops": 5,
+  "reached": {
+   "x": -2661.491704678428,
+   "z": 897.6210640394341,
+   "feet": 9.000771020999998,
+   "yaw": -3.0738263292935284,
+   "seed": 27070,
+   "creative": false,
+   "onGround": true
+  }
+ },
+ "wrongRoomRefused": true,
+ "walkedToPaid": {
+  "stops": 9,
+  "reached": {
+   "x": -2702.5080771767007,
+   "z": 897.6133765657805,
+   "feet": 9.000771020999998,
+   "yaw": 3.0711893873469336,
+   "seed": 27070,
+   "creative": false,
+   "onGround": true
+  }
+ },
+ "repeatRefused": true,
+ "interior": "2ffbdd76ec80250e66fa41250ae5072788ada1cb01a5db7f07e7fddc5683a074",
+ "saved": "World edits verified and saved",
+ "coldCounterSha256": "1c7892e5a65f3e67382d12677c05dfa21a97344c981762cc547dc023cbb342ad",
+ "cold": {
+  "originState": "ECONNREFUSED",
+  "ledgerSha256": "fe45624ce8c96a6f675f8d9e6a720e65a239792ca28dc535afcb8963c256ba80",
+  "workdaySha256": "bd967bb95965a70f47a18a98e58438fb90c21daf8c0c9245bd4645ae818a83dd",
+  "sameWorker": true,
+  "exactOwners": true,
+  "offline": true,
+  "glError": 0,
+  "contextLost": false
+ },
+ "jobReady": true,
+ "verified": true,
+ "custody": {
+  "schema": "mythwrought.prestige-cold-custody.v1",
+  "origin": "http://127.0.0.1:52593",
+  "profileAbsentMs": 1798309648042,
+  "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+  "helperSha256": "8bd10620329989962117dcb459a355b230b105ddbdbad72e6a08341c424321c8",
+  "launches": [
+   {
+    "label": "warm",
+    "startedMs": 1798309648555,
+    "requests": [
+     {
+      "requestId": "A0B98BFB428F4B5CC5C46A7700033951",
+      "method": "GET",
+      "url": "http://127.0.0.1:52593/preboot",
+      "ms": 1798309648568
+     },
+     {
+      "requestId": "12F3E9302A064924CF1DDA1C127EB927",
+      "method": "GET",
+      "url": "http://127.0.0.1:52593/?alpha-preview",
+      "ms": 1798309663195
+     }
+    ],
+    "responses": [
+     {
+      "requestId": "A0B98BFB428F4B5CC5C46A7700033951",
+      "url": "http://127.0.0.1:52593/preboot",
+      "status": 200,
+      "serviceWorker": false,
+      "ms": 1798309648577
+     },
+     {
+      "requestId": "12F3E9302A064924CF1DDA1C127EB927",
+      "url": "http://127.0.0.1:52593/?alpha-preview",
+      "status": 200,
+      "serviceWorker": true,
+      "ms": 1798309663201
+     }
+    ],
+    "visits": [
+     {
+      "url": "http://127.0.0.1:52593/preboot",
+      "ms": 1798309648578
+     },
+     {
+      "url": "http://127.0.0.1:52593/?alpha-preview",
+      "ms": 1798309663204
+     }
+    ],
+    "closedMs": 1798309725916,
+    "sessions": [
+     {
+      "name": "Session_13442783250900452",
+      "bytes": 19244,
+      "sha256": "f644a6389893cf91146f92bb087591b1370195654ab23ea5879ff08c087abe70",
+      "createdMs": 1798309650888.5132,
+      "modifiedMs": 1798309725665.9827,
+      "visits": [
+       "http://127.0.0.1:52593/preboot",
+       "http://127.0.0.1:52593/?alpha-preview"
+      ]
+     }
+    ]
+   },
+   {
+    "label": "cold",
+    "startedMs": 1798309726344,
+    "requests": [
+     {
+      "requestId": "1E5300E7B58C985BAE6D19FB4ACFCA01",
+      "method": "GET",
+      "url": "http://127.0.0.1:52593/?alpha-preview",
+      "ms": 1798309726355
+     }
+    ],
+    "responses": [
+     {
+      "requestId": "1E5300E7B58C985BAE6D19FB4ACFCA01",
+      "url": "http://127.0.0.1:52593/?alpha-preview",
+      "status": 200,
+      "serviceWorker": true,
+      "ms": 1798309726377
+     }
+    ],
+    "visits": [
+     {
+      "url": "http://127.0.0.1:52593/?alpha-preview",
+      "ms": 1798309726380
+     }
+    ],
+    "closedMs": 1798309742178,
+    "sessions": [
+     {
+      "name": "Session_13442783250900452",
+      "bytes": 19244,
+      "sha256": "f644a6389893cf91146f92bb087591b1370195654ab23ea5879ff08c087abe70",
+      "createdMs": 1798309650888.5132,
+      "modifiedMs": 1798309725665.9827,
+      "visits": [
+       "http://127.0.0.1:52593/preboot",
+       "http://127.0.0.1:52593/?alpha-preview"
+      ]
+     },
+     {
+      "name": "Session_13442783328691233",
+      "bytes": 10612,
+      "sha256": "42410eee48cd3c19463798365a68aaca7bf32002b6b3d7df24985fde11cb3759",
+      "createdMs": 1798309728690.6108,
+      "modifiedMs": 1798309742010.246,
+      "visits": [
+       "http://127.0.0.1:52593/?alpha-preview"
+      ]
+     }
+    ],
+    "historySha256": "f092af7218a2891ad3c543502f30bfde8a9f6ae2162ba202f348d9cdea3f0c2a"
+   }
+  ]
+ },
+ "wallSeconds": 94.38
+}
