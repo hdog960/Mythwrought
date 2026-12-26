@@ -1,0 +1,71 @@
+{
+  "trades": [
+    {
+      "kind": "adventure-trade",
+      "pendingRevision": "9ad9e36d-8628-41ad-b793-f1fecf98eed9",
+      "quoteId": "9ad9e36d-8628-41ad-b793-f1fecf98eed9",
+      "merchantId": "r2:magic-shop:snow:small:03",
+      "itemId": "artifice:material:frontier-cliff-light-dust",
+      "side": "buy",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 120
+    },
+    {
+      "kind": "adventure-trade",
+      "pendingRevision": "c8793a13-e7f1-4535-9df9-fad2abcc4cd0",
+      "quoteId": "c8793a13-e7f1-4535-9df9-fad2abcc4cd0",
+      "merchantId": "r2:magic-shop:snow:small:03",
+      "itemId": "artifice:material:frontier-cliff-light-dust",
+      "side": "sell",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 80
+    },
+    {
+      "kind": "adventure-trade",
+      "pendingRevision": "aa575e2e-0188-4b81-a5f9-cfd11bbed3be",
+      "quoteId": "aa575e2e-0188-4b81-a5f9-cfd11bbed3be",
+      "merchantId": "r2:magic-shop:snow:small:03",
+      "itemId": "artifice:material:frontier-cliff-light-dust",
+      "side": "buy",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 120
+    }
+  ],
+  "supply": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r2:magic-shop:snow:small:03",
+      "itemId": "artifice:material:frontier-cliff-light-dust",
+      "cycle": 1,
+      "quantity": 8
+    },
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r2:magic-shop:snow:small:03",
+      "itemId": "artifice:material:frontier-cliff-light-dust",
+      "cycle": 2,
+      "quantity": 1
+    }
+  ],
+  "finalAccount": {
+    "wallet": 840,
+    "funds": 1160,
+    "stock": 8,
+    "revision": 5,
+    "lastSupplyCycle": 2
+  },
+  "settingsSave": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "freshOfflineNavigation": true,
+  "warmLedgerSha256": "91d88a67ea23ef9156c5645667bfcfe649d9d8b69139a5519f727f42c506d266",
+  "coldLedgerSha256": "91d88a67ea23ef9156c5645667bfcfe649d9d8b69139a5519f727f42c506d266",
+  "warmWorkday": [
+    "0b811206e5730793f1891db3461f51dad034b4b20ca4b1b265ef92a9857355b7"
+  ],
+  "coldWorkday": [
+    "0b811206e5730793f1891db3461f51dad034b4b20ca4b1b265ef92a9857355b7"
+  ]
+}

@@ -1,0 +1,411 @@
+{
+  "worker": "civ:surface-v1:1775983142:-3:-1:stonewhisper:shopkeeper",
+  "occupation": "shopkeeper",
+  "source": {
+    "path": "src/building-pool/roadmap-2a/m1-regional-shops.mjs",
+    "blob": "af85fec7084a92f893ce48ade32ceddb5223bc7f"
+  },
+  "site": {
+    "id": "civ:surface-v1:1775983142:-3:-1",
+    "classification": "village",
+    "biome": "mountain",
+    "center": [
+      -1920,
+      10,
+      -264
+    ],
+    "radius": 16,
+    "minY": 3,
+    "maxY": 10,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      1,
+      401,
+      402,
+      506
+    ],
+    "waterSamples": 0
+  },
+  "origin": [
+    -1951,
+    10,
+    -269
+  ],
+  "turns": 0,
+  "duty": "staff-sales-counter",
+  "appearance": "aw:seed-trader",
+  "displayName": "Store Clerk",
+  "worldFixtureReadback": [
+    {
+      "at": [
+        -1941,
+        12,
+        -263
+      ],
+      "asset": "pack5:093",
+      "variant": "sunspire-reliquary-plinth",
+      "orientation": 0,
+      "anchor": [
+        -1941,
+        12,
+        -263
+      ]
+    },
+    {
+      "at": [
+        -1948,
+        12,
+        -262
+      ],
+      "asset": "pack5:091",
+      "variant": "cartographers-oak-desk",
+      "orientation": 0,
+      "anchor": [
+        -1948,
+        12,
+        -262
+      ]
+    },
+    {
+      "at": [
+        -1935,
+        12,
+        -260
+      ],
+      "asset": "pack5:093",
+      "variant": "sunspire-reliquary-plinth",
+      "orientation": 0,
+      "anchor": [
+        -1935,
+        12,
+        -260
+      ]
+    },
+    {
+      "at": [
+        -1941,
+        12,
+        -269
+      ],
+      "pack2": true,
+      "numericId": 67,
+      "rotation": 0,
+      "open": true
+    },
+    {
+      "at": [
+        -1941,
+        13,
+        -269
+      ],
+      "pack2": true,
+      "numericId": 67,
+      "rotation": 0,
+      "open": true
+    },
+    {
+      "at": [
+        -1940,
+        12,
+        -269
+      ],
+      "pack2": true,
+      "numericId": 67,
+      "rotation": 0,
+      "open": true
+    },
+    {
+      "at": [
+        -1940,
+        13,
+        -269
+      ],
+      "pack2": true,
+      "numericId": 67,
+      "rotation": 0,
+      "open": true
+    },
+    {
+      "at": [
+        -1936,
+        12,
+        -265
+      ],
+      "asset": "pack5:086",
+      "variant": "ledger-service",
+      "orientation": 2,
+      "anchor": [
+        -1936,
+        12,
+        -265
+      ]
+    },
+    {
+      "at": [
+        -1947,
+        12,
+        -253
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1941,
+        12,
+        -266
+      ],
+      "numericId": 165,
+      "orientation": 0
+    }
+  ],
+  "route": [
+    [
+      -1946.5,
+      12,
+      -253.5
+    ],
+    [
+      -1946.5,
+      12,
+      -254.5
+    ],
+    [
+      -1945.5,
+      12,
+      -254.5
+    ],
+    [
+      -1944.5,
+      12,
+      -254.5
+    ],
+    [
+      -1943.5,
+      12,
+      -254.5
+    ],
+    [
+      -1942.5,
+      12,
+      -254.5
+    ],
+    [
+      -1941.5,
+      12,
+      -254.5
+    ],
+    [
+      -1940.5,
+      12,
+      -254.5
+    ],
+    [
+      -1939.5,
+      12,
+      -254.5
+    ],
+    [
+      -1939.5,
+      12,
+      -255.5
+    ],
+    [
+      -1939.5,
+      12,
+      -256.5
+    ],
+    [
+      -1939.5,
+      12,
+      -257.5
+    ],
+    [
+      -1939.5,
+      12,
+      -258.5
+    ],
+    [
+      -1939.5,
+      12,
+      -259.5
+    ],
+    [
+      -1939.5,
+      12,
+      -260.5
+    ],
+    [
+      -1939.5,
+      12,
+      -261.5
+    ],
+    [
+      -1939.5,
+      12,
+      -262.5
+    ],
+    [
+      -1939.5,
+      12,
+      -263.5
+    ],
+    [
+      -1938.5,
+      12,
+      -263.5
+    ],
+    [
+      -1937.5,
+      12,
+      -263.5
+    ],
+    [
+      -1936.5,
+      12,
+      -263.5
+    ],
+    [
+      -1935.5,
+      12,
+      -263.5
+    ]
+  ],
+  "publicCell": [
+    -1936,
+    12,
+    -266
+  ],
+  "fixtures": [
+    {
+      "at": [
+        10,
+        2,
+        6
+      ],
+      "asset": "pack5:093",
+      "variant": "sunspire-reliquary-plinth",
+      "orientation": 0,
+      "authoredUse": "inactive-relic"
+    },
+    {
+      "at": [
+        3,
+        2,
+        7
+      ],
+      "asset": "pack5:091",
+      "variant": "cartographers-oak-desk",
+      "orientation": 0,
+      "authoredUse": "desk"
+    },
+    {
+      "at": [
+        16,
+        2,
+        9
+      ],
+      "asset": "pack5:093",
+      "variant": "sunspire-reliquary-plinth",
+      "orientation": 0,
+      "authoredUse": "inactive-relic"
+    },
+    {
+      "at": [
+        10,
+        2,
+        0
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        10,
+        3,
+        0
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        11,
+        2,
+        0
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        11,
+        3,
+        0
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        15,
+        2,
+        4
+      ],
+      "asset": "pack5:086",
+      "variant": "ledger-service",
+      "orientation": 2,
+      "authoredUse": "service-counter"
+    },
+    {
+      "at": [
+        4,
+        2,
+        16
+      ],
+      "asset": "pack4:057",
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        10,
+        2,
+        3
+      ],
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0
+    }
+  ],
+  "sourceOwnedUpper": [],
+  "lanternMoves": [
+    {
+      "from": [
+        10,
+        8,
+        3
+      ],
+      "to": [
+        10,
+        2,
+        3
+      ],
+      "asset": "pack4:035",
+      "reason": "creator-approved-move-to-authored-solid-floor"
+    }
+  ],
+  "lanternSupports": []
+}

@@ -1,0 +1,364 @@
+{
+  "worker": "civ:surface-v1:1775983142:-4:0:starbark:shopkeeper",
+  "occupation": "shopkeeper",
+  "source": {
+    "path": "src/building-pool/roadmap-2a/m1-market-fronts.mjs",
+    "blob": "65cfeecc9e2f4632f180b4fd3f5436e2caa40d19"
+  },
+  "site": {
+    "id": "civ:surface-v1:1775983142:-4:0",
+    "classification": "village",
+    "biome": "enchanted-forest",
+    "center": [
+      -2730,
+      7,
+      354
+    ],
+    "radius": 16,
+    "minY": 1,
+    "maxY": 7,
+    "bearingSamples": 20,
+    "surfaceMaterials": [
+      3,
+      403,
+      405
+    ],
+    "waterSamples": 0
+  },
+  "origin": [
+    -2789,
+    12,
+    345
+  ],
+  "turns": 0,
+  "duty": "staff-sales-counter",
+  "appearance": "aw:seed-trader",
+  "displayName": "Store Clerk",
+  "worldFixtureReadback": [
+    {
+      "at": [
+        -2786,
+        14,
+        350
+      ],
+      "asset": "pack5:091",
+      "variant": "cartographers-oak-desk",
+      "orientation": 0,
+      "anchor": [
+        -2786,
+        14,
+        350
+      ]
+    },
+    {
+      "at": [
+        -2778,
+        14,
+        353
+      ],
+      "asset": "pack5:093",
+      "variant": "sunspire-reliquary-plinth",
+      "orientation": 0,
+      "anchor": [
+        -2778,
+        14,
+        353
+      ]
+    },
+    {
+      "at": [
+        -2781,
+        14,
+        345
+      ],
+      "pack2": true,
+      "numericId": 67,
+      "rotation": 0,
+      "open": true
+    },
+    {
+      "at": [
+        -2781,
+        15,
+        345
+      ],
+      "pack2": true,
+      "numericId": 67,
+      "rotation": 0,
+      "open": true
+    },
+    {
+      "at": [
+        -2780,
+        14,
+        345
+      ],
+      "pack2": true,
+      "numericId": 67,
+      "rotation": 0,
+      "open": true
+    },
+    {
+      "at": [
+        -2780,
+        15,
+        345
+      ],
+      "pack2": true,
+      "numericId": 67,
+      "rotation": 0,
+      "open": true
+    },
+    {
+      "at": [
+        -2777,
+        14,
+        349
+      ],
+      "asset": "pack5:086",
+      "variant": "ledger-service",
+      "orientation": 2,
+      "anchor": [
+        -2777,
+        14,
+        349
+      ]
+    },
+    {
+      "at": [
+        -2786,
+        14,
+        359
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -2781,
+        14,
+        348
+      ],
+      "numericId": 165,
+      "orientation": 0
+    }
+  ],
+  "route": [
+    [
+      -2785.5,
+      14,
+      358.5
+    ],
+    [
+      -2785.5,
+      14,
+      357.5
+    ],
+    [
+      -2784.5,
+      14,
+      357.5
+    ],
+    [
+      -2783.5,
+      14,
+      357.5
+    ],
+    [
+      -2782.5,
+      14,
+      357.5
+    ],
+    [
+      -2781.5,
+      14,
+      357.5
+    ],
+    [
+      -2780.5,
+      14,
+      357.5
+    ],
+    [
+      -2779.5,
+      14,
+      357.5
+    ],
+    [
+      -2779.5,
+      14,
+      356.5
+    ],
+    [
+      -2779.5,
+      14,
+      355.5
+    ],
+    [
+      -2779.5,
+      14,
+      354.5
+    ],
+    [
+      -2779.5,
+      14,
+      353.5
+    ],
+    [
+      -2779.5,
+      14,
+      352.5
+    ],
+    [
+      -2779.5,
+      14,
+      351.5
+    ],
+    [
+      -2779.5,
+      14,
+      350.5
+    ],
+    [
+      -2778.5,
+      14,
+      350.5
+    ],
+    [
+      -2777.5,
+      14,
+      350.5
+    ],
+    [
+      -2776.5,
+      14,
+      350.5
+    ]
+  ],
+  "publicCell": [
+    -2777,
+    14,
+    348
+  ],
+  "fixtures": [
+    {
+      "at": [
+        3,
+        2,
+        5
+      ],
+      "asset": "pack5:091",
+      "variant": "cartographers-oak-desk",
+      "orientation": 0,
+      "authoredUse": "ledger"
+    },
+    {
+      "at": [
+        11,
+        2,
+        8
+      ],
+      "asset": "pack5:093",
+      "variant": "sunspire-reliquary-plinth",
+      "orientation": 0,
+      "authoredUse": "inactive-relic"
+    },
+    {
+      "at": [
+        8,
+        2,
+        0
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        8,
+        3,
+        0
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        9,
+        2,
+        0
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        9,
+        3,
+        0
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        12,
+        2,
+        4
+      ],
+      "asset": "pack5:086",
+      "variant": "ledger-service",
+      "orientation": 2,
+      "authoredUse": "service-counter"
+    },
+    {
+      "at": [
+        3,
+        2,
+        14
+      ],
+      "asset": "pack4:057",
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        8,
+        2,
+        3
+      ],
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0
+    }
+  ],
+  "sourceOwnedUpper": [],
+  "lanternMoves": [
+    {
+      "from": [
+        8,
+        7,
+        3
+      ],
+      "to": [
+        8,
+        2,
+        3
+      ],
+      "asset": "pack4:035",
+      "reason": "creator-approved-move-to-authored-solid-floor"
+    }
+  ],
+  "lanternSupports": []
+}

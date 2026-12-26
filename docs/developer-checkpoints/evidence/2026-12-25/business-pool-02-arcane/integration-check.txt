@@ -1,0 +1,100 @@
+7ffcc320252e37d67c28c8246e13ca1b2717704e
+Catalog 504: Frosthearth Three-Bastion Gatehouse with two verified Snow village guard and gate trials
+ 57 files changed, 90856 insertions(+), 1203 deletions(-)
+assets/civilization/ordinary-desert-production/catalog-pins.mjs
+assets/civilization/ordinary-desert-production/catalog.json.gz
+assets/civilization/ordinary-desert-production/decision.json
+assets/civilization/ordinary-desert-production/production-approvals.json.gz
+assets/civilization/ordinary-desert-production/services/4699990bc024183b0c7360433e5546c80c36ed59268751e8fd8bbc9d6befd8a9.json.gz
+index.html
+nonblock-stage-assets.json
+src/app-update.mjs
+sw-m5.js
+20261224-v1562494 1924 source-verified cache assets
+ index.html                                         |   1 +
+ nonblock-stage-assets.json                         |  13 +-
+ src/age-of-integration/private-inventory-ports.mjs |   2 +-
+ src/civilization/original-arcane-retail.mjs        | 222 +++++++++++++++++++++
+ src/civilization/original-general-store.mjs        |  31 ++-
+ src/civilization/original-shop-wares.mjs           |   2 +
+ sw-m5.js                                           |   1 +
+ tests/civ-arcane-retail.test.mjs                   |  76 +++++++
+ tests/civ-reviewed-general-store.test.mjs          |   2 +-
+ tests/civ-reviewed-paired-general-store.test.mjs   |   2 +-
+ tools/civilization/pending-prestige-source.mjs     |   2 +-
+ 11 files changed, 340 insertions(+), 14 deletions(-)
+20261224-v1562494 1924 source-verified cache assets
+ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563  assets/civilization/alpha-1515-scope.mjs
+b43ecb73ac96e522f68393afd52ef1e047e9df84108148962bcb8693a8117ac4  assets/civilization/ordinary-desert-production/production-approvals.json.gz
+5b39d8490672a956c9585ef198936f4404dbf2861d917f6a0a9589c4c687132c  nonblock-stage-assets.json
+d6cbae012ea3052798ba7c7f8b087962ca329680d56a940d67258c251deceb99  ../delivery/arcane-retail-latest.patch
+6915623c65959d79e47603012590ac2db6742774fd51ac74f2adbc13210ff8b6  ../delivery/arcane-retail-source.patch
+✔ exactly three new workshop families and six independent geometric variants (3.09961ms)
+✔ all six have independently targetable physical pieces and precise physical colliders (0.920603ms)
+✔ anvil horn is protruding layered physical steel and separate peen, not a recolored block (0.333314ms)
+✔ both anvils have distinct physically authored surface decorations (0.277701ms)
+✔ cauldron ring is materially hollow above its floor, with a base and two handles (1.946726ms)
+✔ alchemy rack is distinct open shelving with physical individual flask rests (0.395569ms)
+✔ oven mouth has true empty forward cavity; not a glowing fake fireplace (1.519489ms)
+✔ copper range uses four independent physical cooktop discs but never emits heat (0.649533ms)
+✔ four rotations preserve finite bounded outward-face mesh geometry and indices (40.133466ms)
+✔ rotated AABBs agree with exact hitbox shapes in all four quarter turns (3.937398ms)
+✔ every palette material is original finite opaque numeric channel data (2.393421ms)
+✔ unsupported placement rejected without orphan occupancy; later supported placement works (1.918042ms)
+✔ ray selection and removal targets actual parts without touching adjacent fixture (4.284333ms)
+✔ physically hollow cauldron collision leaves intended center free (1.007835ms)
+✔ candidate-only variant snapshots are deterministic and rejected records roll back atomically (7.548172ms)
+✔ three new workshop symbols never register numeric IDs or import engine systems (4.458216ms)
+✔ every part remains under 64-box and 768-triangle mobile preview ceiling (0.183838ms)
+✔ manifest keeps all 88–90 M3 workshop candidates isolated from new M5 (1.741175ms)
+✔ all six material-box faces maintain outward winding through every Y quarter-turn (68.650485ms)
+✔ refined anvil horn is a long tapered selectable steel silhouette, not merely a surface tint (1.380119ms)
+✔ refined iron cauldron has stepped octagonal belly, narrower neck, open top and a solid bottom (4.272315ms)
+✔ refined cauldron targeted vertical ray enters empty vessel and strikes physical bottom, not fake liquid (0.547458ms)
+✔ arcane shelves reuse existing items without duplicate inventory entries or shared merchant ledgers (6.07337ms)
+✔ only registered turn-zero Alpha sources can reach arcane counter preparation (40.519293ms)
+✔ original arcane shop routes preserve their fixtures and clear both doors (4.601022ms)
+✔ commerce applies one catalog item delta to the existing inventory (5.627996ms)
+✔ original barn grain is bounded by completed workdays and adds capacity only on acquisition (3.539105ms)
+✔ original smithies process one exact Artifice recipe per completed founding-stock workday (0.570713ms)
+✔ authored market lots bind to the exact original stall and its registered commodity (0.541549ms)
+✔ cold trade replay applies the exact settled receipt to the same inventory (1.276762ms)
+✔ exact approved daily goods buy120 sell80 and stock8 only after a new completed shift; no generic source claims (286.454634ms)
+✔ Desert bookshops keep the existing bookseller stock: one travel volume for each finished workday, never a daily top-up (74.552473ms)
+✔ a shop floor may join its two authored materials, and still refuses any other (0.92503ms)
+✔ mixed Festival counter and Curio upper retain both original geometries and real contact at four rotations (81.334504ms)
+✔ front stock fixture has four real physical top contacts directly below the creator-approved oak lantern support (43.992233ms)
+✔ a medium Exchange lantern stands on two oak blocks over the mounted stack, or on one over its solid authored office wall (22.0479ms)
+✔ merchant road uses actual Highcrag full mounted floor and stock entrance and rejects blocked or foreign pavers (1396.412501ms)
+✔ the ecology wildlife radius cannot put a current resident authored worker to sleep; all other actors and nonresident workers stay bounded (3.048522ms)
+✔ a source-authorized ordinary resident uses physical movement from beyond the 18-block wildlife radius to reach its customer (296.954628ms)
+✔ outer ordinary store dispatch uses the same exact registered source matcher as downstream intake (3.900828ms)
+✔ cragberry-east-gate registered paired recessed lane uses both genuine stock leaves and authentic pavers (1561.615251ms)
+✔ maplebrook-crossway registered paired recessed lane uses both genuine stock leaves and authentic pavers (592.928565ms)
+✔ dunequill-split-souk registered paired recessed lane uses both genuine stock leaves and authentic pavers (907.481168ms)
+✔ sunquill registered paired recessed lane uses both genuine stock leaves and authentic pavers (666.987667ms)
+✔ silkshade registered paired recessed lane uses both genuine stock leaves and authentic pavers (302.016454ms)
+✔ winterthread registered paired recessed lane uses both genuine stock leaves and authentic pavers (308.029854ms)
+✔ whitecap registered paired recessed lane uses both genuine stock leaves and authentic pavers (235.421836ms)
+✔ starbark registered paired recessed lane uses both genuine stock leaves and authentic pavers (288.963663ms)
+✔ thistleford registered paired recessed lane uses both genuine stock leaves and authentic pavers (376.107388ms)
+✔ stonewhisper registered paired recessed lane uses both genuine stock leaves and authentic pavers (314.653476ms)
+✔ starfrost registered paired recessed lane uses both genuine stock leaves and authentic pavers (367.131287ms)
+✔ starling registered paired recessed lane uses both genuine stock leaves and authentic pavers (369.804667ms)
+✔ exact nested report, pair, manifest and visual union must exist as tracked blobs (1.822508ms)
+✔ counts only authentic exact receipt pins; compatibility outside pool (2.468826ms)
+✔ refuses mismatched IDs, source versions, missing proof, free text, or any pin mismatch (0.780852ms)
+✔ nominal worker-free without explicit functional receipt stays out (0.840231ms)
+✔ active/held/dispatchable are disjoint, assigned-active cannot be double-booked, blocked/parked fail closed (1.85743ms)
+✔ legacy private proof explicit verification with pins accepted, not free text (0.279893ms)
+✔ typed school adapter checks same-scope report/road/cold and all three pins (0.355167ms)
+✔ legacy clerk requires tracked pair attestation, not free-text status (0.367857ms)
+✔ an exact historical exterior hold is active after a real dispatch, not simultaneously held (0.190758ms)
+ℹ tests 61
+ℹ suites 0
+ℹ pass 61
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17303.558211

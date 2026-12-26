@@ -1,3 +1,4 @@
+import { arcaneWares } from './original-arcane-retail.mjs';
 import { findHarvestItem } from '../age-of-harvest/item-catalog.mjs';
 import { fourWindsEastWinterwearStall, fourWindsEastWoolStall, fourWindsWestCoalStall, fourWindsWestFishStall,
   sunbarterWesternProduceStall, switchbackCliffOreStall, switchbackCliffWoolStall,
@@ -118,4 +119,5 @@ export const originalShopWares = Object.freeze([
   ...reviewedJewelerWares,
   ...villageButcherWares,
   ...reviewedButcherWares,
+  ...arcaneWares,
 ]);

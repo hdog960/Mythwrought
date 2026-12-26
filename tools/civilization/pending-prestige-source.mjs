@@ -214,7 +214,7 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
     // and declared role only. Native placement, paid workday and owner review
     // remain independent; no candidate approval can be inferred here.
     // A medium butcher also has an archived Builder fixture for another turn or budget; its exact row pins its own contract.
-    if(['general-store','bookshop','tailor','jeweler','butcher'].includes(category)&&(!fixture||category==='butcher')&&ordinaryClasses.includes('village')){
+    if(['general-store','bookshop','tailor','jeweler','butcher','potion-shop','magic-shop'].includes(category)&&(!fixture||category==='butcher')&&ordinaryClasses.includes('village')){
       const {generalStoreSources,prepareReviewedGeneralStore,reviewedGeneralStorePlacement,reviewedShopSize}=await import('../../src/civilization/original-general-store.mjs');
       const source=generalStoreSources.find(s=>s.canonicalId===canonicalId);
       if(source){

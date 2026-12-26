@@ -1,0 +1,32 @@
+{
+  "key": "stonewhisper",
+  "index": 1,
+  "archive": "docs/developer-checkpoints/evidence/2026-12-25/claude-six-working-jobs/mountain-small-forge-job-ready/site-1",
+  "site": "civ:surface-v1:1775983142:-3:-1",
+  "source": {
+    "canonicalId": "r2:magic-shop:mountain:medium:01",
+    "sourceVersion": "4ec5520556c277e697a7009618f8da421d821445e676c78c35f93dd61c00b994",
+    "placementContractSha256": "dd2639b456a0fa2a69f3db17b37ccc7bebce625a7fcc94b43cf6dfd7a49ca544"
+  },
+  "bankSha256": "abfc67c9acd6e8faed8ea328212a5003cc1f5ed65598df6985f056e0268ea393",
+  "auditSha256": "4b5bcc7851a26cfb29f2bbfa67a815862bdbf413e225155317163ac42e5a8c81",
+  "node": "v24.22.3",
+  "cli": [
+    "tools/civilization/audit-original-city-service-terrain.mjs",
+    "/workspace/builder",
+    "/workspace/runs/stonewhisper-1/native-report.json",
+    "1775983142",
+    "mythwrought-world-ascension-v120",
+    "-3,-1",
+    "r2:magic-shop:mountain:medium:01",
+    "--turn=0",
+    "--terrain-reach=38",
+    "--terrain-center=-1940,-260",
+    "--village-general-store-bank=/workspace/runs/stonewhisper-1/bank.json",
+    "--capture-public-approach-course"
+  ],
+  "timeoutMs": 90000,
+  "elapsedMs": 73975,
+  "exitCode": 0,
+  "signal": null
+}

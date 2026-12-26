@@ -1,0 +1,71 @@
+{
+  "trades": [
+    {
+      "kind": "adventure-trade",
+      "pendingRevision": "8b9e07b0-5d7d-4c9a-8f9c-794af87d3ede",
+      "quoteId": "8b9e07b0-5d7d-4c9a-8f9c-794af87d3ede",
+      "merchantId": "r2:magic-shop:enchanted-forest:small:01",
+      "itemId": "artifice:material:frontier-cliff-light-dust",
+      "side": "buy",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 120
+    },
+    {
+      "kind": "adventure-trade",
+      "pendingRevision": "fe013f6c-a9ef-450b-8a3a-91167dad655a",
+      "quoteId": "fe013f6c-a9ef-450b-8a3a-91167dad655a",
+      "merchantId": "r2:magic-shop:enchanted-forest:small:01",
+      "itemId": "artifice:material:frontier-cliff-light-dust",
+      "side": "sell",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 80
+    },
+    {
+      "kind": "adventure-trade",
+      "pendingRevision": "f6ff48da-64c7-4c85-a950-9f1993e29a60",
+      "quoteId": "f6ff48da-64c7-4c85-a950-9f1993e29a60",
+      "merchantId": "r2:magic-shop:enchanted-forest:small:01",
+      "itemId": "artifice:material:frontier-cliff-light-dust",
+      "side": "buy",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 120
+    }
+  ],
+  "supply": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r2:magic-shop:enchanted-forest:small:01",
+      "itemId": "artifice:material:frontier-cliff-light-dust",
+      "cycle": 1,
+      "quantity": 8
+    },
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r2:magic-shop:enchanted-forest:small:01",
+      "itemId": "artifice:material:frontier-cliff-light-dust",
+      "cycle": 2,
+      "quantity": 1
+    }
+  ],
+  "finalAccount": {
+    "wallet": 840,
+    "funds": 1160,
+    "stock": 8,
+    "revision": 5,
+    "lastSupplyCycle": 2
+  },
+  "settingsSave": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "freshOfflineNavigation": true,
+  "warmLedgerSha256": "899b63aa0392b2f46bf87d9dba553dd89a2bda5b1e5bc89fde46502ad548d6db",
+  "coldLedgerSha256": "899b63aa0392b2f46bf87d9dba553dd89a2bda5b1e5bc89fde46502ad548d6db",
+  "warmWorkday": [
+    "6e460868f6fbce9d828dd8febe85b3be5240e7c4f9c698038a4d1317a4faa5a9"
+  ],
+  "coldWorkday": [
+    "6e460868f6fbce9d828dd8febe85b3be5240e7c4f9c698038a4d1317a4faa5a9"
+  ]
+}

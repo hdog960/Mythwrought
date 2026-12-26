@@ -93,7 +93,7 @@ const atmosphereItems=new Map(frontierAtmosphereBindings.map(({resourceId,item})
 const gatheredItems=[...extractedItems,frontierNeedlebeakFeather,frontierBellfloatThread,frontierSpringhareFleece,frontierWallrunnerPadScale,
   ...atmosphereItems.values()];
 const threshedGrain=Object.freeze({id:'artifice:material:threshed-grain',name:'Threshed Grain',stackMax:32});
-const shopItems=[...new Map(originalShopWares.filter(({ item })=>item.id!==privateOasisPerch.id).map(({ item })=>[item.id,item])).values()];
+const shopItems=[...new Map(originalShopWares.filter(({ item })=>item.id!==privateOasisPerch.id&&!gatheredItems.includes(item)).map(({ item })=>[item.id,item])).values()];
 export const privateInventoryItems = Object.freeze([...catalog, ...fishingItems, privateOasisPerch,
   ...botanicalItems, privateWeatherSealant, privateSurveyMarkerPlates, ...gatheredItems,...instrumentParts,threshedGrain,livestockFeedItem,...shopItems]);
 const materials = new Map(privateInventoryItems.map(item => [item.id, item.stackMax]));

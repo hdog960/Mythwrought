@@ -1,0 +1,463 @@
+diff --git a/src/age-of-integration/private-inventory-ports.mjs b/src/age-of-integration/private-inventory-ports.mjs
+index c6cfc4dfd7e4df4fbecf74fbf2e3e9230e3516a4..90dc2845b43fd6cfeccfc49a505ce552e844d62e 100644
+--- a/src/age-of-integration/private-inventory-ports.mjs
++++ b/src/age-of-integration/private-inventory-ports.mjs
+@@ -93,7 +93,7 @@ const atmosphereItems=new Map(frontierAtmosphereBindings.map(({resourceId,item})
+ const gatheredItems=[...extractedItems,frontierNeedlebeakFeather,frontierBellfloatThread,frontierSpringhareFleece,frontierWallrunnerPadScale,
+   ...atmosphereItems.values()];
+ const threshedGrain=Object.freeze({id:'artifice:material:threshed-grain',name:'Threshed Grain',stackMax:32});
+-const shopItems=[...new Map(originalShopWares.filter(({ item })=>item.id!==privateOasisPerch.id).map(({ item })=>[item.id,item])).values()];
++const shopItems=[...new Map(originalShopWares.filter(({ item })=>item.id!==privateOasisPerch.id&&!gatheredItems.includes(item)).map(({ item })=>[item.id,item])).values()];
+ export const privateInventoryItems = Object.freeze([...catalog, ...fishingItems, privateOasisPerch,
+   ...botanicalItems, privateWeatherSealant, privateSurveyMarkerPlates, ...gatheredItems,...instrumentParts,threshedGrain,livestockFeedItem,...shopItems]);
+ const materials = new Map(privateInventoryItems.map(item => [item.id, item.stackMax]));
+diff --git a/src/civilization/original-arcane-retail.mjs b/src/civilization/original-arcane-retail.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..dd89d24a23e0b2a6b9161d8533edca1b6d9d0e47
+--- /dev/null
++++ b/src/civilization/original-arcane-retail.mjs
+@@ -0,0 +1,222 @@
++import { frontierAtmosphereBindings } from '../veilreach-expansion/frontier-field-vial.mjs';
++
++// The two existing inventory records retain their stack limits and crafting uses.
++// Each shop has a separate ledger and uses the standard completed-shift top-up.
++const good = slug => frontierAtmosphereBindings.find(binding => binding.slug === slug).item;
++const stock = { 'potion-shop': good('meadow-dawn-dew'), 'magic-shop': good('cliff-light-dust') };
++const shop = source => Object.freeze({ ...source, itemId: stock[source.category].id,
++  stockPolicyRevision: 'adventure:ad6:' + source.key + '-daily-v1', dailyTopUp: true });
++
++// Exact frozen Builder rows. All positions are local, including the stockroom
++// route, both approaches where paired, and the unpowered display fixtures.
++export const arcaneShops = Object.freeze([
++  shop({
++    key: "whitecap",
++    canonicalId: "r2:potion-shop:snow:small:01",
++    category: "potion-shop",
++    biome: "snow",
++    size: "small",
++    sourceVersion: "605239296489196f6c8970fd16fb7d33f793d95f579269cb46017afe38ae449c",
++    placementSha256: "0cb61666c68218cd5013a6567b6963c1bc3bff5daf423d605222efb6b2e9f0be",
++    building: "Whitecap Winter Remedies",
++    extents: {"x":18,"y":14,"z":17},
++    counterVariant: "ledger-service",
++    publicCell: [5,2,3],
++    route: [[4,2,13],[4,2,12],[5,2,12],[6,2,12],[7,2,12],[8,2,12],[9,2,12],[9,2,11],[9,2,10],[9,2,9],[9,2,8],[9,2,7],[9,2,6],[9,2,5],[8,2,5],[7,2,5],[6,2,5],[5,2,5]],
++    paired: {
++      entrances: [{"at":[9,2,0],"facing":"north","road":true},{"at":[10,2,0],"facing":"north","road":true}],
++      corridors: [{"entry":[9,2,0],"facing":"north","clearSourceColumns":[],"boundaryExit":[9,-1]},{"entry":[10,2,0],"facing":"north","clearSourceColumns":[],"boundaryExit":[10,-1]}],
++      publicCourses: [{"entry":[9,2,0],"facing":"north","route":[[9,2,0],[9,2,1],[9,2,2],[9,2,1],[8,2,1],[7,2,1],[6,2,1],[5,2,1],[5,2,2],[5,2,3]]},{"entry":[10,2,0],"facing":"north","route":[[10,2,0],[10,2,1],[10,2,2],[10,2,1],[9,2,1],[8,2,1],[7,2,1],[6,2,1],[5,2,1],[5,2,2],[5,2,3]]}],
++      doors: [{"at":[9,2,0],"facing":"north","external":true},{"at":[10,2,0],"facing":"north","external":true}],
++    },
++    contractDimensions: [18,14,17],
++    originalPlacementSha256: "0cb61666c68218cd5013a6567b6963c1bc3bff5daf423d605222efb6b2e9f0be",
++    counters: 1,
++    stacks: 0,
++    mixedStacks: 0,
++    singleShelves: 1,
++    plaster: 382,
++    floor: 59,
++    floorSymbol: "pack2:013",
++    lanternAsset: "pack4:035",
++    lanternMoves: [[9,7,3]],
++    lanternSupports: [],
++    workstations: [{"at":[4,2,14],"asset":"pack4:057","role":"goods-crate"}],
++    arcaneFixtures: [{"at":[15,2,6],"asset":"pack5:089","variant":"iron-tripod-cauldron","orientation":0,"authoredUse":"unlit-mixing-station"}],
++  }),
++  shop({
++    key: "starbark",
++    canonicalId: "r2:magic-shop:enchanted-forest:small:01",
++    category: "magic-shop",
++    biome: "enchanted-forest",
++    size: "small",
++    sourceVersion: "094650e3a289c51ea1bbd936d102164519f9541026299c0051d5fe831b05b967",
++    placementSha256: "1a058b82e754a917739af5702a961a84934d9ab7b6be14234faaa811c7bc6259",
++    building: "Starbark Unpowered Reliquary",
++    extents: {"x":18,"y":13,"z":17},
++    counterVariant: "ledger-service",
++    publicCell: [12,2,3],
++    route: [[3,2,13],[3,2,12],[4,2,12],[5,2,12],[6,2,12],[7,2,12],[8,2,12],[9,2,12],[9,2,11],[9,2,10],[9,2,9],[9,2,8],[9,2,7],[9,2,6],[9,2,5],[10,2,5],[11,2,5],[12,2,5]],
++    paired: {
++      entrances: [{"at":[8,2,0],"facing":"north","road":true},{"at":[9,2,0],"facing":"north","road":true}],
++      corridors: [{"entry":[8,2,0],"facing":"north","clearSourceColumns":[],"boundaryExit":[8,-1]},{"entry":[9,2,0],"facing":"north","clearSourceColumns":[],"boundaryExit":[9,-1]}],
++      publicCourses: [{"entry":[8,2,0],"facing":"north","route":[[8,2,0],[8,2,1],[8,2,2],[9,2,2],[10,2,2],[11,2,2],[12,2,2],[12,2,3]]},{"entry":[9,2,0],"facing":"north","route":[[9,2,0],[9,2,1],[9,2,2],[10,2,2],[11,2,2],[12,2,2],[12,2,3]]}],
++      doors: [{"at":[8,2,0],"facing":"north","external":true},{"at":[9,2,0],"facing":"north","external":true}],
++    },
++    contractDimensions: [18,13,17],
++    originalPlacementSha256: "1a058b82e754a917739af5702a961a84934d9ab7b6be14234faaa811c7bc6259",
++    counters: 1,
++    stacks: 0,
++    mixedStacks: 0,
++    singleShelves: 0,
++    plaster: 382,
++    floor: 59,
++    floorSymbol: "pack2:013",
++    lanternAsset: "pack4:035",
++    lanternMoves: [[8,7,3]],
++    lanternSupports: [],
++    workstations: [{"at":[3,2,14],"asset":"pack4:057","role":"stock-crate"}],
++    arcaneFixtures: [{"at":[3,2,5],"asset":"pack5:091","variant":"cartographers-oak-desk","orientation":0,"authoredUse":"ledger"},{"at":[11,2,8],"asset":"pack5:093","variant":"sunspire-reliquary-plinth","orientation":0,"authoredUse":"inactive-relic"}],
++  }),
++  shop({
++    key: "thistleford",
++    canonicalId: "r2:potion-shop:temperate:medium:01",
++    category: "potion-shop",
++    biome: "temperate",
++    size: "medium",
++    sourceVersion: "eaab48f76c226c53895b221464b3cdea7b39c87609f16e2cab4181a2c0db3716",
++    placementSha256: "db00dca85e4579b5b77f97fb6762b2d7e1ac4bc27d4d452146a4e1ce65d93a7a",
++    building: "Thistleford Herbal Physic",
++    extents: {"x":20,"y":14,"z":19},
++    counterVariant: "ledger-service",
++    publicCell: [14,2,3],
++    route: [[11,2,15],[11,2,14],[11,2,13],[11,2,12],[11,2,11],[11,2,10],[11,2,9],[11,2,8],[11,2,7],[11,2,6],[11,2,5],[12,2,5],[13,2,5],[14,2,5]],
++    paired: {
++      entrances: [{"at":[9,2,0],"facing":"north","road":true},{"at":[10,2,0],"facing":"north","road":true}],
++      corridors: [{"entry":[9,2,0],"facing":"north","clearSourceColumns":[],"boundaryExit":[9,-1]},{"entry":[10,2,0],"facing":"north","clearSourceColumns":[],"boundaryExit":[10,-1]}],
++      publicCourses: [{"entry":[9,2,0],"facing":"north","route":[[9,2,0],[9,2,1],[9,2,2],[10,2,2],[10,2,3],[11,2,3],[12,2,3],[13,2,3],[14,2,3]]},{"entry":[10,2,0],"facing":"north","route":[[10,2,0],[10,2,1],[10,2,2],[10,2,3],[11,2,3],[12,2,3],[13,2,3],[14,2,3]]}],
++      doors: [{"at":[9,2,0],"facing":"north","external":true},{"at":[10,2,0],"facing":"north","external":true}],
++    },
++    contractDimensions: [20,14,19],
++    originalPlacementSha256: "db00dca85e4579b5b77f97fb6762b2d7e1ac4bc27d4d452146a4e1ce65d93a7a",
++    counters: 1,
++    stacks: 0,
++    mixedStacks: 0,
++    singleShelves: 1,
++    plaster: 0,
++    floor: 59,
++    floorSymbol: "pack2:013",
++    lanternAsset: "pack4:035",
++    lanternMoves: [[9,8,3]],
++    lanternSupports: [],
++    workstations: [{"at":[11,2,16],"asset":"pack4:057","role":"stock-crate"}],
++    arcaneFixtures: [{"at":[3,2,7],"asset":"pack5:089","variant":"iron-tripod-cauldron","orientation":0,"authoredUse":"unlit-cauldron"},{"at":[3,2,10],"asset":"pack5:091","variant":"cartographers-oak-desk","orientation":0,"authoredUse":"desk"}],
++  }),
++  shop({
++    key: "stonewhisper",
++    canonicalId: "r2:magic-shop:mountain:medium:01",
++    category: "magic-shop",
++    biome: "mountain",
++    size: "medium",
++    sourceVersion: "4ec5520556c277e697a7009618f8da421d821445e676c78c35f93dd61c00b994",
++    placementSha256: "dd2639b456a0fa2a69f3db17b37ccc7bebce625a7fcc94b43cf6dfd7a49ca544",
++    building: "Stonewhisper Sealkeepers",
++    extents: {"x":21,"y":14,"z":19},
++    counterVariant: "ledger-service",
++    publicCell: [15,2,3],
++    route: [[4,2,15],[4,2,14],[5,2,14],[6,2,14],[7,2,14],[8,2,14],[9,2,14],[10,2,14],[11,2,14],[11,2,13],[11,2,12],[11,2,11],[11,2,10],[11,2,9],[11,2,8],[11,2,7],[11,2,6],[11,2,5],[12,2,5],[13,2,5],[14,2,5],[15,2,5]],
++    paired: {
++      entrances: [{"at":[10,2,0],"facing":"north","road":true},{"at":[11,2,0],"facing":"north","road":true}],
++      corridors: [{"entry":[10,2,0],"facing":"north","clearSourceColumns":[],"boundaryExit":[10,-1]},{"entry":[11,2,0],"facing":"north","clearSourceColumns":[],"boundaryExit":[11,-1]}],
++      publicCourses: [{"entry":[10,2,0],"facing":"north","route":[[10,2,0],[10,2,1],[10,2,2],[11,2,2],[12,2,2],[13,2,2],[14,2,2],[15,2,2],[15,2,3]]},{"entry":[11,2,0],"facing":"north","route":[[11,2,0],[11,2,1],[11,2,2],[12,2,2],[13,2,2],[14,2,2],[15,2,2],[15,2,3]]}],
++      doors: [{"at":[10,2,0],"facing":"north","external":true},{"at":[11,2,0],"facing":"north","external":true}],
++    },
++    contractDimensions: [21,14,19],
++    originalPlacementSha256: "dd2639b456a0fa2a69f3db17b37ccc7bebce625a7fcc94b43cf6dfd7a49ca544",
++    counters: 1,
++    stacks: 0,
++    mixedStacks: 0,
++    singleShelves: 0,
++    plaster: 0,
++    floor: 59,
++    floorSymbol: "pack2:013",
++    lanternAsset: "pack4:035",
++    lanternMoves: [[10,8,3]],
++    lanternSupports: [],
++    workstations: [{"at":[4,2,16],"asset":"pack4:057","role":"crate"}],
++    arcaneFixtures: [{"at":[10,2,6],"asset":"pack5:093","variant":"sunspire-reliquary-plinth","orientation":0,"authoredUse":"inactive-relic"},{"at":[3,2,7],"asset":"pack5:091","variant":"cartographers-oak-desk","orientation":0,"authoredUse":"desk"},{"at":[16,2,9],"asset":"pack5:093","variant":"sunspire-reliquary-plinth","orientation":0,"authoredUse":"inactive-relic"}],
++  }),
++  shop({
++    key: "starfrost",
++    canonicalId: "r2:magic-shop:snow:small:03",
++    sourceVersion: "931ccd1ccde007fefb7d1345eb7bd2f4b719b47a0a6a5ac8949ac74ca3e01734",
++    biome: "snow",
++    category: "magic-shop",
++    placementSha256: "6f98e9d40f4feede817ee5bec1e51ffa60793aec6048138d8c429feef20d4055",
++    originalPlacementSha256: "6f98e9d40f4feede817ee5bec1e51ffa60793aec6048138d8c429feef20d4055",
++    building: "Starfrost Cross-Lantern Arcanery",
++    extents: {"x":42,"y":10,"z":40},
++    counterVariant: "ledger-service",
++    floor: 59,
++    floorSymbol: "pack2:013",
++    publicCell: [15,2,13],
++    route: [[8,2,16],[8,2,17],[9,2,17],[10,2,17],[11,2,17],[12,2,17],[13,2,17],[14,2,17],[15,2,17],[15,2,16],[15,2,15]],
++    counters: 1,
++    stacks: 0,
++    mixedStacks: 0,
++    singleShelves: 1,
++    plaster: 0,
++    workstations: [{"at":[7,2,16],"asset":"pack4:057","role":"stock-crate"},{"at":[32,2,18],"asset":"pack4:059","role":"consultation-table"},{"at":[22,2,31],"asset":"pack4:057","role":"stock-crate"}],
++    lanternAsset: "pack4:035",
++    lanternMoves: [],
++    lanternSupports: [],
++    lanternRetained: [[14,2,9],[25,2,21],[34,2,21],[6,2,22]],
++    frontWing: "north",
++    paired: {
++      entrances: [{"at":[19,2,5],"facing":"north","road":true},{"at":[20,2,5],"facing":"north","road":true}],
++      corridors: [{"entry":[19,2,5],"facing":"north","clearSourceColumns":[[19,4],[19,3],[19,2],[19,1],[19,0]],"boundaryExit":[19,-1]},{"entry":[20,2,5],"facing":"north","clearSourceColumns":[[20,4],[20,3],[20,2],[20,1],[20,0]],"boundaryExit":[20,-1]}],
++      publicCourses: [{"entry":[19,2,5],"facing":"north","route":[[19,2,5],[19,2,6],[19,2,7],[19,2,8],[19,2,9],[19,2,10],[19,2,11],[19,2,12],[18,2,12],[17,2,12],[16,2,12],[15,2,12],[15,2,13]]},{"entry":[20,2,5],"facing":"north","route":[[20,2,5],[20,2,6],[20,2,7],[20,2,8],[20,2,9],[20,2,10],[20,2,11],[20,2,12],[19,2,12],[18,2,12],[17,2,12],[16,2,12],[15,2,12],[15,2,13]]}],
++      choices: [{"at":[24,2,8],"asset":"pack5:087","variant":"curio-arcade","orientation":1,"authoredUse":"display-shelves"},{"at":[15,2,14],"asset":"pack5:086","variant":"ledger-service","orientation":2,"authoredUse":"service-counter"}],
++      doors: [{"at":[19,2,5],"facing":"north","external":true},{"at":[20,2,5],"facing":"north","external":true}],
++    },
++    contractDimensions: [42,10,40],
++  }),
++  shop({
++    key: "starling",
++    canonicalId: "r2:magic-shop:temperate:small:04",
++    sourceVersion: "9414af072cd4504df40ca4c88b7ef5bd6fd2a5bf2779ae08b93efcc18486f088",
++    biome: "temperate",
++    category: "magic-shop",
++    placementSha256: "4ad9d6c7e5f44b1d3fbd13331fb6d7b307ade2c5235352f682da1c2c3c85070c",
++    originalPlacementSha256: "4ad9d6c7e5f44b1d3fbd13331fb6d7b307ade2c5235352f682da1c2c3c85070c",
++    building: "Starling Rune-Lantern Curios",
++    extents: {"x":43,"y":10,"z":43},
++    counterVariant: "ledger-service",
++    floor: 59,
++    floorSymbol: "pack2:013",
++    publicCell: [6,2,5],
++    route: [[29,2,35],[30,2,35],[30,2,34],[30,2,33],[30,2,32],[30,2,31],[30,2,30],[30,2,29],[30,2,28],[30,2,27],[30,2,26],[30,2,25],[30,2,24],[29,2,24],[28,2,24],[27,2,24],[26,2,24],[25,2,24],[24,2,24],[23,2,24],[22,2,24],[21,2,24],[20,2,24],[19,2,24],[19,2,23],[19,2,22],[19,2,21],[19,2,20],[19,2,19],[19,2,18],[19,2,17],[19,2,16],[18,2,16],[18,2,15],[18,2,14],[18,2,13],[18,2,12],[18,2,11],[18,2,10],[18,2,9],[18,2,8],[18,2,7],[17,2,7],[16,2,7],[15,2,7],[14,2,7],[13,2,7],[12,2,7],[11,2,7],[10,2,7],[9,2,7],[8,2,7],[7,2,7],[6,2,7]],
++    counters: 1,
++    stacks: 0,
++    mixedStacks: 0,
++    singleShelves: 3,
++    plaster: 0,
++    workstations: [{"at":[33,2,23],"asset":"pack4:059","role":"study-table"},{"at":[18,2,27],"asset":"pack4:058","role":"scroll-bench"},{"at":[28,2,35],"asset":"pack4:057","role":"storage"},{"at":[33,2,35],"asset":"pack4:057","role":"sealed-storage"}],
++    lanternAsset: "pack4:035",
++    lanternMoves: [],
++    lanternSupports: [],
++    lanternRetained: [[14,2,6],[17,2,23],[29,2,27],[33,2,32]],
++    frontWing: "north",
++    paired: {
++      entrances: [{"at":[10,2,4],"facing":"north","road":true},{"at":[11,2,4],"facing":"north","road":true}],
++      corridors: [{"entry":[10,2,4],"facing":"north","clearSourceColumns":[[10,3],[10,2],[10,1],[10,0]],"boundaryExit":[10,-1]},{"entry":[11,2,4],"facing":"north","clearSourceColumns":[[11,3],[11,2],[11,1],[11,0]],"boundaryExit":[11,-1]}],
++      publicCourses: [{"entry":[10,2,4],"facing":"north","route":[[10,2,4],[10,2,5],[10,2,6],[9,2,6],[8,2,6],[7,2,6],[7,2,5],[6,2,5]]},{"entry":[11,2,4],"facing":"north","route":[[11,2,4],[11,2,5],[11,2,6],[10,2,6],[9,2,6],[8,2,6],[7,2,6],[7,2,5],[6,2,5]]}],
++      choices: [{"at":[6,2,6],"asset":"pack5:086","variant":"ledger-service","orientation":2,"authoredUse":"service-counter"},{"at":[18,2,6],"asset":"pack5:087","variant":"curio-arcade","orientation":3,"authoredUse":"display-shelves"},{"at":[6,2,13],"asset":"pack5:087","variant":"curio-arcade","orientation":3,"authoredUse":"display-shelves"},{"at":[22,2,27],"asset":"pack5:087","variant":"curio-arcade","orientation":1,"authoredUse":"display-shelves"}],
++      doors: [{"at":[10,2,4],"facing":"north","external":true},{"at":[11,2,4],"facing":"north","external":true}],
++    },
++    contractDimensions: [43,10,43],
++  }),
++]);
++
++export const arcaneWares = Object.freeze(arcaneShops.map(({ canonicalId, category, stockPolicyRevision }) =>
++  Object.freeze({ canonicalId, policy: stockPolicyRevision, item: stock[category], capacity: 8, dailyTopUp: true })));
+diff --git a/src/civilization/original-general-store.mjs b/src/civilization/original-general-store.mjs
+index e0a94b8b9a5f29b95b69d2cbfbcb66afcc9d7c84..a8fe7f94c7018367bae55c7416f56aeb3ea8ff05 100644
+--- a/src/civilization/original-general-store.mjs
++++ b/src/civilization/original-general-store.mjs
+@@ -1,3 +1,4 @@
++import {arcaneShops} from './original-arcane-retail.mjs';
+ import {BLOCK} from '../voxel.mjs';
+ import {resolveManualFivePackAsset} from '../builder-assets/manual-five-pack.mjs';
+ // Exact small Village shops: general stores, and bookshops that declare their own category, staff and existing workday stock.
+@@ -21,7 +22,8 @@ export const generalStoreSources=Object.freeze([
+  Object.freeze({"key":"sunstone","canonicalId":"r2:jeweler:desert:small:01","sourceVersion":"13e74b527eb2f8eb783c7501bec0621264343dfb6fda4617482abbd6c5042935","biome":"desert","category":"jeweler","displayName":"Jeweler","occupation":"jeweler","appearance":"aw:seed-trader","dailyTopUp":false,"intents":{"travel":["walk-to-sales-counter","return-to-stockroom"],"rest":["staff-jewelry-counter","inspect-finished-jewelry"]},"placementSha256":"365f90b167e2dd505ed7594b7e8f8b1bddcd8038175f0937bc90b0ba61eb3428","building":"Sunstone Lapidary Strongroom","extents":{"x":23,"y":14,"z":23},"counterVariant":"ledger-service","shelfVariant":"stepped-market-tray","stockPolicyRevision":"adventure:ad6:sunstone-workday-v1","itemId":"artifice:material:desert-bead-strand","floor":[59,{"asset":"pack1:005","variant":"lower"}],"floorSymbol":["pack2:013","pack1:005"],"entrance":[11,2,0],"customerCourse":[[11,2,1],[11,2,2],[11,2,3],[11,2,4],[11,2,5],[11,2,6],[11,2,7],[11,2,8],[11,2,9]],"publicCell":[11,2,9],"route":[[5,2,15],[6,2,15],[6,2,14],[6,2,13],[6,2,12],[6,2,11],[7,2,11],[8,2,11],[9,2,11],[10,2,11],[11,2,11]],"counters":1,"stacks":0,"mixedStacks":0,"singleShelves":4,"plaster":0,"workstations":[{"at":[4,2,15],"asset":"pack4:059","role":"lapidary-table"},{"at":[7,2,18],"asset":"pack4:059","role":"lapidary-table"}],"lanternAsset":"pack4:035","lanternMoves":[],"lanternSupports":[],"lanternRetained":[[2,2,19]]}),
+  // A Snow clothier: the approved winter coat and its approved daily supply at this source's own counter and cutting table.
+  Object.freeze({"key":"winterthread","canonicalId":"r2:tailor:snow:small:03","sourceVersion":"79393a3feda7c18c8d76c2dee79ecb85bd8100e2bc6b1c880825d434081e9f29","biome":"snow","category":"tailor","displayName":"Tailor","occupation":"tailor","appearance":"aw:seed-trader","dailyTopUp":true,"intents":{"travel":["walk-to-tailor-counter","return-to-cutting-hall"],"rest":["staff-tailor-counter","prepare-winter-coats"]},"placementSha256":"e18be2434cfb90159293ec072394f9b2463a460bf67ec8abe2846d12d0c898ec","originalPlacementSha256":"e18be2434cfb90159293ec072394f9b2463a460bf67ec8abe2846d12d0c898ec","building":"Winterthread Switchback Clothiers","extents":{"x":29,"y":10,"z":26},"counterVariant":"ledger-service","stockPolicyRevision":"adventure:ad6:winterthread-daily-v1","itemId":"artifice:material:wool-winter-coat","floor":59,"floorSymbol":"pack2:013","publicCell":[10,2,5],"route":[[15,2,21],[16,2,21],[17,2,21],[17,2,20],[17,2,19],[17,2,18],[17,2,17],[17,2,16],[17,2,15],[17,2,14],[17,2,13],[17,2,12],[17,2,11],[17,2,10],[17,2,9],[16,2,9],[15,2,9],[14,2,9],[13,2,9],[13,2,8],[13,2,7],[13,2,6],[13,2,5],[12,2,5]],"counters":1,"stacks":0,"mixedStacks":0,"singleShelves":2,"plaster":0,"workstations":[{"at":[14,2,21],"asset":"pack4:059","role":"cutting-table"},{"at":[20,2,10],"asset":"pack4:058","role":"fitting-bench"},{"at":[23,2,17],"asset":"pack4:057","role":"fabric-stock"}],"lanternAsset":"pack4:035","lanternMoves":[],"lanternSupports":[],"lanternRetained":[[10,2,11],[21,2,22]],"paired":{"entrances":[{"at":[8,2,2],"facing":"north","road":true},{"at":[9,2,2],"facing":"north","road":true}],"corridors":[{"entry":[8,2,2],"facing":"north","clearSourceColumns":[[8,1],[8,0]],"boundaryExit":[8,-1]},{"entry":[9,2,2],"facing":"north","clearSourceColumns":[[9,1],[9,0]],"boundaryExit":[9,-1]}],"publicCourses":[{"entry":[8,2,2],"facing":"north","route":[[8,2,2],[8,2,3],[8,2,4],[8,2,5],[9,2,5],[10,2,5]]},{"entry":[9,2,2],"facing":"north","route":[[9,2,2],[9,2,3],[9,2,4],[9,2,5],[10,2,5]]}],"choices":[{"at":[5,2,5],"asset":"pack5:087","variant":"stepped-market-tray","orientation":3,"authoredUse":"garment-display"},{"at":[11,2,5],"asset":"pack5:086","variant":"ledger-service","orientation":1,"authoredUse":"service-counter"},{"at":[5,2,9],"asset":"pack5:087","variant":"stepped-market-tray","orientation":3,"authoredUse":"garment-display"}],"doors":[{"at":[8,2,2],"facing":"north","external":true},{"at":[9,2,2],"facing":"north","external":true}]},"contractDimensions":[29,10,26]}),
+- Object.freeze({"key":"froststep","canonicalId":"r2:tailor:snow:small:02","sourceVersion":"b33d728349301b2226c27f0dbb7652588ae1d8ec6a7422b2b9f63718309d57c3","biome":"snow","category":"tailor","displayName":"Tailor","occupation":"tailor","appearance":"aw:seed-trader","dailyTopUp":true,"intents":{"travel":["walk-to-tailor-counter","return-to-cutting-hall"],"rest":["staff-tailor-counter","prepare-winter-coats"]},"placementSha256":"4bacb05b9f2f0770b6787e83bce1f4e2f20a59c684c4a470dac55b91e5f91c0b","building":"Froststep S-Bend Cloth & Fur Atelier","extents":{"x":34,"y":18,"z":38},"frontWing":"north","counterVariant":"ledger-service","shelfVariant":"stepped-market-tray","stockPolicyRevision":"adventure:ad6:froststep-daily-v1","itemId":"artifice:material:wool-winter-coat","floor":[59,{"asset":"pack1:005","variant":"lower"}],"floorSymbol":["pack2:013","pack1:005"],"entrance":[9,2,0],"customerCourse":[[9,2,1],[9,2,2],[9,2,3],[9,2,4],[9,2,5],[9,2,6],[9,2,7],[9,2,8]],"publicCell":[9,2,8],"route":[[9,2,20],[9,2,19],[9,2,18],[9,2,17],[9,2,16],[9,2,15],[9,2,14],[9,2,13],[9,2,12],[9,2,11],[9,2,10]],"counters":1,"stacks":0,"mixedStacks":0,"singleShelves":2,"plaster":0,"workstations":[{"at":[8,2,20],"asset":"pack4:059","role":"heat-cutting"},{"at":[23,2,25],"asset":"pack4:059","role":"thread-weave"},{"at":[11,2,34],"asset":"pack4:057","role":"wool"},{"at":[27,2,34],"asset":"pack4:057","role":"ceremonial-fur"}],"lanternAsset":"pack4:035","lanternMoves":[],"lanternSupports":[],"lanternRetained":[[30,2,35]]})
++ Object.freeze({"key":"froststep","canonicalId":"r2:tailor:snow:small:02","sourceVersion":"b33d728349301b2226c27f0dbb7652588ae1d8ec6a7422b2b9f63718309d57c3","biome":"snow","category":"tailor","displayName":"Tailor","occupation":"tailor","appearance":"aw:seed-trader","dailyTopUp":true,"intents":{"travel":["walk-to-tailor-counter","return-to-cutting-hall"],"rest":["staff-tailor-counter","prepare-winter-coats"]},"placementSha256":"4bacb05b9f2f0770b6787e83bce1f4e2f20a59c684c4a470dac55b91e5f91c0b","building":"Froststep S-Bend Cloth & Fur Atelier","extents":{"x":34,"y":18,"z":38},"frontWing":"north","counterVariant":"ledger-service","shelfVariant":"stepped-market-tray","stockPolicyRevision":"adventure:ad6:froststep-daily-v1","itemId":"artifice:material:wool-winter-coat","floor":[59,{"asset":"pack1:005","variant":"lower"}],"floorSymbol":["pack2:013","pack1:005"],"entrance":[9,2,0],"customerCourse":[[9,2,1],[9,2,2],[9,2,3],[9,2,4],[9,2,5],[9,2,6],[9,2,7],[9,2,8]],"publicCell":[9,2,8],"route":[[9,2,20],[9,2,19],[9,2,18],[9,2,17],[9,2,16],[9,2,15],[9,2,14],[9,2,13],[9,2,12],[9,2,11],[9,2,10]],"counters":1,"stacks":0,"mixedStacks":0,"singleShelves":2,"plaster":0,"workstations":[{"at":[8,2,20],"asset":"pack4:059","role":"heat-cutting"},{"at":[23,2,25],"asset":"pack4:059","role":"thread-weave"},{"at":[11,2,34],"asset":"pack4:057","role":"wool"},{"at":[27,2,34],"asset":"pack4:057","role":"ceremonial-fur"}],"lanternAsset":"pack4:035","lanternMoves":[],"lanternSupports":[],"lanternRetained":[[30,2,35]]}),
++ ...arcaneShops,
+ ]);
+ export const reviewedShopCategory=source=>source.category??'general-store';
+ export const reviewedShopSize=source=>source.size??'small';
+@@ -43,7 +45,7 @@ export async function prepareReviewedGeneralStore(blueprint,sourceVersion){
+  if(!source.route.every(clear)||!clear(source.publicCell)||source.route.slice(1).some((p,i)=>p.reduce((a,n,j)=>a+Math.abs(n-source.route[i][j]),0)!==1))return null;
+  const counter=blueprint.voxels.filter(v=>v.material==='pack5:086'),shelves=blueprint.voxels.filter(v=>v.material==='pack5:087'),plaster=blueprint.voxels.filter(v=>v.material==='pack5:079');
+  if(counter.length!==source.counters||plaster.length!==source.plaster||shelves.length!==source.stacks*2+source.mixedStacks+source.singleShelves||
+-   blueprint.voxels.some(v=>v.material.startsWith('pack5:')&&!['pack5:079','pack5:086','pack5:087',...(source.surfaces??[]).map(row=>row.asset)].includes(v.material)))return null;
++   blueprint.voxels.some(v=>v.material.startsWith('pack5:')&&!['pack5:079','pack5:086','pack5:087',...(source.arcaneFixtures??[]).map(f=>f.asset),...(source.surfaces??[]).map(row=>row.asset)].includes(v.material)))return null;
+  const choices=[],skip=[],fixtures=[],retainedLanterns=source.lanternRetained??[];
+  for(const at of retainedLanterns){const v=cells.get(atKey(at));if(v?.material!==source.lanternAsset||v.kind!=='decor'||!floors.includes(cells.get(atKey([at[0],at[1]-1,at[2]]))?.material))return null;}
+  const retained=retainedLanterns.map(at=>({at,asset:source.lanternAsset,numericId:resolveManualFivePackAsset(source.lanternAsset,{orientation:0}).numericId,orientation:0}));
+@@ -55,6 +57,9 @@ export async function prepareReviewedGeneralStore(blueprint,sourceVersion){
+   const pair=source.paired,declared=blueprint.openings.filter(o=>o.type==='entrance'||o.doorSymbol==='pack2:020').map(o=>({at:[o.x,o.y,o.z],facing:o.intendedFacing??source.undeclaredEntranceFacing??'north',external:o.type==='entrance'}));
+   if(JSON.stringify(declared)!==JSON.stringify(pair.doors)||pair.publicCourses.some(c=>!c.route.every(clear)||!c.route.every((p,i)=>!i||p.reduce((sum,v,j)=>sum+Math.abs(v-c.route[i-1][j]),0)===1)||atKey(c.route.at(-1))!==atKey(source.publicCell)))return null;
+   if(pair.corridors.some(c=>c.clearSourceColumns.some(([x,z])=>[0,1,2,3].some(y=>cells.has(atKey([x,y,z]))))))return null;
++ }
++ if(source.paired&&!source.arcaneFixtures){
++  const pair=source.paired;
+   for(const c of pair.choices){const v=cells.get(atKey(c.at)),[x,y,z]=c.at,dir={0:[0,1],1:[-1,0],2:[0,-1],3:[1,0]}[c.orientation];if(v?.material!==c.asset||!dir||!clear([x+dir[0],y,z+dir[1]]))return null;choices.push(c);fixtures.push(c);}
+   if(choices.length!==counter.length+shelves.length||plaster.length)return null;
+   fixtures.push(...workstations);
+@@ -67,6 +72,22 @@ export async function prepareReviewedGeneralStore(blueprint,sourceVersion){
+   const result={canonicalId:source.canonicalId,sourceVersion,choices,skip,moves:[],supports:[],doors:pair.doors,role,authority:false};
+   prepared.set(blueprint,{sourceVersion,serialized,result:structuredClone(result)});return structuredClone(result);
+  }
++ // The compact apothecaries and reliquaries retain each authored inert fixture.
++ // Both north leaves on a portico still require the paired route and street checks.
++ if(source.arcaneFixtures){
++  for(const c of source.arcaneFixtures){
++   const v=cells.get(atKey(c.at)),[x,y,z]=c.at;
++   if(v?.kind!=='fixture'||v.material!==c.asset||v.role!==c.authoredUse||v.physicalVariant!==c.variant||
++      v.supportIntent!=='floor'||!floors.includes(cells.get(atKey([x,y-1,z]))?.material)||!clear([x,y,z+1]))return null;
++   choices.push(c);fixtures.push(c);
++  }
++  if(blueprint.voxels.filter(v=>v.kind==='fixture').length!==choices.length+workstations.length+counter.length+shelves.length)return null;
++  for(const door of source.paired?.doors??[]){
++   if(!door.external||door.facing!=='north'||!clear(door.at))return null;
++   const numericId=resolveManualFivePackAsset('pack2:020',{orientation:0,state:{rotation:0,open:true}}).numericId;
++   for(const dy of [0,1])fixtures.push({at:[door.at[0],door.at[1]+dy,door.at[2]],asset:'pack2:020',numericId,orientation:0,pack2:true,open:true});
++  }
++ }
+  for(const c of counter){const at=[c.x,c.y,c.z];if(c.kind!=='fixture'||c.y!==2||!clear([c.x,c.y,c.z-1]))return null;
+   const upper=[c.x,c.y+1,c.z],u=cells.get(atKey(upper));if(u&&!(u.material==='pack5:087'&&u.kind==='fixture'&&source.counterVariant==='festival-fascia'))return null;
+   const row={at,asset:c.material,variant:u?'festival-curio-stack':source.counterVariant,orientation:2,authoredUse:'service-counter'};choices.push(row);fixtures.push(row);if(u)skip.push(upper);}
+@@ -79,8 +100,10 @@ export async function prepareReviewedGeneralStore(blueprint,sourceVersion){
+  for(const c of plaster){const at=[c.x,c.y,c.z];if(c.kind!=='wall')return null;
+   // Each wall shows its plaster on the first side with no authored cell beside it, so stepped corners face outside too.
+   const outside=[[0,-1,2],[0,1,0],[-1,0,1],[1,0,3]].find(([dx,dz])=>!cells.has(atKey([c.x+dx,1,c.z+dz])));
+-  if(!outside)return null;
+-  const orientation=outside[2];
++  // Interior portico returns sit over the floor. Face the open side at the authored wall height.
++  const face=outside??(source.arcaneFixtures&&[[0,-1,2],[0,1,0],[-1,0,1],[1,0,3]].find(([dx,dz])=>!cells.has(atKey([c.x+dx,c.y,c.z+dz]))));
++  if(!face)return null;
++  const orientation=face[2];
+   choices.push({at,asset:c.material,variant:'chalk-lime-oak-backed',orientation,authoredUse:'structural-wall'});}
+  // The reviewed Sunveil Sanctuary palette, for the same original Desert roof and floor cells. A backed floor cell is real
+  // structure: the materializer mounts it before any crate or lantern that stands on it.
+diff --git a/src/civilization/original-shop-wares.mjs b/src/civilization/original-shop-wares.mjs
+index cca1f7aa39e354b2dceb1d912f3add4a7eaa1306..01323c93d4ab55727013ad4c735a685ad0fbcb78 100644
+--- a/src/civilization/original-shop-wares.mjs
++++ b/src/civilization/original-shop-wares.mjs
+@@ -1,3 +1,4 @@
++import { arcaneWares } from './original-arcane-retail.mjs';
+ import { findHarvestItem } from '../age-of-harvest/item-catalog.mjs';
+ import { fourWindsEastWinterwearStall, fourWindsEastWoolStall, fourWindsWestCoalStall, fourWindsWestFishStall,
+   sunbarterWesternProduceStall, switchbackCliffOreStall, switchbackCliffWoolStall,
+@@ -109,4 +110,5 @@ export const originalShopWares = Object.freeze([
+   ...reviewedSnowTailorWares,
+   ...reviewedJewelerWares,
+   ...villageButcherWares,
++  ...arcaneWares,
+ ]);
+diff --git a/sw-m5.js b/sw-m5.js
+index e6e24563581b0dfcdd964f564f4b8970c4f1408f..41f1db4058f8d440a7a78d4c0756c24234f98494 100644
+--- a/sw-m5.js
++++ b/sw-m5.js
+@@ -814,6 +814,7 @@ const SOURCE_ASSETS=[
+   "./src/civilization/original-desert-shop-workplaces.mjs",
+   "./src/civilization/original-four-winds-market.mjs",
+   "./src/civilization/original-shop-wares.mjs",
++  "./src/civilization/original-arcane-retail.mjs",
+   "./src/civilization/original-general-store.mjs",
+   "./src/civilization/paired-reviewed-store-street.mjs",
+   "./src/civilization/mountain-merchant-tree-projection.mjs",
+diff --git a/tests/civ-arcane-retail.test.mjs b/tests/civ-arcane-retail.test.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..c14ea6fe00d79f9d93660be9479b57961c64e223
+--- /dev/null
++++ b/tests/civ-arcane-retail.test.mjs
+@@ -0,0 +1,76 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { arcaneShops, arcaneWares } from '../src/civilization/original-arcane-retail.mjs';
++import { generalStoreSources, prepareReviewedGeneralStore } from '../src/civilization/original-general-store.mjs';
++import { allowsNewAlphaBuilding } from '../src/civilization/alpha-building-scope.mjs';
++import { originalShopWares } from '../src/civilization/original-shop-wares.mjs';
++import { privateInventoryItems, privateCommerceInventoryCapacity, emptyStarterInventory } from '../src/age-of-integration/private-inventory-ports.mjs';
++import { deliveryStockForPolicy, merchantRestockQuantity, allowsRegisteredMerchantWare } from '../src/age-of-discovery/commerce-settlement.mjs';
++import { priceQuote } from '../src/age-of-discovery/commerce-quote.mjs';
++import { redwashTerms } from '../src/civilization/redwash-stock-commerce.mjs';
++import { reviewedGeneralStoreSourceForPlot } from '../src/civilization/ordinary-reviewed-general-store.mjs';
++
++test('arcane shelves reuse existing items without duplicate inventory entries or shared merchant ledgers', () => {
++  assert.equal(arcaneShops.length, arcaneWares.length);
++  assert.deepEqual(new Set(arcaneShops.map(s => s.category)), new Set(['potion-shop', 'magic-shop']));
++  for (const s of arcaneShops) {
++    const rows = originalShopWares.filter(w => w.policy === s.stockPolicyRevision || w.canonicalId === s.canonicalId);
++    assert.equal(rows.length, 1);
++    assert.deepEqual(privateInventoryItems.filter(i => i.id === s.itemId), [rows[0].item]);
++    assert.equal(privateCommerceInventoryCapacity(emptyStarterInventory, s.itemId, true), rows[0].item.stackMax);
++    assert.equal(privateCommerceInventoryCapacity(emptyStarterInventory, s.itemId), undefined);
++    assert.equal(rows[0].item.name, s.category === 'potion-shop' ? 'Meadow Dawn Dew' : 'Cliff Light Dust');
++    assert.deepEqual(deliveryStockForPolicy(s.stockPolicyRevision), {
++      canonicalId: s.canonicalId, itemId: s.itemId, capacity: 8, dailyTopUp: true,
++    });
++    const offer = { ...redwashTerms, merchantId: s.canonicalId, itemId: s.itemId,
++      stockPolicyRevision: s.stockPolicyRevision, stockCapacity: 8, stock: 7, quantity: 1, revision: 0 };
++    assert(allowsRegisteredMerchantWare(offer));
++    assert(!allowsRegisteredMerchantWare({ ...offer, itemId: arcaneShops.find(r => r.category !== s.category).itemId }));
++    assert.deepEqual(['buy','sell'].map(side => priceQuote({ ...offer, side }, () => true).unitUnits), [120,80]);
++    assert.deepEqual([[0,0,0],[0,0,1],[7,1,1],[7,1,2],[8,2,3]].map(args => merchantRestockQuantity(offer,...args)), [0,8,0,1,0]);
++  }
++});
++
++test('only registered turn-zero Alpha sources can reach arcane counter preparation', async () => {
++  for (const source of arcaneShops) {
++    const { canonicalId, sourceVersion, category, biome, extents } = source;
++    const plot = { canonicalId, sourceVersion, turns: 0 };
++    assert(allowsNewAlphaBuilding(plot));
++    assert.equal(generalStoreSources.filter(s => s.key === source.key).length, 1);
++    assert.equal(reviewedGeneralStoreSourceForPlot(plot), source);
++    assert.equal(reviewedGeneralStoreSourceForPlot({ ...plot, turns: 1 }), undefined);
++    assert.equal(reviewedGeneralStoreSourceForPlot({ ...plot, sourceVersion: 'a'.repeat(64) }), undefined);
++    const altered = { id: canonicalId, category, biome, size: source.size ?? 'small', extents, voxels: [] };
++    assert.equal(await prepareReviewedGeneralStore(altered, sourceVersion), null);
++    assert.equal(await prepareReviewedGeneralStore({ ...altered, category: 'general-store' }, sourceVersion), null);
++  }
++});
++
++test('original arcane shop routes preserve their fixtures and clear both doors', () => {
++  for (const source of arcaneShops) {
++    const occupied = new Set([...source.workstations, ...(source.arcaneFixtures ?? []),
++      ...(source.paired?.choices ?? [])].map(f => f.at.join()));
++    for (const [x,,z] of source.lanternMoves) occupied.add([x,2,z].join());
++    const check = course => {
++      for (const [i,cell] of course.entries()) {
++        assert(!occupied.has(cell.join()));
++        if (i) assert.equal(cell.reduce((distance,n,j) => distance + Math.abs(n-course[i-1][j]),0),1);
++      }
++    };
++    check(source.route);
++    assert.deepEqual(source.route.at(-1),source.publicCell.map((n,i) => i === 2 ? n+2 : n));
++    assert.equal(source.paired.publicCourses.length,2);
++    for (const { entry, route } of source.paired.publicCourses) {
++      assert.deepEqual(route[0],entry);
++      assert.deepEqual(route.at(-1),source.publicCell);
++      check(route);
++    }
++    const cauldrons = source.arcaneFixtures?.filter(f => f.asset === 'pack5:089') ?? [];
++    if (source.category === 'potion-shop') {
++      assert.equal(cauldrons.length,1);
++      assert.equal(cauldrons[0].variant,'iron-tripod-cauldron');
++      assert.match(cauldrons[0].authoredUse,/^unlit-/);
++    } else assert.equal(cauldrons.length,0);
++  }
++});
+diff --git a/tests/civ-reviewed-general-store.test.mjs b/tests/civ-reviewed-general-store.test.mjs
+index b28b732d34417df44850d94b00a88263ce753450..3561aa7a88a3d0b81b59dc6a3b525912790845df 100644
+--- a/tests/civ-reviewed-general-store.test.mjs
++++ b/tests/civ-reviewed-general-store.test.mjs
+@@ -59,7 +59,7 @@ test('front stock fixture has four real physical top contacts directly below the
+ });
+ import {biome130Block} from '../src/biome130-registry.mjs';
+ test('a medium Exchange lantern stands on two oak blocks over the mounted stack, or on one over its solid authored office wall',()=>{
+- assert.deepEqual(generalStoreSources.filter(s=>s.size==='medium').map(s=>[s.canonicalId,s.itemId,s.lanternWall,s.lanternSupports]),
++ assert.deepEqual(generalStoreSources.filter(s=>s.size==='medium'&&!s.category).map(s=>[s.canonicalId,s.itemId,s.lanternWall,s.lanternSupports]),
+   [['r2:general-store:desert:medium:01','artifice:material:dried-produce','biome130:091',[[2,6,3],[13,6,3]]],['r2:general-store:mountain:medium:01','artifice:material:mountain-provisions','pack1:005',[[2,6,3],[13,6,3]]]]);
+  const wood=new Set(),adobe=biome130Block('biome130:091').blockId,world={seed:42,get(x,y,z){return y===1&&x===2&&z===3?BLOCK.STONE:x===13&&z===3&&y<=4?adobe:wood.has([x,y,z].join(','))?BLOCK.WOOD:BLOCK.AIR;}};
+  const pack=createPack5ConstructionLayer(world);world.pack5Layer=pack;const manual=createManual14Layer(world);world.manual14Layer=manual;
+diff --git a/tests/civ-reviewed-paired-general-store.test.mjs b/tests/civ-reviewed-paired-general-store.test.mjs
+index 5445bde3421fb8d7b61f3a7947c66bf348ff2db3..bef1c6faa6297ac44ce0ae63a092e310d1e67a85 100644
+--- a/tests/civ-reviewed-paired-general-store.test.mjs
++++ b/tests/civ-reviewed-paired-general-store.test.mjs
+@@ -8,7 +8,7 @@ test('outer ordinary store dispatch uses the same exact registered source matche
+ import {deliveryStockForPolicy} from '../src/age-of-discovery/commerce-settlement.mjs';import {BLOCK} from '../src/voxel.mjs';import {groundCell} from '../src/block-packs/pack-2/ground.mjs';
+ for(const source of generalStoreSources.filter(s=>s.paired))test(source.key+' registered paired recessed lane uses both genuine stock leaves and authentic pavers',()=>{
+  const contract={canonicalId:source.canonicalId,sourceVersion:source.sourceVersion,dimensions:source.contractDimensions,entrances:source.paired.entrances,setbacks:1};
+- assert.equal(reviewedGeneralStoreApproachLength(contract),{'cragberry-east-gate':15,'maplebrook-crossway':9,'dunequill-split-souk':8,sunquill:6,silkshade:7,winterthread:6}[source.key]);
++ assert.equal(reviewedGeneralStoreApproachLength(contract),{'cragberry-east-gate':15,'maplebrook-crossway':9,'dunequill-split-souk':8,sunquill:6,silkshade:7,winterthread:6,whitecap:5,starbark:5,starfrost:9,thistleford:5,stonewhisper:5,starling:8}[source.key]);
+  assert.equal(reviewedGeneralStoreApproachLength({...contract,sourceVersion:'0'.repeat(64)}),5);
+  assert.equal(reviewedGeneralStoreApproachLength({...contract,entrances:[{...contract.entrances[0],facing:'south'},contract.entrances[1]]}),5);
+  assert.deepEqual(deliveryStockForPolicy(source.stockPolicyRevision),{canonicalId:source.canonicalId,itemId:source.itemId,capacity:8,...((source.dailyTopUp??!source.finiteDelivery)&&{dailyTopUp:true})});
+diff --git a/tools/civilization/pending-prestige-source.mjs b/tools/civilization/pending-prestige-source.mjs
+index e0b4de043d0978a361c0b1ab9836dc86abb2c32a..588136f6f0b8789d3d5891bf07148cb416cd6b8c 100644
+--- a/tools/civilization/pending-prestige-source.mjs
++++ b/tools/civilization/pending-prestige-source.mjs
+@@ -213,7 +213,7 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
+     // Exact creator-reviewed small general stores: source-owned fixture choices
+     // and declared role only. Native placement, paid workday and owner review
+     // remain independent; no candidate approval can be inferred here.
+-    if(['general-store','bookshop','tailor','jeweler'].includes(category)&&!fixture&&ordinaryClasses.includes('village')){
++    if(['general-store','bookshop','tailor','jeweler','potion-shop','magic-shop'].includes(category)&&!fixture&&ordinaryClasses.includes('village')){
+       const {generalStoreSources,prepareReviewedGeneralStore,reviewedGeneralStorePlacement,reviewedShopSize}=await import('../../src/civilization/original-general-store.mjs');
+       const source=generalStoreSources.find(s=>s.canonicalId===canonicalId);
+       if(source){

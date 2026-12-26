@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261226-alpha-four-butcher-jobs-a';
-const ASSET_RELEASE='20261226-alpha-four-butcher-jobs-a';
+const CACHE_NAME=CACHE_PREFIX+'20261226-alpha-six-arcane-jobs-a';
+const ASSET_RELEASE='20261226-alpha-six-arcane-jobs-a';
 const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/services/b7595a50c58a6a4dd08c01fc607208179491c940e3a25989a05ccf27842d6bc0.json.gz",
   "./assets/civilization/ordinary-desert-production/services/eeac1c2f57b4542d734142ced9d5116c06302a3ba0fb7d43ace0ccb50ed77158.json.gz",
@@ -825,6 +825,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/original-desert-shop-workplaces.mjs",
   "./src/civilization/original-four-winds-market.mjs",
   "./src/civilization/original-shop-wares.mjs",
+  "./src/civilization/original-arcane-retail.mjs",
   "./src/civilization/original-general-store.mjs",
   "./src/civilization/paired-reviewed-store-street.mjs",
   "./src/civilization/mountain-merchant-tree-projection.mjs",

@@ -1,0 +1,368 @@
+{
+  "worker": "civ:surface-v1:1417612859:-3:-4:thistleford:shopkeeper",
+  "occupation": "shopkeeper",
+  "source": {
+    "path": "src/building-pool/roadmap-2a/m1-courtyard-shops.mjs",
+    "blob": "067f655defee1fb41d3bc5835719e9571e297b0f"
+  },
+  "site": {
+    "id": "civ:surface-v1:1417612859:-3:-4",
+    "classification": "village",
+    "biome": "temperate",
+    "center": [
+      -1982,
+      7,
+      -2702
+    ],
+    "radius": 16,
+    "minY": 4,
+    "maxY": 9,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      1
+    ],
+    "waterSamples": 0
+  },
+  "origin": [
+    -1928,
+    8,
+    -2571
+  ],
+  "turns": 0,
+  "duty": "staff-sales-counter",
+  "appearance": "aw:seed-trader",
+  "displayName": "Store Clerk",
+  "worldFixtureReadback": [
+    {
+      "at": [
+        -1925,
+        10,
+        -2564
+      ],
+      "asset": "pack5:089",
+      "variant": "iron-tripod-cauldron",
+      "orientation": 0,
+      "anchor": [
+        -1925,
+        10,
+        -2564
+      ]
+    },
+    {
+      "at": [
+        -1925,
+        10,
+        -2561
+      ],
+      "asset": "pack5:091",
+      "variant": "cartographers-oak-desk",
+      "orientation": 0,
+      "anchor": [
+        -1925,
+        10,
+        -2561
+      ]
+    },
+    {
+      "at": [
+        -1919,
+        10,
+        -2571
+      ],
+      "pack2": true,
+      "numericId": 67,
+      "rotation": 0,
+      "open": true
+    },
+    {
+      "at": [
+        -1919,
+        11,
+        -2571
+      ],
+      "pack2": true,
+      "numericId": 67,
+      "rotation": 0,
+      "open": true
+    },
+    {
+      "at": [
+        -1918,
+        10,
+        -2571
+      ],
+      "pack2": true,
+      "numericId": 67,
+      "rotation": 0,
+      "open": true
+    },
+    {
+      "at": [
+        -1918,
+        11,
+        -2571
+      ],
+      "pack2": true,
+      "numericId": 67,
+      "rotation": 0,
+      "open": true
+    },
+    {
+      "at": [
+        -1914,
+        10,
+        -2567
+      ],
+      "asset": "pack5:086",
+      "variant": "ledger-service",
+      "orientation": 2,
+      "anchor": [
+        -1914,
+        10,
+        -2567
+      ]
+    },
+    {
+      "at": [
+        -1913,
+        10,
+        -2562
+      ],
+      "asset": "pack5:087",
+      "variant": "curio-arcade",
+      "orientation": 1,
+      "anchor": [
+        -1913,
+        10,
+        -2562
+      ]
+    },
+    {
+      "at": [
+        -1917,
+        10,
+        -2555
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1919,
+        10,
+        -2568
+      ],
+      "numericId": 165,
+      "orientation": 0
+    }
+  ],
+  "route": [
+    [
+      -1916.5,
+      10,
+      -2555.5
+    ],
+    [
+      -1916.5,
+      10,
+      -2556.5
+    ],
+    [
+      -1916.5,
+      10,
+      -2557.5
+    ],
+    [
+      -1916.5,
+      10,
+      -2558.5
+    ],
+    [
+      -1916.5,
+      10,
+      -2559.5
+    ],
+    [
+      -1916.5,
+      10,
+      -2560.5
+    ],
+    [
+      -1916.5,
+      10,
+      -2561.5
+    ],
+    [
+      -1916.5,
+      10,
+      -2562.5
+    ],
+    [
+      -1916.5,
+      10,
+      -2563.5
+    ],
+    [
+      -1916.5,
+      10,
+      -2564.5
+    ],
+    [
+      -1916.5,
+      10,
+      -2565.5
+    ],
+    [
+      -1915.5,
+      10,
+      -2565.5
+    ],
+    [
+      -1914.5,
+      10,
+      -2565.5
+    ],
+    [
+      -1913.5,
+      10,
+      -2565.5
+    ]
+  ],
+  "publicCell": [
+    -1914,
+    10,
+    -2568
+  ],
+  "fixtures": [
+    {
+      "at": [
+        3,
+        2,
+        7
+      ],
+      "asset": "pack5:089",
+      "variant": "iron-tripod-cauldron",
+      "orientation": 0,
+      "authoredUse": "unlit-cauldron"
+    },
+    {
+      "at": [
+        3,
+        2,
+        10
+      ],
+      "asset": "pack5:091",
+      "variant": "cartographers-oak-desk",
+      "orientation": 0,
+      "authoredUse": "desk"
+    },
+    {
+      "at": [
+        9,
+        2,
+        0
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        9,
+        3,
+        0
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        10,
+        2,
+        0
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        10,
+        3,
+        0
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        14,
+        2,
+        4
+      ],
+      "asset": "pack5:086",
+      "variant": "ledger-service",
+      "orientation": 2,
+      "authoredUse": "service-counter"
+    },
+    {
+      "at": [
+        15,
+        2,
+        9
+      ],
+      "asset": "pack5:087",
+      "variant": "curio-arcade",
+      "orientation": 1,
+      "authoredUse": "display-shelves"
+    },
+    {
+      "at": [
+        11,
+        2,
+        16
+      ],
+      "asset": "pack4:057",
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        9,
+        2,
+        3
+      ],
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0
+    }
+  ],
+  "sourceOwnedUpper": [],
+  "lanternMoves": [
+    {
+      "from": [
+        9,
+        8,
+        3
+      ],
+      "to": [
+        9,
+        2,
+        3
+      ],
+      "asset": "pack4:035",
+      "reason": "creator-approved-move-to-authored-solid-floor"
+    }
+  ],
+  "lanternSupports": []
+}

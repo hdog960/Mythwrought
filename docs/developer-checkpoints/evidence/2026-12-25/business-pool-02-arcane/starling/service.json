@@ -1,0 +1,71 @@
+{
+  "trades": [
+    {
+      "kind": "adventure-trade",
+      "pendingRevision": "804d7034-6ddc-41ce-8381-16bf744384ef",
+      "quoteId": "804d7034-6ddc-41ce-8381-16bf744384ef",
+      "merchantId": "r2:magic-shop:temperate:small:04",
+      "itemId": "artifice:material:frontier-cliff-light-dust",
+      "side": "buy",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 120
+    },
+    {
+      "kind": "adventure-trade",
+      "pendingRevision": "fc3187b5-bf41-44d6-9380-65a48ff270c1",
+      "quoteId": "fc3187b5-bf41-44d6-9380-65a48ff270c1",
+      "merchantId": "r2:magic-shop:temperate:small:04",
+      "itemId": "artifice:material:frontier-cliff-light-dust",
+      "side": "sell",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 80
+    },
+    {
+      "kind": "adventure-trade",
+      "pendingRevision": "010a691d-fd96-4730-a6a2-51af0696d558",
+      "quoteId": "010a691d-fd96-4730-a6a2-51af0696d558",
+      "merchantId": "r2:magic-shop:temperate:small:04",
+      "itemId": "artifice:material:frontier-cliff-light-dust",
+      "side": "buy",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 120
+    }
+  ],
+  "supply": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r2:magic-shop:temperate:small:04",
+      "itemId": "artifice:material:frontier-cliff-light-dust",
+      "cycle": 1,
+      "quantity": 8
+    },
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r2:magic-shop:temperate:small:04",
+      "itemId": "artifice:material:frontier-cliff-light-dust",
+      "cycle": 2,
+      "quantity": 1
+    }
+  ],
+  "finalAccount": {
+    "wallet": 840,
+    "funds": 1160,
+    "stock": 8,
+    "revision": 5,
+    "lastSupplyCycle": 2
+  },
+  "settingsSave": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "freshOfflineNavigation": true,
+  "warmLedgerSha256": "c2a74916dbf69c0cb2578cdceb7ac863ace0aa1b3f5679fbc377e340416a5f4f",
+  "coldLedgerSha256": "c2a74916dbf69c0cb2578cdceb7ac863ace0aa1b3f5679fbc377e340416a5f4f",
+  "warmWorkday": [
+    "040ea366f696eee0dcebf381722a89da2f5d39eac57118ac7c31c94731cbba56"
+  ],
+  "coldWorkday": [
+    "040ea366f696eee0dcebf381722a89da2f5d39eac57118ac7c31c94731cbba56"
+  ]
+}

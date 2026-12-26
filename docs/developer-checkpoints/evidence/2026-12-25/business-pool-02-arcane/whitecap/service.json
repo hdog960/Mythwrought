@@ -1,0 +1,71 @@
+{
+  "trades": [
+    {
+      "kind": "adventure-trade",
+      "pendingRevision": "e3643cdb-e49f-4903-a4e0-b51124a2cf51",
+      "quoteId": "e3643cdb-e49f-4903-a4e0-b51124a2cf51",
+      "merchantId": "r2:potion-shop:snow:small:01",
+      "itemId": "artifice:material:frontier-meadow-dawn-dew",
+      "side": "buy",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 120
+    },
+    {
+      "kind": "adventure-trade",
+      "pendingRevision": "ea4d69ca-1e7e-4e18-9816-07ee64c378df",
+      "quoteId": "ea4d69ca-1e7e-4e18-9816-07ee64c378df",
+      "merchantId": "r2:potion-shop:snow:small:01",
+      "itemId": "artifice:material:frontier-meadow-dawn-dew",
+      "side": "sell",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 80
+    },
+    {
+      "kind": "adventure-trade",
+      "pendingRevision": "192e225a-6cb7-4738-b9ab-aaf33ff905a5",
+      "quoteId": "192e225a-6cb7-4738-b9ab-aaf33ff905a5",
+      "merchantId": "r2:potion-shop:snow:small:01",
+      "itemId": "artifice:material:frontier-meadow-dawn-dew",
+      "side": "buy",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 120
+    }
+  ],
+  "supply": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r2:potion-shop:snow:small:01",
+      "itemId": "artifice:material:frontier-meadow-dawn-dew",
+      "cycle": 1,
+      "quantity": 8
+    },
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r2:potion-shop:snow:small:01",
+      "itemId": "artifice:material:frontier-meadow-dawn-dew",
+      "cycle": 2,
+      "quantity": 1
+    }
+  ],
+  "finalAccount": {
+    "wallet": 840,
+    "funds": 1160,
+    "stock": 8,
+    "revision": 5,
+    "lastSupplyCycle": 2
+  },
+  "settingsSave": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "freshOfflineNavigation": true,
+  "warmLedgerSha256": "ad495a59f1483108cb68c1cb7d4965c9447e8b68e6fd4473123705c1a50646ad",
+  "coldLedgerSha256": "ad495a59f1483108cb68c1cb7d4965c9447e8b68e6fd4473123705c1a50646ad",
+  "warmWorkday": [
+    "1b63f63f316f637bf9bd591fdf91809deead0e44785abbe11e4f1e4634d72acb"
+  ],
+  "coldWorkday": [
+    "1b63f63f316f637bf9bd591fdf91809deead0e44785abbe11e4f1e4634d72acb"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "key": "whitecap",
+  "index": 1,
+  "archive": "docs/developer-checkpoints/evidence/2026-12-25/claude-six-working-jobs/froststep-tailor-job-ready/site-2-native-only",
+  "site": "civ:surface-v1:17666723:2:-4",
+  "source": {
+    "canonicalId": "r2:potion-shop:snow:small:01",
+    "sourceVersion": "605239296489196f6c8970fd16fb7d33f793d95f579269cb46017afe38ae449c",
+    "placementContractSha256": "0cb61666c68218cd5013a6567b6963c1bc3bff5daf423d605222efb6b2e9f0be"
+  },
+  "bankSha256": "662518aa6e3ab705dfb2d5a305e4f45defa20eb53a082932def81216ad9090bc",
+  "auditSha256": "4b5bcc7851a26cfb29f2bbfa67a815862bdbf413e225155317163ac42e5a8c81",
+  "node": "v24.22.3",
+  "cli": [
+    "tools/civilization/audit-original-city-service-terrain.mjs",
+    "/workspace/builder",
+    "/workspace/runs/whitecap-1/native-report.json",
+    "17666723",
+    "mythwrought-world-ascension-v120",
+    "2,-4",
+    "r2:potion-shop:snow:small:01",
+    "--turn=0",
+    "--terrain-reach=38",
+    "--terrain-center=1888,-2794",
+    "--village-general-store-bank=/workspace/runs/whitecap-1/bank.json",
+    "--capture-public-approach-course"
+  ],
+  "timeoutMs": 90000,
+  "elapsedMs": 52624,
+  "exitCode": 0,
+  "signal": null
+}

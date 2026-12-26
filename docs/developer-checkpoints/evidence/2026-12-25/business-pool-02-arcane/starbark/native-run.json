@@ -1,0 +1,32 @@
+{
+  "key": "starbark",
+  "index": 2,
+  "archive": "docs/developer-checkpoints/evidence/2026-12-25/pixel-forest-medium-yard1-job/pixel-forest-medium-yard1-job-ready/site-1",
+  "site": "civ:surface-v1:1775983142:-4:0",
+  "source": {
+    "canonicalId": "r2:magic-shop:enchanted-forest:small:01",
+    "sourceVersion": "094650e3a289c51ea1bbd936d102164519f9541026299c0051d5fe831b05b967",
+    "placementContractSha256": "1a058b82e754a917739af5702a961a84934d9ab7b6be14234faaa811c7bc6259"
+  },
+  "bankSha256": "2c30026b0a0c1600157fe41e59204e674984ba402e7bdbbc4c75823cc6945b38",
+  "auditSha256": "4b5bcc7851a26cfb29f2bbfa67a815862bdbf413e225155317163ac42e5a8c81",
+  "node": "v24.22.3",
+  "cli": [
+    "tools/civilization/audit-original-city-service-terrain.mjs",
+    "/workspace/builder",
+    "/workspace/runs/starbark-2/native-report.json",
+    "1775983142",
+    "mythwrought-world-ascension-v120",
+    "-4,0",
+    "r2:magic-shop:enchanted-forest:small:01",
+    "--turn=0",
+    "--terrain-reach=38",
+    "--terrain-center=-2763,350",
+    "--village-general-store-bank=/workspace/runs/starbark-2/bank.json",
+    "--capture-public-approach-course"
+  ],
+  "timeoutMs": 90000,
+  "elapsedMs": 46565,
+  "exitCode": 0,
+  "signal": null
+}

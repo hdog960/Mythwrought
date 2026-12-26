@@ -1,0 +1,32 @@
+{
+  "key": "starling",
+  "index": 1,
+  "archive": "docs/developer-checkpoints/evidence/2026-12-23/maplebrook-temperate-merchant-brush-native",
+  "site": "civ:surface-v1:1417612859:-3:-4",
+  "source": {
+    "canonicalId": "r2:magic-shop:temperate:small:04",
+    "sourceVersion": "9414af072cd4504df40ca4c88b7ef5bd6fd2a5bf2779ae08b93efcc18486f088",
+    "placementContractSha256": "4ad9d6c7e5f44b1d3fbd13331fb6d7b307ade2c5235352f682da1c2c3c85070c"
+  },
+  "bankSha256": "9232258f48f9ea049b815da29674e6425f667df1cb206809879e9653f466bfdc",
+  "auditSha256": "4b5bcc7851a26cfb29f2bbfa67a815862bdbf413e225155317163ac42e5a8c81",
+  "node": "v24.22.3",
+  "cli": [
+    "tools/civilization/audit-original-city-service-terrain.mjs",
+    "/workspace/builder",
+    "/workspace/runs/starling-1/native-report.json",
+    "1417612859",
+    "mythwrought-world-ascension-v120",
+    "-3,-4",
+    "r2:magic-shop:temperate:small:04",
+    "--turn=0",
+    "--terrain-reach=38",
+    "--terrain-center=-1932,-2570",
+    "--village-general-store-bank=/workspace/runs/starling-1/bank.json",
+    "--capture-public-approach-course"
+  ],
+  "timeoutMs": 90000,
+  "elapsedMs": 45657,
+  "exitCode": 0,
+  "signal": null
+}

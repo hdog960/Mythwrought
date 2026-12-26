@@ -1,0 +1,71 @@
+{
+  "trades": [
+    {
+      "kind": "adventure-trade",
+      "pendingRevision": "f93edc19-8f20-4752-833e-e27b1dec28ca",
+      "quoteId": "f93edc19-8f20-4752-833e-e27b1dec28ca",
+      "merchantId": "r2:potion-shop:temperate:medium:01",
+      "itemId": "artifice:material:frontier-meadow-dawn-dew",
+      "side": "buy",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 120
+    },
+    {
+      "kind": "adventure-trade",
+      "pendingRevision": "e2472c22-1a93-4910-bd7c-2e6650c834d7",
+      "quoteId": "e2472c22-1a93-4910-bd7c-2e6650c834d7",
+      "merchantId": "r2:potion-shop:temperate:medium:01",
+      "itemId": "artifice:material:frontier-meadow-dawn-dew",
+      "side": "sell",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 80
+    },
+    {
+      "kind": "adventure-trade",
+      "pendingRevision": "56f41d6b-9dd0-43f6-b89f-f2579237a142",
+      "quoteId": "56f41d6b-9dd0-43f6-b89f-f2579237a142",
+      "merchantId": "r2:potion-shop:temperate:medium:01",
+      "itemId": "artifice:material:frontier-meadow-dawn-dew",
+      "side": "buy",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 120
+    }
+  ],
+  "supply": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r2:potion-shop:temperate:medium:01",
+      "itemId": "artifice:material:frontier-meadow-dawn-dew",
+      "cycle": 1,
+      "quantity": 8
+    },
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r2:potion-shop:temperate:medium:01",
+      "itemId": "artifice:material:frontier-meadow-dawn-dew",
+      "cycle": 2,
+      "quantity": 1
+    }
+  ],
+  "finalAccount": {
+    "wallet": 840,
+    "funds": 1160,
+    "stock": 8,
+    "revision": 5,
+    "lastSupplyCycle": 2
+  },
+  "settingsSave": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "freshOfflineNavigation": true,
+  "warmLedgerSha256": "274c268d7e39ef1342ebd9b468dd69069a22b0410cf740ae3c87f5049b103b59",
+  "coldLedgerSha256": "274c268d7e39ef1342ebd9b468dd69069a22b0410cf740ae3c87f5049b103b59",
+  "warmWorkday": [
+    "9f31ec8a39bf60fdd3ce5b675e5805da59846156f063128f200bd6fa6dfad853"
+  ],
+  "coldWorkday": [
+    "9f31ec8a39bf60fdd3ce5b675e5805da59846156f063128f200bd6fa6dfad853"
+  ]
+}

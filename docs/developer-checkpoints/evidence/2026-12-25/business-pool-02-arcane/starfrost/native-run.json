@@ -1,0 +1,31 @@
+{
+  "key": "starfrost",
+  "index": 2,
+  "archive": "docs/developer-checkpoints/evidence/2026-12-25/claude-six-working-jobs/winterthread-tailor-job-ready/site-1",
+  "site": "civ:surface-v1:17666723:-7:-4",
+  "source": {
+    "canonicalId": "r2:magic-shop:snow:small:03",
+    "sourceVersion": "931ccd1ccde007fefb7d1345eb7bd2f4b719b47a0a6a5ac8949ac74ca3e01734",
+    "placementContractSha256": "6f98e9d40f4feede817ee5bec1e51ffa60793aec6048138d8c429feef20d4055"
+  },
+  "bankSha256": "ccd05b47cde2519dc77561c4418b19ed9103550c6e7accff7a40f67ae548b569",
+  "auditSha256": "4b5bcc7851a26cfb29f2bbfa67a815862bdbf413e225155317163ac42e5a8c81",
+  "node": "v24.22.3",
+  "cli": [
+    "tools/civilization/audit-original-city-service-terrain.mjs",
+    "/workspace/builder",
+    "/workspace/runs/starfrost-2/native-report.json",
+    "17666723",
+    "mythwrought-world-ascension-v120",
+    "-7,-4",
+    "r2:magic-shop:snow:small:03",
+    "--turn=0",
+    "--terrain-reach=96",
+    "--village-general-store-bank=/workspace/runs/starfrost-2/bank.json",
+    "--capture-public-approach-course"
+  ],
+  "timeoutMs": 90000,
+  "elapsedMs": 60340,
+  "exitCode": 0,
+  "signal": null
+}

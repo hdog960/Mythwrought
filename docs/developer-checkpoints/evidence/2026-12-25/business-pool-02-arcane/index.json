@@ -1,0 +1,1009 @@
+{
+  "base": "c164b129146402885f78ed0dd5f2d0c346171995",
+  "repository": "https://github.com/hdog960/Mythwrought",
+  "branch": "development",
+  "alphaManifestSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+  "catalogApprovalsSha256": "bdb431403968045aaeabd4ab45e16b17b2fbcca285272b37ffc8a61929d22540",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "lastIntegrationCheck": "7ffcc320252e37d67c28c8246e13ca1b2717704e",
+  "catalogChanges": 0,
+  "baseCatalogSize": 503,
+  "patchedBaseCacheSha256": "cb433864c2c7953c4284f094b53f5cb8a07e72d144c4bc14a2887a37897e73da",
+  "patchSha256": "aab8e6889f601abc9d84777050dfbf1998a5a2d3ec40153c4a055d59a8dcb54b",
+  "jobs": [
+    {
+      "canonicalId": "r2:potion-shop:snow:small:01",
+      "version": "605239296489196f6c8970fd16fb7d33f793d95f579269cb46017afe38ae449c",
+      "building": "Whitecap Winter Remedies",
+      "directory": "jobs/whitecap",
+      "build": "alpha3",
+      "runner": "arcane-short.mjs",
+      "role": "shopkeeper",
+      "worker": "civ:surface-v1:17666723:2:-4:whitecap:shopkeeper",
+      "ware": "artifice:material:frontier-meadow-dawn-dew",
+      "settlement": "Iceacre",
+      "site": "civ:surface-v1:17666723:2:-4",
+      "origin": [
+        1876,
+        7,
+        -2802
+      ],
+      "placementContractSha256": "0cb61666c68218cd5013a6567b6963c1bc3bff5daf423d605222efb6b2e9f0be",
+      "reportSha256": "ac0fce07a8969e42260740ed5fa86fabdc70f6ea9a3807b9cab76b835399c16a",
+      "nativePairSha256": "3532beaf58086992e66e0ec131f3c6a5eeac856794fbd94c60155a7f807da8f7",
+      "manifestSha256": "32992b88015a601e1e6e5bb52b17a245d72b4000762677ca01c8fa009def1e7e",
+      "ledgerSha256": "ad495a59f1483108cb68c1cb7d4965c9447e8b68e6fd4473123705c1a50646ad",
+      "nativeSha256": "29251aae93da4d14eea0ba49eab854e7090080839040b31b4de043a4665f1f76",
+      "stockAfter": 8,
+      "wallet": 840,
+      "publicCell": [
+        1881,
+        9,
+        -2799
+      ],
+      "workerStops": 18,
+      "jobFixtures": [
+        {
+          "at": [
+            15,
+            2,
+            6
+          ],
+          "asset": "pack5:089",
+          "variant": "iron-tripod-cauldron",
+          "orientation": 0,
+          "authoredUse": "unlit-mixing-station"
+        },
+        {
+          "at": [
+            9,
+            2,
+            0
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 0,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            9,
+            3,
+            0
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 0,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            10,
+            2,
+            0
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 0,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            10,
+            3,
+            0
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 0,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            5,
+            2,
+            4
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 2,
+          "authoredUse": "service-counter"
+        },
+        {
+          "at": [
+            7,
+            2,
+            7
+          ],
+          "asset": "pack5:087",
+          "variant": "curio-arcade",
+          "orientation": 3,
+          "authoredUse": "display-shelves"
+        },
+        {
+          "at": [
+            4,
+            2,
+            14
+          ],
+          "asset": "pack4:057",
+          "numericId": 170,
+          "orientation": 0
+        },
+        {
+          "at": [
+            9,
+            2,
+            3
+          ],
+          "asset": "pack4:035",
+          "numericId": 165,
+          "orientation": 0
+        }
+      ],
+      "sourcePath": "src/building-pool/roadmap-2a/m1-biome-expansion.mjs",
+      "sourceBlob": "1e5ed3fae5ff88eb88dcd9bf1e58c59dc56768c6",
+      "stockCycles": [
+        1,
+        2
+      ],
+      "elapsedBrowserSeconds": 596.523
+    },
+    {
+      "canonicalId": "r2:magic-shop:snow:small:03",
+      "version": "931ccd1ccde007fefb7d1345eb7bd2f4b719b47a0a6a5ac8949ac74ca3e01734",
+      "building": "Starfrost Cross-Lantern Arcanery",
+      "directory": "jobs/starfrost",
+      "build": "alpha3",
+      "runner": "arcane-short.mjs",
+      "role": "shopkeeper",
+      "worker": "civ:surface-v1:17666723:-7:-4:starfrost:shopkeeper",
+      "ware": "artifice:material:frontier-cliff-light-dust",
+      "settlement": "Rimefield",
+      "site": "civ:surface-v1:17666723:-7:-4",
+      "origin": [
+        -5183,
+        10,
+        -2837
+      ],
+      "placementContractSha256": "6f98e9d40f4feede817ee5bec1e51ffa60793aec6048138d8c429feef20d4055",
+      "reportSha256": "8db13f934134705588c4523f0c2434024ec4c6be2768add47c2b21e67c61cbe1",
+      "nativePairSha256": "0dc6328370537a1b49ce9803a6bc74844048e8520aa93ef41b5b1db7858fb85a",
+      "manifestSha256": "32992b88015a601e1e6e5bb52b17a245d72b4000762677ca01c8fa009def1e7e",
+      "ledgerSha256": "91d88a67ea23ef9156c5645667bfcfe649d9d8b69139a5519f727f42c506d266",
+      "nativeSha256": "634f567c7e4e20ce367c26530e901153f4cdd7c6fc2630b23cded588c7e4bc09",
+      "stockAfter": 8,
+      "wallet": 840,
+      "publicCell": [
+        -5168,
+        12,
+        -2824
+      ],
+      "workerStops": 11,
+      "jobFixtures": [
+        {
+          "at": [
+            24,
+            2,
+            8
+          ],
+          "asset": "pack5:087",
+          "variant": "curio-arcade",
+          "orientation": 1,
+          "authoredUse": "display-shelves"
+        },
+        {
+          "at": [
+            15,
+            2,
+            14
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 2,
+          "authoredUse": "service-counter"
+        },
+        {
+          "at": [
+            7,
+            2,
+            16
+          ],
+          "asset": "pack4:057",
+          "numericId": 170,
+          "orientation": 0
+        },
+        {
+          "at": [
+            32,
+            2,
+            18
+          ],
+          "asset": "pack4:059",
+          "numericId": 172,
+          "orientation": 0
+        },
+        {
+          "at": [
+            22,
+            2,
+            31
+          ],
+          "asset": "pack4:057",
+          "numericId": 170,
+          "orientation": 0
+        },
+        {
+          "at": [
+            14,
+            2,
+            9
+          ],
+          "asset": "pack4:035",
+          "numericId": 165,
+          "orientation": 0
+        },
+        {
+          "at": [
+            25,
+            2,
+            21
+          ],
+          "asset": "pack4:035",
+          "numericId": 165,
+          "orientation": 0
+        },
+        {
+          "at": [
+            34,
+            2,
+            21
+          ],
+          "asset": "pack4:035",
+          "numericId": 165,
+          "orientation": 0
+        },
+        {
+          "at": [
+            6,
+            2,
+            22
+          ],
+          "asset": "pack4:035",
+          "numericId": 165,
+          "orientation": 0
+        },
+        {
+          "at": [
+            19,
+            2,
+            5
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 0,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            19,
+            3,
+            5
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 0,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            20,
+            2,
+            5
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 0,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            20,
+            3,
+            5
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 0,
+          "pack2": true,
+          "open": true
+        }
+      ],
+      "sourcePath": "src/building-pool/builder-a/session30-commerce.mjs",
+      "sourceBlob": "7d5a56256876c843b14fdcdfa229b407280e8cf7",
+      "stockCycles": [
+        1,
+        2
+      ],
+      "elapsedBrowserSeconds": 469.244
+    },
+    {
+      "canonicalId": "r2:magic-shop:enchanted-forest:small:01",
+      "version": "094650e3a289c51ea1bbd936d102164519f9541026299c0051d5fe831b05b967",
+      "building": "Starbark Unpowered Reliquary",
+      "directory": "jobs/starbark",
+      "build": "alpha3",
+      "runner": "arcane-short.mjs",
+      "role": "shopkeeper",
+      "worker": "civ:surface-v1:1775983142:-4:0:starbark:shopkeeper",
+      "ware": "artifice:material:frontier-cliff-light-dust",
+      "settlement": "Mosswick",
+      "site": "civ:surface-v1:1775983142:-4:0",
+      "origin": [
+        -2789,
+        12,
+        345
+      ],
+      "placementContractSha256": "1a058b82e754a917739af5702a961a84934d9ab7b6be14234faaa811c7bc6259",
+      "reportSha256": "fa2ae964a34861a9a57e889702109deb9236ac36c7fd35e846e1b1b4b9c6ec07",
+      "nativePairSha256": "74c4c8b3c54b846b0e768c142623ac031fec04f9ca2b8b27f5a9f2cfe6334cac",
+      "manifestSha256": "32992b88015a601e1e6e5bb52b17a245d72b4000762677ca01c8fa009def1e7e",
+      "ledgerSha256": "899b63aa0392b2f46bf87d9dba553dd89a2bda5b1e5bc89fde46502ad548d6db",
+      "nativeSha256": "6ab557d5c3bd8f23b384f0fe80901abda40a50d750b3b97db339ade95bb4fd1c",
+      "stockAfter": 8,
+      "wallet": 840,
+      "publicCell": [
+        -2777,
+        14,
+        348
+      ],
+      "workerStops": 18,
+      "jobFixtures": [
+        {
+          "at": [
+            3,
+            2,
+            5
+          ],
+          "asset": "pack5:091",
+          "variant": "cartographers-oak-desk",
+          "orientation": 0,
+          "authoredUse": "ledger"
+        },
+        {
+          "at": [
+            11,
+            2,
+            8
+          ],
+          "asset": "pack5:093",
+          "variant": "sunspire-reliquary-plinth",
+          "orientation": 0,
+          "authoredUse": "inactive-relic"
+        },
+        {
+          "at": [
+            8,
+            2,
+            0
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 0,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            8,
+            3,
+            0
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 0,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            9,
+            2,
+            0
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 0,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            9,
+            3,
+            0
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 0,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            12,
+            2,
+            4
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 2,
+          "authoredUse": "service-counter"
+        },
+        {
+          "at": [
+            3,
+            2,
+            14
+          ],
+          "asset": "pack4:057",
+          "numericId": 170,
+          "orientation": 0
+        },
+        {
+          "at": [
+            8,
+            2,
+            3
+          ],
+          "asset": "pack4:035",
+          "numericId": 165,
+          "orientation": 0
+        }
+      ],
+      "sourcePath": "src/building-pool/roadmap-2a/m1-market-fronts.mjs",
+      "sourceBlob": "65cfeecc9e2f4632f180b4fd3f5436e2caa40d19",
+      "stockCycles": [
+        1,
+        2
+      ],
+      "elapsedBrowserSeconds": 539.352
+    },
+    {
+      "canonicalId": "r2:potion-shop:temperate:medium:01",
+      "version": "eaab48f76c226c53895b221464b3cdea7b39c87609f16e2cab4181a2c0db3716",
+      "building": "Thistleford Herbal Physic",
+      "directory": "jobs/thistleford",
+      "build": "alpha3",
+      "runner": "arcane-short.mjs",
+      "role": "shopkeeper",
+      "worker": "civ:surface-v1:1417612859:-3:-4:thistleford:shopkeeper",
+      "ware": "artifice:material:frontier-meadow-dawn-dew",
+      "settlement": "Willowfield",
+      "site": "civ:surface-v1:1417612859:-3:-4",
+      "origin": [
+        -1928,
+        8,
+        -2571
+      ],
+      "placementContractSha256": "db00dca85e4579b5b77f97fb6762b2d7e1ac4bc27d4d452146a4e1ce65d93a7a",
+      "reportSha256": "039633dcfae4f821c28c32a2a7345d9815bad97b90fb10e111dc5854ee21b7c7",
+      "nativePairSha256": "44d9c815d1f2827537f1b339df3ec7061630912c89547d1900f8cb8aa05ea07f",
+      "manifestSha256": "32992b88015a601e1e6e5bb52b17a245d72b4000762677ca01c8fa009def1e7e",
+      "ledgerSha256": "274c268d7e39ef1342ebd9b468dd69069a22b0410cf740ae3c87f5049b103b59",
+      "nativeSha256": "2abb40eff2b7dd0b76e47f670aad091d8461188d99d7208ca1a387cabc8700a8",
+      "stockAfter": 8,
+      "wallet": 840,
+      "publicCell": [
+        -1914,
+        10,
+        -2568
+      ],
+      "workerStops": 14,
+      "jobFixtures": [
+        {
+          "at": [
+            3,
+            2,
+            7
+          ],
+          "asset": "pack5:089",
+          "variant": "iron-tripod-cauldron",
+          "orientation": 0,
+          "authoredUse": "unlit-cauldron"
+        },
+        {
+          "at": [
+            3,
+            2,
+            10
+          ],
+          "asset": "pack5:091",
+          "variant": "cartographers-oak-desk",
+          "orientation": 0,
+          "authoredUse": "desk"
+        },
+        {
+          "at": [
+            9,
+            2,
+            0
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 0,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            9,
+            3,
+            0
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 0,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            10,
+            2,
+            0
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 0,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            10,
+            3,
+            0
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 0,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            14,
+            2,
+            4
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 2,
+          "authoredUse": "service-counter"
+        },
+        {
+          "at": [
+            15,
+            2,
+            9
+          ],
+          "asset": "pack5:087",
+          "variant": "curio-arcade",
+          "orientation": 1,
+          "authoredUse": "display-shelves"
+        },
+        {
+          "at": [
+            11,
+            2,
+            16
+          ],
+          "asset": "pack4:057",
+          "numericId": 170,
+          "orientation": 0
+        },
+        {
+          "at": [
+            9,
+            2,
+            3
+          ],
+          "asset": "pack4:035",
+          "numericId": 165,
+          "orientation": 0
+        }
+      ],
+      "sourcePath": "src/building-pool/roadmap-2a/m1-courtyard-shops.mjs",
+      "sourceBlob": "067f655defee1fb41d3bc5835719e9571e297b0f",
+      "stockCycles": [
+        1,
+        2
+      ],
+      "elapsedBrowserSeconds": 421.774
+    },
+    {
+      "canonicalId": "r2:magic-shop:mountain:medium:01",
+      "version": "4ec5520556c277e697a7009618f8da421d821445e676c78c35f93dd61c00b994",
+      "building": "Stonewhisper Sealkeepers",
+      "directory": "jobs/stonewhisper",
+      "build": "alpha4",
+      "runner": "arcane-short.mjs",
+      "role": "shopkeeper",
+      "worker": "civ:surface-v1:1775983142:-3:-1:stonewhisper:shopkeeper",
+      "ware": "artifice:material:frontier-cliff-light-dust",
+      "settlement": "Slatefield",
+      "site": "civ:surface-v1:1775983142:-3:-1",
+      "origin": [
+        -1951,
+        10,
+        -269
+      ],
+      "placementContractSha256": "dd2639b456a0fa2a69f3db17b37ccc7bebce625a7fcc94b43cf6dfd7a49ca544",
+      "reportSha256": "a22470e8da15d47bcf76f09e9b03852ae6021935625cd250d360b4a6b9c9bc63",
+      "nativePairSha256": "89f96bad50112b5f9c4fd64afeeb5f9e7e36b03dd086aff0f21e38ebc989f257",
+      "manifestSha256": "cbb3c9f78021f199b8b5327030894584ec055ab07e45e2f414892c8d2b762798",
+      "ledgerSha256": "2d18d4e5cece1717df590c32140f5e8981b15e8ba27f716b1768509b2420b9e5",
+      "nativeSha256": "dba010eb3e5bd73f994bb08ad2e713b066989931ebe32e5f6437610ffce63071",
+      "stockAfter": 8,
+      "wallet": 840,
+      "publicCell": [
+        -1936,
+        12,
+        -266
+      ],
+      "workerStops": 22,
+      "jobFixtures": [
+        {
+          "at": [
+            10,
+            2,
+            6
+          ],
+          "asset": "pack5:093",
+          "variant": "sunspire-reliquary-plinth",
+          "orientation": 0,
+          "authoredUse": "inactive-relic"
+        },
+        {
+          "at": [
+            3,
+            2,
+            7
+          ],
+          "asset": "pack5:091",
+          "variant": "cartographers-oak-desk",
+          "orientation": 0,
+          "authoredUse": "desk"
+        },
+        {
+          "at": [
+            16,
+            2,
+            9
+          ],
+          "asset": "pack5:093",
+          "variant": "sunspire-reliquary-plinth",
+          "orientation": 0,
+          "authoredUse": "inactive-relic"
+        },
+        {
+          "at": [
+            10,
+            2,
+            0
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 0,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            10,
+            3,
+            0
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 0,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            11,
+            2,
+            0
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 0,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            11,
+            3,
+            0
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 0,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            15,
+            2,
+            4
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 2,
+          "authoredUse": "service-counter"
+        },
+        {
+          "at": [
+            4,
+            2,
+            16
+          ],
+          "asset": "pack4:057",
+          "numericId": 170,
+          "orientation": 0
+        },
+        {
+          "at": [
+            10,
+            2,
+            3
+          ],
+          "asset": "pack4:035",
+          "numericId": 165,
+          "orientation": 0
+        }
+      ],
+      "sourcePath": "src/building-pool/roadmap-2a/m1-regional-shops.mjs",
+      "sourceBlob": "af85fec7084a92f893ce48ade32ceddb5223bc7f",
+      "stockCycles": [
+        1,
+        2
+      ],
+      "elapsedBrowserSeconds": 376.599
+    },
+    {
+      "canonicalId": "r2:magic-shop:temperate:small:04",
+      "version": "9414af072cd4504df40ca4c88b7ef5bd6fd2a5bf2779ae08b93efcc18486f088",
+      "building": "Starling Rune-Lantern Curios",
+      "directory": "jobs/starling",
+      "build": "alpha5",
+      "runner": "arcane-short.mjs",
+      "role": "shopkeeper",
+      "worker": "civ:surface-v1:1417612859:-3:-4:starling:shopkeeper",
+      "ware": "artifice:material:frontier-cliff-light-dust",
+      "settlement": "Willowfield",
+      "site": "civ:surface-v1:1417612859:-3:-4",
+      "origin": [
+        -1955,
+        10,
+        -2592
+      ],
+      "placementContractSha256": "4ad9d6c7e5f44b1d3fbd13331fb6d7b307ade2c5235352f682da1c2c3c85070c",
+      "reportSha256": "a6325ea0817fef0fe964722175d674fce476c522945bb70bcb69c7e03591716f",
+      "nativePairSha256": "96e81b3635f3d52e4d586fe1d42c40c87350b178447263d0a3d479ae465e22d7",
+      "manifestSha256": "ce5cb1d40dea7d0dd52f6a8b31f6e19b13ba4b097036e4e7f065d5b2a240fff5",
+      "ledgerSha256": "c2a74916dbf69c0cb2578cdceb7ac863ace0aa1b3f5679fbc377e340416a5f4f",
+      "nativeSha256": "fdf3ebcb06fa00257e63d061e82dd2347953e5182824f14eea11eaf18dfacdba",
+      "stockAfter": 8,
+      "wallet": 840,
+      "publicCell": [
+        -1949,
+        12,
+        -2587
+      ],
+      "workerStops": 54,
+      "jobFixtures": [
+        {
+          "at": [
+            6,
+            2,
+            6
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 2,
+          "authoredUse": "service-counter"
+        },
+        {
+          "at": [
+            18,
+            2,
+            6
+          ],
+          "asset": "pack5:087",
+          "variant": "curio-arcade",
+          "orientation": 3,
+          "authoredUse": "display-shelves"
+        },
+        {
+          "at": [
+            6,
+            2,
+            13
+          ],
+          "asset": "pack5:087",
+          "variant": "curio-arcade",
+          "orientation": 3,
+          "authoredUse": "display-shelves"
+        },
+        {
+          "at": [
+            22,
+            2,
+            27
+          ],
+          "asset": "pack5:087",
+          "variant": "curio-arcade",
+          "orientation": 1,
+          "authoredUse": "display-shelves"
+        },
+        {
+          "at": [
+            33,
+            2,
+            23
+          ],
+          "asset": "pack4:059",
+          "numericId": 172,
+          "orientation": 0
+        },
+        {
+          "at": [
+            18,
+            2,
+            27
+          ],
+          "asset": "pack4:058",
+          "numericId": 171,
+          "orientation": 0
+        },
+        {
+          "at": [
+            28,
+            2,
+            35
+          ],
+          "asset": "pack4:057",
+          "numericId": 170,
+          "orientation": 0
+        },
+        {
+          "at": [
+            33,
+            2,
+            35
+          ],
+          "asset": "pack4:057",
+          "numericId": 170,
+          "orientation": 0
+        },
+        {
+          "at": [
+            14,
+            2,
+            6
+          ],
+          "asset": "pack4:035",
+          "numericId": 165,
+          "orientation": 0
+        },
+        {
+          "at": [
+            17,
+            2,
+            23
+          ],
+          "asset": "pack4:035",
+          "numericId": 165,
+          "orientation": 0
+        },
+        {
+          "at": [
+            29,
+            2,
+            27
+          ],
+          "asset": "pack4:035",
+          "numericId": 165,
+          "orientation": 0
+        },
+        {
+          "at": [
+            33,
+            2,
+            32
+          ],
+          "asset": "pack4:035",
+          "numericId": 165,
+          "orientation": 0
+        },
+        {
+          "at": [
+            10,
+            2,
+            4
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 0,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            10,
+            3,
+            4
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 0,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            11,
+            2,
+            4
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 0,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            11,
+            3,
+            4
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 0,
+          "pack2": true,
+          "open": true
+        }
+      ],
+      "sourcePath": "src/building-pool/builder-d-enlightenment/en22-buildings.mjs",
+      "sourceBlob": "a60620dd2e6a151691f086acb879acc7bbfb8da3",
+      "stockCycles": [
+        1,
+        2
+      ],
+      "elapsedBrowserSeconds": 418.662
+    }
+  ],
+  "integration": {
+    "base": "7ffcc320252e37d67c28c8246e13ca1b2717704e",
+    "patch": "arcane-retail-latest.patch",
+    "patchSha256": "d6cbae012ea3052798ba7c7f8b087962ca329680d56a940d67258c251deceb99",
+    "sourceOnlyPatchSha256": "6915623c65959d79e47603012590ac2db6742774fd51ac74f2adbc13210ff8b6",
+    "baseCatalogSize": 504,
+    "catalogApprovalsSha256": "b43ecb73ac96e522f68393afd52ef1e047e9df84108148962bcb8693a8117ac4",
+    "patchedBaseCacheSha256": "5b39d8490672a956c9585ef198936f4404dbf2861d917f6a0a9589c4c687132c"
+  }
+}

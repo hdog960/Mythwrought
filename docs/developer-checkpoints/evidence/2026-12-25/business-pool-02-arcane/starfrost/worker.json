@@ -1,0 +1,384 @@
+{
+  "worker": "civ:surface-v1:17666723:-7:-4:starfrost:shopkeeper",
+  "occupation": "shopkeeper",
+  "source": {
+    "path": "src/building-pool/builder-a/session30-commerce.mjs",
+    "blob": "7d5a56256876c843b14fdcdfa229b407280e8cf7"
+  },
+  "site": {
+    "id": "civ:surface-v1:17666723:-7:-4",
+    "classification": "village",
+    "biome": "snow",
+    "center": [
+      -5112,
+      5,
+      -2808
+    ],
+    "radius": 16,
+    "minY": 3,
+    "maxY": 7,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      1,
+      3,
+      272,
+      279
+    ],
+    "waterSamples": 0
+  },
+  "origin": [
+    -5183,
+    10,
+    -2837
+  ],
+  "turns": 0,
+  "duty": "staff-sales-counter",
+  "appearance": "aw:seed-trader",
+  "displayName": "Store Clerk",
+  "worldFixtureReadback": [
+    {
+      "at": [
+        -5159,
+        12,
+        -2829
+      ],
+      "asset": "pack5:087",
+      "variant": "curio-arcade",
+      "orientation": 1,
+      "anchor": [
+        -5159,
+        12,
+        -2829
+      ]
+    },
+    {
+      "at": [
+        -5168,
+        12,
+        -2823
+      ],
+      "asset": "pack5:086",
+      "variant": "ledger-service",
+      "orientation": 2,
+      "anchor": [
+        -5168,
+        12,
+        -2823
+      ]
+    },
+    {
+      "at": [
+        -5176,
+        12,
+        -2821
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -5151,
+        12,
+        -2819
+      ],
+      "numericId": 172,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -5161,
+        12,
+        -2806
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -5169,
+        12,
+        -2828
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -5158,
+        12,
+        -2816
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -5149,
+        12,
+        -2816
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -5177,
+        12,
+        -2815
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -5164,
+        12,
+        -2832
+      ],
+      "pack2": true,
+      "numericId": 67,
+      "rotation": 0,
+      "open": true
+    },
+    {
+      "at": [
+        -5164,
+        13,
+        -2832
+      ],
+      "pack2": true,
+      "numericId": 67,
+      "rotation": 0,
+      "open": true
+    },
+    {
+      "at": [
+        -5163,
+        12,
+        -2832
+      ],
+      "pack2": true,
+      "numericId": 67,
+      "rotation": 0,
+      "open": true
+    },
+    {
+      "at": [
+        -5163,
+        13,
+        -2832
+      ],
+      "pack2": true,
+      "numericId": 67,
+      "rotation": 0,
+      "open": true
+    }
+  ],
+  "route": [
+    [
+      -5174.5,
+      12,
+      -2820.5
+    ],
+    [
+      -5174.5,
+      12,
+      -2819.5
+    ],
+    [
+      -5173.5,
+      12,
+      -2819.5
+    ],
+    [
+      -5172.5,
+      12,
+      -2819.5
+    ],
+    [
+      -5171.5,
+      12,
+      -2819.5
+    ],
+    [
+      -5170.5,
+      12,
+      -2819.5
+    ],
+    [
+      -5169.5,
+      12,
+      -2819.5
+    ],
+    [
+      -5168.5,
+      12,
+      -2819.5
+    ],
+    [
+      -5167.5,
+      12,
+      -2819.5
+    ],
+    [
+      -5167.5,
+      12,
+      -2820.5
+    ],
+    [
+      -5167.5,
+      12,
+      -2821.5
+    ]
+  ],
+  "publicCell": [
+    -5168,
+    12,
+    -2824
+  ],
+  "fixtures": [
+    {
+      "at": [
+        24,
+        2,
+        8
+      ],
+      "asset": "pack5:087",
+      "variant": "curio-arcade",
+      "orientation": 1,
+      "authoredUse": "display-shelves"
+    },
+    {
+      "at": [
+        15,
+        2,
+        14
+      ],
+      "asset": "pack5:086",
+      "variant": "ledger-service",
+      "orientation": 2,
+      "authoredUse": "service-counter"
+    },
+    {
+      "at": [
+        7,
+        2,
+        16
+      ],
+      "asset": "pack4:057",
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        32,
+        2,
+        18
+      ],
+      "asset": "pack4:059",
+      "numericId": 172,
+      "orientation": 0
+    },
+    {
+      "at": [
+        22,
+        2,
+        31
+      ],
+      "asset": "pack4:057",
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        14,
+        2,
+        9
+      ],
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25,
+        2,
+        21
+      ],
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        34,
+        2,
+        21
+      ],
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        6,
+        2,
+        22
+      ],
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        19,
+        2,
+        5
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        19,
+        3,
+        5
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        20,
+        2,
+        5
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        20,
+        3,
+        5
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    }
+  ],
+  "sourceOwnedUpper": [],
+  "lanternMoves": [],
+  "lanternSupports": []
+}
