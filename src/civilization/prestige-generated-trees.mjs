@@ -94,7 +94,25 @@ function treesNear(source, x, z, cache) {
 }
 const treeKey = tree => tree.owner + ':' + tree.site.join(',');
 
-const claims = (tree, [x, y, z]) => tree.cells.filter(([a, b, c]) => a === x && b === y && c === z);
+// One index per proof, including its overlap walk. A full Wilds crown can
+// contain hundreds of cells. Scanning every nearby crown for every voxel
+// made a whole-tree proof quadratic. Index only the rows, never permission.
+function treeClaimReader() {
+  const indexes = new WeakMap();
+  return (tree, at) => {
+    let byCell = indexes.get(tree);
+    if (!byCell) {
+      byCell = new Map();
+      for (const row of tree.cells) {
+        const key = worldKey(...row);
+        if (!byCell.has(key)) byCell.set(key, []);
+        byCell.get(key).push(row);
+      }
+      indexes.set(tree, byCell);
+    }
+    return byCell.get(worldKey(...at)) ?? [];
+  };
+}
 
 // Stock v120 suppresses whole legacy tree ownership in strong climates.
 // Only the original seeded district tree may be masked; named landmarks and
@@ -107,11 +125,17 @@ export function isSuppressedForestGrove(base,district,tree) {
     tree.blockCount===tree.cells.length && tree.cells.every(row=>row[3]===BLOCK.WOOD||row[3]===BLOCK.LEAVES) &&
     !keepLegacyGroveTree(base.seed,tree);
 }
-function districtClaims(base, [x, y, z]) {
+function districtClaims(base, [x, y, z], index) {
   const district = base.liveDistrictAt(x, z);
   if (!district) return false;
-  const plans = [...(Array.isArray(district.trees) ? district.trees.filter(tree=>!isSuppressedForestGrove(base,district,tree)) : []), ...districtPlans.map(name => district[name]).filter(Boolean)];
-  return plans.some(plan => !Array.isArray(plan.cells) || plan.cells.some(([a, b, c]) => a === x && b === y && c === z));
+  if (!index.has(district)) {
+    if (!Array.isArray(district.trees)) return true;
+    const plans = [...district.trees.filter(tree => !isSuppressedForestGrove(base,district,tree)),
+      ...districtPlans.map(name => district[name]).filter(Boolean)];
+    if (plans.some(plan => !Array.isArray(plan.cells))) return true;
+    index.set(district, new Set(plans.flatMap(plan => plan.cells.map(row => worldKey(...row)))));
+  }
+  return index.get(district).has(worldKey(x,y,z));
 }
 
 /** Plan the whole-tree clearance for the probe cells of one parcel. Read-only. */
@@ -124,7 +148,7 @@ export function planGeneratedTreeClearance(world, { probes, reservedAt, maxTrees
   if (!blocking.length) return { ok: true, trees: [], cells: [] };
   const source = readers(world,biome);
   if (!source) return refuse('unverified-tree-generator', blocking[0]);
-  const cache = new Map(), chosen = new Map();
+  const cache = new Map(), chosen = new Map(), claims = treeClaimReader();
   for (const at of blocking) {
     const owners = treesNear(source, at[0], at[2], cache).filter(tree => claims(tree, at).length);
     // Never launder: a tree material that no generated tree claims is not ordinary.
@@ -159,9 +183,10 @@ export function planGeneratedTreeClearance(world, { probes, reservedAt, maxTrees
       if(ownersByCell.size>maxCells)return refuse('tree-clearance-budget');
     }
   }
+  const districtIndex = new WeakMap();
   if(source.mountain)for(const tree of chosen.values()){
     const root=tree.origin;
-    if(reservedAt(...root)!==false||districtClaims(source.base,root)||settlementCellProtected(world,...root)||
+    if(reservedAt(...root)!==false||districtClaims(source.base,root,districtIndex)||settlementCellProtected(world,...root)||
        source.base.edits.has(worldKey(...root))||world.getPack2State?.(...root)||
        !readSettlementPlotBearing(generatedTreeClearanceView(world,tree.cells.map(([x,y,z])=>({at:[x,y,z]}))),root[0],root[2],'mountain'))
       return refuse('protected-or-unverified-mountain-root',root);
@@ -173,7 +198,7 @@ export function planGeneratedTreeClearance(world, { probes, reservedAt, maxTrees
       const at=[x,y,z],root=world.get(...at);
       if(root===BLOCK.AIR||root===76||source.base.naturalAndLandmarkBlock(...at)!==root||
         reservedAt(...at)!==false||source.base.edits.has(worldKey(...at))||world.edits?.has(worldKey(...at))||
-        world.getPack2State?.(...at)||districtClaims(source.base,at)||settlementCellProtected(world,...at))
+        world.getPack2State?.(...at)||districtClaims(source.base,at,districtIndex)||settlementCellProtected(world,...at))
         return refuse('protected-or-unverified-decorative-canopy-root',at);
     }
   }
@@ -184,7 +209,7 @@ export function planGeneratedTreeClearance(world, { probes, reservedAt, maxTrees
     if(source.base.edits.has(key)||world.edits instanceof Map&&world.edits!==source.base.edits&&world.edits.has(key))return refuse('edited-generated-tree',at);
     if(world.getPack2State?.(...at))return refuse('pack2-generated-tree',at);
     if(settlementCellProtected(world,...at))return refuse('protected-generated-tree',at);
-    if(districtClaims(source.base,at))return refuse('district-feature-tree',at);
+    if(districtClaims(source.base,at,districtIndex))return refuse('district-feature-tree',at);
     const material=world.get(...at);
     const amethystClaims=cellClaims.filter(c=>amethystCrown(c.tree));
     if(amethystClaims.length&&(source.base.generationProfile?.generator!=='mythwrought-world-ascension-v120'||

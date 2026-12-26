@@ -99,6 +99,12 @@ export function createAscensionWildsLandmarks(world, readNatural, {
   }
 
   return Object.freeze({
+    // The walk-in reservations alone do not include the landmark's own bark
+    // and crystal. Return copies of the admitted cells, never the cached map.
+    cellsInChunk(cx, cz) {
+      const rows = chunk(cx, cz)?.rows;
+      return rows ? Array.from(rows.keys(), k => k.split(',').map(Number)) : [];
+    },
     get(x, y, z) {
       if (y < 1 || y > 25 || ![x, y, z].every(Number.isSafeInteger)) return undefined;
       return chunk(Math.floor(x / 16), Math.floor(z / 16))?.rows.get(key(x, y, z));

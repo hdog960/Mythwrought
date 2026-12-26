@@ -1,0 +1,389 @@
+{
+  "ok": true,
+  "metrics": {
+    "poses": 336,
+    "columns": 5062,
+    "bearingRequests": 853263,
+    "supported": 314,
+    "scored": 1,
+    "checks": 1,
+    "waterColumns": 4633,
+    "refusals": {
+      "incomplete-authored-cut": 61,
+      "missing-dry-bearing": 22
+    },
+    "forestTreeSurvey": {
+      "nativeProofs": 23,
+      "proofReuses": 108
+    },
+    "detour": {
+      "natural": 0,
+      "scored": 0,
+      "checks": 0
+    },
+    "coarseParcelRefusals": 4410,
+    "coarseParcelSurvivors": 4999,
+    "treeRefusalReasons": {
+      "no-ordinary-tree-bearing": 7,
+      "tree-dependent-bearing-still-refused": 1
+    },
+    "treeRefusalSamples": [
+      {
+        "column": [
+          -1119,
+          1817
+        ],
+        "reason": "tree-dependent-bearing-still-refused",
+        "at": [
+          -1119,
+          14,
+          1817
+        ]
+      }
+    ],
+    "unreadContactSamples": [
+      {
+        "at": [
+          -1119,
+          14,
+          1817
+        ],
+        "top": {
+          "y": 14,
+          "id": 410,
+          "below": 0,
+          "protected": false,
+          "reserved": false
+        },
+        "claimed": false,
+        "inside": true,
+        "native": null,
+        "treeProbe": false,
+        "caveProbe": false,
+        "brushOnly": false
+      }
+    ],
+    "rankMs": 9493,
+    "caveRepairColumns": 7,
+    "brushHintColumns": 0,
+    "rankTranches": 1,
+    "exactCutRepairs": 1,
+    "receiverMs": 35092
+  },
+  "planSha256": "184310e3bff27e43383e0588f8939bdb37ad3c2eafc8a52693ea0011a21e1db2",
+  "pendingIntrinsic": {
+    "sha256": "d5ae9157f4ae49a6b77a9cff7a2755a5cdfc2308f6e51e97290db0226a8ebaf4",
+    "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "settlement": "village"
+  },
+  "pairSha256": "9f63aceffcfa8ab64c983b22e5e5addae860067f6855bf3b76218d4eb913cacd",
+  "proposal": {
+    "kind": "mythwrought.settlement-prestige.v1",
+    "scope": {
+      "site": "civ:surface-v1:2131249359:-2:2",
+      "seed": 2131249359,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "beforeSha256": "9df1828309c40753f95c2af334e9e8c353062d787fb90dd0f01b9352a426a244",
+    "original": {
+      "canonicalId": "r1:inn:enchanted-forest:medium:005",
+      "sourceVersion": "b7595a50c58a6a4dd08c01fc607208179491c940e3a25989a05ccf27842d6bc0"
+    },
+    "pose": {
+      "origin": [
+        -1196,
+        10,
+        1771
+      ],
+      "turns": 0
+    },
+    "road": {
+      "route": [
+        [
+          -1165,
+          9,
+          1768
+        ],
+        [
+          -1165,
+          9,
+          1767
+        ],
+        [
+          -1165,
+          9,
+          1766
+        ],
+        [
+          -1165,
+          9,
+          1765
+        ],
+        [
+          -1165,
+          9,
+          1764
+        ]
+      ],
+      "cells": [
+        {
+          "at": [
+            -1165,
+            8,
+            1767
+          ],
+          "prior": 404,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            -1165,
+            8,
+            1766
+          ],
+          "prior": 404,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            -1165,
+            8,
+            1765
+          ],
+          "prior": 404,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        }
+      ]
+    },
+    "approach": [
+      [
+        -1165,
+        10,
+        1770
+      ],
+      [
+        -1165,
+        10,
+        1769
+      ],
+      [
+        -1165,
+        9,
+        1768
+      ]
+    ],
+    "forestTreeContacts": [
+      [
+        -1185,
+        17,
+        1820
+      ],
+      [
+        -1184,
+        17,
+        1820
+      ],
+      [
+        -1183,
+        19,
+        1820
+      ],
+      [
+        -1182,
+        17,
+        1820
+      ],
+      [
+        -1181,
+        17,
+        1820
+      ],
+      [
+        -1176,
+        15,
+        1821
+      ],
+      [
+        -1175,
+        16,
+        1821
+      ],
+      [
+        -1174,
+        17,
+        1779
+      ],
+      [
+        -1174,
+        15,
+        1819
+      ],
+      [
+        -1174,
+        16,
+        1820
+      ],
+      [
+        -1174,
+        16,
+        1821
+      ],
+      [
+        -1174,
+        16,
+        1822
+      ],
+      [
+        -1174,
+        15,
+        1823
+      ],
+      [
+        -1173,
+        17,
+        1779
+      ],
+      [
+        -1173,
+        16,
+        1821
+      ],
+      [
+        -1172,
+        19,
+        1779
+      ],
+      [
+        -1172,
+        15,
+        1821
+      ],
+      [
+        -1171,
+        17,
+        1779
+      ],
+      [
+        -1170,
+        17,
+        1779
+      ],
+      [
+        -1166,
+        17,
+        1773
+      ],
+      [
+        -1165,
+        18,
+        1773
+      ],
+      [
+        -1164,
+        17,
+        1771
+      ],
+      [
+        -1164,
+        18,
+        1772
+      ],
+      [
+        -1164,
+        18,
+        1773
+      ],
+      [
+        -1164,
+        18,
+        1774
+      ],
+      [
+        -1164,
+        17,
+        1775
+      ],
+      [
+        -1163,
+        18,
+        1773
+      ],
+      [
+        -1162,
+        17,
+        1773
+      ],
+      [
+        -1161,
+        17,
+        1820
+      ],
+      [
+        -1160,
+        18,
+        1820
+      ],
+      [
+        -1159,
+        17,
+        1818
+      ],
+      [
+        -1159,
+        18,
+        1819
+      ],
+      [
+        -1159,
+        18,
+        1820
+      ],
+      [
+        -1159,
+        18,
+        1821
+      ],
+      [
+        -1159,
+        17,
+        1822
+      ],
+      [
+        -1158,
+        18,
+        1820
+      ],
+      [
+        -1157,
+        17,
+        1820
+      ],
+      [
+        -1155,
+        18,
+        1823
+      ]
+    ]
+  },
+  "inputSha256": "ebdbfc09e2aa09bb485c7198527ec203f1f01960378aaa6257e29268f9b06b59",
+  "beforeSha256": "9df1828309c40753f95c2af334e9e8c353062d787fb90dd0f01b9352a426a244",
+  "source": {
+    "canonicalId": "r1:inn:enchanted-forest:medium:005",
+    "sourceVersion": "b7595a50c58a6a4dd08c01fc607208179491c940e3a25989a05ccf27842d6bc0",
+    "placementContractSha256": "cf693fd23e1a6913ef6d7a035f8e3cbb7712889db9d32f6e971e5b4b6f84d938"
+  },
+  "siteSha256": "eaa8be4d104d6da43f8ce2bc0d604690582b57042930132b94ab31422bd53607",
+  "sourceUnchanged": true,
+  "milliseconds": 84026,
+  "authority": "detached-only",
+  "admitted": false
+}

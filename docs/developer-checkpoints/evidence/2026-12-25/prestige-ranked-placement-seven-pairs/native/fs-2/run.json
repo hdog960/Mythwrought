@@ -1,0 +1,44 @@
+{
+  "budgetMs": 90000,
+  "elapsedMs": 84710,
+  "cpuMs": 94892,
+  "exit": 0,
+  "args": [
+    "node",
+    "--require",
+    "/workspace/trials/profile.cjs",
+    "tools/civilization/audit-original-city-service-terrain.mjs",
+    "/workspace/builder",
+    "/workspace/trials/fs-2/native.json",
+    "167826651",
+    "mythwrought-world-ascension-v120",
+    "0,1",
+    "r4:schoolhouse:enchanted-forest:medium:02",
+    "--village-institution-probe",
+    "--terrain-center=320,1087",
+    "--terrain-reach=53",
+    "--turn=0",
+    "--capture-public-approach-course",
+    "--geometry-directory=/workspace/evidence/geometry",
+    "--source-stage=docs/developer-checkpoints/evidence/2026-12-24/pixel-snow-large-01-school-job-ready/pair.json"
+  ],
+  "pins": {
+    "docs/developer-checkpoints/evidence/2026-12-24/pixel-snow-large-01-school-job-ready/pair.json": "86c74e68cd1c546d204e8f92ed93f7b4d76733bee10f9a6f1270eec853095452"
+  },
+  "files": {
+    "tests/civ-rank-ordinary-hill-parcels.test.mjs": "ed992aa70f1425863e40d0b09571de5bc859ac89d33e677cd7a4ece53c64dc87",
+    "tools/civilization/rank-ordinary-hill-parcels.mjs": "554a4009a0d5e7195637747f3a818b1b1f19e33565c89e0ea2d8ef5c9d27966b",
+    "src/civilization/prestige-generated-trees.mjs": "e38413fbc4af97e3d79e50fe2dde61033adc1c2aaff1ff9cb9cabde5a18e26db",
+    "src/manual-biomes/profile-world.mjs": "55c0504e9509441875cb0e16b7a5ba4a6c8ba3c534074ad7d7fab8b31ead4323",
+    "src/world-ascension/wilds-landmarks.mjs": "75dedb298627849a820a369c1112c1147a58f452c3493f3ea919b326dce6e32a",
+    "tools/civilization/audit-original-city-service-terrain.mjs": "8832082e5e94b0683210a7ae89d890849f1d8d986f388bb83a12d50138ea9266",
+    "tools/civilization/clear-hill-centers.mjs": "5378e0dc306e7190e5f1e4c20429907edc19274e3164cb8ebf8dad1d35e2f118"
+  },
+  "unchanged": true,
+  "outputs": {
+    "native.json": "74a796d45015d967da84bd511a6186f68cf1e07fdf48490cf0e14b58a88000ab",
+    "log.txt": "3c039764a5e4939d52fd43ab9c090529ca012ea4ba69d1aeb85eec58b8354c49",
+    "native.json.r4-schoolhouse-enchanted-forest-medium-02.stage.json": "a8ea4b112a33736afe6dcf73f6b82d6a83600df7cb89e21a80725aad79ed9531",
+    "native.json.r4-schoolhouse-enchanted-forest-medium-02.institution.json": "0bae5380eeae94ee94c4a2063f3974e9dc53e04e33c6232d222f552629b86b58"
+  }
+}

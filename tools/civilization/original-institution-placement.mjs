@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { originalInstitutionPlacement } from '../../src/civilization/original-institution.mjs';
 import { housePositions } from '../../src/civilization/hearth-materializer.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
-import { collides } from '../../src/voxel.mjs';
+import { collides, worldKey } from '../../src/voxel.mjs';
+import { createMobSourceRevision } from '../../src/mobs/source-edit-epoch.mjs';
 
 const directions = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] };
 
@@ -71,7 +72,32 @@ export function verifyOriginalInstitution(world, blueprint, { entries, materials
   return { rooms, fixtures };
 }
 
+// Gallery paths share thousands of integer voxel reads across movement
+// frames. Reuse only block IDs during this synchronous, read-only walk.
+// Shape, water, door state and every overlay collision are still live. The
+// next cold mount always starts from an empty cache.
 function verifyCivicGallery(world, blueprint, playerAt, entrance) {
+  const source=createMobSourceRevision(world), initial=source(), get=world.get;
+  const ids=new Map();
+  const reader={
+    get(x,y,z) {
+      const k=worldKey(x,y,z);
+      if(!ids.has(k))ids.set(k,get.call(world,x,y,z));
+      return ids.get(k);
+    },
+    getPack2State: world.getPack2State?.bind(world),
+    rotationAt: world.rotationAt?.bind(world),
+    pack3Runtime: world.pack3Runtime,
+    manual14Collision: world.manual14Collision?.bind(world),
+    pack5Collision: world.pack5Collision?.bind(world),
+    stagedNonblockCollision: world.stagedNonblockCollision?.bind(world),
+  };
+  const rooms=walkCivicGallery(reader,blueprint,playerAt,entrance);
+  assert.ok(source()===initial&&get===world.get,'Changed mounted gallery');
+  return rooms;
+}
+
+function walkCivicGallery(world, blueprint, playerAt, entrance) {
   const navigation = new Map(blueprint.navigation.flatMap(({ at, mode }) => {
     const [x, y, z] = playerAt([at[0] + .5, at[1], at[2] + .5]);
     const heights = mode === 'walk' ? [y] : [y, y - .5, y - .25, y - .75];

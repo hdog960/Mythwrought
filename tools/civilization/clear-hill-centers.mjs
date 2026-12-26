@@ -3,6 +3,7 @@
 // touches one is not nominated. The stock tree, cut, fill, water, owner, door and road checks still decide every nominated pose.
 import {chooseInstitutionHillBase} from '../../src/civilization/institution-hill-base-pick.mjs';
 import {claimedColumns} from './plan-initial-prestige-frontage.mjs';
+import {chunkCoord} from '../../src/voxel.mjs';
 
 const steps={north:[0,-1],east:[1,0],south:[0,1],west:[-1,0]},approach=5,rampReach=8;
 // Seeded surface landmarks (Forest rune circles, moonwells and lantern groves, and their Snow and Desert kin) publish only their
@@ -41,21 +42,10 @@ function doorRamp({at,facing},[x,y,z],groundAt){
 /** Up to `limit` spaced centres: doors that need no ramp first, then least terrain work. Null when the landmark owners cannot be read. */
 export function nominateClearHillCenters(world,contract,terrain,{isReserved=()=>false,limit=6,spacing=10,stride=2}={}){
  if(!terrain||!contract?.orientations?.includes(0)||!contract.entrances?.length)return null;
- const [w,,d]=contract.dimensions,{top,missing,size,stride:row,startX,startZ}=terrain,owners=new Map();
- // Setback plus the face beside it: stock fill and cut checks read exactly that far for a landmark.
- const margin=(contract.setbacks??1)+1;
- if(typeof world.base.surfaceLandmarkReserved!=='function'||
-   !claimedColumns(world.base,startX-margin,startZ-margin,startX+size+margin,startZ+size+margin,world,owners,undefined,true))return null;
- const inside=(u,v)=>u>=0&&v>=0&&u<size&&v<size,sum=(table,l,t,r,b)=>table[b*row+r]-table[b*row+l]-table[t*row+r]+table[t*row+l];
- // A walk-in is protected, so inside the window only a column without bearing can hold one; every third height finds its three cells.
- const surface=new Set();
- for(let v=-surfaceReach;v<size+surfaceReach;v++)for(let u=-surfaceReach;u<size+surfaceReach;u++){
-  if(inside(u,v)&&!sum(missing,u,v,u+1,v+1))continue;
-  let y=3;while(y<=27&&!world.base.surfaceLandmarkReserved(startX+u,y,startZ+v))y+=3;
-  if(y<=27)for(let b=v-surfaceReach;b<=v+surfaceReach;b++)for(let a=u-surfaceReach;a<=u+surfaceReach;a++)if(inside(a,b))surface.add(b*size+a);
- }
- const marks=new Uint32Array(row*row);
- for(let v=0;v<size;v++)for(let u=0;u<size;u++){const at=(v+1)*row+u+1;marks[at]=marks[at-1]+marks[at-row]-marks[at-row-1]+Number(owners.get(startX+u+','+(startZ+v))==='landmark'||surface.has(v*size+u));}
+ const [w,,d]=contract.dimensions,{top,missing,size,startX,startZ}=terrain;
+ const index=indexHillLandmarks(world,contract,terrain);
+ if(!index)return null;
+ const {margin,inside,sum,marks}=index;
  const groundAt=(x,z)=>{const u=x-startX,v=z-startZ;return !inside(u,v)||isReserved(x,z)||sum(marks,u,v,u+1,v+1)||sum(missing,u,v,u+1,v+1)?null:top[v*size+u];};
  const poses=[],refusals={landmark:0,bearing:0,door:0};
  for(let v=margin;v+d+margin<=size;v+=stride)for(let u=margin;u+w+margin<=size;u+=stride){
@@ -72,4 +62,30 @@ export function nominateClearHillCenters(world,contract,terrain,{isReserved=()=>
  poses.sort((a,b)=>a.ramps-b.ramps||a.work-b.work||a.center[0]-b.center[0]||a.center[2]-b.center[2]);
  const chosen=[];for(const p of poses){if(chosen.length>=limit)break;if(chosen.every(c=>Math.max(Math.abs(c.center[0]-p.center[0]),Math.abs(c.center[2]-p.center[2]))>=spacing))chosen.push(p);}
  return {centers:chosen.map(p=>p.center),poses:poses.length,refusals};
+}
+
+/** District, original voxel and surface landmark columns for one unchanged natural survey. */
+export function indexHillLandmarks(world,contract,terrain){
+ const {missing,size,stride:row,startX,startZ}=terrain,owners=new Map();
+ // Setback plus the face beside it: stock fill and cut checks read exactly that far for a landmark.
+ const margin=(contract.setbacks??1)+1;
+ if(typeof world.base.surfaceLandmarkReserved!=='function'||
+   !claimedColumns(world.base,startX-margin,startZ-margin,startX+size+margin,startZ+size+margin,world,owners,undefined,true))return null;
+ const inside=(u,v)=>u>=0&&v>=0&&u<size&&v<size,sum=(table,l,t,r,b)=>table[b*row+r]-table[b*row+l]-table[t*row+r]+table[t*row+l];
+ // A walk-in is protected, so inside the window only a column without bearing can hold one; every third height finds its three cells.
+ const surface=new Set();
+ for(let v=-surfaceReach;v<size+surfaceReach;v++)for(let u=-surfaceReach;u<size+surfaceReach;u++){
+  if(inside(u,v)&&!sum(missing,u,v,u+1,v+1))continue;
+  let y=3;while(y<=27&&!world.base.surfaceLandmarkReserved(startX+u,y,startZ+v))y+=3;
+  if(y<=27)for(let b=v-surfaceReach;b<=v+surfaceReach;b++)for(let a=u-surfaceReach;a<=u+surfaceReach;a++)if(inside(a,b))surface.add(b*size+a);
+ }
+ // Some Wilds landmarks have authored cells beyond the protected walk-in.
+ // Include the actual generator footprint, including negative chunk coordinates.
+ for(let cz=chunkCoord(startZ);cz<=chunkCoord(startZ+size-1);cz++)
+  for(let cx=chunkCoord(startX);cx<=chunkCoord(startX+size-1);cx++)
+   for(const [x,,z] of world.base.wildsLandmarkCellsInChunk?.(cx,cz)??[])
+    if(inside(x-startX,z-startZ))owners.set(x+','+z,'landmark');
+ const marks=new Uint32Array(row*row);
+ for(let v=0;v<size;v++)for(let u=0;u<size;u++){const at=(v+1)*row+u+1;marks[at]=marks[at-1]+marks[at-row]-marks[at-row-1]+Number(owners.get(startX+u+','+(startZ+v))==='landmark'||surface.has(v*size+u));}
+ return {margin,inside,sum,marks,owners};
 }

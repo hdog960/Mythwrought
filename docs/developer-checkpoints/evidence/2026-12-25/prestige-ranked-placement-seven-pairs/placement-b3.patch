@@ -1,0 +1,800 @@
+diff --git a/src/civilization/ordinary-theater-hill.mjs b/src/civilization/ordinary-theater-hill.mjs
+index 5b4cf8b1..c30b15ff 100644
+--- a/src/civilization/ordinary-theater-hill.mjs
++++ b/src/civilization/ordinary-theater-hill.mjs
+@@ -1,3 +1,4 @@
++import {bankSource} from './bank-source.mjs';
+ import {villageLumberyards} from './original-village-lumberyards.mjs';
+ import {smallForgeCandidates} from './original-blacksmith-workplace.mjs';
+ import {prepareReviewedGeneralStore,generalStoreSources} from './original-general-store.mjs';
+@@ -24,13 +25,13 @@ import {allowsNewAlphaBuilding} from './alpha-building-scope.mjs';
+ import {planSnowTreeClearance} from './prestige-snow-bearing.mjs';
+ import {ENVIRONMENT_GROUND as G} from '../environment-ground.mjs';
+ import {originalModulePlacement} from './original-module-placement-contract.mjs';
+-import {deriveOriginalGatehouseGate} from './original-gatehouse-gate.mjs';
++import {deriveOriginalGatehouseGate} from './original-gatehouse-gate.mjs';
+ import {lookoutSources} from './original-watchtower-lookout.mjs';
+ import {orientFoundationContact} from './settlement-foundation-centers.mjs';
+ import {mountainV8Material} from '../manual-biomes/mountain-v8-materials.mjs';
+ import {BLOCK,BODY_HEIGHT,collides} from '../voxel.mjs';
+ import {isCandidateGeologyMaterial} from '../living-underworld/protected-entrance-envelope.mjs';
+-import {generatedTreeClearanceView,isPrestigeHillTreeContact,planGeneratedTreeClearance} from './prestige-generated-trees.mjs';
++import {generatedTreeClearanceView,isForestCanopyClearanceMaterial,isPrestigeHillTreeContact,planGeneratedTreeClearance} from './prestige-generated-trees.mjs';
+ import {inspectTerrainPreparationCell,inspectPrestigeOrdinaryCaveAdjacentCut,inspectPrestigeOrdinaryCaveFill,inspectTemperateGrove,inspectSettlementVegetation,inspectSnowHillCutCell,inspectSnowHillFillCell} from './terrain-preparation-protection.mjs';
+ import {planPrestigeHillBrush,maxPrestigeBrushEdits} from './prestige-hill-brush.mjs';
+ import {prestigeBearingGapView} from './prestige-bearing-gap.mjs';
+@@ -50,7 +51,7 @@ export const supportsOrdinaryInstitutionHillBiome=biome=>['desert','enchanted-fo
+ // Exact Alpha large institutions and the authenticated Desert Town school are allowed; no City or unrelated source.
+ export function supportsOrdinaryInstitutionHillSite(site,contract){
+  if(exactHearthHillPolicies().some(p=>p.placementContractSha256&&p.canonicalId===contract?.canonicalId&&p.sourceVersion===contract?.sourceVersion&&(p.settlement??'village')===site?.classification&&p.canonicalId.split(':')[2]===site.biome))return true;
+- if(site?.classification==='village')return true;
++ if(site?.classification==='village')return true;
+  if(site?.classification==='town'&&lookoutSources.some(s=>s.canonicalId===contract?.canonicalId&&s.sourceVersion===contract?.sourceVersion&&s.biome===site.biome&&s.settlement==='town'))return allowsNewAlphaBuilding(contract);
+  if(site?.classification==='town'&&villageLumberyards.some(r=>r.classification==='town'&&r.canonicalId===contract?.canonicalId&&r.sourceVersion===contract?.sourceVersion&&r.biome===site.biome))return allowsNewAlphaBuilding(contract);
+  return site?.classification==='town'&&Boolean(contract)&&allowsNewAlphaBuilding(contract)&&(/^r4:(?:civic-hall|schoolhouse|library|healers-house):[^:]+:large:\d+$/.test(contract?.canonicalId??'')||(site.biome==='desert'&&contract?.canonicalId==='r4:schoolhouse:desert:medium:02'&&contract?.sourceVersion==='12bb9525eff083b537f219cbc92bcce9f1a4dbdc4203da03c5e49ef0b63832a5'));
+@@ -144,7 +145,11 @@ function derive(world,input){
+  const treeView=generatedTreeClearanceView(world,trees.cells);
+  const excavation=input.institution?planInstitutionHillCuts(treeView,{x,y,z,width,depth,height:h,reservedAt,current,groveProofs:trees.proofs??[],biome:site.biome}):{ok:true,cuts:[]};
+  if(!excavation.ok)return excavation;
+- const view=generatedTreeClearanceView(treeView,excavation.cuts),cleared=new Map(trees.cells.map(e=>[key(e.at),e.material]));
++ // Both operations are proved independently against the original draft.
++ // Project the disjoint removals together, retaining tree provenance for
++ // additive support. Excavated ground is never an authorized fill target.
++ const view=excavation.cuts.length?generatedTreeClearanceView(world,[...trees.cells,...excavation.cuts]):treeView;
++ const cleared=new Map(trees.cells.map(e=>[key(e.at),e.material]));
+  const brush=planPrestigeHillBrush({scope:{...scope,beforeSha256},biome:site.biome,footprint:{min:[x,z],max:[x+width,z+depth]},
+    padY:y-1,clearHeight:h,current,
+    readCell(a,b,c){const id=view.get(a,b,c);return {id,kind:id===76||view.getPack2State(a,b,c)?.id===76?'water':
+@@ -163,7 +168,7 @@ function derive(world,input){
+    brush.edits.push(...grade.rows);raised=grade.view;merchantGrade={courses:grade.courses,addedRows:grade.rows.length};
+  }
+  if(input.institution&&input.autoExteriorRamp&&!input.merchant){
+-   const grade=planAutomaticInstitutionExteriorRamp(world,raised,site,{pose,contract,reservedAt,current,existingFills:brush.edits});
++   const grade=gradeDownhillApproach(world,raised,site,{pose,contract,reservedAt,current,existingFills:brush.edits},treeView);
+    if(grade.ok&&grade.rows.length&&brush.edits.length+excavation.cuts.length+trees.cells.length+grade.rows.length<=maxPrestigeBrushEdits){
+      brush.edits.push(...grade.rows);raised=grade.view;institutionGrade={courses:grade.courses,addedRows:grade.rows.length};
+    }
+@@ -244,17 +249,24 @@ export function readOrdinaryInstitutionHillTreeProbe(world,biome,contract,pose,x
+ // one actual tree contact per contiguous run inside the same authored envelope.
+ // Whole-tree provenance, district protection, overlap and budget still govern.
+ export function readOrdinaryInstitutionHillTreeProbes(world,biome,contract,pose,x,z){
+- const first=readOrdinaryInstitutionHillTreeProbe(world,biome,contract,pose,x,z);
+- if(biome!=='enchanted-forest')return first?[first]:[];
++ if(biome!=='enchanted-forest'){
++   const first=readOrdinaryInstitutionHillTreeProbe(world,biome,contract,pose,x,z);
++   return first?[first]:[];
++ }
+  const hi=ordinaryInstitutionHillProbeCeiling(contract,pose,x,z);
+  if(hi===null)return [];
+- const floor=Math.max(0,pose.origin[1]-1),out=[];let previousTree=false;
+- for(let y=hi;y>=floor;y--){
+-  const isTree=isOrdinaryInstitutionHillTreeContact(world,biome,x,y,z);
+-  if(isTree&&!previousTree)out.push([x,y,z]);
+-  previousTree=isTree;
++ // The additive platform can meet another tree below its top. Read the
++ // exposed column down through the support band too. A non-tree cap ends
++ // this search, so a hidden cell cannot nominate an unrelated clearance.
++ const low=Math.max(0,pose.origin[1]-11),out=[];
++ let previousTree=false;
++ for(let y=hi;y>=low;y--){
++   const id=world.get(x,y,z);
++   if(id===BLOCK.AIR){previousTree=false;continue;}
++   if(!isForestCanopyClearanceMaterial(id,world,x,y,z))break;
++   if(!previousTree)out.push([x,y,z]);
++   previousTree=true;
+  }
+- if(first&&!out.some(at=>key(at)===key(first)))out.push(first);
+  return out;
+ }
+ 
+@@ -296,9 +308,21 @@ export async function authorizeOrdinaryInstitutionHill(site,blueprint,contract){
+  const serialized=js(blueprint), expectedContract=js(contract);
+  try{
+   const source=JSON.parse(serialized), exactStable=exactHearthHillPolicies().find(p=>p.placementContractSha256&&p.canonicalId===contract.canonicalId&&p.sourceVersion===contract.sourceVersion&&(p.settlement??'village')===site.classification&&p.canonicalId.split(':')[2]===site.biome);
++  // The trade receiver already authenticates the paired bank doors. Only the
++  // matching Village, physical contract and original payload can issue a hill.
++  const bank=bankSource(contract);
++  if(bank){
++    if(site.classification!=='village'||site.biome!=='mountain'||bank.biome!==site.biome||
++       source.category!=='bank'||source.id!==bank.canonicalId||!allowsNewAlphaBuilding(contract))return null;
++    const digest=async text=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text))),
++      b=>b.toString(16).padStart(2,'0')).join('');
++    if(await digest(serialized)!==bank.sourceVersion||await digest(expectedContract)!==bank.placementSha256||
++       serialized!==js(blueprint)||expectedContract!==js(contract))return null;
++    return {source:serialized,contract:expectedContract};
++  }
+   if(exactStable){const digest=async s=>[...new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');return source.id===contract.canonicalId&&['stable','inn','farm-barn','butcher','bathhouse'].includes(source.category)&&source.category===exactStable.canonicalId.split(':')[1]&&allowsNewAlphaBuilding(contract)&&await digest(serialized)===contract.sourceVersion&&await digest(expectedContract)===exactStable.placementContractSha256&&serialized===js(blueprint)&&expectedContract===js(contract)?{source:serialized,contract:expectedContract}:null;}
+   const gate=deriveOriginalGatehouseGate(source,contract.sourceVersion);
+-  const lookout=lookoutSources.find(s=>s.canonicalId===source.id&&s.sourceVersion===contract.sourceVersion&&s.biome===site.biome&&s.settlement===site.classification);
++  const lookout=lookoutSources.find(s=>s.canonicalId===source.id&&s.sourceVersion===contract.sourceVersion&&s.biome===site.biome&&s.settlement===site.classification);
+   const craft=allowsNewAlphaBuilding(contract)&&[...villageLumberyards,...smallForgeCandidates.filter(r=>r.classification==='village')].some(r=>r.classification===site.classification&&r.canonicalId===source.id&&r.sourceVersion===contract.sourceVersion&&r.biome===site.biome);
+   const original=gate||lookout||craft?originalModulePlacement(source,contract.sourceVersion,site.biome):originalInstitutionPlacement(source,contract.sourceVersion).placement;
+   if(Object.keys(original).some(k=>k!=='orientations'&&js(original[k])!==js(contract[k]))||
+@@ -327,13 +351,16 @@ export function rederiveOrdinaryInstitutionHill(proof,world,{blueprint,...expect
+ }
+ // Read-only road grades are literal coordinates on one exterior ray. Nothing
+ // here installs road or issues a paving token.
+-export function planInstitutionExteriorGrade(world,view,site,{course,facing,reservedAt,current,existingFills=[]}){
++export function planInstitutionExteriorGrade(world,view,site,options){
++ return gradeInstitutionTreads(world,view,site,options,world);
++}
++function gradeInstitutionTreads(world,view,site,{course,facing,reservedAt,current,existingFills=[]},cleared){
+  const delta={north:[0,-1],east:[1,0],south:[0,1],west:[-1,0]}[facing];
+  if(!delta||!supportsOrdinaryInstitutionHillBiome(site?.biome)||!Array.isArray(course)||course.length<3||course.length>9||
+     typeof reservedAt!=='function'||typeof current!=='function'||course.some(p=>!Array.isArray(p)||p.length!==3||!p.every(Number.isSafeInteger)))
+    return fail('invalid-institution-exterior-grade');
+  const owned=new Map(existingFills.map(r=>[key(r.at),r]));
+- const rows=[],wet=new Map(),[surface,subsoil]=({mountain:[402,400],snow:[272,278],temperate:[1,3],'enchanted-forest':[405,403]})[site.biome];
++ const rows=[],wet=new Map(),[surface,subsoil]=({desert:[257,258],mountain:[402,400],snow:[272,278],temperate:[1,3],'enchanted-forest':[405,403]})[site.biome];
+  for(let i=1;i<course.length;i++){
+    const [x,feet,z]=course[i],prior=course[i-1],at=[x,feet-1,z];
+    if(!current()||x-prior[0]!==delta[0]||z-prior[2]!==delta[1]||Math.abs(feet-prior[1])>1||reservedAt(...at)!==false)
+@@ -356,10 +383,12 @@ export function planInstitutionExteriorGrade(world,view,site,{course,facing,rese
+        return fail('missing-natural-institution-outlet',at);
+      continue;
+    }
+-   if(world.get(...at)!==BLOCK.AIR)return fail('institution-road-would-overwrite',at);
++   // A verified whole-tree removal can expose an intermediate tread.
++   // Water, natural supports and the final outlet always use the raw world.
++   if(cleared.get(...at)!==BLOCK.AIR)return fail('institution-road-would-overwrite',at);
+    let ground;
+    for(let y=feet-2;y>=feet-11;y--){
+-     const id=world.get(x,y,z);
++     const id=cleared.get(x,y,z);
+      if(id===BLOCK.AIR)continue;
+      const below=world.get(x,y-1,z),solid=id=>isCandidateGeologyMaterial(id)||site.biome==='mountain'&&mountainV8Material(id)?.terrain===true;
+      if(!solid(id)||!solid(below)||reservedAt(x,y,z)!==false||settlementCellProtected(world,x,y,z)||
+@@ -375,8 +404,8 @@ export function planInstitutionExteriorGrade(world,view,site,{course,facing,rese
+        if(existing?.prior===BLOCK.AIR&&[surface,subsoil].includes(existing.state.id)&&view.get(...at)===existing.state.id)continue;
+        return fail('institution-road-foreign-projection',at);
+      }
+-     const standard=site.biome==='snow'?inspectSnowHillFillCell(world,at,{reservedAt}):inspectTerrainPreparationCell(world,at,'fill',{reservedAt});
+-     const check=standard.ok?standard:inspectPrestigeOrdinaryCaveFill(world,at,{reservedAt});
++     const standard=site.biome==='snow'?inspectSnowHillFillCell(cleared,at,{reservedAt}):inspectTerrainPreparationCell(cleared,at,'fill',{reservedAt});
++     const check=standard.ok?standard:inspectPrestigeOrdinaryCaveFill(cleared,at,{reservedAt});
+      if(!check.ok)return fail(check.reason,check.at??at);
+      rows.push({at,prior:BLOCK.AIR,state:{id:y===feet-1?surface:subsoil,rotation:0}});
+    }
+@@ -453,8 +482,11 @@ function planMerchantExteriorRamps(world,view,site,{pose,contract,reservedAt,cur
+ 
+ /** Source-authenticated ordinary hill fallback: extend only a failed downhill
+  * approach to an actual natural landing. No terrain mutation or broad waiver. */
+-export function planAutomaticInstitutionExteriorRamp(world,view,site,{pose,contract,reservedAt,current,existingFills=[]}){
+- if(pose.turns!==0)return fail('institution-auto-grade-unsupported-turn');
++export function planAutomaticInstitutionExteriorRamp(world,view,site,options){
++ return gradeDownhillApproach(world,view,site,options,world);
++}
++function gradeDownhillApproach(world,view,site,{pose,contract,reservedAt,current,existingFills=[]},cleared){
++ if(!contract?.orientations?.includes(pose?.turns))return fail('institution-auto-grade-unsupported-turn');
+  let projected=view;const all=[],courses=[];
+  const failures=[],approaches=inspectExactTradePlotApproaches(projected,site,contract,pose,{isReserved:()=>false,onApproachRefusal:r=>failures.push(r)});
+  if(!approaches)return fail('institution-auto-grade-no-exact-approaches');
+@@ -473,7 +505,7 @@ export function planAutomaticInstitutionExteriorRamp(world,view,site,{pose,contr
+    const heights=merchantGradeProfile(cols);
+    if(!heights||heights.slice(1,-1).some((h,j)=>h===cols[j+1].feet))continue;
+    const course=cols.map((c,j)=>[c.at[0],heights[j],c.at[2]]);
+-   const grade=planInstitutionExteriorGrade(world,projected,site,{course,facing:failure.anchor.facing,reservedAt,current,existingFills:[...existingFills,...all]});
++   const grade=gradeInstitutionTreads(world,projected,site,{course,facing:failure.anchor.facing,reservedAt,current,existingFills:[...existingFills,...all]},cleared);
+    if(grade.ok){chosen={...grade,course};break;}
+   }
+   if(!chosen)return fail('institution-auto-grade-no-natural-landing',failure.at);
+diff --git a/src/civilization/prestige-generated-trees.mjs b/src/civilization/prestige-generated-trees.mjs
+index e09d3f56..532d7a87 100644
+--- a/src/civilization/prestige-generated-trees.mjs
++++ b/src/civilization/prestige-generated-trees.mjs
+@@ -94,7 +94,25 @@ function treesNear(source, x, z, cache) {
+ }
+ const treeKey = tree => tree.owner + ':' + tree.site.join(',');
+ 
+-const claims = (tree, [x, y, z]) => tree.cells.filter(([a, b, c]) => a === x && b === y && c === z);
++// One index per proof, including its overlap walk. A full Wilds crown can
++// contain hundreds of cells. Scanning every nearby crown for every voxel
++// made a whole-tree proof quadratic. Index only the rows, never permission.
++function treeClaimReader() {
++  const indexes = new WeakMap();
++  return (tree, at) => {
++    let byCell = indexes.get(tree);
++    if (!byCell) {
++      byCell = new Map();
++      for (const row of tree.cells) {
++        const key = worldKey(...row);
++        if (!byCell.has(key)) byCell.set(key, []);
++        byCell.get(key).push(row);
++      }
++      indexes.set(tree, byCell);
++    }
++    return byCell.get(worldKey(...at)) ?? [];
++  };
++}
+ 
+ // Stock v120 suppresses whole legacy tree ownership in strong climates.
+ // Only the original seeded district tree may be masked; named landmarks and
+@@ -107,11 +125,17 @@ export function isSuppressedForestGrove(base,district,tree) {
+     tree.blockCount===tree.cells.length && tree.cells.every(row=>row[3]===BLOCK.WOOD||row[3]===BLOCK.LEAVES) &&
+     !keepLegacyGroveTree(base.seed,tree);
+ }
+-function districtClaims(base, [x, y, z]) {
++function districtClaims(base, [x, y, z], index) {
+   const district = base.liveDistrictAt(x, z);
+   if (!district) return false;
+-  const plans = [...(Array.isArray(district.trees) ? district.trees.filter(tree=>!isSuppressedForestGrove(base,district,tree)) : []), ...districtPlans.map(name => district[name]).filter(Boolean)];
+-  return plans.some(plan => !Array.isArray(plan.cells) || plan.cells.some(([a, b, c]) => a === x && b === y && c === z));
++  if (!index.has(district)) {
++    if (!Array.isArray(district.trees)) return true;
++    const plans = [...district.trees.filter(tree => !isSuppressedForestGrove(base,district,tree)),
++      ...districtPlans.map(name => district[name]).filter(Boolean)];
++    if (plans.some(plan => !Array.isArray(plan.cells))) return true;
++    index.set(district, new Set(plans.flatMap(plan => plan.cells.map(row => worldKey(...row)))));
++  }
++  return index.get(district).has(worldKey(x,y,z));
+ }
+ 
+ /** Plan the whole-tree clearance for the probe cells of one parcel. Read-only. */
+@@ -124,7 +148,7 @@ export function planGeneratedTreeClearance(world, { probes, reservedAt, maxTrees
+   if (!blocking.length) return { ok: true, trees: [], cells: [] };
+   const source = readers(world,biome);
+   if (!source) return refuse('unverified-tree-generator', blocking[0]);
+-  const cache = new Map(), chosen = new Map();
++  const cache = new Map(), chosen = new Map(), claims = treeClaimReader();
+   for (const at of blocking) {
+     const owners = treesNear(source, at[0], at[2], cache).filter(tree => claims(tree, at).length);
+     // Never launder: a tree material that no generated tree claims is not ordinary.
+@@ -159,9 +183,10 @@ export function planGeneratedTreeClearance(world, { probes, reservedAt, maxTrees
+       if(ownersByCell.size>maxCells)return refuse('tree-clearance-budget');
+     }
+   }
++  const districtIndex = new WeakMap();
+   if(source.mountain)for(const tree of chosen.values()){
+     const root=tree.origin;
+-    if(reservedAt(...root)!==false||districtClaims(source.base,root)||settlementCellProtected(world,...root)||
++    if(reservedAt(...root)!==false||districtClaims(source.base,root,districtIndex)||settlementCellProtected(world,...root)||
+        source.base.edits.has(worldKey(...root))||world.getPack2State?.(...root)||
+        !readSettlementPlotBearing(generatedTreeClearanceView(world,tree.cells.map(([x,y,z])=>({at:[x,y,z]}))),root[0],root[2],'mountain'))
+       return refuse('protected-or-unverified-mountain-root',root);
+@@ -173,7 +198,7 @@ export function planGeneratedTreeClearance(world, { probes, reservedAt, maxTrees
+       const at=[x,y,z],root=world.get(...at);
+       if(root===BLOCK.AIR||root===76||source.base.naturalAndLandmarkBlock(...at)!==root||
+         reservedAt(...at)!==false||source.base.edits.has(worldKey(...at))||world.edits?.has(worldKey(...at))||
+-        world.getPack2State?.(...at)||districtClaims(source.base,at)||settlementCellProtected(world,...at))
++        world.getPack2State?.(...at)||districtClaims(source.base,at,districtIndex)||settlementCellProtected(world,...at))
+         return refuse('protected-or-unverified-decorative-canopy-root',at);
+     }
+   }
+@@ -184,7 +209,7 @@ export function planGeneratedTreeClearance(world, { probes, reservedAt, maxTrees
+     if(source.base.edits.has(key)||world.edits instanceof Map&&world.edits!==source.base.edits&&world.edits.has(key))return refuse('edited-generated-tree',at);
+     if(world.getPack2State?.(...at))return refuse('pack2-generated-tree',at);
+     if(settlementCellProtected(world,...at))return refuse('protected-generated-tree',at);
+-    if(districtClaims(source.base,at))return refuse('district-feature-tree',at);
++    if(districtClaims(source.base,at,districtIndex))return refuse('district-feature-tree',at);
+     const material=world.get(...at);
+     const amethystClaims=cellClaims.filter(c=>amethystCrown(c.tree));
+     if(amethystClaims.length&&(source.base.generationProfile?.generator!=='mythwrought-world-ascension-v120'||
+diff --git a/src/civilization/prestige-hill-brush.mjs b/src/civilization/prestige-hill-brush.mjs
+index 9771c620..9259c919 100644
+--- a/src/civilization/prestige-hill-brush.mjs
++++ b/src/civilization/prestige-hill-brush.mjs
+@@ -33,8 +33,12 @@ export function planPrestigeHillBrush({scope,biome,footprint,padY,clearHeight,sh
+   if(shoulderKeys.size!==shoulders.length||shoulders.some(([x,z])=>dis(x,z,lo,hi)!==1||
+     !(x>=lo[0]&&x<hi[0]||z>=lo[1]&&z<hi[1])))return fail('invalid-shoulder');
+   const cells=new Map(),columns=[],edits=[],bankToe=[],waters=new Map(),clipped=new Set();
++  // The complete read envelope includes the irregular skirt and two water rings.
++  // Index within it, keeping the same per-cell observations for every later read.
++  const edge=palette.reach+2, stride=w+2+2*edge, levels=clearHeight+11;
++  const columnKey=(x,z)=>(z-lo[1]+edge)*stride+x-lo[0]+edge;
+   const read=(x,y,z)=>{
+-    const k=[x,y,z].join(',');
++    const k=columnKey(x,z)*levels+y-(padY-10);
+     if(!cells.has(k)){
+       const r=readCell(x,y,z);
+       if(!r||!['solid','empty','local-cave','water','protected'].includes(r.kind)||!integer(r.id)||r.id<0||
+@@ -48,7 +52,7 @@ export function planPrestigeHillBrush({scope,biome,footprint,padY,clearHeight,sh
+   function waterNear(x,z){
+     let near=Infinity;
+     for(let dx=-2;dx<=2;dx++)for(let dz=-2;dz<=2;dz++){
+-      const u=x+dx,v=z+dz,k=string(u,v);
++      const u=x+dx,v=z+dz,k=columnKey(u,v);
+       if(!waters.has(k)){
+         let found=false;
+         for(let y=low;y<=padY+clearHeight;y++)if(read(u,y,v).kind==='water')found=true;
+diff --git a/src/civilization/prestige-snow-bearing.mjs b/src/civilization/prestige-snow-bearing.mjs
+index c2831696..0c810102 100644
+--- a/src/civilization/prestige-snow-bearing.mjs
++++ b/src/civilization/prestige-snow-bearing.mjs
+@@ -60,10 +60,13 @@ export function inspectPrestigeSnowBearing(world,site,x,z,{reservedAt,cutAt,city
+ export function planSnowTreeClearance(world,site,{probes,reservedAt,maxTrees=Math.min(500,Math.max(50,probes?.length??0)),maxCells=40960,cityService=false}={}){
+  if(!Array.isArray(probes)||!probes.length||typeof reservedAt!=='function'||probes.some(p=>!Array.isArray(p)||p.length!==3||!p.every(Number.isSafeInteger)))return {ok:false,reason:'invalid-snow-tree-contacts'};
+  const groups=new Map(),cells=new Map();
++ // Read the accumulated, positively attributed cells. This view lives only
++ // for this proof and reflects later groups without copying every canopy.
++ const cleared=generatedTreeClearanceView(world,(x,y,z)=>cells.has(worldKey(x,y,z)));
+  for(const at of probes){
+   const key=worldKey(...at);if(cells.has(key)){
+    // Shared canopy clearance is not proof that this column's lower detail is gone.
+-   const bearing=readSettlementPlotBearing(generatedTreeClearanceView(world,[...cells.values()]),at[0],at[2],'snow');
++   const bearing=readSettlementPlotBearing(cleared,at[0],at[2],'snow');
+    if(bearing&&!bearing.water)continue;
+   }
+   let result=inspectPrestigeSnowBearing(world,site,at[0],at[2],{reservedAt,cityService});
+diff --git a/src/civilization/settlement-materializer.mjs b/src/civilization/settlement-materializer.mjs
+index c6023cd2..2a39fcf0 100644
+--- a/src/civilization/settlement-materializer.mjs
++++ b/src/civilization/settlement-materializer.mjs
+@@ -584,8 +584,9 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
+       positioned.push(house);
+     } else {
+       const orient = tradePlacementTransform(blueprint, plan);
+-      // The hill proof itself binds the exact registered butcher source and contract before any terrain is read.
+-      if (ordinaryInstitutionHill && blueprint.category === 'butcher') institutionHillBlueprint = blueprint;
++      // The hill proof itself binds the exact registered trade source and contract before any terrain is read.
++      if (ordinaryInstitutionHill && (blueprint.category === 'butcher' ||
++          blueprint.category === 'bank' && site.biome === 'mountain' && bankSource(plan))) institutionHillBlueprint = blueprint;
+       positioned.push({ blueprint, plan, approaches, orient, candidate: planned });
+     }
+   }
+diff --git a/src/civilization/village-plot.mjs b/src/civilization/village-plot.mjs
+index 1efd394d..1e2bda23 100644
+--- a/src/civilization/village-plot.mjs
++++ b/src/civilization/village-plot.mjs
+@@ -1,3 +1,4 @@
++import { orientFoundationContact } from './settlement-foundation-centers.mjs';
+ import { bankApproachLength } from './bank-source.mjs';
+ import {reviewedGeneralStoreApproachLength} from './original-general-store.mjs';
+ import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
+@@ -531,11 +532,20 @@ function prepareHearthPlacement(getWorld, site, contract, planBuildingPlacement,
+   return initial.ok ? Object.freeze({ ok: true, recheck, checkRevision }) : initial;
+ }
+ 
+-/** Read-only exact turn-zero trade approach trace, using the same stock planner
+- * closure as placement. It grants neither a prospective pose nor paving. */
++// Inspect only a turn already allowed by the placement contract. The stock
++// planner remains responsible for collision, rise, grading and road length.
+ export function inspectExactTradePlotApproaches(world,site,contract,pose,{isReserved=()=>false,onApproachRefusal}={}){
+- if(!Array.isArray(pose?.origin)||pose.origin.length!==3||!pose.origin.every(Number.isSafeInteger)||pose.turns!==0||!contract?.orientations?.includes(0)||!Array.isArray(contract.entrances))return null;
+- const [x,y,z]=pose.origin,[w,,d]=contract.dimensions,s=contract.setbacks,inPlot=(a,b)=>a>=x-s&&a<x+w+s&&b>=z-s&&b<z+d+s;let inspect;
++ const turns=pose?.turns, facings=Object.keys(directions);
++ if(!Array.isArray(pose?.origin)||pose.origin.length!==3||!pose.origin.every(Number.isSafeInteger)||
++    !Number.isInteger(turns)||turns<0||turns>3||!contract?.orientations?.includes(turns)||
++    !Array.isArray(contract.entrances)||contract.entrances.some(q=>!facings.includes(q.facing)))return null;
++ const [x,y,z]=pose.origin,[w,,d]=contract.dimensions,[width,depth]=orientedFootprint(contract,turns),s=contract.setbacks;
++ const inPlot=(a,b)=>a>=x-s&&a<x+width+s&&b>=z-s&&b<z+depth+s;
++ let inspect;
+  createPlotPlanner(world,site,contract,()=>{throw Error('No placement in approach diagnostic');},'village',{isReserved,tradeApproach:true,onApproachRefusal,inspectApproachClosure:fn=>{inspect=fn;}});
+- return contract.entrances.map(({at,facing})=>{const anchor={at:at.map((v,i)=>v+pose.origin[i]),facing};return {anchor,...inspect(anchor,inPlot,y)};});
++ return contract.entrances.map(({at:[u,h,v],facing})=>{
++   const [a,b]=orientFoundationContact(u,v,w,d,turns);
++   const anchor={at:[x+a,y+h,z+b],facing:facings[(facings.indexOf(facing)+turns)%4]};
++   return {anchor,...inspect(anchor,inPlot,y)};
++ });
+ }
+diff --git a/src/manual-biomes/profile-world.mjs b/src/manual-biomes/profile-world.mjs
+index 1ca1cf63..36132850 100644
+--- a/src/manual-biomes/profile-world.mjs
++++ b/src/manual-biomes/profile-world.mjs
+@@ -1381,6 +1381,11 @@ export class FourRegionWorld extends VoxelWorld{
+   get celestialFrontierArchipelago(){return this.#upperSource?.archipelago;}
+   get celestialFrontierDungeon(){return this.#upperSource?.dungeon??null;}
+   get celestialFrontierStructure(){return this.#upperSource?.structure;}
++  /** Read-only exclusion for scouting. Surface approach reservations remain independent. */
++  wildsLandmarkCellsInChunk(cx,cz){
++    return [...(this.#wildsLandmarks?.cellsInChunk(cx,cz)??[]),
++      ...(this.#wildsUncommonLandmarks?.cellsInChunk(cx,cz)??[])];
++  }
+   /** Read-only: admitted Wilds canopy sites whose envelope reaches this column (generated-tree provenance). */
+   wildsCanopySitesNear(x,z){return this.#wildsCanopies?.sitesNear(x,z)??null;}
+   /** Read-only: the Wilds canopy row at this cell, before any higher-precedence landmark. */
+diff --git a/src/world-ascension/wilds-landmarks.mjs b/src/world-ascension/wilds-landmarks.mjs
+index 7b9de8ed..af3e4ca4 100644
+--- a/src/world-ascension/wilds-landmarks.mjs
++++ b/src/world-ascension/wilds-landmarks.mjs
+@@ -99,6 +99,12 @@ export function createAscensionWildsLandmarks(world, readNatural, {
+   }
+ 
+   return Object.freeze({
++    // The walk-in reservations alone do not include the landmark's own bark
++    // and crystal. Return copies of the admitted cells, never the cached map.
++    cellsInChunk(cx, cz) {
++      const rows = chunk(cx, cz)?.rows;
++      return rows ? Array.from(rows.keys(), k => k.split(',').map(Number)) : [];
++    },
+     get(x, y, z) {
+       if (y < 1 || y > 25 || ![x, y, z].every(Number.isSafeInteger)) return undefined;
+       return chunk(Math.floor(x / 16), Math.floor(z / 16))?.rows.get(key(x, y, z));
+diff --git a/tests/civ-rank-ordinary-hill-parcels.test.mjs b/tests/civ-rank-ordinary-hill-parcels.test.mjs
+new file mode 100644
+index 00000000..da3d73f9
+--- /dev/null
++++ b/tests/civ-rank-ordinary-hill-parcels.test.mjs
+@@ -0,0 +1,69 @@
++import assert from 'node:assert/strict';
++import test from 'node:test';
++import {chunkCoord} from '../src/voxel.mjs';
++import {settlementBiomeAt} from '../src/civilization/site-discovery.mjs';
++import {rankOrdinaryHillParcels} from '../tools/civilization/rank-ordinary-hill-parcels.mjs';
++
++const seed=1417612859, x=-4292, z=-2677;
++const site={biome:settlementBiomeAt(x,z,seed)};
++const square={dimensions:[8,13,8],setbacks:1,orientations:[0],
++  entrances:[{at:[4,1,0],facing:'north',road:true}]};
++
++// Immutable synthetic bearing survey, using real biome and negative chunk coordinates.
++function rank({contract=square,missingAt=()=>false,topAt=()=>8,wet=false,
++  wilds=[],district={trees:[]},reserved=(u,v)=>u< -6||u>5||v>5||v< -13&&u!==0,current}={}) {
++  const size=41,stride=size+1,startX=x-20,startZ=z-20;
++  const top=new Int16Array(size*size), missing=new Uint32Array(stride*stride);
++  for(let v=0;v<size;v++)for(let u=0;u<size;u++){
++    const i=(v+1)*stride+u+1;
++    missing[i]=missing[i-1]+missing[i-stride]-missing[i-stride-1]+Number(missingAt(u-20,v-20));
++    top[v*size+u]=topAt(u-20,v-20);
++  }
++  const world={seed,base:{liveDistrictAt:()=>district,surfaceLandmarkReserved:()=>false,
++    wildsLandmarkCellsInChunk:(cx,cz)=>wilds.filter(([a,,b])=>cx===chunkCoord(a)&&cz===chunkCoord(b))},
++    get:(_a,y,_b)=>y===8&&wet?76:0};
++  const terrain={size,stride,startX,startZ,top,missing};
++  return rankOrdinaryHillParcels(world,site,contract,terrain,{isReserved:(a,b)=>reserved(a-x,b-z),current});
++}
++
++test('a narrow parcel accepts only the rotated footprint and its turned road',()=>{
++  const contract={...square,dimensions:[8,13,18],orientations:[0,1]};
++  const reserved=(u,v)=>u< -11||u>16||v< -6||v>5;
++  const {poses}=rank({contract,reserved});
++  assert(poses.length>0);
++  assert(poses.every(p=>p.turns===1));
++  assert.equal(new Set(poses.map(p=>p.center.join(','))).size,poses.length);
++  assert.deepEqual(rank({contract:{...contract,orientations:[0]},reserved}).poses,[]);
++  assert.deepEqual(rank({contract,reserved:(u,v)=>reserved(u,v)||u===12}).poses,[]);
++});
++
++test('a confirmed landmark, an interior reservation and missing owner coverage never earn a nomination',()=>{
++  const reserved=(u,v)=>u< -6||u>5||v< -6&&u!==0||v>5;
++  assert.deepEqual(rank({reserved}).poses.map(p=>p.center),[[x,9,z]]);
++  assert.deepEqual(rank({reserved,district:{trees:[],court:{cells:[[x,8,z]]}}}).poses,[]);
++  assert.deepEqual(rank({reserved,wilds:[[x+2,10,z]]}).poses,[]);
++  assert.deepEqual(rank({reserved:(u,v)=>reserved(u,v)||u===3&&v===2}).poses,[]);
++  assert.equal(rank({district:{}}),null);
++  assert.equal(rank({current:()=>false}),null);
++});
++
++test('bounded uncertainty, water and five-cut ten-fill envelope survive nomination',()=>{
++  const reserved=(u,v)=>u< -6||u>5||v< -6&&u!==0||v>5;
++  const fifth=(u,v)=>u<=-4&&v>=-5&&v<5;
++  assert.equal(rank({reserved,missingAt:fifth}).poses.length,1);
++  assert.equal(rank({reserved,missingAt:(u,v)=>fifth(u,v)||u===3&&v===3}).poses.length,0);
++  assert.equal(rank({reserved,missingAt:fifth,wet:true}).poses.length,0);
++  assert.equal(rank({reserved,topAt:(u,v)=>u===3&&v===2?19:3}).poses.length,0);
++  assert.equal(rank({reserved,topAt:(u,v)=>u===3&&v===2?19:4}).poses.length,1);
++});
++
++test('a ridge raising the stock base must not crowd out a walkable lane',()=>{
++  // Most columns are flat. A single high point near the first door
++  // forces that pad up four blocks even though the mean rounds to 8.
++  const reserved=(u,v)=>v>5||v< -6&&u!==-10&&u!==10||
++    (u< -16||u> -5)&&(u<4||u>15);
++  const {poses}=rank({reserved,topAt:(u,v)=>u===-11&&v===1?17:u>0&&v===3?9:8});
++  assert.equal(poses.length,2);
++  assert.equal(poses[0].center[0],x+10);
++  assert(poses[0].road<poses[1].road);
++});
+diff --git a/tools/civilization/audit-original-city-service-terrain.mjs b/tools/civilization/audit-original-city-service-terrain.mjs
+index 7d3bb8c8..d5f31b79 100644
+--- a/tools/civilization/audit-original-city-service-terrain.mjs
++++ b/tools/civilization/audit-original-city-service-terrain.mjs
+@@ -1,4 +1,5 @@
+ import { bankClerkSources, inspectBankClerk } from '../../src/civilization/original-bank.mjs';
++import {createHillRefusalIndex,rankOrdinaryHillParcels} from './rank-ordinary-hill-parcels.mjs';
+ import {lookoutSources} from '../../src/civilization/original-watchtower-lookout.mjs';
+ import {chooseInstitutionHillBase} from '../../src/civilization/institution-hill-base-pick.mjs';
+ import {inspectRegisteredSchool} from "../../src/civilization/ordinary-registered-school.mjs";
+@@ -848,22 +849,31 @@ for (const canonicalId of ids) {
+   const exactInnHill=Boolean(scopedService?.reception&&inn?.placementContractSha256&&blueprint.category==='inn'&&supportsOrdinaryInstitutionHillSite(site,contract));
+   const exactGrainHill=Boolean(scopedService?.workday?.nativeBinding?.occupation==='barn-worker'&&blueprint.category==='farm-barn'&&supportsOrdinaryInstitutionHillSite(site,contract));
+   const exactBathHill=Boolean(scopedService?.workday?.nativeBinding?.occupation==='bath-attendant'&&blueprint.category==='bathhouse'&&supportsOrdinaryInstitutionHillSite(site,contract));
++  const exactBankHill=Boolean(bank&&bank.biome===site.biome&&site.biome==='mountain'&&site.classification==='village');
+   const exactButcherHill=Boolean(butcherSource&&supportsOrdinaryInstitutionHillSite(site,contract));
+-  if (!promising.length && ((institutionProbe && institution)||exactStableHill||exactInnHill||exactGrainHill||exactBathHill||exactButcherHill||exactTownLookout||exactVillageCraft||exactVillageGatehouse||(villageGeneralStoreProbe && generalSource?.biome==="temperate")) && !fixedPose && !retainedWorld &&
++  if (!promising.length && ((institutionProbe && institution)||exactStableHill||exactInnHill||exactGrainHill||exactBathHill||exactButcherHill||exactBankHill||exactTownLookout||exactVillageCraft||exactVillageGatehouse||(villageGeneralStoreProbe && generalSource?.biome==="temperate")) && !fixedPose && !retainedWorld &&
+       generator === 'mythwrought-world-ascension-v120' && supportsOrdinaryInstitutionHillBiome(site.biome)) {
+     if(!world.pack3Runtime)mountSettlementConstruction(world,storage,{allowCompactPack1:true,includePack3:true});
+     const image=readVillagePlacementSave(storage,seed,{allowCompactPack1:true,includePack3:true});
+     const serialized=JSON.stringify(image), beforeSha256=createHash('sha256').update(serialized).digest('hex');
+-    const scope={site:site.id,seed,generator}, deadline=performance.now()+90000;
++    const scope={site:site.id,seed,generator}, deadline=terrainReachFlag&&ids.length===1?90000:performance.now()+90000;
+     const current=()=>performance.now()<deadline&&snapshot()===before;
+     const reservedAt=(x,y,z)=>outsideSearch(x,z)||Boolean(settlementCellProtected(world,x,y,z));
+     // A wide gatehouse has two opposite road gates. After the stock two centres, try ground that touches no landmark and meets both gates,
+     // and keep a few raised poses: the street that joins both gates is only checked after a real mount.
+     const hillCandidates=exactVillageGatehouse?3:1;
+     const clearHillCenters=exactVillageGatehouse&&terrain?nominateClearHillCenters(world,contract,terrain,{isReserved:outsideSearch})?.centers??[]:[];
+-    for(const center of [...((institutionProbe&&institution||exactStableHill||exactInnHill||exactGrainHill||exactBathHill||exactButcherHill||exactTownLookout||exactVillageCraft)?ordinaryInstitutionHillCenters(surveySite.center,centers,{outsideSearch}):(terrainCenterFlag?[surveySite.center,...centers.filter(c=>c[0]!==surveySite.center[0]||c[2]!==surveySite.center[2])]:centers.length?centers:[surveySite.center]).slice(0,2)),...clearHillCenters]){
++    const ordinary=Boolean(institutionProbe&&institution||exactStableHill||exactInnHill||exactGrainHill||exactBathHill||exactButcherHill||exactBankHill||exactTownLookout||exactVillageCraft);
++    const ranked=ordinary && terrain && terrainReachFlag ?
++      rankOrdinaryHillParcels(world,site,contract,terrain,{isReserved:outsideSearch,current}) : null;
++    if(ranked)console.log(JSON.stringify({ordinaryHillSurvey:ranked}));
++    const legacyCenters=ordinary ? ordinaryInstitutionHillCenters(surveySite.center,centers,{outsideSearch}) :
++      [...(terrainCenterFlag?[surveySite.center,...centers.filter(c=>c[0]!==surveySite.center[0]||c[2]!==surveySite.center[2])]:centers.length?centers:[surveySite.center]).slice(0,2),...clearHillCenters];
++    const parcels=ranked?.poses ?? legacyCenters.map(center=>({center}));
++    const excluded=ranked&&createHillRefusalIndex(site.biome);
++    for(const {center,turns:rankedTurn} of parcels){
+       if(!current())break;
+-      for(const turns of contract.orientations.slice(0,4)){
++      for(const turns of rankedTurn===undefined?contract.orientations.slice(0,4):[rankedTurn]){
+         if(!current()||promising.length>=hillCandidates)break;
+         const [w,d]=turns%2?[depth,width]:[width,depth], [cx,,cz]=center;
+         const ground=bearing(cx,cz);
+@@ -872,6 +882,13 @@ for (const canonicalId of ids) {
+         const selection=chooseInstitutionHillBase(terrain,{x:x0,z:z0,width:w,depth:d,preferredBaseY:ground.topY+1,permitSparse:supportsOrdinaryInstitutionHillBiome(site.biome)});
+         if(!selection){institutionHillRefusals.push({pose:{origin:[x0,ground.topY+1,z0],turns},reason:'no-authorized-bearing-base'});continue;}
+         const pose={origin:[x0,selection.baseY,z0],turns},held=promising.length;
++        const repeated=probes=>{
++          const held=excluded?.blocked(pose,contract.dimensions,probes);
++          if(!held)return false;
++          institutionHillRefusals.push({pose,reason:held.reason,at:held.at,reused:true});
++          return true;
++        };
++        if(repeated())continue;
+         console.log(JSON.stringify({institutionHillHeightPick:{pose,selection}}));
+         const [x,,z]=pose.origin, lanes=ordinaryTheaterHillDoorLanes(contract,pose), probes=[];
+         if(!lanes)continue;
+@@ -883,8 +900,14 @@ for (const canonicalId of ids) {
+           if(outsideSearch(a,c))continue;
+           probes.push(...readOrdinaryInstitutionHillTreeProbes(world,site.biome,contract,pose,a,c));
+         }
+-        const merchant=villageGeneralStoreProbe&&generalSource?.biome==="temperate"; const proof=await (merchant?prepareOrdinaryMerchantHill:prepareOrdinaryInstitutionHill)(world,{scope,before:serialized,beforeSha256,site,pose,contract,blueprint,probes,reservedAt,current,autoExteriorRamp:turns===0&&!merchant});
+-        if(!proof.ok){institutionHillRefusals.push({pose,reason:proof.reason,at:proof.at,owner:hillRefusalOwner(world,proof.at)});continue;}
++        if(!current())break;
++        if(repeated(probes))continue;
++        const merchant=villageGeneralStoreProbe&&generalSource?.biome==="temperate"; const proof=await (merchant?prepareOrdinaryMerchantHill:prepareOrdinaryInstitutionHill)(world,{scope,before:serialized,beforeSha256,site,pose,contract,blueprint,probes,reservedAt,current,autoExteriorRamp:!merchant});
++        if(!proof.ok){
++          excluded?.remember(proof,pose,probes);
++          institutionHillRefusals.push({pose,reason:proof.reason,at:proof.at,owner:hillRefusalOwner(world,proof.at)});
++          continue;
++        }
+         if(exactVillageGatehouse||process.env.MW_INSTITUTION_ROAD_TRACE==="1")console.log(JSON.stringify({gatehouseApproaches:inspectExactTradePlotApproaches(proof.view,site,contract,pose,{isReserved:outsideSearch,onApproachRefusal:row=>console.log(JSON.stringify({gatehouseApproachRefusal:row,pose}))})}));
+         const scan=scanHearthPlot(proof.view,site,contract,planBuildingPlacement,classification,{
+           centers:[[cx,pose.origin[1],cz]],radius:1,stride:1,tradeApproach:true,isReserved:outsideSearch,screenPose:screenMaterialBudget,
+diff --git a/tools/civilization/clear-hill-centers.mjs b/tools/civilization/clear-hill-centers.mjs
+index 7bd33ad2..79d81ad1 100644
+--- a/tools/civilization/clear-hill-centers.mjs
++++ b/tools/civilization/clear-hill-centers.mjs
+@@ -3,6 +3,7 @@
+ // touches one is not nominated. The stock tree, cut, fill, water, owner, door and road checks still decide every nominated pose.
+ import {chooseInstitutionHillBase} from '../../src/civilization/institution-hill-base-pick.mjs';
+ import {claimedColumns} from './plan-initial-prestige-frontage.mjs';
++import {chunkCoord} from '../../src/voxel.mjs';
+ 
+ const steps={north:[0,-1],east:[1,0],south:[0,1],west:[-1,0]},approach=5,rampReach=8;
+ // Seeded surface landmarks (Forest rune circles, moonwells and lantern groves, and their Snow and Desert kin) publish only their
+@@ -41,21 +42,10 @@ function doorRamp({at,facing},[x,y,z],groundAt){
+ /** Up to `limit` spaced centres: doors that need no ramp first, then least terrain work. Null when the landmark owners cannot be read. */
+ export function nominateClearHillCenters(world,contract,terrain,{isReserved=()=>false,limit=6,spacing=10,stride=2}={}){
+  if(!terrain||!contract?.orientations?.includes(0)||!contract.entrances?.length)return null;
+- const [w,,d]=contract.dimensions,{top,missing,size,stride:row,startX,startZ}=terrain,owners=new Map();
+- // Setback plus the face beside it: stock fill and cut checks read exactly that far for a landmark.
+- const margin=(contract.setbacks??1)+1;
+- if(typeof world.base.surfaceLandmarkReserved!=='function'||
+-   !claimedColumns(world.base,startX-margin,startZ-margin,startX+size+margin,startZ+size+margin,world,owners,undefined,true))return null;
+- const inside=(u,v)=>u>=0&&v>=0&&u<size&&v<size,sum=(table,l,t,r,b)=>table[b*row+r]-table[b*row+l]-table[t*row+r]+table[t*row+l];
+- // A walk-in is protected, so inside the window only a column without bearing can hold one; every third height finds its three cells.
+- const surface=new Set();
+- for(let v=-surfaceReach;v<size+surfaceReach;v++)for(let u=-surfaceReach;u<size+surfaceReach;u++){
+-  if(inside(u,v)&&!sum(missing,u,v,u+1,v+1))continue;
+-  let y=3;while(y<=27&&!world.base.surfaceLandmarkReserved(startX+u,y,startZ+v))y+=3;
+-  if(y<=27)for(let b=v-surfaceReach;b<=v+surfaceReach;b++)for(let a=u-surfaceReach;a<=u+surfaceReach;a++)if(inside(a,b))surface.add(b*size+a);
+- }
+- const marks=new Uint32Array(row*row);
+- for(let v=0;v<size;v++)for(let u=0;u<size;u++){const at=(v+1)*row+u+1;marks[at]=marks[at-1]+marks[at-row]-marks[at-row-1]+Number(owners.get(startX+u+','+(startZ+v))==='landmark'||surface.has(v*size+u));}
++ const [w,,d]=contract.dimensions,{top,missing,size,startX,startZ}=terrain;
++ const index=indexHillLandmarks(world,contract,terrain);
++ if(!index)return null;
++ const {margin,inside,sum,marks}=index;
+  const groundAt=(x,z)=>{const u=x-startX,v=z-startZ;return !inside(u,v)||isReserved(x,z)||sum(marks,u,v,u+1,v+1)||sum(missing,u,v,u+1,v+1)?null:top[v*size+u];};
+  const poses=[],refusals={landmark:0,bearing:0,door:0};
+  for(let v=margin;v+d+margin<=size;v+=stride)for(let u=margin;u+w+margin<=size;u+=stride){
+@@ -73,3 +63,29 @@ export function nominateClearHillCenters(world,contract,terrain,{isReserved=()=>
+  const chosen=[];for(const p of poses){if(chosen.length>=limit)break;if(chosen.every(c=>Math.max(Math.abs(c.center[0]-p.center[0]),Math.abs(c.center[2]-p.center[2]))>=spacing))chosen.push(p);}
+  return {centers:chosen.map(p=>p.center),poses:poses.length,refusals};
+ }
++
++/** District, original voxel and surface landmark columns for one unchanged natural survey. */
++export function indexHillLandmarks(world,contract,terrain){
++ const {missing,size,stride:row,startX,startZ}=terrain,owners=new Map();
++ // Setback plus the face beside it: stock fill and cut checks read exactly that far for a landmark.
++ const margin=(contract.setbacks??1)+1;
++ if(typeof world.base.surfaceLandmarkReserved!=='function'||
++   !claimedColumns(world.base,startX-margin,startZ-margin,startX+size+margin,startZ+size+margin,world,owners,undefined,true))return null;
++ const inside=(u,v)=>u>=0&&v>=0&&u<size&&v<size,sum=(table,l,t,r,b)=>table[b*row+r]-table[b*row+l]-table[t*row+r]+table[t*row+l];
++ // A walk-in is protected, so inside the window only a column without bearing can hold one; every third height finds its three cells.
++ const surface=new Set();
++ for(let v=-surfaceReach;v<size+surfaceReach;v++)for(let u=-surfaceReach;u<size+surfaceReach;u++){
++  if(inside(u,v)&&!sum(missing,u,v,u+1,v+1))continue;
++  let y=3;while(y<=27&&!world.base.surfaceLandmarkReserved(startX+u,y,startZ+v))y+=3;
++  if(y<=27)for(let b=v-surfaceReach;b<=v+surfaceReach;b++)for(let a=u-surfaceReach;a<=u+surfaceReach;a++)if(inside(a,b))surface.add(b*size+a);
++ }
++ // Some Wilds landmarks have authored cells beyond the protected walk-in.
++ // Include the actual generator footprint, including negative chunk coordinates.
++ for(let cz=chunkCoord(startZ);cz<=chunkCoord(startZ+size-1);cz++)
++  for(let cx=chunkCoord(startX);cx<=chunkCoord(startX+size-1);cx++)
++   for(const [x,,z] of world.base.wildsLandmarkCellsInChunk?.(cx,cz)??[])
++    if(inside(x-startX,z-startZ))owners.set(x+','+z,'landmark');
++ const marks=new Uint32Array(row*row);
++ for(let v=0;v<size;v++)for(let u=0;u<size;u++){const at=(v+1)*row+u+1;marks[at]=marks[at-1]+marks[at-row]-marks[at-row-1]+Number(owners.get(startX+u+','+(startZ+v))==='landmark'||surface.has(v*size+u));}
++ return {margin,inside,sum,marks,owners};
++}
+diff --git a/tools/civilization/rank-ordinary-hill-parcels.mjs b/tools/civilization/rank-ordinary-hill-parcels.mjs
+new file mode 100644
+index 00000000..da97748b
+--- /dev/null
++++ b/tools/civilization/rank-ordinary-hill-parcels.mjs
+@@ -0,0 +1,173 @@
++// Advisory only. Reuse the one immutable bearing survey, never a clearance,
++// an edit, or a grant. The stock hill, mount and paved road still decide.
++import {chooseInstitutionHillBase} from '../../src/civilization/institution-hill-base-pick.mjs';
++import {orientFoundationContact} from '../../src/civilization/settlement-foundation-centers.mjs';
++import {settlementBiomeAt} from '../../src/civilization/site-discovery.mjs';
++import {WORLD_MAX_Y} from '../../src/depth.mjs';
++import {indexHillLandmarks} from './clear-hill-centers.mjs';
++
++const directions = ['north','east','south','west'];
++const vectors = [[0,-1],[1,0],[0,1],[-1,0]];
++
++function turnDoors(contract,turns) {
++  const [w,,d] = contract.dimensions;
++  return contract.entrances.map(({at:[u,y,v],facing}) => {
++    const [x,z] = orientFoundationContact(u,v,w,d,turns);
++    const [dx,dz] = vectors[(directions.indexOf(facing)+turns)%4];
++    return {x,y,z,dx,dz};
++  });
++}
++
++// The trade approach starts one step from the threshold. A recessed entrance
++// can have several steps inside the level pad. Prefer an untouched outlet
++// beyond the lane, without ruling out a graded descent or a turning street.
++function roadCost(doors,x,z,width,depth,baseY,ground) {
++  let cost=0;
++  for (const door of doors) {
++    let last=baseY+door.y;
++    for (let step=1;step<=9;step++) {
++      const u=door.x+step*door.dx,v=door.z+step*door.dz;
++      const onPad=u>=-1&&u<=width&&v>=-1&&v<=depth;
++      const top=onPad ? baseY-1 : ground(x+u,z+v);
++      if (top===null) {
++        if (step<=5) return null;
++        cost+=4;
++        break;
++      }
++      if (top===undefined) {cost+=step<=5?6:2;continue;}
++      const feet=Math.max(top+1,step<4?baseY+door.y-step:top+1);
++      const rise=Math.abs(last-feet);
++      cost+=rise>1 ? (step<=5?10:2) : rise;
++      last=feet;
++    }
++  }
++  return cost;
++}
++
++export function rankOrdinaryHillParcels(world,site,contract,terrain,{
++  isReserved=()=>false, current=()=>true, limit=12,
++}={}) {
++  if (!terrain || !contract.entrances?.length || !contract.orientations?.length ||
++      !contract.entrances.every(e=>directions.includes(e.facing)) || !current()) return null;
++  const index=indexHillLandmarks(world,contract,terrain);
++  if (!index) return null;
++  const {margin,inside,sum,marks,owners}=index;
++  const {size,stride,startX,startZ,top,missing}=terrain;
++  const table=()=>new Uint32Array(stride*stride);
++  const blocked=table(),trees=table(),heights=table(),squares=table();
++  const add=(t,i,n)=>{t[i]=t[i-1]+t[i-stride]-t[i-stride-1]+n;};
++  const unknown=(u,v)=>sum(missing,u,v,u+1,v+1);
++  for (let v=0;v<size;v++) {
++    if (!current()) return null;
++    for (let u=0;u<size;u++) {
++      const x=startX+u,z=startZ+v,i=(v+1)*stride+u+1;
++      const absent=unknown(u,v);
++      let closed=isReserved(x,z);
++      // A missing column can be a removable crown. Distinguish it from
++      // known wet ground and out-of-biome samples before ranking.
++      if (absent&&!closed) {
++        closed=settlementBiomeAt(x,z,world.seed)!==site.biome;
++        for (let y=WORLD_MAX_Y;y>=0&&!closed;y--) {
++          const id=world.get(x,y,z);
++          if (id===76||world.getPack2State?.(x,y,z)?.id===76) closed=true;
++          if (id) break;
++        }
++      }
++      const height=absent?0:top[v*size+u];
++      add(blocked,i,Number(closed));
++      add(trees,i,Number(owners.get(x+','+z)==='district-tree'));
++      add(heights,i,height);
++      add(squares,i,height*height);
++    }
++  }
++  const ground=(u,v)=>{
++    if (!inside(u,v)||sum(blocked,u,v,u+1,v+1)||sum(marks,u,v,u+1,v+1)) return null;
++    return unknown(u,v)?undefined:top[v*size+u];
++  };
++  const [w,,d]=contract.dimensions;
++  const refusals={landmark:0,reservedOrWet:0,bearing:0,road:0};
++  const candidates=[];
++  for (const turns of contract.orientations) {
++    const [width,depth]=turns%2?[d,w]:[w,d];
++    const doors=turnDoors(contract,turns);
++    for (let v=margin;v+depth+margin<=size;v++) {
++      if (!current()) return null;
++      for (let u=margin;u+width+margin<=size;u++) {
++        const count=t=>sum(t,u-margin,v-margin,u+width+margin,v+depth+margin);
++        if (count(marks)) {refusals.landmark++;continue;}
++        if (count(blocked)) {refusals.reservedOrWet++;continue;}
++        const cx=u+Math.floor(width/2),cz=v+Math.floor(depth/2);
++        const core=t=>sum(t,u-1,v-1,u+width+1,v+depth+1);
++        const area=(width+2)*(depth+2), absent=core(missing);
++        if (unknown(cx,cz)||absent>area*0.20) {refusals.bearing++;continue;}
++        const n=area-absent, mean=core(heights)/n;
++        const road=roadCost(doors,u,v,width,depth,Math.round(mean)+1,ground);
++        if (road===null) {refusals.road++;continue;}
++        // A variance estimate keeps comparison O(1) per shifted footprint.
++        // Uncertain trees cost more than one block of grading. Never use
++        // this estimate to set the actual pad height or the cut depth.
++        const variance=Math.max(0,core(squares)/n-mean*mean);
++        const score=variance+(absent+count(trees))*40/area+road;
++        candidates.push({u,v,cx,cz,turns,width,depth,score,doors});
++      }
++    }
++  }
++  candidates.sort((a,b)=>a.score-b.score);
++  const poses=[];
++  // Spread first attempts across the survey. Still keep legitimate one-cell
++  // shifts and other certified rotations if only a narrow pocket is available.
++  for (const spacing of [12,4,1]) {
++    for (const p of candidates) {
++      if (poses.length>=limit) break;
++      const {u,v,cx,cz,width,depth,turns,doors}=p;
++      const center=[startX+cx,top[cz*size+cx]+1,startZ+cz];
++      if (p.rejected || poses.some(q=>q.turns===turns&&
++        Math.max(Math.abs(q.center[0]-center[0]),Math.abs(q.center[2]-center[2]))<spacing)) continue;
++      if (!current()) return null;
++      const selection=chooseInstitutionHillBase(terrain,{x:startX+u,z:startZ+v,width,depth,
++        preferredBaseY:center[1],permitSparse:true});
++      if (!selection) {p.rejected=true;refusals.bearing++;continue;}
++      const road=roadCost(doors,u,v,width,depth,selection.baseY,ground);
++      poses.push({center,turns,road,work:selection.terrainEditsEstimate});
++    }
++  }
++  // A skewed ridge can shift the legal pad by several blocks from the
++  // estimated mean. Dispatch by the stock base and actual doorstep grade.
++  poses.sort((a,b)=>a.road-b.road||a.work-b.work);
++  return {poses,refusals,candidates:candidates.length};
++}
++
++// Keep only deterministic negative observations for one immutable survey.
++// A refusal can exclude a pose, never grant clearance. A failed grade, route,
++// collective budget or projected fit must not exclude a different placement.
++export function createHillRefusalIndex(biome) {
++  const contacts=new Map(), cuts=[];
++  return {
++    remember({reason,at},pose,probes) {
++      if (!Array.isArray(at)||at.length!==3||!at.every(Number.isSafeInteger)) return;
++      const k=at.join(',');
++      // Desert has no projected Forest/Snow/Mountain canopy. This exact
++      // non-geology cut is unavoidable at the same pad height and in the
++      // same clearance band. Other elevations must get their own hearing.
++      if (biome==='desert'&&reason==='not-ordinary-solid') {
++        cuts.push({at,reason,base:pose.origin[1]});
++      } else if ((biome==='snow'&&(reason==='unattributed-snow-needle'||
++          reason?.startsWith('Snow candidate intersects protected or unreviewed terrain'))||
++          ['unknown-tree-provenance','ambiguous-tree-provenance','not-source-owned-decorative-accent',
++            'reserved-generated-tree','protected-generated-tree','edited-generated-tree'].includes(reason))&&
++          probes.some(p=>p.join(',')===k)) {
++        contacts.set(k,{at,reason});
++      }
++    },
++    blocked(pose,[w,h,d],probes) {
++      const [x,y,z]=pose.origin,[width,depth]=pose.turns%2?[d,w]:[w,d];
++      const cut=cuts.find(({at:[a,b,c],base})=>base===y&&b>=y&&b<y+h&&
++        a>=x-1&&a<=x+width&&c>=z-1&&c<=z+depth);
++      if (cut) return cut;
++      if (contacts.size&&probes) for (const p of probes) {
++        const refusal=contacts.get(p.join(','));
++        if (refusal) return refusal;
++      }
++    },
++  };
++}

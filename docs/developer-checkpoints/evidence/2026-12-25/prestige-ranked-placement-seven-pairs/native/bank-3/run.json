@@ -1,0 +1,47 @@
+{
+  "budgetMs": 90000,
+  "elapsedMs": 32211,
+  "cpuMs": 42724,
+  "exit": 0,
+  "args": [
+    "node",
+    "--max-semi-space-size=64",
+    "--require",
+    "/workspace/trials/timing.cjs",
+    "tools/civilization/audit-original-city-service-terrain.mjs",
+    "/workspace/builder",
+    "/workspace/trials/bank-3/native.json",
+    "167826651",
+    "mythwrought-world-ascension-v120",
+    "0,-1",
+    "r2:bank:mountain:small:02",
+    "--village-bank-probe",
+    "--terrain-center=384,-264",
+    "--terrain-reach=38",
+    "--turn=0",
+    "--capture-public-approach-course",
+    "--geometry-directory=/workspace/bank/geometry"
+  ],
+  "pins": {},
+  "files": {
+    "tests/civ-rank-ordinary-hill-parcels.test.mjs": "84eca6ff379b854c649fd633030ef914562fe4977a5d83c0bfd2c73f865b6a57",
+    "tools/civilization/rank-ordinary-hill-parcels.mjs": "b80703dd4d4af3b5c4cd578245495ef268f3e3c1a3a28a7363f62e2b9d2dab80",
+    "src/civilization/ordinary-theater-hill.mjs": "f1764209ebbdebba9e41d05f1be3b47a113f5fbb936231b55e420c99d96fa9dc",
+    "src/civilization/prestige-generated-trees.mjs": "e38413fbc4af97e3d79e50fe2dde61033adc1c2aaff1ff9cb9cabde5a18e26db",
+    "src/civilization/prestige-hill-brush.mjs": "3e5653c7c128d2a59039ccc2f821697fde561242ac5485907ab98b6cdc948240",
+    "src/civilization/prestige-snow-bearing.mjs": "f507c2210c82bb0c994c12bd5a795574bdace7481679f9552d6ffe6a69d84362",
+    "src/civilization/settlement-materializer.mjs": "afec6848e092967c677bf79f38bb68e34a30a03a08854f6724382c7dbeb08cfc",
+    "src/civilization/village-plot.mjs": "440c3260f9103a0ad5dcd27dcad34ce31fa696bb073b69d166fe8c2e019d319f",
+    "src/manual-biomes/profile-world.mjs": "55c0504e9509441875cb0e16b7a5ba4a6c8ba3c534074ad7d7fab8b31ead4323",
+    "src/world-ascension/wilds-landmarks.mjs": "75dedb298627849a820a369c1112c1147a58f452c3493f3ea919b326dce6e32a",
+    "tools/civilization/audit-original-city-service-terrain.mjs": "bfce5dc676e27ea426adc63f703156fda3ab834685a96291dd48e23b9c1b80a7",
+    "tools/civilization/clear-hill-centers.mjs": "5378e0dc306e7190e5f1e4c20429907edc19274e3164cb8ebf8dad1d35e2f118"
+  },
+  "unchanged": true,
+  "outputs": {
+    "native.json": "bb1d5c97132ed6dc7e1e25880404fe2e0c63c49774c85cb1b89cc0ad7f91ebe7",
+    "log.txt": "9f7a7eadb49662efaa64630879ec1b8815be541a9205a6c4ff476d215d3d0a7d",
+    "native.json.r2-bank-mountain-small-02.bank.json": "c3f040736a9cec5a177e66edd819c15c3646f584d374b70d39f988fd1682ca13",
+    "native.json.r2-bank-mountain-small-02.stage.json": "65921d644f4f5461bc9dbfb6c414664b7bb451d4f63589dae1705feb80c7f3c5"
+  }
+}

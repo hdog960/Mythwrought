@@ -1381,6 +1381,11 @@ export class FourRegionWorld extends VoxelWorld{
   get celestialFrontierArchipelago(){return this.#upperSource?.archipelago;}
   get celestialFrontierDungeon(){return this.#upperSource?.dungeon??null;}
   get celestialFrontierStructure(){return this.#upperSource?.structure;}
+  /** Read-only exclusion for scouting. Surface approach reservations remain independent. */
+  wildsLandmarkCellsInChunk(cx,cz){
+    return [...(this.#wildsLandmarks?.cellsInChunk(cx,cz)??[]),
+      ...(this.#wildsUncommonLandmarks?.cellsInChunk(cx,cz)??[])];
+  }
   /** Read-only: admitted Wilds canopy sites whose envelope reaches this column (generated-tree provenance). */
   wildsCanopySitesNear(x,z){return this.#wildsCanopies?.sitesNear(x,z)??null;}
   /** Read-only: the Wilds canopy row at this cell, before any higher-precedence landmark. */

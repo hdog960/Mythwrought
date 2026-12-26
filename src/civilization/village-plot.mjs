@@ -1,3 +1,4 @@
+import { orientFoundationContact } from './settlement-foundation-centers.mjs';
 import { bankApproachLength } from './bank-source.mjs';
 import {reviewedGeneralStoreApproachLength} from './original-general-store.mjs';
 import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
@@ -531,11 +532,20 @@ function prepareHearthPlacement(getWorld, site, contract, planBuildingPlacement,
   return initial.ok ? Object.freeze({ ok: true, recheck, checkRevision }) : initial;
 }
 
-/** Read-only exact turn-zero trade approach trace, using the same stock planner
- * closure as placement. It grants neither a prospective pose nor paving. */
+// Inspect only a turn already allowed by the placement contract. The stock
+// planner remains responsible for collision, rise, grading and road length.
 export function inspectExactTradePlotApproaches(world,site,contract,pose,{isReserved=()=>false,onApproachRefusal}={}){
- if(!Array.isArray(pose?.origin)||pose.origin.length!==3||!pose.origin.every(Number.isSafeInteger)||pose.turns!==0||!contract?.orientations?.includes(0)||!Array.isArray(contract.entrances))return null;
- const [x,y,z]=pose.origin,[w,,d]=contract.dimensions,s=contract.setbacks,inPlot=(a,b)=>a>=x-s&&a<x+w+s&&b>=z-s&&b<z+d+s;let inspect;
+ const turns=pose?.turns, facings=Object.keys(directions);
+ if(!Array.isArray(pose?.origin)||pose.origin.length!==3||!pose.origin.every(Number.isSafeInteger)||
+    !Number.isInteger(turns)||turns<0||turns>3||!contract?.orientations?.includes(turns)||
+    !Array.isArray(contract.entrances)||contract.entrances.some(q=>!facings.includes(q.facing)))return null;
+ const [x,y,z]=pose.origin,[w,,d]=contract.dimensions,[width,depth]=orientedFootprint(contract,turns),s=contract.setbacks;
+ const inPlot=(a,b)=>a>=x-s&&a<x+width+s&&b>=z-s&&b<z+depth+s;
+ let inspect;
  createPlotPlanner(world,site,contract,()=>{throw Error('No placement in approach diagnostic');},'village',{isReserved,tradeApproach:true,onApproachRefusal,inspectApproachClosure:fn=>{inspect=fn;}});
- return contract.entrances.map(({at,facing})=>{const anchor={at:at.map((v,i)=>v+pose.origin[i]),facing};return {anchor,...inspect(anchor,inPlot,y)};});
+ return contract.entrances.map(({at:[u,h,v],facing})=>{
+   const [a,b]=orientFoundationContact(u,v,w,d,turns);
+   const anchor={at:[x+a,y+h,z+b],facing:facings[(facings.indexOf(facing)+turns)%4]};
+   return {anchor,...inspect(anchor,inPlot,y)};
+ });
 }

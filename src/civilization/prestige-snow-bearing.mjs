@@ -60,10 +60,13 @@ export function inspectPrestigeSnowBearing(world,site,x,z,{reservedAt,cutAt,city
 export function planSnowTreeClearance(world,site,{probes,reservedAt,maxTrees=Math.min(500,Math.max(50,probes?.length??0)),maxCells=40960,cityService=false}={}){
  if(!Array.isArray(probes)||!probes.length||typeof reservedAt!=='function'||probes.some(p=>!Array.isArray(p)||p.length!==3||!p.every(Number.isSafeInteger)))return {ok:false,reason:'invalid-snow-tree-contacts'};
  const groups=new Map(),cells=new Map();
+ // Read the accumulated, positively attributed cells. This view lives only
+ // for this proof and reflects later groups without copying every canopy.
+ const cleared=generatedTreeClearanceView(world,(x,y,z)=>cells.has(worldKey(x,y,z)));
  for(const at of probes){
   const key=worldKey(...at);if(cells.has(key)){
    // Shared canopy clearance is not proof that this column's lower detail is gone.
-   const bearing=readSettlementPlotBearing(generatedTreeClearanceView(world,[...cells.values()]),at[0],at[2],'snow');
+   const bearing=readSettlementPlotBearing(cleared,at[0],at[2],'snow');
    if(bearing&&!bearing.water)continue;
   }
   let result=inspectPrestigeSnowBearing(world,site,at[0],at[2],{reservedAt,cityService});

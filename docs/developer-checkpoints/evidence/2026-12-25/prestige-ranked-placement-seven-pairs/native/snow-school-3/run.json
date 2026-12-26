@@ -1,0 +1,48 @@
+{
+  "budgetMs": 90000,
+  "elapsedMs": 55306,
+  "cpuMs": 65524,
+  "exit": 0,
+  "args": [
+    "node",
+    "--max-semi-space-size=64",
+    "--require",
+    "/workspace/trials/timing.cjs",
+    "tools/civilization/audit-original-city-service-terrain.mjs",
+    "/workspace/builder",
+    "/workspace/trials/snow-school-3/native.json",
+    "1417612859",
+    "mythwrought-world-ascension-v120",
+    "18,-5",
+    "r4:schoolhouse:snow:large:01",
+    "--town-institution-probe",
+    "--terrain-center=14430,-3454",
+    "--terrain-reach=47",
+    "--turn=0",
+    "--capture-public-approach-course",
+    "--geometry-directory=/workspace/evidence/geometry",
+    "--source-stage=docs/developer-checkpoints/evidence/2026-12-24/pixel-enchanted-forest-medium-02-school-job-ready/pair.json"
+  ],
+  "pins": {
+    "docs/developer-checkpoints/evidence/2026-12-24/pixel-enchanted-forest-medium-02-school-job-ready/pair.json": "b182030ecbd860010b505d1e4e83b627deed35208cd92c82dae7537d21546a8c"
+  },
+  "files": {
+    "tests/civ-rank-ordinary-hill-parcels.test.mjs": "84eca6ff379b854c649fd633030ef914562fe4977a5d83c0bfd2c73f865b6a57",
+    "tools/civilization/rank-ordinary-hill-parcels.mjs": "35fc9dcefbea0c5a0a1c7c6e4d15bbf5815550f2089d33980242fa04b555cabf",
+    "src/civilization/ordinary-theater-hill.mjs": "822b0c9885b2c193b24cb43b2fdfacfdaac2bb10d35b274280d62b3fbf306b93",
+    "src/civilization/prestige-generated-trees.mjs": "e38413fbc4af97e3d79e50fe2dde61033adc1c2aaff1ff9cb9cabde5a18e26db",
+    "src/civilization/prestige-hill-brush.mjs": "3e5653c7c128d2a59039ccc2f821697fde561242ac5485907ab98b6cdc948240",
+    "src/civilization/prestige-snow-bearing.mjs": "f507c2210c82bb0c994c12bd5a795574bdace7481679f9552d6ffe6a69d84362",
+    "src/manual-biomes/profile-world.mjs": "55c0504e9509441875cb0e16b7a5ba4a6c8ba3c534074ad7d7fab8b31ead4323",
+    "src/world-ascension/wilds-landmarks.mjs": "75dedb298627849a820a369c1112c1147a58f452c3493f3ea919b326dce6e32a",
+    "tools/civilization/audit-original-city-service-terrain.mjs": "8832082e5e94b0683210a7ae89d890849f1d8d986f388bb83a12d50138ea9266",
+    "tools/civilization/clear-hill-centers.mjs": "5378e0dc306e7190e5f1e4c20429907edc19274e3164cb8ebf8dad1d35e2f118"
+  },
+  "unchanged": true,
+  "outputs": {
+    "native.json": "d8d36bf7584cbef1bd38fe39e443bdb4f110061491f2a9d09c0664f4a70b592e",
+    "log.txt": "7ee2c2688134e6434d5749d8ea725c4aa0d91596db9e90630bf4b41397e52509",
+    "native.json.r4-schoolhouse-snow-large-01.stage.json": "1e647777f55f869d7f6d5fbdda27f3f1c08e33e38f4c3d1a9e39a36c3b1d71ff",
+    "native.json.r4-schoolhouse-snow-large-01.institution.json": "5a92cc55f15e8380a32284edb8b8c30a643275ced1b413c156893bc540667cdc"
+  }
+}

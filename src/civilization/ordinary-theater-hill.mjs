@@ -1,3 +1,4 @@
+import {bankSource} from './bank-source.mjs';
 import {villageLumberyards} from './original-village-lumberyards.mjs';
 import {smallForgeCandidates} from './original-blacksmith-workplace.mjs';
 import {prepareReviewedGeneralStore,generalStoreSources} from './original-general-store.mjs';
@@ -30,7 +31,7 @@ import {orientFoundationContact} from './settlement-foundation-centers.mjs';
 import {mountainV8Material} from '../manual-biomes/mountain-v8-materials.mjs';
 import {BLOCK,BODY_HEIGHT,collides} from '../voxel.mjs';
 import {isCandidateGeologyMaterial} from '../living-underworld/protected-entrance-envelope.mjs';
-import {generatedTreeClearanceView,isPrestigeHillTreeContact,planGeneratedTreeClearance} from './prestige-generated-trees.mjs';
+import {generatedTreeClearanceView,isForestCanopyClearanceMaterial,isPrestigeHillTreeContact,planGeneratedTreeClearance} from './prestige-generated-trees.mjs';
 import {inspectTerrainPreparationCell,inspectPrestigeOrdinaryCaveAdjacentCut,inspectPrestigeOrdinaryCaveFill,inspectTemperateGrove,inspectSettlementVegetation,inspectSnowHillCutCell,inspectSnowHillFillCell} from './terrain-preparation-protection.mjs';
 import {planPrestigeHillBrush,maxPrestigeBrushEdits} from './prestige-hill-brush.mjs';
 import {prestigeBearingGapView} from './prestige-bearing-gap.mjs';
@@ -144,7 +145,11 @@ function derive(world,input){
  const treeView=generatedTreeClearanceView(world,trees.cells);
  const excavation=input.institution?planInstitutionHillCuts(treeView,{x,y,z,width,depth,height:h,reservedAt,current,groveProofs:trees.proofs??[],biome:site.biome}):{ok:true,cuts:[]};
  if(!excavation.ok)return excavation;
- const view=generatedTreeClearanceView(treeView,excavation.cuts),cleared=new Map(trees.cells.map(e=>[key(e.at),e.material]));
+ // Both operations are proved independently against the original draft.
+ // Project the disjoint removals together, retaining tree provenance for
+ // additive support. Excavated ground is never an authorized fill target.
+ const view=excavation.cuts.length?generatedTreeClearanceView(world,[...trees.cells,...excavation.cuts]):treeView;
+ const cleared=new Map(trees.cells.map(e=>[key(e.at),e.material]));
  const brush=planPrestigeHillBrush({scope:{...scope,beforeSha256},biome:site.biome,footprint:{min:[x,z],max:[x+width,z+depth]},
    padY:y-1,clearHeight:h,current,
    readCell(a,b,c){const id=view.get(a,b,c);return {id,kind:id===76||view.getPack2State(a,b,c)?.id===76?'water':
@@ -163,7 +168,7 @@ function derive(world,input){
    brush.edits.push(...grade.rows);raised=grade.view;merchantGrade={courses:grade.courses,addedRows:grade.rows.length};
  }
  if(input.institution&&input.autoExteriorRamp&&!input.merchant){
-   const grade=planAutomaticInstitutionExteriorRamp(world,raised,site,{pose,contract,reservedAt,current,existingFills:brush.edits});
+   const grade=gradeDownhillApproach(world,raised,site,{pose,contract,reservedAt,current,existingFills:brush.edits},treeView);
    if(grade.ok&&grade.rows.length&&brush.edits.length+excavation.cuts.length+trees.cells.length+grade.rows.length<=maxPrestigeBrushEdits){
      brush.edits.push(...grade.rows);raised=grade.view;institutionGrade={courses:grade.courses,addedRows:grade.rows.length};
    }
@@ -244,17 +249,24 @@ export function readOrdinaryInstitutionHillTreeProbe(world,biome,contract,pose,x
 // one actual tree contact per contiguous run inside the same authored envelope.
 // Whole-tree provenance, district protection, overlap and budget still govern.
 export function readOrdinaryInstitutionHillTreeProbes(world,biome,contract,pose,x,z){
- const first=readOrdinaryInstitutionHillTreeProbe(world,biome,contract,pose,x,z);
- if(biome!=='enchanted-forest')return first?[first]:[];
+ if(biome!=='enchanted-forest'){
+   const first=readOrdinaryInstitutionHillTreeProbe(world,biome,contract,pose,x,z);
+   return first?[first]:[];
+ }
  const hi=ordinaryInstitutionHillProbeCeiling(contract,pose,x,z);
  if(hi===null)return [];
- const floor=Math.max(0,pose.origin[1]-1),out=[];let previousTree=false;
- for(let y=hi;y>=floor;y--){
-  const isTree=isOrdinaryInstitutionHillTreeContact(world,biome,x,y,z);
-  if(isTree&&!previousTree)out.push([x,y,z]);
-  previousTree=isTree;
+ // The additive platform can meet another tree below its top. Read the
+ // exposed column down through the support band too. A non-tree cap ends
+ // this search, so a hidden cell cannot nominate an unrelated clearance.
+ const low=Math.max(0,pose.origin[1]-11),out=[];
+ let previousTree=false;
+ for(let y=hi;y>=low;y--){
+   const id=world.get(x,y,z);
+   if(id===BLOCK.AIR){previousTree=false;continue;}
+   if(!isForestCanopyClearanceMaterial(id,world,x,y,z))break;
+   if(!previousTree)out.push([x,y,z]);
+   previousTree=true;
  }
- if(first&&!out.some(at=>key(at)===key(first)))out.push(first);
  return out;
 }
 
@@ -296,6 +308,18 @@ export async function authorizeOrdinaryInstitutionHill(site,blueprint,contract){
  const serialized=js(blueprint), expectedContract=js(contract);
  try{
   const source=JSON.parse(serialized), exactStable=exactHearthHillPolicies().find(p=>p.placementContractSha256&&p.canonicalId===contract.canonicalId&&p.sourceVersion===contract.sourceVersion&&(p.settlement??'village')===site.classification&&p.canonicalId.split(':')[2]===site.biome);
+  // The trade receiver already authenticates the paired bank doors. Only the
+  // matching Village, physical contract and original payload can issue a hill.
+  const bank=bankSource(contract);
+  if(bank){
+    if(site.classification!=='village'||site.biome!=='mountain'||bank.biome!==site.biome||
+       source.category!=='bank'||source.id!==bank.canonicalId||!allowsNewAlphaBuilding(contract))return null;
+    const digest=async text=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text))),
+      b=>b.toString(16).padStart(2,'0')).join('');
+    if(await digest(serialized)!==bank.sourceVersion||await digest(expectedContract)!==bank.placementSha256||
+       serialized!==js(blueprint)||expectedContract!==js(contract))return null;
+    return {source:serialized,contract:expectedContract};
+  }
   if(exactStable){const digest=async s=>[...new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');return source.id===contract.canonicalId&&['stable','inn','farm-barn','butcher','bathhouse'].includes(source.category)&&source.category===exactStable.canonicalId.split(':')[1]&&allowsNewAlphaBuilding(contract)&&await digest(serialized)===contract.sourceVersion&&await digest(expectedContract)===exactStable.placementContractSha256&&serialized===js(blueprint)&&expectedContract===js(contract)?{source:serialized,contract:expectedContract}:null;}
   const gate=deriveOriginalGatehouseGate(source,contract.sourceVersion);
   const lookout=lookoutSources.find(s=>s.canonicalId===source.id&&s.sourceVersion===contract.sourceVersion&&s.biome===site.biome&&s.settlement===site.classification);
@@ -327,13 +351,16 @@ export function rederiveOrdinaryInstitutionHill(proof,world,{blueprint,...expect
 }
 // Read-only road grades are literal coordinates on one exterior ray. Nothing
 // here installs road or issues a paving token.
-export function planInstitutionExteriorGrade(world,view,site,{course,facing,reservedAt,current,existingFills=[]}){
+export function planInstitutionExteriorGrade(world,view,site,options){
+ return gradeInstitutionTreads(world,view,site,options,world);
+}
+function gradeInstitutionTreads(world,view,site,{course,facing,reservedAt,current,existingFills=[]},cleared){
  const delta={north:[0,-1],east:[1,0],south:[0,1],west:[-1,0]}[facing];
  if(!delta||!supportsOrdinaryInstitutionHillBiome(site?.biome)||!Array.isArray(course)||course.length<3||course.length>9||
     typeof reservedAt!=='function'||typeof current!=='function'||course.some(p=>!Array.isArray(p)||p.length!==3||!p.every(Number.isSafeInteger)))
    return fail('invalid-institution-exterior-grade');
  const owned=new Map(existingFills.map(r=>[key(r.at),r]));
- const rows=[],wet=new Map(),[surface,subsoil]=({mountain:[402,400],snow:[272,278],temperate:[1,3],'enchanted-forest':[405,403]})[site.biome];
+ const rows=[],wet=new Map(),[surface,subsoil]=({desert:[257,258],mountain:[402,400],snow:[272,278],temperate:[1,3],'enchanted-forest':[405,403]})[site.biome];
  for(let i=1;i<course.length;i++){
    const [x,feet,z]=course[i],prior=course[i-1],at=[x,feet-1,z];
    if(!current()||x-prior[0]!==delta[0]||z-prior[2]!==delta[1]||Math.abs(feet-prior[1])>1||reservedAt(...at)!==false)
@@ -356,10 +383,12 @@ export function planInstitutionExteriorGrade(world,view,site,{course,facing,rese
        return fail('missing-natural-institution-outlet',at);
      continue;
    }
-   if(world.get(...at)!==BLOCK.AIR)return fail('institution-road-would-overwrite',at);
+   // A verified whole-tree removal can expose an intermediate tread.
+   // Water, natural supports and the final outlet always use the raw world.
+   if(cleared.get(...at)!==BLOCK.AIR)return fail('institution-road-would-overwrite',at);
    let ground;
    for(let y=feet-2;y>=feet-11;y--){
-     const id=world.get(x,y,z);
+     const id=cleared.get(x,y,z);
      if(id===BLOCK.AIR)continue;
      const below=world.get(x,y-1,z),solid=id=>isCandidateGeologyMaterial(id)||site.biome==='mountain'&&mountainV8Material(id)?.terrain===true;
      if(!solid(id)||!solid(below)||reservedAt(x,y,z)!==false||settlementCellProtected(world,x,y,z)||
@@ -375,8 +404,8 @@ export function planInstitutionExteriorGrade(world,view,site,{course,facing,rese
        if(existing?.prior===BLOCK.AIR&&[surface,subsoil].includes(existing.state.id)&&view.get(...at)===existing.state.id)continue;
        return fail('institution-road-foreign-projection',at);
      }
-     const standard=site.biome==='snow'?inspectSnowHillFillCell(world,at,{reservedAt}):inspectTerrainPreparationCell(world,at,'fill',{reservedAt});
-     const check=standard.ok?standard:inspectPrestigeOrdinaryCaveFill(world,at,{reservedAt});
+     const standard=site.biome==='snow'?inspectSnowHillFillCell(cleared,at,{reservedAt}):inspectTerrainPreparationCell(cleared,at,'fill',{reservedAt});
+     const check=standard.ok?standard:inspectPrestigeOrdinaryCaveFill(cleared,at,{reservedAt});
      if(!check.ok)return fail(check.reason,check.at??at);
      rows.push({at,prior:BLOCK.AIR,state:{id:y===feet-1?surface:subsoil,rotation:0}});
    }
@@ -453,8 +482,11 @@ function planMerchantExteriorRamps(world,view,site,{pose,contract,reservedAt,cur
 
 /** Source-authenticated ordinary hill fallback: extend only a failed downhill
  * approach to an actual natural landing. No terrain mutation or broad waiver. */
-export function planAutomaticInstitutionExteriorRamp(world,view,site,{pose,contract,reservedAt,current,existingFills=[]}){
- if(pose.turns!==0)return fail('institution-auto-grade-unsupported-turn');
+export function planAutomaticInstitutionExteriorRamp(world,view,site,options){
+ return gradeDownhillApproach(world,view,site,options,world);
+}
+function gradeDownhillApproach(world,view,site,{pose,contract,reservedAt,current,existingFills=[]},cleared){
+ if(!contract?.orientations?.includes(pose?.turns))return fail('institution-auto-grade-unsupported-turn');
  let projected=view;const all=[],courses=[];
  const failures=[],approaches=inspectExactTradePlotApproaches(projected,site,contract,pose,{isReserved:()=>false,onApproachRefusal:r=>failures.push(r)});
  if(!approaches)return fail('institution-auto-grade-no-exact-approaches');
@@ -473,7 +505,7 @@ export function planAutomaticInstitutionExteriorRamp(world,view,site,{pose,contr
    const heights=merchantGradeProfile(cols);
    if(!heights||heights.slice(1,-1).some((h,j)=>h===cols[j+1].feet))continue;
    const course=cols.map((c,j)=>[c.at[0],heights[j],c.at[2]]);
-   const grade=planInstitutionExteriorGrade(world,projected,site,{course,facing:failure.anchor.facing,reservedAt,current,existingFills:[...existingFills,...all]});
+   const grade=gradeInstitutionTreads(world,projected,site,{course,facing:failure.anchor.facing,reservedAt,current,existingFills:[...existingFills,...all]},cleared);
    if(grade.ok){chosen={...grade,course};break;}
   }
   if(!chosen)return fail('institution-auto-grade-no-natural-landing',failure.at);

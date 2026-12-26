@@ -33,8 +33,12 @@ export function planPrestigeHillBrush({scope,biome,footprint,padY,clearHeight,sh
   if(shoulderKeys.size!==shoulders.length||shoulders.some(([x,z])=>dis(x,z,lo,hi)!==1||
     !(x>=lo[0]&&x<hi[0]||z>=lo[1]&&z<hi[1])))return fail('invalid-shoulder');
   const cells=new Map(),columns=[],edits=[],bankToe=[],waters=new Map(),clipped=new Set();
+  // The complete read envelope includes the irregular skirt and two water rings.
+  // Index within it, keeping the same per-cell observations for every later read.
+  const edge=palette.reach+2, stride=w+2+2*edge, levels=clearHeight+11;
+  const columnKey=(x,z)=>(z-lo[1]+edge)*stride+x-lo[0]+edge;
   const read=(x,y,z)=>{
-    const k=[x,y,z].join(',');
+    const k=columnKey(x,z)*levels+y-(padY-10);
     if(!cells.has(k)){
       const r=readCell(x,y,z);
       if(!r||!['solid','empty','local-cave','water','protected'].includes(r.kind)||!integer(r.id)||r.id<0||
@@ -48,7 +52,7 @@ export function planPrestigeHillBrush({scope,biome,footprint,padY,clearHeight,sh
   function waterNear(x,z){
     let near=Infinity;
     for(let dx=-2;dx<=2;dx++)for(let dz=-2;dz<=2;dz++){
-      const u=x+dx,v=z+dz,k=string(u,v);
+      const u=x+dx,v=z+dz,k=columnKey(u,v);
       if(!waters.has(k)){
         let found=false;
         for(let y=low;y<=padY+clearHeight;y++)if(read(u,y,v).kind==='water')found=true;

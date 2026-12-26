@@ -1,0 +1,52 @@
+{
+  "budgetMs": 90000,
+  "elapsedMs": 69756,
+  "cpuMs": 81575,
+  "exit": 0,
+  "args": [
+    "node",
+    "--max-semi-space-size=64",
+    "--require",
+    "/workspace/trials/timing.cjs",
+    "tools/civilization/audit-original-city-service-terrain.mjs",
+    "/workspace/builder",
+    "/workspace/trials/hall-10/native.json",
+    "27051",
+    "mythwrought-world-ascension-v120",
+    "2,9",
+    "r4:civic-hall:snow:large:05",
+    "--town-institution-probe",
+    "--terrain-center=2043,7314",
+    "--terrain-reach=50",
+    "--turn=0",
+    "--capture-public-approach-course",
+    "--geometry-directory=/workspace/evidence/geometry",
+    "--source-stage=docs/developer-checkpoints/evidence/2026-12-25/snowhaven-inn-verified-job-ready/site-1/native-pair.json"
+  ],
+  "pins": {
+    "docs/developer-checkpoints/evidence/2026-12-25/snowhaven-inn-verified-job-ready/site-1/native-pair.json": "33bdbf2868016f0c96781f5342be00a588709d55b8d1615176b0c0820f2333b9"
+  },
+  "files": {
+    "tests/civ-ordinary-hill-composition.test.mjs": "93b43f870e46672d2e0be060aa0273b40821b2d0e9561d50185f9612c85334a4",
+    "tests/civ-rank-ordinary-hill-parcels.test.mjs": "84eca6ff379b854c649fd633030ef914562fe4977a5d83c0bfd2c73f865b6a57",
+    "tools/civilization/rank-ordinary-hill-parcels.mjs": "b80703dd4d4af3b5c4cd578245495ef268f3e3c1a3a28a7363f62e2b9d2dab80",
+    "src/civilization/ordinary-theater-hill.mjs": "f1764209ebbdebba9e41d05f1be3b47a113f5fbb936231b55e420c99d96fa9dc",
+    "src/civilization/prestige-generated-trees.mjs": "e38413fbc4af97e3d79e50fe2dde61033adc1c2aaff1ff9cb9cabde5a18e26db",
+    "src/civilization/prestige-hill-brush.mjs": "3e5653c7c128d2a59039ccc2f821697fde561242ac5485907ab98b6cdc948240",
+    "src/civilization/prestige-snow-bearing.mjs": "f507c2210c82bb0c994c12bd5a795574bdace7481679f9552d6ffe6a69d84362",
+    "src/civilization/settlement-materializer.mjs": "afec6848e092967c677bf79f38bb68e34a30a03a08854f6724382c7dbeb08cfc",
+    "src/civilization/village-plot.mjs": "440c3260f9103a0ad5dcd27dcad34ce31fa696bb073b69d166fe8c2e019d319f",
+    "src/manual-biomes/profile-world.mjs": "55c0504e9509441875cb0e16b7a5ba4a6c8ba3c534074ad7d7fab8b31ead4323",
+    "src/world-ascension/wilds-landmarks.mjs": "75dedb298627849a820a369c1112c1147a58f452c3493f3ea919b326dce6e32a",
+    "tools/civilization/audit-original-city-service-terrain.mjs": "d83aed1acc208c65c2803af22ae0f28b4d29a0dce64ddf7f60952849be9f2352",
+    "tools/civilization/clear-hill-centers.mjs": "5378e0dc306e7190e5f1e4c20429907edc19274e3164cb8ebf8dad1d35e2f118",
+    "tools/civilization/original-institution-placement.mjs": "ec643c6fd448307358900a11b9f89a4f1710f8144f81c90d3eed3800058c060b"
+  },
+  "unchanged": true,
+  "outputs": {
+    "native.json.r4-civic-hall-snow-large-05.stage.json": "f50fa5b2735ddd6ed8540a1dcd49aa6092f4aa2b8561111f762a82f177ab187c",
+    "native.json": "697c604e68d05e2d168c12426fb5a970fd1d5a8cd6f2b9e09151e54b3770c189",
+    "native.json.r4-civic-hall-snow-large-05.institution.json": "05183e967d01a20977ed2d7c4fb75bc5cf82336243ddbcc18c8165f9f7b6e8b7",
+    "log.txt": "55f19a6524562e89d0413f6f3743882ddc3f57a50bb7eaf8bbd8211e2bec156f"
+  }
+}

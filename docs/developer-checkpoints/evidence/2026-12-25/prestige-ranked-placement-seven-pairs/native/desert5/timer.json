@@ -1,0 +1,47 @@
+{
+  "wallSeconds": 75.972,
+  "cpuSeconds": 89.0487,
+  "returncode": 0,
+  "command": [
+    "node",
+    "--require",
+    "/workspace/trials/timing.cjs",
+    "--max-semi-space-size=64",
+    "/workspace/town/native-desert-sector.mjs",
+    "tools/civilization/audit-original-city-service-terrain.mjs",
+    "/workspace/builder",
+    "/workspace/town/desert5/native.json",
+    "1417612859",
+    "mythwrought-world-ascension-v120",
+    "-24,18",
+    "r1:inn:desert:large:004",
+    "--geometry-directory=/workspace/evidence/geometry",
+    "--terrain-reach=49",
+    "--turn=0",
+    "--town-site=0",
+    "--source-stage=docs/developer-checkpoints/evidence/2026-12-25/business-pool-08-agriculture/sunthresh/pair.json",
+    "--capture-public-approach-course",
+    "--town-hearth-workplaces=/workspace/town/sunspire-b2.json"
+  ],
+  "inputPins": {
+    "tools/civilization/audit-original-city-service-terrain.mjs": "8832082e5e94b0683210a7ae89d890849f1d8d986f388bb83a12d50138ea9266",
+    "docs/developer-checkpoints/evidence/2026-12-25/business-pool-08-agriculture/sunthresh/pair.json": "d88cd06887819289f863985aa816a63d9a6f6d5012e7ae2217295acf4ff5f96c",
+    "src/civilization/ordinary-theater-hill.mjs": "822b0c9885b2c193b24cb43b2fdfacfdaac2bb10d35b274280d62b3fbf306b93",
+    "src/civilization/prestige-generated-trees.mjs": "e38413fbc4af97e3d79e50fe2dde61033adc1c2aaff1ff9cb9cabde5a18e26db",
+    "src/civilization/prestige-hill-brush.mjs": "3e5653c7c128d2a59039ccc2f821697fde561242ac5485907ab98b6cdc948240",
+    "src/civilization/prestige-snow-bearing.mjs": "f507c2210c82bb0c994c12bd5a795574bdace7481679f9552d6ffe6a69d84362",
+    "src/manual-biomes/profile-world.mjs": "55c0504e9509441875cb0e16b7a5ba4a6c8ba3c534074ad7d7fab8b31ead4323",
+    "src/world-ascension/wilds-landmarks.mjs": "75dedb298627849a820a369c1112c1147a58f452c3493f3ea919b326dce6e32a",
+    "tools/civilization/clear-hill-centers.mjs": "5378e0dc306e7190e5f1e4c20429907edc19274e3164cb8ebf8dad1d35e2f118",
+    "tools/civilization/rank-ordinary-hill-parcels.mjs": "35fc9dcefbea0c5a0a1c7c6e4d15bbf5815550f2089d33980242fa04b555cabf",
+    "/workspace/town/sunspire-b2.json": "7d85bb8328ac7077bbdb7c1ca91b436b6b0af74c5a921c9f4d20657aaa35ea5c",
+    "/workspace/town/native-desert-sector.mjs": "5fab86646c75107356c7c20d64e430604070db786cca80767fb9ccdc9cbec596",
+    "/workspace/evidence/first-proofs.json": "d7c7d699cd813a738a56b8eddfe202a27503cbbdaa59e0a1dc07bc51b12d133f",
+    "/workspace/trials/timing.cjs": "c105aa6964225da5f7e27571c7039e4a81e0a87c2f1d16b6b12e02186f211cbb"
+  },
+  "outputPins": {
+    "native.json.r1-inn-desert-large-004.inn.json": "9feb3a6fe98407240defb498b779d095d412182aa43282bf7afe6fcc439f6488",
+    "native.json": "743e3587b30468efab9f330dccdd5a2717bd42e76dfd0b4e555f0f3315e610cc",
+    "native.json.r1-inn-desert-large-004.stage.json": "38f80ac27182743b802cb70c849606cd9bb4208199a36fcb13762b2345578fe3"
+  }
+}
