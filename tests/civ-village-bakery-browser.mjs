@@ -28,7 +28,7 @@ import { readBakeryManual14 } from '../tools/civilization/village-bakery-constru
 import { inspectSavedVillageStage } from '../tools/civilization/village-plot-replay.mjs';
 import { aimStockVoxel, walkStockStopBatch } from './helpers/aetherwilds-stock-walk.mjs';
 import { readOrdinaryPlacementReceipts, readOrdinaryServiceLedger } from './helpers/civ-ordinary-service-ledger.mjs';
-import { retireSavedTab, startColdCustody } from './helpers/civ-prestige-cold-custody.mjs';
+import { retireSavedTab, startColdCustody, readDocumentHistory, checkColdCustody } from './helpers/civ-prestige-cold-custody.mjs';
 import { visualFrameHandoff } from './helpers/civ-prestige-visual-handoff.mjs';
 import { recoverScopedSettlementFixture } from './helpers/civ-reviewed-offline-stage.mjs';
 
@@ -546,6 +546,22 @@ try {
   await retireSavedTab(page, origin);
   await context.close(); context = null;
   await custody.closed('cold');
+  // Persist the independently re-read closed History and session audit before any
+  // subsequent visual-only browser launch can change the physical profile.
+  const visitAudit = {launcherSha256: custody.data.launcherSha256,
+    sessions: custody.data.launches[1].sessions,
+    documentHistory: await readDocumentHistory(profile, custody.data)};
+  checkColdCustody(custody.data, visitAudit);
+  await writeFile(file('visit-audit.json'), JSON.stringify(visitAudit, null, 2) + '\n', {flag:'wx'});
+  await mkdir(file('closed-custody'));
+  const closedHistory = await readFile(resolve(profile,'Default','History'));
+  assert.equal(sha(closedHistory), visitAudit.documentHistory.sha256);
+  await writeFile(resolve(file('closed-custody'),'History'), closedHistory, {flag:'wx'});
+  for (const session of visitAudit.sessions) {
+    const raw = await readFile(resolve(profile,'Default','Sessions',session.name));
+    assert.equal(sha(raw),session.sha256);
+    await writeFile(resolve(file('closed-custody'),session.name), raw, {flag:'wx'});
+  }
   assert.deepEqual(report.errors, []);
   report.verified = report.jobReady = true;
   await note('cold offline reopen kept the same baker, stock, ledger, road and building');
