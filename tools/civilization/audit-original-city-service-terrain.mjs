@@ -1,3 +1,4 @@
+import {observeBearing,emptyTerrainResult} from './empty-terrain-survey.mjs';
 import {smallBarracksIds,smallBarracksSource} from '../../src/civilization/small-barracks-sources.mjs';
 import {ownerFileOptions,nativeOwnerGeometry} from './prestige-owner-claims.mjs';
 import { bankFixtureVariant, bankApproachLength, bankHillSource, bankPlacement, expandedLedgerBank } from '../../src/civilization/bank-source.mjs';
@@ -107,6 +108,8 @@ const alternatives=selection.find(v=>v.startsWith('--fresh-alternates='));
 if(freshOnly)selection.splice(selection.indexOf('--fresh-preflight'),1);
 if(alternatives)selection.splice(selection.indexOf(alternatives),1);
 const ownerFiles=ownerFileOptions(selection);
+const upperOption = selection.find(arg => arg.startsWith('--rank-upper-resident='));
+if (upperOption) selection.splice(selection.indexOf(upperOption),1);
 // Registered Village craft must always retain the actual entrance course consumed by the installed job verifier.
 if(selection.includes('--village-module-probe') && selection.some(id=>registeredVillageCraft(id)) && !selection.includes('--capture-public-approach-course')) selection.push('--capture-public-approach-course');
 const directoryOption = selection.find(value => value.startsWith('--geometry-directory='));
@@ -267,6 +270,10 @@ assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && se
   (!retryModuleBatch || classification === 'city' && ids.length === 1 && !wideSurvey && !terrainReachFlag) &&
   (!(homeOption || villageHomeOption) || homeReport),
 'Pass BUILDER OUTPUT SEED GENERATOR REGION and up to eight originals. Town shelter scope requires signed stages, a bounded terrain window and held lots or a pristine same-world archive.');
+if (upperOption) assert(/^--rank-upper-resident=[a-f0-9]{64}$/.test(upperOption) &&
+  townHearth && paveWorkplaces && terrainReachFlag && ownerFiles && commonTurn === 0 &&
+  !retainedOption && !priorOption && !sourceStageFlag && generator === 'mythwrought-world-ascension-v120',
+  'Upper ranking requires a fresh owner-pinned Town hearth, paving and exact contract');
 const began = performance.now();
 const load = file => import(pathToFileURL(resolve(builder, file)));
 const [{ builderHead, builderTree, git, inherited, sources }, { createPlacementContract, planBuildingPlacement },
@@ -430,7 +437,7 @@ const outsideWindow = (x, z) => outsideRegion(x, z) || occupiedLot(x, z) ||
 const outsideSearch=(x,z)=>outsideWindow(x,z)||owners?.occupied(x,z)===true;
 const assetRoot = new URL('../../assets/civilization/', import.meta.url);
 const catalogRoot = new URL('http://localhost/assets/civilization/');
-let terrain, production, archiveReads = 0, transferReads = 0, rejectedBeforeRead = 0;
+let terrain, bearingSurvey, production, archiveReads = 0, transferReads = 0, rejectedBeforeRead = 0;
 const results = [], producerBlobs = new Map();
 
 // The four original arcades cannot use one straight line through the
@@ -990,10 +997,25 @@ for (const canonicalId of ids) {
     if(!merchantTreeProjection.ok){const refusal={canonicalId,sourceVersion,role,state:'exception',attempts:0,merchantTreeRefusal:{reason:merchantTreeProjection.reason,at:merchantTreeProjection.at}};results.push(refusal);console.log(JSON.stringify(refusal));continue;}
   }
   if (!terrain && !fixedPose&&!merchantTreeProjection) {
-    const scan = scanVillageBearingTerrain(world, surveySite, bearing, () => true, terrainReach ?? (wideSurvey ? 256 : 192));
+    const reach = terrainReach ?? (wideSurvey ? 256 : 192);
+    bearingSurvey = observeBearing(surveySite, reach, bearing);
+    const scan = scanVillageBearingTerrain(world, surveySite, bearingSurvey.read, () => true, reach);
     let step = scan.next();
     while (!step.done) step = scan.next();
     terrain = step.value;
+  }
+  // Bind to the original 90 s process window, including world and terrain setup.
+  let upper;
+  if (upperOption) {
+    assert(terrain && !fixedPose && !archivedSource && !retainedWorld && scopedService && hearth &&
+      blueprint.size === 'large' && contract.canonicalId === canonicalId && contract.sourceVersion === sourceVersion,
+      'Expected an authorized fresh large hearth');
+    const { nativeUpperSelection } = await import('./upper-resident-alignment.mjs');
+    upper = nativeUpperSelection(world,site,contract,hearth,{
+      owners, queueRevision: ownerFiles.queueRevision, isReserved: outsideWindow,
+      current: () => snapshot() === before, withinDeadline: () => performance.now() < 90000,
+      contractSha256: upperOption.split('=')[1], recheck: ownerFiles.checkCurrent,
+    });
   }
   const [width, , depth] = contract.dimensions;
   const [extentX, extentZ] = contract.orientations[0] % 2 ? [depth, width] : [width, depth];
@@ -1074,6 +1096,8 @@ for (const canonicalId of ids) {
         if (priorRefusals.has(key)) return 'retained-public-approach-refusal';
         if(unsuitableSeat(candidate))return 'shop-route-window';
         if (overRoofStage(candidate)) return 'ground-roof-instance-staging';
+        const budget = upper?.beforeMount(candidate,world);
+        if (budget) return budget;
         // A gatehouse can fail only after its two road exits are joined. Do not spend all four real mounts on adjacent copies of the same parcel.
         if(role==='gatehouse-guard'&&promising.some(p=>Math.hypot(p.plan.origin[0]-candidate.plan.origin[0],p.plan.origin[2]-candidate.plan.origin[2])<12)){if(gatehouseFallback.length<4)gatehouseFallback.push(candidate);return 'deferred-gatehouse-street-neighborhood';}
         promising.push(candidate);
@@ -1092,6 +1116,7 @@ for (const canonicalId of ids) {
   // Close shifts remain valid fallback candidates if the wider survey found fewer than four diverse poses.
   if(role==='gatehouse-guard')promising.push(...gatehouseFallback.slice(0,Math.max(0,4-promising.length)));
   const mountedRefusals = [];
+  let hillSurvey;
   const institutionHillRefusals = [], hillProofs = new WeakMap();let merchantHillMeasurement;
   const exactStableHill=Boolean(scopedService?.shelter?.liveCoverage&&blueprint.category==='stable'&&supportsOrdinaryInstitutionHillSite(site,contract));
   const exactInnHill=Boolean(scopedService?.reception&&inn?.placementContractSha256&&blueprint.category==='inn'&&supportsOrdinaryInstitutionHillSite(site,contract));
@@ -1108,7 +1133,11 @@ for (const canonicalId of ids) {
     const image=readVillagePlacementSave(storage,seed,{allowCompactPack1:true,includePack3:true});
     const serialized=JSON.stringify(image), beforeSha256=createHash('sha256').update(serialized).digest('hex');
     const scope={site:site.id,seed,generator}, deadline=terrainReachFlag&&ids.length===1?90000:performance.now()+90000;
-    const current=()=>performance.now()<deadline&&snapshot()===before;
+    hillSurvey={entered:true,startedMs:Math.round(performance.now()),deadlineMs:Math.round(deadline)};
+    const current=()=>{
+      if(!(performance.now()<deadline)){hillSurvey.deadline=true;return false;}
+      return snapshot()===before;
+    };
     const reservedAt=(x,y,z)=>outsideSearch(x,z)||Boolean(settlementCellProtected(world,x,y,z));
     // A wide gatehouse has two opposite road gates. After the stock two centres, try ground that touches no landmark and meets both gates,
     // and keep a few raised poses: the street that joins both gates is only checked after a real mount.
@@ -1119,7 +1148,7 @@ for (const canonicalId of ids) {
     // nominations so those failures do not exhaust the short list. Every pose
     // still receives the ordinary terrain, approach, mount and save checks.
     const wideVault = exactBankHill && bank.paths && (bank.biome === 'temperate'||bank.canonicalId==='r2:bank:enchanted-forest:small:02') && width >= 43;
-    const ranked=ordinary && terrain && terrainReachFlag ?
+    const ranked=upper ? upper.hills(terrain) : ordinary && terrain && terrainReachFlag ?
       rankOrdinaryHillParcels(world, site, contract, terrain, {
         isReserved: outsideWindow, current, owners, queueRevision: ownerFiles?.queueRevision,
         ...(wideVault && { limit: 192 }),
@@ -1168,14 +1197,17 @@ for (const canonicalId of ids) {
     const legacyCenters=ordinary ? ordinaryInstitutionHillCenters(surveySite.center,centers,{outsideSearch}) :
       [...(terrainCenterFlag?[surveySite.center,...centers.filter(c=>c[0]!==surveySite.center[0]||c[2]!==surveySite.center[2])]:centers.length?centers:[surveySite.center]).slice(0,2),...clearHillCenters];
     const parcels=ranked?.poses ?? (bankCenters ?? legacyCenters).map(center=>({center}));
+    hillSurvey.parcels=parcels.length;
+    if(ranked)hillSurvey.rank={candidates:ranked.candidates,refusals:ranked.refusals};
     const excluded=ranked&&createHillRefusalIndex(site.biome);
-    for(const {center,turns:rankedTurn} of parcels){
+    for(const parcel of parcels){
+      const {center,turns:rankedTurn}=parcel;
       if(!current())break;
       for(const turns of rankedTurn===undefined?contract.orientations.slice(0,4):[rankedTurn]){
         if(!current()||promising.length>=hillCandidates)break;
         const [w,d]=turns%2?[depth,width]:[width,depth], [cx,,cz]=center;
         const ground=bearing(cx,cz);
-        if(!ground||ground.water)continue;
+        if(!ground||ground.water){hillSurvey.unusableCenters=(hillSurvey.unusableCenters??0)+1;continue;}
         const x0=cx-Math.floor(w/2),z0=cz-Math.floor(d/2);
         const selection=chooseInstitutionHillBase(terrain,{x:x0,z:z0,width:w,depth:d,preferredBaseY:ground.topY+1,permitSparse:supportsOrdinaryInstitutionHillBiome(site.biome)});
         if(!selection){institutionHillRefusals.push({pose:{origin:[x0,ground.topY+1,z0],turns},reason:'no-authorized-bearing-base'});continue;}
@@ -1196,7 +1228,7 @@ for (const canonicalId of ids) {
         }
         console.log(JSON.stringify({institutionHillHeightPick:{pose,selection}}));
         const [x,,z]=pose.origin, lanes=ordinaryTheaterHillDoorLanes(contract,pose), probes=[];
-        if(!lanes)continue;
+        if(!lanes){hillSurvey.noDoorLanes=(hillSurvey.noDoorLanes??0)+1;continue;}
         const columns=new Set(lanes);
         for(let a=x-1;a<=x+w;a++)for(let c=z-1;c<=z+d;c++)columns.add([a,c].join(','));
         for(const key of columns){
@@ -1222,6 +1254,8 @@ for (const canonicalId of ids) {
             if(JSON.stringify(candidate.plan.origin)!==JSON.stringify(pose.origin))return 'changed-hill-base';
             if(unsuitableSeat(candidate))return 'shop-route-window';
             if (overRoofStage(candidate)) return 'ground-roof-instance-staging';
+            const budget = upper?.beforeMount(candidate,proof.view,parcel,proof.rows.institutionGrade?.courses);
+            if (budget) return budget;
             promising.push(candidate);hillProofs.set(candidate,{proof:proof.proof,current,dimensions:contract.dimensions,...(proof.rows.institutionGrade&&{institutionGrade:proof.rows.institutionGrade}),...(merchant&&{merchant:true,merchantGrade:proof.rows.merchantGrade})});return true;
           },
         });
@@ -1274,6 +1308,7 @@ for (const canonicalId of ids) {
         ...catalog,
         get: id => id === canonicalId ? { canonicalId, sourceVersion, placement: contract, settlements: [classification] } : null,
       }, source));
+      upper?.checkCurrent();
       const writer = await prepareSettlementMaterializer({ world, survey, catalog,
         buildHearthsDoorSuccessor: buildingOverlay });
       let readback;
@@ -1573,9 +1608,15 @@ for (const canonicalId of ids) {
         ...(error.sectionKey && { sectionKey: error.sectionKey }), stack:error.stack, ...(error.renderBudget&&{renderBudget:error.renderBudget}) });
     }
   }
+  // No flat center and no mounted candidate means no exception was thrown.
+  // Keep actual mounted errors, historical retries and successful reports unchanged.
+  const empty = !accepted && !centers.length && !attempts && !promising.length && !mountedRefusals.length;
   const result = { canonicalId, sourceVersion, ...producer, role, ...(authoredTrade && { authoredTrade: authoredTrade.evidence }),
-    state: accepted ? 'native-placement' : 'exception', centers: centers.length,
+    ...(empty ? emptyTerrainResult(bearingSurvey.explain(terrain,contract,
+      terrainReach ?? (wideSurvey ? 320 : 240), (wideSurvey || terrainReachFlag || owners) ? outsideSearch : () => false),hillSurvey)
+      : {state: accepted ? 'native-placement' : 'exception'}), centers: centers.length,
     attempts, indexedRefusals, screenedPoseRefusals, ...(boundedFooting && { footingProbes, impossibleFootings }), refusals, mountedRefusals, ...(institutionHillRefusals.length&&{institutionHillRefusals}),
+    ...(upper && { upperSelection: upper.stats }),
     ...(stagingRefusals && { stagingRefusals, firstStagingRefusal }),
     ...(seatRefusals&&{seatRefusals,firstSeatRefusal}),
     ...(retryModuleBatch && { retriedModuleOrigins: moduleRetryOrigins, sectionRefusals: [...retrySectionRefusals.values()] }),

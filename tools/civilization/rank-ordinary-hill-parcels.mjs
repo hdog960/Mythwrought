@@ -1,9 +1,11 @@
 // Advisory only. Reuse the one immutable bearing survey, never a clearance,
 // an edit, or a grant. The stock hill, mount and paved road still decide.
-import {ownerMask} from './prestige-owner-claims.mjs';
+import assert from 'node:assert/strict';
+import {createMobSourceRevision} from '../../src/mobs/source-edit-epoch.mjs';
+import {digest,ownerMask} from './prestige-owner-claims.mjs';
 import {chooseInstitutionHillBase} from '../../src/civilization/institution-hill-base-pick.mjs';
-import {orientFoundationContact} from '../../src/civilization/settlement-foundation-centers.mjs';
-import {settlementBiomeAt} from '../../src/civilization/site-discovery.mjs';
+import {orientFoundationContact,scanVillageBearingTerrain} from '../../src/civilization/settlement-foundation-centers.mjs';
+import {discoverProceduralSettlementSite,readSettlementPlotBearing,settlementRegionContains,settlementBiomeAt} from '../../src/civilization/site-discovery.mjs';
 import {WORLD_MAX_Y} from '../../src/depth.mjs';
 import {indexHillLandmarks} from './clear-hill-centers.mjs';
 
@@ -46,10 +48,70 @@ function roadCost(doors,x,z,width,depth,baseY,ground) {
 }
 
 export function rankOrdinaryHillParcels(world,site,contract,terrain,options={}) {
-  const {isReserved=()=>false,current=()=>true,limit=12}=options;
-  const owners=ownerMask(world.seed,options);
-  if (!terrain || !contract.entrances?.length || !contract.orientations?.length ||
-      !contract.entrances.every(e=>directions.includes(e.facing)) || !current()) return null;
+  return rankParcels(world,site,contract,terrain,options);
+}
+
+// Synchronous nominations on one already opened, read-only native world.
+// readLive must reread the current queue revision, both owner files and
+// reserved-lots list. Never retain a mask, a pose or a refusal across batches.
+export function rankNativeLotShortlist(world, originals, {
+  region, alternate=0, reach, center, owners, readLive, deadline, limit=12,
+}) {
+  const started=performance.now(), seed=world.seed;
+  assert(Number.isFinite(deadline)&&deadline>started&&deadline<=started+90000,'Expired or invalid native deadline');
+  assert(region?.length===2&&region.every(Number.isSafeInteger));
+  assert(Number.isSafeInteger(reach)&&reach>=32&&reach<=192&&Number.isSafeInteger(limit)&&limit>0&&limit<=192);
+  assert(originals.length>0&&originals.length<=8&&
+    new Set(originals.map(r=>r.source.canonicalId)).size===originals.length,'Expected distinct originals');
+  const rows=structuredClone(originals), [rx,rz]=region;
+  const {queueRevision,snapshotSha256,archiveSha256}=owners.stamp;
+  ownerMask(seed,{owners,queueRevision});
+  const revision=createMobSourceRevision(world), epoch=revision();
+  const snapshot=()=>digest(JSON.stringify([world.save(),world.pack2Snapshot()]));
+  const initial=snapshot();
+  const current=()=>performance.now()<deadline&&world.seed===seed&&revision()===epoch;
+  let reserved;
+  function check() {
+    const live=readLive();
+    assert(live.queueRevision===queueRevision&&digest(live.snapshotBytes)===snapshotSha256&&
+      digest(live.archiveBytes)===archiveSha256,'Stale owner revision, snapshot or pair archive');
+    assert(Array.isArray(live.held)&&live.held.every(({bounds:b})=>Array.isArray(b)&&b.length===4&&
+      b.every(Number.isSafeInteger)&&b[0]<b[2]&&b[1]<b[3]),'Invalid reserved lots');
+    reserved??=structuredClone(live.held);
+    assert.deepEqual(live.held,reserved,'Reserved lots changed during survey');
+    assert(snapshot()===initial&&current(),'Native survey expired or world changed');
+  }
+  check();
+  const site=discoverProceduralSettlementSite(world,rx,rz,alternate);
+  assert(site&&['village','town'].includes(site.classification),'No ordinary settlement');
+  const [x,z]=center??[site.center[0],site.center[2]];
+  assert(Number.isSafeInteger(x)&&Number.isSafeInteger(z)&&settlementRegionContains(rx,rz,x,z));
+  for(const {source:s,contract:c} of rows){
+    assert(s.biome===site.biome&&(s.settlement??'village')===site.classification,'Different native biome or class');
+    assert(s.canonicalId===c.canonicalId&&s.sourceVersion===c.sourceVersion&&
+      /^[a-f0-9]{64}$/.test(s.sourceVersion)&&digest(JSON.stringify(c))===s.placementSha256,'Changed placement contract');
+  }
+  const survey={...site,center:[x,site.center[1],z]};
+  const scan=scanVillageBearingTerrain(world,survey,(a,b)=>readSettlementPlotBearing(world,a,b,site.biome),current,reach);
+  let step;
+  do {step=scan.next();} while(!step.done);
+  assert(step.value&&current(),'Incomplete native bearing scan');
+  const isReserved=(a,b)=>!settlementRegionContains(rx,rz,a,b)||
+    reserved.some(({bounds:[l,t,r,d]})=>a>=l&&a<r&&b>=t&&b<d);
+  const tables=new Map(), results=[];
+  for(const {source,contract} of rows){
+    check();
+    const ranked=rankParcels(world,site,contract,step.value,{current,owners,queueRevision,isReserved,limit},tables);
+    assert(ranked&&current(),'Incomplete parcel or landmark survey');
+    results.push({canonicalId:source.canonicalId,sourceVersion:source.sourceVersion,
+      placementSha256:source.placementSha256,...ranked});
+  }
+  check();
+  return {seed,site:site.id,center:[x,z],reach,reservationsSha256:digest(JSON.stringify(reserved)),
+    tables:tables.size,results,grantsPlacementAuthority:false};
+}
+
+function prepareColumns(world,site,contract,terrain,owners,isReserved,current) {
   const index=indexHillLandmarks(world,contract,terrain);
   if (!index) return null;
   const {margin,inside,sum,marks,owners:landmarkOwners}=index;
@@ -86,6 +148,20 @@ export function rankOrdinaryHillParcels(world,site,contract,terrain,options={}) 
     if (!inside(u,v)||(held&&sum(held,u,v,u+1,v+1))||sum(blocked,u,v,u+1,v+1)||sum(marks,u,v,u+1,v+1)) return null;
     return unknown(u,v)?undefined:top[v*size+u];
   };
+  return {margin,sum,marks,held,blocked,trees,heights,squares,unknown,ground};
+}
+
+function rankParcels(world,site,contract,terrain,options,tables) {
+  const {isReserved=()=>false,current=()=>true,limit=12}=options;
+  const owners=ownerMask(world.seed,options);
+  if (!terrain || !contract.entrances?.length || !contract.orientations?.length ||
+      !contract.entrances.every(e=>directions.includes(e.facing)) || !current()) return null;
+  const key=contract.setbacks??1;
+  const shared=tables?.get(key)??prepareColumns(world,site,contract,terrain,owners,isReserved,current);
+  if(!shared)return null;
+  tables?.set(key,shared);
+  const {margin,sum,marks,held,blocked,trees,heights,squares,unknown,ground}=shared;
+  const {size,startX,startZ,top,missing}=terrain;
   const [w,,d]=contract.dimensions;
   const refusals={landmark:0,reservedOrWet:0,bearing:0,road:0};
   if(owners)refusals.owned=0;
@@ -133,7 +209,16 @@ export function rankOrdinaryHillParcels(world,site,contract,terrain,options={}) 
         preferredBaseY:center[1],permitSparse:true});
       if (!selection) {p.rejected=true;refusals.bearing++;continue;}
       const road=roadCost(doors,u,v,width,depth,selection.baseY,ground);
-      poses.push({center,turns,road,work:selection.terrainEditsEstimate});
+      const pose={center,turns,road,work:selection.terrainEditsEstimate};
+      if(tables){
+        const x=startX+u,z=startZ+v,origin=[x,selection.baseY,z];
+        const owner=owners.review({owner:contract.canonicalId,version:contract.sourceVersion,
+          seed:world.seed,site:site.id,dimensions:contract.dimensions,origin,turns,road:[]});
+        if(owner.state!=='pending-root-reservation'){p.rejected=true;refusals.owned++;continue;}
+        pose.origin=origin;
+        pose.offset=[((x%16)+16)%16,((z%16)+16)%16];
+      }
+      poses.push(pose);
     }
   }
   // A skewed ridge can shift the legal pad by several blocks from the
