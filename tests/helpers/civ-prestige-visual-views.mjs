@@ -8,6 +8,7 @@ import {forwardVector} from '../../src/camera.mjs';
 import {veilreachProductionVP} from '../../src/veilreach/native-volume-appearance.mjs';
 import {veilreachSideFrustum,veilreachOutsideSideFrustum} from '../../src/veilreach/native-volume-frustum.mjs';
 import {sourceVisualOccupancy,visualFrameHandoff} from './civ-prestige-visual-handoff.mjs';
+import {visualProgressWindow} from './civ-prestige-visual-progress.mjs';
 
 export const MAX_VIEWS=6;
 const EYE=1.55,TAN=Math.tan(72*Math.PI/360);
@@ -122,9 +123,9 @@ export async function capturePrestigeVisualViews(page,{rows,views,reviewImage,sc
    const priorFrame=await page.evaluate(async()=>{const t=window.__mythwroughtTest;for(let i=0;i<200;i++){const f=t.civVisualWitnessFrame();if(f)return f.frame;await new Promise(r=>requestAnimationFrame(r));}return null;});
    if(!Number.isSafeInteger(priorFrame)){captured.push({...view,frame:null,priorFrame:0});continue;}
    await page.evaluate(({seat,target})=>{const t=window.__mythwroughtTest;t.teleportCave(...seat);t.aimAt(...target.map(v=>v-.5));},view);
-   let frame,last;const deadline=Date.now()+timeoutMs;
+   let frame,last;const window=visualProgressWindow(Date.now(),{baseMs:timeoutMs,capMs:Math.min(30000,timeoutMs+12000)});
    do{frame=await page.evaluate(()=>window.__mythwroughtTest.civVisualWitnessFrame());last=visualFrameHandoff(rows,frame,{target:view.target,priorFrame});
-    if(last.ready||last.reason==='camera-selection'||last.reason==='no-visible-source')break;await new Promise(r=>setTimeout(r,120));}while(Date.now()<deadline);
+    if(last.ready||last.reason==='camera-selection'||last.reason==='no-visible-source')break;window.observe(last,Date.now());await new Promise(r=>setTimeout(r,120));}while(Date.now()<window.deadline);
    const entry={label:view.label,seat:view.seat,target:view.target,priorFrame,frame};
    if(last.ready){const image=await page.locator('#scene').screenshot({path:screenshotPath(view),timeout:10000});
     entry.imageSha256=createHash('sha256').update(image).digest('hex');entry.review=await reviewImage(image,{view,witness:last});}
@@ -133,5 +134,6 @@ export async function capturePrestigeVisualViews(page,{rows,views,reviewImage,sc
  }
  return {occupancy,captured,...qualifyVisualViews(rows,captured,{maxViews})};
 }
+
 
 

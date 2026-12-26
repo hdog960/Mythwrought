@@ -1,0 +1,4 @@
+import assert from 'node:assert/strict';import test from 'node:test';import{visualProgressWindow}from './helpers/civ-prestige-visual-progress.mjs';
+const w=n=>({healthy:true,legal:true,missing:Array(n).fill('owner')});
+test('strict progress extends original deadline, capped at 30 seconds',()=>{const p=visualProgressWindow(0);assert.equal(p.observe(w(10),1000),18000);assert.equal(p.observe(w(2),17000),25000);assert.equal(p.observe(w(1),24000),30000);assert.equal(p.observe(w(0),29000),30000);});
+test('stalled, unhealthy, illegal and expired frames cannot extend',()=>{const p=visualProgressWindow(0);p.observe(w(2),1000);assert.equal(p.observe(w(2),17000),18000);assert.equal(p.observe({...w(1),healthy:false},17000),18000);assert.equal(p.observe({...w(1),legal:false},17000),18000);assert.equal(p.observe(w(1),18001),18000);});
