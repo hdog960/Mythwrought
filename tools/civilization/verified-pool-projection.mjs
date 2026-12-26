@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';import{trackedReceiptPair}from'./read-tracked-pool-receipt.mjs';
+import assert from 'node:assert/strict';import{trackedReceiptPair,readTrackedPoolReceipts}from'./read-tracked-pool-receipt.mjs';
 const pin=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
 function identity(r){return [r.id??r.canonicalId??r.entry?.canonicalId??r.source,r.version??r.sourceVersion??r.entry?.sourceVersion??r.sourcePin];}
 function proofPins(r){if(!r||!Number.isInteger(r.ordinarySitesVerified)||r.ordinarySitesVerified<1||r.admitted===true||r.cataloged===true||r.verifiedFunctional===false)return null;if(r.admitted!==false&&!(r.schema==='mythwrought.duet.job-ready-handoff.v1'&&r.cataloged===false))return null;const direct=[r.reportSha256??r.jobReportSha256,r.nativePairSha256??r.pairSha256,r.manifestSha256];if(r.verifiedFunctional===true&&direct.every(pin))return direct;if(r.schema==='mythwrought.dot-verified-job-ready.v1'&&r.verifiedOnPrivateMergedReceiver===true&&direct.every(pin))return direct;if(r.schema==='mythwrought.registered-school-one-site-job-proof.v1'&&r.verifiedFunctional===true&&r.sites?.length===1){const s=r.sites[0],e=s.evidence??{},p=[e.gameplay?.artifactSha256,e.bearing?.artifactSha256,s.scope?.runtimeDependenciesSha256];if(p.every(pin)&&e.road?.artifactSha256===p[1]&&e.settingsSave?.artifactSha256===p[0]&&e.offlineRecovery?.artifactSha256===p[0]&&p.every(x=>r.typedPins?.includes(x)))return p;}if(r.schema==='mythwrought.duet.job-ready-handoff.v1'&&r.status==='verified-job-ready-not-cataloged'&&r.cataloged===false&&r.evidence?.source===r.sourceVersion&&r.checks?.length>=3){const p=[r.evidence.report,r[trackedReceiptPair],r.evidence.manifest];if(p.every(pin))return p;}return null;}
@@ -14,3 +14,16 @@ export function projectVerifiedPool(queue,admissions,readReceipt){
  for(const id of ready.keys())backlog.delete(id);const entries=[...ready.values()],held=entries.filter(x=>x.lane==='held'),active=entries.filter(x=>x.lane==='active'),dispatchable=entries.filter(x=>x.lane==='dispatchable');assert.equal(entries.length,held.length+active.length+dispatchable.length);
  return{schema:'mythwrought.catalogable-pool.v1',registry:queue.registry,sourceQueueRevision:queue.revision,count:entries.length,remaining:queue.registry.alphaTarget-queue.registry.approvedCount,dispatchableCount:dispatchable.length,placementHeldCount:held.length,activeCount:active.length,entries,preparationBacklog:[...backlog.values()],excluded};}
 
+
+// Same projection and policy, with one committed evidence index per invocation.
+export function projectTrackedPool(queue,admissions,head){
+  assert.equal(head,queue.registry.commit,'pool commit mismatch');
+  assert.match(head,/^[a-f0-9]{40}$/);
+  const {workingJobCandidates,workerFreeCandidates}=queue.eligibilityPool;
+  const admitted=new Set(admissions.map(a=>a.canonicalId));
+  const paths=[...workingJobCandidates,...workerFreeCandidates]
+    .filter(c=>c.verifiedReady===true&&c.stage!=='admitted'&&!admitted.has(c.id))
+    .map(c=>c.evidence?.receiptPath);
+  const receipts=readTrackedPoolReceipts(head,paths);
+  return projectVerifiedPool(queue,admissions,path=>receipts.get(path)??null);
+}
