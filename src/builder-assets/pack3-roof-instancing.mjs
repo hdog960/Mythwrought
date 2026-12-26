@@ -97,7 +97,9 @@ export function planPack3RoofInstances(tiles, limits, {allowIndexedSelectors = f
   const metalPrefixBytes = prefixInputs * indexBytes;
   if (inputs > limits.inputs || vertices > limits.vertices || bytes + metalPrefixBytes > limits.bytes) return null;
 
-  const plan = { spans, inputs, vertices, bytes, metalPrefixBytes, scratchBytes, instanceBytes, prefixInputs, prefixVertices, quads, sourceBytes: 0,
+  // Only these three typed views may share the terrain backing store.
+  const viewBytes = bytes - (indexedSelectors ? indexedSelectorBytes : selectorBytes);
+  const plan = { spans, inputs, vertices, bytes, viewBytes, metalPrefixBytes, scratchBytes, instanceBytes, prefixInputs, prefixVertices, quads, sourceBytes: 0,
     ...(indexedSelectors && {indexedSelectors}) };
   return writeInstances(plan) ? plan : null;
 }
@@ -119,13 +121,13 @@ function writeInstances(plan, instances) {
   return dest === plan.quads * PACK3_ROOF_INSTANCE_FIELDS;
 }
 
-export function buildPack3RoofInstances(plan) {
+export function buildPack3RoofInstances(plan, reserve = (Type, count) => new Type(count)) {
   if (!Number.isSafeInteger(plan?.prefixVertices) || plan.prefixVertices < 0 ||
       plan.prefixVertices > MAX_INDEXED_TERRAIN_VERTICES)
     throw new RangeError('Indexed roof prefix exceeds addressable vertices');
-  const vertices = new Float32Array(plan.prefixVertices * vertexFields);
-  const indices = new Uint16Array(plan.prefixInputs);
-  const roofInstances = new Float32Array(plan.quads * PACK3_ROOF_INSTANCE_FIELDS);
+  const vertices = reserve(Float32Array, plan.prefixVertices * vertexFields);
+  const indices = reserve(Uint16Array, plan.prefixInputs);
+  const roofInstances = reserve(Float32Array, plan.quads * PACK3_ROOF_INSTANCE_FIELDS);
   let vertexOffset = 0, indexOffset = 0;
   for (const { at, packed, indexCount, prefixVertexCount, remap } of plan.spans) {
     if (!indexCount) break;

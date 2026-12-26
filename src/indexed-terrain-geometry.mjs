@@ -48,7 +48,7 @@ export function indexTerrainTriangles(parts) {
 }
 
 /** Plan one element stream in the inherited triangle order before allocating its attributes. */
-export function planIndexedTerrainFinalBuffers(parts, suffix, requireIndexBudget,{allowGlobalDedup=false}={}) {
+export function planIndexedTerrainFinalBuffers(parts, suffix, requireIndexBudget,{allowGlobalDedup=false, indexStorage}={}) {
   const spans = (suffix ? [...parts, suffix] : parts).map(part => {
     if (part instanceof Float32Array) return { raw: part, count: terrainInputCount([part]) };
     if (!(part?.vertices instanceof Float32Array) || part.vertices.length % components ||
@@ -60,7 +60,9 @@ export function planIndexedTerrainFinalBuffers(parts, suffix, requireIndexBudget
   const elementBytes = indexCount * Uint16Array.BYTES_PER_ELEMENT;
   const packedVertexBytes = spans.reduce((sum, span) => sum + (span.packed?.vertices.byteLength ?? 0), 0);
   requireIndexBudget(elementBytes, packedVertexBytes);
-  const indices = new Uint16Array(indexCount);
+  if (indexStorage && (!(indexStorage instanceof Uint16Array) || indexStorage.length !== indexCount))
+    throw new RangeError('Invalid terrain index storage');
+  const indices = indexStorage ?? new Uint16Array(indexCount);
   let vertexCount = 0, indexOffset = 0;
   try {for (const span of spans) {
     span.vertexOffset = vertexCount;

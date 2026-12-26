@@ -367,7 +367,7 @@ export function mountSettlementConstruction(world, storage, { includePack3 = fal
         original ??= meshChunk(world, cx, cz, section);
         const furniture=upper?pack5.layer.upperSection(key):null;
         const { vertices, indices, roofInstances, indexedRoofSelectors, styledOpaque } = composeTerrainMesh(original, pack3?.runtime, fittings.opaque,
-          furniture?.dense??null, cx, cz, section, fittings.packedOpaque, fittings.indexedOpaque, { reuseSurfaceSource: true });
+          furniture?.dense??null, cx, cz, section, fittings.packedOpaque, fittings.indexedOpaque, { reuseSurfaceSource: true, retainedTransparent: fittings.indexedTransparent ?? fittings.transparent });
         // The stock uploader also validates surface sections with a roof strip.
         if (!upper && !roofInstances) continue;
         const naturalWater = pack2WaterSectionVertices(world, cx, cz, section);

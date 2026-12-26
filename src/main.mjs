@@ -5627,7 +5627,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       if(!pack3.runtime.chunkNeedsIndex(cx,cz,section))original=prepareOwnedUpperSource(original,count,{allowExpandedCpuScratch:section>0});
     });
     const upper=section>0?(upperPack5Override??world.pack5Layer?.upperSection?.(key)):null;
-    return {...composeTerrainMesh(original,pack3.runtime,fittings.opaque,upper?.dense??null,cx,cz,section,fittings.packedOpaque,fittings.indexedOpaque,{reuseSurfaceSource:true}),
+    return {...composeTerrainMesh(original,pack3.runtime,fittings.opaque,upper?.dense??null,cx,cz,section,fittings.packedOpaque,fittings.indexedOpaque,{reuseSurfaceSource:true,retainedTransparent:fittings.indexedTransparent??fittings.transparent}),
       brickRoof:upper?.brickRoof,packedOpaque:fittings.packedOpaque,indexedManual14:Boolean(fittings.indexedOpaque),
       manualVertices:fittings.vertices,manualInstances:fittings.instances};
   }

@@ -1,0 +1,80 @@
+{
+  "base": "e2c5c9fa8e181a5d9bba8774dc45b511177a4bc9",
+  "key": {
+    "canonicalId": "r2:bakery:snow:small:01",
+    "sourceVersion": "3d1b6429fec3cc0257f264dd9ec17c4e4769067db3ea9c6960fe5b865c1893fe",
+    "origin": [
+      -1185,
+      7,
+      487
+    ],
+    "turns": 0
+  },
+  "scope": {
+    "site": "civ:surface-v1:27611:-2:0",
+    "seed": 27611,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "node": "v24.22.3",
+  "modules": {
+    "main": "888ca0e1fbb7ed689e6c108b23c30a1ad17f3aa581050103b96cbe11926e94f8",
+    "civilization/settlement-materializer": "277b922d19e1786c7a6dc5859bc79386cec1c5be4e8bb9b3606206dd7dfa6cff",
+    "builder-assets/pack3-runtime": "215cf498718433932fe363932fd04ac374c4e79576f4cc721d908331d5da82e5",
+    "builder-assets/pack3-roof-instancing": "ff9b7e2a0f7d9fc29b5339e807b71aefee5b62bb9c366a3ec165694aba418997",
+    "indexed-terrain-geometry": "bf6b59f34897aa25fe39c7c110770fd6578aec3df0110119b0068b8229d50242",
+    "indexed-terrain-style": "53fcb604cec614548bb2115546fa2a94b09d2c5f70b61f284cd81e841675bd71",
+    "terrain-mesh-composition": "91d2c097d1b08fec506f2f3031c1f93483f5e543f22b4deac80ec49014333396",
+    "world-height-budget": "8af9769aaf8a75e4c987b5e0a09add08816e0833e4502a714d4fec6b7f1a6451"
+  },
+  "input": {
+    "kind": "stock reconstruction, no paving or installed proof",
+    "pristine": "ddb49d67b0fa2c5633f4459e1045a27f43011914dfcfc3075429e3b4682601be",
+    "beforeSha256": "9137596d7269ea870e3728909f21b36b8404df93e18666f095820b7cf69ad9ac",
+    "cleared": 2626,
+    "brush": 926
+  },
+  "stageCap": 2097152,
+  "residentCap": 884736,
+  "chunks": [
+    {
+      "chunk": [
+        -72,
+        32
+      ],
+      "raw": 1719360,
+      "fittings": 116640,
+      "rawHash": "60908bd83001094e82a675520d8345b2fd1098eddae0561c9ea2554cbf107b77",
+      "fittingsHash": "02d569042ec43866f0b736a669f16df0572296ee82ccd9e4a1e97f0710ae89b9",
+      "roofCells": 75,
+      "collisionHash": "c230f8254ea987c2f186bacaee34a850127867d940605b923b75c464f43590d4",
+      "authored": false,
+      "before": {
+        "phase": "indexed-staging",
+        "bytes": 2193780,
+        "cap": 2097152,
+        "subphase": "roof-instance-staging"
+      },
+      "reason": "Indexed upper terrain exceeds the staging budget"
+    },
+    {
+      "chunk": [
+        -73,
+        32
+      ],
+      "raw": 1865808,
+      "fittings": 114048,
+      "rawHash": "6e761f097945bf3534675d31feb04c20b13cde76a50115a7fb1ea93ecd947139",
+      "fittingsHash": "8f4a4e6bdd3b9b82306cc2af4acac7ce596389767697c6ca77590649d71f150f",
+      "roofCells": 73,
+      "collisionHash": "0c91fc1e4472993609660a35cdaac935c5116ae02c11a7116d844bcf504f877e",
+      "authored": false,
+      "before": {
+        "phase": "indexed-staging",
+        "bytes": 2363058,
+        "cap": 2097152,
+        "subphase": "roof-instance-staging"
+      },
+      "reason": "Indexed upper terrain exceeds the staging budget"
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "base": "e2c5c9fa8e181a5d9bba8774dc45b511177a4bc9",
+  "key": {
+    "canonicalId": "r2:bakery:snow:small:01",
+    "sourceVersion": "3d1b6429fec3cc0257f264dd9ec17c4e4769067db3ea9c6960fe5b865c1893fe",
+    "origin": [
+      -1185,
+      7,
+      487
+    ],
+    "turns": 0
+  },
+  "scope": {
+    "site": "civ:surface-v1:27611:-2:0",
+    "seed": 27611,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "node": "v24.22.3",
+  "modules": {
+    "main": "49a2daf868941f082b9d976672010c2b635ecb42754e34e3057863fd5fa44814",
+    "civilization/settlement-materializer": "8e38a0ecbce47018176a1308734ae2cbf78c47d3bc5b5a20a7ca99fc030b740e",
+    "builder-assets/pack3-runtime": "d18522cf03a1d7b31afd1e08e7bb50382c81f7831d192303c2c304d161f085b4",
+    "builder-assets/pack3-roof-instancing": "fa8adbd1735493af53de0f8de7c8761022d2148ce3a8ca573a7cb85abdcf4f0e",
+    "indexed-terrain-geometry": "fbba4de744a828f559cd4fb94f7aeadbb83c3ac6aed5ddbe92878b47b3e6836e",
+    "indexed-terrain-style": "9e6a3d163afb199b8b89a659c35241e83007635301491fe306f3b390b278b5c9",
+    "terrain-mesh-composition": "f435edc6ea86215800098488f172da9bdb53fb11ea2fe1c9b235d9745b3f4448",
+    "world-height-budget": "8af9769aaf8a75e4c987b5e0a09add08816e0833e4502a714d4fec6b7f1a6451"
+  },
+  "input": {
+    "kind": "stock reconstruction, no paving or installed proof",
+    "pristine": "ddb49d67b0fa2c5633f4459e1045a27f43011914dfcfc3075429e3b4682601be",
+    "beforeSha256": "9137596d7269ea870e3728909f21b36b8404df93e18666f095820b7cf69ad9ac",
+    "cleared": 2626,
+    "brush": 926
+  },
+  "stageCap": 2097152,
+  "residentCap": 884736,
+  "chunks": [
+    {
+      "chunk": [
+        -72,
+        32
+      ],
+      "raw": 1719360,
+      "fittings": 116640,
+      "rawHash": "60908bd83001094e82a675520d8345b2fd1098eddae0561c9ea2554cbf107b77",
+      "fittingsHash": "02d569042ec43866f0b736a669f16df0572296ee82ccd9e4a1e97f0710ae89b9",
+      "roofCells": 75,
+      "collisionHash": "c230f8254ea987c2f186bacaee34a850127867d940605b923b75c464f43590d4",
+      "authored": false,
+      "composeMs": 62.75,
+      "roofStage": 357780,
+      "prefixVertexBytes": 271440,
+      "prefixIndexBytes": 38100,
+      "instanceBytes": 35640,
+      "selector": 26,
+      "scratch": 12574,
+      "originalPeak": 2193780,
+      "live": [
+        1719360,
+        116640,
+        47760
+      ],
+      "peak": 1913208,
+      "headroom": 183944,
+      "tailFree": 41060,
+      "opaquePeak": 1896360,
+      "resident": 819542,
+      "styleBytes": 767028,
+      "waterBytes": 16848,
+      "styleCount": 1003,
+      "checkedVertexWords": 381960,
+      "checkedIndices": 70050,
+      "checkedRoofInstances": 990,
+      "indices": "a328946947fe6f16ae0c3da5402f3ca5c7bcc5ac419afa8d0acbd29307999ad7",
+      "roof": "2df2b21b942a861b53a1ef33704ac2413709b9b44572a616a86f154462f9af6f",
+      "positions": "25dc4ae088cf3a53ac9458ed714256ccd30e4cc841f80712c9cb7b21d23c6114",
+      "styleIds": "6b6623390360e2d87a7810dab8c2ad0bd737bc867861f41ff4375c1ad6585929",
+      "texels": "8badb46652c9a802fefe0daca4cdb036d6fed8f2af7ac5934cbdb4cc0f7d478c"
+    },
+    {
+      "chunk": [
+        -73,
+        32
+      ],
+      "raw": 1865808,
+      "fittings": 114048,
+      "rawHash": "6e761f097945bf3534675d31feb04c20b13cde76a50115a7fb1ea93ecd947139",
+      "fittingsHash": "8f4a4e6bdd3b9b82306cc2af4acac7ce596389767697c6ca77590649d71f150f",
+      "roofCells": 73,
+      "collisionHash": "0c91fc1e4472993609660a35cdaac935c5116ae02c11a7116d844bcf504f877e",
+      "authored": false,
+      "composeMs": 52.59,
+      "roofStage": 383202,
+      "prefixVertexBytes": 312156,
+      "prefixIndexBytes": 43980,
+      "instanceBytes": 14472,
+      "selector": 20,
+      "scratch": 12574,
+      "originalPeak": 2363058,
+      "live": [
+        1865808,
+        114048,
+        51828
+      ],
+      "peak": 2074086,
+      "headroom": 23066,
+      "tailFree": 48914,
+      "opaquePeak": 2044278,
+      "resident": 877994,
+      "styleBytes": 833694,
+      "waterBytes": 29808,
+      "styleCount": 670,
+      "checkedVertexWords": 415899,
+      "checkedIndices": 76986,
+      "checkedRoofInstances": 402,
+      "indices": "462c14be24d96a33d2972ecffa3de8595880518fb5e7fc4fd99a542c4297304c",
+      "roof": "fb4229584fdd3f52afe31091a5a17972ab7ae6537046af012db45773a36bb86d",
+      "positions": "424269ce646d63a937c1f85b68bf3ff5a7daf6e8bdacee43fe12cdbd95f94357",
+      "styleIds": "dbec3a49be28520c7a0326d016c0f9d92f3355cd806c8b890fcc8905d5d859f7",
+      "texels": "460a68406164bfda1331cbbe266f9a547dff5a52679efa6f86afaf63b3d9ffba"
+    }
+  ],
+  "graphics": {
+    "browser": "156.0.8078.79",
+    "shaderSource": "b32fa9778aa1db1a1310c590ed7bbb73834c64bfa7dc33f44798e1ed46e3034e",
+    "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "chunks": [
+      {
+        "x": -72,
+        "submittedIndices": 70050,
+        "submittedInstances": 990,
+        "submittedTransparent": 468,
+        "bytes": 819542,
+        "opaquePixels": 68517,
+        "changedByRoof": 7031,
+        "opaque": "6019b9e02a0e94b871f6352d2db6fcc3d476561549b046dbed6e5037a8281325",
+        "withRoof": "4a598f69aaee57f24cf1672c3cbd0ddd3f85ad253ba7c992870c92943426e87d",
+        "combined": "4a598f69aaee57f24cf1672c3cbd0ddd3f85ad253ba7c992870c92943426e87d",
+        "glError": 0
+      },
+      {
+        "x": -73,
+        "submittedIndices": 76986,
+        "submittedInstances": 402,
+        "submittedTransparent": 828,
+        "bytes": 877994,
+        "opaquePixels": 71418,
+        "changedByRoof": 2733,
+        "opaque": "e42dc81f386b0bce07897a93b597385189926c841ccac5cf83ca558e0f0d5e8f",
+        "withRoof": "1e7995b257c55ee7468f38ebfa9718528c4db6e3b6718088236fc65cf7dcc4f3",
+        "combined": "1e7995b257c55ee7468f38ebfa9718528c4db6e3b6718088236fc65cf7dcc4f3",
+        "glError": 0
+      }
+    ]
+  }
+}

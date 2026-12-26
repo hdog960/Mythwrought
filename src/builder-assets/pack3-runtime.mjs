@@ -519,8 +519,8 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
     if(!compact)return null;
     if(compact.instances){
       const {bytes,scratchBytes,sourceBytes}=compact.instances;
-      requireRoofInstanceStaging?.(bytes+scratchBytes+sourceBytes);
-      return buildPack3RoofInstances(compact.instances);
+      const arena=requireRoofInstanceStaging?.(bytes+scratchBytes+sourceBytes,compact.instances.viewBytes);
+      return buildPack3RoofInstances(compact.instances,arena?.reserve);
     }
     const literalTotals=entries.some(entry=>entry.at[1]>=PACK3_LITERAL_ROOF_MIN_Y)
       ?measureChunk(entries,true,{compact:true,contacts:compact.contacts,literal:true,battlements:compact.battlements}):null;

@@ -143,8 +143,72 @@ function indexSurfaceRanges(parts, suffix) {
   return ranges.length > 1 ? {vertices,indices,indexRanges:ranges} : {vertices,indices};
 }
 
+// A fresh, full surface span can be folded in two independent passes at
+// a triangle-pair boundary. Fold the tail first. Its reclaimed space holds
+// the head indices, so only the smaller tail indices need a new allocation.
+function foldSurfaceForInstances(original, fittings, viewBytes, bytes) {
+  const { buffer } = original;
+  // Keep both input stores, selector, remap and largest suffix source charged.
+  // Only the packed prefix and instance attributes move inside the surface.
+  const fixed = bytes - viewBytes;
+  const refuse = () => requireUpperStaging(bytes, UPPER_STAGE_BYTES, 'roof-instance-staging');
+  const split = Math.ceil(original.length / (2 * 6 * 9)) * 6 * 9;
+  if (split >= original.length) refuse();
+  function fold(raw, requireSpace, indexStorage) {
+    const part = planIndexedTerrainFinalBuffers([raw], null, requireSpace, { indexStorage });
+    part.visitVertexWords((words, start, i) => words.copyWithin(i * 9, start, start + 9));
+    return { vertices: raw.subarray(0, part.vertexCount * 9), indices: part.indices };
+  }
+  const tail = fold(original.subarray(split),
+    size => requireUpperStaging(fixed + size, UPPER_STAGE_BYTES, 'roof-instance-staging'));
+  const retainedSourceBytes = fixed + tail.indices.byteLength;
+  const headIndexStart = buffer.byteLength - split / 9 * indexBytes;
+  const head = fold(original.subarray(0, split),
+    () => { if (tail.vertices.byteOffset + tail.vertices.byteLength > headIndexStart) refuse(); },
+    new Uint16Array(buffer, headIndexStart));
+  original.copyWithin(head.vertices.length, split, split + tail.vertices.length);
+  const end = head.vertices.length + tail.vertices.length;
+  tail.vertices = original.subarray(head.vertices.length, end);
+
+  // Reserve aligned, disjoint views in the unused tail. Neither input EBO
+  // can be recycled until the final planner has copied and rebased both.
+  let cursor = end * Float32Array.BYTES_PER_ELEMENT;
+  function reserve(Type, count) {
+    const size = Type.BYTES_PER_ELEMENT;
+    const start = Math.ceil(cursor / size) * size;
+    cursor = start + count * size;
+    if (cursor > headIndexStart) refuse();
+    return new Type(buffer, start, count);
+  }
+  // Put the roof prefix elements in the final EBO at their final offset.
+  // The planner rebases that suffix in place, reading each value before writing.
+  let indices;
+  function reserveRoof(Type, count) {
+    if (Type !== Uint16Array) return reserve(Type, count);
+    const base = (original.length + fittings.length) / 9;
+    if (!Number.isSafeInteger(base) || base % 3) throw new TypeError('Expected complete packed terrain triangles');
+    indices = reserve(Uint16Array, base + count);
+    return indices.subarray(base);
+  }
+  function finish(compact) {
+    const views = [compact.vertices, compact.indices, compact.roofInstances];
+    if (views.some(v => v.buffer !== buffer) || views.reduce((n, v) => n + v.byteLength, 0) !== viewBytes) refuse();
+    const terrain = planIndexedTerrainFinalBuffers([head, tail, fittings, compact],
+      null, size => { if (size !== indices.byteLength) refuse(); }, { indexStorage: indices });
+    // Packed spans visit vertices directly. The old elements are now dead.
+    if (terrain.vertexCount * 3 > end || cursor + terrain.vertexCount * indexBytes > buffer.byteLength) refuse();
+    const elements = new Uint16Array(buffer, cursor, terrain.vertexCount);
+    const textureSpace = new Float32Array(tail.indices.buffer, 0, Math.floor(tail.indices.byteLength / 4));
+    const residentCompanions = pack3RoofInstanceBytes(compact.roofInstances, compact.indexedRoofSelectors);
+    return markSharedGroundStyleIndex(encodeIndexedTerrainStyles(terrain, original, {
+      residentCompanions, retainedSourceBytes, arena: { elements, textureSpace },
+    }));
+  }
+  return { reserve: reserveRoof, finish };
+}
+
 /** Assemble the same physical mesh for a proposed settlement and the stock renderer. */
-export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, section, packedOpaque, indexedFittings, { reuseSurfaceSource = false } = {}) {
+export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, section, packedOpaque, indexedFittings, { reuseSurfaceSource = false, retainedTransparent } = {}) {
   // A fresh stock upper mesh or an exact authored indexed-roof ground owner
   // may need wider transient CPU scratch. Non-owned/natural ground stays bounded;
   // only an authenticated ground styled roof can use the existing 1.5MiB
@@ -158,10 +222,27 @@ export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, 
   const roofNeedsIndex = roof?.chunkNeedsIndex(cx, cz, section);
   if (original.indices && (!reuseSurfaceSource || section <= 0 || !fittings.length || indexedFittings || packedOpaque || roofNeedsIndex))
     throw new TypeError('Unexpected preindexed upper terrain source');
-  const compact = roofNeedsIndex ? roof.compactChunkMesh?.(cx, cz, section, { requireRoofInstanceStaging(bytes) {
+  let folded;
+  const compact = roofNeedsIndex ? roof.compactChunkMesh?.(cx, cz, section, { requireRoofInstanceStaging(bytes, viewBytes) {
     const sourceSpans = [original.buffer, fittings.buffer, furniture?.buffer, indexedFittings?.vertices.buffer,
       indexedFittings?.indices.buffer, ...packedSources].filter(Boolean);
     for (const source of new Set(sourceSpans)) bytes += source.byteLength;
+    if (Number.isSafeInteger(viewBytes) && viewBytes > 0 && viewBytes < bytes &&
+        bytes > cpuLimit && cpuLimit === UPPER_STAGE_BYTES && section === 0 && reuseSurfaceSource &&
+        !furniture && !packedOpaque && !indexedFittings && original instanceof Float32Array &&
+        original.buffer instanceof ArrayBuffer && !original.byteOffset && original.byteLength === original.buffer.byteLength &&
+        original.buffer !== fittings.buffer && original.byteLength + fittings.buffer.byteLength <= cpuLimit) {
+      // Surface fittings stay cached through the opaque pass. Count any
+      // separate transparent stores too, even when their views are short.
+      if (retainedTransparent) {
+        const extra = retainedTransparent instanceof Float32Array ? [retainedTransparent.buffer] :
+          [retainedTransparent.vertices.buffer, retainedTransparent.indices.buffer];
+        if (extra.includes(original.buffer)) requireUpperStaging(bytes, cpuLimit, 'roof-instance-staging');
+        for (const store of new Set(extra)) if (!sourceSpans.includes(store)) bytes += store.byteLength;
+      }
+      folded = foldSurfaceForInstances(original, fittings, viewBytes, bytes);
+      return folded;
+    }
     requireUpperStaging(bytes,cpuLimit,'roof-instance-staging');
   } }) : null;
   if (compact?.roofInstances) {
@@ -169,7 +250,11 @@ export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, 
     const parts = [original, fittings, indexedFittings, furniture, compact].filter(Boolean);
     const roofBytes = pack3RoofInstanceBytes(roofInstances, indexedRoofSelectors);
     let vertices, indices, styledOpaque;
-    if (section === 0 && reuseSurfaceSource &&
+    if (folded) {
+      styledOpaque = folded.finish(compact);
+      indices = styledOpaque.indices;
+      vertices = new Float32Array();
+    } else if (section === 0 && reuseSurfaceSource &&
         !parts.slice(1).some(part => part instanceof Float32Array ? part.buffer === original.buffer :
           part.vertices.buffer === original.buffer || part.indices.buffer === original.buffer) &&
         !packedSources.includes(original.buffer)) {
