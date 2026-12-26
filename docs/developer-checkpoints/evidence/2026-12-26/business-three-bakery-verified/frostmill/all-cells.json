@@ -1,0 +1,651 @@
+{
+  "schema": "mythwrought.bakery-cell-comparison.v1",
+  "authority": false,
+  "scope": {
+    "site": "civ:surface-v1:24197:-10:-5",
+    "seed": 24197,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "canonicalId": "r2:bakery:mountain:medium:03",
+  "sourceVersion": "42b79ffbb7fe34fc044166b6c85ddbc85f3e940eac0ff65f19b791aa8542a83d",
+  "origin": [
+    -7243,
+    15,
+    -3404
+  ],
+  "turns": 0,
+  "pairSha256": "efd977fb3d3772efeeb9730381a7463cdd01efd57efc3303791b5e5365a56b00",
+  "placementSha256": "750480d680beae31c6fd6b622641f37a8f69753bf4a799102e773e56de63e40b",
+  "pavedStageSha256": "5ee9c9ddce4cb824103c9b62aca5f72458c351535f30bdfc060b0a6a3c4e1c19",
+  "banks": {
+    "base": "2833327311ab8bb22cf9d8a7f9a5cea8c92f428b01d4731dd7ce67d800944d79",
+    "pack2": "3d5c51ce4e7a5dab9c16817ac561b12d2782770be80afb896f847a4131669f35",
+    "profile": "4bf861a6ac623a528f6a682346e6b195efc71884bdb85c7f487c8dc11ef278d8",
+    "manual14": "4ec5d129cb55285158bb11c3dc4b75b9711451af36b3f7c8487cc1fd6c3983a4",
+    "pack5": "a7ccb55ae049c97980b46f21538f8213aa18dbc81dab58e2e782a5af66e8f350",
+    "pack3": "4f657a95394f56255f35ad42ee7cff0cb0cecb083337bef9b211b812cc4055f9"
+  },
+  "authored": 8507,
+  "matched": 8507,
+  "matchedSha256": "6a9940de81034546d66f8bfcb37d8e7ab436ec781d7b30a617dd88b74eb5e64d",
+  "byPack": {
+    "pack1": 1769,
+    "pack2": 4902,
+    "pack5": 7,
+    "pack4": 60,
+    "pack3": 1769
+  },
+  "byKind": {
+    "foundation": 1769,
+    "floor": 1769,
+    "wall": 1364,
+    "fixture": 12,
+    "decor": 7,
+    "window": 48,
+    "roof": 3538
+  },
+  "byAsset": {
+    "pack1:002": 1769,
+    "pack2:013": 4902,
+    "pack5:086": 1,
+    "pack5:087": 5,
+    "pack4:035": 7,
+    "pack5:090": 1,
+    "pack4:057": 5,
+    "pack4:030": 48,
+    "pack3:025": 1769
+  },
+  "furnishings": [
+    {
+      "kind": "fixture",
+      "role": "service-counter",
+      "local": [
+        30,
+        2,
+        6
+      ],
+      "world": [
+        -7213,
+        17,
+        -3398
+      ],
+      "asset": "pack5:086",
+      "numericId": 216,
+      "orientation": 3,
+      "variant": "ledger-service",
+      "registeredWorkplaceFixture": true,
+      "physicalSha256": "33fb9485c5e4172e1ff6526231016d00508caa3159a86a26b4665d11c967fcf1"
+    },
+    {
+      "kind": "fixture",
+      "role": "food-display",
+      "local": [
+        41,
+        2,
+        6
+      ],
+      "world": [
+        -7202,
+        17,
+        -3398
+      ],
+      "asset": "pack5:087",
+      "numericId": 217,
+      "orientation": 1,
+      "variant": "stepped-market-tray",
+      "registeredWorkplaceFixture": true,
+      "physicalSha256": "8349c470d30f110081a8d75bd182facfd360b7ed152f764b819df630a582f9b5"
+    },
+    {
+      "kind": "decor",
+      "role": "unlit-lantern",
+      "local": [
+        36,
+        2,
+        11
+      ],
+      "world": [
+        -7207,
+        17,
+        -3393
+      ],
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0,
+      "variant": null,
+      "registeredWorkplaceFixture": false,
+      "physicalSha256": "f0f9d038ac3043420cc5c61dcbeb4b4be69ed7632e3cf17723febe2f4ff2e1e7"
+    },
+    {
+      "kind": "fixture",
+      "role": "food-display",
+      "local": [
+        11,
+        2,
+        19
+      ],
+      "world": [
+        -7232,
+        17,
+        -3385
+      ],
+      "asset": "pack5:087",
+      "numericId": 217,
+      "orientation": 0,
+      "variant": "stepped-market-tray",
+      "registeredWorkplaceFixture": true,
+      "physicalSha256": "4399622c718403ba506498cccfe7c475c8c01890e97cbf34f00e3195b73beef5"
+    },
+    {
+      "kind": "fixture",
+      "role": "food-display",
+      "local": [
+        55,
+        2,
+        19
+      ],
+      "world": [
+        -7188,
+        17,
+        -3385
+      ],
+      "asset": "pack5:087",
+      "numericId": 217,
+      "orientation": 1,
+      "variant": "stepped-market-tray",
+      "registeredWorkplaceFixture": true,
+      "physicalSha256": "8349c470d30f110081a8d75bd182facfd360b7ed152f764b819df630a582f9b5"
+    },
+    {
+      "kind": "decor",
+      "role": "unlit-lantern",
+      "local": [
+        45,
+        2,
+        23
+      ],
+      "world": [
+        -7198,
+        17,
+        -3381
+      ],
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0,
+      "variant": null,
+      "registeredWorkplaceFixture": false,
+      "physicalSha256": "f0f9d038ac3043420cc5c61dcbeb4b4be69ed7632e3cf17723febe2f4ff2e1e7"
+    },
+    {
+      "kind": "decor",
+      "role": "unlit-lantern",
+      "local": [
+        25,
+        2,
+        24
+      ],
+      "world": [
+        -7218,
+        17,
+        -3380
+      ],
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0,
+      "variant": null,
+      "registeredWorkplaceFixture": false,
+      "physicalSha256": "f0f9d038ac3043420cc5c61dcbeb4b4be69ed7632e3cf17723febe2f4ff2e1e7"
+    },
+    {
+      "kind": "fixture",
+      "role": "oven",
+      "local": [
+        11,
+        2,
+        31
+      ],
+      "world": [
+        -7232,
+        17,
+        -3373
+      ],
+      "asset": "pack5:090",
+      "numericId": 220,
+      "orientation": 0,
+      "variant": "ashstone-bake-oven",
+      "registeredWorkplaceFixture": true,
+      "physicalSha256": "0fecf229c85ecc0c9b02fdf6ab8d11bb37f4c7a7b5337ccd4fbdf65b56956c7f"
+    },
+    {
+      "kind": "fixture",
+      "role": "food-preparation",
+      "local": [
+        45,
+        2,
+        31
+      ],
+      "world": [
+        -7198,
+        17,
+        -3373
+      ],
+      "asset": "pack5:087",
+      "numericId": 217,
+      "orientation": 1,
+      "variant": "stepped-market-tray",
+      "registeredWorkplaceFixture": true,
+      "physicalSha256": "8349c470d30f110081a8d75bd182facfd360b7ed152f764b819df630a582f9b5"
+    },
+    {
+      "kind": "decor",
+      "role": "unlit-lantern",
+      "local": [
+        16,
+        2,
+        38
+      ],
+      "world": [
+        -7227,
+        17,
+        -3366
+      ],
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0,
+      "variant": null,
+      "registeredWorkplaceFixture": false,
+      "physicalSha256": "f0f9d038ac3043420cc5c61dcbeb4b4be69ed7632e3cf17723febe2f4ff2e1e7"
+    },
+    {
+      "kind": "fixture",
+      "role": "storage",
+      "local": [
+        26,
+        2,
+        40
+      ],
+      "world": [
+        -7217,
+        17,
+        -3364
+      ],
+      "asset": "pack4:057",
+      "numericId": 170,
+      "orientation": 0,
+      "variant": null,
+      "registeredWorkplaceFixture": true,
+      "physicalSha256": "f9236090ea077f9f1daeeacf8033ef3998d72dbf3d9615cbfca7f5e23bf1aa5f"
+    },
+    {
+      "kind": "decor",
+      "role": "unlit-lantern",
+      "local": [
+        32,
+        2,
+        43
+      ],
+      "world": [
+        -7211,
+        17,
+        -3361
+      ],
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0,
+      "variant": null,
+      "registeredWorkplaceFixture": false,
+      "physicalSha256": "f0f9d038ac3043420cc5c61dcbeb4b4be69ed7632e3cf17723febe2f4ff2e1e7"
+    },
+    {
+      "kind": "fixture",
+      "role": "food-preparation",
+      "local": [
+        22,
+        2,
+        45
+      ],
+      "world": [
+        -7221,
+        17,
+        -3359
+      ],
+      "asset": "pack5:087",
+      "numericId": 217,
+      "orientation": 3,
+      "variant": "stepped-market-tray",
+      "registeredWorkplaceFixture": true,
+      "physicalSha256": "45bd9be53c5946c4599a4da2795095e302063d25bf81d2e411be0a550adb1876"
+    },
+    {
+      "kind": "fixture",
+      "role": "storage",
+      "local": [
+        34,
+        2,
+        45
+      ],
+      "world": [
+        -7209,
+        17,
+        -3359
+      ],
+      "asset": "pack4:057",
+      "numericId": 170,
+      "orientation": 0,
+      "variant": null,
+      "registeredWorkplaceFixture": true,
+      "physicalSha256": "f9236090ea077f9f1daeeacf8033ef3998d72dbf3d9615cbfca7f5e23bf1aa5f"
+    },
+    {
+      "kind": "decor",
+      "role": "unlit-lantern",
+      "local": [
+        50,
+        2,
+        46
+      ],
+      "world": [
+        -7193,
+        17,
+        -3358
+      ],
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0,
+      "variant": null,
+      "registeredWorkplaceFixture": false,
+      "physicalSha256": "f0f9d038ac3043420cc5c61dcbeb4b4be69ed7632e3cf17723febe2f4ff2e1e7"
+    },
+    {
+      "kind": "fixture",
+      "role": "storage",
+      "local": [
+        32,
+        2,
+        49
+      ],
+      "world": [
+        -7211,
+        17,
+        -3355
+      ],
+      "asset": "pack4:057",
+      "numericId": 170,
+      "orientation": 0,
+      "variant": null,
+      "registeredWorkplaceFixture": true,
+      "physicalSha256": "f9236090ea077f9f1daeeacf8033ef3998d72dbf3d9615cbfca7f5e23bf1aa5f"
+    },
+    {
+      "kind": "decor",
+      "role": "unlit-lantern",
+      "local": [
+        33,
+        2,
+        55
+      ],
+      "world": [
+        -7210,
+        17,
+        -3349
+      ],
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0,
+      "variant": null,
+      "registeredWorkplaceFixture": false,
+      "physicalSha256": "f0f9d038ac3043420cc5c61dcbeb4b4be69ed7632e3cf17723febe2f4ff2e1e7"
+    },
+    {
+      "kind": "fixture",
+      "role": "storage",
+      "local": [
+        34,
+        2,
+        57
+      ],
+      "world": [
+        -7209,
+        17,
+        -3347
+      ],
+      "asset": "pack4:057",
+      "numericId": 170,
+      "orientation": 0,
+      "variant": null,
+      "registeredWorkplaceFixture": true,
+      "physicalSha256": "f9236090ea077f9f1daeeacf8033ef3998d72dbf3d9615cbfca7f5e23bf1aa5f"
+    },
+    {
+      "kind": "fixture",
+      "role": "storage",
+      "local": [
+        55,
+        2,
+        57
+      ],
+      "world": [
+        -7188,
+        17,
+        -3347
+      ],
+      "asset": "pack4:057",
+      "numericId": 170,
+      "orientation": 0,
+      "variant": null,
+      "registeredWorkplaceFixture": true,
+      "physicalSha256": "f9236090ea077f9f1daeeacf8033ef3998d72dbf3d9615cbfca7f5e23bf1aa5f"
+    }
+  ],
+  "assemblies": [
+    {
+      "facing": "north",
+      "asset": "pack2:020",
+      "state": {
+        "id": 67,
+        "rotation": 0,
+        "variant": "standard",
+        "open": true
+      },
+      "physicalSha256": "ef97616856d25d9f28cb37bf6696e643a4b819b630394d71cf2d6a7473e58c51",
+      "cells": [
+        {
+          "local": [
+            35,
+            2,
+            4
+          ],
+          "world": [
+            -7208,
+            17,
+            -3400
+          ]
+        },
+        {
+          "local": [
+            35,
+            3,
+            4
+          ],
+          "world": [
+            -7208,
+            18,
+            -3400
+          ]
+        }
+      ]
+    },
+    {
+      "facing": "north",
+      "asset": "pack2:020",
+      "state": {
+        "id": 67,
+        "rotation": 0,
+        "variant": "standard",
+        "open": true
+      },
+      "physicalSha256": "ef97616856d25d9f28cb37bf6696e643a4b819b630394d71cf2d6a7473e58c51",
+      "cells": [
+        {
+          "local": [
+            36,
+            2,
+            4
+          ],
+          "world": [
+            -7207,
+            17,
+            -3400
+          ]
+        },
+        {
+          "local": [
+            36,
+            3,
+            4
+          ],
+          "world": [
+            -7207,
+            18,
+            -3400
+          ]
+        }
+      ]
+    }
+  ],
+  "roadCells": 3,
+  "extraOverlayCells": 0,
+  "roofClearances": [],
+  "physical": [
+    {
+      "asset": "pack1:002",
+      "numericId": 10,
+      "orientation": 0,
+      "variant": "lower",
+      "pack": 1,
+      "visibleBoxes": 1,
+      "collisionBoxes": 1,
+      "physicalSha256": "60eb19328a1f1dcd043b78f5cdc2eff82f1f9ec7a3023b2e706a5b2b920098c1"
+    },
+    {
+      "asset": "pack2:013",
+      "numericId": 59,
+      "orientation": 0,
+      "variant": null,
+      "pack": 2,
+      "state": {
+        "id": 59,
+        "rotation": 0
+      },
+      "visibleBoxes": 1,
+      "collisionBoxes": 1,
+      "physicalSha256": "398ed5634dd48b1a658ef8689112499783b44592d6576e1aaa2493a27d8b091a"
+    },
+    {
+      "asset": "pack5:086",
+      "numericId": 216,
+      "orientation": 3,
+      "variant": "ledger-service",
+      "pack": 5,
+      "visibleBoxes": 26,
+      "collisionBoxes": 26,
+      "physicalSha256": "33fb9485c5e4172e1ff6526231016d00508caa3159a86a26b4665d11c967fcf1"
+    },
+    {
+      "asset": "pack5:087",
+      "numericId": 217,
+      "orientation": 1,
+      "variant": "stepped-market-tray",
+      "pack": 5,
+      "visibleBoxes": 23,
+      "collisionBoxes": 23,
+      "physicalSha256": "8349c470d30f110081a8d75bd182facfd360b7ed152f764b819df630a582f9b5"
+    },
+    {
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0,
+      "variant": null,
+      "pack": 4,
+      "visibleBoxes": 18,
+      "collisionBoxes": 16,
+      "physicalSha256": "f0f9d038ac3043420cc5c61dcbeb4b4be69ed7632e3cf17723febe2f4ff2e1e7"
+    },
+    {
+      "asset": "pack5:087",
+      "numericId": 217,
+      "orientation": 0,
+      "variant": "stepped-market-tray",
+      "pack": 5,
+      "visibleBoxes": 23,
+      "collisionBoxes": 23,
+      "physicalSha256": "4399622c718403ba506498cccfe7c475c8c01890e97cbf34f00e3195b73beef5"
+    },
+    {
+      "asset": "pack5:090",
+      "numericId": 220,
+      "orientation": 0,
+      "variant": "ashstone-bake-oven",
+      "pack": 5,
+      "visibleBoxes": 18,
+      "collisionBoxes": 18,
+      "physicalSha256": "0fecf229c85ecc0c9b02fdf6ab8d11bb37f4c7a7b5337ccd4fbdf65b56956c7f"
+    },
+    {
+      "asset": "pack4:057",
+      "numericId": 170,
+      "orientation": 0,
+      "variant": null,
+      "pack": 4,
+      "visibleBoxes": 34,
+      "collisionBoxes": 26,
+      "physicalSha256": "f9236090ea077f9f1daeeacf8033ef3998d72dbf3d9615cbfca7f5e23bf1aa5f"
+    },
+    {
+      "asset": "pack5:087",
+      "numericId": 217,
+      "orientation": 3,
+      "variant": "stepped-market-tray",
+      "pack": 5,
+      "visibleBoxes": 23,
+      "collisionBoxes": 23,
+      "physicalSha256": "45bd9be53c5946c4599a4da2795095e302063d25bf81d2e411be0a550adb1876"
+    },
+    {
+      "asset": "pack4:030",
+      "numericId": 159,
+      "orientation": 0,
+      "variant": null,
+      "pack": 4,
+      "visibleBoxes": 5,
+      "collisionBoxes": 5,
+      "physicalSha256": "e69ab2564745db633b5808b32043ea3f2fffa93788705bd22045fbb9c8af1656"
+    },
+    {
+      "asset": "pack3:025",
+      "numericId": 111,
+      "orientation": 0,
+      "variant": null,
+      "pack": 3,
+      "visibleBoxes": 7,
+      "collisionBoxes": 7,
+      "physicalSha256": "b080a41a5fbe6d0746d6cd05a3a3584c09e6e6a02e9525fdf804b769934d1f41"
+    },
+    {
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "variant": null,
+      "pack": 2,
+      "state": {
+        "id": 67,
+        "rotation": 0,
+        "variant": "standard",
+        "open": true
+      },
+      "visibleBoxes": 3,
+      "collisionBoxes": 3,
+      "physicalSha256": "ef97616856d25d9f28cb37bf6696e643a4b819b630394d71cf2d6a7473e58c51"
+    }
+  ]
+}

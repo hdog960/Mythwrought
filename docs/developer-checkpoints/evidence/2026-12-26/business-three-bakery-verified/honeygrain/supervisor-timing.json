@@ -1,0 +1,38 @@
+{
+  "budgetMs": 90000,
+  "phases": [
+    {
+      "phase": "worker-startup",
+      "atMs": 2194
+    },
+    {
+      "phase": "verify-source",
+      "atMs": 2291
+    },
+    {
+      "phase": "discover-stock-village",
+      "atMs": 3990
+    },
+    {
+      "phase": "verify-stock-village-descriptor",
+      "atMs": 30772
+    },
+    {
+      "phase": "discover-and-audit-ordinary-village",
+      "atMs": 30859
+    },
+    {
+      "phase": "ranked-hill",
+      "atMs": 34161
+    },
+    {
+      "phase": "try-hill",
+      "atMs": 34165
+    },
+    {
+      "phase": "verify-and-seal-native-pair",
+      "atMs": 62648
+    }
+  ],
+  "elapsedMs": 63260
+}

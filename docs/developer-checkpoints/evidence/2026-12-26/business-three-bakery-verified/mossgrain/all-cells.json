@@ -1,0 +1,2391 @@
+{
+  "schema": "mythwrought.bakery-cell-comparison.v1",
+  "authority": false,
+  "scope": {
+    "site": "civ:surface-v1:-1777979795:-3:2",
+    "seed": -1777979795,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "canonicalId": "r2:bakery:enchanted-forest:medium:02",
+  "sourceVersion": "2ae2c7057ec6dfb7f7b13e9f43e5202c6f4f67bda62a1f234c4805bfc8826cee",
+  "origin": [
+    -2072,
+    9,
+    1881
+  ],
+  "turns": 0,
+  "pairSha256": "ca0265eaaa6bcd3abcabe84b47cc4f94b0225f282f4ad46692fa9dd4afbd016a",
+  "placementSha256": "35c9f1016957c5fe2b796f4644a0ade87f94a1debf388ca747619892c3fe41f2",
+  "pavedStageSha256": "5fdc029af908a0961518f6d753dff94943e92628fe42ca8f9946769d9d5c0ec4",
+  "banks": {
+    "base": "b329191f871a34bff745b143b79dc986567a263a1eed31674d953ece76587b9c",
+    "pack2": "e40c5f10c4196c9eee74e7758dc794d7c4b4a8a4417b072966d7caa8e9651fd0",
+    "profile": "05535208e0b0a62bd50c276ce990ad74fa97e5076c575ed1461eaab53756b281",
+    "manual14": "a8a3da5245cbed4ec30879341d3a6423664ae1190ffbae75e1668a52bea6ad4b",
+    "pack5": "2e2014c35e50fa7900bbe6cf4543be7d93e91f49c03f4671f23f004119aa1ecd",
+    "pack3": "415338027fbb56e57738a63e71be32970af04ee7f690cad615120f20c9b30b3f",
+    "constructionFence": "a070786550481bd6aeab3730af51fe4618c5c083a95fe8732e89f75995b0614a"
+  },
+  "authored": 8440,
+  "matched": 8440,
+  "matchedSha256": "58b28e5381199d3eb392519e71ef51efe0ba393488c47ed4d97d6823bea0d060",
+  "byPack": {
+    "pack1": 3007,
+    "pack2": 3604,
+    "pack5": 2,
+    "pack4": 25,
+    "pack3": 1802
+  },
+  "byKind": {
+    "foundation": 1802,
+    "floor": 1802,
+    "wall": 1205,
+    "fixture": 5,
+    "decor": 1,
+    "window": 21,
+    "roof": 3604
+  },
+  "byAsset": {
+    "pack1:005": 3007,
+    "pack2:013": 3604,
+    "pack5:087": 1,
+    "pack4:035": 1,
+    "pack5:086": 1,
+    "pack4:058": 1,
+    "pack4:064": 1,
+    "pack4:057": 1,
+    "pack4:030": 21,
+    "pack3:026": 1802
+  },
+  "furnishings": [
+    {
+      "kind": "fixture",
+      "role": "sales-floor",
+      "local": [
+        31,
+        2,
+        12
+      ],
+      "world": [
+        -2041,
+        11,
+        1893
+      ],
+      "asset": "pack5:087",
+      "numericId": 217,
+      "orientation": 0,
+      "variant": "stepped-market-tray",
+      "registeredWorkplaceFixture": true,
+      "physicalSha256": "4399622c718403ba506498cccfe7c475c8c01890e97cbf34f00e3195b73beef5"
+    },
+    {
+      "kind": "decor",
+      "local": [
+        37,
+        2,
+        15
+      ],
+      "world": [
+        -2035,
+        11,
+        1896
+      ],
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0,
+      "variant": null,
+      "registeredWorkplaceFixture": true,
+      "physicalSha256": "f0f9d038ac3043420cc5c61dcbeb4b4be69ed7632e3cf17723febe2f4ff2e1e7"
+    },
+    {
+      "kind": "fixture",
+      "role": "service-counter",
+      "local": [
+        12,
+        2,
+        20
+      ],
+      "world": [
+        -2060,
+        11,
+        1901
+      ],
+      "asset": "pack5:086",
+      "numericId": 216,
+      "orientation": 0,
+      "variant": "ledger-service",
+      "registeredWorkplaceFixture": true,
+      "physicalSha256": "49f61db1523118fef4ea1120f45e4f16b70367988d9e083be6792419238e6157"
+    },
+    {
+      "kind": "fixture",
+      "role": "food-preparation",
+      "local": [
+        28,
+        2,
+        32
+      ],
+      "world": [
+        -2044,
+        11,
+        1913
+      ],
+      "asset": "pack4:058",
+      "numericId": 171,
+      "orientation": 0,
+      "variant": null,
+      "registeredWorkplaceFixture": true,
+      "physicalSha256": "e828dfda189448f3e1285fac2db381af8975aa8942aaec90a5016ae9c5ccd5f7"
+    },
+    {
+      "kind": "fixture",
+      "role": "oven",
+      "local": [
+        54,
+        2,
+        38
+      ],
+      "world": [
+        -2018,
+        11,
+        1919
+      ],
+      "asset": "pack4:064",
+      "numericId": 177,
+      "orientation": 0,
+      "variant": null,
+      "registeredWorkplaceFixture": true,
+      "physicalSha256": "00393e388be7181c3b2313bc13bbeff743bf8ad76470751f8d9450aae8a61e2a"
+    },
+    {
+      "kind": "fixture",
+      "role": "storage",
+      "local": [
+        22,
+        2,
+        48
+      ],
+      "world": [
+        -2050,
+        11,
+        1929
+      ],
+      "asset": "pack4:057",
+      "numericId": 170,
+      "orientation": 0,
+      "variant": null,
+      "registeredWorkplaceFixture": true,
+      "physicalSha256": "f9236090ea077f9f1daeeacf8033ef3998d72dbf3d9615cbfca7f5e23bf1aa5f"
+    }
+  ],
+  "assemblies": [
+    {
+      "external": true,
+      "facing": "north",
+      "asset": "pack2:020",
+      "state": {
+        "id": 67,
+        "rotation": 0,
+        "variant": "standard",
+        "open": true
+      },
+      "physicalSha256": "ef97616856d25d9f28cb37bf6696e643a4b819b630394d71cf2d6a7473e58c51",
+      "cells": [
+        {
+          "local": [
+            29,
+            2,
+            5
+          ],
+          "world": [
+            -2043,
+            11,
+            1886
+          ]
+        },
+        {
+          "local": [
+            29,
+            3,
+            5
+          ],
+          "world": [
+            -2043,
+            12,
+            1886
+          ]
+        }
+      ]
+    },
+    {
+      "external": true,
+      "facing": "north",
+      "asset": "pack2:020",
+      "state": {
+        "id": 67,
+        "rotation": 0,
+        "variant": "standard",
+        "open": true
+      },
+      "physicalSha256": "ef97616856d25d9f28cb37bf6696e643a4b819b630394d71cf2d6a7473e58c51",
+      "cells": [
+        {
+          "local": [
+            30,
+            2,
+            5
+          ],
+          "world": [
+            -2042,
+            11,
+            1886
+          ]
+        },
+        {
+          "local": [
+            30,
+            3,
+            5
+          ],
+          "world": [
+            -2042,
+            12,
+            1886
+          ]
+        }
+      ]
+    },
+    {
+      "external": false,
+      "facing": "west",
+      "asset": "pack2:020",
+      "state": {
+        "id": 67,
+        "rotation": 3,
+        "variant": "standard",
+        "open": true
+      },
+      "physicalSha256": "28dc6e078110c793d3aec053960ad137d10920e244c1a6b6be92b624e2cfa2e6",
+      "cells": [
+        {
+          "local": [
+            20,
+            2,
+            16
+          ],
+          "world": [
+            -2052,
+            11,
+            1897
+          ]
+        },
+        {
+          "local": [
+            20,
+            3,
+            16
+          ],
+          "world": [
+            -2052,
+            12,
+            1897
+          ]
+        }
+      ]
+    },
+    {
+      "external": false,
+      "facing": "west",
+      "asset": "pack2:020",
+      "state": {
+        "id": 67,
+        "rotation": 3,
+        "variant": "standard",
+        "open": true
+      },
+      "physicalSha256": "28dc6e078110c793d3aec053960ad137d10920e244c1a6b6be92b624e2cfa2e6",
+      "cells": [
+        {
+          "local": [
+            20,
+            2,
+            17
+          ],
+          "world": [
+            -2052,
+            11,
+            1898
+          ]
+        },
+        {
+          "local": [
+            20,
+            3,
+            17
+          ],
+          "world": [
+            -2052,
+            12,
+            1898
+          ]
+        }
+      ]
+    },
+    {
+      "external": false,
+      "facing": "south",
+      "asset": "pack2:020",
+      "state": {
+        "id": 67,
+        "rotation": 2,
+        "variant": "standard",
+        "open": true
+      },
+      "physicalSha256": "24510d16b21fac259aa886db11f8f509d4f3a6e486c8c6250a972cdb237ad16b",
+      "cells": [
+        {
+          "local": [
+            26,
+            2,
+            22
+          ],
+          "world": [
+            -2046,
+            11,
+            1903
+          ]
+        },
+        {
+          "local": [
+            26,
+            3,
+            22
+          ],
+          "world": [
+            -2046,
+            12,
+            1903
+          ]
+        }
+      ]
+    },
+    {
+      "external": false,
+      "facing": "south",
+      "asset": "pack2:020",
+      "state": {
+        "id": 67,
+        "rotation": 2,
+        "variant": "standard",
+        "open": true
+      },
+      "physicalSha256": "24510d16b21fac259aa886db11f8f509d4f3a6e486c8c6250a972cdb237ad16b",
+      "cells": [
+        {
+          "local": [
+            27,
+            2,
+            22
+          ],
+          "world": [
+            -2045,
+            11,
+            1903
+          ]
+        },
+        {
+          "local": [
+            27,
+            3,
+            22
+          ],
+          "world": [
+            -2045,
+            12,
+            1903
+          ]
+        }
+      ]
+    },
+    {
+      "external": false,
+      "facing": "south",
+      "asset": "pack2:020",
+      "state": {
+        "id": 67,
+        "rotation": 2,
+        "variant": "standard",
+        "open": true
+      },
+      "physicalSha256": "24510d16b21fac259aa886db11f8f509d4f3a6e486c8c6250a972cdb237ad16b",
+      "cells": [
+        {
+          "local": [
+            39,
+            2,
+            22
+          ],
+          "world": [
+            -2033,
+            11,
+            1903
+          ]
+        },
+        {
+          "local": [
+            39,
+            3,
+            22
+          ],
+          "world": [
+            -2033,
+            12,
+            1903
+          ]
+        }
+      ]
+    },
+    {
+      "external": false,
+      "facing": "south",
+      "asset": "pack2:020",
+      "state": {
+        "id": 67,
+        "rotation": 2,
+        "variant": "standard",
+        "open": true
+      },
+      "physicalSha256": "24510d16b21fac259aa886db11f8f509d4f3a6e486c8c6250a972cdb237ad16b",
+      "cells": [
+        {
+          "local": [
+            40,
+            2,
+            22
+          ],
+          "world": [
+            -2032,
+            11,
+            1903
+          ]
+        },
+        {
+          "local": [
+            40,
+            3,
+            22
+          ],
+          "world": [
+            -2032,
+            12,
+            1903
+          ]
+        }
+      ]
+    },
+    {
+      "external": false,
+      "facing": "east",
+      "asset": "pack2:020",
+      "state": {
+        "id": 67,
+        "rotation": 1,
+        "variant": "standard",
+        "open": true
+      },
+      "physicalSha256": "aeaa9cfce1b2e3618f69da6096d5c0cf98a16d812ad54a73f5428cb41c939d7d",
+      "cells": [
+        {
+          "local": [
+            20,
+            2,
+            25
+          ],
+          "world": [
+            -2052,
+            11,
+            1906
+          ]
+        },
+        {
+          "local": [
+            20,
+            3,
+            25
+          ],
+          "world": [
+            -2052,
+            12,
+            1906
+          ]
+        }
+      ]
+    },
+    {
+      "external": false,
+      "facing": "east",
+      "asset": "pack2:020",
+      "state": {
+        "id": 67,
+        "rotation": 1,
+        "variant": "standard",
+        "open": true
+      },
+      "physicalSha256": "aeaa9cfce1b2e3618f69da6096d5c0cf98a16d812ad54a73f5428cb41c939d7d",
+      "cells": [
+        {
+          "local": [
+            20,
+            2,
+            26
+          ],
+          "world": [
+            -2052,
+            11,
+            1907
+          ]
+        },
+        {
+          "local": [
+            20,
+            3,
+            26
+          ],
+          "world": [
+            -2052,
+            12,
+            1907
+          ]
+        }
+      ]
+    },
+    {
+      "external": false,
+      "facing": "east",
+      "asset": "pack2:020",
+      "state": {
+        "id": 67,
+        "rotation": 1,
+        "variant": "standard",
+        "open": true
+      },
+      "physicalSha256": "aeaa9cfce1b2e3618f69da6096d5c0cf98a16d812ad54a73f5428cb41c939d7d",
+      "cells": [
+        {
+          "local": [
+            36,
+            2,
+            30
+          ],
+          "world": [
+            -2036,
+            11,
+            1911
+          ]
+        },
+        {
+          "local": [
+            36,
+            3,
+            30
+          ],
+          "world": [
+            -2036,
+            12,
+            1911
+          ]
+        }
+      ]
+    },
+    {
+      "external": false,
+      "facing": "east",
+      "asset": "pack2:020",
+      "state": {
+        "id": 67,
+        "rotation": 1,
+        "variant": "standard",
+        "open": true
+      },
+      "physicalSha256": "aeaa9cfce1b2e3618f69da6096d5c0cf98a16d812ad54a73f5428cb41c939d7d",
+      "cells": [
+        {
+          "local": [
+            36,
+            2,
+            31
+          ],
+          "world": [
+            -2036,
+            11,
+            1912
+          ]
+        },
+        {
+          "local": [
+            36,
+            3,
+            31
+          ],
+          "world": [
+            -2036,
+            12,
+            1912
+          ]
+        }
+      ]
+    },
+    {
+      "external": false,
+      "facing": "south",
+      "asset": "pack2:020",
+      "state": {
+        "id": 67,
+        "rotation": 2,
+        "variant": "standard",
+        "open": true
+      },
+      "physicalSha256": "24510d16b21fac259aa886db11f8f509d4f3a6e486c8c6250a972cdb237ad16b",
+      "cells": [
+        {
+          "local": [
+            26,
+            2,
+            42
+          ],
+          "world": [
+            -2046,
+            11,
+            1923
+          ]
+        },
+        {
+          "local": [
+            26,
+            3,
+            42
+          ],
+          "world": [
+            -2046,
+            12,
+            1923
+          ]
+        }
+      ]
+    },
+    {
+      "external": false,
+      "facing": "south",
+      "asset": "pack2:020",
+      "state": {
+        "id": 67,
+        "rotation": 2,
+        "variant": "standard",
+        "open": true
+      },
+      "physicalSha256": "24510d16b21fac259aa886db11f8f509d4f3a6e486c8c6250a972cdb237ad16b",
+      "cells": [
+        {
+          "local": [
+            27,
+            2,
+            42
+          ],
+          "world": [
+            -2045,
+            11,
+            1923
+          ]
+        },
+        {
+          "local": [
+            27,
+            3,
+            42
+          ],
+          "world": [
+            -2045,
+            12,
+            1923
+          ]
+        }
+      ]
+    }
+  ],
+  "roadCells": 3,
+  "extraOverlayCells": 0,
+  "roofClearances": [
+    {
+      "world": [
+        -2065,
+        16,
+        1897
+      ],
+      "cleared": 402
+    },
+    {
+      "world": [
+        -2064,
+        16,
+        1897
+      ],
+      "cleared": 402
+    },
+    {
+      "world": [
+        -2045,
+        16,
+        1897
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2044,
+        16,
+        1897
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2043,
+        16,
+        1897
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2034,
+        16,
+        1897
+      ],
+      "cleared": 408
+    },
+    {
+      "world": [
+        -2033,
+        16,
+        1897
+      ],
+      "cleared": 408
+    },
+    {
+      "world": [
+        -2065,
+        16,
+        1898
+      ],
+      "cleared": 402
+    },
+    {
+      "world": [
+        -2046,
+        16,
+        1898
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2045,
+        16,
+        1898
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2044,
+        16,
+        1898
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2043,
+        16,
+        1898
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2042,
+        16,
+        1898
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2067,
+        16,
+        1899
+      ],
+      "cleared": 402
+    },
+    {
+      "world": [
+        -2066,
+        16,
+        1899
+      ],
+      "cleared": 402
+    },
+    {
+      "world": [
+        -2064,
+        16,
+        1899
+      ],
+      "cleared": 402
+    },
+    {
+      "world": [
+        -2063,
+        16,
+        1899
+      ],
+      "cleared": 402
+    },
+    {
+      "world": [
+        -2046,
+        16,
+        1899
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2045,
+        16,
+        1899
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2044,
+        16,
+        1899
+      ],
+      "cleared": 408
+    },
+    {
+      "world": [
+        -2043,
+        16,
+        1899
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2042,
+        16,
+        1899
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2065,
+        16,
+        1900
+      ],
+      "cleared": 402
+    },
+    {
+      "world": [
+        -2046,
+        16,
+        1900
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2045,
+        16,
+        1900
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2044,
+        16,
+        1900
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2043,
+        16,
+        1900
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2042,
+        16,
+        1900
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2065,
+        16,
+        1901
+      ],
+      "cleared": 402
+    },
+    {
+      "world": [
+        -2045,
+        16,
+        1901
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2044,
+        16,
+        1901
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2043,
+        16,
+        1901
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2059,
+        16,
+        1904
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2058,
+        16,
+        1904
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2057,
+        16,
+        1904
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2060,
+        16,
+        1905
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2059,
+        16,
+        1905
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2058,
+        16,
+        1905
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2057,
+        16,
+        1905
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2056,
+        16,
+        1905
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2060,
+        16,
+        1906
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2059,
+        16,
+        1906
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2058,
+        16,
+        1906
+      ],
+      "cleared": 408
+    },
+    {
+      "world": [
+        -2057,
+        16,
+        1906
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2056,
+        16,
+        1906
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2046,
+        16,
+        1906
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2045,
+        16,
+        1906
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2044,
+        16,
+        1906
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2060,
+        16,
+        1907
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2059,
+        16,
+        1907
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2058,
+        16,
+        1907
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2057,
+        16,
+        1907
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2056,
+        16,
+        1907
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2047,
+        16,
+        1907
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2046,
+        16,
+        1907
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2045,
+        16,
+        1907
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2044,
+        16,
+        1907
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2043,
+        16,
+        1907
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2059,
+        16,
+        1908
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2058,
+        16,
+        1908
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2057,
+        16,
+        1908
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2056,
+        16,
+        1908
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2055,
+        16,
+        1908
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2054,
+        16,
+        1908
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2047,
+        16,
+        1908
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2046,
+        16,
+        1908
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2045,
+        16,
+        1908
+      ],
+      "cleared": 408
+    },
+    {
+      "world": [
+        -2044,
+        16,
+        1908
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2043,
+        16,
+        1908
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2057,
+        16,
+        1909
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2056,
+        16,
+        1909
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2055,
+        16,
+        1909
+      ],
+      "cleared": 408
+    },
+    {
+      "world": [
+        -2054,
+        16,
+        1909
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2053,
+        16,
+        1909
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2047,
+        16,
+        1909
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2046,
+        16,
+        1909
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2045,
+        16,
+        1909
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2044,
+        16,
+        1909
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2043,
+        16,
+        1909
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2056,
+        16,
+        1910
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2055,
+        16,
+        1910
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2054,
+        16,
+        1910
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2046,
+        16,
+        1910
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2045,
+        16,
+        1910
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2044,
+        16,
+        1910
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2052,
+        16,
+        1915
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2051,
+        16,
+        1915
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2052,
+        16,
+        1916
+      ],
+      "cleared": 408
+    },
+    {
+      "world": [
+        -2051,
+        16,
+        1916
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2050,
+        16,
+        1916
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2052,
+        16,
+        1917
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2051,
+        16,
+        1917
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2034,
+        16,
+        1920
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2036,
+        16,
+        1922
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2064,
+        16,
+        1923
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2063,
+        16,
+        1923
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2062,
+        16,
+        1923
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2061,
+        16,
+        1923
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2060,
+        16,
+        1923
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2045,
+        16,
+        1923
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2037,
+        16,
+        1923
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2036,
+        16,
+        1923
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2064,
+        16,
+        1924
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2063,
+        16,
+        1924
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2062,
+        16,
+        1924
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2061,
+        16,
+        1924
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2060,
+        16,
+        1924
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2059,
+        16,
+        1924
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2046,
+        16,
+        1924
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2045,
+        16,
+        1924
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2044,
+        16,
+        1924
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2038,
+        16,
+        1924
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2037,
+        16,
+        1924
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2036,
+        16,
+        1924
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2064,
+        16,
+        1925
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2063,
+        16,
+        1925
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2062,
+        16,
+        1925
+      ],
+      "cleared": 408
+    },
+    {
+      "world": [
+        -2061,
+        16,
+        1925
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2060,
+        16,
+        1925
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2059,
+        16,
+        1925
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2058,
+        16,
+        1925
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2045,
+        16,
+        1925
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2037,
+        16,
+        1925
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2036,
+        16,
+        1925
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2064,
+        16,
+        1926
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2063,
+        16,
+        1926
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2062,
+        16,
+        1926
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2061,
+        16,
+        1926
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2060,
+        16,
+        1926
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2059,
+        16,
+        1926
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2036,
+        16,
+        1926
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2064,
+        16,
+        1927
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2063,
+        16,
+        1927
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2062,
+        16,
+        1927
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2061,
+        16,
+        1927
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2060,
+        16,
+        1927
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2063,
+        16,
+        1928
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2062,
+        16,
+        1928
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2061,
+        16,
+        1928
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2062,
+        16,
+        1929
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2063,
+        16,
+        1930
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2062,
+        16,
+        1930
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2061,
+        16,
+        1930
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2054,
+        16,
+        1930
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2053,
+        16,
+        1930
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2052,
+        16,
+        1930
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2064,
+        16,
+        1931
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2063,
+        16,
+        1931
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2062,
+        16,
+        1931
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2061,
+        16,
+        1931
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2060,
+        16,
+        1931
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2055,
+        16,
+        1931
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2054,
+        16,
+        1931
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2053,
+        16,
+        1931
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2052,
+        16,
+        1931
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2051,
+        16,
+        1931
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2064,
+        16,
+        1932
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2063,
+        16,
+        1932
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2062,
+        16,
+        1932
+      ],
+      "cleared": 408
+    },
+    {
+      "world": [
+        -2061,
+        16,
+        1932
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2060,
+        16,
+        1932
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2055,
+        16,
+        1932
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2054,
+        16,
+        1932
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2053,
+        16,
+        1932
+      ],
+      "cleared": 408
+    },
+    {
+      "world": [
+        -2052,
+        16,
+        1932
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2051,
+        16,
+        1932
+      ],
+      "cleared": 410
+    },
+    {
+      "world": [
+        -2039,
+        16,
+        1932
+      ],
+      "cleared": 408
+    },
+    {
+      "world": [
+        -2038,
+        16,
+        1932
+      ],
+      "cleared": 408
+    },
+    {
+      "world": [
+        -2064,
+        16,
+        1933
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2063,
+        16,
+        1933
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2062,
+        16,
+        1933
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2061,
+        16,
+        1933
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2060,
+        16,
+        1933
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2055,
+        16,
+        1933
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2054,
+        16,
+        1933
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2053,
+        16,
+        1933
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2052,
+        16,
+        1933
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2051,
+        16,
+        1933
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2063,
+        16,
+        1934
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2062,
+        16,
+        1934
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2061,
+        16,
+        1934
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2054,
+        16,
+        1934
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2053,
+        16,
+        1934
+      ],
+      "cleared": 409
+    },
+    {
+      "world": [
+        -2052,
+        16,
+        1934
+      ],
+      "cleared": 409
+    }
+  ],
+  "physical": [
+    {
+      "asset": "pack1:005",
+      "numericId": 13,
+      "orientation": 0,
+      "variant": "lower",
+      "pack": 1,
+      "visibleBoxes": 1,
+      "collisionBoxes": 1,
+      "physicalSha256": "28d21f613aa9aa49ee83baa277951cac67516141b40b44c00a459850984fa48a"
+    },
+    {
+      "asset": "pack2:013",
+      "numericId": 59,
+      "orientation": 0,
+      "variant": null,
+      "pack": 2,
+      "state": {
+        "id": 59,
+        "rotation": 0
+      },
+      "visibleBoxes": 1,
+      "collisionBoxes": 1,
+      "physicalSha256": "398ed5634dd48b1a658ef8689112499783b44592d6576e1aaa2493a27d8b091a"
+    },
+    {
+      "asset": "pack5:087",
+      "numericId": 217,
+      "orientation": 0,
+      "variant": "stepped-market-tray",
+      "pack": 5,
+      "visibleBoxes": 23,
+      "collisionBoxes": 23,
+      "physicalSha256": "4399622c718403ba506498cccfe7c475c8c01890e97cbf34f00e3195b73beef5"
+    },
+    {
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0,
+      "variant": null,
+      "pack": 4,
+      "visibleBoxes": 18,
+      "collisionBoxes": 16,
+      "physicalSha256": "f0f9d038ac3043420cc5c61dcbeb4b4be69ed7632e3cf17723febe2f4ff2e1e7"
+    },
+    {
+      "asset": "pack5:086",
+      "numericId": 216,
+      "orientation": 0,
+      "variant": "ledger-service",
+      "pack": 5,
+      "visibleBoxes": 26,
+      "collisionBoxes": 26,
+      "physicalSha256": "49f61db1523118fef4ea1120f45e4f16b70367988d9e083be6792419238e6157"
+    },
+    {
+      "asset": "pack4:058",
+      "numericId": 171,
+      "orientation": 0,
+      "variant": null,
+      "pack": 4,
+      "visibleBoxes": 13,
+      "collisionBoxes": 12,
+      "physicalSha256": "e828dfda189448f3e1285fac2db381af8975aa8942aaec90a5016ae9c5ccd5f7"
+    },
+    {
+      "asset": "pack4:064",
+      "numericId": 177,
+      "orientation": 0,
+      "variant": null,
+      "pack": 4,
+      "visibleBoxes": 21,
+      "collisionBoxes": 13,
+      "physicalSha256": "00393e388be7181c3b2313bc13bbeff743bf8ad76470751f8d9450aae8a61e2a"
+    },
+    {
+      "asset": "pack4:057",
+      "numericId": 170,
+      "orientation": 0,
+      "variant": null,
+      "pack": 4,
+      "visibleBoxes": 34,
+      "collisionBoxes": 26,
+      "physicalSha256": "f9236090ea077f9f1daeeacf8033ef3998d72dbf3d9615cbfca7f5e23bf1aa5f"
+    },
+    {
+      "asset": "pack4:030",
+      "numericId": 159,
+      "orientation": 0,
+      "variant": null,
+      "pack": 4,
+      "visibleBoxes": 5,
+      "collisionBoxes": 5,
+      "physicalSha256": "e69ab2564745db633b5808b32043ea3f2fffa93788705bd22045fbb9c8af1656"
+    },
+    {
+      "asset": "pack4:030",
+      "numericId": 159,
+      "orientation": 1,
+      "variant": null,
+      "pack": 4,
+      "visibleBoxes": 5,
+      "collisionBoxes": 5,
+      "physicalSha256": "deb77dbf3d87ad038f242445111cf539da61aacf702e78098d30917e3cb3f32d"
+    },
+    {
+      "asset": "pack4:030",
+      "numericId": 159,
+      "orientation": 3,
+      "variant": null,
+      "pack": 4,
+      "visibleBoxes": 5,
+      "collisionBoxes": 5,
+      "physicalSha256": "21631b7d1fd372a9950dc4af11483e57f340ce832866a7cac067477502be7932"
+    },
+    {
+      "asset": "pack4:030",
+      "numericId": 159,
+      "orientation": 2,
+      "variant": null,
+      "pack": 4,
+      "visibleBoxes": 5,
+      "collisionBoxes": 5,
+      "physicalSha256": "dee6f5623584c6f05d558a1e42d10c592100490a6d0d4b4cecc073027e81bf1c"
+    },
+    {
+      "asset": "pack3:026",
+      "numericId": 112,
+      "orientation": 0,
+      "variant": null,
+      "pack": 3,
+      "visibleBoxes": 10,
+      "collisionBoxes": 10,
+      "physicalSha256": "e57b301e30d9ad585548b0106736f646015cab3fb8c72cf804d11180cb4228b1"
+    },
+    {
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "variant": null,
+      "pack": 2,
+      "state": {
+        "id": 67,
+        "rotation": 0,
+        "variant": "standard",
+        "open": true
+      },
+      "visibleBoxes": 3,
+      "collisionBoxes": 3,
+      "physicalSha256": "ef97616856d25d9f28cb37bf6696e643a4b819b630394d71cf2d6a7473e58c51"
+    },
+    {
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 3,
+      "variant": null,
+      "pack": 2,
+      "state": {
+        "id": 67,
+        "rotation": 3,
+        "variant": "standard",
+        "open": true
+      },
+      "visibleBoxes": 3,
+      "collisionBoxes": 3,
+      "physicalSha256": "28dc6e078110c793d3aec053960ad137d10920e244c1a6b6be92b624e2cfa2e6"
+    },
+    {
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 2,
+      "variant": null,
+      "pack": 2,
+      "state": {
+        "id": 67,
+        "rotation": 2,
+        "variant": "standard",
+        "open": true
+      },
+      "visibleBoxes": 3,
+      "collisionBoxes": 3,
+      "physicalSha256": "24510d16b21fac259aa886db11f8f509d4f3a6e486c8c6250a972cdb237ad16b"
+    },
+    {
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 1,
+      "variant": null,
+      "pack": 2,
+      "state": {
+        "id": 67,
+        "rotation": 1,
+        "variant": "standard",
+        "open": true
+      },
+      "visibleBoxes": 3,
+      "collisionBoxes": 3,
+      "physicalSha256": "aeaa9cfce1b2e3618f69da6096d5c0cf98a16d812ad54a73f5428cb41c939d7d"
+    }
+  ]
+}

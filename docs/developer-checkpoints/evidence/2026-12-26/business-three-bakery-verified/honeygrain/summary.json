@@ -1,0 +1,292 @@
+{
+  "ok": true,
+  "authority": "detached-only",
+  "admitted": false,
+  "installed": false,
+  "jobReady": false,
+  "source": {
+    "canonicalId": "r2:bakery:temperate:medium:01",
+    "sourceVersion": "2bea797aa4d164191c3fd4aad813cdc1cef6153416bb0527a33bd5f7433d62fd",
+    "placementContractSha256": "aae5a632dfe7d99e647091842b1cdba205c09e99f103428567612a2356ceef18"
+  },
+  "historicalScreen": {
+    "archivePath": "docs/developer-checkpoints/evidence/2026-12-25/prestige-owner-preflight/owners953.json",
+    "archiveSha256": "cc5683d7613c9c1b026019545bcd508506c68879eb175a02e64a155ac77e313b",
+    "revision": 953,
+    "checked": 355,
+    "priorSites": [
+      {
+        "site": "civ:surface-v1:1518278573:3:1",
+        "donor": "saffronhook",
+        "bankSha256": "b36c0a5c8e59f0d8ef1f67957d69d52d3c2f6e56a32227a4ba5ae0bffe2ab314",
+        "seed": 1518278573
+      },
+      {
+        "site": "civ:surface-v1:1417612859:1:5",
+        "donor": "khasim",
+        "bankSha256": "200b73e0c9dd367de97d480c30c57d1a00ace840b1d153f6b8db47837bf77771",
+        "seed": 1417612859
+      },
+      {
+        "site": "civ:surface-v1:1417612859:1:4",
+        "donor": "willowknife",
+        "bankSha256": "67229dee321f0aabb18d599da112bdbc2fb9cd73de11e51ead76416ff07cef94",
+        "seed": 1417612859
+      },
+      {
+        "site": "civ:surface-v1:1518278573:3:3",
+        "donor": "rimebarrow",
+        "bankSha256": "c5dee12c8e7fc4d255e911e9442ed1b80757365f41f3ff9ff4bd60f6feb2d63f",
+        "seed": 1518278573
+      },
+      {
+        "site": "civ:surface-v1:1417612859:4:0",
+        "donor": "whiteiron",
+        "bankSha256": "f9461b870ec93a97e4c24a8e517a0a8f4e1f727b95403ad2c151038543244de0",
+        "seed": 1417612859
+      },
+      {
+        "site": "civ:surface-v1:181:-6:6",
+        "donor": "fresh-ordinary-stock",
+        "bankSha256": "e23ea8a28f11e5b2ad9f58e14390e7c7034d76c61c66886e6cde4d6d451352ce",
+        "seed": 181
+      },
+      {
+        "site": "civ:surface-v1:86:-5:-1",
+        "donor": "fresh-ordinary-stock",
+        "bankSha256": "852fbcf18796fc638c4e16214bbd7e9da70be0d9c228bbb1cbd4bb12623b2dda",
+        "seed": 86
+      },
+      {
+        "site": "civ:surface-v1:43:1:-1",
+        "donor": "fresh-ordinary-stock",
+        "bankSha256": "66a0219c49564506d49aacd6bac446746d70c6ec9c3ced89c243ac911421c408",
+        "seed": 43
+      }
+    ],
+    "seedDisjoint": true,
+    "queueInputSupplied": false,
+    "reservation": false
+  },
+  "leadSha256": "a2cc9da8cfacb562bf51b7e62b0ffd8d558315a1011a774d6f5ecaf8c94eaf1e",
+  "discovery": [
+    {
+      "region": [
+        -6,
+        -1
+      ],
+      "site": {
+        "id": "civ:surface-v1:24198:-6:-1",
+        "classification": "village",
+        "biome": "temperate",
+        "center": [
+          -4147,
+          7,
+          -346
+        ],
+        "radius": 16,
+        "minY": 5,
+        "maxY": 9,
+        "bearingSamples": 25,
+        "surfaceMaterials": [
+          1
+        ],
+        "waterSamples": 0
+      },
+      "primaryRefusal": null
+    }
+  ],
+  "selectedProspect": {
+    "site": {
+      "id": "civ:surface-v1:24198:-6:-1",
+      "classification": "village",
+      "biome": "temperate",
+      "center": [
+        -4147,
+        7,
+        -346
+      ],
+      "radius": 16,
+      "minY": 5,
+      "maxY": 9,
+      "bearingSamples": 25,
+      "surfaceMaterials": [
+        1
+      ],
+      "waterSamples": 0
+    },
+    "region": [
+      -6,
+      -1
+    ],
+    "x": -4263,
+    "z": -289,
+    "advisory": {
+      "rx": -6,
+      "rz": -1,
+      "a": -4147,
+      "b": -346,
+      "x": -4270,
+      "z": -289,
+      "cost": 3.61499956184959,
+      "roots": 0,
+      "span": 4
+    }
+  },
+  "scope": {
+    "site": "civ:surface-v1:24198:-6:-1",
+    "seed": 24198,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "donor": "fresh-ordinary-stock",
+  "bankSha256": "c78e8e34698bc7bc9e2809175467b61d8433026c6c465feeb5edda5b77a3a4a1",
+  "auditSha256": "4080d286defcb85c2d0f450eee6929e9e631274e2a263d917b7cd60107fcbb21",
+  "scriptSha256": "c0f41368385bee98fa15c09cff992365c81ae38d6d7aa1e912b099e29d32e6c4",
+  "x": -4263,
+  "z": -289,
+  "reach": 37,
+  "alternate": 0,
+  "hillSurvey": {
+    "poses": [
+      {
+        "center": [
+          -4263,
+          6,
+          -285
+        ],
+        "turns": 0,
+        "road": 4,
+        "work": 3269
+      },
+      {
+        "center": [
+          -4262,
+          6,
+          -285
+        ],
+        "turns": 0,
+        "road": 4,
+        "work": 3272
+      },
+      {
+        "center": [
+          -4263,
+          6,
+          -286
+        ],
+        "turns": 0,
+        "road": 4,
+        "work": 3299
+      },
+      {
+        "center": [
+          -4262,
+          6,
+          -286
+        ],
+        "turns": 0,
+        "road": 4,
+        "work": 3303
+      },
+      {
+        "center": [
+          -4263,
+          6,
+          -287
+        ],
+        "turns": 0,
+        "road": 4,
+        "work": 3315
+      },
+      {
+        "center": [
+          -4262,
+          6,
+          -287
+        ],
+        "turns": 0,
+        "road": 4,
+        "work": 3319
+      },
+      {
+        "center": [
+          -4263,
+          6,
+          -288
+        ],
+        "turns": 0,
+        "road": 4,
+        "work": 3333
+      },
+      {
+        "center": [
+          -4262,
+          6,
+          -288
+        ],
+        "turns": 0,
+        "road": 4,
+        "work": 3337
+      },
+      {
+        "center": [
+          -4263,
+          6,
+          -289
+        ],
+        "turns": 0,
+        "road": 4,
+        "work": 3343
+      },
+      {
+        "center": [
+          -4262,
+          6,
+          -289
+        ],
+        "turns": 0,
+        "road": 4,
+        "work": 3347
+      },
+      {
+        "center": [
+          -4262,
+          6,
+          -290
+        ],
+        "turns": 0,
+        "road": 4,
+        "work": 3350
+      },
+      {
+        "center": [
+          -4262,
+          6,
+          -293
+        ],
+        "turns": 0,
+        "road": 12,
+        "work": 3359
+      }
+    ],
+    "refusals": {
+      "landmark": 0,
+      "reservedOrWet": 0,
+      "bearing": 0,
+      "road": 0
+    },
+    "candidates": 18
+  },
+  "nativeReportSha256": "4ea1d6dae7588056749b22ce845bec0b810ae5f8e4e9bcfe7ad0a939af2af4b8",
+  "saveUnchanged": true,
+  "origin": [
+    -4298,
+    7,
+    -316
+  ],
+  "roadCells": 3,
+  "pairSha256": "214ee56acf3cdafe3ee543ff72a1fb79580468961a1fe1f0ce1f13f6c70236b4",
+  "placementSha256": "4384327e292652a8141f871ea7b8f52b2c1403e56e4e62ba166481d0c6e62f60",
+  "pavingSha256": "78b84f8bec12e4425fdc9b4cf2524d49eb6a5f94b2e929c6e47310bd680fe20c",
+  "milliseconds": 60844
+}

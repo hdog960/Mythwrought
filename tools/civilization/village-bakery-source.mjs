@@ -104,7 +104,11 @@ export function villageBakeryPlacement(blueprint, row, createTradeFixtureContrac
   }
   assert.equal(remaining.size, 0, 'Missing bakery fixture');
   if (row.hearth) {
-    assert.deepEqual([blueprint.id, row.hearth], ['r2:bakery:mountain:small:02', [40, 2, 29]]);
+    assert.deepEqual(row.hearth, {
+      'r2:bakery:mountain:small:02': [40, 2, 29],
+      'r2:bakery:temperate:medium:01': [55, 2, 41],
+      'r2:bakery:enchanted-forest:medium:02': [54, 2, 38],
+    }[blueprint.id], 'Unexpected bakery hearth');
     const [x, y, z] = row.hearth, oven = cells.get(key(row.hearth));
     assert.deepEqual([oven.material, oven.role, oven.orientation, inside(row.hearth, 'oven')], ['pack4:064', 'oven', 'north', true]);
     assert.deepEqual(route[0], [x, y, z - 1], 'Baker must face the open side of the authored hearth');
@@ -116,7 +120,11 @@ export function villageBakeryPlacement(blueprint, row, createTradeFixtureContrac
     assert.ok(route.some(p => inside(p, 'food-preparation')) &&
       fixtures.some(f => f.numericId === 171 && cells.get(key(f.at)).role === 'food-preparation' && inside(f.at, 'food-preparation')));
   } else {
-    assert.ok(fixtures.some(f => f.asset === 'pack5:090' && inside(f.at, 'oven')), 'Missing original bake oven');
+    const oven = fixtures.find(f => f.asset === 'pack5:090');
+    assert.ok(oven && inside(oven.at, 'oven') && ['oven', 'unlit-oven'].includes(cells.get(key(oven.at)).role),
+      'Missing original bake oven');
+    const [x, y, z] = oven.at, [dx, dz] = directions[oven.orientation];
+    assert.deepEqual(route[0], [x + dx, y, z + dz], 'Baker must start at the working face of the oven');
   }
   assert.ok(fixtures.some(({ asset, at: [x, y, z], orientation }) => {
     const [dx, dz] = directions[orientation];

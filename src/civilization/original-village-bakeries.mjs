@@ -12,6 +12,34 @@ const course = (...corners) => corners.slice(1).reduce((points, [x, y, z]) => {
   return points;
 }, [corners[0]]);
 
+// These originals put the oven in its own room. Each authored hearth insert
+// faces north, backed by the original wall. The prep bench has no service.
+function hearthBakery({ size, front, internal, approach, tray, lantern, counter, bench, hearth, crate, ...row }) {
+  const point = ([x, z]) => [x, 2, z];
+  const [x, z] = front, facing = 'north';
+  const entrances = [x, x + 1].map(i => ({at: [i, 2, z], facing, road: true}));
+  const corridors = entrances.map(({at: entry}) => ({entry, facing,
+    clearSourceColumns: Array.from({length: z}, (_, i) => [entry[0], z - 1 - i]), boundaryExit: [entry[0], -1]}));
+  const publicCourses = entrances.map(({at: entry}) => ({entry, facing, route: approach(entry[0])}));
+  const doors = [...entrances.map(({at}) => ({at, facing, external: true})),
+    ...internal.flatMap(([a, b, direction]) => [0, 1].map(i => ({
+      at: direction === 'south' ? [a + i, 2, b] : [a, 2, b + i], facing: direction, external: false,
+    })))];
+  return {
+    ...row, extents: {x: size[0], y: 8, z: size[1]}, contractDimensions: [size[0], 8, size[1]], floor: 59,
+    publicCell: [counter[0], 2, counter[1] + 1], paired: {entrances, corridors, publicCourses, doors},
+    hearth: point(hearth),
+    fixtures: [
+      {asset: 'pack5:087', at: point(tray), orientation: 0, variant: 'stepped-market-tray'},
+      {at: point(lantern), numericId: 165, orientation: 0},
+      {asset: 'pack5:086', at: point(counter), orientation: 0, variant: 'ledger-service'},
+      {at: point(bench), numericId: 171, orientation: 0},
+      {at: point(hearth), numericId: 177, orientation: 0},
+      {at: point(crate), numericId: 170, orientation: 0},
+    ],
+  };
+}
+
 const originals = [
   {
     key: 'dunemillet', canonicalId: 'r2:bakery:desert:small:02',
@@ -239,6 +267,72 @@ const originals = [
       {at: [29, 2, 35], numericId: 170, orientation: 0},
     ],
   },
+  {
+    key: 'frostmill',
+    canonicalId: 'r2:bakery:mountain:medium:03',
+    sourceVersion: '42b79ffbb7fe34fc044166b6c85ddbc85f3e940eac0ff65f19b791aa8542a83d',
+    placementContractSha256: 'afe4daca0fd772bcd9f8936e44eb9e30ed11e0807b4449171f19fbdf55b217ee',
+    building: 'Frostmill Three-Ledge Bakehouse',
+    extents: {x: 77, y: 10, z: 68},
+    contractDimensions: [77, 10, 68],
+    floor: 59,
+    publicCell: [31, 2, 6],
+    route: course([11, 2, 32], [12, 2, 32], [12, 2, 29], [16, 2, 29], [16, 2, 18], [35, 2, 18], [35, 2, 7], [29, 2, 7], [29, 2, 6]),
+    paired: {
+      entrances: [
+        {at: [35, 2, 4], facing: 'north', road: true},
+        {at: [36, 2, 4], facing: 'north', road: true},
+      ],
+      corridors: [
+        {entry: [35, 2, 4], facing: 'north', clearSourceColumns: [[35, 3], [35, 2], [35, 1], [35, 0]], boundaryExit: [35, -1]},
+        {entry: [36, 2, 4], facing: 'north', clearSourceColumns: [[36, 3], [36, 2], [36, 1], [36, 0]], boundaryExit: [36, -1]},
+      ],
+      publicCourses: [
+        {entry: [35, 2, 4], facing: 'north', route: course([35, 2, 4], [35, 2, 6], [31, 2, 6])},
+        {entry: [36, 2, 4], facing: 'north', route: course([36, 2, 4], [36, 2, 6], [31, 2, 6])},
+      ],
+      doors: [
+        {at: [35, 2, 4], facing: 'north', external: true},
+        {at: [36, 2, 4], facing: 'north', external: true},
+      ],
+    },
+    fixtures: [
+      {asset: 'pack5:086', at: [30, 2, 6], orientation: 3, variant: 'ledger-service'},
+      {asset: 'pack5:087', at: [41, 2, 6], orientation: 1, variant: 'stepped-market-tray'},
+      {asset: 'pack5:087', at: [11, 2, 19], orientation: 0, variant: 'stepped-market-tray'},
+      {asset: 'pack5:087', at: [55, 2, 19], orientation: 1, variant: 'stepped-market-tray'},
+      {asset: 'pack5:087', at: [45, 2, 31], orientation: 1, variant: 'stepped-market-tray'},
+      {asset: 'pack5:087', at: [22, 2, 45], orientation: 3, variant: 'stepped-market-tray'},
+      {asset: 'pack5:090', at: [11, 2, 31], orientation: 0, variant: 'ashstone-bake-oven'},
+      {at: [26, 2, 40], numericId: 170, orientation: 0},
+      {at: [34, 2, 45], numericId: 170, orientation: 0},
+      {at: [32, 2, 49], numericId: 170, orientation: 0},
+      {at: [34, 2, 57], numericId: 170, orientation: 0},
+      {at: [55, 2, 57], numericId: 170, orientation: 0},
+    ],
+  },
+  hearthBakery({
+    manual14Rows: 3421,
+    key: 'honeygrain', canonicalId: 'r2:bakery:temperate:medium:01',
+    sourceVersion: '2bea797aa4d164191c3fd4aad813cdc1cef6153416bb0527a33bd5f7433d62fd',
+    placementContractSha256: 'aae5a632dfe7d99e647091842b1cdba205c09e99f103428567612a2356ceef18',
+    building: 'Honeygrain Five-Court Bakehouse', size: [70, 63], front: [28, 4],
+    internal: [[17, 15, 'west'], [29, 22, 'south'], [42, 31, 'east'], [31, 42, 'south'], [44, 42, 'south']],
+    route: course([55, 2, 40], [55, 2, 31], [30, 2, 31], [30, 2, 16], [10, 2, 16], [10, 2, 19]),
+    approach: x => course([x, 2, 4], [x, 2, 10], [21, 2, 10], [21, 2, 15], [13, 2, 15], [13, 2, 21], [10, 2, 21]),
+    tray: [28, 13], lantern: [35, 13], counter: [10, 20], bench: [29, 32], hearth: [55, 41], crate: [37, 49],
+  }),
+  hearthBakery({
+    manual14Rows: 3032,
+    key: 'mossgrain', canonicalId: 'r2:bakery:enchanted-forest:medium:02',
+    sourceVersion: '2ae2c7057ec6dfb7f7b13e9f43e5202c6f4f67bda62a1f234c4805bfc8826cee',
+    placementContractSha256: '6f6a45c0656622738f6907efaa096594991eab610064c5aadb675ec963a98bdb',
+    building: 'Mossgrain Five-Wing Bakehouse', size: [66, 67], front: [29, 5],
+    internal: [[20, 16, 'west'], [26, 22, 'south'], [39, 22, 'south'], [20, 25, 'east'], [36, 30, 'east'], [26, 42, 'south']],
+    route: course([54, 2, 37], [54, 2, 30], [22, 2, 30], [22, 2, 25], [15, 2, 25], [15, 2, 19], [12, 2, 19]),
+    approach: x => course([x, 2, 5], [x, 2, 16], [14, 2, 16], [14, 2, 21], [12, 2, 21]),
+    tray: [31, 12], lantern: [37, 15], counter: [12, 20], bench: [28, 32], hearth: [54, 38], crate: [22, 48],
+  }),
 ];
 export const villageBakeries = Object.freeze(originals.map(row => Object.freeze({
   ...row, publicCourse: row.paired.publicCourses[0].route,

@@ -1,0 +1,306 @@
+{
+  "ok": true,
+  "authority": "detached-only",
+  "admitted": false,
+  "installed": false,
+  "jobReady": false,
+  "source": {
+    "canonicalId": "r2:bakery:enchanted-forest:medium:02",
+    "sourceVersion": "2ae2c7057ec6dfb7f7b13e9f43e5202c6f4f67bda62a1f234c4805bfc8826cee",
+    "placementContractSha256": "6f6a45c0656622738f6907efaa096594991eab610064c5aadb675ec963a98bdb"
+  },
+  "historicalScreen": {
+    "archivePath": "docs/developer-checkpoints/evidence/2026-12-25/prestige-owner-preflight/owners953.json",
+    "archiveSha256": "cc5683d7613c9c1b026019545bcd508506c68879eb175a02e64a155ac77e313b",
+    "revision": 953,
+    "checked": 355,
+    "priorSites": [
+      {
+        "site": "civ:surface-v1:1518278573:3:1",
+        "donor": "saffronhook",
+        "bankSha256": "b36c0a5c8e59f0d8ef1f67957d69d52d3c2f6e56a32227a4ba5ae0bffe2ab314",
+        "seed": 1518278573
+      },
+      {
+        "site": "civ:surface-v1:1417612859:1:5",
+        "donor": "khasim",
+        "bankSha256": "200b73e0c9dd367de97d480c30c57d1a00ace840b1d153f6b8db47837bf77771",
+        "seed": 1417612859
+      },
+      {
+        "site": "civ:surface-v1:1417612859:1:4",
+        "donor": "willowknife",
+        "bankSha256": "67229dee321f0aabb18d599da112bdbc2fb9cd73de11e51ead76416ff07cef94",
+        "seed": 1417612859
+      },
+      {
+        "site": "civ:surface-v1:1518278573:3:3",
+        "donor": "rimebarrow",
+        "bankSha256": "c5dee12c8e7fc4d255e911e9442ed1b80757365f41f3ff9ff4bd60f6feb2d63f",
+        "seed": 1518278573
+      },
+      {
+        "site": "civ:surface-v1:1417612859:4:0",
+        "donor": "whiteiron",
+        "bankSha256": "f9461b870ec93a97e4c24a8e517a0a8f4e1f727b95403ad2c151038543244de0",
+        "seed": 1417612859
+      },
+      {
+        "site": "civ:surface-v1:181:-6:6",
+        "donor": "fresh-ordinary-stock",
+        "bankSha256": "e23ea8a28f11e5b2ad9f58e14390e7c7034d76c61c66886e6cde4d6d451352ce",
+        "seed": 181
+      },
+      {
+        "site": "civ:surface-v1:86:-5:-1",
+        "donor": "fresh-ordinary-stock",
+        "bankSha256": "852fbcf18796fc638c4e16214bbd7e9da70be0d9c228bbb1cbd4bb12623b2dda",
+        "seed": 86
+      },
+      {
+        "site": "civ:surface-v1:43:1:-1",
+        "donor": "fresh-ordinary-stock",
+        "bankSha256": "66a0219c49564506d49aacd6bac446746d70c6ec9c3ced89c243ac911421c408",
+        "seed": 43
+      }
+    ],
+    "seedDisjoint": true,
+    "queueInputSupplied": false,
+    "reservation": false
+  },
+  "beforeSource": "94cbcacc458f5b5e336daa927340f611129bcedc83067307666b2c54aae97539",
+  "leadSha256": "9ee3a6e0721e95a9ae2c66e01e188e2a5abb64af486e0dd334c165c38abd8f9c",
+  "discovery": [
+    {
+      "region": [
+        -3,
+        2
+      ],
+      "site": {
+        "id": "civ:surface-v1:-1777979795:-3:2",
+        "classification": "village",
+        "biome": "enchanted-forest",
+        "center": [
+          -1934,
+          11,
+          1963
+        ],
+        "radius": 16,
+        "minY": 5,
+        "maxY": 11,
+        "bearingSamples": 20,
+        "surfaceMaterials": [
+          403,
+          404
+        ],
+        "waterSamples": 0
+      },
+      "primaryRefusal": {
+        "site": "civ:surface-v1:-1777979795:-3:2",
+        "biome": "enchanted-forest",
+        "reason": "center-bearing-missing",
+        "x": -1886,
+        "z": 2011,
+        "classification": "village",
+        "centerXZ": [
+          -1886,
+          2011
+        ]
+      }
+    }
+  ],
+  "selectedProspect": {
+    "site": {
+      "id": "civ:surface-v1:-1777979795:-3:2",
+      "classification": "village",
+      "biome": "enchanted-forest",
+      "center": [
+        -1934,
+        11,
+        1963
+      ],
+      "radius": 16,
+      "minY": 5,
+      "maxY": 11,
+      "bearingSamples": 20,
+      "surfaceMaterials": [
+        403,
+        404
+      ],
+      "waterSamples": 0
+    },
+    "region": [
+      -3,
+      2
+    ],
+    "x": -2041,
+    "z": 1911,
+    "advisory": {
+      "rx": -3,
+      "rz": 2,
+      "a": -1886,
+      "b": 2011,
+      "x": -2041,
+      "z": 1911,
+      "cost": 15.1678429337501,
+      "roots": 55,
+      "span": 7
+    }
+  },
+  "scope": {
+    "site": "civ:surface-v1:-1777979795:-3:2",
+    "seed": -1777979795,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "donor": "ag530-honeygrain-a (untouched before only)",
+  "bankSha256": "8888e3ee75fe905d9206fee0ceaee7403fd4e4e8139e89c9f1f55c1ebe5f164f",
+  "auditSha256": "0f9cf4c3d40789f0bb0d122534a8ae23f86461cbf9f1da490e6ec637441321b1",
+  "scriptSha256": "2ec8153db9703d0ecd52231da121ee4b9376b7c15d32d70032295796fbb5a9fb",
+  "x": -2041,
+  "z": 1911,
+  "reach": 50,
+  "alternate": 0,
+  "hillSurvey": {
+    "poses": [
+      {
+        "center": [
+          -2039,
+          7,
+          1914
+        ],
+        "turns": 0,
+        "road": 4,
+        "work": 5698
+      },
+      {
+        "center": [
+          -2044,
+          7,
+          1911
+        ],
+        "turns": 0,
+        "road": 6,
+        "work": 5538
+      },
+      {
+        "center": [
+          -2043,
+          7,
+          1911
+        ],
+        "turns": 0,
+        "road": 6,
+        "work": 5544
+      },
+      {
+        "center": [
+          -2043,
+          8,
+          1910
+        ],
+        "turns": 0,
+        "road": 6,
+        "work": 5549
+      },
+      {
+        "center": [
+          -2044,
+          8,
+          1910
+        ],
+        "turns": 0,
+        "road": 6,
+        "work": 5549
+      },
+      {
+        "center": [
+          -2043,
+          7,
+          1913
+        ],
+        "turns": 0,
+        "road": 6,
+        "work": 5552
+      },
+      {
+        "center": [
+          -2044,
+          7,
+          1912
+        ],
+        "turns": 0,
+        "road": 6,
+        "work": 5564
+      },
+      {
+        "center": [
+          -2042,
+          7,
+          1911
+        ],
+        "turns": 0,
+        "road": 6,
+        "work": 5564
+      },
+      {
+        "center": [
+          -2043,
+          7,
+          1912
+        ],
+        "turns": 0,
+        "road": 6,
+        "work": 5576
+      },
+      {
+        "center": [
+          -2042,
+          7,
+          1912
+        ],
+        "turns": 0,
+        "road": 6,
+        "work": 5600
+      },
+      {
+        "center": [
+          -2044,
+          7,
+          1913
+        ],
+        "turns": 0,
+        "road": 8,
+        "work": 5543
+      },
+      {
+        "center": [
+          -2039,
+          8,
+          1910
+        ],
+        "turns": 0,
+        "road": 8,
+        "work": 5724
+      }
+    ],
+    "refusals": {
+      "landmark": 767,
+      "reservedOrWet": 176,
+      "bearing": 2,
+      "road": 0
+    },
+    "candidates": 47
+  },
+  "nativeReportSha256": "04fb7d00ace0ca65b9cc7ef089331662dcaafc40571d5a952f94a64a68f8ada5",
+  "saveUnchanged": true,
+  "origin": [
+    -2072,
+    9,
+    1881
+  ],
+  "roadCells": 3,
+  "pairSha256": "ca0265eaaa6bcd3abcabe84b47cc4f94b0225f282f4ad46692fa9dd4afbd016a",
+  "placementSha256": "35c9f1016957c5fe2b796f4644a0ade87f94a1debf388ca747619892c3fe41f2",
+  "pavingSha256": "5fdc029af908a0961518f6d753dff94943e92628fe42ca8f9946769d9d5c0ec4",
+  "milliseconds": 86291
+}

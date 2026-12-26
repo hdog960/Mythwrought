@@ -47,8 +47,13 @@ for (const row of villageBakeries) {
       assert.deepEqual(fixtures.find(f => f.numericId === 177), {at: row.hearth, numericId: 177, orientation: 0});
       assert.deepEqual(route[0], [x, y, z - 1]);
       const crossings = path => path.filter(p => paired.doors.some(d => !d.external && distance(p, d.at) === 0));
-      assert.deepEqual(crossings(route), [[30, 2, 23], [15, 2, 20]]);
-      for (const path of paired.publicCourses) assert.deepEqual(crossings(path.route), [[15, 2, 12]]);
+      const { worker, customer } = {
+        slatecrust: { worker: [[30, 2, 23], [15, 2, 20]], customer: [[15, 2, 12]] },
+        honeygrain: { worker: [[42, 2, 31], [30, 2, 22], [17, 2, 16]], customer: [[17, 2, 15]] },
+        mossgrain: { worker: [[36, 2, 30], [20, 2, 25]], customer: [[20, 2, 16]] },
+      }[row.key];
+      assert.deepEqual(crossings(route), worker);
+      for (const path of paired.publicCourses) assert.deepEqual(crossings(path.route), customer);
     } else {
       assert.equal(distance(route[0], fixtures.find(f => f.asset === 'pack5:090' && f.variant === 'ashstone-bake-oven').at), 1);
     }

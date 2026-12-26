@@ -23,12 +23,13 @@ import { describeProceduralSettlement } from '../../src/civilization/settlement-
 import { routePosition } from '../../src/civilization/workplace-citizen.mjs';
 import { saveFingerprint } from '../../src/persistence.mjs';
 import { checkColdCustody } from '../../tests/helpers/civ-prestige-cold-custody.mjs';
+import { readBakeryManual14 } from './village-bakery-construction.mjs';
 import { verifyCompanionPins } from './read-tracked-pool-receipt.mjs';
 
 const sha = value => createHash('sha256').update(typeof value === 'string' || Buffer.isBuffer(value) ? value : JSON.stringify(value)).digest('hex');
 const readCode = path => readFileSync(new URL('../../' + path, import.meta.url));
 const pin = /^[a-f0-9]{64}$/;
-// Earlier seals used the five-source runner. Require the entire original receipt,
+// Earlier builds had different bakery registrations. Require the entire original receipt,
 // including all raw companion hashes, before accepting any historic asset digest.
 const archivedReceipt = Object.freeze({
   dunemillet: '340c77bf7920f06246041455289f35d55066b9465296e3f1940520f9f4d83acb',
@@ -36,7 +37,29 @@ const archivedReceipt = Object.freeze({
   saffronflint: 'f4c0ed3c6b59eb03a23acaa9f9ab0797687f3c52189ecd46b5c06b2cf7c2b028',
   rimegrain: '23c33c9f6ca776bf33db8dd2e9e041ded163f1e4a6559e61a49a66d170b0b2a1',
   frostloaf: '7abcd40d389e06650c18720f2177af2736218c1e7b1777cf4bc0449caa0d8395',
+  slatecrust: '04a2fe6f1508a0a6affd7d3eafffa591f5dcad3fe732de49979d57920f1277dd',
+  frostmill: 'a7f7d82c015b1911d7e7cf49705d6a3fade7940892fe20e908e9d96c76790ea2',
+  honeygrain: 'b84d98d1d15f580a161b777b8eff9825f2a64dfd3d1328b3e75cd8b1bbe0a529',
+  mossgrain: '210605e8f68c67e58d1508f858f842c093a28e318aefbcdd914440a2314d3f50',
 });
+const archivedBuild = key => {
+  const originalRunner = 'da1cba6978a25c7db95882e0e892a2850560aaf0943daf2aa2ab549700943646';
+  switch (key) {
+    case 'dunemillet': case 'honeybrook': case 'saffronflint':
+      return { runner: originalRunner, registry: '28c889e654cde77a395b866659ab688f3cece3261d44ddb70459e38d054c9a85' };
+    case 'rimegrain': case 'frostloaf':
+      return { runner: originalRunner, registry: 'f2d39190064da41d3a0d2cb9d8fabce42d458ddf649659f03fdf8db3a2ad07fe',
+        wares: 'fdb525e3748117091faedada19379df878f06832afc8ee6691abc3a762f6eb6e' };
+    case 'slatecrust':
+      return { runner: '00924e5aca36f6da8c25c80c55d5bfa355a2619339b76490fd29e094371faaca',
+        registry: '7d0981f2c5f7f38bc1f9a6f5faf74707b3c9369138d050f7c774240db4d7c32d' };
+    case 'frostmill':
+      return { runner: originalRunner, registry: 'ddf2733ba46d7672b10930eb0b599999b03baf87fcf98837bc5a3056d96772f6' };
+    case 'honeygrain': case 'mossgrain':
+      return { runner: 'bd49985d3c99f965a247481430e1b108166f1e949e89c152e3f33b3d529d1772',
+        registry: '5cdbda86775e3b38f42a9c22d9c6c2458725bc2ba4553fee568494241d02f8bd' };
+  }
+};
 const pictures = ['front.png', 'counter.png', 'buy-quote.png', 'sell-quote.png', 'trade.png', 'restocked.png', 'saved.png', 'cold-counter.png'];
 const center = ([x, y, z]) => [x + .5, y, z + .5];
 const near = (position, [x, y, z]) => Math.hypot(position[0] - x, position[2] - z) <= .18 && Math.abs(position[1] - y) <= .025;
@@ -103,7 +126,7 @@ function verifyNative(survey, pair, run) {
     equal(at(route.at(-1)), counter);
   }
 
-  // Check the six physical owners independently of the browser's fixture summary.
+  // Check all physical owners independently of the browser's fixture summary.
   const base = JSON.parse(paved.staged.base[0]);
   base.edits.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2] || a[3] - b[3]);
   const banks = Object.fromEntries(Object.entries(paved.staged).map(([key, bytes]) => [key, sha(key === 'base' ? base : bytes)]));
@@ -117,7 +140,7 @@ function verifyNative(survey, pair, run) {
     equal(blocks.get([point[0], point[1] + 1, point[2]].join()).slice(3), [block, state]);
     return { point, block, state };
   });
-  const pack5 = JSON.parse(paved.staged.pack5[0]).entries, manual = JSON.parse(paved.staged.manual14[0]).entries;
+  const pack5 = JSON.parse(paved.staged.pack5[0]).entries, manual = readBakeryManual14(plot, paved.staged, scope);
   const fixtures = row.fixtures.map(f => {
     const point = at(f.at);
     if (f.asset?.startsWith('pack5:')) {
@@ -133,7 +156,9 @@ function verifyNative(survey, pair, run) {
     equal(fixtures.find(f => f.numericId === 177), {at: [x, y, z], numericId: 177, orientation: 0});
     equal(course[0], center([x, y, z - 1]));
     const wall = manual.find(cell => cell.at.join() === [x, y, z + 1].join());
-    equal([row.key, wall?.asset, wall?.numericId, wall?.orientation], ['slatecrust', 'pack1:004', 12, 0]);
+    equal([wall?.asset, wall?.numericId, wall?.orientation, wall?.variant], {
+      slatecrust: ['pack1:004', 12, 0, 'lower'], honeygrain: ['pack1:003', 11, 0, 'lower'], mossgrain: ['pack1:005', 13, 0, 'lower'],
+    }[row.key]);
   } else {
     const oven = fixtures.find(f => f.asset === 'pack5:090');
     assert.ok(oven && oven.variant === 'ashstone-bake-oven' && Math.hypot(...center(oven.at).map((v, i) => v - course[0][i])) === 1);
@@ -301,24 +326,25 @@ export function verifyVillageBakerySite({ native, pair, manifest, report, ledger
     run.verified, run.jobReady, run.errors, run.failure, run.saved],
   ['mythwrought.village-bakery-installed-job.v1', row.canonicalId, row.sourceVersion, row.placementContractSha256, row.building, 'baker',
     hashes.pair, hashes.native, hashes.manifest, true, false, true, true, true, [], undefined, 'World edits verified and saved']);
-  // The first two installed runs used level travel and a shorter boot timeout.
-  const current = sha(readCode('tests/civ-village-bakery-browser.mjs'));
-  const archived = run.runnerSha256 === 'da1cba6978a25c7db95882e0e892a2850560aaf0943daf2aa2ab549700943646' &&
-    Object.hasOwn(archivedReceipt, row.key);
-  if (run.runnerSha256 !== current && !archived) {
+  // Resolve the original registry from the sealed manifest. An older build must
+  // match the source's own runner, dependencies and entire regenerated receipt.
+  const registry = 'src/civilization/original-village-bakeries.mjs';
+  const archived = build.assets['./' + registry] !== sha(readCode(registry));
+  const historical = archived && archivedBuild(row.key);
+  if (archived) {
+    assert.ok(historical && Object.hasOwn(archivedReceipt, row.key), 'Unknown archived bakery');
+    equal(run.runnerSha256, historical.runner, 'Changed archived bakery runner');
+  } else if (run.runnerSha256 !== sha(readCode('tests/civ-village-bakery-browser.mjs'))) {
+    // The first two installed runs used level travel and a shorter boot timeout.
     assert.ok(['dunemillet', 'honeybrook'].includes(row.key));
     equal(run.runnerSha256, '170a248f01882f6dd8181130f8adf381da272e517a2fd655cad77f7ede8aa633');
   }
-  for (const path of ['assets/civilization/alpha-1515-scope.mjs', 'src/civilization/original-village-bakeries.mjs',
+  for (const path of ['assets/civilization/alpha-1515-scope.mjs', registry,
     'src/civilization/ordinary-village-bakery.mjs', 'src/civilization/original-shop-wares.mjs',
     'src/civilization/stock-settlement-commerce.mjs', 'src/age-of-discovery/commerce-settlement.mjs']) {
-    const snow = row.key === 'rimegrain' || row.key === 'frostloaf';
     let expected = sha(readCode(path));
-    if (archived && path === 'src/civilization/original-village-bakeries.mjs')
-      expected = snow ? 'f2d39190064da41d3a0d2cb9d8fabce42d458ddf649659f03fdf8db3a2ad07fe' :
-        '28c889e654cde77a395b866659ab688f3cece3261d44ddb70459e38d054c9a85';
-    if (archived && snow && path === 'src/civilization/original-shop-wares.mjs')
-      expected = 'fdb525e3748117091faedada19379df878f06832afc8ee6691abc3a762f6eb6e';
+    if (archived && path === registry) expected = historical.registry;
+    if (historical?.wares && path === 'src/civilization/original-shop-wares.mjs') expected = historical.wares;
     equal(build.assets['./' + path], expected, 'Changed sealed dependency ' + path);
   }
   const cycles = verifyService(run, workday, context);

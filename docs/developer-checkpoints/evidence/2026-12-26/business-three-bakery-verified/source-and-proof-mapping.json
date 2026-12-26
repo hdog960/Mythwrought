@@ -1,0 +1,321 @@
+{
+  "repository": "hdog960/Mythwrought",
+  "branch": "development",
+  "base": "aa583391931c8ae4e0e58f4f517fda7e4e7ca181",
+  "baseTree": "685ea30cbcab52bd9e076634b64523e8cb718127",
+  "patch": "Bakery-3-aa5833919.patch",
+  "patchSha256": "2f92f569fb5786f7cb214fe25158a00ccea87d63ae3c63702a5e8184a7533678",
+  "patchAppliedToCleanDetachedCheckout": true,
+  "current": {
+    "alphaManifestSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+    "builder": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+    "alphaInventory": "c1d37934d3cd7e75fc0dd3c0537488daff514c3aaa99c6c0c4e52356b1e7fbd7",
+    "productionApprovalsSha256": "901070bd2c32b947f7348de61f71f57af02bb1c6ee3a9d9e662ba96fc577f3c7",
+    "registrySha256": "ef5ccba9afa98d986d6e9b4dc162f461e93133a2f0bae2811991f2a75687e1bf",
+    "stageManifestSha256": "a8d4a065655192160d1d40ed2e2dc228256cf9d4d606d2aca217953f07e9ce56",
+    "cacheAssets": 1959,
+    "onlyManifestEntryChanged": "src/civilization/original-village-bakeries.mjs",
+    "fileSha256": {
+      "nonblock-stage-assets.json": "a8d4a065655192160d1d40ed2e2dc228256cf9d4d606d2aca217953f07e9ce56",
+      "src/civilization/original-village-bakeries.mjs": "ef5ccba9afa98d986d6e9b4dc162f461e93133a2f0bae2811991f2a75687e1bf",
+      "tests/civ-bakery-economy.test.mjs": "90383048a143a2575547d8611ca23bd96d1723d8cadc9303dc13a0934b9a14b8",
+      "tests/civ-village-bakery-browser.mjs": "88d3df920ddd0fc53c4f89c5cd6989b152f224983af99c3ca81fcec30c366b20",
+      "tools/civilization/reviewed-village-bakery-job.mjs": "3918269098c89a6e8e5546c9dad1bec78cb4e726f7fbdda33039c3035166d172",
+      "tools/civilization/village-bakery-construction.mjs": "fb63c7c93b974cb3098ee9a235e39170bcae8fd6bdced59e8e98ee940f761679",
+      "tools/civilization/village-bakery-source.mjs": "62fcf80fe8e492a4902e61a3219717f89a0d3b18811293cf0f47e77e7b3a684b"
+    }
+  },
+  "originalEvidenceBase": "6ccdbefbdf3c6c8517ba47747cbfc5d8744bb2e9",
+  "installedSessionsRepeated": 0,
+  "admissionsAdded": 0,
+  "admissionsBeforeAndAfter": 533,
+  "queueChanges": 0,
+  "scope": "One existing installed site per bakery. Receiver and stock verifier only. No terrain search, catalog inclusion, or second-site qualification in this patch.",
+  "results": {
+    "stockBakeryTests": 28,
+    "pagedOwnerTests": 2,
+    "receiptsIdentical": 9,
+    "priorTrackedBlobs": 108,
+    "receiptMutationsRejected": 138,
+    "additionalSourceChecksRejected": 38,
+    "priorOvenChangesRejected": 6,
+    "pagedSaveMutationsRejected": 14,
+    "authoredCellsMatched": 26805,
+    "originalManual14CellsMatched": 8282,
+    "extraCells": 0,
+    "priorSixRowsBefore": "19d5486b60462ec104c447c1db3071d08a278f64bc7f4eef88253abd96132373",
+    "priorSixRowsAfter": "19d5486b60462ec104c447c1db3071d08a278f64bc7f4eef88253abd96132373"
+  },
+  "added": [
+    {
+      "key": "frostmill",
+      "canonicalId": "r2:bakery:mountain:medium:03",
+      "version": "42b79ffbb7fe34fc044166b6c85ddbc85f3e940eac0ff65f19b791aa8542a83d",
+      "placementContractSha256": "afe4daca0fd772bcd9f8936e44eb9e30ed11e0807b4449171f19fbdf55b217ee",
+      "originalRowSha256": "15d7c38c261602684628441ef729fdf7f51632866c46d52ebb837098eea9bdf4",
+      "currentRowSha256": "15d7c38c261602684628441ef729fdf7f51632866c46d52ebb837098eea9bdf4",
+      "originalProof": {
+        "archive": "Frostmill-Installed.zip",
+        "archiveSha256": "f600d385b34c856599bde74b37d98519bffaddeeee83d2e66cb26b91b88c37b1",
+        "archiveDirectory": "sites/frostmill/",
+        "membersVerified": 68
+      },
+      "originalRegistrySha256": "ddf2733ba46d7672b10930eb0b599999b03baf87fcf98837bc5a3056d96772f6",
+      "originalRunnerSha256": "da1cba6978a25c7db95882e0e892a2850560aaf0943daf2aa2ab549700943646",
+      "receipt": "receipts/frostmill/job-ready-receipt.json",
+      "receiptSha256": "a7f7d82c015b1911d7e7cf49705d6a3fade7940892fe20e908e9d96c76790ea2",
+      "replayedSha256": "a7f7d82c015b1911d7e7cf49705d6a3fade7940892fe20e908e9d96c76790ea2",
+      "nativeReportSha256": "064039217cc34f8172deecf2c662ee91f3b2386f5155d0dbe96a0a08762ca96f",
+      "reportSha256": "9550668ae178210ceb2681834a283a693c591020d09be51dfb1037d4dbee69ce",
+      "pairSha256": "efd977fb3d3772efeeb9730381a7463cdd01efd57efc3303791b5e5365a56b00",
+      "privateManifestSha256": "6de014cf56cc6a7b818080de0a8f7b91aedbf3519c2480542d45b7c5974018a2",
+      "ledgerSha256": "1453c38068ba1596f47f15eb9ca9890fc10918c32e28a5693874e77293bec247",
+      "workdaySha256": "14858641b361b1889f5e95d6dc82715074db91c2a043ee5a483bad6d2a94a2ea",
+      "site": {
+        "site": "civ:surface-v1:24197:-10:-5",
+        "seed": 24197,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "settlement": "Screeacre",
+      "origin": [
+        -7243,
+        15,
+        -3404
+      ],
+      "worker": "civ:surface-v1:24197:-10:-5:frostmill:baker",
+      "occupation": "baker",
+      "oven": {
+        "asset": "pack5:090",
+        "at": [
+          11,
+          2,
+          31
+        ],
+        "orientation": 0,
+        "variant": "ashstone-bake-oven"
+      },
+      "counter": {
+        "asset": "pack5:086",
+        "at": [
+          30,
+          2,
+          6
+        ],
+        "orientation": 3,
+        "variant": "ledger-service"
+      },
+      "fixtures": 12,
+      "doors": 2,
+      "workerRoutePoints": 57,
+      "authoredCells": 8507,
+      "matchedCells": 8507,
+      "extras": 0,
+      "savedBanks": [
+        "base",
+        "profile",
+        "pack2",
+        "manual14",
+        "pack5",
+        "pack3"
+      ],
+      "manual14Rows": 1829,
+      "receiptRejections": 30,
+      "sourceRejections": 12
+    },
+    {
+      "key": "honeygrain",
+      "canonicalId": "r2:bakery:temperate:medium:01",
+      "version": "2bea797aa4d164191c3fd4aad813cdc1cef6153416bb0527a33bd5f7433d62fd",
+      "placementContractSha256": "aae5a632dfe7d99e647091842b1cdba205c09e99f103428567612a2356ceef18",
+      "originalRowSha256": "c7c9451a3c117b1309226e4cd993bdaf13b31dbfbc1200d88cb5201505eaa509",
+      "currentRowSha256": "c7c9451a3c117b1309226e4cd993bdaf13b31dbfbc1200d88cb5201505eaa509",
+      "originalProof": {
+        "archive": "Honeygrain-Installed.zip",
+        "archiveSha256": "f656a1f8a41871587ac6334f756e88b241b5fef11c526e199289b33adfe043d0",
+        "archiveDirectory": "sites/honeygrain/",
+        "membersVerified": 74
+      },
+      "originalRegistrySha256": "5cdbda86775e3b38f42a9c22d9c6c2458725bc2ba4553fee568494241d02f8bd",
+      "originalRunnerSha256": "bd49985d3c99f965a247481430e1b108166f1e949e89c152e3f33b3d529d1772",
+      "receipt": "receipts/honeygrain/job-ready-receipt.json",
+      "receiptSha256": "b84d98d1d15f580a161b777b8eff9825f2a64dfd3d1328b3e75cd8b1bbe0a529",
+      "replayedSha256": "b84d98d1d15f580a161b777b8eff9825f2a64dfd3d1328b3e75cd8b1bbe0a529",
+      "nativeReportSha256": "4ea1d6dae7588056749b22ce845bec0b810ae5f8e4e9bcfe7ad0a939af2af4b8",
+      "reportSha256": "15524549c48e468cba39bbce0ce2bf1a9d2e79b2f7141ac0f415e619625b80bd",
+      "pairSha256": "214ee56acf3cdafe3ee543ff72a1fb79580468961a1fe1f0ce1f13f6c70236b4",
+      "privateManifestSha256": "75a382b1c1b9d183dcab77dba7682787d153a7df246929324b4175507bd2054c",
+      "ledgerSha256": "5990477ebd7b51ad09dd961b551fbbf438fa0a88beed12ae443a174dc357d589",
+      "workdaySha256": "6d5ebda92646dccc26b75a8e0ab40fffbdc674b4328c06a3e2b93b4b613426a9",
+      "site": {
+        "site": "civ:surface-v1:24198:-6:-1",
+        "seed": 24198,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "settlement": "Meadowacre",
+      "origin": [
+        -4298,
+        7,
+        -316
+      ],
+      "worker": "civ:surface-v1:24198:-6:-1:honeygrain:baker",
+      "occupation": "baker",
+      "oven": {
+        "at": [
+          55,
+          2,
+          41
+        ],
+        "numericId": 177,
+        "orientation": 0
+      },
+      "counter": {
+        "asset": "pack5:086",
+        "at": [
+          10,
+          2,
+          20
+        ],
+        "orientation": 0,
+        "variant": "ledger-service"
+      },
+      "fixtures": 6,
+      "doors": 12,
+      "workerRoutePoints": 73,
+      "authoredCells": 9858,
+      "matchedCells": 9858,
+      "extras": 0,
+      "savedBanks": [
+        "base",
+        "profile",
+        "pack2",
+        "manual14",
+        "pack5",
+        "pack3",
+        "constructionFence"
+      ],
+      "manual14Rows": 3421,
+      "receiptRejections": 30,
+      "sourceRejections": 13
+    },
+    {
+      "key": "mossgrain",
+      "canonicalId": "r2:bakery:enchanted-forest:medium:02",
+      "version": "2ae2c7057ec6dfb7f7b13e9f43e5202c6f4f67bda62a1f234c4805bfc8826cee",
+      "placementContractSha256": "6f6a45c0656622738f6907efaa096594991eab610064c5aadb675ec963a98bdb",
+      "originalRowSha256": "e860c0410686843b5fb1d41e19093d9ac9de6d853bd1de794a18b40794a88ecd",
+      "currentRowSha256": "e860c0410686843b5fb1d41e19093d9ac9de6d853bd1de794a18b40794a88ecd",
+      "originalProof": {
+        "archive": "Mossgrain-Installed.zip",
+        "archiveSha256": "c20107270921ec03cee186b7acf6e67856e42d081be73862656585c2477dcb52",
+        "archiveDirectory": "sites/mossgrain/",
+        "membersVerified": 81
+      },
+      "originalRegistrySha256": "5cdbda86775e3b38f42a9c22d9c6c2458725bc2ba4553fee568494241d02f8bd",
+      "originalRunnerSha256": "bd49985d3c99f965a247481430e1b108166f1e949e89c152e3f33b3d529d1772",
+      "receipt": "receipts/mossgrain/job-ready-receipt.json",
+      "receiptSha256": "210605e8f68c67e58d1508f858f842c093a28e318aefbcdd914440a2314d3f50",
+      "replayedSha256": "210605e8f68c67e58d1508f858f842c093a28e318aefbcdd914440a2314d3f50",
+      "nativeReportSha256": "04fb7d00ace0ca65b9cc7ef089331662dcaafc40571d5a952f94a64a68f8ada5",
+      "reportSha256": "70bade9fb68c3f73ee7bf449c019fde152d5a2f1e80dec0824314243601b08ba",
+      "pairSha256": "ca0265eaaa6bcd3abcabe84b47cc4f94b0225f282f4ad46692fa9dd4afbd016a",
+      "privateManifestSha256": "e403f44a6f8b75bc89a5d3be5395e17338712cf28450acdb891d1b44c218d9ad",
+      "ledgerSha256": "b36aa3be1cd161c42b7da3685f79f0e2b90caeb5c3855c5e265a604dd3da0894",
+      "workdaySha256": "b8924b45f3ed86082864b097eb07eaa5ebba4ee3be6b742569a79ab923e6fe15",
+      "site": {
+        "site": "civ:surface-v1:-1777979795:-3:2",
+        "seed": -1777979795,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "settlement": "Eldergrove",
+      "origin": [
+        -2072,
+        9,
+        1881
+      ],
+      "worker": "civ:surface-v1:-1777979795:-3:2:mossgrain:baker",
+      "occupation": "baker",
+      "oven": {
+        "at": [
+          54,
+          2,
+          38
+        ],
+        "numericId": 177,
+        "orientation": 0
+      },
+      "counter": {
+        "asset": "pack5:086",
+        "at": [
+          12,
+          2,
+          20
+        ],
+        "orientation": 0,
+        "variant": "ledger-service"
+      },
+      "fixtures": 6,
+      "doors": 14,
+      "workerRoutePoints": 61,
+      "authoredCells": 8440,
+      "matchedCells": 8440,
+      "extras": 0,
+      "savedBanks": [
+        "base",
+        "profile",
+        "pack2",
+        "manual14",
+        "pack5",
+        "pack3",
+        "constructionFence"
+      ],
+      "manual14Rows": 3032,
+      "receiptRejections": 30,
+      "sourceRejections": 13
+    }
+  ],
+  "preserved": [
+    {
+      "key": "dunemillet",
+      "id": "r2:bakery:desert:small:02",
+      "receiptSha256": "340c77bf7920f06246041455289f35d55066b9465296e3f1940520f9f4d83acb",
+      "replayedByteIdentical": true,
+      "trackedDirectory": "docs/developer-checkpoints/evidence/2026-12-26/business-pool-08-bakery-replacements/dunemillet/"
+    },
+    {
+      "key": "honeybrook",
+      "id": "r2:bakery:temperate:small:01",
+      "receiptSha256": "a445aebde2fc23bce7a9a0673604b3f33d784318484067a9a746c41afb262cae",
+      "replayedByteIdentical": true,
+      "trackedDirectory": "docs/developer-checkpoints/evidence/2026-12-26/business-pool-08-bakery-replacements/honeybrook/"
+    },
+    {
+      "key": "rimegrain",
+      "id": "r2:bakery:snow:small:01",
+      "receiptSha256": "23c33c9f6ca776bf33db8dd2e9e041ded163f1e4a6559e61a49a66d170b0b2a1",
+      "replayedByteIdentical": true,
+      "trackedDirectory": "docs/developer-checkpoints/evidence/2026-12-25/business-pool-08-bakery-verified/rimegrain/"
+    },
+    {
+      "key": "frostloaf",
+      "id": "r2:bakery:snow:medium:02",
+      "receiptSha256": "7abcd40d389e06650c18720f2177af2736218c1e7b1777cf4bc0449caa0d8395",
+      "replayedByteIdentical": true,
+      "trackedDirectory": "docs/developer-checkpoints/evidence/2026-12-25/business-pool-08-bakery-verified/frostloaf/"
+    },
+    {
+      "key": "saffronflint",
+      "id": "r2:bakery:desert:small:03",
+      "receiptSha256": "f4c0ed3c6b59eb03a23acaa9f9ab0797687f3c52189ecd46b5c06b2cf7c2b028",
+      "replayedByteIdentical": true,
+      "trackedDirectory": "docs/developer-checkpoints/evidence/2026-12-26/business-pool-08-bakery-replacements/saffronflint/"
+    },
+    {
+      "key": "slatecrust",
+      "id": "r2:bakery:mountain:small:02",
+      "receiptSha256": "04a2fe6f1508a0a6affd7d3eafffa591f5dcad3fe732de49979d57920f1277dd",
+      "replayedByteIdentical": true,
+      "trackedDirectory": "docs/developer-checkpoints/evidence/2026-12-26/business-bakery-slatecrust-verified/"
+    }
+  ]
+}

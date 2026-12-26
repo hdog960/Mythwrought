@@ -21,6 +21,7 @@ import { traverseRetainedDescent } from '../src/living-underworld/retained-switc
 import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { collides } from '../src/voxel.mjs';
 import { ordinaryTheaterBrowserDependency } from '../tools/civilization/ordinary-theater-browser-dependency.mjs';
+import { readBakeryManual14 } from '../tools/civilization/village-bakery-construction.mjs';
 import { inspectSavedVillageStage } from '../tools/civilization/village-plot-replay.mjs';
 import { aimStockVoxel, walkStockStopBatch } from './helpers/aetherwilds-stock-walk.mjs';
 import { readOrdinaryPlacementReceipts, readOrdinaryServiceLedger } from './helpers/civ-ordinary-service-ledger.mjs';
@@ -40,6 +41,7 @@ assert.ok(consecutiveVillageRoadStages(placement, paving, scope));
 const final = openVillagePlacementStage(paving, scope).stage, [plot] = final.plots, row = villageBakeryForPlot(plot);
 assert.ok(final.plots.length === 1 && final.road.length && row?.occupation === 'baker' && plot.turns === 0,
   'Expected one registered Village bakery with a paved road');
+readBakeryManual14(plot, final.staged, scope);
 const result = native.results.find(result => result.canonicalId === row.canonicalId), placed = result?.accepted;
 assert.deepEqual([native.site.classification, native.site.biome, native.seed, native.generator, result?.state,
   result?.sourceVersion, placed?.origin, placed?.turns], ['village', row.biome, scope.seed, scope.generator,
@@ -226,15 +228,15 @@ async function boot() {
     }, 150);
   }, { site: scope.site, id: workerId });
 }
-/** Exact committed receipts, six saved owner banks, every paver and every named fixture. */
+/** Exact committed receipts, all saved owner banks, every paver and every named fixture. */
 async function held() {
   const receipt = await readOrdinaryPlacementReceipts(page, scope);
   assert.deepEqual(receipt, { placementSha256: sha(placement), pavedStageSha256: sha(paving), plots: final.plots });
-  const live = await page.evaluate(async ({ seed, road, fixtures, doors }) => {
+  const live = await page.evaluate(async ({ seed, road, fixtures, doors, includeConstructionFence }) => {
     const [{ readVillagePlacementSave }, { mountainV8Storage }] = await Promise.all([
       import('/src/civilization/placement-save-repair.mjs'), import('/src/manual-biomes/mountain-v8-isolated-storage.mjs')]);
     const game = window.__mythwroughtTest;
-    const banks = readVillagePlacementSave(mountainV8Storage(localStorage), seed, { includePack3: true });
+    const banks = readVillagePlacementSave(mountainV8Storage(localStorage), seed, { includePack3: true, includeConstructionFence });
     const states = new Map(JSON.parse(banks.pack2[0]).cells.map(([x, y, z, , state]) => [[x, y, z].join(), state]));
     return { banks, doors: doors.map(point => ({ point, block: game.block(...point), state: states.get(point.join()) })),
       road: road.map(point => game.block(...point)), fixtures: fixtures.map(({ point, pack5 }) => {
@@ -242,7 +244,8 @@ async function held() {
         return cell && (pack5 ? { at: point, asset: cell.symbolicId, variant: cell.variant, orientation: cell.rotation, anchor: cell.anchor } :
           { at: point, numericId: cell.numericId, orientation: cell.orientation });
       }) };
-  }, { seed: scope.seed, road: final.road.map(paver => paver.at), doors: row.paired.doors.map(d => at(d.at)),
+  }, { seed: scope.seed, includeConstructionFence: Boolean(row.manual14Rows),
+    road: final.road.map(paver => paver.at), doors: row.paired.doors.map(d => at(d.at)),
     fixtures: row.fixtures.map(f => ({ point: at(f.at), pack5: f.asset?.startsWith('pack5:') })) });
   assert.deepEqual(live.road, final.road.map(() => 71));
   assert.ok(live.doors.length === row.paired.doors.length && live.doors.every(({point,block,state}, i) => {
@@ -254,6 +257,7 @@ async function held() {
     { ...f, at: at(f.at), anchor: at(f.at) } : { ...f, at: at(f.at) }));
   const base = raw => { const saved = JSON.parse(raw); return { ...saved, edits: [...saved.edits].sort((a, b) =>
     a[0] - b[0] || a[1] - b[1] || a[2] - b[2] || a[3] - b[3]) }; };
+  assert.deepEqual(Object.keys(live.banks).sort(), Object.keys(final.staged).sort(), 'Unexpected saved bakery owners');
   assert.deepEqual(base(live.banks.base[0]), base(final.staged.base[0]));
   const banks = Object.keys(final.staged).filter(owner => owner !== 'base');
   for (const owner of banks) assert.deepEqual(live.banks[owner], final.staged[owner], owner);
@@ -406,7 +410,7 @@ try {
   await boot();
   report.installed = true;
   report.held = await held();
-  await note('exact site, paved road and all six owner banks open offline from the installed build');
+  await note('exact site, paved road and all owner banks open offline from the installed build');
   report.front = await outside();
   await note(report.front.ready ? 'every visible section of the shop front drawn from natural ground' : 'shop front seen from natural ground, not every section drawn: ' + report.front.reason);
   // The stock street validator covers both complete approaches. Only the measured portion below is a live input walk.
