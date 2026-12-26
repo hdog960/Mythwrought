@@ -103,11 +103,19 @@ function archivedClaim(snapshot,pairs,candidate,contract,pairSha256,claimSha256)
       !path.includes('..'),'Missing committed job evidence');
     return execFileSync('git',['cat-file','blob',commit+':'+path],{maxBuffer:16*1024*1024});
   }
-  const receipt=evidence(claim.source),receiptSha256=digest(receipt),job=JSON.parse(receipt),scope=job.scope;
+  const receipt=evidence(claim.source),receiptSha256=digest(receipt),job=JSON.parse(receipt);
+  const school=job.schema==='mythwrought.registered-school-one-site-job-proof.v1'&&owner.split(':')[1]==='schoolhouse';
+  const scope=school?job.sites?.[0]?.scope:job.scope;
   const bakery=job.schema==='mythwrought.verified-village-bakery-job-site.v1'&&owner.split(':')[1]==='bakery';
   if(bakery)assert(job.installedFunctional===true&&job.cataloged===false&&job.source===owner&&job.nativeReportSha256&&job.pairSha256===pairSha256,'Unbound bakery proof');
+  if(school){
+    const d=claim.source.slice(0,claim.source.lastIndexOf('/'))+'/', e=job.sites?.[0]?.evidence;
+    assert(job.ordinarySitesVerified===1&&job.catalogSitesRequired===2&&job.sites.length===1&&job.sourcePin===version&&job.entry?.role==='teacher'&&job.entry.placementContractSha256===hash(contract)&&hash(job.entry.placement)===hash(contract),'Unbound typed school receipt');
+    const reportBytes=evidence(d+'stock-report.json'), report=JSON.parse(reportBytes), r=digest(reportBytes), m=digest(evidence(d+'nonblock-stage-assets.json'));assert.deepEqual(job.typedPins.slice(3),[report.exterior,report.hud]);
+    assert.deepEqual(job.typedPins.slice(0,3),[r,pairSha256,m]);assert(job.typedPins.length===5&&job.typedPins.every(pin)&&scope.runtimeDependenciesSha256===m&&e.bearing.artifactSha256===pairSha256&&e.road.artifactSha256===pairSha256&&[e.gameplay,e.settingsSave,e.offlineRecovery].every(v=>v.artifactSha256===r),'Unbound typed school artifact chain');
+  }
   assert(job.verifiedFunctional===true&&job.admitted===false&&integer(job.ordinarySitesVerified)&&job.ordinarySitesVerified>0&&
-    (bakery?job.source:job.id)===owner&&job.version===version&&job.nativePairSha256===pairSha256&&scope?.seed===seed&&
+    (school?job.entry.canonicalId:bakery?job.source:job.id)===owner&&(school?job.entry.sourceVersion:job.version)===version&&(school?job.typedPins[1]:job.nativePairSha256)===pairSha256&&scope?.seed===seed&&
     (scope.site===site||point(scope.region,2)),'Unbound archived job receipt');
   assert.deepEqual(job.origin??scope.origin,origin);
   assert.equal(digest(evidence(row.pairPath)),pairSha256,'Changed committed pair');

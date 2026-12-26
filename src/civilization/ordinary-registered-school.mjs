@@ -41,6 +41,7 @@ const versions = new Map([
   ["r4:schoolhouse:snow:small:01","87d28bc2cbbd762b898d50d534403f0bb21408d377389a1b223d82f8fa4faddf"],
   ["r4:schoolhouse:temperate:small:01","5f4ada121937a61ef813dc0aaf0d5c2a4db168d7f30023e079e8906c35f42766"],
   ["r4:schoolhouse:temperate:large:02","f0c233a6a6ee5adf5f77e38027f0309fe2e5ba11ae80d7902dd85c76fdf15b6c"],
+  ["r4:schoolhouse:mountain:large:04","743553ec490c64447881a1d11a4dd79c8884ad7f7b5a77086511d99d783bacc4"],
   ['r4:schoolhouse:desert:small:01', 'e39f70b11eb10f5e28e68b64258338fd967d324013ad90f8e18f76cc926052a2'],
   ['r4:schoolhouse:desert:small:02', 'c3fda9217a84b479ecb9d289e970fb077f59393ae3692cbd4a617c21cd0f6b8e'],
 ]);
@@ -147,6 +148,7 @@ const authored = new Map([
     }
   ],
   ["r4:schoolhouse:temperate:large:02",{"digest":"608608bf62e4a47c95a16a56248b38aab640402fac2a3578b6b4d2047a9d211e","course":[[38.5,2,8.5],[38.5,2,9.5],[38.5,2,10.5],[37.5,2,10.5],[36.5,2,10.5],[35.5,2,10.5],[34.5,2,10.5],[33.5,2,10.5],[33.5,2,11.5],[33.5,2,12.5],[33.5,2,13.5],[33.5,2,14.5],[33.5,2,15.5],[33.5,2,16.5],[33.5,2,17.5],[33.5,2,18.5],[32.5,2,18.5],[31.5,2,18.5],[30.5,2,18.5],[29.5,2,18.5],[28.5,2,18.5],[27.5,2,18.5],[26.5,2,18.5],[25.5,2,18.5],[24.5,2,18.5],[23.5,2,18.5],[22.5,2,18.5],[21.5,2,18.5],[20.5,2,18.5],[19.5,2,18.5],[18.5,2,18.5],[17.5,2,18.5]],"doorway":null,"settlement":"town"}],
+  ["r4:schoolhouse:mountain:large:04",{"digest":"561cfd406feeb4957bd2e132152eee44f28ac2b31dee10c3bf648cdcea3ad8ca","course":[[16.5,2,7.5],[17.5,2,7.5],[18.5,2,7.5],[19.5,2,7.5],[20.5,2,7.5],[21.5,2,7.5],[21.5,2,8.5],[21.5,2,9.5],[22.5,2,9.5],[22.5,2,10.5],[23.5,2,10.5],[24.5,2,10.5],[25.5,2,10.5],[26.5,2,10.5],[27.5,2,10.5],[28.5,2,10.5],[29.5,2,10.5],[30.5,2,10.5],[31.5,2,10.5],[32.5,2,10.5],[33.5,2,10.5],[34.5,2,10.5],[34.5,2,11.5],[34.5,2,12.5],[34.5,2,13.5],[34.5,2,14.5],[34.5,2,15.5]],"doorway":null,"settlement":"town"}],
   [
     "r4:schoolhouse:desert:small:02",
     {
@@ -321,6 +323,7 @@ const nativeContracts = new Map([
   ["r4:schoolhouse:snow:small:01","9a85b65e88a2a223a7bc0911fc78be351fd0eca7550a60fdbc8503ff59854233"],
   ["r4:schoolhouse:temperate:small:01","9912c18e3b7c14fb2e59ec092459c739dfd867adb99a9759149be746ea47552f"],
   ["r4:schoolhouse:temperate:large:02","1aa841765b984c0e42a9f6e3b21df124abce53a9aa56dbde9015c7f816c40874"],
+  ["r4:schoolhouse:mountain:large:04","bd1ff70e82e06c93c773da935fd5256fc20b6bd3ef38739c7c745701484ddb97"],
   ['r4:schoolhouse:desert:small:01','2126edd700d8314b9322f2475ba86a46e24fd3a032b6789c7811d4f63c9ff0dd'],
   ['r4:schoolhouse:desert:small:02','c385f5341635b835bcbd98975878ebb4ef141ce91cd0085a8398b80e7f0b5f9c'],
 ]);
