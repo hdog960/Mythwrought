@@ -1004,14 +1004,16 @@ for (const canonicalId of ids) {
   // Keep each original's precise count of Pack 1 and 4 cells, including stands.
   const petPages=isRegisteredTownPetShop(generalSource)&&
     tradeManualCells.length===generalSource.manual14Rows;
-  // Use existing fenced pages only for these exact registered original villages.
+  // Use existing fenced pages only for the exact registered originals in their approved classes.
   // The placement contract, source seal and entire Pack 1/4 count must agree.
-  const arcanePages = generalStoreSources.includes(generalSource) && classification === 'village' &&
+  const arcanePages = generalStoreSources.includes(generalSource) && (generalSource.settlement??'village') === classification &&
     generalSource.placementSha256 === storeBank?.source?.placementContractSha256 && generalSource.sourceVersion === sourceVersion &&
     generalSource.manual14Rows === tradeManualCells.length && (
       (canonicalId === 'r2:magic-shop:mountain:small:02' && sourceVersion === 'b96fbbc7efaed818a93b18d80a609dcb167d46ca3e6de0871e3d502f5373ea48' && tradeManualCells.length === 2053) ||
       (canonicalId === 'r2:magic-shop:temperate:medium:01' && sourceVersion === 'c5eed2cf34b7b88cff95f8bc8b50ccf3f203e3eb0928738b21b33693fc6cfb8c' && tradeManualCells.length === 2713) ||
-      (canonicalId === 'r2:potion-shop:mountain:medium:01' && sourceVersion === '2f1c6a4883e8f43072ddf62c02462e01088dadc5579204e92ad8eaf8ac94d96b' && tradeManualCells.length === 3546));
+      (canonicalId === 'r2:potion-shop:mountain:medium:01' && sourceVersion === '2f1c6a4883e8f43072ddf62c02462e01088dadc5579204e92ad8eaf8ac94d96b' && tradeManualCells.length === 3546) ||
+      (canonicalId === 'r2:magic-shop:temperate:medium:03' && sourceVersion === 'f4e847f684c87a4507ba7fc3087e78aa22d06a896c9eca0be21f2ba94c279a5e' && classification === 'village' && tradeManualCells.length === 4020) ||
+      (canonicalId === 'r2:magic-shop:mountain:large:03' && sourceVersion === '7ffbd443b5017e593a65faa230f6062171fc93afc9c15aad818edf297b436479' && classification === 'town' && tradeManualCells.length === 3563));
   const expandedShop = requestedTurn === 0 && tradeManualCells.length > MANUAL14_MAX_CELLS &&
     (arcanePages || petPages || (isDesertManuscriptShop(generalSource) && generalSource.manual14Rows === tradeManualCells.length) || (generalStoreSources.includes(generalSource) && generalSource.category === 'butcher') ||
      (villageBakeries.includes(generalSource) && generalSource.manual14Rows === tradeManualCells.length));

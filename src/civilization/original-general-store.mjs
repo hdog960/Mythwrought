@@ -162,14 +162,27 @@ export async function prepareReviewedGeneralStore(blueprint,sourceVersion){
   numericCrate={at,asset:station.asset,numericId:station.numericId};
  }
  // Only these exact originals carry the Builder role labels in the signed native fixture set.
- const preserveFixtureRoles=source.arcaneFixtures&&['highrock','talus','moonfrost','willowmere','frostglass','whisperwood'].includes(source.key);
+ // These signed courtyards declare real-floor supports. Both north leaves
+ // open into the front hall. The public aisle is south of the ledger.
+ const courtyard=
+   (source.canonicalId==='r2:magic-shop:temperate:medium:03' && sourceVersion==='f4e847f684c87a4507ba7fc3087e78aa22d06a896c9eca0be21f2ba94c279a5e') ||
+   (source.canonicalId==='r2:magic-shop:mountain:large:03' && sourceVersion==='7ffbd443b5017e593a65faa230f6062171fc93afc9c15aad818edf297b436479');
+ const floorIntent=courtyard?'real-floor':'floor';
+ if(courtyard){
+  const [crate]=workstations;
+  if(workstations.length!==1||crate.asset!=='pack4:057'||crate.numericId!==170||
+     cells.get(atKey(crate.at))?.supportIntent!==floorIntent||
+     atKey(source.route[0])!==atKey([crate.at[0],2,crate.at[2]-1])||
+     counter.length!==1||atKey(source.route.at(-1))!==atKey([counter[0].x,2,counter[0].z-1]))return null;
+ }
+ const preserveFixtureRoles=courtyard||source.arcaneFixtures&&['highrock','talus','moonfrost','willowmere','frostglass','whisperwood'].includes(source.key);
  // The apothecaries and reliquaries retain each authored inert fixture.
  // Both north leaves on a portico still require the paired route and street checks.
  if(source.arcaneFixtures){
   for(const c of source.arcaneFixtures){
    const v=cells.get(atKey(c.at)),[x,y,z]=c.at;
    if(v?.kind!=='fixture'||v.material!==c.asset||v.role!==c.authoredUse||v.physicalVariant!==c.variant||
-      v.supportIntent!=='floor'||!floors.includes(cells.get(atKey([x,y-1,z]))?.material)||!clear([x,y,z+1]))return null;
+      v.supportIntent!==floorIntent||!floors.includes(cells.get(atKey([x,y-1,z]))?.material)||!clear([x,y,z+1]))return null;
    choices.push(c);fixtures.push(c);
   }
   if(blueprint.voxels.filter(v=>v.kind==='fixture').length!==choices.length+workstations.length+counter.length+shelves.length)return null;
@@ -192,9 +205,9 @@ export async function prepareReviewedGeneralStore(blueprint,sourceVersion){
   }
  }else{
  // Counters face the street door. One built against a wall faces its own open side instead.
- for(const c of counter){const at=[c.x,c.y,c.z],orientation=source.key==='sunchalk'&&c.x===8&&c.z===14&&clear(source.publicCell)?1:clear([c.x,c.y,c.z-1])?2:clear([c.x,c.y,c.z+1])?0:null;if(c.kind!=='fixture'||c.y!==2||orientation===null)return null;
+ for(const c of counter){const at=[c.x,c.y,c.z],orientation=courtyard?(clear([c.x,c.y,c.z+1])?0:null):source.key==='sunchalk'&&c.x===8&&c.z===14&&clear(source.publicCell)?1:clear([c.x,c.y,c.z-1])?2:clear([c.x,c.y,c.z+1])?0:null;if(c.kind!=='fixture'||c.y!==2||orientation===null)return null;
   const upper=[c.x,c.y+1,c.z],u=cells.get(atKey(upper));if(u&&!(u.material==='pack5:087'&&u.kind==='fixture'&&source.counterVariant==='festival-fascia'))return null;
-  if(source.arcaneFixtures&&(c.physicalVariant!==source.counterVariant||c.supportIntent!=='floor'||c.z-1!==source.publicCell[2]||c.x!==source.publicCell[0]))return null;
+  if(source.arcaneFixtures&&(c.physicalVariant!==source.counterVariant||c.supportIntent!==floorIntent||c.z+(courtyard?1:-1)!==source.publicCell[2]||c.x!==source.publicCell[0]))return null;
   const row={at,asset:c.material,variant:u?'festival-curio-stack':source.counterVariant,orientation,authoredUse:source.key==='sunchalk'?c.purpose:preserveFixtureRoles?c.role:'service-counter'};choices.push(row);fixtures.push(row);if(u)skip.push(upper);}
  for(const c of shelves.filter(v=>v.y===2)){const at=[c.x,c.y,c.z],upper=[c.x,c.y+1,c.z],u=cells.get(atKey(upper)),stack=u?.material===c.material;
   const orientation=c.x<source.extents.x/2?3:1,dx=orientation===3?1:-1;
