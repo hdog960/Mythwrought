@@ -1,0 +1,91 @@
+{
+  "target": "1182558377b4657999c2138683bdf3b97482abf7",
+  "installedBase": "1182558377b4657999c2138683bdf3b97482abf7",
+  "nativeBase": "6dc6d018ec02c25915085eb572c70469988c7e59",
+  "alpha": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+  "builder": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "stockVerifier": "e5795770a0f7581e3b9e19b4ea8a8b15ab2b2cfaa181226eb06f349fdb9decce",
+  "unpatchedManifest": "a5122239a1137194d0a00d8861ed6d3759de0ae79e636016355e7177408e58a4",
+  "patchedManifest": "9ffdca22f8abab173827e15aa0c65eab26673f38282742fe4de2ce578b0353c8",
+  "privateManifest": "a9f96161734c3a6d8dff599db7b4d0993185e60e8dcebb86f56d0515ed5cae24",
+  "targetAssets": 2035,
+  "installedAssets": 2036,
+  "changedRuntime": {
+    "./src/civilization/ordinary-ledger-clerk.mjs": "8500c0f3d373c2be2eb14662af0395218adbf3e993b3314516fd86908a3c4bf8",
+    "./src/civilization/ordinary-desert-village.mjs": "86ccd678784df11014431f77fe749068ad859518df1d888be8a58c87e9c0ad07"
+  },
+  "installOnlyOrDifferent": {
+    "./assets/civilization/ordinary-desert-production/catalog-pins.mjs": [
+      "2de35c1ed160b3def7363395e42dca4b186065fb0a0de347ba40e1e61920701e",
+      "15cdda24dbd3817ec59aaef731987e35cac0c36b8873bdd50c60a0d576ba004f"
+    ],
+    "./assets/civilization/ordinary-desert-production/catalog.json.gz": [
+      "9bd15938b83b28799012e45dc2b4157bb16757679e254e354287f29799ef4f3d",
+      "cda3d04665f64e9ea05f0dd7d2e499c02874b26c4efe3d71cccd238fc9a9eef3"
+    ],
+    "./assets/civilization/ordinary-desert-production/production-approvals.json.gz": [
+      "bf8397b9e5bf7034fa45123fa749090455c9fbd970b5805913bd10a73fe6f07a",
+      "0bbd08d33bfb130fd1be602175c9160f8d5b67a68274d834652f8a10233f00e9"
+    ],
+    "./assets/civilization/ordinary-desert-production/services/2dd96b6bd9519429e7f07b69a5d51c0e4b6588b26214f23cf766caa420708b75.json.gz": [
+      "f8ffea2fa1bd3d551827db450e2bfbafc7bdd6505bb812ef66d9905ad0fe5dc9",
+      null
+    ],
+    "./sw-m5.js": [
+      "3558f9bbba3026a7fb6e47388b5b5f2854cfe41079189ea9a50027183927ff36",
+      "27cb6eee14930fa91c492be9deee551c4e1b11bbd9dff1bea58443d8666749b9"
+    ]
+  },
+  "receiver": {
+    "src/main.mjs": {
+      "installed": "eed4b9da56e7dbf8b39b3993691ec4dbd27229418d303589c6c4d34d27cbafb9",
+      "target": "eed4b9da56e7dbf8b39b3993691ec4dbd27229418d303589c6c4d34d27cbafb9"
+    },
+    "src/civilization/bank-source.mjs": {
+      "installed": "dd361a4e6192708b76ca9aaf3105efbf8a85587ee27c019cb40f24eb62236967",
+      "target": "dd361a4e6192708b76ca9aaf3105efbf8a85587ee27c019cb40f24eb62236967"
+    },
+    "src/civilization/original-bank.mjs": {
+      "installed": "96d9ed19fe463cfb9913553dc80375e15d9b324f5f015a407d292949bbed1243",
+      "target": "96d9ed19fe463cfb9913553dc80375e15d9b324f5f015a407d292949bbed1243"
+    },
+    "src/civilization/ordinary-ledger-clerk.mjs": {
+      "installed": "8500c0f3d373c2be2eb14662af0395218adbf3e993b3314516fd86908a3c4bf8",
+      "target": "8500c0f3d373c2be2eb14662af0395218adbf3e993b3314516fd86908a3c4bf8"
+    },
+    "src/civilization/ordinary-desert-village.mjs": {
+      "installed": "86ccd678784df11014431f77fe749068ad859518df1d888be8a58c87e9c0ad07",
+      "target": "86ccd678784df11014431f77fe749068ad859518df1d888be8a58c87e9c0ad07"
+    },
+    "src/civilization/original-institution.mjs": {
+      "installed": "d48790104e64d11de0f406fbeede5a44f1ebb0a5bbd3ad004ca743483967c7c3",
+      "target": "d48790104e64d11de0f406fbeede5a44f1ebb0a5bbd3ad004ca743483967c7c3"
+    },
+    "src/civilization/trade-materializer.mjs": {
+      "installed": "6ba9e2375a0fcb0c954c967c2729dc00cc9dbdc07135a15b272679015ff8bafe",
+      "target": "6ba9e2375a0fcb0c954c967c2729dc00cc9dbdc07135a15b272679015ff8bafe"
+    },
+    "src/civilization/settlement-materializer.mjs": {
+      "installed": "5d63f2250998be5faf1fe5724c10a27fa5c26ecceb29d7999fe410eaa7af073e",
+      "target": "5d63f2250998be5faf1fe5724c10a27fa5c26ecceb29d7999fe410eaa7af073e"
+    },
+    "src/civilization/village-plot.mjs": {
+      "installed": "66eec7bce985a3231eab5d48314f08e52c60cab0a38247218e16018aaa1deb0e",
+      "target": "66eec7bce985a3231eab5d48314f08e52c60cab0a38247218e16018aaa1deb0e"
+    }
+  },
+  "source": "r4:embassy:temperate:medium:02",
+  "version": "2dd96b6bd9519429e7f07b69a5d51c0e4b6588b26214f23cf766caa420708b75",
+  "contract": "52e98257e54d2de28fb7303d5c018606be69b9d8dd48eee6064d40b2f9fc2526",
+  "receipt": "6666c4aa8ab0a12f1365e01b1f1ab6394eb633eb3f032f6dc33b02699a9ee479",
+  "patches": {
+    "01-runtime.patch": "163d0b53d7af95060b28bf7cebb499ae8cb4edee53cb692e9822a11954136307",
+    "02-tools-and-tests.patch": "63b7cd90d751281e10c1dde887f38a994dbafbaad2082c54ae027a4ab0bf6d0e",
+    "after-three/next.patch": "8d80357bc2c3ef2089c32d69a19f6c3a9221c864e857f05e42c083a667bbc531",
+    "lab-only/lot-window.patch": "1ec87845744d17f3486ee96c396ddab4b237354a767660ec84f56bbc64f0de1c"
+  },
+  "priorKits": {
+    "Lane03-587-installed.zip": "e3f9bf1c7f4ac7e17eb0ec42b42b5d98b4fcc8647cd905b831c7d6270a933bc2",
+    "Lane03-589-combined.zip": "f6f36589966e57d239dd8103cc3e2c80686db6083cab89942b1e878f6ac321d0"
+  }
+}

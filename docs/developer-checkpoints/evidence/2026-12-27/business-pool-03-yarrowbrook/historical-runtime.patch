@@ -1,0 +1,120 @@
+diff --git a/nonblock-stage-assets.json b/nonblock-stage-assets.json
+index 9103e2fcf350cfe0a14b8356e3fadbd673fd968c..23218051a8e027edf411e26f204f3f208e470853 100644
+--- a/nonblock-stage-assets.json
++++ b/nonblock-stage-assets.json
+@@ -90,7 +90,7 @@
+     "./assets/civilization/ordinary-desert-production/services/b5654a8835c1175acc13dc6006a1ce21ffd03127bcd2efb89cf018f847fe2947.json.gz": "72b11b387d33cd5951c4db2f8e2200f862c90f8af081ce7502d11970b7063f06",
+     "./assets/civilization/ordinary-desert-production/services/c67cd028069ab78dec0cf4d4932ddd6254e8cd9335d978d9879e1f5080bf02de.json.gz": "1db42f52ee53fdaab3b3a18d56407858389299eb6b2ecb99f4a0a27404d4f720",
+     "./assets/civilization/ordinary-desert-production/services/ddc86b978739be49dcf5afc191ef807f571944aea49b7136734ecb61cdb1dd5a.json.gz": "74b13e3aea21b4083074773b00126e4d83524ab41339fa737610815260af05b4",
+-    "./src/civilization/ordinary-ledger-clerk.mjs": "29375562c59813e9026f1ff69ddf45b5f6d7a38a47b6dbdc44707a3fae562fe7",
++    "./src/civilization/ordinary-ledger-clerk.mjs": "8500c0f3d373c2be2eb14662af0395218adbf3e993b3314516fd86908a3c4bf8",
+     "./src/civilization/original-bank.mjs": "96d9ed19fe463cfb9913553dc80375e15d9b324f5f015a407d292949bbed1243",
+     "./src/civilization/bank-arcade-priority.mjs": "b81d551bf8aa4566c162102de3f20524bad366aa907421149be0b0d2b6bf1a5c",
+     "./src/civilization/bank-lantern-support.mjs": "f3a80259f96be91dfdc4b094093d9f80212e08c85fa27a4051280d66bb76b80d",
+@@ -982,7 +982,7 @@
+     "./src/civilization/garden-court-health.mjs": "22670d8c4dd885c34c3a3ae02da23ec3b084a24f3e17b499d4d818d06ec601f3",
+     "./src/civilization/temperate-town-library.mjs": "a89517d7d6d536a0417761ee608c82024cc6c55280decb5dd87251f265527655",
+     "./src/civilization/desert-village-residents.mjs": "12b4883929c182d7ff30c7b6535d9f353d2f32d60bd668287ca827777c97f657",
+-    "./src/civilization/ordinary-desert-village.mjs": "2d14682fef9dae917d9ea5b653ed7ff8d12c2e233a81e1e81888a4ecc494c73c",
++    "./src/civilization/ordinary-desert-village.mjs": "86ccd678784df11014431f77fe749068ad859518df1d888be8a58c87e9c0ad07",
+     "./src/civilization/ordinary-sunveil-sanctuary.mjs": "4c23b7733fd37ab62202451f60494b295a0268b3cf9d1aec7df0741aeb1c760c",
+     "./src/civilization/sunveil-sanctuary-source-receiving.mjs": "c65e644b1ee617ea6e566df5756e9130006833fcf17e953d004ba16697199c29",
+     "./src/civilization/ordinary-hearth-sanctuary.mjs": "8467321cde952761f93e7dabeb1c202a055dbd1641a4322e444bc114786f29e5",
+diff --git a/src/civilization/ordinary-desert-village.mjs b/src/civilization/ordinary-desert-village.mjs
+index a35b2dcb80af989efae2d7010ff8da2880522265..6d56d058d009e90378cf76500da268fdfcffc89f 100644
+--- a/src/civilization/ordinary-desert-village.mjs
++++ b/src/civilization/ordinary-desert-village.mjs
+@@ -386,7 +386,7 @@ async function attachRegisteredLibraries(ports,scope,{catalog,readCatalog,roads}
+   if(world?.seed!==scope.seed||!isCurrent())return settlement;
+   const {receipt:placement,paving,placementSha256,pavedStageSha256}=await inspectCombinedVillagePlacement({indexedDB:ports.indexedDB,identity:scope,isCurrent,includePaving:true});
+   const plots=paving&&isCurrent()?readVillageCohortPlacements(placement.request.evidence,placement.outcome):null;
+-  if(!plots?.some(plot=>/^(?:r4:(?:library|schoolhouse|civic-hall|guildhall)|r2:bank):/.test(plot.canonicalId)))return settlement;
++  if(!plots?.some(plot=>/^(?:r4:(?:library|schoolhouse|civic-hall|guildhall|embassy)|r2:bank):/.test(plot.canonicalId)))return settlement;
+   const intake={scope,placement,paving,placementSha256,pavedStageSha256};
+   const actualCatalog=catalog??await Promise.resolve().then(readCatalog).catch(()=>null);
+   const libraries=plots.some(plot=>plot.canonicalId.startsWith('r4:library:'))?
+@@ -395,7 +395,7 @@ async function attachRegisteredLibraries(ports,scope,{catalog,readCatalog,roads}
+     await import('./ordinary-registered-school.mjs').then(m=>m.openRegisteredSchools({...ports,isCurrent},intake,{roads,catalog:actualCatalog})).catch(()=>[]):[];
+   const civic=plots.some(plot=>plot.canonicalId.startsWith('r4:civic-hall:'))&&['village','town'].includes(settlementClassForSite(scope.site))?
+     await import('./original-civic-hall.mjs').then(m=>m.openPlacedVillageCivicHall({...ports,isCurrent},intake,{roads,catalog:actualCatalog})).catch(()=>null):null;
+-  const clerks = plots.some(plot => /^(?:r4:guildhall|r2:bank):/.test(plot.canonicalId)) ?
++  const clerks = plots.some(plot => /^(?:r4:(?:guildhall|embassy)|r2:bank):/.test(plot.canonicalId)) ?
+     await import('./ordinary-ledger-clerk.mjs').then(m => m.openLedgerClerks({ ...ports, isCurrent }, intake,
+       { roads, catalog: actualCatalog })).catch(() => []) : [];
+   if (!(libraries.length || schools.length || civic || clerks.length) || !isCurrent()) return settlement;
+diff --git a/src/civilization/ordinary-ledger-clerk.mjs b/src/civilization/ordinary-ledger-clerk.mjs
+index d53b360b95751417633c1f5feca4bf9f703d78b8..89e17f8a9f2c0c02298eb686b05301397bbdc8d7 100644
+--- a/src/civilization/ordinary-ledger-clerk.mjs
++++ b/src/civilization/ordinary-ledger-clerk.mjs
+@@ -50,7 +50,19 @@ const guildSources = [
+   const [, category, biome, size] = canonicalId.split(':');
+   return Object.freeze({ canonicalId, sourceVersion, placementSha256, category, biome, size, settlement: size === 'large' ? 'town' : 'village' });
+ });
+-export const ledgerSources = Object.freeze([...guildSources, ...bankClerkSources.map(source =>
++// The exact consular office and its authored records room share the civic
++// register visit. No currency, stock or diplomatic state is attached.
++const embassySources = [
++  ['r4:embassy:enchanted-forest:small:01', 'dc537881b90c757c14871eec0cf2591788c29d36d11979019a09734951077320', '688e581bd5896b8232d6ae2184fae4fde14dba3bade4252f8638a43e6f65ccf0', 'registry'],
++  ['r4:embassy:desert:medium:01', 'd2c9b82583bff026ae9e23c73f8d849124cb7030a59f3b900c302ffe0fa29386', 'b323c5ed4e2a622d4b9095e5cb31180229a3cca9ddc130e7a2cee5685cbd3c4a', 'treaty-archive'],
++  ['r4:embassy:snow:medium:03', '09411be84728eb38908fc32b178dbee67f2545d02ed03d4f307340dcbe9c8ec8', 'ba7a450b322ca50b7be8bfad304f784e1e74862d66a880e88dd2dc05f8609c73', 'treaty-archive'],
++  ['r4:embassy:temperate:medium:02', '2dd96b6bd9519429e7f07b69a5d51c0e4b6588b26214f23cf766caa420708b75', '52e98257e54d2de28fb7303d5c018606be69b9d8dd48eee6064d40b2f9fc2526', 'treaty-archive'],
++].map(([canonicalId, sourceVersion, placementSha256, recordsRoom]) => {
++  const [, category, biome, size] = canonicalId.split(':');
++  return Object.freeze({ canonicalId, sourceVersion, placementSha256, category, biome, size, recordsRoom,
++    settlement: size === 'large' ? 'town' : 'village' });
++});
++export const ledgerSources = Object.freeze([...guildSources, ...embassySources, ...bankClerkSources.map(source =>
+   Object.freeze({ ...source, category: 'bank', settlement: source.size === 'large' ? 'town' : 'village' }))]);
+ 
+ export const ledgerSource = plot => ledgerSources.find(row =>
+@@ -60,13 +72,14 @@ export function inspectLedgerClerk(world, blueprint, plot, scope, roads) {
+   const source = ledgerSource(plot);
+   if (!source || !scope?.site || settlementClassForSite(scope.site) !== source.settlement) return null;
+   if (source.category === 'bank') return inspectBankClerk(world, blueprint, plot, scope, roads);
++  const embassy = source.category === 'embassy';
+   if (source.canonicalId !== blueprint?.id || source.biome !== blueprint.biome ||
+-      blueprint.type !== 'guildhall' || !civicVillageStreet(world, scope, plot, blueprint, roads)) return null;
+-  const ledger = guildLedgerSpace(blueprint);
++      blueprint.type !== source.category || !civicVillageStreet(world, scope, plot, blueprint, roads)) return null;
++  const ledger = embassy ? blueprint.spaces?.find(s => s.kind === source.recordsRoom) : guildLedgerSpace(blueprint);
+   if (!ledger) return null;
+   const belfry = ledger.kind === 'north-ledger-belfry';
+   const endpoints = belfry ? { ...blueprint, spaces: [...blueprint.spaces, ledger] } : blueprint;
+-  const course = inspectOriginalGroundedInstitutionCourse(world, endpoints, plot, 'gathering-hall', ledger.kind);
++  const course = inspectOriginalGroundedInstitutionCourse(world, endpoints, plot, embassy ? 'consular-office' : 'gathering-hall', ledger.kind);
+   if (!course) return null;
+   const { materials, overlay } = originalInstitutionPlacement(blueprint, plot.sourceVersion);
+   const byRef = new Map(materials.map(row => [row.ref, row]));
+@@ -89,10 +102,10 @@ export function inspectLedgerClerk(world, blueprint, plot, scope, roads) {
+   const { route } = course;
+   const records = route[0].map(Math.floor), council = route.at(-1).map(Math.floor);
+   const lane = route.map(([x, feet, z]) => ({ x: x - .5, feet, z: z - .5 }));
+-  const floor = belfry ? BLOCK.STONE : BLOCK.WOOD;
++  const floor = belfry || embassy ? BLOCK.STONE : BLOCK.WOOD;
+   if (!fixtures.some(f => f.pack2) || ![records, council].every(([x, y, z]) => world.get(x, y - 1, z) === floor) ||
+       !traverseRetainedDescent(world, lane).ok || !traverseRetainedDescent(world, lane.toReversed()).ok) return null;
+-  return { route, records, council, fixtures, ...(belfry && { floor }) };
++  return { route, records, council, fixtures, ...((belfry || embassy) && { floor }) };
+ }
+ 
+ const guildService = Object.freeze({
+@@ -115,7 +128,18 @@ const bankService = Object.freeze({
+     rest: Object.freeze(['staff-ledger', 'staff-counter']),
+   }),
+ });
+-export const ledgerService = category => category === 'guildhall' ? guildService : category === 'bank' ? bankService : null;
++const embassyService = Object.freeze({
++  name: 'Register an embassy visit', title: 'Embassy records', arrival: 'consular-office', destination: 'embassy-records',
++  arrivalLabel: 'Consular Office', destinationLabel: 'Embassy Records',
++  instruction: 'Visit the records room with the clerk, then return to the consular office to register your visit.',
++  recordedMessage: 'Embassy visit registered in the Adventure Journal',
++  intents: Object.freeze({
++    travel: Object.freeze(['walk-to-records', 'return-to-office']),
++    rest: Object.freeze(['staff-records', 'staff-office']),
++  }),
++});
++export const ledgerService = category => category === 'guildhall' ? guildService :
++  category === 'bank' ? bankService : category === 'embassy' ? embassyService : null;
+ 
+ async function digest(value) {
+   const bytes = new TextEncoder().encode(JSON.stringify(value));

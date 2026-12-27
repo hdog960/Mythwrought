@@ -42,11 +42,11 @@ test('ledger clerks require distinct exact Alpha originals at their registered o
   }
   assert.equal(ledgerSource({ ...plot, sourceVersion: ledgerSources.find(row => row.category === 'bank').sourceVersion }), undefined);
   assert.equal(ledgerService('civic-hall'), null);
-  const services = ['bank', 'guildhall'].flatMap(category => {
+  const services = ['bank', 'guildhall', 'embassy'].flatMap(category => {
     const { arrival, destination } = ledgerService(category);
     return [arrival, destination];
   });
-  assert.equal(new Set(services).size, 4);
+  assert.equal(new Set(services).size, 6);
 });
 
 const world = { seed: scope.seed, base: { generationProfile: { generator } }, get: () => assert.fail('Premature terrain read') };
@@ -124,15 +124,16 @@ test('service requires a specific records bay, ledger or the original belfry way
   assert.equal(guildLedgerSpace({ ...arm, type: 'library' }), undefined);
 });
 
-// Supply a private guildhall site directory to exercise the real recovered construction.
-if (process.env.GUILD_PROOF) test('the recovered guildhall needs the original tables and its live paved street', async () => {
-  const read = file => JSON.parse(readFileSync(resolve(process.env.GUILD_PROOF, file)));
+// Supply a private site directory to exercise the real recovered construction.
+for (const [category, directory] of [['guildhall', process.env.GUILD_PROOF], ['embassy', process.env.EMBASSY_PROOF]]) {
+if (directory) test('the recovered ' + category + ' needs the original tables and its live paved street', async () => {
+  const read = file => JSON.parse(readFileSync(resolve(directory, file)));
   const blueprint = read('original.json'), survey = read('native-report.json'), { placement, paving } = read('native-pair.json');
   const scope = villagePlacementStageScope(placement);
   assert(consecutiveVillageRoadStages(placement, paving, scope));
   const paved = openVillagePlacementStage(paving, scope).stage, [plot] = paved.plots;
   const source = ledgerSource(plot), [result] = survey.results;
-  assert.equal(source.category, 'guildhall');
+  assert.equal(source.category, category);
   assert.deepEqual([survey.saveUnchanged, survey.productionQualified, survey.site.id, plot.canonicalId, plot.sourceVersion,
     result.state, result.accepted.stageSha256, result.accepted.pavedStageSha256],
   [true, false, scope.site, blueprint.id, sha(JSON.stringify(blueprint)), 'native-placement', sha(placement), sha(paving)]);
@@ -168,6 +169,21 @@ if (process.env.GUILD_PROOF) test('the recovered guildhall needs the original ta
   assert(outbound.ok && returning.ok);
   assert.deepEqual(inspect(world), expected);
   assert.equal(inspect(world, []), null);
+  if (category === 'embassy') {
+    const access = kind => blueprint.spaces.find(space => space.kind === kind).access.map((v, i) => v + plot.origin[i]);
+    assert.deepEqual(expected.records, access('consular-office'));
+    assert.deepEqual(expected.council, access(source.recordsRoom));
+    for (const kind of ['consular-office', source.recordsRoom]) {
+      const spaces = blueprint.spaces.filter(room => room.kind !== kind);
+      assert.equal(inspectLedgerClerk(world, { ...blueprint, spaces }, plot, scope, roads), null);
+    }
+    for (const [x, y, z] of [expected.records, expected.council]) {
+      assert.equal(expected.floor, world.get(x, y - 1, z));
+      const missing = Object.create(world, { get: { value: (a, b, c) =>
+        a === x && b === y - 1 && c === z ? 0 : world.get(a, b, c) } });
+      assert.equal(inspect(missing), null);
+    }
+  }
   const table = expected.fixtures.find(f => f.pack2);
   assert(table);
   const rotated = Object.create(world, { getPack2State: { value(...at) {
@@ -183,3 +199,4 @@ if (process.env.GUILD_PROOF) test('the recovered guildhall needs the original ta
   assert.equal(inspect(unpaved), null);
   assert.deepEqual(inspect(world), expected);
 });
+}

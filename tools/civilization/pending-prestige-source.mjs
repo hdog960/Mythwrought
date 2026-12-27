@@ -383,7 +383,7 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
         requires: ['prefab-receipt', size === 'large' ? 'two-installed-town-clerk-jobs' : 'two-installed-village-clerk-jobs', 'owner-review'] },
         retainedRefusal: 'requires-bank-placement-receiver' };
     }
-    if (!fixture && category === 'guildhall') {
+    if (!fixture && (category === 'guildhall' || category === 'embassy')) {
       const { ledgerSource } = await import('../../src/civilization/ordinary-ledger-clerk.mjs');
       const source = ledgerSource({ ...subject, turns: 0 });
       // As for the town civic clerk, bind only the specific placed institution.

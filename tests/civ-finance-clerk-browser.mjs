@@ -1,7 +1,8 @@
 const __prestigeInstalledDependency=ordinaryTheaterBrowserDependency({requireFromLauncher:exactRunnerRequire(import.meta.url)});
 import { createRequire as exactRunnerRequire } from 'node:module';
 import { bankLanternSupport } from '../src/civilization/bank-lantern-support.mjs';
-import { BLOCK } from '../src/voxel.mjs';
+import { BLOCK, chunkCoord } from '../src/voxel.mjs';
+import { sectionChunkRadius } from '../src/depth.mjs';
 // node tests/civ-finance-clerk-browser.mjs RESULTS_DIRECTORY [--preflight]
 // The native report covers the full route. This test moves the observer between stops,
 // never moves the worker and uses the installed game for all three journal actions.
@@ -47,7 +48,7 @@ assert(stage.plots.length === 1 && !stage.extension && stage.road.length);
 const { canonicalId, sourceVersion } = plot, category = canonicalId.split(':')[1];
 const original = JSON.parse(sourceBytes), native = JSON.parse(nativeBytes), [result] = native.results;
 const site = describeProceduralSettlement(native.site), expected = [sha(placement), sha(paving)];
-assert(['guildhall', 'bank'].includes(category));
+assert(['guildhall', 'bank', 'embassy'].includes(category));
 assert.deepEqual([original.id, original.category ?? original.type, sha(sourceBytes)], [canonicalId, category, sourceVersion]);
 assert.deepEqual([site.id, native.saveUnchanged, result.state, result.canonicalId, result.sourceVersion,
   result.accepted.origin, result.accepted.turns, result.accepted.stageSha256, result.accepted.pavedStageSha256],
@@ -352,7 +353,47 @@ async function journal(status, count) {
   throw Error('Journal did not reach ' + status);
 }
 const button = name => page.getByRole('button', { name, exact: true });
+// On a long embassy route keep the visitor near the moving clerk. Only
+// visit authenticated route stops. No worker controls or clock changes.
+async function followClerk(outbound) {
+  if (category !== 'embassy') return;
+  const goal = outbound ? route.at(-1) : route[0];
+  if (route.every(q => [0, 2].every(axis =>
+    Math.abs(chunkCoord(goal[axis]) - chunkCoord(q[axis])) <= sectionChunkRadius(0, 0)))) return;
+  const travel = service.intents.travel[outbound ? 0 : 1], rest = service.intents.rest[outbound ? 0 : 1];
+  const trace = { travel, stops: [] };
+  (report.aisleObservations ??= []).push(trace);
+  const until = Date.now() + 420000;
+  let index = outbound ? 0 : route.length - 1;
+  if (!report.recordsVisit || report.settingsSave) index = 0;
+  const watch = await page.evaluateHandle(clerkTravelWatch, { workerId, travel: service.intents.travel, route });
+  try {
+    while (Date.now() < until) {
+      const stop = route[index], pose = await stand(stop);
+      await aimStockVoxel(page, stop.map(Math.floor), 0);
+      const observed = await wait(({ site, category, travel, rest, stop, goal, watch }) => {
+        const t = window.__mythwroughtTest, clerk = t.ordinaryLedgerClerk(site, category)?.clerk;
+        if (!clerk?.actor?.grounded || clerk.distant) return false;
+        const at = clerk.actor.position, near = (p, d) => Math.hypot(...p.map((v, i) => v - at[i])) <= d;
+        if ([travel, rest].includes(clerk.intent) && near(goal, 12)) return { clerk, arrived: true };
+        if (!near(stop, 12)) return { clerk, arrived: false };
+        return watch(clerk, t.m5ObservedPose());
+      }, { site: scope.site, category, travel, rest, stop, goal, watch }, Math.max(1, until - Date.now()));
+      assert(!observed.refusal, JSON.stringify(observed.refusal));
+      const { clerk } = observed;
+      assert.equal(clerk.id, workerId);
+      trace.stops.push({ stop, pose, clerk });
+      console.log('Observer', index, clerk.intent, clerk.actor.position);
+      if (observed.arrived) return;
+      const at = clerk.actor.position;
+      index = route.reduce((best, p, i) => distance(p, at) < distance(route[best], at) ? i : best, 0);
+      assert(distance(route[index], at) < 1, 'Clerk off the observed aisle');
+    }
+    throw Error('Clerk approach timed out');
+  } finally { await watch.dispose(); }
+}
 async function play() {
+  await followClerk(false);
   await stand(customerRoute[0]);
   report.recordsVisit = await meet(false);
   await button(service.name).tap();
@@ -361,6 +402,7 @@ async function play() {
 
   // Finish the approach with real movement. The native bidirectional traversal
   // checks the intervening route independent of desktop frame rate.
+  await followClerk(true);
   await stand(customerRoute.at(-2));
   report.shortWalk = await walkStockStopBatch(page, customerRoute.slice(-1), 0, 45000, true);
   assert.equal(report.shortWalk.completed.length, 1, JSON.stringify(report.shortWalk.blocked));
@@ -368,10 +410,11 @@ async function play() {
   report.council = (await journal('ready', 2)).receipts.length;
   const nearest = fixtures.filter(row => category === 'bank' ? !row.pack2 : row.pack2)
     .sort((a, b) => distance(a.at, council) - distance(b.at, council))[0];
-  if (category === 'guildhall' && route.length >= 4) await stand(customerRoute.at(-4));
+  if (category !== 'bank' && route.length >= 4) await stand(customerRoute.at(-4));
   report.interior = await view('interior', nearest?.at ?? route.at(-3).map(Math.floor), .9);
   await note('recorded');
 
+  await followClerk(false);
   await stand(customerRoute[0]);
   report.returnVisit = await meet(false);
   await button('Adventure Journal').click();
@@ -437,13 +480,14 @@ async function reopen(workday, journalBytes) {
   // restored counter observation. This also records the cold exterior.
   report.coldExterior = await outside('cold-front');
   await note('cold-front');
+  await followClerk(false);
   await stand(customerRoute[0]);
   report.coldClerk = await meet(false);
   assert.equal(report.coldClerk.clerk.restored, true);
   assert.equal(await readJournal(), journalBytes);
   // The bank clerk is already visible across the ledger at the customer's stop.
-  // Only the guildhall shares an endpoint, so step back for the clerk portrait there.
-  if (category === 'guildhall') {
+  // The public institutions share an endpoint. Step back for the clerk portrait.
+  if (category !== 'bank') {
     const position = customerRoute.slice(1, 6).find(p => distance(p, customerRoute[0]) >= 3) ?? customerRoute[1];
     await stand(position);
   }

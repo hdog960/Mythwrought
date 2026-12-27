@@ -139,6 +139,34 @@ export const secondLayoutForgeCandidates=Object.freeze([
       27
     ],
     "stockPolicyRevision": "adventure:ad6:snow-blacksmith-large2-workday-v1"
+  },
+  {
+    "canonicalId": "r3a:blacksmith:desert:medium:2",
+    "producerId": "r3a:blacksmith:desert:medium:2",
+    "sourceVersion": "ebf0e46f12e533c019567e7255286527601ff4fafe4d122fdc9634732705c49f",
+    "biome": "desert",
+    "size": "medium",
+    "classification": "village",
+    "turns": 0,
+    "entrance": [
+      14,
+      2,
+      27
+    ],
+    "placementContractSha256": "7ab521e90745581667fcb075366edc420ab38d01c6929e17b0bb1eb437f05cfc",
+    "layout": "cold-second",
+    "fingerprint": "31ad2b50",
+    "anvil": [
+      21,
+      2,
+      21
+    ],
+    "hearth": [
+      3,
+      2,
+      19
+    ],
+    "stockPolicyRevision": "adventure:ad6:desert-blacksmith-medium2-workday-v1"
   }
 ].map(row=>Object.freeze({...row,entrance:Object.freeze(row.entrance),anvil:Object.freeze(row.anvil),hearth:Object.freeze(row.hearth)})));
 

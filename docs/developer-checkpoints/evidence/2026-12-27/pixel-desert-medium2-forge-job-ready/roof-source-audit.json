@@ -1,0 +1,79 @@
+{
+  "sourceVersion": "ebf0e46f12e533c019567e7255286527601ff4fafe4d122fdc9634732705c49f",
+  "sourceFileSha256": "ebf0e46f12e533c019567e7255286527601ff4fafe4d122fdc9634732705c49f",
+  "pairSha256": "dedf75f400b8365b4ee540716accd8e509b077adaa5c3b06b44d267eb3cf043d",
+  "reportSha256": "9c668a7c34f5d35267a3214581ed01f177bc8909179ba0d3102c4d966fe94356",
+  "sourceRoofCells": 742,
+  "signedStagePack3Rows": 742,
+  "exactEveryRoofCell": true,
+  "footprintColumns": 840,
+  "authoredRoofMissingColumns": 98,
+  "missingComponents": [
+    {
+      "columns": 36,
+      "bounds": {
+        "lo": [
+          0,
+          3
+        ],
+        "hi": [
+          5,
+          8
+        ]
+      },
+      "otherAuthoredCellCounts": {}
+    },
+    {
+      "columns": 9,
+      "bounds": {
+        "lo": [
+          2,
+          18
+        ],
+        "hi": [
+          4,
+          20
+        ]
+      },
+      "otherAuthoredCellCounts": {
+        "foundation": 9,
+        "floor": 9,
+        "flue-masonry": 152,
+        "fixture": 1
+      }
+    },
+    {
+      "columns": 33,
+      "bounds": {
+        "lo": [
+          20,
+          8
+        ],
+        "hi": [
+          22,
+          18
+        ]
+      },
+      "otherAuthoredCellCounts": {
+        "foundation": 33,
+        "floor": 33,
+        "internal-bay-separation": 12
+      }
+    },
+    {
+      "columns": 20,
+      "bounds": {
+        "lo": [
+          25,
+          0
+        ],
+        "hi": [
+          29,
+          3
+        ]
+      },
+      "otherAuthoredCellCounts": {}
+    }
+  ],
+  "conclusion": "Logical source and signed installed storage contain exact roof overlay, but original authored roof has holes; visual renderer quality remains separate. Do not repair geometry without explicit authorization."
+}

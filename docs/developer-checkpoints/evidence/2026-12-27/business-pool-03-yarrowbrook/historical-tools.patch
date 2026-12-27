@@ -1,0 +1,218 @@
+diff --git a/tests/civ-finance-clerk-browser.mjs b/tests/civ-finance-clerk-browser.mjs
+index 7d9f1f133d0502ee6270651836c8e9495a51db1e..7ce1bd7335b0a84bf724ad53c3c39b89d50a35f1 100644
+--- a/tests/civ-finance-clerk-browser.mjs
++++ b/tests/civ-finance-clerk-browser.mjs
+@@ -1,7 +1,8 @@
+ const __prestigeInstalledDependency=ordinaryTheaterBrowserDependency({requireFromLauncher:exactRunnerRequire(import.meta.url)});
+ import { createRequire as exactRunnerRequire } from 'node:module';
+ import { bankLanternSupport } from '../src/civilization/bank-lantern-support.mjs';
+-import { BLOCK } from '../src/voxel.mjs';
++import { BLOCK, chunkCoord } from '../src/voxel.mjs';
++import { sectionChunkRadius } from '../src/depth.mjs';
+ // node tests/civ-finance-clerk-browser.mjs RESULTS_DIRECTORY [--preflight]
+ // The native report covers the full route. This test moves the observer between stops,
+ // never moves the worker and uses the installed game for all three journal actions.
+@@ -47,7 +48,7 @@ assert(stage.plots.length === 1 && !stage.extension && stage.road.length);
+ const { canonicalId, sourceVersion } = plot, category = canonicalId.split(':')[1];
+ const original = JSON.parse(sourceBytes), native = JSON.parse(nativeBytes), [result] = native.results;
+ const site = describeProceduralSettlement(native.site), expected = [sha(placement), sha(paving)];
+-assert(['guildhall', 'bank'].includes(category));
++assert(['guildhall', 'bank', 'embassy'].includes(category));
+ assert.deepEqual([original.id, original.category ?? original.type, sha(sourceBytes)], [canonicalId, category, sourceVersion]);
+ assert.deepEqual([site.id, native.saveUnchanged, result.state, result.canonicalId, result.sourceVersion,
+   result.accepted.origin, result.accepted.turns, result.accepted.stageSha256, result.accepted.pavedStageSha256],
+@@ -352,7 +353,47 @@ async function journal(status, count) {
+   throw Error('Journal did not reach ' + status);
+ }
+ const button = name => page.getByRole('button', { name, exact: true });
++// On a long embassy route keep the visitor near the moving clerk. Only
++// visit authenticated route stops. No worker controls or clock changes.
++async function followClerk(outbound) {
++  if (category !== 'embassy') return;
++  const goal = outbound ? route.at(-1) : route[0];
++  if (route.every(q => [0, 2].every(axis =>
++    Math.abs(chunkCoord(goal[axis]) - chunkCoord(q[axis])) <= sectionChunkRadius(0, 0)))) return;
++  const travel = service.intents.travel[outbound ? 0 : 1], rest = service.intents.rest[outbound ? 0 : 1];
++  const trace = { travel, stops: [] };
++  (report.aisleObservations ??= []).push(trace);
++  const until = Date.now() + 420000;
++  let index = outbound ? 0 : route.length - 1;
++  if (!report.recordsVisit || report.settingsSave) index = 0;
++  const watch = await page.evaluateHandle(clerkTravelWatch, { workerId, travel: service.intents.travel, route });
++  try {
++    while (Date.now() < until) {
++      const stop = route[index], pose = await stand(stop);
++      await aimStockVoxel(page, stop.map(Math.floor), 0);
++      const observed = await wait(({ site, category, travel, rest, stop, goal, watch }) => {
++        const t = window.__mythwroughtTest, clerk = t.ordinaryLedgerClerk(site, category)?.clerk;
++        if (!clerk?.actor?.grounded || clerk.distant) return false;
++        const at = clerk.actor.position, near = (p, d) => Math.hypot(...p.map((v, i) => v - at[i])) <= d;
++        if ([travel, rest].includes(clerk.intent) && near(goal, 12)) return { clerk, arrived: true };
++        if (!near(stop, 12)) return { clerk, arrived: false };
++        return watch(clerk, t.m5ObservedPose());
++      }, { site: scope.site, category, travel, rest, stop, goal, watch }, Math.max(1, until - Date.now()));
++      assert(!observed.refusal, JSON.stringify(observed.refusal));
++      const { clerk } = observed;
++      assert.equal(clerk.id, workerId);
++      trace.stops.push({ stop, pose, clerk });
++      console.log('Observer', index, clerk.intent, clerk.actor.position);
++      if (observed.arrived) return;
++      const at = clerk.actor.position;
++      index = route.reduce((best, p, i) => distance(p, at) < distance(route[best], at) ? i : best, 0);
++      assert(distance(route[index], at) < 1, 'Clerk off the observed aisle');
++    }
++    throw Error('Clerk approach timed out');
++  } finally { await watch.dispose(); }
++}
+ async function play() {
++  await followClerk(false);
+   await stand(customerRoute[0]);
+   report.recordsVisit = await meet(false);
+   await button(service.name).tap();
+@@ -361,6 +402,7 @@ async function play() {
+ 
+   // Finish the approach with real movement. The native bidirectional traversal
+   // checks the intervening route independent of desktop frame rate.
++  await followClerk(true);
+   await stand(customerRoute.at(-2));
+   report.shortWalk = await walkStockStopBatch(page, customerRoute.slice(-1), 0, 45000, true);
+   assert.equal(report.shortWalk.completed.length, 1, JSON.stringify(report.shortWalk.blocked));
+@@ -368,10 +410,11 @@ async function play() {
+   report.council = (await journal('ready', 2)).receipts.length;
+   const nearest = fixtures.filter(row => category === 'bank' ? !row.pack2 : row.pack2)
+     .sort((a, b) => distance(a.at, council) - distance(b.at, council))[0];
+-  if (category === 'guildhall' && route.length >= 4) await stand(customerRoute.at(-4));
++  if (category !== 'bank' && route.length >= 4) await stand(customerRoute.at(-4));
+   report.interior = await view('interior', nearest?.at ?? route.at(-3).map(Math.floor), .9);
+   await note('recorded');
+ 
++  await followClerk(false);
+   await stand(customerRoute[0]);
+   report.returnVisit = await meet(false);
+   await button('Adventure Journal').click();
+@@ -437,13 +480,14 @@ async function reopen(workday, journalBytes) {
+   // restored counter observation. This also records the cold exterior.
+   report.coldExterior = await outside('cold-front');
+   await note('cold-front');
++  await followClerk(false);
+   await stand(customerRoute[0]);
+   report.coldClerk = await meet(false);
+   assert.equal(report.coldClerk.clerk.restored, true);
+   assert.equal(await readJournal(), journalBytes);
+   // The bank clerk is already visible across the ledger at the customer's stop.
+-  // Only the guildhall shares an endpoint, so step back for the clerk portrait there.
+-  if (category === 'guildhall') {
++  // The public institutions share an endpoint. Step back for the clerk portrait.
++  if (category !== 'bank') {
+     const position = customerRoute.slice(1, 6).find(p => distance(p, customerRoute[0]) >= 3) ?? customerRoute[1];
+     await stand(position);
+   }
+diff --git a/tests/civ-ledger-clerk.test.mjs b/tests/civ-ledger-clerk.test.mjs
+index 112bd9c2506c2b3dff2cb16c8d2c99d124167625..14760376f08f24c9de2302f719cfd6b28e2f890b 100644
+--- a/tests/civ-ledger-clerk.test.mjs
++++ b/tests/civ-ledger-clerk.test.mjs
+@@ -42,11 +42,11 @@ test('ledger clerks require distinct exact Alpha originals at their registered o
+   }
+   assert.equal(ledgerSource({ ...plot, sourceVersion: ledgerSources.find(row => row.category === 'bank').sourceVersion }), undefined);
+   assert.equal(ledgerService('civic-hall'), null);
+-  const services = ['bank', 'guildhall'].flatMap(category => {
++  const services = ['bank', 'guildhall', 'embassy'].flatMap(category => {
+     const { arrival, destination } = ledgerService(category);
+     return [arrival, destination];
+   });
+-  assert.equal(new Set(services).size, 4);
++  assert.equal(new Set(services).size, 6);
+ });
+ 
+ const world = { seed: scope.seed, base: { generationProfile: { generator } }, get: () => assert.fail('Premature terrain read') };
+@@ -124,15 +124,16 @@ test('service requires a specific records bay, ledger or the original belfry way
+   assert.equal(guildLedgerSpace({ ...arm, type: 'library' }), undefined);
+ });
+ 
+-// Supply a private guildhall site directory to exercise the real recovered construction.
+-if (process.env.GUILD_PROOF) test('the recovered guildhall needs the original tables and its live paved street', async () => {
+-  const read = file => JSON.parse(readFileSync(resolve(process.env.GUILD_PROOF, file)));
++// Supply a private site directory to exercise the real recovered construction.
++for (const [category, directory] of [['guildhall', process.env.GUILD_PROOF], ['embassy', process.env.EMBASSY_PROOF]]) {
++if (directory) test('the recovered ' + category + ' needs the original tables and its live paved street', async () => {
++  const read = file => JSON.parse(readFileSync(resolve(directory, file)));
+   const blueprint = read('original.json'), survey = read('native-report.json'), { placement, paving } = read('native-pair.json');
+   const scope = villagePlacementStageScope(placement);
+   assert(consecutiveVillageRoadStages(placement, paving, scope));
+   const paved = openVillagePlacementStage(paving, scope).stage, [plot] = paved.plots;
+   const source = ledgerSource(plot), [result] = survey.results;
+-  assert.equal(source.category, 'guildhall');
++  assert.equal(source.category, category);
+   assert.deepEqual([survey.saveUnchanged, survey.productionQualified, survey.site.id, plot.canonicalId, plot.sourceVersion,
+     result.state, result.accepted.stageSha256, result.accepted.pavedStageSha256],
+   [true, false, scope.site, blueprint.id, sha(JSON.stringify(blueprint)), 'native-placement', sha(placement), sha(paving)]);
+@@ -168,6 +169,21 @@ if (process.env.GUILD_PROOF) test('the recovered guildhall needs the original ta
+   assert(outbound.ok && returning.ok);
+   assert.deepEqual(inspect(world), expected);
+   assert.equal(inspect(world, []), null);
++  if (category === 'embassy') {
++    const access = kind => blueprint.spaces.find(space => space.kind === kind).access.map((v, i) => v + plot.origin[i]);
++    assert.deepEqual(expected.records, access('consular-office'));
++    assert.deepEqual(expected.council, access(source.recordsRoom));
++    for (const kind of ['consular-office', source.recordsRoom]) {
++      const spaces = blueprint.spaces.filter(room => room.kind !== kind);
++      assert.equal(inspectLedgerClerk(world, { ...blueprint, spaces }, plot, scope, roads), null);
++    }
++    for (const [x, y, z] of [expected.records, expected.council]) {
++      assert.equal(expected.floor, world.get(x, y - 1, z));
++      const missing = Object.create(world, { get: { value: (a, b, c) =>
++        a === x && b === y - 1 && c === z ? 0 : world.get(a, b, c) } });
++      assert.equal(inspect(missing), null);
++    }
++  }
+   const table = expected.fixtures.find(f => f.pack2);
+   assert(table);
+   const rotated = Object.create(world, { getPack2State: { value(...at) {
+@@ -183,3 +199,4 @@ if (process.env.GUILD_PROOF) test('the recovered guildhall needs the original ta
+   assert.equal(inspect(unpaved), null);
+   assert.deepEqual(inspect(world), expected);
+ });
++}
+diff --git a/tools/civilization/audit-original-city-service-terrain.mjs b/tools/civilization/audit-original-city-service-terrain.mjs
+index 7155528148a2435132882eb62d682ea88114eb05..1ea76b946abd4bb735d17f1fc975e91c9d7fe6a8 100644
+--- a/tools/civilization/audit-original-city-service-terrain.mjs
++++ b/tools/civilization/audit-original-city-service-terrain.mjs
+@@ -709,7 +709,7 @@ function prepareScopedAccess(world, storage, survey, candidate, expandedManual14
+       const {plan}=prepareSurveyedRoadPlacement({survey:{...survey,links:[link.route]},world,storage,
+         retainNaturalApproaches:true,verifyNavigation:true,expandedManual14Store,retainPack3Owner:true,isReserved:(a,c)=>outsideSearch(a,c)||water(a,c)});
+       if (plan.ok) {
+-        const id = candidate.plan.canonicalId, civic = /^r4:(civic-hall|guildhall):/.test(id);
++        const id = candidate.plan.canonicalId, civic = /^r4:(civic-hall|guildhall|embassy):/.test(id);
+         if (publican || civic || materialWorkshops.some(row => row.canonicalId === id)) {
+           const paved = openVillagePlacementStage(plan.record, villagePlacementStageScope(plan.record)).stage;
+           if (!hasAdjacentPavedFrontage(paved.road)) {
+@@ -1362,6 +1362,7 @@ for (const canonicalId of ids) {
+   // A Town bank probe takes only its first legal lot into the independent cold replay.
+   for (const candidate of townBankProbe ? promising.slice(0, 1) : promising) {
+     const { plan } = candidate;let capturedMerchantPlacement;
++    if (institutionProbe && blueprint.type === 'embassy') console.log(JSON.stringify({embassyLot:plan.origin,elapsed:Math.round(performance.now())}));
+     if (townBankProbe || bank?.paths) {
+       const projected = hillProofs.get(candidate);
+       assert(!projected || projected.proof && projected.current());
+@@ -1566,7 +1567,7 @@ for (const canonicalId of ids) {
+               allBankApproaches(reopened.world, candidate, bank), 'Disconnected original bank arcade');
+           if (exactBankHill) bankHillReopen = reopened;
+         }
+-        if (institutionProbe && blueprint.type === 'guildhall') {
++        if (institutionProbe && (blueprint.type === 'guildhall' || blueprint.type === 'embassy')) {
+           assert.ok(scopedRoad.ok && consecutiveVillageRoadStages(stage.record, scopedRoad.record, stage.scope));
+           const paved = openVillagePlacementStage(scopedRoad.record, stage.scope).stage;
+           const bank = draftVillagePlacementStorage(seed, paved.staged);
+diff --git a/tools/civilization/pending-prestige-source.mjs b/tools/civilization/pending-prestige-source.mjs
+index 85053091127854ba6c4a7d6bd14ec82edd8ef23f..befd2ff6f5fcd096f50fb61cd9848c07a3eb2afd 100644
+--- a/tools/civilization/pending-prestige-source.mjs
++++ b/tools/civilization/pending-prestige-source.mjs
+@@ -383,7 +383,7 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
+         requires: ['prefab-receipt', size === 'large' ? 'two-installed-town-clerk-jobs' : 'two-installed-village-clerk-jobs', 'owner-review'] },
+         retainedRefusal: 'requires-bank-placement-receiver' };
+     }
+-    if (!fixture && category === 'guildhall') {
++    if (!fixture && (category === 'guildhall' || category === 'embassy')) {
+       const { ledgerSource } = await import('../../src/civilization/ordinary-ledger-clerk.mjs');
+       const source = ledgerSource({ ...subject, turns: 0 });
+       // As for the town civic clerk, bind only the specific placed institution.

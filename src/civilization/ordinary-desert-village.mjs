@@ -386,7 +386,7 @@ async function attachRegisteredLibraries(ports,scope,{catalog,readCatalog,roads}
   if(world?.seed!==scope.seed||!isCurrent())return settlement;
   const {receipt:placement,paving,placementSha256,pavedStageSha256}=await inspectCombinedVillagePlacement({indexedDB:ports.indexedDB,identity:scope,isCurrent,includePaving:true});
   const plots=paving&&isCurrent()?readVillageCohortPlacements(placement.request.evidence,placement.outcome):null;
-  if(!plots?.some(plot=>/^(?:r4:(?:library|schoolhouse|civic-hall|guildhall)|r2:bank):/.test(plot.canonicalId)))return settlement;
+  if(!plots?.some(plot=>/^(?:r4:(?:library|schoolhouse|civic-hall|guildhall|embassy)|r2:bank):/.test(plot.canonicalId)))return settlement;
   const intake={scope,placement,paving,placementSha256,pavedStageSha256};
   const actualCatalog=catalog??await Promise.resolve().then(readCatalog).catch(()=>null);
   const libraries=plots.some(plot=>plot.canonicalId.startsWith('r4:library:'))?
@@ -395,7 +395,7 @@ async function attachRegisteredLibraries(ports,scope,{catalog,readCatalog,roads}
     await import('./ordinary-registered-school.mjs').then(m=>m.openRegisteredSchools({...ports,isCurrent},intake,{roads,catalog:actualCatalog})).catch(()=>[]):[];
   const civic=plots.some(plot=>plot.canonicalId.startsWith('r4:civic-hall:'))&&['village','town'].includes(settlementClassForSite(scope.site))?
     await import('./original-civic-hall.mjs').then(m=>m.openPlacedVillageCivicHall({...ports,isCurrent},intake,{roads,catalog:actualCatalog})).catch(()=>null):null;
-  const clerks = plots.some(plot => /^(?:r4:guildhall|r2:bank):/.test(plot.canonicalId)) ?
+  const clerks = plots.some(plot => /^(?:r4:(?:guildhall|embassy)|r2:bank):/.test(plot.canonicalId)) ?
     await import('./ordinary-ledger-clerk.mjs').then(m => m.openLedgerClerks({ ...ports, isCurrent }, intake,
       { roads, catalog: actualCatalog })).catch(() => []) : [];
   if (!(libraries.length || schools.length || civic || clerks.length) || !isCurrent()) return settlement;

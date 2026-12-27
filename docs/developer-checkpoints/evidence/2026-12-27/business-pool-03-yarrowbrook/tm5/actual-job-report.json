@@ -1,0 +1,2524 @@
+{
+  "schema": "mythwrought.finance-clerk-installed.v1",
+  "scope": {
+    "site": "civ:surface-v1:167826651:41:41",
+    "seed": 167826651,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "site": {
+    "id": "civ:surface-v1:167826651:41:41",
+    "biome": "temperate",
+    "classification": "village",
+    "name": "Yarrowbrook"
+  },
+  "plot": {
+    "canonicalId": "r4:embassy:temperate:medium:02",
+    "sourceVersion": "2dd96b6bd9519429e7f07b69a5d51c0e4b6588b26214f23cf766caa420708b75",
+    "origin": [
+      31926,
+      8,
+      31666
+    ],
+    "turns": 0
+  },
+  "canonicalId": "r4:embassy:temperate:medium:02",
+  "sourceVersion": "2dd96b6bd9519429e7f07b69a5d51c0e4b6588b26214f23cf766caa420708b75",
+  "category": "embassy",
+  "pairSha256": "ef6d6ac13d0d8f2df0632bcff608f5d098fcdc965ffd1eb12a209f4255480cc2",
+  "nativeReportSha256": "285997b8a11a9faa59de9d602b45c1f472f7767afa06d974a7bc1ed425ab01d0",
+  "manifestSha256": "a9f96161734c3a6d8dff599db7b4d0993185e60e8dcebb86f56d0515ed5cae24",
+  "runnerSha256": "eb6983965e433ac5355208b0e831adca65ca340aa43427148e6da5200bca5338",
+  "version": "20261224-v1562611",
+  "placementContractSha256": "52e98257e54d2de28fb7303d5c018606be69b9d8dd48eee6064d40b2f9fc2526",
+  "placementSha256": "4964a9fa0f86626171e5eec6a914d64c213d4bc98f23a95845a2af80728e4d47",
+  "pavingSha256": "2210f8bca94c32ca77324a6e61371809e0eb562fa5eb22f587300fcfe117a197",
+  "workerId": "civ:surface-v1:167826651:41:41:embassy:clerk",
+  "service": {
+    "name": "Register an embassy visit",
+    "title": "Embassy records",
+    "arrival": "consular-office",
+    "destination": "embassy-records",
+    "arrivalLabel": "Consular Office",
+    "destinationLabel": "Embassy Records",
+    "instruction": "Visit the records room with the clerk, then return to the consular office to register your visit.",
+    "recordedMessage": "Embassy visit registered in the Adventure Journal",
+    "intents": {
+      "travel": [
+        "walk-to-records",
+        "return-to-office"
+      ],
+      "rest": [
+        "staff-records",
+        "staff-office"
+      ]
+    }
+  },
+  "route": [
+    [
+      31995.5,
+      9,
+      31689.5
+    ],
+    [
+      31995.5,
+      9,
+      31690.5
+    ],
+    [
+      31995.5,
+      9,
+      31691.5
+    ],
+    [
+      31995.5,
+      9,
+      31692.5
+    ],
+    [
+      31995.5,
+      9,
+      31693.5
+    ],
+    [
+      31995.5,
+      9,
+      31694.5
+    ],
+    [
+      31995.5,
+      9,
+      31695.5
+    ],
+    [
+      31995.5,
+      9,
+      31696.5
+    ],
+    [
+      31995.5,
+      9,
+      31697.5
+    ],
+    [
+      31995.5,
+      9,
+      31698.5
+    ],
+    [
+      31995.5,
+      9,
+      31699.5
+    ],
+    [
+      31995.5,
+      9,
+      31700.5
+    ],
+    [
+      31995.5,
+      9,
+      31701.5
+    ],
+    [
+      31995.5,
+      9,
+      31702.5
+    ],
+    [
+      31995.5,
+      9,
+      31703.5
+    ],
+    [
+      31995.5,
+      9,
+      31704.5
+    ],
+    [
+      31995.5,
+      9,
+      31705.5
+    ],
+    [
+      31995.5,
+      9,
+      31706.5
+    ],
+    [
+      31995.5,
+      9,
+      31707.5
+    ],
+    [
+      31995.5,
+      9,
+      31708.5
+    ],
+    [
+      31995.5,
+      9,
+      31709.5
+    ],
+    [
+      31995.5,
+      9,
+      31710.5
+    ],
+    [
+      31995.5,
+      9,
+      31711.5
+    ],
+    [
+      31995.5,
+      9,
+      31712.5
+    ],
+    [
+      31995.5,
+      9,
+      31713.5
+    ],
+    [
+      31995.5,
+      9,
+      31714.5
+    ],
+    [
+      31995.5,
+      9,
+      31715.5
+    ],
+    [
+      31995.5,
+      9,
+      31716.5
+    ],
+    [
+      31995.5,
+      9,
+      31717.5
+    ],
+    [
+      31995.5,
+      9,
+      31718.5
+    ],
+    [
+      31995.5,
+      9,
+      31719.5
+    ],
+    [
+      31995.5,
+      9,
+      31720.5
+    ],
+    [
+      31995.5,
+      9,
+      31721.5
+    ],
+    [
+      31995.5,
+      9,
+      31722.5
+    ],
+    [
+      31995.5,
+      9,
+      31723.5
+    ],
+    [
+      31995.5,
+      9,
+      31724.5
+    ],
+    [
+      31995.5,
+      9,
+      31725.5
+    ],
+    [
+      31995.5,
+      9,
+      31726.5
+    ],
+    [
+      31995.5,
+      9,
+      31727.5
+    ],
+    [
+      31995.5,
+      9,
+      31728.5
+    ],
+    [
+      31995.5,
+      9,
+      31729.5
+    ],
+    [
+      31995.5,
+      9,
+      31730.5
+    ],
+    [
+      31994.5,
+      9,
+      31730.5
+    ],
+    [
+      31993.5,
+      9,
+      31730.5
+    ],
+    [
+      31992.5,
+      9,
+      31730.5
+    ],
+    [
+      31991.5,
+      9,
+      31730.5
+    ],
+    [
+      31990.5,
+      9,
+      31730.5
+    ],
+    [
+      31989.5,
+      9,
+      31730.5
+    ],
+    [
+      31988.5,
+      9,
+      31730.5
+    ],
+    [
+      31987.5,
+      9,
+      31730.5
+    ],
+    [
+      31986.5,
+      9,
+      31730.5
+    ],
+    [
+      31985.5,
+      9,
+      31730.5
+    ],
+    [
+      31984.5,
+      9,
+      31730.5
+    ],
+    [
+      31983.5,
+      9,
+      31730.5
+    ],
+    [
+      31982.5,
+      9,
+      31730.5
+    ],
+    [
+      31981.5,
+      9,
+      31730.5
+    ],
+    [
+      31981.5,
+      9,
+      31731.5
+    ],
+    [
+      31980.5,
+      9,
+      31731.5
+    ],
+    [
+      31980.5,
+      9,
+      31732.5
+    ],
+    [
+      31980.5,
+      9,
+      31733.5
+    ],
+    [
+      31980.5,
+      9,
+      31734.5
+    ],
+    [
+      31980.5,
+      9,
+      31735.5
+    ],
+    [
+      31980.5,
+      9,
+      31736.5
+    ],
+    [
+      31979.5,
+      9,
+      31736.5
+    ],
+    [
+      31978.5,
+      9,
+      31736.5
+    ],
+    [
+      31977.5,
+      9,
+      31736.5
+    ],
+    [
+      31976.5,
+      9,
+      31736.5
+    ],
+    [
+      31975.5,
+      9,
+      31736.5
+    ],
+    [
+      31974.5,
+      9,
+      31736.5
+    ],
+    [
+      31973.5,
+      9,
+      31736.5
+    ],
+    [
+      31972.5,
+      9,
+      31736.5
+    ],
+    [
+      31971.5,
+      9,
+      31736.5
+    ],
+    [
+      31970.5,
+      9,
+      31736.5
+    ],
+    [
+      31969.5,
+      9,
+      31736.5
+    ],
+    [
+      31968.5,
+      9,
+      31736.5
+    ],
+    [
+      31967.5,
+      9,
+      31736.5
+    ],
+    [
+      31966.5,
+      9,
+      31736.5
+    ],
+    [
+      31965.5,
+      9,
+      31736.5
+    ],
+    [
+      31964.5,
+      9,
+      31736.5
+    ],
+    [
+      31963.5,
+      9,
+      31736.5
+    ],
+    [
+      31962.5,
+      9,
+      31736.5
+    ],
+    [
+      31961.5,
+      9,
+      31736.5
+    ],
+    [
+      31960.5,
+      9,
+      31736.5
+    ],
+    [
+      31959.5,
+      9,
+      31736.5
+    ],
+    [
+      31958.5,
+      9,
+      31736.5
+    ],
+    [
+      31957.5,
+      9,
+      31736.5
+    ],
+    [
+      31956.5,
+      9,
+      31736.5
+    ],
+    [
+      31955.5,
+      9,
+      31736.5
+    ],
+    [
+      31954.5,
+      9,
+      31736.5
+    ],
+    [
+      31953.5,
+      9,
+      31736.5
+    ]
+  ],
+  "records": [
+    31995,
+    9,
+    31689
+  ],
+  "council": 2,
+  "fixtures": [
+    {
+      "at": [
+        31961,
+        10,
+        31673
+      ],
+      "numericId": 159,
+      "orientation": 2,
+      "pack2": false
+    },
+    {
+      "at": [
+        31979,
+        10,
+        31673
+      ],
+      "numericId": 159,
+      "orientation": 2,
+      "pack2": false
+    },
+    {
+      "at": [
+        32009,
+        10,
+        31692
+      ],
+      "numericId": 159,
+      "orientation": 1,
+      "pack2": false
+    },
+    {
+      "at": [
+        31930,
+        10,
+        31710
+      ],
+      "numericId": 159,
+      "orientation": 3,
+      "pack2": false
+    },
+    {
+      "at": [
+        32012,
+        10,
+        31719
+      ],
+      "numericId": 159,
+      "orientation": 1,
+      "pack2": false
+    },
+    {
+      "at": [
+        31930,
+        10,
+        31737
+      ],
+      "numericId": 159,
+      "orientation": 3,
+      "pack2": false
+    },
+    {
+      "at": [
+        31970,
+        9,
+        31680
+      ],
+      "numericId": 61,
+      "orientation": 0,
+      "pack2": true
+    },
+    {
+      "at": [
+        31950,
+        9,
+        31710
+      ],
+      "numericId": 61,
+      "orientation": 0,
+      "pack2": true
+    },
+    {
+      "at": [
+        31990,
+        9,
+        31692
+      ],
+      "numericId": 61,
+      "orientation": 0,
+      "pack2": true
+    },
+    {
+      "at": [
+        31950,
+        9,
+        31737
+      ],
+      "numericId": 61,
+      "orientation": 0,
+      "pack2": true
+    },
+    {
+      "at": [
+        31990,
+        9,
+        31719
+      ],
+      "numericId": 61,
+      "orientation": 0,
+      "pack2": true
+    }
+  ],
+  "screenshots": {
+    "front": "14819b68a8860f3e3afc6ce97639f8ed45bd4300d2e7e5abd2024fac1334f499",
+    "interior": "1431931ea7f264cb22eff453cf9840481f575f94f85b61fd3e3687138133566a",
+    "journal": "80857da483fda199f0b0d9d63a1b297f7a3308dfe65898df30643fcad26574fd",
+    "settings-save": "62a514216891425bf0d6785826e5dd8cdc911efee33f04985f9eb59c92d4f3bf",
+    "cold-front": "36f33b1407ab369ac8d43943d91ee51585e3121c2f3593741de585ca74c28905",
+    "cold-clerk": "e980112b64074e53027b3f4be10b18e09decd99d419ae9826a34167d3567a374"
+  },
+  "elapsedMs": {
+    "mounted": 60526,
+    "warm": 94924,
+    "front": 110615,
+    "accepted": 304764,
+    "recorded": 420347,
+    "completed": 563118,
+    "saved": 571852,
+    "cold-front": 687062,
+    "cold": 725094
+  },
+  "errors": [],
+  "candidateOnly": true,
+  "admitted": false,
+  "verified": true,
+  "jobReady": true,
+  "browser": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "ce1ff960ce428a4a88b1b1c38516bdf1954a57fc24036161b7a0d8d0f8aec511"
+  },
+  "shellAttempts": [
+    {
+      "profileId": "mw-9DvSeu",
+      "shellRequests": 2033,
+      "state": "activated",
+      "cache": "mythwrought-m5-shell-20261227-alpha-mountain-large1-forge-job",
+      "verified": 2034,
+      "elapsedMs": 22916
+    }
+  ],
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:38009",
+    "profileAbsentMs": 1798332298681,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798332300785,
+        "requests": [
+          {
+            "requestId": "2AEA60A478DF646B4A10A20239D38324",
+            "method": "GET",
+            "url": "http://127.0.0.1:38009/preboot",
+            "ms": 1798332300858
+          },
+          {
+            "requestId": "74D253A266FECBF279496B3343D80DAD",
+            "method": "GET",
+            "url": "http://127.0.0.1:38009/?alpha-preview",
+            "ms": 1798332359192
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "2AEA60A478DF646B4A10A20239D38324",
+            "url": "http://127.0.0.1:38009/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798332300870
+          },
+          {
+            "requestId": "74D253A266FECBF279496B3343D80DAD",
+            "url": "http://127.0.0.1:38009/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798332359225
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:38009/preboot",
+            "ms": 1798332300873
+          },
+          {
+            "url": "http://127.0.0.1:38009/?alpha-preview",
+            "ms": 1798332359275
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:38009/preboot",
+            "ms": 1798332300811
+          },
+          {
+            "url": "http://127.0.0.1:38009/?alpha-preview",
+            "ms": 1798332359169
+          }
+        ],
+        "closedMs": 1798332870482,
+        "sessions": [
+          {
+            "name": "Session_13442805902610659",
+            "bytes": 16830,
+            "sha256": "efeef6ce352283949c51dfbd80442721ef9205ff956ef01cab3c71f7cd90f8a4",
+            "createdMs": 1798332302609.8047,
+            "modifiedMs": 1798332869851.6704,
+            "visits": [
+              "http://127.0.0.1:38009/preboot",
+              "http://127.0.0.1:38009/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798332872570,
+        "requests": [
+          {
+            "requestId": "EBF12E3298C455AD4762A218CA2F5D7E",
+            "method": "GET",
+            "url": "http://127.0.0.1:38009/?alpha-preview",
+            "ms": 1798332872615
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "EBF12E3298C455AD4762A218CA2F5D7E",
+            "url": "http://127.0.0.1:38009/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798332872686
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:38009/?alpha-preview",
+            "ms": 1798332872716
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:38009/?alpha-preview",
+            "ms": 1798332872599
+          }
+        ],
+        "closedMs": 1798333023693,
+        "sessions": [
+          {
+            "name": "Session_13442805902610659",
+            "bytes": 16830,
+            "sha256": "efeef6ce352283949c51dfbd80442721ef9205ff956ef01cab3c71f7cd90f8a4",
+            "createdMs": 1798332302609.8047,
+            "modifiedMs": 1798332869851.6704,
+            "visits": [
+              "http://127.0.0.1:38009/preboot",
+              "http://127.0.0.1:38009/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442806474029430",
+            "bytes": 17444,
+            "sha256": "cc0018008564abfd688f4563518bbef95d7e223cc22fead04d2be23eb0cda4fc",
+            "createdMs": 1798332874039.7913,
+            "modifiedMs": 1798332907528.756,
+            "visits": [
+              "http://127.0.0.1:38009/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "3f8fef256116be9c1af55edf8b9c2b485ce0466ccba5ad014f171edb36973c3f"
+      }
+    ]
+  },
+  "renderPreset": "economy",
+  "network": [
+    {
+      "online": true,
+      "blocked": true
+    },
+    {
+      "online": true,
+      "blocked": true
+    }
+  ],
+  "observedPresets": [
+    "economy",
+    "economy"
+  ],
+  "before": {
+    "receipt": {
+      "placementSha256": "4964a9fa0f86626171e5eec6a914d64c213d4bc98f23a95845a2af80728e4d47",
+      "pavedStageSha256": "2210f8bca94c32ca77324a6e61371809e0eb562fa5eb22f587300fcfe117a197",
+      "plots": [
+        {
+          "canonicalId": "r4:embassy:temperate:medium:02",
+          "sourceVersion": "2dd96b6bd9519429e7f07b69a5d51c0e4b6588b26214f23cf766caa420708b75",
+          "origin": [
+            31926,
+            8,
+            31666
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          31961,
+          10,
+          31673
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          31979,
+          10,
+          31673
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          32009,
+          10,
+          31692
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          31930,
+          10,
+          31710
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          32012,
+          10,
+          31719
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          31930,
+          10,
+          31737
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          31970,
+          9,
+          31680
+        ],
+        "numericId": 61,
+        "orientation": 0
+      },
+      {
+        "at": [
+          31950,
+          9,
+          31710
+        ],
+        "numericId": 61,
+        "orientation": 0
+      },
+      {
+        "at": [
+          31990,
+          9,
+          31692
+        ],
+        "numericId": 61,
+        "orientation": 0
+      },
+      {
+        "at": [
+          31950,
+          9,
+          31737
+        ],
+        "numericId": 61,
+        "orientation": 0
+      },
+      {
+        "at": [
+          31990,
+          9,
+          31719
+        ],
+        "numericId": 61,
+        "orientation": 0
+      }
+    ],
+    "banks": {
+      "base": "35ff91a22e47340d2ab1723b6047c81c13d4d9a2161ac6da8753855d104d719a",
+      "profile": "0ea9f92ef256038645acc8099f30bf01102dc2b3b9a9cfd891ec0cd478f5e22a",
+      "pack2": "bdeed0f443b007ac3b0caa05fc80e01fa8bbb3e219584b01daae95f8e81b5302",
+      "manual14": "cedf8f730167189987b0d32f21c38dbc9432d9cabf9379af53fa3cd56fa027c7",
+      "pack5": "2172d3cf879c17ef3dd6d724c4577fec0a7866111ac1da45b5bdc1f2ecca2e8a",
+      "pack3": "c776c69d980b574ff9e8d948d022ebb41bb04c0e702b17ebff5d1c1a3e20b333"
+    }
+  },
+  "exterior": {
+    "target": [
+      31970,
+      14.879999999999999,
+      31669
+    ],
+    "witness": {
+      "frame": 79,
+      "consecutive": 4,
+      "pose": {
+        "x": 31975.5,
+        "z": 31651.5,
+        "feet": 8.000996249999998,
+        "yaw": -0.27094685033842053,
+        "seed": 167826651,
+        "creative": false,
+        "onGround": true
+      },
+      "required": [
+        "1997,1979",
+        "1998,1979",
+        "1997,1980",
+        "1998,1980",
+        "1999,1980",
+        "2000,1980",
+        "sky:1997,1979,0",
+        "sky:1997,1980,0",
+        "sky:1998,1979,0",
+        "sky:1998,1980,0"
+      ],
+      "drawn": [
+        "1998,1978",
+        "1998,1977",
+        "1997,1978",
+        "1999,1978",
+        "1998,1979",
+        "1997,1977",
+        "1999,1977",
+        "1997,1979",
+        "1999,1979",
+        "1998,1976",
+        "1996,1978",
+        "2000,1978",
+        "1998,1980",
+        "1997,1976",
+        "1999,1976",
+        "1996,1979",
+        "2000,1979",
+        "1997,1980",
+        "1999,1980",
+        "1996,1980",
+        "2000,1980",
+        "sky:1998,1979,0",
+        "sky:1997,1979,0",
+        "sky:1998,1980,0",
+        "sky:1997,1980,0"
+      ],
+      "faults": []
+    },
+    "sha256": "14819b68a8860f3e3afc6ce97639f8ed45bd4300d2e7e5abd2024fac1334f499"
+  },
+  "aisleObservations": [
+    {
+      "travel": "return-to-office",
+      "stops": [
+        {
+          "stop": [
+            31995.5,
+            9,
+            31689.5
+          ],
+          "pose": {
+            "x": 31995.5,
+            "z": 31689.5,
+            "feet": 9.01,
+            "yaw": -0.27094685033842053,
+            "seed": 167826651,
+            "creative": false,
+            "onGround": true
+          },
+          "clerk": {
+            "id": "civ:surface-v1:167826651:41:41:embassy:clerk",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "walk-to-records",
+            "restored": false,
+            "actor": {
+              "id": "mob-2rx3vf-1",
+              "position": [
+                31995.5,
+                9,
+                31701.590665875963
+              ],
+              "state": "active",
+              "grounded": true
+            }
+          }
+        },
+        {
+          "stop": [
+            31995.5,
+            9,
+            31701.5
+          ],
+          "pose": {
+            "x": 31995.5,
+            "z": 31701.5,
+            "feet": 9.01,
+            "yaw": 0,
+            "seed": 167826651,
+            "creative": false,
+            "onGround": true
+          },
+          "clerk": {
+            "id": "civ:surface-v1:167826651:41:41:embassy:clerk",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "walk-to-records",
+            "restored": false,
+            "actor": {
+              "id": "mob-2rx3vf-1",
+              "position": [
+                31995.5,
+                9,
+                31713.564128834172
+              ],
+              "state": "active",
+              "grounded": true
+            }
+          }
+        },
+        {
+          "stop": [
+            31995.5,
+            9,
+            31713.5
+          ],
+          "pose": {
+            "x": 31995.5,
+            "z": 31713.5,
+            "feet": 9.01,
+            "yaw": 0,
+            "seed": 167826651,
+            "creative": false,
+            "onGround": true
+          },
+          "clerk": {
+            "id": "civ:surface-v1:167826651:41:41:embassy:clerk",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "walk-to-records",
+            "restored": false,
+            "actor": {
+              "id": "mob-2rx3vf-1",
+              "position": [
+                31995.5,
+                9,
+                31725.713335161883
+              ],
+              "state": "active",
+              "grounded": true
+            }
+          }
+        },
+        {
+          "stop": [
+            31995.5,
+            9,
+            31725.5
+          ],
+          "pose": {
+            "x": 31995.5,
+            "z": 31725.5,
+            "feet": 9.01,
+            "yaw": 0,
+            "seed": 167826651,
+            "creative": false,
+            "onGround": true
+          },
+          "clerk": {
+            "id": "civ:surface-v1:167826651:41:41:embassy:clerk",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "walk-to-records",
+            "restored": false,
+            "actor": {
+              "id": "mob-2rx3vf-1",
+              "position": [
+                31984.24616633425,
+                9,
+                31730.499999999996
+              ],
+              "state": "active",
+              "grounded": true
+            }
+          }
+        },
+        {
+          "stop": [
+            31984.5,
+            9,
+            31730.5
+          ],
+          "pose": {
+            "x": 31984.5,
+            "z": 31730.5,
+            "feet": 9.01,
+            "yaw": 0,
+            "seed": 167826651,
+            "creative": false,
+            "onGround": true
+          },
+          "clerk": {
+            "id": "civ:surface-v1:167826651:41:41:embassy:clerk",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "walk-to-records",
+            "restored": false,
+            "actor": {
+              "id": "mob-2rx3vf-1",
+              "position": [
+                31973.592994911163,
+                9,
+                31736.499999996024
+              ],
+              "state": "active",
+              "grounded": true
+            }
+          }
+        },
+        {
+          "stop": [
+            31973.5,
+            9,
+            31736.5
+          ],
+          "pose": {
+            "x": 31973.5,
+            "z": 31736.5,
+            "feet": 9.01,
+            "yaw": 0,
+            "seed": 167826651,
+            "creative": false,
+            "onGround": true
+          },
+          "clerk": {
+            "id": "civ:surface-v1:167826651:41:41:embassy:clerk",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "walk-to-records",
+            "restored": false,
+            "actor": {
+              "id": "mob-2rx3vf-1",
+              "position": [
+                31961.18481976624,
+                9,
+                31736.499999999996
+              ],
+              "state": "active",
+              "grounded": true
+            }
+          }
+        },
+        {
+          "stop": [
+            31961.5,
+            9,
+            31736.5
+          ],
+          "pose": {
+            "x": 31961.5,
+            "z": 31736.5,
+            "feet": 9.01,
+            "yaw": 0,
+            "seed": 167826651,
+            "creative": false,
+            "onGround": true
+          },
+          "clerk": {
+            "id": "civ:surface-v1:167826651:41:41:embassy:clerk",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "return-to-office",
+            "restored": false,
+            "actor": {
+              "id": "mob-2rx3vf-1",
+              "position": [
+                31973.52658648724,
+                9,
+                31736.499999999996
+              ],
+              "state": "active",
+              "grounded": true
+            }
+          }
+        },
+        {
+          "stop": [
+            31973.5,
+            9,
+            31736.5
+          ],
+          "pose": {
+            "x": 31973.5,
+            "z": 31736.5,
+            "feet": 9.01,
+            "yaw": 0,
+            "seed": 167826651,
+            "creative": false,
+            "onGround": true
+          },
+          "clerk": {
+            "id": "civ:surface-v1:167826651:41:41:embassy:clerk",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "return-to-office",
+            "restored": false,
+            "actor": {
+              "id": "mob-2rx3vf-1",
+              "position": [
+                31984.145301692224,
+                9,
+                31730.50030517678
+              ],
+              "state": "active",
+              "grounded": true
+            }
+          }
+        },
+        {
+          "stop": [
+            31984.5,
+            9,
+            31730.5
+          ],
+          "pose": {
+            "x": 31984.5,
+            "z": 31730.5,
+            "feet": 9.01,
+            "yaw": 0,
+            "seed": 167826651,
+            "creative": false,
+            "onGround": true
+          },
+          "clerk": {
+            "id": "civ:surface-v1:167826651:41:41:embassy:clerk",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "return-to-office",
+            "restored": false,
+            "actor": {
+              "id": "mob-2rx3vf-1",
+              "position": [
+                31995.499999081738,
+                9,
+                31725.6208212429
+              ],
+              "state": "active",
+              "grounded": true
+            }
+          }
+        },
+        {
+          "stop": [
+            31995.5,
+            9,
+            31725.5
+          ],
+          "pose": {
+            "x": 31995.5,
+            "z": 31725.5,
+            "feet": 9.01,
+            "yaw": 0,
+            "seed": 167826651,
+            "creative": false,
+            "onGround": true
+          },
+          "clerk": {
+            "id": "civ:surface-v1:167826651:41:41:embassy:clerk",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "return-to-office",
+            "restored": false,
+            "actor": {
+              "id": "mob-2rx3vf-1",
+              "position": [
+                31995.499999999996,
+                9,
+                31713.228080713827
+              ],
+              "state": "active",
+              "grounded": true
+            }
+          }
+        },
+        {
+          "stop": [
+            31995.5,
+            9,
+            31713.5
+          ],
+          "pose": {
+            "x": 31995.5,
+            "z": 31713.5,
+            "feet": 9.01,
+            "yaw": 0,
+            "seed": 167826651,
+            "creative": false,
+            "onGround": true
+          },
+          "clerk": {
+            "id": "civ:surface-v1:167826651:41:41:embassy:clerk",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "return-to-office",
+            "restored": false,
+            "actor": {
+              "id": "mob-2rx3vf-1",
+              "position": [
+                31995.499999999996,
+                9,
+                31701.092655713845
+              ],
+              "state": "active",
+              "grounded": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "travel": "walk-to-records",
+      "stops": [
+        {
+          "stop": [
+            31995.5,
+            9,
+            31689.5
+          ],
+          "pose": {
+            "x": 31995.5,
+            "z": 31689.5,
+            "feet": 9.01,
+            "yaw": 0,
+            "seed": 167826651,
+            "creative": false,
+            "onGround": true
+          },
+          "clerk": {
+            "id": "civ:surface-v1:167826651:41:41:embassy:clerk",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "walk-to-records",
+            "restored": false,
+            "actor": {
+              "id": "mob-2rx3vf-1",
+              "position": [
+                31995.499999999996,
+                9,
+                31702.00009336964
+              ],
+              "state": "active",
+              "grounded": true
+            }
+          }
+        },
+        {
+          "stop": [
+            31995.5,
+            9,
+            31702.5
+          ],
+          "pose": {
+            "x": 31995.5,
+            "z": 31702.5,
+            "feet": 9.01,
+            "yaw": 0,
+            "seed": 167826651,
+            "creative": false,
+            "onGround": true
+          },
+          "clerk": {
+            "id": "civ:surface-v1:167826651:41:41:embassy:clerk",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "walk-to-records",
+            "restored": false,
+            "actor": {
+              "id": "mob-2rx3vf-1",
+              "position": [
+                31995.499999999996,
+                9,
+                31714.937846997665
+              ],
+              "state": "active",
+              "grounded": true
+            }
+          }
+        },
+        {
+          "stop": [
+            31995.5,
+            9,
+            31714.5
+          ],
+          "pose": {
+            "x": 31995.5,
+            "z": 31714.5,
+            "feet": 9.01,
+            "yaw": 0,
+            "seed": 167826651,
+            "creative": false,
+            "onGround": true
+          },
+          "clerk": {
+            "id": "civ:surface-v1:167826651:41:41:embassy:clerk",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "walk-to-records",
+            "restored": false,
+            "actor": {
+              "id": "mob-2rx3vf-1",
+              "position": [
+                31995.499999999996,
+                9,
+                31727.204442232356
+              ],
+              "state": "active",
+              "grounded": true
+            }
+          }
+        },
+        {
+          "stop": [
+            31995.5,
+            9,
+            31727.5
+          ],
+          "pose": {
+            "x": 31995.5,
+            "z": 31727.5,
+            "feet": 9.01,
+            "yaw": 0,
+            "seed": 167826651,
+            "creative": false,
+            "onGround": true
+          },
+          "clerk": {
+            "id": "civ:surface-v1:167826651:41:41:embassy:clerk",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "walk-to-records",
+            "restored": false,
+            "actor": {
+              "id": "mob-2rx3vf-1",
+              "position": [
+                31983.816836218073,
+                9,
+                31730.499999999996
+              ],
+              "state": "active",
+              "grounded": true
+            }
+          }
+        },
+        {
+          "stop": [
+            31983.5,
+            9,
+            31730.5
+          ],
+          "pose": {
+            "x": 31983.5,
+            "z": 31730.5,
+            "feet": 9.01,
+            "yaw": 0,
+            "seed": 167826651,
+            "creative": false,
+            "onGround": true
+          },
+          "clerk": {
+            "id": "civ:surface-v1:167826651:41:41:embassy:clerk",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "walk-to-records",
+            "restored": false,
+            "actor": {
+              "id": "mob-2rx3vf-1",
+              "position": [
+                31972.61994313839,
+                9,
+                31736.499999999563
+              ],
+              "state": "active",
+              "grounded": true
+            }
+          }
+        },
+        {
+          "stop": [
+            31972.5,
+            9,
+            31736.5
+          ],
+          "pose": {
+            "x": 31972.5,
+            "z": 31736.5,
+            "feet": 9.01,
+            "yaw": 0,
+            "seed": 167826651,
+            "creative": false,
+            "onGround": true
+          },
+          "clerk": {
+            "id": "civ:surface-v1:167826651:41:41:embassy:clerk",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "walk-to-records",
+            "restored": false,
+            "actor": {
+              "id": "mob-2rx3vf-1",
+              "position": [
+                31965.163558655804,
+                9,
+                31736.499999999996
+              ],
+              "state": "active",
+              "grounded": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "travel": "return-to-office",
+      "stops": [
+        {
+          "stop": [
+            31953.5,
+            9,
+            31736.5
+          ],
+          "pose": {
+            "x": 31953.5,
+            "z": 31736.5,
+            "feet": 9.01,
+            "yaw": -1.4056476493802699,
+            "seed": 167826651,
+            "creative": false,
+            "onGround": true
+          },
+          "clerk": {
+            "id": "civ:surface-v1:167826651:41:41:embassy:clerk",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "return-to-office",
+            "restored": false,
+            "actor": {
+              "id": "mob-2rx3vf-1",
+              "position": [
+                31965.894599184478,
+                9,
+                31736.499999999996
+              ],
+              "state": "active",
+              "grounded": true
+            }
+          }
+        },
+        {
+          "stop": [
+            31965.5,
+            9,
+            31736.5
+          ],
+          "pose": {
+            "x": 31965.5,
+            "z": 31736.5,
+            "feet": 9.01,
+            "yaw": 0,
+            "seed": 167826651,
+            "creative": false,
+            "onGround": true
+          },
+          "clerk": {
+            "id": "civ:surface-v1:167826651:41:41:embassy:clerk",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "return-to-office",
+            "restored": false,
+            "actor": {
+              "id": "mob-2rx3vf-1",
+              "position": [
+                31977.96867762821,
+                9,
+                31736.499999999996
+              ],
+              "state": "active",
+              "grounded": true
+            }
+          }
+        },
+        {
+          "stop": [
+            31977.5,
+            9,
+            31736.5
+          ],
+          "pose": {
+            "x": 31977.5,
+            "z": 31736.5,
+            "feet": 9.01,
+            "yaw": 0,
+            "seed": 167826651,
+            "creative": false,
+            "onGround": true
+          },
+          "clerk": {
+            "id": "civ:surface-v1:167826651:41:41:embassy:clerk",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "return-to-office",
+            "restored": false,
+            "actor": {
+              "id": "mob-2rx3vf-1",
+              "position": [
+                31988.24475724235,
+                9,
+                31730.500000016087
+              ],
+              "state": "active",
+              "grounded": true
+            }
+          }
+        },
+        {
+          "stop": [
+            31988.5,
+            9,
+            31730.5
+          ],
+          "pose": {
+            "x": 31988.5,
+            "z": 31730.5,
+            "feet": 9.01,
+            "yaw": 0,
+            "seed": 167826651,
+            "creative": false,
+            "onGround": true
+          },
+          "clerk": {
+            "id": "civ:surface-v1:167826651:41:41:embassy:clerk",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "return-to-office",
+            "restored": false,
+            "actor": {
+              "id": "mob-2rx3vf-1",
+              "position": [
+                31995.499999999993,
+                9,
+                31720.737463278616
+              ],
+              "state": "active",
+              "grounded": true
+            }
+          }
+        },
+        {
+          "stop": [
+            31995.5,
+            9,
+            31720.5
+          ],
+          "pose": {
+            "x": 31995.5,
+            "z": 31720.5,
+            "feet": 9.01,
+            "yaw": 0,
+            "seed": 167826651,
+            "creative": false,
+            "onGround": true
+          },
+          "clerk": {
+            "id": "civ:surface-v1:167826651:41:41:embassy:clerk",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "return-to-office",
+            "restored": false,
+            "actor": {
+              "id": "mob-2rx3vf-1",
+              "position": [
+                31995.499999999996,
+                9,
+                31708.122570206295
+              ],
+              "state": "active",
+              "grounded": true
+            }
+          }
+        },
+        {
+          "stop": [
+            31995.5,
+            9,
+            31708.5
+          ],
+          "pose": {
+            "x": 31995.5,
+            "z": 31708.5,
+            "feet": 9.01,
+            "yaw": 0,
+            "seed": 167826651,
+            "creative": false,
+            "onGround": true
+          },
+          "clerk": {
+            "id": "civ:surface-v1:167826651:41:41:embassy:clerk",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "return-to-office",
+            "restored": false,
+            "actor": {
+              "id": "mob-2rx3vf-1",
+              "position": [
+                31995.499999999996,
+                9,
+                31701.39932238052
+              ],
+              "state": "active",
+              "grounded": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "travel": "return-to-office",
+      "stops": [
+        {
+          "stop": [
+            31995.5,
+            9,
+            31689.5
+          ],
+          "pose": {
+            "x": 31995.5,
+            "z": 31689.5,
+            "feet": 9.01,
+            "yaw": -0.27094685033842053,
+            "seed": 167826651,
+            "creative": false,
+            "onGround": true
+          },
+          "clerk": {
+            "id": "civ:surface-v1:167826651:41:41:embassy:clerk",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "staff-office",
+            "restored": true,
+            "actor": {
+              "id": "mob-2rx3vf-i",
+              "position": [
+                31995.499999999996,
+                9,
+                31689.596080288997
+              ],
+              "state": "idle",
+              "grounded": true
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "recordsVisit": {
+    "clerk": {
+      "id": "civ:surface-v1:167826651:41:41:embassy:clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-office",
+      "restored": false,
+      "actor": {
+        "id": "mob-2rx3vf-1",
+        "position": [
+          31995.499999999996,
+          9,
+          31689.596080288997
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "visit": {
+      "id": "civ_15_15_consular-office",
+      "label": "Consular Office",
+      "sourceRevision": 0,
+      "point": [
+        31995,
+        9,
+        31689
+      ]
+    },
+    "pose": {
+      "x": 31995.5,
+      "z": 31689.5,
+      "feet": 9.000996249999998,
+      "yaw": 0,
+      "seed": 167826651,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "started": 1,
+  "shortWalk": {
+    "completed": [
+      {
+        "point": [
+          31953.5,
+          9,
+          31736.5
+        ],
+        "reached": {
+          "x": 31953.52835927459,
+          "z": 31736.5,
+          "feet": 9.000996249999998,
+          "yaw": -1.5707963267948966,
+          "seed": 167826651,
+          "creative": false,
+          "onGround": true
+        }
+      }
+    ]
+  },
+  "councilVisit": {
+    "clerk": {
+      "id": "civ:surface-v1:167826651:41:41:embassy:clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-records",
+      "restored": false,
+      "actor": {
+        "id": "mob-2rx3vf-1",
+        "position": [
+          31953.61415300177,
+          9,
+          31736.499999999996
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "visit": {
+      "id": "civ_15_15_embassy-records",
+      "label": "Embassy Records",
+      "sourceRevision": 0,
+      "point": [
+        31953,
+        9,
+        31736
+      ]
+    },
+    "pose": {
+      "x": 31953.525090202933,
+      "z": 31736.5,
+      "feet": 9.000996249999998,
+      "yaw": -1.5707963267948966,
+      "seed": 167826651,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "interior": {
+    "target": [
+      31950,
+      9,
+      31737
+    ],
+    "witness": {
+      "frame": 1042,
+      "consecutive": 4,
+      "pose": {
+        "x": 31956.5,
+        "z": 31736.5,
+        "feet": 9.000996249999998,
+        "yaw": -1.4056476493802699,
+        "seed": 167826651,
+        "creative": false,
+        "onGround": true
+      },
+      "required": [
+        "1997,1981",
+        "1998,1981",
+        "1999,1981",
+        "1995,1981",
+        "1996,1981",
+        "1995,1982",
+        "1996,1982",
+        "1997,1982",
+        "1998,1982",
+        "1999,1982",
+        "1995,1983",
+        "1996,1983",
+        "1997,1983",
+        "1998,1983",
+        "1999,1983",
+        "1995,1984",
+        "1996,1984",
+        "1997,1984",
+        "1998,1984",
+        "sky:1999,1982,0"
+      ],
+      "drawn": [
+        "1999,1981",
+        "1998,1981",
+        "1999,1982",
+        "1997,1981",
+        "1998,1982",
+        "1997,1982",
+        "sky:1999,1982,0",
+        "1999,1983",
+        "1998,1983",
+        "1999,1984",
+        "1997,1983",
+        "1998,1984",
+        "1997,1984",
+        "1996,1983",
+        "1998,1985",
+        "1996,1982",
+        "1996,1984",
+        "1997,1985",
+        "1996,1981",
+        "1996,1985",
+        "1995,1983",
+        "1995,1982",
+        "1995,1984",
+        "1995,1981",
+        "1995,1985"
+      ],
+      "faults": []
+    },
+    "sha256": "1431931ea7f264cb22eff453cf9840481f575f94f85b61fd3e3687138133566a"
+  },
+  "returnVisit": {
+    "clerk": {
+      "id": "civ:surface-v1:167826651:41:41:embassy:clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-office",
+      "restored": false,
+      "actor": {
+        "id": "mob-2rx3vf-1",
+        "position": [
+          31995.499999999996,
+          9,
+          31689.596080288997
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "visit": {
+      "id": "civ_15_15_consular-office",
+      "label": "Consular Office",
+      "sourceRevision": 0,
+      "point": [
+        31995,
+        9,
+        31689
+      ]
+    },
+    "pose": {
+      "x": 31995.5,
+      "z": 31689.5,
+      "feet": 9.000996249999998,
+      "yaw": 0,
+      "seed": 167826651,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "journalSha256": "45b5addcfe1da2c360bfc30a230974f35ae8b7745bd75c1fedcd9edf448545cf",
+  "journalReceipts": [
+    {
+      "revision": 1,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "adventure:quest:accept",
+        "attemptId": "discovery:quest:embassy-records-167826651-41-41",
+        "expectedRevision": 0,
+        "sourceRevision": "0",
+        "evidence": "{\"id\":\"civ_15_15_consular-office\",\"label\":\"Consular Office\",\"sourceRevision\":0,\"point\":[31995,9,31689]}"
+      },
+      "claim": "discovery:quest:embassy-records-167826651-41-41",
+      "outcome": "{\"lesson\":\"discovery:quest:embassy-records-167826651-41-41\",\"visit\":{\"id\":\"civ_15_15_consular-office\",\"label\":\"Consular Office\",\"sourceRevision\":0,\"point\":[31995,9,31689]},\"source\":\"adventure:quest:accept\"}"
+    },
+    {
+      "revision": 2,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "adventure:civic:register",
+        "attemptId": "civ_15_15_embassy-records",
+        "expectedRevision": 1,
+        "sourceRevision": "1",
+        "evidence": "{\"id\":\"civ_15_15_embassy-records\",\"label\":\"Embassy Records\",\"sourceRevision\":1,\"point\":[31953,9,31736]}"
+      },
+      "claim": "civ_15_15_embassy-records",
+      "outcome": "{\"lesson\":\"discovery:quest:embassy-records-167826651-41-41\",\"visit\":{\"id\":\"civ_15_15_embassy-records\",\"label\":\"Embassy Records\",\"sourceRevision\":1,\"point\":[31953,9,31736]},\"source\":\"adventure:civic:register\"}"
+    },
+    {
+      "revision": 3,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "adventure:quest:complete",
+        "attemptId": "discovery:quest:embassy-records-167826651-41-41:complete",
+        "expectedRevision": 2,
+        "sourceRevision": "2",
+        "evidence": "{\"id\":\"civ_15_15_consular-office\",\"label\":\"Consular Office\",\"sourceRevision\":2,\"point\":[31995,9,31689]}"
+      },
+      "claim": "discovery:quest:embassy-records-167826651-41-41:complete",
+      "outcome": "{\"lesson\":\"discovery:quest:embassy-records-167826651-41-41\",\"visit\":{\"id\":\"civ_15_15_consular-office\",\"label\":\"Consular Office\",\"sourceRevision\":2,\"point\":[31995,9,31689]},\"source\":\"adventure:quest:complete\"}"
+    }
+  ],
+  "settingsSave": "World edits verified and saved",
+  "saved": {
+    "receipt": {
+      "placementSha256": "4964a9fa0f86626171e5eec6a914d64c213d4bc98f23a95845a2af80728e4d47",
+      "pavedStageSha256": "2210f8bca94c32ca77324a6e61371809e0eb562fa5eb22f587300fcfe117a197",
+      "plots": [
+        {
+          "canonicalId": "r4:embassy:temperate:medium:02",
+          "sourceVersion": "2dd96b6bd9519429e7f07b69a5d51c0e4b6588b26214f23cf766caa420708b75",
+          "origin": [
+            31926,
+            8,
+            31666
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          31961,
+          10,
+          31673
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          31979,
+          10,
+          31673
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          32009,
+          10,
+          31692
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          31930,
+          10,
+          31710
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          32012,
+          10,
+          31719
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          31930,
+          10,
+          31737
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          31970,
+          9,
+          31680
+        ],
+        "numericId": 61,
+        "orientation": 0
+      },
+      {
+        "at": [
+          31950,
+          9,
+          31710
+        ],
+        "numericId": 61,
+        "orientation": 0
+      },
+      {
+        "at": [
+          31990,
+          9,
+          31692
+        ],
+        "numericId": 61,
+        "orientation": 0
+      },
+      {
+        "at": [
+          31950,
+          9,
+          31737
+        ],
+        "numericId": 61,
+        "orientation": 0
+      },
+      {
+        "at": [
+          31990,
+          9,
+          31719
+        ],
+        "numericId": 61,
+        "orientation": 0
+      }
+    ],
+    "banks": {
+      "base": "35ff91a22e47340d2ab1723b6047c81c13d4d9a2161ac6da8753855d104d719a",
+      "profile": "0ea9f92ef256038645acc8099f30bf01102dc2b3b9a9cfd891ec0cd478f5e22a",
+      "pack2": "bdeed0f443b007ac3b0caa05fc80e01fa8bbb3e219584b01daae95f8e81b5302",
+      "manual14": "cedf8f730167189987b0d32f21c38dbc9432d9cabf9379af53fa3cd56fa027c7",
+      "pack5": "2172d3cf879c17ef3dd6d724c4577fec0a7866111ac1da45b5bdc1f2ecca2e8a",
+      "pack3": "c776c69d980b574ff9e8d948d022ebb41bb04c0e702b17ebff5d1c1a3e20b333"
+    }
+  },
+  "workdaySha256": "b0109e1652b7df5eb08da49fb0df317f65a3936ad108cf202c0eb0be767d564b",
+  "movement": {
+    "shift": 1,
+    "waypoint": 88,
+    "wait": 1.1333333333333335,
+    "position": [
+      31995.499999999996,
+      9,
+      31689.596080288997
+    ]
+  },
+  "originClosed": "ECONNREFUSED",
+  "coldWorkdaySha256": "b0109e1652b7df5eb08da49fb0df317f65a3936ad108cf202c0eb0be767d564b",
+  "cold": {
+    "receipt": {
+      "placementSha256": "4964a9fa0f86626171e5eec6a914d64c213d4bc98f23a95845a2af80728e4d47",
+      "pavedStageSha256": "2210f8bca94c32ca77324a6e61371809e0eb562fa5eb22f587300fcfe117a197",
+      "plots": [
+        {
+          "canonicalId": "r4:embassy:temperate:medium:02",
+          "sourceVersion": "2dd96b6bd9519429e7f07b69a5d51c0e4b6588b26214f23cf766caa420708b75",
+          "origin": [
+            31926,
+            8,
+            31666
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          31961,
+          10,
+          31673
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          31979,
+          10,
+          31673
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          32009,
+          10,
+          31692
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          31930,
+          10,
+          31710
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          32012,
+          10,
+          31719
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          31930,
+          10,
+          31737
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          31970,
+          9,
+          31680
+        ],
+        "numericId": 61,
+        "orientation": 0
+      },
+      {
+        "at": [
+          31950,
+          9,
+          31710
+        ],
+        "numericId": 61,
+        "orientation": 0
+      },
+      {
+        "at": [
+          31990,
+          9,
+          31692
+        ],
+        "numericId": 61,
+        "orientation": 0
+      },
+      {
+        "at": [
+          31950,
+          9,
+          31737
+        ],
+        "numericId": 61,
+        "orientation": 0
+      },
+      {
+        "at": [
+          31990,
+          9,
+          31719
+        ],
+        "numericId": 61,
+        "orientation": 0
+      }
+    ],
+    "banks": {
+      "base": "35ff91a22e47340d2ab1723b6047c81c13d4d9a2161ac6da8753855d104d719a",
+      "profile": "0ea9f92ef256038645acc8099f30bf01102dc2b3b9a9cfd891ec0cd478f5e22a",
+      "pack2": "bdeed0f443b007ac3b0caa05fc80e01fa8bbb3e219584b01daae95f8e81b5302",
+      "manual14": "cedf8f730167189987b0d32f21c38dbc9432d9cabf9379af53fa3cd56fa027c7",
+      "pack5": "2172d3cf879c17ef3dd6d724c4577fec0a7866111ac1da45b5bdc1f2ecca2e8a",
+      "pack3": "c776c69d980b574ff9e8d948d022ebb41bb04c0e702b17ebff5d1c1a3e20b333"
+    }
+  },
+  "coldJournalSha256": "45b5addcfe1da2c360bfc30a230974f35ae8b7745bd75c1fedcd9edf448545cf",
+  "coldExterior": {
+    "target": [
+      31970,
+      14.879999999999999,
+      31669
+    ],
+    "witness": {
+      "frame": 79,
+      "consecutive": 4,
+      "pose": {
+        "x": 31975.5,
+        "z": 31651.5,
+        "feet": 8.000996249999998,
+        "yaw": -0.27094685033842053,
+        "seed": 167826651,
+        "creative": false,
+        "onGround": true
+      },
+      "required": [
+        "1997,1979",
+        "1998,1979",
+        "1997,1980",
+        "1998,1980",
+        "1999,1980",
+        "2000,1980",
+        "sky:1997,1979,0",
+        "sky:1997,1980,0",
+        "sky:1998,1979,0",
+        "sky:1998,1980,0"
+      ],
+      "drawn": [
+        "1998,1978",
+        "1998,1977",
+        "1997,1978",
+        "1999,1978",
+        "1998,1979",
+        "1997,1977",
+        "1999,1977",
+        "1997,1979",
+        "1999,1979",
+        "1998,1976",
+        "1996,1978",
+        "2000,1978",
+        "1998,1980",
+        "1997,1976",
+        "1999,1976",
+        "1996,1979",
+        "2000,1979",
+        "1997,1980",
+        "1999,1980",
+        "1996,1980",
+        "2000,1980",
+        "sky:1998,1979,0",
+        "sky:1997,1979,0",
+        "sky:1998,1980,0",
+        "sky:1997,1980,0"
+      ],
+      "faults": []
+    },
+    "sha256": "36f33b1407ab369ac8d43943d91ee51585e3121c2f3593741de585ca74c28905"
+  },
+  "coldClerk": {
+    "clerk": {
+      "id": "civ:surface-v1:167826651:41:41:embassy:clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-office",
+      "restored": true,
+      "actor": {
+        "id": "mob-2rx3vf-i",
+        "position": [
+          31995.499999999996,
+          9,
+          31689.596080288997
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "visit": {
+      "id": "civ_15_15_consular-office",
+      "label": "Consular Office",
+      "sourceRevision": 0,
+      "point": [
+        31995,
+        9,
+        31689
+      ]
+    },
+    "pose": {
+      "x": 31995.5,
+      "z": 31689.5,
+      "feet": 9.000996249999998,
+      "yaw": 0,
+      "seed": 167826651,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "clerkView": {
+    "target": [
+      31995,
+      9,
+      31689
+    ],
+    "witness": {
+      "frame": 117,
+      "consecutive": 4,
+      "pose": {
+        "x": 31995.5,
+        "z": 31692.5,
+        "feet": 9.000996249999998,
+        "yaw": 3.141592653589793,
+        "seed": 167826651,
+        "creative": false,
+        "onGround": true
+      },
+      "required": [
+        "1997,1979",
+        "1998,1979",
+        "1997,1980",
+        "1998,1980",
+        "1999,1980",
+        "2000,1980",
+        "1997,1981",
+        "1998,1981",
+        "1999,1981",
+        "2000,1981",
+        "1997,1982",
+        "1998,1982",
+        "1999,1982",
+        "2000,1982",
+        "sky:1997,1979,0",
+        "sky:1997,1980,0",
+        "sky:1998,1979,0",
+        "sky:1998,1980,0",
+        "sky:1999,1982,0"
+      ],
+      "drawn": [
+        "1998,1978",
+        "1999,1978",
+        "1998,1979",
+        "1997,1979",
+        "1999,1979",
+        "1998,1980",
+        "2000,1979",
+        "1997,1980",
+        "1999,1980",
+        "2000,1980",
+        "sky:1998,1979,0",
+        "sky:1997,1979,0",
+        "sky:1998,1980,0",
+        "sky:1997,1980,0",
+        "1999,1981",
+        "1998,1981",
+        "2000,1981",
+        "2001,1980",
+        "1999,1982",
+        "1997,1981",
+        "2001,1981",
+        "1998,1982",
+        "2000,1982",
+        "1997,1982",
+        "sky:1999,1982,0"
+      ],
+      "faults": []
+    },
+    "sha256": "e980112b64074e53027b3f4be10b18e09decd99d419ae9826a34167d3567a374"
+  },
+  "graphics": {
+    "glError": 0,
+    "contextLost": false
+  },
+  "coldAuditSha256": "b4589a38c5c63c8b2a52da4ac024fd11eecad17173c7f7a78136e9bd21360401"
+}

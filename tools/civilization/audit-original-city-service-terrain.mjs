@@ -709,7 +709,7 @@ function prepareScopedAccess(world, storage, survey, candidate, expandedManual14
       const {plan}=prepareSurveyedRoadPlacement({survey:{...survey,links:[link.route]},world,storage,
         retainNaturalApproaches:true,verifyNavigation:true,expandedManual14Store,retainPack3Owner:true,isReserved:(a,c)=>outsideSearch(a,c)||water(a,c)});
       if (plan.ok) {
-        const id = candidate.plan.canonicalId, civic = /^r4:(civic-hall|guildhall):/.test(id);
+        const id = candidate.plan.canonicalId, civic = /^r4:(civic-hall|guildhall|embassy):/.test(id);
         if (publican || civic || materialWorkshops.some(row => row.canonicalId === id)) {
           const paved = openVillagePlacementStage(plan.record, villagePlacementStageScope(plan.record)).stage;
           if (!hasAdjacentPavedFrontage(paved.road)) {
@@ -1379,6 +1379,7 @@ for (const canonicalId of ids) {
   // A Town bank probe takes only its first legal lot into the independent cold replay.
   for (const candidate of townBankProbe ? promising.slice(0, 1) : promising) {
     const { plan } = candidate;let capturedMerchantPlacement;
+    if (institutionProbe && blueprint.type === 'embassy') console.log(JSON.stringify({embassyLot:plan.origin,elapsed:Math.round(performance.now())}));
     if (townBankProbe || bank?.paths) {
       const projected = hillProofs.get(candidate);
       assert(!projected || projected.proof && projected.current());
@@ -1587,7 +1588,7 @@ for (const canonicalId of ids) {
               allBankApproaches(reopened.world, candidate, bank), 'Disconnected original bank arcade');
           if (exactBankHill) bankHillReopen = reopened;
         }
-        if (institutionProbe && blueprint.type === 'guildhall') {
+        if (institutionProbe && (blueprint.type === 'guildhall' || blueprint.type === 'embassy')) {
           assert.ok(scopedRoad.ok && consecutiveVillageRoadStages(stage.record, scopedRoad.record, stage.scope));
           const paved = openVillagePlacementStage(scopedRoad.record, stage.scope).stage;
           const bank = draftVillagePlacementStorage(seed, paved.staged);
