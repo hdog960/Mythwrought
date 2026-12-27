@@ -1,0 +1,303 @@
+{
+  "visualOnly": true,
+  "retainedCopyInvariant": true,
+  "masterUnchanged": true,
+  "admitted": false,
+  "poolDelta": 0,
+  "site": "civ:surface-v1:27051:-17:19",
+  "plot": {
+    "canonicalId": "r3a:mining-workshop:snow:small:2",
+    "sourceVersion": "58107fd8bbdf7f9f58cfec4438b38f64e6b414415e6b60903281d2d909a87149",
+    "origin": [
+      -12797,
+      9,
+      14945
+    ],
+    "turns": 0
+  },
+  "worker": "civ:surface-v1:27051:-17:19:r3a-mining-workshop-snow-small-2:mining-workshop",
+  "sourceRows": 5694,
+  "pavers": 3,
+  "cellSha256": "5dcc0b7826deb6f502a52fd9f07781474ea8da61542ef2729cc7a23aa1538687",
+  "reportSha256": "2c6ae4d37d5ffcef99c0cc470046a6fe98cb023469ddacd296817395526ba5e8",
+  "priorManifest": "2cd1f7e9223b0390ef2ad1107626da3410da38f54caed54ce62af2f5e8075df6",
+  "priorPair": "590c5a93df05a757ddc2b37e1188ab82581b0d1428dfa5e56ca42355de54a357",
+  "priorNative": "70e934f8ec2742d7b1da0e8a90d0b26eaa0265806d2d38ada135ba0989b0944a",
+  "ledger": "11d09260f9981696bd2cf1f82d1e93a685bac082ff60a244ba852881f16fc0c9",
+  "archivedWorkday": "680d98bd1b67e181efc79f8bd482044745078f12a065ae1a512e02c58ca53a22",
+  "retainedBeforeAndAfter": "558ae90f8178ee36c4ea47889aaadeeade703bbb83cccb8a18dbddb12b0c2d17",
+  "finishedCycles": 4,
+  "health": {
+    "tag": "close",
+    "samples": 123,
+    "min": 100,
+    "max": 100,
+    "fault": null,
+    "last": 100,
+    "hp": 100,
+    "incident": null
+  },
+  "aspect": 2.1882716049382718,
+  "planDimensions": {
+    "width": 709,
+    "height": 324
+  },
+  "actualFramebuffer": {
+    "width": 709,
+    "height": 324
+  },
+  "detailed": [
+    {
+      "label": "screen-12800,9,14991-2533",
+      "eye": [
+        -12799.5,
+        10.550996249999999,
+        14991.5
+      ],
+      "sourceCenters": 5694,
+      "clear": 5694,
+      "entranceApproachSupport": [
+        -12778,
+        9,
+        14991
+      ],
+      "approachSupportHits": 0,
+      "foreignHits": 0
+    },
+    {
+      "label": "screen-12765,9,15004-2220",
+      "eye": [
+        -12764.5,
+        10.550996249999999,
+        15004.5
+      ],
+      "sourceCenters": 5694,
+      "clear": 5669,
+      "entranceApproachSupport": [
+        -12778,
+        9,
+        14991
+      ],
+      "approachSupportHits": 25,
+      "foreignHits": 0
+    }
+  ],
+  "review": {
+    "accepted": [
+      "68d13b1adf5078768144f218a4b3907530c706053afac0fdcaca1880ddcd564e",
+      "f77c133c2ce710fb3ec341346490631b17b1abb25b59ca0cfec20dbb7b1c25ee"
+    ],
+    "sessionSha256": "93d523b7b1f6f4841b0e9730a164187d01a07fb267b43d9dfb443f7a59cdb935",
+    "assessment": [
+      "Southwest corner, all 18 owners drawn. Visible full raised stone walls and projecting roof sections. Trees stand clear of the structure.",
+      "South complement. Trees at the left and right frame the wall. The public step at the base is part of the signed route. This view draws 12 owners. All 18 are covered by the southwest view."
+    ],
+    "rootIndependentReviewPending": true
+  },
+  "strict": {
+    "ok": true,
+    "reason": "all-source-owners-reviewed",
+    "owners": [
+      "-798,934",
+      "-798,935",
+      "-798,936",
+      "-799,934",
+      "-799,935",
+      "-799,936",
+      "-800,934",
+      "-800,935",
+      "-800,936",
+      "sky:-798,934,0",
+      "sky:-798,935,0",
+      "sky:-798,936,0",
+      "sky:-799,934,0",
+      "sky:-799,935,0",
+      "sky:-799,936,0",
+      "sky:-800,934,0",
+      "sky:-800,935,0",
+      "sky:-800,936,0"
+    ],
+    "covered": [
+      "-798,934",
+      "-798,935",
+      "-798,936",
+      "-799,934",
+      "-799,935",
+      "-799,936",
+      "-800,934",
+      "-800,935",
+      "-800,936",
+      "sky:-798,934,0",
+      "sky:-798,935,0",
+      "sky:-798,936,0",
+      "sky:-799,934,0",
+      "sky:-799,935,0",
+      "sky:-799,936,0",
+      "sky:-800,934,0",
+      "sky:-800,935,0",
+      "sky:-800,936,0"
+    ],
+    "uncovered": [],
+    "views": [
+      {
+        "label": "screen-12800,9,14991-2533",
+        "seat": [
+          -12800,
+          9,
+          14991
+        ],
+        "target": [
+          -12772.319941745689,
+          25.332864353323288,
+          14973.821650579352
+        ],
+        "reason": "view-ready",
+        "expected": [
+          "-798,934",
+          "-798,935",
+          "-798,936",
+          "-799,934",
+          "-799,935",
+          "-799,936",
+          "-800,934",
+          "-800,935",
+          "-800,936",
+          "sky:-798,934,0",
+          "sky:-798,935,0",
+          "sky:-798,936,0",
+          "sky:-799,934,0",
+          "sky:-799,935,0",
+          "sky:-799,936,0",
+          "sky:-800,934,0",
+          "sky:-800,935,0",
+          "sky:-800,936,0"
+        ],
+        "ineligible": [],
+        "offscreen": [],
+        "frame": 79
+      }
+    ]
+  },
+  "union": {
+    "ok": true,
+    "reason": "all-source-owners-reviewed",
+    "owners": [
+      "-798,934",
+      "-798,935",
+      "-798,936",
+      "-799,934",
+      "-799,935",
+      "-799,936",
+      "-800,934",
+      "-800,935",
+      "-800,936",
+      "sky:-798,934,0",
+      "sky:-798,935,0",
+      "sky:-798,936,0",
+      "sky:-799,934,0",
+      "sky:-799,935,0",
+      "sky:-799,936,0",
+      "sky:-800,934,0",
+      "sky:-800,935,0",
+      "sky:-800,936,0"
+    ],
+    "covered": [
+      "-798,934",
+      "-798,935",
+      "-798,936",
+      "-799,934",
+      "-799,935",
+      "-799,936",
+      "-800,934",
+      "-800,935",
+      "-800,936",
+      "sky:-798,934,0",
+      "sky:-798,935,0",
+      "sky:-798,936,0",
+      "sky:-799,934,0",
+      "sky:-799,935,0",
+      "sky:-799,936,0",
+      "sky:-800,934,0",
+      "sky:-800,935,0",
+      "sky:-800,936,0"
+    ],
+    "uncovered": [],
+    "views": [
+      {
+        "label": "screen-12800,9,14991-2533",
+        "seat": [
+          -12800,
+          9,
+          14991
+        ],
+        "target": [
+          -12772.319941745689,
+          25.332864353323288,
+          14973.821650579352
+        ],
+        "reason": "view-ready",
+        "expected": [
+          "-798,934",
+          "-798,935",
+          "-798,936",
+          "-799,934",
+          "-799,935",
+          "-799,936",
+          "-800,934",
+          "-800,935",
+          "-800,936",
+          "sky:-798,934,0",
+          "sky:-798,935,0",
+          "sky:-798,936,0",
+          "sky:-799,934,0",
+          "sky:-799,935,0",
+          "sky:-799,936,0",
+          "sky:-800,934,0",
+          "sky:-800,935,0",
+          "sky:-800,936,0"
+        ],
+        "ineligible": [],
+        "offscreen": [],
+        "frame": 79
+      },
+      {
+        "label": "screen-12765,9,15004-2220",
+        "seat": [
+          -12765,
+          9,
+          15004
+        ],
+        "target": [
+          -12777,
+          22.200000000000003,
+          14969
+        ],
+        "reason": "view-ready",
+        "expected": [
+          "-798,935",
+          "-798,936",
+          "-799,935",
+          "-799,936",
+          "-800,935",
+          "-800,936",
+          "sky:-798,935,0",
+          "sky:-798,936,0",
+          "sky:-799,935,0",
+          "sky:-799,936,0",
+          "sky:-800,935,0",
+          "sky:-800,936,0"
+        ],
+        "ineligible": [
+          "-798,934",
+          "-799,934",
+          "-800,934",
+          "sky:-798,934,0",
+          "sky:-799,934,0",
+          "sky:-800,934,0"
+        ],
+        "offscreen": [],
+        "frame": 98
+      }
+    ]
+  }
+}

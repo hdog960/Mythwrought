@@ -1,0 +1,453 @@
+{
+  "canonical": "ace46c2f2028aaa1f7f98380f4dd7a7adead886f",
+  "queueRevision": 1240,
+  "queueSha256": "1e543b8fed13aafb2c9009745ea0773b907ecee9e060853f2ed14000d3d704b3",
+  "amendmentSha256": "e4c644492d6b446ec09a40bc3965e566d5c3609440c26b18d552e26e89214aa1",
+  "rootReviewSha256": "20d05cc3767e0a947d8d0076738496a5e975cf1e12611cc6d51ec900096a8155",
+  "pairSha256": "a436b098e0f4a9ceb5634ad91ff5b2727ff0ae1daa70c0421cb7579d2b64b462",
+  "stockCheckerSha256": "5c7e4e3a2eb16646220fe7c26838c8108bf0b8532cd86267b2d35450bbb73fc0",
+  "ownerCount": 714,
+  "verified": true,
+  "installed": false,
+  "scope": "Read-only geometry audit of Root reservation. Terrain values supplied by Root. Auxiliary review excludes only this exact reservation and hashes the derived inputs.",
+  "current": {
+    "queueRevision": 1240,
+    "snapshotSha256": "ca2c1079d0d95427c84c079f9acdd79877068194b0ecf8a4f3ca0be65a28a231",
+    "archiveSha256": "8e0c3394fc65a2b6b20369cd9e2acd51ce6fd72bc59da53a92b62e34df765a47",
+    "geometrySha256": "8dbe83ef92b40eaaca31768b4e9f23a2838e85fc7e1a44fcc1f3f5d895515e19",
+    "state": "owner-overlap",
+    "advanced": false,
+    "conflicts": [
+      {
+        "owner": "r3a:mining-workshop:snow:small:2",
+        "version": "58107fd8bbdf7f9f58cfec4438b38f64e6b414415e6b60903281d2d909a87149",
+        "origin": [
+          25692,
+          10,
+          -11949
+        ],
+        "turns": 0,
+        "reason": "plot-road",
+        "at": [
+          25711,
+          12,
+          -11904
+        ]
+      },
+      {
+        "owner": "r3a:mining-workshop:snow:small:2",
+        "version": "58107fd8bbdf7f9f58cfec4438b38f64e6b414415e6b60903281d2d909a87149",
+        "origin": [
+          25692,
+          10,
+          -11949
+        ],
+        "turns": 0,
+        "reason": "plot-plot"
+      }
+    ],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  },
+  "withoutExactSelf": {
+    "queueRevision": 1240,
+    "snapshotSha256": "1d855e4723ca0d40e04e156d33bdc63b4f729358c9f97ab1629b4e460b3ec2a1",
+    "archiveSha256": "4f064cfc8e59a8a3addc5b73c6d82ebefa3f272934ed0fb56eba148de6800d56",
+    "geometrySha256": "8dbe83ef92b40eaaca31768b4e9f23a2838e85fc7e1a44fcc1f3f5d895515e19",
+    "state": "pending-root-reservation",
+    "advanced": false,
+    "conflicts": [],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  },
+  "full": {
+    "owner": "r3a:mining-workshop:snow:small:2",
+    "version": "58107fd8bbdf7f9f58cfec4438b38f64e6b414415e6b60903281d2d909a87149",
+    "seed": 1417612859,
+    "site": "civ:surface-v1:1417612859:33:-16",
+    "origin": [
+      25692,
+      10,
+      -11949
+    ],
+    "turns": 0,
+    "dimensions": [
+      40,
+      33,
+      48
+    ],
+    "road": [
+      [
+        25709,
+        7,
+        -11899
+      ],
+      [
+        25709,
+        7,
+        -11898
+      ],
+      [
+        25711,
+        9,
+        -11899
+      ],
+      [
+        25710,
+        8,
+        -11899
+      ],
+      [
+        25709,
+        8,
+        -11897
+      ],
+      [
+        25711,
+        12,
+        -11904
+      ],
+      [
+        25711,
+        9,
+        -11900
+      ],
+      [
+        25711,
+        10,
+        -11901
+      ],
+      [
+        25711,
+        10,
+        -11902
+      ],
+      [
+        25711,
+        11,
+        -11903
+      ],
+      [
+        25711,
+        11,
+        -11905
+      ],
+      [
+        25711,
+        11,
+        -11906
+      ],
+      [
+        25711,
+        11,
+        -11907
+      ],
+      [
+        25711,
+        11,
+        -11908
+      ],
+      [
+        25711,
+        11,
+        -11909
+      ],
+      [
+        25711,
+        11,
+        -11910
+      ],
+      [
+        25711,
+        11,
+        -11911
+      ],
+      [
+        25712,
+        11,
+        -11911
+      ],
+      [
+        25713,
+        11,
+        -11911
+      ],
+      [
+        25714,
+        11,
+        -11911
+      ],
+      [
+        25715,
+        11,
+        -11911
+      ],
+      [
+        25716,
+        11,
+        -11911
+      ],
+      [
+        25702,
+        11,
+        -11921
+      ],
+      [
+        25703,
+        11,
+        -11921
+      ],
+      [
+        25704,
+        11,
+        -11921
+      ],
+      [
+        25705,
+        11,
+        -11921
+      ],
+      [
+        25706,
+        11,
+        -11921
+      ],
+      [
+        25707,
+        11,
+        -11921
+      ],
+      [
+        25708,
+        11,
+        -11921
+      ],
+      [
+        25709,
+        11,
+        -11921
+      ],
+      [
+        25710,
+        11,
+        -11921
+      ],
+      [
+        25711,
+        11,
+        -11921
+      ],
+      [
+        25712,
+        11,
+        -11921
+      ],
+      [
+        25713,
+        11,
+        -11921
+      ],
+      [
+        25714,
+        11,
+        -11921
+      ],
+      [
+        25715,
+        11,
+        -11921
+      ],
+      [
+        25715,
+        11,
+        -11920
+      ],
+      [
+        25715,
+        11,
+        -11919
+      ],
+      [
+        25715,
+        11,
+        -11918
+      ],
+      [
+        25715,
+        11,
+        -11917
+      ],
+      [
+        25715,
+        11,
+        -11916
+      ],
+      [
+        25715,
+        11,
+        -11915
+      ],
+      [
+        25715,
+        11,
+        -11914
+      ],
+      [
+        25716,
+        11,
+        -11914
+      ],
+      [
+        25716,
+        11,
+        -11913
+      ],
+      [
+        25716,
+        11,
+        -11912
+      ],
+      [
+        25701,
+        12,
+        -11921
+      ],
+      [
+        25717,
+        12,
+        -11912
+      ],
+      [
+        25712,
+        10,
+        -11884
+      ],
+      [
+        25712,
+        10,
+        -11887
+      ],
+      [
+        25709,
+        9,
+        -11884
+      ],
+      [
+        25716,
+        11,
+        -11909
+      ],
+      [
+        25716,
+        11,
+        -11910
+      ],
+      [
+        25711,
+        10,
+        -11891
+      ],
+      [
+        25707,
+        9,
+        -11891
+      ],
+      [
+        25715,
+        9,
+        -11891
+      ],
+      [
+        25740,
+        9,
+        -11906
+      ],
+      [
+        25718,
+        12,
+        -11971
+      ],
+      [
+        25741,
+        10,
+        -11905
+      ],
+      [
+        25696,
+        11,
+        -11961
+      ]
+    ],
+    "placementSha256": "1de8e5c4ace9df7c70795b36f70890b02f5e4d963e9a03a98a23d1cf2f7704c5",
+    "pavingSha256": "dec3de13513c980275d038ee9242d56f515b9430b5022a6153e8c3a641e13a37"
+  },
+  "signedPavers": [
+    [
+      25709,
+      7,
+      -11899
+    ],
+    [
+      25709,
+      7,
+      -11898
+    ]
+  ],
+  "extraPaving": [],
+  "cameraOnly": [
+    [
+      25741,
+      10,
+      -11905
+    ],
+    [
+      25696,
+      11,
+      -11961
+    ]
+  ],
+  "rootTerrain": [
+    {
+      "column": [
+        25741,
+        10,
+        -11905
+      ],
+      "bearing": {
+        "topY": 9,
+        "id": 272
+      },
+      "support": 272,
+      "feet": 0,
+      "waterSupport": null,
+      "waterFeet": null,
+      "headClear": true,
+      "grounded": true,
+      "protected": false,
+      "foreign": false
+    },
+    {
+      "column": [
+        25696,
+        11,
+        -11961
+      ],
+      "bearing": {
+        "topY": 10,
+        "id": 272
+      },
+      "support": 272,
+      "feet": 0,
+      "waterSupport": null,
+      "waterFeet": null,
+      "headClear": true,
+      "grounded": true,
+      "protected": false,
+      "foreign": false
+    }
+  ]
+}

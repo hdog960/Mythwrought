@@ -1,0 +1,661 @@
+{
+  "schema": "mythwrought.lane06.material-workshop-B-631.v1",
+  "canonical": "3ff864ba66fab7636d98f2c3b6ea3fe6ce14fc0e",
+  "official": 631,
+  "stage": "20261224-v1562679",
+  "queue": 1229,
+  "queueSha256": "ec0defa412042efbf34ae5b3805cfae8a75cdfd3cb66a167a5b9e74e5bd98b43",
+  "reservationProposalSha256": "5401a3e7b8a4104049f8de1e436ca9f975bb97b6030f624c38b92a416849df7f",
+  "selfReviewSha256": "b74d76cfdbb8b262dfdd76ae0e73171b8d1c22a8b18f6b51f2d05a4eaebf6f7c",
+  "reservationArchiveSha256": "f6c1d9f34ddbeeea8e25e1caad9c56a71d1acc8babb5bd2efea3199f880272ec",
+  "ownerClaimsSha256": "a935a9b0d0db5d15331c5ed2eafd5c17e04af3241923702a6bdd631915f103a8",
+  "ownerArchiveSha256": "1ebd78dc4ea179a5a8c018ed47abf34df6780aa5f3f0e3ef6bcb8fd2e93c06cd",
+  "authority": "Root GO plus the exact signed q1229 direct reviews. Live queue not downloaded.",
+  "candidateOnly": true,
+  "admitted": false,
+  "additionalCredit": false,
+  "siteLetter": "B",
+  "purpose": "One independently reserved second site only. A unchanged. Root sole reviewer and writer.",
+  "id": "r3a:mining-workshop:snow:small:2",
+  "canonicalId": "r3a:mining-workshop:snow:small:2",
+  "version": "58107fd8bbdf7f9f58cfec4438b38f64e6b414415e6b60903281d2d909a87149",
+  "sourceVersion": "58107fd8bbdf7f9f58cfec4438b38f64e6b414415e6b60903281d2d909a87149",
+  "placementContractSha256": "f885eb876af0228b182953cf76a3f24647be7a7195dd47d40bcd1d8c9e94b07d",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "source": {
+    "path": "src/building-pool/roadmap-3a/m4-mining-second-variants.mjs",
+    "blob": "27279ff765ff080652bbc031bf9648d09817b5b0"
+  },
+  "role": "mining-workshop",
+  "workerId": "civ:surface-v1:1417612859:33:-16:r3a-mining-workshop-snow-small-2:mining-workshop",
+  "fixtures": [
+    {
+      "at": [
+        9,
+        2,
+        28
+      ],
+      "asset": "pack4:057",
+      "orientation": 0,
+      "numericId": 170,
+      "point": [
+        25701,
+        12,
+        -11921
+      ]
+    },
+    {
+      "at": [
+        25,
+        2,
+        37
+      ],
+      "asset": "pack1:007",
+      "orientation": 0,
+      "numericId": 15,
+      "variant": "lower",
+      "point": [
+        25717,
+        12,
+        -11912
+      ]
+    }
+  ],
+  "duties": {
+    "travel": [
+      "carry-material-to-bench",
+      "return-to-material-stock"
+    ],
+    "rest": [
+      "prepare-flint-flakes",
+      "collect-material"
+    ]
+  },
+  "workerRoute": [
+    [
+      25702.5,
+      11.5,
+      -11920.5
+    ],
+    [
+      25703.5,
+      11.5,
+      -11920.5
+    ],
+    [
+      25704.5,
+      11.5,
+      -11920.5
+    ],
+    [
+      25705.5,
+      11.5,
+      -11920.5
+    ],
+    [
+      25706.5,
+      11.5,
+      -11920.5
+    ],
+    [
+      25707.5,
+      11.5,
+      -11920.5
+    ],
+    [
+      25708.5,
+      11.5,
+      -11920.5
+    ],
+    [
+      25709.5,
+      11.5,
+      -11920.5
+    ],
+    [
+      25710.5,
+      11.5,
+      -11920.5
+    ],
+    [
+      25711.5,
+      11.5,
+      -11920.5
+    ],
+    [
+      25712.5,
+      11.5,
+      -11920.5
+    ],
+    [
+      25713.5,
+      11.5,
+      -11920.5
+    ],
+    [
+      25714.5,
+      11.5,
+      -11920.5
+    ],
+    [
+      25715.5,
+      11.5,
+      -11920.5
+    ],
+    [
+      25715.5,
+      11.5,
+      -11919.5
+    ],
+    [
+      25715.5,
+      11.5,
+      -11918.5
+    ],
+    [
+      25715.5,
+      11.5,
+      -11917.5
+    ],
+    [
+      25715.5,
+      11.5,
+      -11916.5
+    ],
+    [
+      25715.5,
+      11.5,
+      -11915.5
+    ],
+    [
+      25715.5,
+      11.5,
+      -11914.5
+    ],
+    [
+      25715.5,
+      11.5,
+      -11913.5
+    ],
+    [
+      25716.5,
+      11.5,
+      -11913.5
+    ],
+    [
+      25716.5,
+      11.5,
+      -11912.5
+    ],
+    [
+      25716.5,
+      11.5,
+      -11911.5
+    ]
+  ],
+  "publicCell": [
+    25716,
+    11.5,
+    -11911
+  ],
+  "scope": {
+    "site": "civ:surface-v1:1417612859:33:-16",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    25692,
+    10,
+    -11949
+  ],
+  "settlement": "Hoarhollow",
+  "classification": "village",
+  "verifiedFunctional": true,
+  "ordinarySitesInBundle": 1,
+  "nativePairSha256": "a436b098e0f4a9ceb5634ad91ff5b2727ff0ae1daa70c0421cb7579d2b64b462",
+  "pairSha256": "a436b098e0f4a9ceb5634ad91ff5b2727ff0ae1daa70c0421cb7579d2b64b462",
+  "nativeSha256": "1f4515126464b812d32f972d95d9e3c7528c3049b97de4ce3ebacef6b8356132",
+  "manifestSha256": "7e5921b8e17464fe76e0403b41435b7dada98a920ceee7995ac8998cbf65b750",
+  "reportSha256": "053876aedcde1cbf4ceae250f8557ed6bf636d35d882e1346369b3f2832216fe",
+  "runnerSha256": "6345e554038b9828b9ebc8ec22c8715a04758b1e4c80f8175b36f2e863d59afa",
+  "placementSha256": "1de8e5c4ace9df7c70795b36f70890b02f5e4d963e9a03a98a23d1cf2f7704c5",
+  "pavingSha256": "dec3de13513c980275d038ee9242d56f515b9430b5022a6153e8c3a641e13a37",
+  "expandedAccessColumns": 58,
+  "expandedGeometrySha256": "82eb1eaf2fc421f34a3e5412726cc578a5b714bce87581f9c270f1d724f21cb1",
+  "orderedStreet": [
+    [
+      25711,
+      9,
+      -11899
+    ],
+    [
+      25710,
+      8,
+      -11899
+    ],
+    [
+      25709,
+      8,
+      -11899
+    ],
+    [
+      25709,
+      8,
+      -11898
+    ],
+    [
+      25709,
+      8,
+      -11897
+    ]
+  ],
+  "signedPavers": [
+    [
+      25709,
+      7,
+      -11899
+    ],
+    [
+      25709,
+      7,
+      -11898
+    ]
+  ],
+  "nativeStreetWalkStops": 23,
+  "installedFinalApproachStops": 3,
+  "ware": {
+    "policy": "adventure:ad6:r3a-mining-workshop-snow-small-2-workday-v1",
+    "itemId": "artifice:material:flint-flake",
+    "recipe": "artifice:recipe:flint-flake",
+    "consumed": [
+      {
+        "itemId": "artifice:material:flint-shard",
+        "quantity": 1
+      }
+    ],
+    "produced": [
+      {
+        "itemId": "artifice:material:flint-flake",
+        "quantity": 2
+      }
+    ],
+    "foundingLots": 4,
+    "lastDelivery": 4,
+    "capacity": 8,
+    "buy": 120,
+    "sell": 80
+  },
+  "deliveries": [
+    {
+      "cycle": 1,
+      "quantity": 2,
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "cycle": 4,
+      "quantity": 6,
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 3
+        }
+      ]
+    }
+  ],
+  "payments": [
+    [
+      "buy",
+      120
+    ],
+    [
+      "sell",
+      80
+    ],
+    [
+      "buy",
+      120
+    ]
+  ],
+  "beforeFinalPurchase": {
+    "wallet": 960,
+    "funds": 1040,
+    "stock": 8,
+    "revision": 4,
+    "lastSupplyCycle": 4
+  },
+  "coldAccount": {
+    "wallet": 840,
+    "funds": 1160,
+    "stock": 7,
+    "revision": 5,
+    "lastSupplyCycle": 4
+  },
+  "coldPlayerStock": 1,
+  "settingsSave": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "health": [
+    {
+      "phase": "warm",
+      "check": "before-close",
+      "samples": 1231,
+      "min": 100,
+      "max": 100,
+      "authorities": [
+        null
+      ],
+      "fault": null,
+      "first": 100,
+      "last": 100,
+      "elapsed": 38.89069999999955,
+      "lease": true,
+      "pose": {
+        "x": 25716.5,
+        "z": -11910.508916556351,
+        "feet": 11.500000274517763,
+        "yaw": 3.141592653589793,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "phase": "cold",
+      "check": "before-close",
+      "samples": 973,
+      "min": 100,
+      "max": 100,
+      "authorities": [
+        null
+      ],
+      "fault": null,
+      "first": 100,
+      "last": 100,
+      "elapsed": 33.35829999999992,
+      "lease": true,
+      "pose": {
+        "x": 25718.5,
+        "z": -11970.5,
+        "feet": 12.000996249999998,
+        "yaw": 0.010988568682733619,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      }
+    }
+  ],
+  "ecology": [
+    {
+      "phase": "warm",
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:1417612859:33:-16",
+      "seed": 1417612859,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "1de8e5c4ace9df7c70795b36f70890b02f5e4d963e9a03a98a23d1cf2f7704c5",
+      "pavedStageSha256": "dec3de13513c980275d038ee9242d56f515b9430b5022a6153e8c3a641e13a37"
+    },
+    {
+      "phase": "cold",
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:1417612859:33:-16",
+      "seed": 1417612859,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "1de8e5c4ace9df7c70795b36f70890b02f5e4d963e9a03a98a23d1cf2f7704c5",
+      "pavedStageSha256": "dec3de13513c980275d038ee9242d56f515b9430b5022a6153e8c3a641e13a37"
+    }
+  ],
+  "cold": {
+    "fromServiceWorker": true,
+    "exactWorkday": true,
+    "exactLedger": true,
+    "exactPlacementAndRoad": true,
+    "restoredWorker": "civ:surface-v1:1417612859:33:-16:r3a-mining-workshop-snow-small-2:mining-workshop",
+    "restoredCycles": 4,
+    "healthMinimum": 100,
+    "ledgerSha256": "d6a7d801509a088f37fae141760b371e8d664ff3da017996a26bcdedb0264b18",
+    "workdaySha256": "2f405edca6db762874fb89821846e3f0cf70c065d53088de440a4039a1139446"
+  },
+  "visual": {
+    "warm": {
+      "views": [
+        {
+          "name": "front.png",
+          "label": "clear@25740,9,-11906/0.65",
+          "drawn": 18,
+          "completeBounds": {
+            "bounds": [
+              -0.7556601796346897,
+              0.5107995762499448,
+              -0.7469116725890668,
+              0.7443973170203151
+            ],
+            "behind": 0,
+            "corners": 45552
+          },
+          "review": {
+            "sha256": "86e102e7b05b2ea38940de3e332de367d56cc792d805c674697208a009f33a68",
+            "accepted": false,
+            "note": "The full east roof is visible, but a foreground snowbank at the lower left covers the edge of the base."
+          }
+        },
+        {
+          "name": "complement.png",
+          "label": "clear@25718,12,-11971/0.41",
+          "drawn": 8,
+          "completeBounds": {
+            "bounds": [
+              -0.28122088675851004,
+              0.6630733957146793,
+              -0.40917625492186854,
+              0.902778990421831
+            ],
+            "behind": 0,
+            "corners": 45552
+          },
+          "review": {
+            "sha256": "3697e5ff2ec21c0306c90ae60d834b63cab164e95247a94a92fee4406ff766cd",
+            "accepted": false,
+            "note": "The north opening is visible. A spruce in front of the lower wall and snow along the right edge prevent a clear full exterior."
+          }
+        }
+      ],
+      "allOwners": [
+        "1605,-747",
+        "1606,-744",
+        "1606,-745",
+        "1606,-746",
+        "1606,-747",
+        "1607,-744",
+        "1607,-745",
+        "1607,-746",
+        "1607,-747",
+        "1608,-747",
+        "sky:1605,-747,0",
+        "sky:1606,-744,0",
+        "sky:1606,-745,0",
+        "sky:1606,-746,0",
+        "sky:1606,-747,0",
+        "sky:1607,-744,0",
+        "sky:1607,-745,0",
+        "sky:1607,-746,0",
+        "sky:1607,-747,0",
+        "sky:1608,-747,0"
+      ],
+      "drawnUnion": 20,
+      "missing": [],
+      "sourceAndPaving": {
+        "phase": "warm",
+        "sourceRows": 5694,
+        "pavers": 2,
+        "sha256": "f3fdc13f036b00e0258add051ed4ea4353d0e51ee568d980fb23c41230c41f48"
+      }
+    },
+    "cold": {
+      "views": [
+        {
+          "name": "cold-front.png",
+          "label": "clear@25740,9,-11906/0.65",
+          "drawn": 18,
+          "completeBounds": {
+            "bounds": [
+              -0.7555652839147866,
+              0.5107399064293088,
+              -0.7464954947603992,
+              0.744812963690121
+            ],
+            "behind": 0,
+            "corners": 45552
+          },
+          "review": {
+            "accepted": false,
+            "note": "After offline reopen the left edge of the eastern base remains behind a snow block.",
+            "sha256": "c23b5dcd60d8c3613dab953bd3840c306cc621a1bbbff9c3ffe8cf0e5cb613a7"
+          }
+        },
+        {
+          "name": "cold-complement.png",
+          "label": "clear@25718,12,-11971/0.41",
+          "drawn": 8,
+          "completeBounds": {
+            "bounds": [
+              -0.28122088675851004,
+              0.6630733957146793,
+              -0.40917625492186854,
+              0.902778990421831
+            ],
+            "behind": 0,
+            "corners": 45552
+          },
+          "review": {
+            "accepted": false,
+            "note": "The foreground spruce still crosses the north wall and base, and snow overlaps the right edge.",
+            "sha256": "70153aae64a8899e0c36f19504d73baee95835f31baa9deffb445dd7eba2d266"
+          }
+        }
+      ],
+      "allOwners": [
+        "1605,-747",
+        "1606,-744",
+        "1606,-745",
+        "1606,-746",
+        "1606,-747",
+        "1607,-744",
+        "1607,-745",
+        "1607,-746",
+        "1607,-747",
+        "1608,-747",
+        "sky:1605,-747,0",
+        "sky:1606,-744,0",
+        "sky:1606,-745,0",
+        "sky:1606,-746,0",
+        "sky:1606,-747,0",
+        "sky:1607,-744,0",
+        "sky:1607,-745,0",
+        "sky:1607,-746,0",
+        "sky:1607,-747,0",
+        "sky:1608,-747,0"
+      ],
+      "drawnUnion": 20,
+      "missing": [],
+      "sourceAndPaving": {
+        "phase": "cold",
+        "sourceRows": 5694,
+        "pavers": 2,
+        "sha256": "f3fdc13f036b00e0258add051ed4ea4353d0e51ee568d980fb23c41230c41f48"
+      }
+    }
+  },
+  "visualReviewPassed": false,
+  "baseManifestSha256": "a1366c7cd5b4b4b932ad7828c8f3a3e308234117e2a5db271f80bd618c5356a4",
+  "changedPrivateAssets": [
+    "./assets/civilization/ordinary-desert-production/catalog-pins.mjs",
+    "./assets/civilization/ordinary-desert-production/services/58107fd8bbdf7f9f58cfec4438b38f64e6b414415e6b60903281d2d909a87149.json.gz",
+    "./assets/civilization/ordinary-desert-production/catalog.json.gz",
+    "./assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+    "./sw-m5.js"
+  ],
+  "artifacts": {
+    "Hoarhollow-resumption.json": "b234476eec949a3a92e02b1d957ba0f692eacb5466d1a276d4c6c542540b39e1",
+    "base-manifest.json": "a1366c7cd5b4b4b932ad7828c8f3a3e308234117e2a5db271f80bd618c5356a4",
+    "camera/mine02-check.json": "c6340aea28f431fabd7406d3b14846a4d766be7c8fe9ac8d27532bd978f88372",
+    "camera/mine02-dense-sealed.json": "c455b7b47cd737182614b3acc278c09369ef90eff0be5620111c211863424daa",
+    "camera/mine02-geometry.json": "55b50fd7e6054cf6ae27939e54a12df7e3f21ab7f99c188f0c681476b1fa33af",
+    "camera/mine02-plan.json": "83c70e7c2194b14c3546613f59dafe4a3eced04e6e62cfc65092fbb5d3600b88",
+    "cold-audit.json": "9091399c63c5f5640590a693cb4fddbe77ad1ed8b21eb907e08eb2cdf04cbccf",
+    "cold-frames.json": "64b3b6632c56a4d85aad111b6426c55bb8a79c8a34b94ff00964b42bd8afcbda",
+    "cold-ledger.json": "d6a7d801509a088f37fae141760b371e8d664ff3da017996a26bcdedb0264b18",
+    "cold-physical.json.gz": "efb0262cbdfdc5abbff4e71966f1fdcb68910d7dea9eeaa2f290dbcfb4949eaa",
+    "cold-visual.json": "c1cd09f078f453df30d2b551b527ab87314a6a6919f9306775cb401d8211aaa1",
+    "cold-workday.json": "2f405edca6db762874fb89821846e3f0cf70c065d53088de440a4039a1139446",
+    "contract.json": "f885eb876af0228b182953cf76a3f24647be7a7195dd47d40bcd1d8c9e94b07d",
+    "decision.json": "a9f44719db4f0fc052c331019c593ba4700e5542c79a8c76d0c1babfd8a75565",
+    "envelope.json": "fd7e10805b6614cc08c967fb7356308eeea73bdc0e92d72d4c2318b84f753dde",
+    "grants.json": "e1d596ee26f50e0a3d93f791873f4fbf270b3c635244bb210803fdbec1895d93",
+    "ledger.json": "d6a7d801509a088f37fae141760b371e8d664ff3da017996a26bcdedb0264b18",
+    "mine02-direct-review.json": "301d18912a9a769eb4058870a376ee81ed40abf5caf4545d36358b82c495e499",
+    "mine02-ledger-check.json": "b9ed6d98e789ba97ecda956efaa3c9451ad7c65405c76e12bc97426a103582d7",
+    "mine02-plan.json": "7fc5ff237d3b5608c62601a7e1a072eba7b2e2991f0a698194324849a6430a1c",
+    "mine02-probe.json": "118fea9fa3f408272c27334d8cd76d0f7de9bee96306266703261a152f540f01",
+    "mine02-site-check.json": "818549981c92546d85fe23ba8e2a4e277fb0e7b063854f98051726da98e5147b",
+    "mine02-stock-plan.json": "490bdb770030fb3782cca2b2a76475d37ce1b2f282487ca76be13207b3d4b05b",
+    "mine02-stock-probe.json": "40f8708c7800813bd5e99f1e437cd41ef620b012d15d4a99028ddf5422ceb76c",
+    "mine02-visual-check.json": "ec4b0967ba6310ffb042ad722fb81f243452ee08c719d45ce17b9df1b3b563a7",
+    "native-check/mine02-native.json": "11e49ad26067a28692a1393fdbcfb96b2402501a72050cfa622a6081bbea58da",
+    "native-check/mine02-review.json": "52e5384e9bc3b628c405b20b7ffd0226bcd73b358dbc70a14447d45328e69cf4",
+    "native.json": "1f4515126464b812d32f972d95d9e3c7528c3049b97de4ce3ebacef6b8356132",
+    "original-source.json": "58107fd8bbdf7f9f58cfec4438b38f64e6b414415e6b60903281d2d909a87149",
+    "pair.json": "a436b098e0f4a9ceb5634ad91ff5b2727ff0ae1daa70c0421cb7579d2b64b462",
+    "post-sale-ledger.json": "428dd98d2ed814dd39d15a8b93c4101cdf6eb7f2a40fb62b6f398bed66fe72b5",
+    "prior-owner.json": "181e9c453b8d8e7ce244c2a517cc42c9d8d9514880e2fddf2731a01694822c79",
+    "prior.json": "b0d916a21a39233052adebdc9fc854ef954acc9ee444df2bcf789b8496b1889a",
+    "private-manifest.json": "7e5921b8e17464fe76e0403b41435b7dada98a920ceee7995ac8998cbf65b750",
+    "refill-ledger.json": "01a8f860b9af872cc879610f96df1e2d5e244e0a122fd8d046e873a1fdbaa47d",
+    "report.json": "053876aedcde1cbf4ceae250f8557ed6bf636d35d882e1346369b3f2832216fe",
+    "reservation.json": "b8f8884edcb310e7c23602fbbf8d660ab885ad45f10f4acfdb29f6a139ab4ef5",
+    "role.json": "ccf1d7b45054418ed64c3779e6761bb2dc742b3426d44cf074ab66af9d33e011",
+    "root/Hoarhollow-self-1229.json": "b74d76cfdbb8b262dfdd76ae0e73171b8d1c22a8b18f6b51f2d05a4eaebf6f7c",
+    "root/root-reservations-1229.json": "5401a3e7b8a4104049f8de1e436ca9f975bb97b6030f624c38b92a416849df7f",
+    "service.json.gz": "6cf0874e4d8a322169f5d183289c25bfa1766b4bd8e88f4b0299df90dbfb96aa",
+    "stage.json": "a7888ec90b6be147942c1d735f3be9ef01a761e67a82c80b260a2102b63cd53e",
+    "warm-frames.json": "d064a91543b4eeaebf1fbafce77da2ba94eadada10cd9ecb6a34fc57f9f0fa25",
+    "warm-physical.json.gz": "efb0262cbdfdc5abbff4e71966f1fdcb68910d7dea9eeaa2f290dbcfb4949eaa",
+    "warm-visual.json": "4b19b108ce97ce09c5668308d9a077c090312676a57dafd05883400ce1e00079",
+    "witness.json": "be9c8f0b40c1eef5320a9d64360d92274afff634d0ac4a4f4e27d206aa998913",
+    "workday.json": "2f405edca6db762874fb89821846e3f0cf70c065d53088de440a4039a1139446",
+    "worker.json": "fc0a7a7573b43a285a6c85c77d5f6905550b11289b940a7d33028ab9a4c6da6b"
+  },
+  "screenshots": {
+    "last-trade.png": "fcbf477a7e254fccb32580f86bab3c916ec250e01ff9a312bcfdb4816d25c2e1",
+    "complement.png": "3697e5ff2ec21c0306c90ae60d834b63cab164e95247a94a92fee4406ff766cd",
+    "cold-worker.png": "befc29e6c93b61b49ce58ecbc231ea6d44a708d52c5cfe5ff97c48fe61a27805",
+    "sell-quote.png": "c10fcb2ea996520effe188d636578a9cd957200a3994c7a83aad514503d2ee6d",
+    "quote.png": "90fb3d583421942b8e0ebbfd49d4f9932fa06510e3ae5f3f16199da931fbe5d2",
+    "front.png": "86e102e7b05b2ea38940de3e332de367d56cc792d805c674697208a009f33a68",
+    "cold-front.png": "c23b5dcd60d8c3613dab953bd3840c306cc621a1bbbff9c3ffe8cf0e5cb613a7",
+    "complement-screen.png": "7075dea8095e69a19bec6d2cd7396f8d360b1c1905c13538cc44956cafd09139",
+    "worker.png": "694fb5a0c56eea7b89105a8af7734958c959cbf941d1a93500e1077e28913799",
+    "cold-front-screen.png": "b9c3a03d0f4c91055442e9dde53e5ad5e3136e549d6228814507ca79a8d2e0f1",
+    "settings-save.png": "79b4af036d9d951662512a6d97ed8ff4ad7763da3dd063f2594ea4a50aff3fd3",
+    "last-quote.png": "4bced963bec35c6546e1cbebbecbc3a4a381624598065bc55bac1aed79fea03a",
+    "refill.png": "c3eb3634d5fb3face5a67841652e7a9f27d5d32104308c72aa5bcfeaa5d03c26",
+    "front-screen.png": "ca93df67b8a6f3ea0e974257c2ef093691f6bc3cc47e4605418d6578044cb310",
+    "trade.png": "6bf646622a8d481a0181cbb329f47ac684b6c26b80d1d4682cdfc51d815db070",
+    "cold-complement-screen.png": "ea402a5d881d2ea5a33906d902f17860380261d95f07f9bb79b1c17836150122",
+    "cold-complement.png": "70153aae64a8899e0c36f19504d73baee95835f31baa9deffb445dd7eba2d266"
+  },
+  "offlineDependenciesSha256": "ae3b8ddd7e600817d875dcf93530cd97ba426bed0feb1a7ab7f83cb6e48769a0",
+  "previousRun": {
+    "verified": false,
+    "reportSha256": "60c24c89366b65066034cbe7556d01a5667f3ebf93ac7e324cca9a0630842be8",
+    "rawSha256": "d3b164886a0a7c10c85e3b2214e928ec1e8269ec5617fe72efbdc0f7a2072bf9",
+    "copyDiagnosticSha256": "b3145dfb86b18896f772fb99befe5fdc12bad0e9d3673980a60ba680a5ea6718",
+    "reason": "The first stop-origin reopen restored exact saves but timed out waiting for the miner to return to service. The subsequent retained copy failed blank startup. Both attempts are separate refusals. All data in this receipt comes from the fresh full B run."
+  }
+}
