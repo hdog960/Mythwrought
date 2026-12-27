@@ -1,0 +1,277 @@
+{
+  "scope": "Glimmerroot B separate east image only",
+  "head": "533d360863c3cc6ff82bddfee9b0679d3dcb1cd0",
+  "site": "civ:surface-v1:32232:21:3",
+  "originalUnchanged": true,
+  "bankBytesIdentical": true,
+  "registrationBytesIdentical": true,
+  "ledgerBytesIdentical": true,
+  "closedWorkdayBytesIdentical": true,
+  "cycle": 1,
+  "health": [
+    100,
+    100,
+    100,
+    100,
+    100
+  ],
+  "sourceCells": 4110,
+  "mode": "strict",
+  "union": {
+    "ok": true,
+    "reason": "all-source-owners-reviewed",
+    "owners": [
+      "1037,171",
+      "1037,172",
+      "1037,173",
+      "1038,171",
+      "1038,172",
+      "1038,173",
+      "1039,171",
+      "1039,172",
+      "1039,173",
+      "sky:1037,172,0",
+      "sky:1037,173,0",
+      "sky:1038,171,0",
+      "sky:1038,173,0",
+      "sky:1039,171,0",
+      "sky:1039,172,0"
+    ],
+    "covered": [
+      "1037,171",
+      "1037,172",
+      "1037,173",
+      "1038,171",
+      "1038,172",
+      "1038,173",
+      "1039,171",
+      "1039,172",
+      "1039,173",
+      "sky:1037,172,0",
+      "sky:1037,173,0",
+      "sky:1038,171,0",
+      "sky:1038,173,0",
+      "sky:1039,171,0",
+      "sky:1039,172,0"
+    ],
+    "uncovered": [],
+    "views": [
+      {
+        "label": "barn@16639,7,2781",
+        "seat": [
+          16639,
+          7,
+          2781
+        ],
+        "target": [
+          16603.37298241106,
+          23.836895028193176,
+          2754.670191947604
+        ],
+        "reason": "view-ready",
+        "expected": [
+          "1037,171",
+          "1037,172",
+          "1037,173",
+          "1038,171",
+          "1038,172",
+          "1038,173",
+          "1039,171",
+          "1039,172",
+          "1039,173",
+          "sky:1037,172,0",
+          "sky:1037,173,0",
+          "sky:1038,171,0",
+          "sky:1038,173,0",
+          "sky:1039,171,0",
+          "sky:1039,172,0"
+        ],
+        "ineligible": [],
+        "offscreen": [],
+        "frame": 197
+      }
+    ]
+  },
+  "receipts": [
+    {
+      "i": 0,
+      "frame": 189,
+      "key": "sky:1039,171,0",
+      "vertices": 2160,
+      "instances": 12,
+      "sha256": "f83364882a93aeee3916f08da153504640adc876077b57210de3da1165d83cfb"
+    },
+    {
+      "i": 0,
+      "frame": 189,
+      "key": "sky:1039,172,0",
+      "vertices": 11880,
+      "instances": 66,
+      "sha256": "0fefec8de3caf367e810a99ad4ca0d81e1729ec3745eb462c2393d7c2429206e"
+    },
+    {
+      "i": 0,
+      "frame": 191,
+      "key": "sky:1039,171,0",
+      "vertices": 2160,
+      "instances": 12,
+      "sha256": "48da639f2779aa20209d015f2d0ed2db0cf47e3b5e6e3fe15c5b984e37587458"
+    },
+    {
+      "i": 0,
+      "frame": 191,
+      "key": "sky:1039,172,0",
+      "vertices": 11880,
+      "instances": 66,
+      "sha256": "bae39dda7d419ec5031ce79a5788f749cc842d3ab4a1bb8818fb19c973a630b0"
+    },
+    {
+      "i": 0,
+      "frame": 194,
+      "key": "sky:1039,171,0",
+      "vertices": 2160,
+      "instances": 12,
+      "sha256": "c839b0237d43ebb603dd1799bd3023c0f346cb6bebd8b8937184538969d8d410"
+    },
+    {
+      "i": 0,
+      "frame": 194,
+      "key": "sky:1039,172,0",
+      "vertices": 11880,
+      "instances": 66,
+      "sha256": "c3b8870c77e1948a74f6767f79d1285b8fa44eea760b2c1852e5a6c811856db6"
+    },
+    {
+      "i": 0,
+      "frame": 197,
+      "key": "sky:1039,171,0",
+      "vertices": 2160,
+      "instances": 12,
+      "sha256": "8125fab048906eaf271b7eb149e8db2ab076f09014984222015b481efee0ed0f"
+    },
+    {
+      "i": 0,
+      "frame": 197,
+      "key": "sky:1039,172,0",
+      "vertices": 11880,
+      "instances": 66,
+      "sha256": "2d2a17c36528b4e106731f4a547755f9d4482eb61f0c1a8c08595d86be548df0"
+    },
+    {
+      "i": 0,
+      "frame": 226,
+      "key": "sky:1039,171,0",
+      "vertices": 2160,
+      "instances": 12,
+      "sha256": "b7d1bfd62fd32ba155ee22ab3f338ab96d18ef3daec3be8fe45c6794aca2664b"
+    },
+    {
+      "i": 0,
+      "frame": 226,
+      "key": "sky:1039,172,0",
+      "vertices": 11880,
+      "instances": 66,
+      "sha256": "3e9f8799bc8daffb0cb13ee4ecb6be41519b62e95667e7725590d5364e591bd4"
+    }
+  ],
+  "negatives": [
+    {
+      "i": 0,
+      "key": "sky:1039,171,0",
+      "test": "absent",
+      "refused": true
+    },
+    {
+      "i": 0,
+      "key": "sky:1039,171,0",
+      "test": "prior-frame",
+      "refused": true
+    },
+    {
+      "i": 0,
+      "key": "sky:1039,171,0",
+      "test": "pre-cull",
+      "refused": true
+    },
+    {
+      "i": 0,
+      "key": "sky:1039,171,0",
+      "test": "no-return",
+      "refused": true
+    },
+    {
+      "i": 0,
+      "key": "sky:1039,171,0",
+      "test": "gl-error",
+      "refused": true
+    },
+    {
+      "i": 0,
+      "key": "sky:1039,171,0",
+      "test": "wrong-cell",
+      "refused": true
+    },
+    {
+      "i": 0,
+      "key": "sky:1039,171,0",
+      "test": "foreign-owner",
+      "refused": true
+    },
+    {
+      "i": 0,
+      "key": "sky:1039,171,0",
+      "test": "duplicate",
+      "refused": true
+    },
+    {
+      "i": 0,
+      "key": "sky:1039,172,0",
+      "test": "absent",
+      "refused": true
+    },
+    {
+      "i": 0,
+      "key": "sky:1039,172,0",
+      "test": "prior-frame",
+      "refused": true
+    },
+    {
+      "i": 0,
+      "key": "sky:1039,172,0",
+      "test": "pre-cull",
+      "refused": true
+    },
+    {
+      "i": 0,
+      "key": "sky:1039,172,0",
+      "test": "no-return",
+      "refused": true
+    },
+    {
+      "i": 0,
+      "key": "sky:1039,172,0",
+      "test": "gl-error",
+      "refused": true
+    },
+    {
+      "i": 0,
+      "key": "sky:1039,172,0",
+      "test": "wrong-cell",
+      "refused": true
+    },
+    {
+      "i": 0,
+      "key": "sky:1039,172,0",
+      "test": "foreign-owner",
+      "refused": true
+    },
+    {
+      "i": 0,
+      "key": "sky:1039,172,0",
+      "test": "duplicate",
+      "refused": true
+    }
+  ],
+  "admissionClaimed": false,
+  "poolCredit": false
+}

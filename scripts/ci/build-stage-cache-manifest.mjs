@@ -54,30 +54,9 @@ export async function assertOfflineModuleClosure(root,paths){
   }));
   if(missing.size)throw Error('Missing offline runtime module(s): '+[...missing].sort(([a],[b])=>a.localeCompare(b)).map(([path,refs])=>path+' from '+[...refs].sort().join(', ')).join('; '));
 }
-export async function buildStageCacheManifest(root,{updatePins=false}={}) {
-  if(updatePins){
-    const decision=await readFile(resolve(root,productionDirectory,'decision.json'),'utf8').catch(e=>{if(e.code==='ENOENT')return null;throw e;});
-    if(decision&&JSON.parse(decision).entries?.some(x=>x.productionReceivingParity)){
-      const {verifyStagedProductionReceivingDecision}=await import(pathToFileURL(resolve(root,'tools/civilization/passive-production-receiving-parity.mjs')));
-      await verifyStagedProductionReceivingDecision(root);
-    }
-  }
-  const worker=await readFile(resolve(root,'sw-m5.js'),'utf8');
-  const stage=await readFile(resolve(root,'sw-nonblock-stage.js'),'utf8');
-  const version=stage.match(/const STAGE_VERSION='(\d{8}-v\d+)'/)?.[1];
-  const common=worker.match(/const SOURCE_ASSETS=\[([\s\S]*?)\];/)?.[1];
-  const release=worker.match(/const ASSET_RELEASE='([^']+)'/)?.[1];
-  if(!version||!common||!release||!stage.includes("const SITE_RELEASE='"+release+"'")||
-      !worker.includes("const CACHE_NAME=CACHE_PREFIX+'"+release+"';"))
-    throw new Error('Stage shell declarations missing or mismatched');
-  const listed=[...common.matchAll(/^\s*"([.]\/[^"]*)",?$/gm)].map(m=>m[1]);
-  const publicPaths=await includeProductionGeometry(root,worker,listed,updatePins);
-  const paths=[...publicPaths,...stagedPaths];
-  if(!paths.length||new Set(paths).size!==paths.length||paths.some(path=>
-      path.includes('..')||/[?#]/.test(path)))throw new Error('Stage shell paths invalid');
-  await assertOfflineModuleClosure(root,paths);
-  const indexPath=resolve(root,'index.html');
-  const index=await readFile(indexPath,'utf8');
+// Exact generated shell map shared by the writer and every installed dispatch.
+// Repair only mutable pre-seal roots; readers never modify a sealed stage.
+export function pinStageShellIndex(index,paths,release,{updatePins=false}={}) {
   const imports=Object.fromEntries(paths.filter(path=>path.endsWith('.mjs'))
     .map(path=>[path,path+'?mw-release='+release]));
   const pinScript='<script type="importmap" id="releaseModulePins">\n'+
@@ -93,12 +72,68 @@ export async function buildStageCacheManifest(root,{updatePins=false}={}) {
   ];
   let pinnedIndex=index;
   for(const [name,pattern,expected] of htmlPins){
-    const actual=index.match(pattern)?.[0];
+    const matches=[...index.matchAll(new RegExp(pattern.source,pattern.flags+'g'))];
+    if(matches.length!==1)throw Error(matches.length?'Duplicate HTML '+name:'Missing HTML '+name);
+    const actual=matches[0][0];
     if(!actual)throw new Error('Missing HTML '+name);
     if(actual===expected)continue;
     if(!updatePins)throw new Error('Stale HTML '+name);
     pinnedIndex=pinnedIndex.replace(pattern,()=>expected);
   }
+  return pinnedIndex;
+}
+
+export function readStageShellDeclarations(worker,stage){
+  const version=stage.match(/const STAGE_VERSION='(\d{8}-v\d+)'/)?.[1];
+  const common=worker.match(/const SOURCE_ASSETS=\[([\s\S]*?)\];/)?.[1];
+  const release=worker.match(/const ASSET_RELEASE='([^']+)'/)?.[1];
+  if(!version||!common||!release||!stage.includes("const SITE_RELEASE='"+release+"'")||
+      !worker.includes("const CACHE_NAME=CACHE_PREFIX+'"+release+"';"))throw Error('Stage shell declarations missing or mismatched');
+  const listed=[...common.matchAll(/^\s*"([.]\/[^"\n]*)",?$/gm)].map(m=>m[1]);
+  // Parse the generated literal array as JSON too: a malformed/unrecognized
+  // line may never disappear from the module pin map silently.
+  let literal;try{literal=JSON.parse('['+common.replace(/,\s*$/,'')+']');}catch{throw Error('Invalid stage shell asset array');}
+  if(JSON.stringify(literal)!==JSON.stringify(listed))throw Error('Stage shell assets are not exact generated literals');
+  const paths=[...listed,...stagedPaths];
+  if(!listed.length||new Set(paths).size!==paths.length||paths.some(p=>typeof p!=='string'||!/^\.\/[\w./-]*$/.test(p)||p.includes('..')||p!=='./'&&p.endsWith('/')))throw Error('Stage shell paths invalid');
+  return {version,release,listed,paths};
+}
+
+// The exact manifest hash alone does not prove that the generated HTML map
+// and service-worker list agree. Verify both shell bytes and semantic closure.
+export function assertSealedStageShell(manifest,readAsset){
+  if(!manifest||typeof readAsset!=='function'||!manifest.assets||typeof manifest.assets!=='object')throw Error('Exact sealed stage shell required');
+  const assets=manifest.assets,readPinned=p=>{const raw=readAsset(p);if(!Buffer.isBuffer(raw)||!Object.hasOwn(assets,p)||createHash('sha256').update(raw).digest('hex')!==assets[p])throw Error('Installed stage shell hash changed: '+p);return raw.toString('utf8');};
+  const worker=readPinned('./sw-m5.js'),stage=readPinned('./sw-nonblock-stage.js');
+  const {version,release,paths}=readStageShellDeclarations(worker,stage);
+  if(manifest.version!==version||Object.keys(assets).length!==paths.length||paths.some(p=>!Object.hasOwn(assets,p)||!/^[a-f0-9]{64}$/.test(assets[p])))throw Error('Installed manifest differs from generated shell asset list');
+  if(!paths.includes('./')||!paths.includes('./index.html')||assets['./']!==assets['./index.html'])throw Error('Stage shell entries disagree');
+  const index=readPinned('./');if(readPinned('./index.html')!==index)throw Error('Stage shell entries disagree');
+  pinStageShellIndex(index,paths,release);
+  const updater=readPinned('./src/app-update.mjs');if(!updater.includes("export const GAME_RELEASE='"+release+"';"))throw Error('Stale game updater release');
+  if(paths.includes('./recover.html')&&!readPinned('./recover.html').includes('data-mw-release="'+release+'"'))throw Error('Stale recovery release');
+  return {version,release,modulePins:paths.filter(p=>p.endsWith('.mjs')).length,assets:paths.length};
+}
+
+export async function buildStageCacheManifest(root,{updatePins=false}={}) {
+  if(updatePins){
+    const decision=await readFile(resolve(root,productionDirectory,'decision.json'),'utf8').catch(e=>{if(e.code==='ENOENT')return null;throw e;});
+    if(decision&&JSON.parse(decision).entries?.some(x=>x.productionReceivingParity)){
+      const {verifyStagedProductionReceivingDecision}=await import(pathToFileURL(resolve(root,'tools/civilization/passive-production-receiving-parity.mjs')));
+      await verifyStagedProductionReceivingDecision(root);
+    }
+  }
+  const worker=await readFile(resolve(root,'sw-m5.js'),'utf8');
+  const stage=await readFile(resolve(root,'sw-nonblock-stage.js'),'utf8');
+  const {version,release,listed}=readStageShellDeclarations(worker,stage);
+  const publicPaths=await includeProductionGeometry(root,worker,listed,updatePins);
+  const paths=[...publicPaths,...stagedPaths];
+  if(!paths.length||new Set(paths).size!==paths.length||paths.some(path=>
+      path.includes('..')||/[?#]/.test(path)))throw new Error('Stage shell paths invalid');
+  await assertOfflineModuleClosure(root,paths);
+  const indexPath=resolve(root,'index.html');
+  const index=await readFile(indexPath,'utf8');
+  const pinnedIndex=pinStageShellIndex(index,paths,release,{updatePins});
   if(pinnedIndex!==index)await writeFile(indexPath,pinnedIndex);
   const updaterPath=resolve(root,'src/app-update.mjs');
   const updater=await readFile(updaterPath,'utf8');

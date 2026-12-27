@@ -1,0 +1,177 @@
+{
+  "schema": "mythwrought.lane08.glimmerroot.visual-supplement.v2",
+  "head": "533d360863c3cc6ff82bddfee9b0679d3dcb1cd0",
+  "stage": "20261224-v1562673",
+  "site": "A",
+  "name": "Larkspan",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:253:-34",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:farm-barn:enchanted-forest:large:002",
+    "sourceVersion": "f6c485162c39f96662856043fe2532e835ed1f85a263d449e33004ab8ecfa544",
+    "origin": [
+      194522,
+      12,
+      -25633
+    ],
+    "turns": 0
+  },
+  "contractSha256": "1bba758dfc2fb455349b1ff8891235cda913aa508eb4683f4e3cc18d2fcc76cd",
+  "originalRoleReportSha256": "8846d8e99203bd69c11f4bfb57e15cd70f8a0a8637292682ea1b060ba151ec92",
+  "pairSha256": "5a73ce975b4a754161d09d2115a9d2b231ebb15d648247dec67b47a4083834d6",
+  "nativeSha256": "891bd6a1c24f7512c5a68ef43070a570858dcbfcebf603cfce26007bb4a07f0d",
+  "placementSha256": "c3e3603a8a6b1718b24ecac11aac22fe1f7211dc657226e8aff9efdb6af41db3",
+  "pavingSha256": "d96a0e818be4929ae4dfd310fb690f8f30c870b71de4a3a4c15b058e7adfd4b8",
+  "paverCount": 3,
+  "priorRefusal": {
+    "archive": "Lane08-1216-Glimmerroot-A.zip",
+    "sha256": "303a7ae454dd2046bc5fe5a96838857392cd70605546cecc73cc1e741225df89",
+    "rawSha256": "4b6a43710e0807c7b76a06e7b1fe494e2fe4fd56a084b33d0965dba2b4574643",
+    "rawOpaqueOwnerCount": 21,
+    "sourceOwners": 22,
+    "stockUnionPassed": false,
+    "preserved": true
+  },
+  "stockMode": "complete-union",
+  "stockOwnerResult": "all-source-owners-reviewed",
+  "covered": 22,
+  "owners": 22,
+  "uncovered": [],
+  "allOwnersEachView": false,
+  "uncoveredBySample": [
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "occupancy": {
+    "count": 4110,
+    "roof": 1156,
+    "failures": [],
+    "ok": true
+  },
+  "images": [
+    {
+      "path": "visual/retained-exterior-0.png",
+      "imageSha256": "10b4943efb5d536831d90c93699e6ce7a700433f88d81fd457c49e93450abb3e",
+      "seat": [
+        194519,
+        11,
+        -25585
+      ],
+      "selected": 18,
+      "ineligible": [
+        "12160,-1601",
+        "12160,-1602",
+        "sky:12160,-1601,0",
+        "sky:12160,-1602,0"
+      ],
+      "frames": [
+        140,
+        142,
+        143,
+        144,
+        152
+      ],
+      "transparent": []
+    },
+    {
+      "path": "visual/retained-exterior-1.png",
+      "imageSha256": "19cffeb2e5449189f8ef7ae7bf4d2d65b79f3b452d2c18ee1154dacb2a5ae703",
+      "seat": [
+        194568,
+        11,
+        -25585
+      ],
+      "selected": 16,
+      "ineligible": [
+        "12157,-1600",
+        "12157,-1601",
+        "12157,-1602",
+        "sky:12157,-1600,0",
+        "sky:12157,-1601,0",
+        "sky:12157,-1602,0"
+      ],
+      "frames": [
+        190,
+        191,
+        192,
+        193,
+        222
+      ],
+      "transparent": [
+        {
+          "key": "sky:12160,-1602,0",
+          "instances": 20,
+          "vertices": 3600,
+          "passName": "stock-transparent-drawArrays",
+          "frame": 193
+        }
+      ]
+    }
+  ],
+  "postCullDrawReceipts": 5,
+  "negativeCasesRefused": 8,
+  "rawSha256": "2c2ee3a5d83ea15b60282c39c4e1dfd35ab71c08c817903df9da1043ae3569c0",
+  "verificationSha256": "b22c16ef591f34dea6f259762e71a5f63b1a260c851293e5b39987cdd648b526",
+  "frameCheckSha256": "9422539aede58f2f4839627612a697e7137af133e9ea660941ef365f0dcc164c",
+  "closureSha256": "36ff6fc1c8bab1507bc1b7ae0d70a5f42c6485cacfc291e3ab81ad72fce7118c",
+  "stockExecutedScripts": [
+    {
+      "scriptId": "6",
+      "url": "http://127.0.0.1:38589/src/main.mjs?mw-cache-install=mythwrought-m5-shell-20261227-alpha-transparent-owner-witness",
+      "sha256": "e994410049213f76f83ccf53f72f782cdcb195996f0885c29475166749120238"
+    },
+    {
+      "scriptId": "118",
+      "url": "http://127.0.0.1:38589/src/prestige-transparent-owner-witness.mjs?mw-cache-install=mythwrought-m5-shell-20261227-alpha-transparent-owner-witness",
+      "sha256": "baba8981703fec9376acc1f686a35e6580ed91d749d6b9106eab0217cc3d1854"
+    }
+  ],
+  "canonicalManifestSha256": "6f536aadf2ee230a4c9cead715c7c01c5c526a32804e688db5b6c36629b38f79",
+  "privateManifestSha256": "96b4502df62f7be7037aa57bfcffc047697bc7efa8bd31a2a32178daa575bb16",
+  "privateStageNote": "One exact pending Glimmerroot candidate via stock writer. Stock cache builder includes the witness in the import map. All runtime source module hashes match the canonical manifest.",
+  "originalAndCopySha256": "ededee2e89f1bce8987530ba415a4694b3746f5fb8bfb1363b09a5c10ce8420b",
+  "closedProfileFiles": 2289,
+  "privateCacheUpdateSha256": "cd330488daf6bd194a1fca5437a5259aab08568f30dbeaf9d410b5f68034e6a2",
+  "visualOfflineOrigin": [
+    "ECONNREFUSED",
+    "ECONNREFUSED"
+  ],
+  "worker": "civ:surface-v1:1417612859:253:-34:enchanted-forest-glimmerroot:inventory-clerk",
+  "cycle": 1,
+  "health": [
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100
+  ],
+  "unchangedDuringViews": {
+    "rawBanks": "adea639f2c0c52cc58d380c6ebdf8092bf74d97f35a01d08ca9cabcdc752bf91",
+    "ledger": "135c12e40c7a607b8cc885d927b20d74fe660546379378ef5b9725cfc0b7adf6",
+    "registration": "82a0650218dc4024ce4e98dad7ecce88eb2e2f6c86e1bc52de5d8f7f1f882fbc",
+    "workday": "cc83efd297ac221612496961547e005dc8a00b6381b00d991b2d61038c11b78a",
+    "geometry": "96c772d5fe778d8a5a6e43b92a404f040275c985b6ab006f245a95067abc7129"
+  },
+  "postCloseCopyWorkdaySha256": "949994345de7515be4ddd8ebeb53cd951c0856e910c7a6e0d8b1c3b84fb75c37",
+  "postCloseMovementOnly": true,
+  "postCloseCycle": 1,
+  "bankWritesThroughClosure": 0,
+  "indexedOperationsThroughClosure": 0,
+  "visualOnly": true,
+  "retainedOriginalCopy": true,
+  "roleReplayed": false,
+  "settingsSave": false,
+  "visitorAction": false,
+  "originalUnchanged": true,
+  "rootReviewRequired": true,
+  "poolCredit": false,
+  "admissionClaimed": false
+}

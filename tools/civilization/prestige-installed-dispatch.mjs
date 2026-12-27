@@ -8,12 +8,14 @@ import {isBuiltin} from 'node:module';
 import {spawnSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 import {checkStageDependencies} from './prestige-stage-deps.mjs';
+import {assertSealedStageShell} from '../../scripts/ci/build-stage-cache-manifest.mjs';
 const sha=b=>createHash('sha256').update(b).digest('hex');
 export function planInstalledDispatch({stage,runner,runnerSha256,manifestSha256,dynamicDependencies={}}) {
  assert(vm.SourceTextModule,'Use node --experimental-vm-modules to inspect exact dependency closure');
  stage=fs.realpathSync(stage); const seen=new Set(),consumers={},pins={};
  const safe=p=>{assert(typeof p==='string'&&!p.startsWith('/')&&!p.includes('\\')&&!p.split('/').includes('..')&&/^[\w./-]+$/.test(p),'Unsafe runner dependency '+p); const file=fs.realpathSync(path.join(stage,p));assert(file.startsWith(stage+path.sep),'Dependency escapes installed stage '+p);return file;};
- const read=p=>fs.readFileSync(safe(p)); const manifest=read('nonblock-stage-assets.json');assert.equal(sha(manifest),manifestSha256,'Installed manifest hash changed');const assets=JSON.parse(manifest).assets;
+ const read=p=>fs.readFileSync(safe(p)); const manifest=read('nonblock-stage-assets.json');assert.equal(sha(manifest),manifestSha256,'Installed manifest hash changed');const sealed=JSON.parse(manifest),assets=sealed.assets;
+ const shell=assertSealedStageShell(sealed,p=>read(p==='./'?'index.html':p.slice(2)));
  const raw=read(runner);assert.equal(sha(raw),runnerSha256,'Installed runner hash changed');
  function packageAt(n,p){assert(['playwright','pngjs'].includes(n),'Unrecognized installed runner package '+n);const a=consumers[n]??=[];const owner=p.endsWith('/ordinary-theater-browser-dependency.mjs')?runner:p;if(!a.includes(owner))a.push(owner);}
  function visit(p){if(seen.has(p))return;seen.add(p);let b=read(p);pins[p]=sha(b);if(Object.hasOwn(assets,'./'+p)){assert.equal(pins[p],assets['./'+p],'Installed asset hash changed '+p);return;}if(!p.endsWith('.mjs')&&!p.endsWith('.js'))return;const s=b.toString();if(/\bimport\(\s*['"][^'"]+['"]\s*\+/.test(s))assert(Object.keys(dynamicDependencies).length,'Computed runner imports require explicit pinned dynamicDependencies '+p);const mod=new vm.SourceTextModule(s,{identifier:p});
@@ -23,7 +25,7 @@ export function planInstalledDispatch({stage,runner,runnerSha256,manifestSha256,
   for(const name of ['playwright','pngjs'])if(new RegExp(`['"]${name}(?:/package\\.json)?['"]`).test(s))packageAt(name,p);
  }
  visit(runner);for(const [p,h] of Object.entries(dynamicDependencies)){assert.equal(sha(read(p)),h,'Dynamic runner dependency hash changed '+p);visit(p);}assert(consumers.playwright?.length,'No exact Playwright consumer found');
- return {stage,runner,runnerSha256,manifestSha256,consumers,pins};
+ return {stage,runner,runnerSha256,manifestSha256,consumers,pins,shell};
 }
 export function preflightInstalledDispatch(config){const p=planInstalledDispatch(config);const dep=checkStageDependencies({stage:p.stage,consumers:p.consumers,modules:config.modules,chromium:config.chromium,playwright:config.playwright});return {...p,dependencies:dep,ready:true};}
 export const d3d11InstalledFlags='--enable-gpu --use-gl=angle --use-angle=d3d11 --disable-software-rasterizer --disable-crash-reporter';

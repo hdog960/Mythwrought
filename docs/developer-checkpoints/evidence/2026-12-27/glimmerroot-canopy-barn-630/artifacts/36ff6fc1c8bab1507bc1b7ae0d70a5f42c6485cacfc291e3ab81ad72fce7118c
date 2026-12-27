@@ -1,0 +1,78 @@
+{
+  "schema": "mythwrought.glimmerroot.post-close-wal.v1",
+  "site": "A",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:253:-34",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "visualSha256": "2c2ee3a5d83ea15b60282c39c4e1dfd35ab71c08c817903df9da1043ae3569c0",
+  "originalProfileUnchanged": true,
+  "archivedLedgerSha256": "135c12e40c7a607b8cc885d927b20d74fe660546379378ef5b9725cfc0b7adf6",
+  "archivedRegistrationSha256": "82a0650218dc4024ce4e98dad7ecce88eb2e2f6c86e1bc52de5d8f7f1f882fbc",
+  "appendedIndexedOperations": 0,
+  "appendedBankOperations": 0,
+  "appendedLocalKeys": [
+    "mythwrought-mountain-v8-isolated-v1:mythwrought-exploration-v1-1417612859",
+    "mythwrought-mountain-v8-isolated-v1:mythwrought-mobs-v1-seed-1417612859",
+    "mythwrought-mountain-v8-isolated-v1:mythwrought-mobs-v1-seed-1417612859.backup",
+    "mythwrought-mountain-v8-isolated-v1:mythwrought-navigation00-landmarks-v1-1417612859",
+    "mythwrought-mountain-v8-isolated-v1:mythwrought-navigation00-observations-v1-1417612859",
+    "mythwrought-mountain-v8-isolated-v1:mythwrought-civ-civ:surface-v1:1417612859:253:-34:enchanted-forest-glimmerroot-workday-v1:1417612859"
+  ],
+  "originalAndBothCameraWorkdaySha256": "cc83efd297ac221612496961547e005dc8a00b6381b00d991b2d61038c11b78a",
+  "retiredWorkdaySha256": "949994345de7515be4ddd8ebeb53cd951c0856e910c7a6e0d8b1c3b84fb75c37",
+  "retiredWorkdayWrites": 1,
+  "retiredWorkdaySequence": 52,
+  "cycle": 1,
+  "handoffAndRecordUnchanged": true,
+  "movement": {
+    "before": {
+      "shift": 0,
+      "waypoint": 34,
+      "wait": 2.8999999999999995,
+      "position": [
+        194538.50000063083,
+        13,
+        -25626.416235348748
+      ],
+      "completedCycles": 1
+    },
+    "retired": {
+      "shift": 1,
+      "waypoint": 34,
+      "wait": 1.8000000000000023,
+      "position": [
+        194561.41623181355,
+        13,
+        -25614.500000635177
+      ],
+      "completedCycles": 1
+    },
+    "positionDelta": [
+      22.916231182724005,
+      0,
+      11.916234713571612
+    ],
+    "waitDelta": -1.0999999999999972
+  },
+  "files": {
+    "IndexedDB/http_127.0.0.1_38589.indexeddb.leveldb/000003.log": {
+      "original": "1a85bbe79fd04dfa8e4a108f955baa6749e8cd9e495917754db96d6118ec84e7",
+      "retired": "159657b794f716f93cfab41d5d28de9e1e969d55fb41ab593f29d5092e34d419",
+      "appended": 19
+    },
+    "Local Storage/leveldb/000004.log": {
+      "original": "3b432862e108ba7d4b20c6fc5be6167399b4793dd2db6cee5d5300a161e2bd2e",
+      "retired": "08ab94ef403137ff90190488a8cf17cb9b12cbc2c81299da4de0ff120d95808e",
+      "appended": 25055
+    },
+    "Local Storage/leveldb/000003.ldb": {
+      "original": "f1c5d8d1a6bc5ed7cbb6171fa3381a6be303a92880b42b8c0c48c46d3f6aa36e",
+      "retired": "f1c5d8d1a6bc5ed7cbb6171fa3381a6be303a92880b42b8c0c48c46d3f6aa36e",
+      "appended": 0
+    }
+  },
+  "admitted": false,
+  "poolCredit": false
+}
