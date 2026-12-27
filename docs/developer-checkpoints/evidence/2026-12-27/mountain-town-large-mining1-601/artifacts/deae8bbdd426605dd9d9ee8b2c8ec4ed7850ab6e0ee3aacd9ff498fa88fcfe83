@@ -1,0 +1,251 @@
+{
+  "schema": "mythwrought.material-workshop-job.v1",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:7:5",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3a:mining-workshop:mountain:large:1",
+    "sourceVersion": "331dcde8031c709536d949af07711ca09c6da65fc2a4877ab65241248148cfd0",
+    "origin": [
+      5857,
+      17,
+      4072
+    ],
+    "turns": 0
+  },
+  "name": "Stonecross",
+  "expected": [
+    "b0fabfb7742e0dcd140c0c17c36b7975b758da19c223854a421058fff9fa2bd7",
+    "679a36f9dcdcb0df72bbc5759210680303f2329de44ea0adfffb2f7ec61b2d95"
+  ],
+  "role": "mining-workshop",
+  "workerId": "civ:surface-v1:1417612859:7:5:r3a-mining-workshop-mountain-large-1:mining-workshop",
+  "displayName": "Mining Workshop",
+  "fixtures": [
+    {
+      "at": [
+        6,
+        2,
+        5
+      ],
+      "asset": "pack1:007",
+      "orientation": 0,
+      "numericId": 15,
+      "variant": "lower",
+      "point": [
+        5863,
+        19,
+        4077
+      ]
+    },
+    {
+      "at": [
+        27,
+        2,
+        31
+      ],
+      "asset": "pack4:057",
+      "orientation": 0,
+      "numericId": 170,
+      "point": [
+        5884,
+        19,
+        4103
+      ]
+    }
+  ],
+  "supply": {
+    "canonicalId": "r3a:mining-workshop:mountain:large:1",
+    "itemId": "artifice:material:flint-flake",
+    "crafting": {
+      "schemaVersion": 1,
+      "id": "artifice:recipe:flint-flake",
+      "stationRef": "artifice:candidate-station:handcraft",
+      "ingredients": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "artifice:material:flint-flake",
+          "quantity": 2
+        }
+      ],
+      "durationTicks": 8,
+      "requirements": {
+        "status": "pending-owner-mapping"
+      },
+      "unlock": {
+        "kind": "candidate-starter"
+      },
+      "authority": "isolated-candidate"
+    },
+    "capacity": 8,
+    "foundingLots": 4
+  },
+  "pairSha256": "7a1ea7bccdcdb448728cf7ed84a197c97de5026ff0b1f31dd8230fb3d515515a",
+  "nativeSha256": "771b32f8303f5831c6bad67cfd11bef06e76e8ad0d976cd7326f7c86abbc41b6",
+  "manifestSha256": "26fc78652b90311cb00045b8d3dc5b03f6d8fa829ea82cb66ab819ea84ba6ed1",
+  "runnerSha256": "76170b3f53ec6bff4943d8cae7fb0dec2a3b0b9b02b41c7681ae2f23154a2c35",
+  "browser": {
+    "version": "1.64.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "313d23ce667d93962d3a1ab4be80908cefe840e4d9e48f1cd5863b91f65e8e39",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "node": "v26.15.0",
+  "candidateOnly": true,
+  "admitted": false,
+  "installed": true,
+  "verified": false,
+  "steps": [
+    {
+      "message": "Exact full source exterior captured; role workday not replayed",
+      "seconds": 38.8
+    }
+  ],
+  "errors": [],
+  "trades": [],
+  "shellAttempts": [
+    {
+      "profileId": "mw-wu4FRE",
+      "shellRequests": 2047,
+      "state": "activated",
+      "cache": "mythwrought-m5-shell-20261227-private-mountain-town-mining-large1-1141",
+      "verified": 2048,
+      "elapsedMs": 5233
+    }
+  ],
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:63287",
+    "profileAbsentMs": 1798340463886,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798340464459,
+        "requests": [
+          {
+            "requestId": "7900CF22072B55AE606D18CE00E48E52",
+            "method": "GET",
+            "url": "http://127.0.0.1:63287/preboot",
+            "ms": 1798340464471
+          },
+          {
+            "requestId": "EBDAA8F8A1D5A5B328D228178C14C928",
+            "method": "GET",
+            "url": "http://127.0.0.1:63287/?alpha-preview",
+            "ms": 1798340482872
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "7900CF22072B55AE606D18CE00E48E52",
+            "url": "http://127.0.0.1:63287/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798340464513
+          },
+          {
+            "requestId": "EBDAA8F8A1D5A5B328D228178C14C928",
+            "url": "http://127.0.0.1:63287/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798340482874
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:63287/preboot",
+            "ms": 1798340464516
+          },
+          {
+            "url": "http://127.0.0.1:63287/?alpha-preview",
+            "ms": 1798340482878
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:63287/preboot",
+            "ms": 1798340464462
+          },
+          {
+            "url": "http://127.0.0.1:63287/?alpha-preview",
+            "ms": 1798340482864
+          }
+        ],
+        "closedMs": 1798340503147,
+        "sessions": [
+          {
+            "name": "Session_13442814066706305",
+            "bytes": 16061,
+            "sha256": "0b81615b8dfa1c4c8dfec973c28d697856ef17822b254b9ecb3daf34d533bfb5",
+            "createdMs": 1798340466703.831,
+            "modifiedMs": 1798340502806.117,
+            "visits": [
+              "http://127.0.0.1:63287/preboot",
+              "http://127.0.0.1:63287/?alpha-preview"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "prestigeQualification": [
+    {
+      "phase": "warm",
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:1417612859:7:5",
+      "seed": 1417612859,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "b0fabfb7742e0dcd140c0c17c36b7975b758da19c223854a421058fff9fa2bd7",
+      "pavedStageSha256": "679a36f9dcdcb0df72bbc5759210680303f2329de44ea0adfffb2f7ec61b2d95"
+    }
+  ],
+  "preset": "economy",
+  "warmOwners": {
+    "receipt": {
+      "placementSha256": "b0fabfb7742e0dcd140c0c17c36b7975b758da19c223854a421058fff9fa2bd7",
+      "pavedStageSha256": "679a36f9dcdcb0df72bbc5759210680303f2329de44ea0adfffb2f7ec61b2d95",
+      "plots": [
+        {
+          "canonicalId": "r3a:mining-workshop:mountain:large:1",
+          "sourceVersion": "331dcde8031c709536d949af07711ca09c6da65fc2a4877ab65241248148cfd0",
+          "origin": [
+            5857,
+            17,
+            4072
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "banks": {
+      "base": "9540f3709344c3e366189f393d74fe043b0ec8d789fa0071e69d0ea884217626",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "87083341e3012c2fd94bf1be2059cd2b1599c533e2cfba275fd759cbb0925304",
+      "manual14": "3c34a25193b141e60e42475266a64784ff249765f0e1fc44059a3cee1e9235ee",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "18df2287325babbe60a5205e5299628d5079c065596c682ee9db65661dc94761",
+      "constructionFence": "8c6eb88c98f75394176a8067d0f3907bffa2f387560eaf71e47633aafc18693e"
+    },
+    "road": [
+      71,
+      71,
+      71
+    ]
+  },
+  "visualReportSha256": "21665d3aeb5ade0225441b4831ac17eeb6ff87b993522a4daf33f2e529accd38",
+  "visualOnly": true,
+  "workdayReplayed": false,
+  "saveInvoked": false,
+  "tradeInvoked": false,
+  "wallSeconds": 39.274
+}
