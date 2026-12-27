@@ -1,3 +1,4 @@
+import {inactiveSecondForgeSource} from '../../src/civilization/original-blacksmith-second-layout.mjs';
 import { matchesMasonSource } from '../../src/civilization/stonemason-identities.mjs';
 import assert from 'node:assert/strict';
 import { tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
@@ -15,9 +16,10 @@ export {originalModulePlacement} from '../../src/civilization/original-module-pl
 // Registered yards and workshops may have side lanes leaving the spine at right angles. The Builder clears each
 // lane as a box, so a link may turn only where both of its legs stay inside those boxes. Every other original keeps
 // straight links only.
-function authoredCorner(blueprint, plan, a, b) {
+export function authoredCorner(blueprint, plan, a, b) {
   const mason = plan.turns === 0 && matchesMasonSource(plan.canonicalId, blueprint, plan.sourceVersion);
-  if (a.y !== b.y || !mason && ![forestLumberyardWorkday, ...villageLumberyards, ...materialWorkshops].some(({ canonicalId, sourceVersion }) =>
+  const exactFifth=plan.turns===0&&plan.canonicalId==='r3:blacksmith:desert:small:5'&&plan.sourceVersion==='3263d40035ee91c8e215b5307fd0fe978c338680eaa7f7f092fe4dae7fb2cac8'&&matchesModuleProducer(plan,blueprint.id)&&inactiveSecondForgeSource(blueprint,plan.sourceVersion)?.canonicalId===plan.canonicalId;
+  if (a.y !== b.y || !mason && !exactFifth && ![forestLumberyardWorkday, ...villageLumberyards, ...materialWorkshops].some(({ canonicalId, sourceVersion }) =>
     plan.canonicalId === canonicalId && plan.sourceVersion === sourceVersion && matchesModuleProducer(plan, blueprint.id))) return null;
   const cleared = (x, z) => blueprint.clearances.some(lane => a.y === lane.y && x >= lane.x && x < lane.x + lane.width &&
     z >= lane.z && z < lane.z + lane.depth);
@@ -25,7 +27,7 @@ function authoredCorner(blueprint, plan, a, b) {
     [from.x + Math.sign(to.x - from.x) * i, from.z + Math.sign(to.z - from.z) * i]).every(cell => cleared(...cell));
   const corners = [{ x: a.x, y: a.y, z: b.z }, { x: b.x, y: a.y, z: a.z }]
     .filter(corner => open(a, corner) && open(corner, b));
-  return mason && corners.length !== 1 ? null : corners[0] ?? null;
+  return (mason || exactFifth) && corners.length !== 1 ? null : corners[0] ?? null;
 }
 
 export function verifyOriginalModuleNavigation(world, blueprint, plan) {

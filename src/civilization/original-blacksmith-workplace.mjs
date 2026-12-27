@@ -58,10 +58,10 @@ export function inspectOriginalBlacksmithWorkplace(world, blueprint, plot) {
   if (!matchesModuleProducer(plot,blueprint.id) || !(hasOriginalBlacksmithHearth(plot.canonicalId, plot.sourceVersion) ||
       isSupportedSnowBlacksmithSource(plot.canonicalId, plot.sourceVersion) && plot.turns === 0)) return null;
   const { modules, features, navigation, spaces, envelope } = blueprint;
-  const inactive=familyForgeForId(plot.canonicalId)?.layout==='cold-second';
+  const sourceRow=familyForgeForId(plot.canonicalId),inactive=sourceRow?.layout?.startsWith('cold-');
   if(inactive&&!inactiveSecondForgeSource(blueprint,plot.sourceVersion))return null;
-  const forge = spaces.find(space => space.kind === (inactive?'cold-forge-and-anvil-zone':'forge'));
-  const store = spaces.find(space => space.kind === (inactive?'separate-metal-and-fuel-stock':'storage'));
+  const forge = spaces.find(space => sourceRow?.workSpace?space.id===sourceRow.workSpace:space.kind === (inactive?'cold-forge-and-anvil-zone':'forge'));
+  const store = spaces.find(space => sourceRow?.stockSpace?space.id===sourceRow.stockSpace:space.kind === (inactive?'separate-metal-and-fuel-stock':'storage'));
   const stock = navigation.nodes.find(node => node.id === store?.accessNode);
   const work = navigation.nodes.find(node => node.id === forge?.accessNode);
   if (!stock || !work || !navigation.edges.some(edge => edge.kind === 'level' && edge.from === work.id && edge.to === stock.id) ||
@@ -71,7 +71,7 @@ export function inspectOriginalBlacksmithWorkplace(world, blueprint, plot) {
   const at = tradePlacementTransform({ extents: { x: envelope.width, z: envelope.depth } }, plot);
   const center = ([x, z]) => at([x + .5, height, z + .5], 0);
   const feature = (name, asset) => features.find(row => row.name === name && row.assetRef === asset)?.position;
-  const sourceAnvil = feature(inactive?'non-operating anvil':'anvil', 'pack5:088'), sourceHearth = feature(inactive?'cold forge-mouth with hollow masonry flue':'forge-mouth', 'pack4:064');
+  const sourceAnvil = feature(sourceRow?.anvilName??(inactive?'non-operating anvil':'anvil'), 'pack5:088'), sourceHearth = feature(sourceRow?.hearthName??(inactive?'cold forge-mouth with hollow masonry flue':'forge-mouth'), 'pack4:064');
   if (!sourceAnvil || !sourceHearth) return null;
   const anvil = at(sourceAnvil), hearth = at(sourceHearth);
   const anvilShape = world.pack5Layer?.cell(anvil), hearthShape = world.manual14Layer?.get(hearth);
@@ -101,13 +101,15 @@ export function inspectOriginalBlacksmithWorkplace(world, blueprint, plot) {
     connected(central[index], point) && connected(point, central[index]))) return null;
 
   const end = central.at(-1), queue = [end], prior = new Map([[pointKey(end), null]]);
-  const { x, z, width, depth } = forge.bounds;
+  const anvilZone=sourceRow?.anvilSpace?spaces.find(s=>s.id===sourceRow.anvilSpace):forge;
+  if(!anvilZone||anvilZone!==forge&&!navigation.edges.some(e=>e.from===forge.accessNode&&e.to===anvilZone.accessNode&&e.kind==='level'))return null;
+  const zoneContains=(nx,nz)=>[forge,anvilZone].some(({bounds:{x,z,width,depth}})=>nx>=x&&nz>=z&&nx<x+width&&nz<z+depth);
   for (let index = 0; index < queue.length; index++) {
     const point = queue[index];
     for (const [dx, dz] of moves) {
       const next = [point[0] + dx, point[1] + dz], [nx, nz] = next;
       const key = pointKey(next);
-      if (prior.has(key) || nx < x || nz < z || nx >= x + width || nz >= z + depth || !usable(next) ||
+      if (prior.has(key) || !zoneContains(nx,nz) || !usable(next) ||
           !connected(point, next) || !connected(next, point)) continue;
       prior.set(key, point);
       queue.push(next);
@@ -387,4 +389,5 @@ async function openBlacksmithVenue(ports, receipts, plot, mounted, catalog) {
 
 import {familyForgeCandidates,familyForgeStockPolicy,familyForgeForId} from './original-blacksmith-family-candidates.mjs';
 import {matchesModuleProducer} from './original-material-workshops.mjs';
+
 

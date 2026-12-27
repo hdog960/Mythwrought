@@ -31,7 +31,7 @@ export const hasOriginalBlacksmithHearth = (id, version) => originalHearths.get(
 
 /** Reuse the original Builder hearth and bind the declared anvil to its stone deck. */
 export function originalBlacksmithHearthPlacements(blueprint, sourceVersion, placements) {
-  const registeredFamily=familyForgeForProducer(blueprint.id,sourceVersion); if(registeredFamily?.layout==='cold-second')return bindInactiveSecondForge(blueprint,sourceVersion,placements);
+  const registeredFamily=familyForgeForProducer(blueprint.id,sourceVersion); if(registeredFamily?.layout?.startsWith('cold-'))return bindInactiveSecondForge(blueprint,sourceVersion,placements);
   if (!hasOriginalBlacksmithHearth(registeredFamily?.canonicalId??blueprint.id, sourceVersion)) return placements;
   const hearths = placements.filter(row => row.asset === fireplace);
   const courses = placements.filter(row => row.asset === chimney);
@@ -82,4 +82,5 @@ export function originalBlacksmithHearthPlacements(blueprint, sourceVersion, pla
 }
 
 import {familyForgeCandidates,familyForgeForProducer} from './original-blacksmith-family-candidates.mjs';
+
 

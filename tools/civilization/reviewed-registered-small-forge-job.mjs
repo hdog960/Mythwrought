@@ -19,7 +19,7 @@ export async function verifyRegisteredSmallForgeJob({canonicalId,sourceVersion,a
   assert.deepEqual([stage.plots.length,plot.canonicalId,plot.sourceVersion,plot.turns],[1,canonicalId,sourceVersion,0]);
   const native=await open(a.native),row=native.results.find(r=>r.canonicalId===canonicalId),{accepted}=row,{winner}=accepted.publicApproachCourse;
   assert.deepEqual([native.saveUnchanged,native.site.id,native.site.classification,native.site.biome,native.seed,native.generator,row.sourceVersion,row.state],[true,scope.site,wanted.classification,wanted.biome,scope.seed,scope.generator,sourceVersion,'native-placement']);
-  assert.deepEqual([accepted.origin,accepted.turns,accepted.stageSha256,accepted.pavedStageSha256,accepted.publicApproachCourse.contractSha256],[plot.origin,0,...pins,wanted.placementContractSha256]);assert.ok(winner.forward.ok&&winner.reverse.ok&&accepted.interiors.courses.length===2&&accepted.interiors.courses.every(c=>c.movementTicks.length===2&&c.movementTicks.every(t=>t>0)));
+  assert.deepEqual([accepted.origin,accepted.turns,accepted.stageSha256,accepted.pavedStageSha256,accepted.publicApproachCourse.contractSha256],[plot.origin,0,...pins,wanted.placementContractSha256]);assert.ok(winner.forward.ok&&winner.reverse.ok);verifyExactForgeInteriors(source,accepted.interiors);
   // The installed run of exactly that pair in the sealed private build.
   const manifest=await open(a.manifest),witness=await open(a.witness),r=await open(a.report),{route,publicCell}=witness.route;for(const name of receiver)assert.match(manifest.assets['./src/civilization/'+name+'.mjs']??'',/^[a-f0-9]{64}$/);
   assert.deepEqual([witness.scope,witness.plot,r.scope,r.plot,r.expected,r.pairSha256,r.nativeSha256,r.manifestSha256],[scope,plot,scope,plot,pins,a.pair,a.native,a.manifest]);
@@ -45,3 +45,5 @@ export async function verifyRegisteredSmallForgeJob({canonicalId,sourceVersion,a
 import {familyForgeStockPolicy} from '../../src/civilization/original-blacksmith-family-candidates.mjs';
 
 
+// Every authored level edge and room is required; do not assume every exact forge has two edges.
+export function verifyExactForgeInteriors(source,interiors){const {nodes,edges}=source.navigation,byId=new Map(nodes.map(n=>[n.id,n]));assert.ok(edges.length>0&&edges.every(e=>e.kind==='level'));assert.deepEqual(interiors.rooms,source.spaces.map(({id,accessNode})=>({id,accessNode})));assert.deepEqual(interiors.courses.map(({from,to,positions})=>({from,to,positions})),edges.map(({from,to})=>{const a=byId.get(from),b=byId.get(to);assert.ok(a&&b&&a.y===b.y);return{from,to,positions:Math.abs(a.x-b.x)+Math.abs(a.z-b.z)+1};}));assert.ok(interiors.courses.every(c=>c.movementTicks.length===2&&c.movementTicks.every(t=>Number.isInteger(t)&&t>0)));return true;}

@@ -1,7 +1,9 @@
+import {laterLayoutForgeCandidates} from './original-blacksmith-later-layout-candidates.mjs';
 import {secondLayoutForgeCandidates} from './original-blacksmith-second-layout-candidates.mjs';
 /* Source-specific approval Hunter Dec 26 20:28:59 UTC, five requested. Three stone and two native-verified wood-deck fixture variants; job eligibility still requires real site proof. */
 export const familyForgeCandidates=Object.freeze([
   ...secondLayoutForgeCandidates,
+  ...laterLayoutForgeCandidates,
   {
     "canonicalId": "r3a:blacksmith:temperate:medium:1",
     "producerId": "r3:blacksmith:temperate:medium:1",

@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261227-alpha-forest-medium2-forge-job';
-const ASSET_RELEASE='20261227-alpha-forest-medium2-forge-job';
+const CACHE_NAME=CACHE_PREFIX+'20261227-alpha-forest-small3-desert-small5-forge-job';
+const ASSET_RELEASE='20261227-alpha-forest-small3-desert-small5-forge-job';
 const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/services/710d12b7a5cd0fd782cce6d5c82705b1ec76f1ed03b1606717fccc5edc54e347.json.gz",
   "./assets/civilization/ordinary-desert-production/services/bd68e17e3515d1bbb1ff3a2dd2edfadcdcdbaf2b0a3cc35b42509d7e58cd1677.json.gz",
@@ -12,6 +12,7 @@ const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/services/33bc4359298eb3b754cab29005e9d97659310d77813e5e9043907f32342fddc5.json.gz",
   "./src/civilization/original-blacksmith-second-layout.mjs",
   "./src/civilization/original-blacksmith-second-layout-candidates.mjs",
+  "./src/civilization/original-blacksmith-later-layout-candidates.mjs",
   "./assets/civilization/ordinary-desert-production/services/cd5330bb1e9884c0fc0885c4bfb1f4ab8304516f664cf2a93426163d71ef0567.json.gz",
   "./assets/civilization/ordinary-desert-production/services/466dbcdfed86896c3220476c7ca2fe4bcfddb2da8e21be4f48146f2528413640.json.gz",
   "./assets/civilization/ordinary-desert-production/services/a8772bbb05fd0ab01999b02e5c7fe85927f5c1e5264f3d1f761d16b8e28cb5a7.json.gz",
