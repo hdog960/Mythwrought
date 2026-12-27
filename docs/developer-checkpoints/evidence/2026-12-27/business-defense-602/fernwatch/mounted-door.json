@@ -1,0 +1,257 @@
+{
+  "id": "r3:barracks:enchanted-forest:medium:2",
+  "version": "8e8aa0a86c4fb8804d97d6cf2850f614279c9ee37dd433f21ca13574a074a790",
+  "scope": {
+    "site": "civ:surface-v1:9337112:-5:4",
+    "seed": 9337112,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    -3478,
+    10,
+    3380
+  ],
+  "turns": 0,
+  "nativePairSha256": "9da1039385f9a3621363e33f85a14e10a43854d7e4d01e2a7401912e181f3069",
+  "nativeReportSha256": "3230576b28526b1b7cf2cf44c571b18530ce7c0fbc94e10254e412136157c3ba",
+  "placementSha256": "b0e2db7ac1b23e8f65808e10c5dae64e90aa57ce8519de57bcd68a2e8cd89028",
+  "pavingSha256": "0fbb0974b93f6bc3dfc9a9f410e036fbf72e9efd1adfc631fb2c69eaead7d9ff",
+  "mountedSource": "primary",
+  "opening": {
+    "id": "main-guard-door",
+    "facing": "south",
+    "x": 31,
+    "y": 2,
+    "z": 85,
+    "width": 2,
+    "height": 3
+  },
+  "guardCourseCells": 46,
+  "guardCourseSha256": "abd78b38b5a2a5cf7f53e61d2beccd43bdd4869d3613164c9e2e6bc2c9316fd4",
+  "interiors": {
+    "rooms": [
+      {
+        "id": "main-muster",
+        "accessNode": "muster-lane"
+      },
+      {
+        "id": "fernwatch-bunks",
+        "accessNode": "room-0"
+      },
+      {
+        "id": "moonroot-mess",
+        "accessNode": "room-1"
+      },
+      {
+        "id": "briar-armory",
+        "accessNode": "room-2"
+      },
+      {
+        "id": "canopy-watch-command",
+        "accessNode": "room-3"
+      },
+      {
+        "id": "sporeward-recovery",
+        "accessNode": "room-4"
+      },
+      {
+        "id": "rootbridge-drill-gallery",
+        "accessNode": "room-5"
+      }
+    ],
+    "courses": [
+      {
+        "from": "entry",
+        "to": "muster-lane",
+        "positions": 85,
+        "movementTicks": [
+          1188,
+          1188
+        ]
+      },
+      {
+        "from": "muster-lane",
+        "to": "junction-0",
+        "positions": 16,
+        "movementTicks": [
+          214,
+          214
+        ]
+      },
+      {
+        "from": "junction-0",
+        "to": "room-0",
+        "positions": 10,
+        "movementTicks": [
+          129,
+          129
+        ]
+      },
+      {
+        "from": "muster-lane",
+        "to": "junction-1",
+        "positions": 10,
+        "movementTicks": [
+          129,
+          129
+        ]
+      },
+      {
+        "from": "junction-1",
+        "to": "room-1",
+        "positions": 13,
+        "movementTicks": [
+          171,
+          171
+        ]
+      },
+      {
+        "from": "muster-lane",
+        "to": "junction-2",
+        "positions": 46,
+        "movementTicks": [
+          637,
+          637
+        ]
+      },
+      {
+        "from": "junction-2",
+        "to": "room-2",
+        "positions": 10,
+        "movementTicks": [
+          129,
+          129
+        ]
+      },
+      {
+        "from": "muster-lane",
+        "to": "junction-3",
+        "positions": 34,
+        "movementTicks": [
+          468,
+          468
+        ]
+      },
+      {
+        "from": "junction-3",
+        "to": "room-3",
+        "positions": 13,
+        "movementTicks": [
+          171,
+          171
+        ]
+      },
+      {
+        "from": "muster-lane",
+        "to": "junction-4",
+        "positions": 74,
+        "movementTicks": [
+          1032,
+          1032
+        ]
+      },
+      {
+        "from": "junction-4",
+        "to": "room-4",
+        "positions": 10,
+        "movementTicks": [
+          129,
+          129
+        ]
+      },
+      {
+        "from": "muster-lane",
+        "to": "junction-5",
+        "positions": 69,
+        "movementTicks": [
+          962,
+          962
+        ]
+      },
+      {
+        "from": "junction-5",
+        "to": "room-5",
+        "positions": 13,
+        "movementTicks": [
+          171,
+          171
+        ]
+      }
+    ]
+  },
+  "pavedCells": 3,
+  "missingPaverRejected": true,
+  "combined": [
+    {
+      "x": -3450,
+      "feet": 10.93017578125,
+      "z": 3470
+    },
+    {
+      "x": -3449,
+      "feet": 10.93017578125,
+      "z": 3470
+    },
+    {
+      "x": -3448,
+      "feet": 10.93017578125,
+      "z": 3470
+    },
+    {
+      "x": -3447,
+      "feet": 11,
+      "z": 3470
+    },
+    {
+      "x": -3446.9,
+      "feet": 11,
+      "z": 3470
+    },
+    {
+      "x": -3446.9,
+      "feet": 11,
+      "z": 3469
+    },
+    {
+      "x": -3446.9,
+      "feet": 11,
+      "z": 3468
+    },
+    {
+      "x": -3446.9,
+      "feet": 11,
+      "z": 3467
+    },
+    {
+      "x": -3446.9,
+      "feet": 11,
+      "z": 3466
+    },
+    {
+      "x": -3446.9,
+      "feet": 12,
+      "z": 3465
+    },
+    {
+      "x": -3447,
+      "feet": 12,
+      "z": 3464
+    }
+  ],
+  "forward": {
+    "ok": true,
+    "frames": 136,
+    "reached": 11,
+    "reason": null
+  },
+  "reverse": {
+    "ok": true,
+    "frames": 159,
+    "reached": 11,
+    "reason": null
+  },
+  "saveUnchanged": true,
+  "beforeReadback": "2050b513eb177d5493f5afb99487fd1470aef2d2abc4143430f773eecbc71516",
+  "afterReadback": "2050b513eb177d5493f5afb99487fd1470aef2d2abc4143430f773eecbc71516",
+  "pinnedStage": "a1ca4cf1e8ba75a65b7a7aa294ae5edcae1810533ac7539349d49959a0a748e3"
+}

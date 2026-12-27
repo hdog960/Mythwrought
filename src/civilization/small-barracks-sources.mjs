@@ -4,6 +4,10 @@
 import {saveFingerprint} from '../persistence.mjs';
 import {VILLAGE_ROAD_PAVING_ID} from './village-road.mjs';
 const smallBarracks = [
+  {canonicalId:'r3:barracks:enchanted-forest:medium:2', sourceVersion:'8e8aa0a86c4fb8804d97d6cf2850f614279c9ee37dd433f21ca13574a074a790',
+    fingerprint:'005cb3f7', solidDeck:'builtin:wood', finish:'pack5:079', roles:{"equipment-store":6}},
+  {canonicalId:'r3:barracks:mountain:medium:2', sourceVersion:'007e7eaf8fbe51361b40b63cb6c6dc9cd71da30441fa78f5a3122a03cdc766f7',
+    fingerprint:'a328d2a4', finish:'pack5:079', roles:{"equipment-store":6}},
   {canonicalId:'r3:barracks:enchanted-forest:medium:1', sourceVersion:'d91bf9f271baeb37dbbeaf180b3eb59b02f025a0188cc1076e294e7b17665b03',
     fingerprint:'a02fbe3d', finish:'pack5:079', roles:{"equipment-store":6}},
   {canonicalId:'r3:barracks:temperate:medium:1', sourceVersion:'98a32244cb6690149868edd484da0f841afa142a488b763d8eef50605c82a93b',

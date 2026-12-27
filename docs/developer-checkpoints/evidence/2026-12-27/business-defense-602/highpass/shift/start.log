@@ -1,0 +1,25 @@
+same trial shell active 19253
+live citizen followed the mounted route and saved the last approach to its room 38815
+exact placed and paved saved banks 63546
+registered guard completing the last approach 66216
+same grounded guard on duty in original room 67575
+view-1 camera-selection 11 owners 73329
+view-2 camera-selection 24 owners 83248
+view-3 camera-selection 11 owners 89626
+view-4 camera-selection 10 owners 92867
+view-5 camera-selection 23 owners 103640
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.evaluate: Error: Unsafe local-only underground camera position
+    at Object.teleportCave (http://127.0.0.1:34973/src/main.mjs?mw-cache-install=mythwrought-m5-shell-20261227-alpha-private-defense-b7e4c893ebb8:9334:17)
+    at eval (eval at evaluate (:311:30), <anonymous>:1:54)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at witnessView (/workspace/scratch602/proof-highpass/install/actual-runner.mjs:131:14)
+    at async file:///workspace/scratch602/proof-highpass/install/actual-runner.mjs:184:32 {
+  log: []
+}
+
+Node.js v24.22.3

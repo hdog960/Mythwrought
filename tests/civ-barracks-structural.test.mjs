@@ -10,6 +10,8 @@ import {requireNewAlphaBuilding} from '../src/civilization/alpha-building-scope.
 import {resolveHearthCell} from '../src/civilization/hearth-materializer.mjs';
 
 const repairs = {
+  'enchanted-forest-medium-1':[4476,0,69],
+  'enchanted-forest-medium-2':[5338,3178,0], 'mountain-medium-2':[4145,0,76],
   'desert-small-1':[936,0,0], 'desert-small-2':[1924,0,0],
   'enchanted-forest-small-1':[1194,1052,0], 'enchanted-forest-small-2':[2535,1745,0],
   'mountain-small-1':[1327,0,0], 'mountain-small-2':[2545,0,0],
@@ -28,6 +30,7 @@ for (const [slug, expected] of Object.entries(repairs)) {
     assert.equal(lookup.size, source.length);
     assert.equal(cells.length, source.length);
     const changes = [0,0,0];
+    const timber = ['enchanted-forest-small-2','enchanted-forest-medium-2'].includes(slug) ? 'builtin:wood' : 'pack2:013';
     for (const [i,p] of cells.entries()) {
       const prior = source[i], [x,y,z] = p.at;
       assert.deepEqual(p.at, prior.at);
@@ -35,17 +38,17 @@ for (const [slug, expected] of Object.entries(repairs)) {
       const above = lookup.get([x,y+1,z].join());
       if (prior.asset.startsWith('pack3:')) {
         assert(['roof','source-bearing-roof-mass'].includes(prior.role));
-        if (above) {assert.equal(p.asset, slug==='enchanted-forest-small-2'?'builtin:wood':'pack2:013'); changes[0]++;}
+        if (above) {assert.equal(p.asset, timber); changes[0]++;}
         else assert.equal(p.asset,prior.asset);
       } else if (prior.asset === 'pack2:015') {
         if (['wall','room-bulkhead'].includes(prior.role)) {
-          if (p.asset === (slug==='enchanted-forest-small-2'?'builtin:wood':'pack2:013')) changes[1]++;
+          if (p.asset === timber) changes[1]++;
           else {
             assert.equal(p.asset,prior.asset);
             for (const dx of [-1,1]) {
               let span=1;
               while (span<=3 && lookup.get([x+dx*span,y,z].join())?.asset==='pack2:015') span++;
-              assert.equal(lookup.get([x+dx*span,y,z].join())?.asset,slug==='enchanted-forest-small-2'?'builtin:wood':'pack2:013');
+              assert.equal(lookup.get([x+dx*span,y,z].join())?.asset,timber);
             }
           }
         } else {

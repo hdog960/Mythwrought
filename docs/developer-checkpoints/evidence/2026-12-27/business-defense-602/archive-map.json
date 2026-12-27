@@ -1,0 +1,713 @@
+{
+  "schema": "lane09-current-root-archive-map.v1",
+  "registry": "bb48da6198449f9eb8fe5789679bc42fa8c11545",
+  "revision": 1154,
+  "sourceVerification": "142 raw manifest hashes, exact originals and Alpha, actual duty, current stock full verification complete, no admission",
+  "ownerReview": "D:/Lane09-598-root-review-DOT/retained-reservations-owner1154.json",
+  "rows": [
+    {
+      "name": "fernwatch",
+      "id": "r3:barracks:enchanted-forest:medium:2",
+      "version": "8e8aa0a86c4fb8804d97d6cf2850f614279c9ee37dd433f21ca13574a074a790",
+      "role": "barracks-guard",
+      "receiptPath": "docs/developer-checkpoints/evidence/2026-12-27/business-defense-602/fernwatch/job-ready-receipt.json",
+      "receiptSha256": "6edafeb5e40f9c0f07493e146e8caba230eed43b4c9f242448ec5885efe32ff4",
+      "sourcePath": "D:/Lane09-602-r1147-DOT-review/proof/fernwatch",
+      "ownerReview": "Exact retained reservation and all exterior columns clear current rev1154; no admission",
+      "currentCheckedSha256": "f05fdf5c705f189cc9ef685fd9f07e0b11308edd9ba311cfe595197b00884168",
+      "evidence": {
+        "sourceSeal": "8e8aa0a86c4fb8804d97d6cf2850f614279c9ee37dd433f21ca13574a074a790",
+        "jobReportSha256": "dded7f89ab4a30c16cfe16bf9bc28c993deda720392ff7d74af8efb154f51177",
+        "nativePairSha256": "9da1039385f9a3621363e33f85a14e10a43854d7e4d01e2a7401912e181f3069",
+        "manifestSha256": "97b9c1c5188e17f8fd4d16cbd312b8b4e0ee935818a1fd28caced0c01f1cf1e4",
+        "receiptPath": "docs/developer-checkpoints/evidence/2026-12-27/business-defense-602/fernwatch/job-ready-receipt.json"
+      },
+      "companions": [
+        "job-ready-receipt.json",
+        "actual-job-report.json",
+        "native-pair.json",
+        "private-manifest.json",
+        "visual-union-proof.json",
+        "cold-audit.json",
+        "workday.bin",
+        "cold-workday.bin"
+      ],
+      "workdaySha256": "07d96d3513200613618810dcb80642f20be29b447149b64a0aabe64dca5eafad",
+      "visual": "8ace81fbd6409176a332bbd1f6a161d859092005ed86d2148363456e8dc74b5b",
+      "placementReview": "Root directly reviewed and accepted one-site job visuals; second independent catalog site remains required; no admission",
+      "files": [
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\actual-job-report.json",
+          "relative": "actual-job-report.json",
+          "sha256": "dded7f89ab4a30c16cfe16bf9bc28c993deda720392ff7d74af8efb154f51177",
+          "bytes": 163516
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\actual-runner.mjs",
+          "relative": "actual-runner.mjs",
+          "sha256": "e6ba2efdad7068cdb9ac55284e406f3b7c211a015019d84a59f48b6c51bd7ac2",
+          "bytes": 16358
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\approach.bin",
+          "relative": "approach.bin",
+          "sha256": "e4cfd757cfa77fd7475b7b2cf1c1f86ac3fb91fb22cc5b483b279970941853d7",
+          "bytes": 298
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\approach.png",
+          "relative": "approach.png",
+          "sha256": "53cf27e6f1aa9bc60ff1387cbbf80b612326cfedd38bb94c32fb2f00b355229b",
+          "bytes": 287235
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\barracks-exterior.png",
+          "relative": "barracks-exterior.png",
+          "sha256": "8e4607b1bf99c5a0805a2bfa5fcee82b500a08785b4c91748a8c42e7576d5f4d",
+          "bytes": 112782
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\barracks-installed-setup.json",
+          "relative": "barracks-installed-setup.json",
+          "sha256": "740b6b21f93268239f50dbb06fe08f4f592c657c8145c1e0b05ffdeb2ab38c48",
+          "bytes": 4878
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\build.log",
+          "relative": "build.log",
+          "sha256": "f5fdba38b66b5b5a22b5dcf2ac89e5710e2367d388fb09ceef8812d57a8ea4a8",
+          "bytes": 4408
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\checked-current-1153.json",
+          "relative": "checked-current-1153.json",
+          "sha256": "f05fdf5c705f189cc9ef685fd9f07e0b11308edd9ba311cfe595197b00884168",
+          "bytes": 13943
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\checked.json",
+          "relative": "checked.json",
+          "sha256": "dd84ae8a177b9483fed0033938c9a2624a86813abe3df9838c412c0af57b3308",
+          "bytes": 13943
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\cold-audit.json",
+          "relative": "cold-audit.json",
+          "sha256": "9b16f764bcb7c0c1c1f5cf5fa8e967cc35dd11172c67290fd1a710c7d67d0369",
+          "bytes": 1340
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\cold-workday.bin",
+          "relative": "cold-workday.bin",
+          "sha256": "07d96d3513200613618810dcb80642f20be29b447149b64a0aabe64dca5eafad",
+          "bytes": 317
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\contract.json",
+          "relative": "contract.json",
+          "sha256": "7a41966137d1f82d54fc4205d0462b0da1799196d7c3ff3aa2a15b07ad7f5c57",
+          "bytes": 32078
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\ground.json",
+          "relative": "ground.json",
+          "sha256": "342c93ab1dde5ba0fba2d595bfee5b97b4c8a8ce95548e15fc96f002518f86b7",
+          "bytes": 332
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\guard-trace.json",
+          "relative": "guard-trace.json",
+          "sha256": "a2fc7f07cad66d73a943314cb3f2ead20ed6f73d8f66be6085ef0b60ecf0d29d",
+          "bytes": 1311
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\intake.json",
+          "relative": "intake.json",
+          "sha256": "be4516e7712303b0967761b44e1ee546df8caafa7151089567befda9bd2269ba",
+          "bytes": 6185
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\job-ready-receipt.json",
+          "relative": "job-ready-receipt.json",
+          "sha256": "6edafeb5e40f9c0f07493e146e8caba230eed43b4c9f242448ec5885efe32ff4",
+          "bytes": 5707
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\mounted-door.json",
+          "relative": "mounted-door.json",
+          "sha256": "de77933dcbea5a85593be87b84b400320e7cff9dffaf8046cd1e1b608d4184ae",
+          "bytes": 5064
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\native-geometry.json",
+          "relative": "native-geometry.json",
+          "sha256": "f4e483cd629c880914d2a7402405145658b3d2a9c17264e7a5f2849d263cc5df",
+          "bytes": 493
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\native-pair.json",
+          "relative": "native-pair.json",
+          "sha256": "9da1039385f9a3621363e33f85a14e10a43854d7e4d01e2a7401912e181f3069",
+          "bytes": 3858034
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\native-report.json",
+          "relative": "native-report.json",
+          "sha256": "3230576b28526b1b7cf2cf44c571b18530ce7c0fbc94e10254e412136157c3ba",
+          "bytes": 9043
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\observer-plan.json",
+          "relative": "observer-plan.json",
+          "sha256": "ed0ed189254058a2fb7e9c3df099fc0fb9b58f0ed9de14ad93aa8dff33ca9306",
+          "bytes": 2109250
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\offline-duty.png",
+          "relative": "offline-duty.png",
+          "sha256": "292f7d9cf512b01bee8edb1a942362d6f3e5bc74abf81cabd926155e1c010b73",
+          "bytes": 279877
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\open-door.png",
+          "relative": "open-door.png",
+          "sha256": "45b41842fcde3a4f37424c3a1fe9bbf420ffaecf04b3e19f075bb275da44cf61",
+          "bytes": 213223
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\original-source.json",
+          "relative": "original-source.json",
+          "sha256": "8e8aa0a86c4fb8804d97d6cf2850f614279c9ee37dd433f21ca13574a074a790",
+          "bytes": 498040
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\original-source.json.gz",
+          "relative": "original-source.json.gz",
+          "sha256": "9f22acb83b05d6a8b22e3e2815f95dc4b0a40a1c534cbf44d94304bd9b607c19",
+          "bytes": 60863
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\ownership.json",
+          "relative": "ownership.json",
+          "sha256": "8f04400504c32798fc6305d72a9ef5033da40a9be145388eb3218a0b0da2de4e",
+          "bytes": 10717
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\paved-door.json",
+          "relative": "paved-door.json",
+          "sha256": "7b7c2a132ffadd4325f3888a389e10f46a3c2a19c92b1ca2fedb4ab95109d257",
+          "bytes": 1755
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\private-manifest.json",
+          "relative": "private-manifest.json",
+          "sha256": "97b9c1c5188e17f8fd4d16cbd312b8b4e0ee935818a1fd28caced0c01f1cf1e4",
+          "bytes": 310158
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\review.json",
+          "relative": "review.json",
+          "sha256": "acf13dbcdb3974fd5b4b64b3a5498862344dbbf5f95f382a4737151c26d04593",
+          "bytes": 1858
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\road.json",
+          "relative": "road.json",
+          "sha256": "0d6e7f699b872527c1cffa9898ded871016fd0e724e82eeb38cd06f1d9cd3875",
+          "bytes": 2869
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\settings.png",
+          "relative": "settings.png",
+          "sha256": "c7695d3e012ea0adcd2b753c368d96d050ebc5fc8c5391fd0ba8806902d5f22e",
+          "bytes": 70922
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\staffed.png",
+          "relative": "staffed.png",
+          "sha256": "de831e6e0a60f1fdce882f71e019f29d2cb88535c4ba9d0e70ce1613d109f98c",
+          "bytes": 286279
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\supplement-1.png",
+          "relative": "supplement-1.png",
+          "sha256": "7a071b246337b7a34fb317e1a939d43bcc1bda8e2f7b45fe91112b80cdb76ccc",
+          "bytes": 141089
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\supplement-2.png",
+          "relative": "supplement-2.png",
+          "sha256": "fb37fc8843a9fa6631fb69afa7d24002331d94d51bbe0babd1ca0281e157c397",
+          "bytes": 114506
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\supplement-3.png",
+          "relative": "supplement-3.png",
+          "sha256": "036d138a39409f58239d3f31a5804bd7c964aaffad55617f8a95a7e1800627aa",
+          "bytes": 164966
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\supplement-seats.json",
+          "relative": "supplement-seats.json",
+          "sha256": "dd83f2c80116f97f0d5e2cb9dd61b2f26e6c5518694365184c8c945afdebf38e",
+          "bytes": 156
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\terrain-602.json",
+          "relative": "terrain-602.json",
+          "sha256": "5fb78344262dc081e06a64cc92efd3b5a85a39f546d951891b4ba91fdfe4cceb",
+          "bytes": 1932
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\terrain.json",
+          "relative": "terrain.json",
+          "sha256": "63fb51267d095f50c0f89ba379364349b126fc9709ced68ffdc72204fc6b5c34",
+          "bytes": 1914
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\view-2.png",
+          "relative": "view-2.png",
+          "sha256": "74fdb10ba2e2f67cef2bda3913a3d74e90e19d5ce309d909e68cf16c2d913c53",
+          "bytes": 122791
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\view-3.png",
+          "relative": "view-3.png",
+          "sha256": "d7566c53c4790f6dd6c3db4bbba787b2bfead8324ee4a5f69e9be1122e3768f6",
+          "bytes": 132232
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\view-4.png",
+          "relative": "view-4.png",
+          "sha256": "ae680d057498dc6f1ce92cda55b125cc4eef0c1de1e769afcc11da44eabd751a",
+          "bytes": 113913
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\view-5.png",
+          "relative": "view-5.png",
+          "sha256": "fec28569c4e586e0aed87d5fbff8bdbe74fff17ab5bb5af9908b0bcf80023a37",
+          "bytes": 158794
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\visual-only.json",
+          "relative": "visual-only.json",
+          "sha256": "8bbd8fd5129ce6127e43cc8c96fe8b717ba7ea8d4dd8a11534a7fbb2f72bd465",
+          "bytes": 20180
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\visual-union-proof.json",
+          "relative": "visual-union-proof.json",
+          "sha256": "8ace81fbd6409176a332bbd1f6a161d859092005ed86d2148363456e8dc74b5b",
+          "bytes": 44240
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\warmup.mjs",
+          "relative": "warmup.mjs",
+          "sha256": "1c547ebff7b0095aab48d83780d6f91f4978134b148c7fba44709bdb7236cb76",
+          "bytes": 7289
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\workday.bin",
+          "relative": "workday.bin",
+          "sha256": "07d96d3513200613618810dcb80642f20be29b447149b64a0aabe64dca5eafad",
+          "bytes": 317
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\writer-decision.json",
+          "relative": "writer-decision.json",
+          "sha256": "2e50ed276bd912d99180ec8cd4566cdba29c2bb17df2e6a562828055ac5c63a0",
+          "bytes": 1227
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\custody\\Default\\History",
+          "relative": "custody/Default/History",
+          "sha256": "bb5cdf4d46673daeec7e542f8db618dee56ef00a423ca57e3b2a4839e46100fb",
+          "bytes": 204800
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\custody\\Default\\Sessions\\Session_13442815747957105",
+          "relative": "custody/Default/Sessions/Session_13442815747957105",
+          "sha256": "950995980e7fc382f7b01b112b5c9879b6390f2f22e4b7328ac902fc9e4ff30b",
+          "bytes": 16862
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\fernwatch\\custody\\Default\\Sessions\\Session_13442815880846707",
+          "relative": "custody/Default/Sessions/Session_13442815880846707",
+          "sha256": "c367d055cbf855714b98a0d8b88e213b4eb597eeb0e269f72a83f8f43679d492",
+          "bytes": 18186
+        }
+      ]
+    },
+    {
+      "name": "highpass",
+      "id": "r3:barracks:mountain:medium:2",
+      "version": "007e7eaf8fbe51361b40b63cb6c6dc9cd71da30441fa78f5a3122a03cdc766f7",
+      "role": "barracks-guard",
+      "receiptPath": "docs/developer-checkpoints/evidence/2026-12-27/business-defense-602/highpass/job-ready-receipt.json",
+      "receiptSha256": "2d39239e0ffde8cc458adbf5d60da69dbbf57eb69cfcc395e1d3a8eab2075a93",
+      "sourcePath": "D:/Lane09-602-r1147-DOT-review/proof/highpass",
+      "ownerReview": "Exact retained reservation and all exterior columns clear current rev1154; no admission",
+      "currentCheckedSha256": "6316bd22eb2bd6290d6253c2c3347a71dcef1f6224d05c3e64d8e4db9f02ed0b",
+      "evidence": {
+        "sourceSeal": "007e7eaf8fbe51361b40b63cb6c6dc9cd71da30441fa78f5a3122a03cdc766f7",
+        "jobReportSha256": "a88403510ee30d178e8309daa3983619ac6f07abd31441ce4d5460ee5319488b",
+        "nativePairSha256": "6bb8cd69197649ec0fa84940e0b40c6d5c4cb7efb970878e96e0cf5f4278820a",
+        "manifestSha256": "2fa165f7fae1ea73dfc9af7ed48f5ef33e90ba8d5c0f4927457995f53a9a7e49",
+        "receiptPath": "docs/developer-checkpoints/evidence/2026-12-27/business-defense-602/highpass/job-ready-receipt.json"
+      },
+      "companions": [
+        "job-ready-receipt.json",
+        "actual-job-report.json",
+        "native-pair.json",
+        "private-manifest.json",
+        "visual-union-proof.json",
+        "cold-audit.json",
+        "workday.bin",
+        "cold-workday.bin"
+      ],
+      "workdaySha256": "a90a7f2c46d1599a9ec42bdf0eb9172c7ab0ef4f6e4c482608ba3c9db7f5c2fd",
+      "visual": "f42eb8e72f5b5e6782942f5d778df85d876600c0564e1c710a489f03fa30a4dd",
+      "placementReview": "Root directly reviewed and accepted one-site job visuals; second independent catalog site remains required; no admission",
+      "files": [
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\actual-job-report.json",
+          "relative": "actual-job-report.json",
+          "sha256": "a88403510ee30d178e8309daa3983619ac6f07abd31441ce4d5460ee5319488b",
+          "bytes": 154013
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\actual-runner.mjs",
+          "relative": "actual-runner.mjs",
+          "sha256": "2d3c8cb09fc4c932694ebe8aa7547debffc526f450f878f6f622fd1a4d479dc7",
+          "bytes": 16664
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\approach.bin",
+          "relative": "approach.bin",
+          "sha256": "268c364336e9358fb6ceffd0b5ef7d74306ef581ca34b85e4785160060cd1ba9",
+          "bytes": 300
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\approach.png",
+          "relative": "approach.png",
+          "sha256": "92972bb55facf50ff4c654ca7adb2f6f8ca31c2e20ec33789f36c7a8749484c7",
+          "bytes": 215531
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\barracks-exterior.png",
+          "relative": "barracks-exterior.png",
+          "sha256": "600255fd470900ac5e555fa1ba49c3072cdb5c3f69acc31b6cacedd1fd904969",
+          "bytes": 140058
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\barracks-installed-setup.json",
+          "relative": "barracks-installed-setup.json",
+          "sha256": "4e62fa83023f0aeceebd4200e2afcacf61c8d9feccd9c191f00e9627853e2dda",
+          "bytes": 5129
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\build.log",
+          "relative": "build.log",
+          "sha256": "09c3a4fc985bd6600e1e9a2eec654e87a188f0f43c8a580e47eaa433d94ecfb0",
+          "bytes": 4661
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\checked-current-1153.json",
+          "relative": "checked-current-1153.json",
+          "sha256": "6316bd22eb2bd6290d6253c2c3347a71dcef1f6224d05c3e64d8e4db9f02ed0b",
+          "bytes": 15298
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\checked.json",
+          "relative": "checked.json",
+          "sha256": "c95b05a8e05fe59e110fcca5afc6375b2f1ae087f4bffe3ca94fbc008b7542a5",
+          "bytes": 15298
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\cold-audit.json",
+          "relative": "cold-audit.json",
+          "sha256": "4460dfd3e615e2c76ce9319b246568b2793abbb7163be3a94d554187d16e44b5",
+          "bytes": 1339
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\cold-workday.bin",
+          "relative": "cold-workday.bin",
+          "sha256": "a90a7f2c46d1599a9ec42bdf0eb9172c7ab0ef4f6e4c482608ba3c9db7f5c2fd",
+          "bytes": 316
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\continued-2.png",
+          "relative": "continued-2.png",
+          "sha256": "69d146bccdacc3d3c99e19fd3c4a03ec372d866fe05c5f6a914de0cc64e7011e",
+          "bytes": 93712
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\continued-seats.json",
+          "relative": "continued-seats.json",
+          "sha256": "ec1079070baba26009f317e3f1aa847ef38bd29af12fd318584d15118f35adf6",
+          "bytes": 112
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\contract.json",
+          "relative": "contract.json",
+          "sha256": "7d0933f5deeaa680c164dd85f1c79a6e7b18cb169f5ec824b45bf5ed8c9aa468",
+          "bytes": 28186
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\ground.json",
+          "relative": "ground.json",
+          "sha256": "4269302c5dd1c3830debfdcfbe446e15eaecb4b3e572fded955614a6f9243219",
+          "bytes": 381
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\guard-trace.json",
+          "relative": "guard-trace.json",
+          "sha256": "5612333267c2d6b9a0896f25f34412e8a4475cc90e916df8a95d655ba4e23917",
+          "bytes": 650
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\intake.json",
+          "relative": "intake.json",
+          "sha256": "a3f62b9a3a6efef51f8d3ef7c638407753b577b290a45e4306f7ac345bb1fdfe",
+          "bytes": 6247
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\job-ready-receipt.json",
+          "relative": "job-ready-receipt.json",
+          "sha256": "2d39239e0ffde8cc458adbf5d60da69dbbf57eb69cfcc395e1d3a8eab2075a93",
+          "bytes": 6508
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\mounted-door.json",
+          "relative": "mounted-door.json",
+          "sha256": "d50b9959804fbd3247e7b76bb699e90355fc6ede0a1d97363ee43aca2268159d",
+          "bytes": 5058
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\native-geometry.json",
+          "relative": "native-geometry.json",
+          "sha256": "906215ad4c897640de98bad34655708760a80021ce9761c6cdb9589e6f41c1f4",
+          "bytes": 493
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\native-pair.json",
+          "relative": "native-pair.json",
+          "sha256": "6bb8cd69197649ec0fa84940e0b40c6d5c4cb7efb970878e96e0cf5f4278820a",
+          "bytes": 3877585
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\native-report.json",
+          "relative": "native-report.json",
+          "sha256": "aa5de220904644d0842efe0204c1484363ede1247cd65e730d68a4a0faaf3494",
+          "bytes": 9049
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\observer-plan.json",
+          "relative": "observer-plan.json",
+          "sha256": "80d464ec3008437a08cc1be89b7cacfe7b661546b3bf9cad67094ec75f1d3e22",
+          "bytes": 1758564
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\offline-duty.png",
+          "relative": "offline-duty.png",
+          "sha256": "33eacafbcd9a6b1fc16ebddc35cab2cca689bbd50883f76a778b6b59524d2610",
+          "bytes": 217693
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\open-door.png",
+          "relative": "open-door.png",
+          "sha256": "2c8d1f681e3d037cc309302ae4f821f3b8945d0dabf7730b238def7068ea4712",
+          "bytes": 184656
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\original-source.json",
+          "relative": "original-source.json",
+          "sha256": "007e7eaf8fbe51361b40b63cb6c6dc9cd71da30441fa78f5a3122a03cdc766f7",
+          "bytes": 429636
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\original-source.json.gz",
+          "relative": "original-source.json.gz",
+          "sha256": "9d79027c063ba4cea9ae2ca7e4619a04342bfcdfebe85d0d0d35b8e5c697dd36",
+          "bytes": 53106
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\ownership.json",
+          "relative": "ownership.json",
+          "sha256": "1f8cd9481922409cdc30d5375c8b336551c875de1fdf95828467c893575650ce",
+          "bytes": 10946
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\paved-door.json",
+          "relative": "paved-door.json",
+          "sha256": "1c1389188e8480e217f47c1f0a5110d6a467c6155d67b5e1903cb6ec2704a4aa",
+          "bytes": 1769
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\private-manifest.json",
+          "relative": "private-manifest.json",
+          "sha256": "2fa165f7fae1ea73dfc9af7ed48f5ef33e90ba8d5c0f4927457995f53a9a7e49",
+          "bytes": 310158
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\review.json",
+          "relative": "review.json",
+          "sha256": "00bf5ad594d816677277d83ba95b61ff44de4e1b01571e43419378aff8bf597c",
+          "bytes": 1635
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\road.json",
+          "relative": "road.json",
+          "sha256": "e28b639ea592c2c2d703678b5f8f956659d4c6a5c24a04188a167e61fdb85068",
+          "bytes": 2947
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\settings.png",
+          "relative": "settings.png",
+          "sha256": "2910e5406e41b7be12c7b5d22c09ddad98b560de177012d0936f9f6d87a3f973",
+          "bytes": 71100
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\staffed.png",
+          "relative": "staffed.png",
+          "sha256": "daa95d479093d7df6808a4fbf6a1444e9173d01a63bd068efe87cbf17c6745c9",
+          "bytes": 222647
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\terrain-602.json",
+          "relative": "terrain-602.json",
+          "sha256": "8492cf08c1fddb337ccf9d12536e76624140345ca94d7dba99df910f1a8eee93",
+          "bytes": 1938
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\terrain.json",
+          "relative": "terrain.json",
+          "sha256": "1076c5952f53bbee76601215063ee7bec517f8a202630a969a72241509f0b1b2",
+          "bytes": 1920
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\visual-union-proof.json",
+          "relative": "visual-union-proof.json",
+          "sha256": "f42eb8e72f5b5e6782942f5d778df85d876600c0564e1c710a489f03fa30a4dd",
+          "bytes": 46972
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\warmup.mjs",
+          "relative": "warmup.mjs",
+          "sha256": "1c547ebff7b0095aab48d83780d6f91f4978134b148c7fba44709bdb7236cb76",
+          "bytes": 7289
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\workday.bin",
+          "relative": "workday.bin",
+          "sha256": "a90a7f2c46d1599a9ec42bdf0eb9172c7ab0ef4f6e4c482608ba3c9db7f5c2fd",
+          "bytes": 316
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\writer-decision.json",
+          "relative": "writer-decision.json",
+          "sha256": "49579103464450d6bc8f1e736194811e7393bd2421e0846fb37d68ef5ddaf728",
+          "bytes": 1203
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\custody\\Default\\History",
+          "relative": "custody/Default/History",
+          "sha256": "72fb941c36152565b00a6a117a6768b0e5041eec870cb39be00362ce16577a75",
+          "bytes": 204800
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\custody\\Default\\Sessions\\Session_13442816051191339",
+          "relative": "custody/Default/Sessions/Session_13442816051191339",
+          "sha256": "d07073a8e60d6384a7dc5adc27ad80e2471831684912bbd34df80287650aae77",
+          "bytes": 16862
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\custody\\Default\\Sessions\\Session_13442816099598040",
+          "relative": "custody/Default/Sessions/Session_13442816099598040",
+          "sha256": "0640950b34a79e6687269df5107a0cd0bc0afdb2c490ff80adc1037d46fc2b97",
+          "bytes": 17471
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\shift\\actual-runner.mjs",
+          "relative": "shift/actual-runner.mjs",
+          "sha256": "e6ba2efdad7068cdb9ac55284e406f3b7c211a015019d84a59f48b6c51bd7ac2",
+          "bytes": 16358
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\shift\\approach.png",
+          "relative": "shift/approach.png",
+          "sha256": "92972bb55facf50ff4c654ca7adb2f6f8ca31c2e20ec33789f36c7a8749484c7",
+          "bytes": 215531
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\shift\\barracks-exterior.png",
+          "relative": "shift/barracks-exterior.png",
+          "sha256": "dd9f5617dceef0c7f29d752abd14057abd141bce21514f8689babcb5f6a15168",
+          "bytes": 110718
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\shift\\on-duty.bin",
+          "relative": "shift/on-duty.bin",
+          "sha256": "da3d4c1ac6fdaa0167a05541bff11c18660fcbb85e6c56e559499f65088ec6e1",
+          "bytes": 317
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\shift\\report.json",
+          "relative": "shift/report.json",
+          "sha256": "21a66538bb6012d36593785fe31b83c6cc54a30b50b2e213e82ed207a9c6c822",
+          "bytes": 161523
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\shift\\staffed.png",
+          "relative": "shift/staffed.png",
+          "sha256": "3328e01bdf3ecb6c2f97e5c5e9a40511ce53439037383598db3a032319389148",
+          "bytes": 235630
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\shift\\start.log",
+          "relative": "shift/start.log",
+          "sha256": "065605fd7ecec4aa108cbb0592917472b07334a742dec668725378da415d5f04",
+          "bytes": 1131
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\shift\\stopped.png",
+          "relative": "shift/stopped.png",
+          "sha256": "1e65f93ef83ffa29cf96fe04bd30fa6da0cd66b76b23f113764c60967b10d7ec",
+          "bytes": 260823
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\shift\\storage.json.gz",
+          "relative": "shift/storage.json.gz",
+          "sha256": "0d70793a66c06fe9e5fcc9606efb8bcc3bbc99ded3348b72480be55ad7c87eb1",
+          "bytes": 210006
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\shift\\view-2.png",
+          "relative": "shift/view-2.png",
+          "sha256": "d8ef53edf1ad3b2c143fc7e9704dc4d6d7bf084229027ea9a4fcd48f130a88aa",
+          "bytes": 59516
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\shift\\view-3.png",
+          "relative": "shift/view-3.png",
+          "sha256": "9c24dc31033b48938895fb3bb7835b201028207bb5fab182def3d2900f49e373",
+          "bytes": 98423
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\shift\\view-4.png",
+          "relative": "shift/view-4.png",
+          "sha256": "e9fd5b34fd99e174401044f9849d7e784ac89121691e44f1bff70ba4b02d17e6",
+          "bytes": 121216
+        },
+        {
+          "source": "D:\\Lane09-602-r1147-DOT-review\\proof\\highpass\\shift\\view-5.png",
+          "relative": "shift/view-5.png",
+          "sha256": "c37ad497e3569271213202ff0367ccd7428dde1a2aefbc801fec597d6c7af27a",
+          "bytes": 137703
+        }
+      ]
+    }
+  ],
+  "ownerReviewSha256": "9b4a600ecce2d40256d15e808cbfa9756d5bc83e909f6ec04ddf7180a2a2c19e",
+  "stockFunctionalVerifierRegistry": "e71bf5470da4db77d668c739e2e65a73f13049d9"
+}

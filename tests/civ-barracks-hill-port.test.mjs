@@ -7,8 +7,8 @@ import {authorizeOrdinaryInstitutionHill} from '../src/civilization/ordinary-the
 import {originalModulePlacement} from '../src/civilization/original-module-placement-contract.mjs';
 import {smallBarracksIds,smallBarracksSource} from '../src/civilization/small-barracks-sources.mjs';
 
-test('the eight repaired sources keep the village-only hill contract and its authenticated south entrance', async t => {
-  assert.equal(new Set(smallBarracksIds).size,8);
+test('the eleven registered sources keep the village-only hill contract and its authenticated south entrance', async t => {
+  assert.equal(new Set(smallBarracksIds).size,11);
   for (const id of smallBarracksIds) await t.test(id,async () => {
     const slug=id.split(':').slice(2).join('-');
     const bytes=gunzipSync(readFileSync(new URL('./fixtures/barracks/'+slug+'.json.gz',import.meta.url)));
