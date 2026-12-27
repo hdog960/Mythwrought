@@ -1,0 +1,1351 @@
+{
+  "schema": "mythwrought.material-workshop-cohort-entrance-visual-only.v1",
+  "scope": {
+    "site": "civ:surface-v1:180:1:-1",
+    "seed": 180,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "expected": [
+    "dce5a3da7fcaa4764da258a9cdf188723fb86134ea18781b780a5a4b3d5d1d9e",
+    "8844866e15e9aa23d7a231f650999baaa418e4dca28fcd90febc82b04963fd58"
+  ],
+  "manifestSha256": "00678ddfe0bc05b269934833bdbc092bbae29fcdf6e4a494cd1152ce88172688",
+  "nativeSha256": "ae84eea58c6986735d5909b0fa701fc736c3b82d9aeb7b5f0dd281ad1ad66f61",
+  "pairSha256": "255aee9c18eac4395d17c007a96369a1dbe118e00ae2eab347764cc0a98022c1",
+  "browser": {
+    "version": "1.64.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "313d23ce667d93962d3a1ab4be80908cefe840e4d9e48f1cd5863b91f65e8e39",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "candidateOnly": true,
+  "admitted": false,
+  "cohortVerified": false,
+  "steps": [
+    {
+      "message": "r3a:carpenter:snow:medium:2 exact separate entrance supplement; original shared full exterior unaffected",
+      "seconds": 36.3
+    },
+    {
+      "message": "r3a:mining-workshop:snow:medium:1 exact separate entrance supplement; original shared full exterior unaffected",
+      "seconds": 40.8
+    },
+    {
+      "message": "Both exact entrance views captured in one isolated combined world, no role/Save replay",
+      "seconds": 40.8
+    }
+  ],
+  "errors": [],
+  "roles": [
+    {
+      "canonicalId": "r3a:carpenter:snow:medium:2",
+      "sourceVersion": "bd68e17e3515d1bbb1ff3a2dd2edfadcdcdbaf2b0a3cc35b42509d7e58cd1677",
+      "occupation": "carpenter",
+      "plot": {
+        "canonicalId": "r3a:carpenter:snow:medium:2",
+        "sourceVersion": "bd68e17e3515d1bbb1ff3a2dd2edfadcdcdbaf2b0a3cc35b42509d7e58cd1677",
+        "origin": [
+          1050,
+          6,
+          -387
+        ],
+        "turns": 0
+      },
+      "supply": {
+        "canonicalId": "r3a:carpenter:snow:medium:2",
+        "itemId": "artifice:material:splitwood-slat",
+        "crafting": {
+          "schemaVersion": 1,
+          "id": "artifice:recipe:splitwood-slat",
+          "stationRef": "artifice:candidate-station:handcraft",
+          "ingredients": [
+            {
+              "itemId": "artifice:material:dry-twig",
+              "quantity": 2
+            }
+          ],
+          "outputs": [
+            {
+              "itemId": "artifice:material:splitwood-slat",
+              "quantity": 1
+            }
+          ],
+          "durationTicks": 9,
+          "requirements": {
+            "status": "pending-owner-mapping"
+          },
+          "unlock": {
+            "kind": "candidate-starter"
+          },
+          "authority": "isolated-candidate"
+        },
+        "capacity": 8,
+        "foundingLots": 8
+      },
+      "workerId": "civ:surface-v1:180:1:-1:r3a-carpenter-snow-medium-2:carpenter",
+      "trades": [],
+      "sourcePairSha256": "465937790687bfdcf87d77b3767769c783a00c95224c318c3321bedbec16d510",
+      "sourceNativeSha256": "ba73f3c0d2a786bba3f957188c3d775b9eab8618e0853906a3c5a7cf769a6d4c",
+      "visualPlan": {
+        "aspect": 1.2986577181208054,
+        "coverageMode": "complete-union",
+        "owners": [
+          "65,-22",
+          "65,-23",
+          "65,-24",
+          "66,-22",
+          "66,-23",
+          "66,-24",
+          "66,-25",
+          "67,-22",
+          "67,-23",
+          "67,-24",
+          "67,-25",
+          "sky:66,-22,0",
+          "sky:66,-23,0",
+          "sky:66,-24,0",
+          "sky:66,-25,0",
+          "sky:67,-22,0",
+          "sky:67,-23,0",
+          "sky:67,-24,0",
+          "sky:67,-25,0"
+        ],
+        "uncovered": [],
+        "views": [
+          {
+            "label": "complementary@1096,4,-384",
+            "seat": [
+              1096,
+              4,
+              -384
+            ],
+            "target": [
+              1068.5,
+              16,
+              -367
+            ],
+            "countable": [
+              "66,-22",
+              "66,-23",
+              "66,-24",
+              "66,-25",
+              "67,-22",
+              "67,-23",
+              "67,-24",
+              "67,-25",
+              "sky:66,-22,0",
+              "sky:66,-23,0",
+              "sky:66,-24,0",
+              "sky:66,-25,0",
+              "sky:67,-22,0",
+              "sky:67,-23,0",
+              "sky:67,-24,0",
+              "sky:67,-25,0"
+            ],
+            "visible": [
+              "65,-22",
+              "65,-23",
+              "65,-24",
+              "66,-22",
+              "66,-23",
+              "66,-24",
+              "66,-25",
+              "67,-22",
+              "67,-23",
+              "67,-24",
+              "67,-25",
+              "sky:66,-22,0",
+              "sky:66,-23,0",
+              "sky:66,-24,0",
+              "sky:66,-25,0",
+              "sky:67,-22,0",
+              "sky:67,-23,0",
+              "sky:67,-24,0",
+              "sky:67,-25,0"
+            ],
+            "ineligible": [
+              "65,-22",
+              "65,-23",
+              "65,-24"
+            ],
+            "sight": {
+              "hits": 42,
+              "blocked": 5,
+              "misses": 0,
+              "bins": 47,
+              "ratio": 0.8936170212765957,
+              "occupancy": 0.5788035269971155,
+              "bounds": [
+                -0.9928165300898292,
+                0.8988030972692495,
+                -0.41679917307635317,
+                0.825712241026606
+              ],
+              "behind": 0
+            },
+            "gap": 6,
+            "angle": 22
+          },
+          {
+            "label": "complementary@1051,9,-338",
+            "seat": [
+              1051,
+              9,
+              -338
+            ],
+            "target": [
+              1068.5,
+              16,
+              -367
+            ],
+            "countable": [
+              "65,-22",
+              "65,-23",
+              "65,-24",
+              "66,-22",
+              "66,-23",
+              "66,-24",
+              "67,-22",
+              "67,-23",
+              "67,-24",
+              "sky:66,-22,0",
+              "sky:66,-23,0",
+              "sky:66,-24,0",
+              "sky:67,-22,0",
+              "sky:67,-23,0",
+              "sky:67,-24,0"
+            ],
+            "visible": [
+              "65,-22",
+              "65,-23",
+              "65,-24",
+              "66,-22",
+              "66,-23",
+              "66,-24",
+              "66,-25",
+              "67,-22",
+              "67,-23",
+              "67,-24",
+              "67,-25",
+              "sky:66,-22,0",
+              "sky:66,-23,0",
+              "sky:66,-24,0",
+              "sky:66,-25,0",
+              "sky:67,-22,0",
+              "sky:67,-23,0",
+              "sky:67,-24,0",
+              "sky:67,-25,0"
+            ],
+            "ineligible": [
+              "66,-25",
+              "67,-25",
+              "sky:66,-25,0",
+              "sky:67,-25,0"
+            ],
+            "sight": {
+              "hits": 50,
+              "blocked": 8,
+              "misses": 0,
+              "bins": 58,
+              "ratio": 0.8620689655172413,
+              "occupancy": 0.6743407698062895,
+              "bounds": [
+                -0.6596646135191515,
+                0.9947672624128031,
+                -0.8077751785334577,
+                0.8519560416151949
+              ],
+              "behind": 0
+            },
+            "gap": 8,
+            "angle": 8
+          },
+          {
+            "label": "entrance@1068,9,-334",
+            "seat": [
+              1068,
+              9,
+              -334
+            ],
+            "target": [
+              1068.5,
+              16,
+              -367
+            ],
+            "countable": [
+              "65,-22",
+              "65,-23",
+              "66,-22",
+              "66,-23",
+              "67,-22",
+              "67,-23",
+              "sky:66,-22,0",
+              "sky:66,-23,0",
+              "sky:67,-22,0",
+              "sky:67,-23,0"
+            ],
+            "visible": [
+              "65,-22",
+              "65,-23",
+              "65,-24",
+              "66,-22",
+              "66,-23",
+              "66,-24",
+              "66,-25",
+              "67,-22",
+              "67,-23",
+              "67,-24",
+              "67,-25",
+              "sky:66,-22,0",
+              "sky:66,-23,0",
+              "sky:66,-24,0",
+              "sky:66,-25,0",
+              "sky:67,-22,0",
+              "sky:67,-23,0",
+              "sky:67,-24,0",
+              "sky:67,-25,0"
+            ],
+            "ineligible": [
+              "65,-24",
+              "66,-24",
+              "66,-25",
+              "67,-24",
+              "67,-25",
+              "sky:66,-24,0",
+              "sky:66,-25,0",
+              "sky:67,-24,0",
+              "sky:67,-25,0"
+            ],
+            "sight": {
+              "hits": 48,
+              "blocked": 18,
+              "misses": 0,
+              "bins": 66,
+              "ratio": 0.7272727272727273,
+              "occupancy": 0.761461810851862,
+              "bounds": [
+                -1.1898708515768315,
+                1.2728424275851364,
+                -0.653430443974784,
+                0.9873314457437076
+              ],
+              "behind": 0
+            },
+            "door": {
+              "point": [
+                1068,
+                10,
+                -347.55
+              ],
+              "projected": [
+                -0.038460059773737766,
+                -0.28018078400998564
+              ],
+              "firstHitBeforeDoor": false
+            },
+            "gap": 14,
+            "dx": 0
+          }
+        ],
+        "complementaryShellFraming": [
+          {
+            "label": "complementary@1096,4,-384",
+            "sight": {
+              "hits": 42,
+              "blocked": 5,
+              "misses": 0,
+              "bins": 47,
+              "ratio": 0.8936170212765957,
+              "occupancy": 0.5788035269971155,
+              "bounds": [
+                -0.9928165300898292,
+                0.8988030972692495,
+                -0.41679917307635317,
+                0.825712241026606
+              ],
+              "behind": 0
+            }
+          },
+          {
+            "label": "complementary@1051,9,-338",
+            "sight": {
+              "hits": 50,
+              "blocked": 8,
+              "misses": 0,
+              "bins": 58,
+              "ratio": 0.8620689655172413,
+              "occupancy": 0.6743407698062895,
+              "bounds": [
+                -0.6596646135191515,
+                0.9947672624128031,
+                -0.8077751785334577,
+                0.8519560416151949
+              ],
+              "behind": 0
+            }
+          },
+          {
+            "label": "entrance@1068,9,-334",
+            "sight": {
+              "hits": 48,
+              "blocked": 18,
+              "misses": 0,
+              "bins": 66,
+              "ratio": 0.7272727272727273,
+              "occupancy": 0.761461810851862,
+              "bounds": [
+                -1.1898708515768315,
+                1.2728424275851364,
+                -0.653430443974784,
+                0.9873314457437076
+              ],
+              "behind": 0
+            }
+          }
+        ],
+        "entranceSupplement": {
+          "label": "entrance@1068,9,-334",
+          "door": {
+            "point": [
+              1068,
+              10,
+              -347.55
+            ],
+            "projected": [
+              -0.038460059773737766,
+              -0.28018078400998564
+            ],
+            "firstHitBeforeDoor": false
+          }
+        }
+      }
+    },
+    {
+      "canonicalId": "r3a:mining-workshop:snow:medium:1",
+      "sourceVersion": "710d12b7a5cd0fd782cce6d5c82705b1ec76f1ed03b1606717fccc5edc54e347",
+      "occupation": "mining-workshop",
+      "plot": {
+        "canonicalId": "r3a:mining-workshop:snow:medium:1",
+        "sourceVersion": "710d12b7a5cd0fd782cce6d5c82705b1ec76f1ed03b1606717fccc5edc54e347",
+        "origin": [
+          995,
+          9,
+          -372
+        ],
+        "turns": 0
+      },
+      "supply": {
+        "canonicalId": "r3a:mining-workshop:snow:medium:1",
+        "itemId": "artifice:material:flint-flake",
+        "crafting": {
+          "schemaVersion": 1,
+          "id": "artifice:recipe:flint-flake",
+          "stationRef": "artifice:candidate-station:handcraft",
+          "ingredients": [
+            {
+              "itemId": "artifice:material:flint-shard",
+              "quantity": 1
+            }
+          ],
+          "outputs": [
+            {
+              "itemId": "artifice:material:flint-flake",
+              "quantity": 2
+            }
+          ],
+          "durationTicks": 8,
+          "requirements": {
+            "status": "pending-owner-mapping"
+          },
+          "unlock": {
+            "kind": "candidate-starter"
+          },
+          "authority": "isolated-candidate"
+        },
+        "capacity": 8,
+        "foundingLots": 4
+      },
+      "workerId": "civ:surface-v1:180:1:-1:r3a-mining-workshop-snow-medium-1:mining-workshop",
+      "trades": [],
+      "sourcePairSha256": "425f65350339e363d7f03b2d8032f0763f1f13aa567410455c9bb01bd41d892c",
+      "sourceNativeSha256": "92de3e274b6c072919982d122d2f3187e6fd6c35ceae372a4c384ef05ff3e5cb",
+      "visualPlan": {
+        "aspect": 1.2986577181208054,
+        "coverageMode": "complete-union",
+        "owners": [
+          "62,-22",
+          "62,-23",
+          "62,-24",
+          "63,-22",
+          "63,-23",
+          "63,-24"
+        ],
+        "uncovered": [],
+        "views": [
+          {
+            "label": "complementary@993,7,-384",
+            "seat": [
+              993,
+              7,
+              -384
+            ],
+            "target": [
+              1009,
+              14.5,
+              -357.5
+            ],
+            "countable": [
+              "62,-22",
+              "62,-23",
+              "62,-24",
+              "63,-22",
+              "63,-23",
+              "63,-24"
+            ],
+            "visible": [
+              "62,-22",
+              "62,-23",
+              "62,-24",
+              "63,-22",
+              "63,-23",
+              "63,-24"
+            ],
+            "ineligible": [],
+            "sight": {
+              "hits": 27,
+              "blocked": 0,
+              "misses": 0,
+              "bins": 27,
+              "ratio": 1,
+              "occupancy": 0.35695382162253875,
+              "bounds": [
+                -0.7997513220693635,
+                0.5698360287466079,
+                -0.242893055901175,
+                0.7996218925900568
+              ],
+              "behind": 0
+            },
+            "gap": 10,
+            "angle": 16
+          },
+          {
+            "label": "complementary@1022,10,-381",
+            "seat": [
+              1022,
+              10,
+              -381
+            ],
+            "target": [
+              1009,
+              14.5,
+              -357.5
+            ],
+            "countable": [
+              "62,-22",
+              "62,-23",
+              "62,-24",
+              "63,-22",
+              "63,-23",
+              "63,-24"
+            ],
+            "visible": [
+              "62,-22",
+              "62,-23",
+              "62,-24",
+              "63,-22",
+              "63,-23",
+              "63,-24"
+            ],
+            "ineligible": [],
+            "sight": {
+              "hits": 44,
+              "blocked": 3,
+              "misses": 0,
+              "bins": 47,
+              "ratio": 0.9361702127659575,
+              "occupancy": 0.5895875340185973,
+              "bounds": [
+                -0.6447173746857319,
+                0.941918820574441,
+                -0.5326121717993333,
+                1.1289482890617588
+              ],
+              "behind": 0
+            },
+            "gap": 6,
+            "angle": 20
+          },
+          {
+            "label": "entrance@989,12,-330",
+            "seat": [
+              989,
+              12,
+              -330
+            ],
+            "target": [
+              1009,
+              14.5,
+              -357.5
+            ],
+            "countable": [
+              "62,-22",
+              "62,-23",
+              "63,-22",
+              "63,-23"
+            ],
+            "visible": [
+              "62,-22",
+              "62,-23",
+              "62,-24",
+              "63,-22",
+              "63,-23",
+              "63,-24"
+            ],
+            "ineligible": [
+              "62,-24",
+              "63,-24"
+            ],
+            "sight": {
+              "hits": 21,
+              "blocked": 5,
+              "misses": 0,
+              "bins": 26,
+              "ratio": 0.8076923076923077,
+              "occupancy": 0.25106980874193774,
+              "bounds": [
+                -0.5353961141370388,
+                0.6690267150211548,
+                -0.4156364325517993,
+                0.41818970446162057
+              ],
+              "behind": 0
+            },
+            "door": {
+              "point": [
+                1009,
+                12.5,
+                -343.55
+              ],
+              "projected": [
+                0.3732785073985668,
+                -0.10239600275472058
+              ],
+              "firstHitBeforeDoor": false
+            },
+            "gap": 14,
+            "dx": -20
+          }
+        ],
+        "complementaryShellFraming": [
+          {
+            "label": "complementary@993,7,-384",
+            "sight": {
+              "hits": 27,
+              "blocked": 0,
+              "misses": 0,
+              "bins": 27,
+              "ratio": 1,
+              "occupancy": 0.35695382162253875,
+              "bounds": [
+                -0.7997513220693635,
+                0.5698360287466079,
+                -0.242893055901175,
+                0.7996218925900568
+              ],
+              "behind": 0
+            }
+          },
+          {
+            "label": "complementary@1022,10,-381",
+            "sight": {
+              "hits": 44,
+              "blocked": 3,
+              "misses": 0,
+              "bins": 47,
+              "ratio": 0.9361702127659575,
+              "occupancy": 0.5895875340185973,
+              "bounds": [
+                -0.6447173746857319,
+                0.941918820574441,
+                -0.5326121717993333,
+                1.1289482890617588
+              ],
+              "behind": 0
+            }
+          },
+          {
+            "label": "entrance@989,12,-330",
+            "sight": {
+              "hits": 21,
+              "blocked": 5,
+              "misses": 0,
+              "bins": 26,
+              "ratio": 0.8076923076923077,
+              "occupancy": 0.25106980874193774,
+              "bounds": [
+                -0.5353961141370388,
+                0.6690267150211548,
+                -0.4156364325517993,
+                0.41818970446162057
+              ],
+              "behind": 0
+            }
+          }
+        ],
+        "entranceSupplement": {
+          "label": "entrance@989,12,-330",
+          "door": {
+            "point": [
+              1009,
+              12.5,
+              -343.55
+            ],
+            "projected": [
+              0.3732785073985668,
+              -0.10239600275472058
+            ],
+            "firstHitBeforeDoor": false
+          }
+        }
+      }
+    }
+  ],
+  "preparationMs": 13057.5579,
+  "shellAttempts": [
+    {
+      "profileId": "mw-K4fDWK",
+      "shellRequests": 2036,
+      "state": "activated",
+      "cache": "mythwrought-m5-shell-20261227-private-snow-medium-cohort-1122",
+      "verified": 2037,
+      "elapsedMs": 4932
+    }
+  ],
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:56047",
+    "profileAbsentMs": 1798334735289,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798334735768,
+        "requests": [
+          {
+            "requestId": "B3AF92BA17A038A12B6E31429EA99CA7",
+            "method": "GET",
+            "url": "http://127.0.0.1:56047/preboot",
+            "ms": 1798334735778
+          },
+          {
+            "requestId": "B88379F71B8B15DF414D1E124B40A9CE",
+            "method": "GET",
+            "url": "http://127.0.0.1:56047/?alpha-preview",
+            "ms": 1798334753179
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "B3AF92BA17A038A12B6E31429EA99CA7",
+            "url": "http://127.0.0.1:56047/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798334735805
+          },
+          {
+            "requestId": "B88379F71B8B15DF414D1E124B40A9CE",
+            "url": "http://127.0.0.1:56047/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798334753181
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:56047/preboot",
+            "ms": 1798334735814
+          },
+          {
+            "url": "http://127.0.0.1:56047/?alpha-preview",
+            "ms": 1798334753185
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:56047/preboot",
+            "ms": 1798334735771
+          },
+          {
+            "url": "http://127.0.0.1:56047/?alpha-preview",
+            "ms": 1798334753172
+          }
+        ]
+      }
+    ]
+  },
+  "prestigeQualification": [
+    {
+      "phase": "warm",
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:180:1:-1",
+      "seed": 180,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "dce5a3da7fcaa4764da258a9cdf188723fb86134ea18781b780a5a4b3d5d1d9e",
+      "pavedStageSha256": "8844866e15e9aa23d7a231f650999baaa418e4dca28fcd90febc82b04963fd58"
+    }
+  ],
+  "warmOwners": {
+    "receipt": {
+      "placementSha256": "dce5a3da7fcaa4764da258a9cdf188723fb86134ea18781b780a5a4b3d5d1d9e",
+      "pavedStageSha256": "8844866e15e9aa23d7a231f650999baaa418e4dca28fcd90febc82b04963fd58",
+      "plots": [
+        {
+          "canonicalId": "r3a:carpenter:snow:medium:2",
+          "sourceVersion": "bd68e17e3515d1bbb1ff3a2dd2edfadcdcdbaf2b0a3cc35b42509d7e58cd1677",
+          "origin": [
+            1050,
+            6,
+            -387
+          ],
+          "turns": 0
+        },
+        {
+          "canonicalId": "r3a:mining-workshop:snow:medium:1",
+          "sourceVersion": "710d12b7a5cd0fd782cce6d5c82705b1ec76f1ed03b1606717fccc5edc54e347",
+          "origin": [
+            995,
+            9,
+            -372
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "banks": {
+      "base": "2a2e23e8c649717d3327618e04d76f29f37436015fea79d626ab3602f0130edf",
+      "profile": "6545c76ac58dbc7c36e27c09f32183e93c0c34422e6c06530e73e6e1cfe084ce",
+      "pack2": "4efdd67fabc9b511f9d7fcf41d7155e7713905a5b9536457710d41f5ecb60afb",
+      "manual14": "e4110abdfea8f633d8e2375afbd143019b478dc3d1f6eb84f956205fa22dcf34",
+      "pack5": "a796daeaec05f9ea14cd654ebca92642127c925fbfa430a44a0d00d2035de010",
+      "pack3": "ba440e577e34b24d7e1728e833cfe71f2fb71022c4f3263bbe77b71485a1a903",
+      "constructionFence": "73086be93a56004995148bdf0799809b332f31f37f644dd39b4628fc173f4f96"
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71
+    ]
+  },
+  "installedSeconds": 30.416548799999997,
+  "visualOnly": true,
+  "workdayReplayed": false,
+  "saveInvoked": false,
+  "tradeInvoked": false,
+  "parentSharedReportSha256": "b3c7e14474bf3fd2a2fda7c40727a5a0780c778b8db790d67ad841d56b964a66",
+  "frontPlanSha256": "5c16b28e4b679a537a004190d1f46f89c59e7b8be0df87a74c5803e8a14486f1",
+  "entrances": [
+    {
+      "canonicalId": "r3a:carpenter:snow:medium:2",
+      "sourceVersion": "bd68e17e3515d1bbb1ff3a2dd2edfadcdcdbaf2b0a3cc35b42509d7e58cd1677",
+      "plot": {
+        "canonicalId": "r3a:carpenter:snow:medium:2",
+        "sourceVersion": "bd68e17e3515d1bbb1ff3a2dd2edfadcdcdbaf2b0a3cc35b42509d7e58cd1677",
+        "origin": [
+          1050,
+          6,
+          -387
+        ],
+        "turns": 0
+      },
+      "scope": {
+        "site": "civ:surface-v1:180:1:-1",
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "nativeReportSha256": "ae84eea58c6986735d5909b0fa701fc736c3b82d9aeb7b5f0dd281ad1ad66f61",
+      "pairSha256": "255aee9c18eac4395d17c007a96369a1dbe118e00ae2eab347764cc0a98022c1",
+      "manifestSha256": "00678ddfe0bc05b269934833bdbc092bbae29fcdf6e4a494cd1152ce88172688",
+      "parentSharedReportSha256": "b3c7e14474bf3fd2a2fda7c40727a5a0780c778b8db790d67ad841d56b964a66",
+      "frontPlanSha256": "5c16b28e4b679a537a004190d1f46f89c59e7b8be0df87a74c5803e8a14486f1",
+      "front": {
+        "label": "entrance@1068,9,-334",
+        "seat": [
+          1068,
+          9,
+          -334
+        ],
+        "target": [
+          1068.5,
+          16,
+          -367
+        ],
+        "countable": [
+          "65,-22",
+          "65,-23",
+          "66,-22",
+          "66,-23",
+          "67,-22",
+          "67,-23",
+          "sky:66,-22,0",
+          "sky:66,-23,0",
+          "sky:67,-22,0",
+          "sky:67,-23,0"
+        ],
+        "visible": [
+          "65,-22",
+          "65,-23",
+          "65,-24",
+          "66,-22",
+          "66,-23",
+          "66,-24",
+          "66,-25",
+          "67,-22",
+          "67,-23",
+          "67,-24",
+          "67,-25",
+          "sky:66,-22,0",
+          "sky:66,-23,0",
+          "sky:66,-24,0",
+          "sky:66,-25,0",
+          "sky:67,-22,0",
+          "sky:67,-23,0",
+          "sky:67,-24,0",
+          "sky:67,-25,0"
+        ],
+        "ineligible": [
+          "65,-24",
+          "66,-24",
+          "66,-25",
+          "67,-24",
+          "67,-25",
+          "sky:66,-24,0",
+          "sky:66,-25,0",
+          "sky:67,-24,0",
+          "sky:67,-25,0"
+        ],
+        "sight": {
+          "hits": 48,
+          "blocked": 18,
+          "misses": 0,
+          "bins": 66,
+          "ratio": 0.7272727272727273,
+          "occupancy": 0.761461810851862,
+          "bounds": [
+            -1.1898708515768315,
+            1.2728424275851364,
+            -0.653430443974784,
+            0.9873314457437076
+          ],
+          "behind": 0
+        },
+        "door": {
+          "point": [
+            1068,
+            10,
+            -347.55
+          ],
+          "projected": [
+            -0.038460059773737766,
+            -0.28018078400998564
+          ],
+          "firstHitBeforeDoor": false
+        },
+        "gap": 14,
+        "dx": 0
+      },
+      "priorFrame": 0,
+      "frame": {
+        "frame": 86,
+        "camera": {
+          "eye": [
+            1068.5,
+            10.550996249999999,
+            -333.5
+          ],
+          "forward": [
+            1.2088123878159972e-16,
+            0.16028841812777145,
+            -0.9870702219265338
+          ],
+          "right": [
+            1,
+            0,
+            1.2246467991473532e-16
+          ],
+          "up": [
+            -1.962966982005679e-17,
+            0.9870702219265338,
+            0.16028841812777145
+          ],
+          "aspect": 1.2986577181208054,
+          "tan": 0.7265425280053609
+        },
+        "pose": {
+          "x": 1068.5,
+          "z": -333.5,
+          "feet": 9.000996249999998,
+          "onGround": true,
+          "creative": false
+        },
+        "yaw": 3.141592653589793,
+        "pitch": 0.16098284218342937,
+        "wanted": [
+          "66,-21",
+          "66,-22",
+          "65,-21",
+          "67,-21",
+          "66,-20",
+          "65,-22",
+          "67,-22",
+          "65,-20",
+          "67,-20",
+          "sky:66,-22,0",
+          "sky:67,-22,0",
+          "sky:66,-23,0",
+          "sky:67,-23,0",
+          "66,-23",
+          "64,-21",
+          "68,-21",
+          "66,-19",
+          "65,-23",
+          "67,-23",
+          "64,-22",
+          "68,-22",
+          "64,-20",
+          "68,-20",
+          "65,-19",
+          "64,-23"
+        ],
+        "resident": [
+          "66,-21",
+          "66,-22",
+          "65,-21",
+          "67,-21",
+          "66,-20",
+          "65,-22",
+          "67,-22",
+          "65,-20",
+          "67,-20",
+          "66,-23",
+          "64,-21",
+          "68,-21",
+          "66,-19",
+          "65,-23",
+          "67,-23",
+          "64,-22",
+          "68,-22",
+          "64,-20",
+          "68,-20",
+          "65,-19",
+          "64,-23",
+          "sky:66,-22,0",
+          "sky:67,-22,0",
+          "sky:66,-23,0",
+          "sky:67,-23,0"
+        ],
+        "pending": [],
+        "drawn": [
+          "66,-21",
+          "66,-22",
+          "67,-21",
+          "65,-22",
+          "67,-22",
+          "66,-23",
+          "65,-23",
+          "67,-23",
+          "68,-22",
+          "64,-23",
+          "sky:66,-22,0",
+          "sky:67,-22,0",
+          "sky:66,-23,0",
+          "sky:67,-23,0"
+        ],
+        "pack5Drawn": [],
+        "graphics": {
+          "lost": false,
+          "shaderReady": true,
+          "faults": []
+        }
+      },
+      "witness": {
+        "ready": false,
+        "reason": "camera-selection",
+        "expected": [
+          "65,-22",
+          "65,-23",
+          "66,-22",
+          "66,-23",
+          "67,-22",
+          "67,-23",
+          "sky:66,-22,0",
+          "sky:66,-23,0",
+          "sky:67,-22,0",
+          "sky:67,-23,0"
+        ],
+        "offscreen": [],
+        "ineligible": [
+          "65,-24",
+          "66,-24",
+          "66,-25",
+          "67,-24",
+          "67,-25",
+          "sky:66,-24,0",
+          "sky:66,-25,0",
+          "sky:67,-24,0",
+          "sky:67,-25,0"
+        ],
+        "missing": [],
+        "pending": [],
+        "notDrawn": [],
+        "aimError": {
+          "yaw": 0,
+          "pitch": 0.0002618522102134923
+        },
+        "legal": true,
+        "aimed": true,
+        "fresh": true,
+        "healthy": true,
+        "frame": 86
+      },
+      "faults": [],
+      "imageName": "role-0-entrance.png",
+      "imageSha256": "7d656a1c93684440ea78e480fd6c737693c862f6e13cc68ac522d7d5c2de51ef",
+      "completeExteriorUnion": false,
+      "entranceSupplementOnly": true
+    },
+    {
+      "canonicalId": "r3a:mining-workshop:snow:medium:1",
+      "sourceVersion": "710d12b7a5cd0fd782cce6d5c82705b1ec76f1ed03b1606717fccc5edc54e347",
+      "plot": {
+        "canonicalId": "r3a:mining-workshop:snow:medium:1",
+        "sourceVersion": "710d12b7a5cd0fd782cce6d5c82705b1ec76f1ed03b1606717fccc5edc54e347",
+        "origin": [
+          995,
+          9,
+          -372
+        ],
+        "turns": 0
+      },
+      "scope": {
+        "site": "civ:surface-v1:180:1:-1",
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "nativeReportSha256": "ae84eea58c6986735d5909b0fa701fc736c3b82d9aeb7b5f0dd281ad1ad66f61",
+      "pairSha256": "255aee9c18eac4395d17c007a96369a1dbe118e00ae2eab347764cc0a98022c1",
+      "manifestSha256": "00678ddfe0bc05b269934833bdbc092bbae29fcdf6e4a494cd1152ce88172688",
+      "parentSharedReportSha256": "b3c7e14474bf3fd2a2fda7c40727a5a0780c778b8db790d67ad841d56b964a66",
+      "frontPlanSha256": "5c16b28e4b679a537a004190d1f46f89c59e7b8be0df87a74c5803e8a14486f1",
+      "front": {
+        "label": "entrance@989,12,-330",
+        "seat": [
+          989,
+          12,
+          -330
+        ],
+        "target": [
+          1009,
+          14.5,
+          -357.5
+        ],
+        "countable": [
+          "62,-22",
+          "62,-23",
+          "63,-22",
+          "63,-23"
+        ],
+        "visible": [
+          "62,-22",
+          "62,-23",
+          "62,-24",
+          "63,-22",
+          "63,-23",
+          "63,-24"
+        ],
+        "ineligible": [
+          "62,-24",
+          "63,-24"
+        ],
+        "sight": {
+          "hits": 21,
+          "blocked": 5,
+          "misses": 0,
+          "bins": 26,
+          "ratio": 0.8076923076923077,
+          "occupancy": 0.25106980874193774,
+          "bounds": [
+            -0.5353961141370388,
+            0.6690267150211548,
+            -0.4156364325517993,
+            0.41818970446162057
+          ],
+          "behind": 0
+        },
+        "door": {
+          "point": [
+            1009,
+            12.5,
+            -343.55
+          ],
+          "projected": [
+            0.3732785073985668,
+            -0.10239600275472058
+          ],
+          "firstHitBeforeDoor": false
+        },
+        "gap": 14,
+        "dx": -20
+      },
+      "priorFrame": 0,
+      "frame": {
+        "frame": 179,
+        "camera": {
+          "eye": [
+            989.5,
+            13.550996249999999,
+            -329.5
+          ],
+          "forward": [
+            0.5712770113809511,
+            0.027538481574261225,
+            -0.8202951958290582
+          ],
+          "right": [
+            0.8206064156547802,
+            0,
+            0.5714937537595789
+          ],
+          "up": [
+            -0.015738070207713544,
+            0.9996207440987728,
+            0.022598254657229713
+          ],
+          "aspect": 1.2986577181208054,
+          "tan": 0.7265425280053609
+        },
+        "pose": {
+          "x": 989.5,
+          "z": -329.5,
+          "feet": 12.000996249999998,
+          "onGround": true,
+          "creative": false
+        },
+        "yaw": 2.5332676449712204,
+        "pitch": 0.02754196347969618,
+        "wanted": [
+          "61,-21",
+          "61,-22",
+          "60,-21",
+          "62,-21",
+          "61,-20",
+          "60,-22",
+          "62,-22",
+          "60,-20",
+          "62,-20",
+          "61,-23",
+          "59,-21",
+          "63,-21",
+          "61,-19",
+          "60,-23",
+          "62,-23",
+          "59,-22",
+          "63,-22",
+          "59,-20",
+          "63,-20",
+          "60,-19",
+          "62,-19",
+          "59,-23",
+          "63,-23",
+          "59,-19",
+          "63,-19"
+        ],
+        "resident": [
+          "61,-21",
+          "61,-22",
+          "60,-21",
+          "62,-21",
+          "61,-20",
+          "60,-22",
+          "62,-22",
+          "60,-20",
+          "62,-20",
+          "61,-23",
+          "59,-21",
+          "63,-21",
+          "61,-19",
+          "60,-23",
+          "62,-23",
+          "59,-22",
+          "63,-22",
+          "59,-20",
+          "63,-20",
+          "60,-19",
+          "62,-19",
+          "59,-23",
+          "63,-23",
+          "59,-19",
+          "63,-19"
+        ],
+        "pending": [],
+        "drawn": [
+          "61,-21",
+          "61,-22",
+          "62,-21",
+          "62,-22",
+          "61,-23",
+          "63,-21",
+          "62,-23",
+          "63,-22",
+          "63,-23"
+        ],
+        "pack5Drawn": [],
+        "graphics": {
+          "lost": false,
+          "shaderReady": true,
+          "faults": []
+        }
+      },
+      "witness": {
+        "ready": false,
+        "reason": "camera-selection",
+        "expected": [
+          "62,-22",
+          "62,-23",
+          "63,-22",
+          "63,-23"
+        ],
+        "offscreen": [],
+        "ineligible": [
+          "62,-24",
+          "63,-24"
+        ],
+        "missing": [],
+        "pending": [],
+        "notDrawn": [],
+        "aimError": {
+          "yaw": 0,
+          "pitch": 0.0002636742137994038
+        },
+        "legal": true,
+        "aimed": true,
+        "fresh": true,
+        "healthy": true,
+        "frame": 179
+      },
+      "faults": [],
+      "imageName": "role-1-entrance.png",
+      "imageSha256": "0fafeec8e40de86f6fa11cd1d3b73e1caa8e0979656f0c766858c9f0c6fd2c79",
+      "completeExteriorUnion": false,
+      "entranceSupplementOnly": true
+    }
+  ],
+  "wallSeconds": 40.8038829
+}

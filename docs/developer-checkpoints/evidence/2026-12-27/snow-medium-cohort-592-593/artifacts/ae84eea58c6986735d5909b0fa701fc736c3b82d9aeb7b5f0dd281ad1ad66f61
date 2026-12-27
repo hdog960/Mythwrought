@@ -1,0 +1,846 @@
+{
+  "schema": "mythwrought.material-native-cohort-candidate.v1",
+  "scope": {
+    "site": "civ:surface-v1:180:1:-1",
+    "seed": 180,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plans": [
+    {
+      "canonicalId": "r3a:carpenter:snow:medium:2",
+      "sourceVersion": "bd68e17e3515d1bbb1ff3a2dd2edfadcdcdbaf2b0a3cc35b42509d7e58cd1677",
+      "origin": [
+        1050,
+        6,
+        -387
+      ],
+      "turns": 0
+    },
+    {
+      "canonicalId": "r3a:mining-workshop:snow:medium:1",
+      "sourceVersion": "710d12b7a5cd0fd782cce6d5c82705b1ec76f1ed03b1606717fccc5edc54e347",
+      "origin": [
+        995,
+        9,
+        -372
+      ],
+      "turns": 0
+    }
+  ],
+  "inputs": [
+    {
+      "scope": {
+        "site": "civ:surface-v1:180:1:-1",
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "plot": {
+        "canonicalId": "r3a:carpenter:snow:medium:2",
+        "sourceVersion": "bd68e17e3515d1bbb1ff3a2dd2edfadcdcdbaf2b0a3cc35b42509d7e58cd1677",
+        "origin": [
+          1050,
+          6,
+          -387
+        ],
+        "turns": 0
+      },
+      "nativeSha256": "ba73f3c0d2a786bba3f957188c3d775b9eab8618e0853906a3c5a7cf769a6d4c",
+      "pairSha256": "465937790687bfdcf87d77b3767769c783a00c95224c318c3321bedbec16d510",
+      "milliseconds": 28687,
+      "paths": {
+        "native": "D:/Mythwrought-Local-Workforce-DOT/prestige-snow-medium-cohort-1120/B0-native.json",
+        "pair": "D:/Mythwrought-Local-Workforce-DOT/prestige-snow-medium-cohort-1120/B0-native.json.r3a-carpenter-snow-medium-2.module.json",
+        "source": "D:/Mythwrought-Local-Workforce-DOT/prestige-snow-medium-cohort-1120/source-0.json"
+      }
+    },
+    {
+      "scope": {
+        "site": "civ:surface-v1:180:1:-1",
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "plot": {
+        "canonicalId": "r3a:mining-workshop:snow:medium:1",
+        "sourceVersion": "710d12b7a5cd0fd782cce6d5c82705b1ec76f1ed03b1606717fccc5edc54e347",
+        "origin": [
+          995,
+          9,
+          -372
+        ],
+        "turns": 0
+      },
+      "nativeSha256": "92de3e274b6c072919982d122d2f3187e6fd6c35ceae372a4c384ef05ff3e5cb",
+      "pairSha256": "425f65350339e363d7f03b2d8032f0763f1f13aa567410455c9bb01bd41d892c",
+      "milliseconds": 20913,
+      "paths": {
+        "native": "D:/Mythwrought-Local-Workforce-DOT/prestige-snow-medium-cohort-1120/B1-native.json",
+        "pair": "D:/Mythwrought-Local-Workforce-DOT/prestige-snow-medium-cohort-1120/B1-native.json.r3a-mining-workshop-snow-medium-1.module.json",
+        "source": "D:/Mythwrought-Local-Workforce-DOT/prestige-snow-medium-cohort-1120/source-1.json"
+      }
+    }
+  ],
+  "placementSha256": "dce5a3da7fcaa4764da258a9cdf188723fb86134ea18781b780a5a4b3d5d1d9e",
+  "pavingSha256": "8844866e15e9aa23d7a231f650999baaa418e4dca28fcd90febc82b04963fd58",
+  "mounted": [
+    {
+      "id": "r3a:carpenter:snow:medium:2",
+      "sourceColumns": 1214,
+      "grounded": 1214,
+      "role": "carpenter",
+      "work": {
+        "contract": {
+          "canonicalId": "r3a:carpenter:snow:medium:2",
+          "sourceVersion": "bd68e17e3515d1bbb1ff3a2dd2edfadcdcdbaf2b0a3cc35b42509d7e58cd1677",
+          "placementContractSha256": "9d00dcaa9c095aea1a86637ebe13eaf1cf1dde925a234b81a08c8d2706b3c171",
+          "building": "Winter Cedar Framehall",
+          "biome": "snow",
+          "size": "medium",
+          "classification": "village",
+          "turns": 0,
+          "key": "r3a-carpenter-snow-medium-2",
+          "occupation": "carpenter",
+          "displayName": "Carpenter",
+          "intents": {
+            "travel": [
+              "carry-material-to-bench",
+              "return-to-material-stock"
+            ],
+            "rest": [
+              "prepare-splitwood-slats",
+              "collect-material"
+            ]
+          },
+          "publicShift": 0,
+          "registryGeneration": "civ-r3a-carpenter-snow-medium-2-worker-v1",
+          "stockPolicyRevision": "adventure:ad6:r3a-carpenter-snow-medium-2-workday-v1",
+          "extents": {
+            "x": 37,
+            "z": 40
+          },
+          "gate": [
+            17,
+            2,
+            39
+          ],
+          "floor": 59,
+          "route": [
+            [
+              31,
+              2,
+              34
+            ],
+            [
+              30,
+              2,
+              34
+            ],
+            [
+              29,
+              2,
+              34
+            ],
+            [
+              28,
+              2,
+              34
+            ],
+            [
+              27,
+              2,
+              34
+            ],
+            [
+              26,
+              2,
+              34
+            ],
+            [
+              25,
+              2,
+              34
+            ],
+            [
+              24,
+              2,
+              34
+            ],
+            [
+              23,
+              2,
+              34
+            ],
+            [
+              22,
+              2,
+              34
+            ],
+            [
+              21,
+              2,
+              34
+            ],
+            [
+              20,
+              2,
+              34
+            ],
+            [
+              19,
+              2,
+              34
+            ],
+            [
+              18,
+              2,
+              34
+            ],
+            [
+              17,
+              2,
+              34
+            ],
+            [
+              16,
+              2,
+              34
+            ],
+            [
+              15,
+              2,
+              34
+            ],
+            [
+              14,
+              2,
+              34
+            ],
+            [
+              13,
+              2,
+              34
+            ],
+            [
+              12,
+              2,
+              34
+            ],
+            [
+              11,
+              2,
+              34
+            ],
+            [
+              10,
+              2,
+              34
+            ],
+            [
+              9,
+              2,
+              34
+            ],
+            [
+              8,
+              2,
+              34
+            ],
+            [
+              7,
+              2,
+              34
+            ],
+            [
+              6,
+              2,
+              34
+            ],
+            [
+              5,
+              2,
+              34
+            ]
+          ],
+          "publicCell": [
+            5,
+            2,
+            35
+          ],
+          "fixtures": [
+            {
+              "at": [
+                32,
+                2,
+                34
+              ],
+              "asset": "pack4:057",
+              "orientation": 0,
+              "numericId": 170
+            },
+            {
+              "at": [
+                5,
+                2,
+                33
+              ],
+              "asset": "pack2:013",
+              "orientation": 0,
+              "numericId": 59,
+              "pack2": true
+            }
+          ]
+        },
+        "route": [
+          [
+            1081.5,
+            8,
+            -352.5
+          ],
+          [
+            1080.5,
+            8,
+            -352.5
+          ],
+          [
+            1079.5,
+            8,
+            -352.5
+          ],
+          [
+            1078.5,
+            8,
+            -352.5
+          ],
+          [
+            1077.5,
+            8,
+            -352.5
+          ],
+          [
+            1076.5,
+            8,
+            -352.5
+          ],
+          [
+            1075.5,
+            8,
+            -352.5
+          ],
+          [
+            1074.5,
+            8,
+            -352.5
+          ],
+          [
+            1073.5,
+            8,
+            -352.5
+          ],
+          [
+            1072.5,
+            8,
+            -352.5
+          ],
+          [
+            1071.5,
+            8,
+            -352.5
+          ],
+          [
+            1070.5,
+            8,
+            -352.5
+          ],
+          [
+            1069.5,
+            8,
+            -352.5
+          ],
+          [
+            1068.5,
+            8,
+            -352.5
+          ],
+          [
+            1067.5,
+            8,
+            -352.5
+          ],
+          [
+            1066.5,
+            8,
+            -352.5
+          ],
+          [
+            1065.5,
+            8,
+            -352.5
+          ],
+          [
+            1064.5,
+            8,
+            -352.5
+          ],
+          [
+            1063.5,
+            8,
+            -352.5
+          ],
+          [
+            1062.5,
+            8,
+            -352.5
+          ],
+          [
+            1061.5,
+            8,
+            -352.5
+          ],
+          [
+            1060.5,
+            8,
+            -352.5
+          ],
+          [
+            1059.5,
+            8,
+            -352.5
+          ],
+          [
+            1058.5,
+            8,
+            -352.5
+          ],
+          [
+            1057.5,
+            8,
+            -352.5
+          ],
+          [
+            1056.5,
+            8,
+            -352.5
+          ],
+          [
+            1055.5,
+            8,
+            -352.5
+          ]
+        ],
+        "publicCell": [
+          1055,
+          8,
+          -352
+        ]
+      },
+      "roadCells": 5
+    },
+    {
+      "id": "r3a:mining-workshop:snow:medium:1",
+      "sourceColumns": 812,
+      "grounded": 812,
+      "role": "mining-workshop",
+      "work": {
+        "contract": {
+          "canonicalId": "r3a:mining-workshop:snow:medium:1",
+          "sourceVersion": "710d12b7a5cd0fd782cce6d5c82705b1ec76f1ed03b1606717fccc5edc54e347",
+          "placementContractSha256": "a155497e89ea81f926de4e4b14a12d7e6a97bc655b807d029a275bb39f2374ed",
+          "building": "Mining Workshop",
+          "biome": "snow",
+          "size": "medium",
+          "classification": "village",
+          "turns": 0,
+          "key": "r3a-mining-workshop-snow-medium-1",
+          "occupation": "mining-workshop",
+          "displayName": "Mining Workshop",
+          "intents": {
+            "travel": [
+              "carry-flint-flakes",
+              "return-to-preparation"
+            ],
+            "rest": [
+              "deliver-flint-flakes",
+              "prepare-flint-flakes"
+            ]
+          },
+          "publicShift": 0,
+          "registryGeneration": "civ-r3a-mining-workshop-snow-medium-1-worker-v1",
+          "stockPolicyRevision": "adventure:ad6:r3a-mining-workshop-snow-medium-1-workday-v1",
+          "extents": {
+            "x": 28,
+            "z": 29
+          },
+          "gate": [
+            13,
+            2,
+            28
+          ],
+          "floor": {
+            "asset": "pack1:007",
+            "variant": "lower"
+          },
+          "route": [
+            [
+              7,
+              1.5,
+              5
+            ],
+            [
+              8,
+              1.5,
+              5
+            ],
+            [
+              9,
+              1.5,
+              5
+            ],
+            [
+              10,
+              1.5,
+              5
+            ],
+            [
+              11,
+              1.5,
+              5
+            ],
+            [
+              12,
+              1.5,
+              5
+            ],
+            [
+              13,
+              1.5,
+              5
+            ],
+            [
+              14,
+              1.5,
+              5
+            ],
+            [
+              14,
+              1.5,
+              6
+            ],
+            [
+              14,
+              1.5,
+              7
+            ],
+            [
+              14,
+              1.5,
+              8
+            ],
+            [
+              14,
+              1.5,
+              9
+            ],
+            [
+              14,
+              1.5,
+              10
+            ],
+            [
+              14,
+              1.5,
+              11
+            ],
+            [
+              14,
+              1.5,
+              12
+            ],
+            [
+              14,
+              1.5,
+              13
+            ],
+            [
+              14,
+              1.5,
+              14
+            ],
+            [
+              14,
+              1.5,
+              15
+            ],
+            [
+              15,
+              1.5,
+              15
+            ],
+            [
+              16,
+              1.5,
+              15
+            ],
+            [
+              17,
+              1.5,
+              15
+            ],
+            [
+              18,
+              1.5,
+              15
+            ],
+            [
+              19,
+              1.5,
+              15
+            ],
+            [
+              20,
+              1.5,
+              15
+            ],
+            [
+              20,
+              1.5,
+              16
+            ],
+            [
+              20,
+              1.5,
+              17
+            ],
+            [
+              20,
+              1.5,
+              18
+            ],
+            [
+              20,
+              1.5,
+              19
+            ],
+            [
+              20,
+              1.5,
+              20
+            ],
+            [
+              20,
+              1.5,
+              21
+            ],
+            [
+              20,
+              1.5,
+              22
+            ],
+            [
+              20,
+              1.5,
+              23
+            ]
+          ],
+          "publicCell": [
+            20,
+            1.5,
+            24
+          ],
+          "fixtures": [
+            {
+              "at": [
+                6,
+                2,
+                5
+              ],
+              "asset": "pack1:007",
+              "orientation": 0,
+              "numericId": 15,
+              "variant": "lower"
+            },
+            {
+              "at": [
+                21,
+                2,
+                23
+              ],
+              "asset": "pack4:057",
+              "orientation": 0,
+              "numericId": 170
+            }
+          ]
+        },
+        "route": [
+          [
+            1002.5,
+            10.5,
+            -366.5
+          ],
+          [
+            1003.5,
+            10.5,
+            -366.5
+          ],
+          [
+            1004.5,
+            10.5,
+            -366.5
+          ],
+          [
+            1005.5,
+            10.5,
+            -366.5
+          ],
+          [
+            1006.5,
+            10.5,
+            -366.5
+          ],
+          [
+            1007.5,
+            10.5,
+            -366.5
+          ],
+          [
+            1008.5,
+            10.5,
+            -366.5
+          ],
+          [
+            1009.5,
+            10.5,
+            -366.5
+          ],
+          [
+            1009.5,
+            10.5,
+            -365.5
+          ],
+          [
+            1009.5,
+            10.5,
+            -364.5
+          ],
+          [
+            1009.5,
+            10.5,
+            -363.5
+          ],
+          [
+            1009.5,
+            10.5,
+            -362.5
+          ],
+          [
+            1009.5,
+            10.5,
+            -361.5
+          ],
+          [
+            1009.5,
+            10.5,
+            -360.5
+          ],
+          [
+            1009.5,
+            10.5,
+            -359.5
+          ],
+          [
+            1009.5,
+            10.5,
+            -358.5
+          ],
+          [
+            1009.5,
+            10.5,
+            -357.5
+          ],
+          [
+            1009.5,
+            10.5,
+            -356.5
+          ],
+          [
+            1010.5,
+            10.5,
+            -356.5
+          ],
+          [
+            1011.5,
+            10.5,
+            -356.5
+          ],
+          [
+            1012.5,
+            10.5,
+            -356.5
+          ],
+          [
+            1013.5,
+            10.5,
+            -356.5
+          ],
+          [
+            1014.5,
+            10.5,
+            -356.5
+          ],
+          [
+            1015.5,
+            10.5,
+            -356.5
+          ],
+          [
+            1015.5,
+            10.5,
+            -355.5
+          ],
+          [
+            1015.5,
+            10.5,
+            -354.5
+          ],
+          [
+            1015.5,
+            10.5,
+            -353.5
+          ],
+          [
+            1015.5,
+            10.5,
+            -352.5
+          ],
+          [
+            1015.5,
+            10.5,
+            -351.5
+          ],
+          [
+            1015.5,
+            10.5,
+            -350.5
+          ],
+          [
+            1015.5,
+            10.5,
+            -349.5
+          ],
+          [
+            1015.5,
+            10.5,
+            -348.5
+          ]
+        ],
+        "publicCell": [
+          1015,
+          10.5,
+          -348
+        ]
+      },
+      "roadCells": 3
+    }
+  ],
+  "roadCells": 8,
+  "admitted": false,
+  "candidateOnly": true
+}

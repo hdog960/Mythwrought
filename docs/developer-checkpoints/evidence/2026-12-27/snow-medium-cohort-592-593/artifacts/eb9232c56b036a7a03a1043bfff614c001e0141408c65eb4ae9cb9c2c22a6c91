@@ -1,0 +1,429 @@
+{
+  "schema": "mythwrought.shop-warm-exterior-candidate.v1",
+  "scope": {
+    "site": "civ:surface-v1:180:1:-1",
+    "seed": 180,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3a:mining-workshop:snow:medium:1",
+    "sourceVersion": "710d12b7a5cd0fd782cce6d5c82705b1ec76f1ed03b1606717fccc5edc54e347",
+    "origin": [
+      995,
+      9,
+      -372
+    ],
+    "turns": 0
+  },
+  "sourceVersion": "710d12b7a5cd0fd782cce6d5c82705b1ec76f1ed03b1606717fccc5edc54e347",
+  "sourcePayloadSha256": "710d12b7a5cd0fd782cce6d5c82705b1ec76f1ed03b1606717fccc5edc54e347",
+  "pairSha256": "255aee9c18eac4395d17c007a96369a1dbe118e00ae2eab347764cc0a98022c1",
+  "nativeReportSha256": "ae84eea58c6986735d5909b0fa701fc736c3b82d9aeb7b5f0dd281ad1ad66f61",
+  "manifestSha256": "00678ddfe0bc05b269934833bdbc092bbae29fcdf6e4a494cd1152ce88172688",
+  "installed": true,
+  "verified": false,
+  "jobReady": false,
+  "admitted": false,
+  "candidateOnly": true,
+  "visualOnly": true,
+  "engine": {
+    "seed": 180,
+    "generator": "mythwrought-world-ascension-v120",
+    "saveLease": true,
+    "online": true
+  },
+  "offlineRecoveryVerified": false,
+  "workdayReplayed": false,
+  "saveInvoked": false,
+  "tradeInvoked": false,
+  "visualUnion": {
+    "ok": true,
+    "reason": "all-source-owners-reviewed",
+    "owners": [
+      "62,-22",
+      "62,-23",
+      "62,-24",
+      "63,-22",
+      "63,-23",
+      "63,-24"
+    ],
+    "covered": [
+      "62,-22",
+      "62,-23",
+      "62,-24",
+      "63,-22",
+      "63,-23",
+      "63,-24"
+    ],
+    "uncovered": [],
+    "views": [
+      {
+        "label": "complementary@993,7,-384",
+        "seat": [
+          993,
+          7,
+          -384
+        ],
+        "target": [
+          1009,
+          14.5,
+          -357.5
+        ],
+        "reason": "view-ready",
+        "expected": [
+          "62,-22",
+          "62,-23",
+          "62,-24",
+          "63,-22",
+          "63,-23",
+          "63,-24"
+        ],
+        "ineligible": [],
+        "offscreen": [],
+        "frame": 928
+      },
+      {
+        "label": "complementary@1022,10,-381",
+        "seat": [
+          1022,
+          10,
+          -381
+        ],
+        "target": [
+          1009,
+          14.5,
+          -357.5
+        ],
+        "reason": "view-ready",
+        "expected": [
+          "62,-22",
+          "62,-23",
+          "62,-24",
+          "63,-22",
+          "63,-23",
+          "63,-24"
+        ],
+        "ineligible": [],
+        "offscreen": [],
+        "frame": 949
+      }
+    ],
+    "captured": [
+      {
+        "label": "complementary@993,7,-384",
+        "seat": [
+          993,
+          7,
+          -384
+        ],
+        "target": [
+          1009,
+          14.5,
+          -357.5
+        ],
+        "priorFrame": 0,
+        "frame": {
+          "frame": 928,
+          "camera": {
+            "eye": [
+              993.5,
+              8.55099625,
+              -383.5
+            ],
+            "forward": [
+              0.502480987561466,
+              0.1925636816848456,
+              0.8428713339740719
+            ],
+            "right": [
+              -0.8589469742085634,
+              0,
+              0.5120645423166436
+            ],
+            "up": [
+              -0.09860503352875831,
+              0.9812844788826416,
+              -0.1654019917256591
+            ],
+            "aspect": 1.2986577181208054,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": 993.5,
+            "z": -383.5,
+            "feet": 7.00099625,
+            "onGround": true,
+            "creative": false
+          },
+          "yaw": 0.5375866466587464,
+          "pitch": 0.1937740575642238,
+          "wanted": [
+            "62,-24",
+            "62,-25",
+            "61,-24",
+            "63,-24",
+            "62,-23",
+            "61,-25",
+            "63,-25",
+            "61,-23",
+            "63,-23",
+            "62,-26",
+            "60,-24",
+            "64,-24",
+            "62,-22",
+            "61,-26",
+            "63,-26",
+            "60,-25",
+            "64,-25",
+            "60,-23",
+            "64,-23",
+            "61,-22",
+            "63,-22",
+            "60,-26",
+            "64,-26",
+            "60,-22",
+            "64,-22"
+          ],
+          "resident": [
+            "64,-22",
+            "64,-23",
+            "63,-22",
+            "64,-24",
+            "63,-23",
+            "63,-24",
+            "62,-24",
+            "62,-25",
+            "61,-24",
+            "62,-23",
+            "61,-25",
+            "63,-25",
+            "61,-23",
+            "62,-26",
+            "60,-24",
+            "62,-22",
+            "61,-26",
+            "63,-26",
+            "60,-25",
+            "64,-25"
+          ],
+          "pending": [
+            "60,-23",
+            "61,-22",
+            "60,-26",
+            "64,-26",
+            "60,-22"
+          ],
+          "drawn": [
+            "64,-22",
+            "64,-23",
+            "63,-22",
+            "64,-24",
+            "63,-23",
+            "63,-24",
+            "62,-24",
+            "62,-25",
+            "61,-24",
+            "62,-23",
+            "61,-23",
+            "62,-22"
+          ],
+          "pack5Drawn": [],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "witness": {
+          "ready": true,
+          "reason": "capture-for-review",
+          "expected": [
+            "62,-22",
+            "62,-23",
+            "62,-24",
+            "63,-22",
+            "63,-23",
+            "63,-24"
+          ],
+          "offscreen": [],
+          "ineligible": [],
+          "missing": [],
+          "pending": [],
+          "notDrawn": [],
+          "aimError": {
+            "yaw": 0,
+            "pitch": 0.00028640584169753463
+          },
+          "legal": true,
+          "aimed": true,
+          "fresh": true,
+          "healthy": true,
+          "frame": 928
+        },
+        "faults": [],
+        "imageName": "source-exterior-0.png",
+        "imageSha256": "1cc89d88e6026aece815bb1717fb479462924818ab2ccd75f9c2933fad51dc2f",
+        "ready": true
+      },
+      {
+        "label": "complementary@1022,10,-381",
+        "seat": [
+          1022,
+          10,
+          -381
+        ],
+        "target": [
+          1009,
+          14.5,
+          -357.5
+        ],
+        "priorFrame": 0,
+        "frame": {
+          "frame": 949,
+          "camera": {
+            "eye": [
+              1022.5,
+              11.550996249999999,
+              -380.5
+            ],
+            "forward": [
+              -0.5031524736882741,
+              0.10957542760322415,
+              0.8572227329503931
+            ],
+            "right": [
+              -0.8624157838205286,
+              0,
+              -0.5062005687642233
+            ],
+            "up": [
+              0.055467143775335036,
+              0.9939784835023193,
+              -0.09449957828390415
+            ],
+            "aspect": 1.2986577181208054,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": 1022.5,
+            "z": -380.5,
+            "feet": 10.000996249999998,
+            "onGround": true,
+            "creative": false
+          },
+          "yaw": -0.5307734972029068,
+          "pitch": 0.10979589546342368,
+          "wanted": [
+            "63,-24",
+            "63,-25",
+            "62,-24",
+            "64,-24",
+            "63,-23",
+            "62,-25",
+            "64,-25",
+            "62,-23",
+            "64,-23",
+            "63,-26",
+            "61,-24",
+            "65,-24",
+            "63,-22",
+            "62,-26",
+            "64,-26",
+            "61,-25",
+            "65,-25",
+            "61,-23",
+            "65,-23",
+            "62,-22",
+            "64,-22",
+            "61,-26",
+            "65,-26",
+            "61,-22",
+            "65,-22"
+          ],
+          "resident": [
+            "64,-22",
+            "64,-23",
+            "63,-22",
+            "64,-24",
+            "63,-23",
+            "63,-24",
+            "62,-24",
+            "62,-25",
+            "61,-24",
+            "62,-23",
+            "61,-25",
+            "63,-25",
+            "61,-23",
+            "62,-26",
+            "62,-22",
+            "61,-26",
+            "63,-26",
+            "64,-25",
+            "61,-22",
+            "64,-26",
+            "65,-24",
+            "65,-25",
+            "65,-23",
+            "65,-26"
+          ],
+          "pending": [
+            "65,-22"
+          ],
+          "drawn": [
+            "64,-22",
+            "64,-23",
+            "63,-22",
+            "64,-24",
+            "63,-23",
+            "63,-24",
+            "62,-24",
+            "61,-24",
+            "62,-23",
+            "61,-23",
+            "62,-22",
+            "64,-25",
+            "61,-22"
+          ],
+          "pack5Drawn": [],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "witness": {
+          "ready": true,
+          "reason": "capture-for-review",
+          "expected": [
+            "62,-22",
+            "62,-23",
+            "62,-24",
+            "63,-22",
+            "63,-23",
+            "63,-24"
+          ],
+          "offscreen": [],
+          "ineligible": [],
+          "missing": [],
+          "pending": [],
+          "notDrawn": [],
+          "aimError": {
+            "yaw": 1.1102230246251565e-16,
+            "pitch": 0.0003335418012091474
+          },
+          "legal": true,
+          "aimed": true,
+          "fresh": true,
+          "healthy": true,
+          "frame": 949
+        },
+        "faults": [],
+        "imageName": "source-exterior-1.png",
+        "imageSha256": "3b349bc4569e62ed18542906c0dc7efdce9738df048e60af0c39ae3674b8e767",
+        "ready": true
+      }
+    ]
+  },
+  "imageReviewPending": true,
+  "wallSeconds": 5.011
+}
