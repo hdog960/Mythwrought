@@ -14,7 +14,7 @@ import {verifyForestRetainedVisual} from './forest-pair-retained-visual.mjs';
 const hex = /^[a-f0-9]{64}$/;
 const hash = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const cohort = site => site.scope.cohortOwnerPairSha256 !== undefined;
-const sharedPins = p => [p.ownerPairSha256,p.nativeSha256,p.reportSha256,p.manifestSha256,p.coldAuditSha256,p.reservationSha256];
+const sharedPins = p => [p.ownerPairSha256,p.nativeSha256,p.reportSha256,p.manifestSha256,p.coldAuditSha256,p.reservationSha256,...(p.supplementalVisualSha256?[p.supplementalVisualSha256,p.supplementalStrictComplementSha256,p.supplementalDirectReviewSha256]:[])];
 
 function registration(entry,rows) {
   requireNewAlphaBuilding(entry);
@@ -89,7 +89,7 @@ export function inspectShopCohortIntake(reviews, reservation) {
   return {site:x.joint.site,roles:roles.map(r=>r.identity),authority:false};
 }
 
-async function verifyHistorical(review,used) {
+async function verifyHistorical(review,used,approval) {
   const {entry,prefab,readStaffedArtifact:readArtifact} = review, site = review.sites.find(s => !cohort(s));
   const forge = entry.role === 'blacksmith', bakery = entry.role === 'baker';
   const files = forge ? review.reviewedFamilyForgeArtifacts :
@@ -97,19 +97,23 @@ async function verifyHistorical(review,used) {
   assert.equal(files?.length,1,'Missing retained site files');
   const [artifact] = files;
   assert.equal(artifact.site,site.scope.site);
+  const fresh=Object.hasOwn(artifact,'forestVisualMount');
+  assert(fresh===(approval!==undefined)&&(!fresh||used&&!artifact.retainedResume),'Independent Forest A mount and approval required together');
   const pins = forge ? await verifyRetainedForestForgeSite({entry,prefab,site,artifact,readArtifact}) :
     bakery ? await verifyRetainedBakerySite({entry,prefab,site,artifact,readArtifact}) :
     await verifyReviewedGeneralStoreJob({canonicalId:entry.canonicalId, sourceVersion:entry.sourceVersion,site,artifact,readArtifact});
   assert(pins.length && pins.includes(site.evidence.gameplay.artifactSha256));
   if (used) {
-    const visuals=await verifyForestRetainedVisual({entry,site,artifact,readArtifact,used});
+    const visuals=fresh?
+      await (await import('./reviewed-forest-a-mount.mjs')).verifyReviewedForestMount({entry,site,artifact,readArtifact,used,review:approval}):
+      await verifyForestRetainedVisual({entry,site,artifact,readArtifact,used});
     for (const pin of artifact.visualImages) used.add(pin);
     pins.push(...visuals);
   }
   return pins;
 }
 
-export async function verifyReviewedShopCohort({reviews,current,reservation}) {
+export async function verifyReviewedShopCohort({reviews,current,reservation,forestVisualReviews={}}) {
   inspectShopCohortIntake(reviews,reservation);
   // Production receipts must have been opened with independent owner pins.
   for (const {entry,prefab,sites,expectedScopes} of reviews) {
@@ -118,6 +122,10 @@ export async function verifyReviewedShopCohort({reviews,current,reservation}) {
   }
   const {verifyShopCohort} = await import('./reviewed-shop-cohort.mjs');
   const forest=reviews[0].entry.role==='blacksmith';
+  for(const [id,approval]of Object.entries(forestVisualReviews)){
+    assert(forest&&forestRows.some(row=>row.canonicalId===id)&&approval.queueRevision>=reservation.queueRevision,
+      'Wrong fresh visual owner or revision');
+  }
   const first=forest ? reviews[0] : reviews.find(r=>r.entry.role==='baker'), [proof]=first.shopCohortProofs;
   const scope = first.sites.find(cohort).scope;
   const {members,pins} = await verifyShopCohort({scope,proof,readArtifact:first.readShopCohortArtifact,
@@ -136,7 +144,7 @@ export async function verifyReviewedShopCohort({reviews,current,reservation}) {
       assert(m===members[index] && m.pins.includes(proof.roleProofSha256[index]) &&
         !m.pins.includes(proof.roleProofSha256[1-index]),'Crossed forest role evidence');
     }
-    const a = await verifyHistorical(review,used);
+    const a = await verifyHistorical(review,used,forestVisualReviews[canonicalId]);
     // The writer uses the first pin for the typed forge functional reference.
     const roleProof = forest ? [proof.roleProofSha256[index]] : [];
     const ownPins=[...new Set([...roleProof,...a,...sharedPins(proof),...pins,...m.pins])];

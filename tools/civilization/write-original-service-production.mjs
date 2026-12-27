@@ -304,7 +304,8 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       reviewedGeneralStoreArtifacts:structuredClone(r.reviewedGeneralStoreArtifacts),
       reviewedFamilyForgeArtifacts:structuredClone(r.reviewedFamilyForgeArtifacts),
       reviewedVillageBakeryArtifacts:structuredClone(r.reviewedVillageBakeryArtifacts)}));
-    shopPins=await verifyReviewedShopCohort({reviews:reviewedEntries,current,reservation:structuredClone(ports.shopCohortReservation)});
+    shopPins=await verifyReviewedShopCohort({reviews:reviewedEntries,current,reservation:structuredClone(ports.shopCohortReservation),
+      forestVisualReviews:structuredClone(ports.forestVisualReviews)});
   }
   for (const [index, review] of reviewedEntries.entries()) {
     const { prefab, sites, expectedScopes, alphaSingleSitePolicy, reviewedBoulderfallCrossBuild } = review;

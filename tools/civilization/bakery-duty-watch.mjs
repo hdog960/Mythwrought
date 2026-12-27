@@ -111,7 +111,7 @@ async function read(player, args, detail, limit=12000) {
 // Only the first pre-movement cold guard may wait. A hung page evaluation
 // spends the same wall budget as all the completed observations together.
 async function coldCustomer(player, seed, phase) {
-  const start=performance.now(), deadline=start+3000;
+  const start=performance.now(), deadline=start+(phase==='before-warm-first-approach'?15000:3000);
   let reads=0, last;
   for (;;) {
     const left=deadline-performance.now();
@@ -126,7 +126,7 @@ async function coldCustomer(player, seed, phase) {
     if (s.lease!==true) refuseDuty('save-lease-lost',last);
     if (now>=deadline) refuseDuty('cold-health-timeout',last);
     if (s.coldHealth==='ready' && s.health===100 && Number.isFinite(s.elapsed) && s.elapsed>=0) {
-      console.log('bakery-cold-health',JSON.stringify(last));
+      console.log('installed-shop-initial-health',JSON.stringify(last));
       return last;
     }
     if (s.coldHealth!=='pending' || s.health!==undefined || s.elapsed!==undefined)
@@ -136,10 +136,10 @@ async function coldCustomer(player, seed, phase) {
 }
 
 export async function checkCustomer(player, seed, phase, tile, stops) {
-  if (phase==='before-cold-counter' && tile===undefined && stops===undefined)
+  if (['before-cold-counter','before-warm-first-approach'].includes(phase) && tile===undefined && stops===undefined)
     return coldCustomer(player,seed,phase);
   const {roster, ...s} = await read(player,{stops},{phase});
-  const reason = playerFault(s,seed,tile);
+  const reason = playerFault(s,seed,tile) ?? (!Number.isFinite(s.elapsed)||s.elapsed<0?'player-health-unverified':undefined);
   if (reason) refuseDuty(reason,{phase,sample:s});
   const risk = stops && approachRisk(roster,stops);
   if (risk) refuseDuty(risk.reason,{phase,risk,sample:s});

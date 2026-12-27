@@ -62,8 +62,9 @@ export function checkShopSession(r,n,assets){
     r.roles[0].firstShift.actor.id!==r.roles[1].firstShift.actor.id,'Actor alias');
 }
 
+import {exactForestAspectReceipt,exactOriginalForestVerifier,checkObservedAspect,checkOriginalForestForgeCapture,verifyForestSharedSupplement} from './forest-shared-b-supplement.mjs';
 import {checkForgeDispatch,checkForgeCapture} from './forest-pair-forge.mjs';
-async function verifyScenes(open,role,scene,run,sourceBytes){
+async function verifyScenes(open,role,scene,run,sourceBytes,exactHistoricalAspect=false){
   const {identity,checked:{plan,rows,owners}}=scene;
   const v=JSON.parse(await open(run.visualSha256));
   for(const [k,x] of Object.entries(identity))same(v[k],x);
@@ -80,10 +81,11 @@ async function verifyScenes(open,role,scene,run,sourceBytes){
     assert(c.ready===true && Number.isSafeInteger(c.priorFrame) && c.priorFrame>=0);
     const image=await png(open,c.imageSha256);images.push(c.imageSha256);
     const w=image.readUInt32BE(16),h=image.readUInt32BE(20);
-    assert(Math.abs(w/h-plan.aspect)<=1/w+1/h && c.frame.camera.aspect===plan.aspect);
+    if(exactHistoricalAspect)checkObservedAspect(image,c.frame,plan.aspect);
+    else assert(Math.abs(w/h-plan.aspect)<=1/w+1/h && c.frame.camera.aspect===plan.aspect);
     const f=visualFrameHandoff(rows,c.frame,{target:c.target,priorFrame:c.priorFrame});
     same(c.witness,f);
-    if(role.forge)checkForgeCapture(scene,c,image,sourceBytes);
+    if(role.forge){if(exactHistoricalAspect)checkOriginalForestForgeCapture(scene,c,image);else checkForgeCapture(scene,c,image,sourceBytes);}
     assert(f.legal&&f.fresh&&f.aimed&&f.healthy&&f.expected.length&&!f.missing.length&&!f.pending.length&&!f.notDrawn.length);
     assert(f.ready||f.reason==='camera-selection');
     for(const owner of f.expected)seen.add(owner);
@@ -148,6 +150,9 @@ export async function verifyShopCohort({scope,proof:p,readArtifact,reservationSh
   assert.equal(r.manifestSha256,p.manifestSha256);
   checkShopSession(r,n,assets);
   const forest=n.rows===forestRows;
+  const historicalAspect=forest&&p.reportSha256===exactForestAspectReceipt;
+  if(historicalAspect){assert(p.supplementalVisualSha256&&p.supplementalStrictComplementSha256&&p.supplementalDirectReviewSha256,'Exact historical aspect requires independent full-shell supplemental evidence');}
+  else assert(!p.supplementalVisualSha256&&!p.supplementalStrictComplementSha256&&!p.supplementalDirectReviewSha256,'Unexpected supplemental historical exception');
   if(forest)await checkForestCertificates(n,p,r,open);
   else assert(!Object.hasOwn(p,'roleProofSha256'));
   checkKnownColdCustody(r.custody,JSON.parse(await open(p.coldAuditSha256)));
@@ -166,7 +171,9 @@ export async function verifyShopCohort({scope,proof:p,readArtifact,reservationSh
       'tests/helpers/civ-prestige-cold-custody-observed.mjs','tests/helpers/civ-prestige-install.mjs',
       'tests/helpers/civ-reviewed-offline-stage.mjs','tests/helpers/civ-ordinary-service-ledger.mjs',
       'tools/civilization/shop-cohort-commerce.mjs','tests/helpers/civ-mixed-shop-service.mjs']){
-    const raw=await open(dispatch.pins[path]);same(raw,readFileSync(new URL('../../'+path,import.meta.url)));
+    const raw=await open(dispatch.pins[path]);
+    if(historicalAspect&&path==='tools/civilization/reviewed-shop-cohort.mjs')assert.equal(sha(raw),exactOriginalForestVerifier);
+    else same(raw,readFileSync(new URL('../../'+path,import.meta.url)));
   }
   const forgeAssets=forest?['src/civilization/original-blacksmith-workplace.mjs',
     'src/civilization/original-blacksmith-family-candidates.mjs','src/civilization/original-blacksmith-later-layout-candidates.mjs',
@@ -190,6 +197,7 @@ export async function verifyShopCohort({scope,proof:p,readArtifact,reservationSh
   const owners=expectedOwners(n,roles);
   for(const held of [r.warmOwners,r.savedOwners,r.coldOwners])same(held,owners);
   await png(open,r.saveImage);
+  const supplemental=historicalAspect?await verifyForestSharedSupplement({n,p,r,roles,open}):null;
   const members=[],allImages=new Set([r.saveImage]);
   for(const [i,role] of roles.entries()){
     const run=r.roles[i],workday=await open(run.workdaySha256);
@@ -199,7 +207,8 @@ export async function verifyShopCohort({scope,proof:p,readArtifact,reservationSh
     if(role.forge){
       checkForgeDispatch(n,scene.broad,await open(run.forgePreflightSha256),run.forgePreflightSha256,await open(p.manifestSha256),sources[i]);
     }
-    const images=await verifyScenes(open,role,scene,run,sources[i]);
+    const images=await verifyScenes(open,role,scene,run,sources[i],historicalAspect);
+    if(supplemental)images.push(...supplemental[i]);
     for(const name of ['counter','buy','sell','paid','restock','cold']){
       const pin=run.images[name];await png(open,pin);images.push(pin);
     }

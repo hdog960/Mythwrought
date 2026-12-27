@@ -184,6 +184,8 @@ async function run(config,reservationSha256,queueRevision,prepared){
     report.warmOwners=await readShopOwners(page,n,roles);
     assert.equal(JSON.parse(await ledger()).receipts.length,2,'Non-pristine settlement');
     await note('one installed world and two shops');
+    report.initialWarmHealth=await checkCustomer(player,scope.seed,'before-warm-first-approach');
+    await note('actual initial player health and elapsed verified');
     for(const [i,r] of roles.entries()){
       await visitShop({page,player,r,run:report.roles[i],store,note});
       await note('completed '+r.workerId);

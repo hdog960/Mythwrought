@@ -1,0 +1,46 @@
+{
+  "schema": "mythwrought.original-service-production.v1",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "priorProductionVersions": 611,
+  "status": "pending-canonical-review",
+  "candidateVersions": 2,
+  "entries": [
+    {
+      "canonicalId": "r3:blacksmith:enchanted-forest:small:3",
+      "sourceVersion": "394d5b9bf7bea43173c4e07e88ef9bd8663573c6b6bd03a1ea6a417ae6eb570d",
+      "biome": "enchanted-forest",
+      "source": {
+        "path": "src/building-pool/roadmap-3a/m2-metalwork-third-variants.mjs",
+        "blob": "7d6817009f24a4bec1dbbda9cfedb5f856f811ca"
+      },
+      "role": "blacksmith",
+      "classes": [
+        "village"
+      ],
+      "turns": 0,
+      "native": "sha256:382a1e7c311752dfd4d62e734c658bd6c62370d13f39f371fb5fac5df2ef549e#r3:blacksmith:enchanted-forest:small:3",
+      "functional": "sha256:0000000000000000000000000000000000000000000000000000000000000000#pending-installed-run",
+      "originalVisual": "sha256:0000000000000000000000000000000000000000000000000000000000000000#pending-installed-run",
+      "placementContractSha256": "d018f1d104319b9875c0098609ab6610847312309bb29398bfe75a584f561136"
+    },
+    {
+      "canonicalId": "r2:butcher:enchanted-forest:medium:02",
+      "sourceVersion": "6d1301d12ef2dcc6c43ae32664ba650f5447155ad08f18ce6fdcb352fedb4077",
+      "biome": "enchanted-forest",
+      "source": {
+        "path": "src/building-pool/unified/bookshops-and-butchers.mjs",
+        "blob": "d9c2822788cbbf5d257e7ef9d3f4530d6cb58797"
+      },
+      "role": "butcher",
+      "classes": [
+        "village"
+      ],
+      "turns": 0,
+      "native": "sha256:2a7bc50f0dbe56c5924fd7ffb4ad2b80ea777ee2a34fa1d0a17165bbcb84f44a#r2:butcher:enchanted-forest:medium:02",
+      "functional": "sha256:0000000000000000000000000000000000000000000000000000000000000000#pending-installed-run",
+      "originalVisual": "sha256:0000000000000000000000000000000000000000000000000000000000000000#pending-installed-run",
+      "placementContractSha256": "b8ebf46ba2b2cba52eff10f168cc9785189f562c243ea557c6d018f95be8cef1"
+    }
+  ]
+}

@@ -308,6 +308,28 @@ function requestedRows({scope,geometry}) {
     ({owner,version,seed,region,origin,turns,dimensions,road,stage:'reserved'}));
 }
 
+// The sealed shared proposal retains its original paved/native road digest.
+// Forest reservation custody must additionally cover every authenticated
+// public approach column, retaining the original road height/prefix.
+export function fullShopReservationGeometry(proposal) {
+  if(rowsFor(proposal.geometry[0].owner)!==forestRows)return proposal.geometry;
+  return proposal.geometry.map((g,i)=>{
+    const member=proposal.members[i], n=JSON.parse(member.nativeBytes).results[0].accepted;
+    assert.equal(member.nativeSha256,digest(member.nativeBytes));
+    const prefix=g.road, occupied=new Set(prefix.map(column));
+    const extras=[];
+    for(const p of n.publicApproachCourse.winner.course){
+      const at=[Math.floor(p.x),Math.floor(p.feet),Math.floor(p.z)], k=column(at);
+      assert(at.every(Number.isSafeInteger),'Invalid public road position');
+      if(!occupied.has(k)){occupied.add(k);extras.push(at);}
+    }
+    assert.equal(prefix.length,5);assert.equal(extras.length,6);
+    const road=[...prefix,...extras];
+    assert.equal(new Set(road.map(column)).size,11);
+    return {...g,road};
+  });
+}
+
 // Offline only. Root must independently supply the reservation pin and current revision.
 // Neither a request, an archived A claim, nor a clean negative mask authorizes a launch.
 export function checkShopReservation(proposal,{owner,reservationSha256,queueRevision}) {
@@ -324,7 +346,8 @@ export function checkShopReservation(proposal,{owner,reservationSha256,queueRevi
   assert.deepEqual([archive.schema,archive.commit,archive.queueRevision,archive.snapshotSha256],
     ['mythwrought.owner-pairs.v1',snapshot.registry.commit,queueRevision,snapshotSha256]);
   assert(Array.isArray(archive.rows));
-  const expected=requestedRows(proposal);
+  const accessGeometry=fullShopReservationGeometry(proposal);
+  const expected=requestedRows({...proposal,geometry:accessGeometry});
   const self=expected.map(want=>{
     const matches=snapshot.reservations.filter(r=>positiveOwnerClaim(r) && r.owner===want.owner && r.seed===want.seed);
     assert.equal(matches.length,1,'Missing or ambiguous live reservation');
@@ -338,10 +361,10 @@ export function checkShopReservation(proposal,{owner,reservationSha256,queueRevi
   });
   // Remove only the two positively identified reservation records from the
   // private observation, after checking mutual separation. All other holds stay.
-  requireSeparateShopLots(proposal.geometry);
+  requireSeparateShopLots(accessGeometry);
   const others={...snapshot,reservations:snapshot.reservations.filter(r=>!self.includes(r))};
   const index=createPrestigeOwnerIndex({ownerSnapshot:others,queueRevision,ownerPairs:archive.rows,snapshotSha256,archiveSha256});
-  for(const g of proposal.geometry) {
+  for(const g of accessGeometry) {
     const review=index.forSeed(g.seed).review(g);
     assert.equal(review.state,'pending-root-reservation','Another owner, road or unresolved turn blocks a member');
     assert(!review.hints.length,'Unresolved site claims require owner review');

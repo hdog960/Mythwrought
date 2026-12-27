@@ -103,6 +103,7 @@ test('unresponsive renderer and failed page do not hold the watchdog open',async
 
 test('hostile risk blocks the planned stock walk before departure',async()=>{
   const s=control();
+  s.elapsed=0; // synthetic guard input, not live evidence
   s.roster=[{species:'goblin',state:'active',position:[-422,15,254]}];
   await assert.rejects(checkCustomer({evaluate:async()=>s},scope.seed,'walk',tile,[tile]),refused('hostile-near-route'));
 });
