@@ -1,0 +1,137 @@
+{
+  "schema": "mythwrought.moonroot-exact-two-site-owner-review.v1",
+  "subject": {
+    "canonicalId": "r3:barracks:enchanted-forest:small:1",
+    "sourceVersion": "578b5d77675fd09d3c2b492a11913599854697d0e6678429b19fce07be185ce4",
+    "role": "barracks-guard",
+    "placementContractSha256": "79bb69603d8625cac010b5c262be9e4f901c6ac3d195780bd81951240fc58673",
+    "prefabDependenciesSha256": "771e75883f9ef172e794be009b264629901bc1a3caf468057affd0f5f6d07440"
+  },
+  "closure": [
+    [
+      "src/civilization/original-barracks-guard.mjs",
+      "b3e8eb83060a50d949da8091238790e69b8d77709ae56fc2719bfb1543662fb0"
+    ],
+    [
+      "src/civilization/barracks-guard-post.mjs",
+      "db6db5d9fa76240dea2ad7d6ad74cb29526af941b17ff4a11eb3fea5142d86b2"
+    ],
+    [
+      "src/civilization/small-barracks-sources.mjs",
+      "902cc7c413e1fc6558f2e9e1e66c48b561b2de44573186509ed22e30bb0164f6"
+    ],
+    [
+      "src/civilization/settlement-materializer.mjs",
+      "8213c76a108ca1a63dfbf3b2b79489ee1aeb793c34b21585b4e04c3eaa2a3bc9"
+    ],
+    [
+      "src/civilization/workplace-citizen.mjs",
+      "21a5bf72745f8d87ad8901b3db1124e4f85502c7e60ad494724904146e363150"
+    ],
+    [
+      "src/civilization/ordinary-desert-village.mjs",
+      "b0d26b4e1b02c372083b076b743faa8645e3e777bb57d2e3983b86b0aa0056d3"
+    ]
+  ],
+  "actual": {
+    "source": "578b5d77675fd09d3c2b492a11913599854697d0e6678429b19fce07be185ce4",
+    "contract": "79bb69603d8625cac010b5c262be9e4f901c6ac3d195780bd81951240fc58673",
+    "aNative": "32c45ce764bc7aed3df959e61ebf0561b6e0042a02331640b0355d9a1e0fcde6",
+    "bNative": "8140a8eb005d1da00d0114fce4b7e51664fe76b4df363b45a0f57c1552c5a536",
+    "aReport": "0d70404310ddf32bfa8a9f2f160981350f907fc50ce4a4e278863e4f9c571326",
+    "bReport": "e8c8df1887d985f4e6bc96f5b09af980999699745b9d338faabeae73035176bb",
+    "aVisual": "dbb0c06dea2565a5d65861067fb455b6bec9862005f4e7c3df5fca3fe79419c0",
+    "bSupplementVisual": "9ade9caec751f5985aee5fda5def65423773de58bebda9837cf08b3827b728b4",
+    "bInitialVisualOnlyDiagnostic": "0032414d2f061693077fc7c3ae83ead68cb34a2701a69a4d237d8e64cdb27037",
+    "bClearPlan": "05249062e24437aba47b1e5a9c0aa751ee42b429f4a1ebd487a2147ae678de29",
+    "bPlan": "896521950a0f7955650b03dfe1330ea0a9818c8ec8fa48400e85a22da8937151",
+    "bGround": "6ed4722cb2544ba699988d8cbb26282ece914ef0b66f088906f1e48b2a060f69",
+    "bWalk": "3e38d6963157052b8611b9750b44d921f6a61797446a015ef8bea8d361d3d354",
+    "aPair": "d404ea30f0a62c79ffa809717de45c3798bedc55df144c339770802ace966747",
+    "bPair": "16fa1f0b9657d1a767cf6e5933ad8546f28d11dc9194c02e6c6442274b2e6dfa",
+    "aManifest": "471a6d608782c2d62307f2a12cfb99b2b6160e111e8fab95d6c973c3e9135347",
+    "bManifest": "148e5f9bbd230f83a86dd26c3491126a284b9b6d3402e009f5e202a49e4a4d0c",
+    "aRoleReceipt": "badd3afac9766936fe668e56d955069891164622d22fb8d9b1b35a304af95a86",
+    "aLedger": "f89b3ebcd138d825931bacb1917f93c3fe26b13c591e6654fe998996c476b1fd",
+    "aWorkday": "e60bca6a76b10a57b23577d6c24284e57e081d2bb7998662a9ff409f645c59f8",
+    "bColdAudit": "b17fcad7bcc36f4e1a050dbdb83423ca17af37930962ab5fbb499ad69c67dfb3",
+    "aCurrentOwner": "9689d17e35aa715ee02010f295db38939f800fdd6e3d2cb590693a9e92939978",
+    "bCurrentOwner": "9ffaeb68bb34d6147dba63ef044bd05a6763ad4d226fc15c5b886c4fcb5dac46",
+    "reservation": "f34ed432d495f64272b4724dd4642aa66c8e38222fd518a42404c5659e8e72f4"
+  },
+  "visual": {
+    "ownerReviewed": true,
+    "ownerDecision": "Root approved both B and A supplemental original geometry/role visual",
+    "aOwners": [
+      "-120,126",
+      "-120,127",
+      "-120,128",
+      "-121,126",
+      "-121,127",
+      "-121,128",
+      "-122,126",
+      "-122,127",
+      "-122,128",
+      "sky:-120,126,0",
+      "sky:-120,127,0"
+    ],
+    "bOwners": [
+      "119,-22",
+      "119,-23",
+      "120,-22",
+      "120,-23",
+      "120,-24",
+      "121,-22",
+      "121,-23",
+      "121,-24",
+      "122,-22",
+      "122,-23"
+    ],
+    "aImages": [
+      "6ab9bb12a73af3eb8de25a51be1707c80224073cbaaa8e8b772050d6f4450535",
+      "4b3d3d3fd8994d4a51ac40a0ac08033a469f2f6ad9dbf1af55660087f2d731d3"
+    ],
+    "bImages": [
+      "3b32b5d06e9605f64f4ae5093a4d4a8c2639f428124f2285a77d90cf7efa25af",
+      "39d53315558ea1e33c025244d496ff7e4badc76c602f5ec341eaa790bd0dd58a",
+      "3062c59813e18a5b111c45b2150c295299bdc5afd289dd430343e3239b5ef0a1",
+      "064244dbf2ef3cbb7791e454387c2482e0d3b47767c1f66e27eeb0882f48db25",
+      "6b38f598b30ca8b41e50fc963ff5460a92b36bc25143cfd107f9f59356e44598"
+    ]
+  },
+  "gates": {
+    "structure": [
+      "578b5d77675fd09d3c2b492a11913599854697d0e6678429b19fce07be185ce4",
+      "79bb69603d8625cac010b5c262be9e4f901c6ac3d195780bd81951240fc58673"
+    ],
+    "collision": [
+      "32c45ce764bc7aed3df959e61ebf0561b6e0042a02331640b0355d9a1e0fcde6",
+      "8140a8eb005d1da00d0114fce4b7e51664fe76b4df363b45a0f57c1552c5a536",
+      "6ed4722cb2544ba699988d8cbb26282ece914ef0b66f088906f1e48b2a060f69"
+    ],
+    "entrance": [
+      "32c45ce764bc7aed3df959e61ebf0561b6e0042a02331640b0355d9a1e0fcde6",
+      "3e38d6963157052b8611b9750b44d921f6a61797446a015ef8bea8d361d3d354"
+    ],
+    "foundationContract": [
+      "d404ea30f0a62c79ffa809717de45c3798bedc55df144c339770802ace966747",
+      "16fa1f0b9657d1a767cf6e5933ad8546f28d11dc9194c02e6c6442274b2e6dfa",
+      "79bb69603d8625cac010b5c262be9e4f901c6ac3d195780bd81951240fc58673"
+    ],
+    "renderBudget": [
+      "dbb0c06dea2565a5d65861067fb455b6bec9862005f4e7c3df5fca3fe79419c0",
+      "e8c8df1887d985f4e6bc96f5b09af980999699745b9d338faabeae73035176bb"
+    ],
+    "visual": [
+      "dbb0c06dea2565a5d65861067fb455b6bec9862005f4e7c3df5fca3fe79419c0",
+      "e8c8df1887d985f4e6bc96f5b09af980999699745b9d338faabeae73035176bb",
+      "9ade9caec751f5985aee5fda5def65423773de58bebda9837cf08b3827b728b4"
+    ],
+    "authoredRole": [
+      "578b5d77675fd09d3c2b492a11913599854697d0e6678429b19fce07be185ce4",
+      "0d70404310ddf32bfa8a9f2f160981350f907fc50ce4a4e278863e4f9c571326",
+      "e8c8df1887d985f4e6bc96f5b09af980999699745b9d338faabeae73035176bb"
+    ]
+  },
+  "unsigned": true
+}
