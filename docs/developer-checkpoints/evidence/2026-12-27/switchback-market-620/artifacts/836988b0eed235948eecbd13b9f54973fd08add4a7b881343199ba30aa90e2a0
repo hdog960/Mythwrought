@@ -1,0 +1,272 @@
+{
+  "schema": "mythwrought.switchback-exact-cold-observation.v1",
+  "oldReportSha256": "8e4cacc2b2bd767d730634c3792c4db3391fd53458d8aa37204c78dee3a4e137",
+  "profileCloneSha256": "5218042dd750eeae6af93ae12da9b798a7c990156d1998b020f378931b89fc2d",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:3:2",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:market-square:mountain:small:01",
+    "sourceVersion": "596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a",
+    "origin": [
+      2813,
+      9,
+      2051
+    ],
+    "turns": 0
+  },
+  "pairSha256": "279ce222cfedd09f165aef358c043bd9f068715a1bd3e2f2226f310a30142969",
+  "manifestSha256": "59ea7fe2d9771262a4b47b1895e24698bb7e9c9c6571c0112e5b14895202de4a",
+  "origin": "http://127.0.0.1:62988",
+  "ledgerSha256": "707631f34bbdfadced19cc0012111df2c7866c844259fd9a7ee8556cc40813b0",
+  "workdays": [
+    "12d0cb9f7f4bce42d5ac802fa4c823c28e1ba55a07844c1f048dedfae8058ec2",
+    "b6c0f9be22fb1ffe37bc217251e7f5d72dbf2b6e5d260db8b3998301a862e07b",
+    "4fbd30a89cc273c1ae518031a814b132cdd4739037848e507c5da274a9cb4344",
+    "4663fde0858b4a8c3ff288e85e26e8e2c49f63ec581ed68cf7e1593ef50b76ff"
+  ],
+  "roleReplay": false,
+  "tradeReplay": false,
+  "settingsSaveReplay": false,
+  "sourceUnchanged": true,
+  "currentOwner": {
+    "queueRevision": 1194,
+    "snapshotSha256": "8a5c70b9a689ce01be8ef2d48b4e13803abf4e01fb37c03d17d6a55b19d35635",
+    "archiveSha256": "e442b34945261832f5ee1aa42ee114d97ecbcc1bf65bbcdb47d48fa23c9ba6d9",
+    "geometrySha256": "38a3edeb6b379cbafe57322547c255085265bc10bd77d5c4333451378e8e6449",
+    "state": "owner-overlap",
+    "advanced": false,
+    "conflicts": [
+      {
+        "owner": "r2:market-square:mountain:small:01",
+        "version": "596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a",
+        "origin": [
+          2813,
+          9,
+          2051
+        ],
+        "turns": 0,
+        "reason": "plot-road",
+        "at": [
+          2825,
+          11,
+          2051
+        ]
+      },
+      {
+        "owner": "r2:market-square:mountain:small:01",
+        "version": "596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a",
+        "origin": [
+          2813,
+          9,
+          2051
+        ],
+        "turns": 0,
+        "reason": "plot-plot"
+      }
+    ],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  },
+  "verified": true,
+  "errors": [],
+  "observations": [
+    {
+      "p": {
+        "x": 2825.5,
+        "z": 2063.5,
+        "feet": 11.000996249999998,
+        "yaw": 3.141592653589793,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1417612859:3:2:switchback-stone-market-stone-stall-west-counter:market-vendor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-stone-stall-west-counter",
+        "restored": true,
+        "completedCycles": 3,
+        "actor": {
+          "id": "mob-ng0d2z-5",
+          "position": [
+            2817.5341530307564,
+            11,
+            2057.414060920526
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "health": 100
+    },
+    {
+      "p": {
+        "x": 2825.5,
+        "z": 2063.5,
+        "feet": 11.000996249999998,
+        "yaw": 3.141592653589793,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1417612859:3:2:switchback-stone-market-stone-stall-east-counter:market-vendor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-stone-stall-east-counter",
+        "restored": true,
+        "completedCycles": 3,
+        "actor": {
+          "id": "mob-ng0d2z-6",
+          "position": [
+            2833.5341530307564,
+            11,
+            2058.414060920526
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "health": 100
+    },
+    {
+      "p": {
+        "x": 2825.5,
+        "z": 2063.5,
+        "feet": 11.000996249999998,
+        "yaw": 3.141592653589793,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1417612859:3:2:switchback-stone-market-ore-stall-west-counter:market-vendor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-ore-stall-west-supply",
+        "restored": true,
+        "completedCycles": 3,
+        "actor": {
+          "id": "mob-ng0d2z-7",
+          "position": [
+            2818.61091709561,
+            11,
+            2066.181046494381
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "health": 100
+    },
+    {
+      "p": {
+        "x": 2825.5,
+        "z": 2063.5,
+        "feet": 11.000996249999998,
+        "yaw": 3.141592653589793,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1417612859:3:2:switchback-stone-market-ore-stall-east-counter:market-vendor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-ore-stall-east-counter",
+        "restored": true,
+        "completedCycles": 3,
+        "actor": {
+          "id": "mob-ng0d2z-8",
+          "position": [
+            2832.5341530307564,
+            11,
+            2067.414060920526
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "health": 100
+    }
+  ],
+  "documents": [
+    {
+      "url": "http://127.0.0.1:62988/?alpha-preview",
+      "fromServiceWorker": true,
+      "status": 200
+    }
+  ],
+  "beforeVisits": [
+    {
+      "id": 1,
+      "url": "http://127.0.0.1:62988/preboot"
+    },
+    {
+      "id": 2,
+      "url": "http://127.0.0.1:62988/?alpha-preview"
+    },
+    {
+      "id": 3,
+      "url": "http://127.0.0.1:62988/?alpha-preview"
+    }
+  ],
+  "boot": {
+    "offlineBeforeNavigation": true,
+    "navigatorOnline": false,
+    "documentSha256": "d79bb22ae594ba861ee1049880fef07d2963fe6b1a321a80f958c20a97f656ff",
+    "fromServiceWorker": true
+  },
+  "qualification": {
+    "active": true,
+    "naturalBirthAllowed": false,
+    "site": "civ:surface-v1:1417612859:3:2",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120",
+    "placementSha256": "e2f5353e2fc537084caa0dd13560089aeb8b9c5daa8d83fdf6122ec8ab35d9a8",
+    "pavedStageSha256": "54fbb450895e56dfb72bea931706286732262fe914ce548a21361ea7e8aafed1"
+  },
+  "health": {
+    "health": 100,
+    "measured": true
+  },
+  "bankSha256": {
+    "base": "d9cf1cc617026c19908f592e8820621ff0751eaf683c2ac9dd70cbf51a900540",
+    "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+    "pack2": "6c0de8459ec98e6231eea34d15d2cf08fddf191b342d4d80d442988b9412d0bf",
+    "manual14": "9bb13123bd7e29a9cf0ea07376209218e201d5d67dd40d34405594996c223575",
+    "pack5": "01c195c7a01035d922db7a08d543cf91ee70376d68b3eeca857af5c7a280cb96",
+    "pack3": "82ec89791a949e32feae4785b1edf361bffa615fe441777f9c0e22e473727261"
+  },
+  "gpu": {
+    "glError": 0,
+    "contextLost": false
+  },
+  "coldCounterSha256": "d3f19ac11e0e64635ec9e5bd47482e7df74cfdb76e7e7ee42c0b7c8777f89be2",
+  "originClosed": "ECONNREFUSED",
+  "afterVisits": [
+    {
+      "id": 1,
+      "url": "http://127.0.0.1:62988/preboot"
+    },
+    {
+      "id": 2,
+      "url": "http://127.0.0.1:62988/?alpha-preview"
+    },
+    {
+      "id": 3,
+      "url": "http://127.0.0.1:62988/?alpha-preview"
+    },
+    {
+      "id": 4,
+      "url": "http://127.0.0.1:62988/?alpha-preview"
+    }
+  ],
+  "wallSeconds": 9.5945819
+}

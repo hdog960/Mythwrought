@@ -1,0 +1,547 @@
+{
+  "schema": "mythwrought.switchback-market-signed-native-owner.v1",
+  "revision": 1193,
+  "held": false,
+  "authority": false,
+  "nativeSha256": "49b120c45f962349fd432992529a039f9be911d3c9a55f3a6a74614f369aab81",
+  "pairSha256": "279ce222cfedd09f165aef358c043bd9f068715a1bd3e2f2226f310a30142969",
+  "sourceVersion": "596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a",
+  "contractSha256": "f3b7d75e5be3bd900f37e0c9857b6f36e4d1c964e2b2495d0fdb533761221a63",
+  "geometry": {
+    "owner": "r2:market-square:mountain:small:01",
+    "version": "596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a",
+    "seed": 1417612859,
+    "site": "civ:surface-v1:1417612859:3:2",
+    "origin": [
+      2813,
+      9,
+      2051
+    ],
+    "turns": 0,
+    "dimensions": [
+      25,
+      12,
+      25
+    ],
+    "road": [
+      [
+        2825,
+        8,
+        2045
+      ],
+      [
+        2825,
+        8,
+        2044
+      ],
+      [
+        2825,
+        8,
+        2043
+      ],
+      [
+        2825,
+        8,
+        2042
+      ],
+      [
+        2825,
+        7,
+        2041
+      ],
+      [
+        2825,
+        9,
+        2046
+      ],
+      [
+        2825,
+        9,
+        2047
+      ],
+      [
+        2825,
+        9,
+        2048
+      ],
+      [
+        2825,
+        9,
+        2049
+      ],
+      [
+        2825,
+        10,
+        2050
+      ],
+      [
+        2825,
+        11,
+        2051
+      ],
+      [
+        2825,
+        11,
+        2052
+      ]
+    ],
+    "placementSha256": "e2f5353e2fc537084caa0dd13560089aeb8b9c5daa8d83fdf6122ec8ab35d9a8",
+    "pavingSha256": "54fbb450895e56dfb72bea931706286732262fe914ce548a21361ea7e8aafed1"
+  },
+  "review": {
+    "queueRevision": 1193,
+    "snapshotSha256": "757f06947ca2bfde34ebd1a40f588e7308b169dbf4f3c2ea47d4fddc9fd4b361",
+    "archiveSha256": "9666af484013ddc0b4139e52c3260e859ccedda2d082d14efe6a8c4822cdeb73",
+    "geometrySha256": "38a3edeb6b379cbafe57322547c255085265bc10bd77d5c4333451378e8e6449",
+    "state": "pending-root-reservation",
+    "advanced": false,
+    "conflicts": [],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  },
+  "approach": {
+    "course": [
+      {
+        "x": 2825,
+        "feet": 9,
+        "z": 2046
+      },
+      {
+        "x": 2825.1,
+        "feet": 9,
+        "z": 2046
+      },
+      {
+        "x": 2825.1,
+        "feet": 9,
+        "z": 2047
+      },
+      {
+        "x": 2825.1,
+        "feet": 9,
+        "z": 2048
+      },
+      {
+        "x": 2825.1,
+        "feet": 9,
+        "z": 2049
+      },
+      {
+        "x": 2825.1,
+        "feet": 10,
+        "z": 2050
+      },
+      {
+        "x": 2825.1,
+        "feet": 11,
+        "z": 2051
+      },
+      {
+        "x": 2825,
+        "feet": 11,
+        "z": 2052
+      }
+    ],
+    "forward": {
+      "ok": true,
+      "frames": 88,
+      "reached": 8,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 129,
+      "reached": 8,
+      "reason": null
+    },
+    "extraUniqueColumns": 7
+  },
+  "stalls": [
+    {
+      "stall": "stone-stall-west",
+      "route": [
+        [
+          2819.5,
+          11,
+          2057.5
+        ],
+        [
+          2819.375,
+          11,
+          2057.25
+        ],
+        [
+          2819.625,
+          11,
+          2057
+        ],
+        [
+          2818.5,
+          11,
+          2056.5
+        ],
+        [
+          2818.25,
+          11,
+          2056.25
+        ],
+        [
+          2818,
+          11,
+          2056
+        ],
+        [
+          2817.5,
+          11,
+          2057.5
+        ]
+      ],
+      "publicCell": [
+        2817,
+        11,
+        2056
+      ],
+      "fixtures": [
+        {
+          "at": [
+            4,
+            2,
+            7
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 2
+        },
+        {
+          "at": [
+            3,
+            2,
+            6
+          ],
+          "asset": "pack5:087",
+          "variant": "stepped-market-tray",
+          "orientation": 2
+        },
+        {
+          "at": [
+            5,
+            2,
+            6
+          ],
+          "numericId": 170,
+          "orientation": 0
+        },
+        {
+          "at": [
+            3,
+            2,
+            7
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 1
+        },
+        {
+          "at": [
+            5,
+            2,
+            7
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 3
+        }
+      ]
+    },
+    {
+      "stall": "stone-stall-east",
+      "route": [
+        [
+          2835.5,
+          11,
+          2058.5
+        ],
+        [
+          2835.375,
+          11,
+          2058.25
+        ],
+        [
+          2835.625,
+          11,
+          2058
+        ],
+        [
+          2834.5,
+          11,
+          2057.5
+        ],
+        [
+          2834.25,
+          11,
+          2057.25
+        ],
+        [
+          2834,
+          11,
+          2057
+        ],
+        [
+          2833.5,
+          11,
+          2058.5
+        ]
+      ],
+      "publicCell": [
+        2833,
+        11,
+        2057
+      ],
+      "fixtures": [
+        {
+          "at": [
+            20,
+            2,
+            8
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 2
+        },
+        {
+          "at": [
+            19,
+            2,
+            7
+          ],
+          "asset": "pack5:087",
+          "variant": "stepped-market-tray",
+          "orientation": 2
+        },
+        {
+          "at": [
+            21,
+            2,
+            7
+          ],
+          "numericId": 170,
+          "orientation": 0
+        },
+        {
+          "at": [
+            19,
+            2,
+            8
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 1
+        },
+        {
+          "at": [
+            21,
+            2,
+            8
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 3
+        }
+      ]
+    },
+    {
+      "stall": "ore-stall-west",
+      "route": [
+        [
+          2820.5,
+          11,
+          2066.5
+        ],
+        [
+          2820.375,
+          11,
+          2066.25
+        ],
+        [
+          2820.625,
+          11,
+          2066
+        ],
+        [
+          2819.5,
+          11,
+          2065.5
+        ],
+        [
+          2819.25,
+          11,
+          2065.25
+        ],
+        [
+          2819,
+          11,
+          2065
+        ],
+        [
+          2818.5,
+          11,
+          2066.5
+        ]
+      ],
+      "publicCell": [
+        2818,
+        11,
+        2065
+      ],
+      "fixtures": [
+        {
+          "at": [
+            5,
+            2,
+            16
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 2
+        },
+        {
+          "at": [
+            4,
+            2,
+            15
+          ],
+          "asset": "pack5:087",
+          "variant": "stepped-market-tray",
+          "orientation": 2
+        },
+        {
+          "at": [
+            6,
+            2,
+            15
+          ],
+          "numericId": 170,
+          "orientation": 0
+        },
+        {
+          "at": [
+            4,
+            2,
+            16
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 1
+        },
+        {
+          "at": [
+            6,
+            2,
+            16
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 3
+        }
+      ]
+    },
+    {
+      "stall": "ore-stall-east",
+      "route": [
+        [
+          2834.5,
+          11,
+          2067.5
+        ],
+        [
+          2834.375,
+          11,
+          2067.25
+        ],
+        [
+          2834.625,
+          11,
+          2067
+        ],
+        [
+          2833.5,
+          11,
+          2066.5
+        ],
+        [
+          2833.25,
+          11,
+          2066.25
+        ],
+        [
+          2833,
+          11,
+          2066
+        ],
+        [
+          2832.5,
+          11,
+          2067.5
+        ]
+      ],
+      "publicCell": [
+        2832,
+        11,
+        2066
+      ],
+      "fixtures": [
+        {
+          "at": [
+            19,
+            2,
+            17
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 2
+        },
+        {
+          "at": [
+            18,
+            2,
+            16
+          ],
+          "asset": "pack5:087",
+          "variant": "stepped-market-tray",
+          "orientation": 2
+        },
+        {
+          "at": [
+            20,
+            2,
+            16
+          ],
+          "numericId": 170,
+          "orientation": 0
+        },
+        {
+          "at": [
+            18,
+            2,
+            17
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 1
+        },
+        {
+          "at": [
+            20,
+            2,
+            17
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 3
+        }
+      ]
+    }
+  ]
+}

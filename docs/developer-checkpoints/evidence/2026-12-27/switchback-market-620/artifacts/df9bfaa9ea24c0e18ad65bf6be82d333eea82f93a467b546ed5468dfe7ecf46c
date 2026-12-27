@@ -1,0 +1,127 @@
+{
+  "schema": "mythwrought.switchback-market-exact-dispatch.v1",
+  "canonicalId": "r2:market-square:mountain:small:01",
+  "sourceVersion": "596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a",
+  "contractSha256": "f3b7d75e5be3bd900f37e0c9857b6f36e4d1c964e2b2495d0fdb533761221a63",
+  "classification": "town",
+  "occupation": "market-vendor",
+  "wareGroups": [
+    {
+      "itemId": "artifice:material:stone-grit",
+      "currencyRef": "adventure:coin",
+      "currencyLabel": "coins",
+      "catalogRevision": "civ:switchback-stone-market-stone-stall-west:wares-v1",
+      "valuationRevision": "adventure:ad5:switchback-stone-market-stone-stall-west-v1",
+      "stockPolicyRevision": "adventure:ad6:switchback-stone-market-stone-stall-west-workday-v1",
+      "stockCapacity": 8,
+      "stock": 0,
+      "items": 0,
+      "playerFunds": 1000,
+      "merchantFunds": 1000,
+      "baseUnits": 100,
+      "regionBps": 10000,
+      "rarityBps": 10000,
+      "conditionBps": 10000,
+      "merchantId": "r2:market-square:mountain:small:01/stall/stone-stall-west",
+      "placementVersion": "596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a",
+      "originalStall": {
+        "buildingId": "r2:market-square:mountain:small:01",
+        "name": "stone-stall-west"
+      }
+    },
+    {
+      "itemId": "artifice:material:stone-grit",
+      "currencyRef": "adventure:coin",
+      "currencyLabel": "coins",
+      "catalogRevision": "civ:switchback-stone-market-stone-stall-east:wares-v1",
+      "valuationRevision": "adventure:ad5:switchback-stone-market-stone-stall-east-v1",
+      "stockPolicyRevision": "adventure:ad6:switchback-stone-market-stone-stall-east-workday-v1",
+      "stockCapacity": 8,
+      "stock": 0,
+      "items": 0,
+      "playerFunds": 1000,
+      "merchantFunds": 1000,
+      "baseUnits": 100,
+      "regionBps": 10000,
+      "rarityBps": 10000,
+      "conditionBps": 10000,
+      "merchantId": "r2:market-square:mountain:small:01/stall/stone-stall-east",
+      "placementVersion": "596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a",
+      "originalStall": {
+        "buildingId": "r2:market-square:mountain:small:01",
+        "name": "stone-stall-east"
+      }
+    },
+    {
+      "itemId": "artifice:material:cliff-ore",
+      "currencyRef": "adventure:coin",
+      "currencyLabel": "coins",
+      "catalogRevision": "civ:switchback-stone-market-ore-stall-west:wares-v1",
+      "valuationRevision": "adventure:ad5:switchback-stone-market-ore-stall-west-v1",
+      "stockPolicyRevision": "adventure:ad6:switchback-stone-market-ore-stall-west-workday-v1",
+      "stockCapacity": 8,
+      "stock": 0,
+      "items": 0,
+      "playerFunds": 1000,
+      "merchantFunds": 1000,
+      "baseUnits": 100,
+      "regionBps": 10000,
+      "rarityBps": 10000,
+      "conditionBps": 10000,
+      "merchantId": "r2:market-square:mountain:small:01/stall/ore-stall-west",
+      "placementVersion": "596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a",
+      "originalStall": {
+        "buildingId": "r2:market-square:mountain:small:01",
+        "name": "ore-stall-west"
+      }
+    },
+    {
+      "itemId": "artifice:material:cliff-ore",
+      "currencyRef": "adventure:coin",
+      "currencyLabel": "coins",
+      "catalogRevision": "civ:switchback-stone-market-ore-stall-east:wares-v1",
+      "valuationRevision": "adventure:ad5:switchback-stone-market-ore-stall-east-v1",
+      "stockPolicyRevision": "adventure:ad6:switchback-stone-market-ore-stall-east-workday-v1",
+      "stockCapacity": 8,
+      "stock": 0,
+      "items": 0,
+      "playerFunds": 1000,
+      "merchantFunds": 1000,
+      "baseUnits": 100,
+      "regionBps": 10000,
+      "rarityBps": 10000,
+      "conditionBps": 10000,
+      "merchantId": "r2:market-square:mountain:small:01/stall/ore-stall-east",
+      "placementVersion": "596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a",
+      "originalStall": {
+        "buildingId": "r2:market-square:mountain:small:01",
+        "name": "ore-stall-east"
+      }
+    }
+  ],
+  "approvedQuotes": {
+    "buy": 120,
+    "sell": 80
+  },
+  "pairSha256": "be1a9a973af825c8ddfb9d9d05688552132b559e421d06558897ea7cc838126c",
+  "nativeSha256": "ffca789b02854f7279643dcddd9d76392dc31b614be8e5672e900fc9d0fab433",
+  "manifestSha256": "59ea7fe2d9771262a4b47b1895e24698bb7e9c9c6571c0112e5b14895202de4a",
+  "scope": {
+    "site": "civ:surface-v1:27070:0:-4",
+    "seed": 27070,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:market-square:mountain:small:01",
+    "sourceVersion": "596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a",
+    "origin": [
+      367,
+      9,
+      -2808
+    ],
+    "turns": 0
+  },
+  "cameraSha256": "2b798dc4d1b494402fcc69cbffb518a942a7a166782d54e499b407b1d997d3fc",
+  "setupSha256": "bc39c18898a6b7cbaeba4f2bf62dcd7e1b39cf48cefa2f39ea0dc3accbf61938",
+  "nativeSourceMode": "pristine"
+}

@@ -1,0 +1,2077 @@
+{
+  "visualOnly": true,
+  "roleReplay": false,
+  "tradeReplay": false,
+  "settingsSaveReplay": false,
+  "priorRoleReceiptSha256": "d2ae3a5e39db90f76c3ca36a578db019dca03ac75006cc34467730e3f4b332d5",
+  "neutral": {
+    "seat": [
+      379,
+      11,
+      -2796
+    ],
+    "distances": [
+      8.485281374238571,
+      9.433981132056603,
+      5.478651750202781,
+      7.905694150420949
+    ]
+  },
+  "scope": {
+    "site": "civ:surface-v1:27070:0:-4",
+    "seed": 27070,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:market-square:mountain:small:01",
+    "sourceVersion": "596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a",
+    "origin": [
+      367,
+      9,
+      -2808
+    ],
+    "turns": 0
+  },
+  "pairSha256": "be1a9a973af825c8ddfb9d9d05688552132b559e421d06558897ea7cc838126c",
+  "manifestSha256": "59ea7fe2d9771262a4b47b1895e24698bb7e9c9c6571c0112e5b14895202de4a",
+  "candidateOnly": true,
+  "installed": true,
+  "admitted": false,
+  "errors": [],
+  "steps": [
+    {
+      "message": "exact sealed native market and physical paved street recovered",
+      "seconds": 28.5576633
+    },
+    {
+      "message": "exact historical native fresh placement-only two actual broad views; no role replay, trade or Save",
+      "seconds": 32.3907789
+    }
+  ],
+  "trades": [],
+  "refills": [],
+  "nativeVerified": true,
+  "exactDispatch": {
+    "schema": "mythwrought.switchback-market-exact-dispatch.v1",
+    "canonicalId": "r2:market-square:mountain:small:01",
+    "sourceVersion": "596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a",
+    "contractSha256": "f3b7d75e5be3bd900f37e0c9857b6f36e4d1c964e2b2495d0fdb533761221a63",
+    "classification": "town",
+    "occupation": "market-vendor",
+    "wareGroups": [
+      {
+        "itemId": "artifice:material:stone-grit",
+        "currencyRef": "adventure:coin",
+        "currencyLabel": "coins",
+        "catalogRevision": "civ:switchback-stone-market-stone-stall-west:wares-v1",
+        "valuationRevision": "adventure:ad5:switchback-stone-market-stone-stall-west-v1",
+        "stockPolicyRevision": "adventure:ad6:switchback-stone-market-stone-stall-west-workday-v1",
+        "stockCapacity": 8,
+        "stock": 0,
+        "items": 0,
+        "playerFunds": 1000,
+        "merchantFunds": 1000,
+        "baseUnits": 100,
+        "regionBps": 10000,
+        "rarityBps": 10000,
+        "conditionBps": 10000,
+        "merchantId": "r2:market-square:mountain:small:01/stall/stone-stall-west",
+        "placementVersion": "596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a",
+        "originalStall": {
+          "buildingId": "r2:market-square:mountain:small:01",
+          "name": "stone-stall-west"
+        }
+      },
+      {
+        "itemId": "artifice:material:stone-grit",
+        "currencyRef": "adventure:coin",
+        "currencyLabel": "coins",
+        "catalogRevision": "civ:switchback-stone-market-stone-stall-east:wares-v1",
+        "valuationRevision": "adventure:ad5:switchback-stone-market-stone-stall-east-v1",
+        "stockPolicyRevision": "adventure:ad6:switchback-stone-market-stone-stall-east-workday-v1",
+        "stockCapacity": 8,
+        "stock": 0,
+        "items": 0,
+        "playerFunds": 1000,
+        "merchantFunds": 1000,
+        "baseUnits": 100,
+        "regionBps": 10000,
+        "rarityBps": 10000,
+        "conditionBps": 10000,
+        "merchantId": "r2:market-square:mountain:small:01/stall/stone-stall-east",
+        "placementVersion": "596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a",
+        "originalStall": {
+          "buildingId": "r2:market-square:mountain:small:01",
+          "name": "stone-stall-east"
+        }
+      },
+      {
+        "itemId": "artifice:material:cliff-ore",
+        "currencyRef": "adventure:coin",
+        "currencyLabel": "coins",
+        "catalogRevision": "civ:switchback-stone-market-ore-stall-west:wares-v1",
+        "valuationRevision": "adventure:ad5:switchback-stone-market-ore-stall-west-v1",
+        "stockPolicyRevision": "adventure:ad6:switchback-stone-market-ore-stall-west-workday-v1",
+        "stockCapacity": 8,
+        "stock": 0,
+        "items": 0,
+        "playerFunds": 1000,
+        "merchantFunds": 1000,
+        "baseUnits": 100,
+        "regionBps": 10000,
+        "rarityBps": 10000,
+        "conditionBps": 10000,
+        "merchantId": "r2:market-square:mountain:small:01/stall/ore-stall-west",
+        "placementVersion": "596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a",
+        "originalStall": {
+          "buildingId": "r2:market-square:mountain:small:01",
+          "name": "ore-stall-west"
+        }
+      },
+      {
+        "itemId": "artifice:material:cliff-ore",
+        "currencyRef": "adventure:coin",
+        "currencyLabel": "coins",
+        "catalogRevision": "civ:switchback-stone-market-ore-stall-east:wares-v1",
+        "valuationRevision": "adventure:ad5:switchback-stone-market-ore-stall-east-v1",
+        "stockPolicyRevision": "adventure:ad6:switchback-stone-market-ore-stall-east-workday-v1",
+        "stockCapacity": 8,
+        "stock": 0,
+        "items": 0,
+        "playerFunds": 1000,
+        "merchantFunds": 1000,
+        "baseUnits": 100,
+        "regionBps": 10000,
+        "rarityBps": 10000,
+        "conditionBps": 10000,
+        "merchantId": "r2:market-square:mountain:small:01/stall/ore-stall-east",
+        "placementVersion": "596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a",
+        "originalStall": {
+          "buildingId": "r2:market-square:mountain:small:01",
+          "name": "ore-stall-east"
+        }
+      }
+    ],
+    "approvedQuotes": {
+      "buy": 120,
+      "sell": 80
+    },
+    "pairSha256": "be1a9a973af825c8ddfb9d9d05688552132b559e421d06558897ea7cc838126c",
+    "nativeSha256": "ffca789b02854f7279643dcddd9d76392dc31b614be8e5672e900fc9d0fab433",
+    "manifestSha256": "59ea7fe2d9771262a4b47b1895e24698bb7e9c9c6571c0112e5b14895202de4a",
+    "scope": {
+      "site": "civ:surface-v1:27070:0:-4",
+      "seed": 27070,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "plot": {
+      "canonicalId": "r2:market-square:mountain:small:01",
+      "sourceVersion": "596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a",
+      "origin": [
+        367,
+        9,
+        -2808
+      ],
+      "turns": 0
+    },
+    "cameraSha256": "2b798dc4d1b494402fcc69cbffb518a942a7a166782d54e499b407b1d997d3fc",
+    "setupSha256": "bc39c18898a6b7cbaeba4f2bf62dcd7e1b39cf48cefa2f39ea0dc3accbf61938",
+    "nativeSourceMode": "pristine"
+  },
+  "currentOwner": {
+    "queueRevision": 1194,
+    "snapshotSha256": "8a5c70b9a689ce01be8ef2d48b4e13803abf4e01fb37c03d17d6a55b19d35635",
+    "archiveSha256": "e442b34945261832f5ee1aa42ee114d97ecbcc1bf65bbcdb47d48fa23c9ba6d9",
+    "geometrySha256": "39074e129d9656cf1516dda746ccd89eee5ca8538a6ac51cd7b40f16461d3e5d",
+    "state": "owner-overlap",
+    "advanced": false,
+    "conflicts": [
+      {
+        "owner": "r2:market-square:mountain:small:01",
+        "version": "596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a",
+        "origin": [
+          367,
+          9,
+          -2808
+        ],
+        "turns": 0,
+        "pairSha256": "be1a9a973af825c8ddfb9d9d05688552132b559e421d06558897ea7cc838126c",
+        "reason": "road-road",
+        "at": [
+          379,
+          8,
+          -2814
+        ]
+      },
+      {
+        "owner": "r2:market-square:mountain:small:01",
+        "version": "596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a",
+        "origin": [
+          367,
+          9,
+          -2808
+        ],
+        "turns": 0,
+        "pairSha256": "be1a9a973af825c8ddfb9d9d05688552132b559e421d06558897ea7cc838126c",
+        "reason": "plot-plot"
+      }
+    ],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  },
+  "browserDependency": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "activation": {
+    "ok": true,
+    "release": "20261227-private-switchback-market-1193",
+    "count": 2071,
+    "pins": {
+      "./": "d79bb22ae594ba861ee1049880fef07d2963fe6b1a321a80f958c20a97f656ff",
+      "./index.html": "d79bb22ae594ba861ee1049880fef07d2963fe6b1a321a80f958c20a97f656ff",
+      "./src/main.mjs": "bff8602e8ee333f0c571bb27cd466418da272aa1349c2c37ed4a34a5ddbcd897",
+      "./src/civilization/original-mountain-market-workday.mjs": "a129d86d97ee040904cbc2c1cb411fc1ec21e2ce21565566e26f365024fab561",
+      "./src/civilization/switchback-market-awning-support.mjs": "e1a24e082050d3c7fea385a60220923ac13128bae9abe6103ab91c689bff8af3"
+    }
+  },
+  "warmQualification": {
+    "active": true,
+    "naturalBirthAllowed": false,
+    "site": "civ:surface-v1:27070:0:-4",
+    "seed": 27070,
+    "generator": "mythwrought-world-ascension-v120",
+    "placementSha256": "abba3cf3dd51f4caaf9cebc9da8b3a70b3478c7649608a67eb3694ae9b1fc4d2",
+    "pavedStageSha256": "cc304207dc97442346a1b10f6fa738d82e23de668a1717b4bab64f5b61af44b7"
+  },
+  "held": {
+    "receipt": {
+      "placementSha256": "abba3cf3dd51f4caaf9cebc9da8b3a70b3478c7649608a67eb3694ae9b1fc4d2",
+      "pavedStageSha256": "cc304207dc97442346a1b10f6fa738d82e23de668a1717b4bab64f5b61af44b7",
+      "plots": [
+        {
+          "canonicalId": "r2:market-square:mountain:small:01",
+          "sourceVersion": "596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a",
+          "origin": [
+            367,
+            9,
+            -2808
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "physical": [
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          371,
+          11,
+          -2801
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 2,
+        "anchor": [
+          371,
+          11,
+          -2801
+        ]
+      },
+      {
+        "at": [
+          370,
+          11,
+          -2802
+        ],
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 2,
+        "anchor": [
+          370,
+          11,
+          -2802
+        ]
+      },
+      {
+        "at": [
+          372,
+          11,
+          -2802
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          370,
+          11,
+          -2801
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 1,
+        "anchor": [
+          370,
+          11,
+          -2801
+        ]
+      },
+      {
+        "at": [
+          372,
+          11,
+          -2801
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 3,
+        "anchor": [
+          372,
+          11,
+          -2801
+        ]
+      },
+      {
+        "at": [
+          387,
+          11,
+          -2800
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 2,
+        "anchor": [
+          387,
+          11,
+          -2800
+        ]
+      },
+      {
+        "at": [
+          386,
+          11,
+          -2801
+        ],
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 2,
+        "anchor": [
+          386,
+          11,
+          -2801
+        ]
+      },
+      {
+        "at": [
+          388,
+          11,
+          -2801
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          386,
+          11,
+          -2800
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 1,
+        "anchor": [
+          386,
+          11,
+          -2800
+        ]
+      },
+      {
+        "at": [
+          388,
+          11,
+          -2800
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 3,
+        "anchor": [
+          388,
+          11,
+          -2800
+        ]
+      },
+      {
+        "at": [
+          372,
+          11,
+          -2792
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 2,
+        "anchor": [
+          372,
+          11,
+          -2792
+        ]
+      },
+      {
+        "at": [
+          371,
+          11,
+          -2793
+        ],
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 2,
+        "anchor": [
+          371,
+          11,
+          -2793
+        ]
+      },
+      {
+        "at": [
+          373,
+          11,
+          -2793
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          371,
+          11,
+          -2792
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 1,
+        "anchor": [
+          371,
+          11,
+          -2792
+        ]
+      },
+      {
+        "at": [
+          373,
+          11,
+          -2792
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 3,
+        "anchor": [
+          373,
+          11,
+          -2792
+        ]
+      },
+      {
+        "at": [
+          386,
+          11,
+          -2791
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 2,
+        "anchor": [
+          386,
+          11,
+          -2791
+        ]
+      },
+      {
+        "at": [
+          385,
+          11,
+          -2792
+        ],
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 2,
+        "anchor": [
+          385,
+          11,
+          -2792
+        ]
+      },
+      {
+        "at": [
+          387,
+          11,
+          -2792
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          385,
+          11,
+          -2791
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 1,
+        "anchor": [
+          385,
+          11,
+          -2791
+        ]
+      },
+      {
+        "at": [
+          387,
+          11,
+          -2791
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 3,
+        "anchor": [
+          387,
+          11,
+          -2791
+        ]
+      }
+    ],
+    "owners": {
+      "base": "4b2cadc470de720007479595df5c5047aa83fb63cb79955cb6b063faaac18945",
+      "profile": "af0d87b37c458c298a21b5de44c94ed3acb662045179c907ae25b81464ecd3b3",
+      "pack2": "a859882256aadf4bb6b17df08472f2056471cec5a90a490c8364872b1c3ae24c",
+      "manual14": "8131b77fc3ff960071a67bdef2d4952230d3047e53f2c360291542a5e483b6a1",
+      "pack5": "7940d7e9284abbde1776846e94aa427c0667c0c58c0b44330a24ba9a83320ea0",
+      "pack3": "3891873405ca1541b6b718006b26133ab9645bb9a7f8ded1b9c6f8a616e3a566"
+    }
+  },
+  "visualUnion": {
+    "aspect": 1.298474945533769,
+    "owners": [
+      "22,-174",
+      "22,-175",
+      "22,-176",
+      "23,-174",
+      "23,-175",
+      "23,-176",
+      "24,-174",
+      "24,-175",
+      "24,-176"
+    ],
+    "covered": [
+      "22,-174",
+      "22,-175",
+      "22,-176",
+      "23,-174",
+      "23,-175",
+      "23,-176",
+      "24,-174",
+      "24,-175",
+      "24,-176"
+    ],
+    "uncovered": [],
+    "captured": [
+      {
+        "label": "complementary@394,9,-2781",
+        "seat": [
+          394,
+          9,
+          -2781
+        ],
+        "target": [
+          379.5,
+          12.5,
+          -2795.5
+        ],
+        "sight": {
+          "hits": 35,
+          "blocked": 0,
+          "misses": 0,
+          "bins": 35,
+          "ratio": 1,
+          "occupancy": 0.41697294853375966,
+          "bounds": [
+            -0.855447025103972,
+            0.8554470251039723,
+            -0.48073920219866145,
+            0.49412642079670815
+          ],
+          "behind": 0
+        },
+        "priorFrame": 23,
+        "samples": [
+          {
+            "frame": 84,
+            "camera": {
+              "eye": [
+                394.5,
+                10.551535642000001,
+                -2780.5
+              ],
+              "forward": [
+                -0.7041427007432929,
+                0.09146646368961103,
+                -0.7041427007432928
+              ],
+              "right": [
+                0.7071067811865475,
+                0,
+                -0.7071067811865476
+              ],
+              "up": [
+                0.06467655672607708,
+                0.9958081572371844,
+                0.06467655672607708
+              ],
+              "aspect": 1.298474945533769,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 394.5,
+              "z": -2780.5,
+              "feet": 9.001535642,
+              "onGround": true,
+              "creative": false
+            },
+            "yaw": -2.356194490192345,
+            "pitch": 0.09159448271421622,
+            "wanted": [
+              "24,-174",
+              "24,-175",
+              "23,-174",
+              "25,-174",
+              "24,-173",
+              "23,-175",
+              "25,-175",
+              "23,-173",
+              "25,-173",
+              "24,-176",
+              "22,-174",
+              "26,-174",
+              "24,-172",
+              "23,-176",
+              "25,-176",
+              "22,-175",
+              "26,-175",
+              "22,-173",
+              "26,-173",
+              "23,-172",
+              "25,-172",
+              "22,-176",
+              "26,-176",
+              "22,-172",
+              "26,-172"
+            ],
+            "resident": [
+              "24,-174",
+              "24,-175",
+              "23,-174",
+              "25,-174",
+              "24,-173",
+              "23,-175",
+              "25,-175",
+              "23,-173",
+              "25,-173",
+              "24,-176",
+              "22,-174",
+              "26,-174",
+              "24,-172",
+              "23,-176",
+              "25,-176",
+              "22,-175",
+              "26,-175",
+              "22,-173",
+              "26,-173",
+              "23,-172",
+              "25,-172",
+              "22,-176"
+            ],
+            "pending": [
+              "26,-176",
+              "22,-172",
+              "26,-172"
+            ],
+            "drawn": [
+              "24,-174",
+              "24,-175",
+              "23,-174",
+              "25,-174",
+              "23,-175",
+              "25,-175",
+              "24,-176",
+              "22,-174",
+              "23,-176",
+              "25,-176",
+              "22,-175",
+              "22,-176"
+            ],
+            "pack5Drawn": [
+              "385,11,-2792/pack5:087/2/stepped-market-tray",
+              "385,11,-2791/pack5:086/1/ledger-service",
+              "386,11,-2791/pack5:086/2/ledger-service",
+              "387,11,-2791/pack5:086/3/ledger-service",
+              "386,11,-2801/pack5:087/2/stepped-market-tray",
+              "386,11,-2800/pack5:086/1/ledger-service",
+              "387,11,-2800/pack5:086/2/ledger-service",
+              "388,11,-2800/pack5:086/3/ledger-service",
+              "372,11,-2792/pack5:086/2/ledger-service",
+              "373,11,-2792/pack5:086/3/ledger-service",
+              "371,11,-2793/pack5:087/2/stepped-market-tray",
+              "371,11,-2792/pack5:086/1/ledger-service",
+              "372,11,-2801/pack5:086/3/ledger-service",
+              "370,11,-2802/pack5:087/2/stepped-market-tray",
+              "370,11,-2801/pack5:086/1/ledger-service",
+              "371,11,-2801/pack5:086/2/ledger-service"
+            ],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          },
+          {
+            "frame": 85,
+            "camera": {
+              "eye": [
+                394.5,
+                10.551535642000001,
+                -2780.5
+              ],
+              "forward": [
+                -0.7041427007432929,
+                0.09146646368961103,
+                -0.7041427007432928
+              ],
+              "right": [
+                0.7071067811865475,
+                0,
+                -0.7071067811865476
+              ],
+              "up": [
+                0.06467655672607708,
+                0.9958081572371844,
+                0.06467655672607708
+              ],
+              "aspect": 1.298474945533769,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 394.5,
+              "z": -2780.5,
+              "feet": 9.001535642,
+              "onGround": true,
+              "creative": false
+            },
+            "yaw": -2.356194490192345,
+            "pitch": 0.09159448271421622,
+            "wanted": [
+              "24,-174",
+              "24,-175",
+              "23,-174",
+              "25,-174",
+              "24,-173",
+              "23,-175",
+              "25,-175",
+              "23,-173",
+              "25,-173",
+              "24,-176",
+              "22,-174",
+              "26,-174",
+              "24,-172",
+              "23,-176",
+              "25,-176",
+              "22,-175",
+              "26,-175",
+              "22,-173",
+              "26,-173",
+              "23,-172",
+              "25,-172",
+              "22,-176",
+              "26,-176",
+              "22,-172",
+              "26,-172"
+            ],
+            "resident": [
+              "24,-174",
+              "24,-175",
+              "23,-174",
+              "25,-174",
+              "24,-173",
+              "23,-175",
+              "25,-175",
+              "23,-173",
+              "25,-173",
+              "24,-176",
+              "22,-174",
+              "26,-174",
+              "24,-172",
+              "23,-176",
+              "25,-176",
+              "22,-175",
+              "26,-175",
+              "22,-173",
+              "26,-173",
+              "23,-172",
+              "25,-172",
+              "22,-176"
+            ],
+            "pending": [
+              "26,-176",
+              "22,-172",
+              "26,-172"
+            ],
+            "drawn": [
+              "24,-174",
+              "24,-175",
+              "23,-174",
+              "25,-174",
+              "23,-175",
+              "25,-175",
+              "24,-176",
+              "22,-174",
+              "23,-176",
+              "25,-176",
+              "22,-175",
+              "22,-176"
+            ],
+            "pack5Drawn": [
+              "385,11,-2792/pack5:087/2/stepped-market-tray",
+              "385,11,-2791/pack5:086/1/ledger-service",
+              "386,11,-2791/pack5:086/2/ledger-service",
+              "387,11,-2791/pack5:086/3/ledger-service",
+              "386,11,-2801/pack5:087/2/stepped-market-tray",
+              "386,11,-2800/pack5:086/1/ledger-service",
+              "387,11,-2800/pack5:086/2/ledger-service",
+              "388,11,-2800/pack5:086/3/ledger-service",
+              "372,11,-2792/pack5:086/2/ledger-service",
+              "373,11,-2792/pack5:086/3/ledger-service",
+              "371,11,-2793/pack5:087/2/stepped-market-tray",
+              "371,11,-2792/pack5:086/1/ledger-service",
+              "372,11,-2801/pack5:086/3/ledger-service",
+              "370,11,-2802/pack5:087/2/stepped-market-tray",
+              "370,11,-2801/pack5:086/1/ledger-service",
+              "371,11,-2801/pack5:086/2/ledger-service"
+            ],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          },
+          {
+            "frame": 86,
+            "camera": {
+              "eye": [
+                394.5,
+                10.551535642000001,
+                -2780.5
+              ],
+              "forward": [
+                -0.7041427007432929,
+                0.09146646368961103,
+                -0.7041427007432928
+              ],
+              "right": [
+                0.7071067811865475,
+                0,
+                -0.7071067811865476
+              ],
+              "up": [
+                0.06467655672607708,
+                0.9958081572371844,
+                0.06467655672607708
+              ],
+              "aspect": 1.298474945533769,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 394.5,
+              "z": -2780.5,
+              "feet": 9.001535642,
+              "onGround": true,
+              "creative": false
+            },
+            "yaw": -2.356194490192345,
+            "pitch": 0.09159448271421622,
+            "wanted": [
+              "24,-174",
+              "24,-175",
+              "23,-174",
+              "25,-174",
+              "24,-173",
+              "23,-175",
+              "25,-175",
+              "23,-173",
+              "25,-173",
+              "24,-176",
+              "22,-174",
+              "26,-174",
+              "24,-172",
+              "23,-176",
+              "25,-176",
+              "22,-175",
+              "26,-175",
+              "22,-173",
+              "26,-173",
+              "23,-172",
+              "25,-172",
+              "22,-176",
+              "26,-176",
+              "22,-172",
+              "26,-172"
+            ],
+            "resident": [
+              "24,-174",
+              "24,-175",
+              "23,-174",
+              "25,-174",
+              "24,-173",
+              "23,-175",
+              "25,-175",
+              "23,-173",
+              "25,-173",
+              "24,-176",
+              "22,-174",
+              "26,-174",
+              "24,-172",
+              "23,-176",
+              "25,-176",
+              "22,-175",
+              "26,-175",
+              "22,-173",
+              "26,-173",
+              "23,-172",
+              "25,-172",
+              "22,-176"
+            ],
+            "pending": [
+              "26,-176",
+              "22,-172",
+              "26,-172"
+            ],
+            "drawn": [
+              "24,-174",
+              "24,-175",
+              "23,-174",
+              "25,-174",
+              "23,-175",
+              "25,-175",
+              "24,-176",
+              "22,-174",
+              "23,-176",
+              "25,-176",
+              "22,-175",
+              "22,-176"
+            ],
+            "pack5Drawn": [
+              "385,11,-2792/pack5:087/2/stepped-market-tray",
+              "385,11,-2791/pack5:086/1/ledger-service",
+              "386,11,-2791/pack5:086/2/ledger-service",
+              "387,11,-2791/pack5:086/3/ledger-service",
+              "386,11,-2801/pack5:087/2/stepped-market-tray",
+              "386,11,-2800/pack5:086/1/ledger-service",
+              "387,11,-2800/pack5:086/2/ledger-service",
+              "388,11,-2800/pack5:086/3/ledger-service",
+              "372,11,-2792/pack5:086/2/ledger-service",
+              "373,11,-2792/pack5:086/3/ledger-service",
+              "371,11,-2793/pack5:087/2/stepped-market-tray",
+              "371,11,-2792/pack5:086/1/ledger-service",
+              "372,11,-2801/pack5:086/3/ledger-service",
+              "370,11,-2802/pack5:087/2/stepped-market-tray",
+              "370,11,-2801/pack5:086/1/ledger-service",
+              "371,11,-2801/pack5:086/2/ledger-service"
+            ],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          }
+        ],
+        "actualCompositionEnvelopes": [
+          {
+            "bounds": [
+              -0.8930502691992089,
+              0.8930502691992092,
+              -0.7611140347024002,
+              0.6007384600677922
+            ],
+            "behind": 0,
+            "corners": 12880
+          },
+          {
+            "bounds": [
+              -0.8930502691992089,
+              0.8930502691992092,
+              -0.7611140347024002,
+              0.6007384600677922
+            ],
+            "behind": 0,
+            "corners": 12880
+          },
+          {
+            "bounds": [
+              -0.8930502691992089,
+              0.8930502691992092,
+              -0.7611140347024002,
+              0.6007384600677922
+            ],
+            "behind": 0,
+            "corners": 12880
+          }
+        ],
+        "actualCenterBounds": [
+          {
+            "bounds": [
+              -0.8554636871878272,
+              0.8554636871878274,
+              -0.4784501402533898,
+              0.4945302624323278
+            ],
+            "behind": 0
+          },
+          {
+            "bounds": [
+              -0.8554636871878272,
+              0.8554636871878274,
+              -0.4784501402533898,
+              0.4945302624323278
+            ],
+            "behind": 0
+          },
+          {
+            "bounds": [
+              -0.8554636871878272,
+              0.8554636871878274,
+              -0.4784501402533898,
+              0.4945302624323278
+            ],
+            "behind": 0
+          }
+        ],
+        "imageName": "source-exterior-0.png",
+        "witness": {
+          "ready": true,
+          "reason": "capture-for-review",
+          "expected": [
+            "22,-174",
+            "22,-175",
+            "22,-176",
+            "23,-174",
+            "23,-175",
+            "23,-176",
+            "24,-174",
+            "24,-175",
+            "24,-176"
+          ],
+          "offscreen": [],
+          "ineligible": [],
+          "missing": [],
+          "pending": [],
+          "notDrawn": [],
+          "aimError": {
+            "yaw": 0,
+            "pitch": 0
+          },
+          "legal": true,
+          "aimed": true,
+          "fresh": true,
+          "healthy": true,
+          "frame": 86,
+          "pose": {
+            "x": 394.5,
+            "z": -2780.5,
+            "feet": 9.001535642,
+            "onGround": true,
+            "creative": false
+          },
+          "camera": {
+            "eye": [
+              394.5,
+              10.551535642000001,
+              -2780.5
+            ],
+            "forward": [
+              -0.7041427007432929,
+              0.09146646368961103,
+              -0.7041427007432928
+            ],
+            "right": [
+              0.7071067811865475,
+              0,
+              -0.7071067811865476
+            ],
+            "up": [
+              0.06467655672607708,
+              0.9958081572371844,
+              0.06467655672607708
+            ],
+            "aspect": 1.298474945533769,
+            "tan": 0.7265425280053609
+          },
+          "drawn": [
+            "24,-174",
+            "24,-175",
+            "23,-174",
+            "25,-174",
+            "23,-175",
+            "25,-175",
+            "24,-176",
+            "22,-174",
+            "23,-176",
+            "25,-176",
+            "22,-175",
+            "22,-176"
+          ]
+        },
+        "imageSha256": "61a4c8f75908a90659e0fa55f8bcc0d26bd070e85594d20c4d81fb8dcd1cebe1"
+      },
+      {
+        "label": "complementary@362,8,-2809",
+        "seat": [
+          362,
+          8,
+          -2809
+        ],
+        "target": [
+          379.5,
+          12.5,
+          -2795.5
+        ],
+        "sight": {
+          "hits": 28,
+          "blocked": 0,
+          "misses": 0,
+          "bins": 28,
+          "ratio": 1,
+          "occupancy": 0.3842050697579313,
+          "bounds": [
+            -0.7614979098234803,
+            0.9398766057869488,
+            -0.20749114802778013,
+            0.6957904427866537
+          ],
+          "behind": 0
+        },
+        "priorFrame": 107,
+        "samples": [
+          {
+            "frame": 116,
+            "camera": {
+              "eye": [
+                362.5,
+                9.551535642000001,
+                -2808.5
+              ],
+              "forward": [
+                0.7869245098932024,
+                0.13648346293274852,
+                0.6017658016830372
+              ],
+              "right": [
+                -0.6074501075707971,
+                0,
+                0.7943578329771962
+              ],
+              "up": [
+                -0.1084167078524816,
+                0.9906423493601942,
+                -0.08290689424013298
+              ],
+              "aspect": 1.298474945533769,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 362.5,
+              "z": -2808.5,
+              "feet": 8.001535642,
+              "onGround": true,
+              "creative": false
+            },
+            "yaw": 0.9179496956941223,
+            "pitch": 0.1369107843727713,
+            "wanted": [
+              "22,-176",
+              "22,-177",
+              "21,-176",
+              "23,-176",
+              "22,-175",
+              "21,-177",
+              "23,-177",
+              "21,-175",
+              "23,-175",
+              "22,-178",
+              "20,-176",
+              "24,-176",
+              "22,-174",
+              "21,-178",
+              "23,-178",
+              "20,-177",
+              "24,-177",
+              "20,-175",
+              "24,-175",
+              "21,-174",
+              "23,-174",
+              "20,-178",
+              "24,-178",
+              "20,-174",
+              "24,-174"
+            ],
+            "resident": [
+              "24,-174",
+              "24,-175",
+              "23,-174",
+              "23,-175",
+              "24,-176",
+              "22,-174",
+              "23,-176",
+              "22,-175",
+              "22,-176",
+              "22,-177",
+              "21,-176",
+              "21,-177",
+              "23,-177",
+              "21,-175",
+              "22,-178",
+              "20,-176"
+            ],
+            "pending": [
+              "21,-178",
+              "23,-178",
+              "20,-177",
+              "24,-177",
+              "20,-175",
+              "21,-174",
+              "20,-178",
+              "24,-178",
+              "20,-174"
+            ],
+            "drawn": [
+              "24,-174",
+              "24,-175",
+              "23,-174",
+              "23,-175",
+              "24,-176",
+              "22,-174",
+              "23,-176",
+              "22,-175",
+              "22,-176",
+              "23,-177"
+            ],
+            "pack5Drawn": [
+              "370,11,-2802/pack5:087/2/stepped-market-tray",
+              "370,11,-2801/pack5:086/1/ledger-service",
+              "371,11,-2801/pack5:086/2/ledger-service",
+              "372,11,-2801/pack5:086/3/ledger-service",
+              "371,11,-2793/pack5:087/2/stepped-market-tray",
+              "371,11,-2792/pack5:086/1/ledger-service",
+              "372,11,-2792/pack5:086/2/ledger-service",
+              "373,11,-2792/pack5:086/3/ledger-service",
+              "386,11,-2801/pack5:087/2/stepped-market-tray",
+              "386,11,-2800/pack5:086/1/ledger-service",
+              "387,11,-2800/pack5:086/2/ledger-service",
+              "388,11,-2800/pack5:086/3/ledger-service",
+              "385,11,-2792/pack5:087/2/stepped-market-tray",
+              "385,11,-2791/pack5:086/1/ledger-service",
+              "386,11,-2791/pack5:086/2/ledger-service",
+              "387,11,-2791/pack5:086/3/ledger-service"
+            ],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          },
+          {
+            "frame": 117,
+            "camera": {
+              "eye": [
+                362.5,
+                9.551535642000001,
+                -2808.5
+              ],
+              "forward": [
+                0.7869245098932024,
+                0.13648346293274852,
+                0.6017658016830372
+              ],
+              "right": [
+                -0.6074501075707971,
+                0,
+                0.7943578329771962
+              ],
+              "up": [
+                -0.1084167078524816,
+                0.9906423493601942,
+                -0.08290689424013298
+              ],
+              "aspect": 1.298474945533769,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 362.5,
+              "z": -2808.5,
+              "feet": 8.001535642,
+              "onGround": true,
+              "creative": false
+            },
+            "yaw": 0.9179496956941223,
+            "pitch": 0.1369107843727713,
+            "wanted": [
+              "22,-176",
+              "22,-177",
+              "21,-176",
+              "23,-176",
+              "22,-175",
+              "21,-177",
+              "23,-177",
+              "21,-175",
+              "23,-175",
+              "22,-178",
+              "20,-176",
+              "24,-176",
+              "22,-174",
+              "21,-178",
+              "23,-178",
+              "20,-177",
+              "24,-177",
+              "20,-175",
+              "24,-175",
+              "21,-174",
+              "23,-174",
+              "20,-178",
+              "24,-178",
+              "20,-174",
+              "24,-174"
+            ],
+            "resident": [
+              "24,-174",
+              "24,-175",
+              "23,-174",
+              "23,-175",
+              "24,-176",
+              "22,-174",
+              "23,-176",
+              "22,-175",
+              "22,-176",
+              "22,-177",
+              "21,-176",
+              "21,-177",
+              "23,-177",
+              "21,-175",
+              "22,-178",
+              "20,-176"
+            ],
+            "pending": [
+              "21,-178",
+              "23,-178",
+              "20,-177",
+              "24,-177",
+              "20,-175",
+              "21,-174",
+              "20,-178",
+              "24,-178",
+              "20,-174"
+            ],
+            "drawn": [
+              "24,-174",
+              "24,-175",
+              "23,-174",
+              "23,-175",
+              "24,-176",
+              "22,-174",
+              "23,-176",
+              "22,-175",
+              "22,-176",
+              "23,-177"
+            ],
+            "pack5Drawn": [
+              "370,11,-2802/pack5:087/2/stepped-market-tray",
+              "370,11,-2801/pack5:086/1/ledger-service",
+              "371,11,-2801/pack5:086/2/ledger-service",
+              "372,11,-2801/pack5:086/3/ledger-service",
+              "371,11,-2793/pack5:087/2/stepped-market-tray",
+              "371,11,-2792/pack5:086/1/ledger-service",
+              "372,11,-2792/pack5:086/2/ledger-service",
+              "373,11,-2792/pack5:086/3/ledger-service",
+              "386,11,-2801/pack5:087/2/stepped-market-tray",
+              "386,11,-2800/pack5:086/1/ledger-service",
+              "387,11,-2800/pack5:086/2/ledger-service",
+              "388,11,-2800/pack5:086/3/ledger-service",
+              "385,11,-2792/pack5:087/2/stepped-market-tray",
+              "385,11,-2791/pack5:086/1/ledger-service",
+              "386,11,-2791/pack5:086/2/ledger-service",
+              "387,11,-2791/pack5:086/3/ledger-service"
+            ],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          },
+          {
+            "frame": 118,
+            "camera": {
+              "eye": [
+                362.5,
+                9.551535642000001,
+                -2808.5
+              ],
+              "forward": [
+                0.7869245098932024,
+                0.13648346293274852,
+                0.6017658016830372
+              ],
+              "right": [
+                -0.6074501075707971,
+                0,
+                0.7943578329771962
+              ],
+              "up": [
+                -0.1084167078524816,
+                0.9906423493601942,
+                -0.08290689424013298
+              ],
+              "aspect": 1.298474945533769,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 362.5,
+              "z": -2808.5,
+              "feet": 8.001535642,
+              "onGround": true,
+              "creative": false
+            },
+            "yaw": 0.9179496956941223,
+            "pitch": 0.1369107843727713,
+            "wanted": [
+              "22,-176",
+              "22,-177",
+              "21,-176",
+              "23,-176",
+              "22,-175",
+              "21,-177",
+              "23,-177",
+              "21,-175",
+              "23,-175",
+              "22,-178",
+              "20,-176",
+              "24,-176",
+              "22,-174",
+              "21,-178",
+              "23,-178",
+              "20,-177",
+              "24,-177",
+              "20,-175",
+              "24,-175",
+              "21,-174",
+              "23,-174",
+              "20,-178",
+              "24,-178",
+              "20,-174",
+              "24,-174"
+            ],
+            "resident": [
+              "24,-174",
+              "24,-175",
+              "23,-174",
+              "23,-175",
+              "24,-176",
+              "22,-174",
+              "23,-176",
+              "22,-175",
+              "22,-176",
+              "22,-177",
+              "21,-176",
+              "21,-177",
+              "23,-177",
+              "21,-175",
+              "22,-178",
+              "20,-176"
+            ],
+            "pending": [
+              "21,-178",
+              "23,-178",
+              "20,-177",
+              "24,-177",
+              "20,-175",
+              "21,-174",
+              "20,-178",
+              "24,-178",
+              "20,-174"
+            ],
+            "drawn": [
+              "24,-174",
+              "24,-175",
+              "23,-174",
+              "23,-175",
+              "24,-176",
+              "22,-174",
+              "23,-176",
+              "22,-175",
+              "22,-176",
+              "23,-177"
+            ],
+            "pack5Drawn": [
+              "370,11,-2802/pack5:087/2/stepped-market-tray",
+              "370,11,-2801/pack5:086/1/ledger-service",
+              "371,11,-2801/pack5:086/2/ledger-service",
+              "372,11,-2801/pack5:086/3/ledger-service",
+              "371,11,-2793/pack5:087/2/stepped-market-tray",
+              "371,11,-2792/pack5:086/1/ledger-service",
+              "372,11,-2792/pack5:086/2/ledger-service",
+              "373,11,-2792/pack5:086/3/ledger-service",
+              "386,11,-2801/pack5:087/2/stepped-market-tray",
+              "386,11,-2800/pack5:086/1/ledger-service",
+              "387,11,-2800/pack5:086/2/ledger-service",
+              "388,11,-2800/pack5:086/3/ledger-service",
+              "385,11,-2792/pack5:087/2/stepped-market-tray",
+              "385,11,-2791/pack5:086/1/ledger-service",
+              "386,11,-2791/pack5:086/2/ledger-service",
+              "387,11,-2791/pack5:086/3/ledger-service"
+            ],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          }
+        ],
+        "actualCompositionEnvelopes": [
+          {
+            "bounds": [
+              -0.7924073980220785,
+              0.9874020963094797,
+              -0.39306337664529906,
+              0.8398243616342898
+            ],
+            "behind": 0,
+            "corners": 12880
+          },
+          {
+            "bounds": [
+              -0.7924073980220785,
+              0.9874020963094797,
+              -0.39306337664529906,
+              0.8398243616342898
+            ],
+            "behind": 0,
+            "corners": 12880
+          },
+          {
+            "bounds": [
+              -0.7924073980220785,
+              0.9874020963094797,
+              -0.39306337664529906,
+              0.8398243616342898
+            ],
+            "behind": 0,
+            "corners": 12880
+          }
+        ],
+        "actualCenterBounds": [
+          {
+            "bounds": [
+              -0.7615017692182392,
+              0.9398707282116096,
+              -0.20543644292984853,
+              0.6962708046333325
+            ],
+            "behind": 0
+          },
+          {
+            "bounds": [
+              -0.7615017692182392,
+              0.9398707282116096,
+              -0.20543644292984853,
+              0.6962708046333325
+            ],
+            "behind": 0
+          },
+          {
+            "bounds": [
+              -0.7615017692182392,
+              0.9398707282116096,
+              -0.20543644292984853,
+              0.6962708046333325
+            ],
+            "behind": 0
+          }
+        ],
+        "imageName": "source-exterior-1.png",
+        "witness": {
+          "ready": true,
+          "reason": "capture-for-review",
+          "expected": [
+            "22,-174",
+            "22,-175",
+            "22,-176",
+            "23,-174",
+            "23,-175",
+            "23,-176",
+            "24,-174",
+            "24,-175",
+            "24,-176"
+          ],
+          "offscreen": [],
+          "ineligible": [],
+          "missing": [],
+          "pending": [],
+          "notDrawn": [],
+          "aimError": {
+            "yaw": 0,
+            "pitch": 0
+          },
+          "legal": true,
+          "aimed": true,
+          "fresh": true,
+          "healthy": true,
+          "frame": 118,
+          "pose": {
+            "x": 362.5,
+            "z": -2808.5,
+            "feet": 8.001535642,
+            "onGround": true,
+            "creative": false
+          },
+          "camera": {
+            "eye": [
+              362.5,
+              9.551535642000001,
+              -2808.5
+            ],
+            "forward": [
+              0.7869245098932024,
+              0.13648346293274852,
+              0.6017658016830372
+            ],
+            "right": [
+              -0.6074501075707971,
+              0,
+              0.7943578329771962
+            ],
+            "up": [
+              -0.1084167078524816,
+              0.9906423493601942,
+              -0.08290689424013298
+            ],
+            "aspect": 1.298474945533769,
+            "tan": 0.7265425280053609
+          },
+          "drawn": [
+            "24,-174",
+            "24,-175",
+            "23,-174",
+            "23,-175",
+            "24,-176",
+            "22,-174",
+            "23,-176",
+            "22,-175",
+            "22,-176",
+            "23,-177"
+          ]
+        },
+        "imageSha256": "cd8207fc52b74c0c2cf349514d8776e7dc5a14e7c40be93758c8d15e8d3fea53"
+      }
+    ]
+  },
+  "actualCanvas": {
+    "width": 596,
+    "height": 459
+  },
+  "afterVisual": {
+    "receipt": {
+      "placementSha256": "abba3cf3dd51f4caaf9cebc9da8b3a70b3478c7649608a67eb3694ae9b1fc4d2",
+      "pavedStageSha256": "cc304207dc97442346a1b10f6fa738d82e23de668a1717b4bab64f5b61af44b7",
+      "plots": [
+        {
+          "canonicalId": "r2:market-square:mountain:small:01",
+          "sourceVersion": "596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a",
+          "origin": [
+            367,
+            9,
+            -2808
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "physical": [
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          371,
+          11,
+          -2801
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 2,
+        "anchor": [
+          371,
+          11,
+          -2801
+        ]
+      },
+      {
+        "at": [
+          370,
+          11,
+          -2802
+        ],
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 2,
+        "anchor": [
+          370,
+          11,
+          -2802
+        ]
+      },
+      {
+        "at": [
+          372,
+          11,
+          -2802
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          370,
+          11,
+          -2801
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 1,
+        "anchor": [
+          370,
+          11,
+          -2801
+        ]
+      },
+      {
+        "at": [
+          372,
+          11,
+          -2801
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 3,
+        "anchor": [
+          372,
+          11,
+          -2801
+        ]
+      },
+      {
+        "at": [
+          387,
+          11,
+          -2800
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 2,
+        "anchor": [
+          387,
+          11,
+          -2800
+        ]
+      },
+      {
+        "at": [
+          386,
+          11,
+          -2801
+        ],
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 2,
+        "anchor": [
+          386,
+          11,
+          -2801
+        ]
+      },
+      {
+        "at": [
+          388,
+          11,
+          -2801
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          386,
+          11,
+          -2800
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 1,
+        "anchor": [
+          386,
+          11,
+          -2800
+        ]
+      },
+      {
+        "at": [
+          388,
+          11,
+          -2800
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 3,
+        "anchor": [
+          388,
+          11,
+          -2800
+        ]
+      },
+      {
+        "at": [
+          372,
+          11,
+          -2792
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 2,
+        "anchor": [
+          372,
+          11,
+          -2792
+        ]
+      },
+      {
+        "at": [
+          371,
+          11,
+          -2793
+        ],
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 2,
+        "anchor": [
+          371,
+          11,
+          -2793
+        ]
+      },
+      {
+        "at": [
+          373,
+          11,
+          -2793
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          371,
+          11,
+          -2792
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 1,
+        "anchor": [
+          371,
+          11,
+          -2792
+        ]
+      },
+      {
+        "at": [
+          373,
+          11,
+          -2792
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 3,
+        "anchor": [
+          373,
+          11,
+          -2792
+        ]
+      },
+      {
+        "at": [
+          386,
+          11,
+          -2791
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 2,
+        "anchor": [
+          386,
+          11,
+          -2791
+        ]
+      },
+      {
+        "at": [
+          385,
+          11,
+          -2792
+        ],
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 2,
+        "anchor": [
+          385,
+          11,
+          -2792
+        ]
+      },
+      {
+        "at": [
+          387,
+          11,
+          -2792
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          385,
+          11,
+          -2791
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 1,
+        "anchor": [
+          385,
+          11,
+          -2791
+        ]
+      },
+      {
+        "at": [
+          387,
+          11,
+          -2791
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 3,
+        "anchor": [
+          387,
+          11,
+          -2791
+        ]
+      }
+    ],
+    "owners": {
+      "base": "4b2cadc470de720007479595df5c5047aa83fb63cb79955cb6b063faaac18945",
+      "profile": "af0d87b37c458c298a21b5de44c94ed3acb662045179c907ae25b81464ecd3b3",
+      "pack2": "a859882256aadf4bb6b17df08472f2056471cec5a90a490c8364872b1c3ae24c",
+      "manual14": "8131b77fc3ff960071a67bdef2d4952230d3047e53f2c360291542a5e483b6a1",
+      "pack5": "7940d7e9284abbde1776846e94aa427c0667c0c58c0b44330a24ba9a83320ea0",
+      "pack3": "3891873405ca1541b6b718006b26133ab9645bb9a7f8ded1b9c6f8a616e3a566"
+    }
+  },
+  "verified": true,
+  "originClosed": "ECONNREFUSED",
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:57089",
+    "profileAbsentMs": 1798360043614,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "8bd10620329989962117dcb459a355b230b105ddbdbad72e6a08341c424321c8",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798360044068,
+        "requests": [
+          {
+            "requestId": "3BB2686D65DF9BF585F1724C15F34543",
+            "method": "GET",
+            "url": "http://127.0.0.1:57089/preboot",
+            "ms": 1798360044081
+          },
+          {
+            "requestId": "D291EF1983DFAC5D024D8330A13DA911",
+            "method": "GET",
+            "url": "http://127.0.0.1:57089/?alpha-preview",
+            "ms": 1798360058000
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "3BB2686D65DF9BF585F1724C15F34543",
+            "url": "http://127.0.0.1:57089/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798360044087
+          },
+          {
+            "requestId": "D291EF1983DFAC5D024D8330A13DA911",
+            "url": "http://127.0.0.1:57089/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798360058004
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:57089/preboot",
+            "ms": 1798360044089
+          },
+          {
+            "url": "http://127.0.0.1:57089/?alpha-preview",
+            "ms": 1798360058010
+          }
+        ],
+        "closedMs": 1798360076200,
+        "sessions": [
+          {
+            "name": "Session_13442833646412197",
+            "bytes": 11332,
+            "sha256": "b5a16c7eb5096d738354952fc640f0540bb3f532faab04ba16ad9f4679583b85",
+            "createdMs": 1798360046403.2527,
+            "modifiedMs": 1798360074321.7588,
+            "visits": [
+              "http://127.0.0.1:57089/preboot",
+              "http://127.0.0.1:57089/?alpha-preview"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "wallSeconds": 32.6044675
+}

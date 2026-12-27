@@ -24,6 +24,7 @@ const approvedForestLumberyardRows=new WeakSet();
 const approvedVillageLumberyardRows=new WeakSet();
 const fourWindsMarketId='r2:market-square:snow:medium:01';
 const approvedFourWindsMarketRows=new WeakSet();
+const switchbackMarketId='r2:market-square:mountain:small:01',approvedSwitchbackMarketRows=new WeakSet();
 const athenaeumLibraryId='r4:library:temperate:medium:01';
 const approvedAthenaeumLibraryRows=new WeakSet();
 const approvedRegisteredLibraryRows=new WeakSet();
@@ -123,6 +124,8 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
     assert.ok(approvedGardenCourtRows.has(entry),'Garden-Court requires the typed two-site Temperate Town treatment owner writer');
   for(const entry of entries)if(entry.canonicalId===fourWindsMarketId&&!candidateOnly)
     assert.ok(approvedFourWindsMarketRows.has(entry),'Four-Winds requires the typed exact two-site Snow City four-vendor owner writer');
+  for(const entry of entries)if(entry.canonicalId===switchbackMarketId&&!candidateOnly)
+    assert.ok(approvedSwitchbackMarketRows.has(entry),'Switchback requires the typed exact two-site Mountain Town four-vendor owner writer');
   for(const entry of entries)if(entry.canonicalId===forestTownBathId&&!candidateOnly)
     assert.ok(approvedForestTownBathRows.has(entry),'Elderwillow requires typed exact two-site Forest Town bath owner writer');
   for(const entry of entries)if(entry.canonicalId===forestFiberBarnId&&!candidateOnly)
@@ -573,6 +576,12 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       approvedGardenCourtRows.add(row);
       recordRole(row,jobPins);
       row.functional='sha256:'+jobPins[0]+'#'+entry.canonicalId;
+    }
+    if(entry.canonicalId===switchbackMarketId){
+      const {verifyReviewedSwitchbackMarket}=await import('./reviewed-switchback-market-job.mjs');
+      assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
+      const jobPins=await verifyReviewedSwitchbackMarket({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
+      approvedSwitchbackMarketRows.add(row);recordRole(row,jobPins);row.functional='sha256:'+jobPins[0]+'#'+entry.canonicalId;
     }
     if(entry.canonicalId===fourWindsMarketId){
       const {verifyReviewedFourWinds}=await import('./reviewed-four-winds-market-job.mjs');

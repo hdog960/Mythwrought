@@ -1,0 +1,176 @@
+{
+  "source": "r2:market-square:mountain:small:01",
+  "version": "596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a",
+  "ownerDecision": "Sentinel_ceec13f9446c8191a24f53c93a86ad56",
+  "groups": [
+    {
+      "name": "stone-stall-west",
+      "item": "Stone Grit",
+      "serviceCounter": [
+        4,
+        2,
+        7
+      ],
+      "visitorAisle": [
+        4,
+        2,
+        6
+      ],
+      "display": [
+        3,
+        2,
+        6
+      ],
+      "crate": [
+        5,
+        2,
+        6
+      ],
+      "flanks": [
+        [
+          3,
+          2,
+          7
+        ],
+        [
+          5,
+          2,
+          7
+        ]
+      ],
+      "terms": {
+        "buy": 120,
+        "sell": 80,
+        "capacity": 8
+      },
+      "actualWorkdayRequired": true
+    },
+    {
+      "name": "stone-stall-east",
+      "item": "Stone Grit",
+      "serviceCounter": [
+        20,
+        2,
+        8
+      ],
+      "visitorAisle": [
+        20,
+        2,
+        7
+      ],
+      "display": [
+        19,
+        2,
+        7
+      ],
+      "crate": [
+        21,
+        2,
+        7
+      ],
+      "flanks": [
+        [
+          19,
+          2,
+          8
+        ],
+        [
+          21,
+          2,
+          8
+        ]
+      ],
+      "terms": {
+        "buy": 120,
+        "sell": 80,
+        "capacity": 8
+      },
+      "actualWorkdayRequired": true
+    },
+    {
+      "name": "ore-stall-west",
+      "item": "Cliff Ore",
+      "serviceCounter": [
+        5,
+        2,
+        16
+      ],
+      "visitorAisle": [
+        5,
+        2,
+        15
+      ],
+      "display": [
+        4,
+        2,
+        15
+      ],
+      "crate": [
+        6,
+        2,
+        15
+      ],
+      "flanks": [
+        [
+          4,
+          2,
+          16
+        ],
+        [
+          6,
+          2,
+          16
+        ]
+      ],
+      "terms": {
+        "buy": 120,
+        "sell": 80,
+        "capacity": 8
+      },
+      "actualWorkdayRequired": true
+    },
+    {
+      "name": "ore-stall-east",
+      "item": "Cliff Ore",
+      "serviceCounter": [
+        19,
+        2,
+        17
+      ],
+      "visitorAisle": [
+        19,
+        2,
+        16
+      ],
+      "display": [
+        18,
+        2,
+        16
+      ],
+      "crate": [
+        20,
+        2,
+        16
+      ],
+      "flanks": [
+        [
+          18,
+          2,
+          17
+        ],
+        [
+          20,
+          2,
+          17
+        ]
+      ],
+      "terms": {
+        "buy": 120,
+        "sell": 80,
+        "capacity": 8
+      },
+      "actualWorkdayRequired": true
+    }
+  ],
+  "scope": "read-only source geometry; not live worker route or proof"
+}

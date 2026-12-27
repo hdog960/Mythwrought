@@ -1,0 +1,192 @@
+{
+  "schema": "mythwrought.switchback-market-strict-camera-prospect.v1",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:3:2",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:market-square:mountain:small:01",
+    "sourceVersion": "596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a",
+    "origin": [
+      2813,
+      9,
+      2051
+    ],
+    "turns": 0
+  },
+  "sourceVersion": "596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a",
+  "pairSha256": "279ce222cfedd09f165aef358c043bd9f068715a1bd3e2f2226f310a30142969",
+  "nativeReportSha256": "49b120c45f962349fd432992529a039f9be911d3c9a55f3a6a74614f369aab81",
+  "provenance": "stock current source and saved physical banks; visual only prediction, manifest not yet bound",
+  "plan": {
+    "aspect": 1.298474945533769,
+    "compositionPolicy": "whole-shell-margin-v1",
+    "coverageMode": "complete-union",
+    "owners": [
+      "175,128",
+      "175,129",
+      "176,128",
+      "176,129",
+      "177,128",
+      "177,129"
+    ],
+    "uncovered": [],
+    "views": [
+      {
+        "label": "complementary@2837,7,2084",
+        "seat": [
+          2837,
+          7,
+          2084
+        ],
+        "target": [
+          2825.5,
+          12.5,
+          2063.5
+        ],
+        "countable": [
+          "175,128",
+          "175,129",
+          "176,128",
+          "176,129",
+          "177,128",
+          "177,129"
+        ],
+        "visible": [
+          "175,128",
+          "175,129",
+          "176,128",
+          "176,129",
+          "177,128",
+          "177,129"
+        ],
+        "ineligible": [],
+        "sight": {
+          "hits": 21,
+          "blocked": 0,
+          "misses": 0,
+          "bins": 21,
+          "ratio": 1,
+          "occupancy": 0.2379874545912957,
+          "bounds": [
+            -0.8847290817369419,
+            0.610435276372394,
+            -0.1915889575129215,
+            0.44509677753826826
+          ],
+          "behind": 0
+        },
+        "gap": 6,
+        "angle": 8,
+        "compositionEnvelope": {
+          "bounds": [
+            -0.9341661441913031,
+            0.693446729340735,
+            -0.20916324192777233,
+            0.5239984436680792
+          ],
+          "behind": 0,
+          "corners": 12880
+        }
+      },
+      {
+        "label": "complementary@2799,12,2063",
+        "seat": [
+          2799,
+          12,
+          2063
+        ],
+        "target": [
+          2825.5,
+          12.5,
+          2063.5
+        ],
+        "countable": [
+          "175,128",
+          "175,129",
+          "176,128",
+          "176,129"
+        ],
+        "visible": [
+          "175,128",
+          "175,129",
+          "176,128",
+          "176,129",
+          "177,128",
+          "177,129"
+        ],
+        "ineligible": [
+          "177,128",
+          "177,129"
+        ],
+        "sight": {
+          "hits": 25,
+          "blocked": 0,
+          "misses": 1,
+          "bins": 26,
+          "ratio": 0.9615384615384616,
+          "occupancy": 0.2537757253610203,
+          "bounds": [
+            -0.9012937727668567,
+            0.9012937727668567,
+            -0.33902836634001104,
+            0.22410816700573966
+          ],
+          "behind": 0
+        },
+        "gap": 8,
+        "angle": 24,
+        "compositionEnvelope": {
+          "bounds": [
+            -0.9747598108813719,
+            0.9747598108813719,
+            -0.40324414335554554,
+            0.2745451802536993
+          ],
+          "behind": 0,
+          "corners": 12880
+        }
+      }
+    ],
+    "complementaryShellFraming": [
+      {
+        "label": "complementary@2837,7,2084",
+        "sight": {
+          "hits": 21,
+          "blocked": 0,
+          "misses": 0,
+          "bins": 21,
+          "ratio": 1,
+          "occupancy": 0.2379874545912957,
+          "bounds": [
+            -0.8847290817369419,
+            0.610435276372394,
+            -0.1915889575129215,
+            0.44509677753826826
+          ],
+          "behind": 0
+        }
+      },
+      {
+        "label": "complementary@2799,12,2063",
+        "sight": {
+          "hits": 25,
+          "blocked": 0,
+          "misses": 1,
+          "bins": 26,
+          "ratio": 0.9615384615384616,
+          "occupancy": 0.2537757253610203,
+          "bounds": [
+            -0.9012937727668567,
+            0.9012937727668567,
+            -0.33902836634001104,
+            0.22410816700573966
+          ],
+          "behind": 0
+        }
+      }
+    ]
+  },
+  "actualVisual": false
+}
