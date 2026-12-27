@@ -1,0 +1,181 @@
+{
+  "schema": "pixel-real-installed-job-intake-v1",
+  "candidateOnly": true,
+  "admitted": false,
+  "canonicalId": "r3a:blacksmith:snow:small:2",
+  "sourceVersion": "35d8f85399c961670fcd5c313e61791870603c97c4c3ec97a757a4c30d239c7b",
+  "placementContractSha256": "38703158448ea02d1343dd731a535eb8cb18b2499a47b21e6936119d15f0d294",
+  "scope": {
+    "site": "civ:surface-v1:1518278573:0:-2",
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3a:blacksmith:snow:small:2",
+    "sourceVersion": "35d8f85399c961670fcd5c313e61791870603c97c4c3ec97a757a4c30d239c7b",
+    "origin": [
+      361,
+      7,
+      -1030
+    ],
+    "turns": 0
+  },
+  "jobReadyPendingCanonicalReview": true,
+  "ownerRevision": 1112,
+  "ownerGeometry": "22ccb745f2ca6c503f311273631834b17ccfae4f7a4580147fc1554eb6c47660",
+  "elapsedSeconds": 132.565,
+  "workdays": 2,
+  "deliveries": 2,
+  "paid": [
+    {
+      "kind": "adventure-trade",
+      "pendingRevision": "01271e5a-4053-4d8b-8773-08f7fe8fe163",
+      "quoteId": "01271e5a-4053-4d8b-8773-08f7fe8fe163",
+      "merchantId": "r3a:blacksmith:snow:small:2",
+      "itemId": "artifice:material:flint-flake",
+      "side": "buy",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 120
+    },
+    {
+      "kind": "adventure-trade",
+      "pendingRevision": "2237074a-1b17-4b81-ae99-3e520a505880",
+      "quoteId": "2237074a-1b17-4b81-ae99-3e520a505880",
+      "merchantId": "r3a:blacksmith:snow:small:2",
+      "itemId": "artifice:material:flint-flake",
+      "side": "sell",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 80
+    }
+  ],
+  "normalSave": "World edits verified and saved",
+  "offline": true,
+  "qualification": {
+    "warm": true,
+    "cold": true,
+    "snapshots": 92,
+    "requiredCycles": 2,
+    "paid": 2,
+    "defenseTraceSha256": "8cbef11d01c55be672fcdf85c488c7bad44668b78b97aadc47335349d4bba03e"
+  },
+  "artifacts": {
+    "source": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-second8-native-1104\\r3a-blacksmith-snow-small-2-inactive-source.json",
+      "sha256": "35d8f85399c961670fcd5c313e61791870603c97c4c3ec97a757a4c30d239c7b"
+    },
+    "contract": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-second8-native-1104\\r3a-blacksmith-snow-small-2-contract.json",
+      "sha256": "0a4c9ff4f2cced178e64c4c67ec03ee78a981a75405760b1746a0a9bf3b1b04a"
+    },
+    "native": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-second8-native-1104\\snow-small2-native-a-anchored.json",
+      "sha256": "39e96908b847379f9593869c309b726392225611606219511d13ba938a90cef9"
+    },
+    "pair": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-second8-native-1104\\snow-small2-native-a-anchored.json.r3a-blacksmith-snow-small-2.module.json",
+      "sha256": "2f6726ad808332ed9c79852734edcf8ace3636e642c97f9e11afa7e0d018d85f"
+    },
+    "owner": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-second8-native-1104\\snow-small2-native-a-anchored-owner-recheck-1112.json",
+      "sha256": "9a992f2157f51b6dd209479a40f4ae5c9bfda0051bc6ebf50f79374cd149ae80"
+    },
+    "manifest": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-second8-native-1104\\private-manifest.json",
+      "sha256": "d3866a8170f8d82e2bea7ad81fd25e494d2bdf2d7d97cb84b792088a30547625"
+    },
+    "runner": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-second8-native-1104\\family-first8-camera-fenced-runner.mjs",
+      "sha256": "d35b966f26b19eeb35f4a82520bbe2a9f282f069c7e61980de6e146400d178e5"
+    },
+    "dispatchPlan": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-second8-native-1104\\snow-small2-fenced-dispatch-plan-1111.json",
+      "sha256": "8a58d7892129969813d19ee199a4dabfc3b4fae9a761d9c1402cc74d05c1b4e8"
+    },
+    "dispatchProbe": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-second8-native-1104\\snow-small2-fenced-dispatch-probe-1111.txt",
+      "sha256": "2516b8e5c09c65d8eb99b389f030014e68679efcd5280e59b20b74a3c0cb5f3a"
+    },
+    "cameraPreflight": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-second8-native-1104\\snow-small2-camera-preflight-1110.json",
+      "sha256": "e5fdac5d8c8394afab5601e61aaefc3d1e8f42ee2d2132b544b1f65e55879e8a"
+    },
+    "actualStart": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-second8-native-1104\\snow-small2-fenced-actual-1111-started-utc.txt",
+      "sha256": "a2628b18baccf0dd5c9b2da25656c0390100c208b8e707baab18bceae0d4cc31"
+    },
+    "report": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-second8-native-1104\\snow-small2-fenced-actual-1111\\report.json",
+      "sha256": "ab9ddf4fba1fc0324876364fe6794069614ee58ad32a375ed509a6ada1728d17"
+    },
+    "witness": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-second8-native-1104\\snow-small2-fenced-actual-1111\\witness.json",
+      "sha256": "074133bf1e0b6a140c11be934037bf074deeb9c286a626fd2e8ff257832a1091"
+    },
+    "ledger": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-second8-native-1104\\snow-small2-fenced-actual-1111\\ledger.json",
+      "sha256": "631d445d9d727f355d3cc9ad0275f99f8d4245aa4e461d1e0c161338f4215b00"
+    },
+    "workday": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-second8-native-1104\\snow-small2-fenced-actual-1111\\workday.json",
+      "sha256": "262283c87933cec1a87cc4cf3a345bece72f8c741b4e2138abf1703b1789b3f9"
+    },
+    "coldAudit": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-second8-native-1104\\snow-small2-fenced-actual-1111\\cold-audit.json",
+      "sha256": "0e5373ff1494d93dc19ecb8cadb6be88e0ed6f9226296212865be9bbfc7fbb68"
+    },
+    "front": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-second8-native-1104\\snow-small2-fenced-actual-1111\\front.png",
+      "sha256": "9449236efa4f7e7ebd0f5c0947a244950a09b21098de92ecca7d9ff079cd5b7a"
+    },
+    "anvil": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-second8-native-1104\\snow-small2-fenced-actual-1111\\anvil.png",
+      "sha256": "50baf9a617687951165730ed972d5ad61ce44285b3badd336c56ce60ca972af7"
+    },
+    "coldAnvil": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-second8-native-1104\\snow-small2-fenced-actual-1111\\cold-anvil.png",
+      "sha256": "a1baeb76da457c8a39423872d25409a68a99d263596d26a8d662bb904369a85d"
+    },
+    "actorTrace": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-second8-native-1104\\snow-small2-fenced-actual-1111\\actor-trace.json",
+      "sha256": "80fa019b1df6c1b50ff14ffebb80b9a4b3274d8074e16d108311f6e818fc05d0"
+    },
+    "defenseTrace": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-second8-native-1104\\snow-small2-fenced-actual-1111\\defense-trace.json",
+      "sha256": "8cbef11d01c55be672fcdf85c488c7bad44668b78b97aadc47335349d4bba03e"
+    },
+    "typed": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-second8-native-1104\\snow-small2-fenced-actual-1111\\typed-neutral-job-verification.json",
+      "sha256": "b4b4c9ac64774f8085592c2fcde47ad08fd511ae2ff85d14daafa3faee9b2870"
+    },
+    "gate": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-second8-native-1104\\snow-small2-fenced-actual-1111\\qualification-gate-verification.json",
+      "sha256": "90435c049244a56f455665f74d961e33e8e0f563a0d493d9143854cdadd140bd"
+    },
+    "typedRunner": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-second8-native-1104\\verify-first8-neutral-job.mjs",
+      "sha256": "837cbc086b98f0faf10348d5f82f3464974eb6bcdb9143115ce8742133ce91ef"
+    },
+    "typedVerifier": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-second8-native-1104\\tools\\civilization\\reviewed-registered-small-forge-job.mjs",
+      "sha256": "33e7e2bdfee75bdbcbca26babb486426a215db4fa7b236baada658170354bc15"
+    },
+    "gateVerifier": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-second8-native-1104\\verify-forge-qualification-gate.mjs",
+      "sha256": "237ae4a32e86098747d166b6863ddbdefae1b3711d532933250bdeea87ef4e80"
+    },
+    "fenceRegression": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-second8-native-1104\\forge-exact-fenced-storage.test.mjs",
+      "sha256": "277afd31de211481bd106845e0ba674f8175e2b0bcc9fa8ab6479c40f00fb0ad"
+    },
+    "failedReport": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-second8-native-1104\\snow-small2-actual-1111\\report.json",
+      "sha256": "84d074d20ee7b4dc7e409801fb90b45ccd1683692c2e3fc51baf7969034f4485"
+    },
+    "patch": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-second8-native-1104\\snow-small2-intake-1112\\snow-small2-only.patch",
+      "sha256": "197e676dc0f740e3872466860eddf8275fcd6cba3c29b6b68b2412a9a8f649e7"
+    }
+  }
+}

@@ -27,6 +27,34 @@ export const secondLayoutForgeCandidates=Object.freeze([
       13
     ],
     "stockPolicyRevision": "adventure:ad6:temperate-blacksmith-small2-workday-v1"
+  },
+  {
+    "canonicalId": "r3a:blacksmith:snow:small:2",
+    "producerId": "r3a:blacksmith:snow:small:2",
+    "sourceVersion": "35d8f85399c961670fcd5c313e61791870603c97c4c3ec97a757a4c30d239c7b",
+    "biome": "snow",
+    "size": "small",
+    "classification": "village",
+    "turns": 0,
+    "entrance": [
+      11,
+      2,
+      25
+    ],
+    "placementContractSha256": "38703158448ea02d1343dd731a535eb8cb18b2499a47b21e6936119d15f0d294",
+    "layout": "cold-second",
+    "fingerprint": "69b4cedd",
+    "anvil": [
+      15,
+      2,
+      19
+    ],
+    "hearth": [
+      3,
+      2,
+      17
+    ],
+    "stockPolicyRevision": "adventure:ad6:snow-blacksmith-small2-workday-v1"
   }
 ].map(row=>Object.freeze({...row,entrance:Object.freeze(row.entrance),anvil:Object.freeze(row.anvil),hearth:Object.freeze(row.hearth)})));
 

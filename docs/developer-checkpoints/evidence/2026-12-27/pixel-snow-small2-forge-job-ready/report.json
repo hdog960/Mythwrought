@@ -1,0 +1,7090 @@
+{
+  "schema": "mythwrought.small-forge-job.v1",
+  "scope": {
+    "site": "civ:surface-v1:1518278573:0:-2",
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3a:blacksmith:snow:small:2",
+    "sourceVersion": "35d8f85399c961670fcd5c313e61791870603c97c4c3ec97a757a4c30d239c7b",
+    "origin": [
+      361,
+      7,
+      -1030
+    ],
+    "turns": 0
+  },
+  "expected": [
+    "b8efcf6fc54adc3697cadbdc496aa37ba79101c2299dbdc3d53a2d23d1e6dcf8",
+    "9f006b90e61304cd2f1360de2da2391adba06c3003e63f4efaf20e9f577f162b"
+  ],
+  "pairSha256": "2f6726ad808332ed9c79852734edcf8ace3636e642c97f9e11afa7e0d018d85f",
+  "nativeSha256": "39e96908b847379f9593869c309b726392225611606219511d13ba938a90cef9",
+  "manifestSha256": "d3866a8170f8d82e2bea7ad81fd25e494d2bdf2d7d97cb84b792088a30547625",
+  "candidateOnly": true,
+  "admitted": false,
+  "installed": true,
+  "errors": [],
+  "steps": [
+    {
+      "message": "exact sealed forge, paved street and saved owners opened by the installed game; nothing forged or sold yet",
+      "seconds": 36.163
+    },
+    {
+      "message": "the whole forge drew from a standing place outside",
+      "seconds": 41.547
+    },
+    {
+      "message": "the customer walked from the paved road through the door to the anvil",
+      "seconds": 47.45
+    },
+    {
+      "message": "the smith finished a real shift, forged two flakes from one shard, and traded: buy 120, sell 80",
+      "seconds": 83.549
+    },
+    {
+      "message": "the next finished shift forged two more: 4 on the shelf after 2 deliveries",
+      "seconds": 111.003
+    },
+    {
+      "message": "the normal Settings Save kept the paid and forged records",
+      "seconds": 112.472
+    },
+    {
+      "message": "a separate offline start recovered the same smith, workday, ledger, forge and road",
+      "seconds": 132.565
+    }
+  ],
+  "trades": [
+    {
+      "side": "buy",
+      "units": 120,
+      "quote": "Commerce\nClose\nBuy Flint Flake\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "01271e5a-4053-4d8b-8773-08f7fe8fe163",
+        "quoteId": "01271e5a-4053-4d8b-8773-08f7fe8fe163",
+        "merchantId": "r3a:blacksmith:snow:small:2",
+        "itemId": "artifice:material:flint-flake",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "worker": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "work-at-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            376.40573861253273,
+            8.5,
+            -1011.5000083164406
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "side": "sell",
+      "units": 80,
+      "quote": "Commerce\nClose\nBuy Flint Flake\nReview offer\nSell Flint Flake\nReview offer\n\n80 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "2237074a-1b17-4b81-ae99-3e520a505880",
+        "quoteId": "2237074a-1b17-4b81-ae99-3e520a505880",
+        "merchantId": "r3a:blacksmith:snow:small:2",
+        "itemId": "artifice:material:flint-flake",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      },
+      "worker": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "work-at-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            376.40573861253273,
+            8.5,
+            -1011.5000083164406
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    }
+  ],
+  "currentPhase": "cold",
+  "prestigeQualification": [
+    {
+      "phase": "warm",
+      "status": {
+        "active": true,
+        "naturalBirthAllowed": false,
+        "site": "civ:surface-v1:1518278573:0:-2",
+        "seed": 1518278573,
+        "generator": "mythwrought-world-ascension-v120",
+        "placementSha256": "b8efcf6fc54adc3697cadbdc496aa37ba79101c2299dbdc3d53a2d23d1e6dcf8",
+        "pavedStageSha256": "9f006b90e61304cd2f1360de2da2391adba06c3003e63f4efaf20e9f577f162b"
+      }
+    },
+    {
+      "phase": "cold",
+      "status": {
+        "active": true,
+        "naturalBirthAllowed": false,
+        "site": "civ:surface-v1:1518278573:0:-2",
+        "seed": 1518278573,
+        "generator": "mythwrought-world-ascension-v120",
+        "placementSha256": "b8efcf6fc54adc3697cadbdc496aa37ba79101c2299dbdc3d53a2d23d1e6dcf8",
+        "pavedStageSha256": "9f006b90e61304cd2f1360de2da2391adba06c3003e63f4efaf20e9f577f162b"
+      }
+    }
+  ],
+  "frontage": {
+    "view": {
+      "label": "source@383,8,-999",
+      "seat": [
+        383,
+        8,
+        -999
+      ],
+      "target": [
+        372.51438596491226,
+        12.377894736842105,
+        -1016.5256140350878
+      ],
+      "visible": [
+        "22,-63",
+        "22,-64",
+        "22,-65",
+        "23,-63",
+        "23,-64",
+        "23,-65",
+        "24,-63",
+        "24,-64",
+        "24,-65",
+        "sky:22,-64,0",
+        "sky:23,-64,0"
+      ],
+      "ineligible": [],
+      "countable": [
+        "22,-63",
+        "22,-64",
+        "22,-65",
+        "23,-63",
+        "23,-64",
+        "23,-65",
+        "24,-63",
+        "24,-64",
+        "24,-65",
+        "sky:22,-64,0",
+        "sky:23,-64,0"
+      ]
+    },
+    "target": [
+      372.51438596491226,
+      12.377894736842105,
+      -1016.5256140350878
+    ],
+    "required": [
+      "22,-63",
+      "22,-64",
+      "22,-65",
+      "23,-63",
+      "23,-64",
+      "23,-65",
+      "24,-63",
+      "24,-64",
+      "24,-65",
+      "sky:22,-64,0",
+      "sky:23,-64,0"
+    ],
+    "witness": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "22,-63",
+        "22,-64",
+        "22,-65",
+        "23,-63",
+        "23,-64",
+        "23,-65",
+        "24,-63",
+        "24,-64",
+        "24,-65",
+        "sky:22,-64,0",
+        "sky:23,-64,0"
+      ],
+      "offscreen": [],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0,
+        "pitch": 0.00038313066184333944
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 148,
+      "n": 4
+    },
+    "views": [
+      {
+        "view": {
+          "label": "source@383,8,-999",
+          "seat": [
+            383,
+            8,
+            -999
+          ],
+          "target": [
+            372.51438596491226,
+            12.377894736842105,
+            -1016.5256140350878
+          ],
+          "visible": [
+            "22,-63",
+            "22,-64",
+            "22,-65",
+            "23,-63",
+            "23,-64",
+            "23,-65",
+            "24,-63",
+            "24,-64",
+            "24,-65",
+            "sky:22,-64,0",
+            "sky:23,-64,0"
+          ],
+          "ineligible": [],
+          "countable": [
+            "22,-63",
+            "22,-64",
+            "22,-65",
+            "23,-63",
+            "23,-64",
+            "23,-65",
+            "24,-63",
+            "24,-64",
+            "24,-65",
+            "sky:22,-64,0",
+            "sky:23,-64,0"
+          ]
+        },
+        "frame": {
+          "frame": 148,
+          "camera": {
+            "eye": [
+              383.5,
+              9.551767804000002,
+              -998.5
+            ],
+            "forward": [
+              -0.515837823716236,
+              0.1323163806657857,
+              -0.8464063533736053
+            ],
+            "right": [
+              0.8539143664292511,
+              0,
+              -0.5204135421044792
+            ],
+            "up": [
+              0.06885923634072616,
+              0.9912075339743474,
+              0.11298685836443599
+            ],
+            "aspect": 1.298474945533769,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": 383.5,
+            "z": -998.5,
+            "feet": 8.001767804000002,
+            "onGround": true,
+            "creative": false
+          },
+          "yaw": -2.594257484420832,
+          "pitch": 0.1327055454582602,
+          "wanted": [
+            "23,-63",
+            "23,-64",
+            "22,-63",
+            "24,-63",
+            "23,-62",
+            "22,-64",
+            "24,-64",
+            "22,-62",
+            "24,-62",
+            "sky:23,-64,0",
+            "sky:22,-64,0",
+            "23,-65",
+            "21,-63",
+            "25,-63",
+            "23,-61",
+            "22,-65",
+            "24,-65",
+            "21,-64",
+            "25,-64",
+            "21,-62",
+            "25,-62",
+            "22,-61",
+            "24,-61",
+            "21,-65",
+            "25,-65"
+          ],
+          "resident": [
+            "23,-63",
+            "23,-64",
+            "22,-63",
+            "24,-63",
+            "23,-62",
+            "22,-64",
+            "24,-64",
+            "22,-62",
+            "24,-62",
+            "23,-65",
+            "21,-63",
+            "25,-63",
+            "23,-61",
+            "22,-65",
+            "24,-65",
+            "21,-64",
+            "25,-64",
+            "21,-62",
+            "25,-62",
+            "22,-61",
+            "24,-61",
+            "21,-65",
+            "25,-65",
+            "sky:23,-64,0",
+            "sky:22,-64,0"
+          ],
+          "pending": [],
+          "drawn": [
+            "23,-63",
+            "23,-64",
+            "22,-63",
+            "24,-63",
+            "22,-64",
+            "24,-64",
+            "24,-62",
+            "23,-65",
+            "21,-63",
+            "22,-65",
+            "24,-65",
+            "21,-64",
+            "21,-65",
+            "sky:23,-64,0",
+            "sky:22,-64,0"
+          ],
+          "pack5Drawn": [
+            "376,9,-1011/pack5:088/0/blackiron-horn"
+          ],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "witness": {
+          "ready": true,
+          "reason": "capture-for-review",
+          "expected": [
+            "22,-63",
+            "22,-64",
+            "22,-65",
+            "23,-63",
+            "23,-64",
+            "23,-65",
+            "24,-63",
+            "24,-64",
+            "24,-65",
+            "sky:22,-64,0",
+            "sky:23,-64,0"
+          ],
+          "offscreen": [],
+          "ineligible": [],
+          "missing": [],
+          "pending": [],
+          "notDrawn": [],
+          "aimError": {
+            "yaw": 0,
+            "pitch": 0.00038313066184333944
+          },
+          "legal": true,
+          "aimed": true,
+          "fresh": true,
+          "healthy": true,
+          "frame": 148,
+          "n": 4
+        },
+        "sha256": "9449236efa4f7e7ebd0f5c0947a244950a09b21098de92ecca7d9ff079cd5b7a",
+        "file": "front-1-0.png"
+      }
+    ],
+    "attempts": [
+      {
+        "cohort": 0,
+        "frames": [
+          {
+            "view": {
+              "label": "column:22,-65@373,8,-996",
+              "seat": [
+                373,
+                8,
+                -996
+              ],
+              "target": [
+                364.7451923076923,
+                12.379807692307692,
+                -1028.0625
+              ],
+              "visible": [
+                "22,-63",
+                "22,-64",
+                "22,-65",
+                "23,-63",
+                "23,-64",
+                "23,-65",
+                "24,-63",
+                "24,-64",
+                "24,-65",
+                "sky:22,-64,0",
+                "sky:23,-64,0"
+              ],
+              "ineligible": [],
+              "countable": [
+                "22,-63",
+                "22,-64",
+                "22,-65",
+                "23,-63",
+                "23,-64",
+                "23,-65",
+                "24,-63",
+                "24,-64",
+                "24,-65",
+                "sky:22,-64,0",
+                "sky:23,-64,0"
+              ]
+            },
+            "frame": {
+              "frame": 111,
+              "camera": {
+                "eye": [
+                  373.5,
+                  9.551535642000001,
+                  -995.5
+                ],
+                "forward": [
+                  -0.258737933925469,
+                  0.08333606425368822,
+                  -0.9623459782961037
+                ],
+                "right": [
+                  0.9657051835676026,
+                  0,
+                  -0.2596410954195484
+                ],
+                "up": [
+                  0.02163746701078148,
+                  0.9965215002169824,
+                  0.08047806922790951
+                ],
+                "aspect": 1.298474945533769,
+                "tan": 0.7265425280053609
+              },
+              "pose": {
+                "x": 373.5,
+                "z": -995.5,
+                "feet": 8.001535642,
+                "onGround": true,
+                "creative": false
+              },
+              "yaw": -2.8789421195176703,
+              "pitch": 0.08343282706332111,
+              "wanted": [
+                "23,-63",
+                "23,-64",
+                "22,-63",
+                "24,-63",
+                "23,-62",
+                "22,-64",
+                "24,-64",
+                "22,-62",
+                "24,-62",
+                "sky:23,-64,0",
+                "sky:22,-64,0",
+                "23,-65",
+                "21,-63",
+                "25,-63",
+                "23,-61",
+                "22,-65",
+                "24,-65",
+                "21,-64",
+                "25,-64",
+                "21,-62",
+                "25,-62",
+                "22,-61",
+                "24,-61",
+                "21,-65",
+                "25,-65"
+              ],
+              "resident": [
+                "23,-63",
+                "23,-64",
+                "22,-63",
+                "24,-63",
+                "23,-62",
+                "22,-64",
+                "24,-64",
+                "22,-62",
+                "24,-62",
+                "23,-65",
+                "21,-63",
+                "25,-63",
+                "23,-61",
+                "22,-65",
+                "24,-65",
+                "21,-64",
+                "25,-64",
+                "21,-62",
+                "25,-62",
+                "22,-61",
+                "24,-61",
+                "21,-65",
+                "25,-65",
+                "sky:23,-64,0",
+                "sky:22,-64,0"
+              ],
+              "pending": [],
+              "drawn": [
+                "23,-63",
+                "23,-64",
+                "22,-63",
+                "23,-62",
+                "22,-64",
+                "24,-64",
+                "23,-65",
+                "21,-63",
+                "22,-65",
+                "24,-65",
+                "21,-64",
+                "21,-65",
+                "25,-65",
+                "sky:23,-64,0",
+                "sky:22,-64,0"
+              ],
+              "pack5Drawn": [
+                "376,9,-1011/pack5:088/0/blackiron-horn"
+              ],
+              "graphics": {
+                "lost": false,
+                "shaderReady": true,
+                "faults": []
+              }
+            },
+            "witness": {
+              "ready": true,
+              "reason": "capture-for-review",
+              "expected": [
+                "22,-63",
+                "22,-64",
+                "22,-65",
+                "23,-63",
+                "23,-64",
+                "23,-65",
+                "24,-64",
+                "24,-65",
+                "sky:22,-64,0",
+                "sky:23,-64,0"
+              ],
+              "offscreen": [
+                "24,-63"
+              ],
+              "ineligible": [],
+              "missing": [],
+              "pending": [],
+              "notDrawn": [],
+              "aimError": {
+                "yaw": 0,
+                "pitch": 0.00024927867593789454
+              },
+              "legal": true,
+              "aimed": true,
+              "fresh": true,
+              "healthy": true,
+              "frame": 111,
+              "n": 4
+            },
+            "sha256": "13f6044dacb6e9d730701716e7ae9b93f6b426873da2332dafdab37043951f6f",
+            "file": "front-0-0.png"
+          }
+        ],
+        "rejected": false,
+        "uncovered": [
+          "24,-63"
+        ]
+      },
+      {
+        "cohort": 1,
+        "frames": [
+          {
+            "view": {
+              "label": "source@383,8,-999",
+              "seat": [
+                383,
+                8,
+                -999
+              ],
+              "target": [
+                372.51438596491226,
+                12.377894736842105,
+                -1016.5256140350878
+              ],
+              "visible": [
+                "22,-63",
+                "22,-64",
+                "22,-65",
+                "23,-63",
+                "23,-64",
+                "23,-65",
+                "24,-63",
+                "24,-64",
+                "24,-65",
+                "sky:22,-64,0",
+                "sky:23,-64,0"
+              ],
+              "ineligible": [],
+              "countable": [
+                "22,-63",
+                "22,-64",
+                "22,-65",
+                "23,-63",
+                "23,-64",
+                "23,-65",
+                "24,-63",
+                "24,-64",
+                "24,-65",
+                "sky:22,-64,0",
+                "sky:23,-64,0"
+              ]
+            },
+            "frame": {
+              "frame": 148,
+              "camera": {
+                "eye": [
+                  383.5,
+                  9.551767804000002,
+                  -998.5
+                ],
+                "forward": [
+                  -0.515837823716236,
+                  0.1323163806657857,
+                  -0.8464063533736053
+                ],
+                "right": [
+                  0.8539143664292511,
+                  0,
+                  -0.5204135421044792
+                ],
+                "up": [
+                  0.06885923634072616,
+                  0.9912075339743474,
+                  0.11298685836443599
+                ],
+                "aspect": 1.298474945533769,
+                "tan": 0.7265425280053609
+              },
+              "pose": {
+                "x": 383.5,
+                "z": -998.5,
+                "feet": 8.001767804000002,
+                "onGround": true,
+                "creative": false
+              },
+              "yaw": -2.594257484420832,
+              "pitch": 0.1327055454582602,
+              "wanted": [
+                "23,-63",
+                "23,-64",
+                "22,-63",
+                "24,-63",
+                "23,-62",
+                "22,-64",
+                "24,-64",
+                "22,-62",
+                "24,-62",
+                "sky:23,-64,0",
+                "sky:22,-64,0",
+                "23,-65",
+                "21,-63",
+                "25,-63",
+                "23,-61",
+                "22,-65",
+                "24,-65",
+                "21,-64",
+                "25,-64",
+                "21,-62",
+                "25,-62",
+                "22,-61",
+                "24,-61",
+                "21,-65",
+                "25,-65"
+              ],
+              "resident": [
+                "23,-63",
+                "23,-64",
+                "22,-63",
+                "24,-63",
+                "23,-62",
+                "22,-64",
+                "24,-64",
+                "22,-62",
+                "24,-62",
+                "23,-65",
+                "21,-63",
+                "25,-63",
+                "23,-61",
+                "22,-65",
+                "24,-65",
+                "21,-64",
+                "25,-64",
+                "21,-62",
+                "25,-62",
+                "22,-61",
+                "24,-61",
+                "21,-65",
+                "25,-65",
+                "sky:23,-64,0",
+                "sky:22,-64,0"
+              ],
+              "pending": [],
+              "drawn": [
+                "23,-63",
+                "23,-64",
+                "22,-63",
+                "24,-63",
+                "22,-64",
+                "24,-64",
+                "24,-62",
+                "23,-65",
+                "21,-63",
+                "22,-65",
+                "24,-65",
+                "21,-64",
+                "21,-65",
+                "sky:23,-64,0",
+                "sky:22,-64,0"
+              ],
+              "pack5Drawn": [
+                "376,9,-1011/pack5:088/0/blackiron-horn"
+              ],
+              "graphics": {
+                "lost": false,
+                "shaderReady": true,
+                "faults": []
+              }
+            },
+            "witness": {
+              "ready": true,
+              "reason": "capture-for-review",
+              "expected": [
+                "22,-63",
+                "22,-64",
+                "22,-65",
+                "23,-63",
+                "23,-64",
+                "23,-65",
+                "24,-63",
+                "24,-64",
+                "24,-65",
+                "sky:22,-64,0",
+                "sky:23,-64,0"
+              ],
+              "offscreen": [],
+              "ineligible": [],
+              "missing": [],
+              "pending": [],
+              "notDrawn": [],
+              "aimError": {
+                "yaw": 0,
+                "pitch": 0.00038313066184333944
+              },
+              "legal": true,
+              "aimed": true,
+              "fresh": true,
+              "healthy": true,
+              "frame": 148,
+              "n": 4
+            },
+            "sha256": "9449236efa4f7e7ebd0f5c0947a244950a09b21098de92ecca7d9ff079cd5b7a",
+            "file": "front-1-0.png"
+          }
+        ],
+        "rejected": false,
+        "uncovered": []
+      }
+    ],
+    "uncovered": [],
+    "sha256": "9449236efa4f7e7ebd0f5c0947a244950a09b21098de92ecca7d9ff079cd5b7a"
+  },
+  "walkedIn": 16,
+  "neutralPlan": {
+    "p": [
+      375.5,
+      8.5,
+      -1009.5
+    ],
+    "path": [
+      [
+        375.5,
+        8.5,
+        -1010.5
+      ],
+      [
+        375.5,
+        8.5,
+        -1009.5
+      ]
+    ],
+    "dist": {
+      "nearest": 2,
+      "furthest": 16.278820596099706
+    },
+    "actorRoutePoints": 19,
+    "serviceDistance": {
+      "nearest": 1,
+      "furthest": 15.297058540778355
+    },
+    "toNeutral": [
+      [
+        375.5,
+        8.5,
+        -1009.5
+      ]
+    ],
+    "toCustomer": [
+      [
+        375.5,
+        8.5,
+        -1010.5
+      ]
+    ],
+    "scope": "single exact route",
+    "covered": true
+  },
+  "serviceHandoff": {
+    "mode": "at-station",
+    "guestSteps": 1,
+    "maxActive": 16.5
+  },
+  "actorTrace": [
+    {
+      "label": "guest-before-neutral",
+      "seconds": 47.456,
+      "pose": {
+        "x": 375.38686525692447,
+        "z": -1010.5008368917946,
+        "feet": 8.500929449187486,
+        "yaw": 1.565252186636289,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.5,
+            8.5,
+            -1014.3074917830002
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 4.777511116928627
+    },
+    {
+      "label": "guest-before-neutral",
+      "seconds": 48.492,
+      "pose": {
+        "x": 375.39247904442163,
+        "z": -1010.5008209844824,
+        "feet": 8.500929449187486,
+        "yaw": 1.565252186636289,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.5,
+            8.5,
+            -1012.4606569727091
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 3.4939078584254077
+    },
+    {
+      "label": "guest-before-neutral",
+      "seconds": 49.533,
+      "pose": {
+        "x": 375.39247904442163,
+        "z": -1010.5008209844824,
+        "feet": 8.500929449187486,
+        "yaw": 1.565252186636289,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            373.58221817256344,
+            8.5,
+            -1011.5095998896732
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 2.07236080443021
+    },
+    {
+      "label": "guest-before-neutral",
+      "seconds": 50.552,
+      "pose": {
+        "x": 375.39247904442163,
+        "z": -1010.5008209844824,
+        "feet": 8.500929449187486,
+        "yaw": 1.565252186636289,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            375.3839330724178,
+            8.5,
+            -1011.50009758323
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 0.9993131413335599
+    },
+    {
+      "label": "guest-before-neutral",
+      "seconds": 51.571,
+      "pose": {
+        "x": 375.39247904442163,
+        "z": -1010.5008209844824,
+        "feet": 8.500929449187486,
+        "yaw": 1.565252186636289,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "work-at-anvil",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            376.4057484476994,
+            8.5,
+            -1011.5000082408776
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 1.423056589514792
+    },
+    {
+      "label": "guest-before-neutral",
+      "seconds": 52.605,
+      "pose": {
+        "x": 375.39247904442163,
+        "z": -1010.5008209844824,
+        "feet": 8.500929449187486,
+        "yaw": 1.565252186636289,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "work-at-anvil",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            376.4057484476994,
+            8.5,
+            -1011.5000082408776
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 1.423056589514792
+    },
+    {
+      "label": "first-shift",
+      "seconds": 53.917,
+      "pose": {
+        "x": 375.4907123643585,
+        "z": -1009.5864506885774,
+        "feet": 8.500929449187486,
+        "yaw": 0.10702227151221334,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "work-at-anvil",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            376.4057484476994,
+            8.5,
+            -1011.5000082408776
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 2.1210831053452175
+    },
+    {
+      "label": "first-shift",
+      "seconds": 54.627,
+      "pose": {
+        "x": 375.49121931891665,
+        "z": -1009.581731880441,
+        "feet": 8.500929449187486,
+        "yaw": 0.10702227151221334,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "work-at-anvil",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            376.4057484476994,
+            8.5,
+            -1011.5000082408776
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 2.1251229899471866
+    },
+    {
+      "label": "first-shift",
+      "seconds": 55.344,
+      "pose": {
+        "x": 375.49121931891665,
+        "z": -1009.581731880441,
+        "feet": 8.500929449187486,
+        "yaw": 0.10702227151221334,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "work-at-anvil",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            376.4057484476994,
+            8.5,
+            -1011.5000082408776
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 2.1251229899471866
+    },
+    {
+      "label": "first-shift",
+      "seconds": 56.058,
+      "pose": {
+        "x": 375.49121931891665,
+        "z": -1009.581731880441,
+        "feet": 8.500929449187486,
+        "yaw": 0.10702227151221334,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "work-at-anvil",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            376.4057484476994,
+            8.5,
+            -1011.5000082408776
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 2.1251229899471866
+    },
+    {
+      "label": "first-shift",
+      "seconds": 56.776,
+      "pose": {
+        "x": 375.49121931891665,
+        "z": -1009.581731880441,
+        "feet": 8.500929449187486,
+        "yaw": 0.10702227151221334,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            375.1883589237592,
+            8.5,
+            -1011.5000006594873
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 1.942029744267288
+    },
+    {
+      "label": "first-shift",
+      "seconds": 57.494,
+      "pose": {
+        "x": 375.49121931891665,
+        "z": -1009.581731880441,
+        "feet": 8.500929449187486,
+        "yaw": 0.10702227151221334,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            373.85903286456517,
+            8.5,
+            -1011.500000029852
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 2.5186872205204818
+    },
+    {
+      "label": "first-shift",
+      "seconds": 58.212,
+      "pose": {
+        "x": 375.49121931891665,
+        "z": -1009.581731880441,
+        "feet": 8.500929449187486,
+        "yaw": 0.10702227151221334,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.613803901679,
+            8.5,
+            -1011.5000000007344
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 3.4582180475920095
+    },
+    {
+      "label": "first-shift",
+      "seconds": 58.939,
+      "pose": {
+        "x": 375.49121931891665,
+        "z": -1009.581731880441,
+        "feet": 8.500929449187486,
+        "yaw": 0.10702227151221334,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.5070718047281,
+            8.5,
+            -1012.8275002988436
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 4.4090984353195255
+    },
+    {
+      "label": "first-shift",
+      "seconds": 59.672,
+      "pose": {
+        "x": 375.49121931891665,
+        "z": -1009.581731880441,
+        "feet": 8.500929449187486,
+        "yaw": 0.10702227151221334,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.50029709217955,
+            8.5,
+            -1014.1485775368405
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 5.459092874806715
+    },
+    {
+      "label": "first-shift",
+      "seconds": 60.417,
+      "pose": {
+        "x": 375.49121931891665,
+        "z": -1009.581731880441,
+        "feet": 8.500929449187486,
+        "yaw": 0.10702227151221334,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.5000078232649,
+            8.5,
+            -1015.467075679604
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 6.601864724914144
+    },
+    {
+      "label": "first-shift",
+      "seconds": 61.143,
+      "pose": {
+        "x": 375.49121931891665,
+        "z": -1009.581731880441,
+        "feet": 8.500929449187486,
+        "yaw": 0.10702227151221334,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.50000041901677,
+            8.5,
+            -1016.7842324096446
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 7.798936105668261
+    },
+    {
+      "label": "first-shift",
+      "seconds": 61.873,
+      "pose": {
+        "x": 375.49121931891665,
+        "z": -1009.581731880441,
+        "feet": 8.500929449187486,
+        "yaw": 0.10702227151221334,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.50000002253665,
+            8.5,
+            -1018.1224544706868
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 9.049383141550056
+    },
+    {
+      "label": "first-shift",
+      "seconds": 62.591,
+      "pose": {
+        "x": 375.49121931891665,
+        "z": -1009.581731880441,
+        "feet": 8.500929449187486,
+        "yaw": 0.10702227151221334,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.5000000006096,
+            8.5,
+            -1019.3800259560634
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 10.244703988041332
+    },
+    {
+      "label": "first-shift",
+      "seconds": 63.313,
+      "pose": {
+        "x": 375.49121931891665,
+        "z": -1009.581731880441,
+        "feet": 8.500929449187486,
+        "yaw": 0.10702227151221334,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.5000000000377,
+            8.5,
+            -1020.7105369218124
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 11.523788207984722
+    },
+    {
+      "label": "first-shift",
+      "seconds": 64.04,
+      "pose": {
+        "x": 375.49121931891665,
+        "z": -1009.581731880441,
+        "feet": 8.500929449187486,
+        "yaw": 0.10702227151221334,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.50000000000176,
+            8.5,
+            -1022.0286658079846
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 12.801310761421458
+    },
+    {
+      "label": "first-shift",
+      "seconds": 64.77,
+      "pose": {
+        "x": 375.49121931891665,
+        "z": -1009.581731880441,
+        "feet": 8.500929449187486,
+        "yaw": 0.10702227151221334,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.50000000000006,
+            8.5,
+            -1023.3653758242589
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 14.104475650792804
+    },
+    {
+      "label": "first-shift",
+      "seconds": 65.491,
+      "pose": {
+        "x": 375.49121931891665,
+        "z": -1009.581731880441,
+        "feet": 8.500929449187486,
+        "yaw": 0.10702227151221334,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.50000000000006,
+            8.5,
+            -1024.6006738107196
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 15.313915558045284
+    },
+    {
+      "label": "first-shift",
+      "seconds": 66.211,
+      "pose": {
+        "x": 375.49121931891665,
+        "z": -1009.581731880441,
+        "feet": 8.500929449187486,
+        "yaw": 0.10702227151221334,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "sort-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.50000000000006,
+            8.5,
+            -1025.3867605087655
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 16.085593646366227
+    },
+    {
+      "label": "first-shift",
+      "seconds": 66.925,
+      "pose": {
+        "x": 375.49121931891665,
+        "z": -1009.581731880441,
+        "feet": 8.500929449187486,
+        "yaw": 0.10702227151221334,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "sort-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.50000000000006,
+            8.5,
+            -1025.3867605087655
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 16.085593646366227
+    },
+    {
+      "label": "first-shift",
+      "seconds": 67.652,
+      "pose": {
+        "x": 375.49121931891665,
+        "z": -1009.581731880441,
+        "feet": 8.500929449187486,
+        "yaw": 0.10702227151221334,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "sort-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.50000000000006,
+            8.5,
+            -1025.3867605087655
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 16.085593646366227
+    },
+    {
+      "label": "first-shift",
+      "seconds": 68.378,
+      "pose": {
+        "x": 375.49121931891665,
+        "z": -1009.581731880441,
+        "feet": 8.500929449187486,
+        "yaw": 0.10702227151221334,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "sort-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.50000000000006,
+            8.5,
+            -1025.3867605087655
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 16.085593646366227
+    },
+    {
+      "label": "first-shift",
+      "seconds": 69.102,
+      "pose": {
+        "x": 375.49121931891665,
+        "z": -1009.581731880441,
+        "feet": 8.500929449187486,
+        "yaw": 0.10702227151221334,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "sort-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.50000000000006,
+            8.5,
+            -1025.3867605087655
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 16.085593646366227
+    },
+    {
+      "label": "first-shift",
+      "seconds": 69.824,
+      "pose": {
+        "x": 375.49121931891665,
+        "z": -1009.581731880441,
+        "feet": 8.500929449187486,
+        "yaw": 0.10702227151221334,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "sort-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.50000000000006,
+            8.5,
+            -1025.3867605087655
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 16.085593646366227
+    },
+    {
+      "label": "first-shift",
+      "seconds": 70.553,
+      "pose": {
+        "x": 375.49121931891665,
+        "z": -1009.581731880441,
+        "feet": 8.500929449187486,
+        "yaw": 0.10702227151221334,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "sort-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.50000000000006,
+            8.5,
+            -1025.3867605087655
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 16.085593646366227
+    },
+    {
+      "label": "first-shift",
+      "seconds": 71.284,
+      "pose": {
+        "x": 375.49121931891665,
+        "z": -1009.581731880441,
+        "feet": 8.500929449187486,
+        "yaw": 0.10702227151221334,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.50000000000006,
+            8.5,
+            -1024.712093842099
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 15.423204793577963
+    },
+    {
+      "label": "first-shift",
+      "seconds": 72.018,
+      "pose": {
+        "x": 375.49121931891665,
+        "z": -1009.581731880441,
+        "feet": 8.500929449187486,
+        "yaw": 0.10702227151221334,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.50000000000006,
+            8.5,
+            -1023.4047043167207
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 14.1429120052416
+    },
+    {
+      "label": "first-shift",
+      "seconds": 72.751,
+      "pose": {
+        "x": 375.49121931891665,
+        "z": -1009.581731880441,
+        "feet": 8.500929449187486,
+        "yaw": 0.10702227151221334,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.50000000000006,
+            8.5,
+            -1022.0649683262599
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 12.836611125062584
+    },
+    {
+      "label": "first-shift",
+      "seconds": 73.477,
+      "pose": {
+        "x": 375.49121931891665,
+        "z": -1009.581731880441,
+        "feet": 8.500929449187486,
+        "yaw": 0.10702227151221334,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.50000000000006,
+            8.5,
+            -1020.7360181963036
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 11.548397994098531
+    },
+    {
+      "label": "first-shift",
+      "seconds": 74.207,
+      "pose": {
+        "x": 375.49121931891665,
+        "z": -1009.581731880441,
+        "feet": 8.500929449187486,
+        "yaw": 0.10702227151221334,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.50000000000006,
+            8.5,
+            -1019.4296879151706
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 10.292212156568992
+    },
+    {
+      "label": "first-shift",
+      "seconds": 74.937,
+      "pose": {
+        "x": 375.49121931891665,
+        "z": -1009.581731880441,
+        "feet": 8.500929449187486,
+        "yaw": 0.10702227151221334,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.50000000000006,
+            8.5,
+            -1018.102441266244
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 9.030497298109955
+    },
+    {
+      "label": "first-shift",
+      "seconds": 75.672,
+      "pose": {
+        "x": 375.49121931891665,
+        "z": -1009.581731880441,
+        "feet": 8.500929449187486,
+        "yaw": 0.10702227151221334,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.50000000000006,
+            8.5,
+            -1016.7858815734385
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 7.800459333460784
+    },
+    {
+      "label": "first-shift",
+      "seconds": 76.406,
+      "pose": {
+        "x": 375.49121931891665,
+        "z": -1009.581731880441,
+        "feet": 8.500929449187486,
+        "yaw": 0.10702227151221334,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.50000000000006,
+            8.5,
+            -1015.4701886141901
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 6.604643496744902
+    },
+    {
+      "label": "first-shift",
+      "seconds": 77.149,
+      "pose": {
+        "x": 375.49121931891665,
+        "z": -1009.581731880441,
+        "feet": 8.500929449187486,
+        "yaw": 0.10702227151221334,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.50000000000006,
+            8.5,
+            -1014.1291796613942
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 5.443039071544162
+    },
+    {
+      "label": "first-shift",
+      "seconds": 77.874,
+      "pose": {
+        "x": 375.49121931891665,
+        "z": -1009.581731880441,
+        "feet": 8.500929449187486,
+        "yaw": 0.10702227151221334,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.50000000000006,
+            8.5,
+            -1012.7987350170805
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 4.392778414057355
+    },
+    {
+      "label": "first-shift",
+      "seconds": 78.599,
+      "pose": {
+        "x": 375.49121931891665,
+        "z": -1009.581731880441,
+        "feet": 8.500929449187486,
+        "yaw": 0.10702227151221334,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.6218752194557,
+            8.5,
+            -1011.6002370848074
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 3.50820450104688
+    },
+    {
+      "label": "first-shift",
+      "seconds": 79.336,
+      "pose": {
+        "x": 375.49121931891665,
+        "z": -1009.581731880441,
+        "feet": 8.500929449187486,
+        "yaw": 0.10702227151221334,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            373.95013701629387,
+            8.5,
+            -1011.5058009164367
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 2.4651523925985694
+    },
+    {
+      "label": "first-shift",
+      "seconds": 80.068,
+      "pose": {
+        "x": 375.49121931891665,
+        "z": -1009.581731880441,
+        "feet": 8.500929449187486,
+        "yaw": 0.10702227151221334,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            375.27123295728205,
+            8.5,
+            -1011.5001940484974
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 1.9310336842139548
+    },
+    {
+      "label": "first-shift",
+      "seconds": 80.792,
+      "pose": {
+        "x": 375.49121931891665,
+        "z": -1009.581731880441,
+        "feet": 8.500929449187486,
+        "yaw": 0.10702227151221334,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "work-at-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            376.40573861253273,
+            8.5,
+            -1011.5000083164406
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 2.1251188256912443
+    },
+    {
+      "label": "second-shift",
+      "seconds": 83.796,
+      "pose": {
+        "x": 375.4998730895106,
+        "z": -1009.5859996946874,
+        "feet": 8.500929449187486,
+        "yaw": 0.0014757075333409076,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "work-at-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            376.40573861253273,
+            8.5,
+            -1011.5000083164406
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 2.1175507904051964
+    },
+    {
+      "label": "second-shift",
+      "seconds": 84.505,
+      "pose": {
+        "x": 375.49988065352653,
+        "z": -1009.5808740107102,
+        "feet": 8.500929449187486,
+        "yaw": 0.0014757075333409076,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "work-at-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            376.40573861253273,
+            8.5,
+            -1011.5000083164406
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 2.1221816899893624
+    },
+    {
+      "label": "second-shift",
+      "seconds": 85.228,
+      "pose": {
+        "x": 375.49988065352653,
+        "z": -1009.5808740107102,
+        "feet": 8.500929449187486,
+        "yaw": 0.0014757075333409076,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "work-at-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            376.40573861253273,
+            8.5,
+            -1011.5000083164406
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 2.1221816899893624
+    },
+    {
+      "label": "second-shift",
+      "seconds": 85.941,
+      "pose": {
+        "x": 375.49988065352653,
+        "z": -1009.5808740107102,
+        "feet": 8.500929449187486,
+        "yaw": 0.0014757075333409076,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            376.16040527920967,
+            8.5,
+            -1011.5000060638037
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 2.0296208065410952
+    },
+    {
+      "label": "second-shift",
+      "seconds": 86.669,
+      "pose": {
+        "x": 375.49988065352653,
+        "z": -1009.5808740107102,
+        "feet": 8.500929449187486,
+        "yaw": 0.0014757075333409076,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            374.8203521047109,
+            8.5,
+            -1011.500000309717
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 2.035879367790545
+    },
+    {
+      "label": "second-shift",
+      "seconds": 87.409,
+      "pose": {
+        "x": 375.49988065352653,
+        "z": -1009.5808740107102,
+        "feet": 8.500929449187486,
+        "yaw": 0.0014757075333409076,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            373.52280533370543,
+            8.5,
+            -1011.50000000666
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 2.7553350809975905
+    },
+    {
+      "label": "second-shift",
+      "seconds": 88.125,
+      "pose": {
+        "x": 375.49988065352653,
+        "z": -1009.5808740107102,
+        "feet": 8.500929449187486,
+        "yaw": 0.0014757075333409076,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.5652568199053,
+            8.5,
+            -1011.9265798854511
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 3.7569073844921803
+    },
+    {
+      "label": "second-shift",
+      "seconds": 88.844,
+      "pose": {
+        "x": 375.49988065352653,
+        "z": -1009.5808740107102,
+        "feet": 8.500929449187486,
+        "yaw": 0.0014757075333409076,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.5025572870565,
+            8.5,
+            -1013.2568099699038
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 4.743042540319403
+    },
+    {
+      "label": "second-shift",
+      "seconds": 89.556,
+      "pose": {
+        "x": 375.49988065352653,
+        "z": -1009.5808740107102,
+        "feet": 8.500929449187486,
+        "yaw": 0.0014757075333409076,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.5000873469239,
+            8.5,
+            -1014.5065870707002
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 5.767270500999069
+    },
+    {
+      "label": "second-shift",
+      "seconds": 90.278,
+      "pose": {
+        "x": 375.49988065352653,
+        "z": -1009.5808740107102,
+        "feet": 8.500929449187486,
+        "yaw": 0.0014757075333409076,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.5000050360147,
+            8.5,
+            -1015.8350756913967
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 6.936446668377375
+    },
+    {
+      "label": "second-shift",
+      "seconds": 91,
+      "pose": {
+        "x": 375.49988065352653,
+        "z": -1009.5808740107102,
+        "feet": 8.500929449187486,
+        "yaw": 0.0014757075333409076,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.5000002394887,
+            8.5,
+            -1017.090899081985
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 8.087011751549708
+    },
+    {
+      "label": "second-shift",
+      "seconds": 91.735,
+      "pose": {
+        "x": 375.49988065352653,
+        "z": -1009.5808740107102,
+        "feet": 8.500929449187486,
+        "yaw": 0.0014757075333409076,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.5000000055537,
+            8.5,
+            -1018.4069605154442
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 9.321967973080017
+    },
+    {
+      "label": "second-shift",
+      "seconds": 92.459,
+      "pose": {
+        "x": 375.49988065352653,
+        "z": -1009.5808740107102,
+        "feet": 8.500929449187486,
+        "yaw": 0.0014757075333409076,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.5000000004094,
+            8.5,
+            -1019.7480259573745
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 10.600484075715855
+    },
+    {
+      "label": "second-shift",
+      "seconds": 93.19,
+      "pose": {
+        "x": 375.49988065352653,
+        "z": -1009.5808740107102,
+        "feet": 8.500929449187486,
+        "yaw": 0.0014757075333409076,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.5000000000201,
+            8.5,
+            -1021.0785369224426
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 11.882572800833522
+    },
+    {
+      "label": "second-shift",
+      "seconds": 93.912,
+      "pose": {
+        "x": 375.49988065352653,
+        "z": -1009.5808740107102,
+        "feet": 8.500929449187486,
+        "yaw": 0.0014757075333409076,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.50000000000045,
+            8.5,
+            -1022.3858305159682
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 13.151661303308785
+    },
+    {
+      "label": "second-shift",
+      "seconds": 94.622,
+      "pose": {
+        "x": 375.49988065352653,
+        "z": -1009.5808740107102,
+        "feet": 8.500929449187486,
+        "yaw": 0.0014757075333409076,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.50000000000006,
+            8.5,
+            -1023.6519939049205
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 14.387345099518605
+    },
+    {
+      "label": "second-shift",
+      "seconds": 95.341,
+      "pose": {
+        "x": 375.49988065352653,
+        "z": -1009.5808740107102,
+        "feet": 8.500929449187486,
+        "yaw": 0.0014757075333409076,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.50000000000006,
+            8.5,
+            -1024.907340477435
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 15.617293564860688
+    },
+    {
+      "label": "second-shift",
+      "seconds": 96.057,
+      "pose": {
+        "x": 375.49988065352653,
+        "z": -1009.5808740107102,
+        "feet": 8.500929449187486,
+        "yaw": 0.0014757075333409076,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "sort-forge-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.50000000000006,
+            8.5,
+            -1025.3867605087992
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 16.08804935117597
+    },
+    {
+      "label": "second-shift",
+      "seconds": 96.786,
+      "pose": {
+        "x": 375.49988065352653,
+        "z": -1009.5808740107102,
+        "feet": 8.500929449187486,
+        "yaw": 0.0014757075333409076,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "sort-forge-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.50000000000006,
+            8.5,
+            -1025.3867605087992
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 16.08804935117597
+    },
+    {
+      "label": "second-shift",
+      "seconds": 97.502,
+      "pose": {
+        "x": 375.49988065352653,
+        "z": -1009.5808740107102,
+        "feet": 8.500929449187486,
+        "yaw": 0.0014757075333409076,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "sort-forge-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.50000000000006,
+            8.5,
+            -1025.3867605087992
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 16.08804935117597
+    },
+    {
+      "label": "second-shift",
+      "seconds": 98.221,
+      "pose": {
+        "x": 375.49988065352653,
+        "z": -1009.5808740107102,
+        "feet": 8.500929449187486,
+        "yaw": 0.0014757075333409076,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "sort-forge-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.50000000000006,
+            8.5,
+            -1025.3867605087992
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 16.08804935117597
+    },
+    {
+      "label": "second-shift",
+      "seconds": 98.944,
+      "pose": {
+        "x": 375.49988065352653,
+        "z": -1009.5808740107102,
+        "feet": 8.500929449187486,
+        "yaw": 0.0014757075333409076,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "sort-forge-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.50000000000006,
+            8.5,
+            -1025.3867605087992
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 16.08804935117597
+    },
+    {
+      "label": "second-shift",
+      "seconds": 99.661,
+      "pose": {
+        "x": 375.49988065352653,
+        "z": -1009.5808740107102,
+        "feet": 8.500929449187486,
+        "yaw": 0.0014757075333409076,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "sort-forge-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.50000000000006,
+            8.5,
+            -1025.3867605087992
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 16.08804935117597
+    },
+    {
+      "label": "second-shift",
+      "seconds": 100.383,
+      "pose": {
+        "x": 375.49988065352653,
+        "z": -1009.5808740107102,
+        "feet": 8.500929449187486,
+        "yaw": 0.0014757075333409076,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "sort-forge-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.50000000000006,
+            8.5,
+            -1025.3867605087992
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 16.08804935117597
+    },
+    {
+      "label": "second-shift",
+      "seconds": 101.099,
+      "pose": {
+        "x": 375.49988065352653,
+        "z": -1009.5808740107102,
+        "feet": 8.500929449187486,
+        "yaw": 0.0014757075333409076,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.50000000000006,
+            8.5,
+            -1024.4818606194342
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 15.19995677127979
+    },
+    {
+      "label": "second-shift",
+      "seconds": 101.833,
+      "pose": {
+        "x": 375.49988065352653,
+        "z": -1009.5808740107102,
+        "feet": 8.500929449187486,
+        "yaw": 0.0014757075333409076,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.50000000000006,
+            8.5,
+            -1023.1593709833987
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 13.905929094192661
+    },
+    {
+      "label": "second-shift",
+      "seconds": 102.556,
+      "pose": {
+        "x": 375.49988065352653,
+        "z": -1009.5808740107102,
+        "feet": 8.500929449187486,
+        "yaw": 0.0014757075333409076,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.50000000000006,
+            8.5,
+            -1021.8196349929344
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 12.601053698616493
+    },
+    {
+      "label": "second-shift",
+      "seconds": 103.266,
+      "pose": {
+        "x": 375.49988065352653,
+        "z": -1009.5808740107102,
+        "feet": 8.500929449187486,
+        "yaw": 0.0014757075333409076,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.50000000000006,
+            8.5,
+            -1020.5839729545745
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 11.40471263574274
+    },
+    {
+      "label": "second-shift",
+      "seconds": 103.974,
+      "pose": {
+        "x": 375.49988065352653,
+        "z": -1009.5808740107102,
+        "feet": 8.500929449187486,
+        "yaw": 0.0014757075333409076,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.50000000000006,
+            8.5,
+            -1019.3070212485052
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 10.178272153301327
+    },
+    {
+      "label": "second-shift",
+      "seconds": 104.69,
+      "pose": {
+        "x": 375.49988065352653,
+        "z": -1009.5808740107102,
+        "feet": 8.500929449187486,
+        "yaw": 0.0014757075333409076,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.50000000000006,
+            8.5,
+            -1017.9797745995778
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 8.918565750000559
+    },
+    {
+      "label": "second-shift",
+      "seconds": 105.407,
+      "pose": {
+        "x": 375.49988065352653,
+        "z": -1009.5808740107102,
+        "feet": 8.500929449187486,
+        "yaw": 0.0014757075333409076,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.50000000000006,
+            8.5,
+            -1016.7245482401054
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 7.747991057759887
+    },
+    {
+      "label": "second-shift",
+      "seconds": 106.137,
+      "pose": {
+        "x": 375.49988065352653,
+        "z": -1009.5808740107102,
+        "feet": 8.500929449187486,
+        "yaw": 0.0014757075333409076,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.50000000000006,
+            8.5,
+            -1015.4088552808568
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 6.5547425289313574
+    },
+    {
+      "label": "second-shift",
+      "seconds": 106.856,
+      "pose": {
+        "x": 375.49988065352653,
+        "z": -1009.5808740107102,
+        "feet": 8.500929449187486,
+        "yaw": 0.0014757075333409076,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.50000000000006,
+            8.5,
+            -1014.0678463280609
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 5.397425730111901
+    },
+    {
+      "label": "second-shift",
+      "seconds": 107.575,
+      "pose": {
+        "x": 375.49988065352653,
+        "z": -1009.5808740107102,
+        "feet": 8.500929449187486,
+        "yaw": 0.0014757075333409076,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.50000000000006,
+            8.5,
+            -1012.7987350170805
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 4.399308285596828
+    },
+    {
+      "label": "second-shift",
+      "seconds": 108.303,
+      "pose": {
+        "x": 375.49988065352653,
+        "z": -1009.5808740107102,
+        "feet": 8.500929449187486,
+        "yaw": 0.0014757075333409076,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            372.6218752194557,
+            8.5,
+            -1011.6002370848074
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 3.51578476354405
+    },
+    {
+      "label": "second-shift",
+      "seconds": 109.027,
+      "pose": {
+        "x": 375.49988065352653,
+        "z": -1009.5808740107102,
+        "feet": 8.500929449187486,
+        "yaw": 0.0014757075333409076,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            373.95013701629387,
+            8.5,
+            -1011.5058009164367
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 2.4712444099143247
+    },
+    {
+      "label": "second-shift",
+      "seconds": 109.753,
+      "pose": {
+        "x": 375.49988065352653,
+        "z": -1009.5808740107102,
+        "feet": 8.500929449187486,
+        "yaw": 0.0014757075333409076,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            375.27123295728205,
+            8.5,
+            -1011.5001940484974
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 1.9328914031702282
+    },
+    {
+      "label": "second-shift",
+      "seconds": 110.478,
+      "pose": {
+        "x": 375.49988065352653,
+        "z": -1009.5808740107102,
+        "feet": 8.500929449187486,
+        "yaw": 0.0014757075333409076,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "work-at-anvil",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            376.40573861253273,
+            8.5,
+            -1011.5000083164406
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:0:-2",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Pinewick",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:0:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 2.1221816899893624
+    }
+  ],
+  "defenseTrace": [
+    {
+      "label": "guest-before-neutral",
+      "seconds": 47.467,
+      "snapshot": {
+        "pose": {
+          "x": 375.3923825991384,
+          "z": -1010.5008212577711,
+          "feet": 8.500929449187486,
+          "yaw": 1.565252186636289,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "guest-before-neutral",
+      "seconds": 48.508,
+      "snapshot": {
+        "pose": {
+          "x": 375.39247904442163,
+          "z": -1010.5008209844824,
+          "feet": 8.500929449187486,
+          "yaw": 1.565252186636289,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "guest-before-neutral",
+      "seconds": 49.536,
+      "snapshot": {
+        "pose": {
+          "x": 375.39247904442163,
+          "z": -1010.5008209844824,
+          "feet": 8.500929449187486,
+          "yaw": 1.565252186636289,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "guest-before-neutral",
+      "seconds": 50.557,
+      "snapshot": {
+        "pose": {
+          "x": 375.39247904442163,
+          "z": -1010.5008209844824,
+          "feet": 8.500929449187486,
+          "yaw": 1.565252186636289,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "guest-before-neutral",
+      "seconds": 51.577,
+      "snapshot": {
+        "pose": {
+          "x": 375.39247904442163,
+          "z": -1010.5008209844824,
+          "feet": 8.500929449187486,
+          "yaw": 1.565252186636289,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "guest-before-neutral",
+      "seconds": 52.616,
+      "snapshot": {
+        "pose": {
+          "x": 375.39247904442163,
+          "z": -1010.5008209844824,
+          "feet": 8.500929449187486,
+          "yaw": 1.565252186636289,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 53.919,
+      "snapshot": {
+        "pose": {
+          "x": 375.4907123643585,
+          "z": -1009.5864506885774,
+          "feet": 8.500929449187486,
+          "yaw": 0.10702227151221334,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 54.63,
+      "snapshot": {
+        "pose": {
+          "x": 375.49121931891665,
+          "z": -1009.581731880441,
+          "feet": 8.500929449187486,
+          "yaw": 0.10702227151221334,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 55.347,
+      "snapshot": {
+        "pose": {
+          "x": 375.49121931891665,
+          "z": -1009.581731880441,
+          "feet": 8.500929449187486,
+          "yaw": 0.10702227151221334,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 56.064,
+      "snapshot": {
+        "pose": {
+          "x": 375.49121931891665,
+          "z": -1009.581731880441,
+          "feet": 8.500929449187486,
+          "yaw": 0.10702227151221334,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 56.778,
+      "snapshot": {
+        "pose": {
+          "x": 375.49121931891665,
+          "z": -1009.581731880441,
+          "feet": 8.500929449187486,
+          "yaw": 0.10702227151221334,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 57.496,
+      "snapshot": {
+        "pose": {
+          "x": 375.49121931891665,
+          "z": -1009.581731880441,
+          "feet": 8.500929449187486,
+          "yaw": 0.10702227151221334,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 58.219,
+      "snapshot": {
+        "pose": {
+          "x": 375.49121931891665,
+          "z": -1009.581731880441,
+          "feet": 8.500929449187486,
+          "yaw": 0.10702227151221334,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 58.946,
+      "snapshot": {
+        "pose": {
+          "x": 375.49121931891665,
+          "z": -1009.581731880441,
+          "feet": 8.500929449187486,
+          "yaw": 0.10702227151221334,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 59.687,
+      "snapshot": {
+        "pose": {
+          "x": 375.49121931891665,
+          "z": -1009.581731880441,
+          "feet": 8.500929449187486,
+          "yaw": 0.10702227151221334,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 60.424,
+      "snapshot": {
+        "pose": {
+          "x": 375.49121931891665,
+          "z": -1009.581731880441,
+          "feet": 8.500929449187486,
+          "yaw": 0.10702227151221334,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 61.145,
+      "snapshot": {
+        "pose": {
+          "x": 375.49121931891665,
+          "z": -1009.581731880441,
+          "feet": 8.500929449187486,
+          "yaw": 0.10702227151221334,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 61.884,
+      "snapshot": {
+        "pose": {
+          "x": 375.49121931891665,
+          "z": -1009.581731880441,
+          "feet": 8.500929449187486,
+          "yaw": 0.10702227151221334,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 62.595,
+      "snapshot": {
+        "pose": {
+          "x": 375.49121931891665,
+          "z": -1009.581731880441,
+          "feet": 8.500929449187486,
+          "yaw": 0.10702227151221334,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 63.32,
+      "snapshot": {
+        "pose": {
+          "x": 375.49121931891665,
+          "z": -1009.581731880441,
+          "feet": 8.500929449187486,
+          "yaw": 0.10702227151221334,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 64.046,
+      "snapshot": {
+        "pose": {
+          "x": 375.49121931891665,
+          "z": -1009.581731880441,
+          "feet": 8.500929449187486,
+          "yaw": 0.10702227151221334,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 64.779,
+      "snapshot": {
+        "pose": {
+          "x": 375.49121931891665,
+          "z": -1009.581731880441,
+          "feet": 8.500929449187486,
+          "yaw": 0.10702227151221334,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 65.495,
+      "snapshot": {
+        "pose": {
+          "x": 375.49121931891665,
+          "z": -1009.581731880441,
+          "feet": 8.500929449187486,
+          "yaw": 0.10702227151221334,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 66.212,
+      "snapshot": {
+        "pose": {
+          "x": 375.49121931891665,
+          "z": -1009.581731880441,
+          "feet": 8.500929449187486,
+          "yaw": 0.10702227151221334,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 66.931,
+      "snapshot": {
+        "pose": {
+          "x": 375.49121931891665,
+          "z": -1009.581731880441,
+          "feet": 8.500929449187486,
+          "yaw": 0.10702227151221334,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 67.659,
+      "snapshot": {
+        "pose": {
+          "x": 375.49121931891665,
+          "z": -1009.581731880441,
+          "feet": 8.500929449187486,
+          "yaw": 0.10702227151221334,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 68.384,
+      "snapshot": {
+        "pose": {
+          "x": 375.49121931891665,
+          "z": -1009.581731880441,
+          "feet": 8.500929449187486,
+          "yaw": 0.10702227151221334,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 69.107,
+      "snapshot": {
+        "pose": {
+          "x": 375.49121931891665,
+          "z": -1009.581731880441,
+          "feet": 8.500929449187486,
+          "yaw": 0.10702227151221334,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 69.828,
+      "snapshot": {
+        "pose": {
+          "x": 375.49121931891665,
+          "z": -1009.581731880441,
+          "feet": 8.500929449187486,
+          "yaw": 0.10702227151221334,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 70.564,
+      "snapshot": {
+        "pose": {
+          "x": 375.49121931891665,
+          "z": -1009.581731880441,
+          "feet": 8.500929449187486,
+          "yaw": 0.10702227151221334,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 71.291,
+      "snapshot": {
+        "pose": {
+          "x": 375.49121931891665,
+          "z": -1009.581731880441,
+          "feet": 8.500929449187486,
+          "yaw": 0.10702227151221334,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 72.024,
+      "snapshot": {
+        "pose": {
+          "x": 375.49121931891665,
+          "z": -1009.581731880441,
+          "feet": 8.500929449187486,
+          "yaw": 0.10702227151221334,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 72.757,
+      "snapshot": {
+        "pose": {
+          "x": 375.49121931891665,
+          "z": -1009.581731880441,
+          "feet": 8.500929449187486,
+          "yaw": 0.10702227151221334,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 73.479,
+      "snapshot": {
+        "pose": {
+          "x": 375.49121931891665,
+          "z": -1009.581731880441,
+          "feet": 8.500929449187486,
+          "yaw": 0.10702227151221334,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 74.218,
+      "snapshot": {
+        "pose": {
+          "x": 375.49121931891665,
+          "z": -1009.581731880441,
+          "feet": 8.500929449187486,
+          "yaw": 0.10702227151221334,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 74.951,
+      "snapshot": {
+        "pose": {
+          "x": 375.49121931891665,
+          "z": -1009.581731880441,
+          "feet": 8.500929449187486,
+          "yaw": 0.10702227151221334,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 75.684,
+      "snapshot": {
+        "pose": {
+          "x": 375.49121931891665,
+          "z": -1009.581731880441,
+          "feet": 8.500929449187486,
+          "yaw": 0.10702227151221334,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 76.42,
+      "snapshot": {
+        "pose": {
+          "x": 375.49121931891665,
+          "z": -1009.581731880441,
+          "feet": 8.500929449187486,
+          "yaw": 0.10702227151221334,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 77.156,
+      "snapshot": {
+        "pose": {
+          "x": 375.49121931891665,
+          "z": -1009.581731880441,
+          "feet": 8.500929449187486,
+          "yaw": 0.10702227151221334,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 77.881,
+      "snapshot": {
+        "pose": {
+          "x": 375.49121931891665,
+          "z": -1009.581731880441,
+          "feet": 8.500929449187486,
+          "yaw": 0.10702227151221334,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 78.605,
+      "snapshot": {
+        "pose": {
+          "x": 375.49121931891665,
+          "z": -1009.581731880441,
+          "feet": 8.500929449187486,
+          "yaw": 0.10702227151221334,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 79.347,
+      "snapshot": {
+        "pose": {
+          "x": 375.49121931891665,
+          "z": -1009.581731880441,
+          "feet": 8.500929449187486,
+          "yaw": 0.10702227151221334,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 80.074,
+      "snapshot": {
+        "pose": {
+          "x": 375.49121931891665,
+          "z": -1009.581731880441,
+          "feet": 8.500929449187486,
+          "yaw": 0.10702227151221334,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 80.8,
+      "snapshot": {
+        "pose": {
+          "x": 375.49121931891665,
+          "z": -1009.581731880441,
+          "feet": 8.500929449187486,
+          "yaw": 0.10702227151221334,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "before-open-trade",
+      "seconds": 81.884,
+      "snapshot": {
+        "pose": {
+          "x": 375.4987215853001,
+          "z": -1010.3663056485836,
+          "feet": 8.500929449187486,
+          "yaw": 1.708547130989971,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "before-review-buy",
+      "seconds": 82.527,
+      "snapshot": {
+        "pose": {
+          "x": 375.4987215853001,
+          "z": -1010.3663056485836,
+          "feet": 8.500929449187486,
+          "yaw": 1.708547130989971,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": true,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "before-confirm-buy",
+      "seconds": 82.632,
+      "snapshot": {
+        "pose": {
+          "x": 375.4987215853001,
+          "z": -1010.3663056485836,
+          "feet": 8.500929449187486,
+          "yaw": 1.708547130989971,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": true,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "confirm-buy",
+      "seconds": 82.712,
+      "snapshot": {
+        "pose": {
+          "x": 375.4987215853001,
+          "z": -1010.3663056485836,
+          "feet": 8.500929449187486,
+          "yaw": 1.708547130989971,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": true,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "confirm-buy",
+      "seconds": 82.98,
+      "snapshot": {
+        "pose": {
+          "x": 375.4987215853001,
+          "z": -1010.3663056485836,
+          "feet": 8.500929449187486,
+          "yaw": 1.708547130989971,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": true,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "before-review-sell",
+      "seconds": 83.006,
+      "snapshot": {
+        "pose": {
+          "x": 375.4987215853001,
+          "z": -1010.3663056485836,
+          "feet": 8.500929449187486,
+          "yaw": 1.708547130989971,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": true,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "before-confirm-sell",
+      "seconds": 83.117,
+      "snapshot": {
+        "pose": {
+          "x": 375.4987215853001,
+          "z": -1010.3663056485836,
+          "feet": 8.500929449187486,
+          "yaw": 1.708547130989971,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": true,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "confirm-sell",
+      "seconds": 83.195,
+      "snapshot": {
+        "pose": {
+          "x": 375.4987215853001,
+          "z": -1010.3663056485836,
+          "feet": 8.500929449187486,
+          "yaw": 1.708547130989971,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": true,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "confirm-sell",
+      "seconds": 83.456,
+      "snapshot": {
+        "pose": {
+          "x": 375.4987215853001,
+          "z": -1010.3663056485836,
+          "feet": 8.500929449187486,
+          "yaw": 1.708547130989971,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": true,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 83.798,
+      "snapshot": {
+        "pose": {
+          "x": 375.4998730895106,
+          "z": -1009.5859996946874,
+          "feet": 8.500929449187486,
+          "yaw": 0.0014757075333409076,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 84.511,
+      "snapshot": {
+        "pose": {
+          "x": 375.49988065352653,
+          "z": -1009.5808740107102,
+          "feet": 8.500929449187486,
+          "yaw": 0.0014757075333409076,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 85.23,
+      "snapshot": {
+        "pose": {
+          "x": 375.49988065352653,
+          "z": -1009.5808740107102,
+          "feet": 8.500929449187486,
+          "yaw": 0.0014757075333409076,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 85.946,
+      "snapshot": {
+        "pose": {
+          "x": 375.49988065352653,
+          "z": -1009.5808740107102,
+          "feet": 8.500929449187486,
+          "yaw": 0.0014757075333409076,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 86.687,
+      "snapshot": {
+        "pose": {
+          "x": 375.49988065352653,
+          "z": -1009.5808740107102,
+          "feet": 8.500929449187486,
+          "yaw": 0.0014757075333409076,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 87.418,
+      "snapshot": {
+        "pose": {
+          "x": 375.49988065352653,
+          "z": -1009.5808740107102,
+          "feet": 8.500929449187486,
+          "yaw": 0.0014757075333409076,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 88.128,
+      "snapshot": {
+        "pose": {
+          "x": 375.49988065352653,
+          "z": -1009.5808740107102,
+          "feet": 8.500929449187486,
+          "yaw": 0.0014757075333409076,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 88.846,
+      "snapshot": {
+        "pose": {
+          "x": 375.49988065352653,
+          "z": -1009.5808740107102,
+          "feet": 8.500929449187486,
+          "yaw": 0.0014757075333409076,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 89.562,
+      "snapshot": {
+        "pose": {
+          "x": 375.49988065352653,
+          "z": -1009.5808740107102,
+          "feet": 8.500929449187486,
+          "yaw": 0.0014757075333409076,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 90.28,
+      "snapshot": {
+        "pose": {
+          "x": 375.49988065352653,
+          "z": -1009.5808740107102,
+          "feet": 8.500929449187486,
+          "yaw": 0.0014757075333409076,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 91.005,
+      "snapshot": {
+        "pose": {
+          "x": 375.49988065352653,
+          "z": -1009.5808740107102,
+          "feet": 8.500929449187486,
+          "yaw": 0.0014757075333409076,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 91.741,
+      "snapshot": {
+        "pose": {
+          "x": 375.49988065352653,
+          "z": -1009.5808740107102,
+          "feet": 8.500929449187486,
+          "yaw": 0.0014757075333409076,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 92.472,
+      "snapshot": {
+        "pose": {
+          "x": 375.49988065352653,
+          "z": -1009.5808740107102,
+          "feet": 8.500929449187486,
+          "yaw": 0.0014757075333409076,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 93.195,
+      "snapshot": {
+        "pose": {
+          "x": 375.49988065352653,
+          "z": -1009.5808740107102,
+          "feet": 8.500929449187486,
+          "yaw": 0.0014757075333409076,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 93.918,
+      "snapshot": {
+        "pose": {
+          "x": 375.49988065352653,
+          "z": -1009.5808740107102,
+          "feet": 8.500929449187486,
+          "yaw": 0.0014757075333409076,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 94.624,
+      "snapshot": {
+        "pose": {
+          "x": 375.49988065352653,
+          "z": -1009.5808740107102,
+          "feet": 8.500929449187486,
+          "yaw": 0.0014757075333409076,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 95.345,
+      "snapshot": {
+        "pose": {
+          "x": 375.49988065352653,
+          "z": -1009.5808740107102,
+          "feet": 8.500929449187486,
+          "yaw": 0.0014757075333409076,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 96.064,
+      "snapshot": {
+        "pose": {
+          "x": 375.49988065352653,
+          "z": -1009.5808740107102,
+          "feet": 8.500929449187486,
+          "yaw": 0.0014757075333409076,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 96.789,
+      "snapshot": {
+        "pose": {
+          "x": 375.49988065352653,
+          "z": -1009.5808740107102,
+          "feet": 8.500929449187486,
+          "yaw": 0.0014757075333409076,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 97.503,
+      "snapshot": {
+        "pose": {
+          "x": 375.49988065352653,
+          "z": -1009.5808740107102,
+          "feet": 8.500929449187486,
+          "yaw": 0.0014757075333409076,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 98.228,
+      "snapshot": {
+        "pose": {
+          "x": 375.49988065352653,
+          "z": -1009.5808740107102,
+          "feet": 8.500929449187486,
+          "yaw": 0.0014757075333409076,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 98.945,
+      "snapshot": {
+        "pose": {
+          "x": 375.49988065352653,
+          "z": -1009.5808740107102,
+          "feet": 8.500929449187486,
+          "yaw": 0.0014757075333409076,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 99.663,
+      "snapshot": {
+        "pose": {
+          "x": 375.49988065352653,
+          "z": -1009.5808740107102,
+          "feet": 8.500929449187486,
+          "yaw": 0.0014757075333409076,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 100.389,
+      "snapshot": {
+        "pose": {
+          "x": 375.49988065352653,
+          "z": -1009.5808740107102,
+          "feet": 8.500929449187486,
+          "yaw": 0.0014757075333409076,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 101.104,
+      "snapshot": {
+        "pose": {
+          "x": 375.49988065352653,
+          "z": -1009.5808740107102,
+          "feet": 8.500929449187486,
+          "yaw": 0.0014757075333409076,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 101.838,
+      "snapshot": {
+        "pose": {
+          "x": 375.49988065352653,
+          "z": -1009.5808740107102,
+          "feet": 8.500929449187486,
+          "yaw": 0.0014757075333409076,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 102.56,
+      "snapshot": {
+        "pose": {
+          "x": 375.49988065352653,
+          "z": -1009.5808740107102,
+          "feet": 8.500929449187486,
+          "yaw": 0.0014757075333409076,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 103.267,
+      "snapshot": {
+        "pose": {
+          "x": 375.49988065352653,
+          "z": -1009.5808740107102,
+          "feet": 8.500929449187486,
+          "yaw": 0.0014757075333409076,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 103.978,
+      "snapshot": {
+        "pose": {
+          "x": 375.49988065352653,
+          "z": -1009.5808740107102,
+          "feet": 8.500929449187486,
+          "yaw": 0.0014757075333409076,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 104.693,
+      "snapshot": {
+        "pose": {
+          "x": 375.49988065352653,
+          "z": -1009.5808740107102,
+          "feet": 8.500929449187486,
+          "yaw": 0.0014757075333409076,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 105.421,
+      "snapshot": {
+        "pose": {
+          "x": 375.49988065352653,
+          "z": -1009.5808740107102,
+          "feet": 8.500929449187486,
+          "yaw": 0.0014757075333409076,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 106.139,
+      "snapshot": {
+        "pose": {
+          "x": 375.49988065352653,
+          "z": -1009.5808740107102,
+          "feet": 8.500929449187486,
+          "yaw": 0.0014757075333409076,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 106.862,
+      "snapshot": {
+        "pose": {
+          "x": 375.49988065352653,
+          "z": -1009.5808740107102,
+          "feet": 8.500929449187486,
+          "yaw": 0.0014757075333409076,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 107.583,
+      "snapshot": {
+        "pose": {
+          "x": 375.49988065352653,
+          "z": -1009.5808740107102,
+          "feet": 8.500929449187486,
+          "yaw": 0.0014757075333409076,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 108.314,
+      "snapshot": {
+        "pose": {
+          "x": 375.49988065352653,
+          "z": -1009.5808740107102,
+          "feet": 8.500929449187486,
+          "yaw": 0.0014757075333409076,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 109.029,
+      "snapshot": {
+        "pose": {
+          "x": 375.49988065352653,
+          "z": -1009.5808740107102,
+          "feet": 8.500929449187486,
+          "yaw": 0.0014757075333409076,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 109.756,
+      "snapshot": {
+        "pose": {
+          "x": 375.49988065352653,
+          "z": -1009.5808740107102,
+          "feet": 8.500929449187486,
+          "yaw": 0.0014757075333409076,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 110.48,
+      "snapshot": {
+        "pose": {
+          "x": 375.49988065352653,
+          "z": -1009.5808740107102,
+          "feet": 8.500929449187486,
+          "yaw": 0.0014757075333409076,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "before-open-trade",
+      "seconds": 110.74,
+      "snapshot": {
+        "pose": {
+          "x": 375.4999819841758,
+          "z": -1010.3612542809468,
+          "feet": 8.500929449187486,
+          "yaw": 3.141462805805957,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    }
+  ],
+  "warm": {
+    "serving": {
+      "p": {
+        "x": 375.49867264190317,
+        "z": -1010.3611872345722,
+        "feet": 8.500929449187486,
+        "yaw": 3.1320307257740416,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "work-at-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            376.40573861253273,
+            8.5,
+            -1011.5000083164406
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    "startedMs": 1798331075241,
+    "closedMs": 1798331187127
+  },
+  "anvilSha256": "50baf9a617687951165730ed972d5ad61ce44285b3badd336c56ce60ca972af7",
+  "nextShift": {
+    "prior": 1,
+    "away": 1,
+    "off": {
+      "p": {
+        "x": 375.49988065352653,
+        "z": -1009.5808740107102,
+        "feet": 8.500929449187486,
+        "yaw": 0.0014757075333409076,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "work-at-anvil",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            376.40573861253273,
+            8.5,
+            -1011.5000083164406
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "available": false,
+      "traceSeconds": 110.478
+    }
+  },
+  "restock": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:blacksmith:snow:small:2",
+      "itemId": "artifice:material:flint-flake",
+      "cycle": 1,
+      "quantity": 2,
+      "recipeId": "artifice:recipe:flint-flake",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:blacksmith:snow:small:2",
+      "itemId": "artifice:material:flint-flake",
+      "cycle": 2,
+      "quantity": 2,
+      "recipeId": "artifice:recipe:flint-flake",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "firstPaid": {
+    "receipts": [
+      {
+        "kind": "adventure-trade",
+        "pendingRevision": "01271e5a-4053-4d8b-8773-08f7fe8fe163",
+        "quoteId": "01271e5a-4053-4d8b-8773-08f7fe8fe163",
+        "merchantId": "r3a:blacksmith:snow:small:2",
+        "itemId": "artifice:material:flint-flake",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      {
+        "kind": "adventure-trade",
+        "pendingRevision": "2237074a-1b17-4b81-ae99-3e520a505880",
+        "quoteId": "2237074a-1b17-4b81-ae99-3e520a505880",
+        "merchantId": "r3a:blacksmith:snow:small:2",
+        "itemId": "artifice:material:flint-flake",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      }
+    ]
+  },
+  "account": {
+    "wallet": 960,
+    "funds": 1040,
+    "stock": 4,
+    "revision": 4,
+    "lastSupplyCycle": 2
+  },
+  "settingsSave": "World edits verified and saved",
+  "saved": {
+    "ledgerSha256": "631d445d9d727f355d3cc9ad0275f99f8d4245aa4e461d1e0c161338f4215b00",
+    "workdaySha256": "262283c87933cec1a87cc4cf3a345bece72f8c741b4e2138abf1703b1789b3f9",
+    "cycle": 2,
+    "ownership": [
+      "b8efcf6fc54adc3697cadbdc496aa37ba79101c2299dbdc3d53a2d23d1e6dcf8",
+      "9f006b90e61304cd2f1360de2da2391adba06c3003e63f4efaf20e9f577f162b"
+    ]
+  },
+  "originClosed": "ECONNREFUSED",
+  "coldAnvilSha256": "a1baeb76da457c8a39423872d25409a68a99d263596d26a8d662bb904369a85d",
+  "cold": {
+    "exactLedger": true,
+    "exactWorkday": true,
+    "fromServiceWorker": true,
+    "restored": {
+      "id": "civ:surface-v1:1518278573:0:-2:blacksmith",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "work-at-anvil",
+      "restored": true,
+      "completedCycles": 2,
+      "actor": {
+        "id": "mob-p3xz8t-2",
+        "position": [
+          376.40573861253273,
+          8.5,
+          -1011.5000083164406
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "customer": {
+      "x": 375.5,
+      "z": -1010.5,
+      "feet": 8.500000397876105,
+      "yaw": 3.141592653589793,
+      "seed": 1518278573,
+      "creative": false,
+      "onGround": true
+    },
+    "glError": 0,
+    "contextLost": false,
+    "startedMs": 1798331187573
+  },
+  "verified": true,
+  "jobReady": true,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:51220",
+    "profileAbsentMs": 1798331074846,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "8bd10620329989962117dcb459a355b230b105ddbdbad72e6a08341c424321c8",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798331075241,
+        "requests": [
+          {
+            "requestId": "CD4F0A23FCABB8D1CEBE1FA240BEE811",
+            "method": "GET",
+            "url": "http://127.0.0.1:51220/preboot",
+            "ms": 1798331075256
+          },
+          {
+            "requestId": "2348D82772794DCE6607DB540F020A1C",
+            "method": "GET",
+            "url": "http://127.0.0.1:51220/?alpha-preview",
+            "ms": 1798331093716
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "CD4F0A23FCABB8D1CEBE1FA240BEE811",
+            "url": "http://127.0.0.1:51220/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798331075262
+          },
+          {
+            "requestId": "2348D82772794DCE6607DB540F020A1C",
+            "url": "http://127.0.0.1:51220/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798331093719
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:51220/preboot",
+            "ms": 1798331075265
+          },
+          {
+            "url": "http://127.0.0.1:51220/?alpha-preview",
+            "ms": 1798331093722
+          }
+        ],
+        "closedMs": 1798331187126,
+        "sessions": [
+          {
+            "name": "Session_13442804677587075",
+            "bytes": 12293,
+            "sha256": "e65bcde6477b85fa4e849eb2281ed8eee8aa51c94afa4826cdb918d4e23a1f0a",
+            "createdMs": 1798331077579.1853,
+            "modifiedMs": 1798331186928.1177,
+            "visits": [
+              "http://127.0.0.1:51220/preboot",
+              "http://127.0.0.1:51220/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798331187573,
+        "requests": [
+          {
+            "requestId": "F288AA42C4990E90D4191D9FC7BAAF8E",
+            "method": "GET",
+            "url": "http://127.0.0.1:51220/?alpha-preview",
+            "ms": 1798331187585
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "F288AA42C4990E90D4191D9FC7BAAF8E",
+            "url": "http://127.0.0.1:51220/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798331187605
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:51220/?alpha-preview",
+            "ms": 1798331187608
+          }
+        ],
+        "closedMs": 1798331207212,
+        "sessions": [
+          {
+            "name": "Session_13442804677587075",
+            "bytes": 12293,
+            "sha256": "e65bcde6477b85fa4e849eb2281ed8eee8aa51c94afa4826cdb918d4e23a1f0a",
+            "createdMs": 1798331077579.1853,
+            "modifiedMs": 1798331186928.1177,
+            "visits": [
+              "http://127.0.0.1:51220/preboot",
+              "http://127.0.0.1:51220/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442804789931315",
+            "bytes": 17067,
+            "sha256": "93d40b92f00ff0bd7c7698dc1a4662cf4211587b8eac87daee4e1b9caf7f24bb",
+            "createdMs": 1798331189930.6282,
+            "modifiedMs": 1798331207042.204,
+            "visits": [
+              "http://127.0.0.1:51220/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "1eb5b74edeada2d7dbbc9451ea2e94abdc50d9b6755abc433b42b26ae1c32b59"
+      }
+    ]
+  },
+  "wallSeconds": 132.565
+}
