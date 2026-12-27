@@ -1,0 +1,53 @@
+[
+  {
+    "label": "first-home-to-post-window",
+    "seconds": 65.23,
+    "pose": {
+      "x": 2050.6345452609903,
+      "z": 2839.5000000026303,
+      "feet": 17.500558806925042,
+      "yaw": -1.5707963463455759,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    "smith": {
+      "id": "civ:surface-v1:180:2:3:blacksmith",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "walk-to-anvil",
+      "restored": false,
+      "completedCycles": 0,
+      "actor": {
+        "id": "mob-50-1",
+        "position": [
+          2042.7805960007718,
+          17.5,
+          2856.499395166484
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    },
+    "venue": {
+      "site": {
+        "site": "civ:surface-v1:180:2:3",
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "name": "Flintfold",
+      "phase": "reopened",
+      "citizens": [
+        "civ:surface-v1:180:2:3:blacksmith"
+      ],
+      "tradeAvailable": false
+    },
+    "actualDistance": 18.726023467862788,
+    "expectedPoint": [
+      2050.5,
+      17.5,
+      2839.5
+    ]
+  }
+]
