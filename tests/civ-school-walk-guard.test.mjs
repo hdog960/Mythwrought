@@ -1,0 +1,5 @@
+import test from'node:test';import assert from'node:assert/strict';import{verifySchoolWalkObserver,walkSchoolObserved}from'../tools/civilization/school-walk-guard.mjs';
+const player={evaluate:fn=>fn({read(){},readiness(){}})},page={keyboard:{up:async()=>{}}};
+test('actual observer interface and sixth argument passed untouched',async()=>{assert(await verifySchoolWalkObserver(player));const r=await walkSchoolObserved(page,[[1,2,3]],0,25,true,player,{walk:async(...a)=>{assert.equal(a[5],player);return{completed:a[1]};}});assert.equal(r.completed.length,1);});
+test('legacy index array and missing actual method rejected before movement',async()=>{await assert.rejects(verifySchoolWalkObserver([1,2]),/obsolete tight-index/);await assert.rejects(verifySchoolWalkObserver({evaluate:fn=>fn({})}),/invalid actual walk observer/);});
+test('unresolved movement rejects at watchdog and releases W',async()=>{let released=false;await assert.rejects(walkSchoolObserved({keyboard:{up:async()=>{released=true;}}},[[1,2,3]],0,1,true,player,{walk:()=>new Promise(()=>{}),watchdogGraceMs:3}),/watchdog/);assert(released);});

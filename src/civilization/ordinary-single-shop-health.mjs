@@ -6,6 +6,7 @@ import {generalStoreSources} from './original-general-store.mjs';
 import {materialWorkshops} from './original-material-workshops.mjs';
 import {stonemasons} from './original-stonemasons.mjs';
 import {settlementClassForSite} from './settlement-identity.mjs';
+import {registeredSchoolSource,isRegisteredSchoolId} from './ordinary-registered-school.mjs';
 const materialSources=Object.freeze([...materialWorkshops,...stonemasons]);
 const signedShopSources=Object.freeze([...generalStoreSources,...materialSources]);
 import {GAMEPLAY_DB,GAMEPLAY_STORE,openGameplayTransactions} from '../age-of-integration/gameplay-transactions.mjs';
@@ -15,14 +16,19 @@ const namespace='civ-ordinary-single-shop',actorId='ordinary-player',digest=/^[a
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),validHealth=v=>Number.isFinite(v)&&v>=0&&v<=100;
 export const ordinarySingleShopHealthScope=seed=>Object.freeze({worldId:'world:'+seed,profileId:generator,generation:'civ:ordinary-single-shop-player-health'});
 const sourceWorker=(scope,source)=>scope.site+':'+source.key+':'+(source.worker?.occupation??source.occupation??'shopkeeper');
-export function registeredOrdinaryShopOwner(scope,owner){return owner?.site===scope?.site&&Array.isArray(owner.citizens)&&signedShopSources.some(source=>owner.citizens.some(c=>c.id===sourceWorker(scope,source)));}
+function registeredSchoolTeacherId(scope,id){
+ if(typeof id!=='string'||typeof scope?.site!=='string'||!id.startsWith(scope.site+':'))return false;
+ const m=/^r4-schoolhouse-(mountain|snow|temperate|desert|enchanted-forest)-(small|medium|large)-(\d{2}):teacher$/.exec(id.slice(scope.site.length+1));
+ return !!m&&isRegisteredSchoolId('r4:schoolhouse:'+m.slice(1).join(':'));
+}
+export function registeredOrdinaryShopOwner(scope,owner){return owner?.site===scope?.site&&Array.isArray(owner.citizens)&&(signedShopSources.some(source=>owner.citizens.some(c=>c.id===sourceWorker(scope,source)))||owner.citizens.some(c=>registeredSchoolTeacherId(scope,c.id)));}
 export function ordinarySingleShopHealthCandidate({world,scope,plots,qualification,location,owner,indexSites,competingHost}){
  if(competingHost!==false||!qualification?.active||qualification.naturalBirthAllowed!==false||world?.seed!==scope?.seed||scope.generator!==generator||world.base?.generationProfile?.generator!==generator||world.base.authoredTerrain||world.base.aetherwildsGatewaySite?.artifactEligible===true||[-88,27193].includes(scope.seed)||!Number.isSafeInteger(scope.seed)||scope.isolated!==true||!Array.isArray(indexSites)||indexSites.length!==1||!same(indexSites[0],location)||!same(location?.scope,scope)||!Array.isArray(plots)||plots.length!==1||!Array.isArray(location.roads)||!location.roads.length||qualification.seed!==scope.seed||qualification.site!==scope.site||qualification.generator!==generator||!digest.test(location.placementSha256)||!digest.test(location.pavedStageSha256)||qualification.placementSha256!==location.placementSha256||qualification.pavedStageSha256!==location.pavedStageSha256)return null;
- const plot=plots[0],source=signedShopSources.find(s=>s.canonicalId===plot?.canonicalId&&s.sourceVersion===plot?.sourceVersion);
+  const plot=plots[0],school=registeredSchoolSource(plot),source=signedShopSources.find(s=>s.canonicalId===plot?.canonicalId&&s.sourceVersion===plot?.sourceVersion)??(school?{canonicalId:plot.canonicalId,sourceVersion:plot.sourceVersion,key:plot.canonicalId.replaceAll(':','-'),occupation:'teacher',classification:school.settlement}:null);
  if(!source||plot.turns!==0||!Array.isArray(plot.origin)||plot.origin.length!==3||!plot.origin.every(Number.isSafeInteger)||source.occupation==='healer'||owner?.site!==scope.site||owner.clinic||owner.isCurrent?.()!==true)return null;
  // Material roles must agree with the stock class derived from the signed site;
  // an exact source version and live source-bound citizen remain mandatory.
- if(materialSources.includes(source)&&(!scope.site.startsWith(`civ:surface-v1:${scope.seed}:`)||settlementClassForSite(scope.site)!==source.classification))return null;
+ if((materialSources.includes(source)||school)&&(!scope.site.startsWith(`civ:surface-v1:${scope.seed}:`)||settlementClassForSite(scope.site)!==source.classification))return null;
  const workerId=sourceWorker(scope,source);
  if(!Array.isArray(owner.citizens)||owner.citizens.filter(c=>c.id===workerId&&c.isCurrent?.()===true).length!==1)return null;
  return Object.freeze({scope:ordinarySingleShopHealthScope(scope.seed),site:scope.site,source:source.canonicalId,sourceVersion:source.sourceVersion,placementSha256:location.placementSha256,pavedStageSha256:location.pavedStageSha256,workerId});
