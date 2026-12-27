@@ -16,7 +16,7 @@ test('actual Mossspring source and contract use existing owner-aware rank; no ge
  assert.deepEqual(mossvial.route.at(-1),[14,2,32]);
  assert.deepEqual(mossvial.publicCell,[14,2,34]);
  for(const row of generalStoreSources.filter(s=>s.biome==='enchanted-forest'))
-  assert.equal(supportsOrdinaryMerchantHillSource(site,row,0),row===source||row===mossvial);
+  assert.equal(supportsOrdinaryMerchantHillSource(site,row,0),row===source||row===mossvial||row.canonicalId==='r2:magic-shop:enchanted-forest:medium:02');
  const exact={...request,canonicalId:mossvial.canonicalId,sourceVersion:mossvial.sourceVersion,contractSha256:mossvial.placementSha256};
  assert(rankedVillagePotionMerchant(exact));
  for(const override of [{sourceVersion:source.sourceVersion},{contractSha256:source.placementSha256},{classification:'town'},{turns:1}])

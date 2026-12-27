@@ -2,7 +2,7 @@ import {isRegisteredTownPetShop} from '../../src/civilization/original-pet-shops
 import { chunkCoord, chunkWindow } from '../../src/voxel.mjs';
 import {rebindMountedMerchantGrade} from './mounted-merchant-grade-rebind.mjs';
 import {merchantGradeCourseCountMatches} from './merchant-grade-course-count.mjs';
-import {rankedVillagePotionMerchant,rankedVillageSnowTailorMerchant,rankedTownSnowMagicMerchant,rankedTownForestPotionMerchant,rankedVillageMountainTailorMerchant} from './ranked-temperate-village-potion-merchant.mjs';
+import {rankedVillagePotionMerchant,rankedVillageSnowTailorMerchant,rankedTownSnowMagicMerchant,rankedTownForestPotionMerchant,rankedVillageMountainTailorMerchant,rankedForestMagicMerchant} from './ranked-temperate-village-potion-merchant.mjs';
 import {switchbackStoneMarketWorkdays} from '../../src/civilization/original-mountain-market-workday.mjs';
 import {observeBearing,emptyTerrainResult,sourceSurveyEnvelope} from './empty-terrain-survey.mjs';
 import {smallBarracksIds,smallBarracksSource} from '../../src/civilization/small-barracks-sources.mjs';
@@ -1034,7 +1034,8 @@ for (const canonicalId of ids) {
       (canonicalId === 'r2:magic-shop:temperate:medium:03' && sourceVersion === 'f4e847f684c87a4507ba7fc3087e78aa22d06a896c9eca0be21f2ba94c279a5e' && classification === 'village' && tradeManualCells.length === 4020) ||
       (canonicalId === 'r2:magic-shop:mountain:large:03' && sourceVersion === '7ffbd443b5017e593a65faa230f6062171fc93afc9c15aad818edf297b436479' && classification === 'town' && tradeManualCells.length === 3563) ||
       (canonicalId === 'r2:potion-shop:mountain:large:03' && sourceVersion === '217545a59876174db8457f396eabb3abf33320ecda4dbb15a91308b5d78cb5f0' && classification === 'town' && tradeManualCells.length === 4051) ||
-      (canonicalId === 'r2:potion-shop:enchanted-forest:medium:02' && sourceVersion === 'b0b3e4435503baa6ad4e100da30dcaa6f7dba0dccae2939fcb152eb80b9c0b6e' && classification === 'village' && tradeManualCells.length === 3188));
+      (canonicalId === 'r2:potion-shop:enchanted-forest:medium:02' && sourceVersion === 'b0b3e4435503baa6ad4e100da30dcaa6f7dba0dccae2939fcb152eb80b9c0b6e' && classification === 'village' && tradeManualCells.length === 3188) ||
+      (canonicalId === 'r2:magic-shop:enchanted-forest:medium:02' && sourceVersion === '2dbbf010d52bfd646757fbca30ba9200a1db1922f7d7272283510c2370927602' && classification === 'village' && tradeManualCells.length === 2842));
   const expandedShop = requestedTurn === 0 && tradeManualCells.length > MANUAL14_MAX_CELLS &&
     (arcanePages || petPages || (isDesertManuscriptShop(generalSource) && generalSource.manual14Rows === tradeManualCells.length) || (generalStoreSources.includes(generalSource) && generalSource.category === 'butcher') ||
      (villageBakeries.includes(generalSource) && generalSource.manual14Rows === tradeManualCells.length));
@@ -1323,10 +1324,11 @@ for (const canonicalId of ids) {
   const exactFoodShopHill=Boolean((butcherSource||bakerySource||reviewedButcher||registeredPetHill||isDesertManuscriptShop(generalSource))&&supportsOrdinaryInstitutionHillSite(site,contract));
   const exactPotionMerchantHill=rankedVillagePotionMerchant({canonicalId,sourceVersion,contractSha256:storeBank?.source?.placementContractSha256,classification,biome:site.biome,turns:requestedTurn,villageGeneralStoreProbe,bakerySource,reviewedButcher});
   const exactSnowTailorMerchantHill=rankedVillageSnowTailorMerchant({canonicalId,sourceVersion,contractSha256:storeBank?.source?.placementContractSha256,classification,biome:site.biome,turns:requestedTurn,villageGeneralStoreProbe,bakerySource,reviewedButcher});
+  const exactForestMagicHill=rankedForestMagicMerchant({canonicalId,sourceVersion,contractSha256:storeBank?.source?.placementContractSha256,classification,biome:site.biome,turns:requestedTurn,villageGeneralStoreProbe,bakerySource,reviewedButcher});
   const exactTownSnowMagicHill=rankedTownSnowMagicMerchant({canonicalId,sourceVersion,contractSha256:storeBank?.source?.placementContractSha256,classification,biome:site.biome,turns:requestedTurn,villageGeneralStoreProbe,bakerySource,reviewedButcher});
   const exactTownForestPotionHill=rankedTownForestPotionMerchant({canonicalId,sourceVersion,contractSha256:storeBank?.source?.placementContractSha256,classification,biome:site.biome,turns:requestedTurn,villageGeneralStoreProbe,bakerySource,reviewedButcher});
   const exactMountainTailorHill=rankedVillageMountainTailorMerchant({canonicalId,sourceVersion,contractSha256:storeBank?.source?.placementContractSha256,classification,biome:site.biome,turns:requestedTurn,villageGeneralStoreProbe,bakerySource,reviewedButcher});
-  if (!promising.length && ((institutionProbe && institution)||exactStableHill||exactInnHill||exactSeedHill||exactGrainHill||exactBathHill||exactPublicanHill||exactFoodShopHill||exactBankHill||exactTownLookout||exactVillageCraft||exactTownForgeHill||exactBarracks||exactVillageGatehouse||exactPotionMerchantHill||exactSnowTailorMerchantHill||exactTownSnowMagicHill||exactTownForestPotionHill||exactMountainTailorHill||(villageGeneralStoreProbe && generalSource?.biome==="temperate")) && !fixedPose && !retainedWorld &&
+  if (!promising.length && ((institutionProbe && institution)||exactStableHill||exactInnHill||exactSeedHill||exactGrainHill||exactBathHill||exactPublicanHill||exactFoodShopHill||exactBankHill||exactTownLookout||exactVillageCraft||exactTownForgeHill||exactBarracks||exactVillageGatehouse||exactPotionMerchantHill||exactSnowTailorMerchantHill||exactForestMagicHill||exactTownSnowMagicHill||exactTownForestPotionHill||exactMountainTailorHill||(villageGeneralStoreProbe && generalSource?.biome==="temperate")) && !fixedPose && !retainedWorld &&
       generator === 'mythwrought-world-ascension-v120' && supportsOrdinaryInstitutionHillBiome(site.biome)) {
     if(!world.pack3Runtime)mountSettlementConstruction(world,storage,{allowCompactPack1:true,includePack3:true});
     const image=readVillagePlacementSave(storage,seed,{allowCompactPack1:true,includePack3:true});
@@ -1342,7 +1344,7 @@ for (const canonicalId of ids) {
     // and keep a few raised poses: the street that joins both gates is only checked after a real mount.
     const hillCandidates=exactVillageGatehouse?3:1;
     const clearHillCenters=exactVillageGatehouse&&terrain?nominateClearHillCenters(world,contract,terrain,{isReserved:outsideSearch})?.centers??[]:[];
-    const ordinary=Boolean(institutionProbe&&institution||exactStableHill||exactInnHill||exactSeedHill||exactGrainHill||exactBathHill||exactPublicanHill||exactFoodShopHill||exactBankHill||exactTownLookout||exactVillageCraft||exactTownForgeHill||exactBarracks||exactPotionMerchantHill||exactSnowTailorMerchantHill||exactTownSnowMagicHill||exactTownForestPotionHill||exactMountainTailorHill);
+    const ordinary=Boolean(institutionProbe&&institution||exactStableHill||exactInnHill||exactSeedHill||exactGrainHill||exactBathHill||exactPublicanHill||exactFoodShopHill||exactBankHill||exactTownLookout||exactVillageCraft||exactTownForgeHill||exactBarracks||exactPotionMerchantHill||exactSnowTailorMerchantHill||exactForestMagicHill||exactTownSnowMagicHill||exactTownForestPotionHill||exactMountainTailorHill);
     // Wide vaults can fail the section limit at almost every origin. Keep more
     // nominations so those failures do not exhaust the short list. Every pose
     // still receives the ordinary terrain, approach, mount and save checks.
@@ -1539,7 +1541,7 @@ for (const canonicalId of ids) {
         }
         if(!current())break;
         if(repeated(probes))continue;
-        const merchant=villageGeneralStoreProbe&&!bakerySource&&!reviewedButcher&&!isRegisteredTownPetShop(generalSource)&&(generalSource?.biome==="temperate"||exactPotionMerchantHill||exactSnowTailorMerchantHill||exactTownSnowMagicHill||exactTownForestPotionHill||exactMountainTailorHill); const proof=await (merchant?prepareOrdinaryMerchantHill:prepareOrdinaryInstitutionHill)(world,{scope,before:serialized,beforeSha256,site,pose,contract,blueprint,probes,reservedAt,current,autoExteriorRamp:!merchant});
+        const merchant=villageGeneralStoreProbe&&!bakerySource&&!reviewedButcher&&!isRegisteredTownPetShop(generalSource)&&(generalSource?.biome==="temperate"||exactPotionMerchantHill||exactSnowTailorMerchantHill||exactForestMagicHill||exactTownSnowMagicHill||exactTownForestPotionHill||exactMountainTailorHill); const proof=await (merchant?prepareOrdinaryMerchantHill:prepareOrdinaryInstitutionHill)(world,{scope,before:serialized,beforeSha256,site,pose,contract,blueprint,probes,reservedAt,current,autoExteriorRamp:!merchant});
         if(!proof.ok){
           if (exactSeedHill) console.log(JSON.stringify({ seedParcelRefusal: proof.reason, pose, at:proof.at }));
           excluded?.remember(proof,pose,probes);

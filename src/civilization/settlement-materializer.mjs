@@ -992,7 +992,11 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
       site.biome === 'enchanted-forest' && plan?.turns === 0 && additions.manual14 === 3188 &&
       plan.canonicalId === 'r2:potion-shop:enchanted-forest:medium:02' &&
       plan.sourceVersion === 'b0b3e4435503baa6ad4e100da30dcaa6f7dba0dccae2939fcb152eb80b9c0b6e';
-    if(ordinaryInstitutionHill || mossvialHill){
+    const moonspindleHill = ordinaryMerchantHill && site.classification === 'village' &&
+      site.biome === 'enchanted-forest' && plan?.turns === 0 && additions.manual14 === 2842 &&
+      plan.canonicalId === 'r2:magic-shop:enchanted-forest:medium:02' &&
+      plan.sourceVersion === '2dbbf010d52bfd646757fbca30ba9200a1db1922f7d7272283510c2370927602';
+    if(ordinaryInstitutionHill || mossvialHill || moonspindleHill){
       if(!expanding||priorFence!==null||world.manual14Layer?.size()!==0||candidate.manual14Layer?.size()!==0)
         throw new SettlementLayoutRefusal('Ordinary institution hill requires a pristine expanded owner');
       const terrainBefore=readVillagePlacementSave(storage,seed,{...owners,includeConstructionFence:false});

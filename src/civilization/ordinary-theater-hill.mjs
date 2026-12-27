@@ -526,7 +526,13 @@ export function supportsOrdinaryMerchantHillSource(site,source,turns){
   return Array.isArray(doors)&&[1,2].includes(doors.length)&&doors.every(d=>d.road===true&&d.facing==='north'&&d.at?.length===3&&d.at.every(Number.isSafeInteger))&&
    (doors.length===1||doors[0].at[1]===doors[1].at[1]&&doors[0].at[2]===doors[1].at[2]&&Math.abs(doors[0].at[0]-doors[1].at[0])===1);
  }
- if(!row||row.biome!==site.biome||row.category!=='potion-shop'||(row.settlement??'village')!=='village'||(row.occupation??'shopkeeper')!=='shopkeeper')return false;
+ const forestMagic=row?.category==='magic-shop'&&row.itemId==='artifice:material:frontier-cliff-light-dust'&&
+  row.canonicalId==='r2:magic-shop:enchanted-forest:medium:02'&&
+  row.sourceVersion==='2dbbf010d52bfd646757fbca30ba9200a1db1922f7d7272283510c2370927602'&&
+  row.placementSha256==='3d902aa2b01c1169844d8f7f166c9af8016d8515c579573fb1b7cda7aa4e8a5c'&&
+  row.stockPolicyRevision==='adventure:ad6:moonspindle-daily-v1'&&
+  js([source.category,source.occupation,source.stockPolicyRevision,source.itemId,source.paired?.entrances,source.settlement])===js([row.category,row.occupation,row.stockPolicyRevision,row.itemId,row.paired?.entrances,row.settlement]);
+ if(!row||row.biome!==site.biome||(row.category!=='potion-shop'&&!forestMagic)||(row.settlement??'village')!=='village'||(row.occupation??'shopkeeper')!=='shopkeeper')return false;
  const doors=row.paired?.entrances;
  return Array.isArray(doors)&&[1,2].includes(doors.length)&&doors.every(d=>d.road===true&&d.facing==='north'&&d.at?.length===3&&d.at.every(Number.isSafeInteger))&&
    (doors.length===1||doors[0].at[1]===doors[1].at[1]&&doors[0].at[2]===doors[1].at[2]&&Math.abs(doors[0].at[0]-doors[1].at[0])===1);
