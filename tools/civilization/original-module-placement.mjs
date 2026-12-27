@@ -18,7 +18,7 @@ export {originalModulePlacement} from '../../src/civilization/original-module-pl
 // straight links only.
 export function authoredCorner(blueprint, plan, a, b) {
   const mason = plan.turns === 0 && matchesMasonSource(plan.canonicalId, blueprint, plan.sourceVersion);
-  const exactFifth=plan.turns===0&&plan.canonicalId==='r3:blacksmith:desert:small:5'&&plan.sourceVersion==='3263d40035ee91c8e215b5307fd0fe978c338680eaa7f7f092fe4dae7fb2cac8'&&matchesModuleProducer(plan,blueprint.id)&&inactiveSecondForgeSource(blueprint,plan.sourceVersion)?.canonicalId===plan.canonicalId;
+  const exactFifth=plan.turns===0&&[['r3:blacksmith:desert:small:5','3263d40035ee91c8e215b5307fd0fe978c338680eaa7f7f092fe4dae7fb2cac8'],['r3:blacksmith:temperate:large:4','747536480a4566edea378d37fc5f69c7c9434dc2e5ac26a14d35c835febe50ee']].some(([id,version])=>plan.canonicalId===id&&plan.sourceVersion===version)&&matchesModuleProducer(plan,blueprint.id)&&inactiveSecondForgeSource(blueprint,plan.sourceVersion)?.canonicalId===plan.canonicalId;
   if (a.y !== b.y || !mason && !exactFifth && ![forestLumberyardWorkday, ...villageLumberyards, ...materialWorkshops].some(({ canonicalId, sourceVersion }) =>
     plan.canonicalId === canonicalId && plan.sourceVersion === sourceVersion && matchesModuleProducer(plan, blueprint.id))) return null;
   const cleared = (x, z) => blueprint.clearances.some(lane => a.y === lane.y && x >= lane.x && x < lane.x + lane.width &&

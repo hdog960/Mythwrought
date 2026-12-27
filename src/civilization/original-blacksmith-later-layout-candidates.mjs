@@ -131,5 +131,38 @@ export const laterLayoutForgeCandidates=Object.freeze([
     "stockSpace": "rear",
     "anvilSpace": "front",
     "stockPolicyRevision": "adventure:ad6:desert-blacksmith-large3-workday-v1"
+  },
+  {
+    "canonicalId": "r3:blacksmith:temperate:large:4",
+    "producerId": "r3a:blacksmith:temperate:large:4",
+    "sourceVersion": "747536480a4566edea378d37fc5f69c7c9434dc2e5ac26a14d35c835febe50ee",
+    "biome": "temperate",
+    "size": "large",
+    "classification": "town",
+    "turns": 0,
+    "entrance": [
+      18,
+      2,
+      38
+    ],
+    "placementContractSha256": "452e823c77a71a2a3292f8cf1f9a01b5f652025b09ae1303a27bb3dd5f0c0c0f",
+    "layout": "cold-fourth",
+    "fingerprint": "2cd86d92",
+    "anvil": [
+      34,
+      2,
+      32
+    ],
+    "hearth": [
+      3,
+      2,
+      12
+    ],
+    "anvilName": "cold hammer anvil",
+    "hearthName": "cold hearth, unpowered hollow chimney",
+    "workSpace": "front",
+    "stockSpace": "rear",
+    "anvilSpace": "east-bay",
+    "stockPolicyRevision": "adventure:ad6:temperate-blacksmith-large4-workday-v1"
   }
 ].map(row=>Object.freeze({...row,entrance:Object.freeze(row.entrance)})));
