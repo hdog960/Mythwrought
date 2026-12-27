@@ -7,7 +7,20 @@ const request={canonicalId:source.canonicalId,sourceVersion:source.sourceVersion
 test('actual Mossspring source and contract use existing owner-aware rank; no generic Forest permission',()=>{
  assert.equal(sha(raw('original-source.json')),source.sourceVersion);assert.equal(sha(raw('contract.json')),source.placementSha256);
  assert(supportsOrdinaryMerchantHillSource(site,source,0));assert(rankedVillagePotionMerchant(request));assert(!rankedTemperateVillagePotionMerchant(request));
- for(const row of generalStoreSources.filter(s=>s.biome==='enchanted-forest'&&s.canonicalId!==source.canonicalId))assert.equal(supportsOrdinaryMerchantHillSource(site,row,0),false);
+ const mossvial = generalStoreSources.find(s=>s.canonicalId==='r2:potion-shop:enchanted-forest:medium:02');
+ assert.equal(mossvial.sourceVersion,'b0b3e4435503baa6ad4e100da30dcaa6f7dba0dccae2939fcb152eb80b9c0b6e');
+ assert.equal(mossvial.placementSha256,'5427a303e7323a377b7d282087067d04da7ec1b89ccf4bb46ff9e23ca32a0304');
+ assert.deepEqual(mossvial.route[0],[29,2,16]);
+ assert.deepEqual(mossvial.paired.choices.find(f=>f.asset==='pack5:087'),
+  {at:[29,2,15],asset:'pack5:087',variant:'stepped-market-tray',orientation:0,authoredUse:'sales-floor'});
+ assert.deepEqual(mossvial.route.at(-1),[14,2,32]);
+ assert.deepEqual(mossvial.publicCell,[14,2,34]);
+ for(const row of generalStoreSources.filter(s=>s.biome==='enchanted-forest'))
+  assert.equal(supportsOrdinaryMerchantHillSource(site,row,0),row===source||row===mossvial);
+ const exact={...request,canonicalId:mossvial.canonicalId,sourceVersion:mossvial.sourceVersion,contractSha256:mossvial.placementSha256};
+ assert(rankedVillagePotionMerchant(exact));
+ for(const override of [{sourceVersion:source.sourceVersion},{contractSha256:source.placementSha256},{classification:'town'},{turns:1}])
+  assert.equal(rankedVillagePotionMerchant({...exact,...override}),false);
  for(const override of [{canonicalId:'r2:potion-shop:enchanted-forest:small:99'},{sourceVersion:'0'.repeat(64)},{contractSha256:'0'.repeat(64)},{classification:'town'},{biome:'snow'},{turns:1},{villageGeneralStoreProbe:false},{bakerySource:true},{reviewedButcher:true}])assert.equal(rankedVillagePotionMerchant({...request,...override}),false);
 });
 test('exact paired north source lanes remain bounded, independent, and reject unrelated canopy probes',async()=>{

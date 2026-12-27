@@ -986,7 +986,13 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
     // Exact native hill receipts authenticate the pristine ordinary bank before
     // the empty Manual14 owner is expanded. The full fenced before/staged
     // record remains authoritative for the subsequent save and recovery.
-    if(ordinaryInstitutionHill){
+    // The registered Mossvial worker also needs the pristine draft for
+    // rederiveOrdinaryMerchantHill when its original uses fenced pages.
+    const mossvialHill = ordinaryMerchantHill && site.classification === 'village' &&
+      site.biome === 'enchanted-forest' && plan?.turns === 0 && additions.manual14 === 3188 &&
+      plan.canonicalId === 'r2:potion-shop:enchanted-forest:medium:02' &&
+      plan.sourceVersion === 'b0b3e4435503baa6ad4e100da30dcaa6f7dba0dccae2939fcb152eb80b9c0b6e';
+    if(ordinaryInstitutionHill || mossvialHill){
       if(!expanding||priorFence!==null||world.manual14Layer?.size()!==0||candidate.manual14Layer?.size()!==0)
         throw new SettlementLayoutRefusal('Ordinary institution hill requires a pristine expanded owner');
       const terrainBefore=readVillagePlacementSave(storage,seed,{...owners,includeConstructionFence:false});

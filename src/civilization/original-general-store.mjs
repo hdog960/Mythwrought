@@ -165,6 +165,7 @@ export async function prepareReviewedGeneralStore(blueprint,sourceVersion){
  // These signed courtyards declare real-floor supports. Both north leaves
  // open into the front hall. The public aisle is south of the ledger.
  const courtyard=
+   (source.canonicalId==='r2:potion-shop:mountain:large:03' && sourceVersion==='217545a59876174db8457f396eabb3abf33320ecda4dbb15a91308b5d78cb5f0') ||
    (source.canonicalId==='r2:magic-shop:temperate:medium:03' && sourceVersion==='f4e847f684c87a4507ba7fc3087e78aa22d06a896c9eca0be21f2ba94c279a5e') ||
    (source.canonicalId==='r2:magic-shop:mountain:large:03' && sourceVersion==='7ffbd443b5017e593a65faa230f6062171fc93afc9c15aad818edf297b436479');
  const floorIntent=courtyard?'real-floor':'floor';

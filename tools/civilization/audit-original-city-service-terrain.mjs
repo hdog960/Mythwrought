@@ -1026,7 +1026,9 @@ for (const canonicalId of ids) {
       (canonicalId === 'r2:magic-shop:temperate:medium:01' && sourceVersion === 'c5eed2cf34b7b88cff95f8bc8b50ccf3f203e3eb0928738b21b33693fc6cfb8c' && tradeManualCells.length === 2713) ||
       (canonicalId === 'r2:potion-shop:mountain:medium:01' && sourceVersion === '2f1c6a4883e8f43072ddf62c02462e01088dadc5579204e92ad8eaf8ac94d96b' && tradeManualCells.length === 3546) ||
       (canonicalId === 'r2:magic-shop:temperate:medium:03' && sourceVersion === 'f4e847f684c87a4507ba7fc3087e78aa22d06a896c9eca0be21f2ba94c279a5e' && classification === 'village' && tradeManualCells.length === 4020) ||
-      (canonicalId === 'r2:magic-shop:mountain:large:03' && sourceVersion === '7ffbd443b5017e593a65faa230f6062171fc93afc9c15aad818edf297b436479' && classification === 'town' && tradeManualCells.length === 3563));
+      (canonicalId === 'r2:magic-shop:mountain:large:03' && sourceVersion === '7ffbd443b5017e593a65faa230f6062171fc93afc9c15aad818edf297b436479' && classification === 'town' && tradeManualCells.length === 3563) ||
+      (canonicalId === 'r2:potion-shop:mountain:large:03' && sourceVersion === '217545a59876174db8457f396eabb3abf33320ecda4dbb15a91308b5d78cb5f0' && classification === 'town' && tradeManualCells.length === 4051) ||
+      (canonicalId === 'r2:potion-shop:enchanted-forest:medium:02' && sourceVersion === 'b0b3e4435503baa6ad4e100da30dcaa6f7dba0dccae2939fcb152eb80b9c0b6e' && classification === 'village' && tradeManualCells.length === 3188));
   const expandedShop = requestedTurn === 0 && tradeManualCells.length > MANUAL14_MAX_CELLS &&
     (arcanePages || petPages || (isDesertManuscriptShop(generalSource) && generalSource.manual14Rows === tradeManualCells.length) || (generalStoreSources.includes(generalSource) && generalSource.category === 'butcher') ||
      (villageBakeries.includes(generalSource) && generalSource.manual14Rows === tradeManualCells.length));
