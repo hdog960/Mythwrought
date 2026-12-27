@@ -1,0 +1,147 @@
+{
+  "schema": "mythwrought.business-defense-job-ready.v1",
+  "id": "r3:barracks:mountain:medium:2",
+  "version": "007e7eaf8fbe51361b40b63cb6c6dc9cd71da30441fa78f5a3122a03cdc766f7",
+  "title": "Highpass Granite Switchback Garrison",
+  "role": "barracks-guard",
+  "scope": {
+    "site": "civ:surface-v1:9502:20:-30",
+    "seed": 9502,
+    "generator": "mythwrought-world-ascension-v120",
+    "region": [
+      20,
+      -30
+    ],
+    "biome": "mountain",
+    "classification": "village",
+    "name": "Stonebrook",
+    "origin": [
+      15718,
+      16,
+      -22803
+    ],
+    "turns": 0
+  },
+  "worker": {
+    "id": "civ:surface-v1:9502:20:-30:barracks:guard",
+    "muster": "main-muster",
+    "room": "cliffwatch-duty",
+    "courseCells": 47,
+    "duties": [
+      "report-to-post",
+      "on-duty"
+    ],
+    "workdaySha256": "a90a7f2c46d1599a9ec42bdf0eb9172c7ab0ef4f6e4c482608ba3c9db7f5c2fd"
+  },
+  "fixture": {
+    "id": "main-guard-door",
+    "facing": "south",
+    "x": 28,
+    "y": 2,
+    "z": 83,
+    "width": 2,
+    "height": 3,
+    "entrances": [
+      {
+        "at": [
+          15746,
+          18,
+          -22720
+        ],
+        "facing": "south",
+        "road": true
+      }
+    ],
+    "pavers": 3,
+    "doorSteps": 82,
+    "pairedStoneSlabs": 765,
+    "pack5Finish": [
+      "pack5:079 chalk-lime-oak-backed east"
+    ]
+  },
+  "job": "A stock guard walked from muster to the authored duty room. Settings Save retained the post and the workday. The same guard returned on duty after cold launch with the origin stopped.",
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "cataloged": false,
+  "agent": "Business Lane 09 Defense",
+  "liveOwnerReview": "Root confirmed the exact native pair and full road at revision 1147",
+  "reservation": true,
+  "reservationRevision": 1147,
+  "terrainColumns": 5784,
+  "terrainSha256": "1076c5952f53bbee76601215063ee7bec517f8a202630a969a72241509f0b1b2",
+  "roadSha256": "e28b639ea592c2c2d703678b5f8f956659d4c6a5c24a04188a167e61fdb85068",
+  "visualPhase": "warm, includes exact resumed profile",
+  "continuation": {
+    "resumedFromVerifiedOnDutyExport": true,
+    "shiftReportSha256": "21a66538bb6012d36593785fe31b83c6cc54a30b50b2e213e82ed207a9c6c822",
+    "archiveSha256": "0d70793a66c06fe9e5fcc9606efb8bcc3bbc99ded3348b72480be55ad7c87eb1",
+    "storageExportAndImportIdentical": true,
+    "localKeys": 24,
+    "records": 4,
+    "onDutySha256": "da3d4c1ac6fdaa0167a05541bff11c18660fcbb85e6c56e559499f65088ec6e1",
+    "movement": {
+      "shift": 0,
+      "waypoint": 45,
+      "wait": 0.2499999999999996,
+      "position": [
+        15757.385830448535,
+        17.5,
+        -22766.500000000004
+      ]
+    },
+    "shiftRunnerSha256": "e6ba2efdad7068cdb9ac55284e406f3b7c211a015019d84a59f48b6c51bd7ac2",
+    "shiftDutyPngSha256": "3328e01bdf3ecb6c2f97e5c5e9a40511ce53439037383598db3a032319389148",
+    "oldRuntimeActor": "mob-7by-1",
+    "continuedRuntimeActor": "mob-7by-9",
+    "registeredGuardId": "civ:surface-v1:9502:20:-30:barracks:guard"
+  },
+  "reviewSha256": "00bf5ad594d816677277d83ba95b61ff44de4e1b01571e43419378aff8bf597c",
+  "currentTerrainSha256": "8492cf08c1fddb337ccf9d12536e76624140345ca94d7dba99df910f1a8eee93",
+  "physicalCells": 18725,
+  "warmAndColdActualIdsSha256": "adf47a3f915ac86ceb496b692a528a0fe148f869032496f199d94a9e95859731",
+  "settingsSaveWorkdaySha256": "a90a7f2c46d1599a9ec42bdf0eb9172c7ab0ef4f6e4c482608ba3c9db7f5c2fd",
+  "coldWorkdaySha256": "a90a7f2c46d1599a9ec42bdf0eb9172c7ab0ef4f6e4c482608ba3c9db7f5c2fd",
+  "exteriorReviewPending": false,
+  "visualUnionProofSha256": "f42eb8e72f5b5e6782942f5d778df85d876600c0564e1c710a489f03fa30a4dd",
+  "ownershipSha256": "1f8cd9481922409cdc30d5375c8b336551c875de1fdf95828467c893575650ce",
+  "sourceHead": "15f315688c268b8179c291eeb098b4f0b3689944",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "alphaScopeSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+  "reportSha256": "a88403510ee30d178e8309daa3983619ac6f07abd31441ce4d5460ee5319488b",
+  "nativePairSha256": "6bb8cd69197649ec0fa84940e0b40c6d5c4cb7efb970878e96e0cf5f4278820a",
+  "manifestSha256": "2fa165f7fae1ea73dfc9af7ed48f5ef33e90ba8d5c0f4927457995f53a9a7e49",
+  "nativeReportSha256": "aa5de220904644d0842efe0204c1484363ede1247cd65e730d68a4a0faaf3494",
+  "nativeGeometrySha256": "906215ad4c897640de98bad34655708760a80021ce9761c6cdb9589e6f41c1f4",
+  "contractSha256": "7d0933f5deeaa680c164dd85f1c79a6e7b18cb169f5ec824b45bf5ed8c9aa468",
+  "guardTraceSha256": "5612333267c2d6b9a0896f25f34412e8a4475cc90e916df8a95d655ba4e23917",
+  "coldAuditSha256": "4460dfd3e615e2c76ce9319b246568b2793abbb7163be3a94d554187d16e44b5",
+  "coldBytesBeforeObserver": true,
+  "runnerSha256": "2d3c8cb09fc4c932694ebe8aa7547debffc526f450f878f6f622fd1a4d479dc7",
+  "warmup": {
+    "sourceSha256": "1c547ebff7b0095aab48d83780d6f91f4978134b148c7fba44709bdb7236cb76",
+    "method": "Installed offline native fixed steps, then createLiveMobSession.saveCitizen",
+    "steps": 738,
+    "dt": 0.03333333333333333,
+    "workdaySha256": "268c364336e9358fb6ceffd0b5ef7d74306ef581ca34b85e4785160060cd1ba9",
+    "traceVerified": true
+  },
+  "placementSha256": "e008f5f1dd41f43ef4919428fa0f3ef09052d80d552dca76e173930338143796",
+  "pavingSha256": "b28524b525172fd12c946da8b1fc1b7d5ebe1d247e317a4b52417dde6e722d40",
+  "stage": "20261227-v202193245563832",
+  "screenshots": {
+    "approach.png": "92972bb55facf50ff4c654ca7adb2f6f8ca31c2e20ec33789f36c7a8749484c7",
+    "staffed.png": "daa95d479093d7df6808a4fbf6a1444e9173d01a63bd068efe87cbf17c6745c9",
+    "settings.png": "2910e5406e41b7be12c7b5d22c09ddad98b560de177012d0936f9f6d87a3f973",
+    "offline-duty.png": "33eacafbcd9a6b1fc16ebddc35cab2cca689bbd50883f76a778b6b59524d2610",
+    "open-door.png": "2c8d1f681e3d037cc309302ae4f821f3b8945d0dabf7730b238def7068ea4712",
+    "barracks-exterior.png": "600255fd470900ac5e555fa1ba49c3072cdb5c3f69acc31b6cacedd1fd904969",
+    "shift/barracks-exterior.png": "dd9f5617dceef0c7f29d752abd14057abd141bce21514f8689babcb5f6a15168",
+    "shift/view-3.png": "9c24dc31033b48938895fb3bb7835b201028207bb5fab182def3d2900f49e373",
+    "shift/view-4.png": "e9fd5b34fd99e174401044f9849d7e784ac89121691e44f1bff70ba4b02d17e6",
+    "shift/view-5.png": "c37ad497e3569271213202ff0367ccd7428dde1a2aefbc801fec597d6c7af27a",
+    "continued-2.png": "69d146bccdacc3d3c99e19fd3c4a03ec372d866fe05c5f6a914de0cc64e7011e"
+  }
+}
