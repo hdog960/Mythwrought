@@ -17,7 +17,7 @@ export function validWorldHealth(state) {
   catch { return false; }
 }
 
-export function createWorldHealthHost(base, { namespace, actorId, legacyHealth, authorizeDamage, candidateRespawn, now }) {
+export function createWorldHealthHost(base, { namespace, actorId, legacyHealth, authorizeDamage, candidateRespawn, now, eagerInitialize = false }) {
   const initializeSource = namespace + ':initialize-health';
   const { scope } = base;
   const current = () => base.readContext()?.active === true;
@@ -28,7 +28,8 @@ export function createWorldHealthHost(base, { namespace, actorId, legacyHealth, 
       authorized: true, active: true, creative: false, claim: namespace + '-health:' + request.attemptId, ...action };
   } });
   function initialize(request, raw) {
-    if (!current() || !initialization || !same(initialization.request, request)) return null;
+    if (!current() || !initialization || !same(initialization.request, request) ||
+        eagerInitialize && legacyHealth() !== initialization.health) return null;
     const state = JSON.parse(raw);
     if (Object.hasOwn(state, 'health')) return null;
     const health = { health: initialization.health, healthMax: 100, healthRevision: 'health:' + (request.expectedRevision + 1),
@@ -79,7 +80,34 @@ export function createWorldHealthHost(base, { namespace, actorId, legacyHealth, 
       clockBase = Math.max(0, controller.project().lastActiveMs - now());
       if (controller.pending && (await controller.recover()).status === 'unresolved') await controller.cancelPending();
     }
+    async function initializeMeasured() {
+      if (!isCurrent()) return false;
+      const state = await transactions.read();
+      if (!state.ok || !isCurrent()) return false;
+      if (Object.hasOwn(JSON.parse(state.state), 'health')) return true;
+      // The eager caller must keep the genuine legacy session quiescent until
+      // initialization and attachment. Refuse any measured baseline drift.
+      if (eagerInitialize && legacyHealth() !== baseline) return false;
+      const request = { actorId, source: initializeSource, sourceRevision: 'legacy-player-health',
+        attemptId: initializeSource, expectedRevision: state.revision, evidence: JSON.stringify(baseline) };
+      initialization = { request, health: baseline };
+      try {
+        let committed;
+        try { committed = await transactions.commit(request); }
+        catch { /* The original attempt may already be durable. */ }
+        if (!committed?.ok && !(await transactions.recover(request))?.ok) return false;
+        if (eagerInitialize) {
+          const verified=await transactions.read();
+          if(!verified.ok||!isCurrent()||legacyHealth()!==baseline)return false;
+          const health=JSON.parse(verified.state).health;
+          if(!health||health.health!==baseline||health.healthRevision!=='health:'+(request.expectedRevision+1))return false;
+        }
+        return true;
+      } catch { return false; }
+      finally { initialization = null; }
+    }
     if (existingHealth) await open();
+    else if(eagerInitialize){if(!await initializeMeasured())return null;await open();}
 
     async function settle(event, kind) {
       if (!isCurrent() || busy || kind === 'damage' && !authorizeDamage(event) ||
@@ -87,22 +115,7 @@ export function createWorldHealthHost(base, { namespace, actorId, legacyHealth, 
       busy = true;
       try {
         if (!controller) {
-          const state = await transactions.read();
-          if (!state.ok || !isCurrent()) return null;
-          // A prior call may have initialized this exact owner even if both
-          // replies were unavailable. Bind the verified aggregate when it exists.
-          if (!Object.hasOwn(JSON.parse(state.state), 'health')) {
-            const request = { actorId, source: initializeSource, sourceRevision: 'legacy-player-health',
-              attemptId: initializeSource, expectedRevision: state.revision, evidence: JSON.stringify(baseline) };
-            initialization = { request, health: baseline };
-            try {
-              let committed;
-              try { committed = await transactions.commit(request); }
-              catch { /* The original attempt may already be durable. */ }
-              if (!committed?.ok && !(await transactions.recover(request))?.ok) return null;
-            } catch { return null; }
-            finally { initialization = null; }
-          }
+          if(!await initializeMeasured())return null;
           await open();
         }
         action = kind === 'damage' ? { kind, amount: event.amount, source: event.source } : { kind, respawnApproved: true };

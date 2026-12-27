@@ -1319,7 +1319,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   const avalancheHospitalHealer=civCitizens.find(citizen=>citizen.id.startsWith('citizen:avalanche-field-hospital:'));
   const connectAvalancheHospital=developmentHost?.connectAvalancheHospital;
   let avalancheHealth=null,mountAvalancheHealth=null;
-  let gardenCourtHealth=null,ordinaryClinicHealth=null;
+  let gardenCourtHealth=null,ordinaryClinicHealth=null,ordinarySingleShopHealth=null;
   const sunshaleAttendant=civCitizens.find(citizen=>citizen.id.startsWith('citizen:sunshale:'));
   const dunefluteInnkeeper=civCitizens.find(citizen=>citizen.id.startsWith('citizen:duneflute:'));
   const frostmugInnkeeper=civCitizens.find(citizen=>citizen.id.startsWith('citizen:frostmug:'));
@@ -1631,6 +1631,42 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         mobRuntimeError='Another tab is using this creature roster';
         return;
       }
+      // A signed single-shop qualification with no existing stock health
+      // host must use actual durable player health, not the legacy fallback.
+      // Keep the leased live session unpublished (no ticks or player actions)
+      // until the measured owner has bound. Ordinary Alpha is unchanged.
+      const q=currentPrestigeQualification(),location=ordinary.length===1?ordinary[0].location:null;
+      if(q.active&&location&&!developmentHost&&!temporalSlot&&!nativeDimension&&!g2CreativeEnabled&&!settlement&&!population&&!connectAvalancheHospital&&!ordinary[0].owner.clinic&&!ownerWorld.base?.aetherwildsGatewaySite?.artifactEligible&&!ownerWorld.base?.authoredTerrain&&![-88,27193].includes(ownerWorld.seed)){
+        const session=writer.session;
+        const isCurrent=()=>{
+          if(epoch!==mobWriterEpoch||world!==ownerWorld||!writer.isCurrent()||storageReadOnly||nativeDimension||g2CreativeEnabled||mobSession&&mobSession!==session)return false;
+          const marker=currentPrestigeQualification(),index=readOrdinarySettlementIndex(ordinaryStorage,ownerWorld.seed,location.scope.generator);
+          return marker.active&&marker.site===location.scope.site&&marker.placementSha256===location.placementSha256&&marker.pavedStageSha256===location.pavedStageSha256&&index?.sites.length===1&&JSON.stringify(index.sites[0])===JSON.stringify(location);
+        };
+        let mounted;
+        try{
+          const {registeredOrdinaryShopOwner,ordinarySingleShopHealthCandidate,openOrdinarySingleShopHealth}=await import('./civilization/ordinary-single-shop-health.mjs');
+          if(registeredOrdinaryShopOwner(location.scope,ordinary[0].owner)){
+          const [{inspectCombinedVillagePlacement},{readVillageCohortPlacements}]=await Promise.all([import('./civilization/service-placement.mjs'),import('./civilization/placement-stage.mjs')]);
+          const exact=await inspectCombinedVillagePlacement({indexedDB:rawDatabase,identity:location.scope,isCurrent,includePaving:true});
+          const plots=exact.paving&&exact.placementSha256===location.placementSha256&&exact.pavedStageSha256===location.pavedStageSha256?readVillageCohortPlacements(exact.receipt.request.evidence,exact.receipt.outcome):null;
+          const index=readOrdinarySettlementIndex(ordinaryStorage,ownerWorld.seed,location.scope.generator);
+          const binding=ordinarySingleShopHealthCandidate({world:ownerWorld,scope:location.scope,plots,qualification:currentPrestigeQualification(),location,owner:ordinary[0].owner,indexSites:index?.sites,competingHost:false});
+          if(binding){
+            mounted=await openOrdinarySingleShopHealth({indexedDB:databaseFactory,binding,session,isCurrent,
+              authorizeDamage(event){
+                if(!isCurrent()||!shrinePlayer()||event?.type!=='damage'||event.target!=='player')return false;
+                if(dungeonDiscovery?.authorizesTrapDamage(event))return true;
+                const source=session.engine.get(event.source);
+                return source?.species.classification==='hostile'&&source.species.combat.damage===event.amount&&session.query.residentAt(source.position);
+              },candidateRespawn(){const spawn=newPlayer(ownerWorld);return isCurrent()&&Math.hypot(player.x-spawn.x,player.z-spawn.z)<.05&&Math.abs(player.feet-spawn.feet)<.2&&!collides(ownerWorld,player.x,player.feet,player.z);}});
+            if(!mounted||!isCurrent())throw Error('Ordinary single-shop authoritative health unavailable');
+          }
+          }
+          if(epoch!==mobWriterEpoch||!writer.isCurrent()||world!==ownerWorld){mounted?.close();await writer.close();return;}
+        }catch(error){mounted?.close();await writer.close();if(epoch===mobWriterEpoch)unavailable(error);return;}
+        ordinarySingleShopHealth=mounted??null;
+      }
       mobWriter=writer;
       mobSession=writer.session;
       stockDesertCity=population;
@@ -1687,6 +1723,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     gardenCourtHealth=null;
     ordinaryClinicHealth?.close();
     ordinaryClinicHealth=null;
+    ordinarySingleShopHealth?.close();
+    ordinarySingleShopHealth=null;
     mobSession=null;
   }
   function disposeLiveMobSession(){releaseLiveMobSession(true);}

@@ -74,7 +74,10 @@ const workdayKey = 'mythwrought-civ-' + scope.site + ':' + role.key + '-workday-
 const storageCells = storageStands(source, blueprint).map(row => at([row.x, row.y, row.z]));
 const rows = storefrontRows(source, blueprint).map(row => ({ at: at([row.x, row.y, row.z]) })), regions = [...new Set(rows.map(row => physicalRegionAt(...row.at).key))].sort();
 const world = await openStagedShopWorld(paved.staged, scope), fenced = Object.hasOwn(paved.staged, 'constructionFence');
-const healthCapability=singleShopHealthCapability({world,scope,stage:paved,plot,blueprint,freshIsolatedSingleSite:true});
+const healthOwnerPath='./src/civilization/ordinary-single-shop-health.mjs';
+const stockHealthHostPath='./src/age-of-integration/world-health-owner.mjs';
+const installedOrdinaryHealthOwner=Object.hasOwn(assets,healthOwnerPath)&&sha(await readFile(healthOwnerPath))===assets[healthOwnerPath]&&Object.hasOwn(assets,stockHealthHostPath)&&sha(await readFile(stockHealthHostPath))===assets[stockHealthHostPath]&&(await readFile(stockHealthHostPath,'utf8')).includes('eagerInitialize = false')&&sha(await readFile('src/main.mjs'))===assets['./src/main.mjs']&&(await readFile('src/main.mjs','utf8')).includes("import('./civilization/ordinary-single-shop-health.mjs')");
+const healthCapability=singleShopHealthCapability({world,scope,stage:paved,plot,blueprint,freshIsolatedSingleSite:true,installedOrdinaryHealthOwner});
 if(healthCapability.state==='canonical-owner-unavailable'){
   if(preflight){console.log(JSON.stringify({ready:false,healthCapability,scope,plot,installed:false}));process.exit(1);}
   throw Object.assign(Error('Installed shop health preflight: '+healthCapability.reason),{healthCapability});

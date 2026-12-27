@@ -19,6 +19,7 @@ test('stock-only capability is a negative diagnostic, not a measured health valu
  const world={seed:scope.seed,base:{generationProfile:{generator:scope.generator}}},stage={plots:[plot],road:[{at:[70112,9,25862]}]};
  const args={world,scope,stage,plot,blueprint,freshIsolatedSingleSite:true};
  const refusal=singleShopHealthCapability(args);assert.equal(refusal.state,'canonical-owner-unavailable');assert.equal(refusal.measured,false);assert(!Object.hasOwn(refusal,'health'));
+ const proposed=singleShopHealthCapability({...args,installedOrdinaryHealthOwner:true});assert.equal(proposed.state,'requires-live-authority-observation');assert.equal(proposed.measured,false);assert(!Object.hasOwn(proposed,'health'));assert.equal(proposed.reason,'signed-single-shop-needs-live-durable-owner-binding');
  assert.equal(singleShopHealthCapability({...args,freshIsolatedSingleSite:false}).state,'requires-live-authority-observation');
  assert.equal(singleShopHealthCapability({...args,world:{...world,base:{...world.base,aetherwildsGatewaySite:{artifactEligible:true}}}}).state,'requires-live-authority-observation');
  assert.throws(()=>singleShopHealthCapability({...args,world:{...world,seed:1}}),/Different staged health world/);

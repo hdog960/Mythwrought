@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261227-alpha-honeygrain-bakehouse-631';
-const ASSET_RELEASE='20261227-alpha-honeygrain-bakehouse-631';
+const CACHE_NAME=CACHE_PREFIX+'20261227-alpha-single-shop-health';
+const ASSET_RELEASE='20261227-alpha-single-shop-health';
 const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/services/2bea797aa4d164191c3fd4aad813cdc1cef6153416bb0527a33bd5f7433d62fd.json.gz",
   "./assets/civilization/ordinary-desert-production/services/f6c485162c39f96662856043fe2532e835ed1f85a263d449e33004ab8ecfa544.json.gz",
@@ -972,6 +972,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/original-shop-wares.mjs",
   "./src/civilization/original-arcane-retail.mjs",
   "./src/civilization/original-general-store.mjs",
+  "./src/civilization/ordinary-single-shop-health.mjs",
   "./src/civilization/original-pet-shops.mjs",
   "./src/civilization/paired-reviewed-store-street.mjs",
   "./src/civilization/mountain-merchant-tree-projection.mjs",

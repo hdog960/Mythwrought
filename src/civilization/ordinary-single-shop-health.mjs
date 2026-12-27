@@ -1,0 +1,72 @@
+// Genuine player health for the signed isolated ordinary single-shop lease.
+// Uses stock world health/strict gameplay transactions, not a QA health value.
+// Ordinary Alpha, clinic/relic/temporal hosts and migration of prior owners are
+// deliberately outside this first isolated receiver.
+import {generalStoreSources} from './original-general-store.mjs';
+import {GAMEPLAY_DB,GAMEPLAY_STORE,openGameplayTransactions} from '../age-of-integration/gameplay-transactions.mjs';
+import {createWorldHealthHost,validWorldHealth} from '../age-of-integration/world-health-owner.mjs';
+import {WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR as generator} from '../environment-ground.mjs';
+const namespace='civ-ordinary-single-shop',actorId='ordinary-player',digest=/^[a-f0-9]{64}$/;
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),validHealth=v=>Number.isFinite(v)&&v>=0&&v<=100;
+export const ordinarySingleShopHealthScope=seed=>Object.freeze({worldId:'world:'+seed,profileId:generator,generation:'civ:ordinary-single-shop-player-health'});
+const sourceWorker=(scope,source)=>scope.site+':'+source.key+':'+(source.worker?.occupation??source.occupation??'shopkeeper');
+export function registeredOrdinaryShopOwner(scope,owner){return owner?.site===scope?.site&&Array.isArray(owner.citizens)&&generalStoreSources.some(source=>owner.citizens.some(c=>c.id===sourceWorker(scope,source)));}
+export function ordinarySingleShopHealthCandidate({world,scope,plots,qualification,location,owner,indexSites,competingHost}){
+ if(competingHost!==false||!qualification?.active||qualification.naturalBirthAllowed!==false||world?.seed!==scope?.seed||scope.generator!==generator||world.base?.generationProfile?.generator!==generator||world.base.authoredTerrain||world.base.aetherwildsGatewaySite?.artifactEligible===true||[-88,27193].includes(scope.seed)||!Number.isSafeInteger(scope.seed)||scope.isolated!==true||!Array.isArray(indexSites)||indexSites.length!==1||!same(indexSites[0],location)||!same(location?.scope,scope)||!Array.isArray(plots)||plots.length!==1||!Array.isArray(location.roads)||!location.roads.length||qualification.seed!==scope.seed||qualification.site!==scope.site||qualification.generator!==generator||!digest.test(location.placementSha256)||!digest.test(location.pavedStageSha256)||qualification.placementSha256!==location.placementSha256||qualification.pavedStageSha256!==location.pavedStageSha256)return null;
+ const plot=plots[0],source=generalStoreSources.find(s=>s.canonicalId===plot?.canonicalId&&s.sourceVersion===plot?.sourceVersion);
+ if(!source||plot.turns!==0||!Array.isArray(plot.origin)||plot.origin.length!==3||!plot.origin.every(Number.isSafeInteger)||source.occupation==='healer'||owner?.site!==scope.site||owner.clinic||owner.isCurrent?.()!==true)return null;
+ const workerId=sourceWorker(scope,source);
+ if(!Array.isArray(owner.citizens)||owner.citizens.filter(c=>c.id===workerId&&c.isCurrent?.()===true).length!==1)return null;
+ return Object.freeze({scope:ordinarySingleShopHealthScope(scope.seed),site:scope.site,source:source.canonicalId,sourceVersion:source.sourceVersion,placementSha256:location.placementSha256,pavedStageSha256:location.pavedStageSha256,workerId});
+}
+const keyOf=s=>JSON.stringify([s.worldId,s.profileId,s.generation]);
+// A prior ward/relic/other health aggregate is not overwritten or guessed.
+// Scan only same-world records in the same isolated database. Unknown/malformed
+// or legacy-health namespace records are hard migration refusals.
+export function reviewOrdinaryHealthOwnerRecords(records,scope){
+ if(!Array.isArray(records)||records.length>96)return false;
+ const own=keyOf(scope),seen=new Set();
+ for(const row of records){try{
+  if(!row||typeof row.key!=='string'||seen.has(row.key)||typeof row.raw!=='string')return false;seen.add(row.key);
+  const keys=JSON.parse(row.key);if(!Array.isArray(keys)||keys[0]!==scope.worldId||![2,3].includes(keys.length))return false;
+  const raw=JSON.parse(row.raw);
+  if(keys.length===2){if(raw.version!==1||raw.profile!==row.key||!Array.isArray(raw.generations)||raw.generations.some(g=>typeof g!=='string'||/health/i.test(g))||keys[1]==='private-aetherwilds')return false;continue;}
+  if(raw.scope!==row.key||typeof raw.state!=='string'||!Array.isArray(raw.receipts))return false;
+  const state=JSON.parse(raw.state);if(row.key===own){if(!state||!validWorldHealth(state))return false;continue;}
+  if(/health/i.test(keys[2])||keys[1]==='private-aetherwilds'||state&&typeof state==='object'&&(Object.hasOwn(state,'health')||Object.hasOwn(state,'healthPending')))return false;
+ }catch{return false;}}
+ return true;
+}
+export async function readOrdinaryHealthOwnerRecords(indexedDB,scope,keyRange=globalThis.IDBKeyRange){
+ if(!indexedDB?.open||typeof keyRange?.bound!=='function')throw Error('Health owner discovery unavailable');
+ const db=await new Promise((resolve,reject)=>{let missing=false,abandoned=false;const req=indexedDB.open(GAMEPLAY_DB,1);req.onupgradeneeded=()=>{missing=true;req.transaction.abort();};req.onerror=()=>missing?resolve(null):reject(req.error);req.onblocked=()=>{abandoned=true;reject(Error('Health owner discovery blocked'));};req.onsuccess=()=>{if(abandoned)req.result.close();else resolve(req.result);};});
+ if(!db)return [];
+ try{return await new Promise((resolve,reject)=>{const tx=db.transaction(GAMEPLAY_STORE,'readonly'),rows=[],prefix=JSON.stringify([scope.worldId]).slice(0,-1)+',';let failure;const req=tx.objectStore(GAMEPLAY_STORE).openCursor(keyRange.bound(prefix,prefix+'\uffff',false,true));req.onsuccess=()=>{const c=req.result;if(!c)return;if(rows.length===96){failure=Error('Health owner discovery capacity');tx.abort();return;}rows.push({key:c.key,raw:c.value});c.continue();};tx.oncomplete=()=>resolve(rows);tx.onabort=()=>reject(failure??tx.error??Error('Health owner discovery aborted'));tx.onerror=()=>{};});}finally{db.close();}
+}
+// Pure host factory also supports exact stock transaction controls. The
+// runtime supplies only the real leased, unpublished live mob session.
+export function createOrdinarySingleShopHealthHost(binding,{session,isCurrent,authorizeDamage,candidateRespawn}){
+ if(!binding?.scope||typeof session?.status!=='function'||![isCurrent,authorizeDamage,candidateRespawn].every(f=>typeof f==='function'))throw Error('Missing real ordinary health ports');
+ const subject={site:binding.site,source:binding.source,sourceVersion:binding.sourceVersion,placementSha256:binding.placementSha256,pavedStageSha256:binding.pavedStageSha256},scope=binding.scope;
+ const current=()=>isCurrent()===true;
+ const validateState=raw=>{try{const s=JSON.parse(raw);return s&&Object.keys(s).every(k=>Object.hasOwn(subject,k)||['health','healthPending'].includes(k))&&Object.entries(subject).every(([k,v])=>s[k]===v)&&validWorldHealth(s);}catch{return false;}};
+ const base={scope,readContext:()=>({...scope,actorId,mode:'survival',active:current(),writable:current()}),canInitialize:current,initialState:JSON.stringify(subject),validateState,plan:()=>null,commitGuard:()=>false};
+ return createWorldHealthHost(base,{namespace,actorId,legacyHealth:()=>{const s=session.status();return s.enabled===true&&!s.readonly&&!s.damaged&&s.healthAuthority===undefined&&s.elapsed===0?s.health:null;},authorizeDamage,candidateRespawn,now:()=>Math.floor(session.status().elapsed*1000),eagerInitialize:true});
+}
+export async function openOrdinarySingleShopHealth({indexedDB,binding,session,isCurrent,authorizeDamage,candidateRespawn}){
+ if(!binding||!isCurrent())return null;
+ const initial=session.status();if(initial.enabled!==true||initial.readonly||initial.damaged||initial.healthAuthority!==undefined||initial.elapsed!==0||!validHealth(initial.health))return null;
+ const records=await readOrdinaryHealthOwnerRecords(indexedDB,binding.scope);
+ if(!isCurrent()||!reviewOrdinaryHealthOwnerRecords(records,binding.scope))return null;
+ const {host,bind}=createOrdinarySingleShopHealthHost(binding,{session,isCurrent,authorizeDamage,candidateRespawn});
+ const tx=await openGameplayTransactions({indexedDB,...host});let health,attached=false;
+ try{const saved=await tx.read();if(!saved.ok&&(saved.reason!=='missing-profile'||!(await tx.initialize()).ok))return null;
+  health=await bind(tx);if(!health||!isCurrent()||!validHealth(health.project()?.health)||session.status().elapsed!==0)return null;
+  // A lazy fallback or an old mixed runtime cannot masquerade as an eagerly
+  // initialized durable owner. Exact persisted aggregate readback required.
+  const durable=await tx.read(),state=durable.ok?JSON.parse(durable.state):null;
+  if(!state?.health||state.healthPending!=null||!validWorldHealth(state)||!same(state.health,health.project())||!isCurrent()||session.status().elapsed!==0||!session.useCanonicalHealth(health))return null;
+  const measured=session.status();if(measured.healthAuthority!=='canonical'||measured.health!==health.project()?.health||!validHealth(measured.health)||!isCurrent())return null;
+  attached=true;return Object.freeze({health,close(){health.retire();tx.close();}});
+ }finally{if(!attached){health?.retire();tx.close();}}
+}

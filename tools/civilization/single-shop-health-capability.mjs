@@ -8,7 +8,7 @@ import {WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR as ordinaryGenerator} from '../
 /** The standard single-shop runner opens a fresh isolated profile and exactly
  * one authenticated ordinary site's stage. Do not apply this to combined
  * settlement/clinic worlds, alternate generators, or an existing profile. */
-export function singleShopHealthCapability({world,scope,stage,plot,blueprint,freshIsolatedSingleSite}){
+export function singleShopHealthCapability({world,scope,stage,plot,blueprint,freshIsolatedSingleSite,installedOrdinaryHealthOwner=false}){
   const unknown=reason=>({state:'requires-live-authority-observation',reason,measured:false});
   if(!freshIsolatedSingleSite||scope.generator!==ordinaryGenerator)return unknown('not-fresh-single-v120-shop');
   const base=world?.base;
@@ -22,6 +22,7 @@ export function singleShopHealthCapability({world,scope,stage,plot,blueprint,fre
   // authored terrain and potentially reviewed special seeds out of this
   // negative proof; absence of a gateway alone is not proof of no ward.
   if(base.authoredTerrain||[-88,27193].includes(scope.seed))return unknown('reviewed-health-host-needs-live-observation');
+  if(installedOrdinaryHealthOwner===true)return unknown('signed-single-shop-needs-live-durable-owner-binding');
   // This fresh profile has no clinic plot, no development-host Avalanche
   // ward and no eligible relic gateway. Stock v120 only binds canonical
   // health in one of those real owners. Legacy health is not canonical.
