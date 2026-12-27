@@ -1,0 +1,274 @@
+// Frozen Builder modules. All points are local x,z on the original single-level floor.
+// The two physical fixtures are listed in workday order. Equipment stays passive.
+// Only a mounted, paved and catalog-authorized plot may register a worker.
+const originals = [
+  {
+    canonicalId: 'r3a:carpenter:desert:small:1', building: 'Sand Dried Cabinet Shed',
+    sourceVersion: 'ca9f8d7254bc288d80536b71dd27cf7c0327a8f3c9345a018a7c0177968cac81',
+    placementContractSha256: '6e1f03cfee3d6d6cfc9cf4cf361fbb34137a2ff170dde0e678bcd75890b691ec',
+    dimensions: [23, 27], entrance: [10, 26], counter: [13, 21],
+    stations: [[6, 6, 'pack1:007'], [14, 20, 'pack1:007']],
+    corners: [[7, 6], [11, 6], [11, 14], [13, 14], [13, 20]],
+  },
+  {
+    canonicalId: 'r3a:carpenter:enchanted-forest:small:1', building: 'Bentbranch Craft Kiosk',
+    sourceVersion: 'd079f041783604b20e1a1a5cf32206872d8535c48033793b93905ca673b188da',
+    placementContractSha256: 'c8094fd904242e300689b74f113b040be25c5cadd304c4d97a4adddfb1cb9cb5',
+    dimensions: [22, 28], entrance: [10, 27], counter: [12, 22],
+    stations: [[6, 7, 'pack1:007'], [13, 21, 'pack1:007']],
+    corners: [[7, 7], [11, 7], [11, 15], [12, 15], [12, 21]],
+  },
+  {
+    canonicalId: 'r3a:carpenter:mountain:small:1', building: 'Mountain Cedar Sawshop',
+    sourceVersion: '61871aed53c0db163d6545e81a507d50728a40ef78e8d283a59dc365c28eeac7',
+    placementContractSha256: '46abc8d44eb1a8dd32761ce809f792bec4c4ea264241ac31b3c17880f778cec1',
+    dimensions: [25, 26], entrance: [11, 25], counter: [15, 20],
+    stations: [[6, 6, 'pack1:007'], [16, 19, 'pack1:007']],
+    corners: [[7, 6], [12, 6], [12, 14], [15, 14], [15, 19]],
+  },
+  {
+    canonicalId: 'r3a:carpenter:snow:small:1', building: 'Cedar Warming Cabin',
+    sourceVersion: '4f25e303d93cdcf02bb254aeb5292e1622e6a7eafbe0a816313a18889c1b10fc',
+    placementContractSha256: '2c016d4dbd33d79cdbec750d795ba7e94dedb8ad9711e3b28a0ebc636712d8a3',
+    dimensions: [24, 25], entrance: [11, 24], counter: [14, 19],
+    stations: [[6, 6, 'pack1:007'], [15, 18, 'pack1:007']],
+    corners: [[7, 6], [12, 6], [12, 13], [14, 13], [14, 18]],
+  },
+  {
+    canonicalId: 'r3a:carpenter:temperate:small:1', building: 'Joinery',
+    sourceVersion: '72d2b450c6c2d3950b9a6b5b281d4e006375991af72115470aeb4ae3c1cfcd7a',
+    placementContractSha256: '6348f30db217d8e279523c6e516ca27c316be309334743b48ad973464d32072b',
+    dimensions: [20, 21], entrance: [9, 20], counter: [14, 8],
+    stations: [[4, 5, 'pack2:015'], [15, 7, 'pack2:013']],
+    corners: [[5, 5], [14, 5], [14, 7]],
+  },
+  {
+    canonicalId: 'r3a:mining-workshop:desert:small:1', building: 'Dune Ore Storehouse',
+    sourceVersion: '4298b158dcfe04dbaf3796a79231ec3b28cee40edb761ac1c4a2e9686942696a',
+    placementContractSha256: '5fe8ba42a385ff80d5ae3098ac750642810a467e8c5f1528741e291e46b27eed',
+    dimensions: [24, 26], entrance: [11, 25], counter: [14, 20],
+    stations: [[6, 6, 'pack1:007'], [15, 19, 'pack4:057']],
+    corners: [[7, 6], [12, 6], [12, 14], [14, 14], [14, 19]],
+  },
+  {
+    canonicalId: 'r3a:mining-workshop:enchanted-forest:small:1', building: 'Lucent Ore Staging',
+    sourceVersion: '167bd46596f1fa747db4ebe9a34149e9dc2f1bd82e28f261e700271c015379d4',
+    placementContractSha256: '59da9b7cb053cdb95909528764fda6287077a0ea96cd433ce9aee75679cc3dff',
+    dimensions: [23, 30], entrance: [10, 29], counter: [13, 23],
+    stations: [[6, 7, 'pack1:007'], [14, 22, 'pack4:057']],
+    corners: [[7, 7], [11, 7], [11, 16], [13, 16], [13, 22]],
+  },
+  {
+    canonicalId: 'r3a:mining-workshop:mountain:small:1', building: 'Tunnelmouth Equipment Store',
+    sourceVersion: '359bbbd504aac81a8c614fa60e139bf206cc433a886fd2855be75cfc15bc8667',
+    placementContractSha256: '240275cbbe5ae41bd57dac0aa588b1f52ef4f500a304088b13188e658e3eb58a',
+    dimensions: [26, 27], entrance: [12, 26], counter: [16, 21],
+    stations: [[6, 6, 'pack1:007'], [17, 20, 'pack4:057']],
+    corners: [[7, 6], [13, 6], [13, 14], [16, 14], [16, 20]],
+  },
+  {
+    canonicalId: 'r3a:mining-workshop:snow:small:1', building: 'Snow Ore Measuring Hut',
+    sourceVersion: '03577bee556320685e32b81b5b43c14f1c3d6461fe2e38f977218d117ef7f272',
+    placementContractSha256: '346029022ec7bb920a4d72bc1d0f2b3cc17c2be5597ae62816ab5baa0945748e',
+    dimensions: [25, 28], entrance: [11, 27], counter: [15, 22],
+    stations: [[6, 7, 'pack1:007'], [16, 21, 'pack4:057']],
+    corners: [[7, 7], [12, 7], [12, 15], [15, 15], [15, 21]],
+  },
+  {
+    canonicalId: 'r3a:mining-workshop:temperate:small:1', building: 'Ore Handling',
+    sourceVersion: 'aaf6b617ec764df583b5822410d2f1a72c87d749e8ba489106002b5d88a9bdba',
+    placementContractSha256: '87536485df2bfcc9d51a2cac81f97c95fdf76f55c8aed19aaec06e9e9f48e5b8',
+    dimensions: [21, 24], entrance: [9, 23], counter: [16, 15],
+    stations: [[15, 6, 'pack1:002'], [17, 14, 'pack4:057']],
+    corners: [[14, 6], [10, 6], [10, 11], [16, 11], [16, 14]],
+  },
+  {
+    canonicalId: 'r3a:carpenter:desert:small:2', building: 'Shade Pergola Cabinetry',
+    sourceVersion: '27aef52288be6179cfd3d4153214b397067c941f56d1e3df816cb3e8729f67dc',
+    placementContractSha256: '4a4eb38c003fea4ecf0fc9ae5f9ce3d54fda1e040fb02a0090ac7b2cece052be',
+    dimensions: [29, 31], entrance: [13, 30], counter: [6, 24],
+    stations: [[24, 26, 'pack4:057'], [5, 23, 'pack2:013']],
+    corners: [[23, 26], [5, 26], [5, 24]],
+  },
+  {
+    canonicalId: 'r3a:carpenter:enchanted-forest:small:2', building: 'Bentbranch Woodwright Hall',
+    sourceVersion: '7f61a09bf5e5cfbce8b3cedbc7c568ee1c2b66be073fc2f8d9b45c21afa96d1c',
+    placementContractSha256: 'fc95d8c76cf382cfed87dce7940391f644e3c875ecccc45cf939414ad4091a15',
+    dimensions: [31, 33], entrance: [14, 32], counter: [5, 28],
+    stations: [[26, 28, 'pack4:057'], [5, 26, 'pack2:013']],
+    corners: [[26, 27], [5, 27]],
+  },
+  {
+    canonicalId: 'r3a:carpenter:mountain:small:2', building: 'Cliff Cedar Sawhouse',
+    sourceVersion: 'd6d0f3a43bd1feaba5f0304e54f75c6b63573b5210c1eab6a5ae996d8ce8be57',
+    placementContractSha256: '4ee2a58762fe8c1f05f1252b90d54c3a2c36f832ad1f9d51bcfb32315739bcb5',
+    dimensions: [32, 34], entrance: [15, 33], counter: [5, 29],
+    stations: [[27, 29, 'pack4:057'], [5, 27, 'pack2:013']],
+    corners: [[27, 28], [5, 28]],
+  },
+  {
+    canonicalId: 'r3a:mining-workshop:desert:small:2', building: 'Dune Crush Dry Sorting Square',
+    sourceVersion: 'c7d19a8010168feec951fdd3055ec459fb2d86e972f11967439c43b20652bf9f',
+    placementContractSha256: 'a06ab6bab0a073a6c5325036c5076a6f79df2c0c75ff679a571aa4bc3101db48',
+    dimensions: [39, 46], entrance: [18, 43], counter: [23, 37],
+    stations: [[7, 26, 'pack4:057'], [24, 36, 'pack1:007']],
+    corners: [[8, 26], [22, 26], [22, 34], [23, 34], [23, 36]],
+  },
+  {
+    canonicalId: 'r3a:mining-workshop:mountain:small:2', building: 'Cragface Granite Ore Gallery',
+    sourceVersion: '90ceb91f917354a12f496b7857b92f040385b4309e84e1ee21e456959de5d9ae',
+    placementContractSha256: 'bd0009e3ebb9daf0bc2cf74c446b59d7f151a7e2760cc68c7f553e3a566b7ace',
+    dimensions: [42, 50], entrance: [20, 47], counter: [25, 39],
+    stations: [[8, 29, 'pack4:057'], [26, 38, 'pack1:007']],
+    corners: [[9, 29], [24, 29], [24, 36], [25, 36], [25, 38]],
+  },
+  {
+    canonicalId: 'r3a:mining-workshop:snow:small:2', building: 'Firpass Frozen Ore Headhouse',
+    sourceVersion: '58107fd8bbdf7f9f58cfec4438b38f64e6b414415e6b60903281d2d909a87149',
+    placementContractSha256: 'f885eb876af0228b182953cf76a3f24647be7a7195dd47d40bcd1d8c9e94b07d',
+    dimensions: [40, 48], entrance: [19, 45], counter: [24, 38],
+    stations: [[9, 28, 'pack4:057'], [25, 37, 'pack1:007']],
+    corners: [[10, 28], [23, 28], [23, 35], [24, 35], [24, 37]],
+  },
+  {
+    canonicalId: 'r3a:mining-workshop:temperate:small:2', building: 'Brookcut Gravel Switchworks',
+    sourceVersion: 'cb02a286214a37bba736b2273190169773473447303598e26b3c788360b562f5',
+    placementContractSha256: '8a445e7ed876cfea86b0332bf818c1849d7868d3030fde8caa76ecb9f06bbbdb',
+    dimensions: [38, 45], entrance: [18, 42], counter: [23, 36],
+    stations: [[8, 25, 'pack4:057'], [24, 35, 'pack1:007']],
+    corners: [[8, 26], [22, 26], [22, 33], [23, 33], [23, 35]],
+  },
+  {
+    canonicalId: 'r3a:carpenter:desert:medium:1', building: 'Oasis Timber Market',
+    sourceVersion: 'bba7078aca3f279a36dd4c10c56f3ee2ecdf8b66d18e57ed8addac60f75fe1d1',
+    placementContractSha256: 'b69add20f511a9a7a437302f7ae8511e55737570791b0fb360f0f6bba406385a',
+    dimensions: [30, 29], entrance: [14, 28], counter: [20, 24],
+    stations: [[6, 5, 'pack1:007'], [21, 23, 'pack1:007']],
+    corners: [[7, 5], [15, 5], [15, 20], [20, 20], [20, 23]],
+  },
+  {
+    canonicalId: 'r3a:carpenter:enchanted-forest:medium:1', building: 'Carpenter',
+    sourceVersion: 'a953a9cfa390944a7356b85c21bf5436a5391ad0464af6cd91073a4f4dcc654a',
+    placementContractSha256: 'f9ca9b96966d0ebbab1cc0e2698d666d16a08fbd3c7f358c1df2fef6ae673b61',
+    dimensions: [27, 25], entrance: [12, 24], counter: [19, 20],
+    stations: [[6, 5, 'pack1:007'], [20, 19, 'pack1:010']],
+    corners: [[7, 5], [19, 5], [19, 19]],
+  },
+  {
+    canonicalId: 'r3a:carpenter:mountain:medium:1', building: 'Cliff Frame Carpentry',
+    sourceVersion: '12f856adf41a7e96de69f0ebc30f1f688ae6198711bda4cdc9d3913617c8a93f',
+    placementContractSha256: '80bd9eb8f39b136de88d47da87fee11f3dcde0cb47d91fec8495f78b24979df1',
+    dimensions: [31, 30], entrance: [14, 29], counter: [21, 25],
+    stations: [[6, 6, 'pack1:007'], [22, 24, 'pack1:007']],
+    corners: [[7, 6], [15, 6], [15, 21], [21, 21], [21, 24]],
+  },
+  {
+    canonicalId: 'r3a:carpenter:snow:medium:1', building: 'Fir Beam Drying Hall',
+    sourceVersion: '33bc4359298eb3b754cab29005e9d97659310d77813e5e9043907f32342fddc5',
+    placementContractSha256: 'a6b2cf4d19e6468ab7a4cce3e41017d6ac09d08d0d12f490dc7f6a677ed85887',
+    dimensions: [28, 31], entrance: [13, 30], counter: [18, 25],
+    stations: [[6, 6, 'pack1:007'], [19, 24, 'pack1:007']],
+    corners: [[7, 6], [14, 6], [14, 21], [18, 21], [18, 24]],
+  },
+  {
+    canonicalId: 'r3a:carpenter:temperate:medium:1', building: 'Riverbend Joinery Hall',
+    sourceVersion: 'e37dc170892a89e85a99e757a5eed136323aac2c8fda610d1eeac74aedeb8878',
+    placementContractSha256: '2d3fd575db5fa75d85dc953ff3d2d02cf1ed201795896f848392421c61ff691c',
+    dimensions: [27, 28], entrance: [12, 27], counter: [17, 23],
+    stations: [[6, 5, 'pack1:007'], [18, 22, 'pack1:007']],
+    corners: [[7, 5], [13, 5], [13, 19], [17, 19], [17, 22]],
+  },
+  {
+    canonicalId: 'r3a:mining-workshop:desert:medium:1', building: 'Arid Mineral Sorting',
+    sourceVersion: '355e158b945d7bec2d89d213999f3ad3f98d0b8726d123525fb352f7cf30de98',
+    placementContractSha256: 'fc7e98dff724f453324ae2530870e3d0d44385c2abec70158232de02c7d41402',
+    dimensions: [29, 31], entrance: [13, 30], counter: [19, 25],
+    stations: [[6, 6, 'pack1:007'], [20, 24, 'pack4:057']],
+    corners: [[7, 6], [14, 6], [14, 21], [19, 21], [19, 24]],
+  },
+  {
+    canonicalId: 'r3a:mining-workshop:enchanted-forest:medium:1', building: 'Aether Mineral Wash Hall',
+    sourceVersion: 'de2397fc6e0ce2aba0a90d94f191a1905d19fd5d6238fc9404668d24c0dcc221',
+    placementContractSha256: 'ff3a9170cc77a611a4e8c2e65f32786565dd97c1fe54f9cdcfaf584e071575b6',
+    dimensions: [32, 29], entrance: [15, 28], counter: [22, 24],
+    stations: [[6, 5, 'pack1:007'], [23, 23, 'pack4:057']],
+    corners: [[7, 5], [16, 5], [16, 20], [22, 20], [22, 23]],
+  },
+  {
+    canonicalId: 'r3a:mining-workshop:mountain:medium:1', building: 'Cliff Ore Ramp Station',
+    sourceVersion: '497b3aec04d9c4c0963591c23fca0baafa1e48feb16aab96809ea46491e5b12c',
+    placementContractSha256: 'b91dd26cbe75740328f0840e73437c6c0b80ce9868041a82326c32ff257ace05',
+    dimensions: [33, 32], entrance: [15, 31], counter: [23, 26],
+    stations: [[6, 6, 'pack1:007'], [24, 25, 'pack4:057']],
+    corners: [[7, 6], [16, 6], [16, 22], [23, 22], [23, 25]],
+  },
+  {
+    canonicalId: 'r3a:mining-workshop:snow:medium:1', building: 'Mining Workshop',
+    sourceVersion: '710d12b7a5cd0fd782cce6d5c82705b1ec76f1ed03b1606717fccc5edc54e347',
+    placementContractSha256: 'a155497e89ea81f926de4e4b14a12d7e6a97bc655b807d029a275bb39f2374ed',
+    dimensions: [28, 29], entrance: [13, 28], counter: [20, 24],
+    stations: [[6, 5, 'pack1:007'], [21, 23, 'pack4:057']],
+    corners: [[7, 5], [14, 5], [14, 15], [20, 15], [20, 23]],
+  },
+  {
+    canonicalId: 'r3a:mining-workshop:temperate:medium:1', building: 'River Ore Sorting House',
+    sourceVersion: '21906ae45e544456195fd812077e247d2adbee12211a587d7f8bb634529a2577',
+    placementContractSha256: '7d2d0607c776ed9fe7117157205336c8934c4500767acadd78bb8b0c7cab8af2',
+    dimensions: [27, 29], entrance: [12, 28], counter: [17, 24],
+    stations: [[6, 5, 'pack1:007'], [18, 23, 'pack4:057']],
+    corners: [[7, 5], [13, 5], [13, 20], [17, 20], [17, 23]],
+  },
+];
+
+const lowerSlab = Object.freeze({ asset: 'pack1:007', variant: 'lower' });
+const materials = {
+  'pack1:002': { numericId: 10, variant: 'lower' },
+  'pack1:007': { numericId: 15, variant: 'lower' },
+  'pack1:010': { numericId: 18, variant: 'lower' },
+  'pack2:013': { numericId: 59, pack2: true },
+  'pack2:015': { numericId: 61, pack2: true },
+  'pack4:057': { numericId: 170 },
+};
+
+// No diagonal shortcuts. The workplace owner checks every actual leg in both
+// directions, the public standing cell and both fixtures, including after edits.
+function course(corners, feet) {
+  const path = [];
+  for (const [x, z] of corners) {
+    if (path.length) {
+      const [a, , b] = path.at(-1);
+      if (a !== x && b !== z) throw Error('Non-axial workshop course');
+      for (let i = 1; i < Math.abs(a - x) + Math.abs(b - z); i++)
+        path.push([a + i * Math.sign(x - a), feet, b + i * Math.sign(z - b)]);
+    }
+    path.push([x, feet, z]);
+  }
+  return path;
+}
+
+function bind({ canonicalId, sourceVersion, placementContractSha256, building, dimensions, entrance, counter, stations, corners }) {
+  const [, occupation, biome, size] = canonicalId.split(':'), key = canonicalId.replaceAll(':', '-');
+  const wood = occupation === 'carpenter', feet = wood ? 2 : 1.5;
+  const output = wood ? 'splitwood-slats' : 'flint-flakes';
+  // Some shops receive visitors at the bench, others at the finished-stock marker.
+  const fromStock = ['pack2:015', 'pack4:057'].includes(stations[0][2]);
+  const intents = fromStock ? {
+    travel: ['carry-material-to-bench', 'return-to-material-stock'],
+    rest: ['prepare-' + output, 'collect-material'],
+  } : {
+    travel: ['carry-' + output, 'return-to-preparation'],
+    rest: ['deliver-' + output, 'prepare-' + output],
+  };
+  return Object.freeze({
+    canonicalId, sourceVersion, placementContractSha256, building, biome, size, classification: 'village', turns: 0,
+    key, occupation, displayName: wood ? 'Carpenter' : 'Mining Workshop', intents, publicShift: 0,
+    registryGeneration: 'civ-' + key + '-worker-v1', stockPolicyRevision: 'adventure:ad6:' + key + '-workday-v1',
+    extents: { x: dimensions[0], z: dimensions[1] }, gate: [entrance[0], 2, entrance[1]],
+    floor: wood ? 59 : lowerSlab, route: course(corners, feet), publicCell: [counter[0], feet, counter[1]],
+    fixtures: stations.map(([x, z, asset]) => ({ at: [x, 2, z], asset, orientation: 0, ...materials[asset] })),
+  });
+}
+
+export const materialWorkshops = Object.freeze(originals.map(bind));
+export const materialWorkshopForPlot = plot => plot?.turns === 0 ? materialWorkshops.find(row =>
+  row.canonicalId === plot.canonicalId && row.sourceVersion === plot.sourceVersion) : undefined;

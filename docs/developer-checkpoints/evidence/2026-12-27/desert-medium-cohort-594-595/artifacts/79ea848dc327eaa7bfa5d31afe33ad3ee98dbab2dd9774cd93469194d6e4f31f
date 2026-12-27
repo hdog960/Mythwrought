@@ -1,0 +1,88 @@
+{
+  "candidateOnly": true,
+  "admitted": false,
+  "sharedCustodyVerified": true,
+  "decisions": [
+    {
+      "id": "r3a:carpenter:desert:medium:1",
+      "qualified": true,
+      "common": true,
+      "ledgerOK": true,
+      "identity": true,
+      "trade": true,
+      "warm": true,
+      "cold": true,
+      "admitted": false
+    },
+    {
+      "id": "r3a:mining-workshop:desert:medium:1",
+      "qualified": true,
+      "common": true,
+      "ledgerOK": true,
+      "identity": true,
+      "trade": true,
+      "warm": true,
+      "cold": true,
+      "admitted": false
+    }
+  ],
+  "perRole": [
+    {
+      "plot": {
+        "canonicalId": "r3a:carpenter:desert:medium:1",
+        "sourceVersion": "bba7078aca3f279a36dd4c10c56f3ee2ecdf8b66d18e57ed8addac60f75fe1d1",
+        "origin": [
+          2691,
+          5,
+          428
+        ],
+        "turns": 0
+      },
+      "savedActorId": "civ:surface-v1:180:3:0:r3a-carpenter-desert-medium-1:carpenter",
+      "savedPlacement": "7c390b11f4eed4711e362ab6d1e4876ce6e7bb304b122ed04180c6c7cfa468c0",
+      "savedWorkdayPinVerified": true,
+      "coldVisualVerified": true,
+      "warmVisualVerified": true,
+      "exactStockVerified": true,
+      "sourceExteriorVerified": true,
+      "visualOwners": 9
+    },
+    {
+      "plot": {
+        "canonicalId": "r3a:mining-workshop:desert:medium:1",
+        "sourceVersion": "355e158b945d7bec2d89d213999f3ad3f98d0b8726d123525fb352f7cf30de98",
+        "origin": [
+          2604,
+          9,
+          427
+        ],
+        "turns": 0
+      },
+      "savedActorId": "civ:surface-v1:180:3:0:r3a-mining-workshop-desert-medium-1:mining-workshop",
+      "savedPlacement": "7c390b11f4eed4711e362ab6d1e4876ce6e7bb304b122ed04180c6c7cfa468c0",
+      "savedWorkdayPinVerified": true,
+      "coldVisualVerified": true,
+      "warmVisualVerified": true,
+      "exactStockVerified": true,
+      "sourceExteriorVerified": true,
+      "visualOwners": 15
+    }
+  ],
+  "wallSeconds": 209.78830119999998,
+  "installedSeconds": 34.772259999999996,
+  "roleSeconds": [
+    {
+      "id": "r3a:carpenter:desert:medium:1",
+      "warmSeconds": 68.56549230000002,
+      "warmCompletionSeconds": 103.3392898,
+      "finalCompletionSeconds": 207.4697408
+    },
+    {
+      "id": "r3a:mining-workshop:desert:medium:1",
+      "warmSeconds": 65.12358940000001,
+      "warmCompletionSeconds": 168.4647172,
+      "finalCompletionSeconds": 209.4339259
+    }
+  ],
+  "rootDirectImageReviewRequired": true
+}

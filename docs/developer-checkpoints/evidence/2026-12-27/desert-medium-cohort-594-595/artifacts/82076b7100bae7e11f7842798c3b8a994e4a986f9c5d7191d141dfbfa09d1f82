@@ -1,0 +1,82 @@
+{
+  "schema": "mythwrought.material-workshop-one-site.v1",
+  "id": "r3a:mining-workshop:desert:medium:1",
+  "version": "355e158b945d7bec2d89d213999f3ad3f98d0b8726d123525fb352f7cf30de98",
+  "role": "mining-workshop",
+  "workerId": "civ:surface-v1:27051:-1:-2:r3a-mining-workshop-desert-medium-1:mining-workshop",
+  "source": {
+    "path": "src/building-pool/roadmap-3a/m1-coverage-workshops.mjs",
+    "blob": "d9213bf8ade9c135d8fe74f98d2f029cddf96713"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "placementContractSha256": "fc7e98dff724f453324ae2530870e3d0d44385c2abec70158232de02c7d41402",
+  "scope": {
+    "site": "civ:surface-v1:27051:-1:-2",
+    "seed": 27051,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    -340,
+    8,
+    -1215
+  ],
+  "settlement": "Ochrehollow",
+  "fixtures": [
+    {
+      "at": [
+        6,
+        2,
+        6
+      ],
+      "asset": "pack1:007",
+      "orientation": 0,
+      "numericId": 15,
+      "variant": "lower",
+      "point": [
+        -334,
+        10,
+        -1209
+      ]
+    },
+    {
+      "at": [
+        20,
+        2,
+        24
+      ],
+      "asset": "pack4:057",
+      "orientation": 0,
+      "numericId": 170,
+      "point": [
+        -320,
+        10,
+        -1191
+      ]
+    }
+  ],
+  "deliveries": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:mining-workshop:desert:medium:1",
+      "itemId": "artifice:material:flint-flake",
+      "cycle": 1,
+      "quantity": 2,
+      "recipeId": "artifice:recipe:flint-flake",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "reportSha256": "119e0e6079b72c0311e23d7d677d29cdd42da0d70e04eeeb0ab5cac7659d6046",
+  "nativeSha256": "b52c1f2e5a8d11d832eaa9f917f80094079bc41e49ab01b53133798a88711f4d",
+  "nativePairSha256": "2848290c7130b5ba9fab71b1554b45bffd014a08dba1397cfe4700d9f2b2eb9b",
+  "manifestSha256": "1ac834d3e147d19180d6684a68de24cb8ec378b38c05b365a97779d2fe7b28e6"
+}
