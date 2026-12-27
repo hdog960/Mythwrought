@@ -86,6 +86,8 @@ export const reviewedSnowTailorWares = Object.freeze([
 // supply (one strand per completed workday, eight in all) under its own merchant policy.
 const desertBeadStrand = Object.freeze({ id: 'artifice:material:desert-bead-strand', name: 'Desert Bead Strand', stackMax: 16 });
 export const reviewedJewelerWares = Object.freeze([
+  Object.freeze({ canonicalId: 'r2:jeweler:desert:medium:01', policy: 'adventure:ad6:sandglass-workday-v1', item: desertBeadStrand, capacity: 8 }),
+  Object.freeze({ canonicalId: 'r2:jeweler:desert:small:04', policy: 'adventure:ad6:saffronlattice-workday-v1', item: desertBeadStrand, capacity: 8 }),
   Object.freeze({ canonicalId: 'r2:jeweler:desert:small:01', policy: 'adventure:ad6:sunstone-workday-v1', item: desertBeadStrand, capacity: 8 }),
 ]);
 // Hunter owner-approved exact four-stall recurring single-unit stock.

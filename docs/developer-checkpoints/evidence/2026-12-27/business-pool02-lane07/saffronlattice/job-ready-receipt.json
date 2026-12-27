@@ -1,0 +1,271 @@
+{
+  "schema": "mythwrought.dot-verified-job-ready.v1",
+  "source": "r2:jeweler:desert:small:04",
+  "version": "96223152e4f27ab60da5a08fbc44dcf19da6c6b4b1ec2db50636d60e84bfb21e",
+  "contract": "fe19f01b579b8d667a1f48335746774582fc1b1c56a290404521760165781fd3",
+  "role": "jeweler",
+  "ware": "artifice:material:desert-bead-strand",
+  "scope": {
+    "site": "civ:surface-v1:6375581:-2:2",
+    "seed": 6375581,
+    "generator": "mythwrought-world-ascension-v120",
+    "classification": "village",
+    "biome": "desert",
+    "origin": [
+      -1104,
+      9,
+      1848
+    ],
+    "turns": 0,
+    "placementAuthority": "ordinary",
+    "servicePath": "ordinary",
+    "placementSha256": "747d8957662cb027877df3ffba684a5b05685f88682530a804450008250451a8",
+    "pavingSha256": "67d14d23fdc3f202b6fa583f12c6aac1078044dd21728ccd6dfdfa12a05985dd",
+    "runtimeDependenciesSha256": "44896dc2e58bde0a5ba033ba6f2f92a9bd70271e2737ba228762323699fe459c"
+  },
+  "pins": {
+    "pair": "910ffa7509d78181e856e54bdb24672171198d8f4c0472b4aa5e7557b189c141",
+    "native": "d74ef0b1b90e2b3db255f8f806e9efbaca30025fea8f372af4ce0e6a543fae29",
+    "manifest": "44896dc2e58bde0a5ba033ba6f2f92a9bd70271e2737ba228762323699fe459c",
+    "report": "e5819e60de2a5ec8d309a75ca07a7c5e6251ece8e464a03d1b1cbb832a063a3c",
+    "ledger": "fd67c6d28edbf4cec0913b13fd43ff435d06db89ed81750b7a53655b6c408ecf",
+    "workdays": "b72038727a4762e9af42ad63f94acdbb39a80913129088d4190f5a71a016f3ac",
+    "coldAudit": "20382596054f6af165d54b30afb9b4ef4094fa231f8ee0e6c81b411e64d4ebf7",
+    "front": "15ede69c6bb58366119fd1eafabcca7b97933f606ed30ebddeb1aaf77fe3aa50",
+    "counter": "6b76305148ed0526dcd7a1458c735c79580a5293ac11ecc434a7a2e35753ab45",
+    "coldCounter": "ed100511f3475bac8b2166cee87d5599810d1bec2fa70157060a535ed07bc023"
+  },
+  "installedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "canonicalId": "r2:jeweler:desert:small:04",
+  "building": "Saffron Lattice Jewel Workshop",
+  "directory": "jobs/saffronlattice",
+  "build": "lane02-beta",
+  "runner": "lane02-runner.mjs",
+  "proofBase": "70ad9e007c64708fcba796ce081d623c9cd8d0a4",
+  "classAtSite": "village",
+  "ownerReportSha256": "36d159653994d5401d13cbc67508e6029fea558af56c519d91f4431d9e21ddcf",
+  "ownerReservation": "pending-root-reservation",
+  "fixtureCount": 4,
+  "workdaysSha256": "b72038727a4762e9af42ad63f94acdbb39a80913129088d4190f5a71a016f3ac",
+  "coldAuditSha256": "20382596054f6af165d54b30afb9b4ef4094fa231f8ee0e6c81b411e64d4ebf7",
+  "worker": "civ:surface-v1:6375581:-2:2:saffronlattice:jeweler",
+  "settlement": "Umberbrook",
+  "site": "civ:surface-v1:6375581:-2:2",
+  "origin": [
+    -1104,
+    9,
+    1848
+  ],
+  "placementContractSha256": "fe19f01b579b8d667a1f48335746774582fc1b1c56a290404521760165781fd3",
+  "reportSha256": "e5819e60de2a5ec8d309a75ca07a7c5e6251ece8e464a03d1b1cbb832a063a3c",
+  "nativePairSha256": "910ffa7509d78181e856e54bdb24672171198d8f4c0472b4aa5e7557b189c141",
+  "manifestSha256": "44896dc2e58bde0a5ba033ba6f2f92a9bd70271e2737ba228762323699fe459c",
+  "ledgerSha256": "fd67c6d28edbf4cec0913b13fd43ff435d06db89ed81750b7a53655b6c408ecf",
+  "nativeSha256": "d74ef0b1b90e2b3db255f8f806e9efbaca30025fea8f372af4ce0e6a543fae29",
+  "stockAfter": 1,
+  "wallet": 840,
+  "publicCell": [
+    -1098,
+    11,
+    1860
+  ],
+  "workerStops": 26,
+  "jobFixtures": [
+    {
+      "at": [
+        12,
+        2,
+        6
+      ],
+      "asset": "pack5:086",
+      "variant": "ledger-service",
+      "orientation": 2,
+      "authoredUse": "service-counter"
+    },
+    {
+      "at": [
+        6,
+        2,
+        13
+      ],
+      "asset": "pack5:086",
+      "variant": "ledger-service",
+      "orientation": 2,
+      "authoredUse": "service-counter"
+    },
+    {
+      "at": [
+        11,
+        2,
+        8
+      ],
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        21,
+        2,
+        8
+      ],
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0
+    }
+  ],
+  "sourcePath": "src/building-pool/roadmap-b/wave4-trades-b2.mjs",
+  "sourceBlob": "7a5a0409940d41f79d6c0ec24e4fbc81a4b7c671",
+  "stockCycles": [
+    1,
+    2
+  ],
+  "elapsedBrowserSeconds": 252.716,
+  "id": "r2:jeweler:desert:small:04",
+  "verifiedFunctional": true,
+  "cataloged": false,
+  "workerFree": false,
+  "priorLedgerSha256": "f18d8f9a1d6d82bf9a2639fbdab62998d0bf6c8dab235a9442993f88c8b90555",
+  "priorWorkdaySha256": "416fffdb368bb34c89d15dd5082ec11d9a70dadd6e5bdb64364e1e4638fb9ce8",
+  "tradeSha256": "33cae289d80c420e9546e21b85592da66de10b938f629751faae7986cf57f10d",
+  "restockedSha256": "360feed26cb8d1eb123ab6824f723a9b93f6e064b16a556aae4eecc6dceecb8f",
+  "settingsSaveSha256": "6f91761024cdd28a334712db78d89b2744f66c8d1912f0aaf9820fc60f82894e",
+  "nativeRunSha256": "edec589874a5ebedb0b7ff7dbeac158c82136cee89e7c7fbfeb2540d8e8ad9e7",
+  "runnerSha256": "ed8f0ea205a5a0092f32c10f214f08062831680ffbee98d5e219d8f78914eda5",
+  "stockPolicyRevision": "adventure:ad6:saffronlattice-workday-v1",
+  "receiptBrowserSha256": "aeb92e37b64a8e81862dc9285525fe0dda76a45c349ed23119e5a178ffe750c5",
+  "contractBlobSha256": "fe19f01b579b8d667a1f48335746774582fc1b1c56a290404521760165781fd3",
+  "frontSha256": "15ede69c6bb58366119fd1eafabcca7b97933f606ed30ebddeb1aaf77fe3aa50",
+  "counterSha256": "6b76305148ed0526dcd7a1458c735c79580a5293ac11ecc434a7a2e35753ab45",
+  "coldCounterSha256": "ed100511f3475bac8b2166cee87d5599810d1bec2fa70157060a535ed07bc023",
+  "siteReservation": "local screen only, live check by Root",
+  "cycleAtReopen": 2,
+  "actualTradeUnits": [
+    120,
+    80,
+    120
+  ],
+  "restockedUnits": [
+    1,
+    1
+  ],
+  "agent": "Business Pool 02",
+  "secondSiteRequired": true,
+  "base": "7c8d0acb1b9eacac0336fab48cf193196deba216",
+  "historicalProofBase": "70ad9e007c64708fcba796ce081d623c9cd8d0a4",
+  "nativeReportSha256": "d74ef0b1b90e2b3db255f8f806e9efbaca30025fea8f372af4ce0e6a543fae29",
+  "contractSha256": "fe19f01b579b8d667a1f48335746774582fc1b1c56a290404521760165781fd3",
+  "currentOwner": {
+    "revision": 1173,
+    "head": "98263df37d178b35a6d0eb22c9a56772e9dc8368",
+    "geometry": {
+      "owner": "r2:jeweler:desert:small:04",
+      "version": "96223152e4f27ab60da5a08fbc44dcf19da6c6b4b1ec2db50636d60e84bfb21e",
+      "seed": 6375581,
+      "site": "civ:surface-v1:6375581:-2:2",
+      "origin": [
+        -1104,
+        9,
+        1848
+      ],
+      "turns": 0,
+      "dimensions": [
+        38,
+        24,
+        41
+      ],
+      "road": [
+        [
+          -1088,
+          8,
+          1844
+        ],
+        [
+          -1088,
+          8,
+          1843
+        ],
+        [
+          -1088,
+          8,
+          1842
+        ],
+        [
+          -1088,
+          9,
+          1841
+        ],
+        [
+          -1088,
+          9,
+          1840
+        ]
+      ],
+      "placementSha256": "747d8957662cb027877df3ffba684a5b05685f88682530a804450008250451a8",
+      "pavingSha256": "67d14d23fdc3f202b6fa583f12c6aac1078044dd21728ccd6dfdfa12a05985dd"
+    },
+    "review": {
+      "queueRevision": 1173,
+      "snapshotSha256": "5d51b9fcea0628a2c77da94afdd03be57111342f535e7033bcd2e20bfec1e96a",
+      "archiveSha256": "41644d08944d4cd2e433f6929deb8a0fbb6f6505563a908d8bf5dc55c1232b16",
+      "geometrySha256": "faa250f8683045e31d422a1127b3f9294ec3d5c14942520ff33bcfc056b4340b",
+      "state": "pending-root-reservation",
+      "advanced": false,
+      "conflicts": [],
+      "unresolved": [],
+      "existing": [],
+      "hints": [],
+      "grantsPlacementAuthority": false
+    },
+    "expandedAccess": {
+      "queueRevision": 1173,
+      "snapshotSha256": "5d51b9fcea0628a2c77da94afdd03be57111342f535e7033bcd2e20bfec1e96a",
+      "archiveSha256": "41644d08944d4cd2e433f6929deb8a0fbb6f6505563a908d8bf5dc55c1232b16",
+      "geometrySha256": "8a65b39b65dc3deb7cb9818d7a1a5ef20da56bb8065aca58ca264a033bd33667",
+      "state": "pending-root-reservation",
+      "advanced": false,
+      "conflicts": [],
+      "unresolved": [],
+      "existing": [],
+      "hints": [],
+      "grantsPlacementAuthority": false
+    },
+    "accessColumns": 31
+  },
+  "exteriorReviewPending": true,
+  "exteriorReviewReason": "Historic front contextual only, root directly accepted role views; require full-source composition before final catalog.",
+  "independentPixelCredit": false,
+  "independentGizmoCredit": false,
+  "historicalReceiptSha256": "deb87e0121e7c58ce0145134b111eeb9d45fecd354a340683e304cda9de10198",
+  "artifacts": {
+    "actual-job-report.json": "e5819e60de2a5ec8d309a75ca07a7c5e6251ece8e464a03d1b1cbb832a063a3c",
+    "bank.json": "4fb437a67ca749a35db8cd48f1421bc5439f19052fa170605432c838a5818341",
+    "browser-receipt.json": "aeb92e37b64a8e81862dc9285525fe0dda76a45c349ed23119e5a178ffe750c5",
+    "builder.json": "b493f3920cfb0790a84ed5b09d8c70167573671ec48387b5e0a144b95ccbe363",
+    "cold-audit.json": "20382596054f6af165d54b30afb9b4ef4094fa231f8ee0e6c81b411e64d4ebf7",
+    "cold-counter.png": "ed100511f3475bac8b2166cee87d5599810d1bec2fa70157060a535ed07bc023",
+    "console.log": "829bf8d38c7810156e7d92783229a627f6f324ad714bbf07708fda4ee730b618",
+    "contract.json": "fe19f01b579b8d667a1f48335746774582fc1b1c56a290404521760165781fd3",
+    "counter.png": "6b76305148ed0526dcd7a1458c735c79580a5293ac11ecc434a7a2e35753ab45",
+    "front.png": "15ede69c6bb58366119fd1eafabcca7b97933f606ed30ebddeb1aaf77fe3aa50",
+    "historical-job-ready-receipt.json": "deb87e0121e7c58ce0145134b111eeb9d45fecd354a340683e304cda9de10198",
+    "ledger.json": "fd67c6d28edbf4cec0913b13fd43ff435d06db89ed81750b7a53655b6c408ecf",
+    "native-pair.json": "910ffa7509d78181e856e54bdb24672171198d8f4c0472b4aa5e7557b189c141",
+    "native-report.json": "d74ef0b1b90e2b3db255f8f806e9efbaca30025fea8f372af4ce0e6a543fae29",
+    "native-run.json": "edec589874a5ebedb0b7ff7dbeac158c82136cee89e7c7fbfeb2540d8e8ad9e7",
+    "original-source.json": "96223152e4f27ab60da5a08fbc44dcf19da6c6b4b1ec2db50636d60e84bfb21e",
+    "owner-check.json": "36d159653994d5401d13cbc67508e6029fea558af56c519d91f4431d9e21ddcf",
+    "prior-ledger.json": "f18d8f9a1d6d82bf9a2639fbdab62998d0bf6c8dab235a9442993f88c8b90555",
+    "prior-workday.json": "416fffdb368bb34c89d15dd5082ec11d9a70dadd6e5bdb64364e1e4638fb9ce8",
+    "private-manifest.json": "44896dc2e58bde0a5ba033ba6f2f92a9bd70271e2737ba228762323699fe459c",
+    "restocked.png": "360feed26cb8d1eb123ab6824f723a9b93f6e064b16a556aae4eecc6dceecb8f",
+    "settings-save.png": "6f91761024cdd28a334712db78d89b2744f66c8d1912f0aaf9820fc60f82894e",
+    "trade.png": "33cae289d80c420e9546e21b85592da66de10b938f629751faae7986cf57f10d",
+    "workdays.json": "b72038727a4762e9af42ad63f94acdbb39a80913129088d4190f5a71a016f3ac",
+    "current-owner-1172.json": "c1da09c3bb2c6a5f13b6748afc8ede60267669a19d2b48d3a54fcf23642854b9",
+    "current-owner-recheck.json": "27211e3614fe7887823555da96011080e62b347bb4eff9d06f796f11ff8062d4"
+  }
+}

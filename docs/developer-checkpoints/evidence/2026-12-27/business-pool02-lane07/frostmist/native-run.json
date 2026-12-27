@@ -1,0 +1,38 @@
+{
+  "key": "frostmist",
+  "index": 2,
+  "archive": "../lane02-snowedge/inputs.json",
+  "site": "civ:surface-v1:190751831:96:-39",
+  "source": {
+    "canonicalId": "r2:potion-shop:snow:small:02",
+    "sourceVersion": "2ac6c77567d189fa4d1ee0ae6534c046e1a310069d897f06ea67a0993660d120",
+    "placementContractSha256": "0f0dd31ab2cde8d063253c8aeb7762406f7fbfb411ce8975ac19fd5cd152ef98"
+  },
+  "bankSha256": "a1149c3c158cb2704080ee1a0e75989c3d3eb5f6e64ec017e36b90fcf66d6881",
+  "auditSha256": "d6125b1ceb06bee6de1e873998cedc8adc4c31a2a44bdb5e64281dd83b257d7f",
+  "node": "v24.22.3",
+  "cli": [
+    "tools/civilization/audit-original-city-service-terrain.mjs",
+    "/workspace/builder",
+    "/workspace/lane02-data/native/f2/native-report.json",
+    "190751831",
+    "mythwrought-world-ascension-v120",
+    "96,-39",
+    "r2:potion-shop:snow:small:02",
+    "--turn=0",
+    "--terrain-reach=40",
+    "--terrain-center=73954,-29582",
+    "--village-general-store-bank=/workspace/lane02-data/native/f2/bank.json",
+    "--capture-public-approach-course",
+    "--geometry-directory=/workspace/lane02-data/pinned",
+    "--queue-revision=0",
+    "--owner-snapshot=/workspace/lane02-data/snapshot.json",
+    "--owner-sha256=a7bb31909101ecd7448d2d25ff10a97e009fe5fe91f82cfe3617e3472f02067c",
+    "--owner-pairs=/workspace/lane02-data/collected.json",
+    "--owner-pairs-sha256=45cc28cd03751f48c6f8bd1387190d5bb89b83b869bdc7ae7a983e990401eca7"
+  ],
+  "timeoutMs": 90000,
+  "elapsedMs": 19396,
+  "exitCode": 0,
+  "signal": null
+}

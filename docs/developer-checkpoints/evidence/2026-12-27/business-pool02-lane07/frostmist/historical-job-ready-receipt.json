@@ -1,0 +1,263 @@
+{
+  "schema": "mythwrought.verified-potion-shop-job-site.v1",
+  "source": "r2:potion-shop:snow:small:02",
+  "version": "2ac6c77567d189fa4d1ee0ae6534c046e1a310069d897f06ea67a0993660d120",
+  "contract": "0f0dd31ab2cde8d063253c8aeb7762406f7fbfb411ce8975ac19fd5cd152ef98",
+  "role": "shopkeeper",
+  "ware": "artifice:material:frontier-meadow-dawn-dew",
+  "scope": {
+    "site": "civ:surface-v1:190751831:96:-39",
+    "seed": 190751831,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "pins": {
+    "pair": "1b80de0f3c14314c6f81c1cdb8bd5f3e3480503985272a54b172462b2d6a4d83",
+    "native": "1258e90c10cec432fe3b997bf8cd56453ddfd19bf7fb7f8fc9d237dd8e491c99",
+    "manifest": "44896dc2e58bde0a5ba033ba6f2f92a9bd70271e2737ba228762323699fe459c",
+    "report": "116b9b5f82a1af84d341a9dd48a772a0735ad41f06e40c34f3f9568e7b621379",
+    "ledger": "55c4e49d9caf3e1f3d13c08da069c91062cf9c27ad50d66bb6108d382f1a633a",
+    "workdays": "652418fe241439a3e195616a261ffb80ca20bf01d778857ae8714007e732bfa3",
+    "coldAudit": "e0688710ef53035d815a70d43b3561816a022ed5c6007882ae79d70c67a14acf",
+    "front": "a2b36d35216ea2b6cef0039c510b7a9ee0a256ed71ba1952a3b8d3f9de44149b",
+    "counter": "50a1dad5ba9e4328c99e148f7e78a19dbf17eef8587ac05fc7ee7c3747078160",
+    "coldCounter": "350af9201b814172603f5170626a1d5233a0790dc92e967ee0cb963d888db4d3"
+  },
+  "installedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "canonicalId": "r2:potion-shop:snow:small:02",
+  "building": "Frostmist Lantern Apothecary",
+  "directory": "jobs/frostmist",
+  "build": "lane02-beta",
+  "runner": "focus-runner.mjs",
+  "proofBase": "70ad9e007c64708fcba796ce081d623c9cd8d0a4",
+  "classAtSite": "village",
+  "ownerReportSha256": "5d4fdd486da4b1ffc0b495bd25ec44bbe0730d0dd91507a4d2b5735d244081a9",
+  "ownerReservation": "pending-root-reservation",
+  "fixtureCount": 15,
+  "workdaysSha256": "652418fe241439a3e195616a261ffb80ca20bf01d778857ae8714007e732bfa3",
+  "coldAuditSha256": "e0688710ef53035d815a70d43b3561816a022ed5c6007882ae79d70c67a14acf",
+  "worker": "civ:surface-v1:190751831:96:-39:frostmist:shopkeeper",
+  "settlement": "Glazestead",
+  "site": "civ:surface-v1:190751831:96:-39",
+  "origin": [
+    73929,
+    10,
+    -29603
+  ],
+  "placementContractSha256": "0f0dd31ab2cde8d063253c8aeb7762406f7fbfb411ce8975ac19fd5cd152ef98",
+  "reportSha256": "116b9b5f82a1af84d341a9dd48a772a0735ad41f06e40c34f3f9568e7b621379",
+  "nativePairSha256": "1b80de0f3c14314c6f81c1cdb8bd5f3e3480503985272a54b172462b2d6a4d83",
+  "manifestSha256": "44896dc2e58bde0a5ba033ba6f2f92a9bd70271e2737ba228762323699fe459c",
+  "ledgerSha256": "55c4e49d9caf3e1f3d13c08da069c91062cf9c27ad50d66bb6108d382f1a633a",
+  "nativeSha256": "1258e90c10cec432fe3b997bf8cd56453ddfd19bf7fb7f8fc9d237dd8e491c99",
+  "stockAfter": 8,
+  "wallet": 840,
+  "publicCell": [
+    73936,
+    12,
+    -29597
+  ],
+  "workerStops": 51,
+  "jobFixtures": [
+    {
+      "at": [
+        7,
+        2,
+        7
+      ],
+      "asset": "pack5:086",
+      "variant": "ledger-service",
+      "orientation": 2,
+      "authoredUse": "service-counter"
+    },
+    {
+      "at": [
+        17,
+        2,
+        7
+      ],
+      "asset": "pack5:087",
+      "variant": "curio-arcade",
+      "orientation": 1,
+      "authoredUse": "potion-display"
+    },
+    {
+      "at": [
+        22,
+        2,
+        13
+      ],
+      "asset": "pack5:091",
+      "variant": "cartographers-oak-desk",
+      "orientation": 0,
+      "authoredUse": "alchemy-workspace"
+    },
+    {
+      "at": [
+        33,
+        2,
+        13
+      ],
+      "asset": "pack5:087",
+      "variant": "curio-arcade",
+      "orientation": 1,
+      "authoredUse": "potion-display"
+    },
+    {
+      "at": [
+        27,
+        2,
+        24
+      ],
+      "asset": "pack5:091",
+      "variant": "cartographers-oak-desk",
+      "orientation": 0,
+      "authoredUse": "alchemy-workspace"
+    },
+    {
+      "at": [
+        33,
+        2,
+        33
+      ],
+      "asset": "pack4:057",
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        21,
+        2,
+        37
+      ],
+      "asset": "pack4:057",
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        12,
+        2,
+        12
+      ],
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        28,
+        2,
+        18
+      ],
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        31,
+        2,
+        27
+      ],
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        23,
+        2,
+        36
+      ],
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        11,
+        2,
+        5
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        11,
+        3,
+        5
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        12,
+        2,
+        5
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        12,
+        3,
+        5
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    }
+  ],
+  "sourcePath": "src/building-pool/builder-d-enlightenment/en31-buildings.mjs",
+  "sourceBlob": "c7476d720783a6efda07a2c746ebf5933968fbf5",
+  "stockCycles": [
+    1,
+    2
+  ],
+  "elapsedBrowserSeconds": 243.958,
+  "id": "r2:potion-shop:snow:small:02",
+  "verifiedFunctional": true,
+  "cataloged": false,
+  "workerFree": false,
+  "priorLedgerSha256": "9697f02227dac643ff8d9328e3a4bce877e489d1ffc89eb22a88b441d6d74c5c",
+  "priorWorkdaySha256": "cff9e950a3537d01427b244646fdf9cafbab13e94efe5e13bd4cd8b199671198",
+  "tradeSha256": "b307da7bac7874f3fd985f41f27e66a5b44e6f81419c8273f1149480f9691921",
+  "restockedSha256": "75c231df6d9e981dd06f2e4337aca50caf3f7bcababc23e13db89f9187f0acd6",
+  "settingsSaveSha256": "7fd6db1b73b4e22346a60a525a516c8c4b5b720f2406290986e9ef89aa82a4af",
+  "nativeRunSha256": "2f1fddf41a7c9fd481cdce706bffe951f36f8b44f8667a4ef33d25e24bfef361",
+  "runnerSha256": "7c42fb30d785117ed69aa4c995e6156da72293a9257f7c452180560267eee709",
+  "stockPolicyRevision": "adventure:ad6:frostmist-daily-v1",
+  "receiptBrowserSha256": "c736e7ca57e9d34f0e635f72f4e8d04ec4a51fcbe38a460371b619ca553055d1",
+  "contractBlobSha256": "0f0dd31ab2cde8d063253c8aeb7762406f7fbfb411ce8975ac19fd5cd152ef98",
+  "frontSha256": "a2b36d35216ea2b6cef0039c510b7a9ee0a256ed71ba1952a3b8d3f9de44149b",
+  "counterSha256": "50a1dad5ba9e4328c99e148f7e78a19dbf17eef8587ac05fc7ee7c3747078160",
+  "coldCounterSha256": "350af9201b814172603f5170626a1d5233a0790dc92e967ee0cb963d888db4d3",
+  "siteReservation": "local screen only, live check by Root",
+  "cycleAtReopen": 2,
+  "actualTradeUnits": [
+    120,
+    80,
+    120
+  ],
+  "restockedUnits": [
+    8,
+    1
+  ]
+}

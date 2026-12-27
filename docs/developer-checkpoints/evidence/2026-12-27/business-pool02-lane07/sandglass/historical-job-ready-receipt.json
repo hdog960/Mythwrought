@@ -1,0 +1,259 @@
+{
+  "schema": "mythwrought.verified-jeweler-job-site.v1",
+  "source": "r2:jeweler:desert:medium:01",
+  "version": "0fb0a569ae425dda938dc53ea528a87169e251fd83ea5d442b5831c548d84d96",
+  "contract": "3e92bd6f6501d01c7e05bd35e5190a01704671dfd672457ef1f8e9d34984cd62",
+  "role": "jeweler",
+  "ware": "artifice:material:desert-bead-strand",
+  "scope": {
+    "site": "civ:surface-v1:6375581:4:4",
+    "seed": 6375581,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "pins": {
+    "pair": "c25da70b9489a103695e2bb1f284187d2c1bad047ca3c1570a72ba702f5b0595",
+    "native": "cdccb3b8c5b9d1ffac949086916515b7d42e08606dae8c73216aa35df40ae08b",
+    "manifest": "44896dc2e58bde0a5ba033ba6f2f92a9bd70271e2737ba228762323699fe459c",
+    "report": "eb8abdc1b703776e7aa9bbbde7ab3c72a6b13ccb87feb3160649fc339003e120",
+    "ledger": "8d21862e000ca4730a9f600613c8600be3cb10637a4e234913cbbba239fa340e",
+    "workdays": "6aff3c57de0f636f2670899078c44c0a4614ab2e6188e924c5ff150aa1d411e7",
+    "coldAudit": "e11f1d4e93d87e61f8fd6c8920dbd8f702b6cbffa37488c3ab1dab7dc16a7223",
+    "front": "ef94c4d1072cb0a36ac7dee0def6574d5d3fc6225de9f9762962d9132786f10b",
+    "counter": "34e0c5f027493b4111dcde8b3029d7a6424c0d6093101d48395f1c5a83e1467e",
+    "coldCounter": "cb4071d52084dba4f772820b9b8c9b1242b8507ffb064bf6e0a1fc8ab08d7ae6"
+  },
+  "installedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "canonicalId": "r2:jeweler:desert:medium:01",
+  "building": "Sandglass Gem Exchange",
+  "directory": "jobs/sandglass",
+  "build": "lane02-beta",
+  "runner": "grounded-runner.mjs",
+  "proofBase": "70ad9e007c64708fcba796ce081d623c9cd8d0a4",
+  "classAtSite": "village",
+  "ownerReportSha256": "091287f55036e4637d99db5c5814c4453bcd0feb83b4e45547df7cf7ed79c1f1",
+  "ownerReservation": "pending-root-reservation",
+  "fixtureCount": 15,
+  "workdaysSha256": "6aff3c57de0f636f2670899078c44c0a4614ab2e6188e924c5ff150aa1d411e7",
+  "coldAuditSha256": "e11f1d4e93d87e61f8fd6c8920dbd8f702b6cbffa37488c3ab1dab7dc16a7223",
+  "worker": "civ:surface-v1:6375581:4:4:sandglass:jeweler",
+  "settlement": "Sunfield",
+  "site": "civ:surface-v1:6375581:4:4",
+  "origin": [
+    3452,
+    11,
+    3486
+  ],
+  "placementContractSha256": "3e92bd6f6501d01c7e05bd35e5190a01704671dfd672457ef1f8e9d34984cd62",
+  "reportSha256": "eb8abdc1b703776e7aa9bbbde7ab3c72a6b13ccb87feb3160649fc339003e120",
+  "nativePairSha256": "c25da70b9489a103695e2bb1f284187d2c1bad047ca3c1570a72ba702f5b0595",
+  "manifestSha256": "44896dc2e58bde0a5ba033ba6f2f92a9bd70271e2737ba228762323699fe459c",
+  "ledgerSha256": "8d21862e000ca4730a9f600613c8600be3cb10637a4e234913cbbba239fa340e",
+  "nativeSha256": "cdccb3b8c5b9d1ffac949086916515b7d42e08606dae8c73216aa35df40ae08b",
+  "stockAfter": 1,
+  "wallet": 840,
+  "publicCell": [
+    3464,
+    13,
+    3491
+  ],
+  "workerStops": 18,
+  "jobFixtures": [
+    {
+      "at": [
+        3,
+        2,
+        4
+      ],
+      "asset": "pack5:087",
+      "orientation": 3,
+      "variant": "stepped-market-tray",
+      "authoredUse": "gem-display"
+    },
+    {
+      "at": [
+        5,
+        2,
+        4
+      ],
+      "asset": "pack5:087",
+      "orientation": 3,
+      "variant": "stepped-market-tray",
+      "authoredUse": "gem-display"
+    },
+    {
+      "at": [
+        17,
+        2,
+        4
+      ],
+      "asset": "pack5:087",
+      "orientation": 1,
+      "variant": "stepped-market-tray",
+      "authoredUse": "gem-display"
+    },
+    {
+      "at": [
+        19,
+        2,
+        4
+      ],
+      "asset": "pack5:087",
+      "orientation": 1,
+      "variant": "stepped-market-tray",
+      "authoredUse": "gem-display"
+    },
+    {
+      "at": [
+        13,
+        2,
+        5
+      ],
+      "asset": "pack5:086",
+      "orientation": 1,
+      "variant": "ledger-service",
+      "authoredUse": "sales-counter"
+    },
+    {
+      "at": [
+        3,
+        2,
+        7
+      ],
+      "asset": "pack5:087",
+      "orientation": 0,
+      "variant": "stepped-market-tray",
+      "authoredUse": "gem-display"
+    },
+    {
+      "at": [
+        5,
+        2,
+        7
+      ],
+      "asset": "pack5:087",
+      "orientation": 0,
+      "variant": "stepped-market-tray",
+      "authoredUse": "gem-display"
+    },
+    {
+      "at": [
+        17,
+        2,
+        7
+      ],
+      "asset": "pack5:087",
+      "orientation": 0,
+      "variant": "stepped-market-tray",
+      "authoredUse": "gem-display"
+    },
+    {
+      "at": [
+        19,
+        2,
+        7
+      ],
+      "asset": "pack5:087",
+      "orientation": 0,
+      "variant": "stepped-market-tray",
+      "authoredUse": "gem-display"
+    },
+    {
+      "at": [
+        20,
+        6,
+        3
+      ],
+      "asset": "pack4:061",
+      "numericId": 174,
+      "orientation": 0
+    },
+    {
+      "at": [
+        3,
+        2,
+        14
+      ],
+      "asset": "pack4:059",
+      "numericId": 172,
+      "orientation": 0
+    },
+    {
+      "at": [
+        5,
+        2,
+        14
+      ],
+      "asset": "pack4:059",
+      "numericId": 172,
+      "orientation": 0
+    },
+    {
+      "at": [
+        3,
+        2,
+        16
+      ],
+      "asset": "pack4:059",
+      "numericId": 172,
+      "orientation": 0
+    },
+    {
+      "at": [
+        5,
+        2,
+        16
+      ],
+      "asset": "pack4:059",
+      "numericId": 172,
+      "orientation": 0
+    },
+    {
+      "at": [
+        2,
+        2,
+        20
+      ],
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0
+    }
+  ],
+  "sourcePath": "src/building-pool/roadmap-2b/m1-regional-exemplars.mjs",
+  "sourceBlob": "0a43995558754a71aeda62624a70c65f07e94f75",
+  "stockCycles": [
+    1,
+    2
+  ],
+  "elapsedBrowserSeconds": 192.482,
+  "id": "r2:jeweler:desert:medium:01",
+  "verifiedFunctional": true,
+  "cataloged": false,
+  "workerFree": false,
+  "priorLedgerSha256": "07b44daacc620889cd5aac5cf5f03e6df21f8653a215260bad8dccbf167b1ed8",
+  "priorWorkdaySha256": "595f799b2140193e65b5a26d1c91b45cc5cd78b88d4e1f858481b8bb1a0989a8",
+  "tradeSha256": "660f138bec7af075fd2c2deda5484ebc9b4cc21b36d25dfc1b6395c7c45e3b53",
+  "restockedSha256": "afeefe78611e7e7c6ffd78c58fcd86ae7743749720d40b17a8b7ebee2f65ad7c",
+  "settingsSaveSha256": "6f91761024cdd28a334712db78d89b2744f66c8d1912f0aaf9820fc60f82894e",
+  "nativeRunSha256": "a25df2c7a281c7e5f7efe90a823dc9ff05b76a30413611f0faaf8cac908eee1f",
+  "runnerSha256": "9c50f6ce3940e6035e07e33312c3b9b5b1e6c6b663851594af20f07d542b65ce",
+  "stockPolicyRevision": "adventure:ad6:sandglass-workday-v1",
+  "receiptBrowserSha256": "c7030865d101ddb488405bac2394bfd03ba79595491de19f09a6a8f649eec41e",
+  "contractBlobSha256": "3e92bd6f6501d01c7e05bd35e5190a01704671dfd672457ef1f8e9d34984cd62",
+  "frontSha256": "ef94c4d1072cb0a36ac7dee0def6574d5d3fc6225de9f9762962d9132786f10b",
+  "counterSha256": "34e0c5f027493b4111dcde8b3029d7a6424c0d6093101d48395f1c5a83e1467e",
+  "coldCounterSha256": "cb4071d52084dba4f772820b9b8c9b1242b8507ffb064bf6e0a1fc8ab08d7ae6",
+  "siteReservation": "local screen only, live check by Root",
+  "cycleAtReopen": 2,
+  "actualTradeUnits": [
+    120,
+    80,
+    120
+  ],
+  "restockedUnits": [
+    1,
+    1
+  ]
+}

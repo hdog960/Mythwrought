@@ -1,0 +1,38 @@
+{
+  "key": "saffronlattice",
+  "index": 0,
+  "archive": "../lane02-data/sites-6375581.json",
+  "site": "civ:surface-v1:6375581:-2:2",
+  "source": {
+    "canonicalId": "r2:jeweler:desert:small:04",
+    "sourceVersion": "96223152e4f27ab60da5a08fbc44dcf19da6c6b4b1ec2db50636d60e84bfb21e",
+    "placementContractSha256": "fe19f01b579b8d667a1f48335746774582fc1b1c56a290404521760165781fd3"
+  },
+  "bankSha256": "4fb437a67ca749a35db8cd48f1421bc5439f19052fa170605432c838a5818341",
+  "auditSha256": "d6125b1ceb06bee6de1e873998cedc8adc4c31a2a44bdb5e64281dd83b257d7f",
+  "node": "v24.22.3",
+  "cli": [
+    "tools/civilization/audit-original-city-service-terrain.mjs",
+    "/workspace/builder",
+    "/workspace/lane02-data/native/s0/native-report.json",
+    "6375581",
+    "mythwrought-world-ascension-v120",
+    "-2,2",
+    "r2:jeweler:desert:small:04",
+    "--turn=0",
+    "--terrain-reach=42",
+    "--terrain-center=-1102,1866",
+    "--village-general-store-bank=/workspace/lane02-data/native/s0/bank.json",
+    "--capture-public-approach-course",
+    "--geometry-directory=/workspace/lane02-data/pinned",
+    "--queue-revision=0",
+    "--owner-snapshot=/workspace/lane02-data/snapshot.json",
+    "--owner-sha256=a7bb31909101ecd7448d2d25ff10a97e009fe5fe91f82cfe3617e3472f02067c",
+    "--owner-pairs=/workspace/lane02-data/collected.json",
+    "--owner-pairs-sha256=45cc28cd03751f48c6f8bd1387190d5bb89b83b869bdc7ae7a983e990401eca7"
+  ],
+  "timeoutMs": 90000,
+  "elapsedMs": 20473,
+  "exitCode": 0,
+  "signal": null
+}

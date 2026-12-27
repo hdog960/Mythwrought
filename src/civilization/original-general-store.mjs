@@ -1,4 +1,5 @@
 import {petShopSources} from './original-pet-shops.mjs';
+import {readTradeShopFixtures} from './original-trade-shop-fixtures.mjs';
 import { getCivicInterior } from '../block-packs/pack-5/civic-interiors.mjs';
 import {arcaneShops} from './original-arcane-retail.mjs';
 import {BLOCK} from '../voxel.mjs';
@@ -22,6 +23,8 @@ export const generalStoreSources=Object.freeze([
  Object.freeze({"key":"highcrag-exchange-medium","size":"medium","canonicalId":"r2:general-store:mountain:medium:01","sourceVersion":"a02fa1ca68c0dd2aec30d099233f5771fc4ec645f935eee3c45c38eb69ea72c3","biome":"mountain","placementSha256":"34176b76ea582d56fc6b9a8b7a139ab028535a700d52789c743ea5d17b5c0e17","building":"Highcrag Exchange — medium","extents":{"x":16,"y":11,"z":16},"counterVariant":"festival-fascia","stockPolicyRevision":"adventure:ad6:highcrag-exchange-medium-daily-v1","itemId":"artifice:material:mountain-provisions","floor":{"asset":"pack1:005","variant":"lower"},"floorSymbol":"pack1:005","entrance":[8,2,0],"publicCell":[10,2,2],"route":[[9,2,13],[9,2,12],[10,2,12],[10,2,11],[10,2,10],[10,2,9],[10,2,8],[10,2,7],[10,2,6],[10,2,5],[10,2,4]],"counters":3,"stacks":5,"mixedStacks":0,"singleShelves":0,"plaster":0,"lanternAsset":"pack4:037","lanternMoves":[[2,6,13],[13,6,13]],"lanternSupports":[[2,6,3],[13,6,3]],"lanternWall":"pack1:005"}),
  // A tailor on the same receiver: its own category, worker, authored workstations and finite robe delivery.
  Object.freeze({"key":"silkshade","category":"tailor","canonicalId":"r2:tailor:desert:small:03","sourceVersion":"0ce64d70469ee9e91fa46ce10917c7cbf31e6a18687252b97f840f0559bf8c51","biome":"desert","placementSha256":"c085a0fb907ea15cca4484818f8298fc9a79917f18fea7caf49e8c0478a355ae","originalPlacementSha256":"c085a0fb907ea15cca4484818f8298fc9a79917f18fea7caf49e8c0478a355ae","building":"Silkshade Bent-Ribbon Drapery","extents":{"x":39,"y":10,"z":42},"counterVariant":"ledger-service","stockPolicyRevision":"adventure:ad6:silkshade-workday-v1","itemId":"artifice:material:sandhem-finished-robe","finiteDelivery":true,"worker":{"displayName":"Tailor","occupation":"tailor","registryGeneration":"civ-silkshade-tailor-v1","intents":{"travel":["walk-to-tailor-counter","return-to-cutting-hall"],"rest":["staff-tailor-counter","prepare-finished-robes"]}},"floor":59,"floorSymbol":"pack2:013","publicCell":[7,2,6],"route":[[9,2,14],[8,2,14],[8,2,13],[8,2,12],[8,2,11],[8,2,10],[8,2,9],[8,2,8],[7,2,8],[6,2,8],[5,2,8],[5,2,7],[5,2,6]],"counters":1,"stacks":0,"mixedStacks":0,"singleShelves":2,"plaster":0,"workstations":[{"at":[10,2,14],"asset":"pack4:059","role":"cutting-table"},{"at":[20,2,25],"asset":"pack4:058","role":"fitting-bench"},{"at":[32,2,35],"asset":"pack4:057","role":"storage"}],"lanternAsset":"pack4:035","lanternMoves":[],"lanternSupports":[],"lanternRetained":[[12,2,5],[6,2,22],[15,2,25],[30,2,30]],"paired":{"entrances":[{"at":[14,2,3],"facing":"north","road":true},{"at":[15,2,3],"facing":"north","road":true}],"corridors":[{"entry":[14,2,3],"facing":"north","clearSourceColumns":[[14,2],[14,1],[14,0]],"boundaryExit":[14,-1]},{"entry":[15,2,3],"facing":"north","clearSourceColumns":[[15,2],[15,1],[15,0]],"boundaryExit":[15,-1]}],"publicCourses":[{"entry":[14,2,3],"facing":"north","route":[[14,2,3],[14,2,4],[14,2,5],[14,2,6],[14,2,7],[13,2,7],[12,2,7],[11,2,7],[10,2,7],[9,2,7],[8,2,7],[7,2,7],[7,2,6]]},{"entry":[15,2,3],"facing":"north","route":[[15,2,3],[15,2,4],[15,2,5],[15,2,6],[15,2,7],[14,2,7],[13,2,7],[12,2,7],[11,2,7],[10,2,7],[9,2,7],[8,2,7],[7,2,7],[7,2,6]]}],"choices":[{"at":[6,2,6],"asset":"pack5:086","variant":"ledger-service","orientation":3,"authoredUse":"service-counter"},{"at":[17,2,8],"asset":"pack5:087","variant":"stepped-market-tray","orientation":1,"authoredUse":"garment-display"},{"at":[25,2,33],"asset":"pack5:087","variant":"stepped-market-tray","orientation":3,"authoredUse":"cloth-display"}],"doors":[{"at":[14,2,3],"facing":"north","external":true},{"at":[15,2,3],"facing":"north","external":true}]},"contractDimensions":[39,10,42]}),
+ Object.freeze({"key":"saffronlattice","canonicalId":"r2:jeweler:desert:small:04","sourceVersion":"96223152e4f27ab60da5a08fbc44dcf19da6c6b4b1ec2db50636d60e84bfb21e","biome":"desert","category":"jeweler","displayName":"Jeweler","occupation":"jeweler","appearance":"aw:seed-trader","dailyTopUp":false,"intents":{"travel":["walk-to-sales-counter","return-to-stockroom"],"rest":["staff-jewelry-counter","inspect-finished-jewelry"]},"placementSha256":"fe19f01b579b8d667a1f48335746774582fc1b1c56a290404521760165781fd3","building":"Saffron Lattice Jewel Workshop","extents":{"x":38,"y":24,"z":41},"counterVariant":"ledger-service","shelfVariant":"stepped-market-tray","stockPolicyRevision":"adventure:ad6:saffronlattice-workday-v1","itemId":"artifice:material:desert-bead-strand","floor":59,"floorSymbol":"pack2:013","entrance":[16,2,2],"customerCourse":[[16,2,3],[16,2,4],[16,2,5],[16,2,6],[16,2,7],[16,2,8],[16,2,9],[16,2,10],[15,2,10],[14,2,10],[13,2,10],[12,2,10],[11,2,10],[10,2,10],[9,2,10],[8,2,10],[7,2,10],[6,2,10],[6,2,11],[6,2,12]],"publicCell":[6,2,12],"route":[[30,2,15],[29,2,15],[28,2,15],[27,2,15],[26,2,15],[25,2,15],[24,2,15],[23,2,15],[22,2,15],[21,2,15],[20,2,15],[19,2,15],[18,2,15],[17,2,15],[16,2,15],[15,2,15],[14,2,15],[13,2,15],[12,2,15],[11,2,15],[10,2,15],[9,2,15],[8,2,15],[7,2,15],[6,2,15],[6,2,14]],"counters":2,"stacks":0,"mixedStacks":0,"singleShelves":0,"plaster":0,"workstations":[],"lanternAsset":"pack4:035","lanternMoves":[],"lanternSupports":[],"lanternRetained":[[11,2,8],[21,2,8]]}),
+ Object.freeze({"key":"sandglass","canonicalId":"r2:jeweler:desert:medium:01","sourceVersion":"0fb0a569ae425dda938dc53ea528a87169e251fd83ea5d442b5831c548d84d96","biome":"desert","size":"medium","category":"jeweler","displayName":"Jeweler","occupation":"jeweler","appearance":"aw:seed-trader","dailyTopUp":false,"intents":{"travel":["walk-to-sales-counter","return-to-stockroom"],"rest":["staff-jewelry-counter","inspect-finished-jewelry"]},"placementSha256":"3e92bd6f6501d01c7e05bd35e5190a01704671dfd672457ef1f8e9d34984cd62","building":"Sandglass Gem Exchange","extents":{"x":23,"y":12,"z":23},"counterVariant":"ledger-service","shelfVariant":"stepped-market-tray","stockPolicyRevision":"adventure:ad6:sandglass-workday-v1","itemId":"artifice:material:desert-bead-strand","floor":[59,{"asset":"pack1:005","variant":"lower"}],"floorSymbol":["pack2:013","pack1:005"],"entrance":[11,2,0],"customerCourse":[[11,2,1],[11,2,2],[11,2,3],[11,2,4],[11,2,5],[12,2,5]],"publicCell":[12,2,5],"route":[[6,2,14],[7,2,14],[7,2,13],[7,2,12],[7,2,11],[7,2,10],[7,2,9],[8,2,9],[9,2,9],[10,2,9],[11,2,9],[12,2,9],[13,2,9],[14,2,9],[14,2,8],[14,2,7],[14,2,6],[14,2,5]],"counters":1,"stacks":0,"mixedStacks":0,"singleShelves":8,"plaster":0,"workstations":[{"at":[3,2,14],"asset":"pack4:059","role":"lapidary-bench"},{"at":[5,2,14],"asset":"pack4:059","role":"lapidary-bench"},{"at":[3,2,16],"asset":"pack4:059","role":"lapidary-bench"},{"at":[5,2,16],"asset":"pack4:059","role":"lapidary-bench"}],"lanternAsset":"pack4:035","lanternMoves":[],"lanternSupports":[],"lanternRetained":[[2,2,20]]}),
  // A small jeweler: Ochrefacet's approved bead strand and finished-workday supply at this source's own gem counter.
  Object.freeze({"key":"sunstone","canonicalId":"r2:jeweler:desert:small:01","sourceVersion":"13e74b527eb2f8eb783c7501bec0621264343dfb6fda4617482abbd6c5042935","biome":"desert","category":"jeweler","displayName":"Jeweler","occupation":"jeweler","appearance":"aw:seed-trader","dailyTopUp":false,"intents":{"travel":["walk-to-sales-counter","return-to-stockroom"],"rest":["staff-jewelry-counter","inspect-finished-jewelry"]},"placementSha256":"365f90b167e2dd505ed7594b7e8f8b1bddcd8038175f0937bc90b0ba61eb3428","building":"Sunstone Lapidary Strongroom","extents":{"x":23,"y":14,"z":23},"counterVariant":"ledger-service","shelfVariant":"stepped-market-tray","stockPolicyRevision":"adventure:ad6:sunstone-workday-v1","itemId":"artifice:material:desert-bead-strand","floor":[59,{"asset":"pack1:005","variant":"lower"}],"floorSymbol":["pack2:013","pack1:005"],"entrance":[11,2,0],"customerCourse":[[11,2,1],[11,2,2],[11,2,3],[11,2,4],[11,2,5],[11,2,6],[11,2,7],[11,2,8],[11,2,9]],"publicCell":[11,2,9],"route":[[5,2,15],[6,2,15],[6,2,14],[6,2,13],[6,2,12],[6,2,11],[7,2,11],[8,2,11],[9,2,11],[10,2,11],[11,2,11]],"counters":1,"stacks":0,"mixedStacks":0,"singleShelves":4,"plaster":0,"workstations":[{"at":[4,2,15],"asset":"pack4:059","role":"lapidary-table"},{"at":[7,2,18],"asset":"pack4:059","role":"lapidary-table"}],"lanternAsset":"pack4:035","lanternMoves":[],"lanternSupports":[],"lanternRetained":[[2,2,19]]}),
  // A Snow clothier: the approved winter coat and its approved daily supply at this source's own counter and cutting table.
@@ -98,12 +101,14 @@ export async function prepareReviewedGeneralStore(blueprint,sourceVersion){
      cells.has('5,3,25')||!clear([5,2,26])||mounted?.length!==1||atKey(mounted[0].at)!=='5,2,25'||
      mounted[0].authoredUse!==pot.role||mounted[0].variant!=='iron-tripod-cauldron'||mounted[0].orientation!==0)return null;
  }
- // Like the Saffronflint work tables, this single-cell preparation
- // desk has no independent inventory, interaction, trade or magic.
+ // Like the Saffronflint work tables, these single-cell preparation
+ // desks have no independent inventory, interaction, trade or magic.
  const preparationDesks=source.canonicalId==='r2:potion-shop:temperate:small:04'&&
-   sourceVersion==='4fbc3f4959dc619cc28e511930f0969e9843c029bc0ef38fe58818e5806385d4'?['14,2,18']:[];
+   sourceVersion==='4fbc3f4959dc619cc28e511930f0969e9843c029bc0ef38fe58818e5806385d4'?['14,2,18']:
+   source.canonicalId==='r2:potion-shop:snow:small:02'&&
+   sourceVersion==='2ac6c77567d189fa4d1ee0ae6534c046e1a310069d897f06ea67a0993660d120'?['22,2,13','27,2,24']:[];
  if(preparationDesks.length){
-  if(blueprint.voxels.filter(v=>v.material==='pack5:091').length!==1)return null;
+  if(blueprint.voxels.filter(v=>v.material==='pack5:091').length!==preparationDesks.length)return null;
   for(const key of preparationDesks){
    const v=cells.get(key), c=source.paired.choices.find(c=>atKey(c.at)===key);
    if(v?.kind!=='fixture'||v.material!=='pack5:091'||v.role!=='alchemy-workspace'||v.physicalVariant!==undefined||
@@ -174,6 +179,18 @@ export async function prepareReviewedGeneralStore(blueprint,sourceVersion){
    for(const dy of [0,1])fixtures.push({at:[door.at[0],door.at[1]+dy,door.at[2]],asset:'pack2:020',numericId,orientation:0,pack2:true,open:true});
   }
  }
+ // Sandglass has an interior bargaining aisle west of the counter.
+ // The Builder route targets also orient the four rear displays south.
+ if(source.canonicalId==='r2:jeweler:desert:medium:01'&&
+    sourceVersion==='0fb0a569ae425dda938dc53ea528a87169e251fd83ea5d442b5831c548d84d96'){
+  const stock=readTradeShopFixtures(blueprint,v=>v.material==='pack5:086'?source.counterVariant:source.shelfVariant);
+  if(stock?.length!==9||atKey(stock.find(c=>c.asset==='pack5:086').aisle)!==atKey(source.publicCell))return null;
+  for(const {at,asset,orientation,variant,aisle,authoredUse} of stock){
+   if(!clear(aisle)||cells.get(atKey(at))?.kind!=='fixture'||cells.has(atKey([at[0],at[1]+1,at[2]])))return null;
+   const row={at,asset,orientation,variant,authoredUse};
+   choices.push(row);fixtures.push(row);
+  }
+ }else{
  // Counters face the street door. One built against a wall faces its own open side instead.
  for(const c of counter){const at=[c.x,c.y,c.z],orientation=source.key==='sunchalk'&&c.x===8&&c.z===14&&clear(source.publicCell)?1:clear([c.x,c.y,c.z-1])?2:clear([c.x,c.y,c.z+1])?0:null;if(c.kind!=='fixture'||c.y!==2||orientation===null)return null;
   const upper=[c.x,c.y+1,c.z],u=cells.get(atKey(upper));if(u&&!(u.material==='pack5:087'&&u.kind==='fixture'&&source.counterVariant==='festival-fascia'))return null;
@@ -185,6 +202,7 @@ export async function prepareReviewedGeneralStore(blueprint,sourceVersion){
   if(source.arcaneFixtures&&(c.physicalVariant!=='curio-arcade'||c.supportIntent!=='floor'))return null;
   const row={at,asset:c.material,variant:stack?'curio-arcade-stack':source.shelfVariant??'curio-arcade',orientation,authoredUse:preserveFixtureRoles?c.role:'display-shelves'};
   choices.push(row);fixtures.push(row);if(stack)skip.push(upper);}
+ }
  if(skip.length!==source.stacks+source.mixedStacks||shelves.filter(v=>v.y===3).some(v=>!skip.some(a=>atKey(a)===mapKey(v))))return null;
  for(const c of plaster){const at=[c.x,c.y,c.z];if(c.kind!=='wall')return null;
   // Each wall shows its plaster on the first side with no authored cell beside it, so stepped corners face outside too.
@@ -207,6 +225,20 @@ export async function prepareReviewedGeneralStore(blueprint,sourceVersion){
  // A medium shop hangs them one cell higher: its oak fills that whole gap,
  // down to the same mounted stack or to the solid authored office wall.
  const lanterns=blueprint.voxels.filter(v=>v.material===source.lanternAsset),moves=[],supports=[];
+ // The original shop banner is ceiling-mounted. Keep it in its authored
+ // column, flush with the flat underside of the original roof tile.
+ if(source.canonicalId==='r2:jeweler:desert:medium:01'&&
+    sourceVersion==='0fb0a569ae425dda938dc53ea528a87169e251fd83ea5d442b5831c548d84d96'){
+  const from=[20,2,3],to=[20,6,3],src=cells.get(atKey(from)),roof=cells.get('20,7,3');
+  if(src?.material!=='pack4:061'||src.kind!=='decor'||src.role!=='shop-banner'||
+     roof?.material!=='pack3:023'||roof.kind!=='roof'||[3,4,5,6].some(y=>cells.has(atKey([20,y,3]))))return null;
+  const banner=resolveManualFivePackAsset(src.material,{orientation:0});
+  const cover=resolveManualFivePackAsset(roof.material,{orientation:roof.orientation??0});
+  if(JSON.stringify(banner.supportOffsets)!=='[[0,1,0]]'||!banner.collisionBoxes.some(b=>b[4]===1)||
+     !cover.collisionBoxes.some(b=>b[0]===0&&b[1]===0&&b[2]===0&&b[3]===1&&b[5]===1))return null;
+  moves.push({from,to,asset:src.material,reason:'hang-original-banner-under-authored-roof'});
+  fixtures.push({at:to,asset:src.material,numericId:banner.numericId,orientation:0});
+ }
  if(lanterns.length!==source.lanternMoves.length+source.lanternSupports.length+retained.length)return null;
  fixtures.push(...workstations,...retained);
  const roleCourse=[...source.route,source.publicCell];
