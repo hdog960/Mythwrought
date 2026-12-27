@@ -104,6 +104,14 @@ export function validateOwnerSnapshot(snapshot,queueRevision) {
 
 // Archived rechecks require a specific live row AND independent, committed job
 // evidence. Check uniqueness before the spatial index coalesces duplicate plots.
+export function readArchivedNativeReport({owner,job,pairPath,standardPath,read,has}){
+  const passive=job.schema==='mythwrought.dot-verified-job-ready.v1'&&job.workerFree===true&&job.role==='passive-public-access'&&/^r4:(arcane-academy|magical-research-institute):/.test(owner);
+  // Exact committed alias used by Pixel passive qualification; prefer the existing standard.
+  const path=passive&&pairPath.endsWith('/native-pair.json')&&!has(standardPath)?pairPath.replace(/\/native-pair\.json$/,'/native.json'):standardPath;
+  const bytes=read(path);
+  if(passive)assert.equal(digest(bytes),job.nativeReportSha256,'Changed committed passive native report');
+  return bytes;
+}
 function archivedClaim(snapshot,pairs,candidate,contract,pairSha256,claimSha256){
   const same=r=>identity(r)===identity(candidate);
   const live=snapshot.claims.filter(r=>positiveOwnerClaim(r)&&same(r));
@@ -149,7 +157,10 @@ function archivedClaim(snapshot,pairs,candidate,contract,pairSha256,claimSha256)
   assert.equal(digest(evidence(row.pairPath)),pairSha256,'Changed committed pair');
   const path=row.pairPath.replace(/\/(native-)?pair\.json$/,(_,prefix)=>prefix||bakery?'/native-report.json':'/native.json');
   assert.notEqual(path,row.pairPath,'Missing archived native report');
-  const bytes=evidence(path),nativeReportSha256=digest(bytes),report=JSON.parse(bytes);
+  const bytes=readArchivedNativeReport({owner,job,pairPath:row.pairPath,standardPath:path,read:evidence,has:p=>{
+    try{execFileSync('git',['cat-file','-e',commit+':'+p],{stdio:'ignore'});return true;}
+    catch{return false;}
+  }}),nativeReportSha256=digest(bytes),report=JSON.parse(bytes);
   assert(Array.isArray(report.results),'Missing archived native results');
   const matches=report.results.filter(r=>r.canonicalId===owner&&r.sourceVersion===version&&r.state==='native-placement');
   const accepted=matches[0]?.accepted,placementContractSha256=hash(contract);
