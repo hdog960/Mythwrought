@@ -1,0 +1,35 @@
+{
+  "schema": "mythwrought.dot-catalog-timeline.v1",
+  "candidate": "r2:bakery:enchanted-forest:medium:02",
+  "earliestObservedAssignmentUtc": "2026-12-26T19:41:38.782Z",
+  "basis": "Earliest observed historical source-specific B task folder and native log; no inferred usage or overnight subtraction. Original prompt may precede this timestamp.",
+  "freshPrepUtc": "2026-12-27T14:01:22.734Z",
+  "BRole": {
+    "start": "2026-12-27T14:09:02.482Z",
+    "end": "2026-12-27T14:14:47.919Z",
+    "seconds": 345.437
+  },
+  "AVisual": {
+    "start": "2026-12-27T14:16:31.689Z",
+    "end": "2026-12-27T14:17:32.126Z",
+    "seconds": 60.437
+  },
+  "BStale": {
+    "start": "2026-12-27T14:22:28.956Z",
+    "end": "2026-12-27T14:23:07.048Z",
+    "seconds": 38.092
+  },
+  "fixPause": {
+    "startedAt": "2026-12-27T14:23:07.048Z",
+    "resumedAt": "2026-12-27T14:26:36.939Z",
+    "seconds": 209.891,
+    "reason": "Measured stale camera pose refusal; exact camera correction and preflight while building stopped."
+  },
+  "BRepair": {
+    "start": "2026-12-27T14:26:36.939Z",
+    "end": "2026-12-27T14:27:10.247Z",
+    "seconds": 33.308
+  },
+  "reviewSha256": "6040ac1d769d7793380d4b692e929a5795d2ece08d6b6c0d2d2673f1ff32ad9b",
+  "canonicalPreAdmission": "82c163daec48015ab04c4b616cd9c6629a019fc3"
+}

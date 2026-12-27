@@ -31,7 +31,7 @@ import { aimStockVoxel, walkStockStopBatch } from './helpers/aetherwilds-stock-w
 import { readOrdinaryPlacementReceipts, readOrdinaryServiceLedger } from './helpers/civ-ordinary-service-ledger.mjs';
 import { retireSavedTab, startColdCustody, readDocumentHistory, checkColdCustody } from './helpers/civ-prestige-cold-custody.mjs';
 import { visualFrameHandoff } from './helpers/civ-prestige-visual-handoff.mjs';
-import { recoverScopedSettlementFixture } from './helpers/civ-reviewed-offline-stage.mjs';
+import { assertPrestigeQualificationLaunch,armPrestigeQualification,verifyPrestigeQualification,recoverScopedSettlementFixture } from './helpers/civ-reviewed-offline-stage.mjs';
 
 const [nativeFile, pairFile, seal, out, ...extra] = process.argv.slice(2);
 assert.ok(nativeFile && pairFile && /^[a-f0-9]{64}$/.test(seal ?? '') && out, 'Pass NATIVE_REPORT PAIR SEAL_SHA256 OUT [--preflight] [--exterior-plan=FILE]');
@@ -161,6 +161,7 @@ const report = { schema: 'mythwrought.village-bakery-installed-job.v1', canonica
   occupation: row.occupation, building: row.building, workerId, route: mounted.route, counter, fixtures: row.fixtures,
   item, policy: row.stockPolicyRevision, capacity: supply.capacity };
 const started = performance.now(), file = name => resolve(out, name);
+assertPrestigeQualificationLaunch();
 await mkdir(out);
 const note = async phase => {
   report.steps.push({ phase, seconds: Math.round((performance.now() - started) / 100) / 10 });
@@ -197,15 +198,16 @@ const capture = async name => {
 const wait = (check, arg, timeout = 60000) => page.waitForFunction(check, arg, { timeout, polling: 100 }).then(handle => handle.jsonValue());
 
 async function launch(label) {
-  context = await chromium.launchPersistentContext(profile, { executablePath, headless: true, viewport: { width: 640, height: 360 },
-    isMobile: true, hasTouch: true, args: [...process.env.PRESTIGE_NATIVE_GPU === '1' ? ['--enable-gpu'] :
-      ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'], '--disable-crash-reporter'] });
+  const args=process.env.CHROMIUM_ARGS?.trim().split(/\s+/).filter(Boolean) ?? [...process.env.PRESTIGE_NATIVE_GPU === '1' ? ['--enable-gpu'] : ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'], '--disable-crash-reporter'];
+  (report.browserLaunches??=[]).push({phase:label,args:[...args]});
+  context = await chromium.launchPersistentContext(profile, { executablePath, headless: true, viewport: { width: 640, height: 360 }, isMobile: true, hasTouch: true, args });
   page = context.pages()[0] ?? await context.newPage();
   page.setDefaultTimeout(90000);
   report.browserVersion = context.browser()?.version();
   page.on('pageerror', error => report.errors.push(error.message));
   page.on('crash', () => report.errors.push('renderer crashed'));
   await custody.begin(page, label);
+  await armPrestigeQualification(page,origin,scope,[sha(placement),sha(paving)]);
   if (label === 'cold') await page.addInitScript(key => { globalThis.initialBakerWorkday = localStorage.getItem(key); },
     V8_STORAGE_PREFIX + savedKey);
 }
@@ -227,6 +229,7 @@ async function boot() {
     const game = window.__mythwroughtTest, world = game?.fourBiomeProfile();
     return world?.seed === seed && world.generator === generator && game.ordinarySettlementStatus().saveLease;
   }, scope, 420000);
+  (report.prestigeQualification ??= []).push({phase:report.boots.length===1?'warm':'cold',...await verifyPrestigeQualification(page,scope,[sha(placement),sha(paving)])});
   player = await page.evaluateHandle(trackShopPlayer);
   if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
   await page.evaluate(({ site, id }) => {

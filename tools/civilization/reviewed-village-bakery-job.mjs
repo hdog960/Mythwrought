@@ -359,6 +359,21 @@ export function verifyVillageBakerySite({ native, pair, manifest, report, ledger
     // foreground visual union. Keep native, service, ledger, cold and image checks.
     assert.equal(row.key, 'honeygrain');
     assert.equal(hashes.report, '82daf2c4dac3fdf0a7f33a8faed916085f706156393d2660ec8178a817caa2a6', 'Unreviewed scoped bakery runner report');
+  } else if (run.runnerSha256 === '0389521e7508d02fae89619514704afbcb1497248053ce39331aba44c9ffb701') {
+    // Mossgrain's real role completed and passed current stock verification before the
+    // controlled-launch/pose-capture fix. Keep the exact raw run and all downstream checks.
+    assert.equal(row.key, 'mossgrain');
+    assert.ok(Object.entries({
+      native:'4d5c59be453d8895dfc7e5025deec33adc4374f6e4faa25f02e33b83747eb39e',
+      pair:'93e640a3aec3a7d25549c6db7f09cb48e6e54c3d7e0b439f03fc06a7f6b47d8d',
+      manifest:'7a32489819cedfbe8797eeb499ef13a77667219b88ee4a69c5f29e2d3e41a636',
+      report:'e8b4980c469e2b0eeea0fb514b94f9ccd4829aae4edaa6a2a3bc9b595704d050',
+      ledger:'45f24e2a580cadbe5051374156cb0602cbf37c406bda27125fc612083636c047',
+      workday:'0a99231737f49761d078ea59db0054b5c1862ccea557ead36c27ec5f8a1be8c6',
+      coldLedger:'45f24e2a580cadbe5051374156cb0602cbf37c406bda27125fc612083636c047',
+      coldWorkday:'0a99231737f49761d078ea59db0054b5c1862ccea557ead36c27ec5f8a1be8c6',
+      visitAudit:'1a24039132d4f1920110588ff7697e063cb334e06f79ed1ca9b857020cae20bb'
+    }).every(([key,pin])=>hashes[key]===pin), 'Unreviewed retained Mossgrain bakery role or custody');
   } else if (run.runnerSha256 !== sha(readCode('tests/civ-village-bakery-browser.mjs'))) {
     // The first two installed runs used level travel and a shorter boot timeout.
     assert.ok(['dunemillet', 'honeybrook'].includes(row.key));
@@ -438,6 +453,3 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
     screenshots: Object.fromEntries(pictures.map(name => [name, read(name)])) });
   console.log(JSON.stringify(receipt, null, 2));
 }
-
-
-

@@ -1,0 +1,191 @@
+{
+  "schema": "mythwrought.bakery-exterior-view-observation.v1",
+  "scope": {
+    "site": "civ:surface-v1:22403:0:1",
+    "seed": 22403,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:bakery:enchanted-forest:medium:02",
+    "sourceVersion": "2ae2c7057ec6dfb7f7b13e9f43e5202c6f4f67bda62a1f234c4805bfc8826cee",
+    "origin": [
+      324,
+      9,
+      1083
+    ],
+    "turns": 0
+  },
+  "canonicalId": "r2:bakery:enchanted-forest:medium:02",
+  "sourceVersion": "2ae2c7057ec6dfb7f7b13e9f43e5202c6f4f67bda62a1f234c4805bfc8826cee",
+  "manifestSha256": "7a32489819cedfbe8797eeb499ef13a77667219b88ee4a69c5f29e2d3e41a636",
+  "pairSha256": "93e640a3aec3a7d25549c6db7f09cb48e6e54c3d7e0b439f03fc06a7f6b47d8d",
+  "nativeReportSha256": "4d5c59be453d8895dfc7e5025deec33adc4374f6e4faa25f02e33b83747eb39e",
+  "observation": {
+    "label": "foreground-targeted@323,9,1084",
+    "seat": [
+      323,
+      9,
+      1084
+    ],
+    "target": [
+      340.5,
+      13,
+      1096
+    ],
+    "frame": {
+      "frame": 136,
+      "camera": {
+        "eye": [
+          323.5,
+          10.551535642000001,
+          1084.5
+        ],
+        "forward": [
+          0.8224915966512657,
+          0.11805173504876988,
+          0.5563913742052681
+        ],
+        "right": [
+          -0.5603093677042104,
+          0,
+          0.828283413127963
+        ],
+        "up": [
+          -0.0977802940318731,
+          0.9930074460204088,
+          -0.06614549302156122
+        ],
+        "aspect": 1.298474945533769,
+        "tan": 0.7265425280053609
+      },
+      "pose": {
+        "x": 323.5,
+        "z": 1084.5,
+        "feet": 9.001535642,
+        "onGround": true,
+        "creative": false
+      },
+      "yaw": 0.9760370693115438,
+      "pitch": 0.11832766803701562,
+      "wanted": [
+        "20,67",
+        "20,66",
+        "19,67",
+        "21,67",
+        "20,68",
+        "19,66",
+        "21,66",
+        "19,68",
+        "21,68",
+        "sky:20,67,0",
+        "sky:19,67,0",
+        "sky:19,68,0",
+        "sky:20,66,0",
+        "sky:21,67,0",
+        "sky:19,66,0",
+        "sky:21,66,0",
+        "20,65",
+        "18,67",
+        "22,67",
+        "20,69",
+        "19,65",
+        "21,65",
+        "18,66",
+        "22,66",
+        "18,68"
+      ],
+      "resident": [
+        "20,67",
+        "20,66",
+        "19,67",
+        "21,67",
+        "20,68",
+        "19,66",
+        "21,66",
+        "19,68",
+        "21,68",
+        "20,65",
+        "18,67",
+        "22,67",
+        "20,69",
+        "19,65"
+      ],
+      "pending": [
+        "sky:20,67,0",
+        "sky:19,67,0",
+        "sky:19,68,0",
+        "sky:20,66,0",
+        "sky:21,67,0",
+        "sky:19,66,0",
+        "sky:21,66,0",
+        "21,65",
+        "18,66",
+        "22,66",
+        "18,68"
+      ],
+      "drawn": [
+        "20,67",
+        "19,67",
+        "21,67",
+        "20,68",
+        "21,68",
+        "22,67",
+        "20,69"
+      ],
+      "transparentDrawn": [],
+      "transparentDrawFaults": [],
+      "pack5Drawn": [
+        "336,11,1103/pack5:086/0/ledger-service",
+        "355,11,1095/pack5:087/0/stepped-market-tray"
+      ],
+      "graphics": {
+        "lost": false,
+        "shaderReady": true,
+        "faults": []
+      }
+    },
+    "priorFrame": 0,
+    "witness": {
+      "ready": false,
+      "reason": "camera-selection",
+      "expected": [
+        "20,68",
+        "20,69",
+        "21,68"
+      ],
+      "offscreen": [],
+      "ineligible": [
+        "20,70",
+        "20,71",
+        "21,69",
+        "21,70",
+        "21,71",
+        "22,68",
+        "22,69",
+        "22,70",
+        "22,71",
+        "23,69",
+        "23,70"
+      ],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0,
+        "pitch": 0.00040663809060588474
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 136
+    },
+    "faults": [],
+    "imageName": "exterior-2.png",
+    "imageSha256": "efff4c9810e5750fbe3f538cbb0f07f8384523da7061b0cac595eb5be296697e",
+    "ready": true
+  },
+  "candidateOnly": true,
+  "admitted": false,
+  "verified": false
+}
