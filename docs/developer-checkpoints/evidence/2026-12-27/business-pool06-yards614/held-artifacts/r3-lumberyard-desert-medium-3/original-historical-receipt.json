@@ -1,0 +1,127 @@
+{
+  "schema": "mythwrought.lumberyard-one-site.v1",
+  "id": "r3:lumberyard:desert:medium:3",
+  "version": "c0e5d98e016db345b428c3d19e0f1cc927ec76d1b2c23ba2b3015cc9442f5967",
+  "source": {
+    "path": "src/building-pool/roadmap-3b/m2-variant3-final.mjs",
+    "blob": "a77d96feb7d07ff0e896840594c002876ef20b75"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "placementContractSha256": "1d7d3b9412176c2109fb7fbed3614ebff2669533f436b13be8a63348b88376f8",
+  "role": "lumber-worker",
+  "workerId": "civ:surface-v1:27193:1:0:desert-lumberyard-medium-3:lumber-worker",
+  "settlement": "Dunestead",
+  "classification": "village",
+  "scope": {
+    "site": "civ:surface-v1:27193:1:0",
+    "seed": 27193,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    1161,
+    12,
+    436
+  ],
+  "turns": 0,
+  "fixtures": [
+    {
+      "at": [
+        8,
+        2,
+        13
+      ],
+      "block": 4,
+      "asset": "builtin:wood",
+      "module": "palmwood bundles-01",
+      "authoredRole": "palmwood bundles",
+      "point": [
+        1169,
+        14,
+        449
+      ]
+    },
+    {
+      "at": [
+        32,
+        2,
+        9
+      ],
+      "numericId": 170,
+      "orientation": 0,
+      "asset": "pack4:057",
+      "module": "trade timber trunks-01",
+      "authoredRole": "trade timber trunks",
+      "point": [
+        1193,
+        14,
+        445
+      ]
+    }
+  ],
+  "intents": {
+    "travel": [
+      "carry-timber-to-freight",
+      "return-to-log-racks"
+    ],
+    "rest": [
+      "load-freight-stock",
+      "sort-log-racks"
+    ]
+  },
+  "publicCell": [
+    1191,
+    13.5,
+    445
+  ],
+  "walkedIn": 47,
+  "completedCycles": 2,
+  "delivered": 2,
+  "stockPolicy": "adventure:ad6:desert-lumberyard-medium-3-workday-v1",
+  "stockItem": "artifice:material:splitwood-slat",
+  "buyUnits": 120,
+  "sellUnits": 80,
+  "savedStock": 2,
+  "account": {
+    "wallet": 960,
+    "funds": 1040,
+    "stock": 2,
+    "revision": 4,
+    "lastSupplyCycle": 2
+  },
+  "settingsSave": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "offlineLedger": true,
+  "offlineWorkday": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "verifiedFunctional": true,
+  "admitted": false,
+  "reportSha256": "73f0f31bb27006bb4bf0e66c55e3db03b72aa54cda941d794e4248b67d638390",
+  "nativePairSha256": "012b28745130f20517c466224fadfb864f48f711f2527860fc1502ebe82aeaf5",
+  "manifestSha256": "b37967880bccf8c6e9fd6c174733ef1da91f5c6afe4390eab2f308336fa5fbbd",
+  "nativeSha256": "c2e15e604e03f2e31698071dbadc97aeac207c45c9772f8fdccd61bc690725da",
+  "artifacts": {
+    "yardRegistry": "39b175679e4cd43e67d2bef2c140e234b5b8eb383d18f914f0d7ddf5b2411b9d",
+    "stockRegistry": "dc502969fe75a97198330e4793681559b8102be3dca277a4edc947a1ed6f5fe1",
+    "materializer": "1b1b7a083f335649cfa32da4395e13822fc519d5285f22d3d6501fdb4421b613",
+    "report": "73f0f31bb27006bb4bf0e66c55e3db03b72aa54cda941d794e4248b67d638390",
+    "native": "c2e15e604e03f2e31698071dbadc97aeac207c45c9772f8fdccd61bc690725da",
+    "pair": "012b28745130f20517c466224fadfb864f48f711f2527860fc1502ebe82aeaf5",
+    "manifest": "b37967880bccf8c6e9fd6c174733ef1da91f5c6afe4390eab2f308336fa5fbbd",
+    "witness": "076a824b9975f1a25a0fc0ef520a7cdf9c37f3dc34028388382bce3bffd4d4ea",
+    "ledger": "2d404effe2379ac6dc1948d83a37f4db16b0a9bc820e7ef625f0282dc530817f",
+    "workday": "701ecd85fc93163eb2b4a7e848e739d7b0295f32fe204d615c1257050ea1c4b7",
+    "coldAudit": "cf98bf14f9c4258216a1c84b62c2ae7ccd4bec67c643032fceb2052deb86ddbb",
+    "front": "42bec1886231bb47bd7c729621275dc068fe70fd97d3213f6bc199ed2c90fc95",
+    "worker": "7292e6625bfe5af42f6e3d790dfe1466c985c79a9f632524f798f17b136be345",
+    "coldWorker": "8f1c71feaac6c6e51f5cceab670b52d458be6a4aed335e7cb596e2238b4b9a7c",
+    "quote": "087a17ce1b189b8aeb1267d7420b18b18c6629c0a21c2c5b1c0e10407c6ca8f4",
+    "trade": "909dee96087ce3aae4e4dab69373e6ba60d9e87133b47988e997d9e8990ef59d",
+    "settings": "80829b9c0835f7dd430e90ab98315b9aa65507dea48038fc2979be95151d8e6d",
+    "source": "c0e5d98e016db345b428c3d19e0f1cc927ec76d1b2c23ba2b3015cc9442f5967",
+    "service": "641014b90f9c45ea8626cfea79ddd7536dde1b9f9529b85358c966c6d7967dfc",
+    "runner": "873d9f864b2c9592ebb63316458987d50b59a587b04f80c8f5ad1793a000fdff",
+    "decision": "0fe26ec74c8053a83930198728e6e9384b9d364b93b04d43d6599c42d7e8d7f6"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "key": "granitevial",
+  "index": 1,
+  "archive": "../l9-work/granitevial-inputs.json",
+  "site": "civ:surface-v1:937901:863:187",
+  "source": {
+    "canonicalId": "r2:potion-shop:mountain:medium:01",
+    "sourceVersion": "2f1c6a4883e8f43072ddf62c02462e01088dadc5579204e92ad8eaf8ac94d96b",
+    "placementContractSha256": "770700e87a3619a4db4912afecb12d68d9ab2041653739a0da818e46831f543e"
+  },
+  "bankSha256": "122338ecfc5fd63bf3116e6589c00f91def787a55aa591220cb5962d951e84f7",
+  "auditSha256": "818ea24b1f412ff0ee2e116a0104d374c0e35e6ed415c94be829b1edb7b082b5",
+  "node": "v24.22.3",
+  "cli": [
+    "tools/civilization/audit-original-city-service-terrain.mjs",
+    "/workspace/builder",
+    "/workspace/l9-work/native/v1a/native-report.json",
+    "937901",
+    "mythwrought-world-ascension-v120",
+    "863,187",
+    "r2:potion-shop:mountain:medium:01",
+    "--turn=0",
+    "--terrain-reach=40",
+    "--terrain-center=663008,144131",
+    "--village-general-store-bank=/workspace/l9-work/native/v1a/bank.json",
+    "--capture-public-approach-course",
+    "--geometry-directory=/workspace/l9-work/pinned",
+    "--queue-revision=0",
+    "--owner-snapshot=/workspace/l9-work/snapshot.json",
+    "--owner-sha256=0d7fd89a8fe1726b7bc7db00d9ce57e2315a01241211af71e74b57ca70d2a9ca",
+    "--owner-pairs=/workspace/l9-work/collected.json",
+    "--owner-pairs-sha256=a9981a42a0bc2f32175ceca2b137fbba9dc28555fe0358bf2ceaf1898b0c1316"
+  ],
+  "timeoutMs": 90000,
+  "elapsedMs": 29986,
+  "exitCode": 0,
+  "signal": null
+}

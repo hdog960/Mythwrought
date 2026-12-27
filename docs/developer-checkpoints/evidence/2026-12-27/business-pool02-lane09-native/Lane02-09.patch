@@ -1,0 +1,75 @@
+diff --git a/src/civilization/original-arcane-retail.mjs b/src/civilization/original-arcane-retail.mjs
+index f0ab026fd6ee580aa475457c32e9edb5687f56ca..bbc7593bf2aec1cc3a43038591412449451f2cc2 100644
+--- a/src/civilization/original-arcane-retail.mjs
++++ b/src/civilization/original-arcane-retail.mjs
+@@ -880,6 +880,37 @@ export const arcaneShops = Object.freeze([
+     },
+     contractDimensions: [48,10,45],
+   }),
++  shop({
++    key: "granitevial",
++    canonicalId: "r2:potion-shop:mountain:medium:01",
++    sourceVersion: "2f1c6a4883e8f43072ddf62c02462e01088dadc5579204e92ad8eaf8ac94d96b",
++    biome: "mountain",
++    category: "potion-shop",
++    size: "medium",
++    placementSha256: "770700e87a3619a4db4912afecb12d68d9ab2041653739a0da818e46831f543e",
++    originalPlacementSha256: "770700e87a3619a4db4912afecb12d68d9ab2041653739a0da818e46831f543e",
++    building: "Granitevial Stepped Remedy Court",
++    extents: {"x":68,"y":8,"z":62},
++    counterVariant: "ledger-service",
++    floor: 59,
++    floorSymbol: "pack2:013",
++    publicCell: [43,2,16],
++    route: [[21,2,42],[21,2,41],[21,2,40],[21,2,39],[21,2,38],[22,2,38],[23,2,38],[24,2,38],[25,2,38],[26,2,38],[27,2,38],[28,2,38],[29,2,38],[30,2,38],[31,2,38],[32,2,38],[33,2,38],[34,2,38],[35,2,38],[36,2,38],[37,2,38],[38,2,38],[39,2,38],[40,2,38],[41,2,38],[42,2,38],[42,2,37],[42,2,36],[42,2,35],[42,2,34],[42,2,33],[42,2,32],[42,2,31],[42,2,30],[42,2,29],[42,2,28],[42,2,27],[42,2,26],[42,2,25],[42,2,24],[42,2,23],[42,2,22],[42,2,21],[42,2,20],[42,2,19],[42,2,18],[42,2,17],[42,2,16],[42,2,15],[42,2,14],[43,2,14]],
++    counters: 1,
++    stacks: 0,
++    mixedStacks: 0,
++    singleShelves: 1,
++    plaster: 0,
++    workstations: [{"at":[47,2,38],"asset":"pack4:058","role":"alchemy-workspace"},{"at":[21,2,43],"asset":"pack4:057","role":"storage"}],
++    lanternAsset: "pack4:035",
++    lanternMoves: [],
++    lanternSupports: [],
++    lanternRetained: [[25,2,18]],
++    frontWing: "north",
++    paired: {"entrances":[{"at":[15,2,8],"facing":"north","road":true},{"at":[16,2,8],"facing":"north","road":true}],"corridors":[{"entry":[15,2,8],"facing":"north","clearSourceColumns":[[15,7],[15,6],[15,5],[15,4],[15,3],[15,2],[15,1],[15,0]],"boundaryExit":[15,-1]},{"entry":[16,2,8],"facing":"north","clearSourceColumns":[[16,7],[16,6],[16,5],[16,4],[16,3],[16,2],[16,1],[16,0]],"boundaryExit":[16,-1]}],"publicCourses":[{"entry":[15,2,8],"facing":"north","route":[[15,2,8],[15,2,9],[15,2,10],[15,2,11],[15,2,12],[15,2,13],[15,2,14],[15,2,15],[15,2,16],[15,2,17],[16,2,17],[17,2,17],[18,2,17],[19,2,17],[20,2,17],[21,2,17],[22,2,17],[23,2,17],[24,2,17],[25,2,17],[26,2,17],[27,2,17],[28,2,17],[29,2,17],[30,2,17],[31,2,17],[32,2,17],[33,2,17],[34,2,17],[35,2,17],[36,2,17],[37,2,17],[38,2,17],[39,2,17],[40,2,17],[41,2,17],[42,2,17],[43,2,17],[43,2,16]]},{"entry":[16,2,8],"facing":"north","route":[[16,2,8],[16,2,9],[16,2,10],[16,2,11],[16,2,12],[16,2,13],[16,2,14],[16,2,15],[16,2,16],[16,2,17],[17,2,17],[18,2,17],[19,2,17],[20,2,17],[21,2,17],[22,2,17],[23,2,17],[24,2,17],[25,2,17],[26,2,17],[27,2,17],[28,2,17],[29,2,17],[30,2,17],[31,2,17],[32,2,17],[33,2,17],[34,2,17],[35,2,17],[36,2,17],[37,2,17],[38,2,17],[39,2,17],[40,2,17],[41,2,17],[42,2,17],[43,2,17],[43,2,16]]}],"choices":[{"at":[43,2,15],"asset":"pack5:086","variant":"ledger-service","orientation":0,"authoredUse":"service-counter"},{"at":[19,2,18],"asset":"pack5:087","variant":"stepped-market-tray","orientation":0,"authoredUse":"sales-floor"}],"doors":[{"at":[15,2,8],"facing":"north","external":true},{"at":[16,2,8],"facing":"north","external":true},{"at":[32,2,17],"facing":"east","external":false},{"at":[32,2,18],"facing":"east","external":false},{"at":[19,2,28],"facing":"south","external":false},{"at":[20,2,28],"facing":"south","external":false},{"at":[42,2,28],"facing":"south","external":false},{"at":[43,2,28],"facing":"south","external":false},{"at":[32,2,37],"facing":"west","external":false},{"at":[32,2,38],"facing":"west","external":false}]},
++    contractDimensions: [68,8,62],
++    manual14Rows: 3546,
++  }),
+ ]);
+ 
+ export const arcaneWares = Object.freeze(arcaneShops.map(({ canonicalId, category, stockPolicyRevision }) =>
+diff --git a/tests/civ-reviewed-paired-general-store.test.mjs b/tests/civ-reviewed-paired-general-store.test.mjs
+index 0d9e3f5bddbeeea2d4f4913a8a37622a4b6ad1a2..7ea762b56ba1a0e5823fb92cf83598175d4ad436 100644
+--- a/tests/civ-reviewed-paired-general-store.test.mjs
++++ b/tests/civ-reviewed-paired-general-store.test.mjs
+@@ -8,7 +8,7 @@ test('outer ordinary store dispatch uses the same exact registered source matche
+ import {deliveryStockForPolicy} from '../src/age-of-discovery/commerce-settlement.mjs';import {BLOCK} from '../src/voxel.mjs';import {groundCell} from '../src/block-packs/pack-2/ground.mjs';
+ for(const source of generalStoreSources.filter(s=>s.paired))test(source.key+' registered paired recessed lane uses both genuine stock leaves and authentic pavers',()=>{
+  const contract={canonicalId:source.canonicalId,sourceVersion:source.sourceVersion,dimensions:source.contractDimensions,entrances:source.paired.entrances,setbacks:1};
+- assert.equal(reviewedGeneralStoreApproachLength(contract),{'cragberry-east-gate':15,'maplebrook-crossway':9,'dunequill-split-souk':8,sunquill:6,silkshade:7,winterthread:6,willowknife:7,basaltcut:5,rimebarrow:5,saffronhook:8,briarshade:7,oakharvest:7,mosscleaver:5,whitecap:5,starbark:5,starfrost:9,thistleford:5,stonewhisper:5,starling:8,mossstitch:7,mirageweave:7,highrock:5,talus:5,moonfrost:5,willowmere:5,flintstar:7,'sunveil-relic-court':11,amberstill:9,'wintervale':5,'ironpine':5,'moonmoss-alchemy':5,'slatebloom':10,'mossspring':7,'mossglyph':11,'mintglass':10,'duskbrook':5,stonepaws:9,fernmantle:9,fernhaven:9,rimehaven:10,rimefin:9,dunepaw:8,willowpaw:9,frostmist:9}[source.key]);
++ assert.equal(reviewedGeneralStoreApproachLength(contract),{'cragberry-east-gate':15,'maplebrook-crossway':9,'dunequill-split-souk':8,sunquill:6,silkshade:7,winterthread:6,willowknife:7,basaltcut:5,rimebarrow:5,saffronhook:8,briarshade:7,oakharvest:7,mosscleaver:5,whitecap:5,starbark:5,starfrost:9,thistleford:5,stonewhisper:5,starling:8,mossstitch:7,mirageweave:7,highrock:5,talus:5,moonfrost:5,willowmere:5,flintstar:7,'sunveil-relic-court':11,amberstill:9,'wintervale':5,'ironpine':5,'moonmoss-alchemy':5,'slatebloom':10,'mossspring':7,'mossglyph':11,'mintglass':10,'duskbrook':5,stonepaws:9,fernmantle:9,fernhaven:9,rimehaven:10,rimefin:9,dunepaw:8,willowpaw:9,frostmist:9,'granitevial':12}[source.key]);
+  assert.equal(reviewedGeneralStoreApproachLength({...contract,sourceVersion:'0'.repeat(64)}),5);
+  assert.equal(reviewedGeneralStoreApproachLength({...contract,entrances:[{...contract.entrances[0],facing:'south'},contract.entrances[1]]}),5);
+  assert.deepEqual(deliveryStockForPolicy(source.stockPolicyRevision),{canonicalId:source.canonicalId,itemId:source.itemId,capacity:8,...((source.dailyTopUp??!source.finiteDelivery)&&{dailyTopUp:true})});
+diff --git a/tools/civilization/audit-original-city-service-terrain.mjs b/tools/civilization/audit-original-city-service-terrain.mjs
+index 7e2d021f2a69f5cc292ddc43313a1fac556823ae..cd67b8ed5f000e562d3797a37494fb2e3e68d450 100644
+--- a/tools/civilization/audit-original-city-service-terrain.mjs
++++ b/tools/civilization/audit-original-city-service-terrain.mjs
+@@ -1004,8 +1004,14 @@ for (const canonicalId of ids) {
+   // Keep each original's precise count of Pack 1 and 4 cells, including stands.
+   const petPages=isRegisteredTownPetShop(generalSource)&&
+     tradeManualCells.length===generalSource.manual14Rows;
++  // Use existing fenced pages only for these exact registered original villages.
++  // The placement contract, source seal and entire Pack 1/4 count must agree.
++  const arcanePages = generalStoreSources.includes(generalSource) && classification === 'village' &&
++    generalSource.placementSha256 === storeBank?.source?.placementContractSha256 && generalSource.sourceVersion === sourceVersion &&
++    generalSource.manual14Rows === tradeManualCells.length && (
++      (canonicalId === 'r2:potion-shop:mountain:medium:01' && sourceVersion === '2f1c6a4883e8f43072ddf62c02462e01088dadc5579204e92ad8eaf8ac94d96b' && tradeManualCells.length === 3546));
+   const expandedShop = requestedTurn === 0 && tradeManualCells.length > MANUAL14_MAX_CELLS &&
+-    (petPages || (isDesertManuscriptShop(generalSource) && generalSource.manual14Rows === tradeManualCells.length) || (generalStoreSources.includes(generalSource) && generalSource.category === 'butcher') ||
++    (arcanePages || petPages || (isDesertManuscriptShop(generalSource) && generalSource.manual14Rows === tradeManualCells.length) || (generalStoreSources.includes(generalSource) && generalSource.category === 'butcher') ||
+      (villageBakeries.includes(generalSource) && generalSource.manual14Rows === tradeManualCells.length));
+   const tradeLimit = expandedBank || expandedShop ? MANUAL14_EXPANDED_MAX_ROWS : MANUAL14_MAX_CELLS;
+   if (tradeManualCells.length > tradeLimit) {

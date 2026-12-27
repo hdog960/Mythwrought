@@ -1,0 +1,46 @@
+{
+  "schema": "mythwrought.original-service-production.v1",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "priorProductionVersions": 587,
+  "status": "pending-canonical-review",
+  "candidateVersions": 2,
+  "entries": [
+    {
+      "canonicalId": "r3:lumberyard:enchanted-forest:small:4",
+      "sourceVersion": "f67ce3e9ec42c6b624cee9dc3f5deac045db4054f764d5479b5e0875086bdf11",
+      "biome": "enchanted-forest",
+      "source": {
+        "path": "src/building-pool/roadmap-3b/m2-variant4-first.mjs",
+        "blob": "136a0085c9427f11f2af300a631fb26fe2e01b30"
+      },
+      "role": "lumber-worker",
+      "classes": [
+        "village"
+      ],
+      "turns": 0,
+      "native": "sha256:9638f473a2f1555a5def28204d6c406eefb9e858c6e63d983d6a0025eb6d5ba9#r3:lumberyard:enchanted-forest:small:4",
+      "functional": "sha256:0000000000000000000000000000000000000000000000000000000000000000#pending-installed-run",
+      "originalVisual": "sha256:0000000000000000000000000000000000000000000000000000000000000000#pending-installed-run",
+      "placementContractSha256": "97f447659bc24caa4da0b62fc3bcbff6ce5e8fff36a2febaf9594124a5b3c24e"
+    },
+    {
+      "canonicalId": "r3:lumberyard:desert:medium:3",
+      "sourceVersion": "c0e5d98e016db345b428c3d19e0f1cc927ec76d1b2c23ba2b3015cc9442f5967",
+      "biome": "desert",
+      "source": {
+        "path": "src/building-pool/roadmap-3b/m2-variant3-final.mjs",
+        "blob": "a77d96feb7d07ff0e896840594c002876ef20b75"
+      },
+      "role": "lumber-worker",
+      "classes": [
+        "village"
+      ],
+      "turns": 0,
+      "native": "sha256:c2e15e604e03f2e31698071dbadc97aeac207c45c9772f8fdccd61bc690725da#r3:lumberyard:desert:medium:3",
+      "functional": "sha256:0000000000000000000000000000000000000000000000000000000000000000#pending-installed-run",
+      "originalVisual": "sha256:0000000000000000000000000000000000000000000000000000000000000000#pending-installed-run",
+      "placementContractSha256": "1d7d3b9412176c2109fb7fbed3614ebff2669533f436b13be8a63348b88376f8"
+    }
+  ]
+}

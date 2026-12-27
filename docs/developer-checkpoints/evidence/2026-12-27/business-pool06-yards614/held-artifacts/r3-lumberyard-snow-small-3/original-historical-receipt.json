@@ -1,0 +1,127 @@
+{
+  "schema": "mythwrought.lumberyard-one-site.v1",
+  "id": "r3:lumberyard:snow:small:3",
+  "version": "514fada794af06442357b331e93f393ee57eee6f52295e6a229cba77a53d7616",
+  "source": {
+    "path": "src/building-pool/roadmap-3b/m2-variant3-final.mjs",
+    "blob": "a77d96feb7d07ff0e896840594c002876ef20b75"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "placementContractSha256": "e033f4cb6dd334f187a53c4374700d4942ef9262afbbfb047b3f9c6003416cdc",
+  "role": "lumber-worker",
+  "workerId": "civ:surface-v1:1775983142:-3:2:snow-lumberyard-small-3:lumber-worker",
+  "settlement": "Iceacre",
+  "classification": "village",
+  "scope": {
+    "site": "civ:surface-v1:1775983142:-3:2",
+    "seed": 1775983142,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    -1816,
+    7,
+    2005
+  ],
+  "turns": 0,
+  "fixtures": [
+    {
+      "at": [
+        6,
+        2,
+        18
+      ],
+      "block": 4,
+      "asset": "builtin:wood",
+      "module": "winter pine cordage-01",
+      "authoredRole": "winter pine cordage",
+      "point": [
+        -1810,
+        9,
+        2023
+      ]
+    },
+    {
+      "at": [
+        24,
+        2,
+        8
+      ],
+      "numericId": 170,
+      "orientation": 0,
+      "asset": "pack4:057",
+      "module": "sled crates-01",
+      "authoredRole": "sled crates",
+      "point": [
+        -1792,
+        9,
+        2013
+      ]
+    }
+  ],
+  "intents": {
+    "travel": [
+      "carry-timber-to-freight",
+      "return-to-log-racks"
+    ],
+    "rest": [
+      "load-freight-stock",
+      "sort-log-racks"
+    ]
+  },
+  "publicCell": [
+    -1794,
+    8.5,
+    2013
+  ],
+  "walkedIn": 41,
+  "completedCycles": 2,
+  "delivered": 2,
+  "stockPolicy": "adventure:ad6:snow-lumberyard-small-3-workday-v1",
+  "stockItem": "artifice:material:splitwood-slat",
+  "buyUnits": 120,
+  "sellUnits": 80,
+  "savedStock": 2,
+  "account": {
+    "wallet": 960,
+    "funds": 1040,
+    "stock": 2,
+    "revision": 4,
+    "lastSupplyCycle": 2
+  },
+  "settingsSave": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "offlineLedger": true,
+  "offlineWorkday": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "verifiedFunctional": true,
+  "admitted": false,
+  "reportSha256": "367938cb85766d49c618a8c27a3993ea57d15093567f3037ca455fd4db592d59",
+  "nativePairSha256": "e801e24a0deaabccd4307843b62c61f7ba7d21c8c3fcce7937f265577683269a",
+  "manifestSha256": "73fa12fd75f27ba5204a9e9cdbf5cff684d2ebb6ee9c830015f246ce5a7ec06c",
+  "nativeSha256": "ba6263f90edc1f149ae93b3b3b90fb78a322f34b68e97837198269665c898581",
+  "artifacts": {
+    "yardRegistry": "39b175679e4cd43e67d2bef2c140e234b5b8eb383d18f914f0d7ddf5b2411b9d",
+    "stockRegistry": "dc502969fe75a97198330e4793681559b8102be3dca277a4edc947a1ed6f5fe1",
+    "materializer": "1b1b7a083f335649cfa32da4395e13822fc519d5285f22d3d6501fdb4421b613",
+    "report": "367938cb85766d49c618a8c27a3993ea57d15093567f3037ca455fd4db592d59",
+    "native": "ba6263f90edc1f149ae93b3b3b90fb78a322f34b68e97837198269665c898581",
+    "pair": "e801e24a0deaabccd4307843b62c61f7ba7d21c8c3fcce7937f265577683269a",
+    "manifest": "73fa12fd75f27ba5204a9e9cdbf5cff684d2ebb6ee9c830015f246ce5a7ec06c",
+    "witness": "d3ce1d038fa3258c4542b1e330f86e286316227758b5816c74859f3e1f390ac7",
+    "ledger": "f179edf2adee710f5efe495ccc38cadd4f5027f2b1a2089ed3b1a274740180dd",
+    "workday": "464d34f979102f419a444d6f89dac928d3f107eb5a19ec9bca4e0513e32433b0",
+    "coldAudit": "37fdda72a5c26e2d61a55a7a1f3906c96b00f34b27441cf11fdd883a3160a566",
+    "front": "fceee554c11a2db6904d30f4d1975525e192099be2a8c23e8b0bf61102844166",
+    "worker": "1b19dd4b70f453b77940e73ba19a3dc1c77238956fe1bceaa48cb3bf903f6c9b",
+    "coldWorker": "795fc8ac009cd59ebe0a9f684584d620bbc04e9a40a9f982bff68f4d37936124",
+    "quote": "411c81154216230f82597cffa7dbbb19d042880bde948b6e0e32fe467fd22011",
+    "trade": "c7eeffb44952413279e0dc193e5035cfc1a2c51da45488d09ed59dcdc7ddb0f1",
+    "settings": "0ce63a4d9e724f5ef0fdf2b680fcb20d81cab427e19de169998a95f2a934963a",
+    "source": "514fada794af06442357b331e93f393ee57eee6f52295e6a229cba77a53d7616",
+    "service": "d8b230aca8a67c46929a2f81074233cc3dbff48f4a751444946cd6bc36e42d81",
+    "runner": "873d9f864b2c9592ebb63316458987d50b59a587b04f80c8f5ad1793a000fdff",
+    "decision": "f27d7ed733d731beee9184df795175daaee4c7250da8dad5d351703e7f56b6d9"
+  }
+}

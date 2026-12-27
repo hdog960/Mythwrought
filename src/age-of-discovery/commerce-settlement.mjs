@@ -28,6 +28,11 @@ const villageLumberyardPolicies = new Map([['r3:lumberyard:snow:small:1', 'snow-
   ['r3:lumberyard:temperate:large:1', 'temperate-lumberyard-large-1'],
   ['r3:lumberyard:temperate:large:2', 'temperate-lumberyard-large-2'],
   ['r3:lumberyard:temperate:medium:1', 'temperate-lumberyard-medium-1'],
+  ['r3:lumberyard:desert:large:4', 'desert-lumberyard-large-4'],
+  ['r3:lumberyard:desert:medium:3', 'desert-lumberyard-medium-3'],
+  ['r3:lumberyard:enchanted-forest:small:4', 'enchanted-forest-lumberyard-small-4'],
+  ['r3:lumberyard:mountain:large:4', 'mountain-lumberyard-large-4'],
+  ['r3:lumberyard:snow:small:3', 'snow-lumberyard-small-3'],
   ['r3:lumberyard:mountain:large:1', 'mountain-lumberyard-large-1'],
   ['r3:lumberyard:snow:large:1', 'snow-lumberyard-large-1'],
   ['r3:lumberyard:enchanted-forest:large:1', 'enchanted-forest-lumberyard-large-1']]

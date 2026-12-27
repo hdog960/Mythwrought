@@ -1,0 +1,46 @@
+{
+  "schema": "mythwrought.original-service-production.v1",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "priorProductionVersions": 587,
+  "status": "pending-canonical-review",
+  "candidateVersions": 2,
+  "entries": [
+    {
+      "canonicalId": "r3:lumberyard:mountain:large:4",
+      "sourceVersion": "c1933b06809796efecb87f5670805fda81885e2d03dceb22a6d9a90a80f5918c",
+      "biome": "mountain",
+      "source": {
+        "path": "src/building-pool/roadmap-3b/m2-variant4-first.mjs",
+        "blob": "136a0085c9427f11f2af300a631fb26fe2e01b30"
+      },
+      "role": "lumber-worker",
+      "classes": [
+        "town"
+      ],
+      "turns": 0,
+      "native": "sha256:37ffcc4422e8e79dd8be1fa247c34749cd113f8763777c33d266c0d65fa66309#r3:lumberyard:mountain:large:4",
+      "functional": "sha256:0000000000000000000000000000000000000000000000000000000000000000#pending-installed-run",
+      "originalVisual": "sha256:0000000000000000000000000000000000000000000000000000000000000000#pending-installed-run",
+      "placementContractSha256": "e6cb381ee01d093cb4d0cffbd0e133567d0567afe62be55085c8aa336dd03797"
+    },
+    {
+      "canonicalId": "r3:lumberyard:desert:large:4",
+      "sourceVersion": "63584def5a15c7cf37bbfe5636cf88083514299107a5ff0f588dfba04178f7b1",
+      "biome": "desert",
+      "source": {
+        "path": "src/building-pool/roadmap-3b/m2-variant4-first.mjs",
+        "blob": "136a0085c9427f11f2af300a631fb26fe2e01b30"
+      },
+      "role": "lumber-worker",
+      "classes": [
+        "town"
+      ],
+      "turns": 0,
+      "native": "sha256:607ac1b8c20d50fea44250b9ce1a4d905fe8a1eba129f2cd4f9f4468dfc09ca4#r3:lumberyard:desert:large:4",
+      "functional": "sha256:0000000000000000000000000000000000000000000000000000000000000000#pending-installed-run",
+      "originalVisual": "sha256:0000000000000000000000000000000000000000000000000000000000000000#pending-installed-run",
+      "placementContractSha256": "8bec2d0859401663420b13e469f589cb6958f6374fa651a36234ca55fde2cc7f"
+    }
+  ]
+}

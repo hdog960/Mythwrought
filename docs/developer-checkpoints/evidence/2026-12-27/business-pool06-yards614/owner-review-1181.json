@@ -1,0 +1,844 @@
+{
+  "revision": 1181,
+  "head": "ea235b5177157ca18f43c9afef9f8b3df7434f35",
+  "results": [
+    {
+      "id": "r3:lumberyard:desert:medium:3",
+      "version": "c0e5d98e016db345b428c3d19e0f1cc927ec76d1b2c23ba2b3015cc9442f5967",
+      "contractSha256": "1d7d3b9412176c2109fb7fbed3614ebff2669533f436b13be8a63348b88376f8",
+      "receiptSha256": "130ae0e41055f4a4dd352b3f9975fb51877c26cdf7dc8e24216dded647fccf46",
+      "reportSha256": "73f0f31bb27006bb4bf0e66c55e3db03b72aa54cda941d794e4248b67d638390",
+      "nativeSha256": "c2e15e604e03f2e31698071dbadc97aeac207c45c9772f8fdccd61bc690725da",
+      "pairSha256": "012b28745130f20517c466224fadfb864f48f711f2527860fc1502ebe82aeaf5",
+      "manifestSha256": "b37967880bccf8c6e9fd6c174733ef1da91f5c6afe4390eab2f308336fa5fbbd",
+      "admitted": false,
+      "historicalReceiptVerified": true,
+      "exactOwnerRoadSha256": "5ab4833d5ff5baec44965304c56bbddc45333df23c09fc6d2acfc29b3ea7da1d",
+      "geometry": {
+        "owner": "r3:lumberyard:desert:medium:3",
+        "version": "c0e5d98e016db345b428c3d19e0f1cc927ec76d1b2c23ba2b3015cc9442f5967",
+        "seed": 27193,
+        "site": "civ:surface-v1:27193:1:0",
+        "origin": [
+          1161,
+          12,
+          436
+        ],
+        "turns": 0,
+        "dimensions": [
+          41,
+          37,
+          38
+        ],
+        "road": [
+          [
+            1180,
+            11,
+            478
+          ],
+          [
+            1181,
+            11,
+            478
+          ],
+          [
+            1182,
+            11,
+            478
+          ],
+          [
+            1183,
+            10,
+            478
+          ],
+          [
+            1184,
+            10,
+            478
+          ]
+        ],
+        "placementSha256": "9ac1e99d72a464c11663c20b1600e4f9df5dd470426d4bc8b4cbdcb22b4d5fd7",
+        "pavingSha256": "727937c772c12a2750428260bd2afd817f68c04006a0ab3438f516d3731cbbee"
+      },
+      "archive": "D:/Mythwrought-Yards-614-Intake-DOT/verified/r3-lumberyard-desert-medium-3",
+      "key": "r3-lumberyard-desert-medium-3",
+      "review": {
+        "queueRevision": 1181,
+        "snapshotSha256": "7f65cd5cb9c7c3e20652f7f8cea4968ac7b9a5cf081813550c825070c75057f1",
+        "archiveSha256": "42b8940c28a432761dc9da0def67973254252bb14495adc7f1c7cadedbfe2e24",
+        "geometrySha256": "e4afe624216f7c4a9a9418901087069ef7d84a57d1de96ac4ab743610239e725",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r3:carpenter:desert:medium:4",
+            "version": "896f676ad05ede9e819a391bad8967c8c77aeebc5b446b5e31fda9493be89430",
+            "origin": [
+              1163,
+              12,
+              428
+            ],
+            "turns": 0,
+            "pairSha256": "fb28d8b183f73574606abf175919b6612fc32fcd240148f2bbd7e25eda72a777",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r2:general-store:desert:small:01",
+          "r2:bookshop:desert:small:01",
+          "r2:general-store:desert:medium:01"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "expandedAccess": {
+        "queueRevision": 1181,
+        "snapshotSha256": "7f65cd5cb9c7c3e20652f7f8cea4968ac7b9a5cf081813550c825070c75057f1",
+        "archiveSha256": "42b8940c28a432761dc9da0def67973254252bb14495adc7f1c7cadedbfe2e24",
+        "geometrySha256": "974c58ce4581525e2f4d1363fc83a4abc1787420dee0a8dcdc0c6b77dcf25289",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r3:carpenter:desert:medium:4",
+            "version": "896f676ad05ede9e819a391bad8967c8c77aeebc5b446b5e31fda9493be89430",
+            "origin": [
+              1163,
+              12,
+              428
+            ],
+            "turns": 0,
+            "pairSha256": "fb28d8b183f73574606abf175919b6612fc32fcd240148f2bbd7e25eda72a777",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r2:general-store:desert:small:01",
+          "r2:bookshop:desert:small:01",
+          "r2:general-store:desert:medium:01"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "accessColumns": 77,
+      "clear": false,
+      "coldRenderedRole": true,
+      "coldWitness": {
+        "sameLedger": true,
+        "sameWorkday": true,
+        "worker": {
+          "id": "civ:surface-v1:27193:1:0:desert-lumberyard-medium-3:lumber-worker",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "load-freight-stock",
+          "restored": true,
+          "completedCycles": 2,
+          "actor": {
+            "id": "mob-kzd-5",
+            "position": [
+              1192.499086090903,
+              13.5,
+              445.5874027251102
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "customer": {
+          "x": 1191.5,
+          "z": 445.5,
+          "feet": 13.500000174026487,
+          "yaw": 3.141592653589793,
+          "seed": 27193,
+          "creative": false,
+          "onGround": true
+        },
+        "savePairOwnership": [
+          "9ac1e99d72a464c11663c20b1600e4f9df5dd470426d4bc8b4cbdcb22b4d5fd7",
+          "727937c772c12a2750428260bd2afd817f68c04006a0ab3438f516d3731cbbee"
+        ],
+        "fullColdGeometryBankSnapshot": false
+      },
+      "hold": null
+    },
+    {
+      "id": "r3:lumberyard:enchanted-forest:small:4",
+      "version": "f67ce3e9ec42c6b624cee9dc3f5deac045db4054f764d5479b5e0875086bdf11",
+      "contractSha256": "97f447659bc24caa4da0b62fc3bcbff6ce5e8fff36a2febaf9594124a5b3c24e",
+      "receiptSha256": "0216d7071f35198a3928aa613e9e97a6f54a444ac5c81042ab2ccc2b4a7dcb82",
+      "reportSha256": "4524cef91024953d8398966856952ca1dd6e084524d70a7d4982e5460f5e79dc",
+      "nativeSha256": "9638f473a2f1555a5def28204d6c406eefb9e858c6e63d983d6a0025eb6d5ba9",
+      "pairSha256": "e6eb795b74343282ed968521c55e355a56e66be3a3067ada8c28469711e7ead4",
+      "manifestSha256": "b37967880bccf8c6e9fd6c174733ef1da91f5c6afe4390eab2f308336fa5fbbd",
+      "admitted": false,
+      "historicalReceiptVerified": true,
+      "exactOwnerRoadSha256": "8137901f458084111a19efc75e2d665c84f4c47e71320df2989e9f806d86af51",
+      "geometry": {
+        "owner": "r3:lumberyard:enchanted-forest:small:4",
+        "version": "f67ce3e9ec42c6b624cee9dc3f5deac045db4054f764d5479b5e0875086bdf11",
+        "seed": 1417612859,
+        "site": "civ:surface-v1:1417612859:-1:1",
+        "origin": [
+          -383,
+          8,
+          1139
+        ],
+        "turns": 0,
+        "dimensions": [
+          33,
+          37,
+          34
+        ],
+        "road": [
+          [
+            -367,
+            8,
+            1177
+          ],
+          [
+            -368,
+            7,
+            1177
+          ],
+          [
+            -369,
+            7,
+            1177
+          ],
+          [
+            -366,
+            9,
+            1177
+          ],
+          [
+            -370,
+            8,
+            1177
+          ]
+        ],
+        "placementSha256": "7f9bbb9387673093ebbaef4e2476272fc0b85816dad612398915e834d315062f",
+        "pavingSha256": "de3f73c35f27c5acf4069a92b7a19baa8556440a425aec30a22735bb7a4c768e"
+      },
+      "archive": "D:/Mythwrought-Yards-614-Intake-DOT/verified/r3-lumberyard-enchanted-forest-small-4",
+      "key": "r3-lumberyard-enchanted-forest-small-4",
+      "review": {
+        "queueRevision": 1181,
+        "snapshotSha256": "7f65cd5cb9c7c3e20652f7f8cea4968ac7b9a5cf081813550c825070c75057f1",
+        "archiveSha256": "42b8940c28a432761dc9da0def67973254252bb14495adc7f1c7cadedbfe2e24",
+        "geometrySha256": "4b533153f257b93f32cf7eaf097e965fab9dccdc574e6e6ef367e46a21964715",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r2:butcher:enchanted-forest:small:01",
+            "version": "b0707d7096da5f4f9bdaa488ec7dbab735dfc29ce8582719bd178b8b8839a90f",
+            "origin": [
+              -397,
+              7,
+              1145
+            ],
+            "turns": 0,
+            "pairSha256": "85b3d55ab938885fd2b73bd74150a5b4c24e832b41c9eb0b43057c8329d8d43a",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r1:greenhouse:enchanted-forest:medium:002",
+          "r4:healers-house:enchanted-forest:small:01",
+          "r4:library:enchanted-forest:small:01",
+          "r4:library:enchanted-forest:medium:01",
+          "r4:civic-hall:enchanted-forest:medium:03"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "expandedAccess": {
+        "queueRevision": 1181,
+        "snapshotSha256": "7f65cd5cb9c7c3e20652f7f8cea4968ac7b9a5cf081813550c825070c75057f1",
+        "archiveSha256": "42b8940c28a432761dc9da0def67973254252bb14495adc7f1c7cadedbfe2e24",
+        "geometrySha256": "340ab39164a724dbbc72d151442b9f0170a716b812902d6b3b06a1f66d477c55",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r2:butcher:enchanted-forest:small:01",
+            "version": "b0707d7096da5f4f9bdaa488ec7dbab735dfc29ce8582719bd178b8b8839a90f",
+            "origin": [
+              -397,
+              7,
+              1145
+            ],
+            "turns": 0,
+            "pairSha256": "85b3d55ab938885fd2b73bd74150a5b4c24e832b41c9eb0b43057c8329d8d43a",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r1:greenhouse:enchanted-forest:medium:002",
+          "r4:healers-house:enchanted-forest:small:01",
+          "r4:library:enchanted-forest:small:01",
+          "r4:library:enchanted-forest:medium:01",
+          "r4:civic-hall:enchanted-forest:medium:03"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "accessColumns": 56,
+      "clear": false,
+      "coldRenderedRole": true,
+      "coldWitness": {
+        "sameLedger": true,
+        "sameWorkday": true,
+        "worker": {
+          "id": "civ:surface-v1:1417612859:-1:1:enchanted-forest-lumberyard-small-4:lumber-worker",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "load-freight-stock",
+          "restored": true,
+          "completedCycles": 2,
+          "actor": {
+            "id": "mob-ng0d2z-a",
+            "position": [
+              -358.51069795061534,
+              10,
+              1163.3926034693495
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "customer": {
+          "x": -359.5,
+          "z": 1163.5,
+          "feet": 10.000996249999998,
+          "yaw": 3.141592653589793,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        },
+        "savePairOwnership": [
+          "7f9bbb9387673093ebbaef4e2476272fc0b85816dad612398915e834d315062f",
+          "de3f73c35f27c5acf4069a92b7a19baa8556440a425aec30a22735bb7a4c768e"
+        ],
+        "fullColdGeometryBankSnapshot": false
+      },
+      "hold": null
+    },
+    {
+      "id": "r3:lumberyard:snow:small:3",
+      "version": "514fada794af06442357b331e93f393ee57eee6f52295e6a229cba77a53d7616",
+      "contractSha256": "e033f4cb6dd334f187a53c4374700d4942ef9262afbbfb047b3f9c6003416cdc",
+      "receiptSha256": "a16035d2815591bc9079ced28a23cb872f92c96e041ea8485766c99474ba48c9",
+      "reportSha256": "367938cb85766d49c618a8c27a3993ea57d15093567f3037ca455fd4db592d59",
+      "nativeSha256": "ba6263f90edc1f149ae93b3b3b90fb78a322f34b68e97837198269665c898581",
+      "pairSha256": "e801e24a0deaabccd4307843b62c61f7ba7d21c8c3fcce7937f265577683269a",
+      "manifestSha256": "73fa12fd75f27ba5204a9e9cdbf5cff684d2ebb6ee9c830015f246ce5a7ec06c",
+      "admitted": false,
+      "historicalReceiptVerified": true,
+      "exactOwnerRoadSha256": "80a86c763de21f8f7fa9c9448e1637ec115b523e903941f5d2ee292c9bb00e94",
+      "geometry": {
+        "owner": "r3:lumberyard:snow:small:3",
+        "version": "514fada794af06442357b331e93f393ee57eee6f52295e6a229cba77a53d7616",
+        "seed": 1775983142,
+        "site": "civ:surface-v1:1775983142:-3:2",
+        "origin": [
+          -1816,
+          7,
+          2005
+        ],
+        "turns": 0,
+        "dimensions": [
+          31,
+          33,
+          34
+        ],
+        "road": [
+          [
+            -1802,
+            6,
+            2043
+          ],
+          [
+            -1801,
+            6,
+            2043
+          ],
+          [
+            -1800,
+            6,
+            2043
+          ],
+          [
+            -1799,
+            6,
+            2043
+          ]
+        ],
+        "placementSha256": "ed45ce9a87daaa0c7d36811d612bd935dabee1df1087aa77373f272e30092adc",
+        "pavingSha256": "635066acd9e40f6863ead999329900a748da62453677b5c6dca9329fd81fa0fe"
+      },
+      "archive": "D:/Mythwrought-Yards-614-Intake-DOT/verified/r3-lumberyard-snow-small-3",
+      "key": "r3-lumberyard-snow-small-3",
+      "review": {
+        "queueRevision": 1181,
+        "snapshotSha256": "7f65cd5cb9c7c3e20652f7f8cea4968ac7b9a5cf081813550c825070c75057f1",
+        "archiveSha256": "42b8940c28a432761dc9da0def67973254252bb14495adc7f1c7cadedbfe2e24",
+        "geometrySha256": "0b1f2e486db9da62d17ed31b3264a0a0e0dcaa4c247d34b6c22957879c9d549e",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r3a:carpenter:snow:medium:2",
+            "version": "bd68e17e3515d1bbb1ff3a2dd2edfadcdcdbaf2b0a3cc35b42509d7e58cd1677",
+            "origin": [
+              -1822,
+              6,
+              1991
+            ],
+            "turns": 0,
+            "pairSha256": "7d3e0985daa9a4eea1953140031e4b7141aa4b07a2fabf9a3fac05ed367f7107",
+            "reason": "plot-road",
+            "at": [
+              -1805,
+              7,
+              2035
+            ]
+          },
+          {
+            "owner": "r3a:carpenter:snow:medium:2",
+            "version": "bd68e17e3515d1bbb1ff3a2dd2edfadcdcdbaf2b0a3cc35b42509d7e58cd1677",
+            "origin": [
+              -1822,
+              6,
+              1991
+            ],
+            "turns": 0,
+            "pairSha256": "7d3e0985daa9a4eea1953140031e4b7141aa4b07a2fabf9a3fac05ed367f7107",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r4:healers-house:snow:small:01",
+          "r4:healers-house:snow:small:02",
+          "r4:library:snow:small:01",
+          "r4:library:snow:small:02",
+          "r4:library:snow:medium:02",
+          "r4:schoolhouse:snow:small:01",
+          "r4:civic-hall:snow:small:01"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "expandedAccess": {
+        "queueRevision": 1181,
+        "snapshotSha256": "7f65cd5cb9c7c3e20652f7f8cea4968ac7b9a5cf081813550c825070c75057f1",
+        "archiveSha256": "42b8940c28a432761dc9da0def67973254252bb14495adc7f1c7cadedbfe2e24",
+        "geometrySha256": "22cd0baf105d20c24589f64b584e38b101aca1cec64c422e24aeef14517f3e1d",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r3a:carpenter:snow:medium:2",
+            "version": "bd68e17e3515d1bbb1ff3a2dd2edfadcdcdbaf2b0a3cc35b42509d7e58cd1677",
+            "origin": [
+              -1822,
+              6,
+              1991
+            ],
+            "turns": 0,
+            "pairSha256": "7d3e0985daa9a4eea1953140031e4b7141aa4b07a2fabf9a3fac05ed367f7107",
+            "reason": "plot-road",
+            "at": [
+              -1805,
+              7,
+              2035
+            ]
+          },
+          {
+            "owner": "r3a:carpenter:snow:medium:2",
+            "version": "bd68e17e3515d1bbb1ff3a2dd2edfadcdcdbaf2b0a3cc35b42509d7e58cd1677",
+            "origin": [
+              -1822,
+              6,
+              1991
+            ],
+            "turns": 0,
+            "pairSha256": "7d3e0985daa9a4eea1953140031e4b7141aa4b07a2fabf9a3fac05ed367f7107",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r4:healers-house:snow:small:01",
+          "r4:healers-house:snow:small:02",
+          "r4:library:snow:small:01",
+          "r4:library:snow:small:02",
+          "r4:library:snow:medium:02",
+          "r4:schoolhouse:snow:small:01",
+          "r4:civic-hall:snow:small:01"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "accessColumns": 70,
+      "clear": false,
+      "coldRenderedRole": false,
+      "coldWitness": {
+        "sameLedger": true,
+        "sameWorkday": true,
+        "worker": {
+          "id": "civ:surface-v1:1775983142:-3:2:snow-lumberyard-small-3:lumber-worker",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "load-freight-stock",
+          "restored": true,
+          "completedCycles": 2,
+          "actor": {
+            "id": "mob-tddhd2-7",
+            "position": [
+              -1792.500916380953,
+              8.5,
+              2013.5874116530654
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "customer": {
+          "x": -1793.5,
+          "z": 2013.5,
+          "feet": 8.500000174026487,
+          "yaw": 3.141592653589793,
+          "seed": 1775983142,
+          "creative": false,
+          "onGround": true
+        },
+        "savePairOwnership": [
+          "ed45ce9a87daaa0c7d36811d612bd935dabee1df1087aa77373f272e30092adc",
+          "635066acd9e40f6863ead999329900a748da62453677b5c6dca9329fd81fa0fe"
+        ],
+        "fullColdGeometryBankSnapshot": false
+      },
+      "hold": "Cold visual entirely sky, source geometry not recovered in photo. Pending visual-only proof."
+    },
+    {
+      "id": "r3:lumberyard:desert:large:4",
+      "version": "63584def5a15c7cf37bbfe5636cf88083514299107a5ff0f588dfba04178f7b1",
+      "contractSha256": "8bec2d0859401663420b13e469f589cb6958f6374fa651a36234ca55fde2cc7f",
+      "receiptSha256": "94962084b50a798ab1eb77e2c1bce26b968c44a3b88a1b1700c718d401a36ec5",
+      "reportSha256": "752573466476b8d4d8aa4cab80d69521c242c84441a8ae6ea7cdeeda698d451b",
+      "nativeSha256": "607ac1b8c20d50fea44250b9ce1a4d905fe8a1eba129f2cd4f9f4468dfc09ca4",
+      "pairSha256": "a8aae56f9739427e86e7ad348d63855d078724a2578f1355e9df72c2633049c8",
+      "manifestSha256": "6015d675cf5cdaf9298f5d6aeeec1819c43a9412504a8ebf2352b740905008cb",
+      "admitted": false,
+      "historicalReceiptVerified": true,
+      "exactOwnerRoadSha256": "f104125e0a9c43c4697516696d0af2bb634d17b2fa2c791d50703c47a6b6d319",
+      "geometry": {
+        "owner": "r3:lumberyard:desert:large:4",
+        "version": "63584def5a15c7cf37bbfe5636cf88083514299107a5ff0f588dfba04178f7b1",
+        "seed": 27193,
+        "site": "civ:surface-v1:27193:-2:-6",
+        "origin": [
+          -1197,
+          9,
+          -4175
+        ],
+        "turns": 0,
+        "dimensions": [
+          57,
+          47,
+          52
+        ],
+        "road": [
+          [
+            -1162,
+            6,
+            -4119
+          ],
+          [
+            -1163,
+            6,
+            -4119
+          ],
+          [
+            -1164,
+            6,
+            -4119
+          ],
+          [
+            -1161,
+            7,
+            -4119
+          ],
+          [
+            -1165,
+            7,
+            -4119
+          ]
+        ],
+        "placementSha256": "07a7716ad6a2a1bbc921b3836d2c5c22a485bde53582db70e34e4bf00fd72127",
+        "pavingSha256": "10af7fe75ab684e45213ff33d53f6ecad296b61acc4ac028f2e737ca759fbef4"
+      },
+      "archive": "D:/Mythwrought-Yards-614-Intake-DOT/verified/r3-lumberyard-desert-large-4",
+      "key": "r3-lumberyard-desert-large-4",
+      "review": {
+        "queueRevision": 1181,
+        "snapshotSha256": "7f65cd5cb9c7c3e20652f7f8cea4968ac7b9a5cf081813550c825070c75057f1",
+        "archiveSha256": "42b8940c28a432761dc9da0def67973254252bb14495adc7f1c7cadedbfe2e24",
+        "geometrySha256": "2fe7f89bc96468f9eb1d5501f0a570fc27eab9a81bd33464b0d59fff53f92e19",
+        "state": "pending-root-reservation",
+        "advanced": false,
+        "conflicts": [],
+        "unresolved": [],
+        "existing": [],
+        "hints": [],
+        "grantsPlacementAuthority": false
+      },
+      "expandedAccess": {
+        "queueRevision": 1181,
+        "snapshotSha256": "7f65cd5cb9c7c3e20652f7f8cea4968ac7b9a5cf081813550c825070c75057f1",
+        "archiveSha256": "42b8940c28a432761dc9da0def67973254252bb14495adc7f1c7cadedbfe2e24",
+        "geometrySha256": "115a0fb60913a5e98bf5ddeba284a671082011b4408ecdef0f7d58be039f5c26",
+        "state": "pending-root-reservation",
+        "advanced": false,
+        "conflicts": [],
+        "unresolved": [],
+        "existing": [],
+        "hints": [],
+        "grantsPlacementAuthority": false
+      },
+      "accessColumns": 99,
+      "clear": true,
+      "coldRenderedRole": true,
+      "coldWitness": {
+        "sameLedger": true,
+        "sameWorkday": true,
+        "worker": {
+          "id": "civ:surface-v1:27193:-2:-6:desert-lumberyard-large-4:lumber-worker",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "load-freight-stock",
+          "restored": true,
+          "completedCycles": 2,
+          "actor": {
+            "id": "mob-kzd-a",
+            "position": [
+              -1177.407107624279,
+              10.5,
+              -4141.500000000001
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "customer": {
+          "x": -1177.5,
+          "z": -4140.5,
+          "feet": 10.500000174026487,
+          "yaw": 3.141592653589793,
+          "seed": 27193,
+          "creative": false,
+          "onGround": true
+        },
+        "savePairOwnership": [
+          "07a7716ad6a2a1bbc921b3836d2c5c22a485bde53582db70e34e4bf00fd72127",
+          "10af7fe75ab684e45213ff33d53f6ecad296b61acc4ac028f2e737ca759fbef4"
+        ],
+        "fullColdGeometryBankSnapshot": false
+      },
+      "hold": null
+    },
+    {
+      "id": "r3:lumberyard:mountain:large:4",
+      "version": "c1933b06809796efecb87f5670805fda81885e2d03dceb22a6d9a90a80f5918c",
+      "contractSha256": "e6cb381ee01d093cb4d0cffbd0e133567d0567afe62be55085c8aa336dd03797",
+      "receiptSha256": "104ec84f15d5f4647ee5515c36b4ff64675efb5052b962b823a63c92a2f6411b",
+      "reportSha256": "4afac57cd5632314661e7c3009bd1073fd1449a4589ee6144312e7fc52b74a4d",
+      "nativeSha256": "37ffcc4422e8e79dd8be1fa247c34749cd113f8763777c33d266c0d65fa66309",
+      "pairSha256": "ddb46f1ba1d21b438d47ea907052b781a1c4b00dca30a8c586281c301a8336ef",
+      "manifestSha256": "6015d675cf5cdaf9298f5d6aeeec1819c43a9412504a8ebf2352b740905008cb",
+      "admitted": false,
+      "historicalReceiptVerified": true,
+      "exactOwnerRoadSha256": "a53bb79d74dd5c96e4142969857cc76718510c472c5fdd8441dbe2c045f75a41",
+      "geometry": {
+        "owner": "r3:lumberyard:mountain:large:4",
+        "version": "c1933b06809796efecb87f5670805fda81885e2d03dceb22a6d9a90a80f5918c",
+        "seed": 1417612859,
+        "site": "civ:surface-v1:1417612859:7:5",
+        "origin": [
+          5825,
+          17,
+          4077
+        ],
+        "turns": 0,
+        "dimensions": [
+          60,
+          53,
+          57
+        ],
+        "road": [
+          [
+            5867,
+            15,
+            4138
+          ],
+          [
+            5866,
+            16,
+            4138
+          ],
+          [
+            5865,
+            16,
+            4138
+          ],
+          [
+            5868,
+            16,
+            4138
+          ],
+          [
+            5864,
+            17,
+            4138
+          ]
+        ],
+        "placementSha256": "e014288bc4ae39376c50545c5db61ce0c45abaeb1a86e04faa185327baf5635b",
+        "pavingSha256": "45aab038b0f3c8377cf9c1636a29259f31b834dce1764c68079fa8cb20197c01"
+      },
+      "archive": "D:/Mythwrought-Yards-614-Intake-DOT/verified/r3-lumberyard-mountain-large-4",
+      "key": "r3-lumberyard-mountain-large-4",
+      "review": {
+        "queueRevision": 1181,
+        "snapshotSha256": "7f65cd5cb9c7c3e20652f7f8cea4968ac7b9a5cf081813550c825070c75057f1",
+        "archiveSha256": "42b8940c28a432761dc9da0def67973254252bb14495adc7f1c7cadedbfe2e24",
+        "geometrySha256": "18a0fb9af9986e8b8f6605b69ce67bd88cce9794d6514b573149333834d8bcb5",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r3a:mining-workshop:mountain:large:1",
+            "version": "331dcde8031c709536d949af07711ca09c6da65fc2a4877ab65241248148cfd0",
+            "origin": [
+              5857,
+              17,
+              4072
+            ],
+            "turns": 0,
+            "pairSha256": "7a1ea7bccdcdb448728cf7ed84a197c97de5026ff0b1f31dd8230fb3d515515a",
+            "reason": "plot-road",
+            "at": [
+              5873,
+              15,
+              4113
+            ]
+          },
+          {
+            "owner": "r3a:mining-workshop:mountain:large:1",
+            "version": "331dcde8031c709536d949af07711ca09c6da65fc2a4877ab65241248148cfd0",
+            "origin": [
+              5857,
+              17,
+              4072
+            ],
+            "turns": 0,
+            "pairSha256": "7a1ea7bccdcdb448728cf7ed84a197c97de5026ff0b1f31dd8230fb3d515515a",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [],
+        "grantsPlacementAuthority": false
+      },
+      "expandedAccess": {
+        "queueRevision": 1181,
+        "snapshotSha256": "7f65cd5cb9c7c3e20652f7f8cea4968ac7b9a5cf081813550c825070c75057f1",
+        "archiveSha256": "42b8940c28a432761dc9da0def67973254252bb14495adc7f1c7cadedbfe2e24",
+        "geometrySha256": "9b3f2154ccfb92eb8e7408480686882024f5c3f47563d5b450f6c3d8b4a1a9f4",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r3a:mining-workshop:mountain:large:1",
+            "version": "331dcde8031c709536d949af07711ca09c6da65fc2a4877ab65241248148cfd0",
+            "origin": [
+              5857,
+              17,
+              4072
+            ],
+            "turns": 0,
+            "pairSha256": "7a1ea7bccdcdb448728cf7ed84a197c97de5026ff0b1f31dd8230fb3d515515a",
+            "reason": "plot-road",
+            "at": [
+              5873,
+              15,
+              4113
+            ]
+          },
+          {
+            "owner": "r3a:mining-workshop:mountain:large:1",
+            "version": "331dcde8031c709536d949af07711ca09c6da65fc2a4877ab65241248148cfd0",
+            "origin": [
+              5857,
+              17,
+              4072
+            ],
+            "turns": 0,
+            "pairSha256": "7a1ea7bccdcdb448728cf7ed84a197c97de5026ff0b1f31dd8230fb3d515515a",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [],
+        "grantsPlacementAuthority": false
+      },
+      "accessColumns": 100,
+      "clear": false,
+      "coldRenderedRole": true,
+      "coldWitness": {
+        "sameLedger": true,
+        "sameWorkday": true,
+        "worker": {
+          "id": "civ:surface-v1:1417612859:7:5:mountain-lumberyard-large-4:lumber-worker",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "load-freight-stock",
+          "restored": true,
+          "completedCycles": 4,
+          "actor": {
+            "id": "mob-ng0d2z-n",
+            "position": [
+              5842.500006807489,
+              18.5,
+              4093.594075710592
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "customer": {
+          "x": 5843.5,
+          "z": 4093.5,
+          "feet": 18.500000174026493,
+          "yaw": 3.141592653589793,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        },
+        "savePairOwnership": [
+          "e014288bc4ae39376c50545c5db61ce0c45abaeb1a86e04faa185327baf5635b",
+          "45aab038b0f3c8377cf9c1636a29259f31b834dce1764c68079fa8cb20197c01"
+        ],
+        "fullColdGeometryBankSnapshot": false
+      },
+      "hold": null
+    }
+  ]
+}

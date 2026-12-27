@@ -1,0 +1,162 @@
+diff --git a/src/age-of-discovery/commerce-settlement.mjs b/src/age-of-discovery/commerce-settlement.mjs
+index 17d82ce1a..5ce8dcccd 100644
+--- a/src/age-of-discovery/commerce-settlement.mjs
++++ b/src/age-of-discovery/commerce-settlement.mjs
+@@ -28,6 +28,11 @@ const villageLumberyardPolicies = new Map([['r3:lumberyard:snow:small:1', 'snow-
+   ['r3:lumberyard:temperate:large:1', 'temperate-lumberyard-large-1'],
+   ['r3:lumberyard:temperate:large:2', 'temperate-lumberyard-large-2'],
+   ['r3:lumberyard:temperate:medium:1', 'temperate-lumberyard-medium-1'],
++  ['r3:lumberyard:desert:large:4', 'desert-lumberyard-large-4'],
++  ['r3:lumberyard:desert:medium:3', 'desert-lumberyard-medium-3'],
++  ['r3:lumberyard:enchanted-forest:small:4', 'enchanted-forest-lumberyard-small-4'],
++  ['r3:lumberyard:mountain:large:4', 'mountain-lumberyard-large-4'],
++  ['r3:lumberyard:snow:small:3', 'snow-lumberyard-small-3'],
+   ['r3:lumberyard:mountain:large:1', 'mountain-lumberyard-large-1'],
+   ['r3:lumberyard:snow:large:1', 'snow-lumberyard-large-1'],
+   ['r3:lumberyard:enchanted-forest:large:1', 'enchanted-forest-lumberyard-large-1']]
+diff --git a/src/civilization/original-village-lumberyards.mjs b/src/civilization/original-village-lumberyards.mjs
+index 2ff598741..4d1cbf1c0 100644
+--- a/src/civilization/original-village-lumberyards.mjs
++++ b/src/civilization/original-village-lumberyards.mjs
+@@ -115,6 +115,51 @@ const originals = [
+     extents: { x: 51, z: 46 }, gate: [25, 2, 45], floor: 59,
+     route: course([15, 2, 9], [39, 2, 9]), publicCell: [39, 2, 10], fixtures: [timber([14, 2, 9]), crate([40, 2, 9])],
+   },
++  {
++    key: 'desert-lumberyard-large-4', canonicalId: 'r3:lumberyard:desert:large:4', biome: 'desert', building: 'Desert Lumberyard', classification: 'town',
++    sourceVersion: '63584def5a15c7cf37bbfe5636cf88083514299107a5ff0f588dfba04178f7b1', fingerprint: "248f41d7",
++    placementContractSha256: '8bec2d0859401663420b13e469f589cb6958f6374fa651a36234ca55fde2cc7f',
++    extents: { x: 57, z: 52 }, gate: [36, 2, 51], floor: slab,
++    route: course([14, 1.5, 14], [34, 1.5, 14], [34, 1.5, 33], [19, 1.5, 33]),
++    publicCell: [19, 1.5, 34], fixtures: [timber([14, 2, 13]), crate([18, 2, 33])],
++    surfaces: {"wall": ["pack5:080", 3784], "interior-adobe heat baffle": ["pack5:080", 30]},
++  },
++  {
++    key: 'desert-lumberyard-medium-3', canonicalId: 'r3:lumberyard:desert:medium:3', biome: 'desert', building: 'Desert Lumberyard',
++    sourceVersion: 'c0e5d98e016db345b428c3d19e0f1cc927ec76d1b2c23ba2b3015cc9442f5967', fingerprint: "5ff3a564",
++    placementContractSha256: '1d7d3b9412176c2109fb7fbed3614ebff2669533f436b13be8a63348b88376f8',
++    extents: { x: 41, z: 38 }, gate: [18, 2, 37], floor: slab,
++    route: course([8, 1.5, 12], [22, 1.5, 12], [22, 1.5, 11], [31, 1.5, 11], [31, 1.5, 9]),
++    publicCell: [30, 1.5, 9], fixtures: [timber([8, 2, 13]), crate([32, 2, 9])],
++    surfaces: {"interior-plastered oasis wind-stopper": ["pack5:079", 5]},
++  },
++  {
++    key: 'enchanted-forest-lumberyard-small-4', canonicalId: 'r3:lumberyard:enchanted-forest:small:4', biome: 'enchanted-forest', building: 'Enchanted Forest Lumberyard',
++    sourceVersion: 'f67ce3e9ec42c6b624cee9dc3f5deac045db4054f764d5479b5e0875086bdf11', fingerprint: "a8cb2446",
++    placementContractSha256: '97f447659bc24caa4da0b62fc3bcbff6ce5e8fff36a2febaf9594124a5b3c24e',
++    extents: { x: 33, z: 34 }, gate: [17, 2, 33], floor: 59,
++    route: course([7, 2, 11], [22, 2, 11], [22, 2, 13], [23, 2, 13], [23, 2, 23], [24, 2, 23], [24, 2, 24]),
++    publicCell: [23, 2, 24], fixtures: [timber([7, 2, 10]), crate([25, 2, 24])],
++    surfaces: {"interior-mushroom plaster retainer": ["pack5:079", 17]},
++  },
++  {
++    key: 'mountain-lumberyard-large-4', canonicalId: 'r3:lumberyard:mountain:large:4', biome: 'mountain', building: 'Mountain Lumberyard', classification: 'town',
++    sourceVersion: 'c1933b06809796efecb87f5670805fda81885e2d03dceb22a6d9a90a80f5918c', fingerprint: "47026163",
++    placementContractSha256: 'e6cb381ee01d093cb4d0cffbd0e133567d0567afe62be55085c8aa336dd03797',
++    extents: { x: 60, z: 57 }, gate: [43, 2, 56], floor: slab,
++    route: course([16, 1.5, 29], [22, 1.5, 29], [22, 1.5, 21], [21, 1.5, 21], [21, 1.5, 20], [17, 1.5, 20], [17, 1.5, 16]),
++    publicCell: [18, 1.5, 16], fixtures: [timber([16, 2, 30]), crate([17, 2, 15])],
++    surfaces: {"interior-south kiln brick belt": ["pack5:080", 24]},
++  },
++  {
++    key: 'snow-lumberyard-small-3', canonicalId: 'r3:lumberyard:snow:small:3', biome: 'snow', building: 'Snow Lumberyard',
++    sourceVersion: '514fada794af06442357b331e93f393ee57eee6f52295e6a229cba77a53d7616', fingerprint: "0fc41313",
++    placementContractSha256: 'e033f4cb6dd334f187a53c4374700d4942ef9262afbbfb047b3f9c6003416cdc',
++    extents: { x: 31, z: 34 }, gate: [13, 2, 33], floor: slab,
++    route: course([6, 1.5, 17], [17, 1.5, 17], [17, 1.5, 10], [23, 1.5, 10], [23, 1.5, 8]),
++    publicCell: [22, 1.5, 8], fixtures: [timber([6, 2, 18]), crate([24, 2, 8])],
++    surfaces: {"fireglaze cold-protection drying strip": ["pack5:081", 5]},
++  },
+ ];
+ export const villageLumberyards = Object.freeze(originals.map(yard => Object.freeze({ classification: 'village', ...yard, turns: 0, publicShift: 0,
+   displayName: 'Lumberyard Worker', occupation: 'lumber-worker', registryGeneration: 'civ-' + yard.key + '-worker-v1',
+diff --git a/src/civilization/settlement-materializer.mjs b/src/civilization/settlement-materializer.mjs
+index 7a7c67e68..91fe581fc 100644
+--- a/src/civilization/settlement-materializer.mjs
++++ b/src/civilization/settlement-materializer.mjs
+@@ -2,12 +2,13 @@ import { inventoryInspectionFor } from './original-inventory-inspection.mjs';
+ import { seedSortingFor } from './original-seed-sorting.mjs';
+ import {inactiveSecondForgeAnvilAt} from './original-blacksmith-second-layout.mjs';
+ import {isRegisteredTownPetShop} from './original-pet-shops.mjs';
+-import {desertGatehouseBrickBindings} from './desert-gatehouse-brick-bindings.mjs';
++import {desertGatehouseBrickBindings} from './desert-gatehouse-brick-bindings.mjs';
+ import {desertSmall2GatehouseBrickBindings} from './desert-gatehouse-small2-brick-bindings.mjs';
+ import {smallBarracksSource, smallBarracksSurfaces} from './small-barracks-sources.mjs';
+ import { bankHillSource, bankSource, prepareBankDoors } from './bank-source.mjs';
+ import { isAlternateMasonId } from './stonemason-identities.mjs';
+ import { bindMasonBearings } from './original-stonemasons.mjs';
++import { saveFingerprint } from '../persistence.mjs';
+ import {villageLumberyards} from './original-village-lumberyards.mjs';
+ import { villagePublicanForPlot } from './original-village-publicans.mjs';
+ import { armorers, bindArmorerBearings } from './original-armorers.mjs';
+@@ -180,16 +181,61 @@ function declaredModuleWallTrim(blueprint,sourceVersion){
+   return bindings;
+ }
+ 
++// Standalone authored yard walls, drying strips and fired brick use existing
++// same-cell structural finishes. Never substitute for an explicit finish.
++const yardSurfaces = new Map([
++  ['pack5:079', { orientation: 'east', variant: 'chalk-lime-oak-backed' }],
++  ['pack5:080', { orientation: 'north', variant: 'hearth-running-bond' }],
++  ['pack5:081', { orientation: 'north', variant: 'moonwoven-glaze' }],
++]);
++
++function lumberyardSurfaceBindings(blueprint, version) {
++  if (blueprint.type !== 'lumberyard') return null;
++  const yard = villageLumberyards.find(y => y.canonicalId === blueprint.id && y.sourceVersion === version);
++  const specs = yard?.surfaces;
++  if (!specs) return null;
++  if (saveFingerprint(JSON.stringify(blueprint)) !== yard.fingerprint) throw Error('Changed lumberyard original');
++  const remaining = new Map(Object.entries(specs).map(([role, [, count]]) => [role, count]));
++  const bindings = new Map();
++  for (const {role, cells} of blueprint.modules) for (const [x, y, z, asset, ...state] of cells) {
++    if (!asset.startsWith('pack5:')) continue;
++    const key = [x, y, z].join();
++    if (!remaining.get(role) || specs[role][0] !== asset || state.length || bindings.has(key) || !yardSurfaces.has(asset))
++      throw Error('Unexpected original lumberyard surface');
++    remaining.set(role, remaining.get(role) - 1);
++    bindings.set(key, { asset, role, ...yardSurfaces.get(asset) });
++  }
++  // Only the slab directly beneath each authored drying tile is paired.
++  // All walking cells retain their half-height surface.
++  const floor = blueprint.modules.find(m => m.role === 'floor').cells;
++  for (const [key, shape] of bindings) if (shape.asset === 'pack5:081') {
++    const [x, y, z] = key.split(',').map(Number);
++    if (y !== 2 || !floor.some(c => c.length === 4 && c[0] === x && c[1] === 1 && c[2] === z && c[3] === 'pack1:007'))
++      throw Error('Missing authored slab under lumberyard tile');
++    bindings.set([x, 1, z].join(), {asset: 'pack1:007', role: 'floor', orientation: 'north', variant: 'paired-stone-slab'});
++  }
++  if ([...remaining.values()].some(Boolean)) throw Error('Missing original lumberyard surface');
++  return bindings;
++}
++
+ export function originalModuleStaticPlacements(blueprint, sourceVersion) {
+   const { width, height, depth } = blueprint.envelope;
++  const yardBindings = lumberyardSurfaceBindings(blueprint, sourceVersion);
+   const watchtowerSurfaces=reviewedVariant2WatchtowerSurfaceBindings(blueprint,sourceVersion);
+   const barracksSurfaces=smallBarracksSurfaces(blueprint,sourceVersion)??desertGatehouseBrickBindings(blueprint,sourceVersion)??desertSmall2GatehouseBrickBindings(blueprint,sourceVersion);
+-  const trimBindings=!barracksSurfaces&&!watchtowerSurfaces&&blueprint.modules.some(({cells})=>cells.some(row=>row[3]===moduleWallTrim))?
++  const trimBindings=!yardBindings&&!barracksSurfaces&&!watchtowerSurfaces&&blueprint.modules.some(({cells})=>cells.some(row=>row[3]===moduleWallTrim))?
+     declaredModuleWallTrim(blueprint,sourceVersion):null;
+   const brickVersion = desertLumberyardBrickVersions.get(blueprint.id);
+   const receivesBrick = brickVersion !== undefined && brickVersion === sourceVersion;
+   const staticPlacements = blueprint.modules.flatMap(({ role, cells }) => cells.map(([x, y, z, asset, authored, ...extra]) => {
+     const cell = [x, y, z];
++    const yard = yardBindings?.get(cell.join());
++    if (yard) {
++      if (yard.asset !== asset || yard.role !== role || !cell.every(Number.isSafeInteger) ||
++          x < 0 || x >= width || y < 0 || y >= height || z < 0 || z >= depth)
++        throw Error('Lumberyard surface outside its authored slot');
++      return { at: cell, ...yard };
++    }
+     const trim=barracksSurfaces?.get(cell.join());
+     if(trim){
+       if((trim.originalAsset ?? trim.asset)!==asset||trim.role!==role||authored!==undefined||extra.length||![x,y,z].every(Number.isSafeInteger)||
+@@ -978,5 +1024,5 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
+ 
+   return Object.freeze({ includePack3, place, stage, stageExpanded, stageForWorld, writeNative });
+ }
+-
+-
++
++

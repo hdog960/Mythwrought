@@ -1,0 +1,225 @@
+{
+  "tag": "v0a",
+  "accessSha256": "bc2959762b037e099fbcdd929da8c3827d439a810a31999075c209691b7986db",
+  "source": "granitevial",
+  "canonicalId": "r2:potion-shop:mountain:medium:01",
+  "sourceVersion": "2f1c6a4883e8f43072ddf62c02462e01088dadc5579204e92ad8eaf8ac94d96b",
+  "contractSha256": "770700e87a3619a4db4912afecb12d68d9ab2041653739a0da818e46831f543e",
+  "site": "civ:surface-v1:937901:-207:145",
+  "seed": 937901,
+  "generator": "mythwrought-world-ascension-v120",
+  "settlement": "Craggrove",
+  "origin": [
+    -158527,
+    10,
+    111857
+  ],
+  "turns": 0,
+  "dimensions": [
+    68,
+    8,
+    62
+  ],
+  "worker": "civ:surface-v1:937901:-207:145:granitevial:shopkeeper",
+  "role": "shopkeeper",
+  "item": "Meadow Dawn Dew",
+  "itemId": "artifice:material:frontier-meadow-dawn-dew",
+  "policy": "adventure:ad6:granitevial-daily-v1",
+  "stockRule": {
+    "canonicalId": "r2:potion-shop:mountain:medium:01",
+    "itemId": "artifice:material:frontier-meadow-dawn-dew",
+    "capacity": 8,
+    "dailyTopUp": true
+  },
+  "unitQuoteCheckOnly": [
+    {
+      "ok": true,
+      "side": "buy",
+      "itemId": "artifice:material:frontier-meadow-dawn-dew",
+      "merchantId": "r2:potion-shop:mountain:medium:01",
+      "revision": 1,
+      "quantity": 1,
+      "unitUnits": 120,
+      "totalUnits": 120
+    },
+    {
+      "ok": true,
+      "side": "sell",
+      "itemId": "artifice:material:frontier-meadow-dawn-dew",
+      "merchantId": "r2:potion-shop:mountain:medium:01",
+      "revision": 1,
+      "quantity": 1,
+      "unitUnits": 80,
+      "totalUnits": 80
+    }
+  ],
+  "storage": [
+    {
+      "at": [
+        47,
+        2,
+        38
+      ],
+      "asset": "pack4:058",
+      "role": "alchemy-workspace"
+    },
+    {
+      "at": [
+        21,
+        2,
+        43
+      ],
+      "asset": "pack4:057",
+      "role": "storage"
+    }
+  ],
+  "counter": {
+    "at": [
+      43,
+      2,
+      15
+    ],
+    "asset": "pack5:086",
+    "variant": "ledger-service",
+    "orientation": 0,
+    "authoredUse": "service-counter"
+  },
+  "publicCell": [
+    43,
+    2,
+    16
+  ],
+  "workerStops": 51,
+  "worldCounter": [
+    -158484,
+    12,
+    111873
+  ],
+  "worldAside": [
+    [
+      -158483,
+      12,
+      111873
+    ],
+    [
+      -158482,
+      12,
+      111873
+    ]
+  ],
+  "routeOwners": [
+    {
+      "key": "-9907,6993",
+      "cell": [
+        -158506,
+        11,
+        111899
+      ]
+    },
+    {
+      "key": "-9906,6993",
+      "cell": [
+        -158496,
+        11,
+        111894
+      ]
+    },
+    {
+      "key": "-9906,6992",
+      "cell": [
+        -158485,
+        11,
+        111887
+      ]
+    },
+    {
+      "key": "-9906,6991",
+      "cell": [
+        -158485,
+        11,
+        111871
+      ]
+    }
+  ],
+  "road": [
+    [
+      -158512,
+      9,
+      111852
+    ],
+    [
+      -158512,
+      9,
+      111851
+    ],
+    [
+      -158512,
+      9,
+      111850
+    ],
+    [
+      -158512,
+      9,
+      111849
+    ],
+    [
+      -158512,
+      9,
+      111848
+    ]
+  ],
+  "entrances": [
+    {
+      "at": [
+        -158512,
+        12,
+        111865
+      ],
+      "facing": "north",
+      "road": true
+    },
+    {
+      "at": [
+        -158511,
+        12,
+        111865
+      ],
+      "facing": "north",
+      "road": true
+    }
+  ],
+  "approachFrames": [
+    206,
+    247
+  ],
+  "doorFrames": [
+    [
+      542,
+      542
+    ],
+    [
+      528,
+      528
+    ]
+  ],
+  "manual14": {
+    "pack1": 3525,
+    "pack4": 21,
+    "count": 3546,
+    "pages": 16,
+    "documentSha256": "1bb16bad67b685fd33c436c3312461aac1e70528e9c8bb5bf5ef0ec9d67f1656"
+  },
+  "roleSha256": "d227f382346659fe5fae83bdcb078836f9cf3af8cf280130d538832815d91397",
+  "reportSha256": "64d8c27db39311b4ba06503c803d8f5b6d6ba3a71002dd80a906167ab8eeff33",
+  "pairSha256": "045546f1946493e1413d80b4f6ff5d144f3f214505658a07a76667c4476344f5",
+  "ownerSha256": "e9150b4f0d9206efe54b65d6a8cdb2c3a7b54a2711850e07d596b12185a56c0f",
+  "geometrySha256": "da6958dcf836864388c7865007ed25bc26e95a312f85e87a173796dacf898648",
+  "placementSha256": "67a0ae6bc732655c5a92ce8e9d3ec47e32fd79c98e9079cb9bf9a9a88cd7d100",
+  "pavingSha256": "d44152e328c089fb8708224e1dbee4444bc49f9204db96576ddd7d22f1cf8eeb",
+  "elapsedMs": 22049,
+  "ownerState": "pending-root-reservation",
+  "liveQueueChecked": false,
+  "gameplay": false,
+  "jobReady": false,
+  "admitted": false
+}

@@ -8,6 +8,7 @@ import {smallBarracksSource, smallBarracksSurfaces} from './small-barracks-sourc
 import { bankHillSource, bankSource, prepareBankDoors } from './bank-source.mjs';
 import { isAlternateMasonId } from './stonemason-identities.mjs';
 import { bindMasonBearings } from './original-stonemasons.mjs';
+import { saveFingerprint } from '../persistence.mjs';
 import {villageLumberyards} from './original-village-lumberyards.mjs';
 import { villagePublicanForPlot } from './original-village-publicans.mjs';
 import { armorers, bindArmorerBearings } from './original-armorers.mjs';
@@ -180,16 +181,61 @@ function declaredModuleWallTrim(blueprint,sourceVersion){
   return bindings;
 }
 
+// Standalone authored yard walls, drying strips and fired brick use existing
+// same-cell structural finishes. Never substitute for an explicit finish.
+const yardSurfaces = new Map([
+  ['pack5:079', { orientation: 'east', variant: 'chalk-lime-oak-backed' }],
+  ['pack5:080', { orientation: 'north', variant: 'hearth-running-bond' }],
+  ['pack5:081', { orientation: 'north', variant: 'moonwoven-glaze' }],
+]);
+
+function lumberyardSurfaceBindings(blueprint, version) {
+  if (blueprint.type !== 'lumberyard') return null;
+  const yard = villageLumberyards.find(y => y.canonicalId === blueprint.id && y.sourceVersion === version);
+  const specs = yard?.surfaces;
+  if (!specs) return null;
+  if (saveFingerprint(JSON.stringify(blueprint)) !== yard.fingerprint) throw Error('Changed lumberyard original');
+  const remaining = new Map(Object.entries(specs).map(([role, [, count]]) => [role, count]));
+  const bindings = new Map();
+  for (const {role, cells} of blueprint.modules) for (const [x, y, z, asset, ...state] of cells) {
+    if (!asset.startsWith('pack5:')) continue;
+    const key = [x, y, z].join();
+    if (!remaining.get(role) || specs[role][0] !== asset || state.length || bindings.has(key) || !yardSurfaces.has(asset))
+      throw Error('Unexpected original lumberyard surface');
+    remaining.set(role, remaining.get(role) - 1);
+    bindings.set(key, { asset, role, ...yardSurfaces.get(asset) });
+  }
+  // Only the slab directly beneath each authored drying tile is paired.
+  // All walking cells retain their half-height surface.
+  const floor = blueprint.modules.find(m => m.role === 'floor').cells;
+  for (const [key, shape] of bindings) if (shape.asset === 'pack5:081') {
+    const [x, y, z] = key.split(',').map(Number);
+    if (y !== 2 || !floor.some(c => c.length === 4 && c[0] === x && c[1] === 1 && c[2] === z && c[3] === 'pack1:007'))
+      throw Error('Missing authored slab under lumberyard tile');
+    bindings.set([x, 1, z].join(), {asset: 'pack1:007', role: 'floor', orientation: 'north', variant: 'paired-stone-slab'});
+  }
+  if ([...remaining.values()].some(Boolean)) throw Error('Missing original lumberyard surface');
+  return bindings;
+}
+
 export function originalModuleStaticPlacements(blueprint, sourceVersion) {
   const { width, height, depth } = blueprint.envelope;
+  const yardBindings = lumberyardSurfaceBindings(blueprint, sourceVersion);
   const watchtowerSurfaces=reviewedVariant2WatchtowerSurfaceBindings(blueprint,sourceVersion);
   const barracksSurfaces=smallBarracksSurfaces(blueprint,sourceVersion)??desertGatehouseBrickBindings(blueprint,sourceVersion)??desertSmall2GatehouseBrickBindings(blueprint,sourceVersion);
-  const trimBindings=!barracksSurfaces&&!watchtowerSurfaces&&blueprint.modules.some(({cells})=>cells.some(row=>row[3]===moduleWallTrim))?
+  const trimBindings=!yardBindings&&!barracksSurfaces&&!watchtowerSurfaces&&blueprint.modules.some(({cells})=>cells.some(row=>row[3]===moduleWallTrim))?
     declaredModuleWallTrim(blueprint,sourceVersion):null;
   const brickVersion = desertLumberyardBrickVersions.get(blueprint.id);
   const receivesBrick = brickVersion !== undefined && brickVersion === sourceVersion;
   const staticPlacements = blueprint.modules.flatMap(({ role, cells }) => cells.map(([x, y, z, asset, authored, ...extra]) => {
     const cell = [x, y, z];
+    const yard = yardBindings?.get(cell.join());
+    if (yard) {
+      if (yard.asset !== asset || yard.role !== role || !cell.every(Number.isSafeInteger) ||
+          x < 0 || x >= width || y < 0 || y >= height || z < 0 || z >= depth)
+        throw Error('Lumberyard surface outside its authored slot');
+      return { at: cell, ...yard };
+    }
     const trim=barracksSurfaces?.get(cell.join());
     if(trim){
       if((trim.originalAsset ?? trim.asset)!==asset||trim.role!==role||authored!==undefined||extra.length||![x,y,z].every(Number.isSafeInteger)||
