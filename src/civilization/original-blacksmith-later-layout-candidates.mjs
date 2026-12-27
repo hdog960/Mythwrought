@@ -98,5 +98,38 @@ export const laterLayoutForgeCandidates=Object.freeze([
     "stockSpace": "rear",
     "anvilSpace": "front",
     "stockPolicyRevision": "adventure:ad6:snow-blacksmith-medium3-workday-v1"
+  },
+  {
+    "canonicalId": "r3:blacksmith:desert:large:3",
+    "producerId": "r3a:blacksmith:desert:large:3",
+    "sourceVersion": "708364ef76df76391f811058cf6996818c4808989b5d96950074441b1e1b4660",
+    "biome": "desert",
+    "size": "large",
+    "classification": "town",
+    "turns": 0,
+    "entrance": [
+      19,
+      2,
+      38
+    ],
+    "placementContractSha256": "7a0994136a2fb1d532d4576115825d328a2e29d058ef1690110a4ee8114968b5",
+    "layout": "cold-third",
+    "fingerprint": "64763872",
+    "anvil": [
+      29,
+      2,
+      33
+    ],
+    "hearth": [
+      8,
+      2,
+      29
+    ],
+    "anvilName": "separate anvil-hammering station",
+    "hearthName": "cold hearth with masonry back support and open shaft",
+    "workSpace": "front",
+    "stockSpace": "rear",
+    "anvilSpace": "front",
+    "stockPolicyRevision": "adventure:ad6:desert-blacksmith-large3-workday-v1"
   }
 ].map(row=>Object.freeze({...row,entrance:Object.freeze(row.entrance)})));

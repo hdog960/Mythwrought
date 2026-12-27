@@ -1,0 +1,257 @@
+{
+  "id": "r3:barracks:enchanted-forest:medium:1",
+  "version": "d91bf9f271baeb37dbbeaf180b3eb59b02f025a0188cc1076e294e7b17665b03",
+  "scope": {
+    "site": "civ:surface-v1:9011662:-4:5",
+    "seed": 9011662,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    -2786,
+    8,
+    4194
+  ],
+  "turns": 0,
+  "nativePairSha256": "30053e4723ff6ec670cb337b9923e1bf13f3c8f5c437f58f628111baa903bc40",
+  "nativeReportSha256": "4052db3c0e1821556b9eed7faa5ce18d7a9928de3849909e902f9f19d0aaf133",
+  "placementSha256": "201d2d89bf8e8fb351397cd6f84983843a19a577af41255e19d5317c63af1610",
+  "pavingSha256": "67dc391cda2c9ac9e19960df2260d4d150941c7ae11e76944125f3021438d178",
+  "mountedSource": "primary",
+  "opening": {
+    "id": "main-guard-door",
+    "facing": "south",
+    "x": 31,
+    "y": 2,
+    "z": 65,
+    "width": 2,
+    "height": 3
+  },
+  "guardCourseCells": 53,
+  "guardCourseSha256": "b899c097dcde20193a2586787fe0e8592e15929e2fc283bea92a989617d7e821",
+  "interiors": {
+    "rooms": [
+      {
+        "id": "main-muster",
+        "accessNode": "muster-lane"
+      },
+      {
+        "id": "amberbark-rest-dormitory",
+        "accessNode": "room-0"
+      },
+      {
+        "id": "lanternleaf-meal-pavilion",
+        "accessNode": "room-1"
+      },
+      {
+        "id": "rootguard-equipment-chamber",
+        "accessNode": "room-2"
+      },
+      {
+        "id": "spirewatch-signal-den",
+        "accessNode": "room-3"
+      },
+      {
+        "id": "herbalist-healing-gallery",
+        "accessNode": "room-4"
+      },
+      {
+        "id": "gladestrider-training-hall",
+        "accessNode": "room-5"
+      }
+    ],
+    "courses": [
+      {
+        "from": "entry",
+        "to": "muster-lane",
+        "positions": 65,
+        "movementTicks": [
+          905,
+          905
+        ]
+      },
+      {
+        "from": "muster-lane",
+        "to": "junction-0",
+        "positions": 11,
+        "movementTicks": [
+          143,
+          143
+        ]
+      },
+      {
+        "from": "junction-0",
+        "to": "room-0",
+        "positions": 10,
+        "movementTicks": [
+          129,
+          129
+        ]
+      },
+      {
+        "from": "muster-lane",
+        "to": "junction-1",
+        "positions": 16,
+        "movementTicks": [
+          214,
+          214
+        ]
+      },
+      {
+        "from": "junction-1",
+        "to": "room-1",
+        "positions": 11,
+        "movementTicks": [
+          143,
+          143
+        ]
+      },
+      {
+        "from": "muster-lane",
+        "to": "junction-2",
+        "positions": 41,
+        "movementTicks": [
+          567,
+          567
+        ]
+      },
+      {
+        "from": "junction-2",
+        "to": "room-2",
+        "positions": 8,
+        "movementTicks": [
+          101,
+          101
+        ]
+      },
+      {
+        "from": "muster-lane",
+        "to": "junction-3",
+        "positions": 43,
+        "movementTicks": [
+          595,
+          595
+        ]
+      },
+      {
+        "from": "junction-3",
+        "to": "room-3",
+        "positions": 11,
+        "movementTicks": [
+          143,
+          143
+        ]
+      },
+      {
+        "from": "muster-lane",
+        "to": "junction-4",
+        "positions": 58,
+        "movementTicks": [
+          807,
+          807
+        ]
+      },
+      {
+        "from": "junction-4",
+        "to": "room-4",
+        "positions": 9,
+        "movementTicks": [
+          115,
+          115
+        ]
+      },
+      {
+        "from": "muster-lane",
+        "to": "junction-5",
+        "positions": 59,
+        "movementTicks": [
+          821,
+          821
+        ]
+      },
+      {
+        "from": "junction-5",
+        "to": "room-5",
+        "positions": 12,
+        "movementTicks": [
+          157,
+          157
+        ]
+      }
+    ]
+  },
+  "pavedCells": 3,
+  "missingPaverRejected": true,
+  "combined": [
+    {
+      "x": -2758,
+      "feet": 6.93017578125,
+      "z": 4264
+    },
+    {
+      "x": -2757,
+      "feet": 6.93017578125,
+      "z": 4264
+    },
+    {
+      "x": -2756,
+      "feet": 6.93017578125,
+      "z": 4264
+    },
+    {
+      "x": -2755,
+      "feet": 7,
+      "z": 4264
+    },
+    {
+      "x": -2754.9,
+      "feet": 7,
+      "z": 4264
+    },
+    {
+      "x": -2754.9,
+      "feet": 7,
+      "z": 4263
+    },
+    {
+      "x": -2754.9,
+      "feet": 7,
+      "z": 4262
+    },
+    {
+      "x": -2754.9,
+      "feet": 8,
+      "z": 4261
+    },
+    {
+      "x": -2754.9,
+      "feet": 9,
+      "z": 4260
+    },
+    {
+      "x": -2754.9,
+      "feet": 9.5,
+      "z": 4259
+    },
+    {
+      "x": -2755,
+      "feet": 9.5,
+      "z": 4258
+    }
+  ],
+  "forward": {
+    "ok": true,
+    "frames": 136,
+    "reached": 11,
+    "reason": null
+  },
+  "reverse": {
+    "ok": true,
+    "frames": 192,
+    "reached": 11,
+    "reason": null
+  },
+  "saveUnchanged": true,
+  "beforeReadback": "f3fa2963aac00773eac974a7827867b6a95682b91e3ae7fd91b06783d4f35148",
+  "afterReadback": "f3fa2963aac00773eac974a7827867b6a95682b91e3ae7fd91b06783d4f35148",
+  "pinnedStage": "c5813f29a99e62e28c56f372399d53ba7ace9a6f29099b17d8000cc12ea2b798"
+}

@@ -1,0 +1,245 @@
+{
+  "checker": "Companion verify.mjs and stock guard, workday, placement and custody functions",
+  "oneSiteFunctionalCheck": "pass",
+  "missingGroundOrWrongDutyRefused": true,
+  "companionPinsVerified": true,
+  "changedCompanionsRefused": true,
+  "confirmedRegistrySha256": "400d4010e0e7108ff7958867bedc562bc170126ae0eeec8d1aff4213202d37d9",
+  "localProjectionOnly": true,
+  "alreadyAdmitted": false,
+  "actualSourceSha256": "d91bf9f271baeb37dbbeaf180b3eb59b02f025a0188cc1076e294e7b17665b03",
+  "placementSha256": "201d2d89bf8e8fb351397cd6f84983843a19a577af41255e19d5317c63af1610",
+  "pavingSha256": "67dc391cda2c9ac9e19960df2260d4d150941c7ae11e76944125f3021438d178",
+  "manifestSha256": "e49ae473c9a2ed797e6afcff34231249ebf1c3e2085f04033478417566f71d2a",
+  "reportSha256": "c46405a990edd3c57b1a8fc684277e6750552355049ad5914f6310b567315084",
+  "nativePairSha256": "30053e4723ff6ec670cb337b9923e1bf13f3c8f5c437f58f628111baa903bc40",
+  "stockRoutes": 13,
+  "actualSettingsSave": {
+    "phase": "normal Settings Save verified",
+    "ms": 72031
+  },
+  "coldOrigin": "ECONNREFUSED",
+  "coldResponses": 1,
+  "guardRestored": true,
+  "workerId": "civ:surface-v1:9011662:-4:5:barracks:guard",
+  "wallMs": 275638,
+  "exteriorReviewPending": false,
+  "visual": {
+    "ok": true,
+    "reason": "all-source-owners-reviewed",
+    "owners": [
+      "-171,262",
+      "-171,263",
+      "-171,264",
+      "-171,265",
+      "-171,266",
+      "-172,262",
+      "-172,263",
+      "-172,264",
+      "-172,265",
+      "-172,266",
+      "-173,262",
+      "-173,263",
+      "-173,264",
+      "-173,265",
+      "-173,266",
+      "-174,262",
+      "-174,263",
+      "-174,264",
+      "-174,265",
+      "-174,266",
+      "-175,265",
+      "-175,266",
+      "sky:-172,265,0",
+      "sky:-174,262,0",
+      "sky:-174,263,0"
+    ],
+    "covered": [
+      "-171,262",
+      "-171,263",
+      "-171,264",
+      "-171,265",
+      "-171,266",
+      "-172,262",
+      "-172,263",
+      "-172,264",
+      "-172,265",
+      "-172,266",
+      "-173,262",
+      "-173,263",
+      "-173,264",
+      "-173,265",
+      "-173,266",
+      "-174,262",
+      "-174,263",
+      "-174,264",
+      "-174,265",
+      "-174,266",
+      "-175,265",
+      "-175,266",
+      "sky:-172,265,0",
+      "sky:-174,262,0",
+      "sky:-174,263,0"
+    ],
+    "uncovered": [],
+    "views": [
+      {
+        "label": "view-1",
+        "seat": [
+          -2754,
+          8,
+          4269
+        ],
+        "target": [
+          -2753.5,
+          16.2,
+          4227
+        ],
+        "reason": "view-ready",
+        "expected": [
+          "-171,264",
+          "-171,265",
+          "-171,266",
+          "-172,264",
+          "-172,265",
+          "-172,266",
+          "-173,264",
+          "-173,265",
+          "-173,266",
+          "-174,264",
+          "-174,265",
+          "-174,266",
+          "-175,265",
+          "-175,266",
+          "sky:-172,265,0"
+        ],
+        "ineligible": [
+          "-171,262",
+          "-171,263",
+          "-172,262",
+          "-172,263",
+          "-173,262",
+          "-173,263",
+          "-174,262",
+          "-174,263",
+          "sky:-174,262,0",
+          "sky:-174,263,0"
+        ],
+        "offscreen": [],
+        "frame": 78
+      },
+      {
+        "label": "view-2",
+        "seat": [
+          -2742,
+          15,
+          4185
+        ],
+        "target": [
+          -2753.5,
+          16.2,
+          4227
+        ],
+        "reason": "view-ready",
+        "expected": [
+          "-171,262",
+          "-171,263",
+          "-172,262",
+          "-172,263",
+          "-173,262",
+          "-173,263",
+          "-174,262",
+          "-174,263",
+          "sky:-174,262,0",
+          "sky:-174,263,0"
+        ],
+        "ineligible": [
+          "-171,264",
+          "-171,265",
+          "-171,266",
+          "-172,264",
+          "-172,265",
+          "-172,266",
+          "-173,264",
+          "-173,265",
+          "-173,266",
+          "-174,264",
+          "-174,265",
+          "-174,266",
+          "-175,265",
+          "-175,266",
+          "sky:-172,265,0"
+        ],
+        "offscreen": [],
+        "frame": 152
+      },
+      {
+        "label": "view-3",
+        "seat": [
+          -2784,
+          19,
+          4197
+        ],
+        "target": [
+          -2753.5,
+          16,
+          4227
+        ],
+        "reason": "view-ready",
+        "expected": [
+          "-172,262",
+          "-172,263",
+          "-172,264",
+          "-173,262",
+          "-173,263",
+          "-173,264",
+          "-174,262",
+          "-174,263",
+          "-174,264",
+          "sky:-174,262,0",
+          "sky:-174,263,0"
+        ],
+        "ineligible": [
+          "-171,262",
+          "-171,263",
+          "-171,264",
+          "-171,265",
+          "-171,266",
+          "-172,265",
+          "-172,266",
+          "-173,265",
+          "-173,266",
+          "-174,265",
+          "-174,266",
+          "-175,265",
+          "-175,266",
+          "sky:-172,265,0"
+        ],
+        "offscreen": [],
+        "frame": 187
+      }
+    ]
+  },
+  "detachedStructuralCells": 0,
+  "localProjection": {
+    "status": "accepted",
+    "entry": {
+      "id": "r3:barracks:enchanted-forest:medium:1",
+      "version": "d91bf9f271baeb37dbbeaf180b3eb59b02f025a0188cc1076e294e7b17665b03",
+      "eligibility": "job-verified",
+      "evidence": {
+        "sourceSeal": "d91bf9f271baeb37dbbeaf180b3eb59b02f025a0188cc1076e294e7b17665b03",
+        "jobReportSha256": "c46405a990edd3c57b1a8fc684277e6750552355049ad5914f6310b567315084",
+        "nativePairSha256": "30053e4723ff6ec670cb337b9923e1bf13f3c8f5c437f58f628111baa903bc40",
+        "manifestSha256": "e49ae473c9a2ed797e6afcff34231249ebf1c3e2085f04033478417566f71d2a",
+        "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/business-defense-587/enchanted-forest-medium-1/job-ready-receipt.json"
+      },
+      "stage": "job-ready",
+      "next": "Await an exact catalog assignment",
+      "placementHold": null,
+      "lane": "dispatchable"
+    },
+    "alteredManifestPinRefused": true,
+    "sharedQueueChanged": false
+  }
+}

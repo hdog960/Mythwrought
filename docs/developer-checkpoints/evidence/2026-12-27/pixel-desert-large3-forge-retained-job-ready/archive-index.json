@@ -1,0 +1,289 @@
+{
+  "schema": "mythwrought-retained-job-evidence-archive.v1",
+  "canonicalId": "r3:blacksmith:desert:large:3",
+  "sourceVersion": "708364ef76df76391f811058cf6996818c4808989b5d96950074441b1e1b4660",
+  "ownerRevision": 1137,
+  "exteriorReviewPending": true,
+  "elapsedSeconds": 267.2,
+  "files": {
+    "source": {
+      "relativePath": "r3-blacksmith-desert-large-3-inactive-source.json",
+      "sha256": "708364ef76df76391f811058cf6996818c4808989b5d96950074441b1e1b4660",
+      "bytes": 130254
+    },
+    "contract": {
+      "relativePath": "r3-blacksmith-desert-large-3-contract.json",
+      "sha256": "847186d9abfd2c53f8fab4b83c49e311eb939b4772a683fdc0cc4ff3fbc8c788",
+      "bytes": 44190
+    },
+    "native": {
+      "relativePath": "desert-large3-town-native-a-1130.json",
+      "sha256": "0341d9a8d79aa88522f33140c70848e2be03c9ebf8d706efbe1e4c0442fe14fb",
+      "bytes": 7084
+    },
+    "pair": {
+      "relativePath": "desert-large3-town-native-a-1130.json.r3-blacksmith-desert-large-3.module.json",
+      "sha256": "8670d68c73bb67be850cbf66a7e027770fd811fd2abb78c02d63388a62ab5da6",
+      "bytes": 1225940
+    },
+    "owner": {
+      "relativePath": "desert-large3-town-native-a-1130-owner-recheck-1137.json",
+      "sha256": "728aac41a84ae5c84c6406c4e65dd552bdb3edee350332b5d8d8e2c242c1e25a",
+      "bytes": 1503
+    },
+    "manifest": {
+      "relativePath": "private-manifest-1132.json",
+      "sha256": "23af2d6a1d46bd11e5c8023f78a1b3451bd897d85d815178081cc3a3a4892ed2",
+      "bytes": 308914
+    },
+    "runner": {
+      "relativePath": "desert-large3-town-retained-resume-runner.mjs",
+      "sha256": "f17524fde3d8a1e39e41d2de2bcf100c015db1d45d42f6781939f2ffe85ebae1",
+      "bytes": 34409
+    },
+    "dispatchPlan": {
+      "relativePath": "desert-large3-town-retained-resume-dispatch-plan-1134.json",
+      "sha256": "7d9d6a490d3099be240e7bef7c2054560719faec0f3ef5710ae685786dce5b7e",
+      "bytes": 536
+    },
+    "dispatchProbe": {
+      "relativePath": "desert-large3-town-retained-resume-dispatch-probe-1134.txt",
+      "sha256": "38c1c108d74f447902a22d65ca22372624aa519f183424d1b9e9ead49df76cfa",
+      "bytes": 9277
+    },
+    "preflight": {
+      "relativePath": "desert-large3-town-retained-resume-preflight-1134.txt",
+      "sha256": "e412b4686a749b9462002c23eb2be2e89ace61e442822c34cd4406cd2a0b05d1",
+      "bytes": 12201
+    },
+    "actualStart": {
+      "relativePath": "desert-large3-town-resume-1135-started-utc.txt",
+      "sha256": "ea2b5f4f162966cf7162d59aee374542be2eca8eb42d647e68d4e0d8dc5a887d",
+      "bytes": 30
+    },
+    "priorStart": {
+      "relativePath": "desert-large3-town-actual-1134-started-utc.txt",
+      "sha256": "f81c20f8a9eac8d6f7dbe843152db5be07f13627514fab730e1921d1f30a689f",
+      "bytes": 30
+    },
+    "priorReport": {
+      "relativePath": "desert-large3-town-actual-1134/report.json",
+      "sha256": "fba5c30fbddf4465e7934144cf472a1f252f0064288ee0badf22dfaa4a37f381",
+      "bytes": 2025658
+    },
+    "priorActorTrace": {
+      "relativePath": "desert-large3-town-actual-1134/actor-trace.json",
+      "sha256": "6dbf5a9afe2f3573d04c1451f5950dcbf3199a0306f24215266d488a0c20fe00",
+      "bytes": 1074069
+    },
+    "priorDefense": {
+      "relativePath": "desert-large3-town-actual-1134/defense-trace.json",
+      "sha256": "9a462bd00e5354c7c800910a8e8702248e804a4b948990bcd0ccf69b9f60cc3c",
+      "bytes": 502362
+    },
+    "priorWitness": {
+      "relativePath": "desert-large3-town-actual-1134/witness.json",
+      "sha256": "f5115113b253d7f2b247f0ff03ae47992f1a5801cfcf59c9f528f7142fb5fa71",
+      "bytes": 1811
+    },
+    "priorGuard": {
+      "relativePath": "desert-large3-town-actual-1134/guarded-walks.json",
+      "sha256": "08850c25a9041bba22ce4f39d527a3fb2781799182715c8eb17cee7a58ac9f2c",
+      "bytes": 248058
+    },
+    "retainedManifest": {
+      "relativePath": "desert-large3-town-retained-custody-1134.json",
+      "sha256": "70ae99ad8d5ff9dcddd577a9addbd5c8a465fc79aa40f7dfd1bb367bac1b3ce4",
+      "bytes": 570510
+    },
+    "resumedLedger": {
+      "relativePath": "desert-large3-town-resume-1135/resumed-ledger-before-any-action.json",
+      "sha256": "899a149d1a794946a0ec1986f55ed961ba0d2a2ea33179a0e6e6e692491f1918",
+      "bytes": 13285
+    },
+    "resumedWorkday": {
+      "relativePath": "desert-large3-town-resume-1135/resumed-workday-before-any-action.json",
+      "sha256": "de42394dec24b3b2d8f8c51f5587d9ce9bf474f478a3434a868a51730aec43bb",
+      "bytes": 322
+    },
+    "report": {
+      "relativePath": "desert-large3-town-resume-1135/report.json",
+      "sha256": "c1c47fcf17526fe6cdcb047c552ada14536cb28f9f89dec483034b33421b58eb",
+      "bytes": 3207228
+    },
+    "witness": {
+      "relativePath": "desert-large3-town-resume-1135/witness.json",
+      "sha256": "f5115113b253d7f2b247f0ff03ae47992f1a5801cfcf59c9f528f7142fb5fa71",
+      "bytes": 1811
+    },
+    "ledger": {
+      "relativePath": "desert-large3-town-resume-1135/ledger.json",
+      "sha256": "50b170d97f68aeaf69af3f68e26b0b64cbc19a1a75be75e5f227f7b7c4dadd27",
+      "bytes": 13781
+    },
+    "workday": {
+      "relativePath": "desert-large3-town-resume-1135/workday.json",
+      "sha256": "2d5e482f3e277148c7ba562a43eecc19ed080ef6249519a86f190d0309fa9077",
+      "bytes": 340
+    },
+    "coldAudit": {
+      "relativePath": "desert-large3-town-resume-1135/cold-audit.json",
+      "sha256": "2cc54219c93524698f2620bab73bfe2be76c77a0c42187567b8724d98925c4ce",
+      "bytes": 928
+    },
+    "front": {
+      "relativePath": "desert-large3-town-resume-1135/front.png",
+      "sha256": "409a785660b148935bc3238861cddd3e395009eeab464b9a580e7c43c0e76d63",
+      "bytes": 441831
+    },
+    "wide0": {
+      "relativePath": "desert-large3-town-resume-1135/balanced-exterior-0.png",
+      "sha256": "2c4098acfeea16f0ae8494a9c02a953bc143b8512236ec89f8a4482714040210",
+      "bytes": 244130
+    },
+    "wide1": {
+      "relativePath": "desert-large3-town-resume-1135/balanced-exterior-1.png",
+      "sha256": "f991c3ce2714e6726264f3a1c05720b109b83d809e1bd2f632299cbc3cfd1288",
+      "bytes": 290244
+    },
+    "anvil": {
+      "relativePath": "desert-large3-town-resume-1135/anvil.png",
+      "sha256": "d30f9e134436120ad875f5cd82deaf295ad98f3227a4f2cf0390e4f2c11a3ee7",
+      "bytes": 286232
+    },
+    "coldAnvil": {
+      "relativePath": "desert-large3-town-resume-1135/cold-anvil.png",
+      "sha256": "fa1b529676bf40e781a764b885a39d604992d898ce8f6bbe862dcc4aca9026d0",
+      "bytes": 282383
+    },
+    "actorTrace": {
+      "relativePath": "desert-large3-town-resume-1135/actor-trace.json",
+      "sha256": "977b4624371ea77b1aaa409ba8b14b3d152281a862491cc879e9040323077d09",
+      "bytes": 1646582
+    },
+    "defenseTrace": {
+      "relativePath": "desert-large3-town-resume-1135/defense-trace.json",
+      "sha256": "0c2b133cd8bd61bfbc795cdfd72e7458ceef99386929ff750aa6717bad88a0a5",
+      "bytes": 767991
+    },
+    "guardedWalks": {
+      "relativePath": "desert-large3-town-resume-1135/guarded-walks.json",
+      "sha256": "c7af48e0142c9fe5a78496677ffa95f7c581fd033530e45608dcdd963c7aadff",
+      "bytes": 496268
+    },
+    "typed": {
+      "relativePath": "desert-large3-town-resume-1135/typed-town-retained-job-verification.json",
+      "sha256": "b041d8c4689064ddc060296019479931ff197cdc21b24e79dac627a35d013b7c",
+      "bytes": 2189
+    },
+    "gate": {
+      "relativePath": "desert-large3-town-resume-1135/qualification-gate-verification.json",
+      "sha256": "2a6be37607c548ff8ba618a78859205366f5bd2db27565cea15cc4e6954baa2f",
+      "bytes": 213
+    },
+    "actualRawFront": {
+      "relativePath": "desert-large3-town-resume-1135/front-0-0.png",
+      "sha256": "409a785660b148935bc3238861cddd3e395009eeab464b9a580e7c43c0e76d63",
+      "bytes": 441831
+    },
+    "mountedRoute": {
+      "relativePath": "desert-large3-town-native-a-1130-mounted-smith.json",
+      "sha256": "1f8391eb41e91c20995297e7bf50382f768425125bf6940d53b3d817f34523b5",
+      "bytes": 3229
+    },
+    "neutralPlan": {
+      "relativePath": "desert-large3-town-native-a-1130-neutral-plan.json",
+      "sha256": "a591cb8bbf6057ad7d48cb9d324a71e606c36782ccbb19ceea0efc27ec58e204",
+      "bytes": 4281
+    },
+    "shortestPath": {
+      "relativePath": "desert-large3-town-native-a-1130-shortest-physical-path.json",
+      "sha256": "6b44dcf204e34e599be136fb17ecf17e8ca326445ef4d88b637c21724da03768",
+      "bytes": 14581
+    },
+    "visualUnion": {
+      "relativePath": "desert-large3-town-resume-1135/strict-visual-union-verified.json",
+      "sha256": "be6806a26b80411ab2317aa816d7aaef3d027beb971f8741a1e116d30226ce9f",
+      "bytes": 1316
+    },
+    "typedRunner": {
+      "relativePath": "verify-desert-large3-town-retained-job.mjs",
+      "sha256": "b0291eef319a9975eeac66e9dda66ef90a8b89798ac85c1fc47b8ed4d897942b",
+      "bytes": 3002
+    },
+    "typedVerifier": {
+      "relativePath": "tools/civilization/reviewed-registered-small-forge-resume-job.mjs",
+      "sha256": "b9a45881defe7bddebef12fbef9c49c94e966242ece124ceeb70d4fa473fe872",
+      "bytes": 9332
+    },
+    "retainedVerifier": {
+      "relativePath": "forge-retained-resume-verifier.mjs",
+      "sha256": "7790738a2a67575dc10b274591a73954905a20b6a2e22c0dab7427256681eb67",
+      "bytes": 2952
+    },
+    "custodyHelper": {
+      "relativePath": "forge-retained-resume-custody.mjs",
+      "sha256": "ec9e39491044a023c940737bb5d464a34d976e2a506cc46ba8f93f0f32790b44",
+      "bytes": 3581
+    },
+    "retainedLedgerVerifier": {
+      "relativePath": "forge-retained-ledger-validation.mjs",
+      "sha256": "c3c7cf992579529060a7cb6dec7382172288d6ea57c59f88f1169da066dd471e",
+      "bytes": 1683
+    },
+    "retreatCorrection": {
+      "relativePath": "forge-service-release-before-hold.mjs",
+      "sha256": "500229907cb7312c847d16d1fe35917274f1531033be2c6905936d30d4fdad58",
+      "bytes": 1055
+    },
+    "timelyPlan": {
+      "relativePath": "forge-town-timely-release-plan.mjs",
+      "sha256": "1c0c0c9ec376657cc2af1347897986b79fd5aa25138adfdb9e15a0e27f58840b",
+      "bytes": 1892
+    },
+    "guardVerifier": {
+      "relativePath": "forge-guarded-stock-walk-batch.mjs",
+      "sha256": "0875e870f33842b33325565ecb1ce55dbc46dd7335bea7cb73f4c5ca0f51b8dc",
+      "bytes": 3017
+    },
+    "gateVerifier": {
+      "relativePath": "verify-forge-retained-qualification-gate.mjs",
+      "sha256": "dc721dcee8667c8876261d66bf6d45814cc56d533c8f617df1aa9ba12e2bc578",
+      "bytes": 1533
+    },
+    "visualVerifier": {
+      "relativePath": "verify-forge-complete-visual-union.mjs",
+      "sha256": "d7c3abd50ad72d8ac15b0f8531c59652c248a5f829570b0ef64558be921f5837",
+      "bytes": 1889
+    },
+    "patch": {
+      "relativePath": "desert-large3-town-intake/desert-large3-town-only.patch",
+      "sha256": "16ab64ae0eddc03b141d11d8bc87f1d2c8d4bd3b1fa54c767f5db16cd7ca1d10",
+      "bytes": 1526
+    },
+    "receipt": {
+      "relativePath": "desert-large3-town-intake/receipt-1137.json",
+      "sha256": "6f9b62049f0a6cb43689a927932cfe49183975d8825952a75f73c5ad3f83382a",
+      "bytes": 15561
+    },
+    "finalHistory": {
+      "relativePath": "desert-large3-town-resume-1135/profile/Default/History",
+      "sha256": "1eb7b36e006cd5b7cb735a5b277634d5713baa429573b246b0c281de66d5d531",
+      "bytes": 212992
+    },
+    "finalSession": {
+      "relativePath": "desert-large3-town-resume-1135/profile/Default/Sessions/Session_13442811944350093",
+      "sha256": "b1c825df8ae0f6d1fa9fd277db963b7f6cbc0f3e4b69330029cf36d2d7a25a28",
+      "bytes": 17759
+    }
+  },
+  "verification": {
+    "workingDirectory": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-desert-large3-town-1131",
+    "commands": [
+      "node verify-desert-large3-town-retained-job.mjs desert-large3-town-resume-1135",
+      "node verify-forge-retained-qualification-gate.mjs desert-large3-town-resume-1135",
+      "node verify-forge-complete-visual-union.mjs desert-large3-town-resume-1135 r3-blacksmith-desert-large-3-inactive-source.json"
+    ]
+  },
+  "note": "Evidence archive self-contained; verifier execution uses exact sealed game runtime in workingDirectory. The full private retained profile is intentionally not copied; its 2069-file custody manifest and exact final History/session bytes are present."
+}
