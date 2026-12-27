@@ -1,0 +1,32 @@
+{
+  "stage": "/workspace/Yard618/stock-snow",
+  "runner": "tests/yard618-installed.mjs",
+  "runnerSha256": "efd663d1bbe811d9a29068eaccc09e3823610ea870e73ecf3c885624051fda5f",
+  "manifestSha256": "3e748656881a848b1b4ae9b6cb86a30a8fb12fbf4b83433f48dc36cedfb824f3",
+  "dynamicDependencies": {
+    "src/civilization/placement-stage.mjs": "aaa90baf5331d57dbaf60796815ae6ff52347ec2d78dde023941caa6e970ecde",
+    "src/civilization/settlement-identity.mjs": "41d9a49aefe827295c6e9bd2dfd66a4bdef86ed8da1da99676180a554ac259b9",
+    "tools/civilization/village-plot-replay.mjs": "0471a5cd2b935c5a15e7565e47dd67af015168af75344fb4ec4d1279ca289fc7",
+    "src/civilization/desert-village-workplaces.mjs": "8f8a5efe6e522abb6c94702079959129b84d1d2e59caeb80d631c99fb8b19977",
+    "src/civilization/ordinary-village-lumberyard.mjs": "02ba170b57afca849a87620615f18ea3e76662f7541df309d932d9d5b69dd442",
+    "src/civilization/ordinary-desert-production.mjs": "9fcc130449d89dc8f52dc2ba3784d065831254d465e7ca1074fd6091d679be2f",
+    "src/age-of-discovery/commerce-settlement.mjs": "4ca6cd9326294951693e0d80abed7fe023ef218bde0c6c0834f156e0a5dddec0",
+    "src/civilization/settlement-materializer.mjs": "6b49da0d3136f5d96a7e1a8049672c29b612cc4fa583a33b1fa0fe28619708f8",
+    "src/voxel.mjs": "d99658d0146fb781adb4ab9d1d7f583a8d742f2aec53d568f2b0b7c3f5be97e2",
+    "src/world-height.mjs": "b8695447c4a642968415acf17c482bd154e885ea0d3e4daac1b355c58eb8ecae",
+    "src/manual-biomes/mountain-v8-isolated-storage.mjs": "faa3c54207803a60d2f2c9fb85199565468fb63b27b392804047cbe83a7d5fe0",
+    "tests/helpers/civ-reviewed-offline-stage.mjs": "cdd34f5a694e95d9f001008e9f137b24f9c8f394094efc1f1dd8dc433a84d6bd",
+    "tests/helpers/civ-prestige-cold-custody-observed.mjs": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "tests/helpers/aetherwilds-stock-walk.mjs": "294840f67e0583eef28841285b86124d9cb9f9d057a707312093ab40c3e7dfec",
+    "tests/helpers/civ-prestige-visual-handoff.mjs": "cdfd3d7de6cac56efa145c8851e86f613df3ddd19956fd5535aea09c7bb1b52c",
+    "grants.json": "167c5a628e4ed7ca8d8054084e70fe9eae171fa63df667acf027d717948ce1b3",
+    "stage.json": "b5e22fb06c37dff67a4e6a2cc18e033c7ed89ba4511858a513220856f8af121d",
+    "src/civilization/service-placement.mjs": "09a5c342d0e9e4d1a65a1c3ada943ba0865837588dc5e3abf0310b00b08d3440",
+    "src/civilization/placement-save-repair.mjs": "170bbca28b1c972a51333674f2b6ca2e3e9ef489ba3e80c09b6a76119380ee16",
+    "src/age-of-integration/gameplay-transactions.mjs": "448f308895ede6b672b031b5445ffbe8869cf916f6bee1aa68d5133639fa30e2",
+    "src/persistence.mjs": "2c967bab8d2e86b5874d6077c0bc88755b5046baef0709377d443628a5d5578e"
+  },
+  "modules": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules",
+  "chromium": "/usr/bin/chromium",
+  "playwright": "1.62.1"
+}

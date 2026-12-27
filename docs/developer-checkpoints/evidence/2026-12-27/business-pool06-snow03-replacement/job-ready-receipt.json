@@ -1,0 +1,338 @@
+{
+  "schema": "mythwrought.dot-verified-job-ready.v1",
+  "canonical": "0152ac06de78999c377b9f9a6475b3424453b458",
+  "queue": 1189,
+  "candidateOnly": true,
+  "admitted": false,
+  "review": "Root accepted one-site functional role; broad exterior and second ordinary site held",
+  "settlement": "Winterbrook",
+  "classification": "village",
+  "canonicalId": "r3:lumberyard:snow:small:3",
+  "sourceVersion": "514fada794af06442357b331e93f393ee57eee6f52295e6a229cba77a53d7616",
+  "placementContractSha256": "e033f4cb6dd334f187a53c4374700d4942ef9262afbbfb047b3f9c6003416cdc",
+  "site": "civ:surface-v1:167826651:-10:-12",
+  "seed": 167826651,
+  "origin": [
+    -7327,
+    9,
+    -8868
+  ],
+  "placementSha256": "965ff4ec59086adb5aa113743e1e0187ba28a411eed92a3ee253f5943d184c1c",
+  "pavingSha256": "42eb3b2b3a770ce4a299ce971a536fc154fbf6f0a24df4e262d2cf28fe7664ed",
+  "originalArchiveSha256": "09591c14328873bd5ee0b75b27679465151d9eff33972a9019423488b3c545ee",
+  "rootPins": {
+    "reservation": "ad834f248e4c9ae06909e9f3f159987b14c29f137391225a55cd660c3f13fcf4",
+    "self": "ebab52df3554340d2aa97f2070275888938e5dc0b4f6dd138bd5c2c7b5038ac4"
+  },
+  "expandedGeometrySha256": "1e6c0509f27ae79b66dc2b3e658f3ec4684cc929bb878d008cf666199c7b0860",
+  "expandedAccessColumns": 75,
+  "ownerRoad": [
+    [
+      -7315,
+      9,
+      -8830
+    ],
+    [
+      -7316,
+      9,
+      -8830
+    ],
+    [
+      -7317,
+      9,
+      -8830
+    ],
+    [
+      -7314,
+      10,
+      -8830
+    ],
+    [
+      -7318,
+      10,
+      -8830
+    ]
+  ],
+  "signedPavers": [
+    [
+      -7315,
+      9,
+      -8830
+    ],
+    [
+      -7316,
+      9,
+      -8830
+    ],
+    [
+      -7317,
+      9,
+      -8830
+    ]
+  ],
+  "walkedStops": 45,
+  "worker": "civ:surface-v1:167826651:-10:-12:snow-lumberyard-small-3:lumber-worker",
+  "role": "lumber-worker",
+  "fixtures": [
+    {
+      "at": [
+        6,
+        2,
+        18
+      ],
+      "block": 4,
+      "point": [
+        -7321,
+        11,
+        -8850
+      ]
+    },
+    {
+      "at": [
+        24,
+        2,
+        8
+      ],
+      "numericId": 170,
+      "orientation": 0,
+      "point": [
+        -7303,
+        11,
+        -8860
+      ]
+    }
+  ],
+  "duties": {
+    "travel": [
+      "carry-timber-to-freight",
+      "return-to-log-racks"
+    ],
+    "rest": [
+      "load-freight-stock",
+      "sort-log-racks"
+    ]
+  },
+  "workerStops": 27,
+  "stockPolicyRevision": "adventure:ad6:snow-lumberyard-small-3-workday-v1",
+  "item": "Splitwood Slat",
+  "commerce": {
+    "itemId": "artifice:material:splitwood-slat",
+    "paid": [
+      {
+        "side": "buy",
+        "totalUnits": 120,
+        "quoteId": "49a0464e-29ae-4713-bc22-50cbb3fabc1a"
+      },
+      {
+        "side": "sell",
+        "totalUnits": 80,
+        "quoteId": "1f8bfaa1-4f8b-48b3-a227-24f0337784c0"
+      },
+      {
+        "side": "buy",
+        "totalUnits": 120,
+        "quoteId": "28ff9876-499d-4d2e-b481-79dd24112107"
+      }
+    ],
+    "lots": [
+      {
+        "cycle": 1,
+        "quantity": 1
+      },
+      {
+        "cycle": 8,
+        "quantity": 7
+      }
+    ],
+    "delivered": 8,
+    "refill": {
+      "wallet": 960,
+      "funds": 1040,
+      "stock": 8,
+      "revision": 4,
+      "lastSupplyCycle": 8
+    },
+    "account": {
+      "wallet": 840,
+      "funds": 1160,
+      "stock": 7,
+      "revision": 5,
+      "lastSupplyCycle": 8
+    },
+    "player": 1,
+    "savedCycles": 8,
+    "restoredCycles": 8
+  },
+  "health": [
+    {
+      "phase": "warm",
+      "initial": 100,
+      "min": 100,
+      "samples": 7768,
+      "last": 100
+    },
+    {
+      "phase": "cold",
+      "initial": 100,
+      "min": 100,
+      "samples": 80,
+      "last": 100
+    }
+  ],
+  "qualification": [
+    {
+      "phase": "warm",
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:167826651:-10:-12",
+      "seed": 167826651,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "965ff4ec59086adb5aa113743e1e0187ba28a411eed92a3ee253f5943d184c1c",
+      "pavedStageSha256": "42eb3b2b3a770ce4a299ce971a536fc154fbf6f0a24df4e262d2cf28fe7664ed"
+    },
+    {
+      "phase": "cold",
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:167826651:-10:-12",
+      "seed": 167826651,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "965ff4ec59086adb5aa113743e1e0187ba28a411eed92a3ee253f5943d184c1c",
+      "pavedStageSha256": "42eb3b2b3a770ce4a299ce971a536fc154fbf6f0a24df4e262d2cf28fe7664ed"
+    }
+  ],
+  "settingsSave": "World edits verified and saved",
+  "originStopped": "ECONNREFUSED",
+  "cold": {
+    "restoredWorker": "civ:surface-v1:167826651:-10:-12:snow-lumberyard-small-3:lumber-worker",
+    "exactWorkday": true,
+    "exactLedger": true,
+    "fromServiceWorker": true,
+    "imageSha256": "6a08127609644fc5424f2b339f01f3e75ce3d8f2b17cda8ce5153a51d57a1965",
+    "frontFrames": 4,
+    "frontRegions": [
+      "-457,-553",
+      "-458,-553",
+      "sky:-457,-553,0",
+      "sky:-458,-553,0"
+    ]
+  },
+  "buildChanges": [
+    "./assets/civilization/ordinary-desert-production/catalog-pins.mjs",
+    "./assets/civilization/ordinary-desert-production/services/514fada794af06442357b331e93f393ee57eee6f52295e6a229cba77a53d7616.json.gz",
+    "./assets/civilization/ordinary-desert-production/catalog.json.gz",
+    "./assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+    "./sw-m5.js"
+  ],
+  "artifacts": {
+    "pair": "c130c9504f5d7e73969ddd96bf5dee083d2beabd4e31dcd23e833c9bb7695631",
+    "native": "e2e2723a339a60bef0c9cab4ca19417fd70da619ffe113a3d870e9c22d9596b9",
+    "manifest": "3e748656881a848b1b4ae9b6cb86a30a8fb12fbf4b83433f48dc36cedfb824f3",
+    "source": "514fada794af06442357b331e93f393ee57eee6f52295e6a229cba77a53d7616",
+    "runner": "efd663d1bbe811d9a29068eaccc09e3823610ea870e73ecf3c885624051fda5f",
+    "decision": "9cb60210ce499a3efa19432d17d400c3b04c03c8c02f4c1544e8bc04d8540e8f",
+    "service": "d8b230aca8a67c46929a2f81074233cc3dbff48f4a751444946cd6bc36e42d81",
+    "coldAudit": "c410d564d87e4dc0a01077352cfa7d10b5c33d553f3f31b4fbcbe9e723258a61",
+    "coldFront": "1be2a7abc097f0c3cc4e4c200729124b493c54f7bf1a82d4dd869d2de88487c5",
+    "coldLedger": "1684fb20fba83cd5d00ce0beb04761a4302fb76a0aab6834b7c9ec2f83ff747d",
+    "coldWorkday": "96634edd396b783fe4babb71bde79c95fdccd294ee8bc84d8f6569b92c4d6c53",
+    "coldWorker": "0c7d8591ab79ca31744ba659f352db38bd06f747c813ce9b1cd166d8d1a512ce",
+    "front": "0c71bf510537c65cafe5555a34baa8fc2c616eca33af4f9ed1e69a5feb47e175",
+    "lastQuote": "469cc152ecba9f0695cc0d6f44f393931bf2dc9b220d623c05721d96240c571b",
+    "lastTrade": "ea099194d6953b687670a69c43c11ac536855782323aee4cfea35a44253c7359",
+    "ledger": "1684fb20fba83cd5d00ce0beb04761a4302fb76a0aab6834b7c9ec2f83ff747d",
+    "quote": "4848d8201ce47676097219ad5f85412da9cdc005dbb0d0724747430c9f29e515",
+    "refill": "44cf8dac1566b9998ac9c35cabcd4597615562c0223d9a62447d9ff3d72d481c",
+    "report": "ffd9625393380de0e83b7d4032fab4bc774ccb9e9bb89d348372f648bbbc0d26",
+    "sellQuote": "98266ce2fade7c2bcf47079261744845d5eb30956aaf96414ced29314a090dd5",
+    "settingsSave": "c28dfddd7da63ad920e5a6f69028fcf99977202e306b13aaa9f2c7c3365d7f97",
+    "trade": "49fba1044eb7dfc61e5c56a10a4283391921364d3a6885fecbc2d8478d3a86ab",
+    "witness": "94ec993111b8bc9651db9a97c2ae1901f0a925fcce5c41ff3241ba6736678118",
+    "workday": "96634edd396b783fe4babb71bde79c95fdccd294ee8bc84d8f6569b92c4d6c53",
+    "worker": "f51d5606da1371649173cbe8d6e12efc3be5ef876d36751360243d8a8f1679b0"
+  },
+  "reportSha256": "ffd9625393380de0e83b7d4032fab4bc774ccb9e9bb89d348372f648bbbc0d26",
+  "manifestSha256": "3e748656881a848b1b4ae9b6cb86a30a8fb12fbf4b83433f48dc36cedfb824f3",
+  "pairSha256": "c130c9504f5d7e73969ddd96bf5dee083d2beabd4e31dcd23e833c9bb7695631",
+  "nativeSha256": "e2e2723a339a60bef0c9cab4ca19417fd70da619ffe113a3d870e9c22d9596b9",
+  "durationSeconds": 433.317,
+  "id": "r3:lumberyard:snow:small:3",
+  "version": "514fada794af06442357b331e93f393ee57eee6f52295e6a229cba77a53d7616",
+  "workerFree": false,
+  "verifiedFunctional": true,
+  "verifiedOnPrivateMergedReceiver": true,
+  "ordinarySitesVerified": 1,
+  "secondSiteRequired": true,
+  "catalogSitesRequired": 2,
+  "exteriorReviewPending": true,
+  "scope": {
+    "site": "civ:surface-v1:167826651:-10:-12",
+    "seed": 167826651,
+    "generator": "mythwrought-world-ascension-v120",
+    "classification": "village",
+    "biome": "snow",
+    "origin": [
+      -7327,
+      9,
+      -8868
+    ],
+    "turns": 0,
+    "placementAuthority": "ordinary",
+    "servicePath": "ordinary",
+    "placementSha256": "965ff4ec59086adb5aa113743e1e0187ba28a411eed92a3ee253f5943d184c1c",
+    "pavingSha256": "42eb3b2b3a770ce4a299ce971a536fc154fbf6f0a24df4e262d2cf28fe7664ed",
+    "runtimeDependenciesSha256": "3e748656881a848b1b4ae9b6cb86a30a8fb12fbf4b83433f48dc36cedfb824f3"
+  },
+  "nativePairSha256": "c130c9504f5d7e73969ddd96bf5dee083d2beabd4e31dcd23e833c9bb7695631",
+  "nativeReportSha256": "e2e2723a339a60bef0c9cab4ca19417fd70da619ffe113a3d870e9c22d9596b9",
+  "independentPixelCredit": false,
+  "independentGizmoCredit": false,
+  "rootDirectRoleVisualReview": true,
+  "coldEntireGeometryBankVerified": true,
+  "currentOwnerRevision": 1194,
+  "artifactFiles": {
+    "actual-job-report.json": "ffd9625393380de0e83b7d4032fab4bc774ccb9e9bb89d348372f648bbbc0d26",
+    "actual-runner.mjs": "efd663d1bbe811d9a29068eaccc09e3823610ea870e73ecf3c885624051fda5f",
+    "cold-audit.json": "c410d564d87e4dc0a01077352cfa7d10b5c33d553f3f31b4fbcbe9e723258a61",
+    "cold-front.png": "1be2a7abc097f0c3cc4e4c200729124b493c54f7bf1a82d4dd869d2de88487c5",
+    "cold-ledger.json": "1684fb20fba83cd5d00ce0beb04761a4302fb76a0aab6834b7c9ec2f83ff747d",
+    "cold-workday.json": "96634edd396b783fe4babb71bde79c95fdccd294ee8bc84d8f6569b92c4d6c53",
+    "cold-worker.png": "0c7d8591ab79ca31744ba659f352db38bd06f747c813ce9b1cd166d8d1a512ce",
+    "current-owner-role-review.json": "1ec263a8dbe3a44dbdfe05c67440c6b4d4b69a0f533d32e430b4c766f884ec61",
+    "dispatch-plan.json": "9d26954c31369ffd8b3005de05b49019f46dff77b0d03559c63c3dbb4f4b3597",
+    "dispatch-probe.json": "b47facea71d78445539475f6567f8bcf3a2abd2f9a1a2b667b065655cbd0c117",
+    "front.png": "0c71bf510537c65cafe5555a34baa8fc2c616eca33af4f9ed1e69a5feb47e175",
+    "grants.json": "167c5a628e4ed7ca8d8054084e70fe9eae171fa63df667acf027d717948ce1b3",
+    "last-quote.png": "469cc152ecba9f0695cc0d6f44f393931bf2dc9b220d623c05721d96240c571b",
+    "last-trade.png": "ea099194d6953b687670a69c43c11ac536855782323aee4cfea35a44253c7359",
+    "ledger.json": "1684fb20fba83cd5d00ce0beb04761a4302fb76a0aab6834b7c9ec2f83ff747d",
+    "native-pair.json": "c130c9504f5d7e73969ddd96bf5dee083d2beabd4e31dcd23e833c9bb7695631",
+    "native-report.json": "e2e2723a339a60bef0c9cab4ca19417fd70da619ffe113a3d870e9c22d9596b9",
+    "native-reservation-original.json": "051e60bd15a0d21fcfb8833a7fe96242937bb1d4e03dba3999e46ea624ac49fc",
+    "native-worker-route.json": "a0c28621178204c1ba686f54ef5909ee5b19763ac3ba3b82819f25b589de2867",
+    "original-historical-lane03-receipt.json": "33d135950218ace1f74d636c591922e554cf1aabd8b61650c0f1deb616a6dadb",
+    "original-SHA256SUMS": "c7a40234447bc20c71f9aeff092019a4bb45661d1ca026f1e2df9e33a89f597d",
+    "original-source.json": "514fada794af06442357b331e93f393ee57eee6f52295e6a229cba77a53d7616",
+    "private-approvals.json.gz": "f8cdd8fd032bf391f5d69e0e78f4db3022de858dfe0f40c0316f7a8b6beca911",
+    "private-catalog-pins.mjs": "d4af085ca9128e67057eef3d1634684e9f392c5cc4485cdf4f00f150f72b7b6a",
+    "private-catalog.json.gz": "d2ac0dff64154e7196b93158919124993a6a904f5e707c120c16680905c37716",
+    "private-decision.json": "9cb60210ce499a3efa19432d17d400c3b04c03c8c02f4c1544e8bc04d8540e8f",
+    "private-manifest.json": "3e748656881a848b1b4ae9b6cb86a30a8fb12fbf4b83433f48dc36cedfb824f3",
+    "private-service.json.gz": "d8b230aca8a67c46929a2f81074233cc3dbff48f4a751444946cd6bc36e42d81",
+    "private-sw-m5.js": "387796507b7ec388ca615a79ce349245692d67a419a609fc51a839f7008dd125",
+    "quote.png": "4848d8201ce47676097219ad5f85412da9cdc005dbb0d0724747430c9f29e515",
+    "refill.png": "44cf8dac1566b9998ac9c35cabcd4597615562c0223d9a62447d9ff3d72d481c",
+    "root-reservation-1189.json": "ad834f248e4c9ae06909e9f3f159987b14c29f137391225a55cd660c3f13fcf4",
+    "root-self-proof-1189.json": "ebab52df3554340d2aa97f2070275888938e5dc0b4f6dd138bd5c2c7b5038ac4",
+    "run.log": "06a46e47c8673b322a58b51fb13f14816359d1b6a35027d157b98d116e91bb95",
+    "sell-quote.png": "98266ce2fade7c2bcf47079261744845d5eb30956aaf96414ced29314a090dd5",
+    "settings-save.png": "c28dfddd7da63ad920e5a6f69028fcf99977202e306b13aaa9f2c7c3365d7f97",
+    "stage.json": "b5e22fb06c37dff67a4e6a2cc18e033c7ed89ba4511858a513220856f8af121d",
+    "trade.png": "49fba1044eb7dfc61e5c56a10a4283391921364d3a6885fecbc2d8478d3a86ab",
+    "trusted-current-verifier.mjs": "3828af78b0b58bcb99eead7955abfbb2f65b31ca5b0387a74b092b54cb534aef",
+    "witness.json": "94ec993111b8bc9651db9a97c2ae1901f0a925fcce5c41ff3241ba6736678118",
+    "workday.json": "96634edd396b783fe4babb71bde79c95fdccd294ee8bc84d8f6569b92c4d6c53",
+    "worker.png": "f51d5606da1371649173cbe8d6e12efc3be5ef876d36751360243d8a8f1679b0"
+  },
+  "rootReviewedUTC": "2026-12-27T08:27:38.553Z"
+}
