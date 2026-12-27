@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261227-civ-fernmantle-frostrein-ready';
-const ASSET_RELEASE='20261227-civ-fernmantle-frostrein-ready';
+const CACHE_NAME=CACHE_PREFIX+'20261227-civ-embassy-pack3-ready';
+const ASSET_RELEASE='20261227-civ-embassy-pack3-ready';
 const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/services/aa81e45880e72e63604c5ea4796b1dea2e3287365f7aa7a8dc6781543c3c0cda.json.gz",
   "./assets/civilization/ordinary-desert-production/services/355e158b945d7bec2d89d213999f3ad3f98d0b8726d123525fb352f7cf30de98.json.gz",

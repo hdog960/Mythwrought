@@ -545,8 +545,15 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
     const doc={format:PACK3_RUNTIME_FORMAT,seed:world.seed,worldId,
       entries:entries().map(e=>({at:e.at,asset:e.asset,orientation:e.yaw,...(e.authoredRoof&&{authoredRoof:true}),
         ...(e.cleared!==undefined&&{cleared:e.cleared})}))};
-    const raw=JSON.stringify(doc);
-    if(raw.length>400000)throw new RangeError('Pack 3 overlay exceeds storage limit');
+    let raw=JSON.stringify(doc);
+    if(raw.length>400000){
+      // Preserve every fitting v1 image byte-for-byte. normalize() already reads
+      // an omitted orientation as north. Never omit the authored or clearance flags.
+      for(const row of doc.entries)
+        if(row.authoredRoof===true&&row.orientation===0)delete row.orientation;
+      raw=JSON.stringify(doc);
+      if(raw.length>400000)throw new RangeError('Pack 3 overlay exceeds storage limit');
+    }
     return raw; // This is NOT the game's schema-1 save.
   }
   function restore(raw){

@@ -1,0 +1,746 @@
+{
+  "schema": "mythwrought.business03-embassy-current-review.v1",
+  "canonicalCommit": "82a95fc68c9965515f91c762b20ff9440f9d42fc",
+  "queueRevision": 1130,
+  "archiveSha256": "f708700a222567194436bcba4d9e7351b9ee1a3e36392283919ab5f32327f2f7",
+  "archivePinsVerified": 104,
+  "publicationAuthority": false,
+  "admitted": false,
+  "rows": [
+    {
+      "id": "r4:embassy:desert:small:01",
+      "version": "d5d71cd228e536c78bb60dbebf7af707d6fa2d4db2266dbcc91fdf5a3a345bca",
+      "title": "Ambergrove Desert Small Embassy01",
+      "receipt": {
+        "schema": "mythwrought.ledger-clerk-job-ready.v1",
+        "id": "r4:embassy:desert:small:01",
+        "version": "d5d71cd228e536c78bb60dbebf7af707d6fa2d4db2266dbcc91fdf5a3a345bca",
+        "ordinarySitesVerified": 1,
+        "admitted": false,
+        "verifiedFunctional": true,
+        "cataloged": false,
+        "role": "clerk",
+        "workerId": "civ:surface-v1:167826651:28:25:embassy:clerk",
+        "service": "Register an embassy visit",
+        "scope": {
+          "site": "civ:surface-v1:167826651:28:25",
+          "seed": 167826651,
+          "generator": "mythwrought-world-ascension-v120"
+        },
+        "settlement": {
+          "id": "civ:surface-v1:167826651:28:25",
+          "biome": "desert",
+          "classification": "village",
+          "name": "Ambergrove"
+        },
+        "origin": [
+          22068,
+          9,
+          19298
+        ],
+        "turns": 0,
+        "routeStops": 72,
+        "fixtures": [
+          {
+            "at": [
+              22100,
+              11,
+              19305
+            ],
+            "numericId": 159,
+            "orientation": 2,
+            "pack2": false
+          },
+          {
+            "at": [
+              22114,
+              11,
+              19305
+            ],
+            "numericId": 159,
+            "orientation": 2,
+            "pack2": false
+          },
+          {
+            "at": [
+              22073,
+              11,
+              19333
+            ],
+            "numericId": 159,
+            "orientation": 3,
+            "pack2": false
+          },
+          {
+            "at": [
+              22149,
+              11,
+              19347
+            ],
+            "numericId": 159,
+            "orientation": 1,
+            "pack2": false
+          },
+          {
+            "at": [
+              22074,
+              11,
+              19373
+            ],
+            "numericId": 159,
+            "orientation": 3,
+            "pack2": false
+          },
+          {
+            "at": [
+              22148,
+              11,
+              19389
+            ],
+            "numericId": 159,
+            "orientation": 1,
+            "pack2": false
+          },
+          {
+            "at": [
+              22107,
+              10,
+              19314
+            ],
+            "numericId": 61,
+            "orientation": 0,
+            "pack2": true
+          },
+          {
+            "at": [
+              22086,
+              10,
+              19334
+            ],
+            "numericId": 61,
+            "orientation": 0,
+            "pack2": true
+          },
+          {
+            "at": [
+              22132,
+              10,
+              19348
+            ],
+            "numericId": 61,
+            "orientation": 0,
+            "pack2": true
+          },
+          {
+            "at": [
+              22087,
+              10,
+              19374
+            ],
+            "numericId": 61,
+            "orientation": 0,
+            "pack2": true
+          },
+          {
+            "at": [
+              22131,
+              10,
+              19390
+            ],
+            "numericId": 61,
+            "orientation": 0,
+            "pack2": true
+          }
+        ],
+        "settingsSave": "World edits verified and saved",
+        "originClosed": "ECONNREFUSED",
+        "reportSha256": "c06eb9b019491244975d29d3d5df7d5bcd68e24ffee543cb37d6b76de58bee78",
+        "nativePairSha256": "ba385cd39728124a0b17391bcb34072d0dfc91401ebfc929372532f4f01705a0",
+        "nativeReportSha256": "9ae34bdeca133b33610bf875d21ae97860210ab6443a18a1ca5271058ad7957e",
+        "manifestSha256": "fd2eab12d25bd5100cda04c06d6839ca8e5f82487c580f2087ffd528daa575f4",
+        "runnerSha256": "eb6983965e433ac5355208b0e831adca65ca340aa43427148e6da5200bca5338",
+        "placementContractSha256": "cb70b59f4c1e6c8f95cbaf4347bee135be9b975659e078155d0733145cab41a7",
+        "placementSha256": "3f1b64bead95dd9b368d3fa18e18ca29c7c62a289e349669cbdb95f3f0e084f8",
+        "pavingSha256": "2917e412fe94b8096e81d2b3c88e9b87caef4ccbe0c34d70359bb7f940fd2469",
+        "ledgerSha256": "e5331726096677b528209ca32c897a74488db55acf0f59cbb46e31029e7456e0",
+        "workdaySha256": "1af0220d7d75ac4100211659ee128e42915458c4cf069f508d1877da95b37b1a",
+        "coldAuditSha256": "b0e5b0f11460a36582f1955ebd8b40b6a864062cd2338338e4c01649e25e0db9",
+        "screenshots": {
+          "front": "d3d289a7f33b815ef1afc52142f056768830cff77948cea1944a4689be8b6a8a",
+          "interior": "4043fb6779c3ed73a284749360e1df947c7dbbe00185c91ee09d51940cde74b1",
+          "journal": "f8b30708cf2f1e7bc5845761eac514a61be4fd8c9a49a1cb4e0aa0051ecd68a7",
+          "settings-save": "1f18fcc372049e7401575a55aa168583c154bcec5dfabec07a1f7fd08816c4a3",
+          "cold-front": "6abd73d673feb1569389f437c2f8391fe9a9a0f97bad725532ef2d23105fc7bd",
+          "cold-clerk": "7a20dac71931cb655d823e6fe9070f5399dcdb66a3fc1cc71ba596017f0a391c"
+        }
+      },
+      "originalStockReceipt": {
+        "path": "D:/MW-Lane03-review-DOT/Lane03-Embassies-19c7ffd3/proofs/d2/job-ready-receipt.json",
+        "sha256": "356b191068314969c4846f23e86c183e9c630303350fda004ba92210f0295e50",
+        "bytes": 3979
+      },
+      "historical": {
+        "installedBase": "e68ec7bf056f4e29539b0c373809a2ee4e153714",
+        "privateManifest": "fd2eab12d25bd5100cda04c06d6839ca8e5f82487c580f2087ffd528daa575f4",
+        "actualPrivateRelease": "20261224-v1562617",
+        "stockReverifiedAgainstOriginalRoleClosure": true,
+        "nativeTotalMs": 86736,
+        "lotChoiceMs": 48717,
+        "installedFinalColdMs": 1055254,
+        "originalPromptTime": null
+      },
+      "current": {
+        "canonicalCommit": "82a95fc68c9965515f91c762b20ff9440f9d42fc",
+        "owner": {
+          "name": "d2",
+          "state": "pending-root-reservation",
+          "check": {
+            "queueRevision": 1130,
+            "snapshotSha256": "c9eb31a9ea0c584d2a3ac7b7fb6fc3e024ab2015c701f750ed7eac5b694967ee",
+            "archiveSha256": "a38bdcf02557c00e33326349da53860a3c7f5df71f9cd7a75fffa8436cb6f128",
+            "geometrySha256": "de95b5a6adbe984d3e49b9dad4720cb8d1eabcadba853a81ce35b84ff4e34db7",
+            "state": "pending-root-reservation",
+            "advanced": false,
+            "conflicts": [],
+            "unresolved": [],
+            "existing": [],
+            "hints": [],
+            "grantsPlacementAuthority": false
+          },
+          "geometry": {
+            "owner": "r4:embassy:desert:small:01",
+            "version": "d5d71cd228e536c78bb60dbebf7af707d6fa2d4db2266dbcc91fdf5a3a345bca",
+            "seed": 167826651,
+            "site": "civ:surface-v1:167826651:28:25",
+            "origin": [
+              22068,
+              9,
+              19298
+            ],
+            "turns": 0,
+            "dimensions": [
+              87,
+              21,
+              109
+            ],
+            "road": [
+              [
+                22106,
+                8,
+                19296
+              ],
+              [
+                22105,
+                8,
+                19296
+              ],
+              [
+                22104,
+                8,
+                19296
+              ]
+            ],
+            "placementSha256": "3f1b64bead95dd9b368d3fa18e18ca29c7c62a289e349669cbdb95f3f0e084f8",
+            "pavingSha256": "2917e412fe94b8096e81d2b3c88e9b87caef4ccbe0c34d70359bb7f940fd2469"
+          }
+        },
+        "actualRetainedNativeRouteFixtureRecoveryTests": "6/6",
+        "historicalRoleReplay": false,
+        "sourceVersionUnchanged": true,
+        "reservationRequired": true,
+        "grantsPlacementAuthority": false
+      },
+      "siblings": [
+        {
+          "path": "D:/MW-Lane03-review-DOT/Lane03-Embassies-19c7ffd3/proofs/d2/actual-installed-runner.mjs",
+          "sha256": "eb6983965e433ac5355208b0e831adca65ca340aa43427148e6da5200bca5338",
+          "bytes": 31436
+        },
+        {
+          "path": "D:/MW-Lane03-review-DOT/Lane03-Embassies-19c7ffd3/proofs/d2/actual-job-report.json",
+          "sha256": "c06eb9b019491244975d29d3d5df7d5bcd68e24ffee543cb37d6b76de58bee78",
+          "bytes": 51954
+        },
+        {
+          "path": "D:/MW-Lane03-review-DOT/Lane03-Embassies-19c7ffd3/proofs/d2/args",
+          "sha256": "e78265e9ec74d4c104285fb5ee2b05138aa1a78779248c74cfd41ad6e30c208f",
+          "bytes": 194
+        },
+        {
+          "path": "D:/MW-Lane03-review-DOT/Lane03-Embassies-19c7ffd3/proofs/d2/browser.log",
+          "sha256": "64efcbddc81da41b526bacbc1d34db969c85fbc4c699ac2d6e5f71da38398d21",
+          "bytes": 2384
+        },
+        {
+          "path": "D:/MW-Lane03-review-DOT/Lane03-Embassies-19c7ffd3/proofs/d2/cold-audit.json",
+          "sha256": "b0e5b0f11460a36582f1955ebd8b40b6a864062cd2338338e4c01649e25e0db9",
+          "bytes": 1339
+        },
+        {
+          "path": "D:/MW-Lane03-review-DOT/Lane03-Embassies-19c7ffd3/proofs/d2/cold-clerk.png",
+          "sha256": "7a20dac71931cb655d823e6fe9070f5399dcdb66a3fc1cc71ba596017f0a391c",
+          "bytes": 168117
+        },
+        {
+          "path": "D:/MW-Lane03-review-DOT/Lane03-Embassies-19c7ffd3/proofs/d2/cold-front.png",
+          "sha256": "6abd73d673feb1569389f437c2f8391fe9a9a0f97bad725532ef2d23105fc7bd",
+          "bytes": 199182
+        },
+        {
+          "path": "D:/MW-Lane03-review-DOT/Lane03-Embassies-19c7ffd3/proofs/d2/front.png",
+          "sha256": "d3d289a7f33b815ef1afc52142f056768830cff77948cea1944a4689be8b6a8a",
+          "bytes": 169309
+        },
+        {
+          "path": "D:/MW-Lane03-review-DOT/Lane03-Embassies-19c7ffd3/proofs/d2/interior.png",
+          "sha256": "4043fb6779c3ed73a284749360e1df947c7dbbe00185c91ee09d51940cde74b1",
+          "bytes": 168796
+        },
+        {
+          "path": "D:/MW-Lane03-review-DOT/Lane03-Embassies-19c7ffd3/proofs/d2/job-ready-receipt.json",
+          "sha256": "356b191068314969c4846f23e86c183e9c630303350fda004ba92210f0295e50",
+          "bytes": 3979
+        },
+        {
+          "path": "D:/MW-Lane03-review-DOT/Lane03-Embassies-19c7ffd3/proofs/d2/journal.png",
+          "sha256": "f8b30708cf2f1e7bc5845761eac514a61be4fd8c9a49a1cb4e0aa0051ecd68a7",
+          "bytes": 74136
+        },
+        {
+          "path": "D:/MW-Lane03-review-DOT/Lane03-Embassies-19c7ffd3/proofs/d2/ledger.json",
+          "sha256": "e5331726096677b528209ca32c897a74488db55acf0f59cbb46e31029e7456e0",
+          "bytes": 2999
+        },
+        {
+          "path": "D:/MW-Lane03-review-DOT/Lane03-Embassies-19c7ffd3/proofs/d2/log",
+          "sha256": "b67664484f23d27059347d8e94e50daf39967da1ff5a01728f274fc2c671cbdd",
+          "bytes": 6836
+        },
+        {
+          "path": "D:/MW-Lane03-review-DOT/Lane03-Embassies-19c7ffd3/proofs/d2/native-pair.json",
+          "sha256": "ba385cd39728124a0b17391bcb34072d0dfc91401ebfc929372532f4f01705a0",
+          "bytes": 4120180
+        },
+        {
+          "path": "D:/MW-Lane03-review-DOT/Lane03-Embassies-19c7ffd3/proofs/d2/native-report.json",
+          "sha256": "9ae34bdeca133b33610bf875d21ae97860210ab6443a18a1ca5271058ad7957e",
+          "bytes": 19070
+        },
+        {
+          "path": "D:/MW-Lane03-review-DOT/Lane03-Embassies-19c7ffd3/proofs/d2/original.json",
+          "sha256": "d5d71cd228e536c78bb60dbebf7af707d6fa2d4db2266dbcc91fdf5a3a345bca",
+          "bytes": 1378662
+        },
+        {
+          "path": "D:/MW-Lane03-review-DOT/Lane03-Embassies-19c7ffd3/proofs/d2/preflight.log",
+          "sha256": "b10e765bb4142150f7fa8bd081b1fb345f437dce7a8db9fdb293b5c22c14b53f",
+          "bytes": 532
+        },
+        {
+          "path": "D:/MW-Lane03-review-DOT/Lane03-Embassies-19c7ffd3/proofs/d2/private-manifest.json",
+          "sha256": "fd2eab12d25bd5100cda04c06d6839ca8e5f82487c580f2087ffd528daa575f4",
+          "bytes": 307510
+        },
+        {
+          "path": "D:/MW-Lane03-review-DOT/Lane03-Embassies-19c7ffd3/proofs/d2/settings-save.png",
+          "sha256": "1f18fcc372049e7401575a55aa168583c154bcec5dfabec07a1f7fd08816c4a3",
+          "bytes": 52361
+        },
+        {
+          "path": "D:/MW-Lane03-review-DOT/Lane03-Embassies-19c7ffd3/proofs/d2/workday.json",
+          "sha256": "1af0220d7d75ac4100211659ee128e42915458c4cf069f508d1877da95b37b1a",
+          "bytes": 317
+        }
+      ],
+      "sourcePayload": {
+        "path": "D:/MW-Lane03-review-DOT/Lane03-Embassies-19c7ffd3/private/d2/assets/civilization/ordinary-desert-production/services/d5d71cd228e536c78bb60dbebf7af707d6fa2d4db2266dbcc91fdf5a3a345bca.json.gz",
+        "sha256": "a544834f592e1810e3c24725d3f7493fbd2db12aaa66e20d566a4dfbf7263597",
+        "bytes": 65235
+      }
+    },
+    {
+      "id": "r4:embassy:temperate:small:02",
+      "version": "2ebb7ae0b06f92813e786cafc32be066b5d4ed3bd048e252b1e22a92cafbe084",
+      "title": "Yarrowbrook Temperate Small Embassy02",
+      "receipt": {
+        "schema": "mythwrought.ledger-clerk-job-ready.v1",
+        "id": "r4:embassy:temperate:small:02",
+        "version": "2ebb7ae0b06f92813e786cafc32be066b5d4ed3bd048e252b1e22a92cafbe084",
+        "ordinarySitesVerified": 1,
+        "admitted": false,
+        "verifiedFunctional": true,
+        "cataloged": false,
+        "role": "clerk",
+        "workerId": "civ:surface-v1:167826651:40:55:embassy:clerk",
+        "service": "Register an embassy visit",
+        "scope": {
+          "site": "civ:surface-v1:167826651:40:55",
+          "seed": 167826651,
+          "generator": "mythwrought-world-ascension-v120"
+        },
+        "settlement": {
+          "id": "civ:surface-v1:167826651:40:55",
+          "biome": "temperate",
+          "classification": "village",
+          "name": "Yarrowbrook"
+        },
+        "origin": [
+          30775,
+          8,
+          42495
+        ],
+        "turns": 0,
+        "routeStops": 70,
+        "fixtures": [
+          {
+            "at": [
+              30806,
+              10,
+              42502
+            ],
+            "numericId": 159,
+            "orientation": 2,
+            "pack2": false
+          },
+          {
+            "at": [
+              30820,
+              10,
+              42502
+            ],
+            "numericId": 159,
+            "orientation": 2,
+            "pack2": false
+          },
+          {
+            "at": [
+              30778,
+              10,
+              42530
+            ],
+            "numericId": 159,
+            "orientation": 3,
+            "pack2": false
+          },
+          {
+            "at": [
+              30853,
+              10,
+              42542
+            ],
+            "numericId": 159,
+            "orientation": 1,
+            "pack2": false
+          },
+          {
+            "at": [
+              30780,
+              10,
+              42564
+            ],
+            "numericId": 159,
+            "orientation": 3,
+            "pack2": false
+          },
+          {
+            "at": [
+              30852,
+              10,
+              42592
+            ],
+            "numericId": 159,
+            "orientation": 1,
+            "pack2": false
+          },
+          {
+            "at": [
+              30813,
+              9,
+              42511
+            ],
+            "numericId": 61,
+            "orientation": 0,
+            "pack2": true
+          },
+          {
+            "at": [
+              30791,
+              9,
+              42531
+            ],
+            "numericId": 61,
+            "orientation": 0,
+            "pack2": true
+          },
+          {
+            "at": [
+              30838,
+              9,
+              42543
+            ],
+            "numericId": 61,
+            "orientation": 0,
+            "pack2": true
+          },
+          {
+            "at": [
+              30791,
+              9,
+              42565
+            ],
+            "numericId": 61,
+            "orientation": 0,
+            "pack2": true
+          },
+          {
+            "at": [
+              30837,
+              9,
+              42593
+            ],
+            "numericId": 61,
+            "orientation": 0,
+            "pack2": true
+          }
+        ],
+        "settingsSave": "World edits verified and saved",
+        "originClosed": "ECONNREFUSED",
+        "reportSha256": "78b4da78c5c53afdd75cd8cbcea5f7898705030124010e811f8d3caa6a9330e3",
+        "nativePairSha256": "ee3a96677c80d61048111f7682baaae3662555cedbea36b1db7313dfbdf4a1e2",
+        "nativeReportSha256": "5f55019dded045b3e9eff63c04c7fea05aaa5dd36f64b3c28646cb202e406722",
+        "manifestSha256": "04e8d6751603a754b78e6b7e24102767cdc55804363db34f245c72aea4b2549d",
+        "runnerSha256": "eb6983965e433ac5355208b0e831adca65ca340aa43427148e6da5200bca5338",
+        "placementContractSha256": "ff7e182c5fbc2467a4cb867c8ef5da51cb8f1e7b6a206e4c18c6f94074687fcb",
+        "placementSha256": "c492b47080775abc220390f2a8cb9e09f1e282e310e1e728bb6c102dd2446cd7",
+        "pavingSha256": "a42dae71a55ec7f441361ebc78adc35a0e9ea43cab88c380acefec33b9177bc1",
+        "ledgerSha256": "f8b15fa7e7b7b0e4879154d6fbd706e198254032f90b847967f6f7b4b572cc23",
+        "workdaySha256": "81c7125983e785ceeaeb9ca66c203b0e134f85ba1c9ce308e21ce595851c46c7",
+        "coldAuditSha256": "3bfdc75060b0dd50b5aa64374817af35a2783cb031618a2b8a80b9b6b8bea3a1",
+        "screenshots": {
+          "front": "dabe9121a6e1e235b6f61f14957f6eee7a1249cd45be97ef7e05e0fb850d72e6",
+          "interior": "f1ee142984118302d44501b5b7695b943b13c68bb8fd0f0fff0f68c1c6c53d79",
+          "journal": "80857da483fda199f0b0d9d63a1b297f7a3308dfe65898df30643fcad26574fd",
+          "settings-save": "a74aaaa4aaa44598e20efa1d9df1a7ab3dac90c1ac376d7ee3c9c464e2c50cdd",
+          "cold-front": "13b1b61acc80da13641c95ecd79b8a18feb8d09240df90d1e4b7c70ef39108cf",
+          "cold-clerk": "1ff96a5fe84894e177d79a8ac798d6960b69e10cfc5b50c91cab5f577f33431d"
+        }
+      },
+      "originalStockReceipt": {
+        "path": "D:/MW-Lane03-review-DOT/Lane03-Embassies-19c7ffd3/proofs/t2/job-ready-receipt.json",
+        "sha256": "5d1c5bb2953597239a9c9d458102d6c2feba51e38114d142a66cb7783c6ed232",
+        "bytes": 3981
+      },
+      "historical": {
+        "installedBase": "348b75023338772f966d2d7913cb5c04b41cfeb3",
+        "privateManifest": "04e8d6751603a754b78e6b7e24102767cdc55804363db34f245c72aea4b2549d",
+        "actualPrivateRelease": "20261224-v1562618",
+        "stockReverifiedAgainstOriginalRoleClosure": true,
+        "nativeTotalMs": 160476,
+        "lotChoiceMs": 89858,
+        "installedFinalColdMs": 1067244,
+        "originalPromptTime": null
+      },
+      "current": {
+        "canonicalCommit": "82a95fc68c9965515f91c762b20ff9440f9d42fc",
+        "owner": {
+          "name": "t2",
+          "state": "pending-root-reservation",
+          "check": {
+            "queueRevision": 1130,
+            "snapshotSha256": "c9eb31a9ea0c584d2a3ac7b7fb6fc3e024ab2015c701f750ed7eac5b694967ee",
+            "archiveSha256": "a38bdcf02557c00e33326349da53860a3c7f5df71f9cd7a75fffa8436cb6f128",
+            "geometrySha256": "2037c9b8742a365fa917559089d47d93bf15b349364cfaf2708321693ebc47dd",
+            "state": "pending-root-reservation",
+            "advanced": false,
+            "conflicts": [],
+            "unresolved": [],
+            "existing": [],
+            "hints": [],
+            "grantsPlacementAuthority": false
+          },
+          "geometry": {
+            "owner": "r4:embassy:temperate:small:02",
+            "version": "2ebb7ae0b06f92813e786cafc32be066b5d4ed3bd048e252b1e22a92cafbe084",
+            "seed": 167826651,
+            "site": "civ:surface-v1:167826651:40:55",
+            "origin": [
+              30775,
+              8,
+              42495
+            ],
+            "turns": 0,
+            "dimensions": [
+              83,
+              22,
+              115
+            ],
+            "road": [
+              [
+                30812,
+                7,
+                42493
+              ],
+              [
+                30811,
+                7,
+                42493
+              ]
+            ],
+            "placementSha256": "c492b47080775abc220390f2a8cb9e09f1e282e310e1e728bb6c102dd2446cd7",
+            "pavingSha256": "a42dae71a55ec7f441361ebc78adc35a0e9ea43cab88c380acefec33b9177bc1"
+          }
+        },
+        "actualRetainedNativeRouteFixtureRecoveryTests": "6/6",
+        "historicalRoleReplay": false,
+        "sourceVersionUnchanged": true,
+        "reservationRequired": true,
+        "grantsPlacementAuthority": false
+      },
+      "siblings": [
+        {
+          "path": "D:/MW-Lane03-review-DOT/Lane03-Embassies-19c7ffd3/proofs/t2/actual-installed-runner.mjs",
+          "sha256": "eb6983965e433ac5355208b0e831adca65ca340aa43427148e6da5200bca5338",
+          "bytes": 31436
+        },
+        {
+          "path": "D:/MW-Lane03-review-DOT/Lane03-Embassies-19c7ffd3/proofs/t2/actual-job-report.json",
+          "sha256": "78b4da78c5c53afdd75cd8cbcea5f7898705030124010e811f8d3caa6a9330e3",
+          "bytes": 51647
+        },
+        {
+          "path": "D:/MW-Lane03-review-DOT/Lane03-Embassies-19c7ffd3/proofs/t2/args",
+          "sha256": "69ab0188b40976c8132841603a9ee11507f70d0f68735ed1ba0420f29daaaaaa",
+          "bytes": 197
+        },
+        {
+          "path": "D:/MW-Lane03-review-DOT/Lane03-Embassies-19c7ffd3/proofs/t2/browser.log",
+          "sha256": "16516a675e3f1c5b2a0934fdd1262ac62c5aa266b000d6b04686a345ddbcf580",
+          "bytes": 2196
+        },
+        {
+          "path": "D:/MW-Lane03-review-DOT/Lane03-Embassies-19c7ffd3/proofs/t2/cold-audit.json",
+          "sha256": "3bfdc75060b0dd50b5aa64374817af35a2783cb031618a2b8a80b9b6b8bea3a1",
+          "bytes": 1339
+        },
+        {
+          "path": "D:/MW-Lane03-review-DOT/Lane03-Embassies-19c7ffd3/proofs/t2/cold-clerk.png",
+          "sha256": "1ff96a5fe84894e177d79a8ac798d6960b69e10cfc5b50c91cab5f577f33431d",
+          "bytes": 169157
+        },
+        {
+          "path": "D:/MW-Lane03-review-DOT/Lane03-Embassies-19c7ffd3/proofs/t2/cold-front.png",
+          "sha256": "13b1b61acc80da13641c95ecd79b8a18feb8d09240df90d1e4b7c70ef39108cf",
+          "bytes": 194912
+        },
+        {
+          "path": "D:/MW-Lane03-review-DOT/Lane03-Embassies-19c7ffd3/proofs/t2/front.png",
+          "sha256": "dabe9121a6e1e235b6f61f14957f6eee7a1249cd45be97ef7e05e0fb850d72e6",
+          "bytes": 161959
+        },
+        {
+          "path": "D:/MW-Lane03-review-DOT/Lane03-Embassies-19c7ffd3/proofs/t2/interior.png",
+          "sha256": "f1ee142984118302d44501b5b7695b943b13c68bb8fd0f0fff0f68c1c6c53d79",
+          "bytes": 172276
+        },
+        {
+          "path": "D:/MW-Lane03-review-DOT/Lane03-Embassies-19c7ffd3/proofs/t2/job-ready-receipt.json",
+          "sha256": "5d1c5bb2953597239a9c9d458102d6c2feba51e38114d142a66cb7783c6ed232",
+          "bytes": 3981
+        },
+        {
+          "path": "D:/MW-Lane03-review-DOT/Lane03-Embassies-19c7ffd3/proofs/t2/journal.png",
+          "sha256": "80857da483fda199f0b0d9d63a1b297f7a3308dfe65898df30643fcad26574fd",
+          "bytes": 76187
+        },
+        {
+          "path": "D:/MW-Lane03-review-DOT/Lane03-Embassies-19c7ffd3/proofs/t2/ledger.json",
+          "sha256": "f8b15fa7e7b7b0e4879154d6fbd706e198254032f90b847967f6f7b4b572cc23",
+          "bytes": 3018
+        },
+        {
+          "path": "D:/MW-Lane03-review-DOT/Lane03-Embassies-19c7ffd3/proofs/t2/log",
+          "sha256": "6c74b0482fd3da1157762a123c69dc806bb2ede15accfebcd93e926c56e01369",
+          "bytes": 6712
+        },
+        {
+          "path": "D:/MW-Lane03-review-DOT/Lane03-Embassies-19c7ffd3/proofs/t2/native-pair.json",
+          "sha256": "ee3a96677c80d61048111f7682baaae3662555cedbea36b1db7313dfbdf4a1e2",
+          "bytes": 3819163
+        },
+        {
+          "path": "D:/MW-Lane03-review-DOT/Lane03-Embassies-19c7ffd3/proofs/t2/native-report.json",
+          "sha256": "5f55019dded045b3e9eff63c04c7fea05aaa5dd36f64b3c28646cb202e406722",
+          "bytes": 18770
+        },
+        {
+          "path": "D:/MW-Lane03-review-DOT/Lane03-Embassies-19c7ffd3/proofs/t2/original.json",
+          "sha256": "2ebb7ae0b06f92813e786cafc32be066b5d4ed3bd048e252b1e22a92cafbe084",
+          "bytes": 1356479
+        },
+        {
+          "path": "D:/MW-Lane03-review-DOT/Lane03-Embassies-19c7ffd3/proofs/t2/preflight.log",
+          "sha256": "118b2a28acefa473689195fe3f6ebe22a5349f7872aab9efb0eefdd3054ad4c7",
+          "bytes": 539
+        },
+        {
+          "path": "D:/MW-Lane03-review-DOT/Lane03-Embassies-19c7ffd3/proofs/t2/private-manifest.json",
+          "sha256": "04e8d6751603a754b78e6b7e24102767cdc55804363db34f245c72aea4b2549d",
+          "bytes": 307510
+        },
+        {
+          "path": "D:/MW-Lane03-review-DOT/Lane03-Embassies-19c7ffd3/proofs/t2/settings-save.png",
+          "sha256": "a74aaaa4aaa44598e20efa1d9df1a7ab3dac90c1ac376d7ee3c9c464e2c50cdd",
+          "bytes": 53389
+        },
+        {
+          "path": "D:/MW-Lane03-review-DOT/Lane03-Embassies-19c7ffd3/proofs/t2/workday.json",
+          "sha256": "81c7125983e785ceeaeb9ca66c203b0e134f85ba1c9ce308e21ce595851c46c7",
+          "bytes": 314
+        }
+      ],
+      "sourcePayload": {
+        "path": "D:/MW-Lane03-review-DOT/Lane03-Embassies-19c7ffd3/private/t2/assets/civilization/ordinary-desert-production/services/2ebb7ae0b06f92813e786cafc32be066b5d4ed3bd048e252b1e22a92cafbe084.json.gz",
+        "sha256": "eab0301a0e63bd4c78801a747aaef1755e2d088bef763da304347d9d75c1b43b",
+        "bytes": 64150
+      }
+    }
+  ],
+  "shared": {
+    "runtimePatch": {
+      "path": "D:/MW-Lane03-review-DOT/lane03-current-runtime-source-only.patch",
+      "sha256": "029a275ee990a49aa080fe493d6c951ca8065a2101ce27c4d5f14e7524b24267",
+      "bytes": 2719
+    },
+    "testPatch": {
+      "path": "D:/MW-Lane03-review-DOT/lane03-current-tests.patch",
+      "sha256": "a4eed8946b5b4e405f160806724cc23d554d46036364efbba1cf6d1847933c75",
+      "bytes": 5669
+    },
+    "currentCandidateManifest": {
+      "path": "D:/MW-Lane03-review-DOT/current/nonblock-stage-assets.json",
+      "sha256": "4fc9ac9b246b6ec30d412ead7d89989577ec14ea809a451e0f1396b8dcc4336a",
+      "bytes": 308593
+    },
+    "stockOwnerReview": {
+      "path": "D:/MW-Lane03-review-DOT/owner-review.ndjson",
+      "sha256": "9acf50e663b742e7cdb9a377ce0a119973a6bdded2229ccabc83ebb010b5dd1b",
+      "bytes": 1867
+    },
+    "baseline": {
+      "path": "D:/MW-Lane03-review-DOT/baseline-82a-pack3-north.log",
+      "sha256": "e90cc2f2e4de57310be9b7c2f8b9fc1f11590b95591134b9882b4db3c3f9d529",
+      "bytes": 2823
+    },
+    "patched": {
+      "path": "D:/MW-Lane03-review-DOT/patched-82a-pack3-north.log",
+      "sha256": "8a627fc908362bf947d28b3bda30e3a66ebf8d5d78b36de901e799b30d290cc9",
+      "bytes": 487
+    },
+    "manifestAssets": 2044,
+    "onlyHistoricalRoleDrift": [
+      "ordinary-desert-village: exact pet-shop feed registration",
+      "settlement-materializer: exact pet-shop institution branch",
+      "ordinary-theater-hill: exact pet-shop hill support"
+    ]
+  }
+}
