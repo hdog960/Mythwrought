@@ -1,0 +1,235 @@
+{
+  "tag": "w0",
+  "fullGeometrySha256": "a24c8ee428d7069bec8e8f624034b91c283c4e5eb71a510e69b7c2eb9cc7da3a",
+  "exclusiveColumns": 73,
+  "accessSha256": "81df44a2cfb39672e0de6f1c3956cb8648bc23ec23508c3f79bacae070ede612",
+  "source": "willowglass",
+  "canonicalId": "r2:magic-shop:temperate:medium:03",
+  "sourceVersion": "f4e847f684c87a4507ba7fc3087e78aa22d06a896c9eca0be21f2ba94c279a5e",
+  "contractSha256": "17cd1abe0b3703c986c9ddfd2fb2f3efde88d490f37c427beb5895f6f73ce51a",
+  "site": "civ:surface-v1:937901:1431:1053",
+  "seed": 937901,
+  "generator": "mythwrought-world-ascension-v120",
+  "classification": "village",
+  "settlement": "Cloverstead",
+  "origin": [
+    1099104,
+    6,
+    809321
+  ],
+  "turns": 0,
+  "dimensions": [
+    42,
+    28,
+    42
+  ],
+  "worker": "civ:surface-v1:937901:1431:1053:willowglass:shopkeeper",
+  "role": "shopkeeper",
+  "item": "Cliff Light Dust",
+  "itemId": "artifice:material:frontier-cliff-light-dust",
+  "policy": "adventure:ad6:willowglass-daily-v1",
+  "stockRule": {
+    "canonicalId": "r2:magic-shop:temperate:medium:03",
+    "itemId": "artifice:material:frontier-cliff-light-dust",
+    "capacity": 8,
+    "dailyTopUp": true
+  },
+  "unitQuoteCheckOnly": [
+    {
+      "ok": true,
+      "side": "buy",
+      "itemId": "artifice:material:frontier-cliff-light-dust",
+      "merchantId": "r2:magic-shop:temperate:medium:03",
+      "revision": 1,
+      "quantity": 1,
+      "unitUnits": 120,
+      "totalUnits": 120
+    },
+    {
+      "ok": true,
+      "side": "sell",
+      "itemId": "artifice:material:frontier-cliff-light-dust",
+      "merchantId": "r2:magic-shop:temperate:medium:03",
+      "revision": 1,
+      "quantity": 1,
+      "unitUnits": 80,
+      "totalUnits": 80
+    }
+  ],
+  "storage": [
+    {
+      "at": [
+        11,
+        2,
+        39
+      ],
+      "asset": "pack4:057",
+      "role": "scrolls-crate"
+    }
+  ],
+  "counter": {
+    "at": [
+      25,
+      2,
+      7
+    ],
+    "asset": "pack5:086",
+    "variant": "ledger-service",
+    "orientation": 0,
+    "authoredUse": "relic-counter"
+  },
+  "publicCell": [
+    25,
+    2,
+    8
+  ],
+  "moves": [
+    {
+      "from": [
+        20,
+        11,
+        5
+      ],
+      "to": [
+        20,
+        2,
+        5
+      ],
+      "asset": "pack4:035",
+      "reason": "creator-approved-move-to-authored-solid-floor"
+    }
+  ],
+  "workerStops": 47,
+  "worldCounter": [
+    1099129,
+    8,
+    809329
+  ],
+  "worldAside": [
+    [
+      1099128,
+      8,
+      809329
+    ],
+    [
+      1099127,
+      8,
+      809329
+    ]
+  ],
+  "routeOwners": [
+    {
+      "key": "68694,50584",
+      "cell": [
+        1099115,
+        7,
+        809359
+      ]
+    },
+    {
+      "key": "68694,50583",
+      "cell": [
+        1099115,
+        7,
+        809343
+      ]
+    },
+    {
+      "key": "68694,50582",
+      "cell": [
+        1099115,
+        7,
+        809327
+      ]
+    },
+    {
+      "key": "68695,50582",
+      "cell": [
+        1099120,
+        7,
+        809327
+      ]
+    }
+  ],
+  "road": [
+    [
+      1099124,
+      6,
+      809315
+    ],
+    [
+      1099124,
+      6,
+      809314
+    ],
+    [
+      1099124,
+      6,
+      809313
+    ],
+    [
+      1099124,
+      6,
+      809312
+    ],
+    [
+      1099124,
+      6,
+      809311
+    ]
+  ],
+  "entrances": [
+    {
+      "at": [
+        1099124,
+        8,
+        809321
+      ],
+      "facing": "north",
+      "road": true
+    },
+    {
+      "at": [
+        1099125,
+        8,
+        809321
+      ],
+      "facing": "north",
+      "road": true
+    }
+  ],
+  "approachFrames": [
+    88,
+    129
+  ],
+  "doorFrames": [
+    [
+      191,
+      190
+    ],
+    [
+      174,
+      173
+    ]
+  ],
+  "manual14": {
+    "pack1": 4002,
+    "pack4": 18,
+    "count": 4020,
+    "pages": 12,
+    "documentSha256": "65a0f88b6c6e48b8f237f5962a4649479ad6463f0f487f2ff8c1216110c5ecb2"
+  },
+  "roleSha256": "cc597c4ea1cb8ceec5727a226153fd1409f69daf89c3ffe8b83965b889221134",
+  "reportSha256": "8b03b875db9119a094041504ef67294c36933f17cd7a0c5f707ca97dfc0d75a6",
+  "pairSha256": "7bdce7f64cbff859a7a601451cca037eb14af2bcc4006cacf07eeb6b13a44136",
+  "ownerSha256": "d18953d79c9bbd21cf68d203d8d107d8e0ac96da515166bb4242c1004c99ebba",
+  "geometrySha256": "ab76ba59c71f6a8e72b17923cee54bad2b5b625cc62f50a3fcc9a2cec68cb443",
+  "placementSha256": "82701727bced957415174b6bd84643c9cff8cf81338d8cfc41988ab4d5ef24f6",
+  "pavingSha256": "6cdbefb1531dddb214149c01f1a8e6dfb0d3144bb2cbe369a84782080ebfdb33",
+  "elapsedMs": 31681,
+  "ownerState": "pending-root-reservation",
+  "liveQueueChecked": false,
+  "gameplay": false,
+  "jobReady": false,
+  "admitted": false
+}

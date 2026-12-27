@@ -1,0 +1,38 @@
+{
+  "key": "starfall",
+  "index": 0,
+  "archive": "../l10-work/starfall-town-inputs.json",
+  "site": "civ:surface-v1:937901:3365:1158",
+  "source": {
+    "canonicalId": "r2:magic-shop:mountain:large:03",
+    "sourceVersion": "7ffbd443b5017e593a65faa230f6062171fc93afc9c15aad818edf297b436479",
+    "placementContractSha256": "c788182d68c9f12d5e629d75e8d838d7c9048bfa1d297b69ff491ba1528c8c52"
+  },
+  "bankSha256": "674d4746285a00fe51b0f5c7883bf605a86c97343d1fe8f94eb0035d63e4957d",
+  "auditSha256": "2cf6a14a3fbe617800211a064c0e5f8eab1275120eefb6360678e8b7191d9132",
+  "node": "v24.22.3",
+  "cli": [
+    "tools/civilization/audit-original-city-service-terrain.mjs",
+    "/workspace/builder",
+    "/workspace/l10-work/native/st1/native-report.json",
+    "937901",
+    "mythwrought-world-ascension-v120",
+    "3365,1158",
+    "r2:magic-shop:mountain:large:03",
+    "--turn=0",
+    "--terrain-reach=40",
+    "--terrain-center=2584400,889583",
+    "--village-general-store-bank=/workspace/l10-work/native/st1/bank.json",
+    "--capture-public-approach-course",
+    "--geometry-directory=/workspace/l10-work/pinned",
+    "--queue-revision=0",
+    "--owner-snapshot=/workspace/l10-work/snapshot.json",
+    "--owner-sha256=8283a17ebc37ec074eb7e8587ee59d8b834e19ee6f3f28d069c5de56b291ef8c",
+    "--owner-pairs=/workspace/l10-work/collected.json",
+    "--owner-pairs-sha256=7488af095bff7548e113f60854ed7502a858b084344b8e605076e25517061113"
+  ],
+  "timeoutMs": 90000,
+  "elapsedMs": 48386,
+  "exitCode": 0,
+  "signal": null
+}

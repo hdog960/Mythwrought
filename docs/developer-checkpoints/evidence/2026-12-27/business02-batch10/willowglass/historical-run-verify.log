@@ -1,0 +1,107 @@
+{
+  "scope": "civ:surface-v1:937901:1431:1053",
+  "signedPavingAndRetainedEndpoints": [
+    [
+      1099124,
+      6,
+      809315
+    ],
+    [
+      1099124,
+      6,
+      809314
+    ],
+    [
+      1099124,
+      6,
+      809313
+    ],
+    [
+      1099124,
+      6,
+      809312
+    ],
+    [
+      1099124,
+      6,
+      809311
+    ]
+  ],
+  "exclusiveColumns": 73,
+  "geometry": "a24c8ee428d7069bec8e8f624034b91c283c4e5eb71a510e69b7c2eb9cc7da3a",
+  "source": "r2:magic-shop:temperate:medium:03",
+  "version": "f4e847f684c87a4507ba7fc3087e78aa22d06a896c9eca0be21f2ba94c279a5e",
+  "placement": "82701727bced957415174b6bd84643c9cff8cf81338d8cfc41988ab4d5ef24f6",
+  "paving": "6cdbefb1531dddb214149c01f1a8e6dfb0d3144bb2cbe369a84782080ebfdb33",
+  "historicalQueueRevision": 0,
+  "liveHashesSuppliedByRoot": 1197
+}
+{
+  "canonicalId": "r2:magic-shop:temperate:medium:03",
+  "sourceVersion": "f4e847f684c87a4507ba7fc3087e78aa22d06a896c9eca0be21f2ba94c279a5e",
+  "pack1": 4002,
+  "pack4": 18,
+  "cells": 4020,
+  "pageCount": 12,
+  "documentSha256": "65a0f88b6c6e48b8f237f5962a4649479ad6463f0f487f2ff8c1216110c5ecb2",
+  "legacyCap": 2048,
+  "pageCap": 1024,
+  "scope": {
+    "site": "civ:surface-v1:937901:1431:1053",
+    "seed": 937901,
+    "generator": "mythwrought-world-ascension-v120"
+  }
+}
+PASS r2:magic-shop:temperate:medium:03 f4e847f684c87a4507ba7fc3087e78aa22d06a896c9eca0be21f2ba94c279a5e Cloverstead artifice:material:frontier-cliff-light-dust e399186864d6d4ffc7e01c35f62a85f0d174c3408befad888f72f4844a8ba121
+warm initial pending 6 health 100 readings 379
+cold initial pending 5 health 100 readings 326
+{
+  "worker": "civ:surface-v1:937901:1431:1053:willowglass:shopkeeper",
+  "originClosed": "ECONNREFUSED",
+  "paid": [
+    120,
+    80,
+    120
+  ],
+  "stock": [
+    7,
+    8
+  ],
+  "wallet": 840,
+  "ledger": "50fbab203f14461f695a3aeeff0f646708be39b3209b09fe4b6d9bd5626f5eb1",
+  "workday": "81f2d680db429940e5a3b1a012d6e547cc9fc8194d7ba9b30a85d7d67d8f3c1f",
+  "health": 100,
+  "naturalBirthAllowed": false,
+  "visibleAndFocused": {
+    "warm": {
+      "samples": 379,
+      "firstMs": 1798360874552,
+      "lastMs": 1798361033716,
+      "actor": "mob-k3ot-1",
+      "cycles": [
+        0,
+        1,
+        2
+      ],
+      "intents": [
+        "walk-to-sales-counter",
+        "staff-sales-counter",
+        "return-to-stockroom",
+        "restock-original-shelves"
+      ]
+    },
+    "cold": {
+      "samples": 326,
+      "firstMs": 1798361055666,
+      "lastMs": 1798361116782,
+      "actor": "mob-k3ot-2",
+      "cycles": [
+        2
+      ],
+      "intents": [
+        "staff-sales-counter"
+      ]
+    }
+  }
+}
+PASS single-site Willowglass evidence. No publication or credit applied.

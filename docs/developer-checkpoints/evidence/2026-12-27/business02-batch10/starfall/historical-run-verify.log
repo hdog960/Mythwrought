@@ -1,0 +1,117 @@
+{
+  "scope": "civ:surface-v1:937901:3365:1158",
+  "signedPavingAndRetainedEndpoints": [
+    [
+      2584401,
+      7,
+      889556
+    ],
+    [
+      2584402,
+      7,
+      889556
+    ],
+    [
+      2584402,
+      7,
+      889555
+    ],
+    [
+      2584402,
+      7,
+      889554
+    ],
+    [
+      2584402,
+      7,
+      889553
+    ],
+    [
+      2584402,
+      6,
+      889552
+    ],
+    [
+      2584402,
+      6,
+      889551
+    ]
+  ],
+  "exclusiveColumns": 73,
+  "geometry": "401ce69f281120b2b8989977a18e136904e0972a45a34fbf47394a304f4f1f2d",
+  "source": "r2:magic-shop:mountain:large:03",
+  "version": "7ffbd443b5017e593a65faa230f6062171fc93afc9c15aad818edf297b436479",
+  "placement": "42d1c533d4a70b37f96b3b703a00446b16e70f4bf89653a50f80d5301ad21b0e",
+  "paving": "4b3e11fb99083349032e7d23a84a4da6c3a6c796508e856bb3d130a7d979c7b0",
+  "historicalQueueRevision": 0,
+  "liveHashesSuppliedByRoot": 1197
+}
+{
+  "canonicalId": "r2:magic-shop:mountain:large:03",
+  "sourceVersion": "7ffbd443b5017e593a65faa230f6062171fc93afc9c15aad818edf297b436479",
+  "pack1": 3551,
+  "pack4": 12,
+  "cells": 3563,
+  "pageCount": 12,
+  "documentSha256": "bee8465584dc7f229a64fe95b0a6f61d23d7256aa74cef2be4d0671fd54686e6",
+  "legacyCap": 2048,
+  "pageCap": 1024,
+  "scope": {
+    "site": "civ:surface-v1:937901:3365:1158",
+    "seed": 937901,
+    "generator": "mythwrought-world-ascension-v120"
+  }
+}
+PASS r2:magic-shop:mountain:large:03 7ffbd443b5017e593a65faa230f6062171fc93afc9c15aad818edf297b436479 Slateford artifice:material:frontier-cliff-light-dust d94b372a6855d21ce26163d89002e929dc11fc43be31274a10c20443b3900b6f
+warm initial pending 7 health 100 readings 378
+cold initial pending 6 health 100 readings 349
+{
+  "worker": "civ:surface-v1:937901:3365:1158:starfall:shopkeeper",
+  "originClosed": "ECONNREFUSED",
+  "paid": [
+    120,
+    80,
+    120
+  ],
+  "stock": [
+    7,
+    8
+  ],
+  "wallet": 840,
+  "ledger": "4dda4474f51b05e849946066bf5a1cb8f9165929b96644c38c5168b8cb4180f5",
+  "workday": "9ca8f194d9b59957f8297646adb7197f1c77b70f7ef74d68069bae64f0073946",
+  "health": 100,
+  "naturalBirthAllowed": false,
+  "visibleAndFocused": {
+    "warm": {
+      "samples": 378,
+      "firstMs": 1798361215412,
+      "lastMs": 1798361375122,
+      "actor": "mob-k3ot-1",
+      "cycles": [
+        0,
+        1,
+        2
+      ],
+      "intents": [
+        "walk-to-sales-counter",
+        "staff-sales-counter",
+        "return-to-stockroom",
+        "restock-original-shelves"
+      ]
+    },
+    "cold": {
+      "samples": 349,
+      "firstMs": 1798361396450,
+      "lastMs": 1798361462770,
+      "actor": "mob-k3ot-2",
+      "cycles": [
+        2
+      ],
+      "intents": [
+        "staff-sales-counter"
+      ]
+    }
+  }
+}
+PASS single-site Starfall evidence. No publication or credit applied.

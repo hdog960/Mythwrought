@@ -1,5 +1,6 @@
 import {isRegisteredTownPetShop} from '../../src/civilization/original-pet-shops.mjs';
 import { chunkCoord, chunkWindow } from '../../src/voxel.mjs';
+import {merchantGradeCourseCountMatches} from './merchant-grade-course-count.mjs';
 import {rankedVillagePotionMerchant,rankedVillageSnowTailorMerchant} from './ranked-temperate-village-potion-merchant.mjs';
 import {switchbackStoneMarketWorkdays} from '../../src/civilization/original-mountain-market-workday.mjs';
 import {observeBearing,emptyTerrainResult,sourceSurveyEnvelope} from './empty-terrain-survey.mjs';
@@ -700,7 +701,7 @@ function prepareScopedAccess(world, storage, survey, candidate, expandedManual14
       // approach rather than treating fresh, authenticated brush support as
       // an unrelated saved reservation when expanding the public road.
       const courses=hill.merchantGrade.courses;
-      if(!Array.isArray(courses)||courses.length!==2||courses.some(c=>!Array.isArray(c)||c.length<3||c.some(([a,,b])=>outsideSearch(a,b)||water(a,b)))||!verifyPavedVillageConnections(world,courses).ok)return {ok:false,state:'merchant-grade-prefix-unverified',counts};
+      if(!merchantGradeCourseCountMatches(candidate.plan.entrances,courses)||courses.some(c=>!Array.isArray(c)||c.length<3||c.some(([a,,b])=>outsideSearch(a,b)||water(a,b)))||!verifyPavedVillageConnections(world,courses).ok)return {ok:false,state:'merchant-grade-prefix-unverified',counts};
       const matching=courses.find(c=>c.some(p=>p.join()===start.join())||Math.abs(c[0][0]-start[0])+Math.abs(c[0][2]-start[2])===1&&verifyPavedVillageConnections(world,[[start,c[0]]]).ok);
       if(!matching){
         // Recessed original merchants have a longer stock approach. Its already
@@ -708,7 +709,7 @@ function prepareScopedAccess(world, storage, survey, candidate, expandedManual14
         // Retain the actual mounted approaches only when both exact grade ends
         // occur on distinct corresponding physical routes, and both are walkable.
         const actual=candidate.approaches;
-        if(actual.length!==2||!courses.every((c,k)=>{
+        if(actual.length!==courses.length||!courses.every((c,k)=>{
           const ix=actual[k].findIndex(p=>p.join()===c.at(-1).join());
           return ix>=0&&ix<actual[k].length-1&&verifyPavedVillageConnections(world,[actual[k].slice(ix)]).ok;
         })||outsideSearch(start[0],start[2])||water(start[0],start[2]))

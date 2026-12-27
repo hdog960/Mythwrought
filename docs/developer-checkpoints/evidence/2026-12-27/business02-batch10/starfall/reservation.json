@@ -1,0 +1,245 @@
+{
+  "tag": "st1",
+  "fullGeometrySha256": "401ce69f281120b2b8989977a18e136904e0972a45a34fbf47394a304f4f1f2d",
+  "exclusiveColumns": 73,
+  "accessSha256": "b6dec2cc2d73a8387960b31a2bb0d136688b7090c2ab75d2ad79ae20aa04f888",
+  "source": "starfall",
+  "canonicalId": "r2:magic-shop:mountain:large:03",
+  "sourceVersion": "7ffbd443b5017e593a65faa230f6062171fc93afc9c15aad818edf297b436479",
+  "contractSha256": "c788182d68c9f12d5e629d75e8d838d7c9048bfa1d297b69ff491ba1528c8c52",
+  "site": "civ:surface-v1:937901:3365:1158",
+  "seed": 937901,
+  "generator": "mythwrought-world-ascension-v120",
+  "classification": "town",
+  "settlement": "Slateford",
+  "origin": [
+    2584378,
+    7,
+    889562
+  ],
+  "turns": 0,
+  "dimensions": [
+    47,
+    20,
+    43
+  ],
+  "worker": "civ:surface-v1:937901:3365:1158:starfall:shopkeeper",
+  "role": "shopkeeper",
+  "item": "Cliff Light Dust",
+  "itemId": "artifice:material:frontier-cliff-light-dust",
+  "policy": "adventure:ad6:starfall-daily-v1",
+  "stockRule": {
+    "canonicalId": "r2:magic-shop:mountain:large:03",
+    "itemId": "artifice:material:frontier-cliff-light-dust",
+    "capacity": 8,
+    "dailyTopUp": true
+  },
+  "unitQuoteCheckOnly": [
+    {
+      "ok": true,
+      "side": "buy",
+      "itemId": "artifice:material:frontier-cliff-light-dust",
+      "merchantId": "r2:magic-shop:mountain:large:03",
+      "revision": 1,
+      "quantity": 1,
+      "unitUnits": 120,
+      "totalUnits": 120
+    },
+    {
+      "ok": true,
+      "side": "sell",
+      "itemId": "artifice:material:frontier-cliff-light-dust",
+      "merchantId": "r2:magic-shop:mountain:large:03",
+      "revision": 1,
+      "quantity": 1,
+      "unitUnits": 80,
+      "totalUnits": 80
+    }
+  ],
+  "storage": [
+    {
+      "at": [
+        14,
+        2,
+        37
+      ],
+      "asset": "pack4:057",
+      "role": "sealed curio chest"
+    }
+  ],
+  "counter": {
+    "at": [
+      28,
+      2,
+      5
+    ],
+    "asset": "pack5:086",
+    "variant": "ledger-service",
+    "orientation": 0,
+    "authoredUse": "counter"
+  },
+  "publicCell": [
+    28,
+    2,
+    6
+  ],
+  "moves": [
+    {
+      "from": [
+        23,
+        11,
+        5
+      ],
+      "to": [
+        23,
+        2,
+        5
+      ],
+      "asset": "pack4:035",
+      "reason": "creator-approved-move-to-authored-solid-floor"
+    }
+  ],
+  "workerStops": 47,
+  "worldCounter": [
+    2584406,
+    9,
+    889568
+  ],
+  "worldAside": [
+    [
+      2584405,
+      9,
+      889568
+    ],
+    [
+      2584404,
+      9,
+      889568
+    ]
+  ],
+  "routeOwners": [
+    {
+      "key": "161524,55599",
+      "cell": [
+        2584392,
+        8,
+        889598
+      ]
+    },
+    {
+      "key": "161524,55598",
+      "cell": [
+        2584392,
+        8,
+        889583
+      ]
+    },
+    {
+      "key": "161524,55597",
+      "cell": [
+        2584399,
+        8,
+        889567
+      ]
+    },
+    {
+      "key": "161525,55597",
+      "cell": [
+        2584400,
+        8,
+        889566
+      ]
+    }
+  ],
+  "road": [
+    [
+      2584401,
+      7,
+      889556
+    ],
+    [
+      2584402,
+      7,
+      889556
+    ],
+    [
+      2584402,
+      7,
+      889555
+    ],
+    [
+      2584402,
+      7,
+      889554
+    ],
+    [
+      2584402,
+      7,
+      889553
+    ],
+    [
+      2584402,
+      6,
+      889552
+    ],
+    [
+      2584402,
+      6,
+      889551
+    ]
+  ],
+  "entrances": [
+    {
+      "at": [
+        2584401,
+        9,
+        889562
+      ],
+      "facing": "north",
+      "road": true
+    },
+    {
+      "at": [
+        2584402,
+        9,
+        889562
+      ],
+      "facing": "north",
+      "road": true
+    }
+  ],
+  "approachFrames": [
+    88,
+    129
+  ],
+  "doorFrames": [
+    [
+      163,
+      161
+    ],
+    [
+      146,
+      145
+    ]
+  ],
+  "manual14": {
+    "pack1": 3551,
+    "pack4": 12,
+    "count": 3563,
+    "pages": 12,
+    "documentSha256": "bee8465584dc7f229a64fe95b0a6f61d23d7256aa74cef2be4d0671fd54686e6"
+  },
+  "roleSha256": "07a303aeb06d5c8368ae1e13cae4202847931feed2e4e8f181c8ef86a293c349",
+  "reportSha256": "b4e28d5dadf2d67f77d1e3f14fc5f30a4441a37cbf175b43001ad35f1b342e74",
+  "pairSha256": "25d277ba524a5999599d68f7adeb3706957834bf524b51bbc36141a1741b002a",
+  "ownerSha256": "ae81f1ca828d1d60d2b2185678896bb37a1f120d5ac25b9dc335391c6049f441",
+  "geometrySha256": "858ec62036c220af54d4e46a0af735a9ff88c84075433a72b0597dde78ac94bd",
+  "placementSha256": "42d1c533d4a70b37f96b3b703a00446b16e70f4bf89653a50f80d5301ad21b0e",
+  "pavingSha256": "4b3e11fb99083349032e7d23a84a4da6c3a6c796508e856bb3d130a7d979c7b0",
+  "elapsedMs": 48386,
+  "ownerState": "pending-root-reservation",
+  "liveQueueChecked": false,
+  "gameplay": false,
+  "jobReady": false,
+  "admitted": false
+}

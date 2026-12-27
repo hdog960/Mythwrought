@@ -1,0 +1,222 @@
+{
+  "batch": "Lane02-10-Starfall",
+  "repository": "https://github.com/hdog960/Mythwrought",
+  "branch": "development",
+  "base": "94ea4437fb8ff202e60f0495f6efb69d4cc4e70d",
+  "approvalCountAtBase": 619,
+  "alphaManifestSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+  "baseCacheSha256": "c5072922efe2556aec46ee7cd317aa8e5159118f6f9dbab5fb22f66c7bf9bb9b",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "catalogChanges": 0,
+  "poolChanges": 0,
+  "creditClaimed": false,
+  "review": "Single reserved site in q1197. Independent Root intake.",
+  "jobs": [
+    {
+      "schema": "mythwrought.verified-magic-shop-job-site.v1",
+      "source": "r2:magic-shop:mountain:large:03",
+      "version": "7ffbd443b5017e593a65faa230f6062171fc93afc9c15aad818edf297b436479",
+      "contract": "c788182d68c9f12d5e629d75e8d838d7c9048bfa1d297b69ff491ba1528c8c52",
+      "role": "shopkeeper",
+      "ware": "artifice:material:frontier-cliff-light-dust",
+      "scope": {
+        "site": "civ:surface-v1:937901:3365:1158",
+        "seed": 937901,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "pins": {
+        "pair": "25d277ba524a5999599d68f7adeb3706957834bf524b51bbc36141a1741b002a",
+        "native": "b4e28d5dadf2d67f77d1e3f14fc5f30a4441a37cbf175b43001ad35f1b342e74",
+        "manifest": "073b4f210e4ad9834acc13b90c20e5ff8e6181300b2a0fdb9ce439e3454cbbd9",
+        "report": "d94b372a6855d21ce26163d89002e929dc11fc43be31274a10c20443b3900b6f",
+        "ledger": "4dda4474f51b05e849946066bf5a1cb8f9165929b96644c38c5168b8cb4180f5",
+        "workdays": "9cd42199be5661323f69c620f43d60815407a8d01b4f71533084d0fb109c3e98",
+        "coldAudit": "3800986ca81e443d2d67fa7031e7c75f2107a1a6bc9e3d7c205ddcb2df60e68b",
+        "front": "1ee35d87d7ab05089fcde57ebb064a13e61d74ddfbd19c2cad7fff424486e82b",
+        "counter": "0da675a0dfe84f71add83fcb1cdf6c27535a8f7689181c031c7a798ce20f2bf8",
+        "coldCounter": "395270d1a10b6ae5d0ed83274dc60b684b525d9f80c6bcec29d5089a15f5d657"
+      },
+      "installedFunctional": true,
+      "ordinarySitesVerified": 1,
+      "catalogSitesRequired": 2,
+      "admitted": false,
+      "canonicalId": "r2:magic-shop:mountain:large:03",
+      "id": "r2:magic-shop:mountain:large:03",
+      "sourceVersion": "7ffbd443b5017e593a65faa230f6062171fc93afc9c15aad818edf297b436479",
+      "building": "Starfall Lantern Galleries",
+      "directory": "jobs/starfall",
+      "runner": "run/current.mjs",
+      "runnerSha256": "c1e2f9d03540704ff52d7383841a50541710ccd564ae9dbc665f4fdfa71d5dd7",
+      "proofBase": "94ea4437fb8ff202e60f0495f6efb69d4cc4e70d",
+      "classAtSite": "town",
+      "fixtureCount": 9,
+      "worker": "civ:surface-v1:937901:3365:1158:starfall:shopkeeper",
+      "settlement": "Slateford",
+      "site": "civ:surface-v1:937901:3365:1158",
+      "region": [
+        3365,
+        1158
+      ],
+      "seed": 937901,
+      "origin": [
+        2584378,
+        7,
+        889562
+      ],
+      "turns": 0,
+      "placementContractSha256": "c788182d68c9f12d5e629d75e8d838d7c9048bfa1d297b69ff491ba1528c8c52",
+      "reportSha256": "d94b372a6855d21ce26163d89002e929dc11fc43be31274a10c20443b3900b6f",
+      "nativePairSha256": "25d277ba524a5999599d68f7adeb3706957834bf524b51bbc36141a1741b002a",
+      "manifestSha256": "073b4f210e4ad9834acc13b90c20e5ff8e6181300b2a0fdb9ce439e3454cbbd9",
+      "ledgerSha256": "4dda4474f51b05e849946066bf5a1cb8f9165929b96644c38c5168b8cb4180f5",
+      "nativeSha256": "b4e28d5dadf2d67f77d1e3f14fc5f30a4441a37cbf175b43001ad35f1b342e74",
+      "nativeReportSha256": "b4e28d5dadf2d67f77d1e3f14fc5f30a4441a37cbf175b43001ad35f1b342e74",
+      "workdaysSha256": "9cd42199be5661323f69c620f43d60815407a8d01b4f71533084d0fb109c3e98",
+      "coldAuditSha256": "3800986ca81e443d2d67fa7031e7c75f2107a1a6bc9e3d7c205ddcb2df60e68b",
+      "stockAfter": 8,
+      "wallet": 840,
+      "publicCell": [
+        28,
+        2,
+        6
+      ],
+      "workerStops": 47,
+      "jobFixtures": [
+        {
+          "at": [
+            7,
+            2,
+            20
+          ],
+          "asset": "pack5:091",
+          "variant": "cartographers-oak-desk",
+          "orientation": 0,
+          "authoredUse": "scroll ledger"
+        },
+        {
+          "at": [
+            38,
+            2,
+            22
+          ],
+          "asset": "pack5:093",
+          "variant": "sunspire-reliquary-plinth",
+          "orientation": 0,
+          "authoredUse": "inert relic"
+        },
+        {
+          "at": [
+            23,
+            2,
+            0
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 0,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            23,
+            3,
+            0
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 0,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            24,
+            2,
+            0
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 0,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            24,
+            3,
+            0
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 0,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            28,
+            2,
+            5
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 0,
+          "authoredUse": "counter"
+        },
+        {
+          "at": [
+            14,
+            2,
+            37
+          ],
+          "asset": "pack4:057",
+          "numericId": 170,
+          "orientation": 0
+        },
+        {
+          "at": [
+            23,
+            2,
+            5
+          ],
+          "asset": "pack4:035",
+          "numericId": 165,
+          "orientation": 0
+        }
+      ],
+      "sourcePath": "src/building-pool/roadmap-2a/m1-landmark-shops.mjs",
+      "sourceBlob": "d543163e2d7b003f2a20138cd39e55806f300eae",
+      "stockCycles": [
+        1,
+        2
+      ],
+      "elapsedBrowserSeconds": 300.741,
+      "verifiedFunctional": true,
+      "cataloged": false,
+      "workerFree": false,
+      "readyCreditClaimed": false,
+      "catalogCreditClaimed": false,
+      "queueRevision": 1197,
+      "ownerReservationSha256": "da95796b35e6819e641051f7cccd63ea99f1db7467a16c7c1a7f90e761ae7c7b",
+      "ownerReviewSha256": "c3d6cb8121ae41319faf347feb405be0cf1e3bc562c0b3ecc354f6013d88c311",
+      "ownerGeometrySha256": "401ce69f281120b2b8989977a18e136904e0972a45a34fbf47394a304f4f1f2d",
+      "ownerHashProvenance": "Root supplied the live reservation and review digests. Geometry independently recomputed.",
+      "rootGoRecordSha256": "6039ebba0308b5fdde336016c85009a96b0de2ccc9fb86a86cf39556e46d6596",
+      "ownerProposalSha256": "781492753f36ad20551c600ae48dab5730095f98530c11edb6a982a3dbb4a6a3",
+      "nativeElapsedMs": 48386,
+      "priorLedgerSha256": "675f0e2a04667ade6b5af314f30957d23666fc4b0421557ea533440c070269f0",
+      "priorWorkdaySha256": "2a9849ec1b74bda4533db7727361154fdd151850512ad9cb918ea7f3ef91acbb",
+      "tradeSha256": "96166344e68f34248793978e21cb121cb748125d44afca67cd37175d6732afb4",
+      "offerSha256": "06785c03d570767d03e916970a776f95d9c2b31773dd283cf60f01acc1c84896",
+      "nativeRunSha256": "8336b9b9b9631d3df3e585107fc669135d9f70a19b4426979caab64653a3713d",
+      "browserReceiptSha256": "a3fdfb28358af7da66ba74c40153a4b3427841f9610b4b310f05ef23fb39bded",
+      "historicalOwnerCheckSha256": "ae81f1ca828d1d60d2b2185678896bb37a1f120d5ac25b9dc335391c6049f441",
+      "exactIdentitySha256": "e8d2c7f99539a23f027f793f278ea2cab64ab698f361bd3fabcfd6198927f546",
+      "preflightSha256": "bc07a69f18772c8cca40916d89d00641d205550d63021242d9f494cb2c417b5f",
+      "dependencyProbeSha256": "e7839521484f0f16219a593d23f1069e86bd150aededcd3c83c731e606d4286d",
+      "exclusiveColumns": 73,
+      "ownerReservationBatchSha256": "da95796b35e6819e641051f7cccd63ea99f1db7467a16c7c1a7f90e761ae7c7b"
+    }
+  ]
+}
