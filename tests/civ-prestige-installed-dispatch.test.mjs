@@ -8,4 +8,6 @@ test('plan resolves exact runner and all package consumers before launch',t=>{co
 test('missing or altered dependency rejects before launch',t=>{const f=fixture(t);fs.unlinkSync(path.join(f.stage,'tests/helper.mjs'));assert.throws(()=>planInstalledDispatch(f),/helper\.mjs/);});
 test('changed runner or manifest rejects before launch',t=>{const f=fixture(t);assert.throws(()=>planInstalledDispatch({...f,runnerSha256:'0'.repeat(64)}),/runner hash/i);assert.throws(()=>planInstalledDispatch({...f,manifestSha256:'0'.repeat(64)}),/manifest hash/i);});
 
+test('computed import prefixes cannot masquerade as complete file paths',t=>{const f=fixture(t),runner=path.join(f.stage,f.runner),src=fs.readFileSync(runner,'utf8')+"\nimport('/src/'+name+'.mjs');";fs.writeFileSync(runner,src);const next={...f,runnerSha256:sha(src)};assert.throws(()=>planInstalledDispatch(next),/explicit pinned dynamicDependencies/);fs.mkdirSync(path.join(f.stage,'src'));const asset='src/exact.mjs',data='export const x=1;';fs.writeFileSync(path.join(f.stage,asset),data);assert.throws(()=>planInstalledDispatch({...next,dynamicDependencies:{[asset]:'0'.repeat(64)}}),/Dynamic runner dependency hash changed/);const p=planInstalledDispatch({...next,dynamicDependencies:{[asset]:sha(data)}});assert.equal(p.pins[asset],sha(data));});
+
 }

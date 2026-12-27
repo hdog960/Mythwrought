@@ -1,0 +1,28 @@
+diff --git a/src/civilization/original-blacksmith-family-candidates.mjs b/src/civilization/original-blacksmith-family-candidates.mjs
+index 82e1cb2..cf8182c 100644
+--- a/src/civilization/original-blacksmith-family-candidates.mjs
++++ b/src/civilization/original-blacksmith-family-candidates.mjs
+@@ -82,6 +82,23 @@ export const familyForgeCandidates=Object.freeze([
+     "placementContractSha256": "a93be3e498453b9f3e2e7f57efa649b7b7a787a43ef970e870b3580d52195c25",
+     "deck": "full-wood",
+     "stockPolicyRevision": "adventure:ad6:enchanted-forest-blacksmith-medium-workday-v1"
++  },
++  {
++    "canonicalId": "r3a:blacksmith:enchanted-forest:large:1",
++    "producerId": "r3:blacksmith:enchanted-forest:large:1",
++    "sourceVersion": "0532a97fb73341da16ea9f9aa13c9ff8dae1577177f9fa17826361abc16bc374",
++    "biome": "enchanted-forest",
++    "size": "large",
++    "classification": "town",
++    "turns": 0,
++    "entrance": [
++      11,
++      2,
++      24
++    ],
++    "placementContractSha256": "92c9e2ad2cd56483749809bd6599f2a9245e4a51e23a2480859fae8ee529e244",
++    "deck": "full-wood",
++    "stockPolicyRevision": "adventure:ad6:enchanted-forest-blacksmith-large1-workday-v1"
+   }
+ ].map(row=>Object.freeze({...row,entrance:Object.freeze(row.entrance)})));
+ export const familyForgeForId=id=>familyForgeCandidates.find(r=>r.canonicalId===id);
