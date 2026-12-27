@@ -1,3 +1,4 @@
+import {petShopSources} from '../civilization/original-pet-shops.mjs';
 import {applyPrivateInventoryDelta,readPrivateInventory,replacePrivateInventory} from './private-inventory-ports.mjs';
 import {livestockFeedItem,rimecroftFeedPolicy,rimecroftFeedWorkplace,regionalLivestockFeedBarns} from '../civilization/rimecroft-feed-stock.mjs';
 
@@ -58,7 +59,7 @@ export function validRimecroftFeedBinding(scope,settlement,terms){
     terms?.itemId===livestockFeedItem.id&&(
       (terms.merchantId===rimecroftFeedWorkplace.canonicalId&&terms.placementVersion===rimecroftFeedWorkplace.sourceVersion&&
        terms.stockPolicyRevision===rimecroftFeedPolicy&&terms.catalogRevision==='civ:rimecroft:feed-wares-v1'&&terms.valuationRevision==='adventure:ad5:rimecroft-feed-v1')||
-      regionalLivestockFeedBarns.some(w=>terms.merchantId===w.canonicalId&&terms.placementVersion===w.sourceVersion&&
+      [...regionalLivestockFeedBarns,...petShopSources].some(w=>terms.merchantId===w.canonicalId&&terms.placementVersion===w.sourceVersion&&
         terms.stockPolicyRevision===w.stockPolicyRevision&&terms.catalogRevision==='civ:'+w.key+':wares-v1'&&terms.valuationRevision==='adventure:ad5:'+w.key+'-v1'));
 }
 

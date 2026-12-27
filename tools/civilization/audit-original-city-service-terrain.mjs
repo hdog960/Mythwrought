@@ -1,3 +1,4 @@
+import {isRegisteredTownPetShop} from '../../src/civilization/original-pet-shops.mjs';
 import {rankedTemperateVillagePotionMerchant} from './ranked-temperate-village-potion-merchant.mjs';
 import {switchbackStoneMarketWorkdays} from '../../src/civilization/original-mountain-market-workday.mjs';
 import {observeBearing,emptyTerrainResult} from './empty-terrain-survey.mjs';
@@ -192,7 +193,7 @@ if(storeBank?.roadRetry){const {path,sha256,origin}=storeBank.roadRetry,raw=awai
  assert.deepEqual(row.mountedRefusals,[{origin,turns:0,type:'AssertionError',reason:'Cold stock merchant entrance/road refused'}]);}
 // Shop banks derive the class from the pinned registration, never the supplied site.
 const townShop = villageGeneralStoreProbe && generalStoreSources.some(shop =>
-  shop.settlement === 'town' && shop.size === 'large' && ['potion-shop','magic-shop','butcher'].includes(shop.category) &&
+  shop.settlement === 'town' && shop.size === 'large' && (['potion-shop','magic-shop','butcher'].includes(shop.category)||isRegisteredTownPetShop(shop)) &&
   shop.canonicalId === storeBank?.source?.canonicalId && shop.sourceVersion === storeBank.source.sourceVersion &&
   shop.placementSha256 === storeBank.source.placementContractSha256);
 const classification = townShop || townBankProbe ? 'town' : bankProbe || villageInstitutionProbe || villageGeneralStoreProbe || villageModuleProbe ? 'village' : townTradeProbe || townModuleProbe || townInstitutionProbe || townShelterProbe || townHearth ? 'town' :
@@ -923,9 +924,12 @@ for (const canonicalId of ids) {
   const expandedBank = bank && expandedLedgerBank(bank) && requestedTurn === 0;
   const expandedInn = hearth && blueprint.category === 'inn' && requestedTurn === 0 &&
     hearth.staticPlacements.filter(cell => /^pack[14]:/.test(cell.asset)).length > MANUAL14_MAX_CELLS;
-  // An exact reviewed butcher that outgrows the ordinary owner uses the same fenced pages.
+  // The two oversized pet counters use the stock fenced construction pages.
+  // Keep each original's precise count of Pack 1 and 4 cells, including stands.
+  const petPages=isRegisteredTownPetShop(generalSource)&&
+    tradeManualCells.length===generalSource.manual14Rows;
   const expandedShop = requestedTurn === 0 && tradeManualCells.length > MANUAL14_MAX_CELLS &&
-    ((generalStoreSources.includes(generalSource) && generalSource.category === 'butcher') ||
+    (petPages || (generalStoreSources.includes(generalSource) && generalSource.category === 'butcher') ||
      (villageBakeries.includes(generalSource) && generalSource.manual14Rows === tradeManualCells.length));
   const tradeLimit = expandedBank || expandedShop ? MANUAL14_EXPANDED_MAX_ROWS : MANUAL14_MAX_CELLS;
   if (tradeManualCells.length > tradeLimit) {
@@ -1046,6 +1050,29 @@ for (const canonicalId of ids) {
   const retrySectionRefusals = new Map();
   // Only reject an exact, otherwise eligible pose before it spends a mount slot.
   const shopScreen=general&&!bakerySource&&!butcherSource&&shopLotScreen(blueprint,contract);
+  // A single exterior witness has at most five horizontal chunk columns.
+  // This can reject a proposal. The full physical, seat and image checks still run.
+  const frontXs=(isRegisteredTownPetShop(generalSource)||generalSource?.key==='rimefin')?blueprint.voxels
+    .filter(v=>v.z<=Math.floor(generalSource.extents.z/3)).map(v=>v.x):null;
+  const frontRange=frontXs&&[Math.min(...frontXs),Math.max(...frontXs)];
+  const frontOverflow=([x])=>frontRange&&
+    Math.floor((x+frontRange[1])/16)-Math.floor((x+frontRange[0])/16)>4;
+  // An internal door can shift intermediate worker samples, never the
+  // authenticated stock stop or customer cell. Reject only impossible endpoints.
+  const distantStock=([x,y,z])=>{
+    if(generalSource?.key==='rimefin'){
+      const cols=generalSource.route.concat([generalSource.publicCell]).map(([u,,v])=>[Math.floor((x+u)/16),Math.floor((z+v)/16)]);
+      return new Set(cols.map(c=>c[1])).size!==1 || new Set(cols.map(c=>c[0])).size!==2;
+    }
+    if(!frontRange||y+2>15)return false;
+    const [a,,b]=generalSource.route[0],[c,,d]=generalSource.publicCell;
+    return Math.abs(Math.floor((x+a)/16)-Math.floor((x+c)/16))>1||
+      Math.abs(Math.floor((z+b)/16)-Math.floor((z+d)/16))>1;
+  };
+  // Keep the lengthwise staff aisle within a single row of floor chunks.
+  // Diagonal owners can still be queued when the player returns after a restart.
+  const stockRowSpread=([,,z])=>frontRange&&new Set(
+    generalSource.route.map(at=>Math.floor((z+at[2])/16))).size>1;
   let stagingRefusals = 0, firstStagingRefusal;
   function overRoofStage({ plan }) {
     const issue = roofScreen?.(plan);
@@ -1066,6 +1093,9 @@ for (const canonicalId of ids) {
     if (retryModuleBatch && !isFixedOrigin(plan.origin)) return 'changed-retained-foundation';
     const [x, y, z] = plan.origin;
     if (maxBaseY !== undefined && y > maxBaseY || minBaseY !== undefined && y < minBaseY) return 'outside-probed-base-elevation';
+    if(stockRowSpread(plan.origin))return 'stock-row-spread';
+    if(distantStock(plan.origin))return 'stock-endpoint-window';
+    if(frontOverflow(plan.origin))return 'source-frontage-span';
     if(exactTownLookout&&!canAlignRetreat(y))return 'no-source-aligned-upper-retreat';
     if (!materialHeights.length) return;
     if (materialHeights.some(height => !physicalCellY(y + height))) return 'original-fixture-height';
@@ -1148,7 +1178,9 @@ for (const canonicalId of ids) {
   const exactBankHill = Boolean(bank && bank.biome === site.biome && supportsOrdinaryInstitutionHillSite(site, contract) &&
     (bankHillSource(bank) || site.biome === 'mountain' && site.classification === 'village'));
   const reviewedButcher=generalStoreSources.includes(generalSource)&&generalSource.category==='butcher';
-  const exactFoodShopHill=Boolean((butcherSource||bakerySource||reviewedButcher)&&supportsOrdinaryInstitutionHillSite(site,contract));
+  const registeredPetHill=generalStoreSources.includes(generalSource)&&generalSource.category==='pet-shop'&&
+    (generalSource.size==='medium'||generalSource.key==='rimefin'||isRegisteredTownPetShop(generalSource))&&generalSource.paired?.entrances.length===2&&generalSource.paired.entrances.every(d=>d.road&&d.facing==='north');
+  const exactFoodShopHill=Boolean((butcherSource||bakerySource||reviewedButcher||registeredPetHill)&&supportsOrdinaryInstitutionHillSite(site,contract));
   if (!promising.length && ((institutionProbe && institution)||exactStableHill||exactInnHill||exactGrainHill||exactBathHill||exactPublicanHill||exactFoodShopHill||exactBankHill||exactTownLookout||exactVillageCraft||exactTownForgeHill||exactBarracks||exactVillageGatehouse||(villageGeneralStoreProbe && generalSource?.biome==="temperate")) && !fixedPose && !retainedWorld &&
       generator === 'mythwrought-world-ascension-v120' && supportsOrdinaryInstitutionHillBiome(site.biome)) {
     if(!world.pack3Runtime)mountSettlementConstruction(world,storage,{allowCompactPack1:true,includePack3:true});
@@ -1184,6 +1216,7 @@ for (const canonicalId of ids) {
         isReserved: outsideWindow, current, owners, queueRevision: ownerFiles?.queueRevision,
         ...((wideVault || stoneharrow || ironheather || fernharvest) && { limit: 192 }),
         ...(exactTemperatePotionMerchantHill&&shopScreen&&{screenPose:pose=>shopScreen({...pose,entrances:contract.entrances.map(e=>({...e,at:e.at.map((n,i)=>n+pose.origin[i])}))})}),
+        ...((isRegisteredTownPetShop(generalSource)||generalSource?.key==="rimefin")&&shopScreen&&{screenPose:pose=>stockRowSpread(pose.origin)||distantStock(pose.origin)||frontOverflow(pose.origin)||shopScreen({...pose,entrances:contract.entrances.map(e=>({...e,at:e.at.map((n,i)=>n+pose.origin[i])}))})}),
       }) : null;
     // Center the parcel on the requested survey point. A complete
     // crown can extend beyond the footprint. Ordering grants no clearance.
@@ -1327,7 +1360,7 @@ for (const canonicalId of ids) {
         }
         if(!current())break;
         if(repeated(probes))continue;
-        const merchant=villageGeneralStoreProbe&&!bakerySource&&!reviewedButcher&&generalSource?.biome==="temperate"; const proof=await (merchant?prepareOrdinaryMerchantHill:prepareOrdinaryInstitutionHill)(world,{scope,before:serialized,beforeSha256,site,pose,contract,blueprint,probes,reservedAt,current,autoExteriorRamp:!merchant});
+        const merchant=villageGeneralStoreProbe&&!bakerySource&&!reviewedButcher&&!isRegisteredTownPetShop(generalSource)&&generalSource?.biome==="temperate"; const proof=await (merchant?prepareOrdinaryMerchantHill:prepareOrdinaryInstitutionHill)(world,{scope,before:serialized,beforeSha256,site,pose,contract,blueprint,probes,reservedAt,current,autoExteriorRamp:!merchant});
         if(!proof.ok){
           excluded?.remember(proof,pose,probes);
           institutionHillRefusals.push({pose,reason:proof.reason,at:proof.at,owner:hillRefusalOwner(world,proof.at)});
@@ -1580,6 +1613,12 @@ for (const canonicalId of ids) {
             const entrances=plan.entrances.map(e=>({facing:e.facing,at:e.at,ok:hasWalkableSettlementEntrance(reopened.world,candidate,e)})),network=verifyPavedVillageConnections(reopened.world,scopedRoad.institutionRoad.network);
             assert(entrances.every(e=>e.ok)&&scopedRoad.institutionRoad.courses.length===2&&network.ok,JSON.stringify({state:'cold-gatehouse-access',entrances,network}));
             verifyOriginalModuleNavigation(reopened.world,blueprint,plan);
+          } else if (registeredPetHill) {
+            // A paired merchant uses the source-authenticated shop workplace.
+            // The complete merchant street and workday are checked again below.
+            assert(general.role.occupation === 'shopkeeper' && inspectVillageWorkplaces(reopened.world,
+              [{canonicalId,sourceVersion,origin:plan.origin,turns:plan.turns}], [general.role]).length === 1,
+              'Cold pet shop fixtures or workday lost after hill and road');
           }else if(exactTownLookout||exactVillageCraft||exactTownForgeHill||exactBarracks){verifyOriginalModuleNavigation(reopened.world,blueprint,plan);}else if(exactInnHill){const plot={canonicalId,sourceVersion,origin:plan.origin,turns:plan.turns};const [desk]=inspectVillageWorkplaces(reopened.world,[plot],[inn]);const rooms=inspectVillageGuestRooms(reopened.world,plot);assert(desk?.publicCell&&rooms?.rooms.length===inn.rooms.length,'Cold exact inn job or guest rooms lost after hill and road');}else if(exactStableHill){assert(inspectRegionalStableShelter(reopened.world,[{canonicalId,sourceVersion,origin:plan.origin,turns:plan.turns}]),'Cold exact stable pens lost after hill and road');}else if(exactGrainHill){assert(inspectVillageWorkplaces(reopened.world,[{canonicalId,sourceVersion,origin:plan.origin,turns:plan.turns}],[scopedService.workday.nativeBinding]).length===1,'Cold exact grain workday lost after hill and road');}else if(exactBathHill){assert(inspectVillageWorkplaces(reopened.world,[{canonicalId,sourceVersion,origin:plan.origin,turns:plan.turns}],[scopedService.workday.nativeBinding]).length===1,'Cold exact bath workday lost after hill and road');}else if(!hill.merchant&&!butcherSource&&!bakerySource&&!reviewedButcher&&!exactBankHill)verifyOriginalInstitution(reopened.world,blueprint,institution,plan,hearthsDoorCrossing);
           if (hill) assert.ok(hill.current(),'Institution hill deadline or source changed');
           if (exactBankHill && bank.canonicalId === 'r2:bank:enchanted-forest:small:02')

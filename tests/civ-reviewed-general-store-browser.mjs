@@ -115,7 +115,28 @@ const walkIn = [...steps, ...course];
 assert.ok(aside && course.at(-1).map(Math.floor).join() === counter.join());
 // A standing place in front of the door with a clear view of the shop front.
 const target = [door.at[0] + .5, door.at[1] + 1.8, door.at[2] + .5], front = [];
-for (let reach = 8; reach <= 15; reach++) for (let side = -6; side <= 6; side++) {
+// A long north facade can include the last corner of the camera's surface
+// window. Check the real stock owner plan before selecting an exterior view.
+import {chunkWindow} from '../src/voxel.mjs';
+import {planHeightStream} from '../src/world-height-stream.mjs';
+import {sectionWindow, sectionChunkRadius} from '../src/depth.mjs';
+import {runtimeMeshKey} from '../src/world-height.mjs';
+const projected = new Map();
+const previewSpan = { fernhaven: 29, rimehaven: 39, rimefin: 25, dunepaw: 42, willowpaw: 44 }[source.key];
+function projectsFullFront({at:[x,feet,z]}) {
+  if (!previewSpan) return true;
+  const key = [Math.floor(x/16),feet,Math.floor(z/16)].join();
+  if (!projected.has(key)) {
+    const sections = sectionWindow(feet);
+    const ground = sections.flatMap(section => chunkWindow(x+.5,z+.5,sectionChunkRadius(section,sections[0])).map(c=>({...c,section})));
+    const plan = planHeightStream(world,{x:x+.5,z:z+.5,feet,onGround:true,vX:0,vZ:0},ground);
+    const selected = new Set(plan.map(c=>runtimeMeshKey(c.cx,c.cz,c.section)));
+    projected.set(key,regions.every(k=>selected.has(k)));
+  }
+  return projected.get(key);
+}
+const span = previewSpan ?? 6;
+for (let reach = 8; reach <= 15; reach++) for (let side = -span; side <= span; side++) {
   const x = door.at[0] + dx * reach - dz * side, z = door.at[2] + dz * reach + dx * side;
   const feet = Array.from({ length: 12 }, (_, drop) => door.at[1] + 3 - drop).find(y => stands([x, y, z]));
   if (feet === undefined || inside([x, feet, z])) continue;
@@ -136,6 +157,12 @@ const drawsWholeFront = ({ at: [x, , z], clear }) => clear >= 5 && regions.every
   return Math.max(Math.abs(cx - Math.floor(x / 16)), Math.abs(cz - Math.floor(z / 16))) <= 2;
 });
 front.sort((a, b) => drawsWholeFront(b) - drawsWholeFront(a) || b.score - a.score);
+if (previewSpan) {
+  const chosen = front.find(view => drawsWholeFront(view) && projectsFullFront(view));
+  if (preflight) console.log(JSON.stringify({regions, projected:Object.fromEntries(projected),chosen}));
+  assert(chosen, 'No clear exterior view projects all of the exact merchant frontage');
+  front.unshift(chosen);
+}
 assert.ok(front[0]?.clear >= 5, 'No clear standing view of the shop front');
 const browserDependency=installedBrowserDependency({requireFromLauncher:createRequire(import.meta.url)});
 if (preflight) {
@@ -181,9 +208,10 @@ const wait = (test, argument, timeout = 300000) => page.waitForFunction(test, ar
 
 async function launch(label) {
   context = await chromium.launchPersistentContext(profile, { executablePath, args: process.env.CHROMIUM_ARGS?.split(' '),
-    viewport: { width: 932, height: 520 }, isMobile: true, hasTouch: true });
+    viewport: source.category === 'pet-shop' && label === 'cold' ? {width:320,height:180} : { width: 932, height: 520 }, isMobile: true, hasTouch: true });
   page = context.pages()[0] ?? await context.newPage();
   await armPrestigeQualification(page,origin,scope,[sha(placement),sha(paving)]);
+  if (source.category === 'pet-shop') page.setDefaultTimeout(180000);
   page.on('pageerror', error => report.errors.push(error.message));
   await custody.begin(page, label);
   if (label === 'cold') await page.addInitScript(key => { globalThis.savedStoreWorkday = localStorage.getItem(key); }, V8_STORAGE_PREFIX + workdayKey);
@@ -201,6 +229,11 @@ async function enterWorld(cold = false) {
   const qualification=await verifyPrestigeQualification(page,scope,[sha(placement),sha(paving)]);
   if(qualification)(report.prestigeQualification??=[]).push({phase:cold?'cold':'warm',...qualification});
   player = await page.evaluateHandle(trackShopPlayer);
+  if (cold && source.category === 'pet-shop') {
+    // Keep the clerk's floor in view during streaming on the low-cost preset.
+    await page.evaluate(() => window.__mythwroughtTest.setOrientation(0, -Math.PI/2+.02));
+    await page.locator('#renderPreset').selectOption('economy', {force:true});
+  }
   if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
   return until;
 }
@@ -230,15 +263,28 @@ async function held() {
     owners: { base: sha(base(read.banks.base[0])), ...Object.fromEntries(Object.entries(read.banks).filter(([owner]) => owner !== 'base' && !unused.includes(owner)).map(([owner, bytes]) => [owner, sha(bytes)])) } } };
 }
 /** The clerk serving a grounded customer at the authored counter. */
-const watch = options => observeWorkday(page, { scope, player, plan: shiftPlan, ...options, log: event => {
+// On the CPU-only test host, use the standard Economy preset for the shop.
+// Reduce the viewport during approach and workday waits, then restore mobile
+// framing before all menu interactions and pictures. No game clock changes.
+async function waitForClerk(func, cold = false) {
+  if (source.category !== 'pet-shop' || cold) return func();
+  await page.locator('#renderPreset').selectOption('economy', {force:true});
+  await page.evaluate(() => window.__mythwroughtTest.setOrientation(0, Math.PI/2-.02));
+  await page.setViewportSize({width:360,height:206});
+  try { return await func(); } finally {
+    await page.setViewportSize({width:932,height:520});
+    await aim([station[0],station[1]+1.4,station[2]]);
+  }
+}
+const watch = options => waitForClerk(() => observeWorkday(page, { scope, player, plan: shiftPlan, ...options, log: event => {
   (report.shiftObservations ??= []).push(event);
   console.log(JSON.stringify(event));
-}});
+}}), options.cold);
 const serving = cycles => watch({cycles});
 const clerk = () => page.evaluate(([job, site]) => window.__mythwroughtTest.ordinaryVillageWorkday(job, site), [role.occupation, scope.site]);
 const walk = async (stops, pitch = 0) => {
   await checkPlayer(stops);
-  const result = await walkStockStopBatch(page, stops, pitch, null, false, player);
+  const result = await waitForClerk(() => walkStockStopBatch(page, stops, source.category === 'pet-shop' ? 1.5 : pitch, null, false, player));
   await checkPlayer();
   assert.ok(!result.blocked, 'The customer could not walk on: ' + JSON.stringify(result.blocked));
   return result;
@@ -250,7 +296,7 @@ async function drawn(target, name, limit, needed = []) {
   await aim(target);
   await page.evaluate(() => window.__mythwroughtTest.startCivVisualWitness());
   try {
-    let n = 0, previous = -1, seen;
+    let n = 0, previous = -1, seen, indoor = 0;
     for (const until = Date.now() + limit; Date.now() < until && n < 4; await page.waitForTimeout(90)) {
       const { frame, state, incident } = await page.evaluate(({regions, guard}) => {
         const game = window.__mythwroughtTest, frame = game.civVisualWitnessFrame(), { chunks, pending } = game.snapshot();
@@ -263,6 +309,15 @@ async function drawn(target, name, limit, needed = []) {
       const view = visualFrameHandoff(rows, frame, { target }), ready = view.ready && !state.missing.length && !state.pending.length && !state.faults.length && state.pack5Pending === 0;
       n = ready ? n + 1 : 0;
       seen = { frame: frame.frame, ...state, ready, n, reason: view.reason, drawnInView: view.expected?.length };
+      // Indoor clerk pictures are separate from the exterior acceptance. As in
+      // capturePrestigeVisual, waiting cannot bring an unselected exterior
+      // region into a fixed camera. Keep the refusal and require four clean
+      // frames with all selected regions actually resident and drawn.
+      if (source.category === 'pet-shop' && ['counter.png','cold-counter.png'].includes(name)) {
+        indoor = view.reason === 'camera-selection' && !view.missing.length && !view.pending.length &&
+          !view.notDrawn.length && !state.faults.length && state.pack5Pending === 0 ? indoor + 1 : 0;
+        if (indoor >= 4) { seen.indoorFrames = indoor; seen.excluded = view.ineligible; break; }
+      }
     }
     return { witness: seen, sha256: sha(await page.screenshot({ path: out(name) })) };
   } finally { await page.evaluate(() => window.__mythwroughtTest.stopCivVisualWitness()); }
@@ -322,11 +377,32 @@ try {
     catch(error){assert.deepEqual(await held(),prior);report.warmExterior={failed:true,reason:String(error.message??error)};step('source exterior requires later visual-only supplement; preserve actual workday');}
   }
   await checkPlayer();
-  const [x, feet, z] = outside[0];
+  // A pet shop has complete native round trips for the exterior and BOTH
+  // public courses. Start on the last straight run and actually approach the clerk.
+  const shortVisit = source.category === 'pet-shop';
+  let stops = walkIn;
+  if (shortVisit) {
+    const approach = accepted.publicApproachCourse;
+    assert(approach.winner.forward.ok && approach.winner.reverse.ok &&
+      approach.placementSha256 === sha(placement) && approach.companionPavingSha256 === sha(paving));
+    const { publicCourse, pairedPublicCourses } = accepted.interiors;
+    assert(publicCourse.forward.ok && publicCourse.reverse.ok && pairedPublicCourses.length === 2 &&
+      pairedPublicCourses.every(c => c.forward.ok && c.reverse.ok));
+    assert.deepEqual(publicCourse.course.map(({ x, feet, z }) => [x + .5, feet, z + .5]), course);
+    stops = course.slice(-3);
+    assert(stops.length === 3 && stops.every(p => p.every(Number.isFinite)));
+    report.nativeAccess = { approach, publicCourse, pairedPublicCourses };
+  }
+  const [x, feet, z] = shortVisit ? stops[0].map(Math.floor) : outside[0];
   await page.evaluate(([x, y, z]) => window.__mythwroughtTest.teleportCave(x, y, z), [x, feet, z]);
   await wait(() => { const p = window.__mythwroughtTest.m5ObservedPose(); return p.onGround && !p.creative; });
-  report.walkedIn = (await walk(walkIn)).completed.length;
-  step('the customer walked from the paved road through the door to the counter');
+  const inward = await walk(stops);
+  report.walkedIn = inward.completed.length;
+  if (shortVisit) {
+    assert.equal(report.walkedIn, stops.length);
+    report.counterApproach = inward;
+  }
+  step(shortVisit ? 'the customer walked the last two cells to the counter after both complete native routes passed' : 'the customer walked from the paved road through the door to the counter');
   // A settlement can finish opening a moment after the customer arrives. Start watching once the game has registered this clerk.
   const arrived = performance.now();
   await wait(([site, id]) => window.__mythwroughtTest.ordinaryVillageAcceptance(site).citizens.includes(id), [scope.site, workerId], 30000);
@@ -336,6 +412,7 @@ try {
   report.counterSha256 = await picture('counter.png', [station[0], station[1] + 1.4, station[2]]);
   await openTrade();
   await trade('Buy', 120);
+  if (shortVisit) await page.screenshot({path:out('feed-bought.png')});
   await trade('Sell', 80);
   await trade('Buy', 120);
   await panel().getByRole('button', { name: 'Close', exact: true }).tap();
@@ -357,7 +434,7 @@ try {
   report.restockMovement.off = await watch({plan: retreat, before: report.trades.at(-1).worker,
     move: async (kind, stops) => {
       await checkPlayer(stops.map(centre));
-      const result = await walkStockStopBatch(page, stops.map(centre), 0, 16000, false, player);
+      const result = await walkStockStopBatch(page, stops.map(centre), source.category === 'pet-shop' ? 1.5 : 0, 16000, false, player);
       report.restockMovement[kind] = result;
       assert.ok(!result.blocked && result.completed.length === 2, 'Blocked observation walk');
     }});
@@ -388,6 +465,7 @@ try {
   await checkPlayer();
   await page.locator('#save').tap();
   report.saved = await wait(() => { const text = document.querySelector('#status')?.textContent; return text === 'World edits verified and saved' && text; }, undefined, 60000);
+  if (shortVisit) await page.screenshot({path:out('settings-saved.png')});
   assert.deepEqual(await held(), warmHeld);
   workday = await readWorkday();
   assert.equal(await readOrdinaryServiceLedger(page, scope), ledger);
@@ -417,6 +495,10 @@ try {
     [workerId, sha(placement), report.refills[0].cycle]);
   await page.evaluate(([x, y, z]) => window.__mythwroughtTest.teleportCave(x, y, z), counter);
   report.cold.workers = [await watch({ cycles: cursorAtSave.movement.completedCycles, cold: true, coldUntil })];
+  if (shortVisit) {
+    await page.setViewportSize({width:932,height:520});
+    await aim([station[0],station[1]+1.4,station[2]]);
+  }
   // The active writer has now mounted Pack 5. Check the complete unchanged installation.
   const coldHeld = await held();
   assert.deepEqual(coldHeld, warmHeld);

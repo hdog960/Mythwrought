@@ -24,6 +24,7 @@ import { authorizesElderwillowTownService } from './elderwillow-town-capability.
 import { admittedForestLumberyardPlot, forestLumberyardTrade, forestLumberyardWorkday, isExactForestLumberyardPlot,
   openForestLumberyardCommerce } from './original-forest-lumberyard.mjs';
 import { originalRegionalGrainBarns, originalTownGrainBarns } from './original-grain-barns.mjs';
+import {petShopSources} from './original-pet-shops.mjs';
 import {regionalLivestockFeedBarns} from './rimecroft-feed-stock.mjs';
 import {openSiteLivestockFeed} from './rimecroft-feed-live.mjs';
 import { originalRegionalInns } from './original-regional-inns.mjs';
@@ -40,7 +41,7 @@ import { authorizeOrdinaryWhitehook, frostfoldWhitehookPaversIntact, includesWhi
   matchesFrostfoldWhitehookReceipts } from './reviewed-frostfold-whitehook.mjs';
 import { openRedwashStockCommerce } from './redwash-stock-commerce.mjs';
 import { isForestTownInnPlot, openForestTownLodging, openMountainTownLodging, isTemperateTownInnPlot, openTemperateTownLodging, isSnowTownInnPlot, openSnowTownLodging } from './regional-town-services.mjs';
-import { inspectCombinedVillagePlacement } from './service-placement.mjs';
+import { combinedVillagePlacementScope, inspectCombinedVillagePlacement } from './service-placement.mjs';
 import { settlementClassForSite } from './settlement-identity.mjs';
 import { settlementRegionAt } from './site-discovery.mjs';
 import { VILLAGE_ROAD_PAVING_ID } from './village-road.mjs';
@@ -376,6 +377,13 @@ async function attachVillageMerchant(ports,scope,{catalog,readCatalog,roads},set
   if(!store||!isCurrent())return settlement;
   const previous=settlement?.observe,trade=routeStockSettlementVenues([...(settlement?.isTradeAvailable&&settlement?.openCommerce?[settlement]:[]),store.venue]);
   const descriptors=settlement?Object.getOwnPropertyDescriptors(settlement):{};
+  // A site owns one inventory and one recovery journal, even with multiple feed vendors.
+  if(ports.enableRimecroftFeed===true&&!settlement?.rimecroftFeed&&
+     petShopSources.some(s=>s.canonicalId===store.canonicalId&&s.sourceVersion===store.sourceVersion)){
+    descriptors.rimecroftFeed={enumerable:true,value:Object.freeze({site:scope.site,
+      bind:args=>openSiteLivestockFeed({...args,indexedDB:mountainV8DatabaseFactory(ports.indexedDB),
+        scope:combinedVillagePlacementScope(scope),seed:scope.seed,site:scope.site,siteCurrent:isCurrent})})};
+  }
   return Object.freeze(Object.defineProperties({}, {...descriptors,site:{enumerable:true,value:scope.site},isCurrent:{enumerable:true,value:isCurrent},
     citizens:{enumerable:true,value:Object.freeze([...(settlement?.citizens??[]),store.citizen])},observe:{enumerable:true,value:()=>previous?.()??store.observe()},
     commerce:{enumerable:true,get:()=>trade.commerce},commerceLabel:{enumerable:true,get:()=>trade.commerceLabel},

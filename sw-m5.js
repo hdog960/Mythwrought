@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261227-alpha-desert-medium-cohort-594-595';
-const ASSET_RELEASE='20261227-alpha-desert-medium-cohort-594-595';
+const CACHE_NAME=CACHE_PREFIX+'20261227-civ-rimefin-snow-forge-pool';
+const ASSET_RELEASE='20261227-civ-rimefin-snow-forge-pool';
 const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/services/355e158b945d7bec2d89d213999f3ad3f98d0b8726d123525fb352f7cf30de98.json.gz",
   "./assets/civilization/ordinary-desert-production/services/bba7078aca3f279a36dd4c10c56f3ee2ecdf8b66d18e57ed8addac60f75fe1d1.json.gz",
@@ -933,6 +933,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/original-shop-wares.mjs",
   "./src/civilization/original-arcane-retail.mjs",
   "./src/civilization/original-general-store.mjs",
+  "./src/civilization/original-pet-shops.mjs",
   "./src/civilization/paired-reviewed-store-street.mjs",
   "./src/civilization/mountain-merchant-tree-projection.mjs",
   "./src/civilization/named-feature-face-reservation.mjs",

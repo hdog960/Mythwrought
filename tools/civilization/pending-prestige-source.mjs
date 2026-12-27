@@ -1,3 +1,4 @@
+import {isRegisteredTownPetShop} from '../../src/civilization/original-pet-shops.mjs';
 import {isOpenRecess,openRecessPlacement} from './open-hearth-recess.mjs';
 // Developer input for the existing read-only frontage screen. No catalog admission or site authority.
 import assert from 'node:assert/strict';
@@ -215,8 +216,9 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
     // and declared role only. Native placement, paid workday and owner review
     // remain independent; no candidate approval can be inferred here.
     // A medium butcher also has an archived Builder fixture for another turn or budget; its exact row pins its own contract.
-    const merchantClass = size === 'large' && ['potion-shop','magic-shop','butcher'].includes(category) ? 'town' : 'village';
-    if(['general-store','bookshop','tailor','jeweler','butcher','potion-shop','magic-shop'].includes(category)&&(!fixture||category==='butcher')&&(merchantClass==='town'?eligibleClasses:ordinaryClasses).includes(merchantClass)){
+    const townPet = category === 'pet-shop' && isRegisteredTownPetShop({canonicalId,sourceVersion});
+    const merchantClass = size === 'large' && (['potion-shop','magic-shop','butcher'].includes(category) || townPet) ? 'town' : 'village';
+    if(['general-store','bookshop','tailor','jeweler','butcher','potion-shop','magic-shop','pet-shop'].includes(category)&&(!fixture||category==='butcher')&&(merchantClass==='town'?eligibleClasses:ordinaryClasses).includes(merchantClass)){
       const {generalStoreSources,prepareReviewedGeneralStore,reviewedGeneralStorePlacement,reviewedShopSize}=await import('../../src/civilization/original-general-store.mjs');
       const source=generalStoreSources.find(s=>s.canonicalId===canonicalId);
       if(source){

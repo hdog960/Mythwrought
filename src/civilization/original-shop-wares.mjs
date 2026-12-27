@@ -1,3 +1,4 @@
+import { petShopWares } from './original-pet-shops.mjs';
 import { arcaneWares } from './original-arcane-retail.mjs';
 import { findHarvestItem } from '../age-of-harvest/item-catalog.mjs';
 import { villageBakeries } from './original-village-bakeries.mjs';
@@ -149,5 +150,6 @@ export const originalShopWares = Object.freeze([
   ...villageButcherWares,
   ...reviewedButcherWares,
   ...arcaneWares,
+  ...petShopWares,
   ...villageBakeryWares,
 ]);
