@@ -1,0 +1,123 @@
+{
+  "schema": "mythwrought.ironpine-self-reservation-recheck.v1",
+  "queueRevision": 1191,
+  "queueSha256": "07fdf8c0bea2d79fee77e6fbc6c82b2d199ab0520a36f32c3e1b1eeb7993bfd0",
+  "snapshotSha256": "492b0480fb94df6a519e0cc81fdf26785527d8c3b88f71c76f488d3e41cd4558",
+  "archiveSha256": "71cb3d541249726e9c6f24dc6ee73300ee21763c4609a16061efcaa1675cd008",
+  "head": "0152ac06de78999c377b9f9a6475b3424453b458",
+  "B": {
+    "exactReservation": {
+      "candidate": "r2:potion-shop:mountain:large:01",
+      "version": "e13e19b6b69dea8df6f5b10a12de7e518728a82b518d2acc36211d1e687b0214",
+      "seed": 27611,
+      "region": [
+        6,
+        -2
+      ],
+      "site": "civ:surface-v1:27611:6:-2",
+      "origin": [
+        4975,
+        10,
+        -1285
+      ],
+      "turns": 0,
+      "dimensions": [
+        24,
+        16,
+        22
+      ],
+      "road": [
+        [
+          4987,
+          8,
+          -1291
+        ],
+        [
+          4987,
+          8,
+          -1292
+        ],
+        [
+          4987,
+          8,
+          -1293
+        ],
+        [
+          4987,
+          8,
+          -1294
+        ],
+        [
+          4987,
+          8,
+          -1290
+        ],
+        [
+          4987,
+          9,
+          -1289
+        ],
+        [
+          4987,
+          9,
+          -1288
+        ],
+        [
+          4987,
+          10,
+          -1287
+        ],
+        [
+          4987,
+          11,
+          -1286
+        ],
+        [
+          4987,
+          12,
+          -1285
+        ],
+        [
+          4987,
+          12,
+          -1284
+        ]
+      ],
+      "stage": "reserved",
+      "pairSha256": "784fb34dabeb6dc8894a42767a80d6e060a01a498daeb48114faf33dc71b720c",
+      "placementSha256": "d1fc3b424328774114c0f73c667da73e7830cdc9e3a85a7599de71563a6b89e8",
+      "pavingSha256": "7c2b5d16c002e1f89b06728f0a14b8900f873620fb0a7cf7ebaca9c4f144ac83",
+      "purpose": "Independent exact Ironpine Mountain Town B, full11 signed access, preserve historical A role and visual-only if needed.",
+      "ownerReviewSha256": "8822ef7c6274c1e34bea10061aacc2da48d93d86d15802fcac8cfc43eb7c0c2c",
+      "reviewedGeometrySha256": "5b1b6c1651c201f407e01eb6e68aaba3b4710c903c560b597b92d09c02dd0903",
+      "reservedUtc": "2026-12-27T08:06:06.370Z",
+      "reservationRevision": 1191
+    },
+    "ownerReview": {
+      "queueRevision": 1191,
+      "snapshotSha256": "4077766d9517efc02c34627ed89017ed49cb98ed2c73c0324f8a599bf09b8b4e",
+      "archiveSha256": "f04c106d874219e143e84384a0961f6d2b49af8004331f6588bc009dd8caf60e",
+      "geometrySha256": "5b1b6c1651c201f407e01eb6e68aaba3b4710c903c560b597b92d09c02dd0903",
+      "state": "pending-root-reservation",
+      "advanced": false,
+      "conflicts": [],
+      "unresolved": [],
+      "existing": [],
+      "hints": [],
+      "grantsPlacementAuthority": false
+    },
+    "fullRoad": 11
+  },
+  "A": {
+    "actualHistoricalRole": [
+      "ec89c8ea6e260701c3280cda3f10732a47e961e30d0a2e1c23007980ea4363ac",
+      "ded1bf56c56454abef57201b19ebe292f2393c73ab75796e231fc59964cde778",
+      "11a8c0af22ad9c7c24ec44738f11c6806840a23658df9ee64ab96e3a65da38b4",
+      "a4b8ed4574075d63d323c1c2a94cb63836a5971a6cecea0917197f34d5a37e77"
+    ],
+    "existingPair": "f8fd5ba3ee7b27ca392fdd4d4a9771aad5c63f9c54d1931034fdaf5f51b8e9a6",
+    "visualSupplementRequired": true,
+    "ownerProjection": "pending-root-reservation"
+  },
+  "canonicalMutation": false
+}
