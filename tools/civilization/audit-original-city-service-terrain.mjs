@@ -701,7 +701,19 @@ function prepareScopedAccess(world, storage, survey, candidate, expandedManual14
       // approach rather than treating fresh, authenticated brush support as
       // an unrelated saved reservation when expanding the public road.
       const courses=hill.merchantGrade.courses;
-      if(!merchantGradeCourseCountMatches(candidate.plan.entrances,courses)||courses.some(c=>!Array.isArray(c)||c.length<3||c.some(([a,,b])=>outsideSearch(a,b)||water(a,b)))||!verifyPavedVillageConnections(world,courses).ok)return {ok:false,state:'merchant-grade-prefix-unverified',counts};
+      const gradeRefusal=merchantGradeDiagnostic=>({ok:false,state:'merchant-grade-prefix-unverified',counts,merchantGradeDiagnostic});
+      if(!merchantGradeCourseCountMatches(candidate.plan.entrances,courses))
+        return gradeRefusal({kind:'entrance-cardinality-or-descriptor',entrances:candidate.plan.entrances,courses});
+      for(const [routeIndex,course] of courses.entries()){
+        if(!Array.isArray(course)||course.length<3)return gradeRefusal({kind:'grade-course-too-short-or-invalid',routeIndex,course});
+        for(const at of course){
+          const [a,,b]=at;
+          if(outsideSearch(a,b))return gradeRefusal({kind:'outside-owner-search',routeIndex,at,course});
+          if(water(a,b))return gradeRefusal({kind:'water-or-water-buffer',routeIndex,at,course});
+        }
+      }
+      const physical=verifyPavedVillageConnections(world,courses);
+      if(!physical.ok)return gradeRefusal({kind:'mounted-bidirectional-physics',physical,courses});
       const matching=courses.find(c=>c.some(p=>p.join()===start.join())||Math.abs(c[0][0]-start[0])+Math.abs(c[0][2]-start[2])===1&&verifyPavedVillageConnections(world,[[start,c[0]]]).ok);
       if(!matching){
         // Recessed original merchants have a longer stock approach. Its already
@@ -1766,7 +1778,7 @@ for (const canonicalId of ids) {
         const scopedRoad = prepareScopedAccess(cold, readback.storage, survey, candidate, expandedManual14Store, hill, publican);
         let bankHillReopen;
         if (hill || publican) {
-          assert.ok(scopedRoad.ok && consecutiveVillageRoadStages(stage.record,scopedRoad.record,stage.scope),JSON.stringify({state:scopedRoad.state??"nonconsecutive-institution-road-banks",counts:scopedRoad.counts,start:scopedRoad.start,courses:scopedRoad.courses,actual:scopedRoad.actual}));
+          assert.ok(scopedRoad.ok && consecutiveVillageRoadStages(stage.record,scopedRoad.record,stage.scope),JSON.stringify({state:scopedRoad.state??"nonconsecutive-institution-road-banks",counts:scopedRoad.counts,start:scopedRoad.start,courses:scopedRoad.courses,actual:scopedRoad.actual,merchantGradeDiagnostic:scopedRoad.merchantGradeDiagnostic}));
           const paved=openVillagePlacementStage(scopedRoad.record,stage.scope).stage;
           const bank=draftVillagePlacementStorage(seed,paved.staged);
           let coldPort=bank,coldExpanded;
