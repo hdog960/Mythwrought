@@ -19,6 +19,7 @@ const forestTownBathId='r1:bathhouse:enchanted-forest:large:001';
 const approvedForestTownBathRows=new WeakSet();
 const forestFiberBarnId='r1:farm-barn:enchanted-forest:large:001';
 const approvedForestFiberBarnRows=new WeakSet();
+const pinewickGlazesteadId='r3a:carpenter:snow:small:1',approvedPinewickGlazesteadRows=new WeakSet();
 const glimmerrootId='r1:farm-barn:enchanted-forest:large:002',approvedGlimmerrootRows=new WeakSet();
 const mosswhorlId='r1:farm-barn:enchanted-forest:medium:002',approvedMosswhorlRows=new WeakSet();
 const forestLumberyardId='r3:lumberyard:enchanted-forest:small:1';
@@ -134,6 +135,8 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
     assert.ok(approvedMosswhorlRows.has(entry),'Mosswhorl requires typed actual two-site seed sorting and exterior review');
   for(const entry of entries)if(entry.canonicalId===glimmerrootId&&!candidateOnly)
     assert.ok(approvedGlimmerrootRows.has(entry),'Glimmerroot requires typed actual two-site inventory inspection and exterior review');
+  for(const entry of entries)if(entry.canonicalId===pinewickGlazesteadId&&!candidateOnly)
+    assert.ok(approvedPinewickGlazesteadRows.has(entry),'Pinewick/Glazestead requires exact typed two-site carpenter paid role and retained exterior review');
   for(const entry of entries)if(entry.canonicalId===forestFiberBarnId&&!candidateOnly)
     assert.ok(approvedForestFiberBarnRows.has(entry),'Briarhall requires the typed two-site Forest Town barn owner writer');
   for(const entry of entries)if((entry.canonicalId===forestLumberyardId||entry.role==='lumber-worker')&&!candidateOnly)
@@ -545,6 +548,12 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
         assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
         const pins=await verifyReviewedGlimmerroot({entry,prefab,sites,artifacts:review.reviewedGlimmerrootArtifacts,readArtifact:review.readStaffedArtifact});
         recordRole(row,pins);approvedGlimmerrootRows.add(row);
+      }
+      if(entry.canonicalId===pinewickGlazesteadId){
+        const {verifyReviewedPinewickGlazestead}=await import('./reviewed-pinewick-glazestead.mjs');
+        assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
+        const pins=await verifyReviewedPinewickGlazestead({entry,prefab,sites,artifacts:review.reviewedPinewickGlazesteadArtifacts,readArtifact:review.readStaffedArtifact});
+        recordRole(row,pins);approvedPinewickGlazesteadRows.add(row);
       }
     if(entry.role==='healer'&&entry.canonicalId!==gardenCourtId){
       const {verifyReviewedVillageHealer}=await import('./reviewed-village-healer-job.mjs');

@@ -1,0 +1,337 @@
+{
+  "grant": {
+    "folder": "carp01",
+    "id": "r3a:carpenter:snow:small:1",
+    "site": "civ:surface-v1:27051:-16:14",
+    "origin": [
+      -11864,
+      9,
+      11118
+    ],
+    "version": "4f25e303d93cdcf02bb254aeb5292e1622e6a7eafbe0a816313a18889c1b10fc",
+    "contractSha256": "2c016d4dbd33d79cdbec750d795ba7e94dedb8ad9711e3b28a0ebc636712d8a3",
+    "nativeSha256": "00cb4c503d93dc6e404486ff25ff9c23a3effd1b91ce04f802b93338b4b962f2",
+    "pairSha256": "706be256b6da4766f1d54c3b3b348ee529a4692191a2f7736f7f7c3c8f822cbc",
+    "workerSha256": "e29013df35f1de81b1922efd153e657d9397366b071b8ba33691741b90f7c66e",
+    "reservationSha256": "4e0e351fe6f673e7df924c7cdcfafa2d60022332ecafda45944a13e600d7bf81",
+    "accessColumns": 48,
+    "expandedGeometrySha256": "3ca84e6e1bf0b0ab9746f1bef112efcca8c7a022c3cce6dcbe5bcccb5ae89454",
+    "street": [
+      [
+        -11854,
+        8,
+        11147
+      ],
+      [
+        -11854,
+        8,
+        11146
+      ],
+      [
+        -11854,
+        8,
+        11145
+      ],
+      [
+        -11853,
+        9,
+        11147
+      ],
+      [
+        -11855,
+        9,
+        11145
+      ]
+    ],
+    "pavers": [
+      [
+        -11854,
+        8,
+        11147
+      ],
+      [
+        -11854,
+        8,
+        11146
+      ],
+      [
+        -11854,
+        8,
+        11145
+      ]
+    ],
+    "placementSha256": "51ad451434a3ad33815d0cb0b78378f4587a5008e6cb024fa63e05d560fc326f",
+    "pavingSha256": "9317c9dc4da01f36d4357eac52cf2af43b2d0212090cf062950f63ee01b09379",
+    "ware": {
+      "policy": "adventure:ad6:r3a-carpenter-snow-small-1-workday-v1",
+      "itemId": "artifice:material:splitwood-slat",
+      "recipe": "artifice:recipe:splitwood-slat",
+      "consumed": [
+        {
+          "itemId": "artifice:material:dry-twig",
+          "quantity": 2
+        }
+      ],
+      "produced": [
+        {
+          "itemId": "artifice:material:splitwood-slat",
+          "quantity": 1
+        }
+      ],
+      "foundingLots": 8,
+      "lastDelivery": 8,
+      "capacity": 8,
+      "buy": 120,
+      "sell": 80
+    }
+  },
+  "street": {
+    "gate": [
+      -11853,
+      11,
+      11142
+    ],
+    "stageRoadCells": [
+      [
+        -11854,
+        8,
+        11147
+      ],
+      [
+        -11854,
+        8,
+        11146
+      ],
+      [
+        -11854,
+        8,
+        11145
+      ]
+    ],
+    "orderedCourse": [
+      [
+        -11853,
+        9,
+        11147
+      ],
+      [
+        -11854,
+        9,
+        11147
+      ],
+      [
+        -11854,
+        9,
+        11146
+      ],
+      [
+        -11854,
+        9,
+        11145
+      ],
+      [
+        -11855,
+        9,
+        11145
+      ]
+    ],
+    "fromFarEnd": {
+      "ok": true,
+      "forward": {
+        "ok": true,
+        "frames": 68,
+        "reached": 5,
+        "reason": null
+      },
+      "reverse": {
+        "ok": true,
+        "frames": 68,
+        "reached": 5,
+        "reason": null
+      }
+    },
+    "network": {
+      "ok": true
+    },
+    "thresholdStreet": true
+  },
+  "scope": {
+    "site": "civ:surface-v1:27051:-16:14",
+    "seed": 27051,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3a:carpenter:snow:small:1",
+    "sourceVersion": "4f25e303d93cdcf02bb254aeb5292e1622e6a7eafbe0a816313a18889c1b10fc",
+    "origin": [
+      -11864,
+      9,
+      11118
+    ],
+    "turns": 0
+  },
+  "name": "Pinewick",
+  "role": "carpenter",
+  "workerId": "civ:surface-v1:27051:-16:14:r3a-carpenter-snow-small-1:carpenter",
+  "fixtures": [
+    {
+      "at": [
+        6,
+        2,
+        6
+      ],
+      "asset": "pack1:007",
+      "orientation": 0,
+      "numericId": 15,
+      "variant": "lower",
+      "point": [
+        -11858,
+        11,
+        11124
+      ]
+    },
+    {
+      "at": [
+        15,
+        2,
+        18
+      ],
+      "asset": "pack1:007",
+      "orientation": 0,
+      "numericId": 15,
+      "variant": "lower",
+      "point": [
+        -11849,
+        11,
+        11136
+      ]
+    }
+  ],
+  "route": {
+    "route": [
+      [
+        -11856.5,
+        11,
+        11124.5
+      ],
+      [
+        -11855.5,
+        11,
+        11124.5
+      ],
+      [
+        -11854.5,
+        11,
+        11124.5
+      ],
+      [
+        -11853.5,
+        11,
+        11124.5
+      ],
+      [
+        -11852.5,
+        11,
+        11124.5
+      ],
+      [
+        -11851.5,
+        11,
+        11124.5
+      ],
+      [
+        -11851.5,
+        11,
+        11125.5
+      ],
+      [
+        -11851.5,
+        11,
+        11126.5
+      ],
+      [
+        -11851.5,
+        11,
+        11127.5
+      ],
+      [
+        -11851.5,
+        11,
+        11128.5
+      ],
+      [
+        -11851.5,
+        11,
+        11129.5
+      ],
+      [
+        -11851.5,
+        11,
+        11130.5
+      ],
+      [
+        -11851.5,
+        11,
+        11131.5
+      ],
+      [
+        -11850.5,
+        11,
+        11131.5
+      ],
+      [
+        -11849.5,
+        11,
+        11131.5
+      ],
+      [
+        -11849.5,
+        11,
+        11132.5
+      ],
+      [
+        -11849.5,
+        11,
+        11133.5
+      ],
+      [
+        -11849.5,
+        11,
+        11134.5
+      ],
+      [
+        -11849.5,
+        11,
+        11135.5
+      ],
+      [
+        -11849.5,
+        11,
+        11136.5
+      ]
+    ],
+    "publicCell": [
+      -11850,
+      11,
+      11137
+    ]
+  },
+  "customerWalk": [
+    [
+      -11849.5,
+      11,
+      11139.5
+    ],
+    [
+      -11849.5,
+      11,
+      11138.5
+    ],
+    [
+      -11849.5,
+      11,
+      11137.5
+    ]
+  ],
+  "placementContractSha256": "2c016d4dbd33d79cdbec750d795ba7e94dedb8ad9711e3b28a0ebc636712d8a3"
+}

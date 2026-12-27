@@ -1,0 +1,262 @@
+{
+  "visualOnly": true,
+  "retainedCopyInvariant": true,
+  "masterUnchanged": true,
+  "admitted": false,
+  "poolDelta": 0,
+  "site": "civ:surface-v1:27051:-16:14",
+  "plot": {
+    "canonicalId": "r3a:carpenter:snow:small:1",
+    "sourceVersion": "4f25e303d93cdcf02bb254aeb5292e1622e6a7eafbe0a816313a18889c1b10fc",
+    "origin": [
+      -11864,
+      9,
+      11118
+    ],
+    "turns": 0
+  },
+  "worker": "civ:surface-v1:27051:-16:14:r3a-carpenter-snow-small-1:carpenter",
+  "sourceRows": 2564,
+  "pavers": 3,
+  "cellSha256": "eec5367aead04d74f0c94f35efd35233da1ee1743f4edbee06b92760fba88af4",
+  "reportSha256": "a01aac099e7ea896d5f4ffcb8a81b6ca8f48206a87c06022a98753a317af2108",
+  "priorManifest": "fde30228512852d783ac1337726e7034ce0f998868345c5333c70ca1dc393b0c",
+  "priorPair": "706be256b6da4766f1d54c3b3b348ee529a4692191a2f7736f7f7c3c8f822cbc",
+  "priorNative": "00cb4c503d93dc6e404486ff25ff9c23a3effd1b91ce04f802b93338b4b962f2",
+  "ledger": "f2aa247b7ca35badbb9ea6719bf4ca9a3c6e7ef67b7c58f4edbbcdf6f64bdd46",
+  "archivedWorkday": "ee8c87adc39e6171bde29c9cb41a695ec896d605940e4d78c23e3cccd9ee7313",
+  "retainedBeforeAndAfter": "a923daf8e635f3f737f113c7a7dda14add36a0810bdfb220ce75f3b437671b86",
+  "finishedCycles": 8,
+  "health": {
+    "tag": "close",
+    "samples": 118,
+    "min": 100,
+    "max": 100,
+    "fault": null,
+    "last": 100,
+    "hp": 100,
+    "incident": null
+  },
+  "aspect": 1.2986577181208054,
+  "planDimensions": {
+    "width": 387,
+    "height": 298
+  },
+  "actualFramebuffer": {
+    "width": 387,
+    "height": 298
+  },
+  "detailed": [
+    {
+      "label": "clear--11884,15,11127-0.63",
+      "eye": [
+        -11883.5,
+        16.550996249999997,
+        11127.5
+      ],
+      "sourceCenters": 2564,
+      "clear": 2564,
+      "entranceApproachSupport": [
+        -11853,
+        9,
+        11143
+      ],
+      "approachSupportHits": 0,
+      "foreignHits": 0
+    },
+    {
+      "label": "clear--11837,15,11160-0.55",
+      "eye": [
+        -11836.5,
+        16.550996249999997,
+        11160.5
+      ],
+      "sourceCenters": 2564,
+      "clear": 2562,
+      "entranceApproachSupport": [
+        -11853,
+        9,
+        11143
+      ],
+      "approachSupportHits": 2,
+      "foreignHits": 0
+    }
+  ],
+  "review": {
+    "accepted": [
+      "bd1eacc10acdaee2be20aafbd20bafc0e2c34a42737c90b0c316e45108773320",
+      "c538bfaf6771374ec60f48d7317cb3073fdb34c47d0942f8dde2153fc2a66d83"
+    ],
+    "sessionSha256": "19ed28c5f54a2af451b29648812cffe7f2d58f68469df3eeea5a06d56207144c",
+    "assessment": [
+      "West. All twelve owners drawn. Trees remain to either side and the entire roof profile and footing are in frame.",
+      "Elevated southern oblique from a grounded stock position. The front, public stairs and wall are clear. The eight front owners contribute to the complement. All twelve are drawn in the west view."
+    ],
+    "superseded": "Pinewick-A-626.zip is retained as a diagnostic only. It is excluded from this proof.",
+    "rootIndependentReviewPending": true
+  },
+  "strict": {
+    "ok": true,
+    "reason": "all-source-owners-reviewed",
+    "owners": [
+      "-741,694",
+      "-741,695",
+      "-741,696",
+      "-742,694",
+      "-742,695",
+      "-742,696",
+      "sky:-741,694,0",
+      "sky:-741,695,0",
+      "sky:-741,696,0",
+      "sky:-742,694,0",
+      "sky:-742,695,0",
+      "sky:-742,696,0"
+    ],
+    "covered": [
+      "-741,694",
+      "-741,695",
+      "-741,696",
+      "-742,694",
+      "-742,695",
+      "-742,696",
+      "sky:-741,694,0",
+      "sky:-741,695,0",
+      "sky:-741,696,0",
+      "sky:-742,694,0",
+      "sky:-742,695,0",
+      "sky:-742,696,0"
+    ],
+    "uncovered": [],
+    "views": [
+      {
+        "label": "clear--11884,15,11127-0.63",
+        "seat": [
+          -11884,
+          15,
+          11127
+        ],
+        "target": [
+          -11852,
+          17.82,
+          11130.5
+        ],
+        "reason": "view-ready",
+        "expected": [
+          "-741,694",
+          "-741,695",
+          "-741,696",
+          "-742,694",
+          "-742,695",
+          "-742,696",
+          "sky:-741,694,0",
+          "sky:-741,695,0",
+          "sky:-741,696,0",
+          "sky:-742,694,0",
+          "sky:-742,695,0",
+          "sky:-742,696,0"
+        ],
+        "ineligible": [],
+        "offscreen": [],
+        "frame": 75
+      }
+    ]
+  },
+  "union": {
+    "ok": true,
+    "reason": "all-source-owners-reviewed",
+    "owners": [
+      "-741,694",
+      "-741,695",
+      "-741,696",
+      "-742,694",
+      "-742,695",
+      "-742,696",
+      "sky:-741,694,0",
+      "sky:-741,695,0",
+      "sky:-741,696,0",
+      "sky:-742,694,0",
+      "sky:-742,695,0",
+      "sky:-742,696,0"
+    ],
+    "covered": [
+      "-741,694",
+      "-741,695",
+      "-741,696",
+      "-742,694",
+      "-742,695",
+      "-742,696",
+      "sky:-741,694,0",
+      "sky:-741,695,0",
+      "sky:-741,696,0",
+      "sky:-742,694,0",
+      "sky:-742,695,0",
+      "sky:-742,696,0"
+    ],
+    "uncovered": [],
+    "views": [
+      {
+        "label": "clear--11884,15,11127-0.63",
+        "seat": [
+          -11884,
+          15,
+          11127
+        ],
+        "target": [
+          -11852,
+          17.82,
+          11130.5
+        ],
+        "reason": "view-ready",
+        "expected": [
+          "-741,694",
+          "-741,695",
+          "-741,696",
+          "-742,694",
+          "-742,695",
+          "-742,696",
+          "sky:-741,694,0",
+          "sky:-741,695,0",
+          "sky:-741,696,0",
+          "sky:-742,694,0",
+          "sky:-742,695,0",
+          "sky:-742,696,0"
+        ],
+        "ineligible": [],
+        "offscreen": [],
+        "frame": 75
+      },
+      {
+        "label": "clear--11837,15,11160-0.55",
+        "seat": [
+          -11837,
+          15,
+          11160
+        ],
+        "target": [
+          -11852,
+          16.700000000000003,
+          11130.5
+        ],
+        "reason": "view-ready",
+        "expected": [
+          "-741,695",
+          "-741,696",
+          "-742,695",
+          "-742,696",
+          "sky:-741,695,0",
+          "sky:-741,696,0",
+          "sky:-742,695,0",
+          "sky:-742,696,0"
+        ],
+        "ineligible": [
+          "-741,694",
+          "-742,694",
+          "sky:-741,694,0",
+          "sky:-742,694,0"
+        ],
+        "offscreen": [],
+        "frame": 94
+      }
+    ]
+  }
+}
