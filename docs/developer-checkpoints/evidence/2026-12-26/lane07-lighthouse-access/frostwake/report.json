@@ -1,0 +1,836 @@
+{
+  "schema": "mythwrought.lane07-public-access.v1",
+  "canonicalId": "r1:lighthouse:snow:small:002",
+  "sourceVersion": "5cd1035917a6e45048e77cf681263fe26c72e034cea5b76649221dd01aedbda0",
+  "scope": {
+    "site": "civ:surface-v1:1518278573:7:2",
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "identity": {
+    "id": "civ:surface-v1:1518278573:7:2",
+    "biome": "snow",
+    "classification": "village",
+    "name": "Winterbrook"
+  },
+  "plot": {
+    "canonicalId": "r1:lighthouse:snow:small:002",
+    "sourceVersion": "5cd1035917a6e45048e77cf681263fe26c72e034cea5b76649221dd01aedbda0",
+    "origin": [
+      5726,
+      9,
+      1894
+    ],
+    "turns": 0
+  },
+  "source": {
+    "key": "frostwake",
+    "title": "Frostwake Crown-Bridge Lighthouse",
+    "canonicalId": "r1:lighthouse:snow:small:002",
+    "sourceVersion": "5cd1035917a6e45048e77cf681263fe26c72e034cea5b76649221dd01aedbda0",
+    "placementContractSha256": "fa5ef35ea80c620f0ec103541bb89649ef07a001332fde82bc9d573c332d9517",
+    "biome": "snow",
+    "turns": 0,
+    "entrance": [
+      20,
+      1,
+      2
+    ],
+    "extents": {
+      "x": 38,
+      "y": 32,
+      "z": 41
+    }
+  },
+  "nativeReportSha256": "efe019b2f4889deac99ec2d3558500406c728c3e31ac94abb42330ad19eda3ee",
+  "pairSha256": "294c3061151319785495e56ff5f1fef3ecf16415f20a5ba743dab415e9c5d2f6",
+  "manifestSha256": "a78f0700fff91eea29902f0c78e0e13eb512ab5f0633c5969b6eb0f91ebce384",
+  "expected": [
+    "7266d42ceb43ef5ce9bce123eab0409503807d30ee5885c750e5804361264c41",
+    "2b0fc71edead5abf9e7e63bff46452c7712d31725529285b25f856140d569d12"
+  ],
+  "access": {
+    "role": "passive-public-access",
+    "worker": false,
+    "signal": false,
+    "upperAccess": false,
+    "program": "Hand-authored staggered six-wing coastal winter lighthouse with a tall masonry beacon crown, eight real high upright source windows, a true sky-open snowdrift alcove, shore landing, detached keeper/charts rooms, south drying bridge and genuine interior circulation; beacon NOT lit and upper tower NOT live-navigable",
+    "sourceFlags": {
+      "raisedBeaconUnlit": true,
+      "upperTowerTraversable": false,
+      "realStaircaseInstalled": false,
+      "liveBeaconPowered": false
+    },
+    "walkableLevels": [
+      1
+    ],
+    "walkableCells": 653,
+    "portalCount": 9,
+    "rooms": [
+      "north-windward-landing",
+      "entry-storm-door-vestibule",
+      "west-keeper-kitchen",
+      "east-charts-and-coastal-survey",
+      "ground-beacon-ring-circulation",
+      "northwest-snowcloak-nook",
+      "east-lens-spare-and-wick-store",
+      "south-winter-supply-drying-bridge"
+    ],
+    "fixtures": [
+      {
+        "at": [
+          20,
+          1,
+          7
+        ],
+        "asset": "pack4:059",
+        "purpose": "empty-harbor-log",
+        "workingMechanics": false
+      },
+      {
+        "at": [
+          8,
+          1,
+          16
+        ],
+        "asset": "pack4:059",
+        "purpose": "cold-kitchen-cabinet",
+        "workingMechanics": false
+      },
+      {
+        "at": [
+          20,
+          1,
+          19
+        ],
+        "asset": "pack4:059",
+        "purpose": "unlit-beacon-lens-model",
+        "workingMechanics": false
+      },
+      {
+        "at": [
+          15,
+          1,
+          34
+        ],
+        "asset": "pack4:059",
+        "purpose": "dry-crate-shelf",
+        "workingMechanics": false
+      },
+      {
+        "at": [
+          31,
+          1,
+          26
+        ],
+        "asset": "pack4:059",
+        "purpose": "spare-frostglass",
+        "workingMechanics": false
+      }
+    ]
+  },
+  "physicalKeys": [
+    "358,118",
+    "358,119",
+    "358,120",
+    "359,118",
+    "359,119",
+    "359,120",
+    "360,119",
+    "360,120",
+    "sky:358,118,0",
+    "sky:358,119,0",
+    "sky:359,118,0",
+    "sky:359,119,0",
+    "sky:359,120,0",
+    "sky:360,119,0",
+    "sky:360,120,0"
+  ],
+  "courseSha256": "5d80b143d12bd0f8a2d0fa93e7caa36a1820b54244e57a657150c1bc57ae9753",
+  "overlaySha256": "9cf1d826cf3f71f3466cdcebde80efc958317a6b0e9dd13e87ce6ca76e7b422a",
+  "sourceCells": 4515,
+  "viewport": {
+    "width": 800,
+    "height": 420
+  },
+  "node": "v24.22.3",
+  "runnerSha256": "33f042c1ef75a5f9f7ed93a56fb826a3d2f83bcd742897005b365f62372f5345",
+  "exteriorHelperSha256": "f111c23cbfa8f11a90343e7da4b277c7977fa7512d97d44191aec936e199ed2e",
+  "playerTravel": "Stock movement through the entry. Grounded test positions in each room. Independent stock physics in both directions.",
+  "elapsed": {
+    "mounted": 81512,
+    "warm": 143879,
+    "front": 201873,
+    "entered": 219743,
+    "rooms": 255834,
+    "saved": 268261,
+    "cold": 368915
+  },
+  "images": {
+    "front": "af12482fcd98003e052eac6f2c91d0b353163aa3b6c59cf324f99fae69ff3689",
+    "room-1": "8f81c834e3623a020b5ba882e521c37e38f3fc488322f1bcbf4962c32252c7b0",
+    "room-2": "d958204ad6b9aa9a7a8baca489e334d997d9bbf08a48689bf67e8b7edae57e16",
+    "room-3": "0d5a7f6c49a5f0c3635862f0a103a3398976f12ef73c1f1c5147ce4ee6245026",
+    "room-4": "3e9c333289d7c1757a6b4200ec402029c9a4c2270602025af9ea7dde34482996",
+    "room-5": "1849d32e5e5935061ce2d05c33d60065b7cdacd898a6009a9e48b1c80961baf0",
+    "room-6": "8a81ef107f42ba22091321b3a79b6792026e64d21d9725b1e0af143cc4704c48",
+    "room-7": "da2153bd3100c7693bc806621715cff4034da4c4c138553b78c15b025d6369f5",
+    "room-8": "ccc9897f9108bc95c868706918e13ad34358a9c42ec31193eb9bc2109e5c6274",
+    "settings-save": "2bc747d53937dbc55f41238f718c2a75777f7c2b03c68dcd49f3efeec35e4a84",
+    "cold-interior": "831f66f7d1232aba81fa9b697b81544e4cfd731247feccf2a0533a4669d812e0",
+    "cold-entry": "de8dfc4afd9bcc4684d011974695c29d396a4433a1ae09a96cb75c349396b2a4"
+  },
+  "errors": [],
+  "candidateOnly": true,
+  "verified": true,
+  "admitted": false,
+  "browserDependency": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779"
+  },
+  "browserCustody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:33475",
+    "profileAbsentMs": 1798328936402,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798328940519,
+        "requests": [
+          {
+            "requestId": "28917F76BD10DAD0EC1D1399D3B2E336",
+            "method": "GET",
+            "url": "http://127.0.0.1:33475/preboot",
+            "ms": 1798328940654
+          },
+          {
+            "requestId": "3BA63A19FE9B5EF34AB331EFF49FFCBB",
+            "method": "GET",
+            "url": "http://127.0.0.1:33475/?alpha-preview",
+            "ms": 1798329017917
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "28917F76BD10DAD0EC1D1399D3B2E336",
+            "url": "http://127.0.0.1:33475/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798328940684
+          },
+          {
+            "requestId": "3BA63A19FE9B5EF34AB331EFF49FFCBB",
+            "url": "http://127.0.0.1:33475/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798329017938
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:33475/preboot",
+            "ms": 1798328940732
+          },
+          {
+            "url": "http://127.0.0.1:33475/?alpha-preview",
+            "ms": 1798329017958
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:33475/preboot",
+            "ms": 1798328940539
+          },
+          {
+            "url": "http://127.0.0.1:33475/?alpha-preview",
+            "ms": 1798329017905
+          }
+        ],
+        "closedMs": 1798329204611,
+        "sessions": [
+          {
+            "name": "Session_13442802541528372",
+            "bytes": 16854,
+            "sha256": "675d121245ac48e2be6d002f9e866ef5de8d4cab812bc16de547268d67977f57",
+            "createdMs": 1798328941525.3408,
+            "modifiedMs": 1798329203583.2202,
+            "visits": [
+              "http://127.0.0.1:33475/preboot",
+              "http://127.0.0.1:33475/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798329206881,
+        "requests": [
+          {
+            "requestId": "EC5B737A714C94667CFF32EA60D1C321",
+            "method": "GET",
+            "url": "http://127.0.0.1:33475/?alpha-preview",
+            "ms": 1798329206939
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "EC5B737A714C94667CFF32EA60D1C321",
+            "url": "http://127.0.0.1:33475/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798329207004
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:33475/?alpha-preview",
+            "ms": 1798329207015
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:33475/?alpha-preview",
+            "ms": 1798329206918
+          }
+        ],
+        "closedMs": 1798329305228,
+        "sessions": [
+          {
+            "name": "Session_13442802541528372",
+            "bytes": 16854,
+            "sha256": "675d121245ac48e2be6d002f9e866ef5de8d4cab812bc16de547268d67977f57",
+            "createdMs": 1798328941525.3408,
+            "modifiedMs": 1798329203583.2202,
+            "visits": [
+              "http://127.0.0.1:33475/preboot",
+              "http://127.0.0.1:33475/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442802808249643",
+            "bytes": 18159,
+            "sha256": "89a35d261d2f47bc2909cb1c2279edf3abc901d97e6868c8c9fb9de4cef907ca",
+            "createdMs": 1798329208247.3335,
+            "modifiedMs": 1798329267936.7766,
+            "visits": [
+              "http://127.0.0.1:33475/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "f0a5b0ba2b03f65984a42d194221d68b3606cdcfab3d397a4c57967cb4bab385"
+      }
+    ]
+  },
+  "chromium": "156.0.8078.79",
+  "renderPreset": "economy",
+  "deviceScaleFactor": 0.5,
+  "before": {
+    "receipt": {
+      "placementSha256": "7266d42ceb43ef5ce9bce123eab0409503807d30ee5885c750e5804361264c41",
+      "pavedStageSha256": "2b0fc71edead5abf9e7e63bff46452c7712d31725529285b25f856140d569d12",
+      "plots": [
+        {
+          "canonicalId": "r1:lighthouse:snow:small:002",
+          "sourceVersion": "5cd1035917a6e45048e77cf681263fe26c72e034cea5b76649221dd01aedbda0",
+          "origin": [
+            5726,
+            9,
+            1894
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "banks": {
+      "base": "9c0b775fadf657507eb03000eb278772f11ccbaab60f3531e2bc048b85c862fd",
+      "profile": "3251de0364efce7bc3113da8bb56c88bc386fc9007f35816747bc685905c0501",
+      "pack2": "f4d578d8e6c99344e94b9a7a556af9495c1254e113f9db27efdcf3d76acb5178",
+      "manual14": "e8f2bf870c3c89a92e34d664de98efd95344fd68b7b8976249c431a9b8f2710e",
+      "pack5": "a51f5d465a696661782557b82c25610c06b3cecda229fa67d7caaa2b50e2dc9e",
+      "pack3": "a2b67a7810f45a44b6b5e6e76f6bced51ec0bced9ffb254f5cb3129f82aa5d9e"
+    },
+    "roads": [
+      71,
+      71,
+      71
+    ],
+    "cells": 4515,
+    "occupancySha256": "abac924ade7a0d4f50fa03b0fd0fdba302737d01240fd0f74fb49fc0bf4a6b15"
+  },
+  "front": {
+    "candidate": {
+      "point": [
+        5729,
+        10,
+        1888
+      ],
+      "target": [
+        5743,
+        18,
+        1910
+      ],
+      "clear": 9
+    },
+    "pose": {
+      "x": 5729.5,
+      "z": 1888.5,
+      "feet": 10.000996249999998,
+      "yaw": 3.141592653589793,
+      "seed": 1518278573,
+      "creative": false,
+      "onGround": true
+    },
+    "target": [
+      5743,
+      18,
+      1910
+    ],
+    "witness": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "358,118",
+        "358,119",
+        "358,120",
+        "359,118",
+        "359,119",
+        "359,120",
+        "360,119",
+        "360,120",
+        "sky:358,118,0",
+        "sky:358,119,0",
+        "sky:359,118,0",
+        "sky:359,119,0",
+        "sky:359,120,0",
+        "sky:360,119,0",
+        "sky:360,120,0"
+      ],
+      "offscreen": [],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0,
+        "pitch": 5.551115123125783e-17
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 86
+    },
+    "consecutive": 3,
+    "priorFrame": 15
+  },
+  "entry": {
+    "start": {
+      "x": 5746.5,
+      "z": 1895.5,
+      "feet": 10.01,
+      "yaw": 0.5667292175235064,
+      "seed": 1518278573,
+      "creative": false,
+      "onGround": true
+    },
+    "steps": [
+      [
+        5746.6,
+        10,
+        1895.5
+      ],
+      [
+        5746.6,
+        10,
+        1896.5
+      ],
+      [
+        5746.5,
+        10,
+        1897.5
+      ]
+    ],
+    "completed": [
+      {
+        "point": [
+          5746.6,
+          10,
+          1896.5
+        ],
+        "reached": {
+          "x": 5746.596662131784,
+          "z": 1896.4666213178352,
+          "feet": 10.000996249999998,
+          "yaw": 0.09966865249740683,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          5746.5,
+          10,
+          1897.5
+        ],
+        "reached": {
+          "x": 5746.504873768314,
+          "z": 1897.4975630296747,
+          "feet": 10.000996249999998,
+          "yaw": -0.19525895443126356,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        }
+      }
+    ]
+  },
+  "rooms": [
+    {
+      "room": "north-windward-landing",
+      "at": [
+        5745,
+        10,
+        1901
+      ],
+      "pose": {
+        "x": 5745.5,
+        "z": 1901.5,
+        "feet": 10.01,
+        "yaw": -0.19525895443126356,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "target": [
+        5746,
+        10,
+        1901
+      ],
+      "image": "room-1"
+    },
+    {
+      "room": "entry-storm-door-vestibule",
+      "at": [
+        5745,
+        10,
+        1908
+      ],
+      "pose": {
+        "x": 5745.5,
+        "z": 1908.5,
+        "feet": 10.01,
+        "yaw": 1.5707963267948966,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "target": [
+        5746,
+        10,
+        1913
+      ],
+      "image": "room-2"
+    },
+    {
+      "room": "west-keeper-kitchen",
+      "at": [
+        5735,
+        10,
+        1911
+      ],
+      "pose": {
+        "x": 5735.5,
+        "z": 1911.5,
+        "feet": 10.01,
+        "yaw": 0.19739555984988075,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "target": [
+        5734,
+        10,
+        1910
+      ],
+      "image": "room-3"
+    },
+    {
+      "room": "east-charts-and-coastal-survey",
+      "at": [
+        5755,
+        10,
+        1912
+      ],
+      "pose": {
+        "x": 5755.5,
+        "z": 1912.5,
+        "feet": 10.000996249999998,
+        "yaw": -2.356194490192345,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "target": [
+        5757,
+        10,
+        1920
+      ],
+      "image": "room-4"
+    },
+    {
+      "room": "ground-beacon-ring-circulation",
+      "at": [
+        5745,
+        10,
+        1913
+      ],
+      "pose": {
+        "x": 5745.5,
+        "z": 1913.5,
+        "feet": 10.01,
+        "yaw": 0.24497866312686414,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "target": [
+        5746,
+        10,
+        1913
+      ],
+      "image": "room-5"
+    },
+    {
+      "room": "northwest-snowcloak-nook",
+      "at": [
+        5736,
+        10,
+        1922
+      ],
+      "pose": {
+        "x": 5736.5,
+        "z": 1922.5,
+        "feet": 10.01,
+        "yaw": 1.5707963267948966,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "target": [
+        5741,
+        10,
+        1928
+      ],
+      "image": "room-6"
+    },
+    {
+      "room": "east-lens-spare-and-wick-store",
+      "at": [
+        5755,
+        10,
+        1920
+      ],
+      "pose": {
+        "x": 5755.5,
+        "z": 1920.5,
+        "feet": 10.01,
+        "yaw": 0.6947382761967031,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "target": [
+        5757,
+        10,
+        1920
+      ],
+      "image": "room-7"
+    },
+    {
+      "room": "south-winter-supply-drying-bridge",
+      "at": [
+        5746,
+        10,
+        1927
+      ],
+      "pose": {
+        "x": 5746.5,
+        "z": 1927.5,
+        "feet": 10.01,
+        "yaw": 1.5707963267948966,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "target": [
+        5741,
+        10,
+        1928
+      ],
+      "image": "room-8"
+    }
+  ],
+  "settingsSave": "World edits verified and saved",
+  "saved": {
+    "receipt": {
+      "placementSha256": "7266d42ceb43ef5ce9bce123eab0409503807d30ee5885c750e5804361264c41",
+      "pavedStageSha256": "2b0fc71edead5abf9e7e63bff46452c7712d31725529285b25f856140d569d12",
+      "plots": [
+        {
+          "canonicalId": "r1:lighthouse:snow:small:002",
+          "sourceVersion": "5cd1035917a6e45048e77cf681263fe26c72e034cea5b76649221dd01aedbda0",
+          "origin": [
+            5726,
+            9,
+            1894
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "banks": {
+      "base": "9c0b775fadf657507eb03000eb278772f11ccbaab60f3531e2bc048b85c862fd",
+      "profile": "3251de0364efce7bc3113da8bb56c88bc386fc9007f35816747bc685905c0501",
+      "pack2": "f4d578d8e6c99344e94b9a7a556af9495c1254e113f9db27efdcf3d76acb5178",
+      "manual14": "e8f2bf870c3c89a92e34d664de98efd95344fd68b7b8976249c431a9b8f2710e",
+      "pack5": "a51f5d465a696661782557b82c25610c06b3cecda229fa67d7caaa2b50e2dc9e",
+      "pack3": "a2b67a7810f45a44b6b5e6e76f6bced51ec0bced9ffb254f5cb3129f82aa5d9e"
+    },
+    "roads": [
+      71,
+      71,
+      71
+    ],
+    "cells": 4515,
+    "occupancySha256": "abac924ade7a0d4f50fa03b0fd0fdba302737d01240fd0f74fb49fc0bf4a6b15"
+  },
+  "originClosed": "ECONNREFUSED",
+  "cold": {
+    "receipt": {
+      "placementSha256": "7266d42ceb43ef5ce9bce123eab0409503807d30ee5885c750e5804361264c41",
+      "pavedStageSha256": "2b0fc71edead5abf9e7e63bff46452c7712d31725529285b25f856140d569d12",
+      "plots": [
+        {
+          "canonicalId": "r1:lighthouse:snow:small:002",
+          "sourceVersion": "5cd1035917a6e45048e77cf681263fe26c72e034cea5b76649221dd01aedbda0",
+          "origin": [
+            5726,
+            9,
+            1894
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "banks": {
+      "base": "9c0b775fadf657507eb03000eb278772f11ccbaab60f3531e2bc048b85c862fd",
+      "profile": "3251de0364efce7bc3113da8bb56c88bc386fc9007f35816747bc685905c0501",
+      "pack2": "f4d578d8e6c99344e94b9a7a556af9495c1254e113f9db27efdcf3d76acb5178",
+      "manual14": "e8f2bf870c3c89a92e34d664de98efd95344fd68b7b8976249c431a9b8f2710e",
+      "pack5": "a51f5d465a696661782557b82c25610c06b3cecda229fa67d7caaa2b50e2dc9e",
+      "pack3": "a2b67a7810f45a44b6b5e6e76f6bced51ec0bced9ffb254f5cb3129f82aa5d9e"
+    },
+    "roads": [
+      71,
+      71,
+      71
+    ],
+    "cells": 4515,
+    "occupancySha256": "abac924ade7a0d4f50fa03b0fd0fdba302737d01240fd0f74fb49fc0bf4a6b15"
+  },
+  "coldRoom": {
+    "room": "south-winter-supply-drying-bridge",
+    "at": [
+      5746,
+      10,
+      1927
+    ],
+    "pose": {
+      "x": 5746.5,
+      "z": 1927.5,
+      "feet": 10.000996249999998,
+      "yaw": 3.141592653589793,
+      "seed": 1518278573,
+      "creative": false,
+      "onGround": true
+    },
+    "target": [
+      5741,
+      10,
+      1928
+    ],
+    "image": "cold-interior"
+  },
+  "coldEntry": {
+    "start": {
+      "x": 5746.5,
+      "z": 1895.5,
+      "feet": 10.001535642000002,
+      "yaw": -1.373400766945016,
+      "seed": 1518278573,
+      "creative": false,
+      "onGround": true
+    },
+    "steps": [
+      [
+        5746.6,
+        10,
+        1895.5
+      ],
+      [
+        5746.6,
+        10,
+        1896.5
+      ],
+      [
+        5746.5,
+        10,
+        1897.5
+      ]
+    ],
+    "completed": [
+      {
+        "point": [
+          5746.6,
+          10,
+          1896.5
+        ],
+        "reached": {
+          "x": 5746.597356157467,
+          "z": 1896.4735615746781,
+          "feet": 10.001535642000002,
+          "yaw": 0.09966865249635685,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          5746.5,
+          10,
+          1897.5
+        ],
+        "reached": {
+          "x": 5746.503764413524,
+          "z": 1897.5042731940537,
+          "feet": 10.001535642000002,
+          "yaw": -0.2001694428440527,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        }
+      }
+    ]
+  },
+  "graphics": {
+    "glError": 0,
+    "contextLost": false,
+    "faults": []
+  }
+}

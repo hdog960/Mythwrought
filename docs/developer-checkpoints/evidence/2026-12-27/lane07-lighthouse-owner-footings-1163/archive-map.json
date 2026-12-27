@@ -1,0 +1,2460 @@
+{
+  "canonical": "15a1da0add3900df17bd384ed09ab37e6627fcd4",
+  "ownerRevision": 1163,
+  "observedQueueRevision": 1163,
+  "mutualOverlap": [
+    [
+      "frostwake",
+      "frostspire"
+    ]
+  ],
+  "admissions": 610,
+  "candidates": [
+    {
+      "id": "r1:lighthouse:desert:small:001",
+      "version": "90e69c6c66a89d52262d7f77909ccfbfe50246f24e358d8bfff8a8c865359d99",
+      "stage": "verified-ready",
+      "verifiedReady": true,
+      "eligibility": "worker-free",
+      "evidence": {
+        "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/dunespire/job-ready-receipt.json",
+        "sourceSeal": "90e69c6c66a89d52262d7f77909ccfbfe50246f24e358d8bfff8a8c865359d99",
+        "jobReportSha256": "f699e4e08563ceb1e78f7313dc5abbe761a80cef8d98a2acc78075fd1803e946",
+        "nativePairSha256": "91c3e673887f5938c75297bd48de678997ff8eba302181d355e3f2bd60686bc9",
+        "manifestSha256": "a78f0700fff91eea29902f0c78e0e13eb512ab5f0633c5969b6eb0f91ebce384"
+      }
+    },
+    {
+      "id": "r1:lighthouse:mountain:medium:001",
+      "version": "c892f96fb9a267b60ed592f06da2153a1e49292cbe1ccbfd8533425928d90e81",
+      "stage": "verified-ready",
+      "verifiedReady": true,
+      "eligibility": "worker-free",
+      "evidence": {
+        "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragfork/job-ready-receipt.json",
+        "sourceSeal": "c892f96fb9a267b60ed592f06da2153a1e49292cbe1ccbfd8533425928d90e81",
+        "jobReportSha256": "9602cbe540d53943e7f6cbcf2ff37eb96e1d187173e9668fc2f4da85b150c899",
+        "nativePairSha256": "03da3bafa32c4beaef07fbe21bed573238fb4bbe94380b3515b136b2f56396d9",
+        "manifestSha256": "a78f0700fff91eea29902f0c78e0e13eb512ab5f0633c5969b6eb0f91ebce384"
+      }
+    },
+    {
+      "id": "r1:lighthouse:snow:small:002",
+      "version": "5cd1035917a6e45048e77cf681263fe26c72e034cea5b76649221dd01aedbda0",
+      "stage": "verified-ready",
+      "verifiedReady": true,
+      "eligibility": "worker-free",
+      "evidence": {
+        "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostwake/job-ready-receipt.json",
+        "sourceSeal": "5cd1035917a6e45048e77cf681263fe26c72e034cea5b76649221dd01aedbda0",
+        "jobReportSha256": "bbd88a94e0ed0c4b7b415cd5b4a1fe4c4a052d639ee9fcc569f0711a4ddcc5df",
+        "nativePairSha256": "294c3061151319785495e56ff5f1fef3ecf16415f20a5ba743dab415e9c5d2f6",
+        "manifestSha256": "a78f0700fff91eea29902f0c78e0e13eb512ab5f0633c5969b6eb0f91ebce384"
+      }
+    },
+    {
+      "id": "r1:lighthouse:enchanted-forest:small:003",
+      "version": "8f5034d587e04fd7ba0c565b3ef6381848f1a31964c2def7aab2de7ae7c0c72d",
+      "stage": "verified-ready",
+      "verifiedReady": true,
+      "eligibility": "worker-free",
+      "evidence": {
+        "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/wispcrest/job-ready-receipt.json",
+        "sourceSeal": "8f5034d587e04fd7ba0c565b3ef6381848f1a31964c2def7aab2de7ae7c0c72d",
+        "jobReportSha256": "217651e0b5dcce56cc288b55711d1803c177cead1eaf5c6cacdc0bd3857ae565",
+        "nativePairSha256": "9529dfe4797cc4f8dd213332ced64211db319d8e0584f5ad9cdd5b2a6e6e379f",
+        "manifestSha256": "b92e953e2e74e469ef479771813b3f00bc04ec1ad53c3f7efc30d1903081a202"
+      }
+    }
+  ],
+  "projection": {
+    "schema": "mythwrought.catalogable-pool.v1",
+    "registry": {
+      "approvedCount": 610,
+      "alphaTarget": 1515
+    },
+    "count": 4,
+    "remaining": 905,
+    "dispatchableCount": 4,
+    "placementHeldCount": 0,
+    "activeCount": 0,
+    "entries": [
+      {
+        "id": "r1:lighthouse:desert:small:001",
+        "version": "90e69c6c66a89d52262d7f77909ccfbfe50246f24e358d8bfff8a8c865359d99",
+        "eligibility": "worker-free",
+        "evidence": {
+          "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/dunespire/job-ready-receipt.json",
+          "sourceSeal": "90e69c6c66a89d52262d7f77909ccfbfe50246f24e358d8bfff8a8c865359d99",
+          "jobReportSha256": "f699e4e08563ceb1e78f7313dc5abbe761a80cef8d98a2acc78075fd1803e946",
+          "nativePairSha256": "91c3e673887f5938c75297bd48de678997ff8eba302181d355e3f2bd60686bc9",
+          "manifestSha256": "a78f0700fff91eea29902f0c78e0e13eb512ab5f0633c5969b6eb0f91ebce384"
+        },
+        "stage": "verified-ready",
+        "next": "Await an exact catalog assignment",
+        "placementHold": null,
+        "lane": "dispatchable"
+      },
+      {
+        "id": "r1:lighthouse:mountain:medium:001",
+        "version": "c892f96fb9a267b60ed592f06da2153a1e49292cbe1ccbfd8533425928d90e81",
+        "eligibility": "worker-free",
+        "evidence": {
+          "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragfork/job-ready-receipt.json",
+          "sourceSeal": "c892f96fb9a267b60ed592f06da2153a1e49292cbe1ccbfd8533425928d90e81",
+          "jobReportSha256": "9602cbe540d53943e7f6cbcf2ff37eb96e1d187173e9668fc2f4da85b150c899",
+          "nativePairSha256": "03da3bafa32c4beaef07fbe21bed573238fb4bbe94380b3515b136b2f56396d9",
+          "manifestSha256": "a78f0700fff91eea29902f0c78e0e13eb512ab5f0633c5969b6eb0f91ebce384"
+        },
+        "stage": "verified-ready",
+        "next": "Await an exact catalog assignment",
+        "placementHold": null,
+        "lane": "dispatchable"
+      },
+      {
+        "id": "r1:lighthouse:snow:small:002",
+        "version": "5cd1035917a6e45048e77cf681263fe26c72e034cea5b76649221dd01aedbda0",
+        "eligibility": "worker-free",
+        "evidence": {
+          "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostwake/job-ready-receipt.json",
+          "sourceSeal": "5cd1035917a6e45048e77cf681263fe26c72e034cea5b76649221dd01aedbda0",
+          "jobReportSha256": "bbd88a94e0ed0c4b7b415cd5b4a1fe4c4a052d639ee9fcc569f0711a4ddcc5df",
+          "nativePairSha256": "294c3061151319785495e56ff5f1fef3ecf16415f20a5ba743dab415e9c5d2f6",
+          "manifestSha256": "a78f0700fff91eea29902f0c78e0e13eb512ab5f0633c5969b6eb0f91ebce384"
+        },
+        "stage": "verified-ready",
+        "next": "Await an exact catalog assignment",
+        "placementHold": null,
+        "lane": "dispatchable"
+      },
+      {
+        "id": "r1:lighthouse:enchanted-forest:small:003",
+        "version": "8f5034d587e04fd7ba0c565b3ef6381848f1a31964c2def7aab2de7ae7c0c72d",
+        "eligibility": "worker-free",
+        "evidence": {
+          "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/wispcrest/job-ready-receipt.json",
+          "sourceSeal": "8f5034d587e04fd7ba0c565b3ef6381848f1a31964c2def7aab2de7ae7c0c72d",
+          "jobReportSha256": "217651e0b5dcce56cc288b55711d1803c177cead1eaf5c6cacdc0bd3857ae565",
+          "nativePairSha256": "9529dfe4797cc4f8dd213332ced64211db319d8e0584f5ad9cdd5b2a6e6e379f",
+          "manifestSha256": "b92e953e2e74e469ef479771813b3f00bc04ec1ad53c3f7efc30d1903081a202"
+        },
+        "stage": "verified-ready",
+        "next": "Await an exact catalog assignment",
+        "placementHold": null,
+        "lane": "dispatchable"
+      }
+    ],
+    "preparationBacklog": [],
+    "excluded": []
+  },
+  "rows": [
+    {
+      "key": "dunespire",
+      "dir": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D1/jobs/dunespire",
+      "id": "r1:lighthouse:desert:small:001",
+      "version": "90e69c6c66a89d52262d7f77909ccfbfe50246f24e358d8bfff8a8c865359d99",
+      "geometry": {
+        "owner": "r1:lighthouse:desert:small:001",
+        "version": "90e69c6c66a89d52262d7f77909ccfbfe50246f24e358d8bfff8a8c865359d99",
+        "seed": 1417612859,
+        "site": "civ:surface-v1:1417612859:-3:2",
+        "origin": [
+          -1899,
+          8,
+          1896
+        ],
+        "turns": 0,
+        "dimensions": [
+          29,
+          36,
+          35
+        ],
+        "road": [
+          [
+            -1893,
+            8,
+            1892
+          ],
+          [
+            -1893,
+            8,
+            1891
+          ],
+          [
+            -1893,
+            9,
+            1890
+          ],
+          [
+            -1893,
+            9,
+            1893
+          ],
+          [
+            -1893,
+            10,
+            1889
+          ]
+        ],
+        "placementSha256": "968677eaa9b40df257759ebf04f201129d2004509fc72eadb5909a16a3084238",
+        "pavingSha256": "57aab5d045a075d6f6e719aa555343a00a1194005eb5841ef196eb22275d898c"
+      },
+      "fullAccessGeometry": {
+        "owner": "r1:lighthouse:desert:small:001",
+        "version": "90e69c6c66a89d52262d7f77909ccfbfe50246f24e358d8bfff8a8c865359d99",
+        "seed": 1417612859,
+        "site": "civ:surface-v1:1417612859:-3:2",
+        "origin": [
+          -1899,
+          8,
+          1896
+        ],
+        "turns": 0,
+        "dimensions": [
+          29,
+          36,
+          35
+        ],
+        "road": [
+          [
+            -1893,
+            8,
+            1892
+          ],
+          [
+            -1893,
+            8,
+            1891
+          ],
+          [
+            -1893,
+            9,
+            1890
+          ],
+          [
+            -1893,
+            9,
+            1893
+          ],
+          [
+            -1893,
+            10,
+            1889
+          ],
+          [
+            -1893,
+            9,
+            1895
+          ],
+          [
+            -1893,
+            9,
+            1894
+          ]
+        ],
+        "placementSha256": "968677eaa9b40df257759ebf04f201129d2004509fc72eadb5909a16a3084238",
+        "pavingSha256": "57aab5d045a075d6f6e719aa555343a00a1194005eb5841ef196eb22275d898c"
+      },
+      "native": {
+        "queueRevision": 1163,
+        "snapshotSha256": "1db0bcbb96a2d374b277da3afa297e805f78e731d13801db98ff391afb559252",
+        "archiveSha256": "5a2cdedcdae2aba943ff7e93465bd1123f41d8ebc264f39f1f71709e4332637e",
+        "geometrySha256": "374ec02d9116dd445f4c0af379b41a708d0e797346f5639bc10c3498a349def3",
+        "state": "pending-root-reservation",
+        "advanced": false,
+        "conflicts": [],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r4:healers-house:desert:small:01",
+          "r4:healers-house:desert:small:02",
+          "r4:library:desert:small:01",
+          "r4:library:desert:small:02",
+          "r4:schoolhouse:desert:small:02",
+          "r1:farm-barn:desert:small:003"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "access": {
+        "queueRevision": 1163,
+        "snapshotSha256": "1db0bcbb96a2d374b277da3afa297e805f78e731d13801db98ff391afb559252",
+        "archiveSha256": "5a2cdedcdae2aba943ff7e93465bd1123f41d8ebc264f39f1f71709e4332637e",
+        "geometrySha256": "9fd56ea28b765fe0e84f17bd12a72e6ce08bafab21ccb2f777d24b798e47482f",
+        "state": "pending-root-reservation",
+        "advanced": false,
+        "conflicts": [],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r4:healers-house:desert:small:01",
+          "r4:healers-house:desert:small:02",
+          "r4:library:desert:small:01",
+          "r4:library:desert:small:02",
+          "r4:schoolhouse:desert:small:02",
+          "r1:farm-barn:desert:small:003"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "role": "passive-public-access",
+      "receiptSha256": "797d012a8bfa9f8b193b5a270b3b53d6c342f8d8f7281a64b10e93f1ca55a237",
+      "pairSha256": "91c3e673887f5938c75297bd48de678997ff8eba302181d355e3f2bd60686bc9",
+      "reportSha256": "f699e4e08563ceb1e78f7313dc5abbe761a80cef8d98a2acc78075fd1803e946",
+      "manifestSha256": "a78f0700fff91eea29902f0c78e0e13eb512ab5f0633c5969b6eb0f91ebce384",
+      "status": "ready-for-root-reservation-and-visual-review",
+      "receipt": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/dunespire/job-ready-receipt.json",
+      "workerFree": true,
+      "ordinarySitesVerified": 1,
+      "secondSiteRequired": true,
+      "sourcePath": "src/building-pool/roadmap-1b/m2k-regional-source.mjs",
+      "sourceBlob": "ebc450dded04b52d8aa90d7f5b6c6b7147053bd6",
+      "contractSha256": "223d51ce625043ea3b0b261e32f0ffd4ec101151478c71f8661e9f8b25859cad",
+      "roleProof": "authored passive-ground-floor public passage; no staff, active beacon, stairs, commerce",
+      "images": {
+        "front": "019c32357d3a88b4b1bc3372501789fb15e3763fba9b4d21de91c102acacb184",
+        "room-1": "927dd8bf581a665ff5a1cae3bc2c851a1cadb185e92b4bc34c01f6be70fce65a",
+        "room-2": "478dfc8e0faa0d72d2ff342a04d8cdcbb26fa652fe23e543d70f7e4f0e373635",
+        "room-3": "efee96d989e36fa70d0f99d614234c45904bad94777989c8b9c11311c06b735b",
+        "settings-save": "c84b5eb8503d699356d84a1e6b1e3a5e589a65d73e3d2d0b8f7e0cf19ca602ac",
+        "cold-interior": "02bc918e3ab3ff26cb1fe0ff13289720353fe2030e47ecbb61c28953bedfada6",
+        "cold-entry": "0eb4d7f32af8a5d9074d372b363dfa56425172f837e8ee395086246d26985ac4"
+      },
+      "files": [
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D1/jobs/dunespire/actual-runner.mjs",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/dunespire/actual-runner.mjs",
+          "sha256": "67fbbd3f1512971d81eb27ead0e777646c5fa7ebf12ac90be35e7e3f7b3f0a3d",
+          "bytes": 19391
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D1/jobs/dunespire/binding.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/dunespire/binding.json",
+          "sha256": "210108e3df69686f1ce5c9a636666b8316218db310d593e80969514259333236",
+          "bytes": 193
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D1/jobs/dunespire/blueprint.json.gz",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/dunespire/blueprint.json.gz",
+          "sha256": "f1462cdd5350eac4e036db4a0ada498ee155bfcef1a4aec2c29b84060c9cf84c",
+          "bytes": 11119
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D1/jobs/dunespire/cold-audit.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/dunespire/cold-audit.json",
+          "sha256": "eed55815c4c4497e309f0da168f4544361fc0ccad786215ec27c48adc34a9953",
+          "bytes": 1340
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D1/jobs/dunespire/cold-entry.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/dunespire/cold-entry.png",
+          "sha256": "0eb4d7f32af8a5d9074d372b363dfa56425172f837e8ee395086246d26985ac4",
+          "bytes": 408882
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D1/jobs/dunespire/cold-interior.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/dunespire/cold-interior.png",
+          "sha256": "02bc918e3ab3ff26cb1fe0ff13289720353fe2030e47ecbb61c28953bedfada6",
+          "bytes": 344559
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D1/jobs/dunespire/course.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/dunespire/course.json",
+          "sha256": "28dcee502f834c5f1fbb5e680483d44ab2f3f1032870c8efd324a28e1f0cc4ea",
+          "bytes": 5070
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D1/jobs/dunespire/front.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/dunespire/front.png",
+          "sha256": "019c32357d3a88b4b1bc3372501789fb15e3763fba9b4d21de91c102acacb184",
+          "bytes": 230974
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D1/jobs/dunespire/job-ready-receipt.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/dunespire/job-ready-receipt.json",
+          "sha256": "797d012a8bfa9f8b193b5a270b3b53d6c342f8d8f7281a64b10e93f1ca55a237",
+          "bytes": 4588
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D1/jobs/dunespire/lane07-exterior.mjs",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/dunespire/lane07-exterior.mjs",
+          "sha256": "f111c23cbfa8f11a90343e7da4b277c7977fa7512d97d44191aec936e199ed2e",
+          "bytes": 2739
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D1/jobs/dunespire/native-report.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/dunespire/native-report.json",
+          "sha256": "d4fd243ec89fc014efb71bf975b1cd83641725fe34855c4ef6d0b76b286d10d1",
+          "bytes": 3610
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D1/jobs/dunespire/pair.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/dunespire/pair.json",
+          "sha256": "91c3e673887f5938c75297bd48de678997ff8eba302181d355e3f2bd60686bc9",
+          "bytes": 190411
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D1/jobs/dunespire/private-manifest.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/dunespire/private-manifest.json",
+          "sha256": "a78f0700fff91eea29902f0c78e0e13eb512ab5f0633c5969b6eb0f91ebce384",
+          "bytes": 306543
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D1/jobs/dunespire/report.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/dunespire/report.json",
+          "sha256": "f699e4e08563ceb1e78f7313dc5abbe761a80cef8d98a2acc78075fd1803e946",
+          "bytes": 18329
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D1/jobs/dunespire/request.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/dunespire/request.json",
+          "sha256": "e2c70c77b031f703dd65ee5003b037f3cb8b8ef7da4c70bb7f3f2ad720f7a151",
+          "bytes": 1860
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D1/jobs/dunespire/room-1.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/dunespire/room-1.png",
+          "sha256": "927dd8bf581a665ff5a1cae3bc2c851a1cadb185e92b4bc34c01f6be70fce65a",
+          "bytes": 361142
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D1/jobs/dunespire/room-2.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/dunespire/room-2.png",
+          "sha256": "478dfc8e0faa0d72d2ff342a04d8cdcbb26fa652fe23e543d70f7e4f0e373635",
+          "bytes": 384390
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D1/jobs/dunespire/room-3.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/dunespire/room-3.png",
+          "sha256": "efee96d989e36fa70d0f99d614234c45904bad94777989c8b9c11311c06b735b",
+          "bytes": 344556
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D1/jobs/dunespire/settings-save.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/dunespire/settings-save.png",
+          "sha256": "c84b5eb8503d699356d84a1e6b1e3a5e589a65d73e3d2d0b8f7e0cf19ca602ac",
+          "bytes": 84861
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D1/jobs/dunespire/source.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/dunespire/source.json",
+          "sha256": "ae60bcd45a1b517329b7aa37f173bc1b94e31da8ff9adf225c8adf714c70da34",
+          "bytes": 2708
+        }
+      ]
+    },
+    {
+      "key": "glimmerfern",
+      "dir": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D1/jobs/glimmerfern",
+      "id": "r1:lighthouse:enchanted-forest:small:001",
+      "version": "01d662d0c435e55da477457f11ac5242888e1ecef37dbe76f0cad812462dae22",
+      "geometry": {
+        "owner": "r1:lighthouse:enchanted-forest:small:001",
+        "version": "01d662d0c435e55da477457f11ac5242888e1ecef37dbe76f0cad812462dae22",
+        "seed": 2131249359,
+        "site": "civ:surface-v1:2131249359:-2:2",
+        "origin": [
+          -1170,
+          8,
+          1779
+        ],
+        "turns": 0,
+        "dimensions": [
+          29,
+          38,
+          37
+        ],
+        "road": [
+          [
+            -1163,
+            7,
+            1775
+          ],
+          [
+            -1163,
+            8,
+            1774
+          ],
+          [
+            -1163,
+            8,
+            1773
+          ],
+          [
+            -1163,
+            8,
+            1776
+          ],
+          [
+            -1163,
+            9,
+            1772
+          ]
+        ],
+        "placementSha256": "58fd8ed783df46649874bdad80041a9d25523fd32c74a684746da5058f4debaf",
+        "pavingSha256": "26806ecc77c5ba59930a75edf00d6160cebcabc6782fb32578376ae9532cae35"
+      },
+      "fullAccessGeometry": {
+        "owner": "r1:lighthouse:enchanted-forest:small:001",
+        "version": "01d662d0c435e55da477457f11ac5242888e1ecef37dbe76f0cad812462dae22",
+        "seed": 2131249359,
+        "site": "civ:surface-v1:2131249359:-2:2",
+        "origin": [
+          -1170,
+          8,
+          1779
+        ],
+        "turns": 0,
+        "dimensions": [
+          29,
+          38,
+          37
+        ],
+        "road": [
+          [
+            -1163,
+            7,
+            1775
+          ],
+          [
+            -1163,
+            8,
+            1774
+          ],
+          [
+            -1163,
+            8,
+            1773
+          ],
+          [
+            -1163,
+            8,
+            1776
+          ],
+          [
+            -1163,
+            9,
+            1772
+          ],
+          [
+            -1163,
+            8,
+            1778
+          ],
+          [
+            -1163,
+            8,
+            1777
+          ]
+        ],
+        "placementSha256": "58fd8ed783df46649874bdad80041a9d25523fd32c74a684746da5058f4debaf",
+        "pavingSha256": "26806ecc77c5ba59930a75edf00d6160cebcabc6782fb32578376ae9532cae35"
+      },
+      "native": {
+        "queueRevision": 1163,
+        "snapshotSha256": "1db0bcbb96a2d374b277da3afa297e805f78e731d13801db98ff391afb559252",
+        "archiveSha256": "5a2cdedcdae2aba943ff7e93465bd1123f41d8ebc264f39f1f71709e4332637e",
+        "geometrySha256": "1e813fc96aee5c61f133872ec63b353f38fb736ba146b9373061fe3a18c0409b",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r1:inn:enchanted-forest:medium:005",
+            "version": "b7595a50c58a6a4dd08c01fc607208179491c940e3a25989a05ccf27842d6bc0",
+            "origin": [
+              -1196,
+              10,
+              1771
+            ],
+            "turns": 0,
+            "pairSha256": "9f63aceffcfa8ab64c983b22e5e5addae860067f6855bf3b76218d4eb913cacd",
+            "reason": "plot-plot"
+          },
+          {
+            "owner": "r3:gatehouse:enchanted-forest:small:1",
+            "version": "17049b054e307032349c88e7a715617c919778cdade5cd1aa62b60f8b08eff85",
+            "origin": [
+              -1201,
+              9,
+              1767
+            ],
+            "turns": 0,
+            "pairSha256": "f06f8e6560be0067c4a1b6171cd2846c21b8d00e0c60bff5b2ccdafaa49a8a44",
+            "reason": "plot-road",
+            "at": [
+              -1167,
+              8,
+              1806
+            ]
+          },
+          {
+            "owner": "r3:gatehouse:enchanted-forest:small:1",
+            "version": "17049b054e307032349c88e7a715617c919778cdade5cd1aa62b60f8b08eff85",
+            "origin": [
+              -1201,
+              9,
+              1767
+            ],
+            "turns": 0,
+            "pairSha256": "f06f8e6560be0067c4a1b6171cd2846c21b8d00e0c60bff5b2ccdafaa49a8a44",
+            "reason": "plot-plot"
+          },
+          {
+            "owner": "r4:guildhall:enchanted-forest:medium:03",
+            "version": "63749348a4565ca832fc35bb4fb53cb6f9cf27e142d82fd31a280d9b6cf8f520",
+            "origin": [
+              -1201,
+              9,
+              1756
+            ],
+            "turns": 0,
+            "pairSha256": "6cf68625aa4a9e7f559c5b71ad459d62c8df884bf47f344afc0218d99b4f056e",
+            "reason": "plot-plot"
+          },
+          {
+            "owner": "r4:healers-house:enchanted-forest:medium:01",
+            "version": "ef9d4e79e815498d403315a89b28dd82b1606d8c7e02730fbe803556c5be64bf",
+            "origin": [
+              -1170,
+              9,
+              1784
+            ],
+            "turns": 0,
+            "pairSha256": "5d2c8237593446e6fe3e6866e3d8b3fdc9ea9cee4b9fd58794f256aff68a53a1",
+            "reason": "plot-road",
+            "at": [
+              -1156,
+              7,
+              1780
+            ]
+          },
+          {
+            "owner": "r4:healers-house:enchanted-forest:medium:01",
+            "version": "ef9d4e79e815498d403315a89b28dd82b1606d8c7e02730fbe803556c5be64bf",
+            "origin": [
+              -1170,
+              9,
+              1784
+            ],
+            "turns": 0,
+            "pairSha256": "5d2c8237593446e6fe3e6866e3d8b3fdc9ea9cee4b9fd58794f256aff68a53a1",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r4:healers-house:enchanted-forest:medium:01",
+          "r1:inn:enchanted-forest:medium:003"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "access": {
+        "queueRevision": 1163,
+        "snapshotSha256": "1db0bcbb96a2d374b277da3afa297e805f78e731d13801db98ff391afb559252",
+        "archiveSha256": "5a2cdedcdae2aba943ff7e93465bd1123f41d8ebc264f39f1f71709e4332637e",
+        "geometrySha256": "839c55f70ee79a40f354f2efa6448dc9205340416bf7082fefbc0627d09a917f",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r1:inn:enchanted-forest:medium:005",
+            "version": "b7595a50c58a6a4dd08c01fc607208179491c940e3a25989a05ccf27842d6bc0",
+            "origin": [
+              -1196,
+              10,
+              1771
+            ],
+            "turns": 0,
+            "pairSha256": "9f63aceffcfa8ab64c983b22e5e5addae860067f6855bf3b76218d4eb913cacd",
+            "reason": "plot-plot"
+          },
+          {
+            "owner": "r3:gatehouse:enchanted-forest:small:1",
+            "version": "17049b054e307032349c88e7a715617c919778cdade5cd1aa62b60f8b08eff85",
+            "origin": [
+              -1201,
+              9,
+              1767
+            ],
+            "turns": 0,
+            "pairSha256": "f06f8e6560be0067c4a1b6171cd2846c21b8d00e0c60bff5b2ccdafaa49a8a44",
+            "reason": "plot-road",
+            "at": [
+              -1167,
+              8,
+              1806
+            ]
+          },
+          {
+            "owner": "r3:gatehouse:enchanted-forest:small:1",
+            "version": "17049b054e307032349c88e7a715617c919778cdade5cd1aa62b60f8b08eff85",
+            "origin": [
+              -1201,
+              9,
+              1767
+            ],
+            "turns": 0,
+            "pairSha256": "f06f8e6560be0067c4a1b6171cd2846c21b8d00e0c60bff5b2ccdafaa49a8a44",
+            "reason": "plot-plot"
+          },
+          {
+            "owner": "r4:guildhall:enchanted-forest:medium:03",
+            "version": "63749348a4565ca832fc35bb4fb53cb6f9cf27e142d82fd31a280d9b6cf8f520",
+            "origin": [
+              -1201,
+              9,
+              1756
+            ],
+            "turns": 0,
+            "pairSha256": "6cf68625aa4a9e7f559c5b71ad459d62c8df884bf47f344afc0218d99b4f056e",
+            "reason": "plot-plot"
+          },
+          {
+            "owner": "r4:healers-house:enchanted-forest:medium:01",
+            "version": "ef9d4e79e815498d403315a89b28dd82b1606d8c7e02730fbe803556c5be64bf",
+            "origin": [
+              -1170,
+              9,
+              1784
+            ],
+            "turns": 0,
+            "pairSha256": "5d2c8237593446e6fe3e6866e3d8b3fdc9ea9cee4b9fd58794f256aff68a53a1",
+            "reason": "plot-road",
+            "at": [
+              -1156,
+              7,
+              1780
+            ]
+          },
+          {
+            "owner": "r4:healers-house:enchanted-forest:medium:01",
+            "version": "ef9d4e79e815498d403315a89b28dd82b1606d8c7e02730fbe803556c5be64bf",
+            "origin": [
+              -1170,
+              9,
+              1784
+            ],
+            "turns": 0,
+            "pairSha256": "5d2c8237593446e6fe3e6866e3d8b3fdc9ea9cee4b9fd58794f256aff68a53a1",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r4:healers-house:enchanted-forest:medium:01",
+          "r1:inn:enchanted-forest:medium:003"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "role": "passive-public-access",
+      "receiptSha256": "9d9e284152a66f4104504358fce18abcb5d8896cfa7a4de5a2890ff914b425bc",
+      "pairSha256": "30016d936265e37282b37ba5bfe83c7a31632cdd2ea8dfeeec6e117c3918ba48",
+      "reportSha256": "049a66a38279139008fc10abd56f213d3ee9597eba4f524a9aba17d5ae9120b8",
+      "manifestSha256": "a78f0700fff91eea29902f0c78e0e13eb512ab5f0633c5969b6eb0f91ebce384",
+      "status": "historical-role-only-current-owner-overlap",
+      "receipt": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/glimmerfern/job-ready-receipt.json",
+      "workerFree": true,
+      "ordinarySitesVerified": 1,
+      "secondSiteRequired": true,
+      "sourcePath": "src/building-pool/roadmap-1b/m2k-regional-source.mjs",
+      "sourceBlob": "ebc450dded04b52d8aa90d7f5b6c6b7147053bd6",
+      "contractSha256": "f95592a5724a95f8e7fbfa704bd3af83fd2e3ab0857256eefa36f2bcb0bc192d",
+      "roleProof": "authored passive-ground-floor public passage; no staff, active beacon, stairs, commerce",
+      "images": {
+        "front": "a57920a4e067c20064c110cb43e19cc1dc0e5332d03576b07231aee391ae45dd",
+        "room-1": "3bef203fd66dc31d608679e1f483b48f2b58652d57217f773974075e20abcd05",
+        "room-2": "3c159aff42fd6e81e9617199bedb5c6eb9b0c360dde4fc5c7137a4d845e38f95",
+        "room-3": "70a0883e9a7b4ba6c02532a5e91ca21fc60d32c9922614917dbdd406f018dd4a",
+        "settings-save": "9c76152dbe8fc2b432ec5569b8da904c8256640b829cd958d154d489f6511458",
+        "cold-interior": "7516972a2887010be30f2bbbc532e726e8f0a164cfc1b65bb103871ce9b7a4cf",
+        "cold-entry": "73ada2f73760ce90330f7155451d901e70566e69842fc25ac31bd68faad201fd"
+      },
+      "files": [
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D1/jobs/glimmerfern/actual-runner.mjs",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/glimmerfern/actual-runner.mjs",
+          "sha256": "67fbbd3f1512971d81eb27ead0e777646c5fa7ebf12ac90be35e7e3f7b3f0a3d",
+          "bytes": 19391
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D1/jobs/glimmerfern/blueprint.json.gz",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/glimmerfern/blueprint.json.gz",
+          "sha256": "3e2b56044bb0b8ef4776b3b0d23e83a36857043e7c9e5e541d6d1fe635e471b1",
+          "bytes": 12357
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D1/jobs/glimmerfern/cold-audit.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/glimmerfern/cold-audit.json",
+          "sha256": "7bf0c083282127a96ecefbc93651b206d5df69866fae4cd55eb9e8ff0a05201b",
+          "bytes": 1340
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D1/jobs/glimmerfern/cold-entry.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/glimmerfern/cold-entry.png",
+          "sha256": "73ada2f73760ce90330f7155451d901e70566e69842fc25ac31bd68faad201fd",
+          "bytes": 379370
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D1/jobs/glimmerfern/cold-interior.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/glimmerfern/cold-interior.png",
+          "sha256": "7516972a2887010be30f2bbbc532e726e8f0a164cfc1b65bb103871ce9b7a4cf",
+          "bytes": 229062
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D1/jobs/glimmerfern/course.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/glimmerfern/course.json",
+          "sha256": "eef7e90b0f8c336d4b730f4355c48edd599946567033c9d83cccf32a605dd705",
+          "bytes": 5211
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D1/jobs/glimmerfern/front.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/glimmerfern/front.png",
+          "sha256": "a57920a4e067c20064c110cb43e19cc1dc0e5332d03576b07231aee391ae45dd",
+          "bytes": 325224
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D1/jobs/glimmerfern/job-ready-receipt.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/glimmerfern/job-ready-receipt.json",
+          "sha256": "9d9e284152a66f4104504358fce18abcb5d8896cfa7a4de5a2890ff914b425bc",
+          "bytes": 4662
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D1/jobs/glimmerfern/lane07-exterior.mjs",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/glimmerfern/lane07-exterior.mjs",
+          "sha256": "f111c23cbfa8f11a90343e7da4b277c7977fa7512d97d44191aec936e199ed2e",
+          "bytes": 2739
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D1/jobs/glimmerfern/native-report.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/glimmerfern/native-report.json",
+          "sha256": "7fd0dd121f3277e300ea3687302a8396d50cff50475d43e5474c1ffca10733ca",
+          "bytes": 7564
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D1/jobs/glimmerfern/pair.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/glimmerfern/pair.json",
+          "sha256": "30016d936265e37282b37ba5bfe83c7a31632cdd2ea8dfeeec6e117c3918ba48",
+          "bytes": 184052
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D1/jobs/glimmerfern/private-manifest.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/glimmerfern/private-manifest.json",
+          "sha256": "a78f0700fff91eea29902f0c78e0e13eb512ab5f0633c5969b6eb0f91ebce384",
+          "bytes": 306543
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D1/jobs/glimmerfern/report.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/glimmerfern/report.json",
+          "sha256": "049a66a38279139008fc10abd56f213d3ee9597eba4f524a9aba17d5ae9120b8",
+          "bytes": 18617
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D1/jobs/glimmerfern/request.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/glimmerfern/request.json",
+          "sha256": "5c305ed068c10ff9bbd59a861ef91c05fb213ca4e14ef30d8d876f7de50feb07",
+          "bytes": 1865
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D1/jobs/glimmerfern/room-1.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/glimmerfern/room-1.png",
+          "sha256": "3bef203fd66dc31d608679e1f483b48f2b58652d57217f773974075e20abcd05",
+          "bytes": 387673
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D1/jobs/glimmerfern/room-2.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/glimmerfern/room-2.png",
+          "sha256": "3c159aff42fd6e81e9617199bedb5c6eb9b0c360dde4fc5c7137a4d845e38f95",
+          "bytes": 346306
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D1/jobs/glimmerfern/room-3.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/glimmerfern/room-3.png",
+          "sha256": "70a0883e9a7b4ba6c02532a5e91ca21fc60d32c9922614917dbdd406f018dd4a",
+          "bytes": 324864
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D1/jobs/glimmerfern/settings-save.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/glimmerfern/settings-save.png",
+          "sha256": "9c76152dbe8fc2b432ec5569b8da904c8256640b829cd958d154d489f6511458",
+          "bytes": 84866
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D1/jobs/glimmerfern/source.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/glimmerfern/source.json",
+          "sha256": "1ef8b0bbe8f1af7c44ff98c26a8cb1f81c4c391b278f3d249b0d378a1bde96eb",
+          "bytes": 2637
+        }
+      ]
+    },
+    {
+      "key": "cragfork",
+      "dir": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/cragfork",
+      "id": "r1:lighthouse:mountain:medium:001",
+      "version": "c892f96fb9a267b60ed592f06da2153a1e49292cbe1ccbfd8533425928d90e81",
+      "geometry": {
+        "owner": "r1:lighthouse:mountain:medium:001",
+        "version": "c892f96fb9a267b60ed592f06da2153a1e49292cbe1ccbfd8533425928d90e81",
+        "seed": 167826651,
+        "site": "civ:surface-v1:167826651:8:18",
+        "origin": [
+          6504,
+          8,
+          14118
+        ],
+        "turns": 0,
+        "dimensions": [
+          35,
+          36,
+          38
+        ],
+        "road": [
+          [
+            6511,
+            10,
+            14114
+          ],
+          [
+            6511,
+            10,
+            14115
+          ],
+          [
+            6511,
+            11,
+            14113
+          ],
+          [
+            6511,
+            12,
+            14112
+          ],
+          [
+            6511,
+            13,
+            14111
+          ]
+        ],
+        "placementSha256": "bcbfc577627117523b5c793e8844c7be60047b72fad8f6b3b1ae07e318995a29",
+        "pavingSha256": "0892b18fc4c3f45da13d7992b37b630349341720a46c761e8d0832af9d122e87"
+      },
+      "fullAccessGeometry": {
+        "owner": "r1:lighthouse:mountain:medium:001",
+        "version": "c892f96fb9a267b60ed592f06da2153a1e49292cbe1ccbfd8533425928d90e81",
+        "seed": 167826651,
+        "site": "civ:surface-v1:167826651:8:18",
+        "origin": [
+          6504,
+          8,
+          14118
+        ],
+        "turns": 0,
+        "dimensions": [
+          35,
+          36,
+          38
+        ],
+        "road": [
+          [
+            6511,
+            10,
+            14114
+          ],
+          [
+            6511,
+            10,
+            14115
+          ],
+          [
+            6511,
+            11,
+            14113
+          ],
+          [
+            6511,
+            12,
+            14112
+          ],
+          [
+            6511,
+            13,
+            14111
+          ],
+          [
+            6511,
+            9,
+            14117
+          ],
+          [
+            6511,
+            10,
+            14116
+          ]
+        ],
+        "placementSha256": "bcbfc577627117523b5c793e8844c7be60047b72fad8f6b3b1ae07e318995a29",
+        "pavingSha256": "0892b18fc4c3f45da13d7992b37b630349341720a46c761e8d0832af9d122e87"
+      },
+      "native": {
+        "queueRevision": 1163,
+        "snapshotSha256": "1db0bcbb96a2d374b277da3afa297e805f78e731d13801db98ff391afb559252",
+        "archiveSha256": "5a2cdedcdae2aba943ff7e93465bd1123f41d8ebc264f39f1f71709e4332637e",
+        "geometrySha256": "a989f572b13744299fd0db95da8665db040ad2d1732afe663533aa5811ddcbae",
+        "state": "pending-root-reservation",
+        "advanced": false,
+        "conflicts": [],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r4:civic-hall:mountain:medium:01",
+          "r4:civic-hall:mountain:medium:04"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "access": {
+        "queueRevision": 1163,
+        "snapshotSha256": "1db0bcbb96a2d374b277da3afa297e805f78e731d13801db98ff391afb559252",
+        "archiveSha256": "5a2cdedcdae2aba943ff7e93465bd1123f41d8ebc264f39f1f71709e4332637e",
+        "geometrySha256": "16dc779aa5f933a1dc2684185ac3030a2b0ad38a851b3d44f4e221209ea93ed5",
+        "state": "pending-root-reservation",
+        "advanced": false,
+        "conflicts": [],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r4:civic-hall:mountain:medium:01",
+          "r4:civic-hall:mountain:medium:04"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "role": "passive-public-access",
+      "receiptSha256": "6247ab33141f33cac76c956c25168f6f8e258d3e813728fe1ffeb98a28927191",
+      "pairSha256": "03da3bafa32c4beaef07fbe21bed573238fb4bbe94380b3515b136b2f56396d9",
+      "reportSha256": "9602cbe540d53943e7f6cbcf2ff37eb96e1d187173e9668fc2f4da85b150c899",
+      "manifestSha256": "a78f0700fff91eea29902f0c78e0e13eb512ab5f0633c5969b6eb0f91ebce384",
+      "status": "ready-for-root-reservation-and-visual-review",
+      "receipt": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragfork/job-ready-receipt.json",
+      "workerFree": true,
+      "ordinarySitesVerified": 1,
+      "secondSiteRequired": true,
+      "sourcePath": "src/building-pool/roadmap-1b/m2j-regional-source.mjs",
+      "sourceBlob": "2310e6cb50143b59f17b3a917d1f16d5e8eb8011",
+      "contractSha256": "93a27bb9430994c7b1e73981955b27282f51dd7ffdbdf9bb8423e184697a4058",
+      "roleProof": "authored passive-ground-floor public passage; no staff, active beacon, stairs, commerce",
+      "images": {
+        "front": "278eddb5aa5a2ae6b69d88b3caa8374fc04fb26f3869229804117c3e913da69e",
+        "room-1": "d5afaaa8aa6027076c9973d349a10b8f163a384bc21d3455cf0824555107b4c9",
+        "room-2": "f32640be51b43d14c622bef8594d3653fef52d83ead26c2c3ad2013154bab88d",
+        "room-3": "6e8f16e5bb066bf33af8e79ba594072639a343c9a113cf9a8d12c18e1ef96252",
+        "room-4": "d9e7dcba9c3a89fe494517bc6fb3c9c8d42a41e7021dc793b6d16fe4a485c8f5",
+        "settings-save": "8f081b972ed11b879233075ae499cce6ac21167d70466f42cc052344c1dcaaff",
+        "cold-interior": "7555ca05f3f45b286bb80dde843d21d9dfbcb2d944698f01ee433c357bf2b792",
+        "cold-entry": "b1840773afc6c86eb2b2a77c11cdc09d87baf5b66c17e3b17fb6d55f0c1d45a6"
+      },
+      "files": [
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/cragfork/actual-runner.mjs",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragfork/actual-runner.mjs",
+          "sha256": "67fbbd3f1512971d81eb27ead0e777646c5fa7ebf12ac90be35e7e3f7b3f0a3d",
+          "bytes": 19391
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/cragfork/blueprint.json.gz",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragfork/blueprint.json.gz",
+          "sha256": "e22e7bce594ab4c08702948b932db8ba5578a42a0bea7a7f79519dff401787f7",
+          "bytes": 15174
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/cragfork/cold-audit.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragfork/cold-audit.json",
+          "sha256": "66180bc6a5e647cba87ee81be5d08537e8d0f37e6699c52cfeaf07ba1efd50d5",
+          "bytes": 1340
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/cragfork/cold-entry.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragfork/cold-entry.png",
+          "sha256": "b1840773afc6c86eb2b2a77c11cdc09d87baf5b66c17e3b17fb6d55f0c1d45a6",
+          "bytes": 388594
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/cragfork/cold-interior.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragfork/cold-interior.png",
+          "sha256": "7555ca05f3f45b286bb80dde843d21d9dfbcb2d944698f01ee433c357bf2b792",
+          "bytes": 322455
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/cragfork/course.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragfork/course.json",
+          "sha256": "43a7985dc0b34ac5a1da18bb1a56fd47efb56e69c1fb9261f2d73542f55186d6",
+          "bytes": 8265
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/cragfork/front.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragfork/front.png",
+          "sha256": "278eddb5aa5a2ae6b69d88b3caa8374fc04fb26f3869229804117c3e913da69e",
+          "bytes": 266877
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/cragfork/job-ready-receipt.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragfork/job-ready-receipt.json",
+          "sha256": "6247ab33141f33cac76c956c25168f6f8e258d3e813728fe1ffeb98a28927191",
+          "bytes": 4931
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/cragfork/lane07-exterior.mjs",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragfork/lane07-exterior.mjs",
+          "sha256": "f111c23cbfa8f11a90343e7da4b277c7977fa7512d97d44191aec936e199ed2e",
+          "bytes": 2739
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/cragfork/native-report.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragfork/native-report.json",
+          "sha256": "f4eeb3eebfbacf2d6cc18a6c4eca0e9eba4bf6d3ff21033569ded031163f7242",
+          "bytes": 3361
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/cragfork/pair.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragfork/pair.json",
+          "sha256": "03da3bafa32c4beaef07fbe21bed573238fb4bbe94380b3515b136b2f56396d9",
+          "bytes": 239868
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/cragfork/private-manifest.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragfork/private-manifest.json",
+          "sha256": "a78f0700fff91eea29902f0c78e0e13eb512ab5f0633c5969b6eb0f91ebce384",
+          "bytes": 306543
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/cragfork/report.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragfork/report.json",
+          "sha256": "9602cbe540d53943e7f6cbcf2ff37eb96e1d187173e9668fc2f4da85b150c899",
+          "bytes": 19276
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/cragfork/request.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragfork/request.json",
+          "sha256": "1cb5e46ff1c699898b4073a7619453db88e01d67f5a9f268669b0da2cd6db94f",
+          "bytes": 1844
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/cragfork/room-1.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragfork/room-1.png",
+          "sha256": "d5afaaa8aa6027076c9973d349a10b8f163a384bc21d3455cf0824555107b4c9",
+          "bytes": 363040
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/cragfork/room-2.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragfork/room-2.png",
+          "sha256": "f32640be51b43d14c622bef8594d3653fef52d83ead26c2c3ad2013154bab88d",
+          "bytes": 368913
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/cragfork/room-3.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragfork/room-3.png",
+          "sha256": "6e8f16e5bb066bf33af8e79ba594072639a343c9a113cf9a8d12c18e1ef96252",
+          "bytes": 332228
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/cragfork/room-4.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragfork/room-4.png",
+          "sha256": "d9e7dcba9c3a89fe494517bc6fb3c9c8d42a41e7021dc793b6d16fe4a485c8f5",
+          "bytes": 361124
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/cragfork/settings-save.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragfork/settings-save.png",
+          "sha256": "8f081b972ed11b879233075ae499cce6ac21167d70466f42cc052344c1dcaaff",
+          "bytes": 84858
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/cragfork/source.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragfork/source.json",
+          "sha256": "2f7383ffee4491d20cfee8dbc2e612edf4c6013d612037f70ed9b73ee184ab9f",
+          "bytes": 2614
+        }
+      ]
+    },
+    {
+      "key": "frostwake",
+      "dir": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/frostwake",
+      "id": "r1:lighthouse:snow:small:002",
+      "version": "5cd1035917a6e45048e77cf681263fe26c72e034cea5b76649221dd01aedbda0",
+      "geometry": {
+        "owner": "r1:lighthouse:snow:small:002",
+        "version": "5cd1035917a6e45048e77cf681263fe26c72e034cea5b76649221dd01aedbda0",
+        "seed": 1518278573,
+        "site": "civ:surface-v1:1518278573:7:2",
+        "origin": [
+          5726,
+          9,
+          1894
+        ],
+        "turns": 0,
+        "dimensions": [
+          38,
+          32,
+          41
+        ],
+        "road": [
+          [
+            5746,
+            10,
+            1890
+          ],
+          [
+            5746,
+            10,
+            1889
+          ],
+          [
+            5746,
+            10,
+            1888
+          ],
+          [
+            5746,
+            11,
+            1891
+          ],
+          [
+            5746,
+            10,
+            1887
+          ]
+        ],
+        "placementSha256": "7266d42ceb43ef5ce9bce123eab0409503807d30ee5885c750e5804361264c41",
+        "pavingSha256": "2b0fc71edead5abf9e7e63bff46452c7712d31725529285b25f856140d569d12"
+      },
+      "fullAccessGeometry": {
+        "owner": "r1:lighthouse:snow:small:002",
+        "version": "5cd1035917a6e45048e77cf681263fe26c72e034cea5b76649221dd01aedbda0",
+        "seed": 1518278573,
+        "site": "civ:surface-v1:1518278573:7:2",
+        "origin": [
+          5726,
+          9,
+          1894
+        ],
+        "turns": 0,
+        "dimensions": [
+          38,
+          32,
+          41
+        ],
+        "road": [
+          [
+            5746,
+            10,
+            1890
+          ],
+          [
+            5746,
+            10,
+            1889
+          ],
+          [
+            5746,
+            10,
+            1888
+          ],
+          [
+            5746,
+            11,
+            1891
+          ],
+          [
+            5746,
+            10,
+            1887
+          ],
+          [
+            5746,
+            10,
+            1893
+          ],
+          [
+            5746,
+            10,
+            1892
+          ]
+        ],
+        "placementSha256": "7266d42ceb43ef5ce9bce123eab0409503807d30ee5885c750e5804361264c41",
+        "pavingSha256": "2b0fc71edead5abf9e7e63bff46452c7712d31725529285b25f856140d569d12"
+      },
+      "native": {
+        "queueRevision": 1163,
+        "snapshotSha256": "1db0bcbb96a2d374b277da3afa297e805f78e731d13801db98ff391afb559252",
+        "archiveSha256": "5a2cdedcdae2aba943ff7e93465bd1123f41d8ebc264f39f1f71709e4332637e",
+        "geometrySha256": "5f61ed30ab7d8b911811e474e4b33e0ef95d1b1201cd4d9ec334bc5a8d643441",
+        "state": "pending-root-reservation",
+        "advanced": false,
+        "conflicts": [],
+        "unresolved": [],
+        "existing": [],
+        "hints": [],
+        "grantsPlacementAuthority": false
+      },
+      "access": {
+        "queueRevision": 1163,
+        "snapshotSha256": "1db0bcbb96a2d374b277da3afa297e805f78e731d13801db98ff391afb559252",
+        "archiveSha256": "5a2cdedcdae2aba943ff7e93465bd1123f41d8ebc264f39f1f71709e4332637e",
+        "geometrySha256": "56f5fe2676547a915e9a0de87f6518f1932a908b6d4e3e3219ab0408398867f1",
+        "state": "pending-root-reservation",
+        "advanced": false,
+        "conflicts": [],
+        "unresolved": [],
+        "existing": [],
+        "hints": [],
+        "grantsPlacementAuthority": false
+      },
+      "role": "passive-public-access",
+      "receiptSha256": "8530749e85d2c5332294893dfec124e817a053c52c1a855cd6c0cca77acde2c9",
+      "pairSha256": "294c3061151319785495e56ff5f1fef3ecf16415f20a5ba743dab415e9c5d2f6",
+      "reportSha256": "bbd88a94e0ed0c4b7b415cd5b4a1fe4c4a052d639ee9fcc569f0711a4ddcc5df",
+      "manifestSha256": "a78f0700fff91eea29902f0c78e0e13eb512ab5f0633c5969b6eb0f91ebce384",
+      "status": "ready-for-root-reservation-and-visual-review",
+      "receipt": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostwake/job-ready-receipt.json",
+      "workerFree": true,
+      "ordinarySitesVerified": 1,
+      "secondSiteRequired": true,
+      "sourcePath": "src/building-pool/roadmap-b/builder-b-essentials-wave8.mjs",
+      "sourceBlob": "07b3d57aa47dd034ccc20e4e9318b2a5dbe8b91a",
+      "contractSha256": "fa5ef35ea80c620f0ec103541bb89649ef07a001332fde82bc9d573c332d9517",
+      "roleProof": "authored passive-ground-floor public passage; no staff, active beacon, stairs, commerce",
+      "images": {
+        "front": "af12482fcd98003e052eac6f2c91d0b353163aa3b6c59cf324f99fae69ff3689",
+        "room-1": "8f81c834e3623a020b5ba882e521c37e38f3fc488322f1bcbf4962c32252c7b0",
+        "room-2": "d958204ad6b9aa9a7a8baca489e334d997d9bbf08a48689bf67e8b7edae57e16",
+        "room-3": "0d5a7f6c49a5f0c3635862f0a103a3398976f12ef73c1f1c5147ce4ee6245026",
+        "room-4": "3e9c333289d7c1757a6b4200ec402029c9a4c2270602025af9ea7dde34482996",
+        "room-5": "1849d32e5e5935061ce2d05c33d60065b7cdacd898a6009a9e48b1c80961baf0",
+        "room-6": "8a81ef107f42ba22091321b3a79b6792026e64d21d9725b1e0af143cc4704c48",
+        "room-7": "da2153bd3100c7693bc806621715cff4034da4c4c138553b78c15b025d6369f5",
+        "room-8": "ccc9897f9108bc95c868706918e13ad34358a9c42ec31193eb9bc2109e5c6274",
+        "settings-save": "2bc747d53937dbc55f41238f718c2a75777f7c2b03c68dcd49f3efeec35e4a84",
+        "cold-interior": "831f66f7d1232aba81fa9b697b81544e4cfd731247feccf2a0533a4669d812e0",
+        "cold-entry": "de8dfc4afd9bcc4684d011974695c29d396a4433a1ae09a96cb75c349396b2a4"
+      },
+      "files": [
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/frostwake/actual-runner.mjs",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostwake/actual-runner.mjs",
+          "sha256": "33f042c1ef75a5f9f7ed93a56fb826a3d2f83bcd742897005b365f62372f5345",
+          "bytes": 19393
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/frostwake/blueprint.json.gz",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostwake/blueprint.json.gz",
+          "sha256": "e7ab50969931c5eb77554fb68c6b7aa4dbd54992bc49d3559f8764ac62c66bf9",
+          "bytes": 22598
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/frostwake/cold-audit.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostwake/cold-audit.json",
+          "sha256": "c003789c72b1aa38179ccddcdcdc961e2cc915fc7e89b23eb9d81d9ddd963ba7",
+          "bytes": 1340
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/frostwake/cold-entry.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostwake/cold-entry.png",
+          "sha256": "de8dfc4afd9bcc4684d011974695c29d396a4433a1ae09a96cb75c349396b2a4",
+          "bytes": 362344
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/frostwake/cold-interior.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostwake/cold-interior.png",
+          "sha256": "831f66f7d1232aba81fa9b697b81544e4cfd731247feccf2a0533a4669d812e0",
+          "bytes": 228646
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/frostwake/course.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostwake/course.json",
+          "sha256": "5d80b143d12bd0f8a2d0fa93e7caa36a1820b54244e57a657150c1bc57ae9753",
+          "bytes": 11523
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/frostwake/front.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostwake/front.png",
+          "sha256": "af12482fcd98003e052eac6f2c91d0b353163aa3b6c59cf324f99fae69ff3689",
+          "bytes": 254753
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/frostwake/job-ready-receipt.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostwake/job-ready-receipt.json",
+          "sha256": "8530749e85d2c5332294893dfec124e817a053c52c1a855cd6c0cca77acde2c9",
+          "bytes": 5439
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/frostwake/lane07-exterior.mjs",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostwake/lane07-exterior.mjs",
+          "sha256": "f111c23cbfa8f11a90343e7da4b277c7977fa7512d97d44191aec936e199ed2e",
+          "bytes": 2739
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/frostwake/native-report.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostwake/native-report.json",
+          "sha256": "efe019b2f4889deac99ec2d3558500406c728c3e31ac94abb42330ad19eda3ee",
+          "bytes": 6615
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/frostwake/pair.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostwake/pair.json",
+          "sha256": "294c3061151319785495e56ff5f1fef3ecf16415f20a5ba743dab415e9c5d2f6",
+          "bytes": 1064407
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/frostwake/private-manifest.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostwake/private-manifest.json",
+          "sha256": "a78f0700fff91eea29902f0c78e0e13eb512ab5f0633c5969b6eb0f91ebce384",
+          "bytes": 306543
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/frostwake/report.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostwake/report.json",
+          "sha256": "bbd88a94e0ed0c4b7b415cd5b4a1fe4c4a052d639ee9fcc569f0711a4ddcc5df",
+          "bytes": 21537
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/frostwake/request.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostwake/request.json",
+          "sha256": "5cef938f43ce451178273ef8b73c896dddbe97a0f037ce963ece41ea282ef2dd",
+          "bytes": 1830
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/frostwake/room-1.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostwake/room-1.png",
+          "sha256": "8f81c834e3623a020b5ba882e521c37e38f3fc488322f1bcbf4962c32252c7b0",
+          "bytes": 332061
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/frostwake/room-2.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostwake/room-2.png",
+          "sha256": "d958204ad6b9aa9a7a8baca489e334d997d9bbf08a48689bf67e8b7edae57e16",
+          "bytes": 363434
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/frostwake/room-3.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostwake/room-3.png",
+          "sha256": "0d5a7f6c49a5f0c3635862f0a103a3398976f12ef73c1f1c5147ce4ee6245026",
+          "bytes": 362453
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/frostwake/room-4.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostwake/room-4.png",
+          "sha256": "3e9c333289d7c1757a6b4200ec402029c9a4c2270602025af9ea7dde34482996",
+          "bytes": 328813
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/frostwake/room-5.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostwake/room-5.png",
+          "sha256": "1849d32e5e5935061ce2d05c33d60065b7cdacd898a6009a9e48b1c80961baf0",
+          "bytes": 342428
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/frostwake/room-6.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostwake/room-6.png",
+          "sha256": "8a81ef107f42ba22091321b3a79b6792026e64d21d9725b1e0af143cc4704c48",
+          "bytes": 266867
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/frostwake/room-7.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostwake/room-7.png",
+          "sha256": "da2153bd3100c7693bc806621715cff4034da4c4c138553b78c15b025d6369f5",
+          "bytes": 263953
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/frostwake/room-8.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostwake/room-8.png",
+          "sha256": "ccc9897f9108bc95c868706918e13ad34358a9c42ec31193eb9bc2109e5c6274",
+          "bytes": 337338
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/frostwake/settings-save.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostwake/settings-save.png",
+          "sha256": "2bc747d53937dbc55f41238f718c2a75777f7c2b03c68dcd49f3efeec35e4a84",
+          "bytes": 84862
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D2/jobs/frostwake/source.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostwake/source.json",
+          "sha256": "ffc73cf182d6fac3d980b5c6f9aca370a87395f26e7f93b7d8f18fafad703d7d",
+          "bytes": 2575
+        }
+      ]
+    },
+    {
+      "key": "frostspire",
+      "dir": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D3/jobs/frostspire",
+      "id": "r1:lighthouse:snow:medium:004",
+      "version": "d6a7a15e4ce7cb8e39ba18a56f9be86269dac5f981dfedf5406a18e722b11f66",
+      "geometry": {
+        "owner": "r1:lighthouse:snow:medium:004",
+        "version": "d6a7a15e4ce7cb8e39ba18a56f9be86269dac5f981dfedf5406a18e722b11f66",
+        "seed": 1518278573,
+        "site": "civ:surface-v1:1518278573:7:2",
+        "origin": [
+          5729,
+          9,
+          1894
+        ],
+        "turns": 0,
+        "dimensions": [
+          45,
+          29,
+          45
+        ],
+        "road": [
+          [
+            5749,
+            9,
+            1890
+          ],
+          [
+            5749,
+            9,
+            1889
+          ],
+          [
+            5749,
+            9,
+            1888
+          ],
+          [
+            5749,
+            10,
+            1891
+          ],
+          [
+            5749,
+            10,
+            1887
+          ]
+        ],
+        "placementSha256": "a4cabae76716faac2a08f999c37ac665533e45ed16c6845f6c7191fb4987d45f",
+        "pavingSha256": "c5d43a82dce6ab659d45d9123964b5e561fe1305b91b373de8db445d536dde6f"
+      },
+      "fullAccessGeometry": {
+        "owner": "r1:lighthouse:snow:medium:004",
+        "version": "d6a7a15e4ce7cb8e39ba18a56f9be86269dac5f981dfedf5406a18e722b11f66",
+        "seed": 1518278573,
+        "site": "civ:surface-v1:1518278573:7:2",
+        "origin": [
+          5729,
+          9,
+          1894
+        ],
+        "turns": 0,
+        "dimensions": [
+          45,
+          29,
+          45
+        ],
+        "road": [
+          [
+            5749,
+            9,
+            1890
+          ],
+          [
+            5749,
+            9,
+            1889
+          ],
+          [
+            5749,
+            9,
+            1888
+          ],
+          [
+            5749,
+            10,
+            1891
+          ],
+          [
+            5749,
+            10,
+            1887
+          ],
+          [
+            5749,
+            10,
+            1893
+          ],
+          [
+            5749,
+            10,
+            1892
+          ]
+        ],
+        "placementSha256": "a4cabae76716faac2a08f999c37ac665533e45ed16c6845f6c7191fb4987d45f",
+        "pavingSha256": "c5d43a82dce6ab659d45d9123964b5e561fe1305b91b373de8db445d536dde6f"
+      },
+      "native": {
+        "queueRevision": 1163,
+        "snapshotSha256": "1db0bcbb96a2d374b277da3afa297e805f78e731d13801db98ff391afb559252",
+        "archiveSha256": "5a2cdedcdae2aba943ff7e93465bd1123f41d8ebc264f39f1f71709e4332637e",
+        "geometrySha256": "662edb33e57241588949822cb42f1c2543e8de8929a29d922404a49335903712",
+        "state": "pending-root-reservation",
+        "advanced": false,
+        "conflicts": [],
+        "unresolved": [],
+        "existing": [],
+        "hints": [],
+        "grantsPlacementAuthority": false
+      },
+      "access": {
+        "queueRevision": 1163,
+        "snapshotSha256": "1db0bcbb96a2d374b277da3afa297e805f78e731d13801db98ff391afb559252",
+        "archiveSha256": "5a2cdedcdae2aba943ff7e93465bd1123f41d8ebc264f39f1f71709e4332637e",
+        "geometrySha256": "70149f8385af94b3ab94820f79205cee74c2bcbbc6186f7b25d417db1c4b8a10",
+        "state": "pending-root-reservation",
+        "advanced": false,
+        "conflicts": [],
+        "unresolved": [],
+        "existing": [],
+        "hints": [],
+        "grantsPlacementAuthority": false
+      },
+      "role": "passive-public-access",
+      "receiptSha256": "2e894a8bb4016cf3307df6e009698f3f27c0f8831348004f39ed2bc273c0a166",
+      "pairSha256": "c11ab5bde7c4699871e961af02c533a77bc2ec121961441566a5c788ba93630b",
+      "reportSha256": "6a4d164604bc36fa8548c907346ffee14c54128e6761da6f23c5673152f9b506",
+      "manifestSha256": "41ad71c73220c4622ca1f424d424f472880ed148642a47d528c760a490a69a31",
+      "status": "historical-role-only-mutual-overlap-with-frostwake",
+      "receipt": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostspire/job-ready-receipt.json",
+      "workerFree": true,
+      "ordinarySitesVerified": 1,
+      "secondSiteRequired": true,
+      "sourcePath": "src/building-pool/roadmap-b/wave4-community-b1.mjs",
+      "sourceBlob": "2633e1d8a2fdd476fadf47a47dbfe91c6c80e2b8",
+      "contractSha256": "1ddf6e9c979eda2cd6c286f17c8240706f2dc53c30b4db972a46453b758b298d",
+      "roleProof": "authored passive-ground-floor public passage; no staff, active beacon, stairs, commerce",
+      "images": {
+        "front": "aaae3ad24ec0b7bc74a391a1ff34006f25f6c69e4e113ad758b7ec074865c33c",
+        "room-1": "cdc08e4248f8e0564a6212ff040a180d635d812e47d87d0a4a6f0f3664d428ae",
+        "room-2": "9bf3c765108291525a204c94cec002aee0f1cfd1ca16d7ba9cc4d56385e613fa",
+        "room-3": "7f004466ce687bd27c5132f9d875e20d3f296d3a0b31026f96c3df904fced0fe",
+        "room-4": "a5c27dbbfa8625c0f9188dee0e29edd91c124b1fd5f4a5110ec69030b29d3080",
+        "settings-save": "ba2c0ac426d74f060b5a91d3fa16b57bf744ca45926e718deffcedc35d0a9f4d",
+        "cold-interior": "77f08d6d4805cccfbbdc69ded28e774c8c00c48bee8332c4a9f26cd21a9d359a",
+        "cold-entry": "0569b8709f1ba14dfa0ac3bc6b4242832b55ce090f9bbd0943fd034d8d05c24a"
+      },
+      "files": [
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D3/jobs/frostspire/actual-runner.mjs",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostspire/actual-runner.mjs",
+          "sha256": "33f042c1ef75a5f9f7ed93a56fb826a3d2f83bcd742897005b365f62372f5345",
+          "bytes": 19393
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D3/jobs/frostspire/blueprint.json.gz",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostspire/blueprint.json.gz",
+          "sha256": "59d298ab003f169ca980f2f1700e0dbe2ca96aa94ebfc81ce51a19a007f77491",
+          "bytes": 19489
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D3/jobs/frostspire/cold-audit.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostspire/cold-audit.json",
+          "sha256": "8089ada96ecd00c42791058b66552e6d56081ffa202b874d022181b0fc8ac0fe",
+          "bytes": 1340
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D3/jobs/frostspire/cold-entry.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostspire/cold-entry.png",
+          "sha256": "0569b8709f1ba14dfa0ac3bc6b4242832b55ce090f9bbd0943fd034d8d05c24a",
+          "bytes": 306439
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D3/jobs/frostspire/cold-interior.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostspire/cold-interior.png",
+          "sha256": "77f08d6d4805cccfbbdc69ded28e774c8c00c48bee8332c4a9f26cd21a9d359a",
+          "bytes": 305443
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D3/jobs/frostspire/course.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostspire/course.json",
+          "sha256": "2cc6b8b9f53f269a3e2d5c76e085844e5cfddd8012c11320266ca810d1979341",
+          "bytes": 8456
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D3/jobs/frostspire/front.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostspire/front.png",
+          "sha256": "aaae3ad24ec0b7bc74a391a1ff34006f25f6c69e4e113ad758b7ec074865c33c",
+          "bytes": 315718
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D3/jobs/frostspire/job-ready-receipt.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostspire/job-ready-receipt.json",
+          "sha256": "2e894a8bb4016cf3307df6e009698f3f27c0f8831348004f39ed2bc273c0a166",
+          "bytes": 4599
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D3/jobs/frostspire/lane07-exterior.mjs",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostspire/lane07-exterior.mjs",
+          "sha256": "a9775599ce471c451ae24800478c9d4f4a4ab2917a2c177757d528cd3d174456",
+          "bytes": 2779
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D3/jobs/frostspire/lane07-supplement.mjs",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostspire/lane07-supplement.mjs",
+          "sha256": "d21257de0385b64467f4d0933faa7a786415365d80c1558533398f7037a03f40",
+          "bytes": 14547
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D3/jobs/frostspire/native-report.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostspire/native-report.json",
+          "sha256": "ad28076e3f97b39fc833b43430ac7c6d2c9f7d7b586879e2049ced2f681eb4f3",
+          "bytes": 4473
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D3/jobs/frostspire/pair.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostspire/pair.json",
+          "sha256": "c11ab5bde7c4699871e961af02c533a77bc2ec121961441566a5c788ba93630b",
+          "bytes": 671882
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D3/jobs/frostspire/private-manifest.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostspire/private-manifest.json",
+          "sha256": "41ad71c73220c4622ca1f424d424f472880ed148642a47d528c760a490a69a31",
+          "bytes": 306131
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D3/jobs/frostspire/report.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostspire/report.json",
+          "sha256": "6a4d164604bc36fa8548c907346ffee14c54128e6761da6f23c5673152f9b506",
+          "bytes": 19174
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D3/jobs/frostspire/request.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostspire/request.json",
+          "sha256": "366dc10bac7b86bfdb4d5091520c1c312bb493c18db2a4b2acc6da45e9a7e3fb",
+          "bytes": 1831
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D3/jobs/frostspire/room-1.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostspire/room-1.png",
+          "sha256": "cdc08e4248f8e0564a6212ff040a180d635d812e47d87d0a4a6f0f3664d428ae",
+          "bytes": 379771
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D3/jobs/frostspire/room-2.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostspire/room-2.png",
+          "sha256": "9bf3c765108291525a204c94cec002aee0f1cfd1ca16d7ba9cc4d56385e613fa",
+          "bytes": 381168
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D3/jobs/frostspire/room-3.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostspire/room-3.png",
+          "sha256": "7f004466ce687bd27c5132f9d875e20d3f296d3a0b31026f96c3df904fced0fe",
+          "bytes": 377269
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D3/jobs/frostspire/room-4.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostspire/room-4.png",
+          "sha256": "a5c27dbbfa8625c0f9188dee0e29edd91c124b1fd5f4a5110ec69030b29d3080",
+          "bytes": 369640
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D3/jobs/frostspire/settings-save.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostspire/settings-save.png",
+          "sha256": "ba2c0ac426d74f060b5a91d3fa16b57bf744ca45926e718deffcedc35d0a9f4d",
+          "bytes": 84865
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D3/jobs/frostspire/source.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostspire/source.json",
+          "sha256": "5ce4e4825132a4cbe19c1bef6c95d3536c081427bb9405845c0a40516677f628",
+          "bytes": 2585
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D3/jobs/frostspire/south-exterior.mjs",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostspire/south-exterior.mjs",
+          "sha256": "f708b0e79b495edaa03fe52b966f2de1f4531d5626d421a038814585be79f8f8",
+          "bytes": 2957
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D3/jobs/frostspire/southeast.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostspire/southeast.png",
+          "sha256": "f8ae0011d65d858be137455122946a96dbf035f3b7647d26f6144d3f93ff468b",
+          "bytes": 303098
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-D3/jobs/frostspire/supplement.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/frostspire/supplement.json",
+          "sha256": "7126c3cc9c68d40fdeb6ea8cac57b1a577a7d2b80e1d9ae0a80745b73188a8c0",
+          "bytes": 10398
+        }
+      ]
+    },
+    {
+      "key": "cragspire",
+      "dir": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-E/jobs/cragspire",
+      "id": "r1:lighthouse:mountain:small:002",
+      "version": "87ca1f8edaff940043d9e6f054c80c560a79d0c8a0c2ec806307d6bc7b1aa3a9",
+      "geometry": {
+        "owner": "r1:lighthouse:mountain:small:002",
+        "version": "87ca1f8edaff940043d9e6f054c80c560a79d0c8a0c2ec806307d6bc7b1aa3a9",
+        "seed": 1518278573,
+        "site": "civ:surface-v1:1518278573:-1:0",
+        "origin": [
+          -298,
+          17,
+          369
+        ],
+        "turns": 0,
+        "dimensions": [
+          44,
+          29,
+          39
+        ],
+        "road": [
+          [
+            -302,
+            16,
+            389
+          ],
+          [
+            -303,
+            16,
+            389
+          ],
+          [
+            -304,
+            16,
+            389
+          ],
+          [
+            -301,
+            17,
+            389
+          ],
+          [
+            -305,
+            17,
+            389
+          ]
+        ],
+        "placementSha256": "69e049d597f90b22c14311acbb0679cd15938ed3b1595dd5f92553c60e62e0ea",
+        "pavingSha256": "198ee6709fa1f357c28eb76233b5a212541c46019da0ff6242f4366a3ebce2ff"
+      },
+      "fullAccessGeometry": {
+        "owner": "r1:lighthouse:mountain:small:002",
+        "version": "87ca1f8edaff940043d9e6f054c80c560a79d0c8a0c2ec806307d6bc7b1aa3a9",
+        "seed": 1518278573,
+        "site": "civ:surface-v1:1518278573:-1:0",
+        "origin": [
+          -298,
+          17,
+          369
+        ],
+        "turns": 0,
+        "dimensions": [
+          44,
+          29,
+          39
+        ],
+        "road": [
+          [
+            -302,
+            16,
+            389
+          ],
+          [
+            -303,
+            16,
+            389
+          ],
+          [
+            -304,
+            16,
+            389
+          ],
+          [
+            -301,
+            17,
+            389
+          ],
+          [
+            -305,
+            17,
+            389
+          ],
+          [
+            -299,
+            17,
+            389
+          ],
+          [
+            -300,
+            17,
+            389
+          ]
+        ],
+        "placementSha256": "69e049d597f90b22c14311acbb0679cd15938ed3b1595dd5f92553c60e62e0ea",
+        "pavingSha256": "198ee6709fa1f357c28eb76233b5a212541c46019da0ff6242f4366a3ebce2ff"
+      },
+      "native": {
+        "queueRevision": 1163,
+        "snapshotSha256": "1db0bcbb96a2d374b277da3afa297e805f78e731d13801db98ff391afb559252",
+        "archiveSha256": "5a2cdedcdae2aba943ff7e93465bd1123f41d8ebc264f39f1f71709e4332637e",
+        "geometrySha256": "6a53deebad9a6a26c22fda8bdbddcef3fecaba7600c8767c27f5d9a14656de65",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r2:butcher:mountain:small:01",
+            "version": "cc0046f29ae967ada73acf71329d65242c080671a6c35ecbbe1fc54c199bb93b",
+            "origin": [
+              -299,
+              17,
+              381
+            ],
+            "turns": 0,
+            "pairSha256": "a6024f25f3f25dfab2479ae59710625f806ed67d11b65f4faab824344b217b82",
+            "reason": "plot-road",
+            "at": [
+              -286,
+              16,
+              376
+            ]
+          },
+          {
+            "owner": "r2:butcher:mountain:small:01",
+            "version": "cc0046f29ae967ada73acf71329d65242c080671a6c35ecbbe1fc54c199bb93b",
+            "origin": [
+              -299,
+              17,
+              381
+            ],
+            "turns": 0,
+            "pairSha256": "a6024f25f3f25dfab2479ae59710625f806ed67d11b65f4faab824344b217b82",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r4:schoolhouse:mountain:medium:01",
+          "r3:gatehouse:mountain:small:2"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "access": {
+        "queueRevision": 1163,
+        "snapshotSha256": "1db0bcbb96a2d374b277da3afa297e805f78e731d13801db98ff391afb559252",
+        "archiveSha256": "5a2cdedcdae2aba943ff7e93465bd1123f41d8ebc264f39f1f71709e4332637e",
+        "geometrySha256": "b56f31eff579aafcea2db7f12cfde8af3b8bd39763f5c7bd2925d42afcbaf4b5",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r2:butcher:mountain:small:01",
+            "version": "cc0046f29ae967ada73acf71329d65242c080671a6c35ecbbe1fc54c199bb93b",
+            "origin": [
+              -299,
+              17,
+              381
+            ],
+            "turns": 0,
+            "pairSha256": "a6024f25f3f25dfab2479ae59710625f806ed67d11b65f4faab824344b217b82",
+            "reason": "plot-road",
+            "at": [
+              -286,
+              16,
+              376
+            ]
+          },
+          {
+            "owner": "r2:butcher:mountain:small:01",
+            "version": "cc0046f29ae967ada73acf71329d65242c080671a6c35ecbbe1fc54c199bb93b",
+            "origin": [
+              -299,
+              17,
+              381
+            ],
+            "turns": 0,
+            "pairSha256": "a6024f25f3f25dfab2479ae59710625f806ed67d11b65f4faab824344b217b82",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r4:schoolhouse:mountain:medium:01",
+          "r3:gatehouse:mountain:small:2"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "role": "passive-public-access",
+      "receiptSha256": "c483ad6398cce63a8797d5a8e3a2eb0dbd86fabe3afac4beeb2726de16bc84d4",
+      "pairSha256": "f9b8868619598cb9883d84027441e7b73de8918f2fe32cbb96f376571d18b184",
+      "reportSha256": "caa359f6641e7a7492620c838e117c55103ce2b774dad04f1a5b7839fca94547",
+      "manifestSha256": "f3e382813e705c9102ea7ab4736a6c10afb90861d69a5c59dc966c81a77d480c",
+      "status": "historical-role-only-current-owner-overlap",
+      "receipt": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragspire/job-ready-receipt.json",
+      "workerFree": true,
+      "ordinarySitesVerified": 1,
+      "secondSiteRequired": true,
+      "sourcePath": "src/building-pool/builder-b-hearths/session37-services.mjs",
+      "sourceBlob": "0a18b06284f72603ed12c807509e0018dcb67a61",
+      "contractSha256": "43735cae02a90cb3d2f0dd4f27d7e03443c893f2704fd61bce29934d262d4597",
+      "roleProof": "authored passive-ground-floor public passage; no staff, active beacon, stairs, commerce",
+      "images": {
+        "front": "baa09dd4baa52c5c361915aa88fdf3b58492570a8c9330fba1379602cb4d318e",
+        "room-1": "79a8469d2f6275ba1598006adb96c76e9d9a56668783c01315cd22b3679d94dd",
+        "room-2": "bfe6120c585185e8f441f5b8023cde3a94590568979f6736a8b1ac7c4fa8f747",
+        "room-3": "f2b491c971c4bcccbe69c716a95d3a3513664f7e17ad64124a1342687419925a",
+        "room-4": "51179c52bb33c50c5237774aea3d40c6a80adf90bf2f038a2f9ba1ed59125a17",
+        "room-5": "c6badcf009cf2b86342b337191440dfe6393738763d398bdda169d274586f9e8",
+        "settings-save": "757c8cf65eef40ec79b2a8b85200ab8a188dea5e46d42a3fd5b4f2fb59f20a36",
+        "cold-interior": "5886dee63917b779663e652889c3b3abc1a0cea8d09b7b7f057a59855ced4fd8",
+        "cold-entry": "98eb2893079a0f8ca71e847841505d5c7fe1b4341233e8634aa5e518ea38556a"
+      },
+      "files": [
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-E/jobs/cragspire/actual-runner.mjs",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragspire/actual-runner.mjs",
+          "sha256": "3a2d34f0540d262316a937875cb596e3f04f7dcfe16028810ee1693edeb6478d",
+          "bytes": 19432
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-E/jobs/cragspire/blueprint.json.gz",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragspire/blueprint.json.gz",
+          "sha256": "52899767f200c2faf3e28368b1044b42f2618685b55eed5f964850918801abde",
+          "bytes": 13642
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-E/jobs/cragspire/cold-audit.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragspire/cold-audit.json",
+          "sha256": "33d1c162b179bba1ffe8f53c35d4b6fb8d3af1d6ca4fa1c840880ce382ca4018",
+          "bytes": 1339
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-E/jobs/cragspire/cold-entry.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragspire/cold-entry.png",
+          "sha256": "98eb2893079a0f8ca71e847841505d5c7fe1b4341233e8634aa5e518ea38556a",
+          "bytes": 294628
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-E/jobs/cragspire/cold-interior.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragspire/cold-interior.png",
+          "sha256": "5886dee63917b779663e652889c3b3abc1a0cea8d09b7b7f057a59855ced4fd8",
+          "bytes": 239345
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-E/jobs/cragspire/course.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragspire/course.json",
+          "sha256": "3c14b2a251faf5de560d90405109dd461433932e68457f6b10d7362f10f348a2",
+          "bytes": 10640
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-E/jobs/cragspire/front.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragspire/front.png",
+          "sha256": "baa09dd4baa52c5c361915aa88fdf3b58492570a8c9330fba1379602cb4d318e",
+          "bytes": 283235
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-E/jobs/cragspire/job-ready-receipt.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragspire/job-ready-receipt.json",
+          "sha256": "c483ad6398cce63a8797d5a8e3a2eb0dbd86fabe3afac4beeb2726de16bc84d4",
+          "bytes": 4526
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-E/jobs/cragspire/lane07e-exterior.mjs",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragspire/lane07e-exterior.mjs",
+          "sha256": "ce0fed287a3e55b8e4c1855895abc4a9223cc9f245df76342c314665686a0975",
+          "bytes": 2565
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-E/jobs/cragspire/native-report.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragspire/native-report.json",
+          "sha256": "76db11cfeef94516e61652fc29f5f67ad0bb24d24378cf62e5c732d81e4c9ad6",
+          "bytes": 4311
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-E/jobs/cragspire/pair.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragspire/pair.json",
+          "sha256": "f9b8868619598cb9883d84027441e7b73de8918f2fe32cbb96f376571d18b184",
+          "bytes": 340771
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-E/jobs/cragspire/private-manifest.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragspire/private-manifest.json",
+          "sha256": "f3e382813e705c9102ea7ab4736a6c10afb90861d69a5c59dc966c81a77d480c",
+          "bytes": 305925
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-E/jobs/cragspire/report.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragspire/report.json",
+          "sha256": "caa359f6641e7a7492620c838e117c55103ce2b774dad04f1a5b7839fca94547",
+          "bytes": 19388
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-E/jobs/cragspire/request.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragspire/request.json",
+          "sha256": "80a537ea4670d7303d969eb44f28afba476385ca4607d4cc90c31b563dd30e31",
+          "bytes": 1862
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-E/jobs/cragspire/room-1.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragspire/room-1.png",
+          "sha256": "79a8469d2f6275ba1598006adb96c76e9d9a56668783c01315cd22b3679d94dd",
+          "bytes": 355803
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-E/jobs/cragspire/room-2.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragspire/room-2.png",
+          "sha256": "bfe6120c585185e8f441f5b8023cde3a94590568979f6736a8b1ac7c4fa8f747",
+          "bytes": 384771
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-E/jobs/cragspire/room-3.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragspire/room-3.png",
+          "sha256": "f2b491c971c4bcccbe69c716a95d3a3513664f7e17ad64124a1342687419925a",
+          "bytes": 359659
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-E/jobs/cragspire/room-4.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragspire/room-4.png",
+          "sha256": "51179c52bb33c50c5237774aea3d40c6a80adf90bf2f038a2f9ba1ed59125a17",
+          "bytes": 333728
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-E/jobs/cragspire/room-5.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragspire/room-5.png",
+          "sha256": "c6badcf009cf2b86342b337191440dfe6393738763d398bdda169d274586f9e8",
+          "bytes": 376713
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-E/jobs/cragspire/settings-save.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragspire/settings-save.png",
+          "sha256": "757c8cf65eef40ec79b2a8b85200ab8a188dea5e46d42a3fd5b4f2fb59f20a36",
+          "bytes": 84868
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-E/jobs/cragspire/source.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/cragspire/source.json",
+          "sha256": "e343b384318af0dc5ace95d45e8c47de9c62bc6c5c8773894d18ed715e1ee515",
+          "bytes": 2595
+        }
+      ]
+    },
+    {
+      "key": "wispcrest",
+      "dir": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-F/jobs/wispcrest",
+      "id": "r1:lighthouse:enchanted-forest:small:003",
+      "version": "8f5034d587e04fd7ba0c565b3ef6381848f1a31964c2def7aab2de7ae7c0c72d",
+      "geometry": {
+        "owner": "r1:lighthouse:enchanted-forest:small:003",
+        "version": "8f5034d587e04fd7ba0c565b3ef6381848f1a31964c2def7aab2de7ae7c0c72d",
+        "seed": 167826651,
+        "site": "civ:surface-v1:167826651:-3:-3",
+        "origin": [
+          -1959,
+          8,
+          -1935
+        ],
+        "turns": 0,
+        "dimensions": [
+          44,
+          47,
+          47
+        ],
+        "road": [
+          [
+            -1950,
+            8,
+            -1939
+          ],
+          [
+            -1950,
+            8,
+            -1940
+          ],
+          [
+            -1950,
+            7,
+            -1941
+          ],
+          [
+            -1950,
+            9,
+            -1938
+          ],
+          [
+            -1950,
+            8,
+            -1942
+          ]
+        ],
+        "placementSha256": "7f21c663dfcbc84bdf306759ee5830391c6c70ed4391c1234bb4ee6726407d10",
+        "pavingSha256": "3295e83c15ef1ffefce91bb8def34a0ef05c174199a6ca153ecacccbea4c0654"
+      },
+      "fullAccessGeometry": {
+        "owner": "r1:lighthouse:enchanted-forest:small:003",
+        "version": "8f5034d587e04fd7ba0c565b3ef6381848f1a31964c2def7aab2de7ae7c0c72d",
+        "seed": 167826651,
+        "site": "civ:surface-v1:167826651:-3:-3",
+        "origin": [
+          -1959,
+          8,
+          -1935
+        ],
+        "turns": 0,
+        "dimensions": [
+          44,
+          47,
+          47
+        ],
+        "road": [
+          [
+            -1950,
+            8,
+            -1939
+          ],
+          [
+            -1950,
+            8,
+            -1940
+          ],
+          [
+            -1950,
+            7,
+            -1941
+          ],
+          [
+            -1950,
+            9,
+            -1938
+          ],
+          [
+            -1950,
+            8,
+            -1942
+          ],
+          [
+            -1950,
+            9,
+            -1936
+          ],
+          [
+            -1950,
+            9,
+            -1937
+          ]
+        ],
+        "placementSha256": "7f21c663dfcbc84bdf306759ee5830391c6c70ed4391c1234bb4ee6726407d10",
+        "pavingSha256": "3295e83c15ef1ffefce91bb8def34a0ef05c174199a6ca153ecacccbea4c0654"
+      },
+      "native": {
+        "queueRevision": 1163,
+        "snapshotSha256": "1db0bcbb96a2d374b277da3afa297e805f78e731d13801db98ff391afb559252",
+        "archiveSha256": "5a2cdedcdae2aba943ff7e93465bd1123f41d8ebc264f39f1f71709e4332637e",
+        "geometrySha256": "36ae21be43dc5bb05c1710b5ad3a7332062ab2514b238f60c8ec36fbd79fc73e",
+        "state": "pending-root-reservation",
+        "advanced": false,
+        "conflicts": [],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r1:stable:enchanted-forest:medium:005"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "access": {
+        "queueRevision": 1163,
+        "snapshotSha256": "1db0bcbb96a2d374b277da3afa297e805f78e731d13801db98ff391afb559252",
+        "archiveSha256": "5a2cdedcdae2aba943ff7e93465bd1123f41d8ebc264f39f1f71709e4332637e",
+        "geometrySha256": "14f30377ee7d2e03c897be4a619ff1523d8230de33cd8b03d56143a8ab484014",
+        "state": "pending-root-reservation",
+        "advanced": false,
+        "conflicts": [],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r1:stable:enchanted-forest:medium:005"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "role": "passive-public-access",
+      "receiptSha256": "784b5376fdfd9b096b69a8aa78a06b31c96328c98747b49c1883b1537cd6c4fc",
+      "pairSha256": "9529dfe4797cc4f8dd213332ced64211db319d8e0584f5ad9cdd5b2a6e6e379f",
+      "reportSha256": "217651e0b5dcce56cc288b55711d1803c177cead1eaf5c6cacdc0bd3857ae565",
+      "manifestSha256": "b92e953e2e74e469ef479771813b3f00bc04ec1ad53c3f7efc30d1903081a202",
+      "status": "ready-for-root-reservation-and-visual-review",
+      "receipt": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/wispcrest/job-ready-receipt.json",
+      "workerFree": true,
+      "ordinarySitesVerified": 1,
+      "secondSiteRequired": true,
+      "sourcePath": "src/building-pool/roadmap-1b/m2r-regional-source.mjs",
+      "sourceBlob": "2ce844f10863b97d9209f3bad24c0d4c290ecfe3",
+      "contractSha256": "c18d4704391885c8b565b1db8ce8b4a572bd66f6b134fde7de8b19ff90cc33da",
+      "roleProof": "authored passive-ground-floor public passage; no staff, active beacon, stairs, commerce",
+      "images": {
+        "front": "eacf89608405d0b1ffe8b3148b72f6184dad0dc2e896ecc07ed0523bbdbc5cf1",
+        "exterior-2": "1db5ef86fa4b914810b0a703724fde80bb0703ea5e22067fdbad0db56b193f8f",
+        "exterior-3": "8c8b3b6ecb1d4abb9044f4bc1e3451cbf04c47832b16cb66ff7cd1cda738cdf3",
+        "room-1": "6f42f38355f0706c4794b80015081388041d07e166829272d97d2fdfebdef7e3",
+        "room-2": "7c6ecf5a94a16e205d6b851c855bd914353ccf5870402a8a51bf30a011aaa4b8",
+        "room-3": "f91ce61393eeb51741788471f5d4e7962a27a31726257d26ae1e318c1e75e7ce",
+        "room-4": "093441dcfe3f41000944847b71ae64b3fed07b01835b70817ff16e9d57fda310",
+        "room-5": "b5f0e2948ca93f542ceb2589ab8a9951a214a6fce3a63f2c92ecd5851a4c1930",
+        "room-6": "23ae766c857b02c81cf0feb143e46718bd188d6cb500dafbd7e4655f64219745",
+        "room-7": "2dabda0cedeaf1bb163de66d7e8cca4f6743410b51147fd2bf4b7c5fa630556a",
+        "settings-save": "60628a00ad7423b366c7d2c54a539576328c735817ebc891aa8197d197b7047f",
+        "cold-interior": "88ee0467c3c136d8b5d0fff458443d97cf24c794ec8eb6aa19408ed94a0e2dc8",
+        "cold-entry": "b293c8ded34046cd693afda9fbb97a9de51caf040c926aa2ffe39e71b0dd065f"
+      },
+      "files": [
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-F/jobs/wispcrest/actual-runner.mjs",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/wispcrest/actual-runner.mjs",
+          "sha256": "4af11afe589157e7c07df8ee2c56b544bf71a3ed1559d6202d9ca097a5300ed3",
+          "bytes": 20199
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-F/jobs/wispcrest/blueprint.json.gz",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/wispcrest/blueprint.json.gz",
+          "sha256": "6c96dfde1e63c78cb9955f0cbf2f26a34dc8ef1107d24bed12f23ca43839d4a5",
+          "bytes": 25379
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-F/jobs/wispcrest/cold-audit.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/wispcrest/cold-audit.json",
+          "sha256": "bf00b7bd4f8d68c0d94c1e05e13644808ece6cd18cd4bf4bdc032e40c0b84a43",
+          "bytes": 1337
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-F/jobs/wispcrest/cold-entry.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/wispcrest/cold-entry.png",
+          "sha256": "b293c8ded34046cd693afda9fbb97a9de51caf040c926aa2ffe39e71b0dd065f",
+          "bytes": 373393
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-F/jobs/wispcrest/cold-interior.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/wispcrest/cold-interior.png",
+          "sha256": "88ee0467c3c136d8b5d0fff458443d97cf24c794ec8eb6aa19408ed94a0e2dc8",
+          "bytes": 324637
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-F/jobs/wispcrest/course.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/wispcrest/course.json",
+          "sha256": "6f05218ccaa54799a8dd92343b1f0bf99461b2cdb7f9a02148e90c10273456f7",
+          "bytes": 13443
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-F/jobs/wispcrest/exterior-2.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/wispcrest/exterior-2.png",
+          "sha256": "1db5ef86fa4b914810b0a703724fde80bb0703ea5e22067fdbad0db56b193f8f",
+          "bytes": 288084
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-F/jobs/wispcrest/exterior-3.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/wispcrest/exterior-3.png",
+          "sha256": "8c8b3b6ecb1d4abb9044f4bc1e3451cbf04c47832b16cb66ff7cd1cda738cdf3",
+          "bytes": 347934
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-F/jobs/wispcrest/front.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/wispcrest/front.png",
+          "sha256": "eacf89608405d0b1ffe8b3148b72f6184dad0dc2e896ecc07ed0523bbdbc5cf1",
+          "bytes": 353945
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-F/jobs/wispcrest/job-ready-receipt.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/wispcrest/job-ready-receipt.json",
+          "sha256": "784b5376fdfd9b096b69a8aa78a06b31c96328c98747b49c1883b1537cd6c4fc",
+          "bytes": 5718
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-F/jobs/wispcrest/lane07-exterior.mjs",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/wispcrest/lane07-exterior.mjs",
+          "sha256": "e43cb75a0c3e8ee81fd84f2cdc76f776ca811d805a7dae8582e0a99bf8a20d26",
+          "bytes": 3142
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-F/jobs/wispcrest/native-report.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/wispcrest/native-report.json",
+          "sha256": "03f31e2e389c061e59f8d134f018917fd5888de2f41ab38b6c4e7da541daea24",
+          "bytes": 6513
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-F/jobs/wispcrest/pair.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/wispcrest/pair.json",
+          "sha256": "9529dfe4797cc4f8dd213332ced64211db319d8e0584f5ad9cdd5b2a6e6e379f",
+          "bytes": 614677
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-F/jobs/wispcrest/private-manifest.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/wispcrest/private-manifest.json",
+          "sha256": "b92e953e2e74e469ef479771813b3f00bc04ec1ad53c3f7efc30d1903081a202",
+          "bytes": 305925
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-F/jobs/wispcrest/report.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/wispcrest/report.json",
+          "sha256": "217651e0b5dcce56cc288b55711d1803c177cead1eaf5c6cacdc0bd3857ae565",
+          "bytes": 38815
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-F/jobs/wispcrest/request.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/wispcrest/request.json",
+          "sha256": "0ec5fb1828358d9dc8328f9c6e0d06dbf834ee56d2e07b5e437478c61c67f7a6",
+          "bytes": 1873
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-F/jobs/wispcrest/room-1.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/wispcrest/room-1.png",
+          "sha256": "6f42f38355f0706c4794b80015081388041d07e166829272d97d2fdfebdef7e3",
+          "bytes": 386472
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-F/jobs/wispcrest/room-2.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/wispcrest/room-2.png",
+          "sha256": "7c6ecf5a94a16e205d6b851c855bd914353ccf5870402a8a51bf30a011aaa4b8",
+          "bytes": 362698
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-F/jobs/wispcrest/room-3.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/wispcrest/room-3.png",
+          "sha256": "f91ce61393eeb51741788471f5d4e7962a27a31726257d26ae1e318c1e75e7ce",
+          "bytes": 342549
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-F/jobs/wispcrest/room-4.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/wispcrest/room-4.png",
+          "sha256": "093441dcfe3f41000944847b71ae64b3fed07b01835b70817ff16e9d57fda310",
+          "bytes": 356664
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-F/jobs/wispcrest/room-5.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/wispcrest/room-5.png",
+          "sha256": "b5f0e2948ca93f542ceb2589ab8a9951a214a6fce3a63f2c92ecd5851a4c1930",
+          "bytes": 341546
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-F/jobs/wispcrest/room-6.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/wispcrest/room-6.png",
+          "sha256": "23ae766c857b02c81cf0feb143e46718bd188d6cb500dafbd7e4655f64219745",
+          "bytes": 369593
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-F/jobs/wispcrest/room-7.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/wispcrest/room-7.png",
+          "sha256": "2dabda0cedeaf1bb163de66d7e8cca4f6743410b51147fd2bf4b7c5fa630556a",
+          "bytes": 343978
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-F/jobs/wispcrest/settings-save.png",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/wispcrest/settings-save.png",
+          "sha256": "60628a00ad7423b366c7d2c54a539576328c735817ebc891aa8197d197b7047f",
+          "bytes": 84857
+        },
+        {
+          "source": "D:/Mythwrought-Lane07-Intake-DOT/Lane07-F/jobs/wispcrest/source.json",
+          "destination": "docs/developer-checkpoints/evidence/2026-12-26/lane07-lighthouse-access/wispcrest/source.json",
+          "sha256": "38c2c9b4a9fb44a597c34a76566aac24ba2bac93b4b1793804b290f4173a5f8f",
+          "bytes": 2630
+        }
+      ]
+    }
+  ]
+}

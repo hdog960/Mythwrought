@@ -1,0 +1,78 @@
+{
+  "canonicalId": "r1:lighthouse:snow:small:002",
+  "sourceVersion": "5cd1035917a6e45048e77cf681263fe26c72e034cea5b76649221dd01aedbda0",
+  "sourcePath": "src/building-pool/roadmap-b/builder-b-essentials-wave8.mjs",
+  "sourceBlob": "07b3d57aa47dd034ccc20e4e9318b2a5dbe8b91a",
+  "category": "lighthouse",
+  "biome": "snow",
+  "size": "small",
+  "eligibleClasses": [
+    "village",
+    "town"
+  ],
+  "ordinaryClasses": [
+    "village"
+  ],
+  "contractSha256": "fa5ef35ea80c620f0ec103541bb89649ef07a001332fde82bc9d573c332d9517",
+  "turns": 0,
+  "contacts": 882,
+  "dimensions": [
+    38,
+    32,
+    41
+  ],
+  "entrance": {
+    "at": [
+      20,
+      1,
+      2
+    ],
+    "facing": "north",
+    "road": true
+  },
+  "basis": "open-recess-intrinsic",
+  "witness": null,
+  "pack5": {
+    "canonicalId": "r1:lighthouse:snow:small:002",
+    "sourceVersion": "5cd1035917a6e45048e77cf681263fe26c72e034cea5b76649221dd01aedbda0",
+    "scope": "pack5-source-variants-only",
+    "grantsPlacementAuthority": false,
+    "state": "verified",
+    "checked": 0,
+    "issueCount": 0,
+    "issues": []
+  },
+  "doorCount": 0,
+  "doorSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "overlaySha256": "9cf1d826cf3f71f3466cdcebde80efc958317a6b0e9dd13e87ce6ca76e7b422a",
+  "receivingParity": {
+    "state": "receiving-parity-current",
+    "source": {
+      "canonicalId": "r1:lighthouse:snow:small:002",
+      "sourceVersion": "5cd1035917a6e45048e77cf681263fe26c72e034cea5b76649221dd01aedbda0",
+      "placementContractSha256": "fa5ef35ea80c620f0ec103541bb89649ef07a001332fde82bc9d573c332d9517"
+    },
+    "expectedDoorSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "installedDoorSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "expectedOverlaySha256": "9cf1d826cf3f71f3466cdcebde80efc958317a6b0e9dd13e87ce6ca76e7b422a",
+    "installedOverlaySha256": "9cf1d826cf3f71f3466cdcebde80efc958317a6b0e9dd13e87ce6ca76e7b422a",
+    "doorCount": 0,
+    "authority": false
+  },
+  "state": "pending-source-derived",
+  "freshOrdinary": "requires-exact-site",
+  "requires": [
+    "prefab-receipt",
+    "site-evidence",
+    "owner-review"
+  ],
+  "candidate": {
+    "canonicalId": "r1:lighthouse:snow:small:002",
+    "sourceVersion": "5cd1035917a6e45048e77cf681263fe26c72e034cea5b76649221dd01aedbda0",
+    "contractSha256": "fa5ef35ea80c620f0ec103541bb89649ef07a001332fde82bc9d573c332d9517",
+    "source": "frozen-builder-pending"
+  },
+  "milliseconds": 184,
+  "grantsPlacementAuthority": false,
+  "admitted": false
+}

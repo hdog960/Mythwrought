@@ -1,0 +1,329 @@
+{
+  "ok": true,
+  "metrics": {
+    "poses": 1,
+    "columns": 2016,
+    "bearingRequests": 337951,
+    "supported": 1,
+    "scored": 2,
+    "checks": 1,
+    "waterColumns": 5247,
+    "refusals": {},
+    "forestTreeSurvey": {
+      "reads": 235,
+      "proofs": 235,
+      "reused": 0
+    },
+    "detour": {
+      "natural": 0,
+      "scored": 0,
+      "checks": 0
+    },
+    "coarseParcelRefusals": 4722,
+    "coarseParcelSurvivors": 4687,
+    "treeRefusalReasons": {
+      "unattributed-snow-needle": 4,
+      "not-snow-tree": 10,
+      "snow-ground-still-unverified": 1
+    },
+    "treeRefusalSamples": [
+      {
+        "column": [
+          5751,
+          1941
+        ],
+        "reason": "unattributed-snow-needle",
+        "probe": [
+          5751,
+          12,
+          1941
+        ]
+      },
+      {
+        "column": [
+          5754,
+          1944
+        ],
+        "reason": "unattributed-snow-needle",
+        "probe": [
+          5754,
+          15,
+          1944
+        ]
+      },
+      {
+        "column": [
+          5751,
+          1944
+        ],
+        "reason": "unattributed-snow-needle",
+        "probe": [
+          5751,
+          18,
+          1944
+        ]
+      },
+      {
+        "column": [
+          5799,
+          1944
+        ],
+        "reason": "not-snow-tree"
+      },
+      {
+        "column": [
+          5802,
+          1944
+        ],
+        "reason": "not-snow-tree"
+      },
+      {
+        "column": [
+          5808,
+          1938
+        ],
+        "reason": "not-snow-tree"
+      },
+      {
+        "column": [
+          5751,
+          1947
+        ],
+        "reason": "unattributed-snow-needle",
+        "probe": [
+          5751,
+          12,
+          1947
+        ]
+      },
+      {
+        "column": [
+          5733,
+          1875
+        ],
+        "reason": "not-snow-tree"
+      },
+      {
+        "column": [
+          5733,
+          1872
+        ],
+        "reason": "not-snow-tree"
+      },
+      {
+        "column": [
+          5811,
+          1941
+        ],
+        "reason": "snow-ground-still-unverified",
+        "probe": [
+          5811,
+          15,
+          1941
+        ]
+      },
+      {
+        "column": [
+          5733,
+          1869
+        ],
+        "reason": "not-snow-tree"
+      },
+      {
+        "column": [
+          5724,
+          1872
+        ],
+        "reason": "not-snow-tree"
+      }
+    ],
+    "sampleRefusals": [
+      {
+        "at": [
+          5751,
+          1941
+        ],
+        "reason": "no-bearing",
+        "top": {
+          "y": 12,
+          "id": 406,
+          "below": 0,
+          "protected": false
+        }
+      },
+      {
+        "at": [
+          5754,
+          1944
+        ],
+        "reason": "no-bearing",
+        "top": {
+          "y": 15,
+          "id": 406,
+          "below": 0,
+          "protected": false
+        }
+      },
+      {
+        "at": [
+          5751,
+          1944
+        ],
+        "reason": "no-bearing",
+        "top": {
+          "y": 18,
+          "id": 406,
+          "below": 0,
+          "protected": false
+        }
+      },
+      {
+        "at": [
+          5751,
+          1947
+        ],
+        "reason": "no-bearing",
+        "top": {
+          "y": 12,
+          "id": 406,
+          "below": 0,
+          "protected": false
+        }
+      },
+      {
+        "at": [
+          5811,
+          1941
+        ],
+        "reason": "no-bearing",
+        "top": {
+          "y": 15,
+          "id": 407,
+          "below": 0,
+          "protected": false
+        }
+      }
+    ],
+    "sampledColumns": 1229,
+    "sampleSurvivors": 2885,
+    "sparseRankedPoses": 3992,
+    "sparseUnvisitedPoses": 695,
+    "supportSamples": [
+      {
+        "x": 5726,
+        "z": 1894,
+        "min": 6,
+        "max": 10,
+        "front": 10,
+        "landing": 10,
+        "lowest": 9,
+        "highest": 10
+      }
+    ],
+    "rankMs": 11666,
+    "caveRepairColumns": 10,
+    "brushHintColumns": 0,
+    "rankTranches": 1,
+    "receiverMs": 9293
+  },
+  "planSha256": "ea3f4353e4dff3bfc3014ff02480c245ae3ce1af599e5ef5e1e8c55686c34e48",
+  "source": {
+    "canonicalId": "r1:lighthouse:snow:small:002",
+    "sourceVersion": "5cd1035917a6e45048e77cf681263fe26c72e034cea5b76649221dd01aedbda0",
+    "placementContractSha256": "fa5ef35ea80c620f0ec103541bb89649ef07a001332fde82bc9d573c332d9517",
+    "turns": 0
+  },
+  "site": {
+    "id": "civ:surface-v1:1518278573:7:2",
+    "classification": "village",
+    "biome": "snow",
+    "center": [
+      5760,
+      9,
+      1920
+    ],
+    "radius": 16,
+    "minY": 5,
+    "maxY": 9,
+    "bearingSamples": 24,
+    "surfaceMaterials": [
+      272
+    ],
+    "waterSamples": 0
+  },
+  "siteSha256": "87f3f27fc581bfca0f2f49b6e7ca68f0c8d26f62d8a4bd15d793e6ada441e62a",
+  "scope": {
+    "site": "civ:surface-v1:1518278573:7:2",
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "requestSha256": "5cef938f43ce451178273ef8b73c896dddbe97a0f037ce963ece41ea282ef2dd",
+  "pairSha256": "294c3061151319785495e56ff5f1fef3ecf16415f20a5ba743dab415e9c5d2f6",
+  "beforeSha256": "110bf8cdac4b118a2a842aef81f8f6bda10c10522e098721763b9d8097754c09",
+  "parent": "docs/developer-checkpoints/evidence/2026-12-20/alderglass-catalog/site-1/request.json",
+  "parentSha256": "d477a8794b9ddb2fa6fabbe4c6a3ea570df9d59668909d11b437a92fe65d16b4",
+  "sourceUnchanged": true,
+  "saveUnchanged": true,
+  "attempts": [],
+  "elapsedMs": 41517,
+  "plot": {
+    "canonicalId": "r1:lighthouse:snow:small:002",
+    "sourceVersion": "5cd1035917a6e45048e77cf681263fe26c72e034cea5b76649221dd01aedbda0",
+    "origin": [
+      5726,
+      9,
+      1894
+    ],
+    "turns": 0
+  },
+  "road": [
+    {
+      "at": [
+        5746,
+        10,
+        1890
+      ],
+      "prior": 279,
+      "state": {
+        "id": 71,
+        "rotation": 0
+      }
+    },
+    {
+      "at": [
+        5746,
+        10,
+        1889
+      ],
+      "prior": 279,
+      "state": {
+        "id": 71,
+        "rotation": 0
+      }
+    },
+    {
+      "at": [
+        5746,
+        10,
+        1888
+      ],
+      "prior": 279,
+      "state": {
+        "id": 71,
+        "rotation": 0
+      }
+    }
+  ],
+  "placementSha256": "7266d42ceb43ef5ce9bce123eab0409503807d30ee5885c750e5804361264c41",
+  "pavingSha256": "2b0fc71edead5abf9e7e63bff46452c7712d31725529285b25f856140d569d12",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "authority": "detached-only",
+  "admitted": false,
+  "installed": false,
+  "totalMs": 41880,
+  "cpu": {
+    "user": 46230366,
+    "system": 869522
+  }
+}

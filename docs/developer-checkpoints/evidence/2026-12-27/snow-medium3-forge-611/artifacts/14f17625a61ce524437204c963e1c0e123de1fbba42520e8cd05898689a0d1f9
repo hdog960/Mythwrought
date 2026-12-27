@@ -1,0 +1,142 @@
+{
+  "schema": "mythwrought.detached-forge-entrance-visual-plan.v1",
+  "scope": "civ:surface-v1:1417612859:2:-4",
+  "sourceVersion": "475d6b8c0d9abccc0bad156b1af19055c1df064fde8b337c4670cb9b50227a27",
+  "placementSha256": "8f56077f0c8c40708feab02ba7983b3b843519eef61d53e7e28b99d58634d1f0",
+  "pavingSha256": "d1c1224cb243eec8711444c250ebc8363bf51fa85bda99697cf2cc44161be9a1",
+  "nativePairSha256": "8fba5f7fd34835c69c9afaa6ba4a4a9347088b7719e61b2c008718814eabd766",
+  "nativeReportSha256": "21424cc45a8dadf60be67df87848a3714b80ef590900f92e116342907bde0b66",
+  "requiresActualRun": true,
+  "complementaryBroadPlanSha256": "3da4904c2027241084c67ed32dbb76aef7605e24192c40c9a30e07f6b341d1d8",
+  "broadOwnerCount": 16,
+  "broadOwnerUncovered": 0,
+  "broadOwnerFramesMustNotBeSubstituted": true,
+  "entrance": {
+    "index": 0,
+    "at": [
+      1856,
+      13,
+      -2667
+    ],
+    "facing": "south"
+  },
+  "roadSeat": {
+    "x": 1856,
+    "feet": 12,
+    "z": -2662
+  },
+  "aimAt": [
+    1856.5,
+    13.5,
+    -2667.5
+  ],
+  "exactApproach": [
+    {
+      "x": 1856,
+      "feet": 12,
+      "z": -2662
+    },
+    {
+      "x": 1856.1,
+      "feet": 12,
+      "z": -2662
+    },
+    {
+      "x": 1856.1,
+      "feet": 12,
+      "z": -2663
+    },
+    {
+      "x": 1856.1,
+      "feet": 12,
+      "z": -2664
+    },
+    {
+      "x": 1856.1,
+      "feet": 12,
+      "z": -2665
+    },
+    {
+      "x": 1856.1,
+      "feet": 12,
+      "z": -2666
+    },
+    {
+      "x": 1856.1,
+      "feet": 12.5,
+      "z": -2667
+    },
+    {
+      "x": 1856,
+      "feet": 12.5,
+      "z": -2668
+    }
+  ],
+  "forward": {
+    "ok": true,
+    "frames": 88,
+    "reached": 8,
+    "reason": null
+  },
+  "reverse": {
+    "ok": true,
+    "frames": 101,
+    "reached": 8,
+    "reason": null
+  },
+  "requiredCapture": "Actual normal survival grounded road-seat at first course point, aim at mounted south entrance, fresh rendered scene PNG and raw observed pose/frame; verify real road and opening, then walk exact course through entrance. This is an entrance/road witness only, not full-shell proof. Two broad full-source owner frames remain mandatory.",
+  "actualImagePending": true,
+  "rootReservationProposal": {
+    "candidate": "r3:blacksmith:snow:medium:3",
+    "version": "475d6b8c0d9abccc0bad156b1af19055c1df064fde8b337c4670cb9b50227a27",
+    "seed": 1417612859,
+    "region": [
+      2,
+      -4
+    ],
+    "site": "civ:surface-v1:1417612859:2:-4",
+    "origin": [
+      1841,
+      11,
+      -2699
+    ],
+    "turns": 0,
+    "dimensions": [
+      33,
+      28,
+      33
+    ],
+    "road": [
+      [
+        1855,
+        11,
+        -2662
+      ],
+      [
+        1854,
+        11,
+        -2662
+      ],
+      [
+        1853,
+        11,
+        -2662
+      ],
+      [
+        1856,
+        12,
+        -2662
+      ],
+      [
+        1852,
+        11,
+        -2662
+      ]
+    ],
+    "stage": "reserved",
+    "pairSha256": "8fba5f7fd34835c69c9afaa6ba4a4a9347088b7719e61b2c008718814eabd766",
+    "placementSha256": "8f56077f0c8c40708feab02ba7983b3b843519eef61d53e7e28b99d58634d1f0",
+    "pavingSha256": "d1c1224cb243eec8711444c250ebc8363bf51fa85bda99697cf2cc44161be9a1",
+    "purpose": "Snow Medium03 exact native independent B; strict exterior and installed job/Save/cold pending"
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "schema": "mythwrought.lane07-worker-free-one-site.v1",
+  "base": "70ad9e007c64708fcba796ce081d623c9cd8d0a4",
+  "alphaManifestSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+  "key": "frostwake",
+  "building": "Frostwake Crown-Bridge Lighthouse",
+  "canonicalId": "r1:lighthouse:snow:small:002",
+  "sourceVersion": "5cd1035917a6e45048e77cf681263fe26c72e034cea5b76649221dd01aedbda0",
+  "placementContractSha256": "fa5ef35ea80c620f0ec103541bb89649ef07a001332fde82bc9d573c332d9517",
+  "sourcePath": "src/building-pool/roadmap-b/builder-b-essentials-wave8.mjs",
+  "sourceBlob": "07b3d57aa47dd034ccc20e4e9318b2a5dbe8b91a",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "verifiedFunctional": true,
+  "workerFree": true,
+  "ordinarySitesVerified": 1,
+  "admitted": false,
+  "cataloged": false,
+  "scope": {
+    "site": "civ:surface-v1:1518278573:7:2",
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "settlement": "Winterbrook",
+  "plot": {
+    "canonicalId": "r1:lighthouse:snow:small:002",
+    "sourceVersion": "5cd1035917a6e45048e77cf681263fe26c72e034cea5b76649221dd01aedbda0",
+    "origin": [
+      5726,
+      9,
+      1894
+    ],
+    "turns": 0
+  },
+  "lotMs": 41517,
+  "access": {
+    "role": "passive-public-access",
+    "worker": false,
+    "signal": false,
+    "upperAccess": false,
+    "program": "Hand-authored staggered six-wing coastal winter lighthouse with a tall masonry beacon crown, eight real high upright source windows, a true sky-open snowdrift alcove, shore landing, detached keeper/charts rooms, south drying bridge and genuine interior circulation; beacon NOT lit and upper tower NOT live-navigable",
+    "sourceFlags": {
+      "raisedBeaconUnlit": true,
+      "upperTowerTraversable": false,
+      "realStaircaseInstalled": false,
+      "liveBeaconPowered": false
+    },
+    "walkableLevels": [
+      1
+    ],
+    "walkableCells": 653,
+    "portalCount": 9,
+    "rooms": [
+      "north-windward-landing",
+      "entry-storm-door-vestibule",
+      "west-keeper-kitchen",
+      "east-charts-and-coastal-survey",
+      "ground-beacon-ring-circulation",
+      "northwest-snowcloak-nook",
+      "east-lens-spare-and-wick-store",
+      "south-winter-supply-drying-bridge"
+    ],
+    "fixtures": [
+      {
+        "at": [
+          20,
+          1,
+          7
+        ],
+        "asset": "pack4:059",
+        "purpose": "empty-harbor-log",
+        "workingMechanics": false
+      },
+      {
+        "at": [
+          8,
+          1,
+          16
+        ],
+        "asset": "pack4:059",
+        "purpose": "cold-kitchen-cabinet",
+        "workingMechanics": false
+      },
+      {
+        "at": [
+          20,
+          1,
+          19
+        ],
+        "asset": "pack4:059",
+        "purpose": "unlit-beacon-lens-model",
+        "workingMechanics": false
+      },
+      {
+        "at": [
+          15,
+          1,
+          34
+        ],
+        "asset": "pack4:059",
+        "purpose": "dry-crate-shelf",
+        "workingMechanics": false
+      },
+      {
+        "at": [
+          31,
+          1,
+          26
+        ],
+        "asset": "pack4:059",
+        "purpose": "spare-frostglass",
+        "workingMechanics": false
+      }
+    ]
+  },
+  "nativePairSha256": "294c3061151319785495e56ff5f1fef3ecf16415f20a5ba743dab415e9c5d2f6",
+  "nativeReportSha256": "efe019b2f4889deac99ec2d3558500406c728c3e31ac94abb42330ad19eda3ee",
+  "sourceReportSha256": "ffc73cf182d6fac3d980b5c6f9aca370a87395f26e7f93b7d8f18fafad703d7d",
+  "reportSha256": "bbd88a94e0ed0c4b7b415cd5b4a1fe4c4a052d639ee9fcc569f0711a4ddcc5df",
+  "manifestSha256": "a78f0700fff91eea29902f0c78e0e13eb512ab5f0633c5969b6eb0f91ebce384",
+  "courseSha256": "5d80b143d12bd0f8a2d0fa93e7caa36a1820b54244e57a657150c1bc57ae9753",
+  "runnerSha256": "33f042c1ef75a5f9f7ed93a56fb826a3d2f83bcd742897005b365f62372f5345",
+  "exteriorHelperSha256": "f111c23cbfa8f11a90343e7da4b277c7977fa7512d97d44191aec936e199ed2e",
+  "coldAuditSha256": "c003789c72b1aa38179ccddcdcdc961e2cc915fc7e89b23eb9d81d9ddd963ba7",
+  "overlaySha256": "9cf1d826cf3f71f3466cdcebde80efc958317a6b0e9dd13e87ce6ca76e7b422a",
+  "occupancySha256": "abac924ade7a0d4f50fa03b0fd0fdba302737d01240fd0f74fb49fc0bf4a6b15",
+  "cells": 4515,
+  "images": {
+    "front": "af12482fcd98003e052eac6f2c91d0b353163aa3b6c59cf324f99fae69ff3689",
+    "room-1": "8f81c834e3623a020b5ba882e521c37e38f3fc488322f1bcbf4962c32252c7b0",
+    "room-2": "d958204ad6b9aa9a7a8baca489e334d997d9bbf08a48689bf67e8b7edae57e16",
+    "room-3": "0d5a7f6c49a5f0c3635862f0a103a3398976f12ef73c1f1c5147ce4ee6245026",
+    "room-4": "3e9c333289d7c1757a6b4200ec402029c9a4c2270602025af9ea7dde34482996",
+    "room-5": "1849d32e5e5935061ce2d05c33d60065b7cdacd898a6009a9e48b1c80961baf0",
+    "room-6": "8a81ef107f42ba22091321b3a79b6792026e64d21d9725b1e0af143cc4704c48",
+    "room-7": "da2153bd3100c7693bc806621715cff4034da4c4c138553b78c15b025d6369f5",
+    "room-8": "ccc9897f9108bc95c868706918e13ad34358a9c42ec31193eb9bc2109e5c6274",
+    "settings-save": "2bc747d53937dbc55f41238f718c2a75777f7c2b03c68dcd49f3efeec35e4a84",
+    "cold-interior": "831f66f7d1232aba81fa9b697b81544e4cfd731247feccf2a0533a4669d812e0",
+    "cold-entry": "de8dfc4afd9bcc4684d011974695c29d396a4433a1ae09a96cb75c349396b2a4"
+  },
+  "settingsSave": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "privateStage": "trial"
+}

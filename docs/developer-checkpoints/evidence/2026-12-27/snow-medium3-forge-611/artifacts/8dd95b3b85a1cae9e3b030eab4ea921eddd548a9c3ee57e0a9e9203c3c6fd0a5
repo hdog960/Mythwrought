@@ -1,0 +1,43 @@
+diff --git a/src/civilization/original-blacksmith-later-layout-candidates.mjs b/src/civilization/original-blacksmith-later-layout-candidates.mjs
+index 8200d7b..42a086e 100644
+--- a/src/civilization/original-blacksmith-later-layout-candidates.mjs
++++ b/src/civilization/original-blacksmith-later-layout-candidates.mjs
+@@ -65,5 +65,38 @@ export const laterLayoutForgeCandidates=Object.freeze([
+     "stockSpace": "nave-rear",
+     "anvilSpace": "east-open-court",
+     "stockPolicyRevision": "adventure:ad6:desert-blacksmith-small5-workday-v1"
++  },
++  {
++    "canonicalId": "r3:blacksmith:snow:medium:3",
++    "producerId": "r3a:blacksmith:snow:medium:3",
++    "sourceVersion": "475d6b8c0d9abccc0bad156b1af19055c1df064fde8b337c4670cb9b50227a27",
++    "biome": "snow",
++    "size": "medium",
++    "classification": "village",
++    "turns": 0,
++    "entrance": [
++      15,
++      2,
++      32
++    ],
++    "placementContractSha256": "a3199ed8981c00e49458d799d1f2c81d47701d3d4bd604d491356be2551860a7",
++    "layout": "cold-third",
++    "fingerprint": "92a08528",
++    "anvil": [
++      22,
++      2,
++      27
++    ],
++    "hearth": [
++      8,
++      2,
++      23
++    ],
++    "anvilName": "separate anvil-hammering station",
++    "hearthName": "cold hearth with masonry back support and open shaft",
++    "workSpace": "front",
++    "stockSpace": "rear",
++    "anvilSpace": "front",
++    "stockPolicyRevision": "adventure:ad6:snow-blacksmith-medium3-workday-v1"
+   }
+ ].map(row=>Object.freeze({...row,entrance:Object.freeze(row.entrance)})));
