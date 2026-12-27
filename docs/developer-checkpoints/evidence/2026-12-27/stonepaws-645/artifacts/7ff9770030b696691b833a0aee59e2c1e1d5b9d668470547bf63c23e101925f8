@@ -1,0 +1,58 @@
+{
+  "schema": "mythwrought.prestige-performance-watch.v1",
+  "phase": "warm",
+  "site": "civ:surface-v1:27611:-5:2",
+  "occupation": "shopkeeper",
+  "renderer": {
+    "headless": true,
+    "args": [
+      "--use-gl=angle",
+      "--use-angle=swiftshader",
+      "--enable-unsafe-swiftshader",
+      "--disable-crash-reporter"
+    ]
+  },
+  "diagnosticOnly": true,
+  "admissionAuthority": false,
+  "policy": {
+    "windowMs": 8000,
+    "intervalMs": 1000,
+    "minSamples": 5,
+    "consecutiveWindows": 2,
+    "maxWindows": 4,
+    "slowSimulationRatio": 0.1,
+    "slowFramesPerSecond": 2,
+    "slowMedianGapMs": 500,
+    "sampleTimeoutMs": 3000
+  },
+  "samples": [
+    {
+      "epochMs": 1798387230342,
+      "browserMs": 61326.5,
+      "timeOrigin": 1798387169016.2,
+      "visibility": "visible",
+      "focused": true,
+      "ready": true,
+      "expectedActive": true,
+      "paused": false,
+      "pauseEpoch": 0,
+      "rafGapsMs": [],
+      "contextLost": false,
+      "elapsed": 0,
+      "renderedFrames": 52,
+      "health": 100,
+      "worker": {
+        "id": "civ:surface-v1:27611:-5:2:stonepaws:shopkeeper",
+        "intent": "staff-sales-counter",
+        "cycle": 2,
+        "position": null,
+        "tradeAvailable": false
+      },
+      "wallMs": 63990.925515
+    }
+  ],
+  "windows": [],
+  "alerts": [],
+  "errors": [],
+  "finished": true
+}
