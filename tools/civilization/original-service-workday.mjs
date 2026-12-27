@@ -430,6 +430,12 @@ export function deriveStonefallBathRoles(blueprint) {
 // The grain worker serves at the original receiving room. The second room is
 // the source's own grain storage or threshing area. No machinery is activated.
 const townGrainRooms = new Map([
+  ['r1:farm-barn:mountain:small:004', {
+    rooms: ['public atrium', 'western specialized suite', 'eastern service wing'],
+    fittings: [['public atrium', 'wave14-farm-barn-inert-records', 'pack4:059', [52,1,6]],
+      ['western specialized suite', 'wave14-farm-barn-inert-inventory', 'pack4:059', [76,1,15]],
+      ['eastern service wing', 'wave14-farm-barn-inert-storage', 'pack4:059', [38,1,27]]],
+  }],
   ['r1:farm-barn:desert:large:004', {
     rooms: ['entry-exchange', 'west-drying-hall'],
     fittings: [['west-drying-hall', 'stone-threshing-tray', 'pack4:059', [8,1,19]],

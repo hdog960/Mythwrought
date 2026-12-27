@@ -1,0 +1,418 @@
+{
+  "base": "70ad9e007c64708fcba796ce081d623c9cd8d0a4",
+  "alphaSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+  "approvalSha256": "18f383d8ee14ad2bcb869b70242128355368d6262556e853c7c11d2a34706be0",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "patchSHA256": "9662b49876cf25b1d01b0aecbd82a0f74c84f0147f9b3a3afd185e6d0e826789",
+  "combinedManifestSha256": "cdc855f8ef13e25ad2f51710594ce6023b029dac8ab0f1cfcd5394076342c21e",
+  "scope": "Single-site installed job candidates. In-memory stock pool projection only.",
+  "reservation": false,
+  "published": false,
+  "liveOwnerSnapshot": false,
+  "admissionsUnchanged": 587,
+  "counts": {
+    "family": 69,
+    "admitted": 45,
+    "alreadyVerified": 6,
+    "newCandidateReceipts": 2,
+    "parked": 16
+  },
+  "verified": [
+    {
+      "name": "Ironheather Switchridge Granary",
+      "canonicalId": "r1:farm-barn:mountain:small:004",
+      "sourceVersion": "867c952b2cf12899de8e2bd7ce2fd25b5e661bbc9b39a3ef4d2d57086bba1181",
+      "placementContractSha256": "17471311adc9352c9cc372dc9e6e2b775e654b7b645bc699124af608385c2fbc",
+      "producer": {
+        "path": "src/building-pool/roadmap-b/wave14-community-b1.mjs",
+        "blob": "15f93bd867ac26d7c0d7129344f476a44a76ce9d"
+      },
+      "ordinaryTown": "Screebridge",
+      "site": "civ:surface-v1:1417612859:182:-199",
+      "nativeOwner": {
+        "owner": "r1:farm-barn:mountain:small:004",
+        "version": "867c952b2cf12899de8e2bd7ce2fd25b5e661bbc9b39a3ef4d2d57086bba1181",
+        "seed": 1417612859,
+        "site": "civ:surface-v1:1417612859:182:-199",
+        "origin": [
+          140264,
+          15,
+          -152359
+        ],
+        "turns": 0,
+        "dimensions": [
+          124,
+          49,
+          62
+        ],
+        "road": [
+          [
+            140322,
+            13,
+            -152362
+          ],
+          [
+            140321,
+            13,
+            -152362
+          ],
+          [
+            140324,
+            15,
+            -152362
+          ],
+          [
+            140323,
+            14,
+            -152362
+          ],
+          [
+            140321,
+            14,
+            -152361
+          ]
+        ],
+        "placementSha256": "130dc6fdf41a9b99b873625d5b9e20ee6132922bf64f4901b2d94d2c5a1f5ecb",
+        "pavingSha256": "93e6809d7f25b76af362a78b38b7ac6ad11811e1aeaa3c23d4935c63f7bb663f"
+      },
+      "priorSiteReplaced": null,
+      "nativeMs": 63844,
+      "stockPoolRead": "dispatchable",
+      "role": {
+        "visitor": "public atrium",
+        "staff": "eastern service wing",
+        "occupation": "barn-worker",
+        "activity": "grain handling"
+      },
+      "worker": "civ:surface-v1:1417612859:182:-199:r1-farm-barn-mountain-small-004:barn-worker",
+      "boundFixturesLocal": [
+        {
+          "at": [
+            52,
+            1,
+            6
+          ],
+          "asset": "pack4:059",
+          "numericId": 172,
+          "orientation": 0
+        },
+        {
+          "at": [
+            38,
+            1,
+            27
+          ],
+          "asset": "pack4:059",
+          "numericId": 172,
+          "orientation": 0
+        }
+      ],
+      "allFittings": 7,
+      "verifiedCellsPerStage": 15746,
+      "routePoints": 45,
+      "restock": {
+        "kind": "adventure-merchant-restock",
+        "merchantId": "r1:farm-barn:mountain:small:004",
+        "itemId": "artifice:material:threshed-grain",
+        "cycle": 1,
+        "quantity": 1
+      },
+      "playerPaid": 120,
+      "playerInventory": {
+        "artifice:material:threshed-grain": 1
+      },
+      "afterSale": {
+        "wallet": 880,
+        "funds": 1120,
+        "stock": 0,
+        "revision": 2,
+        "lastSupplyCycle": 1
+      },
+      "save": "World edits verified and saved",
+      "cold": {
+        "origin": "ECONNREFUSED",
+        "offline": true,
+        "sameWorker": true,
+        "identicalOwnerBanks": [
+          "base",
+          "profile",
+          "pack2",
+          "manual14",
+          "pack5",
+          "pack3"
+        ],
+        "ledgerSha256": "8bde6cd9170cd192b5916656208451b24475caa89b2ec048774cf767a55d0371",
+        "workdaySha256": "967453a6376710179d3bbfc660557b16bf38feb2191080efd474c4ed04401476"
+      },
+      "path": "iron587-evidence/sites/ironheather",
+      "receiptSha256": "63d157a028cfc23cc76cfd6e82c4cf7eddaea0d5859bae1cce6aa75761fece39",
+      "nativeReportSha256": "d3f2d72141606521972d66a4d6cc73bc2e35acf24b785d0a70c078b5280f26b5",
+      "pairSha256": "aaa791bc26fb461955ecedd1c4c63a73e201a12ab497c802236b14cb2864cf12",
+      "reportSha256": "64c8d0ea6670b23dec6576f93e6b444128eac434395cff65fbd2f1fc11fa0808",
+      "manifestSha256": "5f27797a6c2e9c47a4d6753920d2a8584a8592c532b53a98403a86ec957151e5",
+      "screenshots": {
+        "counter.png": "9153971ec0ea807e194c25174f0de48f6f9645867a5a2a15e64855d007162dfb",
+        "quote.png": "2752001dde48017986e353dbd288d9f4b45ac0cd393253c6c5be546894ee9449",
+        "confirmed.png": "f0a020b62ab4303cb3beed21d44523df2d2e6adbfe16b2a31ba04ca11d292b6c",
+        "cold-counter.png": "23e05033e5d411a9b2561f92d243ad435abdce0e145898a6826da826abc84a95"
+      },
+      "admitted": false
+    },
+    {
+      "name": "Stoneharrow Cross-Ridge Harvest Barn",
+      "canonicalId": "r1:farm-barn:mountain:large:002",
+      "sourceVersion": "1fe5cd1093f5429a9c6569efc7e87517a38190fe494de2319306892fafb43ee8",
+      "placementContractSha256": "da6361dcc3bc0d9acc806c82f237811a9a05604d028596ce904567f11f233339",
+      "producer": {
+        "path": "src/building-pool/builder-7/session07-originals.mjs",
+        "blob": "5387fff29307af92d635a6fe0fe2bb4514274171"
+      },
+      "ordinaryTown": "Slateford",
+      "site": "civ:surface-v1:1417612859:258:-159",
+      "nativeOwner": {
+        "owner": "r1:farm-barn:mountain:large:002",
+        "version": "1fe5cd1093f5429a9c6569efc7e87517a38190fe494de2319306892fafb43ee8",
+        "seed": 1417612859,
+        "site": "civ:surface-v1:1417612859:258:-159",
+        "origin": [
+          198384,
+          13,
+          -121731
+        ],
+        "turns": 0,
+        "dimensions": [
+          93,
+          18,
+          88
+        ],
+        "road": [
+          [
+            198428,
+            13,
+            -121733
+          ],
+          [
+            198427,
+            13,
+            -121733
+          ],
+          [
+            198426,
+            13,
+            -121733
+          ],
+          [
+            198428,
+            13,
+            -121732
+          ],
+          [
+            198425,
+            14,
+            -121733
+          ]
+        ],
+        "placementSha256": "d1dcccd78e5c4cdf98c3cc8da8e26a7cb7cc54c13c49ebfcccdf89855d09477e",
+        "pavingSha256": "c1ff5694389b5504ae83c460979869ac6fbb796e5456905d6e42773b44ed3ce6"
+      },
+      "priorSiteReplaced": "civ:surface-v1:1417612859:0:-12",
+      "nativeMs": 69143,
+      "stockPoolRead": "dispatchable",
+      "role": {
+        "visitor": "arrival",
+        "staff": "threshing",
+        "occupation": "barn-worker",
+        "activity": "grain handling"
+      },
+      "worker": "civ:surface-v1:1417612859:258:-159:r1-farm-barn-mountain-large-002:barn-worker",
+      "boundFixturesLocal": [
+        {
+          "at": [
+            38,
+            1,
+            6
+          ],
+          "asset": "pack4:058",
+          "numericId": 171,
+          "orientation": 0
+        },
+        {
+          "at": [
+            48,
+            1,
+            59
+          ],
+          "asset": "pack4:059",
+          "numericId": 172,
+          "orientation": 0
+        }
+      ],
+      "allFittings": 9,
+      "verifiedCellsPerStage": 14508,
+      "routePoints": 31,
+      "restock": {
+        "kind": "adventure-merchant-restock",
+        "merchantId": "r1:farm-barn:mountain:large:002",
+        "itemId": "artifice:material:threshed-grain",
+        "cycle": 1,
+        "quantity": 1
+      },
+      "playerPaid": 120,
+      "playerInventory": {
+        "artifice:material:threshed-grain": 1
+      },
+      "afterSale": {
+        "wallet": 880,
+        "funds": 1120,
+        "stock": 0,
+        "revision": 2,
+        "lastSupplyCycle": 1
+      },
+      "save": "World edits verified and saved",
+      "cold": {
+        "origin": "ECONNREFUSED",
+        "offline": true,
+        "sameWorker": true,
+        "identicalOwnerBanks": [
+          "base",
+          "profile",
+          "pack2",
+          "manual14",
+          "pack5",
+          "pack3"
+        ],
+        "ledgerSha256": "0b14a065f2d5c6dc5353fbec06b9e2c4921bd3f57591cea52b0dddec61f508ee",
+        "workdaySha256": "d4d9bbfe308f9bc1b4c694233ca295e6e5c7132f1a03d071cc8b818334298b60"
+      },
+      "path": "stone587-evidence/sites/stoneharrow",
+      "receiptSha256": "12363fc122d5eb9735eb4783f075bfb0fc6acc77320ab1d43dd65f54bf99e77d",
+      "nativeReportSha256": "42fc205e3db7663152862ba196d61f2cf4b0e027229774704f7a24e8df69e8f8",
+      "pairSha256": "efb95fd8c7dc74452e1bb340479b67e77eb864bc08ca471e1dee183b0bd9f11a",
+      "reportSha256": "47b47a07c67cd43e6eca32d78da7090ac91f2dad06dcd7f8e579a7e09bc82472",
+      "manifestSha256": "66f0e7cf9932b81ab2dc12b64df89376fd7ed6646b0d047493ef90953682f0c3",
+      "screenshots": {
+        "counter.png": "e55a59d14114458a6c34898a109823ae1d23b0bceee05751d68e02173472148a",
+        "quote.png": "621d52b5ff494a7fd2c403274564c1880cdae9e41251e6473387dba5a80f6e82",
+        "confirmed.png": "d67fe92752b8294a35444aeab8f5d521f1956f686cc6742c7a1b4f2b71108ac3",
+        "cold-counter.png": "50d5be3f5333e9cea996032e758d1522238fd259543cddb99a751ddbe6c3fe95"
+      },
+      "admitted": false
+    }
+  ],
+  "parked": [
+    {
+      "id": "r1:farm-barn:enchanted-forest:large:002",
+      "version": "f6c485162c39f96662856043fe2532e835ed1f85a263d449e33004ab8ecfa544",
+      "building": "Glimmerroot Staggered Canopy Barn",
+      "reason": "Authored as a timber warehouse. No livestock, crop or approved grain service evidence.",
+      "evidence": "holds/plant587-index.json"
+    },
+    {
+      "id": "r1:farm-barn:enchanted-forest:large:003",
+      "version": "f41877251d5ec8f585cf61453b4020fbd35ba4cdb27fcfc3bd84c38b1377bfad",
+      "building": "Fernharvest Seven-Spur Granary",
+      "reason": "New forest Town 94:61 refused eleven poses on reserved generated trees and one on a protected district tree. New Town −68:59 reached the 90-second limit after 25 evaluations. No native pair.",
+      "contract": "a6c64a1e484cfc0a02db090456d7a810669481811ad9bcf11c4ee61eede8915e",
+      "evidence": "holds/fern587-summary.json"
+    },
+    {
+      "id": "r1:farm-barn:enchanted-forest:medium:002",
+      "version": "949fd19cb5b2cbb6e21bd0c43a83e8fc1fc497372bc5a2dbc97a9823efefdbd9",
+      "building": "Mosswhorl Staggered Seed Barn",
+      "reason": "Seed archive, handling and repair fixtures. No approved grain or seed service binding.",
+      "evidence": "holds/plant587-index.json"
+    },
+    {
+      "id": "r1:farm-barn:snow:large:003",
+      "version": "a58f97e876d263cb4e7259812098825080d8791652068e0dfd1d4016bb8cc1b9",
+      "building": "Sleetgrove Rafter-Lattice Winter Barn",
+      "reason": "Explicitly inactive harvest and citizens or animals. No supported worker service.",
+      "evidence": "holds/plant587-index.json"
+    },
+    {
+      "id": "r1:greenhouse:desert:large:003",
+      "version": "072ac3d8d49409484e8e2f9cfe833d0039b5bb29e418847abb03579418115938",
+      "building": "Sunglass Horseshoe Conservatory",
+      "reason": "No genuine live worker, planted crop or harvest evidence in the original materials.",
+      "evidence": "holds/plant587-index.json"
+    },
+    {
+      "id": "r1:greenhouse:desert:small:004",
+      "version": "bab1adf0685a91fc6bcbd509b0ad80bc95bf28ea1732d07893c5371f0802f632",
+      "building": "Sunshear Crescent Reed Conservatory",
+      "reason": "No genuine live worker, planted crop or harvest evidence in the original materials.",
+      "evidence": "holds/plant587-index.json"
+    },
+    {
+      "id": "r1:greenhouse:enchanted-forest:large:003",
+      "version": "0fb5b43a8e64cef4911fefc8a4f4b3666e397c115318db7e13304915f73226ed",
+      "building": "Moonwillow Five-Gallery Conservatory",
+      "reason": "No genuine live worker, planted crop or harvest evidence in the original materials.",
+      "evidence": "holds/plant587-index.json"
+    },
+    {
+      "id": "r1:greenhouse:enchanted-forest:medium:003",
+      "version": "eafa15a9329a833c403513b14000599f16960c4dcd05fdf47f4bfbc17027e79a",
+      "building": "Starpetal Double-Garden Orchidarium",
+      "reason": "No genuine live worker, planted crop or harvest evidence in the original materials.",
+      "evidence": "holds/plant587-index.json"
+    },
+    {
+      "id": "r1:greenhouse:enchanted-forest:medium:004",
+      "version": "127b4ed38a1cea28086dd73d64a9609cf30ea35fe6d02d177249839d91421461",
+      "building": "Vesperroot Lantern-Braid Conservatory",
+      "reason": "No genuine live worker, planted crop or harvest evidence in the original materials.",
+      "evidence": "holds/plant587-index.json"
+    },
+    {
+      "id": "r1:greenhouse:mountain:large:002",
+      "version": "c31d71fb58035b50155bd2dfc6d8b9d5208d06bfdd13be30223f35c4ae42a031",
+      "building": "Skyterrace Seven-Range Cliff Conservatory",
+      "reason": "No genuine live worker, planted crop or harvest evidence in the original materials.",
+      "evidence": "holds/plant587-index.json"
+    },
+    {
+      "id": "r1:greenhouse:mountain:large:003",
+      "version": "105099ebe8487756053854e557250d7d9d0604e5178c4692c97c1e8b550325fe",
+      "building": "Cragroot Four-Terrace Seed Conservatory",
+      "reason": "No genuine live worker, planted crop or harvest evidence in the original materials.",
+      "evidence": "holds/plant587-index.json"
+    },
+    {
+      "id": "r1:greenhouse:mountain:medium:002",
+      "version": "d040f50f9d5cde4c7516fba17b50e0295da56ca5bb56fe485151817dfdfc150c",
+      "building": "Cairnleaf Switchback Glasshouse",
+      "reason": "No genuine live worker, planted crop or harvest evidence in the original materials.",
+      "evidence": "holds/plant587-index.json"
+    },
+    {
+      "id": "r1:greenhouse:mountain:small:004",
+      "version": "35510e711ebf3d324ab58f614e6783d67d3ead0cdbda9d510716ef1faf79f76a",
+      "building": "Slatefern Tallglass Switchback Conservatory",
+      "reason": "No genuine live worker, planted crop or harvest evidence in the original materials.",
+      "evidence": "holds/plant587-index.json"
+    },
+    {
+      "id": "r1:greenhouse:snow:large:001",
+      "version": "d431cadd1e0d9da8cdf47b0c09f043dc00ec4d9d58d21e3e6ce29f581ba7cfa7",
+      "building": "Bridgefrost H-Bridge Seed Conservatory",
+      "reason": "No genuine live worker, planted crop or harvest evidence in the original materials.",
+      "evidence": "holds/plant587-index.json"
+    },
+    {
+      "id": "r1:greenhouse:snow:large:004",
+      "version": "9e4cbfb9774688f9fd7756714a7c5bb4757b82fa4c15df0f7f0b8fb2233e4f42",
+      "building": "Frostbloom Staggered Glass Garden",
+      "reason": "No genuine live worker, planted crop or harvest evidence in the original materials.",
+      "evidence": "holds/plant587-index.json"
+    },
+    {
+      "id": "r1:greenhouse:temperate:large:004",
+      "version": "78c579d5135769dccfa87d8f34c6e3a4ff5c1fef64bf1caae42549846053b22d",
+      "building": "Sunfen Trident Glass Conservatory",
+      "reason": "No genuine live worker, planted crop or harvest evidence in the original materials.",
+      "evidence": "holds/plant587-index.json"
+    }
+  ]
+}

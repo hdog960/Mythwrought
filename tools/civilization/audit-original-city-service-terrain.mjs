@@ -269,7 +269,7 @@ assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && se
   (!minBaseYFlag || ids.length === 1 && Number.isSafeInteger(minBaseY) && minBaseY >= 4 && minBaseY <= (maxBaseY ?? 22)) &&
   (!(wideCityOption || authoredTradeOption) || classification === 'city') &&
   (!boundedFooting || wideCityOption && ids.length === 1) &&
-  (!paveWorkplaces || hearthReport && (classification === 'village' || cityHearth || townHearth)) && (!townHearth || townCounter || ids.length===1&&terrainReachFlag&&originalRegionalInns.some(inn=>inn.canonicalId===ids[0]&&inn.settlement==='town'&&inn.placementContractSha256&&inn.turns===commonTurn)||ids.length===1&&terrainReachFlag&&registeredTownBaths.some(bath=>bath.canonicalId===ids[0]&&bath.placementContractSha256&&bath.turns===commonTurn)||ids.length===1&&(ids[0].startsWith('r1:inn:mountain:')||ids[0]==='r1:inn:temperate:large:001'||ids[0]==='r1:inn:desert:large:004'||ids[0]==='r1:farm-barn:snow:large:001'||ids[0]==='r1:bathhouse:temperate:large:001'||ids[0]==='r1:bathhouse:temperate:large:002'||ids[0]==='r1:bathhouse:snow:large:001'||ids[0]==='r1:bathhouse:mountain:large:001')&&terrainReachFlag&&commonTurn===0) &&
+  (!paveWorkplaces || hearthReport && (classification === 'village' || cityHearth || townHearth)) && (!townHearth || townCounter || ids.length===1&&terrainReachFlag&&originalRegionalInns.some(inn=>inn.canonicalId===ids[0]&&inn.settlement==='town'&&inn.placementContractSha256&&inn.turns===commonTurn)||ids.length===1&&terrainReachFlag&&registeredTownBaths.some(bath=>bath.canonicalId===ids[0]&&bath.placementContractSha256&&bath.turns===commonTurn)||ids.length===1&&(ids[0].startsWith('r1:inn:mountain:')||ids[0]==='r1:inn:temperate:large:001'||ids[0]==='r1:inn:desert:large:004'||ids[0]==='r1:farm-barn:snow:large:001'||ids[0]==='r1:farm-barn:mountain:large:002'||ids[0]==='r1:farm-barn:mountain:small:004'||ids[0]==='r1:bathhouse:temperate:large:001'||ids[0]==='r1:bathhouse:temperate:large:002'||ids[0]==='r1:bathhouse:snow:large:001'||ids[0]==='r1:bathhouse:mountain:large:001')&&terrainReachFlag&&commonTurn===0) &&
   [homeOption, villageHomeOption, forestOption, hearthOption, shelterOption].filter(Boolean).length <= 1 &&
   (!retainedOption || !priorOption && (retainedWorkplace ? hearthReport : shelterReport)) &&
   (!retryModuleBatch || classification === 'city' && ids.length === 1 && !wideSurvey && !terrainReachFlag) &&
@@ -1167,10 +1167,18 @@ for (const canonicalId of ids) {
     // nominations so those failures do not exhaust the short list. Every pose
     // still receives the ordinary terrain, approach, mount and save checks.
     const wideVault = exactBankHill && bank.paths && (bank.biome === 'temperate'||bank.canonicalId==='r2:bank:enchanted-forest:small:02') && width >= 43;
+    const stoneharrow = exactGrainHill && canonicalId === 'r1:farm-barn:mountain:large:002' &&
+      sourceVersion === '1fe5cd1093f5429a9c6569efc7e87517a38190fe494de2319306892fafb43ee8' && requestedTurn === 0;
+    // The split-cart granary has a 5,671-tile roof. Keep only stock nominations,
+    // favoring offsets with lower projected upper-section pressure. This is
+    // advisory. The mounted renderer and all other checks still decide each pose.
+    const ironheather = exactGrainHill && canonicalId === 'r1:farm-barn:mountain:small:004' &&
+      sourceVersion === '867c952b2cf12899de8e2bd7ce2fd25b5e661bbc9b39a3ef4d2d57086bba1181' &&
+      width === 124 && depth === 62 && terrainCenter;
     const ranked=upper ? upper.hills(terrain) : ordinary && terrain && terrainReachFlag ?
       rankOrdinaryHillParcels(world, site, contract, terrain, {
         isReserved: outsideWindow, current, owners, queueRevision: ownerFiles?.queueRevision,
-        ...(wideVault && { limit: 192 }),
+        ...((wideVault || stoneharrow || ironheather) && { limit: 192 }),
         ...(exactTemperatePotionMerchantHill&&shopScreen&&{screenPose:pose=>shopScreen({...pose,entrances:contract.entrances.map(e=>({...e,at:e.at.map((n,i)=>n+pose.origin[i])}))})}),
       }) : null;
     // Center the parcel on the requested survey point. A complete
@@ -1187,6 +1195,49 @@ for (const canonicalId of ids) {
           !ranked.poses.some(p => !p.turns && !distance(p))) {
         ranked.poses.unshift({ center: surveySite.center, turns: 0 });
       }
+    }
+    if (stoneharrow && ranked) {
+      // The fifth approach cell lies on the outer pad. Prefer an adjacent natural
+      // landing with a level continuation. Reorder nominations only. All stock
+      // terrain, approach, paving, owner and two-way checks still apply.
+      const scores = new Map();
+      for (const p of ranked.poses) {
+        const [cx, y, cz] = p.center, x = cx - 46, z = cz - 44;
+        const pad = chooseInstitutionHillBase(terrain, { x, z, width: 93, depth: 88,
+          preferredBaseY: y, permitSparse: true })?.padY;
+        let grade = Infinity;
+        if (Number.isInteger(pad)) {
+          for (const [dx, dz] of [[-1,0], [0,-1], [1,0]]) {
+            let score = 0, level = pad;
+            for (let step = 0; step < 4; step++) {
+              const u = x + 44 + dx*step, v = z - 2 + dz*step;
+              const b = outsideSearch(u, v) ? null : bearing(u, v);
+              if (!b || b.water || Math.abs(level - b.topY) > 1) { score = Infinity; break; }
+              score += Math.abs(level - b.topY);
+              level = b.topY;
+            }
+            grade = Math.min(grade, score);
+          }
+        }
+        scores.set(p,grade);
+      }
+      ranked.poses.sort((a,b) => scores.get(a) - scores.get(b) || a.work - b.work);
+    }
+    if (ironheather && ranked) {
+      const costs = new Map();
+      for (const pose of ranked.poses) {
+        const [cx,y,cz] = pose.center, x = cx - 62, z = cz - 31;
+        const base = chooseInstitutionHillBase(terrain, { x, z, width, depth, preferredBaseY: y, permitSparse: true });
+        const ax = x & 15, az = z & 15;
+        const favorable = base?.baseY === 13 ? (ax === 9 || ax === 10) && az === 9 :
+          base?.baseY === 14 ? (az === 11 && ax >= 11 && ax <= 13) || (az === 9 && (ax === 9 || ax === 10)) :
+          base?.baseY === 15 ? (az === 11 && [8,11,12].includes(ax)) || (az === 9 && ax === 8) :
+          base?.baseY === 16 ? (ax === 9 && az === 11) || (ax === 10 && az === 15) :
+          base?.baseY === 17 ? (az === 7 && ax >= 9 && ax <= 11) || (az === 3 && (ax === 9 || ax === 10)) || (ax === 10 && az === 9) :
+          base?.baseY === 18 ? (az === 7 && ax >= 8 && ax <= 11) || (ax === 7 && az === 11) || (ax === 10 && az === 2) : false;
+        costs.set(pose, (favorable ? 0 : 10000) + pose.road * 3 + Math.hypot(cx - terrainCenter[0], cz - terrainCenter[1]));
+      }
+      ranked.poses.sort((a,b) => costs.get(a) - costs.get(b));
     }
     if(ranked)console.log(JSON.stringify({ordinaryHillSurvey:ranked}));
     // Nomination only. Every proposed bank still requires a complete authorized hill and physical replay.
