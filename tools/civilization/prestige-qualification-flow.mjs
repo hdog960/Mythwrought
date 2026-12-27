@@ -1,3 +1,4 @@
+import {isReviewedPassiveInstitutionId} from './reviewed-passive-institution-policy.mjs';
 import {authenticatePinnedBlueprint} from './pinned-builder-sources.mjs';
 import { matchesModuleProducer, workshopForProducer } from '../../src/civilization/original-material-workshops.mjs';
 import {isRegisteredSchoolId} from '../../src/civilization/ordinary-registered-school.mjs';
@@ -160,7 +161,7 @@ async function pendingBatch({root,builder,ids,geometryDirectory},transfers) {
   const {registeredLibrarySources}=await import('../../src/civilization/ordinary-registered-library.mjs');
   const {villageCivicHallSources,townCivicHallSources}=await import('../../src/civilization/original-civic-hall.mjs');
   const started=performance.now();
-  check(ids.length>0 && ids.length<=6 && ids.length===new Set(ids).size && ids.every(id=>/^(?:r[1-3]|r3a):[a-z0-9:-]{1,100}$/.test(id) || /^r4:castle-palace:(?:temperate|desert|snow|enchanted-forest|mountain):(?:small|medium|large):01$/.test(id) || id==='r4:civic-hall:snow:medium:01' || id==='r4:library:snow:medium:01' || id==='r4:library:temperate:medium:01' || id==='r4:healers-house:snow:medium:01' || id==='r4:healers-house:temperate:medium:01' || ledgerSources.some(source=>source.canonicalId===id) || isRegisteredSchoolId(id) || ordinaryVillageHealerSources.some(source=>source.canonicalId===id) || registeredLibrarySources.some(source=>source.canonicalId===id) || [...villageCivicHallSources,...townCivicHallSources].some(source=>source.canonicalId===id)),
+  check(ids.length>0 && ids.length<=6 && ids.length===new Set(ids).size && ids.every(id=>/^(?:r[1-3]|r3a):[a-z0-9:-]{1,100}$/.test(id) || /^r4:castle-palace:(?:temperate|desert|snow|enchanted-forest|mountain):(?:small|medium|large):01$/.test(id) || isReviewedPassiveInstitutionId(id) || id==='r4:civic-hall:snow:medium:01' || id==='r4:library:snow:medium:01' || id==='r4:library:temperate:medium:01' || id==='r4:healers-house:snow:medium:01' || id==='r4:healers-house:temperate:medium:01' || ledgerSources.some(source=>source.canonicalId===id) || isRegisteredSchoolId(id) || ordinaryVillageHealerSources.some(source=>source.canonicalId===id) || registeredLibrarySources.some(source=>source.canonicalId===id) || [...villageCivicHallSources,...townCivicHallSources].some(source=>source.canonicalId===id)),
     'Expected 1 to 6 distinct original IDs');
   const {openPendingPrestigeSources}=await import('./pending-prestige-source.mjs');
   root=await realpath(root);

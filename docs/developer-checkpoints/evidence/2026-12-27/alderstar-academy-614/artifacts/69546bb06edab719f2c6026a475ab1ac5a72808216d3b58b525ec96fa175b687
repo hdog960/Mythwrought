@@ -1,0 +1,201 @@
+{
+  "self": {
+    "queueRevision": 1172,
+    "snapshotSha256": "cc66656a132ba8fe7ecf308b28fcab39eeb064d593680fd9e4e6b5710337ee54",
+    "archiveSha256": "61e9a8c3f494b4843947e54077e421fc2c60290edd1a29655d8edad5b9da9fd7",
+    "geometrySha256": "fd76989f5870bf8ed6eff024782aae0574917134bafcef2435f7b0cb90ac7c40",
+    "state": "pending-root-reservation",
+    "advanced": false,
+    "conflicts": [],
+    "unresolved": [],
+    "existing": [
+      {
+        "owner": "r4:arcane-academy:temperate:small:03",
+        "version": "d5001a9900664db7e5c6e891ffccce332ba340e72ad2ad57d8e02fa6f0170620",
+        "origin": [
+          1034,
+          7,
+          1203
+        ],
+        "turns": 0,
+        "pairSha256": "4be8ec9c7cf7bee7241544bccc962e59f644c6b2009887e1ccda8dba869a2240"
+      }
+    ],
+    "hints": [],
+    "grantsPlacementAuthority": false,
+    "self": {
+      "claimSha256": "b32638cf3d0743591988f9419ab8d318eb95f3369e8fa64b001ce6aa17ac73ea",
+      "receiptSha256": "d500be4429bfc5472dda7b4c17fa5ac9024108c8a27a605090f9468d080252de",
+      "pairSha256": "4be8ec9c7cf7bee7241544bccc962e59f644c6b2009887e1ccda8dba869a2240",
+      "nativeReportSha256": "4a375d7aaa6dbf624d89ae0284267c0d9934159c130f602de156b777e1667060",
+      "footprintSha256": "7a7aebd9395a0c57257bce79e241996b1418792824b6eaaa1397dbe9ae2e68fb",
+      "pairRoadSha256": "9e834160c316af217e90eb995c2756dae28e7120ac49945c093a48425153de0b",
+      "roadSha256": "2377efc59fcc1c9f777514d76ff5036e9cd0c84d2c560f582ddcf97e10417c29"
+    },
+    "candidate": {
+      "owner": "r4:arcane-academy:temperate:small:03",
+      "version": "d5001a9900664db7e5c6e891ffccce332ba340e72ad2ad57d8e02fa6f0170620",
+      "seed": 17666723,
+      "site": "civ:surface-v1:17666723:1:1",
+      "origin": [
+        1034,
+        7,
+        1203
+      ],
+      "turns": 0,
+      "dimensions": [
+        61,
+        19,
+        48
+      ],
+      "road": [
+        [
+          1064,
+          6,
+          1199
+        ],
+        [
+          1063,
+          6,
+          1199
+        ],
+        [
+          1062,
+          7,
+          1199
+        ],
+        [
+          1065,
+          7,
+          1199
+        ],
+        [
+          1061,
+          8,
+          1199
+        ]
+      ],
+      "placementSha256": "f2845edb8d2802a6cf16e96d2ea72575f247ecb3237c50687ba37eeb000e27d0",
+      "pavingSha256": "39098e05a7aa1aa9cae839b01673d792f4d85f80cb40fa73a0e866ed182288eb"
+    }
+  },
+  "review": {
+    "queueRevision": 1172,
+    "snapshotSha256": "cc66656a132ba8fe7ecf308b28fcab39eeb064d593680fd9e4e6b5710337ee54",
+    "archiveSha256": "61e9a8c3f494b4843947e54077e421fc2c60290edd1a29655d8edad5b9da9fd7",
+    "geometrySha256": "3c894c705434681aa164499e5745eb2888178cd1145761292d751df020256923",
+    "state": "owner-overlap",
+    "advanced": false,
+    "conflicts": [
+      {
+        "owner": "r4:arcane-academy:temperate:small:03",
+        "version": "d5001a9900664db7e5c6e891ffccce332ba340e72ad2ad57d8e02fa6f0170620",
+        "origin": [
+          1034,
+          7,
+          1203
+        ],
+        "turns": 0,
+        "pairSha256": "4be8ec9c7cf7bee7241544bccc962e59f644c6b2009887e1ccda8dba869a2240",
+        "reason": "road-road",
+        "at": [
+          1064,
+          6,
+          1199
+        ]
+      },
+      {
+        "owner": "r4:arcane-academy:temperate:small:03",
+        "version": "d5001a9900664db7e5c6e891ffccce332ba340e72ad2ad57d8e02fa6f0170620",
+        "origin": [
+          1034,
+          7,
+          1203
+        ],
+        "turns": 0,
+        "pairSha256": "4be8ec9c7cf7bee7241544bccc962e59f644c6b2009887e1ccda8dba869a2240",
+        "reason": "plot-plot"
+      }
+    ],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  },
+  "candidate": {
+    "owner": "r4:arcane-academy:temperate:small:03",
+    "version": "d5001a9900664db7e5c6e891ffccce332ba340e72ad2ad57d8e02fa6f0170620",
+    "seed": 17666723,
+    "site": "civ:surface-v1:17666723:1:1",
+    "origin": [
+      1034,
+      7,
+      1203
+    ],
+    "turns": 0,
+    "dimensions": [
+      61,
+      19,
+      48
+    ],
+    "road": [
+      [
+        1064,
+        6,
+        1199
+      ],
+      [
+        1063,
+        6,
+        1199
+      ],
+      [
+        1062,
+        7,
+        1199
+      ],
+      [
+        1065,
+        7,
+        1199
+      ],
+      [
+        1061,
+        8,
+        1199
+      ],
+      [
+        1065,
+        7,
+        1200
+      ],
+      [
+        1065,
+        7,
+        1201
+      ],
+      [
+        1065,
+        7,
+        1202
+      ],
+      [
+        1065,
+        8,
+        1203
+      ],
+      [
+        1065,
+        9,
+        1204
+      ],
+      [
+        1065,
+        9,
+        1205
+      ]
+    ],
+    "placementSha256": "f2845edb8d2802a6cf16e96d2ea72575f247ecb3237c50687ba37eeb000e27d0",
+    "pavingSha256": "39098e05a7aa1aa9cae839b01673d792f4d85f80cb40fa73a0e866ed182288eb"
+  }
+}

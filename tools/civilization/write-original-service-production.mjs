@@ -1,3 +1,4 @@
+import {isReviewedPassiveInstitutionId} from './reviewed-passive-institution-policy.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -631,6 +632,12 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
       row.stableEvidenceSha256=await verifyReviewedBrambleclasp({entry,prefab,sites,readArtifact:review.readStableArtifact,builder:ports.pendingBuilder});
       approvedBrambleclaspRows.add(row);
+    }
+    if(isReviewedPassiveInstitutionId(entry.canonicalId)){
+      const {verifyReviewedPassiveInstitution}=await import('./reviewed-passive-institution.mjs');
+      assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
+      const pins=await verifyReviewedPassiveInstitution({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
+      recordRole(row,pins);
     }
     if(entry.role==='residence'){
       const {reviewedResidentialCapacity}=await import('./reviewed-residential-capacity.mjs');

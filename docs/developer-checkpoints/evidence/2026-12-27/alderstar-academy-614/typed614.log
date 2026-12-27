@@ -1,0 +1,11 @@
+file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/tools/civilization/prestige-qualification-flow.mjs:39
+const check=(ok,why)=>{if(!ok)throw Error(why);};
+                                    ^
+
+Error: Expected 1 to 6 distinct original IDs
+    at check (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/tools/civilization/prestige-qualification-flow.mjs:39:37)
+    at pendingBatch (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/tools/civilization/prestige-qualification-flow.mjs:163:3)
+    at async bindPendingWriterSources (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/tools/civilization/prestige-qualification-flow.mjs:192:15)
+    at async file:///D:/Mythwrought-Local-Workforce-DOT/prestige-alderstar-1171/prepare-typed614.mjs:6:12
+
+Node.js v26.15.0

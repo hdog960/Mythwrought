@@ -1,0 +1,3747 @@
+{
+  "schema": "lane15.small-institution-access.v3",
+  "ownerCheck": {
+    "review": {
+      "queueRevision": 1123,
+      "snapshotSha256": "d7fbf93d290cf34cea614e6651789b718400efa1d55300d099ce91f9e5722c24",
+      "archiveSha256": "e61fd2d2f947e209c79d3858e2763742362990282e5760636ecec89694922b4f",
+      "geometrySha256": "fd76989f5870bf8ed6eff024782aae0574917134bafcef2435f7b0cb90ac7c40",
+      "state": "pending-root-reservation",
+      "advanced": false,
+      "conflicts": [],
+      "unresolved": [],
+      "existing": [],
+      "hints": [],
+      "grantsPlacementAuthority": false
+    },
+    "geometry": {
+      "owner": "r4:arcane-academy:temperate:small:03",
+      "version": "d5001a9900664db7e5c6e891ffccce332ba340e72ad2ad57d8e02fa6f0170620",
+      "seed": 17666723,
+      "site": "civ:surface-v1:17666723:1:1",
+      "origin": [
+        1034,
+        7,
+        1203
+      ],
+      "turns": 0,
+      "dimensions": [
+        61,
+        19,
+        48
+      ],
+      "road": [
+        [
+          1064,
+          6,
+          1199
+        ],
+        [
+          1063,
+          6,
+          1199
+        ],
+        [
+          1062,
+          7,
+          1199
+        ],
+        [
+          1065,
+          7,
+          1199
+        ],
+        [
+          1061,
+          8,
+          1199
+        ]
+      ],
+      "placementSha256": "f2845edb8d2802a6cf16e96d2ea72575f247ecb3237c50687ba37eeb000e27d0",
+      "pavingSha256": "39098e05a7aa1aa9cae839b01673d792f4d85f80cb40fa73a0e866ed182288eb"
+    }
+  },
+  "scope": {
+    "site": "civ:surface-v1:17666723:1:1",
+    "seed": 17666723,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r4:arcane-academy:temperate:small:03",
+    "sourceVersion": "d5001a9900664db7e5c6e891ffccce332ba340e72ad2ad57d8e02fa6f0170620",
+    "origin": [
+      1034,
+      7,
+      1203
+    ],
+    "turns": 0
+  },
+  "record": {
+    "slot": "roadmap-4b/arcane-academy/temperate/small/3",
+    "canonicalId": "r4:arcane-academy:temperate:small:03",
+    "sourcePath": "src/building-pool/master-builder/session6-institutions.mjs",
+    "sourceBlob": "f821a0a1adfde84264a43e8c0395fe15dda7f6f9",
+    "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+    "sourceExport": "getMasterBuilderSession6Institutions",
+    "sourceSelection": "cohort",
+    "title": null,
+    "dimensions": [
+      61,
+      19,
+      48
+    ],
+    "placements": 6999,
+    "rooms": 7,
+    "version": "d5001a9900664db7e5c6e891ffccce332ba340e72ad2ad57d8e02fa6f0170620",
+    "reference": "inherited-pointer",
+    "sourceGroupSize": 3
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "site": {
+    "id": "civ:surface-v1:17666723:1:1",
+    "classification": "village",
+    "biome": "temperate",
+    "center": [
+      1196,
+      7,
+      1221
+    ],
+    "radius": 16,
+    "minY": 4,
+    "maxY": 9,
+    "bearingSamples": 23,
+    "surfaceMaterials": [
+      1
+    ],
+    "waterSamples": 0
+  },
+  "role": {
+    "kind": "passive-public-access",
+    "worker": false,
+    "priceCoins": null,
+    "rooms": [
+      "lecture-hall",
+      "study-chamber",
+      "rune-library",
+      "herb-lore-studio",
+      "ritual-geometry",
+      "lore-exchange",
+      "scribe-court"
+    ],
+    "fixtures": [
+      {
+        "at": [
+          52,
+          2,
+          14
+        ],
+        "role": "fixture",
+        "asset": "pack4:058",
+        "facing": "north",
+        "feature": "unapproved-bench"
+      },
+      {
+        "at": [
+          6,
+          2,
+          30
+        ],
+        "role": "fixture",
+        "asset": "pack4:059",
+        "facing": "north",
+        "feature": "unapproved-scribe-table"
+      }
+    ],
+    "gate": [
+      1065,
+      9,
+      1204
+    ]
+  },
+  "pairSha256": "4be8ec9c7cf7bee7241544bccc962e59f644c6b2009887e1ccda8dba869a2240",
+  "nativeReportSha256": "4a375d7aaa6dbf624d89ae0284267c0d9934159c130f602de156b777e1667060",
+  "manifestSha256": "d25ea45494302f4eb5477f1fde6fb7f8c3cb0a05f92ec4a831237651bed680fd",
+  "runnerSha256": "4621f3d6063b5a5d0ea146015d14a2f1bf3f1ee770723002e2ee130e0046979d",
+  "contractSha256": "7ba20adb788d5d4ffd71a71a224cab44970f0d3d8dd956769104e11ad738a01f",
+  "expected": [
+    "f2845edb8d2802a6cf16e96d2ea72575f247ecb3237c50687ba37eeb000e27d0",
+    "39098e05a7aa1aa9cae839b01673d792f4d85f80cb40fa73a0e866ed182288eb"
+  ],
+  "beforeSha256": "0569ddbded4fe3c15c2e6e0e26a2121111a1fed2452034866a0fef1628b9ccd8",
+  "expectedBanks": {
+    "base": "bf8c0c45aea0b5f5f02a866dd01b152d0267a551c3d57c6cce74cf3f6629bf39",
+    "profile": "b1dbd1e159c69ff4db510b745b05975871520b90f57e658e4fc68d24580bd0e6",
+    "pack2": "43ab573bc27c11f3daab640d47b347a35c81fd9f8e4059aa80b61884e2547185",
+    "manual14": "b8a19dc5e68d49cf2964f5b63119b278838bcb8c8203771633e2b09fbfa6ddb6",
+    "pack5": "2dbda6e2b0352e03d1bfbebfbde97830f36025aaf44ea8c0c458a9b4cc4aea5d",
+    "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+  },
+  "authoredFeatures": [
+    {
+      "kind": "visitor-bench",
+      "at": [
+        52,
+        2,
+        14
+      ],
+      "dependency": "pack4:058",
+      "active": false
+    },
+    {
+      "kind": "work-table",
+      "at": [
+        6,
+        2,
+        30
+      ],
+      "dependency": "pack4:059",
+      "active": false
+    }
+  ],
+  "route": [
+    [
+      1064.5,
+      6.93017578125,
+      1199.5
+    ],
+    [
+      1065.5,
+      7,
+      1199.5
+    ],
+    [
+      1065.6,
+      7,
+      1199.5
+    ],
+    [
+      1065.6,
+      7,
+      1200.5
+    ],
+    [
+      1065.6,
+      7,
+      1201.5
+    ],
+    [
+      1065.6,
+      7,
+      1202.5
+    ],
+    [
+      1065.6,
+      8,
+      1203.5
+    ],
+    [
+      1065.6,
+      9,
+      1204.5
+    ],
+    [
+      1065.5,
+      9,
+      1205.5
+    ]
+  ],
+  "panels": [
+    {
+      "at": [
+        1065,
+        9,
+        1204
+      ],
+      "state": {
+        "id": 67,
+        "rotation": 0,
+        "variant": "standard",
+        "open": true
+      }
+    },
+    {
+      "at": [
+        1065,
+        10,
+        1204
+      ],
+      "state": {
+        "id": 67,
+        "rotation": 0,
+        "variant": "standard",
+        "open": true
+      }
+    },
+    {
+      "at": [
+        1044,
+        9,
+        1217
+      ],
+      "state": {
+        "id": 67,
+        "rotation": 0,
+        "variant": "standard",
+        "open": true
+      }
+    },
+    {
+      "at": [
+        1044,
+        10,
+        1217
+      ],
+      "state": {
+        "id": 67,
+        "rotation": 0,
+        "variant": "standard",
+        "open": true
+      }
+    },
+    {
+      "at": [
+        1074,
+        9,
+        1232
+      ],
+      "state": {
+        "id": 67,
+        "rotation": 1,
+        "variant": "standard",
+        "open": true
+      }
+    },
+    {
+      "at": [
+        1074,
+        10,
+        1232
+      ],
+      "state": {
+        "id": 67,
+        "rotation": 1,
+        "variant": "standard",
+        "open": true
+      }
+    }
+  ],
+  "pavedReplaySha256": "e2a349c01463230cbdfdacf9053c46ed6c5d980627ffe95da2b7d170c8af63b4",
+  "browserDependency": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "ce1ff960ce428a4a88b1b1c38516bdf1954a57fc24036161b7a0d8d0f8aec511"
+  },
+  "errors": [],
+  "elapsed": {
+    "installed": 21267,
+    "warm": 44627,
+    "exterior": 69154,
+    "occupancy": 70533,
+    "interior": 73749,
+    "returned": 76774,
+    "saved": 79095,
+    "groundedColdHall": 174525,
+    "cold": 189098
+  },
+  "admitted": false,
+  "verified": true,
+  "browserCustody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:35197",
+    "profileAbsentMs": 1798336793347,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798336794350,
+        "requests": [
+          {
+            "requestId": "61AF0FB9B290A521CE55AD60530CBC0B",
+            "method": "GET",
+            "url": "http://127.0.0.1:35197/preboot",
+            "ms": 1798336794384
+          },
+          {
+            "requestId": "C49C607FAE47438866141333FC1B2DC4",
+            "method": "GET",
+            "url": "http://127.0.0.1:35197/?alpha-preview",
+            "ms": 1798336814654
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "61AF0FB9B290A521CE55AD60530CBC0B",
+            "url": "http://127.0.0.1:35197/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798336794391
+          },
+          {
+            "requestId": "C49C607FAE47438866141333FC1B2DC4",
+            "url": "http://127.0.0.1:35197/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798336814665
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:35197/preboot",
+            "ms": 1798336794676
+          },
+          {
+            "url": "http://127.0.0.1:35197/?alpha-preview",
+            "ms": 1798336814677
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:35197/preboot",
+            "ms": 1798336794360
+          },
+          {
+            "url": "http://127.0.0.1:35197/?alpha-preview",
+            "ms": 1798336814646
+          }
+        ],
+        "closedMs": 1798336872422,
+        "sessions": [
+          {
+            "name": "Session_13442810396078314",
+            "bytes": 16834,
+            "sha256": "6966e578f381169452d917225f41332f34d5908eb0d0467d39e1ef46f8841e1d",
+            "createdMs": 1798336796075.0398,
+            "modifiedMs": 1798336872128.9048,
+            "visits": [
+              "http://127.0.0.1:35197/preboot",
+              "http://127.0.0.1:35197/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798336873737,
+        "requests": [
+          {
+            "requestId": "52EDA1C1B18A2B3E7A952A706EDEE851",
+            "method": "GET",
+            "url": "http://127.0.0.1:35197/?alpha-preview",
+            "ms": 1798336873783
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "52EDA1C1B18A2B3E7A952A706EDEE851",
+            "url": "http://127.0.0.1:35197/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798336873814
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:35197/?alpha-preview",
+            "ms": 1798336873819
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:35197/?alpha-preview",
+            "ms": 1798336873776
+          }
+        ],
+        "closedMs": 1798336982414,
+        "sessions": [
+          {
+            "name": "Session_13442810396078314",
+            "bytes": 16834,
+            "sha256": "6966e578f381169452d917225f41332f34d5908eb0d0467d39e1ef46f8841e1d",
+            "createdMs": 1798336796075.0398,
+            "modifiedMs": 1798336872128.9048,
+            "visits": [
+              "http://127.0.0.1:35197/preboot",
+              "http://127.0.0.1:35197/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442810475081910",
+            "bytes": 17444,
+            "sha256": "196b6650415e133672ed4735ad193bf5b3f226cb8fae95db9158e35c9eff609d",
+            "createdMs": 1798336875080.9775,
+            "modifiedMs": 1798336896237.506,
+            "visits": [
+              "http://127.0.0.1:35197/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "d62a8ccc7822a7fd88ea3686fa2d98d0b714ab75aef8c3697bd760d0b108cf48"
+      }
+    ]
+  },
+  "worker": {
+    "release": "20261227-alpha-desert-medium-cohort-594-595",
+    "count": 2040
+  },
+  "renderPreset": "economy",
+  "warmOfflineBeforeNavigation": true,
+  "warmBoot": {
+    "offline": true,
+    "fromServiceWorker": true,
+    "documentSha256": "e13a25ad791354a31224c4ceacf290273e3d21507fb119c7ddc1698590439163",
+    "navigatorOnline": false,
+    "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)"
+  },
+  "warmQualification": {
+    "active": true,
+    "naturalBirthAllowed": false,
+    "site": "civ:surface-v1:17666723:1:1",
+    "seed": 17666723,
+    "generator": "mythwrought-world-ascension-v120",
+    "placementSha256": "f2845edb8d2802a6cf16e96d2ea72575f247ecb3237c50687ba37eeb000e27d0",
+    "pavedStageSha256": "39098e05a7aa1aa9cae839b01673d792f4d85f80cb40fa73a0e866ed182288eb"
+  },
+  "before": {
+    "pack3": "staged",
+    "panels": [
+      {
+        "at": [
+          1065,
+          9,
+          1204
+        ],
+        "state": {
+          "id": 67,
+          "rotation": 0,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "at": [
+          1065,
+          10,
+          1204
+        ],
+        "state": {
+          "id": 67,
+          "rotation": 0,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "at": [
+          1044,
+          9,
+          1217
+        ],
+        "state": {
+          "id": 67,
+          "rotation": 0,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "at": [
+          1044,
+          10,
+          1217
+        ],
+        "state": {
+          "id": 67,
+          "rotation": 0,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "at": [
+          1074,
+          9,
+          1232
+        ],
+        "state": {
+          "id": 67,
+          "rotation": 1,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "at": [
+          1074,
+          10,
+          1232
+        ],
+        "state": {
+          "id": 67,
+          "rotation": 1,
+          "variant": "standard",
+          "open": true
+        }
+      }
+    ],
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "expected": [
+      "f2845edb8d2802a6cf16e96d2ea72575f247ecb3237c50687ba37eeb000e27d0",
+      "39098e05a7aa1aa9cae839b01673d792f4d85f80cb40fa73a0e866ed182288eb"
+    ],
+    "name": "Brookfield",
+    "roads": [
+      "1064,6,1199",
+      "1063,6,1199",
+      "1062,7,1199"
+    ],
+    "blocks": [
+      71,
+      71,
+      71
+    ],
+    "faults": [],
+    "features": [
+      {
+        "at": [
+          1086,
+          9,
+          1217
+        ],
+        "role": "fixture",
+        "manual": true,
+        "id": 171
+      },
+      {
+        "at": [
+          1040,
+          9,
+          1233
+        ],
+        "role": "fixture",
+        "manual": true,
+        "id": 172
+      }
+    ],
+    "banks": {
+      "base": "bf8c0c45aea0b5f5f02a866dd01b152d0267a551c3d57c6cce74cf3f6629bf39",
+      "profile": "b1dbd1e159c69ff4db510b745b05975871520b90f57e658e4fc68d24580bd0e6",
+      "pack2": "43ab573bc27c11f3daab640d47b347a35c81fd9f8e4059aa80b61884e2547185",
+      "manual14": "b8a19dc5e68d49cf2964f5b63119b278838bcb8c8203771633e2b09fbfa6ddb6",
+      "pack5": "2dbda6e2b0352e03d1bfbebfbde97830f36025aaf44ea8c0c458a9b4cc4aea5d",
+      "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+    }
+  },
+  "exterior": {
+    "sha256": "1381e6b8b040afbf8ce37b316ac19bc92e6c9a3ddb8b9a8965abf8b40a2eeb8f",
+    "witness": {
+      "ready": false,
+      "reason": "camera-selection",
+      "expected": [
+        "66,75",
+        "66,76",
+        "67,75",
+        "67,76",
+        "68,75",
+        "68,76"
+      ],
+      "offscreen": [],
+      "ineligible": [
+        "64,75",
+        "64,76",
+        "64,77",
+        "65,75",
+        "65,76",
+        "65,77",
+        "66,77",
+        "67,77",
+        "68,77"
+      ],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 1.1102230246251565e-16,
+        "pitch": 2.7755575615628914e-17
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 931,
+      "pose": {
+        "x": 1098.5,
+        "z": 1191.5,
+        "feet": 15.001601743,
+        "onGround": true,
+        "creative": false
+      },
+      "camera": {
+        "eye": [
+          1098.5,
+          16.551601743,
+          1191.5
+        ],
+        "forward": [
+          -0.7355951080947855,
+          -0.11870743035436472,
+          0.6669395646726055
+        ],
+        "right": [
+          -0.6716888918327106,
+          0,
+          -0.7408333365801955
+        ],
+        "up": [
+          -0.08794242170628519,
+          0.9929292754162623,
+          0.07973446234703191
+        ],
+        "aspect": 1.3651685393258426,
+        "tan": 0.7265425280053609
+      },
+      "drawn": [
+        "68,74",
+        "67,74",
+        "68,75",
+        "67,75",
+        "66,74",
+        "68,76",
+        "66,75",
+        "67,76",
+        "66,76"
+      ]
+    }
+  },
+  "road": [
+    1064.5,
+    6.931204815,
+    1199.5
+  ],
+  "sourceCells": {
+    "count": 6999,
+    "roof": 2204,
+    "failures": [],
+    "ok": true,
+    "idsSha256": "c3e14158ce52c9a9e72561118dcc13d45ab55230176027adb9149c662dc0d277"
+  },
+  "forward": [
+    {
+      "point": [
+        1064.5,
+        6.93017578125,
+        1199.5
+      ],
+      "reached": {
+        "x": 1064.5,
+        "z": 1199.5,
+        "feet": 6.931204815,
+        "yaw": -1.403694526863791,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        1065.5,
+        7,
+        1199.5
+      ],
+      "reached": {
+        "x": 1065.3720066474002,
+        "z": 1199.5,
+        "feet": 7.0007477837500005,
+        "yaw": 1.5707963267948966,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        1065.6,
+        7,
+        1199.5
+      ],
+      "reached": {
+        "x": 1065.5126238758198,
+        "z": 1199.5,
+        "feet": 7.0007477837500005,
+        "yaw": 1.5707963267948966,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        1065.6,
+        7,
+        1200.5
+      ],
+      "reached": {
+        "x": 1065.6231219683316,
+        "z": 1200.4452621777184,
+        "feet": 7.0007477837500005,
+        "yaw": -0.25999094255750155,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        1065.6,
+        7,
+        1201.5
+      ],
+      "reached": {
+        "x": 1065.5932809272902,
+        "z": 1201.4433219867694,
+        "feet": 7.0007477837500005,
+        "yaw": 0.06369975892251833,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        1065.6,
+        7,
+        1202.5
+      ],
+      "reached": {
+        "x": 1065.6018379915356,
+        "z": 1202.3711380784725,
+        "feet": 7.0007477837500005,
+        "yaw": -0.011498029091008825,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        1065.6,
+        8,
+        1203.5
+      ],
+      "reached": {
+        "x": 1065.5999006241707,
+        "z": 1203.4476483790386,
+        "feet": 8.000891338437501,
+        "yaw": 0.0005200078290805483,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        1065.6,
+        9,
+        1204.5
+      ],
+      "reached": {
+        "x": 1065.5999915516174,
+        "z": 1204.3745732241537,
+        "feet": 9.000541729062501,
+        "yaw": 0.00007371210958971242,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        1065.5,
+        9,
+        1205.5
+      ],
+      "reached": {
+        "x": 1065.5242509941102,
+        "z": 1205.452220416347,
+        "feet": 9.000541729062501,
+        "yaw": -0.21301916609756352,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      }
+    }
+  ],
+  "interior": {
+    "sha256": "1fc270bb1e12eeab005b52c6d22c13ddcb670d10147e3a2922bab80e11acd589",
+    "witness": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "66,75",
+        "66,76",
+        "66,77",
+        "67,75",
+        "67,76",
+        "67,77",
+        "68,75",
+        "68,76",
+        "68,77"
+      ],
+      "offscreen": [
+        "64,75",
+        "64,76",
+        "64,77",
+        "65,75",
+        "65,76",
+        "65,77"
+      ],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 2.8987932942925457e-8,
+        "pitch": 5.008445325138666e-10
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 1177,
+      "pose": {
+        "x": 1065.5235492773757,
+        "z": 1205.4571319498873,
+        "feet": 9.000541729062501,
+        "onGround": true,
+        "creative": false
+      },
+      "camera": {
+        "eye": [
+          1065.5235492773757,
+          10.550541729062502,
+          1205.4571319498873
+        ],
+        "forward": [
+          0.866421404087138,
+          -0.04339208079644201,
+          0.49742444437706046
+        ],
+        "right": [
+          -0.4978934001664065,
+          0,
+          0.867238238358258
+        ],
+        "up": [
+          0.037631271708605564,
+          0.999058120093198,
+          0.021604630648035944
+        ],
+        "aspect": 1.3651685393258426,
+        "tan": 0.7265425280053609
+      },
+      "drawn": [
+        "68,76",
+        "68,75",
+        "67,76",
+        "68,74",
+        "67,75",
+        "66,74",
+        "67,74",
+        "66,75",
+        "66,76",
+        "66,77",
+        "67,77",
+        "68,77"
+      ]
+    }
+  },
+  "reverse": [
+    {
+      "point": [
+        1065.5,
+        9,
+        1205.5
+      ],
+      "reached": {
+        "x": 1065.5235492773757,
+        "z": 1205.4571319498873,
+        "feet": 9.000541729062501,
+        "yaw": 1.0496283398488204,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        1065.6,
+        9,
+        1204.5
+      ],
+      "reached": {
+        "x": 1065.5916798924388,
+        "z": 1204.6041643623473,
+        "feet": 9.000541729062501,
+        "yaw": 3.0618870733935695,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        1065.6,
+        8,
+        1203.5
+      ],
+      "reached": {
+        "x": 1065.605421747592,
+        "z": 1203.636592616641,
+        "feet": 7.999990714442182,
+        "yaw": -3.1063359085566873,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        1065.6,
+        7,
+        1202.5
+      ],
+      "reached": {
+        "x": 1065.600032371594,
+        "z": 1202.502239230953,
+        "feet": 6.99999028264772,
+        "yaw": -3.135958256996719,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        1065.6,
+        7,
+        1201.5
+      ],
+      "reached": {
+        "x": 1065.6000023900951,
+        "z": 1201.5745842257907,
+        "feet": 6.99999028264772,
+        "yaw": -3.141560607773876,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        1065.6,
+        7,
+        1200.5
+      ],
+      "reached": {
+        "x": 1065.6000001752025,
+        "z": 1200.584576381367,
+        "feet": 6.99999028264772,
+        "yaw": -3.141590581865396,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        1065.6,
+        7,
+        1199.5
+      ],
+      "reached": {
+        "x": 1065.6000000001286,
+        "z": 1199.5008474803594,
+        "feet": 6.99999028264772,
+        "yaw": -3.141592501456431,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        1065.5,
+        7,
+        1199.5
+      ],
+      "reached": {
+        "x": 1065.5857708924173,
+        "z": 1199.4444065535747,
+        "feet": 6.99999028264772,
+        "yaw": -1.5792709274937113,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        1064.5,
+        6.93017578125,
+        1199.5
+      ],
+      "reached": {
+        "x": 1064.432917858699,
+        "z": 1199.5118403617078,
+        "feet": 6.929990209762954,
+        "yaw": -1.0467796742281619,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      }
+    }
+  ],
+  "visualUnion": {
+    "aspect": 1.3651685393258426,
+    "owners": [
+      "64,75",
+      "64,76",
+      "64,77",
+      "65,75",
+      "65,76",
+      "65,77",
+      "66,75",
+      "66,76",
+      "66,77",
+      "67,75",
+      "67,76",
+      "67,77",
+      "68,75",
+      "68,76",
+      "68,77"
+    ],
+    "covered": [
+      "64,75",
+      "64,76",
+      "64,77",
+      "65,75",
+      "65,76",
+      "65,77",
+      "66,75",
+      "66,76",
+      "66,77",
+      "67,75",
+      "67,76",
+      "67,77",
+      "68,75",
+      "68,76",
+      "68,77"
+    ],
+    "uncovered": [],
+    "captured": [
+      {
+        "label": "north@1098,15,1191",
+        "seat": [
+          1098,
+          15,
+          1191
+        ],
+        "target": [
+          1061,
+          10.5,
+          1225.5
+        ],
+        "sight": {
+          "hits": 22,
+          "blocked": 0,
+          "misses": 0,
+          "bins": 22,
+          "ratio": 1,
+          "occupancy": 0.24696442463493004,
+          "bounds": [
+            -0.8317196124107505,
+            0.521006155654535,
+            -0.5189680218625428,
+            0.21130393854565432
+          ],
+          "behind": 0
+        },
+        "priorFrame": 861,
+        "samples": [
+          {
+            "frame": 929,
+            "camera": {
+              "eye": [
+                1098.5,
+                16.551601743,
+                1191.5
+              ],
+              "forward": [
+                -0.7355951080947855,
+                -0.11870743035436472,
+                0.6669395646726055
+              ],
+              "right": [
+                -0.6716888918327106,
+                0,
+                -0.7408333365801955
+              ],
+              "up": [
+                -0.08794242170628519,
+                0.9929292754162623,
+                0.07973446234703191
+              ],
+              "aspect": 1.3651685393258426,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 1098.5,
+              "z": 1191.5,
+              "feet": 15.001601743,
+              "onGround": true,
+              "creative": false
+            },
+            "yaw": -0.8343101695466429,
+            "pitch": -0.118988006581231,
+            "wanted": [
+              "68,74",
+              "68,73",
+              "67,74",
+              "69,74",
+              "68,75",
+              "67,73",
+              "69,73",
+              "67,75",
+              "69,75",
+              "68,72",
+              "66,74",
+              "70,74",
+              "68,76",
+              "67,72",
+              "69,72",
+              "66,73",
+              "70,73",
+              "66,75",
+              "70,75",
+              "67,76",
+              "69,76",
+              "66,72",
+              "70,72",
+              "66,76",
+              "70,76"
+            ],
+            "resident": [
+              "68,74",
+              "68,73",
+              "67,74",
+              "69,74",
+              "68,75",
+              "67,73",
+              "69,73",
+              "67,75",
+              "69,75",
+              "68,72",
+              "66,74",
+              "70,74",
+              "68,76",
+              "67,72",
+              "69,72",
+              "66,73",
+              "70,73",
+              "66,75",
+              "70,75",
+              "67,76",
+              "69,76",
+              "66,72",
+              "70,72",
+              "66,76"
+            ],
+            "pending": [
+              "70,76"
+            ],
+            "drawn": [
+              "68,74",
+              "67,74",
+              "68,75",
+              "67,75",
+              "66,74",
+              "68,76",
+              "66,75",
+              "67,76",
+              "66,76"
+            ],
+            "pack5Drawn": [],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          },
+          {
+            "frame": 930,
+            "camera": {
+              "eye": [
+                1098.5,
+                16.551601743,
+                1191.5
+              ],
+              "forward": [
+                -0.7355951080947855,
+                -0.11870743035436472,
+                0.6669395646726055
+              ],
+              "right": [
+                -0.6716888918327106,
+                0,
+                -0.7408333365801955
+              ],
+              "up": [
+                -0.08794242170628519,
+                0.9929292754162623,
+                0.07973446234703191
+              ],
+              "aspect": 1.3651685393258426,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 1098.5,
+              "z": 1191.5,
+              "feet": 15.001601743,
+              "onGround": true,
+              "creative": false
+            },
+            "yaw": -0.8343101695466429,
+            "pitch": -0.118988006581231,
+            "wanted": [
+              "68,74",
+              "68,73",
+              "67,74",
+              "69,74",
+              "68,75",
+              "67,73",
+              "69,73",
+              "67,75",
+              "69,75",
+              "68,72",
+              "66,74",
+              "70,74",
+              "68,76",
+              "67,72",
+              "69,72",
+              "66,73",
+              "70,73",
+              "66,75",
+              "70,75",
+              "67,76",
+              "69,76",
+              "66,72",
+              "70,72",
+              "66,76",
+              "70,76"
+            ],
+            "resident": [
+              "68,74",
+              "68,73",
+              "67,74",
+              "69,74",
+              "68,75",
+              "67,73",
+              "69,73",
+              "67,75",
+              "69,75",
+              "68,72",
+              "66,74",
+              "70,74",
+              "68,76",
+              "67,72",
+              "69,72",
+              "66,73",
+              "70,73",
+              "66,75",
+              "70,75",
+              "67,76",
+              "69,76",
+              "66,72",
+              "70,72",
+              "66,76"
+            ],
+            "pending": [
+              "70,76"
+            ],
+            "drawn": [
+              "68,74",
+              "67,74",
+              "68,75",
+              "67,75",
+              "66,74",
+              "68,76",
+              "66,75",
+              "67,76",
+              "66,76"
+            ],
+            "pack5Drawn": [],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          },
+          {
+            "frame": 931,
+            "camera": {
+              "eye": [
+                1098.5,
+                16.551601743,
+                1191.5
+              ],
+              "forward": [
+                -0.7355951080947855,
+                -0.11870743035436472,
+                0.6669395646726055
+              ],
+              "right": [
+                -0.6716888918327106,
+                0,
+                -0.7408333365801955
+              ],
+              "up": [
+                -0.08794242170628519,
+                0.9929292754162623,
+                0.07973446234703191
+              ],
+              "aspect": 1.3651685393258426,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 1098.5,
+              "z": 1191.5,
+              "feet": 15.001601743,
+              "onGround": true,
+              "creative": false
+            },
+            "yaw": -0.8343101695466429,
+            "pitch": -0.118988006581231,
+            "wanted": [
+              "68,74",
+              "68,73",
+              "67,74",
+              "69,74",
+              "68,75",
+              "67,73",
+              "69,73",
+              "67,75",
+              "69,75",
+              "68,72",
+              "66,74",
+              "70,74",
+              "68,76",
+              "67,72",
+              "69,72",
+              "66,73",
+              "70,73",
+              "66,75",
+              "70,75",
+              "67,76",
+              "69,76",
+              "66,72",
+              "70,72",
+              "66,76",
+              "70,76"
+            ],
+            "resident": [
+              "68,74",
+              "68,73",
+              "67,74",
+              "69,74",
+              "68,75",
+              "67,73",
+              "69,73",
+              "67,75",
+              "69,75",
+              "68,72",
+              "66,74",
+              "70,74",
+              "68,76",
+              "67,72",
+              "69,72",
+              "66,73",
+              "70,73",
+              "66,75",
+              "70,75",
+              "67,76",
+              "69,76",
+              "66,72",
+              "70,72",
+              "66,76",
+              "70,76"
+            ],
+            "pending": [],
+            "drawn": [
+              "68,74",
+              "67,74",
+              "68,75",
+              "67,75",
+              "66,74",
+              "68,76",
+              "66,75",
+              "67,76",
+              "66,76"
+            ],
+            "pack5Drawn": [],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          }
+        ],
+        "imageName": "exterior.png",
+        "witness": {
+          "ready": false,
+          "reason": "camera-selection",
+          "expected": [
+            "66,75",
+            "66,76",
+            "67,75",
+            "67,76",
+            "68,75",
+            "68,76"
+          ],
+          "offscreen": [],
+          "ineligible": [
+            "64,75",
+            "64,76",
+            "64,77",
+            "65,75",
+            "65,76",
+            "65,77",
+            "66,77",
+            "67,77",
+            "68,77"
+          ],
+          "missing": [],
+          "pending": [],
+          "notDrawn": [],
+          "aimError": {
+            "yaw": 1.1102230246251565e-16,
+            "pitch": 2.7755575615628914e-17
+          },
+          "legal": true,
+          "aimed": true,
+          "fresh": true,
+          "healthy": true,
+          "frame": 931,
+          "pose": {
+            "x": 1098.5,
+            "z": 1191.5,
+            "feet": 15.001601743,
+            "onGround": true,
+            "creative": false
+          },
+          "camera": {
+            "eye": [
+              1098.5,
+              16.551601743,
+              1191.5
+            ],
+            "forward": [
+              -0.7355951080947855,
+              -0.11870743035436472,
+              0.6669395646726055
+            ],
+            "right": [
+              -0.6716888918327106,
+              0,
+              -0.7408333365801955
+            ],
+            "up": [
+              -0.08794242170628519,
+              0.9929292754162623,
+              0.07973446234703191
+            ],
+            "aspect": 1.3651685393258426,
+            "tan": 0.7265425280053609
+          },
+          "drawn": [
+            "68,74",
+            "67,74",
+            "68,75",
+            "67,75",
+            "66,74",
+            "68,76",
+            "66,75",
+            "67,76",
+            "66,76"
+          ]
+        },
+        "imageSha256": "1381e6b8b040afbf8ce37b316ac19bc92e6c9a3ddb8b9a8965abf8b40a2eeb8f"
+      },
+      {
+        "label": "west@1026,7,1240",
+        "seat": [
+          1026,
+          7,
+          1240
+        ],
+        "target": [
+          1065,
+          12.5,
+          1225.5
+        ],
+        "sight": {
+          "hits": 35,
+          "blocked": 0,
+          "misses": 0,
+          "bins": 35,
+          "ratio": 1,
+          "occupancy": 0.3903523630472922,
+          "bounds": [
+            -1.1591279972286304,
+            0.7249552507526222,
+            -0.2785994945414477,
+            0.6427774152686027
+          ],
+          "behind": 0
+        },
+        "priorFrame": 946,
+        "samples": [
+          {
+            "frame": 990,
+            "camera": {
+              "eye": [
+                1026.5,
+                8.551535641999997,
+                1240.5
+              ],
+              "forward": [
+                0.9275518790499834,
+                0.09512741648376077,
+                -0.3613838489805129
+              ],
+              "right": [
+                0.36303015272155337,
+                0,
+                0.9317773919853205
+              ],
+              "up": [
+                -0.08863757603754,
+                0.9954651046787754,
+                0.03453412053410649
+              ],
+              "aspect": 1.3651685393258426,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 1026.5,
+              "z": 1240.5,
+              "feet": 7.001535641999997,
+              "onGround": true,
+              "creative": false
+            },
+            "yaw": 1.9423141819416054,
+            "pitch": 0.09527147545992179,
+            "wanted": [
+              "64,77",
+              "64,76",
+              "63,77",
+              "65,77",
+              "64,78",
+              "63,76",
+              "65,76",
+              "63,78",
+              "65,78",
+              "64,75",
+              "62,77",
+              "66,77",
+              "64,79",
+              "63,75",
+              "65,75",
+              "62,76",
+              "66,76",
+              "62,78",
+              "66,78",
+              "63,79",
+              "65,79",
+              "62,75",
+              "66,75",
+              "62,79",
+              "66,79"
+            ],
+            "resident": [
+              "66,75",
+              "66,76",
+              "64,77",
+              "64,76",
+              "63,77",
+              "65,77",
+              "64,78",
+              "63,76",
+              "65,76",
+              "63,78",
+              "65,78",
+              "64,75",
+              "62,77",
+              "66,77",
+              "64,79",
+              "63,75",
+              "65,75",
+              "62,76"
+            ],
+            "pending": [
+              "62,78",
+              "66,78",
+              "63,79",
+              "65,79",
+              "62,75",
+              "62,79",
+              "66,79"
+            ],
+            "drawn": [
+              "66,75",
+              "66,76",
+              "64,77",
+              "64,76",
+              "63,77",
+              "65,77",
+              "64,78",
+              "65,76",
+              "65,78",
+              "64,75",
+              "66,77",
+              "65,75"
+            ],
+            "pack5Drawn": [],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          },
+          {
+            "frame": 991,
+            "camera": {
+              "eye": [
+                1026.5,
+                8.551535641999997,
+                1240.5
+              ],
+              "forward": [
+                0.9275518790499834,
+                0.09512741648376077,
+                -0.3613838489805129
+              ],
+              "right": [
+                0.36303015272155337,
+                0,
+                0.9317773919853205
+              ],
+              "up": [
+                -0.08863757603754,
+                0.9954651046787754,
+                0.03453412053410649
+              ],
+              "aspect": 1.3651685393258426,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 1026.5,
+              "z": 1240.5,
+              "feet": 7.001535641999997,
+              "onGround": true,
+              "creative": false
+            },
+            "yaw": 1.9423141819416054,
+            "pitch": 0.09527147545992179,
+            "wanted": [
+              "64,77",
+              "64,76",
+              "63,77",
+              "65,77",
+              "64,78",
+              "63,76",
+              "65,76",
+              "63,78",
+              "65,78",
+              "64,75",
+              "62,77",
+              "66,77",
+              "64,79",
+              "63,75",
+              "65,75",
+              "62,76",
+              "66,76",
+              "62,78",
+              "66,78",
+              "63,79",
+              "65,79",
+              "62,75",
+              "66,75",
+              "62,79",
+              "66,79"
+            ],
+            "resident": [
+              "66,75",
+              "66,76",
+              "64,77",
+              "64,76",
+              "63,77",
+              "65,77",
+              "64,78",
+              "63,76",
+              "65,76",
+              "63,78",
+              "65,78",
+              "64,75",
+              "62,77",
+              "66,77",
+              "64,79",
+              "63,75",
+              "65,75",
+              "62,76"
+            ],
+            "pending": [
+              "62,78",
+              "66,78",
+              "63,79",
+              "65,79",
+              "62,75",
+              "62,79",
+              "66,79"
+            ],
+            "drawn": [
+              "66,75",
+              "66,76",
+              "64,77",
+              "64,76",
+              "63,77",
+              "65,77",
+              "64,78",
+              "65,76",
+              "65,78",
+              "64,75",
+              "66,77",
+              "65,75"
+            ],
+            "pack5Drawn": [],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          },
+          {
+            "frame": 992,
+            "camera": {
+              "eye": [
+                1026.5,
+                8.551535641999997,
+                1240.5
+              ],
+              "forward": [
+                0.9275518790499834,
+                0.09512741648376077,
+                -0.3613838489805129
+              ],
+              "right": [
+                0.36303015272155337,
+                0,
+                0.9317773919853205
+              ],
+              "up": [
+                -0.08863757603754,
+                0.9954651046787754,
+                0.03453412053410649
+              ],
+              "aspect": 1.3651685393258426,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 1026.5,
+              "z": 1240.5,
+              "feet": 7.001535641999997,
+              "onGround": true,
+              "creative": false
+            },
+            "yaw": 1.9423141819416054,
+            "pitch": 0.09527147545992179,
+            "wanted": [
+              "64,77",
+              "64,76",
+              "63,77",
+              "65,77",
+              "64,78",
+              "63,76",
+              "65,76",
+              "63,78",
+              "65,78",
+              "64,75",
+              "62,77",
+              "66,77",
+              "64,79",
+              "63,75",
+              "65,75",
+              "62,76",
+              "66,76",
+              "62,78",
+              "66,78",
+              "63,79",
+              "65,79",
+              "62,75",
+              "66,75",
+              "62,79",
+              "66,79"
+            ],
+            "resident": [
+              "66,75",
+              "66,76",
+              "64,77",
+              "64,76",
+              "63,77",
+              "65,77",
+              "64,78",
+              "63,76",
+              "65,76",
+              "63,78",
+              "65,78",
+              "64,75",
+              "62,77",
+              "66,77",
+              "64,79",
+              "63,75",
+              "65,75",
+              "62,76"
+            ],
+            "pending": [
+              "62,78",
+              "66,78",
+              "63,79",
+              "65,79",
+              "62,75",
+              "62,79",
+              "66,79"
+            ],
+            "drawn": [
+              "66,75",
+              "66,76",
+              "64,77",
+              "64,76",
+              "63,77",
+              "65,77",
+              "64,78",
+              "65,76",
+              "65,78",
+              "64,75",
+              "66,77",
+              "65,75"
+            ],
+            "pack5Drawn": [],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          }
+        ],
+        "imageName": "exterior-2.png",
+        "witness": {
+          "ready": false,
+          "reason": "camera-selection",
+          "expected": [
+            "64,75",
+            "64,76",
+            "64,77",
+            "65,75",
+            "65,76",
+            "65,77",
+            "66,75",
+            "66,76",
+            "66,77"
+          ],
+          "offscreen": [],
+          "ineligible": [
+            "67,75",
+            "67,76",
+            "67,77",
+            "68,75",
+            "68,76",
+            "68,77"
+          ],
+          "missing": [],
+          "pending": [],
+          "notDrawn": [],
+          "aimError": {
+            "yaw": 2.220446049250313e-16,
+            "pitch": 2.7755575615628914e-17
+          },
+          "legal": true,
+          "aimed": true,
+          "fresh": true,
+          "healthy": true,
+          "frame": 992,
+          "pose": {
+            "x": 1026.5,
+            "z": 1240.5,
+            "feet": 7.001535641999997,
+            "onGround": true,
+            "creative": false
+          },
+          "camera": {
+            "eye": [
+              1026.5,
+              8.551535641999997,
+              1240.5
+            ],
+            "forward": [
+              0.9275518790499834,
+              0.09512741648376077,
+              -0.3613838489805129
+            ],
+            "right": [
+              0.36303015272155337,
+              0,
+              0.9317773919853205
+            ],
+            "up": [
+              -0.08863757603754,
+              0.9954651046787754,
+              0.03453412053410649
+            ],
+            "aspect": 1.3651685393258426,
+            "tan": 0.7265425280053609
+          },
+          "drawn": [
+            "66,75",
+            "66,76",
+            "64,77",
+            "64,76",
+            "63,77",
+            "65,77",
+            "64,78",
+            "65,76",
+            "65,78",
+            "64,75",
+            "66,77",
+            "65,75"
+          ]
+        },
+        "imageSha256": "1776b238605df104c670087782d43053a0415c73743bd867d7eeedcce8ab0200"
+      },
+      {
+        "label": "east@1106,10,1218",
+        "seat": [
+          1106,
+          10,
+          1218
+        ],
+        "target": [
+          1065,
+          12.5,
+          1225.5
+        ],
+        "sight": {
+          "hits": 29,
+          "blocked": 5,
+          "misses": 0,
+          "bins": 34,
+          "ratio": 0.8529411764705882,
+          "occupancy": 0.3565714692543082,
+          "bounds": [
+            -1.0764320626017512,
+            0.9290652360990104,
+            -0.407411962960216,
+            0.3438231311228433
+          ],
+          "behind": 0
+        },
+        "priorFrame": 1004,
+        "samples": [
+          {
+            "frame": 1054,
+            "camera": {
+              "eye": [
+                1106.5,
+                11.550996249999999,
+                1218.5
+              ],
+              "forward": [
+                -0.9858203584822872,
+                0.02254330643436233,
+                0.1662829520331568
+              ],
+              "right": [
+                -0.1663252206979621,
+                0,
+                -0.9860709512807758
+              ],
+              "up": [
+                0.022229299620745695,
+                0.9997458673758078,
+                -0.0037495204179571035
+              ],
+              "aspect": 1.3651685393258426,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 1106.5,
+              "z": 1218.5,
+              "feet": 10.000996249999998,
+              "onGround": true,
+              "creative": false
+            },
+            "yaw": -1.403694526863791,
+            "pitch": 0.02254521629171394,
+            "wanted": [
+              "69,76",
+              "69,75",
+              "68,76",
+              "70,76",
+              "69,77",
+              "68,75",
+              "70,75",
+              "68,77",
+              "70,77",
+              "69,74",
+              "67,76",
+              "71,76",
+              "69,78",
+              "68,74",
+              "70,74",
+              "67,75",
+              "71,75",
+              "67,77",
+              "71,77",
+              "68,78",
+              "70,78",
+              "67,74",
+              "71,74",
+              "67,78",
+              "71,78"
+            ],
+            "resident": [
+              "69,76",
+              "69,75",
+              "68,76",
+              "70,76",
+              "69,77",
+              "68,75",
+              "70,75",
+              "68,77",
+              "70,77",
+              "69,74",
+              "67,76",
+              "71,76",
+              "69,78",
+              "68,74",
+              "70,74",
+              "67,75",
+              "71,75",
+              "67,77"
+            ],
+            "pending": [
+              "71,77",
+              "68,78",
+              "70,78",
+              "67,74",
+              "71,74",
+              "67,78",
+              "71,78"
+            ],
+            "drawn": [
+              "69,76",
+              "69,75",
+              "68,76",
+              "68,75",
+              "68,77",
+              "67,76",
+              "67,75",
+              "67,77"
+            ],
+            "pack5Drawn": [],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          },
+          {
+            "frame": 1055,
+            "camera": {
+              "eye": [
+                1106.5,
+                11.550996249999999,
+                1218.5
+              ],
+              "forward": [
+                -0.9858203584822872,
+                0.02254330643436233,
+                0.1662829520331568
+              ],
+              "right": [
+                -0.1663252206979621,
+                0,
+                -0.9860709512807758
+              ],
+              "up": [
+                0.022229299620745695,
+                0.9997458673758078,
+                -0.0037495204179571035
+              ],
+              "aspect": 1.3651685393258426,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 1106.5,
+              "z": 1218.5,
+              "feet": 10.000996249999998,
+              "onGround": true,
+              "creative": false
+            },
+            "yaw": -1.403694526863791,
+            "pitch": 0.02254521629171394,
+            "wanted": [
+              "69,76",
+              "69,75",
+              "68,76",
+              "70,76",
+              "69,77",
+              "68,75",
+              "70,75",
+              "68,77",
+              "70,77",
+              "69,74",
+              "67,76",
+              "71,76",
+              "69,78",
+              "68,74",
+              "70,74",
+              "67,75",
+              "71,75",
+              "67,77",
+              "71,77",
+              "68,78",
+              "70,78",
+              "67,74",
+              "71,74",
+              "67,78",
+              "71,78"
+            ],
+            "resident": [
+              "69,76",
+              "69,75",
+              "68,76",
+              "70,76",
+              "69,77",
+              "68,75",
+              "70,75",
+              "68,77",
+              "70,77",
+              "69,74",
+              "67,76",
+              "71,76",
+              "69,78",
+              "68,74",
+              "70,74",
+              "67,75",
+              "71,75",
+              "67,77"
+            ],
+            "pending": [
+              "71,77",
+              "68,78",
+              "70,78",
+              "67,74",
+              "71,74",
+              "67,78",
+              "71,78"
+            ],
+            "drawn": [
+              "69,76",
+              "69,75",
+              "68,76",
+              "68,75",
+              "68,77",
+              "67,76",
+              "67,75",
+              "67,77"
+            ],
+            "pack5Drawn": [],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          },
+          {
+            "frame": 1056,
+            "camera": {
+              "eye": [
+                1106.5,
+                11.550996249999999,
+                1218.5
+              ],
+              "forward": [
+                -0.9858203584822872,
+                0.02254330643436233,
+                0.1662829520331568
+              ],
+              "right": [
+                -0.1663252206979621,
+                0,
+                -0.9860709512807758
+              ],
+              "up": [
+                0.022229299620745695,
+                0.9997458673758078,
+                -0.0037495204179571035
+              ],
+              "aspect": 1.3651685393258426,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 1106.5,
+              "z": 1218.5,
+              "feet": 10.000996249999998,
+              "onGround": true,
+              "creative": false
+            },
+            "yaw": -1.403694526863791,
+            "pitch": 0.02254521629171394,
+            "wanted": [
+              "69,76",
+              "69,75",
+              "68,76",
+              "70,76",
+              "69,77",
+              "68,75",
+              "70,75",
+              "68,77",
+              "70,77",
+              "69,74",
+              "67,76",
+              "71,76",
+              "69,78",
+              "68,74",
+              "70,74",
+              "67,75",
+              "71,75",
+              "67,77",
+              "71,77",
+              "68,78",
+              "70,78",
+              "67,74",
+              "71,74",
+              "67,78",
+              "71,78"
+            ],
+            "resident": [
+              "69,76",
+              "69,75",
+              "68,76",
+              "70,76",
+              "69,77",
+              "68,75",
+              "70,75",
+              "68,77",
+              "70,77",
+              "69,74",
+              "67,76",
+              "71,76",
+              "69,78",
+              "68,74",
+              "70,74",
+              "67,75",
+              "71,75",
+              "67,77"
+            ],
+            "pending": [
+              "71,77",
+              "68,78",
+              "70,78",
+              "67,74",
+              "71,74",
+              "67,78",
+              "71,78"
+            ],
+            "drawn": [
+              "69,76",
+              "69,75",
+              "68,76",
+              "68,75",
+              "68,77",
+              "67,76",
+              "67,75",
+              "67,77"
+            ],
+            "pack5Drawn": [],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          }
+        ],
+        "imageName": "exterior-3.png",
+        "witness": {
+          "ready": false,
+          "reason": "camera-selection",
+          "expected": [
+            "67,75",
+            "67,76",
+            "67,77",
+            "68,75",
+            "68,76",
+            "68,77"
+          ],
+          "offscreen": [],
+          "ineligible": [
+            "64,75",
+            "64,76",
+            "64,77",
+            "65,75",
+            "65,76",
+            "65,77",
+            "66,75",
+            "66,76",
+            "66,77"
+          ],
+          "missing": [],
+          "pending": [],
+          "notDrawn": [],
+          "aimError": {
+            "yaw": 0,
+            "pitch": 1.734723475976807e-17
+          },
+          "legal": true,
+          "aimed": true,
+          "fresh": true,
+          "healthy": true,
+          "frame": 1056,
+          "pose": {
+            "x": 1106.5,
+            "z": 1218.5,
+            "feet": 10.000996249999998,
+            "onGround": true,
+            "creative": false
+          },
+          "camera": {
+            "eye": [
+              1106.5,
+              11.550996249999999,
+              1218.5
+            ],
+            "forward": [
+              -0.9858203584822872,
+              0.02254330643436233,
+              0.1662829520331568
+            ],
+            "right": [
+              -0.1663252206979621,
+              0,
+              -0.9860709512807758
+            ],
+            "up": [
+              0.022229299620745695,
+              0.9997458673758078,
+              -0.0037495204179571035
+            ],
+            "aspect": 1.3651685393258426,
+            "tan": 0.7265425280053609
+          },
+          "drawn": [
+            "69,76",
+            "69,75",
+            "68,76",
+            "68,75",
+            "68,77",
+            "67,76",
+            "67,75",
+            "67,77"
+          ]
+        },
+        "imageSha256": "220ae66a78acaff65522da113e78f7e567a0bf73338806629e2961be07477ffb"
+      },
+      {
+        "label": "interior",
+        "seat": [
+          1065,
+          9,
+          1205
+        ],
+        "target": [
+          1086.5,
+          9.5,
+          1217.5
+        ],
+        "priorFrame": 1166,
+        "samples": [
+          {
+            "frame": 1175,
+            "camera": {
+              "eye": [
+                1065.5235492773757,
+                10.550541729062502,
+                1205.4571319498873
+              ],
+              "forward": [
+                0.866421404087138,
+                -0.04339208079644201,
+                0.49742444437706046
+              ],
+              "right": [
+                -0.4978934001664065,
+                0,
+                0.867238238358258
+              ],
+              "up": [
+                0.037631271708605564,
+                0.999058120093198,
+                0.021604630648035944
+              ],
+              "aspect": 1.3651685393258426,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 1065.5235492773757,
+              "z": 1205.4571319498873,
+              "feet": 9.000541729062501,
+              "onGround": true,
+              "creative": false
+            },
+            "yaw": 1.0496283398488204,
+            "pitch": -0.043405709307487335,
+            "wanted": [
+              "66,75",
+              "66,74",
+              "65,75",
+              "67,75",
+              "66,76",
+              "65,74",
+              "67,74",
+              "65,76",
+              "67,76",
+              "66,73",
+              "64,75",
+              "68,75",
+              "66,77",
+              "65,73",
+              "67,73",
+              "64,74",
+              "68,74",
+              "64,76",
+              "68,76",
+              "65,77",
+              "67,77",
+              "64,73",
+              "68,73",
+              "64,77",
+              "68,77"
+            ],
+            "resident": [
+              "68,76",
+              "68,75",
+              "67,76",
+              "68,74",
+              "67,75",
+              "66,74",
+              "66,73",
+              "65,74",
+              "67,74",
+              "66,75",
+              "65,73",
+              "67,73",
+              "65,75",
+              "64,74",
+              "66,76",
+              "64,73",
+              "68,73",
+              "64,75",
+              "65,76",
+              "66,77",
+              "64,76",
+              "65,77",
+              "67,77",
+              "64,77",
+              "68,77"
+            ],
+            "pending": [],
+            "drawn": [
+              "68,76",
+              "68,75",
+              "67,76",
+              "68,74",
+              "67,75",
+              "66,74",
+              "67,74",
+              "66,75",
+              "66,76",
+              "66,77",
+              "67,77",
+              "68,77"
+            ],
+            "pack5Drawn": [],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          },
+          {
+            "frame": 1176,
+            "camera": {
+              "eye": [
+                1065.5235492773757,
+                10.550541729062502,
+                1205.4571319498873
+              ],
+              "forward": [
+                0.866421404087138,
+                -0.04339208079644201,
+                0.49742444437706046
+              ],
+              "right": [
+                -0.4978934001664065,
+                0,
+                0.867238238358258
+              ],
+              "up": [
+                0.037631271708605564,
+                0.999058120093198,
+                0.021604630648035944
+              ],
+              "aspect": 1.3651685393258426,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 1065.5235492773757,
+              "z": 1205.4571319498873,
+              "feet": 9.000541729062501,
+              "onGround": true,
+              "creative": false
+            },
+            "yaw": 1.0496283398488204,
+            "pitch": -0.043405709307487335,
+            "wanted": [
+              "66,75",
+              "66,74",
+              "65,75",
+              "67,75",
+              "66,76",
+              "65,74",
+              "67,74",
+              "65,76",
+              "67,76",
+              "66,73",
+              "64,75",
+              "68,75",
+              "66,77",
+              "65,73",
+              "67,73",
+              "64,74",
+              "68,74",
+              "64,76",
+              "68,76",
+              "65,77",
+              "67,77",
+              "64,73",
+              "68,73",
+              "64,77",
+              "68,77"
+            ],
+            "resident": [
+              "68,76",
+              "68,75",
+              "67,76",
+              "68,74",
+              "67,75",
+              "66,74",
+              "66,73",
+              "65,74",
+              "67,74",
+              "66,75",
+              "65,73",
+              "67,73",
+              "65,75",
+              "64,74",
+              "66,76",
+              "64,73",
+              "68,73",
+              "64,75",
+              "65,76",
+              "66,77",
+              "64,76",
+              "65,77",
+              "67,77",
+              "64,77",
+              "68,77"
+            ],
+            "pending": [],
+            "drawn": [
+              "68,76",
+              "68,75",
+              "67,76",
+              "68,74",
+              "67,75",
+              "66,74",
+              "67,74",
+              "66,75",
+              "66,76",
+              "66,77",
+              "67,77",
+              "68,77"
+            ],
+            "pack5Drawn": [],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          },
+          {
+            "frame": 1177,
+            "camera": {
+              "eye": [
+                1065.5235492773757,
+                10.550541729062502,
+                1205.4571319498873
+              ],
+              "forward": [
+                0.866421404087138,
+                -0.04339208079644201,
+                0.49742444437706046
+              ],
+              "right": [
+                -0.4978934001664065,
+                0,
+                0.867238238358258
+              ],
+              "up": [
+                0.037631271708605564,
+                0.999058120093198,
+                0.021604630648035944
+              ],
+              "aspect": 1.3651685393258426,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 1065.5235492773757,
+              "z": 1205.4571319498873,
+              "feet": 9.000541729062501,
+              "onGround": true,
+              "creative": false
+            },
+            "yaw": 1.0496283398488204,
+            "pitch": -0.043405709307487335,
+            "wanted": [
+              "66,75",
+              "66,74",
+              "65,75",
+              "67,75",
+              "66,76",
+              "65,74",
+              "67,74",
+              "65,76",
+              "67,76",
+              "66,73",
+              "64,75",
+              "68,75",
+              "66,77",
+              "65,73",
+              "67,73",
+              "64,74",
+              "68,74",
+              "64,76",
+              "68,76",
+              "65,77",
+              "67,77",
+              "64,73",
+              "68,73",
+              "64,77",
+              "68,77"
+            ],
+            "resident": [
+              "68,76",
+              "68,75",
+              "67,76",
+              "68,74",
+              "67,75",
+              "66,74",
+              "66,73",
+              "65,74",
+              "67,74",
+              "66,75",
+              "65,73",
+              "67,73",
+              "65,75",
+              "64,74",
+              "66,76",
+              "64,73",
+              "68,73",
+              "64,75",
+              "65,76",
+              "66,77",
+              "64,76",
+              "65,77",
+              "67,77",
+              "64,77",
+              "68,77"
+            ],
+            "pending": [],
+            "drawn": [
+              "68,76",
+              "68,75",
+              "67,76",
+              "68,74",
+              "67,75",
+              "66,74",
+              "67,74",
+              "66,75",
+              "66,76",
+              "66,77",
+              "67,77",
+              "68,77"
+            ],
+            "pack5Drawn": [],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          }
+        ],
+        "imageName": "interior.png",
+        "witness": {
+          "ready": true,
+          "reason": "capture-for-review",
+          "expected": [
+            "66,75",
+            "66,76",
+            "66,77",
+            "67,75",
+            "67,76",
+            "67,77",
+            "68,75",
+            "68,76",
+            "68,77"
+          ],
+          "offscreen": [
+            "64,75",
+            "64,76",
+            "64,77",
+            "65,75",
+            "65,76",
+            "65,77"
+          ],
+          "ineligible": [],
+          "missing": [],
+          "pending": [],
+          "notDrawn": [],
+          "aimError": {
+            "yaw": 2.8987932942925457e-8,
+            "pitch": 5.008445325138666e-10
+          },
+          "legal": true,
+          "aimed": true,
+          "fresh": true,
+          "healthy": true,
+          "frame": 1177,
+          "pose": {
+            "x": 1065.5235492773757,
+            "z": 1205.4571319498873,
+            "feet": 9.000541729062501,
+            "onGround": true,
+            "creative": false
+          },
+          "camera": {
+            "eye": [
+              1065.5235492773757,
+              10.550541729062502,
+              1205.4571319498873
+            ],
+            "forward": [
+              0.866421404087138,
+              -0.04339208079644201,
+              0.49742444437706046
+            ],
+            "right": [
+              -0.4978934001664065,
+              0,
+              0.867238238358258
+            ],
+            "up": [
+              0.037631271708605564,
+              0.999058120093198,
+              0.021604630648035944
+            ],
+            "aspect": 1.3651685393258426,
+            "tan": 0.7265425280053609
+          },
+          "drawn": [
+            "68,76",
+            "68,75",
+            "67,76",
+            "68,74",
+            "67,75",
+            "66,74",
+            "67,74",
+            "66,75",
+            "66,76",
+            "66,77",
+            "67,77",
+            "68,77"
+          ]
+        },
+        "imageSha256": "1fc270bb1e12eeab005b52c6d22c13ddcb670d10147e3a2922bab80e11acd589"
+      },
+      {
+        "label": "cold-hall",
+        "seat": [
+          1043,
+          9,
+          1225
+        ],
+        "target": [
+          1086.5,
+          9.5,
+          1217.5
+        ],
+        "priorFrame": 76,
+        "samples": [
+          {
+            "frame": 85,
+            "camera": {
+              "eye": [
+                1043.5,
+                10.550996249999999,
+                1225.5
+              ],
+              "forward": [
+                0.9828463357808692,
+                -0.024022507284463552,
+                -0.1828551322383012
+              ],
+              "right": [
+                0.1829079161829924,
+                0,
+                0.9831300494835845
+              ],
+              "up": [
+                0.023617248775294423,
+                0.999711417932079,
+                -0.0043939067488919835
+              ],
+              "aspect": 1.3651685393258426,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 1043.5,
+              "z": 1225.5,
+              "feet": 9.000996249999998,
+              "onGround": true,
+              "creative": false
+            },
+            "yaw": 1.7547397833320717,
+            "pitch": -0.024024818372850816,
+            "wanted": [
+              "65,76",
+              "65,75",
+              "64,76",
+              "66,76",
+              "65,77",
+              "64,75",
+              "66,75",
+              "64,77",
+              "66,77",
+              "65,74",
+              "63,76",
+              "67,76",
+              "65,78",
+              "64,74",
+              "66,74",
+              "63,75",
+              "67,75",
+              "63,77",
+              "67,77",
+              "64,78",
+              "66,78",
+              "63,74",
+              "67,74",
+              "63,78",
+              "67,78"
+            ],
+            "resident": [
+              "65,76",
+              "65,75",
+              "64,76",
+              "66,76",
+              "65,77",
+              "64,75",
+              "66,75",
+              "64,77",
+              "66,77",
+              "65,74",
+              "63,76",
+              "67,76",
+              "65,78",
+              "64,74",
+              "66,74",
+              "63,75",
+              "67,75",
+              "63,77",
+              "67,77",
+              "64,78",
+              "66,78",
+              "63,74",
+              "67,74",
+              "63,78",
+              "67,78"
+            ],
+            "pending": [],
+            "drawn": [
+              "65,76",
+              "65,75",
+              "64,76",
+              "66,76",
+              "65,77",
+              "66,75",
+              "66,77",
+              "67,76",
+              "66,74",
+              "67,75",
+              "67,77",
+              "66,78",
+              "67,74",
+              "67,78"
+            ],
+            "pack5Drawn": [],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          },
+          {
+            "frame": 86,
+            "camera": {
+              "eye": [
+                1043.5,
+                10.550996249999999,
+                1225.5
+              ],
+              "forward": [
+                0.9828463357808692,
+                -0.024022507284463552,
+                -0.1828551322383012
+              ],
+              "right": [
+                0.1829079161829924,
+                0,
+                0.9831300494835845
+              ],
+              "up": [
+                0.023617248775294423,
+                0.999711417932079,
+                -0.0043939067488919835
+              ],
+              "aspect": 1.3651685393258426,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 1043.5,
+              "z": 1225.5,
+              "feet": 9.000996249999998,
+              "onGround": true,
+              "creative": false
+            },
+            "yaw": 1.7547397833320717,
+            "pitch": -0.024024818372850816,
+            "wanted": [
+              "65,76",
+              "65,75",
+              "64,76",
+              "66,76",
+              "65,77",
+              "64,75",
+              "66,75",
+              "64,77",
+              "66,77",
+              "65,74",
+              "63,76",
+              "67,76",
+              "65,78",
+              "64,74",
+              "66,74",
+              "63,75",
+              "67,75",
+              "63,77",
+              "67,77",
+              "64,78",
+              "66,78",
+              "63,74",
+              "67,74",
+              "63,78",
+              "67,78"
+            ],
+            "resident": [
+              "65,76",
+              "65,75",
+              "64,76",
+              "66,76",
+              "65,77",
+              "64,75",
+              "66,75",
+              "64,77",
+              "66,77",
+              "65,74",
+              "63,76",
+              "67,76",
+              "65,78",
+              "64,74",
+              "66,74",
+              "63,75",
+              "67,75",
+              "63,77",
+              "67,77",
+              "64,78",
+              "66,78",
+              "63,74",
+              "67,74",
+              "63,78",
+              "67,78"
+            ],
+            "pending": [],
+            "drawn": [
+              "65,76",
+              "65,75",
+              "64,76",
+              "66,76",
+              "65,77",
+              "66,75",
+              "66,77",
+              "67,76",
+              "66,74",
+              "67,75",
+              "67,77",
+              "66,78",
+              "67,74",
+              "67,78"
+            ],
+            "pack5Drawn": [],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          },
+          {
+            "frame": 87,
+            "camera": {
+              "eye": [
+                1043.5,
+                10.550996249999999,
+                1225.5
+              ],
+              "forward": [
+                0.9828463357808692,
+                -0.024022507284463552,
+                -0.1828551322383012
+              ],
+              "right": [
+                0.1829079161829924,
+                0,
+                0.9831300494835845
+              ],
+              "up": [
+                0.023617248775294423,
+                0.999711417932079,
+                -0.0043939067488919835
+              ],
+              "aspect": 1.3651685393258426,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 1043.5,
+              "z": 1225.5,
+              "feet": 9.000996249999998,
+              "onGround": true,
+              "creative": false
+            },
+            "yaw": 1.7547397833320717,
+            "pitch": -0.024024818372850816,
+            "wanted": [
+              "65,76",
+              "65,75",
+              "64,76",
+              "66,76",
+              "65,77",
+              "64,75",
+              "66,75",
+              "64,77",
+              "66,77",
+              "65,74",
+              "63,76",
+              "67,76",
+              "65,78",
+              "64,74",
+              "66,74",
+              "63,75",
+              "67,75",
+              "63,77",
+              "67,77",
+              "64,78",
+              "66,78",
+              "63,74",
+              "67,74",
+              "63,78",
+              "67,78"
+            ],
+            "resident": [
+              "65,76",
+              "65,75",
+              "64,76",
+              "66,76",
+              "65,77",
+              "64,75",
+              "66,75",
+              "64,77",
+              "66,77",
+              "65,74",
+              "63,76",
+              "67,76",
+              "65,78",
+              "64,74",
+              "66,74",
+              "63,75",
+              "67,75",
+              "63,77",
+              "67,77",
+              "64,78",
+              "66,78",
+              "63,74",
+              "67,74",
+              "63,78",
+              "67,78"
+            ],
+            "pending": [],
+            "drawn": [
+              "65,76",
+              "65,75",
+              "64,76",
+              "66,76",
+              "65,77",
+              "66,75",
+              "66,77",
+              "67,76",
+              "66,74",
+              "67,75",
+              "67,77",
+              "66,78",
+              "67,74",
+              "67,78"
+            ],
+            "pack5Drawn": [],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          }
+        ],
+        "imageName": "cold-hall.png",
+        "witness": {
+          "ready": false,
+          "reason": "camera-selection",
+          "expected": [
+            "65,75",
+            "65,76",
+            "65,77",
+            "66,75",
+            "66,76",
+            "66,77",
+            "67,75",
+            "67,76",
+            "67,77"
+          ],
+          "offscreen": [
+            "64,75",
+            "64,76",
+            "64,77"
+          ],
+          "ineligible": [
+            "68,75",
+            "68,76",
+            "68,77"
+          ],
+          "missing": [],
+          "pending": [],
+          "notDrawn": [],
+          "aimError": {
+            "yaw": 2.220446049250313e-16,
+            "pitch": 1.734723475976807e-17
+          },
+          "legal": true,
+          "aimed": true,
+          "fresh": true,
+          "healthy": true,
+          "frame": 87,
+          "pose": {
+            "x": 1043.5,
+            "z": 1225.5,
+            "feet": 9.000996249999998,
+            "onGround": true,
+            "creative": false
+          },
+          "camera": {
+            "eye": [
+              1043.5,
+              10.550996249999999,
+              1225.5
+            ],
+            "forward": [
+              0.9828463357808692,
+              -0.024022507284463552,
+              -0.1828551322383012
+            ],
+            "right": [
+              0.1829079161829924,
+              0,
+              0.9831300494835845
+            ],
+            "up": [
+              0.023617248775294423,
+              0.999711417932079,
+              -0.0043939067488919835
+            ],
+            "aspect": 1.3651685393258426,
+            "tan": 0.7265425280053609
+          },
+          "drawn": [
+            "65,76",
+            "65,75",
+            "64,76",
+            "66,76",
+            "65,77",
+            "66,75",
+            "66,77",
+            "67,76",
+            "66,74",
+            "67,75",
+            "67,77",
+            "66,78",
+            "67,74",
+            "67,78"
+          ]
+        },
+        "imageSha256": "152d80dc1af78aab89884bec30bde0a3ee83f306446704de23f519485d550622"
+      }
+    ]
+  },
+  "settingsSave": "World edits verified and saved",
+  "statusAfterClosingMenu": "World edits verified and saved",
+  "saveImage": "fbef15c592946da9cfd564ce39de92cc9e42b84fd4aa305055d03218c52037ec",
+  "saved": {
+    "pack3": "staged",
+    "panels": [
+      {
+        "at": [
+          1065,
+          9,
+          1204
+        ],
+        "state": {
+          "id": 67,
+          "rotation": 0,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "at": [
+          1065,
+          10,
+          1204
+        ],
+        "state": {
+          "id": 67,
+          "rotation": 0,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "at": [
+          1044,
+          9,
+          1217
+        ],
+        "state": {
+          "id": 67,
+          "rotation": 0,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "at": [
+          1044,
+          10,
+          1217
+        ],
+        "state": {
+          "id": 67,
+          "rotation": 0,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "at": [
+          1074,
+          9,
+          1232
+        ],
+        "state": {
+          "id": 67,
+          "rotation": 1,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "at": [
+          1074,
+          10,
+          1232
+        ],
+        "state": {
+          "id": 67,
+          "rotation": 1,
+          "variant": "standard",
+          "open": true
+        }
+      }
+    ],
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "expected": [
+      "f2845edb8d2802a6cf16e96d2ea72575f247ecb3237c50687ba37eeb000e27d0",
+      "39098e05a7aa1aa9cae839b01673d792f4d85f80cb40fa73a0e866ed182288eb"
+    ],
+    "name": "Brookfield",
+    "roads": [
+      "1064,6,1199",
+      "1063,6,1199",
+      "1062,7,1199"
+    ],
+    "blocks": [
+      71,
+      71,
+      71
+    ],
+    "faults": [],
+    "features": [
+      {
+        "at": [
+          1086,
+          9,
+          1217
+        ],
+        "role": "fixture",
+        "manual": true,
+        "id": 171
+      },
+      {
+        "at": [
+          1040,
+          9,
+          1233
+        ],
+        "role": "fixture",
+        "manual": true,
+        "id": 172
+      }
+    ],
+    "banks": {
+      "base": "bf8c0c45aea0b5f5f02a866dd01b152d0267a551c3d57c6cce74cf3f6629bf39",
+      "profile": "b1dbd1e159c69ff4db510b745b05975871520b90f57e658e4fc68d24580bd0e6",
+      "pack2": "43ab573bc27c11f3daab640d47b347a35c81fd9f8e4059aa80b61884e2547185",
+      "manual14": "b8a19dc5e68d49cf2964f5b63119b278838bcb8c8203771633e2b09fbfa6ddb6",
+      "pack5": "2dbda6e2b0352e03d1bfbebfbde97830f36025aaf44ea8c0c458a9b4cc4aea5d",
+      "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+    }
+  },
+  "originClosed": "ECONNREFUSED",
+  "coldOfflineBeforeNavigation": true,
+  "coldBoot": {
+    "offline": true,
+    "fromServiceWorker": true,
+    "documentSha256": "e13a25ad791354a31224c4ceacf290273e3d21507fb119c7ddc1698590439163",
+    "navigatorOnline": false,
+    "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)"
+  },
+  "coldQualification": {
+    "active": true,
+    "naturalBirthAllowed": false,
+    "site": "civ:surface-v1:17666723:1:1",
+    "seed": 17666723,
+    "generator": "mythwrought-world-ascension-v120",
+    "placementSha256": "f2845edb8d2802a6cf16e96d2ea72575f247ecb3237c50687ba37eeb000e27d0",
+    "pavedStageSha256": "39098e05a7aa1aa9cae839b01673d792f4d85f80cb40fa73a0e866ed182288eb"
+  },
+  "cold": {
+    "pack3": "staged",
+    "panels": [
+      {
+        "at": [
+          1065,
+          9,
+          1204
+        ],
+        "state": {
+          "id": 67,
+          "rotation": 0,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "at": [
+          1065,
+          10,
+          1204
+        ],
+        "state": {
+          "id": 67,
+          "rotation": 0,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "at": [
+          1044,
+          9,
+          1217
+        ],
+        "state": {
+          "id": 67,
+          "rotation": 0,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "at": [
+          1044,
+          10,
+          1217
+        ],
+        "state": {
+          "id": 67,
+          "rotation": 0,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "at": [
+          1074,
+          9,
+          1232
+        ],
+        "state": {
+          "id": 67,
+          "rotation": 1,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "at": [
+          1074,
+          10,
+          1232
+        ],
+        "state": {
+          "id": 67,
+          "rotation": 1,
+          "variant": "standard",
+          "open": true
+        }
+      }
+    ],
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "expected": [
+      "f2845edb8d2802a6cf16e96d2ea72575f247ecb3237c50687ba37eeb000e27d0",
+      "39098e05a7aa1aa9cae839b01673d792f4d85f80cb40fa73a0e866ed182288eb"
+    ],
+    "name": "Brookfield",
+    "roads": [
+      "1064,6,1199",
+      "1063,6,1199",
+      "1062,7,1199"
+    ],
+    "blocks": [
+      71,
+      71,
+      71
+    ],
+    "faults": [],
+    "features": [
+      {
+        "at": [
+          1086,
+          9,
+          1217
+        ],
+        "role": "fixture",
+        "manual": true,
+        "id": 171
+      },
+      {
+        "at": [
+          1040,
+          9,
+          1233
+        ],
+        "role": "fixture",
+        "manual": true,
+        "id": 172
+      }
+    ],
+    "banks": {
+      "base": "bf8c0c45aea0b5f5f02a866dd01b152d0267a551c3d57c6cce74cf3f6629bf39",
+      "profile": "b1dbd1e159c69ff4db510b745b05975871520b90f57e658e4fc68d24580bd0e6",
+      "pack2": "43ab573bc27c11f3daab640d47b347a35c81fd9f8e4059aa80b61884e2547185",
+      "manual14": "b8a19dc5e68d49cf2964f5b63119b278838bcb8c8203771633e2b09fbfa6ddb6",
+      "pack5": "2dbda6e2b0352e03d1bfbebfbde97830f36025aaf44ea8c0c458a9b4cc4aea5d",
+      "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+    }
+  },
+  "coldHall": [
+    1043.5,
+    9.000996249999998,
+    1225.5
+  ],
+  "postStance": {
+    "start": 3,
+    "frame": 75,
+    "pendingChunks": "0",
+    "vertices": 116976,
+    "pose": {
+      "x": 1043.5,
+      "z": 1225.5,
+      "feet": 9.000996249999998,
+      "yaw": 3.141592653589793,
+      "seed": 17666723,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "coldCells": {
+    "count": 6999,
+    "roof": 2204,
+    "failures": [],
+    "ok": true,
+    "idsSha256": "c3e14158ce52c9a9e72561118dcc13d45ab55230176027adb9149c662dc0d277"
+  },
+  "reopened": {
+    "sha256": "152d80dc1af78aab89884bec30bde0a3ee83f306446704de23f519485d550622",
+    "witness": {
+      "ready": false,
+      "reason": "camera-selection",
+      "expected": [
+        "65,75",
+        "65,76",
+        "65,77",
+        "66,75",
+        "66,76",
+        "66,77",
+        "67,75",
+        "67,76",
+        "67,77"
+      ],
+      "offscreen": [
+        "64,75",
+        "64,76",
+        "64,77"
+      ],
+      "ineligible": [
+        "68,75",
+        "68,76",
+        "68,77"
+      ],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 2.220446049250313e-16,
+        "pitch": 1.734723475976807e-17
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 87,
+      "pose": {
+        "x": 1043.5,
+        "z": 1225.5,
+        "feet": 9.000996249999998,
+        "onGround": true,
+        "creative": false
+      },
+      "camera": {
+        "eye": [
+          1043.5,
+          10.550996249999999,
+          1225.5
+        ],
+        "forward": [
+          0.9828463357808692,
+          -0.024022507284463552,
+          -0.1828551322383012
+        ],
+        "right": [
+          0.1829079161829924,
+          0,
+          0.9831300494835845
+        ],
+        "up": [
+          0.023617248775294423,
+          0.999711417932079,
+          -0.0043939067488919835
+        ],
+        "aspect": 1.3651685393258426,
+        "tan": 0.7265425280053609
+      },
+      "drawn": [
+        "65,76",
+        "65,75",
+        "64,76",
+        "66,76",
+        "65,77",
+        "66,75",
+        "66,77",
+        "67,76",
+        "66,74",
+        "67,75",
+        "67,77",
+        "66,78",
+        "67,74",
+        "67,78"
+      ]
+    }
+  }
+}

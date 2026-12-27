@@ -1,0 +1,66 @@
+Γ£ö actual606 previous byte-identical approvals and sole607 addition (42.1014ms)
+Γ£ö refuse changed prior data (256.8448ms)
+Γ£ö refuse missing prior (229.1402ms)
+Γ£ö refuse duplicate prior (171.4714ms)
+Γ£ö refuse wrong candidate (218.6168ms)
+Γ£ö refuse addition that is already admitted (49.7369ms)
+Γ£ö refuse duplicate old packet (140.2333ms)
+Γ£ö refuse malformed identities and type confusion (191.0896ms)
+Γ£ö refuse same identity but changed prior serialized bytes (150.8927ms)
+Γ£ö refuse extra unexpected identity including duplicate addition or wrong version (219.4489ms)
+Γ£ö actual voxel corner envelope rejects cropped and accepts real alternate (1.1381ms)
+Γ£ö actual complete18/18 Forest owner witness still rejects clipped chimney/shell projection (0.2051ms)
+Γ£ö actual native exact18/18 alternate source whole-shell projection and distinct side passes (0.09ms)
+Γ£ö refuse same prior pose (0.1648ms)
+Γ£ö refuse source behind (0.1293ms)
+Γ£ö refuse clipped roof (0.0949ms)
+Γ£ö refuse edge barely visible but no margin (0.0705ms)
+Γ£ö refuse nonfinite projection (0.1225ms)
+Γ£ö refuse missing target (0.1618ms)
+Γ£ö legacy exact owner evidence stays read-verifiable but cannot fresh dispatch (1.246ms)
+Γ£ö fresh exact native complementary full shell satisfies policy without lowering owner union (0.7166ms)
+Γ£ö authenticated prefab reuse and independent site coverage require distinct evidence (3.0466ms)
+Γ£ö reviewed site placement remains reviewed even with a passed ordinary installed dispatcher (1.0398ms)
+Γ£ö missing ground, road, role and stale or wrong scope cannot fill the reviewed gates (2.2741ms)
+Γ£ö settlement evidence is counted separately and binds exact ordinary site claims (0.5497ms)
+Γ£ö typed Prestige sites count as independent placements only with their own installed evidence (1.3073ms)
+Γ£ö variants within one generated site never count as a second independent site (1.1965ms)
+Γ£ö qualified owner intake preserves the v1376 approvals on idempotence, missing proof and stale baseline (152.3387ms)
+Γ£ö actual exact two-site Alderstar receipt, restored role and fresh supplemental view (241.7517ms)
+Γ£ö wrong role, source version, unknown source, changed contract all refused (1.2616ms)
+Γ£ö one-site, duplicated same site, swapped role reports refused (128.064ms)
+Γ£ö missing raw cold audit, supplemental raw frame, or direct review and changed actual bytes refused (369.3771ms)
+Γ£û command validates genuine predecessor, refuses pin/scope/duplicate and preserves reports (1211.5939ms)
+Γä╣ tests 33
+Γä╣ suites 0
+Γä╣ pass 32
+Γä╣ fail 1
+Γä╣ cancelled 0
+Γä╣ skipped 0
+Γä╣ todo 0
+Γä╣ duration_ms 2061.2845
+
+Γ£û failing tests:
+
+test at tests\prestige-qualification-flow.test.mjs:12:1
+Γ£û command validates genuine predecessor, refuses pin/scope/duplicate and preserves reports (1211.5939ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      advisoryOnly: true,
+  +   reason: 'missing-or-foreign-exact-original-contract',
+  -   reason: 'missing-owner-pinned-native-stage',
+      state: 'reject'
+    }
+  
+      at TestContext.<anonymous> (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/tests/prestige-qualification-flow.test.mjs:26:45)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { state: 'reject', advisoryOnly: true, reason: 'missing-or-foreign-exact-original-contract' },
+    expected: { state: 'reject', advisoryOnly: true, reason: 'missing-owner-pinned-native-stage' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

@@ -1,3 +1,4 @@
+import {isReviewedPassiveInstitutionId,requireReviewedPassiveSource} from './reviewed-passive-institution-policy.mjs';
 import { caravanShelters } from '../../src/civilization/caravan-shelters.mjs';
 import {isRegisteredTownPetShop} from '../../src/civilization/original-pet-shops.mjs';
 import {isOpenRecess,openRecessPlacement} from './open-hearth-recess.mjs';
@@ -317,6 +318,16 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
       const placement=createPlacementContract({...contract,orientations:[0]});
       check(contract.orientations.includes(0)&&placement.entrances.length===1&&overlay.doors.length===0&&overlay.staticPlacements.length===original.placements,'incompatible-palace-public-access-contract');
       return {placement,readTransfer,report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,sourcePath:original.sourcePath,sourceBlob:original.sourceBlob,contractSha256:hash(placement),dimensions:placement.dimensions,contacts:placement.foundations.length,turns:0,cells:overlay.staticPlacements.length,state:'source-bound-only',basis:'frozen-original-palace-public-access',requires:['prefab-receipt','two-installed-ordinary-public-access-sites','owner-review']},retainedRefusal:'requires-institution-placement-receiver'};
+    }
+    // Exact reviewed worker-free academy. Future family rows require source-version and contract pins.
+    if(!fixture && isReviewedPassiveInstitutionId(canonicalId)) {
+      const policy=requireReviewedPassiveSource(blueprint,sourceVersion);
+      check(policy.id===canonicalId&&policy.category===category&&policy.biome===biome&&policy.size===size,'reviewed-passive-institution-subject-mismatch');
+      const {prepareOriginalInstitution}=await import('./original-institution-placement.mjs');
+      const {contract,overlay}=prepareOriginalInstitution(blueprint,sourceVersion,createPlacementContract);
+      const placement=createPlacementContract({...contract,orientations:[0]});
+      check(hash(placement)===policy.contract&&placement.entrances.length===1&&overlay.doors.length===policy.doors&&overlay.staticPlacements.length===original.placements,'incompatible-reviewed-passive-institution-contract');
+      return {placement,readTransfer,report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,sourcePath:original.sourcePath,sourceBlob:original.sourceBlob,contractSha256:hash(placement),dimensions:placement.dimensions,contacts:placement.foundations.length,turns:0,cells:overlay.staticPlacements.length,state:'source-bound-only',basis:'reviewed-frozen-passive-institution',requires:['prefab-receipt','two-installed-ordinary-public-access-sites','owner-review']},retainedRefusal:'requires-institution-placement-receiver'};
     }
     // Exact Snow City clerk source; proof covers turn 2. This binds source only,
     // never authorizes placement, an incomplete City, or the clerk job.

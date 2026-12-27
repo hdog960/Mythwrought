@@ -1,0 +1,34 @@
+Γ£û command validates genuine predecessor, refuses pin/scope/duplicate and preserves reports (1004.254ms)
+Γä╣ tests 1
+Γä╣ suites 0
+Γä╣ pass 0
+Γä╣ fail 1
+Γä╣ cancelled 0
+Γä╣ skipped 0
+Γä╣ todo 0
+Γä╣ duration_ms 1094.7295
+
+Γ£û failing tests:
+
+test at tests\prestige-qualification-flow.test.mjs:12:1
+Γ£û command validates genuine predecessor, refuses pin/scope/duplicate and preserves reports (1004.254ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      advisoryOnly: true,
+  +   reason: 'missing-or-foreign-exact-original-contract',
+  -   reason: 'missing-owner-pinned-native-stage',
+      state: 'reject'
+    }
+  
+      at TestContext.<anonymous> (file:///D:/Mythwrought-Local-Workforce-DOT/prestige-alderstar-1171/stage/tests/prestige-qualification-flow.test.mjs:26:45)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { state: 'reject', advisoryOnly: true, reason: 'missing-or-foreign-exact-original-contract' },
+    expected: { state: 'reject', advisoryOnly: true, reason: 'missing-owner-pinned-native-stage' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
