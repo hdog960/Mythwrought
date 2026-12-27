@@ -1,0 +1,549 @@
+{
+  "schema": "mythwrought.finance-clerk-installed.v1",
+  "scope": {
+    "site": "civ:surface-v1:937901:1:1",
+    "seed": 937901,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "site": {
+    "id": "civ:surface-v1:937901:1:1",
+    "biome": "enchanted-forest",
+    "classification": "village",
+    "name": "Eldergrove"
+  },
+  "plot": {
+    "canonicalId": "r4:embassy:enchanted-forest:small:01",
+    "sourceVersion": "dc537881b90c757c14871eec0cf2591788c29d36d11979019a09734951077320",
+    "origin": [
+      1118,
+      8,
+      1177
+    ],
+    "turns": 0
+  },
+  "canonicalId": "r4:embassy:enchanted-forest:small:01",
+  "sourceVersion": "dc537881b90c757c14871eec0cf2591788c29d36d11979019a09734951077320",
+  "category": "embassy",
+  "pairSha256": "57da2e97d1fc05342ebf1791222f4440e462f9b45acbbd9f77511999afd29f41",
+  "nativeReportSha256": "af9bd3cdd1d1252afed63ce25736cab532afaf4c8838ce1a720503ff9c5455e9",
+  "manifestSha256": "c254f66c810655104baae55d26c7faf1349f1e7cb36c947926af6fdfccd06de5",
+  "runnerSha256": "1fe6a977b11f9e96124b3cfcbdb4693fac98a81feebb978514ed8a320ccffe83",
+  "version": "20261224-v1562702",
+  "placementContractSha256": "688e581bd5896b8232d6ae2184fae4fde14dba3bade4252f8638a43e6f65ccf0",
+  "placementSha256": "70f3a2f9aa2fb759f8fab412e5fef69eaa3316ee8b06fa166e6a70efbe91b5a0",
+  "pavingSha256": "c5c059640f2d2575d2af66c668f95be611d24fc00019ee7859cbf7f150034697",
+  "workerId": "civ:surface-v1:937901:1:1:embassy:clerk",
+  "service": {
+    "name": "Register an embassy visit",
+    "title": "Embassy records",
+    "arrival": "consular-office",
+    "destination": "embassy-records",
+    "arrivalLabel": "Consular Office",
+    "destinationLabel": "Embassy Records",
+    "instruction": "Visit the records room with the clerk, then return to the consular office to register your visit.",
+    "recordedMessage": "Embassy visit registered in the Adventure Journal",
+    "intents": {
+      "travel": [
+        "walk-to-records",
+        "return-to-office"
+      ],
+      "rest": [
+        "staff-records",
+        "staff-office"
+      ]
+    }
+  },
+  "route": [
+    [
+      1161.5,
+      9,
+      1206.5
+    ],
+    [
+      1161.5,
+      9,
+      1207.5
+    ],
+    [
+      1161.5,
+      9,
+      1208.5
+    ],
+    [
+      1161.5,
+      9,
+      1209.5
+    ],
+    [
+      1161.5,
+      9,
+      1210.5
+    ],
+    [
+      1161.5,
+      9,
+      1211.5
+    ],
+    [
+      1160.5,
+      9,
+      1211.5
+    ],
+    [
+      1159.5,
+      9,
+      1211.5
+    ],
+    [
+      1159.5,
+      9,
+      1212.5
+    ],
+    [
+      1158.5,
+      9,
+      1212.5
+    ],
+    [
+      1158.5,
+      9,
+      1213.5
+    ],
+    [
+      1158.5,
+      9,
+      1214.5
+    ],
+    [
+      1158.5,
+      9,
+      1215.5
+    ],
+    [
+      1158.5,
+      9,
+      1216.5
+    ],
+    [
+      1158.5,
+      9,
+      1217.5
+    ],
+    [
+      1158.5,
+      9,
+      1218.5
+    ],
+    [
+      1157.5,
+      9,
+      1218.5
+    ]
+  ],
+  "records": [
+    1161,
+    9,
+    1206
+  ],
+  "council": [
+    1157,
+    9,
+    1218
+  ],
+  "fixtures": [
+    {
+      "at": [
+        1141,
+        10,
+        1184
+      ],
+      "numericId": 159,
+      "orientation": 2,
+      "pack2": false
+    },
+    {
+      "at": [
+        1149,
+        10,
+        1184
+      ],
+      "numericId": 159,
+      "orientation": 2,
+      "pack2": false
+    },
+    {
+      "at": [
+        1123,
+        10,
+        1199
+      ],
+      "numericId": 159,
+      "orientation": 3,
+      "pack2": false
+    },
+    {
+      "at": [
+        1166,
+        10,
+        1204
+      ],
+      "numericId": 159,
+      "orientation": 1,
+      "pack2": false
+    },
+    {
+      "at": [
+        1145,
+        10,
+        1222
+      ],
+      "numericId": 159,
+      "orientation": 0,
+      "pack2": false
+    },
+    {
+      "at": [
+        1145,
+        9,
+        1191
+      ],
+      "numericId": 61,
+      "orientation": 0,
+      "pack2": true
+    },
+    {
+      "at": [
+        1129,
+        9,
+        1198
+      ],
+      "numericId": 61,
+      "orientation": 0,
+      "pack2": true
+    },
+    {
+      "at": [
+        1160,
+        9,
+        1205
+      ],
+      "numericId": 61,
+      "orientation": 0,
+      "pack2": true
+    },
+    {
+      "at": [
+        1146,
+        9,
+        1219
+      ],
+      "numericId": 61,
+      "orientation": 0,
+      "pack2": true
+    }
+  ],
+  "screenshots": {},
+  "elapsedMs": {
+    "mounted": 15663,
+    "warm": 29578
+  },
+  "errors": [],
+  "candidateOnly": true,
+  "admitted": false,
+  "verified": false,
+  "jobReady": false,
+  "browser": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "shellAttempts": [
+    {
+      "profileId": "mw-dnbPMP",
+      "shellRequests": 2106,
+      "state": "activated",
+      "cache": "mythwrought-m5-shell-20261227-alpha-yarrowbrook-652",
+      "verified": 2107,
+      "elapsedMs": 4285
+    }
+  ],
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:55123",
+    "profileAbsentMs": 1798415216229,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798415216651,
+        "requests": [
+          {
+            "requestId": "90E0D9D6BCA75878C38E72EFD491CB0E",
+            "method": "GET",
+            "url": "http://127.0.0.1:55123/preboot",
+            "ms": 1798415216662
+          },
+          {
+            "requestId": "FAA0DD29D514B8E0754B684B3A5F6871",
+            "method": "GET",
+            "url": "http://127.0.0.1:55123/?alpha-preview",
+            "ms": 1798415231882
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "90E0D9D6BCA75878C38E72EFD491CB0E",
+            "url": "http://127.0.0.1:55123/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798415216687
+          },
+          {
+            "requestId": "FAA0DD29D514B8E0754B684B3A5F6871",
+            "url": "http://127.0.0.1:55123/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798415231884
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:55123/preboot",
+            "ms": 1798415216689
+          },
+          {
+            "url": "http://127.0.0.1:55123/?alpha-preview",
+            "ms": 1798415231888
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:55123/preboot",
+            "ms": 1798415216655
+          },
+          {
+            "url": "http://127.0.0.1:55123/?alpha-preview",
+            "ms": 1798415231872
+          }
+        ]
+      }
+    ]
+  },
+  "renderPreset": "economy",
+  "network": [
+    {
+      "online": true,
+      "blocked": true
+    }
+  ],
+  "observedPresets": [
+    "economy"
+  ],
+  "qualification": [
+    {
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:937901:1:1",
+      "seed": 937901,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "70f3a2f9aa2fb759f8fab412e5fef69eaa3316ee8b06fa166e6a70efbe91b5a0",
+      "pavedStageSha256": "c5c059640f2d2575d2af66c668f95be611d24fc00019ee7859cbf7f150034697"
+    }
+  ],
+  "healthChecks": [
+    {
+      "phase": "boot",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 0.04970000000000073,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": 0.5,
+        "z": 0.5,
+        "feet": 9,
+        "yaw": 3.141592653589793,
+        "seed": 937901,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "B-warm-before-visual",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 0.09979999999999928,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": 0.5,
+        "z": 0.5,
+        "feet": 9,
+        "yaw": 3.141592653589793,
+        "seed": 937901,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    }
+  ],
+  "before": {
+    "receipt": {
+      "placementSha256": "70f3a2f9aa2fb759f8fab412e5fef69eaa3316ee8b06fa166e6a70efbe91b5a0",
+      "pavedStageSha256": "c5c059640f2d2575d2af66c668f95be611d24fc00019ee7859cbf7f150034697",
+      "plots": [
+        {
+          "canonicalId": "r4:embassy:enchanted-forest:small:01",
+          "sourceVersion": "dc537881b90c757c14871eec0cf2591788c29d36d11979019a09734951077320",
+          "origin": [
+            1118,
+            8,
+            1177
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          1141,
+          10,
+          1184
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1149,
+          10,
+          1184
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1123,
+          10,
+          1199
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1166,
+          10,
+          1204
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1145,
+          10,
+          1222
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1145,
+          9,
+          1191
+        ],
+        "numericId": 61,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1129,
+          9,
+          1198
+        ],
+        "numericId": 61,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1160,
+          9,
+          1205
+        ],
+        "numericId": 61,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1146,
+          9,
+          1219
+        ],
+        "numericId": 61,
+        "orientation": 0
+      }
+    ],
+    "banks": {
+      "base": "76a6eebb1407f185e32c48b980fdc3b2fe33e7c184969663f3218644b2b4d9bd",
+      "profile": "7cf3ac1571b3d0084b99d21fba55ed8a67aba1debd88a0829e938653a6826968",
+      "pack2": "ea91e0d2e9f6fae622f2f7d4d01bc05dd1bf14a29f4f1cc138671ab39e6333d4",
+      "manual14": "daf4084ff34f0c53f39e45bb8b8b2f0eafd185ab33354ef9f727b7b424f640b9",
+      "pack5": "0f8abcc89d9490b6b565b6c39d9246af96a921c933091297022f61876d8d912c",
+      "pack3": "d36c71f2c8c8c4eac14c2d64a2296eedf47bae1a122744b9f828b140c57be250"
+    }
+  },
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    '70,74',\n    '70,75',\n    '70,76',\n+   '71,73',\n    '71,74',\n    '71,75',\n    '71,76'\n  ]\n\n    at captureEmbassy (file:///D:/MW-PIXEL-NEXT-1294/stage/tests/helpers/civ-embassy-strict-exterior.mjs:4:3289)\n    at async file:///D:/MW-PIXEL-NEXT-1294/stage/tests/civ-forest-embassy-strict-qualification-DOT.mjs:521:24",
+  "diagnostic": {
+    "profile": {
+      "kind": "mythwrought-generation-profile",
+      "version": 1,
+      "generator": "mythwrought-world-ascension-v120",
+      "seed": 937901
+    },
+    "online": true,
+    "sample": {
+      "clerk": {
+        "id": "civ:surface-v1:937901:1:1:embassy:clerk",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-records",
+        "restored": false
+      },
+      "visit": null
+    },
+    "pose": {
+      "x": 1112.5,
+      "z": 1214.5,
+      "feet": 10.001535642,
+      "yaw": 1.9423812074371174,
+      "seed": 937901,
+      "creative": false,
+      "onGround": true
+    },
+    "settlement": {
+      "enabled": true,
+      "pack5Ready": true,
+      "saveLease": true,
+      "surveying": false,
+      "deferred": null,
+      "surveyStarts": 0
+    },
+    "status": "Move, look, mine and place · ☰ for help"
+  }
+}

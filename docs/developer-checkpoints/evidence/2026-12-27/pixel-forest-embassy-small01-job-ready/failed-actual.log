@@ -1,0 +1,41 @@
+Prestige preboot profile D:\MW-P1294-P\mw-dnbPMP\p
+r4:embassy:enchanted-forest:small:01 mounted 15663 ms
+offline check { online: true, blocked: true }
+world open civ:surface-v1:937901:1:1 economy
+r4:embassy:enchanted-forest:small:01 warm 29578 ms
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    '70,74',
+    '70,75',
+    '70,76',
++   '71,73',
+    '71,74',
+    '71,75',
+    '71,76'
+  ]
+
+    at captureEmbassy (file:///D:/MW-PIXEL-NEXT-1294/stage/tests/helpers/civ-embassy-strict-exterior.mjs:4:3289)
+    at async file:///D:/MW-PIXEL-NEXT-1294/stage/tests/civ-forest-embassy-strict-qualification-DOT.mjs:521:24 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    '70,74', '70,75',
+    '70,76', '71,73',
+    '71,74', '71,75',
+    '71,76'
+  ],
+  expected: [ '70,74', '70,75', '70,76', '71,74', '71,75', '71,76' ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.15.0
+{"ready":true,"exitCode":1,"runnerSha256":"1fe6a977b11f9e96124b3cfcbdb4693fac98a81feebb978514ed8a320ccffe83","manifestSha256":"c254f66c810655104baae55d26c7faf1349f1e7cb36c947926af6fdfccd06de5"}
+(node:24156) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
