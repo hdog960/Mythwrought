@@ -1,0 +1,146 @@
+{
+  "schema": "mythwrought.lane07-worker-free-one-site.v1",
+  "base": "70ad9e007c64708fcba796ce081d623c9cd8d0a4",
+  "alphaManifestSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+  "key": "cragfork",
+  "building": "Cragfork Bent-Axis Beacon House",
+  "canonicalId": "r1:lighthouse:mountain:medium:001",
+  "sourceVersion": "c892f96fb9a267b60ed592f06da2153a1e49292cbe1ccbfd8533425928d90e81",
+  "placementContractSha256": "93a27bb9430994c7b1e73981955b27282f51dd7ffdbdf9bb8423e184697a4058",
+  "sourcePath": "src/building-pool/roadmap-1b/m2j-regional-source.mjs",
+  "sourceBlob": "2310e6cb50143b59f17b3a917d1f16d5e8eb8011",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "verifiedFunctional": true,
+  "workerFree": true,
+  "ordinarySitesVerified": 1,
+  "admitted": false,
+  "cataloged": false,
+  "scope": {
+    "site": "civ:surface-v1:167826651:8:18",
+    "seed": 167826651,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "settlement": "Slatefield",
+  "plot": {
+    "canonicalId": "r1:lighthouse:mountain:medium:001",
+    "sourceVersion": "c892f96fb9a267b60ed592f06da2153a1e49292cbe1ccbfd8533425928d90e81",
+    "origin": [
+      6504,
+      8,
+      14118
+    ],
+    "turns": 0
+  },
+  "lotMs": 23069,
+  "access": {
+    "role": "passive-public-access",
+    "worker": false,
+    "signal": false,
+    "upperAccess": false,
+    "program": "tall rocky cap shaft and three asymmetrical lateral wings with actual separate west and eastern courtyard cutbacks",
+    "sourceFlags": {
+      "worldInteractionsEnabled": false,
+      "signalLightEnabled": false,
+      "upperTowerAccess": false
+    },
+    "walkableLevels": [
+      1
+    ],
+    "walkableCells": 513,
+    "portalCount": 4,
+    "rooms": [
+      "stone-base-beacon-lobby",
+      "east-keeper-cross-gallery",
+      "far-right-gorge-archive",
+      "west-supply-sidehall"
+    ],
+    "fixtures": [
+      {
+        "at": [
+          7,
+          1,
+          8
+        ],
+        "asset": "live:wood",
+        "purpose": "quarry-trail-signal-record",
+        "workingMechanics": false
+      },
+      {
+        "at": [
+          20,
+          1,
+          15
+        ],
+        "asset": "live:wood",
+        "purpose": "mineral-navigation-chart",
+        "workingMechanics": false
+      },
+      {
+        "at": [
+          28,
+          1,
+          17
+        ],
+        "asset": "live:wood",
+        "purpose": "mountain-route-pedestal",
+        "workingMechanics": false
+      },
+      {
+        "at": [
+          28,
+          1,
+          29
+        ],
+        "asset": "live:wood",
+        "purpose": "unlit-harbor-lookup",
+        "workingMechanics": false
+      },
+      {
+        "at": [
+          6,
+          1,
+          23
+        ],
+        "asset": "live:wood",
+        "purpose": "dry-supply-counter",
+        "workingMechanics": false
+      },
+      {
+        "at": [
+          19,
+          1,
+          16
+        ],
+        "asset": "pack1:006",
+        "purpose": "mountain-stone-shape-candidate",
+        "workingMechanics": null
+      }
+    ]
+  },
+  "nativePairSha256": "03da3bafa32c4beaef07fbe21bed573238fb4bbe94380b3515b136b2f56396d9",
+  "nativeReportSha256": "f4eeb3eebfbacf2d6cc18a6c4eca0e9eba4bf6d3ff21033569ded031163f7242",
+  "sourceReportSha256": "2f7383ffee4491d20cfee8dbc2e612edf4c6013d612037f70ed9b73ee184ab9f",
+  "reportSha256": "9602cbe540d53943e7f6cbcf2ff37eb96e1d187173e9668fc2f4da85b150c899",
+  "manifestSha256": "a78f0700fff91eea29902f0c78e0e13eb512ab5f0633c5969b6eb0f91ebce384",
+  "courseSha256": "43a7985dc0b34ac5a1da18bb1a56fd47efb56e69c1fb9261f2d73542f55186d6",
+  "runnerSha256": "67fbbd3f1512971d81eb27ead0e777646c5fa7ebf12ac90be35e7e3f7b3f0a3d",
+  "exteriorHelperSha256": "f111c23cbfa8f11a90343e7da4b277c7977fa7512d97d44191aec936e199ed2e",
+  "coldAuditSha256": "66180bc6a5e647cba87ee81be5d08537e8d0f37e6699c52cfeaf07ba1efd50d5",
+  "overlaySha256": "7b815b0ab290a4a45787895d0cad9f0f78e9a84690bf336eaf08cbdd3565f69c",
+  "occupancySha256": "91aa82da9facb0b36ce4e6040003d6a3ce4fae6a851c73dd41ea6207391a72d7",
+  "cells": 3297,
+  "images": {
+    "front": "278eddb5aa5a2ae6b69d88b3caa8374fc04fb26f3869229804117c3e913da69e",
+    "room-1": "d5afaaa8aa6027076c9973d349a10b8f163a384bc21d3455cf0824555107b4c9",
+    "room-2": "f32640be51b43d14c622bef8594d3653fef52d83ead26c2c3ad2013154bab88d",
+    "room-3": "6e8f16e5bb066bf33af8e79ba594072639a343c9a113cf9a8d12c18e1ef96252",
+    "room-4": "d9e7dcba9c3a89fe494517bc6fb3c9c8d42a41e7021dc793b6d16fe4a485c8f5",
+    "settings-save": "8f081b972ed11b879233075ae499cce6ac21167d70466f42cc052344c1dcaaff",
+    "cold-interior": "7555ca05f3f45b286bb80dde843d21d9dfbcb2d944698f01ee433c357bf2b792",
+    "cold-entry": "b1840773afc6c86eb2b2a77c11cdc09d87baf5b66c17e3b17fb6d55f0c1d45a6"
+  },
+  "settingsSave": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "privateStage": "trial"
+}

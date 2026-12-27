@@ -1,0 +1,132 @@
+{
+  "ok": true,
+  "metrics": {
+    "poses": 2,
+    "columns": 1795,
+    "bearingRequests": 176524,
+    "supported": 2,
+    "scored": 4,
+    "checks": 1,
+    "waterColumns": 2112,
+    "refusals": {},
+    "forestTreeSurvey": {
+      "nativeProofs": 12,
+      "proofReuses": 7
+    },
+    "detour": {
+      "natural": 1,
+      "scored": 2,
+      "checks": 0
+    },
+    "coarseParcelRefusals": 7043,
+    "coarseParcelSurvivors": 2366,
+    "sampledColumns": 1126,
+    "sampleSurvivors": 784,
+    "sparseRankedPoses": 2366,
+    "sparseUnvisitedPoses": 0,
+    "supportSamples": [
+      {
+        "x": 6504,
+        "z": 14118,
+        "min": 5,
+        "max": 11,
+        "front": 9,
+        "landing": 9,
+        "lowest": 8,
+        "highest": 9
+      },
+      {
+        "x": 6503,
+        "z": 14118,
+        "min": 5,
+        "max": 11,
+        "front": 9,
+        "landing": 9,
+        "lowest": 8,
+        "highest": 9
+      }
+    ],
+    "rankMs": 1683,
+    "caveRepairColumns": 0,
+    "brushHintColumns": 0,
+    "rankTranches": 1,
+    "receiverMs": 3463
+  },
+  "planSha256": "eb73284c60d7c39b688fb9a276a746ac4a7adfd2ae844b2df73d44626f8239e0",
+  "source": {
+    "canonicalId": "r1:lighthouse:mountain:medium:001",
+    "sourceVersion": "c892f96fb9a267b60ed592f06da2153a1e49292cbe1ccbfd8533425928d90e81",
+    "placementContractSha256": "93a27bb9430994c7b1e73981955b27282f51dd7ffdbdf9bb8423e184697a4058",
+    "turns": 0
+  },
+  "site": {
+    "id": "civ:surface-v1:167826651:8:18",
+    "classification": "village",
+    "biome": "mountain",
+    "center": [
+      6524,
+      5,
+      14128
+    ],
+    "radius": 16,
+    "minY": 3,
+    "maxY": 10,
+    "bearingSamples": 24,
+    "surfaceMaterials": [
+      1,
+      400
+    ],
+    "waterSamples": 0
+  },
+  "siteSha256": "59c6ba8d2603d19ab77c9b29d7ded4033399bdf069b62495e7ed62cd7217bec1",
+  "scope": {
+    "site": "civ:surface-v1:167826651:8:18",
+    "seed": 167826651,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "requestSha256": "1cb5e46ff1c699898b4073a7619453db88e01d67f5a9f268669b0da2cd6db94f",
+  "pairSha256": "03da3bafa32c4beaef07fbe21bed573238fb4bbe94380b3515b136b2f56396d9",
+  "beforeSha256": "2ec20cccf6c3f549d9547f5db2c0fdad001456de357892b34929962f7fce8265",
+  "parent": "docs/developer-checkpoints/evidence/2026-12-20/keystone-catalog/site-1/request.json",
+  "parentSha256": "8b8a38a851dd9d762846af465b6d8d82a7d8e8a85cf396a388b1e43867091709",
+  "sourceUnchanged": true,
+  "saveUnchanged": true,
+  "attempts": [],
+  "elapsedMs": 23069,
+  "plot": {
+    "canonicalId": "r1:lighthouse:mountain:medium:001",
+    "sourceVersion": "c892f96fb9a267b60ed592f06da2153a1e49292cbe1ccbfd8533425928d90e81",
+    "origin": [
+      6504,
+      8,
+      14118
+    ],
+    "turns": 0
+  },
+  "road": [
+    {
+      "at": [
+        6511,
+        10,
+        14114
+      ],
+      "prior": 400,
+      "state": {
+        "id": 71,
+        "rotation": 0
+      }
+    }
+  ],
+  "placementSha256": "bcbfc577627117523b5c793e8844c7be60047b72fad8f6b3b1ae07e318995a29",
+  "pavingSha256": "0892b18fc4c3f45da13d7992b37b630349341720a46c761e8d0832af9d122e87",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "authority": "detached-only",
+  "admitted": false,
+  "installed": false,
+  "totalMs": 24043,
+  "cpu": {
+    "user": 25848918,
+    "system": 422877
+  }
+}
