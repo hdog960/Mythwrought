@@ -1,0 +1,88 @@
+{
+  "candidateOnly": true,
+  "admitted": false,
+  "sharedCustodyVerified": true,
+  "decisions": [
+    {
+      "id": "r3a:carpenter:snow:medium:1",
+      "qualified": true,
+      "common": true,
+      "ledgerOK": true,
+      "identity": true,
+      "trade": true,
+      "warm": true,
+      "cold": true,
+      "admitted": false
+    },
+    {
+      "id": "r3a:mining-workshop:snow:small:1",
+      "qualified": true,
+      "common": true,
+      "ledgerOK": true,
+      "identity": true,
+      "trade": true,
+      "warm": true,
+      "cold": true,
+      "admitted": false
+    }
+  ],
+  "perRole": [
+    {
+      "plot": {
+        "canonicalId": "r3a:carpenter:snow:medium:1",
+        "sourceVersion": "33bc4359298eb3b754cab29005e9d97659310d77813e5e9043907f32342fddc5",
+        "origin": [
+          -5800,
+          7,
+          -2717
+        ],
+        "turns": 0
+      },
+      "savedActorId": "civ:surface-v1:180:-8:-4:r3a-carpenter-snow-medium-1:carpenter",
+      "savedPlacement": "3fcc6ae5097f7008568e17720e983408dee60b89cfd0ed61abf590613192d7e3",
+      "savedWorkdayPinVerified": true,
+      "coldVisualVerified": true,
+      "warmVisualVerified": true,
+      "exactStockVerified": true,
+      "sourceExteriorVerified": true,
+      "visualOwners": 10
+    },
+    {
+      "plot": {
+        "canonicalId": "r3a:mining-workshop:snow:small:1",
+        "sourceVersion": "03577bee556320685e32b81b5b43c14f1c3d6461fe2e38f977218d117ef7f272",
+        "origin": [
+          -5743,
+          12,
+          -2702
+        ],
+        "turns": 0
+      },
+      "savedActorId": "civ:surface-v1:180:-8:-4:r3a-mining-workshop-snow-small-1:mining-workshop",
+      "savedPlacement": "3fcc6ae5097f7008568e17720e983408dee60b89cfd0ed61abf590613192d7e3",
+      "savedWorkdayPinVerified": true,
+      "coldVisualVerified": true,
+      "warmVisualVerified": true,
+      "exactStockVerified": true,
+      "sourceExteriorVerified": true,
+      "visualOwners": 8
+    }
+  ],
+  "wallSeconds": 185.7797016,
+  "installedSeconds": 30.686618,
+  "roleSeconds": [
+    {
+      "id": "r3a:carpenter:snow:medium:1",
+      "warmSeconds": 65.7449418,
+      "warmCompletionSeconds": 96.4334995,
+      "finalCompletionSeconds": 183.5119414
+    },
+    {
+      "id": "r3a:mining-workshop:snow:small:1",
+      "warmSeconds": 50.91387519999999,
+      "warmCompletionSeconds": 147.34870569999998,
+      "finalCompletionSeconds": 185.4547883
+    }
+  ],
+  "rootDirectImageReviewRequired": true
+}
