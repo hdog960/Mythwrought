@@ -2,41 +2,31 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 631,
+  "priorProductionVersions": 632,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r2:magic-shop:enchanted-forest:small:02",
-      "sourceVersion": "843a3a43be1716a9011267f187ca8204d7fbfab62297fb95be30a04b9f56c990",
-      "biome": "enchanted-forest",
+      "canonicalId": "r4:castle-palace:temperate:large:01",
+      "sourceVersion": "4061adf3a058be3df17d05aa44d3c111bfd8ab6b52e2b72ae02f8c24e3b35eb5",
+      "biome": "temperate",
       "source": {
-        "path": "src/building-pool/builder-a/session25-commerce.mjs",
-        "blob": "2c959d0044e48c49cdfb56794026ed13db2b18fa"
+        "path": "src/building-pool/roadmap-4a/m1-blueprints.mjs",
+        "blob": "14ecb6fcfbe5cfeea97976670d14afb93bc6fe45"
       },
-      "role": "shopkeeper",
-      "placementContractSha256": "b9718ba887a82b7e3c8c7aebfb8af88599b15339d7258dc1836a23f02f9d4e3e",
-      "prefabDependenciesSha256": "dd321c22e65782bb54a3d1d7a98472805a16a3bca4fc3a0074f27063b17b1fea",
+      "role": "passive-public-access",
+      "placementContractSha256": "b9cee090cc355e9d7f8f94cf64d6141d1be5a6514c526cc727e3923246eb3570",
+      "prefabDependenciesSha256": "a689fd4af4a5ecd99fe07ee56d3df2937e1cb8d9992f24abcb2ce4878ed863d8",
       "classes": [
-        "village"
+        "town"
       ],
-      "native": "sha256:3d7a4066b71031b26b6b334de13ad32eb425612d58e030299bb0181c26e65740#r2:magic-shop:enchanted-forest:small:02",
-      "originalVisual": "sha256:3d7a4066b71031b26b6b334de13ad32eb425612d58e030299bb0181c26e65740#r2:magic-shop:enchanted-forest:small:02",
-      "functional": "sha256:874b8b3460b9906eae35f2075f6c4b514888e63cf67af461f70bc642512c45ce#r2:magic-shop:enchanted-forest:small:02",
-      "placementReceipt": "sha256:64928c95ca2a649335facbc5757a9f10a64048a49e5f3741aa64852c03c6b6c3#r2:magic-shop:enchanted-forest:small:02",
-      "prefabQualificationReceiptSha256": "7c9d766bdedde4e6f19156a643491190646b1a532daca61344c0a99538107ac5",
+      "native": "sha256:1ed80af9487bccf05dcc9b0d1d53dc3f5dd2bd067ba5b6c3b426da87a8e85c75#r4:castle-palace:temperate:large:01",
+      "originalVisual": "sha256:1ed80af9487bccf05dcc9b0d1d53dc3f5dd2bd067ba5b6c3b426da87a8e85c75#r4:castle-palace:temperate:large:01",
+      "functional": "sha256:311968f6c7bb7dd54f3ca89907e05a3a98641772bffb1d58d5cb218614f66192#r4:castle-palace:temperate:large:01",
+      "placementReceipt": "sha256:3bb12b9af387c1d574de0bf6589ec512440c4b4db820571b439b5707929672cf#r4:castle-palace:temperate:large:01",
+      "prefabQualificationReceiptSha256": "fc5171510198fedf3ab4d4cd0c9b72c1f7bde30e45c9f98878410999dad96c11",
       "siteQualificationReceiptsSha256": [
-        "64928c95ca2a649335facbc5757a9f10a64048a49e5f3741aa64852c03c6b6c3",
-        "14b474e8c4f539d875aeba41dfdfd7f57aee1b3e2a1ba2f2238fd011dc22b01f"
-      ],
-      "staffedJobEvidenceSha256": [
-        "874b8b3460b9906eae35f2075f6c4b514888e63cf67af461f70bc642512c45ce",
-        "ee4c9ca4b3756f40949ac8539acf960d2d224e6899ce82ddda68fbdf689ebcd8",
-        "14f3ad17d4949c0c8a2d162bca4f2d9608c146d6d634bd34f8e4c5dbd2d4b155",
-        "66c9c0216686590c705c92eadee071d7e0a3fa2fae7586faad08dabf32cee896",
-        "1a68bf76d9ab9f7e7ef8387c34c273b662258411ccd504e757952016a128e03c",
-        "f38f1fb04e1631947797be7b21cf7898384842928eb19d5bf4e002dc4ddeba8c",
-        "8e5d109e27565668826192fa1fed3a077add0c8e67c52b7e953223043ea92f21",
-        "8192ebf30d0ab5cccde9e7ac3e9707b2834f9463c3a39295081a79787848af75"
+        "3bb12b9af387c1d574de0bf6589ec512440c4b4db820571b439b5707929672cf",
+        "91b9cab2e6fdb93bf8c661b33fc438aac9cffda8a2e39e06845f8c5d849c5053"
       ]
     }
   ]

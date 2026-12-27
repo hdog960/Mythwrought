@@ -1,0 +1,1209 @@
+{
+  "schema": "mythwrought.palace-public-access.large-union.v1",
+  "scope": {
+    "site": "civ:surface-v1:167826651:1:-2",
+    "seed": 167826651,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r4:castle-palace:temperate:large:01",
+    "sourceVersion": "4061adf3a058be3df17d05aa44d3c111bfd8ab6b52e2b72ae02f8c24e3b35eb5",
+    "origin": [
+      989,
+      9,
+      -1181
+    ],
+    "turns": 0
+  },
+  "record": {
+    "slot": "roadmap-4a/castle-palace/temperate/large/1",
+    "canonicalId": "r4:castle-palace:temperate:large:01",
+    "sourcePath": "src/building-pool/roadmap-4a/m1-blueprints.mjs",
+    "sourceRef": "e24d43ac3f5b48eb04dc390dcbd22bbe5696f5d3",
+    "sourceBlob": "14ecb6fcfbe5cfeea97976670d14afb93bc6fe45",
+    "sourceExport": "buildM1",
+    "sourceSelection": "args",
+    "sourceArguments": [
+      "castle-palace",
+      "temperate",
+      "large"
+    ],
+    "title": null,
+    "dimensions": [
+      41,
+      24,
+      37
+    ],
+    "placements": 9288,
+    "navigation": 2753,
+    "rooms": 4,
+    "version": "4061adf3a058be3df17d05aa44d3c111bfd8ab6b52e2b72ae02f8c24e3b35eb5"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "site": {
+    "id": "civ:surface-v1:167826651:1:-2",
+    "classification": "town",
+    "biome": "temperate",
+    "center": [
+      1065,
+      8,
+      -1171
+    ],
+    "radius": 30,
+    "minY": 3,
+    "maxY": 10,
+    "bearingSamples": 21,
+    "surfaceMaterials": [
+      1
+    ],
+    "waterSamples": 0
+  },
+  "role": {
+    "kind": "passive-public-access",
+    "worker": false,
+    "priceCoins": null,
+    "rooms": [
+      "receiving-hall",
+      "great-chamber",
+      "east-wing",
+      "upper-ambassadorial-gallery-1"
+    ],
+    "fixtures": [
+      {
+        "at": [
+          16,
+          1,
+          4
+        ],
+        "role": "fixture",
+        "asset": "pack2:015",
+        "facing": "north"
+      },
+      {
+        "at": [
+          24,
+          1,
+          4
+        ],
+        "role": "fixture",
+        "asset": "pack2:015",
+        "facing": "north"
+      }
+    ],
+    "gate": [
+      1009,
+      10,
+      -1176
+    ]
+  },
+  "pairSha256": "72e885daefd0a7a95d26f716d470af9629e24636623bf2f229ca9506fbcc331c",
+  "nativeReportSha256": "27870ebb3a0332f90b5f43c5c358cd9b91d1c7202fc6656fe555ab6d3a8f65b0",
+  "manifestSha256": "ff0cbf579b6e5c406465d95f905c83be6b1b176784442d7bb346528cda68cabe",
+  "runnerSha256": "048e017e39ad10dac75093fe0ce1a2a0edc82b08ff549d077d1f91024cc9302d",
+  "contractSha256": "b9cee090cc355e9d7f8f94cf64d6141d1be5a6514c526cc727e3923246eb3570",
+  "expected": [
+    "16295225337e37fbd8bc33215aa9c47f8026f9ae4dea71c46e7a72d8b20af37c",
+    "94cc376d469385c3ca8385a6c4fbc0b93318fa4d6cdae350244bdb553c9c2807"
+  ],
+  "beforeSha256": "2ec20cccf6c3f549d9547f5db2c0fdad001456de357892b34929962f7fce8265",
+  "expectedBanks": {
+    "base": "380750ff17431926d73e519d7fa92bf84475eb2e43c99473e86d3b25d6e4b3aa",
+    "profile": "0ea9f92ef256038645acc8099f30bf01102dc2b3b9a9cfd891ec0cd478f5e22a",
+    "pack2": "dc280aa54b50eb0b7a38de4e51079988b2f083758c07940f558f6feacdf78310",
+    "manual14": "7f63665edd9cd7c039edbe2c8386971fe537a02a51b85e12342f29889da57ea5",
+    "pack5": "2172d3cf879c17ef3dd6d724c4577fec0a7866111ac1da45b5bdc1f2ecca2e8a",
+    "pack3": "c15adb3c280d5504118200bbad0f1105d2442e9ed68de27406432503006e995e"
+  },
+  "browserDependency": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "bindingPin": "e6d175f6ce9b8ae4be49a2632dc208dc6a3756568b9ea7130c092ebd31acd766",
+  "ownerCheck": {
+    "verified": true,
+    "head": "acfccd42d5743f91a2f67f5dacdd28131501e5ec",
+    "queueRevision": 1234,
+    "queueSha256": "96de5f2bb83402a97c89ad10e42029127d6a1c3eacdbe4e28b2a855c073db8cc",
+    "claimsSha256": "0940c2357a127685e81b8c837a0f07a07cef7349621277a0a54e3af861dea8d9",
+    "ownerArchiveSha256": "8b98a7ebae122683a87375868b759717ba238282997c93efe9587422df4624f3",
+    "rootReservationSha256": "5fc44b9dcae7d1365cc1b27b2051c943aa9fc9297e2003c8794e6af84ab106a5",
+    "self": {
+      "owner": "r4:castle-palace:temperate:large:01",
+      "seed": 167826651,
+      "region": [
+        1,
+        -2
+      ],
+      "stage": "reserved",
+      "version": "4061adf3a058be3df17d05aa44d3c111bfd8ab6b52e2b72ae02f8c24e3b35eb5",
+      "origin": [
+        989,
+        9,
+        -1181
+      ],
+      "turns": 0,
+      "dimensions": [
+        41,
+        24,
+        37
+      ],
+      "road": [
+        [
+          1009,
+          9,
+          -1187
+        ],
+        [
+          1009,
+          9,
+          -1188
+        ],
+        [
+          1009,
+          9,
+          -1189
+        ],
+        [
+          1009,
+          9,
+          -1190
+        ],
+        [
+          1009,
+          9,
+          -1191
+        ],
+        [
+          1009,
+          10,
+          -1186
+        ],
+        [
+          1009,
+          9,
+          -1185
+        ],
+        [
+          1009,
+          9,
+          -1184
+        ],
+        [
+          1009,
+          9,
+          -1183
+        ],
+        [
+          1009,
+          9,
+          -1182
+        ],
+        [
+          1009,
+          10,
+          -1181
+        ],
+        [
+          1009,
+          10,
+          -1180
+        ]
+      ]
+    },
+    "geometry": {
+      "owner": "r4:castle-palace:temperate:large:01",
+      "version": "4061adf3a058be3df17d05aa44d3c111bfd8ab6b52e2b72ae02f8c24e3b35eb5",
+      "seed": 167826651,
+      "site": "civ:surface-v1:167826651:1:-2",
+      "origin": [
+        989,
+        9,
+        -1181
+      ],
+      "turns": 0,
+      "dimensions": [
+        41,
+        24,
+        37
+      ],
+      "road": [
+        [
+          1009,
+          9,
+          -1187
+        ],
+        [
+          1009,
+          9,
+          -1188
+        ],
+        [
+          1009,
+          9,
+          -1189
+        ],
+        [
+          1009,
+          9,
+          -1190
+        ],
+        [
+          1009,
+          9,
+          -1191
+        ],
+        [
+          1009,
+          10,
+          -1186
+        ],
+        [
+          1009,
+          9,
+          -1185
+        ],
+        [
+          1009,
+          9,
+          -1184
+        ],
+        [
+          1009,
+          9,
+          -1183
+        ],
+        [
+          1009,
+          9,
+          -1182
+        ],
+        [
+          1009,
+          10,
+          -1181
+        ],
+        [
+          1009,
+          10,
+          -1180
+        ]
+      ],
+      "placementSha256": "16295225337e37fbd8bc33215aa9c47f8026f9ae4dea71c46e7a72d8b20af37c",
+      "pavingSha256": "94cc376d469385c3ca8385a6c4fbc0b93318fa4d6cdae350244bdb553c9c2807"
+    },
+    "review": {
+      "queueRevision": 1234,
+      "snapshotSha256": "0940c2357a127685e81b8c837a0f07a07cef7349621277a0a54e3af861dea8d9",
+      "archiveSha256": "8b98a7ebae122683a87375868b759717ba238282997c93efe9587422df4624f3",
+      "geometrySha256": "f3e1420f6bfcc85c1ec87e3e0c464181c38b416c7b63b73e6e6322609414bf29",
+      "state": "owner-overlap",
+      "advanced": false,
+      "conflicts": [
+        {
+          "owner": "r4:castle-palace:temperate:large:01",
+          "version": "4061adf3a058be3df17d05aa44d3c111bfd8ab6b52e2b72ae02f8c24e3b35eb5",
+          "origin": [
+            989,
+            9,
+            -1181
+          ],
+          "turns": 0,
+          "reason": "plot-road",
+          "at": [
+            1009,
+            10,
+            -1181
+          ]
+        },
+        {
+          "owner": "r4:castle-palace:temperate:large:01",
+          "version": "4061adf3a058be3df17d05aa44d3c111bfd8ab6b52e2b72ae02f8c24e3b35eb5",
+          "origin": [
+            989,
+            9,
+            -1181
+          ],
+          "turns": 0,
+          "reason": "plot-plot"
+        }
+      ],
+      "unresolved": [],
+      "existing": [],
+      "hints": [
+        "r4:civic-hall:temperate:large:02"
+      ],
+      "grantsPlacementAuthority": false
+    },
+    "foreign": {
+      "queueRevision": 1234,
+      "snapshotSha256": "91d3c88ff47c0e602a17a5f18e75ccab0831fd54e637a4c1a940d47d0d038d38",
+      "archiveSha256": "9a48b5c3beb14cd362b68af713c826ec392c821492e411652834c9d05b5c940e",
+      "geometrySha256": "f3e1420f6bfcc85c1ec87e3e0c464181c38b416c7b63b73e6e6322609414bf29",
+      "state": "pending-root-reservation",
+      "advanced": false,
+      "conflicts": [],
+      "unresolved": [],
+      "existing": [],
+      "hints": [
+        "r4:civic-hall:temperate:large:02"
+      ],
+      "grantsPlacementAuthority": false
+    },
+    "exactAdmittedHintProofSha256": "c1fa0fc7d5dc581c5e5019692b8498267273b710b302e7803f53cb032392e6c7",
+    "pairSha256": "72e885daefd0a7a95d26f716d470af9629e24636623bf2f229ca9506fbcc331c",
+    "nativeSha256": "27870ebb3a0332f90b5f43c5c358cd9b91d1c7202fc6656fe555ab6d3a8f65b0",
+    "sourceVersion": "4061adf3a058be3df17d05aa44d3c111bfd8ab6b52e2b72ae02f8c24e3b35eb5",
+    "oldHistoricalAExcluded": true
+  },
+  "cameraPlan": {
+    "schema": "mythwrought.foreground-clear-exterior-plan.v1",
+    "candidateOnly": true,
+    "geometryMutation": false,
+    "installed": false,
+    "verified": false,
+    "plot": {
+      "canonicalId": "r4:castle-palace:temperate:large:01",
+      "sourceVersion": "4061adf3a058be3df17d05aa44d3c111bfd8ab6b52e2b72ae02f8c24e3b35eb5",
+      "origin": [
+        989,
+        9,
+        -1181
+      ],
+      "turns": 0
+    },
+    "manifestSha256": "ff0cbf579b6e5c406465d95f905c83be6b1b176784442d7bb346528cda68cabe",
+    "pairSha256": "72e885daefd0a7a95d26f716d470af9629e24636623bf2f229ca9506fbcc331c",
+    "nativeSha256": "27870ebb3a0332f90b5f43c5c358cd9b91d1c7202fc6656fe555ab6d3a8f65b0",
+    "rowsSha256": "27c1c2e4aea731b80d5ef162d57168aa3d30e675d3c47401d2b23488d4602a68",
+    "viewport": {
+      "width": 243,
+      "height": 178
+    },
+    "aspect": 1.3651685393258426,
+    "owners": [
+      "61,-72",
+      "61,-73",
+      "61,-74",
+      "62,-72",
+      "62,-73",
+      "62,-74",
+      "63,-72",
+      "63,-73",
+      "63,-74",
+      "64,-72",
+      "64,-73",
+      "64,-74",
+      "sky:61,-72,0",
+      "sky:61,-73,0",
+      "sky:61,-74,0",
+      "sky:62,-72,0",
+      "sky:62,-73,0",
+      "sky:62,-74,0",
+      "sky:63,-72,0",
+      "sky:63,-73,0",
+      "sky:63,-74,0",
+      "sky:64,-72,0",
+      "sky:64,-73,0",
+      "sky:64,-74,0"
+    ],
+    "uncovered": [],
+    "views": [
+      {
+        "label": "foreground-clear@1004,5,-1127/0.41",
+        "seat": [
+          1004,
+          5,
+          -1127
+        ],
+        "target": [
+          1009.5,
+          18.84,
+          -1163.5
+        ],
+        "angle": 6.140385641107323,
+        "gap": 20,
+        "visible": [
+          "61,-72",
+          "61,-73",
+          "61,-74",
+          "62,-72",
+          "62,-73",
+          "62,-74",
+          "63,-72",
+          "63,-73",
+          "63,-74",
+          "64,-72",
+          "64,-73",
+          "64,-74",
+          "sky:61,-72,0",
+          "sky:61,-73,0",
+          "sky:61,-74,0",
+          "sky:62,-72,0",
+          "sky:62,-73,0",
+          "sky:62,-74,0",
+          "sky:63,-72,0",
+          "sky:63,-73,0",
+          "sky:63,-74,0",
+          "sky:64,-72,0",
+          "sky:64,-73,0",
+          "sky:64,-74,0"
+        ],
+        "ineligible": [
+          "61,-74",
+          "62,-74",
+          "63,-74",
+          "64,-74",
+          "sky:61,-74,0",
+          "sky:62,-74,0",
+          "sky:63,-74,0",
+          "sky:64,-74,0"
+        ],
+        "countable": [
+          "61,-72",
+          "61,-73",
+          "62,-72",
+          "62,-73",
+          "63,-72",
+          "63,-73",
+          "64,-72",
+          "64,-73",
+          "sky:61,-72,0",
+          "sky:61,-73,0",
+          "sky:62,-72,0",
+          "sky:62,-73,0",
+          "sky:63,-72,0",
+          "sky:63,-73,0",
+          "sky:64,-72,0",
+          "sky:64,-73,0"
+        ],
+        "foreground": {
+          "face": "south",
+          "rays": [
+            {
+              "f": 0.15,
+              "h": 0.18,
+              "point": [
+                996.55,
+                13.32,
+                -1146.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.43,
+              "point": [
+                996.55,
+                19.32,
+                -1146.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.7,
+              "point": [
+                996.55,
+                25.799999999999997,
+                -1146.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.9,
+              "point": [
+                996.55,
+                30.6,
+                -1146.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.18,
+              "point": [
+                1003.95,
+                13.32,
+                -1146.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.43,
+              "point": [
+                1003.95,
+                19.32,
+                -1146.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.7,
+              "point": [
+                1003.95,
+                25.799999999999997,
+                -1146.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.9,
+              "point": [
+                1003.95,
+                30.6,
+                -1146.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.18,
+              "point": [
+                1011.35,
+                13.32,
+                -1146.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.43,
+              "point": [
+                1011.35,
+                19.32,
+                -1146.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.7,
+              "point": [
+                1011.35,
+                25.799999999999997,
+                -1146.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.9,
+              "point": [
+                1011.35,
+                30.6,
+                -1146.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.18,
+              "point": [
+                1018.75,
+                13.32,
+                -1146.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.43,
+              "point": [
+                1018.75,
+                19.32,
+                -1146.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.7,
+              "point": [
+                1018.75,
+                25.799999999999997,
+                -1146.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.9,
+              "point": [
+                1018.75,
+                30.6,
+                -1146.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.18,
+              "point": [
+                1024.3,
+                13.32,
+                -1146.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.43,
+              "point": [
+                1024.3,
+                19.32,
+                -1146.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.7,
+              "point": [
+                1024.3,
+                25.799999999999997,
+                -1146.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.9,
+              "point": [
+                1024.3,
+                30.6,
+                -1146.3
+              ],
+              "blocker": null
+            }
+          ],
+          "clear": 20,
+          "blocked": 0,
+          "total": 20
+        },
+        "sight": {
+          "hits": 45,
+          "blocked": 0,
+          "misses": 0,
+          "bins": 45,
+          "ratio": 1,
+          "occupancy": 0.4753261577949769,
+          "bounds": [
+            -0.8313680115285528,
+            0.8154908579749963,
+            -0.37158134727766634,
+            0.7829223363033451
+          ],
+          "behind": 0
+        },
+        "compositionEnvelope": {
+          "bounds": [
+            -0.8862180682316709,
+            0.8624582307809977,
+            -0.38585741146493513,
+            0.822590332616144
+          ],
+          "behind": 0,
+          "corners": 74304
+        }
+      },
+      {
+        "label": "foreground-clear@1000,8,-1196/0.41",
+        "seat": [
+          1000,
+          8,
+          -1196
+        ],
+        "target": [
+          1009.5,
+          18.84,
+          -1163.5
+        ],
+        "angle": 3.4271919857343196,
+        "gap": 15,
+        "visible": [
+          "61,-72",
+          "61,-73",
+          "61,-74",
+          "62,-72",
+          "62,-73",
+          "62,-74",
+          "63,-72",
+          "63,-73",
+          "63,-74",
+          "64,-72",
+          "64,-73",
+          "64,-74",
+          "sky:61,-72,0",
+          "sky:61,-73,0",
+          "sky:61,-74,0",
+          "sky:62,-72,0",
+          "sky:62,-73,0",
+          "sky:62,-74,0",
+          "sky:63,-72,0",
+          "sky:63,-73,0",
+          "sky:63,-74,0",
+          "sky:64,-72,0",
+          "sky:64,-73,0",
+          "sky:64,-74,0"
+        ],
+        "ineligible": [
+          "61,-72",
+          "62,-72",
+          "63,-72",
+          "64,-72",
+          "sky:61,-72,0",
+          "sky:62,-72,0",
+          "sky:63,-72,0",
+          "sky:64,-72,0"
+        ],
+        "countable": [
+          "61,-73",
+          "61,-74",
+          "62,-73",
+          "62,-74",
+          "63,-73",
+          "63,-74",
+          "64,-73",
+          "64,-74",
+          "sky:61,-73,0",
+          "sky:61,-74,0",
+          "sky:62,-73,0",
+          "sky:62,-74,0",
+          "sky:63,-73,0",
+          "sky:63,-74,0",
+          "sky:64,-73,0",
+          "sky:64,-74,0"
+        ],
+        "foreground": {
+          "face": "north",
+          "rays": [
+            {
+              "f": 0.15,
+              "h": 0.18,
+              "point": [
+                996.55,
+                13.32,
+                -1180.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.43,
+              "point": [
+                996.55,
+                19.32,
+                -1180.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.7,
+              "point": [
+                996.55,
+                25.799999999999997,
+                -1180.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.9,
+              "point": [
+                996.55,
+                30.6,
+                -1180.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.18,
+              "point": [
+                1003.95,
+                13.32,
+                -1180.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.43,
+              "point": [
+                1003.95,
+                19.32,
+                -1180.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.7,
+              "point": [
+                1003.95,
+                25.799999999999997,
+                -1180.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.9,
+              "point": [
+                1003.95,
+                30.6,
+                -1180.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.18,
+              "point": [
+                1011.35,
+                13.32,
+                -1180.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.43,
+              "point": [
+                1011.35,
+                19.32,
+                -1180.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.7,
+              "point": [
+                1011.35,
+                25.799999999999997,
+                -1180.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.9,
+              "point": [
+                1011.35,
+                30.6,
+                -1180.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.18,
+              "point": [
+                1018.75,
+                13.32,
+                -1180.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.43,
+              "point": [
+                1018.75,
+                19.32,
+                -1180.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.7,
+              "point": [
+                1018.75,
+                25.799999999999997,
+                -1180.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.9,
+              "point": [
+                1018.75,
+                30.6,
+                -1180.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.18,
+              "point": [
+                1024.3,
+                13.32,
+                -1180.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.43,
+              "point": [
+                1024.3,
+                19.32,
+                -1180.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.7,
+              "point": [
+                1024.3,
+                25.799999999999997,
+                -1180.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.9,
+              "point": [
+                1024.3,
+                30.6,
+                -1180.7
+              ],
+              "blocker": null
+            }
+          ],
+          "clear": 20,
+          "blocked": 0,
+          "total": 20
+        },
+        "sight": {
+          "hits": 42,
+          "blocked": 1,
+          "misses": 0,
+          "bins": 43,
+          "ratio": 0.9767441860465116,
+          "occupancy": 0.5083602967590268,
+          "bounds": [
+            -0.7813793747342148,
+            0.8772348200892502,
+            -0.38960900649628677,
+            0.8363790462904779
+          ],
+          "behind": 0
+        },
+        "compositionEnvelope": {
+          "bounds": [
+            -0.8211204334997965,
+            0.9411599492925451,
+            -0.43671934041047816,
+            0.8846966716281355
+          ],
+          "behind": 0,
+          "corners": 74304
+        }
+      }
+    ],
+    "candidateCount": 233,
+    "ready": true,
+    "reason": "static-foreground-and-owner-union-pass"
+  },
+  "fullRoute": [
+    [
+      1009.5,
+      9.93017578125,
+      -1190.5
+    ],
+    [
+      1009.5,
+      9.93017578125,
+      -1189.5
+    ],
+    [
+      1009.5,
+      9.93017578125,
+      -1188.5
+    ],
+    [
+      1009.5,
+      9.93017578125,
+      -1187.5
+    ],
+    [
+      1009.5,
+      9.93017578125,
+      -1186.5
+    ],
+    [
+      1009.5,
+      10,
+      -1185.5
+    ],
+    [
+      1009.6,
+      10,
+      -1185.5
+    ],
+    [
+      1009.6,
+      9,
+      -1184.5
+    ],
+    [
+      1009.6,
+      9,
+      -1183.5
+    ],
+    [
+      1009.6,
+      9,
+      -1182.5
+    ],
+    [
+      1009.6,
+      9,
+      -1181.5
+    ],
+    [
+      1009.6,
+      10,
+      -1180.5
+    ],
+    [
+      1009.5,
+      10,
+      -1179.5
+    ],
+    [
+      1009.5,
+      10,
+      -1178.5
+    ],
+    [
+      1009.5,
+      10,
+      -1177.5
+    ],
+    [
+      1009.5,
+      10,
+      -1176.5
+    ],
+    [
+      1009.5,
+      10,
+      -1175.5
+    ],
+    [
+      1009.5,
+      10,
+      -1174.5
+    ],
+    [
+      1009.5,
+      10,
+      -1173.5
+    ]
+  ],
+  "errors": [],
+  "elapsed": {
+    "installed": 13438
+  },
+  "admitted": false,
+  "verified": false,
+  "browserCustody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:52876",
+    "profileAbsentMs": 1798369933026,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798369933471,
+        "requests": [
+          {
+            "requestId": "E85117FD73E67A689C402E5105624440",
+            "method": "GET",
+            "url": "http://127.0.0.1:52876/preboot",
+            "ms": 1798369933480
+          },
+          {
+            "requestId": "C19163D50DCF53B49A6A886BF89C6B19",
+            "method": "GET",
+            "url": "http://127.0.0.1:52876/?alpha-preview",
+            "ms": 1798369946465
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "E85117FD73E67A689C402E5105624440",
+            "url": "http://127.0.0.1:52876/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798369933492
+          },
+          {
+            "requestId": "C19163D50DCF53B49A6A886BF89C6B19",
+            "url": "http://127.0.0.1:52876/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798369946468
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:52876/preboot",
+            "ms": 1798369933494
+          },
+          {
+            "url": "http://127.0.0.1:52876/?alpha-preview",
+            "ms": 1798369946471
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:52876/preboot",
+            "ms": 1798369933473
+          },
+          {
+            "url": "http://127.0.0.1:52876/?alpha-preview",
+            "ms": 1798369946458
+          }
+        ]
+      }
+    ]
+  },
+  "worker": {
+    "release": "20261227-alpha-mossglyph-curio-632",
+    "count": 2085
+  },
+  "renderPreset": "economy",
+  "warmBoot": {
+    "offline": true,
+    "fromServiceWorker": true,
+    "documentSha256": "2f43db9ddbbd67603781546bd7b07162ed9d45265322a518092f3dedeca105b5"
+  },
+  "error": "TimeoutError: page.waitForFunction: Timeout 15000ms exceeded.",
+  "diagnostic": {
+    "x": 0.5,
+    "z": 0.5,
+    "feet": 8,
+    "yaw": 3.141592653589793,
+    "seed": 167826651,
+    "creative": false,
+    "onGround": true
+  }
+}
