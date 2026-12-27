@@ -36,6 +36,8 @@ const prestigeSite = scope => scope.placementAuthority === 'prestige' && scope.s
   hasDigests(scope, ['prestigePlanSha256', 'prestigeBeforeSha256']);
 
 function sitePlacement(scope) {
+  const cohortKeys=['cohortOwnerPairSha256','cohortNativeSha256','cohortReportSha256'];
+  if(cohortKeys.some(key=>Object.hasOwn(scope,key))&&(!hasDigests(scope,cohortKeys)||scope.placementAuthority!=='ordinary'||scope.servicePath!=='ordinary'||scope.classification!=='village'))return false;
   if (scope.placementAuthority === 'prestige' && !prestigeSite(scope)) return false;
   if (scope.placementAuthority !== 'prestige' && (scope.prestigePlanSha256 !== undefined || scope.prestigeBeforeSha256 !== undefined))
     return false;
@@ -52,6 +54,10 @@ function requirements(receipt) {
       return { required: prefabChecks, optional: [] };
     case 'site':
       if (!buildingSubject(receipt.subject) || !generatedSite(receipt.scope) || !sitePlacement(receipt.scope)) break;
+      if(receipt.scope.cohortOwnerPairSha256!==undefined){
+        if(!['carpenter','mining-workshop'].includes(receipt.subject.role))break;
+        return { required: [...physicalChecks,...installedChecks], optional: [] };
+      }
       if(receipt.scope.placementAuthority==='source-bound-native' &&
         (!barracksSubject(receipt.subject)||receipt.scope.classification!=='village'||receipt.scope.biome!=='temperate'||
           receipt.scope.turns!==0||receipt.scope.servicePath!=='ordinary'))break;

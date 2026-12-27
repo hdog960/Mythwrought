@@ -1,0 +1,83 @@
+{
+  "schema": "mythwrought.material-workshop-one-site.v1",
+  "id": "r3a:carpenter:snow:medium:1",
+  "version": "33bc4359298eb3b754cab29005e9d97659310d77813e5e9043907f32342fddc5",
+  "role": "carpenter",
+  "workerId": "civ:surface-v1:17666723:2:-4:r3a-carpenter-snow-medium-1:carpenter",
+  "source": {
+    "path": "src/building-pool/roadmap-3a/m1-coverage-workshops.mjs",
+    "blob": "d9213bf8ade9c135d8fe74f98d2f029cddf96713"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "placementContractSha256": "a6b2cf4d19e6468ab7a4cce3e41017d6ac09d08d0d12f490dc7f6a677ed85887",
+  "scope": {
+    "site": "civ:surface-v1:17666723:2:-4",
+    "seed": 17666723,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    1987,
+    8,
+    -2830
+  ],
+  "settlement": "Iceacre",
+  "fixtures": [
+    {
+      "at": [
+        6,
+        2,
+        6
+      ],
+      "asset": "pack1:007",
+      "orientation": 0,
+      "numericId": 15,
+      "variant": "lower",
+      "point": [
+        1993,
+        10,
+        -2824
+      ]
+    },
+    {
+      "at": [
+        19,
+        2,
+        24
+      ],
+      "asset": "pack1:007",
+      "orientation": 0,
+      "numericId": 15,
+      "variant": "lower",
+      "point": [
+        2006,
+        10,
+        -2806
+      ]
+    }
+  ],
+  "deliveries": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:carpenter:snow:medium:1",
+      "itemId": "artifice:material:splitwood-slat",
+      "cycle": 1,
+      "quantity": 1,
+      "recipeId": "artifice:recipe:splitwood-slat",
+      "consumed": [
+        {
+          "itemId": "artifice:material:dry-twig",
+          "quantity": 2
+        }
+      ]
+    }
+  ],
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "reportSha256": "57bd7a545e3e881b26d2747001d48d70a7af59ba6dacdca87e46cbe15b9a6627",
+  "nativeSha256": "ca9d3aa37f3fbe0b433af6bd2623889c80f9188483aadcabad7d87334e6da3ad",
+  "nativePairSha256": "9fef996c6fea1648b54da774c103e9b9040e6c5b0168225067461c63bdbe6268",
+  "manifestSha256": "53cd2ab5bba01b366c78db26fc0e617db25b0053b9317e82025e42fb5c2db4df"
+}

@@ -1,0 +1,450 @@
+{
+  "schema": "mythwrought.material-workshop-cohort-wide-visual-only.v1",
+  "scope": {
+    "site": "civ:surface-v1:180:-8:-4",
+    "seed": 180,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "expected": [
+    "3fcc6ae5097f7008568e17720e983408dee60b89cfd0ed61abf590613192d7e3",
+    "e5975d8f393fbf46f301de44e1e6a79dd2d408a1440630dd2d4f91c58fd86f82"
+  ],
+  "manifestSha256": "1dda6a476949fb7e90afe90e25c2ad347a42333225262b3a827889fbbdf49424",
+  "nativeSha256": "23f8e300ed955c207a402fb4d43c7e8feb8a0ae44cf235874b8c1b59e4a8991c",
+  "pairSha256": "9102255209a604c8269e51384f65ce724919e1bfd656c3324b3423620b1487e7",
+  "browser": {
+    "version": "1.64.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "313d23ce667d93962d3a1ab4be80908cefe840e4d9e48f1cd5863b91f65e8e39",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "candidateOnly": true,
+  "admitted": false,
+  "cohortVerified": false,
+  "steps": [
+    {
+      "message": "Actual exact shared Carpenter B wide exterior; original role/trade/Save not replayed",
+      "seconds": 48.9
+    }
+  ],
+  "errors": [],
+  "roles": [
+    {
+      "canonicalId": "r3a:carpenter:snow:medium:1",
+      "sourceVersion": "33bc4359298eb3b754cab29005e9d97659310d77813e5e9043907f32342fddc5",
+      "occupation": "carpenter",
+      "plot": {
+        "canonicalId": "r3a:carpenter:snow:medium:1",
+        "sourceVersion": "33bc4359298eb3b754cab29005e9d97659310d77813e5e9043907f32342fddc5",
+        "origin": [
+          -5800,
+          7,
+          -2717
+        ],
+        "turns": 0
+      },
+      "supply": {
+        "canonicalId": "r3a:carpenter:snow:medium:1",
+        "itemId": "artifice:material:splitwood-slat",
+        "crafting": {
+          "schemaVersion": 1,
+          "id": "artifice:recipe:splitwood-slat",
+          "stationRef": "artifice:candidate-station:handcraft",
+          "ingredients": [
+            {
+              "itemId": "artifice:material:dry-twig",
+              "quantity": 2
+            }
+          ],
+          "outputs": [
+            {
+              "itemId": "artifice:material:splitwood-slat",
+              "quantity": 1
+            }
+          ],
+          "durationTicks": 9,
+          "requirements": {
+            "status": "pending-owner-mapping"
+          },
+          "unlock": {
+            "kind": "candidate-starter"
+          },
+          "authority": "isolated-candidate"
+        },
+        "capacity": 8,
+        "foundingLots": 8
+      },
+      "workerId": "civ:surface-v1:180:-8:-4:r3a-carpenter-snow-medium-1:carpenter",
+      "trades": [],
+      "sourcePairSha256": "463770bf2be3ac5d32e1cc213bfd8a44f7d4d66114e8825f092b7995574d375a",
+      "sourceNativeSha256": "0df2057ee8492afe127d459b43dca33a425948752f9acbf1dda056a0a328482b",
+      "visualPlan": {
+        "aspect": 1.2986577181208054,
+        "coverageMode": "complete-union",
+        "owners": [
+          "-361,-169",
+          "-361,-170",
+          "-362,-168",
+          "-362,-169",
+          "-362,-170",
+          "-363,-168",
+          "-363,-169",
+          "-363,-170",
+          "sky:-362,-169,0",
+          "sky:-362,-170,0"
+        ],
+        "uncovered": [],
+        "views": [
+          {
+            "label": "complementary@-5769,6,-2684",
+            "seat": [
+              -5769,
+              6,
+              -2684
+            ],
+            "target": [
+              -5786,
+              14,
+              -2701.5
+            ],
+            "countable": [
+              "-361,-169",
+              "-361,-170",
+              "-362,-168",
+              "-362,-169",
+              "-362,-170",
+              "-363,-168",
+              "-363,-169",
+              "-363,-170",
+              "sky:-362,-169,0",
+              "sky:-362,-170,0"
+            ],
+            "visible": [
+              "-361,-169",
+              "-361,-170",
+              "-362,-168",
+              "-362,-169",
+              "-362,-170",
+              "-363,-168",
+              "-363,-169",
+              "-363,-170",
+              "sky:-362,-169,0",
+              "sky:-362,-170,0"
+            ],
+            "ineligible": [],
+            "sight": {
+              "hits": 46,
+              "blocked": 2,
+              "misses": 0,
+              "bins": 48,
+              "ratio": 0.9583333333333334,
+              "occupancy": 0.5551336978337629,
+              "bounds": [
+                -0.9278446424605882,
+                0.833468165899394,
+                -0.36448886730465807,
+                1.0657099359627569
+              ],
+              "behind": 0
+            },
+            "gap": 4,
+            "angle": 3
+          },
+          {
+            "label": "complementary@-5810,7,-2689",
+            "seat": [
+              -5810,
+              7,
+              -2689
+            ],
+            "target": [
+              -5786,
+              14,
+              -2701.5
+            ],
+            "countable": [
+              "-362,-168",
+              "-362,-169",
+              "-362,-170",
+              "-363,-168",
+              "-363,-169",
+              "-363,-170",
+              "sky:-362,-169,0",
+              "sky:-362,-170,0"
+            ],
+            "visible": [
+              "-361,-169",
+              "-361,-170",
+              "-362,-168",
+              "-362,-169",
+              "-362,-170",
+              "-363,-168",
+              "-363,-169",
+              "-363,-170",
+              "sky:-362,-169,0",
+              "sky:-362,-170,0"
+            ],
+            "ineligible": [
+              "-361,-169",
+              "-361,-170"
+            ],
+            "sight": {
+              "hits": 51,
+              "blocked": 0,
+              "misses": 0,
+              "bins": 51,
+              "ratio": 1,
+              "occupancy": 0.6781001067774086,
+              "bounds": [
+                -0.9624634999764133,
+                0.9417894977027573,
+                -0.47950533096246023,
+                1.056503821086487
+              ],
+              "behind": 0
+            },
+            "gap": 6,
+            "angle": 10
+          }
+        ],
+        "complementaryShellFraming": [
+          {
+            "label": "complementary@-5769,6,-2684",
+            "sight": {
+              "hits": 46,
+              "blocked": 2,
+              "misses": 0,
+              "bins": 48,
+              "ratio": 0.9583333333333334,
+              "occupancy": 0.5551336978337629,
+              "bounds": [
+                -0.9278446424605882,
+                0.833468165899394,
+                -0.36448886730465807,
+                1.0657099359627569
+              ],
+              "behind": 0
+            }
+          },
+          {
+            "label": "complementary@-5810,7,-2689",
+            "sight": {
+              "hits": 51,
+              "blocked": 0,
+              "misses": 0,
+              "bins": 51,
+              "ratio": 1,
+              "occupancy": 0.6781001067774086,
+              "bounds": [
+                -0.9624634999764133,
+                0.9417894977027573,
+                -0.47950533096246023,
+                1.056503821086487
+              ],
+              "behind": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "canonicalId": "r3a:mining-workshop:snow:small:1",
+      "sourceVersion": "03577bee556320685e32b81b5b43c14f1c3d6461fe2e38f977218d117ef7f272",
+      "occupation": "mining-workshop",
+      "plot": {
+        "canonicalId": "r3a:mining-workshop:snow:small:1",
+        "sourceVersion": "03577bee556320685e32b81b5b43c14f1c3d6461fe2e38f977218d117ef7f272",
+        "origin": [
+          -5743,
+          12,
+          -2702
+        ],
+        "turns": 0
+      },
+      "supply": {
+        "canonicalId": "r3a:mining-workshop:snow:small:1",
+        "itemId": "artifice:material:flint-flake",
+        "crafting": {
+          "schemaVersion": 1,
+          "id": "artifice:recipe:flint-flake",
+          "stationRef": "artifice:candidate-station:handcraft",
+          "ingredients": [
+            {
+              "itemId": "artifice:material:flint-shard",
+              "quantity": 1
+            }
+          ],
+          "outputs": [
+            {
+              "itemId": "artifice:material:flint-flake",
+              "quantity": 2
+            }
+          ],
+          "durationTicks": 8,
+          "requirements": {
+            "status": "pending-owner-mapping"
+          },
+          "unlock": {
+            "kind": "candidate-starter"
+          },
+          "authority": "isolated-candidate"
+        },
+        "capacity": 8,
+        "foundingLots": 4
+      },
+      "workerId": "civ:surface-v1:180:-8:-4:r3a-mining-workshop-snow-small-1:mining-workshop",
+      "trades": [],
+      "sourcePairSha256": "fc648054f15f772e212adff9f6497bd9475b2543f18a4e2c94c35220fe8d2db1",
+      "sourceNativeSha256": "4a610c6b0655ef6af7bae887c4332d811668eeeddbd4d32188624fccb3c69ec4",
+      "visualPlan": null
+    }
+  ],
+  "preparationMs": 24590.7477,
+  "shellAttempts": [
+    {
+      "profileId": "mw-KYQwkc",
+      "shellRequests": 2032,
+      "state": "activated",
+      "cache": "mythwrought-m5-shell-20261227-private-snow-material-cohort-1111",
+      "verified": 2033,
+      "elapsedMs": 5130
+    }
+  ],
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:65271",
+    "profileAbsentMs": 1798332821102,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798332821591,
+        "requests": [
+          {
+            "requestId": "BA572BCA948C8678C9D6364306900741",
+            "method": "GET",
+            "url": "http://127.0.0.1:65271/preboot",
+            "ms": 1798332821601
+          },
+          {
+            "requestId": "B33BAE45A46786D791250E3B888ACCDF",
+            "method": "GET",
+            "url": "http://127.0.0.1:65271/?alpha-preview",
+            "ms": 1798332844291
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "BA572BCA948C8678C9D6364306900741",
+            "url": "http://127.0.0.1:65271/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798332821616
+          },
+          {
+            "requestId": "B33BAE45A46786D791250E3B888ACCDF",
+            "url": "http://127.0.0.1:65271/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798332844293
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:65271/preboot",
+            "ms": 1798332821634
+          },
+          {
+            "url": "http://127.0.0.1:65271/?alpha-preview",
+            "ms": 1798332844300
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:65271/preboot",
+            "ms": 1798332821594
+          },
+          {
+            "url": "http://127.0.0.1:65271/?alpha-preview",
+            "ms": 1798332844280
+          }
+        ]
+      }
+    ]
+  },
+  "prestigeQualification": [
+    {
+      "phase": "warm",
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:180:-8:-4",
+      "seed": 180,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "3fcc6ae5097f7008568e17720e983408dee60b89cfd0ed61abf590613192d7e3",
+      "pavedStageSha256": "e5975d8f393fbf46f301de44e1e6a79dd2d408a1440630dd2d4f91c58fd86f82"
+    }
+  ],
+  "warmOwners": {
+    "receipt": {
+      "placementSha256": "3fcc6ae5097f7008568e17720e983408dee60b89cfd0ed61abf590613192d7e3",
+      "pavedStageSha256": "e5975d8f393fbf46f301de44e1e6a79dd2d408a1440630dd2d4f91c58fd86f82",
+      "plots": [
+        {
+          "canonicalId": "r3a:carpenter:snow:medium:1",
+          "sourceVersion": "33bc4359298eb3b754cab29005e9d97659310d77813e5e9043907f32342fddc5",
+          "origin": [
+            -5800,
+            7,
+            -2717
+          ],
+          "turns": 0
+        },
+        {
+          "canonicalId": "r3a:mining-workshop:snow:small:1",
+          "sourceVersion": "03577bee556320685e32b81b5b43c14f1c3d6461fe2e38f977218d117ef7f272",
+          "origin": [
+            -5743,
+            12,
+            -2702
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "banks": {
+      "base": "ccf9d5d67fe4e49939a84482e9a3fbe27d0eefc38907d9bcc717539f205aeec6",
+      "profile": "6545c76ac58dbc7c36e27c09f32183e93c0c34422e6c06530e73e6e1cfe084ce",
+      "pack2": "8d3a2b1a1cf4981f539b432ac7e9e34badda07375180d152be9b2f1dfb3c953a",
+      "manual14": "cc6a72c633b0fa1fcf3dd54f98cab1703cfc805113829c6cd2ab5c01b68e3846",
+      "pack5": "a796daeaec05f9ea14cd654ebca92642127c925fbfa430a44a0d00d2035de010",
+      "pack3": "2e84bf35ae663ac27eb6965dbddea77f1ce800cac5bab678c6088dcb66c24ab2",
+      "constructionFence": "73086be93a56004995148bdf0799809b332f31f37f644dd39b4628fc173f4f96"
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71
+    ]
+  },
+  "installedSeconds": 40.444097199999995,
+  "visualOnly": true,
+  "workdayReplayed": false,
+  "saveInvoked": false,
+  "tradeInvoked": false,
+  "parentSharedReportSha256": "3995028ea14d17f7bd22786db498ee4ecd426e8e3ab77d2d57218df3c819915e",
+  "sourceVisualReportSha256": "c1b1859c03aa682005741bd3f9e7e7aa2de82f690b27a1cc3efa1998fb1fc763",
+  "selectedPlot": {
+    "canonicalId": "r3a:carpenter:snow:medium:1",
+    "sourceVersion": "33bc4359298eb3b754cab29005e9d97659310d77813e5e9043907f32342fddc5",
+    "origin": [
+      -5800,
+      7,
+      -2717
+    ],
+    "turns": 0
+  },
+  "wallSeconds": 48.8680765
+}

@@ -7,7 +7,7 @@ import {closeSync,openSync,readFileSync,readSync} from 'node:fs';
 import {availableParallelism} from 'node:os';
 import {Worker,isMainThread,parentPort,workerData} from 'node:worker_threads';
 import {posix} from 'node:path';
-import {positiveOwnerClaim} from './prestige-owner-claims.mjs';
+import {positiveOwnerClaim,readCohortOwnerMembers} from './prestige-owner-claims.mjs';
 import {gunzipSync} from 'node:zlib';
 import {pins} from '../../assets/civilization/ordinary-desert-production/catalog-pins.mjs';
 import {openVillagePlacementStage,consecutiveVillageRoadStages} from '../../src/civilization/placement-stage.mjs';
@@ -74,8 +74,9 @@ function admittedSites(files,entries,stats){
       const parts=scope.site?.split(':')??[], region=parts.slice(-2).map(Number);
       if(!point(region,2)||!Number.isSafeInteger(scope.seed)||scope.site!==siteOf(scope.seed,region))continue;
       const key=scope.placementSha256+scope.pavingSha256;
-      byStage.set(key,{owner,version,dimensions:placement.dimensions,region,scope,
-        roadPin:receipt.evidence?.road?.artifactSha256,gameplayPin:receipt.evidence?.gameplay?.artifactSha256,kind:'admitted'});
+      const prior=byStage.get(key)??[],proof={owner,version,dimensions:placement.dimensions,region,scope,
+        roadPin:receipt.evidence?.road?.artifactSha256,gameplayPin:receipt.evidence?.gameplay?.artifactSha256,kind:'admitted'};
+      byStage.set(key,[...prior.filter(x=>identity(x.owner,x.version,x.scope.site,x.scope.origin)!==identity(owner,version,scope.site,scope.origin)),proof]);
     }
   }
   return byStage;
@@ -137,6 +138,18 @@ function roadCourse(row,scope,proof,route,filesByHash,filesByPath){
 }
 
 // Workers return only validated candidates, never decoded saves or owner decisions.
+export function selectCohortOwnerRows(pair,bytes,file,proofs){
+ const pairSha256=sha(bytes),members=readCohortOwnerMembers(pair),selected=[];
+ assert(new Set(proofs.map(p=>identity(p.owner,p.version,p.scope.site,p.scope.origin))).size===proofs.length,'Duplicate cohort owner proof');
+ for(const member of members){
+  const proof=proofs.find(p=>p.owner===member.owner&&p.version===member.version&&p.scope.site===member.site&&same(p.scope.origin,member.origin)&&p.scope.turns===member.turns);
+  if(!proof||proof.roadPin!==pairSha256||!same(proof.dimensions,member.dimensions)||proof.scope.placementSha256!==member.placementSha256||proof.scope.pavingSha256!==member.pavingSha256)continue;
+  const {owner,version,seed,origin,dimensions,turns,road,placementSha256,pavingSha256}=member,scope=proof.scope;
+  selected.push({row:{owner,version,seed,region:proof.region,origin,dimensions,turns,road,placementSha256,pavingSha256,pairSha256,pairPath:file.path,kind:proof.kind},scope,proof,route:road});
+ }
+ return selected;
+}
+
 function inspectOwnerBatch({files,admitted,active,filesByPath}){
   const results=[],header=Buffer.alloc(1024);
   for(const file of files){
@@ -153,7 +166,22 @@ function inspectOwnerBatch({files,admitted,active,filesByPath}){
     if(typeof placement!=='string'||typeof paving!=='string')continue;
     const placementSha256=sha(placement),pavingSha256=sha(paving);
     const key=placementSha256+pavingSha256;
-    let proof=admitted.get(key),scope=proof?.scope;
+    const reviewed=admitted.get(key)??[];
+    if(pair.cohort!==undefined){
+      // A committed typed owner review pins a specific member and the exact
+      // shared wrapper. Never assign all cohort members from one proof.
+      try{const pairSha256=sha(bytes);if(artifact&&pairSha256!==file.name)continue;
+        const members=readCohortOwnerMembers(pair),activeProofs=[];
+        for(const m of members){if(reviewed.some(p=>p.owner===m.owner&&p.version===m.version&&p.scope.site===m.site&&same(p.scope.origin,m.origin)))continue;
+          const p=active.get(identity(m.owner,m.version,m.site,m.origin));if(!p||!filesByPath.has(p.source))continue;
+          const job=parse(committed(filesByPath.get(p.source)));if(job?.schema!=='mythwrought.dot-verified-job-ready.v1'||job.verifiedFunctional!==true||job.admitted!==false||job.id!==m.owner||job.version!==m.version||job.scope?.site!==m.site||job.scope.seed!==m.seed||!same(job.origin??job.scope.origin,m.origin)||job.nativePairSha256!==pairSha256)continue;
+          activeProofs.push({...p,scope:{site:m.site,seed:m.seed,generator:pair.scope.generator,origin:m.origin,turns:m.turns,placementSha256:m.placementSha256,pavingSha256:m.pavingSha256},roadPin:pairSha256});
+        }
+        results.push(...selectCohortOwnerRows(pair,bytes,file,[...reviewed,...activeProofs]));
+      }catch{ /* Invalid cohort cannot create any owner row. */ }
+      continue;
+    }
+    let proof=reviewed.length===1?reviewed[0]:undefined,scope=proof?.scope;
     if(!proof){
       if(!active.size)continue;
       // Cheap index hint only. The stock decoder below must authenticate it.
@@ -231,7 +259,7 @@ export async function collectOwnerPairs(snapshot){
   const stats={approvals:entries.size,reviews:0,reviewSites:0,activeClaims:active.size,
     admitted:0,active:0,retainedCourses:0};
   const admitted=admittedSites(files,entries,stats);
-  stats.reviewSites=admitted.size;
+  stats.reviewSites=[...admitted.values()].reduce((n,rows)=>n+rows.length,0);
   const filesByHash=new Map(files.filter(f=>hex(f.name)).map(f=>[f.name,f]));
   const filesByPath=new Map(files.map(f=>[f.path,f]));
   const rows=new Map(),courses=new Set();

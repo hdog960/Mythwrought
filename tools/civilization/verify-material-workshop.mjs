@@ -19,7 +19,12 @@ const sha = data => createHash('sha256').update(Buffer.isBuffer(data) || typeof 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 
 export function verifyMaterialWorkshop(dir) {
-  const read = name => readFileSync(join(dir, name)), open = name => JSON.parse(read(name));
+  return verifyMaterialWorkshopPinned(name=>readFileSync(join(dir,name)),readFileSync(join(root,'nonblock-stage-assets.json')),name=>readFileSync(join(root,name)));
+}
+// Owner-reviewed historical proof may provide exact archived bytes, never an unpinned current manifest substitute.
+export function verifyMaterialWorkshopPinned(read,baseManifestBytes,readSourceFile){
+  assert(typeof read==='function'&&typeof readSourceFile==='function');
+  const open=name=>JSON.parse(read(name));
   const receipt = open('job-ready-receipt.json');
   assert.ok(verifyCompanionPins(receipt, read));
   const r = open('report.json'), witness = open('witness.json'), manifest = open('private-manifest.json');
@@ -43,12 +48,12 @@ export function verifyMaterialWorkshop(dir) {
   assert.deepEqual([r.scope, witness.scope, r.plot, witness.plot, r.role, r.expected, r.nativeSha256, r.pairSha256,
     r.manifestSha256, r.runnerSha256], [scope, scope, plot, plot, occupation, pins, nativeSha256, pairSha256,
     sha(read('private-manifest.json')), sha(read('actual-runner.mjs'))]);
-  const base = JSON.parse(readFileSync(join(root, 'nonblock-stage-assets.json')));
+  const base = JSON.parse(baseManifestBytes);
   // Only the private geometry/catalog overlay and the generated shell files may differ.
   for (const [name, digest] of Object.entries(base.assets)) {
     if (!name.startsWith('./src/') && name !== './assets/civilization/alpha-1515-scope.mjs') continue;
     assert.equal(manifest.assets[name], digest, name);
-    assert.equal(sha(readFileSync(join(root, name))), digest, name);
+    assert.equal(sha(readSourceFile(name,digest)), digest, name);
   }
   const service = './assets/civilization/ordinary-desert-production/services/' + sourceVersion + '.json.gz';
   assert.equal(manifest.assets[service], sha(read('service.json.gz')));
@@ -169,3 +174,4 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   assert(process.argv.length > 2, 'Pass one or more workshop evidence directories');
   for (const dir of process.argv.slice(2)) console.log(JSON.stringify(verifyMaterialWorkshop(dir)));
 }
+

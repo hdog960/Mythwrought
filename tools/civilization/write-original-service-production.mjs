@@ -306,6 +306,15 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
     assert(!Object.hasOwn(entry,'staffedJobEvidenceSha256'),'Caller cannot supply verified role evidence');
     const row = { ...entry, ...result.writerEvidence, prefabQualificationReceiptSha256: result.prefabReceiptSha256,
       siteQualificationReceiptsSha256: result.siteReceiptSha256, ...(result.reviewedCrossBuildSha256&&{reviewedCrossBuildSha256:result.reviewedCrossBuildSha256}) };
+    const materialCohortSites=sites.filter(site=>site.scope.cohortOwnerPairSha256!==undefined);
+    if(materialCohortSites.length){
+      const {verifyReviewedMaterialCohort}=await import('./reviewed-material-cohort.mjs');
+      assert(!result.alphaSingleSitePolicySha256&&sites.length===2);
+      const pins=await verifyReviewedMaterialCohort({entry,sites,proofs:review.materialCohortProofs,readArtifact:review.readMaterialCohortArtifact});
+      const {verifyReviewedMaterialHistoricalPartners}=await import('./reviewed-material-historical-partner.mjs');
+      const historical=await verifyReviewedMaterialHistoricalPartners({entry,sites,proofs:review.materialHistoricalPartnerProofs,readArtifact:review.readMaterialCohortArtifact});
+      recordRole(row,[...new Set([...pins,...historical])]);
+    }
     if(entry.role==='lighthouse-signal'){
       assert(/^r1:lighthouse:[a-z-]+:(small|medium|large):\d+$/.test(entry.canonicalId));
       assert.equal(result.siteReceiptSha256.length,2);
@@ -634,4 +643,5 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
   timings.liveCatalogReadbackAndExportMs=elapsed(exportStarted);
   return withReport(written);
 }
+
 

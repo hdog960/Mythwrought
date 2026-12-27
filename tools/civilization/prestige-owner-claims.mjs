@@ -37,6 +37,7 @@ function validate(row,allowMissingTurn=false) {
 // Decode the actual scope and single staged plot. Do not accept a request's
 // proposed location or a diagnostic rendering as a replacement for either stage.
 export function nativeOwnerGeometry(pair,contract,roadCourse) {
+  if(pair?.cohort!==undefined){const members=readCohortOwnerMembers(pair),row=members.find(r=>r.owner===contract.canonicalId&&r.version===contract.sourceVersion);assert(row&&hash(contract)===row.contractSha256,'Foreign or changed cohort member contract');assert(roadCourse===undefined,'Cohort retains its own authenticated source road');const {contractSha256,...geometry}=row;return geometry;}
   const {placement,paving}=pair, scope=villagePlacementStageScope(placement);
   if(pair.scope)assert.deepEqual(pair.scope,scope,'Changed native scope');
   assert(scope?.generator==='mythwrought-world-ascension-v120' &&
@@ -58,6 +59,33 @@ export function nativeOwnerGeometry(pair,contract,roadCourse) {
   }
   validate(row);
   return row;
+}
+
+/** Verify source-specific geometry inside a real shared stage. The member's exact
+ * standalone native pair and report define its own road. The shared receipt
+ * authenticates the combined bytes, never a synthetic singleton Save. */
+export function readCohortOwnerMembers(pair){
+ const {placement,paving,cohort}=pair,scope=villagePlacementStageScope(placement);
+ assert(cohort?.schema==='mythwrought.material-cohort-owner-pair.v1'&&Array.isArray(cohort.members)&&cohort.members.length>=2&&cohort.members.length<=4);
+ assert(scope?.generator==='mythwrought-world-ascension-v120'&&consecutiveVillageRoadStages(placement,paving,scope));
+ const stage=openVillagePlacementStage(paving,scope).stage;
+ assert.equal(stage.plots.length,cohort.members.length);assert(new Set(stage.plots.map(p=>p.canonicalId)).size===stage.plots.length);
+ assert.deepEqual(pair.scope,scope);assert.deepEqual([cohort.placementSha256,cohort.pavingSha256],[digest(placement),digest(paving)]);
+ assert(pin(cohort.sharedNativeSha256)&&pin(cohort.sharedReportSha256));
+ const rows=[],paved=new Map(),ids=new Set();
+ for(const member of cohort.members){
+  const {nativeBytes,pairBytes,contract,contractSha256,nativeSha256,pairSha256}=member;
+  assert.equal(digest(nativeBytes),nativeSha256);assert.equal(digest(pairBytes),pairSha256);assert.equal(hash(contract),contractSha256);
+  const source=JSON.parse(pairBytes),native=JSON.parse(nativeBytes);assert(source.cohort===undefined,'Nested cohort geometry refused');assert.equal(native.site.id,scope.site);assert.equal(native.seed,scope.seed);assert.equal(native.generator,scope.generator);assert(native.saveUnchanged===true&&native.productionQualified===false&&native.results.length===1);
+  const [n]=native.results,a=n.accepted;assert.deepEqual([n.canonicalId,n.sourceVersion,n.state,a.publicApproachCourse.contractSha256,a.stageSha256,a.pavedStageSha256],[contract.canonicalId,contract.sourceVersion,'native-placement',contractSha256,digest(source.placement),digest(source.paving)]);assert(a.publicApproachCourse.winner.forward.ok&&a.publicApproachCourse.winner.reverse.ok);
+  const row=nativeOwnerGeometry(source,contract,a.institutionRoad?.network?.flat()??a.institutionRoad?.course);
+  const plot=stage.plots.find(p=>p.canonicalId===row.owner);assert(plot&&!ids.has(row.owner));ids.add(row.owner);assert.deepEqual([row.version,row.origin,row.turns,row.site],[plot.sourceVersion,plot.origin,plot.turns,scope.site]);assert.deepEqual([a.origin,a.turns],[row.origin,row.turns]);
+  const originalRoad=openVillagePlacementStage(source.paving,scope).stage.road;for(const cell of originalRoad){const k=cell.at.join();assert(!paved.has(k),'Cohort road cells assigned twice');paved.set(k,cell);}
+  rows.push({...row,placementSha256:digest(placement),pavingSha256:digest(paving),contractSha256});
+ }
+ assert.equal(paved.size,stage.road.length);for(const cell of stage.road)assert.deepEqual(paved.get(cell.at.join()),cell,'Shared road differs from exact distinct source roads');
+ for(const a of rows)for(const b of rows)if(a!==b){assert(!overlap(area(a),area(b)),'Cohort footprint collision');assert(!a.road.some(([x,,z])=>contains(area(b),x,z)),'Cohort road intersects another footprint');}
+ return rows;
 }
 
 function addCourse(row,route,pavers=row.road){
@@ -341,4 +369,5 @@ export function ownerFileOptions(args){
   const index=createPrestigeOwnerIndex(read());
   return {queueRevision,forSeed:index.forSeed,recheck:index.recheck,stamp:index.stamp,checkCurrent:()=>{read();}};
 }
+
 
