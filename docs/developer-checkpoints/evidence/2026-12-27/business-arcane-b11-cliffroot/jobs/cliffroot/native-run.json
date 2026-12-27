@@ -1,0 +1,38 @@
+{
+  "key": "cliffroot",
+  "index": 0,
+  "archive": "../l11-work/cliffroot-inputs.json",
+  "site": "civ:surface-v1:937901:-4980:1083",
+  "source": {
+    "canonicalId": "r2:potion-shop:mountain:large:03",
+    "sourceVersion": "217545a59876174db8457f396eabb3abf33320ecda4dbb15a91308b5d78cb5f0",
+    "placementContractSha256": "6c0a904e017309d327daa1a7917c11ce0b8b49fa416fd1146aa4a7d6e214c95e"
+  },
+  "bankSha256": "6ae520c444f2d21fea37bcdda860a9649cd86bf04326bcf8312247913e1f4423",
+  "auditSha256": "f74ff4d76c46d13926a8b1f3d72ba9bb18977652151913021237e329d1d2b0f8",
+  "node": "v24.22.3",
+  "cli": [
+    "tools/civilization/audit-original-city-service-terrain.mjs",
+    "/workspace/builder",
+    "/dev/shm/lane02-native11/l11-work/native/c0/native-report.json",
+    "937901",
+    "mythwrought-world-ascension-v120",
+    "-4980,1083",
+    "r2:potion-shop:mountain:large:03",
+    "--turn=0",
+    "--terrain-reach=40",
+    "--terrain-center=-3824178,832253",
+    "--village-general-store-bank=/dev/shm/lane02-native11/l11-work/native/c0/bank.json",
+    "--capture-public-approach-course",
+    "--geometry-directory=/dev/shm/lane02-native11/l11-work/geometry",
+    "--queue-revision=0",
+    "--owner-snapshot=/dev/shm/lane02-native11/l11-work/snapshot.json",
+    "--owner-sha256=04e76ce15827bb90250d96c3ef0b557aed0fe5032e23b1a4735e52bfba88aab0",
+    "--owner-pairs=/dev/shm/lane02-native11/l11-work/collected.json",
+    "--owner-pairs-sha256=0ce57d25da2c8867ad53686f81209fee5b3887c5779b905cb72cb31fe95ac470"
+  ],
+  "timeoutMs": 90000,
+  "elapsedMs": 49695,
+  "exitCode": 0,
+  "signal": null
+}

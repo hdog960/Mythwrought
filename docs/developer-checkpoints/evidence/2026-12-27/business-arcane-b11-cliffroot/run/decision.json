@@ -1,0 +1,46 @@
+{
+  "schema": "mythwrought.original-service-production.v1",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "priorProductionVersions": 631,
+  "status": "pending-canonical-review",
+  "candidateVersions": 2,
+  "entries": [
+    {
+      "canonicalId": "r2:potion-shop:mountain:large:03",
+      "sourceVersion": "217545a59876174db8457f396eabb3abf33320ecda4dbb15a91308b5d78cb5f0",
+      "biome": "mountain",
+      "source": {
+        "path": "src/building-pool/roadmap-2a/m1-signature-skyline.mjs",
+        "blob": "1c35173361f5cac4df4862768e9cdabaeb7169c0"
+      },
+      "role": "shopkeeper",
+      "classes": [
+        "town"
+      ],
+      "turns": 0,
+      "native": "sha256:068a98f26da548d6734592428cd7771185932b21e7a1bfdbdba2dbae17e8245d#r2:potion-shop:mountain:large:03",
+      "functional": "sha256:0000000000000000000000000000000000000000000000000000000000000000#pending-installed-run",
+      "originalVisual": "sha256:0000000000000000000000000000000000000000000000000000000000000000#pending-installed-run",
+      "placementContractSha256": "6c0a904e017309d327daa1a7917c11ce0b8b49fa416fd1146aa4a7d6e214c95e"
+    },
+    {
+      "canonicalId": "r2:potion-shop:enchanted-forest:medium:02",
+      "sourceVersion": "b0b3e4435503baa6ad4e100da30dcaa6f7dba0dccae2939fcb152eb80b9c0b6e",
+      "biome": "enchanted-forest",
+      "source": {
+        "path": "src/building-pool/builder-4/session06-commerce.mjs",
+        "blob": "266c750451656e66792bd38a04584ee9029fb0b8"
+      },
+      "role": "shopkeeper",
+      "classes": [
+        "village"
+      ],
+      "turns": 0,
+      "native": "sha256:7d700d7f91ec4e63f94b223aa9e4fe409f218e67888c6c1e00ad0b915d89ca38#r2:potion-shop:enchanted-forest:medium:02",
+      "functional": "sha256:0000000000000000000000000000000000000000000000000000000000000000#pending-installed-run",
+      "originalVisual": "sha256:0000000000000000000000000000000000000000000000000000000000000000#pending-installed-run",
+      "placementContractSha256": "5427a303e7323a377b7d282087067d04da7ec1b89ccf4bb46ff9e23ca32a0304"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+20261224-v1562680 2088 source-verified cache assets
+node:fs:2872
+      const stats = binding.lstat(base, true, undefined, true /* throwIfNoEntry */);
+                            ^
+
+Error: ENOENT: no such file or directory, lstat '/dev/shm/arc1230/stage/tests/civilization'
+    at Object.realpathSync (node:fs:2872:29)
+    at safe (file:///dev/shm/arc1230/stage/tools/civilization/prestige-installed-dispatch.mjs:16:181)
+    at read (file:///dev/shm/arc1230/stage/tools/civilization/prestige-installed-dispatch.mjs:17:32)
+    at visit (file:///dev/shm/arc1230/stage/tools/civilization/prestige-installed-dispatch.mjs:21:60)
+    at visit (file:///dev/shm/arc1230/stage/tools/civilization/prestige-installed-dispatch.mjs:22:261)
+    at planInstalledDispatch (file:///dev/shm/arc1230/stage/tools/civilization/prestige-installed-dispatch.mjs:27:2)
+    at preflightInstalledDispatch (file:///dev/shm/arc1230/stage/tools/civilization/prestige-installed-dispatch.mjs:30:60)
+    at file:///dev/shm/arc1230/stage/tools/civilization/prestige-installed-dispatch.mjs:39:434 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'lstat',
+  path: '/dev/shm/arc1230/stage/tests/civilization'
+}
+
+Node.js v24.22.3

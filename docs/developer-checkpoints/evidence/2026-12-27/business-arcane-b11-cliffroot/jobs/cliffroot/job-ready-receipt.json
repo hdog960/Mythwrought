@@ -1,0 +1,210 @@
+{
+  "schema": "mythwrought.verified-potion-shop-job-site.v1",
+  "source": "r2:potion-shop:mountain:large:03",
+  "version": "217545a59876174db8457f396eabb3abf33320ecda4dbb15a91308b5d78cb5f0",
+  "contract": "6c0a904e017309d327daa1a7917c11ce0b8b49fa416fd1146aa4a7d6e214c95e",
+  "role": "shopkeeper",
+  "ware": "artifice:material:frontier-meadow-dawn-dew",
+  "scope": {
+    "site": "civ:surface-v1:937901:-4980:1083",
+    "seed": 937901,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "pins": {
+    "pair": "1e3c3e3e12effaea954265ee54c2b8b35712039edc789bba081a257743d61e8f",
+    "native": "068a98f26da548d6734592428cd7771185932b21e7a1bfdbdba2dbae17e8245d",
+    "manifest": "2231b8c2db56b68001916d21866b030d96159c275ec8cc783fd9c2f249b325e6",
+    "report": "f113ce9ef55efbc32b1b07c9b9b951161853f6bb247462248f89053b0738d545",
+    "ledger": "a695ad2ef1f38ada69e146dee4002d0fe928e094c11d73d956a4b718864da068",
+    "workdays": "4a2329297ed7673982d32d7d50c689d2b6acb09303472932b447b62f579e21fa",
+    "coldAudit": "b0827ae757a3d04a2d794de7a7c489b8638abca63edc9807b4d1e5745a7b6e8e",
+    "front": "68622ed03233dbe23e9e09e0a2c26032e692b403c9fa833520930aa561bfe191",
+    "counter": "6867015c55f86fe396c9d66ed910d18106ed94cffc2086b814710da99ca27d64",
+    "coldCounter": "7357807e0fd50ca39c03c8830886361a24c98d697efef0634e40b7c09e25e26c"
+  },
+  "installedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "key": "cliffroot",
+  "canonicalId": "r2:potion-shop:mountain:large:03",
+  "id": "r2:potion-shop:mountain:large:03",
+  "sourceVersion": "217545a59876174db8457f396eabb3abf33320ecda4dbb15a91308b5d78cb5f0",
+  "building": "Cliffroot Cascade Apothecary",
+  "directory": "jobs/cliffroot",
+  "runner": "run/current.mjs",
+  "runnerSha256": "5118aa0bc10341b060555ad9cb92fc626f74d3fbf13b9f02c02bfd35596e738c",
+  "proofBase": "08739d6ec1d9ead37d50b036cc9b91e846759106",
+  "classAtSite": "town",
+  "fixtureCount": 9,
+  "worker": "civ:surface-v1:937901:-4980:1083:cliffroot:shopkeeper",
+  "settlement": "Slateford",
+  "site": "civ:surface-v1:937901:-4980:1083",
+  "region": [
+    -4980,
+    1083
+  ],
+  "seed": 937901,
+  "origin": [
+    -3824201,
+    7,
+    832233
+  ],
+  "turns": 0,
+  "placementContractSha256": "6c0a904e017309d327daa1a7917c11ce0b8b49fa416fd1146aa4a7d6e214c95e",
+  "reportSha256": "f113ce9ef55efbc32b1b07c9b9b951161853f6bb247462248f89053b0738d545",
+  "nativePairSha256": "1e3c3e3e12effaea954265ee54c2b8b35712039edc789bba081a257743d61e8f",
+  "manifestSha256": "2231b8c2db56b68001916d21866b030d96159c275ec8cc783fd9c2f249b325e6",
+  "ledgerSha256": "a695ad2ef1f38ada69e146dee4002d0fe928e094c11d73d956a4b718864da068",
+  "nativeSha256": "068a98f26da548d6734592428cd7771185932b21e7a1bfdbdba2dbae17e8245d",
+  "nativeReportSha256": "068a98f26da548d6734592428cd7771185932b21e7a1bfdbdba2dbae17e8245d",
+  "workdaysSha256": "4a2329297ed7673982d32d7d50c689d2b6acb09303472932b447b62f579e21fa",
+  "coldAuditSha256": "b0827ae757a3d04a2d794de7a7c489b8638abca63edc9807b4d1e5745a7b6e8e",
+  "stockAfter": 8,
+  "wallet": 840,
+  "publicCell": [
+    27,
+    2,
+    7
+  ],
+  "workerStops": 48,
+  "jobFixtures": [
+    {
+      "at": [
+        8,
+        2,
+        19
+      ],
+      "asset": "pack5:091",
+      "variant": "cartographers-oak-desk",
+      "orientation": 0,
+      "authoredUse": "herb-ledger"
+    },
+    {
+      "at": [
+        36,
+        2,
+        29
+      ],
+      "asset": "pack5:089",
+      "variant": "alchemists-spiral-stand",
+      "orientation": 0,
+      "authoredUse": "inert-distiller"
+    },
+    {
+      "at": [
+        22,
+        2,
+        0
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        22,
+        3,
+        0
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        23,
+        2,
+        0
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        23,
+        3,
+        0
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        27,
+        2,
+        6
+      ],
+      "asset": "pack5:086",
+      "variant": "ledger-service",
+      "orientation": 0,
+      "authoredUse": "herb-counter"
+    },
+    {
+      "at": [
+        13,
+        2,
+        39
+      ],
+      "asset": "pack4:057",
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        22,
+        2,
+        5
+      ],
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0
+    }
+  ],
+  "sourcePath": "src/building-pool/roadmap-2a/m1-signature-skyline.mjs",
+  "sourceBlob": "1c35173361f5cac4df4862768e9cdabaeb7169c0",
+  "stockCycles": [
+    1,
+    2
+  ],
+  "elapsedBrowserSeconds": 433.125,
+  "verifiedFunctional": true,
+  "cataloged": false,
+  "workerFree": false,
+  "readyCreditClaimed": false,
+  "catalogCreditClaimed": false,
+  "queueRevision": 1230,
+  "reservationRevision": 1225,
+  "ownerReservationSha256": "a0834f55963288b72346734013213691603aeeb6fdb5cc7cecdc3f55c58f0fd6",
+  "ownerReservationBatchSha256": "207598bf14f00519f36484c9dbee443235c4aad17c0c2c75df415d9b6fe9cafc",
+  "ownerReviewSha256": "68af7a7a7d7ec08dcc797480eeb054bf6e983f092842c4f2766febf10078cddc",
+  "ownerGeometrySha256": "ee56dbe641993ec7256b79880028079e41ff064f60c6f27fa8cec813cd8848c3",
+  "selfReviewSha256": "8a4cbf836dac2f93631e809367e50cea978be9aaadfb7ea767ef89dedb8e4c04",
+  "rootGoRecordSha256": "83cc87c3e854a14419be548c151ad7ddbf4f01cfb65afbc19847557235536ebd",
+  "exclusiveColumns": 75,
+  "signedPavingColumns": 5,
+  "nativeElapsedMs": 49695,
+  "exactIdentitySha256": "cf59b0092c389db924d217a63f3123efeee9cc22eabc675dd345be7dcdaf382c",
+  "preflightSha256": "921513a3a57b7ce4aa1e01ae7bccb9e745e6a5be25e6286c117420de625e0564",
+  "dependencyProbeSha256": "fae183ef423f02d7ea0b009abdbcef5ae66ff91bd55b8dace1bbe5d38bf5988a",
+  "sourceVisualReportSha256": "c8d0aaa20cd0dae7ddec2bf933bfc5164748df18473b725815387c3b529011e2",
+  "sourceExteriorOwners": 29,
+  "sourceExteriorReviewPending": true,
+  "priorLedgerSha256": "3b5c8161b90571dedf3f630a7af1e1339baaf91c848d439c037f8f20df2e4f62",
+  "priorWorkdaySha256": "159742e88869c9dc9c9fd5c1a7d20cb34d11083920d79bd3af91d4723d51ed2e",
+  "tradeSha256": "eeae32efe6c4ca68120e5e55b09f3ab9590980592f7e20bb8154e6e8d7e34d13",
+  "offerSha256": "deb292c65b94b07df6c9b9b888026b21265406a7523ee97330e1501b76f21573",
+  "nativeRunSha256": "f20002b6413d9d24446d82bebc1614d8a1b372c54750211a99fe91c08fa36269",
+  "browserReceiptSha256": "cc55328d05f35fc93d0c6f7359ab14534c1e9cbee9c72741b50b117f67e54200",
+  "historicalOwnerCheckSha256": "5e1379e1e718b38351ac67602524ea7c324f037a1836570b01aac34a372c92d8"
+}
