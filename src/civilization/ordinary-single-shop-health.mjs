@@ -7,6 +7,8 @@ import {originalVillagePublicans} from './original-village-publicans.mjs';
 import {materialWorkshops} from './original-material-workshops.mjs';
 import {stonemasons} from './original-stonemasons.mjs';
 import {settlementClassForSite} from './settlement-identity.mjs';
+import {ledgerSource} from './ordinary-ledger-clerk.mjs';
+import {settlementBiomeAt,settlementRegionContains} from './site-discovery.mjs';
 import {registeredSchoolSource,isRegisteredSchoolId} from './ordinary-registered-school.mjs';
 const materialSources=Object.freeze([...materialWorkshops,...stonemasons]);
 const publicanSources=originalVillagePublicans;
@@ -23,14 +25,18 @@ function registeredSchoolTeacherId(scope,id){
  const m=/^r4-schoolhouse-(mountain|snow|temperate|desert|enchanted-forest)-(small|medium|large)-(\d{2}):teacher$/.exec(id.slice(scope.site.length+1));
  return !!m&&isRegisteredSchoolId('r4:schoolhouse:'+m.slice(1).join(':'));
 }
-export function registeredOrdinaryShopOwner(scope,owner){return owner?.site===scope?.site&&Array.isArray(owner.citizens)&&(signedShopSources.some(source=>owner.citizens.some(c=>c.id===sourceWorker(scope,source)))||owner.citizens.some(c=>registeredSchoolTeacherId(scope,c.id)));}
+// Bank clerk ID only nominates a potential owner; the full candidate below must bind a registered exact bank source/version and ordinary class.
+const bankWorker=(scope)=>scope.site+':bank:clerk';
+function registeredBankClerkId(scope,id){return typeof scope?.site==='string'&&scope.site.startsWith('civ:surface-v1:'+scope.seed+':')&&id===bankWorker(scope);}
+export function registeredOrdinaryShopOwner(scope,owner){return owner?.site===scope?.site&&Array.isArray(owner.citizens)&&(signedShopSources.some(source=>owner.citizens.some(c=>c.id===sourceWorker(scope,source)))||owner.citizens.some(c=>registeredSchoolTeacherId(scope,c.id)||registeredBankClerkId(scope,c.id)));}
 export function ordinarySingleShopHealthCandidate({world,scope,plots,qualification,location,owner,indexSites,competingHost}){
  if(competingHost!==false||!qualification?.active||qualification.naturalBirthAllowed!==false||world?.seed!==scope?.seed||scope.generator!==generator||world.base?.generationProfile?.generator!==generator||world.base.authoredTerrain||world.base.aetherwildsGatewaySite?.artifactEligible===true||[-88,27193].includes(scope.seed)||!Number.isSafeInteger(scope.seed)||scope.isolated!==true||!Array.isArray(indexSites)||indexSites.length!==1||!same(indexSites[0],location)||!same(location?.scope,scope)||!Array.isArray(plots)||plots.length!==1||!Array.isArray(location.roads)||!location.roads.length||qualification.seed!==scope.seed||qualification.site!==scope.site||qualification.generator!==generator||!digest.test(location.placementSha256)||!digest.test(location.pavedStageSha256)||qualification.placementSha256!==location.placementSha256||qualification.pavedStageSha256!==location.pavedStageSha256)return null;
-  const plot=plots[0],school=registeredSchoolSource(plot),source=signedShopSources.find(s=>s.canonicalId===plot?.canonicalId&&s.sourceVersion===plot?.sourceVersion)??(school?{canonicalId:plot.canonicalId,sourceVersion:plot.sourceVersion,key:plot.canonicalId.replaceAll(':','-'),occupation:'teacher',classification:school.settlement}:null);
+  const plot=plots[0],school=registeredSchoolSource(plot),ledger=ledgerSource(plot),bank=ledger?.category==='bank'?ledger:null,source=signedShopSources.find(s=>s.canonicalId===plot?.canonicalId&&s.sourceVersion===plot?.sourceVersion)??(school?{canonicalId:plot.canonicalId,sourceVersion:plot.sourceVersion,key:plot.canonicalId.replaceAll(':','-'),occupation:'teacher',classification:school.settlement}:null)??(bank?{canonicalId:bank.canonicalId,sourceVersion:bank.sourceVersion,key:'bank',occupation:'clerk',classification:bank.settlement,biome:bank.biome}:null);
  if(!source||plot.turns!==0||!Array.isArray(plot.origin)||plot.origin.length!==3||!plot.origin.every(Number.isSafeInteger)||source.occupation==='healer'||owner?.site!==scope.site||owner.clinic||owner.isCurrent?.()!==true)return null;
  // Material roles must agree with the stock class derived from the signed site;
  // an exact source version and live source-bound citizen remain mandatory.
- if((materialSources.includes(source)||school)&&(!scope.site.startsWith(`civ:surface-v1:${scope.seed}:`)||settlementClassForSite(scope.site)!==source.classification))return null;
+ if((materialSources.includes(source)||school||bank)&&(!scope.site.startsWith(`civ:surface-v1:${scope.seed}:`)||settlementClassForSite(scope.site)!==source.classification))return null;
+ if(bank){const [, ,rx,rz]=scope.site.split(':').slice(1).map(Number);if(![rx,rz].every(Number.isSafeInteger)||!settlementRegionContains(rx,rz,plot.origin[0],plot.origin[2])||settlementBiomeAt(plot.origin[0],plot.origin[2],scope.seed)!==bank.biome)return null;}
  if(publicanSources.includes(source)&&(!scope.site.startsWith('civ:surface-v1:'+scope.seed+':')||settlementClassForSite(scope.site)!==source.settlement))return null;
  const workerId=sourceWorker(scope,source);
  if(!Array.isArray(owner.citizens)||owner.citizens.filter(c=>c.id===workerId&&c.isCurrent?.()===true).length!==1)return null;

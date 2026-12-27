@@ -38,6 +38,7 @@ const gardenCourtId='r4:healers-house:temperate:medium:01';
 const approvedGardenCourtRows=new WeakSet();
 const approvedVillageHealerRows=new WeakSet();
 const approvedVillageCivicClerkRows=new WeakSet();
+const approvedRegisteredBankRows=new WeakSet();
 const approvedReviewedGeneralStoreRows=new WeakSet();
 const approvedVillageButcherRows=new WeakSet();
 const approvedVillageBakeryRows=new WeakSet();
@@ -95,6 +96,10 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
     const {villageCivicHallSources,townCivicHallSources}=await import('../../src/civilization/original-civic-hall.mjs');
     for(const entry of entries)if([...villageCivicHallSources,...townCivicHallSources].some(source=>source.canonicalId===entry.canonicalId))
       assert(approvedVillageCivicClerkRows.has(entry),'Small Village Civic Hall requires a typed actual two-site clerk owner writer');
+  }
+  if(!candidateOnly){
+    const {bankSource}=await import('../../src/civilization/bank-source.mjs');
+    for(const entry of entries)if(bankSource(entry))assert(approvedRegisteredBankRows.has(entry),'Registered bank requires exact two-site ledger clerk and whole-source visual evidence');
   }
   if(!candidateOnly){
     const {generalStoreSources}=await import('../../src/civilization/original-general-store.mjs');
@@ -405,6 +410,12 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
       const pins=await verifyReviewedVillageCivicClerk({entry,prefab,sites,artifacts:review.villageCivicClerkArtifacts,readArtifact:review.readStaffedArtifact});
       recordRole(row,pins);approvedVillageCivicClerkRows.add(row);
+    }
+    if(entry.canonicalId.startsWith('r2:bank:')){
+      const {isReviewedRegisteredBank,verifyReviewedRegisteredBank}=await import('./reviewed-registered-bank.mjs');
+      assert(isReviewedRegisteredBank(entry)&&!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
+      const pins=await verifyReviewedRegisteredBank({entry,prefab,sites,readArtifact:review.readStaffedArtifact,expectedPayloadSha256:pending?.payloadPins?.[index]??entry.sourceVersion});
+      recordRole(row,pins);approvedRegisteredBankRows.add(row);
     }
     const {generalStoreSources}=await import('../../src/civilization/original-general-store.mjs');
     if(generalStoreSources.some(source=>source.canonicalId===entry.canonicalId)){

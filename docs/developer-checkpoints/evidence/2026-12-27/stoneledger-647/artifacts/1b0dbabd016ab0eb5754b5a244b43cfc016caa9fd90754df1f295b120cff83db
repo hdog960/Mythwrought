@@ -1,0 +1,5601 @@
+{
+  "schema": "mythwrought.finance-clerk-installed.v1",
+  "scope": {
+    "site": "civ:surface-v1:2131249359:1:0",
+    "seed": 2131249359,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "site": {
+    "id": "civ:surface-v1:2131249359:1:0",
+    "biome": "mountain",
+    "classification": "village",
+    "name": "Stonebrook"
+  },
+  "plot": {
+    "canonicalId": "r2:bank:mountain:medium:01",
+    "sourceVersion": "b353c390bd007ccf333d40b8174a2955c8aa8f0978d011fe57bc3ff35116c839",
+    "origin": [
+      1129,
+      13,
+      481
+    ],
+    "turns": 0
+  },
+  "canonicalId": "r2:bank:mountain:medium:01",
+  "sourceVersion": "b353c390bd007ccf333d40b8174a2955c8aa8f0978d011fe57bc3ff35116c839",
+  "category": "bank",
+  "pairSha256": "8b5457cb3f6fa21c3639ce7be41608921c88869dcaec98573a453e072f3110a6",
+  "nativeReportSha256": "5bfb344f87a2049d7dca4e792e38ac1e4bfaf83a9738ef8b6bb3579d0a63324f",
+  "manifestSha256": "f168456b92de105f540e3ba994c762b8077fd2dbc7139d33c543ba8c7e1db886",
+  "runnerSha256": "e72980e7bf8d3a19f265683b46e7e4bccf9b9e7bc310231aab6f61786db62d0b",
+  "version": "20261224-v1562696",
+  "placementContractSha256": "c3b3aaf95cf1222c4e0a3840cf8846c000839183aba20be5d6ba457c46063c8b",
+  "placementSha256": "1cdd9da64308a739d21ddc647593269adc29ec6a79ec419ce5d68c8a36734e4c",
+  "pavingSha256": "0931c8fe23b1d7f819462edc7e920ad36557e96aa37d339102319de25d526cad",
+  "workerId": "civ:surface-v1:2131249359:1:0:bank:clerk",
+  "service": {
+    "name": "Check the bank ledger",
+    "title": "Bank ledger",
+    "arrival": "bank-counter",
+    "destination": "bank-ledger",
+    "arrivalLabel": "Bank Counter",
+    "destinationLabel": "Bank Ledger",
+    "instruction": "Check the records with the clerk in the office, then return to the counter.",
+    "recordedMessage": "Ledger visit registered in the Adventure Journal",
+    "intents": {
+      "travel": [
+        "walk-to-ledger",
+        "return-to-counter"
+      ],
+      "rest": [
+        "staff-ledger",
+        "staff-counter"
+      ]
+    }
+  },
+  "route": [
+    [
+      1159.5,
+      15,
+      496.5
+    ],
+    [
+      1158.5,
+      15,
+      496.5
+    ],
+    [
+      1157.5,
+      15,
+      496.5
+    ],
+    [
+      1156.5,
+      15,
+      496.5
+    ],
+    [
+      1155.5,
+      15,
+      496.5
+    ],
+    [
+      1154.5,
+      15,
+      496.5
+    ],
+    [
+      1153.5,
+      15,
+      496.5
+    ],
+    [
+      1152.5,
+      15,
+      496.5
+    ],
+    [
+      1151.5,
+      15,
+      496.5
+    ],
+    [
+      1150.5,
+      15,
+      496.5
+    ],
+    [
+      1149.5,
+      15,
+      496.5
+    ],
+    [
+      1149.5,
+      15,
+      497.5
+    ],
+    [
+      1149.5,
+      15,
+      498.5
+    ],
+    [
+      1149.5,
+      15,
+      499.5
+    ],
+    [
+      1149.5,
+      15,
+      500.5
+    ],
+    [
+      1149.5,
+      15,
+      501.5
+    ],
+    [
+      1149.5,
+      15,
+      502.5
+    ],
+    [
+      1149.5,
+      15,
+      503.5
+    ],
+    [
+      1149.5,
+      15,
+      504.5
+    ],
+    [
+      1149.5,
+      15,
+      505.5
+    ],
+    [
+      1149.5,
+      15,
+      506.5
+    ],
+    [
+      1149.425,
+      15,
+      507.5
+    ],
+    [
+      1149.425,
+      15,
+      508.5
+    ],
+    [
+      1149.425,
+      15,
+      509.5
+    ],
+    [
+      1149.5,
+      15,
+      510.5
+    ],
+    [
+      1149.5,
+      15,
+      511.5
+    ],
+    [
+      1149.5,
+      15,
+      512.5
+    ],
+    [
+      1149.5,
+      15,
+      513.5
+    ],
+    [
+      1149.5,
+      15,
+      514.5
+    ],
+    [
+      1149.5,
+      15,
+      515.5
+    ],
+    [
+      1149.5,
+      15,
+      516.5
+    ],
+    [
+      1149.5,
+      15,
+      517.5
+    ],
+    [
+      1148.5,
+      15,
+      517.5
+    ],
+    [
+      1147.5,
+      15,
+      517.5
+    ],
+    [
+      1146.5,
+      15,
+      517.5
+    ],
+    [
+      1145.5,
+      15,
+      517.5
+    ],
+    [
+      1144.5,
+      15,
+      517.5
+    ]
+  ],
+  "records": [
+    1159,
+    15,
+    498
+  ],
+  "council": 2,
+  "fixtures": [
+    {
+      "at": [
+        1159,
+        15,
+        497
+      ],
+      "numericId": 216,
+      "orientation": 0,
+      "variant": "ledger-service",
+      "pack5": "pack5:086"
+    },
+    {
+      "at": [
+        1166,
+        15,
+        497
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        1144,
+        15,
+        518
+      ],
+      "numericId": 171,
+      "orientation": 0
+    },
+    {
+      "at": [
+        1169,
+        15,
+        522
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        1159,
+        15,
+        487
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        1159,
+        16,
+        487
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        1160,
+        15,
+        487
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        1160,
+        16,
+        487
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        1148,
+        15,
+        508
+      ],
+      "numericId": 67,
+      "orientation": 2,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        1148,
+        16,
+        508
+      ],
+      "numericId": 67,
+      "orientation": 2,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        1149,
+        15,
+        508
+      ],
+      "numericId": 67,
+      "orientation": 2,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        1149,
+        16,
+        508
+      ],
+      "numericId": 67,
+      "orientation": 2,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        1164,
+        15,
+        508
+      ],
+      "numericId": 67,
+      "orientation": 2,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        1164,
+        16,
+        508
+      ],
+      "numericId": 67,
+      "orientation": 2,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        1165,
+        15,
+        508
+      ],
+      "numericId": 67,
+      "orientation": 2,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        1165,
+        16,
+        508
+      ],
+      "numericId": 67,
+      "orientation": 2,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        1155,
+        15,
+        518
+      ],
+      "numericId": 67,
+      "orientation": 1,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        1155,
+        16,
+        518
+      ],
+      "numericId": 67,
+      "orientation": 1,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        1155,
+        15,
+        519
+      ],
+      "numericId": 67,
+      "orientation": 1,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        1155,
+        16,
+        519
+      ],
+      "numericId": 67,
+      "orientation": 1,
+      "pack2": true,
+      "open": true
+    }
+  ],
+  "screenshots": {
+    "front": "dd686fc9b410a6188659189d470906857e146b6b68aca09b9b2d4d52eb452715",
+    "interior": "a55699835950ae5f5f74758d4fb3717291c0c5a9feba4c429945d27e3f3a4018",
+    "journal": "64a233bfca6e17c055bfbae774ae0c5f5edfd0024e1214d81713516e6ecd8635",
+    "settings-save": "ab0ffe79de49843f50d9d8b9a92bec9e9793a454de7260f377cc70a66508ca0e",
+    "cold-front": "9cad061cb12882054215903ae8c73f52a52c6db27e6178f9aad9855f7af75b42",
+    "cold-clerk": "40900be4bf09ffa0d28406afb7be8a19f781aa5c8b87db4082730602fefeb8c5"
+  },
+  "elapsedMs": {
+    "mounted": 19971,
+    "warm": 37508,
+    "front": 49772,
+    "accepted": 90594,
+    "recorded": 115500,
+    "completed": 141117,
+    "saved": 144582,
+    "cold-front": 163131,
+    "cold": 165440
+  },
+  "errors": [],
+  "candidateOnly": true,
+  "admitted": false,
+  "verified": true,
+  "jobReady": true,
+  "browser": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "shellAttempts": [
+    {
+      "profileId": "mw-JhaBm6",
+      "shellRequests": 2100,
+      "state": "activated",
+      "cache": "mythwrought-m5-shell-20261227-alpha-rimebound-646",
+      "verified": 2101,
+      "elapsedMs": 4576
+    }
+  ],
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:64652",
+    "profileAbsentMs": 1798391875734,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798391876217,
+        "requests": [
+          {
+            "requestId": "A383D28A4E269C930B2F5B1D0296B303",
+            "method": "GET",
+            "url": "http://127.0.0.1:64652/preboot",
+            "ms": 1798391876229
+          },
+          {
+            "requestId": "7A86AEB918D939D602F510C94BB60FA5",
+            "method": "GET",
+            "url": "http://127.0.0.1:64652/?alpha-preview",
+            "ms": 1798391895709
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "A383D28A4E269C930B2F5B1D0296B303",
+            "url": "http://127.0.0.1:64652/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798391876254
+          },
+          {
+            "requestId": "7A86AEB918D939D602F510C94BB60FA5",
+            "url": "http://127.0.0.1:64652/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798391895712
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:64652/preboot",
+            "ms": 1798391876256
+          },
+          {
+            "url": "http://127.0.0.1:64652/?alpha-preview",
+            "ms": 1798391895716
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:64652/preboot",
+            "ms": 1798391876223
+          },
+          {
+            "url": "http://127.0.0.1:64652/?alpha-preview",
+            "ms": 1798391895703
+          }
+        ],
+        "closedMs": 1798392020287,
+        "sessions": [
+          {
+            "name": "Session_13442865478569091",
+            "bytes": 12285,
+            "sha256": "2e1a07b7065ae9fd70738c88ca852b68db8ccd5f457f004c35931965ceb04245",
+            "createdMs": 1798391878568.8662,
+            "modifiedMs": 1798392020082.3723,
+            "visits": [
+              "http://127.0.0.1:64652/preboot",
+              "http://127.0.0.1:64652/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798392020657,
+        "requests": [
+          {
+            "requestId": "AF6BB104A1DD33FDB7A17F1D6F4F5275",
+            "method": "GET",
+            "url": "http://127.0.0.1:64652/?alpha-preview",
+            "ms": 1798392020670
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "AF6BB104A1DD33FDB7A17F1D6F4F5275",
+            "url": "http://127.0.0.1:64652/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798392020686
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:64652/?alpha-preview",
+            "ms": 1798392020689
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:64652/?alpha-preview",
+            "ms": 1798392020664
+          }
+        ],
+        "closedMs": 1798392041127,
+        "sessions": [
+          {
+            "name": "Session_13442865478569091",
+            "bytes": 12285,
+            "sha256": "2e1a07b7065ae9fd70738c88ca852b68db8ccd5f457f004c35931965ceb04245",
+            "createdMs": 1798391878568.8662,
+            "modifiedMs": 1798392020082.3723,
+            "visits": [
+              "http://127.0.0.1:64652/preboot",
+              "http://127.0.0.1:64652/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442865623029239",
+            "bytes": 9623,
+            "sha256": "437207a8e0ea7ff9d475cb0a89d7f90f5cf66ae1ab014857d51714b977ce4f6c",
+            "createdMs": 1798392023028.625,
+            "modifiedMs": 1798392036442.6821,
+            "visits": [
+              "http://127.0.0.1:64652/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "8e735218fa25bf7a99484397c677c052fc9d9decb5ae9c0e51e72e2ba97ec0dd"
+      }
+    ]
+  },
+  "renderPreset": "economy",
+  "network": [
+    {
+      "online": true,
+      "blocked": true
+    },
+    {
+      "online": true,
+      "blocked": true
+    }
+  ],
+  "observedPresets": [
+    "economy",
+    "economy"
+  ],
+  "qualification": [
+    {
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:2131249359:1:0",
+      "seed": 2131249359,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "1cdd9da64308a739d21ddc647593269adc29ec6a79ec419ce5d68c8a36734e4c",
+      "pavedStageSha256": "0931c8fe23b1d7f819462edc7e920ad36557e96aa37d339102319de25d526cad"
+    },
+    {
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:2131249359:1:0",
+      "seed": 2131249359,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "1cdd9da64308a739d21ddc647593269adc29ec6a79ec419ce5d68c8a36734e4c",
+      "pavedStageSha256": "0931c8fe23b1d7f819462edc7e920ad36557e96aa37d339102319de25d526cad"
+    }
+  ],
+  "healthChecks": [
+    {
+      "phase": "boot",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 0.051600000000002186,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": 0.5,
+        "z": 0.5,
+        "feet": 9,
+        "yaw": 3.141592653589793,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "before-role",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 5.787900000000032,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": 1193.5,
+        "z": 541.5,
+        "feet": 13.001601742999998,
+        "yaw": -2.2854466224387373,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "warm-after-role",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 95.3391000000031,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": 1159.5,
+        "z": 498.5,
+        "feet": 15.001535642000002,
+        "yaw": 0,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "warm-after-save",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 95.42250000000311,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": 1159.5,
+        "z": 498.5,
+        "feet": 15.001535642000002,
+        "yaw": 0,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "before-cold-close",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 95.42250000000311,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": 1159.5,
+        "z": 498.5,
+        "feet": 15.001535642000002,
+        "yaw": 0,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "boot",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 0.05,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": 0.5,
+        "z": 0.5,
+        "feet": 9,
+        "yaw": 3.141592653589793,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "cold-before-role",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 1.6734999999999933,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": 1170.5,
+        "z": 466.5,
+        "feet": 16.001601743000002,
+        "yaw": -0.4636476090008061,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "cold-after-role",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 2.6904999999999983,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": 1159.5,
+        "z": 498.5,
+        "feet": 15.001535642,
+        "yaw": 3.141592653589793,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    }
+  ],
+  "before": {
+    "receipt": {
+      "placementSha256": "1cdd9da64308a739d21ddc647593269adc29ec6a79ec419ce5d68c8a36734e4c",
+      "pavedStageSha256": "0931c8fe23b1d7f819462edc7e920ad36557e96aa37d339102319de25d526cad",
+      "plots": [
+        {
+          "canonicalId": "r2:bank:mountain:medium:01",
+          "sourceVersion": "b353c390bd007ccf333d40b8174a2955c8aa8f0978d011fe57bc3ff35116c839",
+          "origin": [
+            1129,
+            13,
+            481
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          1159,
+          15,
+          497
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 0
+      },
+      {
+        "at": [
+          1166,
+          15,
+          497
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1144,
+          15,
+          518
+        ],
+        "numericId": 171,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1169,
+          15,
+          522
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1159,
+          15,
+          487
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1159,
+          16,
+          487
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1160,
+          15,
+          487
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1160,
+          16,
+          487
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1148,
+          15,
+          508
+        ],
+        "numericId": 67,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1148,
+          16,
+          508
+        ],
+        "numericId": 67,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1149,
+          15,
+          508
+        ],
+        "numericId": 67,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1149,
+          16,
+          508
+        ],
+        "numericId": 67,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1164,
+          15,
+          508
+        ],
+        "numericId": 67,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1164,
+          16,
+          508
+        ],
+        "numericId": 67,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1165,
+          15,
+          508
+        ],
+        "numericId": 67,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1165,
+          16,
+          508
+        ],
+        "numericId": 67,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1155,
+          15,
+          518
+        ],
+        "numericId": 67,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1155,
+          16,
+          518
+        ],
+        "numericId": 67,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1155,
+          15,
+          519
+        ],
+        "numericId": 67,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1155,
+          16,
+          519
+        ],
+        "numericId": 67,
+        "orientation": 1
+      }
+    ],
+    "banks": {
+      "base": "814d0d386dd17aa725f6602ac69974579e2c5e5c7db9113c370fe64366ead0fb",
+      "profile": "0ceceb03035b442fde68a8ae498e53fd591bd7f15350df4b4c8f13377ed4b6bd",
+      "pack2": "b7b5802fa7bce02abae3891b89ee90f2aaf30ee8bd3adfd7f608ccba2cfde9cc",
+      "manual14": "59f04713a87c4586ee7e07af439fddd90546df55eb44710b82eb67446875c771",
+      "pack5": "c07003124e0b6171ccc00807fc982eaa5f395169760111932cfaca3ed3117806",
+      "pack3": "0b68c2f17b80ef9a3f8a69e3a85267eb0ba3f0efd1dd5445085122f645af6d9d",
+      "constructionFence": "5bd9c4f5520c96491f2fe3f227e34e4f9dd1962a8a221c9f8aba039a80eab56f"
+    }
+  },
+  "strictWarm": {
+    "schema": "mythwrought.bank-strict-exterior-supplement.v1",
+    "phase": "B-warm",
+    "planSha256": "c25cb9e7f0d67da7d761e3fea4b021f97ea68a38c79eff8a32c55343c829b867",
+    "owners": [
+      "70,31",
+      "70,32",
+      "70,33",
+      "71,30",
+      "71,31",
+      "71,32",
+      "71,33",
+      "72,30",
+      "72,31",
+      "72,32",
+      "72,33",
+      "73,30",
+      "73,31",
+      "73,32",
+      "73,33",
+      "74,31",
+      "74,32",
+      "74,33",
+      "sky:70,31,0",
+      "sky:70,32,0",
+      "sky:70,33,0",
+      "sky:71,30,0",
+      "sky:71,31,0",
+      "sky:71,32,0",
+      "sky:71,33,0",
+      "sky:72,30,0",
+      "sky:72,31,0",
+      "sky:72,32,0",
+      "sky:72,33,0",
+      "sky:73,30,0",
+      "sky:73,31,0",
+      "sky:73,32,0",
+      "sky:73,33,0",
+      "sky:74,31,0",
+      "sky:74,32,0",
+      "sky:74,33,0"
+    ],
+    "covered": [
+      "70,31",
+      "70,32",
+      "70,33",
+      "71,30",
+      "71,31",
+      "71,32",
+      "71,33",
+      "72,30",
+      "72,31",
+      "72,32",
+      "72,33",
+      "73,30",
+      "73,31",
+      "73,32",
+      "73,33",
+      "74,31",
+      "74,32",
+      "74,33",
+      "sky:70,31,0",
+      "sky:70,32,0",
+      "sky:70,33,0",
+      "sky:71,30,0",
+      "sky:71,31,0",
+      "sky:71,32,0",
+      "sky:71,33,0",
+      "sky:72,30,0",
+      "sky:72,31,0",
+      "sky:72,32,0",
+      "sky:72,33,0",
+      "sky:73,30,0",
+      "sky:73,31,0",
+      "sky:73,32,0",
+      "sky:73,33,0",
+      "sky:74,31,0",
+      "sky:74,32,0",
+      "sky:74,33,0"
+    ],
+    "uncovered": [],
+    "captured": [
+      {
+        "label": "foreground-clear@1139,13,481/0.58",
+        "seat": [
+          1139,
+          13,
+          481
+        ],
+        "target": [
+          1159.5,
+          17.64,
+          512
+        ],
+        "angle": 3.7127913178788465,
+        "gap": 7,
+        "visible": [
+          "70,31",
+          "70,32",
+          "70,33",
+          "71,30",
+          "71,31",
+          "71,32",
+          "71,33",
+          "72,30",
+          "72,31",
+          "72,32",
+          "72,33",
+          "73,30",
+          "73,31",
+          "73,32",
+          "73,33",
+          "74,31",
+          "74,32",
+          "74,33",
+          "sky:70,31,0",
+          "sky:70,32,0",
+          "sky:70,33,0",
+          "sky:71,30,0",
+          "sky:71,31,0",
+          "sky:71,32,0",
+          "sky:71,33,0",
+          "sky:72,30,0",
+          "sky:72,31,0",
+          "sky:72,32,0",
+          "sky:72,33,0",
+          "sky:73,30,0",
+          "sky:73,31,0",
+          "sky:73,32,0",
+          "sky:73,33,0",
+          "sky:74,31,0",
+          "sky:74,32,0",
+          "sky:74,33,0"
+        ],
+        "ineligible": [
+          "70,33",
+          "71,33",
+          "72,33",
+          "73,33",
+          "74,31",
+          "74,32",
+          "74,33",
+          "sky:70,33,0",
+          "sky:71,33,0",
+          "sky:72,33,0",
+          "sky:73,33,0",
+          "sky:74,31,0",
+          "sky:74,32,0",
+          "sky:74,33,0"
+        ],
+        "countable": [
+          "70,31",
+          "70,32",
+          "71,30",
+          "71,31",
+          "71,32",
+          "72,30",
+          "72,31",
+          "72,32",
+          "73,30",
+          "73,31",
+          "73,32",
+          "sky:70,31,0",
+          "sky:70,32,0",
+          "sky:71,30,0",
+          "sky:71,31,0",
+          "sky:71,32,0",
+          "sky:72,30,0",
+          "sky:72,31,0",
+          "sky:72,32,0",
+          "sky:73,30,0",
+          "sky:73,31,0",
+          "sky:73,32,0"
+        ],
+        "foreground": {
+          "face": "north",
+          "rays": [
+            {
+              "f": 0.15,
+              "h": 0.18,
+              "point": [
+                1141.65,
+                14.44,
+                487.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.43,
+              "point": [
+                1141.65,
+                16.44,
+                487.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.7,
+              "point": [
+                1141.65,
+                18.6,
+                487.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.9,
+              "point": [
+                1141.65,
+                20.2,
+                487.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.18,
+              "point": [
+                1151.85,
+                14.44,
+                487.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.43,
+              "point": [
+                1151.85,
+                16.44,
+                487.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.7,
+              "point": [
+                1151.85,
+                18.6,
+                487.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.9,
+              "point": [
+                1151.85,
+                20.2,
+                487.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.18,
+              "point": [
+                1162.05,
+                14.44,
+                487.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.43,
+              "point": [
+                1162.05,
+                16.44,
+                487.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.7,
+              "point": [
+                1162.05,
+                18.6,
+                487.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.9,
+              "point": [
+                1162.05,
+                20.2,
+                487.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.18,
+              "point": [
+                1172.25,
+                14.44,
+                487.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.43,
+              "point": [
+                1172.25,
+                16.44,
+                487.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.7,
+              "point": [
+                1172.25,
+                18.6,
+                487.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.9,
+              "point": [
+                1172.25,
+                20.2,
+                487.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.18,
+              "point": [
+                1179.9,
+                14.44,
+                487.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.43,
+              "point": [
+                1179.9,
+                16.44,
+                487.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.7,
+              "point": [
+                1179.9,
+                18.6,
+                487.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.9,
+              "point": [
+                1179.9,
+                20.2,
+                487.3
+              ],
+              "blocker": null
+            }
+          ],
+          "clear": 20,
+          "blocked": 0,
+          "total": 20
+        },
+        "sight": {
+          "hits": 33,
+          "blocked": 0,
+          "misses": 2,
+          "bins": 35,
+          "ratio": 0.9428571428571428,
+          "occupancy": 0.44512383546770506,
+          "bounds": [
+            -0.8519569013476685,
+            0.7470505086222211,
+            -0.29502810958818687,
+            0.8184722599343961
+          ],
+          "behind": 0
+        },
+        "compositionEnvelope": {
+          "bounds": [
+            -0.8797825501711437,
+            0.7817938138760062,
+            -0.40519334242946503,
+            0.9778919006572789
+          ],
+          "behind": 0,
+          "corners": 72352
+        },
+        "priorFrame": 76,
+        "sustained": [
+          {
+            "frame": 181,
+            "camera": {
+              "eye": [
+                1139.5,
+                14.551469247000002,
+                481.5
+              ],
+              "forward": [
+                0.546412111468136,
+                0.08414746516609295,
+                0.8332784699889074
+              ],
+              "right": [
+                -0.8362443673858673,
+                0,
+                0.5483569622202408
+              ],
+              "up": [
+                -0.046142848377012255,
+                0.996453312557152,
+                -0.0703678437749437
+              ],
+              "aspect": 1.7777777777777777,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 1139.5,
+              "z": 481.5,
+              "feet": 13.001469247000001,
+              "onGround": true,
+              "creative": false
+            },
+            "yaw": 0.5803981873938742,
+            "pitch": 0.08424708809900773,
+            "wanted": [
+              "71,30",
+              "71,29",
+              "70,30",
+              "72,30",
+              "71,31",
+              "70,29",
+              "72,29",
+              "70,31",
+              "72,31",
+              "sky:71,30,0",
+              "sky:72,30,0",
+              "sky:71,31,0",
+              "sky:70,31,0",
+              "sky:72,31,0",
+              "sky:73,30,0",
+              "sky:71,32,0",
+              "sky:70,32,0",
+              "sky:73,31,0",
+              "sky:72,32,0",
+              "sky:73,32,0",
+              "sky:70,29,0",
+              "73,30",
+              "71,32",
+              "73,31",
+              "70,32",
+              "72,32",
+              "73,32",
+              "74,31",
+              "74,32",
+              "70,33",
+              "71,33",
+              "72,33",
+              "73,33",
+              "74,33",
+              "sky:74,31,0",
+              "sky:74,32,0",
+              "sky:70,33,0",
+              "sky:71,33,0",
+              "sky:72,33,0",
+              "sky:73,33,0",
+              "sky:74,33,0"
+            ],
+            "resident": [
+              "71,30",
+              "71,29",
+              "70,30",
+              "72,30",
+              "71,31",
+              "70,29",
+              "72,29",
+              "70,31",
+              "72,31",
+              "73,30",
+              "71,32",
+              "73,31",
+              "70,32",
+              "72,32",
+              "73,32",
+              "71,33",
+              "74,31",
+              "70,33",
+              "72,33",
+              "sky:71,30,0",
+              "74,32",
+              "73,33",
+              "sky:72,30,0",
+              "sky:71,31,0",
+              "sky:70,29,0",
+              "sky:70,31,0",
+              "sky:72,31,0",
+              "sky:73,30,0",
+              "sky:71,32,0",
+              "sky:73,31,0",
+              "sky:70,32,0",
+              "sky:72,32,0",
+              "74,33",
+              "sky:73,32,0",
+              "sky:71,33,0",
+              "sky:74,31,0",
+              "sky:70,33,0",
+              "sky:72,33,0",
+              "sky:74,32,0",
+              "sky:73,33,0",
+              "sky:74,33,0"
+            ],
+            "pending": [],
+            "drawn": [
+              "71,30",
+              "71,29",
+              "70,30",
+              "72,30",
+              "71,31",
+              "72,29",
+              "70,31",
+              "72,31",
+              "73,30",
+              "71,32",
+              "73,31",
+              "70,32",
+              "72,32",
+              "73,32",
+              "71,33",
+              "74,31",
+              "70,33",
+              "72,33",
+              "sky:71,30,0",
+              "74,32",
+              "73,33",
+              "sky:72,30,0",
+              "sky:71,31,0",
+              "sky:70,31,0",
+              "sky:72,31,0",
+              "sky:73,30,0",
+              "sky:71,32,0",
+              "sky:73,31,0",
+              "sky:70,32,0",
+              "sky:72,32,0",
+              "74,33",
+              "sky:73,32,0",
+              "sky:71,33,0",
+              "sky:74,31,0",
+              "sky:70,33,0",
+              "sky:72,33,0",
+              "sky:74,32,0",
+              "sky:73,33,0",
+              "sky:74,33,0"
+            ],
+            "transparentDrawn": [],
+            "transparentDrawFaults": [],
+            "pack5Drawn": [
+              "1159,15,497/pack5:086/0/ledger-service"
+            ],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          },
+          {
+            "frame": 182,
+            "camera": {
+              "eye": [
+                1139.5,
+                14.551469247000002,
+                481.5
+              ],
+              "forward": [
+                0.546412111468136,
+                0.08414746516609295,
+                0.8332784699889074
+              ],
+              "right": [
+                -0.8362443673858673,
+                0,
+                0.5483569622202408
+              ],
+              "up": [
+                -0.046142848377012255,
+                0.996453312557152,
+                -0.0703678437749437
+              ],
+              "aspect": 1.7777777777777777,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 1139.5,
+              "z": 481.5,
+              "feet": 13.001469247000001,
+              "onGround": true,
+              "creative": false
+            },
+            "yaw": 0.5803981873938742,
+            "pitch": 0.08424708809900773,
+            "wanted": [
+              "71,30",
+              "71,29",
+              "70,30",
+              "72,30",
+              "71,31",
+              "70,29",
+              "72,29",
+              "70,31",
+              "72,31",
+              "sky:71,30,0",
+              "sky:72,30,0",
+              "sky:71,31,0",
+              "sky:70,31,0",
+              "sky:72,31,0",
+              "sky:73,30,0",
+              "sky:71,32,0",
+              "sky:70,32,0",
+              "sky:73,31,0",
+              "sky:72,32,0",
+              "sky:73,32,0",
+              "sky:70,29,0",
+              "73,30",
+              "71,32",
+              "73,31",
+              "70,32",
+              "72,32",
+              "73,32",
+              "74,31",
+              "74,32",
+              "70,33",
+              "71,33",
+              "72,33",
+              "73,33",
+              "74,33",
+              "sky:74,31,0",
+              "sky:74,32,0",
+              "sky:70,33,0",
+              "sky:71,33,0",
+              "sky:72,33,0",
+              "sky:73,33,0",
+              "sky:74,33,0"
+            ],
+            "resident": [
+              "71,30",
+              "71,29",
+              "70,30",
+              "72,30",
+              "71,31",
+              "70,29",
+              "72,29",
+              "70,31",
+              "72,31",
+              "73,30",
+              "71,32",
+              "73,31",
+              "70,32",
+              "72,32",
+              "73,32",
+              "71,33",
+              "74,31",
+              "70,33",
+              "72,33",
+              "sky:71,30,0",
+              "74,32",
+              "73,33",
+              "sky:72,30,0",
+              "sky:71,31,0",
+              "sky:70,29,0",
+              "sky:70,31,0",
+              "sky:72,31,0",
+              "sky:73,30,0",
+              "sky:71,32,0",
+              "sky:73,31,0",
+              "sky:70,32,0",
+              "sky:72,32,0",
+              "74,33",
+              "sky:73,32,0",
+              "sky:71,33,0",
+              "sky:74,31,0",
+              "sky:70,33,0",
+              "sky:72,33,0",
+              "sky:74,32,0",
+              "sky:73,33,0",
+              "sky:74,33,0"
+            ],
+            "pending": [],
+            "drawn": [
+              "71,30",
+              "71,29",
+              "70,30",
+              "72,30",
+              "71,31",
+              "72,29",
+              "70,31",
+              "72,31",
+              "73,30",
+              "71,32",
+              "73,31",
+              "70,32",
+              "72,32",
+              "73,32",
+              "71,33",
+              "74,31",
+              "70,33",
+              "72,33",
+              "sky:71,30,0",
+              "74,32",
+              "73,33",
+              "sky:72,30,0",
+              "sky:71,31,0",
+              "sky:70,31,0",
+              "sky:72,31,0",
+              "sky:73,30,0",
+              "sky:71,32,0",
+              "sky:73,31,0",
+              "sky:70,32,0",
+              "sky:72,32,0",
+              "74,33",
+              "sky:73,32,0",
+              "sky:71,33,0",
+              "sky:74,31,0",
+              "sky:70,33,0",
+              "sky:72,33,0",
+              "sky:74,32,0",
+              "sky:73,33,0",
+              "sky:74,33,0"
+            ],
+            "transparentDrawn": [],
+            "transparentDrawFaults": [],
+            "pack5Drawn": [
+              "1159,15,497/pack5:086/0/ledger-service"
+            ],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          },
+          {
+            "frame": 183,
+            "camera": {
+              "eye": [
+                1139.5,
+                14.551469247000002,
+                481.5
+              ],
+              "forward": [
+                0.546412111468136,
+                0.08414746516609295,
+                0.8332784699889074
+              ],
+              "right": [
+                -0.8362443673858673,
+                0,
+                0.5483569622202408
+              ],
+              "up": [
+                -0.046142848377012255,
+                0.996453312557152,
+                -0.0703678437749437
+              ],
+              "aspect": 1.7777777777777777,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 1139.5,
+              "z": 481.5,
+              "feet": 13.001469247000001,
+              "onGround": true,
+              "creative": false
+            },
+            "yaw": 0.5803981873938742,
+            "pitch": 0.08424708809900773,
+            "wanted": [
+              "71,30",
+              "71,29",
+              "70,30",
+              "72,30",
+              "71,31",
+              "70,29",
+              "72,29",
+              "70,31",
+              "72,31",
+              "sky:71,30,0",
+              "sky:72,30,0",
+              "sky:71,31,0",
+              "sky:70,31,0",
+              "sky:72,31,0",
+              "sky:73,30,0",
+              "sky:71,32,0",
+              "sky:70,32,0",
+              "sky:73,31,0",
+              "sky:72,32,0",
+              "sky:73,32,0",
+              "sky:70,29,0",
+              "73,30",
+              "71,32",
+              "73,31",
+              "70,32",
+              "72,32",
+              "73,32",
+              "74,31",
+              "74,32",
+              "70,33",
+              "71,33",
+              "72,33",
+              "73,33",
+              "74,33",
+              "sky:74,31,0",
+              "sky:74,32,0",
+              "sky:70,33,0",
+              "sky:71,33,0",
+              "sky:72,33,0",
+              "sky:73,33,0",
+              "sky:74,33,0"
+            ],
+            "resident": [
+              "71,30",
+              "71,29",
+              "70,30",
+              "72,30",
+              "71,31",
+              "70,29",
+              "72,29",
+              "70,31",
+              "72,31",
+              "73,30",
+              "71,32",
+              "73,31",
+              "70,32",
+              "72,32",
+              "73,32",
+              "71,33",
+              "74,31",
+              "70,33",
+              "72,33",
+              "sky:71,30,0",
+              "74,32",
+              "73,33",
+              "sky:72,30,0",
+              "sky:71,31,0",
+              "sky:70,29,0",
+              "sky:70,31,0",
+              "sky:72,31,0",
+              "sky:73,30,0",
+              "sky:71,32,0",
+              "sky:73,31,0",
+              "sky:70,32,0",
+              "sky:72,32,0",
+              "74,33",
+              "sky:73,32,0",
+              "sky:71,33,0",
+              "sky:74,31,0",
+              "sky:70,33,0",
+              "sky:72,33,0",
+              "sky:74,32,0",
+              "sky:73,33,0",
+              "sky:74,33,0"
+            ],
+            "pending": [],
+            "drawn": [
+              "71,30",
+              "71,29",
+              "70,30",
+              "72,30",
+              "71,31",
+              "72,29",
+              "70,31",
+              "72,31",
+              "73,30",
+              "71,32",
+              "73,31",
+              "70,32",
+              "72,32",
+              "73,32",
+              "71,33",
+              "74,31",
+              "70,33",
+              "72,33",
+              "sky:71,30,0",
+              "74,32",
+              "73,33",
+              "sky:72,30,0",
+              "sky:71,31,0",
+              "sky:70,31,0",
+              "sky:72,31,0",
+              "sky:73,30,0",
+              "sky:71,32,0",
+              "sky:73,31,0",
+              "sky:70,32,0",
+              "sky:72,32,0",
+              "74,33",
+              "sky:73,32,0",
+              "sky:71,33,0",
+              "sky:74,31,0",
+              "sky:70,33,0",
+              "sky:72,33,0",
+              "sky:74,32,0",
+              "sky:73,33,0",
+              "sky:74,33,0"
+            ],
+            "transparentDrawn": [],
+            "transparentDrawFaults": [],
+            "pack5Drawn": [
+              "1159,15,497/pack5:086/0/ledger-service"
+            ],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          },
+          {
+            "frame": 184,
+            "camera": {
+              "eye": [
+                1139.5,
+                14.551469247000002,
+                481.5
+              ],
+              "forward": [
+                0.546412111468136,
+                0.08414746516609295,
+                0.8332784699889074
+              ],
+              "right": [
+                -0.8362443673858673,
+                0,
+                0.5483569622202408
+              ],
+              "up": [
+                -0.046142848377012255,
+                0.996453312557152,
+                -0.0703678437749437
+              ],
+              "aspect": 1.7777777777777777,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 1139.5,
+              "z": 481.5,
+              "feet": 13.001469247000001,
+              "onGround": true,
+              "creative": false
+            },
+            "yaw": 0.5803981873938742,
+            "pitch": 0.08424708809900773,
+            "wanted": [
+              "71,30",
+              "71,29",
+              "70,30",
+              "72,30",
+              "71,31",
+              "70,29",
+              "72,29",
+              "70,31",
+              "72,31",
+              "sky:71,30,0",
+              "sky:72,30,0",
+              "sky:71,31,0",
+              "sky:70,31,0",
+              "sky:72,31,0",
+              "sky:73,30,0",
+              "sky:71,32,0",
+              "sky:70,32,0",
+              "sky:73,31,0",
+              "sky:72,32,0",
+              "sky:73,32,0",
+              "sky:70,29,0",
+              "73,30",
+              "71,32",
+              "73,31",
+              "70,32",
+              "72,32",
+              "73,32",
+              "74,31",
+              "74,32",
+              "70,33",
+              "71,33",
+              "72,33",
+              "73,33",
+              "74,33",
+              "sky:74,31,0",
+              "sky:74,32,0",
+              "sky:70,33,0",
+              "sky:71,33,0",
+              "sky:72,33,0",
+              "sky:73,33,0",
+              "sky:74,33,0"
+            ],
+            "resident": [
+              "71,30",
+              "71,29",
+              "70,30",
+              "72,30",
+              "71,31",
+              "70,29",
+              "72,29",
+              "70,31",
+              "72,31",
+              "73,30",
+              "71,32",
+              "73,31",
+              "70,32",
+              "72,32",
+              "73,32",
+              "71,33",
+              "74,31",
+              "70,33",
+              "72,33",
+              "sky:71,30,0",
+              "74,32",
+              "73,33",
+              "sky:72,30,0",
+              "sky:71,31,0",
+              "sky:70,29,0",
+              "sky:70,31,0",
+              "sky:72,31,0",
+              "sky:73,30,0",
+              "sky:71,32,0",
+              "sky:73,31,0",
+              "sky:70,32,0",
+              "sky:72,32,0",
+              "74,33",
+              "sky:73,32,0",
+              "sky:71,33,0",
+              "sky:74,31,0",
+              "sky:70,33,0",
+              "sky:72,33,0",
+              "sky:74,32,0",
+              "sky:73,33,0",
+              "sky:74,33,0"
+            ],
+            "pending": [],
+            "drawn": [
+              "71,30",
+              "71,29",
+              "70,30",
+              "72,30",
+              "71,31",
+              "72,29",
+              "70,31",
+              "72,31",
+              "73,30",
+              "71,32",
+              "73,31",
+              "70,32",
+              "72,32",
+              "73,32",
+              "71,33",
+              "74,31",
+              "70,33",
+              "72,33",
+              "sky:71,30,0",
+              "74,32",
+              "73,33",
+              "sky:72,30,0",
+              "sky:71,31,0",
+              "sky:70,31,0",
+              "sky:72,31,0",
+              "sky:73,30,0",
+              "sky:71,32,0",
+              "sky:73,31,0",
+              "sky:70,32,0",
+              "sky:72,32,0",
+              "74,33",
+              "sky:73,32,0",
+              "sky:71,33,0",
+              "sky:74,31,0",
+              "sky:70,33,0",
+              "sky:72,33,0",
+              "sky:74,32,0",
+              "sky:73,33,0",
+              "sky:74,33,0"
+            ],
+            "transparentDrawn": [],
+            "transparentDrawFaults": [],
+            "pack5Drawn": [
+              "1159,15,497/pack5:086/0/ledger-service"
+            ],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          }
+        ],
+        "frame": {
+          "frame": 184,
+          "camera": {
+            "eye": [
+              1139.5,
+              14.551469247000002,
+              481.5
+            ],
+            "forward": [
+              0.546412111468136,
+              0.08414746516609295,
+              0.8332784699889074
+            ],
+            "right": [
+              -0.8362443673858673,
+              0,
+              0.5483569622202408
+            ],
+            "up": [
+              -0.046142848377012255,
+              0.996453312557152,
+              -0.0703678437749437
+            ],
+            "aspect": 1.7777777777777777,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": 1139.5,
+            "z": 481.5,
+            "feet": 13.001469247000001,
+            "onGround": true,
+            "creative": false
+          },
+          "yaw": 0.5803981873938742,
+          "pitch": 0.08424708809900773,
+          "wanted": [
+            "71,30",
+            "71,29",
+            "70,30",
+            "72,30",
+            "71,31",
+            "70,29",
+            "72,29",
+            "70,31",
+            "72,31",
+            "sky:71,30,0",
+            "sky:72,30,0",
+            "sky:71,31,0",
+            "sky:70,31,0",
+            "sky:72,31,0",
+            "sky:73,30,0",
+            "sky:71,32,0",
+            "sky:70,32,0",
+            "sky:73,31,0",
+            "sky:72,32,0",
+            "sky:73,32,0",
+            "sky:70,29,0",
+            "73,30",
+            "71,32",
+            "73,31",
+            "70,32",
+            "72,32",
+            "73,32",
+            "74,31",
+            "74,32",
+            "70,33",
+            "71,33",
+            "72,33",
+            "73,33",
+            "74,33",
+            "sky:74,31,0",
+            "sky:74,32,0",
+            "sky:70,33,0",
+            "sky:71,33,0",
+            "sky:72,33,0",
+            "sky:73,33,0",
+            "sky:74,33,0"
+          ],
+          "resident": [
+            "71,30",
+            "71,29",
+            "70,30",
+            "72,30",
+            "71,31",
+            "70,29",
+            "72,29",
+            "70,31",
+            "72,31",
+            "73,30",
+            "71,32",
+            "73,31",
+            "70,32",
+            "72,32",
+            "73,32",
+            "71,33",
+            "74,31",
+            "70,33",
+            "72,33",
+            "sky:71,30,0",
+            "74,32",
+            "73,33",
+            "sky:72,30,0",
+            "sky:71,31,0",
+            "sky:70,29,0",
+            "sky:70,31,0",
+            "sky:72,31,0",
+            "sky:73,30,0",
+            "sky:71,32,0",
+            "sky:73,31,0",
+            "sky:70,32,0",
+            "sky:72,32,0",
+            "74,33",
+            "sky:73,32,0",
+            "sky:71,33,0",
+            "sky:74,31,0",
+            "sky:70,33,0",
+            "sky:72,33,0",
+            "sky:74,32,0",
+            "sky:73,33,0",
+            "sky:74,33,0"
+          ],
+          "pending": [],
+          "drawn": [
+            "71,30",
+            "71,29",
+            "70,30",
+            "72,30",
+            "71,31",
+            "72,29",
+            "70,31",
+            "72,31",
+            "73,30",
+            "71,32",
+            "73,31",
+            "70,32",
+            "72,32",
+            "73,32",
+            "71,33",
+            "74,31",
+            "70,33",
+            "72,33",
+            "sky:71,30,0",
+            "74,32",
+            "73,33",
+            "sky:72,30,0",
+            "sky:71,31,0",
+            "sky:70,31,0",
+            "sky:72,31,0",
+            "sky:73,30,0",
+            "sky:71,32,0",
+            "sky:73,31,0",
+            "sky:70,32,0",
+            "sky:72,32,0",
+            "74,33",
+            "sky:73,32,0",
+            "sky:71,33,0",
+            "sky:74,31,0",
+            "sky:70,33,0",
+            "sky:72,33,0",
+            "sky:74,32,0",
+            "sky:73,33,0",
+            "sky:74,33,0"
+          ],
+          "transparentDrawn": [],
+          "transparentDrawFaults": [],
+          "pack5Drawn": [
+            "1159,15,497/pack5:086/0/ledger-service"
+          ],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "witness": {
+          "ready": true,
+          "reason": "capture-for-review",
+          "expected": [
+            "70,31",
+            "70,32",
+            "70,33",
+            "71,30",
+            "71,31",
+            "71,32",
+            "71,33",
+            "72,30",
+            "72,31",
+            "72,32",
+            "72,33",
+            "73,30",
+            "73,31",
+            "73,32",
+            "73,33",
+            "74,31",
+            "74,32",
+            "74,33",
+            "sky:70,31,0",
+            "sky:70,32,0",
+            "sky:70,33,0",
+            "sky:71,30,0",
+            "sky:71,31,0",
+            "sky:71,32,0",
+            "sky:71,33,0",
+            "sky:72,30,0",
+            "sky:72,31,0",
+            "sky:72,32,0",
+            "sky:72,33,0",
+            "sky:73,30,0",
+            "sky:73,31,0",
+            "sky:73,32,0",
+            "sky:73,33,0",
+            "sky:74,31,0",
+            "sky:74,32,0",
+            "sky:74,33,0"
+          ],
+          "offscreen": [],
+          "ineligible": [],
+          "missing": [],
+          "pending": [],
+          "notDrawn": [],
+          "aimError": {
+            "yaw": 0,
+            "pitch": 0.0002322341693311164
+          },
+          "legal": true,
+          "aimed": true,
+          "fresh": true,
+          "healthy": true,
+          "frame": 184
+        },
+        "postFrame": {
+          "frame": 206,
+          "camera": {
+            "eye": [
+              1139.5,
+              14.551469247000002,
+              481.5
+            ],
+            "forward": [
+              0.546412111468136,
+              0.08414746516609295,
+              0.8332784699889074
+            ],
+            "right": [
+              -0.8362443673858673,
+              0,
+              0.5483569622202408
+            ],
+            "up": [
+              -0.046142848377012255,
+              0.996453312557152,
+              -0.0703678437749437
+            ],
+            "aspect": 1.7777777777777777,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": 1139.5,
+            "z": 481.5,
+            "feet": 13.001469247000001,
+            "onGround": true,
+            "creative": false
+          },
+          "yaw": 0.5803981873938742,
+          "pitch": 0.08424708809900773,
+          "wanted": [
+            "71,30",
+            "71,29",
+            "70,30",
+            "72,30",
+            "71,31",
+            "70,29",
+            "72,29",
+            "70,31",
+            "72,31",
+            "sky:71,30,0",
+            "sky:72,30,0",
+            "sky:71,31,0",
+            "sky:70,31,0",
+            "sky:72,31,0",
+            "sky:73,30,0",
+            "sky:71,32,0",
+            "sky:70,32,0",
+            "sky:73,31,0",
+            "sky:72,32,0",
+            "sky:73,32,0",
+            "sky:70,29,0",
+            "73,30",
+            "71,32",
+            "73,31",
+            "70,32",
+            "72,32",
+            "73,32",
+            "74,31",
+            "74,32",
+            "70,33",
+            "71,33",
+            "72,33",
+            "73,33",
+            "74,33",
+            "sky:74,31,0",
+            "sky:74,32,0",
+            "sky:70,33,0",
+            "sky:71,33,0",
+            "sky:72,33,0",
+            "sky:73,33,0",
+            "sky:74,33,0"
+          ],
+          "resident": [
+            "71,30",
+            "71,29",
+            "70,30",
+            "72,30",
+            "71,31",
+            "70,29",
+            "72,29",
+            "70,31",
+            "72,31",
+            "73,30",
+            "71,32",
+            "73,31",
+            "70,32",
+            "72,32",
+            "73,32",
+            "71,33",
+            "74,31",
+            "70,33",
+            "72,33",
+            "sky:71,30,0",
+            "74,32",
+            "73,33",
+            "sky:72,30,0",
+            "sky:71,31,0",
+            "sky:70,29,0",
+            "sky:70,31,0",
+            "sky:72,31,0",
+            "sky:73,30,0",
+            "sky:71,32,0",
+            "sky:73,31,0",
+            "sky:70,32,0",
+            "sky:72,32,0",
+            "74,33",
+            "sky:73,32,0",
+            "sky:71,33,0",
+            "sky:74,31,0",
+            "sky:70,33,0",
+            "sky:72,33,0",
+            "sky:74,32,0",
+            "sky:73,33,0",
+            "sky:74,33,0"
+          ],
+          "pending": [],
+          "drawn": [
+            "71,30",
+            "71,29",
+            "70,30",
+            "72,30",
+            "71,31",
+            "72,29",
+            "70,31",
+            "72,31",
+            "73,30",
+            "71,32",
+            "73,31",
+            "70,32",
+            "72,32",
+            "73,32",
+            "71,33",
+            "74,31",
+            "70,33",
+            "72,33",
+            "sky:71,30,0",
+            "74,32",
+            "73,33",
+            "sky:72,30,0",
+            "sky:71,31,0",
+            "sky:70,31,0",
+            "sky:72,31,0",
+            "sky:73,30,0",
+            "sky:71,32,0",
+            "sky:73,31,0",
+            "sky:70,32,0",
+            "sky:72,32,0",
+            "74,33",
+            "sky:73,32,0",
+            "sky:71,33,0",
+            "sky:74,31,0",
+            "sky:70,33,0",
+            "sky:72,33,0",
+            "sky:74,32,0",
+            "sky:73,33,0",
+            "sky:74,33,0"
+          ],
+          "transparentDrawn": [],
+          "transparentDrawFaults": [],
+          "pack5Drawn": [
+            "1159,15,497/pack5:086/0/ledger-service"
+          ],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "before": {
+          "state": "ready",
+          "measured": {
+            "health": 100,
+            "elapsed": 3.2713000000000134,
+            "authority": "canonical"
+          },
+          "firstHealth": 100,
+          "customer": {
+            "x": 1139.5,
+            "z": 481.5,
+            "feet": 13.001469247000001,
+            "yaw": 0.5803981873938742,
+            "seed": 2131249359,
+            "creative": false,
+            "onGround": true
+          },
+          "lease": true
+        },
+        "after": {
+          "state": "ready",
+          "measured": {
+            "health": 100,
+            "elapsed": 3.4713000000000136,
+            "authority": "canonical"
+          },
+          "firstHealth": 100,
+          "customer": {
+            "x": 1139.5,
+            "z": 481.5,
+            "feet": 13.001469247000001,
+            "yaw": 0.5803981873938742,
+            "seed": 2131249359,
+            "creative": false,
+            "onGround": true
+          },
+          "lease": true
+        },
+        "imageName": "B-warm-source-exterior-0.png",
+        "imageSha256": "676057761e28b50a2ee9f67f80a2ed770c46b280bba534d4d87d4457829eb609",
+        "preview": {
+          "verifiedWholeSource": true,
+          "budget": {
+            "active": true,
+            "scope": {
+              "site": "civ:surface-v1:2131249359:1:0",
+              "seed": 2131249359,
+              "generator": "mythwrought-world-ascension-v120"
+            },
+            "plot": {
+              "canonicalId": "r2:bank:mountain:medium:01",
+              "sourceVersion": "b353c390bd007ccf333d40b8174a2955c8aa8f0978d011fe57bc3ff35116c839",
+              "origin": [
+                1129,
+                13,
+                481
+              ],
+              "turns": 0
+            },
+            "pairSha256": "8b5457cb3f6fa21c3639ce7be41608921c88869dcaec98573a453e072f3110a6",
+            "manifestSha256": "f168456b92de105f540e3ba994c762b8077fd2dbc7139d33c543ba8c7e1db886",
+            "sourceOwners": [
+              "70,31",
+              "70,32",
+              "70,33",
+              "71,30",
+              "71,31",
+              "71,32",
+              "71,33",
+              "72,30",
+              "72,31",
+              "72,32",
+              "72,33",
+              "73,30",
+              "73,31",
+              "73,32",
+              "73,33",
+              "74,31",
+              "74,32",
+              "74,33",
+              "sky:70,31,0",
+              "sky:70,32,0",
+              "sky:70,33,0",
+              "sky:71,30,0",
+              "sky:71,31,0",
+              "sky:71,32,0",
+              "sky:71,33,0",
+              "sky:72,30,0",
+              "sky:72,31,0",
+              "sky:72,32,0",
+              "sky:72,33,0",
+              "sky:73,30,0",
+              "sky:73,31,0",
+              "sky:73,32,0",
+              "sky:73,33,0",
+              "sky:74,31,0",
+              "sky:74,32,0",
+              "sky:74,33,0"
+            ],
+            "limits": {
+              "totalOwners": 64,
+              "upperOwners": 24,
+              "residentBytes": 67108864
+            },
+            "allowed": [
+              "70,29",
+              "70,30",
+              "70,31",
+              "70,32",
+              "70,33",
+              "71,29",
+              "71,30",
+              "71,31",
+              "71,32",
+              "71,33",
+              "72,29",
+              "72,30",
+              "72,31",
+              "72,32",
+              "72,33",
+              "73,30",
+              "73,31",
+              "73,32",
+              "73,33",
+              "74,31",
+              "74,32",
+              "74,33",
+              "sky:70,29,0",
+              "sky:70,31,0",
+              "sky:70,32,0",
+              "sky:70,33,0",
+              "sky:71,30,0",
+              "sky:71,31,0",
+              "sky:71,32,0",
+              "sky:71,33,0",
+              "sky:72,30,0",
+              "sky:72,31,0",
+              "sky:72,32,0",
+              "sky:72,33,0",
+              "sky:73,30,0",
+              "sky:73,31,0",
+              "sky:73,32,0",
+              "sky:73,33,0",
+              "sky:74,31,0",
+              "sky:74,32,0",
+              "sky:74,33,0"
+            ],
+            "measured": true,
+            "stagedBytes": 0,
+            "peakBytes": 42771024,
+            "budgetVerified": true,
+            "residentBytes": 42771024,
+            "residentByteLimit": 67108864,
+            "sourceVersion": "b353c390bd007ccf333d40b8174a2955c8aa8f0978d011fe57bc3ff35116c839",
+            "residentOwners": 41
+          },
+          "afterBudget": {
+            "active": true,
+            "scope": {
+              "site": "civ:surface-v1:2131249359:1:0",
+              "seed": 2131249359,
+              "generator": "mythwrought-world-ascension-v120"
+            },
+            "plot": {
+              "canonicalId": "r2:bank:mountain:medium:01",
+              "sourceVersion": "b353c390bd007ccf333d40b8174a2955c8aa8f0978d011fe57bc3ff35116c839",
+              "origin": [
+                1129,
+                13,
+                481
+              ],
+              "turns": 0
+            },
+            "pairSha256": "8b5457cb3f6fa21c3639ce7be41608921c88869dcaec98573a453e072f3110a6",
+            "manifestSha256": "f168456b92de105f540e3ba994c762b8077fd2dbc7139d33c543ba8c7e1db886",
+            "sourceOwners": [
+              "70,31",
+              "70,32",
+              "70,33",
+              "71,30",
+              "71,31",
+              "71,32",
+              "71,33",
+              "72,30",
+              "72,31",
+              "72,32",
+              "72,33",
+              "73,30",
+              "73,31",
+              "73,32",
+              "73,33",
+              "74,31",
+              "74,32",
+              "74,33",
+              "sky:70,31,0",
+              "sky:70,32,0",
+              "sky:70,33,0",
+              "sky:71,30,0",
+              "sky:71,31,0",
+              "sky:71,32,0",
+              "sky:71,33,0",
+              "sky:72,30,0",
+              "sky:72,31,0",
+              "sky:72,32,0",
+              "sky:72,33,0",
+              "sky:73,30,0",
+              "sky:73,31,0",
+              "sky:73,32,0",
+              "sky:73,33,0",
+              "sky:74,31,0",
+              "sky:74,32,0",
+              "sky:74,33,0"
+            ],
+            "limits": {
+              "totalOwners": 64,
+              "upperOwners": 24,
+              "residentBytes": 67108864
+            },
+            "allowed": [
+              "70,29",
+              "70,30",
+              "70,31",
+              "70,32",
+              "70,33",
+              "71,29",
+              "71,30",
+              "71,31",
+              "71,32",
+              "71,33",
+              "72,29",
+              "72,30",
+              "72,31",
+              "72,32",
+              "72,33",
+              "73,30",
+              "73,31",
+              "73,32",
+              "73,33",
+              "74,31",
+              "74,32",
+              "74,33",
+              "sky:70,29,0",
+              "sky:70,31,0",
+              "sky:70,32,0",
+              "sky:70,33,0",
+              "sky:71,30,0",
+              "sky:71,31,0",
+              "sky:71,32,0",
+              "sky:71,33,0",
+              "sky:72,30,0",
+              "sky:72,31,0",
+              "sky:72,32,0",
+              "sky:72,33,0",
+              "sky:73,30,0",
+              "sky:73,31,0",
+              "sky:73,32,0",
+              "sky:73,33,0",
+              "sky:74,31,0",
+              "sky:74,32,0",
+              "sky:74,33,0"
+            ],
+            "measured": true,
+            "stagedBytes": 0,
+            "peakBytes": 42771024,
+            "budgetVerified": true,
+            "residentBytes": 42771024,
+            "residentByteLimit": 67108864,
+            "sourceVersion": "b353c390bd007ccf333d40b8174a2955c8aa8f0978d011fe57bc3ff35116c839",
+            "residentOwners": 41
+          },
+          "manifestRead": {
+            "reads": 1,
+            "rejected": [],
+            "manifestSha256": "f168456b92de105f540e3ba994c762b8077fd2dbc7139d33c543ba8c7e1db886"
+          },
+          "offlineBeforeImage": true
+        }
+      },
+      {
+        "label": "foreground-clear@1193,13,541/0.41",
+        "seat": [
+          1193,
+          13,
+          541
+        ],
+        "target": [
+          1159.5,
+          16.28,
+          512
+        ],
+        "angle": 0.8567979964335799,
+        "gap": 11,
+        "visible": [
+          "70,31",
+          "70,32",
+          "70,33",
+          "71,30",
+          "71,31",
+          "71,32",
+          "71,33",
+          "72,30",
+          "72,31",
+          "72,32",
+          "72,33",
+          "73,30",
+          "73,31",
+          "73,32",
+          "73,33",
+          "74,31",
+          "74,32",
+          "74,33",
+          "sky:70,31,0",
+          "sky:70,32,0",
+          "sky:70,33,0",
+          "sky:71,30,0",
+          "sky:71,31,0",
+          "sky:71,32,0",
+          "sky:71,33,0",
+          "sky:72,30,0",
+          "sky:72,31,0",
+          "sky:72,32,0",
+          "sky:72,33,0",
+          "sky:73,30,0",
+          "sky:73,31,0",
+          "sky:73,32,0",
+          "sky:73,33,0",
+          "sky:74,31,0",
+          "sky:74,32,0",
+          "sky:74,33,0"
+        ],
+        "ineligible": [
+          "70,31",
+          "70,32",
+          "70,33",
+          "71,30",
+          "71,31",
+          "71,32",
+          "71,33",
+          "72,30",
+          "73,30",
+          "sky:70,31,0",
+          "sky:70,32,0",
+          "sky:70,33,0",
+          "sky:71,30,0",
+          "sky:71,31,0",
+          "sky:71,32,0",
+          "sky:71,33,0",
+          "sky:72,30,0",
+          "sky:73,30,0"
+        ],
+        "countable": [
+          "72,31",
+          "72,32",
+          "72,33",
+          "73,31",
+          "73,32",
+          "73,33",
+          "74,31",
+          "74,32",
+          "74,33",
+          "sky:72,31,0",
+          "sky:72,32,0",
+          "sky:72,33,0",
+          "sky:73,31,0",
+          "sky:73,32,0",
+          "sky:73,33,0",
+          "sky:74,31,0",
+          "sky:74,32,0",
+          "sky:74,33,0"
+        ],
+        "foreground": {
+          "face": "east",
+          "rays": [
+            {
+              "f": 0.15,
+              "h": 0.18,
+              "point": [
+                1184.7,
+                14.44,
+                494.5
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.43,
+              "point": [
+                1184.7,
+                16.44,
+                494.5
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.7,
+              "point": [
+                1184.7,
+                18.6,
+                494.5
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.9,
+              "point": [
+                1184.7,
+                20.2,
+                494.5
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.18,
+              "point": [
+                1184.7,
+                14.44,
+                504.5
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.43,
+              "point": [
+                1184.7,
+                16.44,
+                504.5
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.7,
+              "point": [
+                1184.7,
+                18.6,
+                504.5
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.9,
+              "point": [
+                1184.7,
+                20.2,
+                504.5
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.18,
+              "point": [
+                1184.7,
+                14.44,
+                514.5
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.43,
+              "point": [
+                1184.7,
+                16.44,
+                514.5
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.7,
+              "point": [
+                1184.7,
+                18.6,
+                514.5
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.9,
+              "point": [
+                1184.7,
+                20.2,
+                514.5
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.18,
+              "point": [
+                1184.7,
+                14.44,
+                524.5
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.43,
+              "point": [
+                1184.7,
+                16.44,
+                524.5
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.7,
+              "point": [
+                1184.7,
+                18.6,
+                524.5
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.9,
+              "point": [
+                1184.7,
+                20.2,
+                524.5
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.18,
+              "point": [
+                1184.7,
+                14.44,
+                532
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.43,
+              "point": [
+                1184.7,
+                16.44,
+                532
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.7,
+              "point": [
+                1184.7,
+                18.6,
+                532
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.9,
+              "point": [
+                1184.7,
+                20.2,
+                532
+              ],
+              "blocker": null
+            }
+          ],
+          "clear": 20,
+          "blocked": 0,
+          "total": 20
+        },
+        "sight": {
+          "hits": 21,
+          "blocked": 0,
+          "misses": 0,
+          "bins": 21,
+          "ratio": 1,
+          "occupancy": 0.24259651674178676,
+          "bounds": [
+            -0.5125043433418601,
+            0.5193793232989801,
+            -0.1982041497063636,
+            0.7421984347497986
+          ],
+          "behind": 0
+        },
+        "compositionEnvelope": {
+          "bounds": [
+            -0.5291032101196771,
+            0.5399467261454093,
+            -0.2835647333427538,
+            0.8705972774931833
+          ],
+          "behind": 0,
+          "corners": 72352
+        },
+        "priorFrame": 222,
+        "sustained": [
+          {
+            "frame": 290,
+            "camera": {
+              "eye": [
+                1193.5,
+                14.551601742999999,
+                541.5
+              ],
+              "forward": [
+                -0.7547716709860843,
+                0.038182566885178404,
+                -0.6548754204143967
+              ],
+              "right": [
+                0.6553533172180095,
+                0,
+                -0.7553224673021126
+              ],
+              "up": [
+                0.028840150627640893,
+                0.9992707799120611,
+                0.025023071868100186
+              ],
+              "aspect": 1.7777777777777777,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 1193.5,
+              "z": 541.5,
+              "feet": 13.001601742999998,
+              "onGround": true,
+              "creative": false
+            },
+            "yaw": -2.2854466224387373,
+            "pitch": 0.03819185075815675,
+            "wanted": [
+              "74,33",
+              "74,32",
+              "73,33",
+              "75,33",
+              "74,34",
+              "73,32",
+              "75,32",
+              "73,34",
+              "75,34",
+              "sky:74,33,0",
+              "sky:73,33,0",
+              "sky:74,32,0",
+              "sky:73,32,0",
+              "sky:72,33,0",
+              "sky:72,32,0",
+              "sky:74,31,0",
+              "sky:73,31,0",
+              "sky:72,31,0",
+              "74,31",
+              "72,33",
+              "76,33",
+              "74,35",
+              "73,31",
+              "72,32",
+              "72,31",
+              "71,30",
+              "72,30",
+              "73,30",
+              "71,31",
+              "70,31",
+              "70,32",
+              "71,32",
+              "70,33",
+              "71,33",
+              "sky:71,30,0",
+              "sky:72,30,0",
+              "sky:73,30,0",
+              "sky:71,31,0",
+              "sky:70,31,0",
+              "sky:70,32,0",
+              "sky:71,32,0",
+              "sky:70,33,0",
+              "sky:71,33,0"
+            ],
+            "resident": [
+              "72,31",
+              "73,31",
+              "72,32",
+              "73,32",
+              "sky:72,31,0",
+              "sky:73,31,0",
+              "sky:72,32,0",
+              "sky:73,32,0",
+              "74,33",
+              "74,32",
+              "73,33",
+              "75,33",
+              "74,34",
+              "75,32",
+              "73,34",
+              "75,34",
+              "74,31",
+              "72,33",
+              "76,33",
+              "74,35",
+              "71,33",
+              "73,30",
+              "71,32",
+              "sky:74,33,0",
+              "72,30",
+              "71,31",
+              "sky:74,32,0",
+              "sky:73,33,0",
+              "70,33",
+              "sky:74,31,0",
+              "sky:72,33,0",
+              "70,32",
+              "71,30",
+              "70,31",
+              "sky:71,33,0",
+              "sky:73,30,0",
+              "sky:71,32,0",
+              "sky:72,30,0",
+              "sky:71,31,0",
+              "sky:70,33,0",
+              "sky:70,32,0",
+              "sky:71,30,0",
+              "sky:70,31,0"
+            ],
+            "pending": [],
+            "drawn": [
+              "72,31",
+              "73,31",
+              "72,32",
+              "73,32",
+              "sky:72,31,0",
+              "sky:73,31,0",
+              "sky:72,32,0",
+              "sky:73,32,0",
+              "74,33",
+              "74,32",
+              "73,33",
+              "74,34",
+              "73,34",
+              "74,31",
+              "72,33",
+              "71,33",
+              "73,30",
+              "71,32",
+              "sky:74,33,0",
+              "72,30",
+              "71,31",
+              "sky:74,32,0",
+              "sky:73,33,0",
+              "70,33",
+              "sky:74,31,0",
+              "sky:72,33,0",
+              "70,32",
+              "71,30",
+              "70,31",
+              "sky:71,33,0",
+              "sky:73,30,0",
+              "sky:71,32,0",
+              "sky:72,30,0",
+              "sky:71,31,0",
+              "sky:70,33,0",
+              "sky:70,32,0",
+              "sky:71,30,0",
+              "sky:70,31,0"
+            ],
+            "transparentDrawn": [],
+            "transparentDrawFaults": [],
+            "pack5Drawn": [],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          },
+          {
+            "frame": 291,
+            "camera": {
+              "eye": [
+                1193.5,
+                14.551601742999999,
+                541.5
+              ],
+              "forward": [
+                -0.7547716709860843,
+                0.038182566885178404,
+                -0.6548754204143967
+              ],
+              "right": [
+                0.6553533172180095,
+                0,
+                -0.7553224673021126
+              ],
+              "up": [
+                0.028840150627640893,
+                0.9992707799120611,
+                0.025023071868100186
+              ],
+              "aspect": 1.7777777777777777,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 1193.5,
+              "z": 541.5,
+              "feet": 13.001601742999998,
+              "onGround": true,
+              "creative": false
+            },
+            "yaw": -2.2854466224387373,
+            "pitch": 0.03819185075815675,
+            "wanted": [
+              "74,33",
+              "74,32",
+              "73,33",
+              "75,33",
+              "74,34",
+              "73,32",
+              "75,32",
+              "73,34",
+              "75,34",
+              "sky:74,33,0",
+              "sky:73,33,0",
+              "sky:74,32,0",
+              "sky:73,32,0",
+              "sky:72,33,0",
+              "sky:72,32,0",
+              "sky:74,31,0",
+              "sky:73,31,0",
+              "sky:72,31,0",
+              "74,31",
+              "72,33",
+              "76,33",
+              "74,35",
+              "73,31",
+              "72,32",
+              "72,31",
+              "71,30",
+              "72,30",
+              "73,30",
+              "71,31",
+              "70,31",
+              "70,32",
+              "71,32",
+              "70,33",
+              "71,33",
+              "sky:71,30,0",
+              "sky:72,30,0",
+              "sky:73,30,0",
+              "sky:71,31,0",
+              "sky:70,31,0",
+              "sky:70,32,0",
+              "sky:71,32,0",
+              "sky:70,33,0",
+              "sky:71,33,0"
+            ],
+            "resident": [
+              "72,31",
+              "73,31",
+              "72,32",
+              "73,32",
+              "sky:72,31,0",
+              "sky:73,31,0",
+              "sky:72,32,0",
+              "sky:73,32,0",
+              "74,33",
+              "74,32",
+              "73,33",
+              "75,33",
+              "74,34",
+              "75,32",
+              "73,34",
+              "75,34",
+              "74,31",
+              "72,33",
+              "76,33",
+              "74,35",
+              "71,33",
+              "73,30",
+              "71,32",
+              "sky:74,33,0",
+              "72,30",
+              "71,31",
+              "sky:74,32,0",
+              "sky:73,33,0",
+              "70,33",
+              "sky:74,31,0",
+              "sky:72,33,0",
+              "70,32",
+              "71,30",
+              "70,31",
+              "sky:71,33,0",
+              "sky:73,30,0",
+              "sky:71,32,0",
+              "sky:72,30,0",
+              "sky:71,31,0",
+              "sky:70,33,0",
+              "sky:70,32,0",
+              "sky:71,30,0",
+              "sky:70,31,0"
+            ],
+            "pending": [],
+            "drawn": [
+              "72,31",
+              "73,31",
+              "72,32",
+              "73,32",
+              "sky:72,31,0",
+              "sky:73,31,0",
+              "sky:72,32,0",
+              "sky:73,32,0",
+              "74,33",
+              "74,32",
+              "73,33",
+              "74,34",
+              "73,34",
+              "74,31",
+              "72,33",
+              "71,33",
+              "73,30",
+              "71,32",
+              "sky:74,33,0",
+              "72,30",
+              "71,31",
+              "sky:74,32,0",
+              "sky:73,33,0",
+              "70,33",
+              "sky:74,31,0",
+              "sky:72,33,0",
+              "70,32",
+              "71,30",
+              "70,31",
+              "sky:71,33,0",
+              "sky:73,30,0",
+              "sky:71,32,0",
+              "sky:72,30,0",
+              "sky:71,31,0",
+              "sky:70,33,0",
+              "sky:70,32,0",
+              "sky:71,30,0",
+              "sky:70,31,0"
+            ],
+            "transparentDrawn": [],
+            "transparentDrawFaults": [],
+            "pack5Drawn": [],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          },
+          {
+            "frame": 292,
+            "camera": {
+              "eye": [
+                1193.5,
+                14.551601742999999,
+                541.5
+              ],
+              "forward": [
+                -0.7547716709860843,
+                0.038182566885178404,
+                -0.6548754204143967
+              ],
+              "right": [
+                0.6553533172180095,
+                0,
+                -0.7553224673021126
+              ],
+              "up": [
+                0.028840150627640893,
+                0.9992707799120611,
+                0.025023071868100186
+              ],
+              "aspect": 1.7777777777777777,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 1193.5,
+              "z": 541.5,
+              "feet": 13.001601742999998,
+              "onGround": true,
+              "creative": false
+            },
+            "yaw": -2.2854466224387373,
+            "pitch": 0.03819185075815675,
+            "wanted": [
+              "74,33",
+              "74,32",
+              "73,33",
+              "75,33",
+              "74,34",
+              "73,32",
+              "75,32",
+              "73,34",
+              "75,34",
+              "sky:74,33,0",
+              "sky:73,33,0",
+              "sky:74,32,0",
+              "sky:73,32,0",
+              "sky:72,33,0",
+              "sky:72,32,0",
+              "sky:74,31,0",
+              "sky:73,31,0",
+              "sky:72,31,0",
+              "74,31",
+              "72,33",
+              "76,33",
+              "74,35",
+              "73,31",
+              "72,32",
+              "72,31",
+              "71,30",
+              "72,30",
+              "73,30",
+              "71,31",
+              "70,31",
+              "70,32",
+              "71,32",
+              "70,33",
+              "71,33",
+              "sky:71,30,0",
+              "sky:72,30,0",
+              "sky:73,30,0",
+              "sky:71,31,0",
+              "sky:70,31,0",
+              "sky:70,32,0",
+              "sky:71,32,0",
+              "sky:70,33,0",
+              "sky:71,33,0"
+            ],
+            "resident": [
+              "72,31",
+              "73,31",
+              "72,32",
+              "73,32",
+              "sky:72,31,0",
+              "sky:73,31,0",
+              "sky:72,32,0",
+              "sky:73,32,0",
+              "74,33",
+              "74,32",
+              "73,33",
+              "75,33",
+              "74,34",
+              "75,32",
+              "73,34",
+              "75,34",
+              "74,31",
+              "72,33",
+              "76,33",
+              "74,35",
+              "71,33",
+              "73,30",
+              "71,32",
+              "sky:74,33,0",
+              "72,30",
+              "71,31",
+              "sky:74,32,0",
+              "sky:73,33,0",
+              "70,33",
+              "sky:74,31,0",
+              "sky:72,33,0",
+              "70,32",
+              "71,30",
+              "70,31",
+              "sky:71,33,0",
+              "sky:73,30,0",
+              "sky:71,32,0",
+              "sky:72,30,0",
+              "sky:71,31,0",
+              "sky:70,33,0",
+              "sky:70,32,0",
+              "sky:71,30,0",
+              "sky:70,31,0"
+            ],
+            "pending": [],
+            "drawn": [
+              "72,31",
+              "73,31",
+              "72,32",
+              "73,32",
+              "sky:72,31,0",
+              "sky:73,31,0",
+              "sky:72,32,0",
+              "sky:73,32,0",
+              "74,33",
+              "74,32",
+              "73,33",
+              "74,34",
+              "73,34",
+              "74,31",
+              "72,33",
+              "71,33",
+              "73,30",
+              "71,32",
+              "sky:74,33,0",
+              "72,30",
+              "71,31",
+              "sky:74,32,0",
+              "sky:73,33,0",
+              "70,33",
+              "sky:74,31,0",
+              "sky:72,33,0",
+              "70,32",
+              "71,30",
+              "70,31",
+              "sky:71,33,0",
+              "sky:73,30,0",
+              "sky:71,32,0",
+              "sky:72,30,0",
+              "sky:71,31,0",
+              "sky:70,33,0",
+              "sky:70,32,0",
+              "sky:71,30,0",
+              "sky:70,31,0"
+            ],
+            "transparentDrawn": [],
+            "transparentDrawFaults": [],
+            "pack5Drawn": [],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          },
+          {
+            "frame": 293,
+            "camera": {
+              "eye": [
+                1193.5,
+                14.551601742999999,
+                541.5
+              ],
+              "forward": [
+                -0.7547716709860843,
+                0.038182566885178404,
+                -0.6548754204143967
+              ],
+              "right": [
+                0.6553533172180095,
+                0,
+                -0.7553224673021126
+              ],
+              "up": [
+                0.028840150627640893,
+                0.9992707799120611,
+                0.025023071868100186
+              ],
+              "aspect": 1.7777777777777777,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 1193.5,
+              "z": 541.5,
+              "feet": 13.001601742999998,
+              "onGround": true,
+              "creative": false
+            },
+            "yaw": -2.2854466224387373,
+            "pitch": 0.03819185075815675,
+            "wanted": [
+              "74,33",
+              "74,32",
+              "73,33",
+              "75,33",
+              "74,34",
+              "73,32",
+              "75,32",
+              "73,34",
+              "75,34",
+              "sky:74,33,0",
+              "sky:73,33,0",
+              "sky:74,32,0",
+              "sky:73,32,0",
+              "sky:72,33,0",
+              "sky:72,32,0",
+              "sky:74,31,0",
+              "sky:73,31,0",
+              "sky:72,31,0",
+              "74,31",
+              "72,33",
+              "76,33",
+              "74,35",
+              "73,31",
+              "72,32",
+              "72,31",
+              "71,30",
+              "72,30",
+              "73,30",
+              "71,31",
+              "70,31",
+              "70,32",
+              "71,32",
+              "70,33",
+              "71,33",
+              "sky:71,30,0",
+              "sky:72,30,0",
+              "sky:73,30,0",
+              "sky:71,31,0",
+              "sky:70,31,0",
+              "sky:70,32,0",
+              "sky:71,32,0",
+              "sky:70,33,0",
+              "sky:71,33,0"
+            ],
+            "resident": [
+              "72,31",
+              "73,31",
+              "72,32",
+              "73,32",
+              "sky:72,31,0",
+              "sky:73,31,0",
+              "sky:72,32,0",
+              "sky:73,32,0",
+              "74,33",
+              "74,32",
+              "73,33",
+              "75,33",
+              "74,34",
+              "75,32",
+              "73,34",
+              "75,34",
+              "74,31",
+              "72,33",
+              "76,33",
+              "74,35",
+              "71,33",
+              "73,30",
+              "71,32",
+              "sky:74,33,0",
+              "72,30",
+              "71,31",
+              "sky:74,32,0",
+              "sky:73,33,0",
+              "70,33",
+              "sky:74,31,0",
+              "sky:72,33,0",
+              "70,32",
+              "71,30",
+              "70,31",
+              "sky:71,33,0",
+              "sky:73,30,0",
+              "sky:71,32,0",
+              "sky:72,30,0",
+              "sky:71,31,0",
+              "sky:70,33,0",
+              "sky:70,32,0",
+              "sky:71,30,0",
+              "sky:70,31,0"
+            ],
+            "pending": [],
+            "drawn": [
+              "72,31",
+              "73,31",
+              "72,32",
+              "73,32",
+              "sky:72,31,0",
+              "sky:73,31,0",
+              "sky:72,32,0",
+              "sky:73,32,0",
+              "74,33",
+              "74,32",
+              "73,33",
+              "74,34",
+              "73,34",
+              "74,31",
+              "72,33",
+              "71,33",
+              "73,30",
+              "71,32",
+              "sky:74,33,0",
+              "72,30",
+              "71,31",
+              "sky:74,32,0",
+              "sky:73,33,0",
+              "70,33",
+              "sky:74,31,0",
+              "sky:72,33,0",
+              "70,32",
+              "71,30",
+              "70,31",
+              "sky:71,33,0",
+              "sky:73,30,0",
+              "sky:71,32,0",
+              "sky:72,30,0",
+              "sky:71,31,0",
+              "sky:70,33,0",
+              "sky:70,32,0",
+              "sky:71,30,0",
+              "sky:70,31,0"
+            ],
+            "transparentDrawn": [],
+            "transparentDrawFaults": [],
+            "pack5Drawn": [],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          }
+        ],
+        "frame": {
+          "frame": 293,
+          "camera": {
+            "eye": [
+              1193.5,
+              14.551601742999999,
+              541.5
+            ],
+            "forward": [
+              -0.7547716709860843,
+              0.038182566885178404,
+              -0.6548754204143967
+            ],
+            "right": [
+              0.6553533172180095,
+              0,
+              -0.7553224673021126
+            ],
+            "up": [
+              0.028840150627640893,
+              0.9992707799120611,
+              0.025023071868100186
+            ],
+            "aspect": 1.7777777777777777,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": 1193.5,
+            "z": 541.5,
+            "feet": 13.001601742999998,
+            "onGround": true,
+            "creative": false
+          },
+          "yaw": -2.2854466224387373,
+          "pitch": 0.03819185075815675,
+          "wanted": [
+            "74,33",
+            "74,32",
+            "73,33",
+            "75,33",
+            "74,34",
+            "73,32",
+            "75,32",
+            "73,34",
+            "75,34",
+            "sky:74,33,0",
+            "sky:73,33,0",
+            "sky:74,32,0",
+            "sky:73,32,0",
+            "sky:72,33,0",
+            "sky:72,32,0",
+            "sky:74,31,0",
+            "sky:73,31,0",
+            "sky:72,31,0",
+            "74,31",
+            "72,33",
+            "76,33",
+            "74,35",
+            "73,31",
+            "72,32",
+            "72,31",
+            "71,30",
+            "72,30",
+            "73,30",
+            "71,31",
+            "70,31",
+            "70,32",
+            "71,32",
+            "70,33",
+            "71,33",
+            "sky:71,30,0",
+            "sky:72,30,0",
+            "sky:73,30,0",
+            "sky:71,31,0",
+            "sky:70,31,0",
+            "sky:70,32,0",
+            "sky:71,32,0",
+            "sky:70,33,0",
+            "sky:71,33,0"
+          ],
+          "resident": [
+            "72,31",
+            "73,31",
+            "72,32",
+            "73,32",
+            "sky:72,31,0",
+            "sky:73,31,0",
+            "sky:72,32,0",
+            "sky:73,32,0",
+            "74,33",
+            "74,32",
+            "73,33",
+            "75,33",
+            "74,34",
+            "75,32",
+            "73,34",
+            "75,34",
+            "74,31",
+            "72,33",
+            "76,33",
+            "74,35",
+            "71,33",
+            "73,30",
+            "71,32",
+            "sky:74,33,0",
+            "72,30",
+            "71,31",
+            "sky:74,32,0",
+            "sky:73,33,0",
+            "70,33",
+            "sky:74,31,0",
+            "sky:72,33,0",
+            "70,32",
+            "71,30",
+            "70,31",
+            "sky:71,33,0",
+            "sky:73,30,0",
+            "sky:71,32,0",
+            "sky:72,30,0",
+            "sky:71,31,0",
+            "sky:70,33,0",
+            "sky:70,32,0",
+            "sky:71,30,0",
+            "sky:70,31,0"
+          ],
+          "pending": [],
+          "drawn": [
+            "72,31",
+            "73,31",
+            "72,32",
+            "73,32",
+            "sky:72,31,0",
+            "sky:73,31,0",
+            "sky:72,32,0",
+            "sky:73,32,0",
+            "74,33",
+            "74,32",
+            "73,33",
+            "74,34",
+            "73,34",
+            "74,31",
+            "72,33",
+            "71,33",
+            "73,30",
+            "71,32",
+            "sky:74,33,0",
+            "72,30",
+            "71,31",
+            "sky:74,32,0",
+            "sky:73,33,0",
+            "70,33",
+            "sky:74,31,0",
+            "sky:72,33,0",
+            "70,32",
+            "71,30",
+            "70,31",
+            "sky:71,33,0",
+            "sky:73,30,0",
+            "sky:71,32,0",
+            "sky:72,30,0",
+            "sky:71,31,0",
+            "sky:70,33,0",
+            "sky:70,32,0",
+            "sky:71,30,0",
+            "sky:70,31,0"
+          ],
+          "transparentDrawn": [],
+          "transparentDrawFaults": [],
+          "pack5Drawn": [],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "witness": {
+          "ready": true,
+          "reason": "capture-for-review",
+          "expected": [
+            "70,31",
+            "70,32",
+            "70,33",
+            "71,30",
+            "71,31",
+            "71,32",
+            "71,33",
+            "72,30",
+            "72,31",
+            "72,32",
+            "72,33",
+            "73,30",
+            "73,31",
+            "73,32",
+            "73,33",
+            "74,31",
+            "74,32",
+            "74,33",
+            "sky:70,31,0",
+            "sky:70,32,0",
+            "sky:70,33,0",
+            "sky:71,30,0",
+            "sky:71,31,0",
+            "sky:71,32,0",
+            "sky:71,33,0",
+            "sky:72,30,0",
+            "sky:72,31,0",
+            "sky:72,32,0",
+            "sky:72,33,0",
+            "sky:73,30,0",
+            "sky:73,31,0",
+            "sky:73,32,0",
+            "sky:73,33,0",
+            "sky:74,31,0",
+            "sky:74,32,0",
+            "sky:74,33,0"
+          ],
+          "offscreen": [],
+          "ineligible": [],
+          "missing": [],
+          "pending": [],
+          "notDrawn": [],
+          "aimError": {
+            "yaw": 0,
+            "pitch": 0.00018629702795885936
+          },
+          "legal": true,
+          "aimed": true,
+          "fresh": true,
+          "healthy": true,
+          "frame": 293
+        },
+        "postFrame": {
+          "frame": 315,
+          "camera": {
+            "eye": [
+              1193.5,
+              14.551601742999999,
+              541.5
+            ],
+            "forward": [
+              -0.7547716709860843,
+              0.038182566885178404,
+              -0.6548754204143967
+            ],
+            "right": [
+              0.6553533172180095,
+              0,
+              -0.7553224673021126
+            ],
+            "up": [
+              0.028840150627640893,
+              0.9992707799120611,
+              0.025023071868100186
+            ],
+            "aspect": 1.7777777777777777,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": 1193.5,
+            "z": 541.5,
+            "feet": 13.001601742999998,
+            "onGround": true,
+            "creative": false
+          },
+          "yaw": -2.2854466224387373,
+          "pitch": 0.03819185075815675,
+          "wanted": [
+            "74,33",
+            "74,32",
+            "73,33",
+            "75,33",
+            "74,34",
+            "73,32",
+            "75,32",
+            "73,34",
+            "75,34",
+            "sky:74,33,0",
+            "sky:73,33,0",
+            "sky:74,32,0",
+            "sky:73,32,0",
+            "sky:72,33,0",
+            "sky:72,32,0",
+            "sky:74,31,0",
+            "sky:73,31,0",
+            "sky:72,31,0",
+            "74,31",
+            "72,33",
+            "76,33",
+            "74,35",
+            "73,31",
+            "72,32",
+            "72,31",
+            "71,30",
+            "72,30",
+            "73,30",
+            "71,31",
+            "70,31",
+            "70,32",
+            "71,32",
+            "70,33",
+            "71,33",
+            "sky:71,30,0",
+            "sky:72,30,0",
+            "sky:73,30,0",
+            "sky:71,31,0",
+            "sky:70,31,0",
+            "sky:70,32,0",
+            "sky:71,32,0",
+            "sky:70,33,0",
+            "sky:71,33,0"
+          ],
+          "resident": [
+            "72,31",
+            "73,31",
+            "72,32",
+            "73,32",
+            "sky:72,31,0",
+            "sky:73,31,0",
+            "sky:72,32,0",
+            "sky:73,32,0",
+            "74,33",
+            "74,32",
+            "73,33",
+            "75,33",
+            "74,34",
+            "75,32",
+            "73,34",
+            "75,34",
+            "74,31",
+            "72,33",
+            "76,33",
+            "74,35",
+            "71,33",
+            "73,30",
+            "71,32",
+            "sky:74,33,0",
+            "72,30",
+            "71,31",
+            "sky:74,32,0",
+            "sky:73,33,0",
+            "70,33",
+            "sky:74,31,0",
+            "sky:72,33,0",
+            "70,32",
+            "71,30",
+            "70,31",
+            "sky:71,33,0",
+            "sky:73,30,0",
+            "sky:71,32,0",
+            "sky:72,30,0",
+            "sky:71,31,0",
+            "sky:70,33,0",
+            "sky:70,32,0",
+            "sky:71,30,0",
+            "sky:70,31,0"
+          ],
+          "pending": [],
+          "drawn": [
+            "72,31",
+            "73,31",
+            "72,32",
+            "73,32",
+            "sky:72,31,0",
+            "sky:73,31,0",
+            "sky:72,32,0",
+            "sky:73,32,0",
+            "74,33",
+            "74,32",
+            "73,33",
+            "74,34",
+            "73,34",
+            "74,31",
+            "72,33",
+            "71,33",
+            "73,30",
+            "71,32",
+            "sky:74,33,0",
+            "72,30",
+            "71,31",
+            "sky:74,32,0",
+            "sky:73,33,0",
+            "70,33",
+            "sky:74,31,0",
+            "sky:72,33,0",
+            "70,32",
+            "71,30",
+            "70,31",
+            "sky:71,33,0",
+            "sky:73,30,0",
+            "sky:71,32,0",
+            "sky:72,30,0",
+            "sky:71,31,0",
+            "sky:70,33,0",
+            "sky:70,32,0",
+            "sky:71,30,0",
+            "sky:70,31,0"
+          ],
+          "transparentDrawn": [],
+          "transparentDrawFaults": [],
+          "pack5Drawn": [],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "before": {
+          "state": "ready",
+          "measured": {
+            "health": 100,
+            "elapsed": 5.519800000000028,
+            "authority": "canonical"
+          },
+          "firstHealth": 100,
+          "customer": {
+            "x": 1193.5,
+            "z": 541.5,
+            "feet": 13.001601742999998,
+            "yaw": -2.2854466224387373,
+            "seed": 2131249359,
+            "creative": false,
+            "onGround": true
+          },
+          "lease": true
+        },
+        "after": {
+          "state": "ready",
+          "measured": {
+            "health": 100,
+            "elapsed": 5.771400000000032,
+            "authority": "canonical"
+          },
+          "firstHealth": 100,
+          "customer": {
+            "x": 1193.5,
+            "z": 541.5,
+            "feet": 13.001601742999998,
+            "yaw": -2.2854466224387373,
+            "seed": 2131249359,
+            "creative": false,
+            "onGround": true
+          },
+          "lease": true
+        },
+        "imageName": "B-warm-source-exterior-1.png",
+        "imageSha256": "0cee8cb989a1f2382209fe00750a756d30ffd6c5d29af7f8cd7137086168d30f",
+        "preview": {
+          "verifiedWholeSource": true,
+          "budget": {
+            "active": true,
+            "scope": {
+              "site": "civ:surface-v1:2131249359:1:0",
+              "seed": 2131249359,
+              "generator": "mythwrought-world-ascension-v120"
+            },
+            "plot": {
+              "canonicalId": "r2:bank:mountain:medium:01",
+              "sourceVersion": "b353c390bd007ccf333d40b8174a2955c8aa8f0978d011fe57bc3ff35116c839",
+              "origin": [
+                1129,
+                13,
+                481
+              ],
+              "turns": 0
+            },
+            "pairSha256": "8b5457cb3f6fa21c3639ce7be41608921c88869dcaec98573a453e072f3110a6",
+            "manifestSha256": "f168456b92de105f540e3ba994c762b8077fd2dbc7139d33c543ba8c7e1db886",
+            "sourceOwners": [
+              "70,31",
+              "70,32",
+              "70,33",
+              "71,30",
+              "71,31",
+              "71,32",
+              "71,33",
+              "72,30",
+              "72,31",
+              "72,32",
+              "72,33",
+              "73,30",
+              "73,31",
+              "73,32",
+              "73,33",
+              "74,31",
+              "74,32",
+              "74,33",
+              "sky:70,31,0",
+              "sky:70,32,0",
+              "sky:70,33,0",
+              "sky:71,30,0",
+              "sky:71,31,0",
+              "sky:71,32,0",
+              "sky:71,33,0",
+              "sky:72,30,0",
+              "sky:72,31,0",
+              "sky:72,32,0",
+              "sky:72,33,0",
+              "sky:73,30,0",
+              "sky:73,31,0",
+              "sky:73,32,0",
+              "sky:73,33,0",
+              "sky:74,31,0",
+              "sky:74,32,0",
+              "sky:74,33,0"
+            ],
+            "limits": {
+              "totalOwners": 64,
+              "upperOwners": 24,
+              "residentBytes": 67108864
+            },
+            "allowed": [
+              "70,31",
+              "70,32",
+              "70,33",
+              "71,30",
+              "71,31",
+              "71,32",
+              "71,33",
+              "72,30",
+              "72,31",
+              "72,32",
+              "72,33",
+              "73,30",
+              "73,31",
+              "73,32",
+              "73,33",
+              "73,34",
+              "74,31",
+              "74,32",
+              "74,33",
+              "74,34",
+              "74,35",
+              "75,32",
+              "75,33",
+              "75,34",
+              "76,33",
+              "sky:70,31,0",
+              "sky:70,32,0",
+              "sky:70,33,0",
+              "sky:71,30,0",
+              "sky:71,31,0",
+              "sky:71,32,0",
+              "sky:71,33,0",
+              "sky:72,30,0",
+              "sky:72,31,0",
+              "sky:72,32,0",
+              "sky:72,33,0",
+              "sky:73,30,0",
+              "sky:73,31,0",
+              "sky:73,32,0",
+              "sky:73,33,0",
+              "sky:74,31,0",
+              "sky:74,32,0",
+              "sky:74,33,0"
+            ],
+            "measured": true,
+            "stagedBytes": 0,
+            "peakBytes": 43205832,
+            "budgetVerified": true,
+            "residentBytes": 43205832,
+            "residentByteLimit": 67108864,
+            "sourceVersion": "b353c390bd007ccf333d40b8174a2955c8aa8f0978d011fe57bc3ff35116c839",
+            "residentOwners": 43
+          },
+          "afterBudget": {
+            "active": true,
+            "scope": {
+              "site": "civ:surface-v1:2131249359:1:0",
+              "seed": 2131249359,
+              "generator": "mythwrought-world-ascension-v120"
+            },
+            "plot": {
+              "canonicalId": "r2:bank:mountain:medium:01",
+              "sourceVersion": "b353c390bd007ccf333d40b8174a2955c8aa8f0978d011fe57bc3ff35116c839",
+              "origin": [
+                1129,
+                13,
+                481
+              ],
+              "turns": 0
+            },
+            "pairSha256": "8b5457cb3f6fa21c3639ce7be41608921c88869dcaec98573a453e072f3110a6",
+            "manifestSha256": "f168456b92de105f540e3ba994c762b8077fd2dbc7139d33c543ba8c7e1db886",
+            "sourceOwners": [
+              "70,31",
+              "70,32",
+              "70,33",
+              "71,30",
+              "71,31",
+              "71,32",
+              "71,33",
+              "72,30",
+              "72,31",
+              "72,32",
+              "72,33",
+              "73,30",
+              "73,31",
+              "73,32",
+              "73,33",
+              "74,31",
+              "74,32",
+              "74,33",
+              "sky:70,31,0",
+              "sky:70,32,0",
+              "sky:70,33,0",
+              "sky:71,30,0",
+              "sky:71,31,0",
+              "sky:71,32,0",
+              "sky:71,33,0",
+              "sky:72,30,0",
+              "sky:72,31,0",
+              "sky:72,32,0",
+              "sky:72,33,0",
+              "sky:73,30,0",
+              "sky:73,31,0",
+              "sky:73,32,0",
+              "sky:73,33,0",
+              "sky:74,31,0",
+              "sky:74,32,0",
+              "sky:74,33,0"
+            ],
+            "limits": {
+              "totalOwners": 64,
+              "upperOwners": 24,
+              "residentBytes": 67108864
+            },
+            "allowed": [
+              "70,31",
+              "70,32",
+              "70,33",
+              "71,30",
+              "71,31",
+              "71,32",
+              "71,33",
+              "72,30",
+              "72,31",
+              "72,32",
+              "72,33",
+              "73,30",
+              "73,31",
+              "73,32",
+              "73,33",
+              "73,34",
+              "74,31",
+              "74,32",
+              "74,33",
+              "74,34",
+              "74,35",
+              "75,32",
+              "75,33",
+              "75,34",
+              "76,33",
+              "sky:70,31,0",
+              "sky:70,32,0",
+              "sky:70,33,0",
+              "sky:71,30,0",
+              "sky:71,31,0",
+              "sky:71,32,0",
+              "sky:71,33,0",
+              "sky:72,30,0",
+              "sky:72,31,0",
+              "sky:72,32,0",
+              "sky:72,33,0",
+              "sky:73,30,0",
+              "sky:73,31,0",
+              "sky:73,32,0",
+              "sky:73,33,0",
+              "sky:74,31,0",
+              "sky:74,32,0",
+              "sky:74,33,0"
+            ],
+            "measured": true,
+            "stagedBytes": 0,
+            "peakBytes": 43205832,
+            "budgetVerified": true,
+            "residentBytes": 43205832,
+            "residentByteLimit": 67108864,
+            "sourceVersion": "b353c390bd007ccf333d40b8174a2955c8aa8f0978d011fe57bc3ff35116c839",
+            "residentOwners": 43
+          },
+          "manifestRead": {
+            "reads": 1,
+            "rejected": [],
+            "manifestSha256": "f168456b92de105f540e3ba994c762b8077fd2dbc7139d33c543ba8c7e1db886"
+          },
+          "offlineBeforeImage": true
+        }
+      }
+    ],
+    "optionalTargetedSkipped": 1,
+    "healths": [
+      {
+        "state": "ready",
+        "measured": {
+          "health": 100,
+          "elapsed": 0.3052000000000007,
+          "authority": "canonical"
+        },
+        "firstHealth": 100,
+        "customer": {
+          "x": 0.5,
+          "z": 0.5,
+          "feet": 9,
+          "yaw": 3.141592653589793,
+          "seed": 2131249359,
+          "creative": false,
+          "onGround": true
+        },
+        "lease": true
+      },
+      {
+        "state": "ready",
+        "measured": {
+          "health": 100,
+          "elapsed": 0.4085,
+          "authority": "canonical"
+        },
+        "firstHealth": 100,
+        "customer": {
+          "x": 1139.5,
+          "z": 481.5,
+          "feet": 13.001469247000001,
+          "yaw": 0.5803981873938742,
+          "seed": 2131249359,
+          "creative": false,
+          "onGround": true
+        },
+        "lease": true
+      },
+      {
+        "state": "ready",
+        "measured": {
+          "health": 100,
+          "elapsed": 3.2713000000000134,
+          "authority": "canonical"
+        },
+        "firstHealth": 100,
+        "customer": {
+          "x": 1139.5,
+          "z": 481.5,
+          "feet": 13.001469247000001,
+          "yaw": 0.5803981873938742,
+          "seed": 2131249359,
+          "creative": false,
+          "onGround": true
+        },
+        "lease": true
+      },
+      {
+        "state": "ready",
+        "measured": {
+          "health": 100,
+          "elapsed": 3.4713000000000136,
+          "authority": "canonical"
+        },
+        "firstHealth": 100,
+        "customer": {
+          "x": 1139.5,
+          "z": 481.5,
+          "feet": 13.001469247000001,
+          "yaw": 0.5803981873938742,
+          "seed": 2131249359,
+          "creative": false,
+          "onGround": true
+        },
+        "lease": true
+      },
+      {
+        "state": "ready",
+        "measured": {
+          "health": 100,
+          "elapsed": 3.4713000000000136,
+          "authority": "canonical"
+        },
+        "firstHealth": 100,
+        "customer": {
+          "x": 1139.5,
+          "z": 481.5,
+          "feet": 13.001469247000001,
+          "yaw": 0.5803981873938742,
+          "seed": 2131249359,
+          "creative": false,
+          "onGround": true
+        },
+        "lease": true
+      },
+      {
+        "state": "ready",
+        "measured": {
+          "health": 100,
+          "elapsed": 3.557900000000016,
+          "authority": "canonical"
+        },
+        "firstHealth": 100,
+        "customer": {
+          "x": 1193.5,
+          "z": 541.5,
+          "feet": 13.001601742999998,
+          "yaw": -2.2854466224387373,
+          "seed": 2131249359,
+          "creative": false,
+          "onGround": true
+        },
+        "lease": true
+      },
+      {
+        "state": "ready",
+        "measured": {
+          "health": 100,
+          "elapsed": 5.519800000000028,
+          "authority": "canonical"
+        },
+        "firstHealth": 100,
+        "customer": {
+          "x": 1193.5,
+          "z": 541.5,
+          "feet": 13.001601742999998,
+          "yaw": -2.2854466224387373,
+          "seed": 2131249359,
+          "creative": false,
+          "onGround": true
+        },
+        "lease": true
+      },
+      {
+        "state": "ready",
+        "measured": {
+          "health": 100,
+          "elapsed": 5.771400000000032,
+          "authority": "canonical"
+        },
+        "firstHealth": 100,
+        "customer": {
+          "x": 1193.5,
+          "z": 541.5,
+          "feet": 13.001601742999998,
+          "yaw": -2.2854466224387373,
+          "seed": 2131249359,
+          "creative": false,
+          "onGround": true
+        },
+        "lease": true
+      }
+    ],
+    "imageReviewPending": true,
+    "verified": false,
+    "admitted": false
+  },
+  "exterior": {
+    "target": [
+      1161,
+      16.44,
+      484
+    ],
+    "witness": {
+      "frame": 371,
+      "consecutive": 4,
+      "pose": {
+        "x": 1170.5,
+        "z": 466.5,
+        "feet": 16.000996250000004,
+        "yaw": -0.4636476090008061,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "required": [
+        "72,30",
+        "73,30",
+        "73,31",
+        "sky:71,30,0",
+        "sky:72,30,0",
+        "sky:73,30,0",
+        "sky:71,31,0",
+        "sky:72,31,0",
+        "sky:73,31,0",
+        "sky:74,31,0"
+      ],
+      "drawn": [
+        "sky:72,31,0",
+        "sky:73,31,0",
+        "sky:74,31,0",
+        "73,29",
+        "72,29",
+        "73,30",
+        "72,30",
+        "74,30",
+        "71,29",
+        "sky:73,30,0",
+        "sky:72,30,0",
+        "sky:71,30,0",
+        "sky:71,31,0",
+        "73,31"
+      ],
+      "faults": []
+    },
+    "sha256": "dd686fc9b410a6188659189d470906857e146b6b68aca09b9b2d4d52eb452715"
+  },
+  "recordsVisit": {
+    "clerk": {
+      "id": "civ:surface-v1:2131249359:1:0:bank:clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-counter",
+      "restored": false,
+      "actor": {
+        "id": "mob-z8w2j3-1",
+        "position": [
+          1159.4153376557363,
+          15,
+          496.5000000000033
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "visit": {
+      "id": "civ_1_0_bank-counter",
+      "label": "Bank Counter",
+      "sourceRevision": 0,
+      "point": [
+        1159,
+        15,
+        498
+      ]
+    },
+    "pose": {
+      "x": 1159.5,
+      "z": 498.5,
+      "feet": 15.001469247000001,
+      "yaw": 0,
+      "seed": 2131249359,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "started": 1,
+  "shortWalk": {
+    "completed": [
+      {
+        "point": [
+          1144.5,
+          15,
+          519.5
+        ],
+        "reached": {
+          "x": 1144.5821821305494,
+          "z": 519.5,
+          "feet": 15.001535642000002,
+          "yaw": -1.5707963267948966,
+          "seed": 2131249359,
+          "creative": false,
+          "onGround": true
+        }
+      }
+    ]
+  },
+  "councilVisit": {
+    "clerk": {
+      "id": "civ:surface-v1:2131249359:1:0:bank:clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-ledger",
+      "restored": false,
+      "actor": {
+        "id": "mob-z8w2j3-1",
+        "position": [
+          1144.5836350996076,
+          15,
+          517.499999543241
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "visit": {
+      "id": "civ_1_0_bank-ledger",
+      "label": "Bank Ledger",
+      "sourceRevision": 0,
+      "point": [
+        1144,
+        15,
+        519
+      ]
+    },
+    "pose": {
+      "x": 1144.5772310487553,
+      "z": 519.5,
+      "feet": 15.001535642000002,
+      "yaw": -1.5707963267948966,
+      "seed": 2131249359,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "interior": {
+    "target": [
+      1144,
+      15,
+      518
+    ],
+    "witness": {
+      "frame": 4126,
+      "consecutive": 4,
+      "pose": {
+        "x": 1144.5772310487553,
+        "z": 519.5,
+        "feet": 15.001535642000002,
+        "yaw": -3.064514609306549,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "required": [
+        "71,30",
+        "71,31",
+        "72,31",
+        "73,31",
+        "70,31",
+        "70,32",
+        "71,32",
+        "72,32",
+        "73,32",
+        "70,33",
+        "71,33",
+        "72,33",
+        "sky:71,30,0",
+        "sky:71,31,0",
+        "sky:72,31,0",
+        "sky:73,31,0",
+        "sky:70,31,0",
+        "sky:70,32,0",
+        "sky:71,32,0",
+        "sky:72,32,0",
+        "sky:73,32,0",
+        "sky:70,33,0",
+        "sky:71,33,0",
+        "sky:72,33,0"
+      ],
+      "drawn": [
+        "73,31",
+        "72,31",
+        "71,31",
+        "72,32",
+        "71,30",
+        "71,32",
+        "70,31",
+        "70,32",
+        "70,30"
+      ],
+      "faults": []
+    },
+    "sha256": "a55699835950ae5f5f74758d4fb3717291c0c5a9feba4c429945d27e3f3a4018"
+  },
+  "returnVisit": {
+    "clerk": {
+      "id": "civ:surface-v1:2131249359:1:0:bank:clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-counter",
+      "restored": false,
+      "actor": {
+        "id": "mob-z8w2j3-1",
+        "position": [
+          1159.4153376557363,
+          15,
+          496.5000000000033
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "visit": {
+      "id": "civ_1_0_bank-counter",
+      "label": "Bank Counter",
+      "sourceRevision": 0,
+      "point": [
+        1159,
+        15,
+        498
+      ]
+    },
+    "pose": {
+      "x": 1159.5,
+      "z": 498.5,
+      "feet": 15.001535642000002,
+      "yaw": 0,
+      "seed": 2131249359,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "journalSha256": "e1808f980b0aaae36fb887c3efac611970b26b54686400e530ebbad93ce24a97",
+  "journalReceipts": [
+    {
+      "revision": 1,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "adventure:quest:accept",
+        "attemptId": "discovery:quest:bank-ledger-2131249359-1-0",
+        "expectedRevision": 0,
+        "sourceRevision": "0",
+        "evidence": "{\"id\":\"civ_1_0_bank-counter\",\"label\":\"Bank Counter\",\"sourceRevision\":0,\"point\":[1159,15,498]}"
+      },
+      "claim": "discovery:quest:bank-ledger-2131249359-1-0",
+      "outcome": "{\"lesson\":\"discovery:quest:bank-ledger-2131249359-1-0\",\"visit\":{\"id\":\"civ_1_0_bank-counter\",\"label\":\"Bank Counter\",\"sourceRevision\":0,\"point\":[1159,15,498]},\"source\":\"adventure:quest:accept\"}"
+    },
+    {
+      "revision": 2,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "adventure:civic:register",
+        "attemptId": "civ_1_0_bank-ledger",
+        "expectedRevision": 1,
+        "sourceRevision": "1",
+        "evidence": "{\"id\":\"civ_1_0_bank-ledger\",\"label\":\"Bank Ledger\",\"sourceRevision\":1,\"point\":[1144,15,519]}"
+      },
+      "claim": "civ_1_0_bank-ledger",
+      "outcome": "{\"lesson\":\"discovery:quest:bank-ledger-2131249359-1-0\",\"visit\":{\"id\":\"civ_1_0_bank-ledger\",\"label\":\"Bank Ledger\",\"sourceRevision\":1,\"point\":[1144,15,519]},\"source\":\"adventure:civic:register\"}"
+    },
+    {
+      "revision": 3,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "adventure:quest:complete",
+        "attemptId": "discovery:quest:bank-ledger-2131249359-1-0:complete",
+        "expectedRevision": 2,
+        "sourceRevision": "2",
+        "evidence": "{\"id\":\"civ_1_0_bank-counter\",\"label\":\"Bank Counter\",\"sourceRevision\":2,\"point\":[1159,15,498]}"
+      },
+      "claim": "discovery:quest:bank-ledger-2131249359-1-0:complete",
+      "outcome": "{\"lesson\":\"discovery:quest:bank-ledger-2131249359-1-0\",\"visit\":{\"id\":\"civ_1_0_bank-counter\",\"label\":\"Bank Counter\",\"sourceRevision\":2,\"point\":[1159,15,498]},\"source\":\"adventure:quest:complete\"}"
+    }
+  ],
+  "settingsSave": "World edits verified and saved",
+  "saved": {
+    "receipt": {
+      "placementSha256": "1cdd9da64308a739d21ddc647593269adc29ec6a79ec419ce5d68c8a36734e4c",
+      "pavedStageSha256": "0931c8fe23b1d7f819462edc7e920ad36557e96aa37d339102319de25d526cad",
+      "plots": [
+        {
+          "canonicalId": "r2:bank:mountain:medium:01",
+          "sourceVersion": "b353c390bd007ccf333d40b8174a2955c8aa8f0978d011fe57bc3ff35116c839",
+          "origin": [
+            1129,
+            13,
+            481
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          1159,
+          15,
+          497
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 0
+      },
+      {
+        "at": [
+          1166,
+          15,
+          497
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1144,
+          15,
+          518
+        ],
+        "numericId": 171,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1169,
+          15,
+          522
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1159,
+          15,
+          487
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1159,
+          16,
+          487
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1160,
+          15,
+          487
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1160,
+          16,
+          487
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1148,
+          15,
+          508
+        ],
+        "numericId": 67,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1148,
+          16,
+          508
+        ],
+        "numericId": 67,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1149,
+          15,
+          508
+        ],
+        "numericId": 67,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1149,
+          16,
+          508
+        ],
+        "numericId": 67,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1164,
+          15,
+          508
+        ],
+        "numericId": 67,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1164,
+          16,
+          508
+        ],
+        "numericId": 67,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1165,
+          15,
+          508
+        ],
+        "numericId": 67,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1165,
+          16,
+          508
+        ],
+        "numericId": 67,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1155,
+          15,
+          518
+        ],
+        "numericId": 67,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1155,
+          16,
+          518
+        ],
+        "numericId": 67,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1155,
+          15,
+          519
+        ],
+        "numericId": 67,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1155,
+          16,
+          519
+        ],
+        "numericId": 67,
+        "orientation": 1
+      }
+    ],
+    "banks": {
+      "base": "814d0d386dd17aa725f6602ac69974579e2c5e5c7db9113c370fe64366ead0fb",
+      "profile": "0ceceb03035b442fde68a8ae498e53fd591bd7f15350df4b4c8f13377ed4b6bd",
+      "pack2": "b7b5802fa7bce02abae3891b89ee90f2aaf30ee8bd3adfd7f608ccba2cfde9cc",
+      "manual14": "59f04713a87c4586ee7e07af439fddd90546df55eb44710b82eb67446875c771",
+      "pack5": "c07003124e0b6171ccc00807fc982eaa5f395169760111932cfaca3ed3117806",
+      "pack3": "0b68c2f17b80ef9a3f8a69e3a85267eb0ba3f0efd1dd5445085122f645af6d9d",
+      "constructionFence": "5bd9c4f5520c96491f2fe3f227e34e4f9dd1962a8a221c9f8aba039a80eab56f"
+    }
+  },
+  "workdaySha256": "c15387fc4583830c729ab9b2bf75ce7ca353f699d0f7cfb03ef114098ed01138",
+  "movement": {
+    "shift": 1,
+    "waypoint": 35,
+    "wait": 0.2333333333333333,
+    "position": [
+      1159.4153376557363,
+      15,
+      496.5000000000033
+    ]
+  },
+  "originClosed": "ECONNREFUSED",
+  "coldWorkdaySha256": "c15387fc4583830c729ab9b2bf75ce7ca353f699d0f7cfb03ef114098ed01138",
+  "cold": {
+    "receipt": {
+      "placementSha256": "1cdd9da64308a739d21ddc647593269adc29ec6a79ec419ce5d68c8a36734e4c",
+      "pavedStageSha256": "0931c8fe23b1d7f819462edc7e920ad36557e96aa37d339102319de25d526cad",
+      "plots": [
+        {
+          "canonicalId": "r2:bank:mountain:medium:01",
+          "sourceVersion": "b353c390bd007ccf333d40b8174a2955c8aa8f0978d011fe57bc3ff35116c839",
+          "origin": [
+            1129,
+            13,
+            481
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          1159,
+          15,
+          497
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 0
+      },
+      {
+        "at": [
+          1166,
+          15,
+          497
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1144,
+          15,
+          518
+        ],
+        "numericId": 171,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1169,
+          15,
+          522
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1159,
+          15,
+          487
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1159,
+          16,
+          487
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1160,
+          15,
+          487
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1160,
+          16,
+          487
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1148,
+          15,
+          508
+        ],
+        "numericId": 67,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1148,
+          16,
+          508
+        ],
+        "numericId": 67,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1149,
+          15,
+          508
+        ],
+        "numericId": 67,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1149,
+          16,
+          508
+        ],
+        "numericId": 67,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1164,
+          15,
+          508
+        ],
+        "numericId": 67,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1164,
+          16,
+          508
+        ],
+        "numericId": 67,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1165,
+          15,
+          508
+        ],
+        "numericId": 67,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1165,
+          16,
+          508
+        ],
+        "numericId": 67,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1155,
+          15,
+          518
+        ],
+        "numericId": 67,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1155,
+          16,
+          518
+        ],
+        "numericId": 67,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1155,
+          15,
+          519
+        ],
+        "numericId": 67,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1155,
+          16,
+          519
+        ],
+        "numericId": 67,
+        "orientation": 1
+      }
+    ],
+    "banks": {
+      "base": "814d0d386dd17aa725f6602ac69974579e2c5e5c7db9113c370fe64366ead0fb",
+      "profile": "0ceceb03035b442fde68a8ae498e53fd591bd7f15350df4b4c8f13377ed4b6bd",
+      "pack2": "b7b5802fa7bce02abae3891b89ee90f2aaf30ee8bd3adfd7f608ccba2cfde9cc",
+      "manual14": "59f04713a87c4586ee7e07af439fddd90546df55eb44710b82eb67446875c771",
+      "pack5": "c07003124e0b6171ccc00807fc982eaa5f395169760111932cfaca3ed3117806",
+      "pack3": "0b68c2f17b80ef9a3f8a69e3a85267eb0ba3f0efd1dd5445085122f645af6d9d",
+      "constructionFence": "5bd9c4f5520c96491f2fe3f227e34e4f9dd1962a8a221c9f8aba039a80eab56f"
+    }
+  },
+  "coldJournalSha256": "e1808f980b0aaae36fb887c3efac611970b26b54686400e530ebbad93ce24a97",
+  "coldExterior": {
+    "target": [
+      1161,
+      16.44,
+      484
+    ],
+    "witness": {
+      "frame": 126,
+      "consecutive": 4,
+      "pose": {
+        "x": 1170.5,
+        "z": 466.5,
+        "feet": 16.001601743000002,
+        "yaw": -0.4636476090008061,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "required": [
+        "72,30",
+        "73,30",
+        "73,31",
+        "sky:71,30,0",
+        "sky:72,30,0",
+        "sky:73,30,0",
+        "sky:71,31,0",
+        "sky:72,31,0",
+        "sky:73,31,0",
+        "sky:74,31,0"
+      ],
+      "drawn": [
+        "73,29",
+        "72,29",
+        "73,30",
+        "72,30",
+        "74,30",
+        "71,29",
+        "sky:73,30,0",
+        "sky:72,30,0",
+        "sky:73,31,0",
+        "sky:71,30,0",
+        "sky:72,31,0",
+        "sky:74,31,0",
+        "sky:71,31,0",
+        "73,31"
+      ],
+      "faults": []
+    },
+    "sha256": "9cad061cb12882054215903ae8c73f52a52c6db27e6178f9aad9855f7af75b42"
+  },
+  "coldClerk": {
+    "clerk": {
+      "id": "civ:surface-v1:2131249359:1:0:bank:clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-counter",
+      "restored": true,
+      "actor": {
+        "id": "mob-z8w2j3-2",
+        "position": [
+          1159.4153376557363,
+          15,
+          496.5000000000033
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "visit": {
+      "id": "civ_1_0_bank-counter",
+      "label": "Bank Counter",
+      "sourceRevision": 0,
+      "point": [
+        1159,
+        15,
+        498
+      ]
+    },
+    "pose": {
+      "x": 1159.5,
+      "z": 498.5,
+      "feet": 15.001535642,
+      "yaw": 0,
+      "seed": 2131249359,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "clerkView": {
+    "target": [
+      1159,
+      15,
+      496
+    ],
+    "witness": {
+      "frame": 174,
+      "consecutive": 4,
+      "pose": {
+        "x": 1159.5,
+        "z": 498.5,
+        "feet": 15.001535642,
+        "yaw": 3.141592653589793,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "required": [
+        "71,30",
+        "72,30",
+        "73,30",
+        "71,31",
+        "72,31",
+        "73,31",
+        "70,31",
+        "74,31",
+        "70,32",
+        "71,32",
+        "72,32",
+        "73,32",
+        "72,33",
+        "sky:71,30,0",
+        "sky:72,30,0",
+        "sky:73,30,0",
+        "sky:71,31,0",
+        "sky:72,31,0",
+        "sky:73,31,0",
+        "sky:70,31,0",
+        "sky:74,31,0",
+        "sky:70,32,0",
+        "sky:71,32,0",
+        "sky:72,32,0",
+        "sky:73,32,0"
+      ],
+      "drawn": [
+        "72,29",
+        "73,30",
+        "72,30",
+        "sky:73,30,0",
+        "sky:72,30,0",
+        "sky:71,30,0",
+        "73,31",
+        "72,31",
+        "71,31",
+        "71,30"
+      ],
+      "faults": []
+    },
+    "sha256": "40900be4bf09ffa0d28406afb7be8a19f781aa5c8b87db4082730602fefeb8c5"
+  },
+  "graphics": {
+    "glError": 0,
+    "contextLost": false
+  },
+  "coldAuditSha256": "3a73b18daed86476804fcb82f3b847b7690438125aed8c7b4524efc02a927449"
+}

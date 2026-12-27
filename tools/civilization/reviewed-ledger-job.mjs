@@ -114,7 +114,7 @@ function checkService(run, work, workday, ledger) {
   checkJournal(run, ledger, arrival, destination);
 }
 
-async function checkInstallation(read, run, manifest, audit) {
+async function checkInstallation(read, run, manifest, audit, historical = null) {
   const { assets } = JSON.parse(manifest);
   assert.deepEqual([run.manifestSha256, run.version, run.coldAuditSha256], [sha(manifest), JSON.parse(manifest).version, sha(audit)]);
   for (const path of ['./', './sw-m5.js', './src/main.mjs', './src/civilization/ordinary-ledger-clerk.mjs',
@@ -127,7 +127,7 @@ async function checkInstallation(read, run, manifest, audit) {
     'ordinary-desert-village', 'original-institution', 'trade-materializer', 'settlement-materializer',
     'village-plot'].map(name => 'src/civilization/' + name + '.mjs')]) {
     const bytes = await readFile(new URL('../../' + key, import.meta.url));
-    assert.equal(assets['./' + key], sha(bytes), 'Receiver drift in ' + key);
+    if(historical)assert.match(assets['./'+key],pin);else assert.equal(assets['./' + key], sha(bytes), 'Receiver drift in ' + key);
   }
   assert.deepEqual([run.settingsSave, run.originClosed, run.network.map(row => row.blocked), run.graphics],
     ['World edits verified and saved', 'ECONNREFUSED', [true, true], { glError: 0, contextLost: false }]);
@@ -150,7 +150,24 @@ async function checkInstallation(read, run, manifest, audit) {
 }
 
 export async function verifyLedgerJob(directory) {
-  const read = name => readFile(resolve(directory, name));
+  return verifyLedgerJobArtifacts(name=>readFile(resolve(directory,name)));
+}
+// Exact retained role receipt that was independently integrated before the
+// receiver evolved. Never accepts an arbitrary historical manifest.
+const retainedBankReceipt='89c3d93e13cde9fad1f36f2605b9e080c016d7f755b251637d3fa51f752ed970';
+async function openRetainedBank(read,expected){
+  if(expected===undefined)return null;
+  assert.equal(expected,retainedBankReceipt,'Unreviewed historical ledger receipt');
+  const bytes=await read('job-ready-receipt.json');assert.equal(sha(bytes),expected);
+  const old=JSON.parse(bytes);assert.deepEqual([old.id,old.version,old.role,old.reportSha256,old.manifestSha256,old.nativePairSha256,old.ordinarySitesVerified,old.verifiedFunctional,old.admitted],['r2:bank:mountain:medium:01','b353c390bd007ccf333d40b8174a2955c8aa8f0978d011fe57bc3ff35116c839','clerk','1a5b13b78881faac27ab85da116ce17b8bc135792b6f3d92cb5ed0c057b1ad5f','6819a14ca95c57ab37dad2135d9adf3cb56a4568a640bd4a9dbcc0e4b10ef431','20f3128910762eda2cec2e7a97c0245f8c438bd484724b5c7494d82f7025389e',1,true,false]);
+  const files={'actual-job-report.json':old.reportSha256,'native-pair.json':old.nativePairSha256,'native-report.json':old.nativeReportSha256,'private-manifest.json':old.manifestSha256,'actual-installed-runner.mjs':old.runnerSha256,'ledger.json':old.ledgerSha256,'workday.json':old.workdaySha256,'cold-audit.json':old.coldAuditSha256,'original.json':old.version};
+  for(const [name,pin] of Object.entries(old.screenshots))files[name+'.png']=pin;
+  for(const [name,pin] of Object.entries(files))assert.equal(sha(await read(name)),pin,'Historical role byte mismatch '+name);
+  return old;
+}
+export async function verifyLedgerJobArtifacts(read,{retainedRoleReceiptSha256}={}) {
+  assert.equal(typeof read,'function');
+  const historical=await openRetainedBank(read,retainedRoleReceiptSha256);
   const [report, native, pair, original, manifest, workday, ledger, audit] = await Promise.all([
     'actual-job-report.json', 'native-report.json', 'native-pair.json', 'original.json',
     'private-manifest.json', 'workday.json', 'ledger.json', 'cold-audit.json',
@@ -181,7 +198,7 @@ export async function verifyLedgerJob(directory) {
   assert.deepEqual([run.scope, run.site, run.plot, run.canonicalId, run.sourceVersion, run.category, run.placementContractSha256,
     run.nativeReportSha256, run.pairSha256, run.placementSha256, run.pavingSha256],
   [scope, site, plot, id, version, category, contract, sha(native), sha(pair), placedPin, pavedPin]);
-  await checkInstallation(read, run, manifest, audit);
+  await checkInstallation(read, run, manifest, audit, historical);
 
   const proof = accepted.publicApproachCourse, { winner } = proof;
   assert.deepEqual([proof.scope, proof.plot, proof.classification, proof.walkedStage, proof.contractSha256,
