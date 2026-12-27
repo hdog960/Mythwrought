@@ -1,0 +1,146 @@
+{
+  "source": "r4:arcane-academy:enchanted-forest:small:01",
+  "version": "fb9b902f8a23747359c78c72c2a7e4ccae4bcaf201dfa67f98c1974b83a977b3",
+  "contractSha256": "e577a3a805d77267bf8fb8ad8e4bbe5410e453acb9aebe2af8144025bc0e57cc",
+  "pairSha256": "282bd548af4525e9bff2168f6552d3475652f3a0c71f8bbcbd86650084d68de6",
+  "nativeSha256": "b2510281dd4dec3286ca6d9aafe2febe73162b954f71256fa39b8e67af39c550",
+  "geometry": {
+    "owner": "r4:arcane-academy:enchanted-forest:small:01",
+    "version": "fb9b902f8a23747359c78c72c2a7e4ccae4bcaf201dfa67f98c1974b83a977b3",
+    "seed": 1775983142,
+    "site": "civ:surface-v1:1775983142:3:2",
+    "origin": [
+      2600,
+      9,
+      1966
+    ],
+    "turns": 0,
+    "dimensions": [
+      52,
+      19,
+      54
+    ],
+    "road": [
+      [
+        2624,
+        9,
+        1962
+      ],
+      [
+        2623,
+        9,
+        1962
+      ],
+      [
+        2622,
+        9,
+        1962
+      ],
+      [
+        2625,
+        9,
+        1962
+      ],
+      [
+        2621,
+        10,
+        1962
+      ],
+      [
+        2625,
+        9,
+        1963
+      ],
+      [
+        2625,
+        9,
+        1964
+      ],
+      [
+        2625,
+        9,
+        1965
+      ],
+      [
+        2625,
+        10,
+        1966
+      ],
+      [
+        2625,
+        11,
+        1967
+      ],
+      [
+        2625,
+        11,
+        1968
+      ]
+    ],
+    "placementSha256": "80d4248b7192429856b73c0e6014c2f1848f0612005da01dda83c42b66fa1e57",
+    "pavingSha256": "c5a4230cfe4631e06a8caa4a7ee19c6945d796db77d49a3a4ae43d49d40950f7"
+  },
+  "review": {
+    "queueRevision": 1178,
+    "snapshotSha256": "c673cefce3462dc955109c5a22c940953b5fd0d8cbf06b1ba7a9673689a2647b",
+    "archiveSha256": "7bdf9eecc8e479129385b4df7261fac902a23b4ee956d1851ea950d489dcb9db",
+    "geometrySha256": "597549513b7bb69503996d4f348e82c321e484c61637079a23d99c52ceb58aee",
+    "state": "late-owner-overlap",
+    "advanced": true,
+    "conflicts": [
+      {
+        "owner": "r4:arcane-academy:enchanted-forest:small:01",
+        "version": "fb9b902f8a23747359c78c72c2a7e4ccae4bcaf201dfa67f98c1974b83a977b3",
+        "origin": [
+          2600,
+          9,
+          1966
+        ],
+        "turns": 0,
+        "reason": "plot-road",
+        "at": [
+          2625,
+          10,
+          1966
+        ]
+      },
+      {
+        "owner": "r4:arcane-academy:enchanted-forest:small:01",
+        "version": "fb9b902f8a23747359c78c72c2a7e4ccae4bcaf201dfa67f98c1974b83a977b3",
+        "origin": [
+          2600,
+          9,
+          1966
+        ],
+        "turns": 0,
+        "reason": "plot-plot"
+      }
+    ],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  },
+  "roadOnly": {
+    "queueRevision": 1177,
+    "snapshotSha256": "28d5a6ba06e5826045cdfd7e30a3d2b283997a21a6dd8df0a9fddc66f72bfa1d",
+    "archiveSha256": "14ca0dfd3750bd82223411969702ea05d8889ec7e05a375bff20a61494ac044c",
+    "geometrySha256": "d57a6cc5d0329746fd9473166b0f002d591655ff40d5b32c5d99cb14ddc69f12",
+    "state": "pending-root-reservation",
+    "advanced": false,
+    "conflicts": [],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  },
+  "sourcePlacementStage": {
+    "scope": {
+      "site": "civ:surface-v1:1775983142:3:2",
+      "seed": 1775983142,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "archiveSha256": "fd4c8ceecd523282011a905164a830a5c6c57f952e585ba64ae2839d21e4f4d6",
+    "slot": "before"
+  }
+}

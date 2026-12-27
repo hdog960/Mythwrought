@@ -1,0 +1,615 @@
+{
+  "ownerObservation": {
+    "queueRevision": 1123,
+    "snapshotSha256": "d7fbf93d290cf34cea614e6651789b718400efa1d55300d099ce91f9e5722c24",
+    "archiveSha256": "e61fd2d2f947e209c79d3858e2763742362990282e5760636ecec89694922b4f"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 27070,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:27070:2:2",
+    "classification": "village",
+    "biome": "enchanted-forest",
+    "center": [
+      2006,
+      5,
+      1988
+    ],
+    "radius": 16,
+    "minY": 4,
+    "maxY": 9,
+    "bearingSamples": 21,
+    "surfaceMaterials": [
+      403,
+      404,
+      405
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 112,
+  "terrainCenter": [
+    2006,
+    1988
+  ],
+  "villageInstitutionProbe": true,
+  "archiveReads": 0,
+  "transferReads": 1,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r4:arcane-academy:enchanted-forest:small:01",
+      "sourceVersion": "fb9b902f8a23747359c78c72c2a7e4ccae4bcaf201dfa67f98c1974b83a977b3",
+      "role": "optional-institution",
+      "state": "native-placement",
+      "centers": 0,
+      "attempts": 0,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {},
+      "mountedRefusals": [],
+      "institutionHillRefusals": [
+        {
+          "pose": {
+            "origin": [
+              2015,
+              11,
+              1992
+            ],
+            "turns": 0
+          },
+          "reason": "reserved-generated-tree",
+          "at": [
+            2031,
+            16,
+            1988
+          ],
+          "owner": null
+        }
+      ],
+      "accepted": {
+        "origin": [
+          1991,
+          10,
+          2031
+        ],
+        "turns": 0,
+        "foundations": 0,
+        "stageSha256": "d6047c08b23284b4320b99a8e0702fef8e1b8040e323e1b8d6d733777838d7b5",
+        "mountedEntrances": [
+          {
+            "at": [
+              2016,
+              12,
+              2032
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "kind": "lecture-hall",
+              "entranceToRoom": 30,
+              "forward": 30,
+              "reverse": 30
+            },
+            {
+              "kind": "study-chamber",
+              "entranceToRoom": 40,
+              "forward": 40,
+              "reverse": 40
+            },
+            {
+              "kind": "root-sigil-practice",
+              "entranceToRoom": 57,
+              "forward": 57,
+              "reverse": 57
+            },
+            {
+              "kind": "moon-dust-notation",
+              "entranceToRoom": 65,
+              "forward": 65,
+              "reverse": 65
+            },
+            {
+              "kind": "young-apprentice-garden",
+              "entranceToRoom": 9,
+              "forward": 9,
+              "reverse": 9
+            },
+            {
+              "kind": "lucent-tree-studies",
+              "entranceToRoom": 38,
+              "forward": 38,
+              "reverse": 38
+            }
+          ],
+          "fixtures": [
+            {
+              "at": [
+                2011,
+                13,
+                2033
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2011,
+                13,
+                2036
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2011,
+                13,
+                2039
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1996,
+                13,
+                2041
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2002,
+                13,
+                2041
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2008,
+                13,
+                2041
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1994,
+                13,
+                2043
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1994,
+                13,
+                2046
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2026,
+                13,
+                2046
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2032,
+                13,
+                2046
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2038,
+                13,
+                2046
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2040,
+                13,
+                2048
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2040,
+                13,
+                2051
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2040,
+                13,
+                2054
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2040,
+                13,
+                2057
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1999,
+                13,
+                2058
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1994,
+                13,
+                2060
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2041,
+                13,
+                2060
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2042,
+                13,
+                2062
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2001,
+                13,
+                2064
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2042,
+                13,
+                2065
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1992,
+                13,
+                2068
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1992,
+                13,
+                2071
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1994,
+                13,
+                2073
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1997,
+                13,
+                2075
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2020,
+                13,
+                2076
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2042,
+                13,
+                2077
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2020,
+                13,
+                2079
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2042,
+                13,
+                2080
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2018,
+                13,
+                2082
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1998,
+                13,
+                2083
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2004,
+                13,
+                2083
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2010,
+                13,
+                2083
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2016,
+                13,
+                2083
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2026,
+                13,
+                2084
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2032,
+                13,
+                2084
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2038,
+                13,
+                2084
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2021,
+                12,
+                2056
+              ],
+              "id": 171
+            },
+            {
+              "at": [
+                2015,
+                12,
+                2069
+              ],
+              "id": 172
+            }
+          ]
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:27070:2:2",
+            "seed": 27070,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "village",
+          "plot": {
+            "canonicalId": "r4:arcane-academy:enchanted-forest:small:01",
+            "sourceVersion": "fb9b902f8a23747359c78c72c2a7e4ccae4bcaf201dfa67f98c1974b83a977b3",
+            "origin": [
+              1991,
+              10,
+              2031
+            ],
+            "turns": 0
+          },
+          "contractSha256": "e577a3a805d77267bf8fb8ad8e4bbe5410e453acb9aebe2af8144025bc0e57cc",
+          "placementSha256": "d6047c08b23284b4320b99a8e0702fef8e1b8040e323e1b8d6d733777838d7b5",
+          "mountedImageSha256": "f2e602c8c7c197ed438213c97cbd3b93520638f7b973ee73977e3d8ef0b76221",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                2016,
+                12,
+                2032
+              ],
+              "facing": "north"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": 2016,
+              "feet": 10,
+              "z": 2027
+            },
+            "approachRoadEnd": {
+              "x": 2016,
+              "feet": 10,
+              "z": 2027
+            },
+            "course": [
+              {
+                "x": 2016,
+                "feet": 10,
+                "z": 2027
+              },
+              {
+                "x": 2016.1,
+                "feet": 10,
+                "z": 2027
+              },
+              {
+                "x": 2016.1,
+                "feet": 10,
+                "z": 2028
+              },
+              {
+                "x": 2016.1,
+                "feet": 10,
+                "z": 2029
+              },
+              {
+                "x": 2016.1,
+                "feet": 10,
+                "z": 2030
+              },
+              {
+                "x": 2016.1,
+                "feet": 11,
+                "z": 2031
+              },
+              {
+                "x": 2016.1,
+                "feet": 12,
+                "z": 2032
+              },
+              {
+                "x": 2016,
+                "feet": 12,
+                "z": 2033
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 129,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "ec92b198ef26abef64599bccf21eacf3c56a2847bd58d4bd7927f11d0d4ca0d9"
+        },
+        "ownerReview": {
+          "queueRevision": 1123,
+          "snapshotSha256": "d7fbf93d290cf34cea614e6651789b718400efa1d55300d099ce91f9e5722c24",
+          "archiveSha256": "e61fd2d2f947e209c79d3858e2763742362990282e5760636ecec89694922b4f",
+          "geometrySha256": "efbf1181bd3e7d809eacb4354bfccbbcb1edda0db738a469b55a124d9cb2d0db",
+          "state": "pending-root-reservation",
+          "advanced": false,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "institutionRoad": {
+          "end": [
+            2012,
+            9,
+            2027
+          ],
+          "counts": {},
+          "course": [
+            [
+              2016,
+              10,
+              2027
+            ],
+            [
+              2015,
+              10,
+              2027
+            ],
+            [
+              2014,
+              9,
+              2027
+            ],
+            [
+              2013,
+              9,
+              2027
+            ],
+            [
+              2012,
+              9,
+              2027
+            ]
+          ],
+          "retainedStart": null
+        },
+        "pavedStageSha256": "ec92b198ef26abef64599bccf21eacf3c56a2847bd58d4bd7927f11d0d4ca0d9"
+      }
+    }
+  ],
+  "reservedLotsEvidenceSha256": "bc30a149d1e55cd3455211c966033dc4490c3d6d63c773039290c8fbbb4897b6",
+  "worldMilliseconds": 11587,
+  "sourcePlacementStage": {
+    "scope": {
+      "site": "civ:surface-v1:27070:2:2",
+      "seed": 27070,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "archiveSha256": "fa8ab4b89d1672f7055a7581c01bee087ee564384d25ff35727c179364922f05",
+    "slot": "before"
+  },
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 43741
+}
