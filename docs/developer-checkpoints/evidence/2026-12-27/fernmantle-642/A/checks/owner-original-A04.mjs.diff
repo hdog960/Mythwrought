@@ -1,0 +1,26 @@
+--- stage/tools/civilization/prestige-owner-claims.mjs
++++ stage/tools/civilization/owner-original-A04.mjs
+@@ -105,6 +105,23 @@
+ // Archived rechecks require a specific live row AND independent, committed job
+ // evidence. Check uniqueness before the spatial index coalesces duplicate plots.
+ export function readArchivedNativeReport({owner,job,pairPath,standardPath,read,has}){
++  // Archived #638 receipts for these two owned plots commit the original
++  // native report under actual/. Bind both original and parent bytes.
++  const map={
++   'r2:pet-shop:snow:small:01':['business04-rimefin-job-ready','440684d336523afa5ca104cf4576ea0f539c94677c0207b399f754da61a57cfd','fe4266a7a908a15d7737c442e2564f7c25466cfb9fdc140b3b3d70131b99a619'],
++   'r2:pet-shop:enchanted-forest:small:01':['business04-fernmantle-frostrein-job-ready/Fernmantle','e31139c8ccea1bc12f9839f5b50a80b2d78dd502097761225053f02300d782eb','437184350b76ac8dc26d8f60ee7ab8b6470d6ec79ef0a0baea249e6fa84b375f']
++  };
++  if(Object.hasOwn(map,owner)&&!has(standardPath)){
++   const [dir,pin,nativePin]=map[owner],base='docs/developer-checkpoints/evidence/2026-12-27/'+dir+'/';
++   assert.equal(pairPath,base+'native-pair.json');assert.equal(standardPath,base+'native-report.json');
++   const parent=read(base+'job-ready-receipt.json'),child=read(base+'actual/job-ready-receipt.json'),n=read(base+'actual/native-report.json'),j=JSON.parse(child);
++   assert.equal(digest(parent),pin);assert.deepEqual(JSON.parse(parent),job);assert.equal(job.schema,'mythwrought.dot-verified-job-ready.v1');
++   assert.equal(digest(child),job.historicalOriginalReceiptSha256);assert.equal(digest(n),nativePin);assert.equal(job.nativeReportSha256,nativePin);
++   assert.deepEqual([j.schema,j.role,j.installedFunctional,j.source,j.version,j.admitted,j.ordinarySitesVerified,j.catalogSitesRequired],['mythwrought.verified-pet-shop-job-site.v1','shopkeeper',true,owner,job.version,false,1,2]);
++   assert.deepEqual([j.pins.native,j.pins.pair,j.pins.report,j.pins.manifest],[nativePin,job.nativePairSha256,job.reportSha256,job.manifestSha256]);
++   assert.equal(digest(read(pairPath)),j.pins.pair);
++   return n;
++  }
+   const passive=job.schema==='mythwrought.dot-verified-job-ready.v1'&&job.workerFree===true&&job.role==='passive-public-access'&&/^r4:(arcane-academy|magical-research-institute):/.test(owner);
+   // Exact committed alias used by Pixel passive qualification; prefer the existing standard.
+   const path=passive&&pairPath.endsWith('/native-pair.json')&&!has(standardPath)?pairPath.replace(/\/native-pair\.json$/,'/native.json'):standardPath;

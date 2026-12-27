@@ -1,0 +1,45 @@
+diff --git a/tests/civ-reviewed-general-store-browser.mjs b/tests/civ-reviewed-general-store-browser.mjs
+index 5d0989922..8cc741622 100644
+--- a/tests/civ-reviewed-general-store-browser.mjs
++++ b/tests/civ-reviewed-general-store-browser.mjs
+@@ -291,10 +291,22 @@ async function waitForClerk(func, cold = false) {
+     await aim([station[0],station[1]+1.4,station[2]]);
+   }
+ }
+-const watch = options => waitForClerk(() => observeWorkday(page, { scope, player, plan: shiftPlan, ...options, log: event => {
++// Diagnostic observation during the original service waits only.
++import {observePrestigeServiceWait} from './helpers/civ-prestige-performance-stall.mjs';
++const perf=(options,stockWait)=>{
++ const phase=options.cold?'cold':'warm';
++ const tag=options.cold?'cold-service':options.before?'warm-replenishment':options.cycles>1?'warm-return':'warm-service';
++ return observePrestigeServiceWait({page,occupation:role.occupation,site:scope.site,phase,expectedActive:()=>true,
++  renderer:{headless:true,requestedAngle:'swiftshader',args:process.env.CHROMIUM_ARGS?.split(' ')},
++  onAlert:async alert=>{console.log('PRESTIGE_PERFORMANCE_STALL '+JSON.stringify(alert));await writeFile(out(tag+'-stall-alert.json'),JSON.stringify(alert,null,2)+'\n',{flag:'wx'});},
++  writeDiagnostic:d=>writeFile(out(tag+'-performance.json'),JSON.stringify(d,null,2)+'\n',{flag:'wx'}),
++  onDiagnosticError:e=>console.warn('PERFORMANCE_DIAGNOSTIC_UNAVAILABLE',String(e))
++ },stockWait);
++};
++const watch = options => waitForClerk(() => perf(options,()=>observeWorkday(page, { scope, player, plan: shiftPlan, ...options, log: event => {
+   (report.shiftObservations ??= []).push(event);
+   console.log(JSON.stringify(event));
+-}}), options.cold);
++}})), options.cold);
+ const serving = cycles => watch({cycles});
+ const clerk = () => page.evaluate(([job, site]) => window.__mythwroughtTest.ordinaryVillageWorkday(job, site), [role.occupation, scope.site]);
+ const walk = async (stops, pitch = 0) => {
+@@ -424,6 +436,7 @@ try {
+   report.registeredAfterMs = Math.round(performance.now() - arrived);
+   await checkPlayer();
+   report.warm = { startedMs: custody.data.launches[0].startedMs, workers: [await serving(1)] };
++  report.warm.counterHealth=await waitColdAuthoritativeHealth(page,{seed:scope.seed,player,requireFull:true});
+   report.counterSha256 = await picture('counter.png', [station[0], station[1] + 1.4, station[2]]);
+   await openTrade();
+   await trade('Buy', 120);
+@@ -473,6 +486,7 @@ try {
+   await panel().getByRole('button', { name: 'Close', exact: true }).tap();
+   report.refills.push({ merchantId: restock.merchantId, cycle: restock.cycle, priorCycle, stock: account.stock,
+     worker: await clerk(), ledgerSha256: sha(ledger) });
++  report.warm.refillHealth=await waitColdAuthoritativeHealth(page,{seed:scope.seed,player,requireFull:true});
+   step('the next finished workday restocked ' + restock.quantity + ', leaving ' + account.stock + ' on the shelf');
+ 
+   await page.locator('#menu').tap();

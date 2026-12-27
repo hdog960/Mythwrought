@@ -1,0 +1,15 @@
+✔ archival #635 observation and source hashes are exact, but sparse summary cannot prove window visibility or renderer cause (2.485695ms)
+✔ two complete synthetic #635-rate windows alert; first alone does not (0.687429ms)
+✔ normal slow-renderer clock compensation or normal frame rate cannot be mislabeled severe render simulation slowdown (0.3045ms)
+✔ known paused menu, hidden page, deliberate service-off or source not ready never alert (0.361476ms)
+✔ unknown telemetry, observer drift, clock reset, and discontinuous windows are never confirmed stalls (0.610252ms)
+✔ repeated same or overlapping low windows cannot count twice (0.316999ms)
+✔ service-wait wrapper returns the real stock result or original failure, diagnostic does not manufacture a pass (2.351442ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 90.731987

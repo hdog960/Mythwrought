@@ -1,0 +1,10 @@
+--- stage/tools/civilization/retained-shop-visual-only.mjs
++++ stage/tools/civilization/retained-original-A04.mjs
+@@ -1,6 +1,6 @@
+ import assert from'node:assert/strict';
+ import {createHash} from'node:crypto';
+-import {nativeOwnerGeometry,createPrestigeOwnerIndex} from './prestige-owner-claims.mjs';
++import {nativeOwnerGeometry,createPrestigeOwnerIndex} from './owner-original-A04.mjs';
+ import {verifyReviewedGeneralStoreJob} from './reviewed-general-store.mjs';
+ const sha=b=>createHash('sha256').update(Buffer.isBuffer(b)?b:JSON.stringify(b)).digest('hex'),hex=/^[a-f0-9]{64}$/;
+ const mandatory=['pair','native','manifest','report','ledger','workdays','coldAudit','front','counter','coldCounter','source','contract'];

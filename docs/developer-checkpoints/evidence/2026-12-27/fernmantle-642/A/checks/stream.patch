@@ -1,0 +1,45 @@
+diff --git a/tools/civilization/shop-warm-exterior-plan.mjs b/tools/civilization/shop-warm-exterior-plan.mjs
+index 00517ea97..843dd7177 100644
+--- a/tools/civilization/shop-warm-exterior-plan.mjs
++++ b/tools/civilization/shop-warm-exterior-plan.mjs
+@@ -32,7 +32,7 @@ export function shopWarmFrameReady(witness,coverageMode){return witness?.ready||
+ export function assertShopWarmVisualEngine(engine,{scope}){assert.deepEqual([engine?.seed,engine?.generator,engine?.saveLease],[scope.seed,scope.generator,true]);assert.equal(typeof engine.online,'boolean');return true;}
+ export async function captureShopWarmExterior(page,checked,identity,{file,writeFile,clock=()=>Date.now()}){
+  const {plan,rows,owners}=checked,started=clock(),captured=[],engine=await page.evaluate(()=>{const t=window.__mythwroughtTest,p=t?.fourBiomeProfile();return {seed:p?.seed,generator:p?.generator,saveLease:Boolean(t?.ordinarySettlementStatus().saveLease),online:navigator.onLine};});assertShopWarmVisualEngine(engine,identity);
+- for(const [i,v]of plan.views.entries()){await page.evaluate(()=>window.__mythwroughtTest.startCivVisualWitness());try{const priorFrame=(await page.evaluate(()=>window.__mythwroughtTest.civVisualWitnessFrame()))?.frame??0;await page.evaluate(({seat,target})=>{const t=window.__mythwroughtTest;t.teleportCave(...seat);t.aimAt(...target.map(n=>n-.5));},v);const limit=visualProgressWindow(clock());const sustained=plan.schema==='mythwrought.forge-warm-exterior-plan.v1'?[]:null;
++ for(const [i,v]of plan.views.entries()){await settleExteriorSeat(page,v,i,plan,file,writeFile);await page.evaluate(()=>window.__mythwroughtTest.startCivVisualWitness());try{const priorFrame=(await page.evaluate(()=>window.__mythwroughtTest.civVisualWitnessFrame()))?.frame??0;await page.evaluate(({seat,target})=>{const t=window.__mythwroughtTest;t.teleportCave(...seat);t.aimAt(...target.map(n=>n-.5));},v);const limit=visualProgressWindow(clock());const sustained=plan.schema==='mythwrought.forge-warm-exterior-plan.v1'?[]:null;
+   let frame,witness,streak=0,lastFrame=-1;const broad=plan.foregroundProof&&!v.kind;let broadFrames=[];
+   while(clock()<limit.deadline){frame=await page.evaluate(()=>window.__mythwroughtTest.civVisualWitnessFrame());witness=visualFrameHandoff(rows,frame,{target:v.target,priorFrame});if(shopWarmFrameReady(witness,plan.coverageMode)&&(!sustained||!witness.offscreen.length)){
+     if(broad)assertShopTypedForegroundFrame(plan,rows,v,frame,plan.foregroundProof.viewport);if(frame.frame>lastFrame){streak++;lastFrame=frame.frame;sustained?.push(frame);if(broad)broadFrames.push(frame);}
+@@ -43,3 +43,31 @@ export async function captureShopWarmExterior(page,checked,identity,{file,writeF
+  const union=qualifyVisualViews(rows,captured.map(v=>({...v,review:{accepted:true}})),{coverageMode:plan.coverageMode});assert(union.ok&&!union.uncovered.length);assert.deepEqual(union.owners,owners);
+  const receipt={schema:'mythwrought.shop-warm-exterior-candidate.v1',...identity,installed:true,verified:false,jobReady:false,admitted:false,candidateOnly:true,visualOnly:true,engine,offlineRecoveryVerified:false,workdayReplayed:false,saveInvoked:false,tradeInvoked:false,visualUnion:{...union,captured},imageReviewPending:true,wallSeconds:(clock()-started)/1000},raw=JSON.stringify(receipt,null,2)+'\n';await writeFile(file('source-visual-report.json'),raw,{flag:'wx'});return{receipt,sha256:sha(raw)};
+ }
++
++// Ordinary streaming at the exact proposed camera before the original timed
++// capture. No images or frames from this setup are eligible as proof.
++export async function settleExteriorSeat(page,v,i,plan,file,writeFile) {
++ const start=Date.now(), record={seat:v.seat,target:v.target,expected:v.countable,samples:[]};
++ const preset=await page.locator('#renderPreset').inputValue();
++ record.preset=preset;
++ if(preset!=='balanced')await page.locator('#renderPreset').selectOption('balanced',{force:true});
++ await page.evaluate(({seat,target})=>{const t=window.__mythwroughtTest;t.teleportCave(...seat);t.aimAt(...target.map(n=>n-.5));},v);
++ let lastFrame=-1,ok=0;
++ try {
++  while(Date.now()-start<120000){
++   const s=await page.evaluate(({seat:[x,y,z],countable})=>{
++    const t=window.__mythwroughtTest,p=t.m5ObservedPose(),c=document.querySelector('#scene'),{chunks,pending}=t.snapshot(),mob=t.mobStatus(),near=p.onGround&&!p.creative&&Math.abs(p.x-x-.5)<.12&&Math.abs(p.z-z-.5)<.12&&Math.abs(p.feet-y)<.025;
++    return {now:performance.now(),frame:Number(c.dataset.renderedFrames),seat:[p.x,p.feet,p.z],onGround:p.onGround,near,creative:p.creative,health:mob.health,authority:mob.healthAuthority,canvas:[c.width,c.height],preset:c.dataset.renderPreset,missing:countable.filter(k=>!chunks.includes(k)),pending:countable.filter(k=>pending.includes(k)),pack5:Number(c.dataset.pack5PendingPages),faults:t.gpuUploadFaults()};
++   },v);s.wallMs=Date.now()-start;
++   if(lastFrame===s.frame){await page.waitForTimeout(140);continue;}
++   lastFrame=s.frame;record.samples.push(s);
++   if(s.faults.length||s.creative===true||s.health!==100||s.authority!=='canonical')throw Error('Exterior safety or renderer fault '+JSON.stringify(s));
++   if(s.near&&!s.missing.length&&!s.pending.length&&!s.pack5&&s.canvas[0]===plan.foregroundProof.viewport.width&&s.canvas[1]===plan.foregroundProof.viewport.height)ok++;else ok=0;
++   if(ok>=2)break;
++   await page.waitForTimeout(190);
++  }
++  record.settled=ok>=2;
++  console.log('Uncounted streaming setup',v.label,Date.now()-start,JSON.stringify(record.samples.at(-1)));
++  if(!record.settled)throw Error('Unsettled exterior seat '+v.label);
++ } finally {await writeFile(file('exterior-stream-'+i+'.json'),JSON.stringify(record)+'\n',{flag:'wx'});}
++}

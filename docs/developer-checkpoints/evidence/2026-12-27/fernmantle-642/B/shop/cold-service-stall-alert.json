@@ -1,0 +1,50 @@
+{
+  "schema": "mythwrought.prestige-performance-stall-alert.v1",
+  "phase": "cold",
+  "site": "civ:surface-v1:1518278573:-5:-5",
+  "occupation": "shopkeeper",
+  "observedAtUTC": "2026-12-27T14:02:09.655Z",
+  "diagnosticOnly": true,
+  "admissionAuthority": false,
+  "renderer": {
+    "headless": true,
+    "requestedAngle": "swiftshader",
+    "args": [
+      "--use-gl=angle",
+      "--use-angle=swiftshader",
+      "--enable-unsafe-swiftshader",
+      "--disable-crash-reporter"
+    ]
+  },
+  "window": {
+    "state": "severe-render-simulation-slowdown",
+    "wallMs": 8025.21650000001,
+    "browserMs": 8025.299999999814,
+    "elapsed": 0.28000000000000025,
+    "frames": 8,
+    "simulationRatio": 0.03489002446226839,
+    "fps": 0.996857841779096,
+    "medianGapMs": 1016.6000000000022,
+    "samples": 9,
+    "firstWorker": {
+      "id": "civ:surface-v1:1518278573:-5:-5:fernmantle:shopkeeper",
+      "intent": "staff-sales-counter",
+      "cycle": 2,
+      "position": null,
+      "tradeAvailable": false
+    },
+    "lastWorker": {
+      "id": "civ:surface-v1:1518278573:-5:-5:fernmantle:shopkeeper",
+      "intent": "staff-sales-counter",
+      "cycle": 2,
+      "position": [
+        -3461.380046579214,
+        10,
+        -3518.5000000005884
+      ],
+      "tradeAvailable": true
+    },
+    "consecutiveSevere": 2,
+    "alert": true
+  }
+}

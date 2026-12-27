@@ -1,0 +1,737 @@
+{
+  "ownerProof": {
+    "authHead": "bf7acb6c7a9e2ab123b943195e8e662315b1fc78",
+    "revision": 1261,
+    "parentSha256": "e31139c8ccea1bc12f9839f5b50a80b2d78dd502097761225053f02300d782eb",
+    "claimSha256": "b31afbd6ad600524facfbdd17913c1659fef7d61475e14cea2a742cf67062683",
+    "selfProof": {
+      "queueRevision": 1261,
+      "snapshotSha256": "447ef183653fd07ff76619abce34779acd9fd6ce3e695aa2324f07e1bf289be2",
+      "archiveSha256": "2ef32ce30ba64157cbd934b11baa6a28bc3516078c6d35e5380ae5b6b2c24b53",
+      "geometrySha256": "9c12a7c3a98f0279a8f77c66d3bf6cff1251c0f5cc7dbc2e1ceee993e5fe1ff9",
+      "state": "pending-root-reservation",
+      "advanced": false,
+      "conflicts": [],
+      "unresolved": [],
+      "existing": [
+        {
+          "owner": "r2:pet-shop:enchanted-forest:small:01",
+          "version": "8eebf61570f939138f11ae588ef22c3aaef87ca91974efac8284ff80990589f4",
+          "origin": [
+            964,
+            7,
+            1218
+          ],
+          "turns": 0,
+          "pairSha256": "bc8e3ca4bbcb18df6f3ca89d12e7accf628ab8ae3be723f3da86b0bcd05cfc3e"
+        }
+      ],
+      "hints": [],
+      "grantsPlacementAuthority": false,
+      "self": {
+        "claimSha256": "b31afbd6ad600524facfbdd17913c1659fef7d61475e14cea2a742cf67062683",
+        "receiptSha256": "e31139c8ccea1bc12f9839f5b50a80b2d78dd502097761225053f02300d782eb",
+        "pairSha256": "bc8e3ca4bbcb18df6f3ca89d12e7accf628ab8ae3be723f3da86b0bcd05cfc3e",
+        "nativeReportSha256": "437184350b76ac8dc26d8f60ee7ab8b6470d6ec79ef0a0baea249e6fa84b375f",
+        "footprintSha256": "340dc26a5ebb903c2a4ca031a4f4c4fa4c91b4fadb347a997265712f7ecda7e8",
+        "pairRoadSha256": "3455bebda6933b788933f00def39767b44c45366b7922ed3f8917a8984513448",
+        "roadSha256": "d9338f8984484e1ce2cb14b1c1d0eccd443eb95b3f8395cc0d543521f83118d5"
+      },
+      "candidate": {
+        "owner": "r2:pet-shop:enchanted-forest:small:01",
+        "version": "8eebf61570f939138f11ae588ef22c3aaef87ca91974efac8284ff80990589f4",
+        "seed": -1828312652,
+        "site": "civ:surface-v1:-1828312652:1:1",
+        "origin": [
+          964,
+          7,
+          1218
+        ],
+        "turns": 0,
+        "dimensions": [
+          57,
+          10,
+          40
+        ],
+        "road": [
+          [
+            973,
+            7,
+            1214
+          ],
+          [
+            972,
+            7,
+            1214
+          ],
+          [
+            971,
+            8,
+            1214
+          ],
+          [
+            974,
+            7,
+            1214
+          ],
+          [
+            970,
+            9,
+            1214
+          ]
+        ],
+        "placementSha256": "a7bf7c606135bd2a6d2afdbb1749e645e861df3381b6a312fafb9458dcd0c92d",
+        "pavingSha256": "acfac5618e575cccaac2e9bd943aced770037426705ea2fdc5c8dfc103a9a9ed"
+      }
+    },
+    "seats": [
+      [
+        962,
+        9,
+        1219
+      ],
+      [
+        1022,
+        10,
+        1257
+      ]
+    ],
+    "full": {
+      "queueRevision": 1261,
+      "snapshotSha256": "447ef183653fd07ff76619abce34779acd9fd6ce3e695aa2324f07e1bf289be2",
+      "archiveSha256": "2ef32ce30ba64157cbd934b11baa6a28bc3516078c6d35e5380ae5b6b2c24b53",
+      "geometrySha256": "4957b53fe4e07d8b0bfecd58ee3e2ba4d48777471b610c1fa9b9a99de93ea8eb",
+      "state": "owner-overlap",
+      "advanced": false,
+      "conflicts": [
+        {
+          "owner": "r2:pet-shop:enchanted-forest:small:01",
+          "version": "8eebf61570f939138f11ae588ef22c3aaef87ca91974efac8284ff80990589f4",
+          "origin": [
+            964,
+            7,
+            1218
+          ],
+          "turns": 0,
+          "pairSha256": "bc8e3ca4bbcb18df6f3ca89d12e7accf628ab8ae3be723f3da86b0bcd05cfc3e",
+          "reason": "road-road",
+          "at": [
+            973,
+            7,
+            1214
+          ]
+        },
+        {
+          "owner": "r2:pet-shop:enchanted-forest:small:01",
+          "version": "8eebf61570f939138f11ae588ef22c3aaef87ca91974efac8284ff80990589f4",
+          "origin": [
+            964,
+            7,
+            1218
+          ],
+          "turns": 0,
+          "pairSha256": "bc8e3ca4bbcb18df6f3ca89d12e7accf628ab8ae3be723f3da86b0bcd05cfc3e",
+          "reason": "plot-plot"
+        }
+      ],
+      "unresolved": [],
+      "existing": [],
+      "hints": [],
+      "grantsPlacementAuthority": false
+    },
+    "others": {
+      "queueRevision": 1261,
+      "snapshotSha256": "a1de285b87743f8844a08308206050b3b797cb4f7679a27a12a9411b94f4450c",
+      "archiveSha256": "86215e39ed35f7e176bbd3f14d44f849d8066a91bd72761879ff44dcfa9be912",
+      "geometrySha256": "4957b53fe4e07d8b0bfecd58ee3e2ba4d48777471b610c1fa9b9a99de93ea8eb",
+      "state": "pending-root-reservation",
+      "advanced": false,
+      "conflicts": [],
+      "unresolved": [],
+      "existing": [],
+      "hints": [],
+      "grantsPlacementAuthority": false
+    },
+    "source": "raw owner snapshot and owner-pair export",
+    "queueFileUsed": false
+  },
+  "rolePins": [
+    "82a672d3cb66951a0a005aac28c0ee06196ce111b93e5cec5183c655f3520a0f",
+    "487be8e4417bd4b9401a383d4b444f37f0e8910d153819edad35711818a3c523",
+    "cefc4ca25163c9afeac75bdfb3ec7b972f472c398f2ebe3d2866e505215f07d8",
+    "76597488fb41bf52e5ca15c009252a59026a6fe30411d0e929fa979b6272c09f"
+  ],
+  "currentOwnerSha256": "447ef183653fd07ff76619abce34779acd9fd6ce3e695aa2324f07e1bf289be2",
+  "authorizationSha256": "85859e821441989477eea6ffbd64e93b4383c4dcab9603ff19bbc3bbc2cd0660",
+  "playerWitness": {
+    "health": 100,
+    "elapsed": 2.967200000000051
+  },
+  "initialHealth": {
+    "measured": true,
+    "health": 100,
+    "elapsed": 0.07,
+    "authority": "canonical",
+    "reads": 1,
+    "ms": 17
+  },
+  "finalHealth": {
+    "measured": true,
+    "health": 100,
+    "elapsed": 2.967200000000051,
+    "authority": "canonical",
+    "reads": 1,
+    "ms": 5
+  },
+  "schema": "mythwrought.retained-shop-visual-supplement.v1",
+  "scope": {
+    "site": "civ:surface-v1:-1828312652:1:1",
+    "seed": -1828312652,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:pet-shop:enchanted-forest:small:01",
+    "sourceVersion": "8eebf61570f939138f11ae588ef22c3aaef87ca91974efac8284ff80990589f4",
+    "origin": [
+      964,
+      7,
+      1218
+    ],
+    "turns": 0
+  },
+  "pairSha256": "bc8e3ca4bbcb18df6f3ca89d12e7accf628ab8ae3be723f3da86b0bcd05cfc3e",
+  "nativeReportSha256": "437184350b76ac8dc26d8f60ee7ab8b6470d6ec79ef0a0baea249e6fa84b375f",
+  "manifestSha256": "cd45dc5ef8cc2e91cfa03bd2402757dea5a5ad8353654e498be221139bf28734",
+  "priorJobReportSha256": "82a672d3cb66951a0a005aac28c0ee06196ce111b93e5cec5183c655f3520a0f",
+  "visualReportSha256": "056b292c513943f97752de63ad1c875193ea28f091051db64d266e430748c875",
+  "initial": {
+    "storage": [],
+    "held": {
+      "receipt": {
+        "placementSha256": "a7bf7c606135bd2a6d2afdbb1749e645e861df3381b6a312fafb9458dcd0c92d",
+        "pavedStageSha256": "acfac5618e575cccaac2e9bd943aced770037426705ea2fdc5c8dfc103a9a9ed",
+        "plots": [
+          {
+            "canonicalId": "r2:pet-shop:enchanted-forest:small:01",
+            "sourceVersion": "8eebf61570f939138f11ae588ef22c3aaef87ca91974efac8284ff80990589f4",
+            "origin": [
+              964,
+              7,
+              1218
+            ],
+            "turns": 0
+          }
+        ]
+      },
+      "physical": [
+        71,
+        71,
+        71
+      ],
+      "fixtures": [
+        {
+          "at": [
+            970,
+            9,
+            1225
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 2,
+          "anchor": [
+            970,
+            9,
+            1225
+          ]
+        },
+        {
+          "at": [
+            979,
+            9,
+            1225
+          ],
+          "asset": "pack5:087",
+          "variant": "stepped-market-tray",
+          "orientation": 1,
+          "anchor": [
+            979,
+            9,
+            1225
+          ]
+        },
+        {
+          "at": [
+            984,
+            9,
+            1230
+          ],
+          "asset": "pack5:087",
+          "variant": "curio-arcade",
+          "orientation": 1,
+          "anchor": [
+            984,
+            9,
+            1230
+          ]
+        },
+        {
+          "at": [
+            996,
+            9,
+            1238
+          ],
+          "asset": "pack5:087",
+          "variant": "curio-arcade",
+          "orientation": 3,
+          "anchor": [
+            996,
+            9,
+            1238
+          ]
+        },
+        {
+          "at": [
+            991,
+            9,
+            1239
+          ],
+          "asset": "pack5:087",
+          "variant": "stepped-market-tray",
+          "orientation": 1,
+          "anchor": [
+            991,
+            9,
+            1239
+          ]
+        },
+        {
+          "at": [
+            1009,
+            9,
+            1242
+          ],
+          "numericId": 170,
+          "orientation": 0
+        },
+        {
+          "at": [
+            1004,
+            9,
+            1246
+          ],
+          "numericId": 170,
+          "orientation": 0
+        },
+        {
+          "at": [
+            1014,
+            9,
+            1252
+          ],
+          "numericId": 170,
+          "orientation": 0
+        },
+        {
+          "at": [
+            976,
+            9,
+            1227
+          ],
+          "numericId": 165,
+          "orientation": 0
+        },
+        {
+          "at": [
+            988,
+            9,
+            1234
+          ],
+          "numericId": 165,
+          "orientation": 0
+        },
+        {
+          "at": [
+            1000,
+            9,
+            1243
+          ],
+          "numericId": 165,
+          "orientation": 0
+        },
+        {
+          "at": [
+            1012,
+            9,
+            1248
+          ],
+          "numericId": 165,
+          "orientation": 0
+        },
+        {
+          "at": [
+            974,
+            9,
+            1223
+          ],
+          "pack2": true,
+          "numericId": 67,
+          "rotation": 0,
+          "open": true
+        },
+        {
+          "at": [
+            974,
+            10,
+            1223
+          ],
+          "pack2": true,
+          "numericId": 67,
+          "rotation": 0,
+          "open": true
+        },
+        {
+          "at": [
+            975,
+            9,
+            1223
+          ],
+          "pack2": true,
+          "numericId": 67,
+          "rotation": 0,
+          "open": true
+        },
+        {
+          "at": [
+            975,
+            10,
+            1223
+          ],
+          "pack2": true,
+          "numericId": 67,
+          "rotation": 0,
+          "open": true
+        }
+      ],
+      "owners": {
+        "base": "f32b32e55ed26573021f441d06060d0c7662b5c5add6b3237fd76d01fba1bab2",
+        "profile": "9c6dbf64e3331252212c96fe8fd717e842f95a15dfb6d80fc0df580e87b62eb2",
+        "pack2": "ed7f6d5c30b943653a5ed6fbd37ff0550780cd93284fb367b1d3ce1cb073ed2f",
+        "manual14": "91b4709f1c55be654937bd2891e2e9acdcfb28bae6b6e06b061afc9a2f3ec097",
+        "pack5": "030b1a3c9b963ec03d9242724fe20c2887e129db587dd2d2d0cb835f9fd6823b",
+        "pack3": "2c04a77bc2024379b473d0e4844e79d0e8f8c27e6c66c5fc94fe3b6880c69285"
+      }
+    }
+  },
+  "after": {
+    "storage": [],
+    "held": {
+      "receipt": {
+        "placementSha256": "a7bf7c606135bd2a6d2afdbb1749e645e861df3381b6a312fafb9458dcd0c92d",
+        "pavedStageSha256": "acfac5618e575cccaac2e9bd943aced770037426705ea2fdc5c8dfc103a9a9ed",
+        "plots": [
+          {
+            "canonicalId": "r2:pet-shop:enchanted-forest:small:01",
+            "sourceVersion": "8eebf61570f939138f11ae588ef22c3aaef87ca91974efac8284ff80990589f4",
+            "origin": [
+              964,
+              7,
+              1218
+            ],
+            "turns": 0
+          }
+        ]
+      },
+      "physical": [
+        71,
+        71,
+        71
+      ],
+      "fixtures": [
+        {
+          "at": [
+            970,
+            9,
+            1225
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 2,
+          "anchor": [
+            970,
+            9,
+            1225
+          ]
+        },
+        {
+          "at": [
+            979,
+            9,
+            1225
+          ],
+          "asset": "pack5:087",
+          "variant": "stepped-market-tray",
+          "orientation": 1,
+          "anchor": [
+            979,
+            9,
+            1225
+          ]
+        },
+        {
+          "at": [
+            984,
+            9,
+            1230
+          ],
+          "asset": "pack5:087",
+          "variant": "curio-arcade",
+          "orientation": 1,
+          "anchor": [
+            984,
+            9,
+            1230
+          ]
+        },
+        {
+          "at": [
+            996,
+            9,
+            1238
+          ],
+          "asset": "pack5:087",
+          "variant": "curio-arcade",
+          "orientation": 3,
+          "anchor": [
+            996,
+            9,
+            1238
+          ]
+        },
+        {
+          "at": [
+            991,
+            9,
+            1239
+          ],
+          "asset": "pack5:087",
+          "variant": "stepped-market-tray",
+          "orientation": 1,
+          "anchor": [
+            991,
+            9,
+            1239
+          ]
+        },
+        {
+          "at": [
+            1009,
+            9,
+            1242
+          ],
+          "numericId": 170,
+          "orientation": 0
+        },
+        {
+          "at": [
+            1004,
+            9,
+            1246
+          ],
+          "numericId": 170,
+          "orientation": 0
+        },
+        {
+          "at": [
+            1014,
+            9,
+            1252
+          ],
+          "numericId": 170,
+          "orientation": 0
+        },
+        {
+          "at": [
+            976,
+            9,
+            1227
+          ],
+          "numericId": 165,
+          "orientation": 0
+        },
+        {
+          "at": [
+            988,
+            9,
+            1234
+          ],
+          "numericId": 165,
+          "orientation": 0
+        },
+        {
+          "at": [
+            1000,
+            9,
+            1243
+          ],
+          "numericId": 165,
+          "orientation": 0
+        },
+        {
+          "at": [
+            1012,
+            9,
+            1248
+          ],
+          "numericId": 165,
+          "orientation": 0
+        },
+        {
+          "at": [
+            974,
+            9,
+            1223
+          ],
+          "pack2": true,
+          "numericId": 67,
+          "rotation": 0,
+          "open": true
+        },
+        {
+          "at": [
+            974,
+            10,
+            1223
+          ],
+          "pack2": true,
+          "numericId": 67,
+          "rotation": 0,
+          "open": true
+        },
+        {
+          "at": [
+            975,
+            9,
+            1223
+          ],
+          "pack2": true,
+          "numericId": 67,
+          "rotation": 0,
+          "open": true
+        },
+        {
+          "at": [
+            975,
+            10,
+            1223
+          ],
+          "pack2": true,
+          "numericId": 67,
+          "rotation": 0,
+          "open": true
+        }
+      ],
+      "owners": {
+        "base": "f32b32e55ed26573021f441d06060d0c7662b5c5add6b3237fd76d01fba1bab2",
+        "profile": "9c6dbf64e3331252212c96fe8fd717e842f95a15dfb6d80fc0df580e87b62eb2",
+        "pack2": "ed7f6d5c30b943653a5ed6fbd37ff0550780cd93284fb367b1d3ce1cb073ed2f",
+        "manual14": "91b4709f1c55be654937bd2891e2e9acdcfb28bae6b6e06b061afc9a2f3ec097",
+        "pack5": "030b1a3c9b963ec03d9242724fe20c2887e129db587dd2d2d0cb835f9fd6823b",
+        "pack3": "2c04a77bc2024379b473d0e4844e79d0e8f8c27e6c66c5fc94fe3b6880c69285"
+      }
+    }
+  },
+  "actualSourceOwners": [
+    "60,76",
+    "60,77",
+    "61,76",
+    "61,77",
+    "62,76",
+    "62,77",
+    "62,78",
+    "63,77",
+    "63,78"
+  ],
+  "roleReplayed": false,
+  "saveInvoked": false,
+  "tradeInvoked": false,
+  "offlineRecoveryVerified": false,
+  "candidateOnly": true,
+  "admitted": false,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:39773",
+    "profileAbsentMs": 1798380577736,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "8bd10620329989962117dcb459a355b230b105ddbdbad72e6a08341c424321c8",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798380578540,
+        "requests": [
+          {
+            "requestId": "DF7B2E9D97D695FE5B49225C58A95EAA",
+            "method": "GET",
+            "url": "http://127.0.0.1:39773/preboot",
+            "ms": 1798380578570
+          },
+          {
+            "requestId": "3C00881E50F6E3474812FA14A4AF57C0",
+            "method": "GET",
+            "url": "http://127.0.0.1:39773/?alpha-preview",
+            "ms": 1798380593930
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "DF7B2E9D97D695FE5B49225C58A95EAA",
+            "url": "http://127.0.0.1:39773/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798380578573
+          },
+          {
+            "requestId": "3C00881E50F6E3474812FA14A4AF57C0",
+            "url": "http://127.0.0.1:39773/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798380593931
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:39773/preboot",
+            "ms": 1798380578574
+          },
+          {
+            "url": "http://127.0.0.1:39773/?alpha-preview",
+            "ms": 1798380593940
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:39773/preboot",
+            "ms": 1798380578550
+          },
+          {
+            "url": "http://127.0.0.1:39773/?alpha-preview",
+            "ms": 1798380593916
+          }
+        ],
+        "closedMs": 1798380671866,
+        "sessions": [
+          {
+            "name": "Session_13442854180725606",
+            "bytes": 15995,
+            "sha256": "726f5eb24313f92b2ba190760be7c0ade02fb7552797945979979ab0a45237d1",
+            "createdMs": 1798380580725.0188,
+            "modifiedMs": 1798380669607.554,
+            "visits": [
+              "http://127.0.0.1:39773/preboot",
+              "http://127.0.0.1:39773/?alpha-preview"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

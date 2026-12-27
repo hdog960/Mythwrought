@@ -1,0 +1,87 @@
+--- stage/tests/civ-reviewed-general-store-retained-visual-only.mjs
++++ stage/tests/observe-owned-A04.mjs
+@@ -1,3 +1,4 @@
++import {waitColdAuthoritativeHealth} from '../tools/civilization/cold-authoritative-health.mjs';
+ import {assertExactDispatchIdentity} from './helpers/civ-exact-dispatch-identity.mjs';
+ import {installedBrowserDependency} from '../tools/civilization/ordinary-theater-browser-dependency.mjs';
+ import {shopExteriorArguments,validateShopWarmExteriorPlan,validateShopWarmExteriorSeats,captureShopWarmExterior} from '../tools/civilization/shop-warm-exterior-plan.mjs';
+@@ -7,7 +8,7 @@
+ // hold the signed placement and road. This runner adds neither: when one is missing it stops before opening a browser.
+ // The customer walks in from the paved road and trades with the clerk (buy, sell, buy), steps aside while the clerk finishes the next workday, and finds the
+ // shelf restocked once. After the normal Settings Save the server stops, and a separate offline browser start must recover the same clerk and records.
+-import {prepareRetainedShopVisualOnly} from '../tools/civilization/retained-shop-visual-only.mjs';
++import {prepareRetainedShopVisualOnly} from '../tools/civilization/retained-original-A04.mjs';
+ import {execFileSync} from 'node:child_process';
+ 
+ import assert from 'node:assert/strict';
+@@ -85,15 +86,46 @@
+ const descriptorBytes=await readFile(proofPath);assert.equal(sha(descriptorBytes),proofSha);
+ const descriptor=JSON.parse(descriptorBytes),authorization=descriptor.authorization;
+ assert.equal(authorization.pins.contract,source.placementSha256,'Wrong current original contract');
+-const queueBytes=await readFile(descriptor.queue.path);assert.equal(sha(queueBytes),descriptor.queue.sha256,'Current queue changed');
+-const queue=JSON.parse(queueBytes);assert.equal(queue.revision,authorization.ownership.revision);assert.equal(queue.registry.commit,authorization.ownership.head);
+-assert.equal(execFileSync('git',['rev-parse','HEAD'],{cwd:descriptor.repository,encoding:'utf8'}).trim(),queue.registry.commit,'Current canonical checkout changed');
++// Direct read-only visual observation of already-owned plots. Identity and revision come
++// from the supplied claims, pair map and reservation review. No independent queue file,
++// reservation mutation or new permission. Does not handle new or reserved plots.
++import {ownerFileOptions,createPrestigeOwnerIndex,nativeOwnerGeometry} from '../tools/civilization/owner-original-A04.mjs';
++assert(!descriptor.visualReservationPath&&!descriptor.queue&&!authorization.ownership.visualReservationSha256);
+ const ownerSnapshotBytes=await readFile(descriptor.ownerSnapshotPath),ownerArchiveBytes=await readFile(descriptor.ownerArchivePath);
++const ss=JSON.parse(ownerSnapshotBytes),ar=JSON.parse(ownerArchiveBytes),rootReview=await readFile(descriptor.reviewPath);
++assert.equal(sha(rootReview),'24d5b017a813f80fac71bf2c21a0cce0eac765d70db18539b056f0a0094d3ed3');
++assert.equal(sha(ownerSnapshotBytes),'447ef183653fd07ff76619abce34779acd9fd6ce3e695aa2324f07e1bf289be2');
++assert.equal(sha(ownerArchiveBytes),'2ef32ce30ba64157cbd934b11baa6a28bc3516078c6d35e5380ae5b6b2c24b53');
++const authHead=execFileSync('git',['rev-parse','HEAD'],{cwd:descriptor.repository,encoding:'utf8'}).trim(),rootStatus=JSON.parse(rootReview);
++assert.equal(authHead,'bf7acb6c7a9e2ab123b943195e8e662315b1fc78');
++assert.deepEqual([ss.registry.commit,rootStatus.head,ss.registry.approvedCount,ss.queueRevision,rootStatus.authorizedRevision],[authHead,authHead,638,1261,1261]);
++const oi=ownerFileOptions(['--queue-revision=1261','--owner-snapshot='+descriptor.ownerSnapshotPath,'--owner-sha256='+sha(ownerSnapshotBytes),'--owner-pairs='+descriptor.ownerArchivePath,'--owner-pairs-sha256='+sha(ownerArchiveBytes)]);
++const same=r=>r.owner===plot.canonicalId&&r.version===plot.sourceVersion&&r.seed===scope.seed&&JSON.stringify(r.origin)===JSON.stringify(plot.origin);
++assert.equal(ss.reservations.filter(same).length,0);assert.equal(ss.claims.filter(same).length,1);assert.equal(ar.rows.filter(same).length,1);
++const [self]=ss.claims.filter(same);assert.equal(self.stage,'job-ready');assert.equal(sha(self),authorization.ownership.claimSha256);
++const parentBytes=execFileSync('git',['cat-file','blob',authHead+':'+self.source],{cwd:descriptor.repository});
++const parent=JSON.parse(parentBytes);
++assert(parent.exteriorReviewPending===true&&parent.verifiedFunctional&&parent.installedFunctional&&!parent.admitted);
++const contract=JSON.parse(await readFile(descriptor.artifacts[authorization.pins.contract]));
++const selfProof=oi.recheck(pairBytes,contract,authorization.ownership.claimSha256);
++const b=nativeOwnerGeometry(JSON.parse(pairBytes),contract),course=accepted.publicApproachCourse.winner;
++assert(course.forward.ok&&course.reverse.ok);
++const seats=warmExterior.plan.views.map(v=>v.seat);
++const road=[...new Map([...b.road,...course.course.map(p=>[Math.floor(p.x+.5),p.feet,Math.floor(p.z+.5)]),...seats].map(p=>[p.join(),p])).values()];
++const geometry={...b,road},mask=oi.forSeed(scope.seed),full=mask.review(geometry);
++assert(seats.every(([x,y,z])=>!mask.occupied(x,z)));
++assert(full.conflicts.length>0&&full.conflicts.every(r=>same({...r,seed:scope.seed}))&&!full.unresolved.length);
++const others=createPrestigeOwnerIndex({ownerSnapshot:{...ss,claims:ss.claims.filter(r=>!same(r))},ownerPairs:ar.rows.filter(r=>!same(r)),queueRevision:1261}).forSeed(scope.seed).review(geometry);
++assert.equal(others.state,'pending-root-reservation');
++for(const k of ['conflicts','unresolved','existing','hints'])assert.deepEqual(others[k],[]);
++const ownerProof={authHead,revision:ss.queueRevision,parentSha256:sha(parentBytes),claimSha256:sha(self),selfProof,seats,full,others,source:'raw owner snapshot and owner-pair export',queueFileUsed:false};
++oi.checkCurrent();
+ const starting=process.cwd();let qualified;
+-try{process.chdir(descriptor.repository);qualified=await prepareRetainedShopVisualOnly({authorization,scope,plot,classification,biome:source.biome,occupation:role.occupation,ware:ware.id,placed,pairBytes,nativeBytes,ownerSnapshotBytes,ownerArchiveBytes,readArtifact:k=>readFile(descriptor.artifacts[k]),...(descriptor.visualReservationPath&&{visualReservation:{queueBytes,reservationBytes:await readFile(descriptor.visualReservationPath),cameraSeats:warmExterior.plan.views.map(v=>v.seat)}})});}finally{process.chdir(starting);}
++try{process.chdir(descriptor.repository);qualified=await prepareRetainedShopVisualOnly({authorization,scope,plot,classification,biome:source.biome,occupation:role.occupation,ware:ware.id,placed,pairBytes,nativeBytes,ownerSnapshotBytes,ownerArchiveBytes,readArtifact:k=>readFile(descriptor.artifacts[k]),});}finally{process.chdir(starting);}
++assert.deepEqual(qualified.owner,selfProof);oi.checkCurrent();
+ const {rolePins,priorReportSha256,reservedVisualProof}=qualified;
+ const browserDependency=installedBrowserDependency({requireFromLauncher:createRequire(import.meta.url)});
+-if(preflight){console.log(JSON.stringify({ready:true,visualOnly:true,roleReplay:false,rolePins,scope,plot,manifestSha256,owners:warmExterior.owners.length,views:warmExterior.plan.views.length,browserDependencies:browserDependency.identity}));process.exit(0);}
++if(preflight){console.log(JSON.stringify({ready:true,ownerProof,visualOnly:true,roleReplay:false,rolePins,scope,plot,manifestSha256,owners:warmExterior.owners.length,views:warmExterior.plan.views.length,browserDependencies:browserDependency.identity}));process.exit(0);}
+ // 3. Only the sealed files of this build are ever served.
+ const types = { '.mjs': 'text/javascript', '.js': 'text/javascript', '.html': 'text/html', '.json': 'application/json', '.png': 'image/png', '.css': 'text/css', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.gz': 'application/gzip' };
+ assertPrestigeQualificationLaunch();
+@@ -172,11 +204,16 @@
+   const warmHeld = await held();
+   Object.assign(report, { held: warmHeld.held, storageWarm: warmHeld.storage });
+   step('exact sealed store, paved street and saved owners opened by the installed game');
++    // Newly installed worlds can expose the signed banks before the mob writer starts.
++    // Keep the stock incident monitor running from entry. A missing first sample is
++    // never a measurement, and the stock readiness guard rejects any gap after one.
++    await wait(()=>window.__mythwroughtTest.mobStatus()!=null,undefined,60000);
++    const initialHealth=await waitColdAuthoritativeHealth(page,{seed:scope.seed,player,requireFull:true});
+     const prior=await held();
+     const visual=await captureShopWarmExterior(page,warmExterior,exteriorIdentity,{file:out,writeFile});
+-    const after=await held();assert.deepEqual(after,prior);const playerWitness=await player.evaluate(p=>p.read());assert.equal(playerWitness.health,100);assert(!playerWitness.incident);
++    const after=await held();assert.deepEqual(after,prior);const finalHealth=await waitColdAuthoritativeHealth(page,{seed:scope.seed,player,requireFull:true});const playerWitness=await player.evaluate(p=>p.read());assert.equal(playerWitness.health,100);assert(!playerWitness.incident);
+     assert.deepEqual(report.errors,[]);
+-    const supplement={currentOwnerSha256:authorization.ownership.snapshotSha256,authorizationSha256:proofSha,playerWitness,schema:'mythwrought.retained-shop-visual-supplement.v1',scope,plot,pairSha256:sha(pairBytes),nativeReportSha256:sha(nativeBytes),manifestSha256,priorJobReportSha256:priorReportSha256,visualReportSha256:visual.sha256,initial:prior,after,actualSourceOwners:visual.receipt.visualUnion.owners,roleReplayed:false,saveInvoked:false,tradeInvoked:false,offlineRecoveryVerified:false,candidateOnly:true,admitted:false,...(reservedVisualProof&&{reservedVisualProof})};
++    oi.checkCurrent();const supplement={ownerProof,rolePins,currentOwnerSha256:authorization.ownership.snapshotSha256,authorizationSha256:proofSha,playerWitness,initialHealth,finalHealth,schema:'mythwrought.retained-shop-visual-supplement.v1',scope,plot,pairSha256:sha(pairBytes),nativeReportSha256:sha(nativeBytes),manifestSha256,priorJobReportSha256:priorReportSha256,visualReportSha256:visual.sha256,initial:prior,after,actualSourceOwners:visual.receipt.visualUnion.owners,roleReplayed:false,saveInvoked:false,tradeInvoked:false,offlineRecoveryVerified:false,candidateOnly:true,admitted:false,...(reservedVisualProof&&{reservedVisualProof})};
+     await retireSavedTab(page,origin);await context.close();context=undefined;await custody.closed('warm');server.closeAllConnections();server.close();
+     await writeFile(out('visual-supplement.json'),JSON.stringify({...supplement,custody:custody.data},null,2)+'\n',{flag:'wx'});
+     console.log(JSON.stringify({visualOnly:true,owners:supplement.actualSourceOwners.length,reportSha256:visual.sha256}));

@@ -2,42 +2,43 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 640,
+  "priorProductionVersions": 641,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r2:pet-shop:snow:small:01",
-      "sourceVersion": "ad25f28a5c2981aa40d78ba1a57b093f9d296a54d1f3185755105d3d8b64db19",
-      "biome": "snow",
+      "canonicalId": "r2:pet-shop:enchanted-forest:small:01",
+      "sourceVersion": "8eebf61570f939138f11ae588ef22c3aaef87ca91974efac8284ff80990589f4",
+      "biome": "enchanted-forest",
       "source": {
-        "path": "src/building-pool/builder-c-bastions/session30-commerce.mjs",
-        "blob": "15d2093a0916f7d8ab2f8ea412ce9990512e1c21"
+        "path": "src/building-pool/builder-d-enlightenment/en35-buildings.mjs",
+        "blob": "006370d674ffc9b6ed09055b3a5dec9f1880f4ee"
       },
       "role": "shopkeeper",
-      "placementContractSha256": "ecf74b93204eadbf470ba0c86fd414fd7c635856e905797008475c6e99550cb6",
-      "prefabDependenciesSha256": "83f2de9b5626afdd0677614f2bddc927a82a62d1ef7f575f861379fe7ae096a3",
       "classes": [
         "village"
       ],
-      "native": "sha256:d1377427a87bbafeff8acda9f16c51b2b8bb35a468f644200c73cf3a7de51601#r2:pet-shop:snow:small:01",
-      "originalVisual": "sha256:d1377427a87bbafeff8acda9f16c51b2b8bb35a468f644200c73cf3a7de51601#r2:pet-shop:snow:small:01",
-      "functional": "sha256:00069da7d83b190d09a90b3de0102644dd125679d861198314b248c6b4d912dd#r2:pet-shop:snow:small:01",
-      "placementReceipt": "sha256:a9c3dc506a5e76ee099f9870500aee1e630f8298613ed0435ae08fe034d61971#r2:pet-shop:snow:small:01",
-      "prefabQualificationReceiptSha256": "05b23b677a951ba830ba3c5eeed333cbed4cf807c8155c6b5cf22986233039e8",
+      "turns": 0,
+      "prefabDependenciesSha256": "c3a3357650bf3b360e04dc6696ab933a7e83ae9b7c5f3a96a6f8cceac69e6a11",
+      "native": "sha256:4eceab4ee650452e75d29049cf01692ccdc89fabcd901fa3552e82c1af0c40b9#r2:pet-shop:enchanted-forest:small:01",
+      "originalVisual": "sha256:13548ffb4e180075fcdd9cb71e8a6d8486e02e70d24e213e8e655d4737d4a74b#r2:pet-shop:enchanted-forest:small:01",
+      "functional": "sha256:82a672d3cb66951a0a005aac28c0ee06196ce111b93e5cec5183c655f3520a0f#r2:pet-shop:enchanted-forest:small:01",
+      "placementReceipt": "sha256:54901bdb399e4f6141397d966038ad1dff35b210907f84a744c6577407c5c79c#r2:pet-shop:enchanted-forest:small:01",
+      "prefabQualificationReceiptSha256": "f8918c39ffc22fd1f58b2b18848375fdb9c4db71c5922b4b3a4ef3dd8a6dd290",
       "siteQualificationReceiptsSha256": [
-        "a9c3dc506a5e76ee099f9870500aee1e630f8298613ed0435ae08fe034d61971",
-        "d8dc5c047450a7037f3f965c730b33dc8c5149a986e1729c202cc7bbde018fac"
+        "54901bdb399e4f6141397d966038ad1dff35b210907f84a744c6577407c5c79c",
+        "b220aedcda072f7e30321f4769e31ea3f17f6f311a396989b757e9915ab1849f"
       ],
       "staffedJobEvidenceSha256": [
-        "00069da7d83b190d09a90b3de0102644dd125679d861198314b248c6b4d912dd",
-        "e55d6c59b79a84662f732e5793e557cda9c1060be216620a5503e9384d046363",
-        "5ae18f07b8010910c1ef53cadde338e0d437867a69ce43c473c4ba4a97296af8",
-        "03f9be61c509dcde5484c216ba955d8f697f527bc1519d4fc94ff579e30e41d6",
-        "095fc188bd08033f8d2149b1ab49f2c7df3527b41507a398855b15ffe5c81e42",
-        "f5330582de0ee2a5d17dbcf1bb945119154a1587b68fe7c9bd376b325aefc605",
-        "dabf0690519e0c86a55bb98d70c9400a5a25ebbb1c870ed72442a496a025d8ad",
-        "52f139a9f512e8ae518817e7554e708ba9f718eb98dd67b29d2f304cec75dde8"
-      ]
+        "82a672d3cb66951a0a005aac28c0ee06196ce111b93e5cec5183c655f3520a0f",
+        "487be8e4417bd4b9401a383d4b444f37f0e8910d153819edad35711818a3c523",
+        "cefc4ca25163c9afeac75bdfb3ec7b972f472c398f2ebe3d2866e505215f07d8",
+        "76597488fb41bf52e5ca15c009252a59026a6fe30411d0e929fa979b6272c09f",
+        "d8d19d45bdf364a2ece1aa97ae0ed83f47aae7fbc7b35da974572fb07fad5fad",
+        "f9c1d999da239a56cd7bcd9340f7e4984399ed2e421a89684a498622903a1729",
+        "c748f7e437c95a8a32fdb4b7e12e6a546474bc14929f39ee8d06e2b33f9718f6",
+        "68651a6f5cf19c3705b1e5e6cde10674b3f1da88499f7b8bbada0907a1e108cd"
+      ],
+      "placementContractSha256": "01169c8fb36795d331d38efa3f5958b41517c44addd2d942e56cb756bdbb779b"
     }
   ]
 }
