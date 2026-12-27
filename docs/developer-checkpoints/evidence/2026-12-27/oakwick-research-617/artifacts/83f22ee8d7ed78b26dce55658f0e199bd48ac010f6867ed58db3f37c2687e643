@@ -1,0 +1,361 @@
+{
+  "self": {
+    "queueRevision": 1185,
+    "snapshotSha256": "e7e681c4703872dc5ced18e8b87f62719b63fa7c5838b5687acec96fa517326f",
+    "archiveSha256": "a53f7d31abf8bcb0a7bd39793c03f13aad1d9ad422de9c02588f60ac7baf50b3",
+    "geometrySha256": "19e43a4226977f27006c32702d5b72f6be513e26a3758de9a792879cfa0b7691",
+    "state": "pending-root-reservation",
+    "advanced": false,
+    "conflicts": [],
+    "unresolved": [],
+    "existing": [
+      {
+        "owner": "r4:magical-research-institute:temperate:small:02",
+        "version": "27cee18270241d9b66542f6d220bc6d5ae5045b5b32f93df0f4c5e1102bbe126",
+        "origin": [
+          1043,
+          8,
+          -1194
+        ],
+        "turns": 0,
+        "pairSha256": "bee4a0828fbc55e891f4099a152f6a487e42096abfd8d78274816f2cfb04eb94"
+      }
+    ],
+    "hints": [],
+    "grantsPlacementAuthority": false,
+    "self": {
+      "claimSha256": "5d2195caee0c2d2ed0bb159cdbe28cea91e7df8c2ef977753ec61d5c4676a77b",
+      "receiptSha256": "7600439a57a3cd32d15ec357c545e968e0d3a3a8ba13f09854228ee4392cea24",
+      "pairSha256": "bee4a0828fbc55e891f4099a152f6a487e42096abfd8d78274816f2cfb04eb94",
+      "nativeReportSha256": "0a78f3bb89e4057e088d38e45cefe3351e65796a6407e83dbbddbbec736f1f9e",
+      "footprintSha256": "c3ec7d0b4e3733d9385e4c4c88034f733cf46aba97db6098c2b9012d0ccd9e50",
+      "pairRoadSha256": "6037da4e0f73373b1556db78facbdabdddc2d5691c7cb398f79fc79e44afcd92",
+      "roadSha256": "6afd00ec9bb1c6190c818c3d6f202d6b00936abf3fed3ecb67b5142b1e55812b"
+    },
+    "candidate": {
+      "owner": "r4:magical-research-institute:temperate:small:02",
+      "version": "27cee18270241d9b66542f6d220bc6d5ae5045b5b32f93df0f4c5e1102bbe126",
+      "seed": 9337112,
+      "site": "civ:surface-v1:9337112:1:-2",
+      "origin": [
+        1043,
+        8,
+        -1194
+      ],
+      "turns": 0,
+      "dimensions": [
+        55,
+        19,
+        42
+      ],
+      "road": [
+        [
+          1070,
+          7,
+          -1199
+        ],
+        [
+          1070,
+          7,
+          -1200
+        ],
+        [
+          1070,
+          7,
+          -1201
+        ],
+        [
+          1070,
+          7,
+          -1202
+        ],
+        [
+          1069,
+          7,
+          -1202
+        ],
+        [
+          1068,
+          8,
+          -1202
+        ],
+        [
+          1067,
+          8,
+          -1202
+        ],
+        [
+          1066,
+          8,
+          -1202
+        ],
+        [
+          1065,
+          8,
+          -1202
+        ],
+        [
+          1064,
+          8,
+          -1202
+        ],
+        [
+          1064,
+          8,
+          -1201
+        ],
+        [
+          1064,
+          8,
+          -1200
+        ],
+        [
+          1064,
+          8,
+          -1199
+        ],
+        [
+          1064,
+          8,
+          -1198
+        ],
+        [
+          1064,
+          8,
+          -1197
+        ],
+        [
+          1065,
+          8,
+          -1197
+        ],
+        [
+          1065,
+          8,
+          -1196
+        ],
+        [
+          1066,
+          8,
+          -1196
+        ],
+        [
+          1067,
+          8,
+          -1196
+        ],
+        [
+          1070,
+          8,
+          -1198
+        ],
+        [
+          1068,
+          9,
+          -1196
+        ]
+      ],
+      "placementSha256": "b1fd65fc3e6e12a9d919e93a3894e1aea09e8cc1b40b84a98d134d05333e7fc9",
+      "pavingSha256": "4639e35a253f233755c9cd84853ec126bd7514d9c61a7fbb0ac0d4d9b7e30bdc"
+    }
+  },
+  "review": {
+    "queueRevision": 1185,
+    "snapshotSha256": "e7e681c4703872dc5ced18e8b87f62719b63fa7c5838b5687acec96fa517326f",
+    "archiveSha256": "a53f7d31abf8bcb0a7bd39793c03f13aad1d9ad422de9c02588f60ac7baf50b3",
+    "geometrySha256": "0c3519b7e972b59a3fbb7ff7475d046a1d16c988c1ca1e9817ef2af34b70fa21",
+    "state": "owner-overlap",
+    "advanced": false,
+    "conflicts": [
+      {
+        "owner": "r4:magical-research-institute:temperate:small:02",
+        "version": "27cee18270241d9b66542f6d220bc6d5ae5045b5b32f93df0f4c5e1102bbe126",
+        "origin": [
+          1043,
+          8,
+          -1194
+        ],
+        "turns": 0,
+        "pairSha256": "bee4a0828fbc55e891f4099a152f6a487e42096abfd8d78274816f2cfb04eb94",
+        "reason": "road-road",
+        "at": [
+          1070,
+          7,
+          -1199
+        ]
+      },
+      {
+        "owner": "r4:magical-research-institute:temperate:small:02",
+        "version": "27cee18270241d9b66542f6d220bc6d5ae5045b5b32f93df0f4c5e1102bbe126",
+        "origin": [
+          1043,
+          8,
+          -1194
+        ],
+        "turns": 0,
+        "pairSha256": "bee4a0828fbc55e891f4099a152f6a487e42096abfd8d78274816f2cfb04eb94",
+        "reason": "plot-plot"
+      }
+    ],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  },
+  "candidate": {
+    "owner": "r4:magical-research-institute:temperate:small:02",
+    "version": "27cee18270241d9b66542f6d220bc6d5ae5045b5b32f93df0f4c5e1102bbe126",
+    "seed": 9337112,
+    "site": "civ:surface-v1:9337112:1:-2",
+    "origin": [
+      1043,
+      8,
+      -1194
+    ],
+    "turns": 0,
+    "dimensions": [
+      55,
+      19,
+      42
+    ],
+    "road": [
+      [
+        1070,
+        7,
+        -1199
+      ],
+      [
+        1070,
+        7,
+        -1200
+      ],
+      [
+        1070,
+        7,
+        -1201
+      ],
+      [
+        1070,
+        7,
+        -1202
+      ],
+      [
+        1069,
+        7,
+        -1202
+      ],
+      [
+        1068,
+        8,
+        -1202
+      ],
+      [
+        1067,
+        8,
+        -1202
+      ],
+      [
+        1066,
+        8,
+        -1202
+      ],
+      [
+        1065,
+        8,
+        -1202
+      ],
+      [
+        1064,
+        8,
+        -1202
+      ],
+      [
+        1064,
+        8,
+        -1201
+      ],
+      [
+        1064,
+        8,
+        -1200
+      ],
+      [
+        1064,
+        8,
+        -1199
+      ],
+      [
+        1064,
+        8,
+        -1198
+      ],
+      [
+        1064,
+        8,
+        -1197
+      ],
+      [
+        1065,
+        8,
+        -1197
+      ],
+      [
+        1065,
+        8,
+        -1196
+      ],
+      [
+        1066,
+        8,
+        -1196
+      ],
+      [
+        1067,
+        8,
+        -1196
+      ],
+      [
+        1070,
+        8,
+        -1198
+      ],
+      [
+        1068,
+        9,
+        -1196
+      ],
+      [
+        1070,
+        8,
+        -1197
+      ],
+      [
+        1070,
+        8,
+        -1196
+      ],
+      [
+        1070,
+        8,
+        -1195
+      ],
+      [
+        1070,
+        9,
+        -1194
+      ],
+      [
+        1070,
+        10,
+        -1193
+      ],
+      [
+        1070,
+        10,
+        -1192
+      ]
+    ],
+    "placementSha256": "b1fd65fc3e6e12a9d919e93a3894e1aea09e8cc1b40b84a98d134d05333e7fc9",
+    "pavingSha256": "4639e35a253f233755c9cd84853ec126bd7514d9c61a7fbb0ac0d4d9b7e30bdc"
+  }
+}

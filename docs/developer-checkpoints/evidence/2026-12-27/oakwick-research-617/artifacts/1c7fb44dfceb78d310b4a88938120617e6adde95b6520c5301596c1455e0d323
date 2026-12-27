@@ -1,0 +1,161 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:9337112:1:-2",
+    "seed": 9337112,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "source": "r4:magical-research-institute:temperate:small:02",
+  "version": "27cee18270241d9b66542f6d220bc6d5ae5045b5b32f93df0f4c5e1102bbe126",
+  "reportSha256": "f13122f5f911c0e8434009f2f0fac4ae8970a40fef3287c5750089b8c1e2762c",
+  "priorRole": true,
+  "ownerUnion": 11,
+  "checks": [
+    {
+      "label": "north@1097,8,-1203",
+      "image": "exterior.png",
+      "imageSha256": "b088bf81fa34eb1aca2c964ffbed507454d95ebe47a46a4271f6bbee8f75b986",
+      "sight": {
+        "hits": 23,
+        "blocked": 1,
+        "misses": 0,
+        "bins": 24,
+        "ratio": 0.9583333333333334,
+        "occupancy": 0.18285810363458505,
+        "bounds": [
+          -0.8193255477825464,
+          0.6055370421595571,
+          -0.13521513720088682,
+          0.3781202677016032
+        ],
+        "behind": 0
+      },
+      "centerPass": true,
+      "actualCornerPass": true,
+      "observations": [
+        {
+          "frame": 72,
+          "projection": {
+            "bounds": [
+              -0.8460967218427514,
+              0.6222861997652733,
+              -0.1694233215906211,
+              0.41520026991831077
+            ],
+            "behind": 0,
+            "corners": 38216
+          },
+          "ground": true,
+          "creative": false,
+          "aspect": 1.3651685393258426
+        },
+        {
+          "frame": 73,
+          "projection": {
+            "bounds": [
+              -0.8460967218427514,
+              0.6222861997652733,
+              -0.1694233215906211,
+              0.41520026991831077
+            ],
+            "behind": 0,
+            "corners": 38216
+          },
+          "ground": true,
+          "creative": false,
+          "aspect": 1.3651685393258426
+        },
+        {
+          "frame": 74,
+          "projection": {
+            "bounds": [
+              -0.8460967218427514,
+              0.6222861997652733,
+              -0.1694233215906211,
+              0.41520026991831077
+            ],
+            "behind": 0,
+            "corners": 38216
+          },
+          "ground": true,
+          "creative": false,
+          "aspect": 1.3651685393258426
+        }
+      ]
+    },
+    {
+      "label": "south@1086,9,-1141",
+      "image": "exterior-2.png",
+      "imageSha256": "74c9ac0df61011605d2a3be97a3a7eab3922c6fd0b035f9428a106ab4747dc37",
+      "sight": {
+        "hits": 34,
+        "blocked": 0,
+        "misses": 0,
+        "bins": 34,
+        "ratio": 1,
+        "occupancy": 0.33996949731705145,
+        "bounds": [
+          -0.9131826223810121,
+          0.9369307135392633,
+          -0.28367067898374126,
+          0.4513534748699367
+        ],
+        "behind": 0
+      },
+      "centerPass": true,
+      "actualCornerPass": true,
+      "observations": [
+        {
+          "frame": 119,
+          "projection": {
+            "bounds": [
+              -0.945597774198919,
+              0.9882380574819946,
+              -0.3348539719581752,
+              0.5065370358056142
+            ],
+            "behind": 0,
+            "corners": 38216
+          },
+          "ground": true,
+          "creative": false,
+          "aspect": 1.3651685393258426
+        },
+        {
+          "frame": 120,
+          "projection": {
+            "bounds": [
+              -0.945597774198919,
+              0.9882380574819946,
+              -0.3348539719581752,
+              0.5065370358056142
+            ],
+            "behind": 0,
+            "corners": 38216
+          },
+          "ground": true,
+          "creative": false,
+          "aspect": 1.3651685393258426
+        },
+        {
+          "frame": 121,
+          "projection": {
+            "bounds": [
+              -0.945597774198919,
+              0.9882380574819946,
+              -0.3348539719581752,
+              0.5065370358056142
+            ],
+            "behind": 0,
+            "corners": 38216
+          },
+          "ground": true,
+          "creative": false,
+          "aspect": 1.3651685393258426
+        }
+      ]
+    }
+  ],
+  "verified": true,
+  "currentPolicy": "canonical center .94, voxel corners .995",
+  "noRoleReplay": true
+}
