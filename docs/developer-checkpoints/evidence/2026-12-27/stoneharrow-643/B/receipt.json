@@ -1,0 +1,200 @@
+{
+  "schema": "mythwrought.lane08.stoneharrow.q1269.independent.raw.v1",
+  "site": "B",
+  "kind": "actual",
+  "scope": {
+    "site": "civ:surface-v1:1775983142:-312:459",
+    "seed": 1775983142,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "head": "5069d41257cd6225f89fba2c5820bc7ac64776c8",
+  "queueRevision": 1269,
+  "ownerSnapshotOnly": true,
+  "ownerRecheckSha256": "3f33633227d2310bdae9283fba28bd167a762fda9b7100485800a4c82cce96d1",
+  "fullColumns": 60,
+  "pavers": [
+    [
+      -239265,
+      13,
+      352956
+    ],
+    [
+      -239266,
+      13,
+      352956
+    ]
+  ],
+  "extraPavers": 0,
+  "exactSelfOnly": true,
+  "identity": {
+    "plot": {
+      "canonicalId": "r1:farm-barn:mountain:large:002",
+      "sourceVersion": "1fe5cd1093f5429a9c6569efc7e87517a38190fe494de2319306892fafb43ee8",
+      "origin": [
+        -239309,
+        13,
+        352958
+      ],
+      "turns": 0
+    },
+    "viewport": {
+      "width": 960,
+      "height": 540
+    },
+    "pairSha256": "b5ce3a6f77371979b745587401177df3bdea7f45225387ecaa9e24c1ca8ce95b",
+    "nativeSha256": "bab6c3dcb16e01d2b7dffdbbfa34ac64594f164d677862835f7e43dea2daa4d4",
+    "manifestSha256": "63e1cc515a1f2a18bf27e488fbad8922ec53c67ce8a1a1f7e1a11cae3ef16976"
+  },
+  "contract": "da6361dcc3bc0d9acc806c82f237811a9a05604d028596ce904567f11f233339",
+  "canonicalManifest": "f710dc63041f4847f508860311f45298ceefd017755bbe14b6e7ed34415ed8f4",
+  "privateManifest": "63e1cc515a1f2a18bf27e488fbad8922ec53c67ce8a1a1f7e1a11cae3ef16976",
+  "existing": 642,
+  "pending": 1,
+  "sourceCells": 14508,
+  "exterior": "Four individually reviewed stock segments",
+  "exteriorReviewSha256": "e16dfa41afa7385f236b326689db9185fe40ce8f54b250f504983433389127e5",
+  "coverage": 56,
+  "uncovered": [],
+  "frames": [
+    [
+      265,
+      267,
+      268,
+      269
+    ],
+    [
+      368,
+      369,
+      370,
+      372
+    ],
+    [
+      451,
+      452,
+      454,
+      455
+    ],
+    [
+      548,
+      549,
+      550,
+      551
+    ]
+  ],
+  "singleFrameWholeShell": false,
+  "profileBefore": {
+    "files": 2320,
+    "sha256": "db36fc37c59eec6f2f1540993ab26497882cd13fa6884017646401d568743b63",
+    "history": "1c06f769e2dc3fc7e64bce038d285b106ccc2da3520d46e13f5ad35998636ef5"
+  },
+  "profileAfter": {
+    "files": 2320,
+    "sha256": "db36fc37c59eec6f2f1540993ab26497882cd13fa6884017646401d568743b63",
+    "history": "1c06f769e2dc3fc7e64bce038d285b106ccc2da3520d46e13f5ad35998636ef5"
+  },
+  "copiedProfileVisualOnly": true,
+  "unchangedBanksLedgerWorkday": true,
+  "visualWorkdayWrites": [],
+  "settingsSaveWorkdaySha256": "eb6daa71349d23ba60fc687cbeea67209836e0076d965918c0a9f6c71bfa3153",
+  "closedWorkdaySha256": "eb6daa71349d23ba60fc687cbeea67209836e0076d965918c0a9f6c71bfa3153",
+  "closedWait": 4.95,
+  "atSaveWait": 4.95,
+  "functionalEvidence": "New installed B workday, trade, refill, Settings Save and stopped-origin cold",
+  "functionalReportSha256": "5c6aec166a9989fcff1eb3e630ae9d2ff39654f3e95d7b90712b9d1b9e767f5d",
+  "paidLedgerSha256": "6cdf741ed57ef2a84282d77ce9a907a8433da813ee5108a9414faebfb0adb944",
+  "newRoleSession": true,
+  "priorAReplay": false,
+  "independentReviewRequired": true,
+  "poolCredit": false,
+  "catalogCredit": false,
+  "ledgerCheckSha256": "34e1f2d0a0e81bfe2ba9354d9afdbeba0642816155e20d60cbb436642586a402",
+  "ledgerReceipts": 14,
+  "negativeCases": [
+    "inflatedRefill",
+    "wrongPrice",
+    "missingClear",
+    "tamperedWallet",
+    "wrongRoad"
+  ],
+  "warmWorker": "civ:surface-v1:1775983142:-312:459:r1-farm-barn-mountain-large-002:barn-worker",
+  "coldWorker": "civ:surface-v1:1775983142:-312:459:r1-farm-barn-mountain-large-002:barn-worker",
+  "warmRuntimeActor": "mob-tddhd2-1",
+  "coldRuntimeActor": "mob-tddhd2-2",
+  "service": "barn-worker",
+  "warmCycles": 2,
+  "coldCycles": 2,
+  "origin": "ECONNREFUSED",
+  "coldReadyMs": 10110.853561999975,
+  "save": "World edits verified and saved",
+  "settingsBankCount": 6,
+  "fixtures": 9,
+  "actorViews": [
+    {
+      "file": "counter.png",
+      "tracked": true,
+      "sha256": "8d785478f43f302ed5f6914ac3bd79821b298bbfc862a8138d08296ae7c0abbc"
+    },
+    {
+      "file": "refilled-counter.png",
+      "tracked": true,
+      "sha256": "6012f4beab80a61b25dd8dd24ec637cb6cfbd618185658cb622bdf117e66445f"
+    },
+    {
+      "file": "cold-counter.png",
+      "tracked": true,
+      "sha256": "fc463efa7be81a492a3553cec16d8c9205d9b5f383e49c99bee6c281f3780052"
+    },
+    {
+      "file": "cold-worker.png",
+      "tracked": true,
+      "sha256": "3d4e8860e16ea1f19577bbf559ab1c076fb52659588112d6c83022d22d0c4c00"
+    }
+  ],
+  "deliveries": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r1:farm-barn:mountain:large:002",
+      "itemId": "artifice:material:threshed-grain",
+      "cycle": 1,
+      "quantity": 1
+    },
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r1:farm-barn:mountain:large:002",
+      "itemId": "artifice:material:threshed-grain",
+      "cycle": 2,
+      "quantity": 1
+    }
+  ],
+  "transactions": [
+    {
+      "side": "buy",
+      "units": 120
+    },
+    {
+      "side": "sell",
+      "units": 80
+    },
+    {
+      "side": "buy",
+      "units": 120
+    }
+  ],
+  "finalAccount": {
+    "wallet": 840,
+    "funds": 1160,
+    "stock": 1,
+    "revision": 5,
+    "lastSupplyCycle": 2
+  },
+  "inventory": {
+    "artifice:material:threshed-grain": 1
+  },
+  "healthReadings": [
+    100
+  ],
+  "healthFrameSamples": {
+    "warm": 1923,
+    "cold": 50
+  }
+}

@@ -535,7 +535,7 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       const grain=await import('./reviewed-arrival-threshing-grain-job.mjs');
       const verifier=grain.arrivalThreshingGrainFor(entry) ? grain.verifyReviewedArrivalThreshingGrain : entry.canonicalId===forestFiberBarnId ? (await import('./reviewed-forest-fiber-barn-job.mjs')).verifyReviewedForestFiberBarn :
         regionalFeed.regionalFeedBarnFor(entry) ? regionalFeed.verifyReviewedRegionalFeedBarn : feed.livestockFeedBarnFor(entry) ? feed.verifyReviewedLivestockFeedBarn : (await import('./reviewed-snow-barn-job.mjs')).verifyReviewedSnowBarn;
-      const jobPins=await verifier({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
+      const jobPins=review.reviewedRegisteredTownGrainArtifacts===undefined ? await verifier({entry,prefab,sites,readArtifact:review.readStaffedArtifact}) : await (await import('./reviewed-registered-town-grain.mjs')).verifyReviewedRegisteredTownGrain({entry,prefab,sites,artifacts:review.reviewedRegisteredTownGrainArtifacts,readArtifact:review.readStaffedArtifact});
       if(entry.canonicalId===forestFiberBarnId)approvedForestFiberBarnRows.add(row);
       recordRole(row,jobPins);
       row.functional='sha256:'+jobPins[0]+'#'+entry.canonicalId;

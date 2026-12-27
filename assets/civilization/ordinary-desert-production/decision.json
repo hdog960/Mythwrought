@@ -2,43 +2,66 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 641,
+  "priorProductionVersions": 642,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r2:pet-shop:enchanted-forest:small:01",
-      "sourceVersion": "8eebf61570f939138f11ae588ef22c3aaef87ca91974efac8284ff80990589f4",
-      "biome": "enchanted-forest",
+      "canonicalId": "r1:farm-barn:mountain:large:002",
+      "sourceVersion": "1fe5cd1093f5429a9c6569efc7e87517a38190fe494de2319306892fafb43ee8",
+      "biome": "mountain",
       "source": {
-        "path": "src/building-pool/builder-d-enlightenment/en35-buildings.mjs",
-        "blob": "006370d674ffc9b6ed09055b3a5dec9f1880f4ee"
+        "path": "src/building-pool/builder-7/session07-originals.mjs",
+        "blob": "5387fff29307af92d635a6fe0fe2bb4514274171"
       },
-      "role": "shopkeeper",
+      "role": "barn-worker",
       "classes": [
-        "village"
+        "town"
       ],
       "turns": 0,
-      "prefabDependenciesSha256": "c3a3357650bf3b360e04dc6696ab933a7e83ae9b7c5f3a96a6f8cceac69e6a11",
-      "native": "sha256:4eceab4ee650452e75d29049cf01692ccdc89fabcd901fa3552e82c1af0c40b9#r2:pet-shop:enchanted-forest:small:01",
-      "originalVisual": "sha256:13548ffb4e180075fcdd9cb71e8a6d8486e02e70d24e213e8e655d4737d4a74b#r2:pet-shop:enchanted-forest:small:01",
-      "functional": "sha256:82a672d3cb66951a0a005aac28c0ee06196ce111b93e5cec5183c655f3520a0f#r2:pet-shop:enchanted-forest:small:01",
-      "placementReceipt": "sha256:54901bdb399e4f6141397d966038ad1dff35b210907f84a744c6577407c5c79c#r2:pet-shop:enchanted-forest:small:01",
-      "prefabQualificationReceiptSha256": "f8918c39ffc22fd1f58b2b18848375fdb9c4db71c5922b4b3a4ef3dd8a6dd290",
+      "prefabDependenciesSha256": "586c30bbe56bad61ff96cc0a23aaee9d64c97391d9c89310f73e18ee988103a6",
+      "native": "sha256:bab6c3dcb16e01d2b7dffdbbfa34ac64594f164d677862835f7e43dea2daa4d4#r1:farm-barn:mountain:large:002",
+      "originalVisual": "sha256:97d39bab5fba3a04c6534097cf0fb2f6c0fd046222dbd1fffb6444a5f6577b90#r1:farm-barn:mountain:large:002",
+      "functional": "sha256:1fe5cd1093f5429a9c6569efc7e87517a38190fe494de2319306892fafb43ee8#r1:farm-barn:mountain:large:002",
+      "placementReceipt": "sha256:ffab386115922947b381db2678dda895974197de6045c21cc85371e47b4386d0#r1:farm-barn:mountain:large:002",
+      "prefabQualificationReceiptSha256": "9f20a5f31c743252e588ee9a5eb808a3e11895ff974e373a463c5ac9e22bb718",
       "siteQualificationReceiptsSha256": [
-        "54901bdb399e4f6141397d966038ad1dff35b210907f84a744c6577407c5c79c",
-        "b220aedcda072f7e30321f4769e31ea3f17f6f311a396989b757e9915ab1849f"
+        "ffab386115922947b381db2678dda895974197de6045c21cc85371e47b4386d0",
+        "898435d18e60de03f8a196f603a765622b217f357aaf4ab334343081dbbe3499"
       ],
       "staffedJobEvidenceSha256": [
-        "82a672d3cb66951a0a005aac28c0ee06196ce111b93e5cec5183c655f3520a0f",
-        "487be8e4417bd4b9401a383d4b444f37f0e8910d153819edad35711818a3c523",
-        "cefc4ca25163c9afeac75bdfb3ec7b972f472c398f2ebe3d2866e505215f07d8",
-        "76597488fb41bf52e5ca15c009252a59026a6fe30411d0e929fa979b6272c09f",
-        "d8d19d45bdf364a2ece1aa97ae0ed83f47aae7fbc7b35da974572fb07fad5fad",
-        "f9c1d999da239a56cd7bcd9340f7e4984399ed2e421a89684a498622903a1729",
-        "c748f7e437c95a8a32fdb4b7e12e6a546474bc14929f39ee8d06e2b33f9718f6",
-        "68651a6f5cf19c3705b1e5e6cde10674b3f1da88499f7b8bbada0907a1e108cd"
+        "1fe5cd1093f5429a9c6569efc7e87517a38190fe494de2319306892fafb43ee8",
+        "b305a7bb9244f524768db2d583c42ea41d7639733b8d6885918bdec94b741225",
+        "97d39bab5fba3a04c6534097cf0fb2f6c0fd046222dbd1fffb6444a5f6577b90",
+        "efb95fd8c7dc74452e1bb340479b67e77eb864bc08ca471e1dee183b0bd9f11a",
+        "42fc205e3db7663152862ba196d61f2cf4b0e027229774704f7a24e8df69e8f8",
+        "47b47a07c67cd43e6eca32d78da7090ac91f2dad06dcd7f8e579a7e09bc82472",
+        "66f0e7cf9932b81ab2dc12b64df89376fd7ed6646b0d047493ef90953682f0c3",
+        "0b14a065f2d5c6dc5353fbec06b9e2c4921bd3f57591cea52b0dddec61f508ee",
+        "d4d9bbfe308f9bc1b4c694233ca295e6e5c7132f1a03d071cc8b818334298b60",
+        "cf7c11c906b29f9f63a5fdf115dc70cc9fa56549342635f07a909bc279c83b85",
+        "c7bc3ab2b00317979be620fd05db55623e4520116cb34034e3d94c84f2d33541",
+        "63e1cc515a1f2a18bf27e488fbad8922ec53c67ce8a1a1f7e1a11cae3ef16976",
+        "017345f8c46e97435a953bfeff587738022948b69d8256b6ae95cecc35b1f9eb",
+        "358bbcb57567d1a15d64b0c2dd49a282129fdfc9899ab5f6337a56b48c66bf12",
+        "c5134ed1a291b9984a9025924bb62cb3e42aaca8b38b391a3fbd59934c3c07b5",
+        "eacb723cdaf2e1c56c868e74e29938be73692d1aa1db512bd816d66dea6c911e",
+        "22574824c7693a3c3fb972e8e13a5cedd458b17b47bb8e7978403505fbc86bf5",
+        "d935a1146dca5ad9080e9cf1a09a5891459288f65b9bebf1889dcdfa7043ff50",
+        "b5ce3a6f77371979b745587401177df3bdea7f45225387ecaa9e24c1ca8ce95b",
+        "bab6c3dcb16e01d2b7dffdbbfa34ac64594f164d677862835f7e43dea2daa4d4",
+        "5c6aec166a9989fcff1eb3e630ae9d2ff39654f3e95d7b90712b9d1b9e767f5d",
+        "6cdf741ed57ef2a84282d77ce9a907a8433da813ee5108a9414faebfb0adb944",
+        "eb6daa71349d23ba60fc687cbeea67209836e0076d965918c0a9f6c71bfa3153",
+        "c98a99928a0c399163e9a2a78a5834d97c03b0c2ff655fb160a94a186328cfae",
+        "e16dfa41afa7385f236b326689db9185fe40ce8f54b250f504983433389127e5",
+        "830fc8c816fcb7c0aa867fb735e0fff978b91b05d6c4f5e753761038aab09cb0",
+        "51382cfaebdf70f46ec684202f06bbe2e61ae6c3180ea61e116c6ce2b33aca3f",
+        "91eb296164b3eca29c0ac2230c09f1a93cbb48482f5b611e658f8a34ee27566a",
+        "993439342ecc7fbfb2e9a60bd4679971f9e7e8f05c3895246d4c084ae43ce46f",
+        "72a25be4c8e65c58d69b6c40d8ecdba708af51069eb0f2322eb4a39374c003a2",
+        "a8e2ad78aa58defb712ac5b50c30edd02616a23a54bd689e222e51017f2612d0"
       ],
-      "placementContractSha256": "01169c8fb36795d331d38efa3f5958b41517c44addd2d942e56cb756bdbb779b"
+      "placementContractSha256": "da6361dcc3bc0d9acc806c82f237811a9a05604d028596ce904567f11f233339"
     }
   ]
 }

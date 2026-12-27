@@ -1,0 +1,127 @@
+{
+  "schema": "mythwrought.stoneharrow-B.ledger-check.v1",
+  "head": "5069d41257cd6225f89fba2c5820bc7ac64776c8",
+  "scope": {
+    "site": "civ:surface-v1:1775983142:-312:459",
+    "seed": 1775983142,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "source": "r1:farm-barn:mountain:large:002",
+  "terms": {
+    "itemId": "artifice:material:threshed-grain",
+    "currencyRef": "adventure:coin",
+    "currencyLabel": "coins",
+    "catalogRevision": "civ:r1-farm-barn-mountain-large-002:wares-v1",
+    "valuationRevision": "adventure:ad5:r1-farm-barn-mountain-large-002-v1",
+    "stockPolicyRevision": "adventure:ad6:r1-farm-barn-mountain-large-002-grain-v1",
+    "stockCapacity": 8,
+    "stock": 0,
+    "items": 0,
+    "playerFunds": 1000,
+    "merchantFunds": 1000,
+    "baseUnits": 100,
+    "regionBps": 10000,
+    "rarityBps": 10000,
+    "conditionBps": 10000,
+    "merchantId": "r1:farm-barn:mountain:large:002",
+    "placementVersion": "1fe5cd1093f5429a9c6569efc7e87517a38190fe494de2319306892fafb43ee8"
+  },
+  "actions": [
+    {
+      "side": "buy",
+      "units": 120,
+      "account": {
+        "wallet": 880,
+        "funds": 1120,
+        "stock": 0,
+        "revision": 2,
+        "lastSupplyCycle": 1
+      },
+      "inventory": {
+        "artifice:material:threshed-grain": 1
+      },
+      "ledgerSha256": "186411ad1ffa7854cfa5732454841606102ff2ba76556c84cec37c463972a8a5"
+    },
+    {
+      "side": "sell",
+      "units": 80,
+      "account": {
+        "wallet": 960,
+        "funds": 1040,
+        "stock": 1,
+        "revision": 3,
+        "lastSupplyCycle": 1
+      },
+      "inventory": {},
+      "ledgerSha256": "0ba8edd2aa66b5c4088deb7a3445f7dd5f2d0ef1e8643abc0c0c058dc832ee81"
+    },
+    {
+      "side": "buy",
+      "units": 120,
+      "account": {
+        "wallet": 840,
+        "funds": 1160,
+        "stock": 0,
+        "revision": 4,
+        "lastSupplyCycle": 1
+      },
+      "inventory": {
+        "artifice:material:threshed-grain": 1
+      },
+      "ledgerSha256": "2d16b8aa0304ae6ae7116a22daf6801f0160316cb03fc7d4a089db5cb94c9d9c"
+    }
+  ],
+  "deliveries": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r1:farm-barn:mountain:large:002",
+      "itemId": "artifice:material:threshed-grain",
+      "cycle": 1,
+      "quantity": 1
+    },
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r1:farm-barn:mountain:large:002",
+      "itemId": "artifice:material:threshed-grain",
+      "cycle": 2,
+      "quantity": 1
+    }
+  ],
+  "account": {
+    "wallet": 840,
+    "funds": 1160,
+    "stock": 1,
+    "revision": 5,
+    "lastSupplyCycle": 2
+  },
+  "inventory": {
+    "artifice:material:threshed-grain": 1
+  },
+  "receipts": 14,
+  "negativeRejected": [
+    "inflatedRefill",
+    "wrongPrice",
+    "missingClear",
+    "tamperedWallet",
+    "wrongRoad"
+  ],
+  "report": "5c6aec166a9989fcff1eb3e630ae9d2ff39654f3e95d7b90712b9d1b9e767f5d",
+  "ledger": "6cdf741ed57ef2a84282d77ce9a907a8433da813ee5108a9414faebfb0adb944",
+  "day": "eb6daa71349d23ba60fc687cbeea67209836e0076d965918c0a9f6c71bfa3153",
+  "healthSamples": 20,
+  "verifiedScreenshots": [
+    "counter.png",
+    "quote.png",
+    "confirmed.png",
+    "quote-2.png",
+    "quote-3.png",
+    "paid.png",
+    "refilled-counter.png",
+    "refill.png",
+    "settings-save.png",
+    "cold-counter.png",
+    "cold-worker.png"
+  ],
+  "rootReviewRequired": true,
+  "poolCredit": false
+}

@@ -1,0 +1,34 @@
+import {stoneSpec} from './st1269-visual.mjs';
+import {inspectSavedVillageStage} from './st1269/tools/civilization/village-plot-replay.mjs';
+import {recheckHugeShellPlan} from './st1269/tools/civilization/prestige-huge-shell-plan.mjs';
+import {readFileSync as raw,writeFileSync as write} from 'node:fs';
+import {gunzipSync} from 'node:zlib';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+const sha=b=>createHash('sha256').update(b).digest('hex'),hash=v=>sha(JSON.stringify(v)),eq=assert.deepEqual;
+const dir='./st1269-shell/',pin=f=>sha(raw(f)),manifest='nonblock-stage-assets.json',manifestSha256=pin(dir+manifest);
+eq(manifestSha256,'63e1cc515a1f2a18bf27e488fbad8922ec53c67ce8a1a1f7e1a11cae3ef16976');
+const prior=JSON.parse(raw('./st1269/'+manifest)),m=JSON.parse(raw(dir+manifest)),fo='./assets/civilization/ordinary-desert-production/';
+const source=JSON.parse(raw('fb1262-stoneharrow-3/role.json')),file=fo+'services/'+source.sourceVersion+'.json.gz';
+const changed=Object.keys(m.assets).filter(k=>m.assets[k]!==prior.assets[k]).sort();
+eq(changed,['./sw-m5.js',fo+'catalog-pins.mjs',fo+'catalog.json.gz',fo+'production-approvals.json.gz',file].sort());
+eq(Object.keys(prior.assets).filter(k=>!m.assets[k]),[]);eq(m.version,prior.version);
+for(const [f,h] of Object.entries(m.assets))eq(pin(dir+(f==='./'?'index.html':f)),h);
+eq(gunzipSync(raw(dir+file)),raw('fb1262-stoneharrow-3/original-source.json'));
+const approval='production-approvals.json.gz',readPacket=d=>JSON.parse(gunzipSync(raw(d+fo+approval))).admissions;
+const before=readPacket('st1269/'),after=readPacket(dir);
+eq(before.length,642);eq(after.length,643);eq(after.slice(0,-1),before);
+eq(after.at(-1).sourceVersion,source.sourceVersion);eq(hash(after.at(-1).placement),source.placementContractSha256);
+const decision=JSON.parse(raw('st1269-private/decision.json'));eq(decision.candidateVersions,1);
+const head='5069d41257cd6225f89fba2c5820bc7ac64776c8';
+for(const site of ['A','B']){
+ const {plan:original,plot,scope,rows}=stoneSpec(site),plan={...original,manifestSha256};
+ const d=site==='A'?'st1269-a-input/':'fb1262-stoneharrow-3/',native=d+(site==='A'?'native-report':'native')+'.json',p=d+'pair.json';
+ eq(plan.pairSha256,pin(p));eq(plan.nativeSha256,pin(native));const pair=JSON.parse(raw(p));
+ const identity={plot,viewport:plan.viewport,pairSha256:pin(p),nativeSha256:pin(native),manifestSha256};
+ const verified=await inspectSavedVillageStage(pair.paving,world=>recheckHugeShellPlan(world,rows,plan,identity),{allowCompactPack1:true});assert(verified&&plan.ready);eq([rows.length,plan.owners.length,plan.views.length,plan.uncovered],[14508,56,4,[]]);
+ const signed=JSON.parse(raw('st1269-owner-'+site+'.json'));assert(signed.exactSelfOnly);
+ const receipt={head,site,scope,identity,roleSha256:hash(source),contractSha256:source.placementContractSha256,originalPlanSha256:hash(original),originalPlanManifestSha256:original.manifestSha256,privatePlanSha256:hash(plan),manifestSha256,canonicalManifestSha256:pin('st1269/'+manifest),stage:m.version,assets:Object.keys(m.assets).length,changed:Object.fromEntries(changed.map(f=>[f,m.assets[f]])),decisionSha256:pin('st1269-private/decision.json'),priorAdmissions:before.length,originalEntriesUnchanged:true,privateCandidates:1,privateOnly:true,sourceCells:rows.length,ownerReviewSha256:pin('st1269-owner-'+site+'.json'),reservationFileSha256:pin('st1269-root/root-stoneharrow-reservations-1269.json'),planVerifiedOnMountedPair:verified,owners:plan.owners.length,coverage:'complete-union',installedClaim:false};
+ write('st1269-'+site+'-bind.json',JSON.stringify(receipt,null,2)+'\n');write('st1269-'+site+'-plan.json',JSON.stringify(plan,null,2)+'\n');
+ console.log(site,hash(plan),verified);
+}

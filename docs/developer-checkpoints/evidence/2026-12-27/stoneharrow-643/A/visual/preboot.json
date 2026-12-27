@@ -1,0 +1,106 @@
+{
+  "schema": "lane08.stoneharrow.copy-update.v1",
+  "head": "5069d41257cd6225f89fba2c5820bc7ac64776c8",
+  "site": "A",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:258:-159",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": "http://127.0.0.1:33967",
+  "original": {
+    "files": 2251,
+    "sha256": "4086079d6a72eb3c3af7288a1373ca311ec4578606d6893a4fe656a74f3f9725",
+    "history": "286aa923cf87bccde68a9b337c260f03716206d2293078e753696493edf7ba79"
+  },
+  "prior": "ECONNREFUSED",
+  "copy": {
+    "files": 2251,
+    "sha256": "4086079d6a72eb3c3af7288a1373ca311ec4578606d6893a4fe656a74f3f9725",
+    "history": "286aa923cf87bccde68a9b337c260f03716206d2293078e753696493edf7ba79"
+  },
+  "originalHistory": {
+    "sha256": "286aa923cf87bccde68a9b337c260f03716206d2293078e753696493edf7ba79",
+    "rows": [
+      {
+        "id": 1,
+        "url": "http://127.0.0.1:33967/preboot",
+        "visitUs": 1798328516759503,
+        "core": 1
+      },
+      {
+        "id": 2,
+        "url": "http://127.0.0.1:33967/?alpha-preview",
+        "visitUs": 1798328539066292,
+        "core": 1
+      },
+      {
+        "id": 3,
+        "url": "http://127.0.0.1:33967/?alpha-preview",
+        "visitUs": 1798328647526237,
+        "core": 1
+      }
+    ]
+  },
+  "originalReportSha256": "47b47a07c67cd43e6eca32d78da7090ac91f2dad06dcd7f8e579a7e09bc82472",
+  "stage": "20261224-v1562692",
+  "canonicalManifestSha256": "f710dc63041f4847f508860311f45298ceefd017755bbe14b6e7ed34415ed8f4",
+  "privateManifestSha256": "63e1cc515a1f2a18bf27e488fbad8922ec53c67ce8a1a1f7e1a11cae3ef16976",
+  "runner": "245c5eaa920610de0a58ef6ab61e29a337ccc63f921ba335515da29d8fdea6a7",
+  "common": "f03f57c63d5c785a3a69527eabd4010420d87372f8760b2d2d250dd2ab431c4b",
+  "errors": [],
+  "served": 2096,
+  "update": {
+    "prior": [
+      "mythwrought-m5-shell-20261226-private-agriculture-99bc2cdce0"
+    ],
+    "after": [
+      "mythwrought-m5-shell-20261226-private-agriculture-99bc2cdce0",
+      "mythwrought-m5-shell-20261227-alpha-fernmantle-catalog-642"
+    ],
+    "cacheName": "mythwrought-m5-shell-20261227-alpha-fernmantle-catalog-642",
+    "release": "20261227-alpha-fernmantle-catalog-642",
+    "active": true,
+    "verified": 2096,
+    "controller": "http://127.0.0.1:33967/sw-m5.js",
+    "day": "3e7d739617d1884cbe1d9db7d423a44c2cce37b6f912b248245a800fec12a022",
+    "elapsedMs": 14628
+  },
+  "history": [
+    {
+      "id": 1,
+      "url": "http://127.0.0.1:33967/preboot",
+      "visitUs": 1798328516759503,
+      "core": 1
+    },
+    {
+      "id": 2,
+      "url": "http://127.0.0.1:33967/?alpha-preview",
+      "visitUs": 1798328539066292,
+      "core": 1
+    },
+    {
+      "id": 3,
+      "url": "http://127.0.0.1:33967/?alpha-preview",
+      "visitUs": 1798328647526237,
+      "core": 1
+    },
+    {
+      "id": 4,
+      "url": "http://127.0.0.1:33967/preboot",
+      "visitUs": 1798384248665158,
+      "core": 1
+    }
+  ],
+  "updated": {
+    "files": 4348,
+    "sha256": "279118178cc65b2d21b813de7024e6875ec3541f4f1702e017bc806ec30a5457",
+    "history": "bbe7cec564b8d40d67cb7d93c1c5fb1c2a8997314bc4c1e03e062e34e25d3a5a"
+  },
+  "final": "ECONNREFUSED",
+  "originalAfter": {
+    "files": 2251,
+    "sha256": "4086079d6a72eb3c3af7288a1373ca311ec4578606d6893a4fe656a74f3f9725",
+    "history": "286aa923cf87bccde68a9b337c260f03716206d2293078e753696493edf7ba79"
+  }
+}
