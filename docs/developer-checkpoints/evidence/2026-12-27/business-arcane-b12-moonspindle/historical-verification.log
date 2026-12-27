@@ -1,0 +1,151 @@
+PASS r2:magic-shop:enchanted-forest:medium:02 2dbbf010d52bfd646757fbca30ba9200a1db1922f7d7272283510c2370927602 Eldergrove artifice:material:frontier-cliff-light-dust 3fba9679d903abd9eda66109a5fca73d434702f1b0a81e887216511349369ccb
+{
+  "canonicalId": "r2:magic-shop:enchanted-forest:medium:02",
+  "sourceVersion": "2dbbf010d52bfd646757fbca30ba9200a1db1922f7d7272283510c2370927602",
+  "worker": "civ:surface-v1:937901:1120:-1888:moonspindle:shopkeeper",
+  "settlement": "Eldergrove",
+  "verifiedRolePins": [
+    "3fba9679d903abd9eda66109a5fca73d434702f1b0a81e887216511349369ccb",
+    "2ee477c91a0bc67f06545cab397d07b1170261317376febf6c64f574ad910e25",
+    "9eb51338f370fb34892439adaed8f9b4c309e3f8d298587652c6d1cbc3243d09",
+    "0fe38385d18775b2897964a14d1cb4a79b7580a6bf50f2a7c4e9d973036431ff"
+  ],
+  "measured": {
+    "warm": {
+      "samples": 276,
+      "firstCanonical": {
+        "label": "warm",
+        "observedAt": 1798374868982,
+        "q": {
+          "active": true,
+          "naturalBirthAllowed": false,
+          "site": "civ:surface-v1:937901:1120:-1888",
+          "seed": 937901,
+          "generator": "mythwrought-world-ascension-v120",
+          "placementSha256": "f69619195320d5d500cbf0f4f28eedc07f565f6869adea04d3fafd80348d7ee3",
+          "pavedStageSha256": "769d09119bf2593edd50cec97443570965fb4af526aa8af8e9e6fd84a0133a91"
+        },
+        "authority": "canonical",
+        "health": 100,
+        "elapsed": 0.035,
+        "pending": false,
+        "focused": true,
+        "visibility": "visible",
+        "now": 25852.60000000149
+      },
+      "lastCanonical": {
+        "label": "warm",
+        "observedAt": 1798374995792,
+        "q": {
+          "active": true,
+          "naturalBirthAllowed": false,
+          "site": "civ:surface-v1:937901:1120:-1888",
+          "seed": 937901,
+          "generator": "mythwrought-world-ascension-v120",
+          "placementSha256": "f69619195320d5d500cbf0f4f28eedc07f565f6869adea04d3fafd80348d7ee3",
+          "pavedStageSha256": "769d09119bf2593edd50cec97443570965fb4af526aa8af8e9e6fd84a0133a91"
+        },
+        "authority": "canonical",
+        "health": 100,
+        "elapsed": 37.262399999999765,
+        "pending": false,
+        "focused": true,
+        "visibility": "visible",
+        "now": 152662.70000000298
+      },
+      "workerSamples": 276,
+      "cycles": [
+        0,
+        1,
+        2
+      ],
+      "images": [
+        "entry.png",
+        "warm-worker.png",
+        "offer.png",
+        "confirmed-trade.png",
+        "warm-refill.png"
+      ]
+    },
+    "cold": {
+      "samples": 255,
+      "firstCanonical": {
+        "label": "cold",
+        "observedAt": 1798375017233,
+        "q": {
+          "active": true,
+          "naturalBirthAllowed": false,
+          "site": "civ:surface-v1:937901:1120:-1888",
+          "seed": 937901,
+          "generator": "mythwrought-world-ascension-v120",
+          "placementSha256": "f69619195320d5d500cbf0f4f28eedc07f565f6869adea04d3fafd80348d7ee3",
+          "pavedStageSha256": "769d09119bf2593edd50cec97443570965fb4af526aa8af8e9e6fd84a0133a91"
+        },
+        "authority": "canonical",
+        "health": 100,
+        "elapsed": 0,
+        "pending": false,
+        "focused": true,
+        "visibility": "visible",
+        "now": 18394
+      },
+      "lastCanonical": {
+        "label": "cold",
+        "observedAt": 1798375068833,
+        "q": {
+          "active": true,
+          "naturalBirthAllowed": false,
+          "site": "civ:surface-v1:937901:1120:-1888",
+          "seed": 937901,
+          "generator": "mythwrought-world-ascension-v120",
+          "placementSha256": "f69619195320d5d500cbf0f4f28eedc07f565f6869adea04d3fafd80348d7ee3",
+          "pavedStageSha256": "769d09119bf2593edd50cec97443570965fb4af526aa8af8e9e6fd84a0133a91"
+        },
+        "authority": "canonical",
+        "health": 100,
+        "elapsed": 1.9369000000000074,
+        "pending": false,
+        "focused": true,
+        "visibility": "visible",
+        "now": 69992.19999999925
+      },
+      "workerSamples": 255,
+      "cycles": [
+        2
+      ],
+      "images": [
+        "cold-worker.png"
+      ]
+    }
+  },
+  "healthCold": {
+    "measured": true,
+    "health": 100,
+    "elapsed": 1.9369000000000074,
+    "authority": "canonical",
+    "reads": 1,
+    "ms": 1
+  },
+  "restored": true,
+  "trade": [
+    120,
+    80,
+    120
+  ],
+  "supply": [
+    8,
+    1
+  ],
+  "wallet": 840,
+  "stock": 8,
+  "save": "World edits verified and saved",
+  "origin": "ECONNREFUSED",
+  "exteriorOwners": 13,
+  "exteriorViews": 3,
+  "rootVisualReviewPending": true,
+  "credit": false
+}
+Durable worker civ:surface-v1:937901:1120:-1888:moonspindle:shopkeeper placement f69619195320d5d500cbf0f4f28eedc07f565f6869adea04d3fafd80348d7ee3 runtime actors mob-k3ot-1 mob-k3ot-2
+Uncredited attempt confirmed separately. Checks complete.
+Verified exact release, manifest delta, role, full owner access and actual foreground envelopes.
+Both stock worker pictures passed their 4-frame readiness checks.

@@ -1,0 +1,3 @@
+set -eu  
+export BUILDER=/workspace/builder MYTHWROUGHT_PINNED_BUILDER_DIR=/workspace/builder  
+node --test tests/civ-reviewed-paired-general-store.test.mjs tests/civ-arcane-retail.test.mjs tests/civ-arcane-fixtures.test.mjs tests/civ-reviewed-jeweler.test.mjs tests/manual14-expanded-store.test.mjs tests/civ-exact-dispatch-identity.test.mjs tests/civ-prestige-qualification-ecology.test.mjs tests/civ-forest-potion-merchant-hill.test.mjs tests/civ-ordinary-merchant-hill.test.mjs tests/civ-ordinary-hill-composition.test.mjs tests/civ-protected-hill-contacts.test.mjs tests/civ-rank-ordinary-hill-parcels.test.mjs  tests/civ-snow-town-magic-merchant-hill.test.mjs tests/prestige-ranked-temperate-potion-merchant.test.mjs tests/civ-arcane-forest-exact.test.mjs

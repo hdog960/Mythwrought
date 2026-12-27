@@ -1,0 +1,35 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    'mob-k3ot-1',
+    'mob-k3ot-1',
++   'mob-k3ot-2'
+-   'mob-k3ot-1'
+  ]
+
+    at file:///dev/shm/moon1247/retry/packet/verify.mjs:222:8 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ 'mob-k3ot-1', 'mob-k3ot-1', 'mob-k3ot-2' ],
+  expected: [ 'mob-k3ot-1', 'mob-k3ot-1', 'mob-k3ot-1' ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.3
+{'state': 'requires-live-authority-observation', 'reason': 'signed-single-shop-needs-live-durable-owner-binding', 'measured': False} civ:surface-v1:937901:1120:-1888:moonspindle:shopkeeper
+Traceback (most recent call last):
+  File "/workspace/q1247/pack.py", line 65, in <module>
+    verification=verify(base);(base/'verification.log').write_bytes(verification)
+                 ^^^^^^^^^^^^
+  File "/workspace/q1247/pack.py", line 64, in verify
+    return subprocess.run(['node',str(where/'verify.mjs')],cwd=G,check=True,stdout=subprocess.PIPE).stdout
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['node', '/dev/shm/moon1247/retry/packet/verify.mjs']' returned non-zero exit status 1.

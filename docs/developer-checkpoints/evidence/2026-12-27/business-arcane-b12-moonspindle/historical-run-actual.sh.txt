@@ -1,0 +1,14 @@
+set -eu
+test ! -e "$X/actual"
+python "$R/gate.py"
+mkdir "$X/actual-pictures"
+node "$R/observe.mjs" "$X/actual" "$X/preflight.log" >"$X/witness.log" 2>&1 &
+observer=$!
+node "$R/sight.mjs" "$X/actual" "$X/preflight.log" > "$X/selected.log" 2>&1 &
+if bash "$R/go.sh" >"$X/session.log" 2>&1; then
+ echo success
+else
+ echo failed
+fi
+tail -c 500 "$X/session.log"
+if test -e "$X/actual/report.json";then wait "$observer";fi

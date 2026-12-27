@@ -1,0 +1,17 @@
+# Moonspindle Lantern Relic House in Eldergrove
+
+Single-site functional receipt for independent Root verification. No catalog or pool credit claimed.
+
+- Source `r2:magic-shop:enchanted-forest:medium:02` at `2dbbf010d52bfd646757fbca30ba9200a1db1922f7d7272283510c2370927602`, contract `3d902aa2b01c1169844d8f7f166c9af8016d8515c579573fb1b7cda7aa4e8a5c`.
+- Site `civ:surface-v1:937901:1120:-1888`, origin [860497, 8, -1449677], turn 0. The q1247 review covers 638 unique columns and five native pavers.
+- Worker `civ:surface-v1:937901:1120:-1888:moonspindle:shopkeeper` has 30 authored stops and 25 fixtures.
+- Canonical `d873764cf5bc36dbe2d9c185adabfa8524ed6806` at 636 approvals. The stock stage generator checked 2091 base assets and 2092 with the one private candidate. The archive contains the actual Linux service gzip. Its uncompressed bytes must equal original-source.json.
+- The scoped ecology check forbids natural births. Both sessions recorded live canonical health 100. The static capability makes no health measurement.
+- The player walked 50 stops. The first completed workday delivered eight Cliff Light Dust. Buy 120, sell 80 and buy 120 left seven and 840 coins. Workday two restored eight. Settings Save returned “World edits verified and saved”. After ECONNREFUSED the offline service worker delivered the cold launch. The same registered citizen, ledger and workday were recovered. The runtime mob allocation changed from mob-k3ot-1 to mob-k3ot-2. The saved ID and placement in workdays.json, registration revision 1, placement revision 1, station coordinates and completed cycle 2 match the restored worker. The initial supplemental checker incorrectly required the same runtime allocation across launches. Its log is retained. The corrected checker verifies both exact allocations and the durable citizen record. The stock runner and verifier are unchanged. The stock bindings are in src/civilization/workplace-citizen.mjs lines 113–127, src/mobs/engine.mjs lines 110–111 and tools/civilization/reviewed-general-store.mjs lines 34–38.
+- The installed stock runner took 250.936 seconds. See jobs/moonspindle/browser-receipt.json and actual-job-report.json for unchanged browser outputs. The expanded receipt preserves the stock fields. pins.tsv contains separate hashes.
+- Source views 0 and 1 each show the whole building. View 2 is targeted coverage. All three came from the successful run. The typed all-corner checks and complete union cover 13 owners. The stock front view is contextual. Use counter.png and cold-counter.png for the worker. The earlier cold-worker.png is an observer snapshot taken while fixtures were loading. Independent Root review is pending.
+- An earlier Chromium target crashed on the walk from the road. The memory controller recorded an OOM kill. The first-attempt directory retains that separate report, visual record, logs and digests. No trade, Save or completed cycle was observed in that attempt. No refused frame is used for the completed evidence.
+
+## Verification
+
+Run `sha256sum -c SHA256SUMS` inside the extracted folder. With Node 24 from the pinned canonical tree, run `node /absolute/path/to/extracted/verify.mjs`. The offline checker runs the stock role and companion pin verifiers, checks live health, both workdays, owner geometry and cold state, then repeats the whole-source tests. The output is in verification.log. The Chrome profile is excluded.

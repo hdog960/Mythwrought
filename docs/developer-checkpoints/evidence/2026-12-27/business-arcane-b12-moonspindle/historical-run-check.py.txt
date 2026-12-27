@@ -1,0 +1,65 @@
+import os,json,hashlib,zipfile,subprocess,gzip,sys
+from pathlib import Path as Path
+W,G,S,O,P,X,R,B=[Path(os.environ[k])for k in 'WGSOPXRB']
+head='d873764cf5bc36dbe2d9c185adabfa8524ed6806'
+assert head==os.environ['PIN']
+def h(b):return hashlib.sha256(b).hexdigest()
+def sha(f):return h(f.read_bytes())
+def j(f):return json.loads(f.read_bytes())
+def compact(o):return json.dumps(o,separators=(',',':'),ensure_ascii=False).encode()
+def save(f,o):
+ b=json.dumps(o,indent=2,ensure_ascii=False).encode()+b'\n'
+ if f.exists():assert b==f.read_bytes(),f
+ else:f.write_bytes(b)
+orig=next(Path('/workspace/attachments').glob('*/*1247.zip'))
+z0=Path('/workspace/Lane02-12-Moonspindle-native.zip')
+assert sha(orig)=='45d89adf6ca51cd4b0216fd50df170c8eec1a8fd7c0871cf9a0fd8259451d98c'
+assert sha(z0)=='247dc7f8398811faa0131d5f331a6e7229cf24b9dfb3c7dd20846ff91106d298'
+for zp,folder in [(orig,O),(z0,P)]:
+ with zipfile.ZipFile(zp) as z:
+  assert z.testzip()is None
+  for n in z.namelist():assert (folder/n).read_bytes()==z.read(n)
+for l in (P/'SHA256SUMS').read_text().splitlines():
+ v,n=l.split('  ',1);assert sha(P/n)==v,n
+sf=O/'moonspindle-root-self-1247.json';rf=O/'root-reservations-1247.json';cs=O/'moonspindle-root-owner-1246.json'
+assert sha(rf)=='777f2a76f38f30d0bb0cc93f37e4862ec4313d0cc18de16135d66207b16cd24c'
+assert sha(sf)=='ba27239b28dcbb3c8a55a04c25376acecb6abc44e61ee5ca0700265a37654123'
+root,rr,old=j(sf),j(rf),j(cs)
+assert head==rr['head']==root['head'] and rr['revision']==root['revision']==1247 and old['revision']==rr['reviewedRevision']==1246
+assert rr['queueSha256']==root['queueSha256']=='06ea09212db4a12fbb5bf22aeb9e11400b35048e23a0908728b42cfedbe72a76'
+r=root['ownerReview'];g=root['fullGeometry'];[claim]=rr['rows']
+assert claim==root['reservation']and claim['reservationRevision']==1247
+assert rr['ownerReviewSha256']==sha(cs)==claim['ownerReviewSha256']
+assert r['queueRevision']==1247 and r['state']=='owner-overlap'
+assert r['snapshotSha256']==root['claimsSha256']=='50479fea3c59cb1b064ca68603dca84529fc8a1accc80e6116178366bd3c9f05'
+assert r['archiveSha256']==root['ownerPairsSha256']=='a3ede4b10c52ef45cf0221634d50e4bbbaa2ef155ab4451aafa2ab6e3145adc1'
+tag='q2';key='moonspindle';p=P/'sites'/tag;src=P/'sources'/key
+rv=j(p/'reservation.json');prop=j(p/'full-proposal.json');pair=j(p/'native-pair.json')
+assert g==old['geometry']==prop['geometry']==j(p/'terrain-owner-check.json')['candidate']
+for k in g:assert g[k]==claim['candidate'if k=='owner' else k]
+assert g['owner']=='r2:magic-shop:enchanted-forest:medium:02'
+assert g['version']==sha(src/'original-source.json')=='2dbbf010d52bfd646757fbca30ba9200a1db1922f7d7272283510c2370927602'
+assert g['seed']==937901 and g['site']=='civ:surface-v1:937901:1120:-1888' and g['origin']==[860497,8,-1449677]and g['turns']==0
+assert len(claim['nativeRoad'])==5 and claim['nativeRoad']==old['nativeRoad']==prop['nativeRoad']==rv['road']
+assert len(g['road'])==len(set((x,z)for x,y,z in g['road']))==638
+ident=compact([g['owner'],g['version'],g['seed'],g['origin']]).decode()
+geo=h(compact([ident,g['site'],g['dimensions'],g['turns'],g['road'],g['placementSha256'],g['pavingSha256']]))
+assert geo==r['geometrySha256']==old['review']['geometrySha256']==claim['reviewedGeometrySha256']=='749621d8c5d792969e17f232bf291e5e0b79a5533c952b6d052ce1fb4ef2c027'
+assert old['review']['state']=='pending-root-reservation'and not old['review']['conflicts']
+for a in [r,old['review']]:
+ assert all(not a[k]for k in ['existing','hints','unresolved'])
+assert sorted(v['reason']for v in r['conflicts'])==['plot-plot','plot-road']
+for v in r['conflicts']:
+ for k in ['owner','version','origin','turns']:assert v[k]==g[k]
+for k in ['placement','paving']:assert h(pair[k].encode())==g[k+'Sha256']
+assert claim['pairSha256']==sha(p/'native-pair.json')=='56a823026910f19e28a9729e217fd13c8d169ea8bfdbaba9e6eb0ddd68b1b86b'
+assert sha(p/'native-report.json')=='77a7da05d887902d329e2ec9e8d6198596948482a6f81ffd413b11456af9e91f'
+identity=dict(canonicalId=g['owner'],sourceVersion=g['version'],contractSha256=sha(src/'contract.json'),classification='village',occupation='shopkeeper',ware='artifice:material:frontier-cliff-light-dust',pairSha256=sha(p/'native-pair.json'),nativeSha256=sha(p/'native-report.json'))
+assert identity==j(P/'preflight/q2-identity.json')
+for k in ['contractSha256','pairSha256','nativeSha256','sourceVersion']:assert identity[k]==old[k]==root[k]
+cols=set((x,z)for x,y,z in g['road'])
+seats=[v['seat']for v in j(p/'foreground.json')['views']]
+assert all((b[0],b[2])in cols for b in [*seats,*rv['worldAside'],rv['worldCounter'],prop['front'],*claim['nativeRoad']])
+save(X/'exact-identity.json',identity)
+save(X/'root-check.json',dict(head=head,revision=1247,source=identity,site=g['site'],origin=g['origin'],claimsSha256=r['snapshotSha256'],queueSha256=root['queueSha256'],ownerArchiveSha256=r['archiveSha256'],selfReviewSha256=sha(sf),reservationSha256=sha(rf),rowSha256=h(compact(claim)),approvedGeometrySha256=geo,columns=638,signedPaving=5,foreign=0,priorReviewSha256=sha(cs),cameraSeats=seats))
+if __name__=='__main__':print('Owner pass',geo,seats)

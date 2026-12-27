@@ -1,0 +1,22 @@
+set -eu
+cd "$G"
+test "$(git rev-parse FETCH_HEAD)" = "$PIN"
+git sparse-checkout init --no-cone
+printf '/*\n!/docs/\n/docs/developer-checkpoints/evidence/2026-12-25/claude-eight-tailors/mossstitch-job-ready/\n/docs/developer-checkpoints/evidence/2026-12-26/business-pool-02-arcane-b05-verified/mossspring/\n/docs/developer-checkpoints/evidence/2026-12-26/business-pool-02-arcane-b05-verified/snowspire/\n'|git sparse-checkout set --no-cone --stdin
+git checkout --quiet --detach "$PIN"
+python - <<'PY'
+import json,subprocess,pathlib
+files=[k[2:] for k in json.load(open('nonblock-stage-assets.json'))['assets'] if k.startswith('./docs/')]
+if files:subprocess.run(['git','restore','--source=HEAD','--ignore-skip-worktree-bits','--worktree','--']+files,check=True)
+PY
+git diff --exit-code -- src tools tests assets
+node scripts/ci/build-stage-cache-manifest.mjs --check
+sha256sum nonblock-stage-assets.json tests/civ-reviewed-general-store-browser.mjs
+mkdir "$S"
+tar --exclude=./.git -cf - . | (cd "$S";tar xf -)
+cd "$S"
+export MYTHWROUGHT_PINNED_BUILDER_DIR=/workspace/builder
+node tools/civilization/prepare-general-store-candidate.mjs /workspace/builder "$W/overlay" "$P/sites/q2/native-report.json" >"$W/candidate.log" 2>&1
+node scripts/ci/build-stage-cache-manifest.mjs
+node scripts/ci/build-stage-cache-manifest.mjs --check
+sha256sum nonblock-stage-assets.json

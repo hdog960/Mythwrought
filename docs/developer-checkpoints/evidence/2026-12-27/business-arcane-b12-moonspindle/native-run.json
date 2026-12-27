@@ -1,0 +1,38 @@
+{
+  "key": "moonspindle",
+  "index": 1,
+  "archive": "/dev/shm/lane12/work/moonspindle-inputs.json",
+  "site": "civ:surface-v1:937901:1120:-1888",
+  "source": {
+    "canonicalId": "r2:magic-shop:enchanted-forest:medium:02",
+    "sourceVersion": "2dbbf010d52bfd646757fbca30ba9200a1db1922f7d7272283510c2370927602",
+    "placementContractSha256": "3d902aa2b01c1169844d8f7f166c9af8016d8515c579573fb1b7cda7aa4e8a5c"
+  },
+  "bankSha256": "b81bff08fd471e401c81fed839bd1e08145ff1557f93012d60206426b2af62e8",
+  "auditSha256": "a4635d29fb43ffa11f0b90dbe58d82e267a963d163edb3e533bddb9a9acaf476",
+  "node": "v24.22.3",
+  "cli": [
+    "tools/civilization/audit-original-city-service-terrain.mjs",
+    "/workspace/builder",
+    "/dev/shm/lane12/work/native/q2/native-report.json",
+    "937901",
+    "mythwrought-world-ascension-v120",
+    "1120,-1888",
+    "r2:magic-shop:enchanted-forest:medium:02",
+    "--turn=0",
+    "--terrain-reach=54",
+    "--terrain-center=860526,-1449631",
+    "--village-general-store-bank=/dev/shm/lane12/work/native/q2/bank.json",
+    "--capture-public-approach-course",
+    "--geometry-directory=/dev/shm/lane12/work/pinned",
+    "--queue-revision=0",
+    "--owner-snapshot=/dev/shm/lane12/current/snapshot.json",
+    "--owner-sha256=fdbf100f4636d923f540c5fedfb94b95a7ca07d9fe4fd02ee9bd2c0d5b4f18b9",
+    "--owner-pairs=/dev/shm/lane12/current/collected.json",
+    "--owner-pairs-sha256=701558038151e0e126e88b1118c079e8ecd1816cfca832f0e1e314afda21b3bd"
+  ],
+  "timeoutMs": 90000,
+  "elapsedMs": 45379,
+  "exitCode": 0,
+  "signal": null
+}

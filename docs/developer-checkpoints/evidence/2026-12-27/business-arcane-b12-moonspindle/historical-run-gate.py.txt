@@ -1,0 +1,21 @@
+from config import *
+dp=j(X/'deps.json')
+assert dp['ready'] and dp['manifestSha256']==plan['manifestSha256'] and dp['shell']['assets']==2092
+for k,d in dp['pins'].items():assert sha(S/k)==d==sha(G/k),k
+pre,done=[json.loads(line) for line in (X/'preflight.log').read_text().splitlines() if line.startswith('{') and ('"workerId"' in line or '"exitCode"' in line)]
+assert done['exitCode']==0 and pre['ready'] and not pre['installed']
+assert pre['healthCapability']==dict(state='requires-live-authority-observation',reason='signed-single-shop-needs-live-durable-owner-binding',measured=False)
+assert pre['pairSha256']==identity['pairSha256'] and pre['manifestSha256']==plan['manifestSha256']==done['manifestSha256'] and done['runnerSha256']==dp['runnerSha256']==plan['runnerSha256']
+assert pre['scope']['site']==g['site'] and pre['plot']==dict(canonicalId=identity['canonicalId'],sourceVersion=g['version'],origin=g['origin'],turns=0)
+assert pre['ware']==identity['ware'] and pre['classification']==identity['classification']
+v=j(X/'exterior-plan.json')
+assert pre['warmExteriorPlanVerified'] and not v['uncovered'] and pre['warmExteriorViews']==len(v['views'])==3 and pre['warmExteriorOwners']==len(v['owners'])==13
+assert v['pairSha256']==identity['pairSha256'] and v['nativeReportSha256']==identity['nativeSha256'] and v['manifestSha256']==plan['manifestSha256']
+assert v['foregroundProof']['ready'] and [q['seat']for q in v['views']]==seats
+assert pre['workerId']==rv['worker']==g['site']+':moonspindle:shopkeeper'
+assert pre['front']['at']==prop['front'] and pre['counter']==rv['worldCounter'] and pre['aside']==rv['worldAside']
+import math
+assert pre["station"]==[860508.5,10,-1449652.5]
+assert all((math.floor(a[0]),math.floor(a[2]))in cols for a in [pre['station'],pre['counter'],*pre['aside'],pre['front']['at'],*seats])
+save(X/'verified-preflight.json',dict(preflight=pre,dispatch=done,manifest=plan['manifestSha256'],runner=plan['runnerSha256'],exteriorPlanSha256=sha(X/'exterior-plan.json'),owner=sha(sf),stageUnmodifiedCodePins=len(dp['pins'])))
+print(pre['healthCapability'],pre['workerId'])

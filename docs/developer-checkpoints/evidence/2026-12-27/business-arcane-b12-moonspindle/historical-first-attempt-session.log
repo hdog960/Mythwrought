@@ -1,0 +1,24 @@
+20261224-v1562686 2092 source-verified cache assets
+(node:46411) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+47.808s exact sealed store, paved street and saved owners opened by the installed game
+54.467s the whole shop front drew from a standing place outside
+74.838s actual complete source exterior captured in same warm session; independent review pending
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.evaluate: Target crashed 
+    at walkStockStopBatch (/dev/shm/moon1247/stage/tests/helpers/aetherwilds-stock-walk.mjs:69:15)
+    at /dev/shm/moon1247/stage/tests/civ-reviewed-general-store-browser.mjs:302:43
+    at waitForClerk (/dev/shm/moon1247/stage/tests/civ-reviewed-general-store-browser.mjs:285:54)
+    at walk (/dev/shm/moon1247/stage/tests/civ-reviewed-general-store-browser.mjs:302:24)
+    at async file:///dev/shm/moon1247/stage/tests/civ-reviewed-general-store-browser.mjs:414:18 {
+  log: [],
+  name: 'Error'
+}
+
+Node.js v24.22.3
+{"ready":true,"exitCode":1,"runnerSha256":"422144ffaddc97acd68b5f098392d4ff28bedcccf94b778a9a3e6645b85dd4cc","manifestSha256":"3b522b015c868318d21f4e2628e430b366fad17e8213a928573777633aa49628"}
+(node:46440) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

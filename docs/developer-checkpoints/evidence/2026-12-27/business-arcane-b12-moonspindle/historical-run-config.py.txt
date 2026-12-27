@@ -1,0 +1,20 @@
+from check import *
+def git(d,*args):return subprocess.check_output(['git',*args],cwd=d).decode().strip()
+assert git(G,'rev-parse','HEAD')==head
+D=j(W/'overlay/decision.json');[e]=D['entries']
+assert D['priorProductionVersions']==636 and D['candidateVersions']==1 and D['status']=='pending-canonical-review'
+assert D['builderHead']==git(B,'rev-parse','HEAD')=='adcdef7351e4c18a0129c50624cad4f7889e828b'
+assert git(B,'rev-parse','HEAD:'+e['source']['path'])==e['source']['blob']
+assert (e['canonicalId'],e['sourceVersion'],e['placementContractSha256'],e['role'],e['classes'],e['turns'],e['native'])==(g['owner'],g['version'],identity['contractSha256'],'shopkeeper',['village'],0,'sha256:'+identity['nativeSha256']+'#'+g['owner'])
+runner='tests/civ-reviewed-general-store-browser.mjs'
+manifest='nonblock-stage-assets.json'
+for d,n in [(G,2091),(S,2092)]:
+ m=j(d/manifest)
+ assert m['version']=='20261224-v1562686' and len(m['assets'])==n
+ for path,dig in m['assets'].items():
+  assert path.startswith('./') and sha(d/(path[2:]or'index.html'))==dig,path
+assert sha(S/runner)==sha(G/runner)=='422144ffaddc97acd68b5f098392d4ff28bedcccf94b778a9a3e6645b85dd4cc'
+assert sha(S/manifest)=='3b522b015c868318d21f4e2628e430b366fad17e8213a928573777633aa49628'
+plan=dict(stage=str(S),runner=runner,runnerSha256=sha(S/runner),manifestSha256=sha(S/manifest),modules='/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules',chromium='/usr/bin/chromium',playwright='1.62.1')
+save(W/'dispatch.json',plan)
+if __name__=='__main__':print(plan['manifestSha256'])
