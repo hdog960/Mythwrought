@@ -28,11 +28,14 @@ import { readOrdinaryPlacementReceipts, readOrdinaryServiceLedger } from './help
 import { installPrestigeShell } from './helpers/civ-prestige-install.mjs';
 import { readDocumentHistory, retireSavedTab } from './helpers/civ-prestige-cold-custody-observed.mjs';
 import { visualFrameHandoff } from './helpers/civ-prestige-visual-handoff.mjs';
-import { recoverScopedSettlementFixture } from './helpers/civ-reviewed-offline-stage.mjs';
+import { recoverScopedSettlementFixture,armPrestigeQualification,verifyPrestigeQualification } from './helpers/civ-reviewed-offline-stage.mjs';
 
-const [manifestSha256, nativePath, pairPath, directory, mode, ...extra] = process.argv.slice(2);
-assert.ok(/^[a-f0-9]{64}$/.test(manifestSha256) && directory && !extra.length && [undefined, '--preflight'].includes(mode),
-  'Pass MANIFEST_SHA256 NATIVE_REPORT PAIR NEW_OUTPUT [--preflight]');
+import { shopExteriorArguments, validateShopWarmExteriorSeats } from '../tools/civilization/shop-warm-exterior-plan.mjs';
+import { MATERIAL_EXTERIOR_VIEWPORT, materialExteriorIdentity, validateMaterialWarmExteriorPlan, captureMaterialWarmExterior } from '../tools/civilization/material-workshop-warm-exterior-plan.mjs';
+const [manifestSha256, nativePath, pairPath, directory, ...options] = process.argv.slice(2);
+const {preflight,exteriorPlanPath}=shopExteriorArguments(options);
+assert.ok(/^[a-f0-9]{64}$/.test(manifestSha256) && directory,
+  'Pass MANIFEST_SHA256 NATIVE_REPORT PAIR NEW_OUTPUT [--preflight] [--exterior-plan=PATH]');
 const sha = v => createHash('sha256').update(typeof v === 'string' || Buffer.isBuffer(v) ? v : JSON.stringify(v)).digest('hex');
 const out = path => resolve(directory, path);
 const manifest = await readFile('nonblock-stage-assets.json'), { assets } = JSON.parse(manifest);
@@ -106,14 +109,19 @@ const plan = await inspectSavedVillageStage(paving, world => {
   }
   return { route, station, publicCell, walk, views: views.sort((a, b) => Number(b.clear) - Number(a.clear)), viewTarget };
 }, { allowCompactPack1: true, resolveManual14Source: source => resolveOriginalManual14Construction(catalog, source) });
+const exteriorInput={scope,plot,blueprint,manifestSha256,pairSha256,nativeReportSha256:nativeSha256};
+const exteriorIdentity=materialExteriorIdentity(exteriorInput);
+const fullExterior=exteriorPlanPath?validateMaterialWarmExteriorPlan(JSON.parse(await readFile(exteriorPlanPath)),exteriorInput):null;
+if(fullExterior)await inspectSavedVillageStage(paving,world=>validateShopWarmExteriorSeats(world,fullExterior),{allowCompactPack1:true,resolveManual14Source:source=>resolveOriginalManual14Construction(catalog,source)});
 const { station, publicCell } = plan;
 const frontage = originalModuleStaticPlacements(blueprint, sourceVersion)
   .filter(r => r.at[2] >= Math.floor(row.extents.z * 2 / 3)).map(r => ({ at: at(r.at) }));
 const fixturePoints = row.fixtures.map(f => ({ ...f, point: at(f.at) }));
 const witness = { scope, plot, name, role: occupation, workerId, fixtures: fixturePoints, route: { route: plan.route, publicCell },
   customerWalk: plan.walk, placementContractSha256: row.placementContractSha256 };
-if (mode === '--preflight') {
-  console.log(JSON.stringify({ ...witness, supply, installed: false }));
+assert.equal(process.env.MW_PRESTIGE_QUALIFICATION,'1','Dedicated Prestige launch must arm scoped ambient policy');
+if (preflight) {
+  console.log(JSON.stringify({ ...witness, supply, browserDependencies:__prestigeInstalledDependency.identity, qualificationRequired:true, exterior:fullExterior?{owners:fullExterior.owners.length,views:fullExterior.plan.views.length,canvas:fullExterior.plan.canvas,aspect:fullExterior.plan.aspect}:null, installed:false }));
   process.exit(0);
 }
 
@@ -149,14 +157,16 @@ const server = createServer(async (req, res) => {
 await new Promise((ready, fail) => server.once('error', fail).listen(0, '127.0.0.1', ready));
 const origin = 'http://127.0.0.1:' + server.address().port;
 const stop = () => new Promise(done => { server.close(done); server.closeAllConnections(); });
-let context, page, profile, custody;
+let context, page, profile, custody,qualificationPhase;
 const wait = (fn, arg, timeout = 60000) => page.waitForFunction(fn, arg, { timeout, polling: 100 }).then(h => h.jsonValue());
 async function launch(label, fresh) {
+  qualificationPhase=label;
   if (label === 'warm') ({ profile, custody } = fresh);
   context = await chromium.launchPersistentContext(profile, { executablePath, headless: true,
-    viewport: { width: 720, height: 405 }, isMobile: true, hasTouch: true,
+    viewport: fullExterior?MATERIAL_EXTERIOR_VIEWPORT:{ width: 720, height: 405 }, isMobile: true, hasTouch: true,
     args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-crash-reporter'] });
   page = context.pages()[0] ?? await context.newPage();
+  assert(await armPrestigeQualification(page,origin,scope,expected));
   page.on('pageerror', e => { report.errors.push(e.message); console.error(e.message); });
   page.on('console', msg => { if (msg.type() === 'warning' && /workplace/i.test(msg.text())) console.warn(msg.text()); });
   page.on('crash', () => report.errors.push('renderer crashed'));
@@ -175,6 +185,7 @@ async function boot() {
     const game = window.__mythwroughtTest, world = game?.fourBiomeProfile();
     return world?.seed === seed && world.generator === generator && game.ordinarySettlementStatus().saveLease;
   }, scope, 180000);
+  const qualification=await verifyPrestigeQualification(page,scope,expected);assert(qualification);(report.prestigeQualification??=[]).push({phase:qualificationPhase,...qualification});
   if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
 }
 async function close(label) {
@@ -335,6 +346,7 @@ try {
   report.installed = true;
   await note('Installed exact workshop, road and owner banks with no prior deliveries or trades');
   await exterior();
+  if(fullExterior){const beforeVisual=await ledger(),heldBefore=report.warmOwners,visual=await captureMaterialWarmExterior(page,fullExterior,exteriorIdentity,{file:out,writeFile});assert.deepEqual(await owners(),heldBefore);assert.equal(await ledger(),beforeVisual);report.sourceVisualReportSha256=visual.sha256;await note('Captured full exact exterior in the original warm role session');}
   await aim([plan.station[0], plan.station[1] + 1.3, plan.station[2]]);
   await note('Captured the mounted workshop from natural ground');
   await stand(plan.walk[0].map((v, i) => i === 1 ? v : Math.floor(v)));
@@ -423,3 +435,4 @@ try {
 }
 console.log(JSON.stringify({ canonicalId, verified: report.verified, reportSha256: sha(await readFile(out('report.json'))),
   nativePairSha256: report.pairSha256, manifestSha256 }));
+
