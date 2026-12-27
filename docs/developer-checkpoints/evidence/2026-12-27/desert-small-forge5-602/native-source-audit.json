@@ -1,0 +1,88 @@
+{
+  "source": "r3a:blacksmith:desert:small:5",
+  "counts": {
+    "pack1": 2308,
+    "pack2": 437,
+    "pack4": 2,
+    "pack5": 1,
+    "pack3": 616
+  },
+  "connectivity": [
+    {
+      "diag": false,
+      "all": 3364,
+      "connected": 3138,
+      "roof": 616,
+      "connectedRoof": 432
+    },
+    {
+      "diag": true,
+      "all": 3364,
+      "connected": 3364,
+      "roof": 616,
+      "connectedRoof": 616
+    }
+  ],
+  "results": [
+    {
+      "label": "A",
+      "scope": {
+        "site": "civ:surface-v1:1518278573:2:-1",
+        "seed": 1518278573,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "plot": {
+        "canonicalId": "r3:blacksmith:desert:small:5",
+        "sourceVersion": "3263d40035ee91c8e215b5307fd0fe978c338680eaa7f7f092fe4dae7fb2cac8",
+        "origin": [
+          1923,
+          9,
+          -462
+        ],
+        "turns": 0
+      },
+      "counts": {
+        "pack1": 2308,
+        "pack2": 437,
+        "pack4": 2,
+        "pack5": 1,
+        "pack3": 616
+      },
+      "wrong": [],
+      "bearing": {
+        "columns": 661,
+        "missing": []
+      }
+    },
+    {
+      "label": "B",
+      "scope": {
+        "site": "civ:surface-v1:180:3:0",
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "plot": {
+        "canonicalId": "r3:blacksmith:desert:small:5",
+        "sourceVersion": "3263d40035ee91c8e215b5307fd0fe978c338680eaa7f7f092fe4dae7fb2cac8",
+        "origin": [
+          2653,
+          13,
+          417
+        ],
+        "turns": 0
+      },
+      "counts": {
+        "pack1": 2308,
+        "pack2": 437,
+        "pack4": 2,
+        "pack5": 1,
+        "pack3": 616
+      },
+      "wrong": [],
+      "bearing": {
+        "columns": 661,
+        "missing": []
+      }
+    }
+  ]
+}
