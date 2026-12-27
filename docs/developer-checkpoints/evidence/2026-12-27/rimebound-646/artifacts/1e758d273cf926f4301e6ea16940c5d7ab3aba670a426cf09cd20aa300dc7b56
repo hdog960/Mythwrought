@@ -1,0 +1,564 @@
+{
+  "schema": "mythwrought.installed-regional-stable-controlled-receipt.v1",
+  "animalOrigin": "stock-controlled-acceptance-fixture-not-natural",
+  "animalPlanSha256": "b551f38d1570ed809b239db77f7d191ad27c3e163aca9fac740b4f5bd5796e22",
+  "scope": {
+    "site": "civ:surface-v1:1518278573:-4:-1",
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:stable:snow:small:005",
+    "sourceVersion": "5c635adecb096c991de41478f2f5a1bcd3319ea2cbf11659c7c5649998455745",
+    "origin": [
+      -2622,
+      9,
+      -336
+    ],
+    "turns": 0
+  },
+  "sourceVersion": "5c635adecb096c991de41478f2f5a1bcd3319ea2cbf11659c7c5649998455745",
+  "sourcePayloadSha256": "5c635adecb096c991de41478f2f5a1bcd3319ea2cbf11659c7c5649998455745",
+  "pairSha256": "bfe2ed969e76a4df61f1378f44be3a44518ea3904ed0f1d2582501b3aadccb12",
+  "nativeReportSha256": "5fd3cfe16fc1c673d12547975cb3d990a0f2646ce8fefab040864d3089b57e18",
+  "manifestSha256": "816c79016a5b1cb06d7980e943878961006d225747d76acf270953cfb9de899c",
+  "release": "20261227-alpha-stoneharrow-catalog-643",
+  "expected": [
+    "f9ce12b0fe865b4a5e25901c4734774c930952d02cc976e68c2137471f5e6413",
+    "4e0446c7af0684e018aa68eb15db4634c03bc9e991c0a9a0d4c742bf58e206a2"
+  ],
+  "browserDependency": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "ce1ff960ce428a4a88b1b1c38516bdf1954a57fc24036161b7a0d8d0f8aec511"
+  },
+  "runnerPins": {
+    "run.mjs": "e7eaf88ea683faf7bfc13e316162814ee2152c8af1968a4e76be0560eb240166",
+    "visual.mjs": "20b17305531119f3acad0f8c8a986a61005c59a00719c5c92c596c2b9ac9386a",
+    "inputs.mjs": "19e16eea7c4a442591374631336f5dff735f53cecbea01ff02dfe856779c4046",
+    "../ice/tests/civ-regional-stable-controlled-browser-dot.mjs": "217c51837ff4d60d9409ac48eb3e6f0aaabd49d17d8d3c87294e3e68d58eae09",
+    "../ice/tests/helpers/civ-prestige-performance-stall.mjs": "d88f3e93e1d98a05801548ae33a779ffbc6cdf9d89a69897b0abbdf3ad9a3ae9",
+    "../ice/tools/civilization/shop-warm-exterior-plan.mjs": "1197c07894597c3d90f2ebabce5b7f2867dd4ab118a554dba04a94d3bf9270a3",
+    "../ice/tools/civilization/prestige-foreground-clear-exterior.mjs": "d0fcc9f57045f35706d8aefb4b838395619e04c32aca93666b053f914e114a3e",
+    "../ice/tests/helpers/civ-prestige-visual-views.mjs": "eb0429d034befd10b623a6201d9ef41549d7416f0855388f4909b1e840ee6933",
+    "../ice/tests/helpers/civ-prestige-visual-handoff.mjs": "faaca1c9168952720f248326e174646037dc7ee250237e1c93c971c28cb29f6f"
+  },
+  "cameraSha256": "1717257224679a6a5e909132f9df51b50d1f531ec0eed70ae1a787a58b2a2567",
+  "errors": [],
+  "elapsed": {
+    "installed": 45393,
+    "warmVisual": 106645,
+    "sheltered": 114838,
+    "saved": 117251,
+    "cold": 162634
+  },
+  "installed": true,
+  "admitted": false,
+  "imageReviewPending": true,
+  "browserCustody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:38189",
+    "profileAbsentMs": 1798387528832,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "8bd10620329989962117dcb459a355b230b105ddbdbad72e6a08341c424321c8",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798387529630,
+        "requests": [
+          {
+            "requestId": "B048AA532E7039DD463CD3992E1D1014",
+            "method": "GET",
+            "url": "http://127.0.0.1:38189/preboot",
+            "ms": 1798387529657
+          },
+          {
+            "requestId": "EBADB6BD4B6D51641C3F55DD237710C9",
+            "method": "GET",
+            "url": "http://127.0.0.1:38189/?alpha-preview",
+            "ms": 1798387547013
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "B048AA532E7039DD463CD3992E1D1014",
+            "url": "http://127.0.0.1:38189/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798387529667
+          },
+          {
+            "requestId": "EBADB6BD4B6D51641C3F55DD237710C9",
+            "url": "http://127.0.0.1:38189/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798387547016
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:38189/preboot",
+            "ms": 1798387529689
+          },
+          {
+            "url": "http://127.0.0.1:38189/?alpha-preview",
+            "ms": 1798387547025
+          }
+        ],
+        "closedMs": 1798387634746,
+        "sessions": [
+          {
+            "name": "Session_13442861131867713",
+            "bytes": 16023,
+            "sha256": "a0d13e4a14bf79fa044324d0b061a21cebcdd7c3c87aec1f84d3535d4c02b5cc",
+            "createdMs": 1798387531865.032,
+            "modifiedMs": 1798387634586.1494,
+            "visits": [
+              "http://127.0.0.1:38189/preboot",
+              "http://127.0.0.1:38189/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798387635419,
+        "requests": [
+          {
+            "requestId": "0A7A41A5FEB01C2D55C80B421A28F782",
+            "method": "GET",
+            "url": "http://127.0.0.1:38189/?alpha-preview",
+            "ms": 1798387635441
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "0A7A41A5FEB01C2D55C80B421A28F782",
+            "url": "http://127.0.0.1:38189/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798387635482
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:38189/?alpha-preview",
+            "ms": 1798387635486
+          }
+        ],
+        "closedMs": 1798387680131,
+        "sessions": [
+          {
+            "name": "Session_13442861131867713",
+            "bytes": 16023,
+            "sha256": "a0d13e4a14bf79fa044324d0b061a21cebcdd7c3c87aec1f84d3535d4c02b5cc",
+            "createdMs": 1798387531865.032,
+            "modifiedMs": 1798387634586.1494,
+            "visits": [
+              "http://127.0.0.1:38189/preboot",
+              "http://127.0.0.1:38189/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442861237709155",
+            "bytes": 17471,
+            "sha256": "ccb3babc04324649d934555778b3de7195da71f3a839ad8b44c4eb539f3423d7",
+            "createdMs": 1798387637706.214,
+            "modifiedMs": 1798387652822.5261,
+            "visits": [
+              "http://127.0.0.1:38189/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "ee8c47eeccabb2c7d2ec1da9dd2526f75b033e99b9238cfa00b93d6a5125cd48"
+      }
+    ]
+  },
+  "bootWitness": [
+    {
+      "phase": "warm",
+      "fromServiceWorker": true,
+      "documentSha256": "6e849d10cda5994a14c601fb8a550e212244654baa908da6e599695e91b1258f"
+    },
+    {
+      "phase": "cold",
+      "fromServiceWorker": true,
+      "documentSha256": "6e849d10cda5994a14c601fb8a550e212244654baa908da6e599695e91b1258f"
+    }
+  ],
+  "prestigeQualification": [
+    {
+      "phase": "warm",
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:1518278573:-4:-1",
+      "seed": 1518278573,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "f9ce12b0fe865b4a5e25901c4734774c930952d02cc976e68c2137471f5e6413",
+      "pavedStageSha256": "4e0446c7af0684e018aa68eb15db4634c03bc9e991c0a9a0d4c742bf58e206a2"
+    },
+    {
+      "phase": "cold",
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:1518278573:-4:-1",
+      "seed": 1518278573,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "f9ce12b0fe865b4a5e25901c4734774c930952d02cc976e68c2137471f5e6413",
+      "pavedStageSha256": "4e0446c7af0684e018aa68eb15db4634c03bc9e991c0a9a0d4c742bf58e206a2"
+    }
+  ],
+  "installedPair": {
+    "verified": true,
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "pair": [
+      "f9ce12b0fe865b4a5e25901c4734774c930952d02cc976e68c2137471f5e6413",
+      "4e0446c7af0684e018aa68eb15db4634c03bc9e991c0a9a0d4c742bf58e206a2"
+    ],
+    "faults": [],
+    "banks": {
+      "base": "50eb37c5136c8cee2f9bd2fda5544e170fdd14b0b1351ee8f3ad763dae7b5126",
+      "profile": "3251de0364efce7bc3113da8bb56c88bc386fc9007f35816747bc685905c0501",
+      "pack2": "0e975f66ced5d96ae2bb1c5c6ef957b8cf06c44f70a9143230cd4f8d062156d7",
+      "manual14": "8b98745ff0f75bc74a05c6f449c80e9fa2742fe91b7799c6b0dfd8bcceb7bcc6",
+      "pack5": "a51f5d465a696661782557b82c25610c06b3cecda229fa67d7caaa2b50e2dc9e",
+      "pack3": "172a04abf800f5a7617f4aab63b309d22d1194e3be72642dcea9b2e21f789130"
+    }
+  },
+  "warmHealthStart": {
+    "witness": {
+      "health": 100,
+      "elapsed": 0.22670000000000073
+    },
+    "health": 100,
+    "elapsed": 0.22670000000000073,
+    "enabled": true,
+    "authority": null,
+    "lease": true,
+    "seed": 1518278573,
+    "creative": false,
+    "measured": true,
+    "source": "mobStatus().health"
+  },
+  "warmVisual": {
+    "sha256": "8de30c6f6e7bf450924f770e26f0c6589d8b4cba868c2730955d91e6b6666799",
+    "ownerCount": 40,
+    "views": [
+      {
+        "seat": [
+          -2550,
+          11,
+          -335
+        ],
+        "image": "source-exterior-0.png",
+        "sha256": "57c241a9e66ad2e79b3c6a53021070db8f7bfd8a4bcb733a6aef68b7995ca953"
+      },
+      {
+        "seat": [
+          -2626,
+          11,
+          -347
+        ],
+        "image": "source-exterior-1.png",
+        "sha256": "1a2b0bed385c0e9deeb3eb1b439681ffe6b7b864f845e4de1556af0f3dea5993"
+      },
+      {
+        "seat": [
+          -2620,
+          9,
+          -250
+        ],
+        "image": "source-exterior-2.png",
+        "sha256": "46bd342f0dba33a3d554d717d38d579ea0a6f273c777676ce2d92806c26155c6"
+      },
+      {
+        "seat": [
+          -2547,
+          7,
+          -288
+        ],
+        "image": "source-exterior-3.png",
+        "sha256": "052eb38549f926c573270b324f9c2496c7ed9c5ff2b2f5c4f5f80b5d36e92c2e"
+      },
+      {
+        "seat": [
+          -2633,
+          7,
+          -308
+        ],
+        "image": "source-exterior-4.png",
+        "sha256": "ab49d001371f4786b208b7d396b2ebaf95a33af6aa676c0b5f17f90d65c3772b"
+      }
+    ],
+    "uncovered": []
+  },
+  "visualHealth": {
+    "witness": {
+      "health": 100,
+      "elapsed": 12.839900000000053
+    },
+    "health": 100,
+    "elapsed": 12.839900000000053,
+    "enabled": true,
+    "authority": null,
+    "lease": true,
+    "seed": 1518278573,
+    "creative": false,
+    "measured": true,
+    "source": "mobStatus().health"
+  },
+  "afterVisual": {
+    "verified": true,
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "pair": [
+      "f9ce12b0fe865b4a5e25901c4734774c930952d02cc976e68c2137471f5e6413",
+      "4e0446c7af0684e018aa68eb15db4634c03bc9e991c0a9a0d4c742bf58e206a2"
+    ],
+    "faults": [],
+    "banks": {
+      "base": "50eb37c5136c8cee2f9bd2fda5544e170fdd14b0b1351ee8f3ad763dae7b5126",
+      "profile": "3251de0364efce7bc3113da8bb56c88bc386fc9007f35816747bc685905c0501",
+      "pack2": "0e975f66ced5d96ae2bb1c5c6ef957b8cf06c44f70a9143230cd4f8d062156d7",
+      "manual14": "8b98745ff0f75bc74a05c6f449c80e9fa2742fe91b7799c6b0dfd8bcceb7bcc6",
+      "pack5": "a51f5d465a696661782557b82c25610c06b3cecda229fa67d7caaa2b50e2dc9e",
+      "pack3": "172a04abf800f5a7617f4aab63b309d22d1194e3be72642dcea9b2e21f789130"
+    }
+  },
+  "warmPerformanceSha256": "d5cad684311ac30c2d47dd87444a393728bc6e715470a473cc6d1d1334f76e59",
+  "animal": {
+    "id": "mob-p3xz8t-1",
+    "position": [
+      -2602.5,
+      10,
+      -285.5
+    ]
+  },
+  "interactions": [
+    "Cow tamed",
+    "Cow ordered to stay"
+  ],
+  "animalInPen": {
+    "position": [
+      -2602.5,
+      10,
+      -285.5
+    ],
+    "insideAuthoredPen": true
+  },
+  "warmStatus": "40 authored species · 1 present · 1 active · 0 companions · health 100/100 · Cow sheltered at Rimebound Twin-Arc Snow Corrals",
+  "warmRoster": {
+    "engine": {
+      "seed": 1518278573,
+      "next": 1,
+      "maxEntities": 32,
+      "maxActive": 8,
+      "entities": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "cow",
+          "origin": [
+            -2602.5,
+            10,
+            -285.5
+          ],
+          "position": [
+            -2602.5,
+            10,
+            -285.5
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "state": "idle",
+          "health": 31,
+          "homeChunk": null,
+          "important": false,
+          "juvenile": false,
+          "randomState": 3293081108
+        }
+      ]
+    },
+    "companions": {
+      "capacity": 2,
+      "slots": []
+    },
+    "tamed": [
+      [
+        "mob-p3xz8t-1",
+        "player"
+      ]
+    ],
+    "stayingTames": [
+      "mob-p3xz8t-1"
+    ]
+  },
+  "settingsSave": "World edits verified and saved",
+  "saved": {
+    "verified": true,
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "pair": [
+      "f9ce12b0fe865b4a5e25901c4734774c930952d02cc976e68c2137471f5e6413",
+      "4e0446c7af0684e018aa68eb15db4634c03bc9e991c0a9a0d4c742bf58e206a2"
+    ],
+    "faults": [],
+    "banks": {
+      "base": "50eb37c5136c8cee2f9bd2fda5544e170fdd14b0b1351ee8f3ad763dae7b5126",
+      "profile": "3251de0364efce7bc3113da8bb56c88bc386fc9007f35816747bc685905c0501",
+      "pack2": "0e975f66ced5d96ae2bb1c5c6ef957b8cf06c44f70a9143230cd4f8d062156d7",
+      "manual14": "8b98745ff0f75bc74a05c6f449c80e9fa2742fe91b7799c6b0dfd8bcceb7bcc6",
+      "pack5": "a51f5d465a696661782557b82c25610c06b3cecda229fa67d7caaa2b50e2dc9e",
+      "pack3": "172a04abf800f5a7617f4aab63b309d22d1194e3be72642dcea9b2e21f789130"
+    }
+  },
+  "warmHealthEnd": {
+    "witness": {
+      "health": 100,
+      "elapsed": 13.77660000000007
+    },
+    "health": 100,
+    "elapsed": 13.77660000000007,
+    "enabled": true,
+    "authority": null,
+    "lease": true,
+    "seed": 1518278573,
+    "creative": false,
+    "measured": true,
+    "source": "mobStatus().health"
+  },
+  "warmPlayerWitness": {
+    "health": 100,
+    "elapsed": 13.77660000000007
+  },
+  "originClosed": "ECONNREFUSED",
+  "coldHealthStart": {
+    "witness": {
+      "health": 100,
+      "elapsed": 0.035
+    },
+    "health": 100,
+    "elapsed": 0.035,
+    "enabled": true,
+    "authority": null,
+    "lease": true,
+    "seed": 1518278573,
+    "creative": false,
+    "measured": true,
+    "source": "mobStatus().health"
+  },
+  "cold": {
+    "verified": true,
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "pair": [
+      "f9ce12b0fe865b4a5e25901c4734774c930952d02cc976e68c2137471f5e6413",
+      "4e0446c7af0684e018aa68eb15db4634c03bc9e991c0a9a0d4c742bf58e206a2"
+    ],
+    "faults": [],
+    "banks": {
+      "base": "50eb37c5136c8cee2f9bd2fda5544e170fdd14b0b1351ee8f3ad763dae7b5126",
+      "profile": "3251de0364efce7bc3113da8bb56c88bc386fc9007f35816747bc685905c0501",
+      "pack2": "0e975f66ced5d96ae2bb1c5c6ef957b8cf06c44f70a9143230cd4f8d062156d7",
+      "manual14": "8b98745ff0f75bc74a05c6f449c80e9fa2742fe91b7799c6b0dfd8bcceb7bcc6",
+      "pack5": "a51f5d465a696661782557b82c25610c06b3cecda229fa67d7caaa2b50e2dc9e",
+      "pack3": "172a04abf800f5a7617f4aab63b309d22d1194e3be72642dcea9b2e21f789130"
+    }
+  },
+  "coldRoster": {
+    "engine": {
+      "seed": 1518278573,
+      "next": 1,
+      "maxEntities": 32,
+      "maxActive": 8,
+      "entities": [
+        {
+          "id": "mob-p3xz8t-1",
+          "species": "cow",
+          "origin": [
+            -2602.5,
+            10,
+            -285.5
+          ],
+          "position": [
+            -2602.5,
+            10,
+            -285.5
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "state": "dormant",
+          "health": 31,
+          "homeChunk": null,
+          "important": false,
+          "juvenile": false,
+          "randomState": 3293081108
+        }
+      ]
+    },
+    "companions": {
+      "capacity": 2,
+      "slots": []
+    },
+    "tamed": [
+      [
+        "mob-p3xz8t-1",
+        "player"
+      ]
+    ],
+    "stayingTames": [
+      "mob-p3xz8t-1"
+    ]
+  },
+  "coldAnimal": {
+    "position": [
+      -2602.5,
+      10,
+      -285.5
+    ],
+    "insideAuthoredPen": true
+  },
+  "coldStatus": "40 authored species · 1 present · 1 active · 0 companions · health 100/100 · Cow sheltered at Rimebound Twin-Arc Snow Corrals",
+  "offlinePageReasserted": true,
+  "coldHealthEnd": {
+    "witness": {
+      "health": 100,
+      "elapsed": 0.6650000000000004
+    },
+    "health": 100,
+    "elapsed": 0.6650000000000004,
+    "enabled": true,
+    "authority": null,
+    "lease": true,
+    "seed": 1518278573,
+    "creative": false,
+    "measured": true,
+    "source": "mobStatus().health"
+  },
+  "coldPlayerWitness": {
+    "health": 100,
+    "elapsed": 0.6650000000000004
+  },
+  "coldPerformanceSha256": "d6c4881cdc054ab411982c6b9efa31d0ee7d81bb6e4ab6be7e9fcdff6fa4d621"
+}

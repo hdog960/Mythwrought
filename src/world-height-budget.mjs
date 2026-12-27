@@ -1,3 +1,4 @@
+import {previewUpperLimit} from './civilization/prestige-whole-source-preview.mjs';
 import {reviewedUpperDrawLimit,reviewedNativeUpperLimit,measureReviewedNativeUpper} from './civilization/reviewed-settlement-upper-allowance.mjs';
 // Retain authenticated upper source budgets: 24,576 vertices x 36 bytes,
  // 2 MiB total staged bytes, at most eight nonempty upper owners.
@@ -107,9 +108,10 @@ export function validateUpperSectionGeometry(vertices,water,indices,packedOpaque
 }
 // Validate BEFORE any GPU allocation. Replacement peak retains all old
 // buffers plus new staging bytes until atomic publication.
-export function admitUpperGpuBatch(chunks,batch,ownerCapacity=UPPER_GPU_OWNERS,{sourceAuthored=()=>false}={}){
+export function admitUpperGpuBatch(chunks,batch,ownerCapacity=UPPER_GPU_OWNERS,{sourceAuthored=()=>false,previewGrant=null}={}){
  if(typeof sourceAuthored!=='function')throw TypeError('Invalid upper source owner proof');
- if(!Number.isInteger(ownerCapacity)||ownerCapacity<UPPER_GPU_OWNERS||ownerCapacity>SURFACE_CONSTRUCTION_GPU_OWNERS)throw Error('Invalid upper owner capacity');
+ const ownerLimit=previewGrant?previewUpperLimit(previewGrant,ownerCapacity,[...chunks.keys(),...batch.map(item=>item.key)]):SURFACE_CONSTRUCTION_GPU_OWNERS;
+ if(!Number.isInteger(ownerCapacity)||ownerCapacity<UPPER_GPU_OWNERS||ownerCapacity>ownerLimit)throw Error('Invalid upper owner capacity');
  const before=upperGpuStats(chunks);
  let {bytes,owners}=before,staged=0;
  const rows=[];

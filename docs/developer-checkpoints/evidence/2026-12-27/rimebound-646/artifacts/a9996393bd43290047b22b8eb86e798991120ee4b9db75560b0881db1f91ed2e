@@ -1,0 +1,149 @@
+{
+  "schema": "mythwrought.installed-regional-stable-controlled-receipt.v1",
+  "animalOrigin": "stock-controlled-acceptance-fixture-not-natural",
+  "animalPlanSha256": "b551f38d1570ed809b239db77f7d191ad27c3e163aca9fac740b4f5bd5796e22",
+  "scope": {
+    "site": "civ:surface-v1:1518278573:-4:-1",
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:stable:snow:small:005",
+    "sourceVersion": "5c635adecb096c991de41478f2f5a1bcd3319ea2cbf11659c7c5649998455745",
+    "origin": [
+      -2622,
+      9,
+      -336
+    ],
+    "turns": 0
+  },
+  "sourceVersion": "5c635adecb096c991de41478f2f5a1bcd3319ea2cbf11659c7c5649998455745",
+  "sourcePayloadSha256": "5c635adecb096c991de41478f2f5a1bcd3319ea2cbf11659c7c5649998455745",
+  "pairSha256": "bfe2ed969e76a4df61f1378f44be3a44518ea3904ed0f1d2582501b3aadccb12",
+  "nativeReportSha256": "5fd3cfe16fc1c673d12547975cb3d990a0f2646ce8fefab040864d3089b57e18",
+  "manifestSha256": "816c79016a5b1cb06d7980e943878961006d225747d76acf270953cfb9de899c",
+  "release": "20261227-alpha-stoneharrow-catalog-643",
+  "expected": [
+    "f9ce12b0fe865b4a5e25901c4734774c930952d02cc976e68c2137471f5e6413",
+    "4e0446c7af0684e018aa68eb15db4634c03bc9e991c0a9a0d4c742bf58e206a2"
+  ],
+  "browserDependency": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "ce1ff960ce428a4a88b1b1c38516bdf1954a57fc24036161b7a0d8d0f8aec511"
+  },
+  "runnerPins": {
+    "run.mjs": "c5f83198230cf5067625953caaa6f514e63b112e28755003483871d2b4b7f93e",
+    "visual.mjs": "23cfcd2eac65eaa6176bd2f6afe8fe214d64c548dda15b34a4454a088e92d94c",
+    "inputs.mjs": "19e16eea7c4a442591374631336f5dff735f53cecbea01ff02dfe856779c4046",
+    "../ice/tests/civ-regional-stable-controlled-browser-dot.mjs": "217c51837ff4d60d9409ac48eb3e6f0aaabd49d17d8d3c87294e3e68d58eae09",
+    "../ice/tests/helpers/civ-prestige-performance-stall.mjs": "d88f3e93e1d98a05801548ae33a779ffbc6cdf9d89a69897b0abbdf3ad9a3ae9",
+    "../ice/tools/civilization/shop-warm-exterior-plan.mjs": "1197c07894597c3d90f2ebabce5b7f2867dd4ab118a554dba04a94d3bf9270a3",
+    "../ice/tools/civilization/prestige-foreground-clear-exterior.mjs": "d0fcc9f57045f35706d8aefb4b838395619e04c32aca93666b053f914e114a3e",
+    "../ice/tests/helpers/civ-prestige-visual-views.mjs": "eb0429d034befd10b623a6201d9ef41549d7416f0855388f4909b1e840ee6933",
+    "../ice/tests/helpers/civ-prestige-visual-handoff.mjs": "faaca1c9168952720f248326e174646037dc7ee250237e1c93c971c28cb29f6f"
+  },
+  "cameraSha256": "1717257224679a6a5e909132f9df51b50d1f531ec0eed70ae1a787a58b2a2567",
+  "errors": [],
+  "elapsed": {
+    "installed": 47006
+  },
+  "installed": false,
+  "admitted": false,
+  "imageReviewPending": true,
+  "browserCustody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:43129",
+    "profileAbsentMs": 1798387429140,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "8bd10620329989962117dcb459a355b230b105ddbdbad72e6a08341c424321c8",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798387429852,
+        "requests": [
+          {
+            "requestId": "09776054B2573CB36A45F23737B5F609",
+            "method": "GET",
+            "url": "http://127.0.0.1:43129/preboot",
+            "ms": 1798387429888
+          },
+          {
+            "requestId": "F50575448EC508B12CBA761CACC1C4DD",
+            "method": "GET",
+            "url": "http://127.0.0.1:43129/?alpha-preview",
+            "ms": 1798387447543
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "09776054B2573CB36A45F23737B5F609",
+            "url": "http://127.0.0.1:43129/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798387429902
+          },
+          {
+            "requestId": "F50575448EC508B12CBA761CACC1C4DD",
+            "url": "http://127.0.0.1:43129/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798387447550
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:43129/preboot",
+            "ms": 1798387429914
+          },
+          {
+            "url": "http://127.0.0.1:43129/?alpha-preview",
+            "ms": 1798387447558
+          }
+        ]
+      }
+    ]
+  },
+  "bootWitness": [
+    {
+      "phase": "warm",
+      "fromServiceWorker": true,
+      "documentSha256": "6e849d10cda5994a14c601fb8a550e212244654baa908da6e599695e91b1258f"
+    }
+  ],
+  "prestigeQualification": [
+    {
+      "phase": "warm",
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:1518278573:-4:-1",
+      "seed": 1518278573,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "f9ce12b0fe865b4a5e25901c4734774c930952d02cc976e68c2137471f5e6413",
+      "pavedStageSha256": "4e0446c7af0684e018aa68eb15db4634c03bc9e991c0a9a0d4c742bf58e206a2"
+    }
+  ],
+  "installedPair": {
+    "verified": true,
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "pair": [
+      "f9ce12b0fe865b4a5e25901c4734774c930952d02cc976e68c2137471f5e6413",
+      "4e0446c7af0684e018aa68eb15db4634c03bc9e991c0a9a0d4c742bf58e206a2"
+    ],
+    "faults": [],
+    "banks": {
+      "base": "50eb37c5136c8cee2f9bd2fda5544e170fdd14b0b1351ee8f3ad763dae7b5126",
+      "profile": "3251de0364efce7bc3113da8bb56c88bc386fc9007f35816747bc685905c0501",
+      "pack2": "0e975f66ced5d96ae2bb1c5c6ef957b8cf06c44f70a9143230cd4f8d062156d7",
+      "manual14": "8b98745ff0f75bc74a05c6f449c80e9fa2742fe91b7799c6b0dfd8bcceb7bcc6",
+      "pack5": "a51f5d465a696661782557b82c25610c06b3cecda229fa67d7caaa2b50e2dc9e",
+      "pack3": "172a04abf800f5a7617f4aab63b309d22d1194e3be72642dcea9b2e21f789130"
+    }
+  },
+  "failure": "Error: Installed cold health: invalid-authoritative-health\n    at refuse (file:///workspace/lane16/ice/tools/civilization/cold-authoritative-health.mjs:5:44)\n    at waitColdAuthoritativeHealth (file:///workspace/lane16/ice/tools/civilization/cold-authoritative-health.mjs:19:30)\n    at async observe (file:///workspace/lane16/ice-tools/run.mjs:175:31)\n    at async file:///workspace/lane16/ice-tools/run.mjs:209:3"
+}

@@ -1,3 +1,4 @@
+import {openWholeSourcePreview,previewSelection,previewResidentBudget,previewSourceStatus,revokeWholeSourcePreview} from './civilization/prestige-whole-source-preview.mjs';
 import {qualificationEcologyStatus,prestigeQualificationMarker} from './civilization/prestige-qualification-ecology.mjs';
 import { createOrdinaryCitizenFrameClock } from './civilization/ordinary-citizen-frame-clock.mjs';
 import {privateV123Release,privateV123ReleasePublicKey,openPrivateV123Release,matchesPrivateV123World,privateV123NewWorld} from './manual-biomes/private-v123-release.mjs';
@@ -1217,8 +1218,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   const targetInfo=document.getElementById('targetInfo');
   let lastTargetText='',dungeonGatePrompt='',puzzleCluePrompt='';
   const chunks=new Map(),pending=new Map();
-  let upperOwnerCapacity=UPPER_GPU_OWNERS;
-  const effectiveUpperOwnerCapacity=()=>Math.max(upperOwnerCapacity,Math.min(SURFACE_CONSTRUCTION_GPU_OWNERS,upperGpuStats(chunks).owners));
+  let upperOwnerCapacity=UPPER_GPU_OWNERS,wholePreview=null,wholePreviewStock=new Set(),wholePreviewFailure=null;
+  const effectiveUpperOwnerCapacity=()=>wholePreview?upperOwnerCapacity:Math.max(upperOwnerCapacity,Math.min(SURFACE_CONSTRUCTION_GPU_OWNERS,upperGpuStats(chunks).owners));
   // Cave-only outer-ring opaque meshes, never scheduled in normal save profiles.
   // Keep accepted M5/legacy module graph free of cave-only imports.
   const caveFarGpu=createCaveFarWallGpu(gl);
@@ -4863,6 +4864,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           if(chunks.has(key))continue;
           const mesh=meshPlayableChunk(cx,cz,section),water=meshPlayableWater(cx,cz,section,mesh);
           if(mesh.packedOpaque||mesh.indexedManual14||mesh.indexedUpperFittings||mesh.brickRoof){
+            if(wholePreview)throw Error('Visual-only preview cannot mutate mesh through edit path');
             const admission=admitUpperGpuBatch(chunks,[{key,section,...mesh,water}],effectiveUpperOwnerCapacity(),{sourceAuthored:key=>upperOccupancy(world,key,{natural:false})});
             nearbyIslandTerrain.fit(admission.bytes);
           }
@@ -5749,6 +5751,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   function publishEditedChunkBatch(batch){return traceMeasure?traceMeasure('gpuBatchPublish',()=>publishEditedChunkBatchOriginal(batch)):publishEditedChunkBatchOriginal(batch);}
   function publishEditedChunkBatchOriginal(batch){
     if(gl.isContextLost())throw Error('Graphics context lost before edit mesh staging');
+    if(wholePreview)throw Error('Visual-only preview cannot mutate mesh through replacement path');
     const admission=admitUpperGpuBatch(chunks,batch,effectiveUpperOwnerCapacity(),{sourceAuthored:key=>upperOccupancy(world,key,{natural:false})});
     nearbyIslandTerrain.fit(admission.bytes);
     const owner=world;
@@ -6449,7 +6452,16 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   const surfaceCandidates=[],surfaceGroundCandidates=[];
   let surfacePriorityCenter='',surfacePriorityAttempts=new Set();
   function stream(planes,camera){return traceMeasure?traceMeasure('stream',()=>streamOriginal(planes,camera)):streamOriginal(planes,camera);}
+  function stopWholePreview(reason=null){
+    if(!wholePreview)return;revokeWholeSourcePreview(wholePreview);wholePreview=null;wholePreviewFailure=reason;
+    for(const [k,c] of chunks)if(!wholePreviewStock.has(k)){deleteChunkBuffers(c);chunks.delete(k);}
+    for(const k of pending.keys())if(!wholePreviewStock.has(k))pending.delete(k);
+    wanted=new Set(wholePreviewStock);gpuRetry.keepOnly(wanted);wholePreviewStock.clear();upperOwnerCapacity=UPPER_GPU_OWNERS;lastStreamingCenter='';
+  }
+  const previewRows=()=>[...chunks].map(([key,c])=>({key,bytes:terrainGpuChunkBytes(c)}));
+  function previewCpuBytes(value,seen=new Set()){if(!value||typeof value!=='object'||seen.has(value))return 0;seen.add(value);if(ArrayBuffer.isView(value))return value.byteLength;if(value instanceof ArrayBuffer)return value.byteLength;return Object.values(value).reduce((n,v)=>n+previewCpuBytes(v,seen),0);}
   function streamOriginal(planes,camera){
+    if(wholePreview){try{previewSourceStatus(wholePreview,player,world);if(!player.onGround||graphicsLost||gl.isContextLost()||g2Active())throw Error('Preview observer/graphics invalid');}catch(e){stopWholePreview(e.message);}}
     if(temporal?.invalidated.size){
       for(const [key,chunk] of chunks){
         if(temporal.invalidated.has(name(chunk.x,chunk.z)))
@@ -6491,8 +6503,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       surfaceCandidates.length=0;
       surfaceGroundCandidates.length=0;
       const basePlan=planHeightStream(world,player,legacy,surfaceCandidates,planes,surfaceGroundCandidates);
-      const desired=bufferedSky?planVeilreachFlightStream(world,player,basePlan,bodyKeys,lookahead,chunks,islandRangeProbes):basePlan;
-      upperOwnerCapacity=bufferedSky?UPPER_GPU_OWNERS:Math.max(UPPER_GPU_OWNERS,Math.min(SURFACE_CONSTRUCTION_GPU_OWNERS,desired.filter(c=>c.section>0&&c.occupied).length));
+      let desired=bufferedSky?planVeilreachFlightStream(world,player,basePlan,bodyKeys,lookahead,chunks,islandRangeProbes):basePlan;
+      if(wholePreview){try{if(bufferedSky)throw Error('Preview surface only');wholePreviewStock=new Set(desired.map(c=>runtimeMeshKey(c.cx,c.cz,c.section)));desired=previewSelection(wholePreview,desired,player,world);}catch(e){stopWholePreview(e.message);}}
+      upperOwnerCapacity=wholePreview?Math.max(UPPER_GPU_OWNERS,desired.filter(c=>c.section>0).length):bufferedSky?UPPER_GPU_OWNERS:Math.max(UPPER_GPU_OWNERS,Math.min(SURFACE_CONSTRUCTION_GPU_OWNERS,desired.filter(c=>c.section>0&&c.occupied).length));
       wanted=new Set(desired.map(c=>runtimeMeshKey(c.cx,c.cz,c.section)));
       gpuRetry.keepOnly(wanted);
       // Keep only the immediate bounded vertical section neighborhood.
@@ -6507,7 +6520,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         if(!chunks.has(k)&&!pending.has(k))
           pending.set(k,[c.cx,c.cz,c.section]);
       }
-    }else if((surfaceCandidates.length||surfaceGroundCandidates.length)&&!pending.size){
+    }else if(!wholePreview&&(surfaceCandidates.length||surfaceGroundCandidates.length)&&!pending.size){
       const swap=surfaceTurnExchange(surfaceCandidates,planes,player,chunks)??
         surfaceGroundTurnExchange(world,surfaceGroundCandidates,planes,player,chunks,wanted);
       if(swap){
@@ -6553,8 +6566,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
             data.vertices.byteLength+transparentStreamBytes(water)+(data.indices?.byteLength??0)}):[];
         const finalResidents=retiring.length?new Map(chunks):chunks;
         for(const key of retiring)finalResidents.delete(key);
-        const admission=admitUpperGpuBatch(finalResidents,[{key:k,section,...data,water}],effectiveUpperOwnerCapacity(),{sourceAuthored:key=>upperOccupancy(world,key,{natural:false})});
+        const admission=admitUpperGpuBatch(finalResidents,[{key:k,section,...data,water}],effectiveUpperOwnerCapacity(),{sourceAuthored:key=>upperOccupancy(world,key,{natural:false}),previewGrant:wholePreview});
+        if(wholePreview){const estimate=section>0?validateUpperSectionGeometry(data.vertices,water,data.indices,data.packedOpaque,data.roofInstances,data.indexedRoofSelectors,data.styledOpaque,undefined,k,data.brickRoof):previewCpuBytes([data,water]);previewResidentBudget(wholePreview,previewRows(),{stagedBytes:estimate});}
         const buffers=uploadPack2Chunk(data,water,section,k);
+        if(wholePreview){try{previewResidentBudget(wholePreview,previewRows(),{stagedBytes:terrainGpuChunkBytes(buffers)});}catch(e){deleteChunkBuffers(buffers);throw e;}}
         if(gl.isContextLost())throw Error('Context lost before chunk publication');
         if(bufferedSky){
           nearbyIslandTerrain.remove(k);
@@ -6574,6 +6589,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         chunks.set(k,{x,z,section,...buffers,reviewedUpper:section>0 && terrainGpuChunkBytes(buffers)>UPPER_SECTION_BYTES});
         deleteChunkBuffers(old);
       }catch(error){
+        if(wholePreview){stopWholePreview(error.message);return;}
         const state=gpuRetry.fail(k,performance.now(),error.message,error.renderBudget?.phase==='aggregate-admission'?{...error.renderBudget,incomingKey:k,wanted:[...wanted],body:[...bodyKeys],authoredUpper:[...wanted].filter(key=>key.startsWith('sky:')&&upperOccupancy(world,key,{natural:false})),residents:error.renderBudget.residents.map(row=>({...row,authored:upperOccupancy(world,row.key,{natural:false}),wanted:wanted.has(row.key),body:bodyKeys.has(row.key)}))}:error.renderBudget);
         if(state.attempt===1)message('Chunk GPU upload deferred safely; retry scheduled');
       }finally{
@@ -9317,6 +9333,18 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   if(['localhost','127.0.0.1'].includes(location.hostname)){
     // Local-only regression interface; absent from the public Pages runtime.
     window.__mythwroughtTest=Object.freeze({
+      async beginWholeSourcePreview(request){
+        if(wholePreview||!currentPrestigeQualification().active||!alphaPreview||!loopback||graphicsLost||g2Active())throw Error('Private preview scope required');
+        const heldWorld=world,qualification=currentPrestigeQualification(),{catalog}=await readOrdinaryProduction();
+        const manifestResponse=await fetch('./nonblock-stage-assets.json',{cache:'no-store'});if(!manifestResponse.ok)throw Error('Preview manifest unavailable');
+        const manifestBytes=await manifestResponse.arrayBuffer(),manifestSha256=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',manifestBytes)),x=>x.toString(16).padStart(2,'0')).join('');if(manifestSha256!==request.manifestSha256)throw Error('Preview manifest mismatch');
+        if(world!==heldWorld)throw Error('Preview source changed');
+        const grant=await openWholeSourcePreview({request:{...request,classification:settlementClassForSite(qualification.site)},world:heldWorld,catalog,qualification,readQualification:currentPrestigeQualification,readHealth:()=>mobSession?.status()?.health,readFaults:()=>[...gpuRetry.faults.keys(),...(graphicsLost?['graphics-lost']:[])]});
+        if(world!==heldWorld){revokeWholeSourcePreview(grant);throw Error('Preview world changed');}
+        wholePreview=grant;wholePreviewFailure=null;wholePreviewStock=new Set(wanted);lastStreamingCenter='';return previewSourceStatus(grant);
+      },
+      wholeSourcePreviewStatus(){if(!wholePreview)return {active:false,failure:wholePreviewFailure};try{return {active:true,...previewSourceStatus(wholePreview,player,world),...(previewSourceStatus(wholePreview).allowed.length?previewResidentBudget(wholePreview,previewRows()):{measured:false,budgetVerified:false,pendingSelection:true})};}catch(e){stopWholePreview(e.message);return {active:false,failure:wholePreviewFailure};}},
+      endWholeSourcePreview(){stopWholePreview();},
       startCivVisualWitness(){civVisualWitnessEnabled=true;civVisualWitnessFrame=null;},
       civVisualWitnessFrame(){return civVisualWitnessFrame&&{...civVisualWitnessFrame,graphics:{lost:graphicsLost,shaderReady:Boolean(program&&skyProgram),faults:[...gpuRetry.faults.keys()]}};},
       stopCivVisualWitness(){civVisualWitnessEnabled=false;civVisualWitnessFrame=null;},
