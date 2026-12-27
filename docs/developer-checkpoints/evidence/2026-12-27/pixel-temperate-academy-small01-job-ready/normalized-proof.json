@@ -1,0 +1,155 @@
+{
+  "schema": "pixel.reviewed-worker-free-research-candidate.v1",
+  "canonicalId": "r4:arcane-academy:temperate:small:01",
+  "sourceVersion": "625e5a8beb0b9991e53330a5ec06c85788532bbce04756d0d1145c2beff6aee5",
+  "contractSha256": "f3353dc01f292d2a08a85e665457f8d7b168befbb1becd1b0d730e03ba8e489a",
+  "site": "civ:surface-v1:9502:0:0",
+  "owner": {
+    "review": {
+      "queueRevision": 1167,
+      "snapshotSha256": "b6c7708dbb50586dcbfde76c27077eddd4be31518a66be6a9a643d75c404a3c3",
+      "archiveSha256": "2edb6b836c107235c11e23a2c02ffc24108d8ba29fbd91571dcbaa8fa2bb5307",
+      "geometrySha256": "7b506c64733ee9429b21993f8f2450c9df4d3fc00f641e1c243b14b44b433fbf",
+      "state": "pending-root-reservation",
+      "advanced": false,
+      "conflicts": [],
+      "unresolved": [],
+      "existing": [],
+      "hints": [],
+      "grantsPlacementAuthority": false
+    },
+    "geometry": {
+      "owner": "r4:arcane-academy:temperate:small:01",
+      "version": "625e5a8beb0b9991e53330a5ec06c85788532bbce04756d0d1145c2beff6aee5",
+      "seed": 9502,
+      "site": "civ:surface-v1:9502:0:0",
+      "origin": [
+        459,
+        7,
+        449
+      ],
+      "turns": 0,
+      "dimensions": [
+        48,
+        17,
+        49
+      ],
+      "road": [
+        [
+          481,
+          6,
+          445
+        ],
+        [
+          480,
+          6,
+          445
+        ],
+        [
+          479,
+          6,
+          445
+        ],
+        [
+          482,
+          7,
+          445
+        ],
+        [
+          478,
+          7,
+          445
+        ]
+      ],
+      "placementSha256": "3afd79c3e0d6eb3f67689f0b9902f7b32fec4cbbf2e16d5e02c736f2792ae33e",
+      "pavingSha256": "27e158324dab29350139a610a8df0a5a762347a69adef69661faf91e3ce7b06e"
+    },
+    "priorNativeOwner": {
+      "queueRevision": 1166,
+      "snapshotSha256": "1cd9ad28c97e542a5a5a630f54b187f8542d78d7d6cc7029a12f4bd2abe5ef07",
+      "archiveSha256": "8af67bf64e14bf1f7d53eb685e8689f16d8be606fd11172d9e741863babc3dad",
+      "geometrySha256": "7b506c64733ee9429b21993f8f2450c9df4d3fc00f641e1c243b14b44b433fbf",
+      "state": "pending-root-reservation",
+      "advanced": false,
+      "conflicts": [],
+      "unresolved": [],
+      "existing": [],
+      "hints": [],
+      "grantsPlacementAuthority": false
+    }
+  },
+  "role": {
+    "kind": "passive-public-access",
+    "worker": false,
+    "priceCoins": null,
+    "rooms": [
+      "lecture-hall",
+      "study-chamber",
+      "rune-garden-practice",
+      "circle-geometry-studio",
+      "young-scholars-refectory",
+      "apprentice-astronomy-room"
+    ],
+    "fixtures": [
+      {
+        "at": [
+          25,
+          2,
+          21
+        ],
+        "role": "fixture",
+        "asset": "pack4:058",
+        "facing": "north",
+        "feature": "unapproved-bench"
+      },
+      {
+        "at": [
+          21,
+          2,
+          34
+        ],
+        "role": "fixture",
+        "asset": "pack4:059",
+        "facing": "north",
+        "feature": "unapproved-scribe-table"
+      }
+    ],
+    "gate": [
+      482,
+      9,
+      450
+    ]
+  },
+  "proof": {
+    "verified": true,
+    "admitted": false,
+    "workerFree": true,
+    "elapsedMs": 41448,
+    "sourceCells": 6534,
+    "roof": 2155,
+    "actualWarmColdExact": true,
+    "owners": 14,
+    "exteriorReviewPending": true,
+    "compositionHold": "Actual whole-shell all8 corners passed; awaiting root direct visual acceptance",
+    "roleReplayRequired": false
+  },
+  "artifacts": {
+    "temperate-academy1-actual-1167/report.json": "70b15e383f7a35a89cdd0dc55318a90f8a0fc41c69699a3c7a5e5d82696da67f",
+    "temperate-academy1-actual-1167/cold-audit.json": "0edf706cfa537494cdd00472275bdaeb94436cda670ba697f2acd2a7c7315f37",
+    "temperate-academy1-actual-1167/exterior.png": "cb736f846d437b598acac86927d21a3afa54f912eff1bb9662a193ed906e236c",
+    "temperate-academy1-actual-1167/exterior-2.png": "2efc1882b294fe751bf0caf23c39446342716dbcb4d373891a403bfcd369b1d5",
+    "temperate-academy1-actual-1167/interior.png": "66a4f31bcc429544f73f223e2647c306f1cbc08efa7284b8bf1267d640193f5c",
+    "temperate-academy1-actual-1167/settings-save.png": "384bfc3270530717d88516f4bede03c5e55fd49652d85573526f923e3080a321",
+    "temperate-academy1-actual-1167/cold-hall.png": "88affac03532f50290271e6e3b9ebabe80f3af7a23b3e0d6a6efc477c32998df",
+    "../pixel-research-pair-1166/temperate-academy1-input/source.json": "625e5a8beb0b9991e53330a5ec06c85788532bbce04756d0d1145c2beff6aee5",
+    "../pixel-research-pair-1166/temperate-academy1-input/pair.json": "499009486d0337cd2df49b0b3e0bcfee6ec21ac69b4143866a7a16929a12dae0",
+    "../pixel-research-pair-1166/temperate-academy1-input/native.json": "e5da7fb80f11fe0f1701971d2e7256b905a0681ce838a220465becd5ea9027e0",
+    "../pixel-research-pair-1166/temperate-academy1-input/intake.json": "b554e5f546727f89143d92e6cf6627838b956090392e0833d3cbe207f37d3a70",
+    "../pixel-research-pair-1166/temperate-academy1-input/subject.json": "c5f5308d77499659bccbda6c01ed713e915e391d9e7a0a73ce79dda867aa3d85",
+    "../pixel-research-pair-1166/temperate-academy1-input/paved-walk.json": "9d2ff7548b034c4110187fb57f4ef6ff8a1de5e2884dbbd9ca96d28ea02be907",
+    "../pixel-research-pair-1166/temperate-academy1-input/camera-plan.json": "33a4c7c506d34ed56115a6d32dd5088cda7f6a332bf6083f0faf7d7409a7b9ab",
+    "nonblock-stage-assets.json": "b6b71852a0e16c1378f1723849e7df347d2ead0c2ac0fb63077efafed74cc10e",
+    "tests/civ-pixel-fresh-academy-browser-strict-shell-1166.mjs": "e6f19d4e4c1f28ad3962bd15e2b740c06c42159372ee839a99d89d57475a7aa2",
+    "academy-pair-dispatch-1166.json": "f97edf98219cf3056a6322d52e635fe72f9a9a8473cb460de5e81ec73f21a973"
+  }
+}

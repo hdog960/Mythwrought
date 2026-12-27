@@ -1,0 +1,204 @@
+{
+  "id": "r4:arcane-academy:temperate:small:01",
+  "version": "625e5a8beb0b9991e53330a5ec06c85788532bbce04756d0d1145c2beff6aee5",
+  "site": "civ:surface-v1:9502:0:0",
+  "contractSha256": "f3353dc01f292d2a08a85e665457f8d7b168befbb1becd1b0d730e03ba8e489a",
+  "fresh": true,
+  "owner": {
+    "scope": {
+      "site": "civ:surface-v1:9502:0:0",
+      "seed": 9502,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "plot": {
+      "canonicalId": "r4:arcane-academy:temperate:small:01",
+      "sourceVersion": "625e5a8beb0b9991e53330a5ec06c85788532bbce04756d0d1145c2beff6aee5",
+      "origin": [
+        459,
+        7,
+        449
+      ],
+      "turns": 0
+    },
+    "pairSha256": "499009486d0337cd2df49b0b3e0bcfee6ec21ac69b4143866a7a16929a12dae0",
+    "nativeSha256": "e5da7fb80f11fe0f1701971d2e7256b905a0681ce838a220465becd5ea9027e0",
+    "contractSha256": "f3353dc01f292d2a08a85e665457f8d7b168befbb1becd1b0d730e03ba8e489a",
+    "owner": {
+      "queueRevision": 1167,
+      "snapshotSha256": "b6c7708dbb50586dcbfde76c27077eddd4be31518a66be6a9a643d75c404a3c3",
+      "archiveSha256": "2edb6b836c107235c11e23a2c02ffc24108d8ba29fbd91571dcbaa8fa2bb5307",
+      "geometrySha256": "7b506c64733ee9429b21993f8f2450c9df4d3fc00f641e1c243b14b44b433fbf",
+      "state": "pending-root-reservation",
+      "advanced": false,
+      "conflicts": [],
+      "unresolved": [],
+      "existing": [],
+      "hints": [],
+      "grantsPlacementAuthority": false
+    },
+    "geometry": {
+      "owner": "r4:arcane-academy:temperate:small:01",
+      "version": "625e5a8beb0b9991e53330a5ec06c85788532bbce04756d0d1145c2beff6aee5",
+      "seed": 9502,
+      "site": "civ:surface-v1:9502:0:0",
+      "origin": [
+        459,
+        7,
+        449
+      ],
+      "turns": 0,
+      "dimensions": [
+        48,
+        17,
+        49
+      ],
+      "road": [
+        [
+          481,
+          6,
+          445
+        ],
+        [
+          480,
+          6,
+          445
+        ],
+        [
+          479,
+          6,
+          445
+        ],
+        [
+          482,
+          7,
+          445
+        ],
+        [
+          478,
+          7,
+          445
+        ]
+      ],
+      "placementSha256": "3afd79c3e0d6eb3f67689f0b9902f7b32fec4cbbf2e16d5e02c736f2792ae33e",
+      "pavingSha256": "27e158324dab29350139a610a8df0a5a762347a69adef69661faf91e3ce7b06e"
+    },
+    "rooms": [
+      {
+        "kind": "lecture-hall",
+        "entranceToRoom": 27,
+        "forward": 27,
+        "reverse": 27
+      },
+      {
+        "kind": "study-chamber",
+        "entranceToRoom": 36,
+        "forward": 36,
+        "reverse": 36
+      },
+      {
+        "kind": "rune-garden-practice",
+        "entranceToRoom": 53,
+        "forward": 53,
+        "reverse": 53
+      },
+      {
+        "kind": "circle-geometry-studio",
+        "entranceToRoom": 57,
+        "forward": 57,
+        "reverse": 57
+      },
+      {
+        "kind": "young-scholars-refectory",
+        "entranceToRoom": 8,
+        "forward": 8,
+        "reverse": 8
+      },
+      {
+        "kind": "apprentice-astronomy-room",
+        "entranceToRoom": 34,
+        "forward": 34,
+        "reverse": 34
+      }
+    ],
+    "approach": {
+      "entrance": {
+        "index": 0,
+        "at": [
+          482,
+          9,
+          450
+        ],
+        "facing": "north"
+      },
+      "offset": 0.1,
+      "roadStart": {
+        "x": 482,
+        "feet": 7,
+        "z": 445
+      },
+      "approachRoadEnd": {
+        "x": 482,
+        "feet": 7,
+        "z": 445
+      },
+      "course": [
+        {
+          "x": 482,
+          "feet": 7,
+          "z": 445
+        },
+        {
+          "x": 482.1,
+          "feet": 7,
+          "z": 445
+        },
+        {
+          "x": 482.1,
+          "feet": 7,
+          "z": 446
+        },
+        {
+          "x": 482.1,
+          "feet": 7,
+          "z": 447
+        },
+        {
+          "x": 482.1,
+          "feet": 7,
+          "z": 448
+        },
+        {
+          "x": 482.1,
+          "feet": 8,
+          "z": 449
+        },
+        {
+          "x": 482.1,
+          "feet": 9,
+          "z": 450
+        },
+        {
+          "x": 482,
+          "feet": 9,
+          "z": 451
+        }
+      ],
+      "forward": {
+        "ok": true,
+        "frames": 88,
+        "reached": 8,
+        "reason": null
+      },
+      "reverse": {
+        "ok": true,
+        "frames": 129,
+        "reached": 8,
+        "reason": null
+      }
+    },
+    "passivePolicy": "original two inactive features; public hinged access only, no worker trade or service authority",
+    "candidateOnly": true,
+    "installed": false
+  },
+  "policy": "exact inactive fixtures; no NPC service"
+}
