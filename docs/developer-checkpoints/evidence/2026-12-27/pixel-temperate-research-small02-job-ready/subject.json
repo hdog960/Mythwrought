@@ -1,0 +1,284 @@
+{
+  "id": "r4:magical-research-institute:temperate:small:02",
+  "version": "27cee18270241d9b66542f6d220bc6d5ae5045b5b32f93df0f4c5e1102bbe126",
+  "site": "civ:surface-v1:9337112:1:-2",
+  "contractSha256": "81684839ff6d387bd167564e80fd137c5b7cc5599795c1572c463ec6709c8b3d",
+  "fresh": true,
+  "owner": {
+    "scope": {
+      "site": "civ:surface-v1:9337112:1:-2",
+      "seed": 9337112,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "plot": {
+      "canonicalId": "r4:magical-research-institute:temperate:small:02",
+      "sourceVersion": "27cee18270241d9b66542f6d220bc6d5ae5045b5b32f93df0f4c5e1102bbe126",
+      "origin": [
+        1043,
+        8,
+        -1194
+      ],
+      "turns": 0
+    },
+    "pairSha256": "bee4a0828fbc55e891f4099a152f6a487e42096abfd8d78274816f2cfb04eb94",
+    "nativeSha256": "0a78f3bb89e4057e088d38e45cefe3351e65796a6407e83dbbddbbec736f1f9e",
+    "contractSha256": "81684839ff6d387bd167564e80fd137c5b7cc5599795c1572c463ec6709c8b3d",
+    "owner": {
+      "queueRevision": 1164,
+      "snapshotSha256": "4f814d00362d35cd68d3085a5b128ce771065b8e4481608f71f04c2a6651288c",
+      "archiveSha256": "752ad0be66c4f6680a50462c539f36f17841281eb9cd2604902804cd665dc37f",
+      "geometrySha256": "19e43a4226977f27006c32702d5b72f6be513e26a3758de9a792879cfa0b7691",
+      "state": "pending-root-reservation",
+      "advanced": false,
+      "conflicts": [],
+      "unresolved": [],
+      "existing": [],
+      "hints": [],
+      "grantsPlacementAuthority": false
+    },
+    "geometry": {
+      "owner": "r4:magical-research-institute:temperate:small:02",
+      "version": "27cee18270241d9b66542f6d220bc6d5ae5045b5b32f93df0f4c5e1102bbe126",
+      "seed": 9337112,
+      "site": "civ:surface-v1:9337112:1:-2",
+      "origin": [
+        1043,
+        8,
+        -1194
+      ],
+      "turns": 0,
+      "dimensions": [
+        55,
+        19,
+        42
+      ],
+      "road": [
+        [
+          1070,
+          7,
+          -1199
+        ],
+        [
+          1070,
+          7,
+          -1200
+        ],
+        [
+          1070,
+          7,
+          -1201
+        ],
+        [
+          1070,
+          7,
+          -1202
+        ],
+        [
+          1069,
+          7,
+          -1202
+        ],
+        [
+          1068,
+          8,
+          -1202
+        ],
+        [
+          1067,
+          8,
+          -1202
+        ],
+        [
+          1066,
+          8,
+          -1202
+        ],
+        [
+          1065,
+          8,
+          -1202
+        ],
+        [
+          1064,
+          8,
+          -1202
+        ],
+        [
+          1064,
+          8,
+          -1201
+        ],
+        [
+          1064,
+          8,
+          -1200
+        ],
+        [
+          1064,
+          8,
+          -1199
+        ],
+        [
+          1064,
+          8,
+          -1198
+        ],
+        [
+          1064,
+          8,
+          -1197
+        ],
+        [
+          1065,
+          8,
+          -1197
+        ],
+        [
+          1065,
+          8,
+          -1196
+        ],
+        [
+          1066,
+          8,
+          -1196
+        ],
+        [
+          1067,
+          8,
+          -1196
+        ],
+        [
+          1070,
+          8,
+          -1198
+        ],
+        [
+          1068,
+          9,
+          -1196
+        ]
+      ],
+      "placementSha256": "b1fd65fc3e6e12a9d919e93a3894e1aea09e8cc1b40b84a98d134d05333e7fc9",
+      "pavingSha256": "4639e35a253f233755c9cd84853ec126bd7514d9c61a7fbb0ac0d4d9b7e30bdc"
+    },
+    "rooms": [
+      {
+        "kind": "research-hall",
+        "entranceToRoom": 29,
+        "forward": 29,
+        "reverse": 29
+      },
+      {
+        "kind": "secure-repository",
+        "entranceToRoom": 46,
+        "forward": 46,
+        "reverse": 46
+      },
+      {
+        "kind": "survey-desk",
+        "entranceToRoom": 5,
+        "forward": 5,
+        "reverse": 5
+      },
+      {
+        "kind": "resonant-materials",
+        "entranceToRoom": 22,
+        "forward": 22,
+        "reverse": 22
+      },
+      {
+        "kind": "specimen-lab",
+        "entranceToRoom": 31,
+        "forward": 31,
+        "reverse": 31
+      },
+      {
+        "kind": "acoustic-gallery",
+        "entranceToRoom": 51,
+        "forward": 51,
+        "reverse": 51
+      }
+    ],
+    "approach": {
+      "entrance": {
+        "index": 0,
+        "at": [
+          1070,
+          10,
+          -1193
+        ],
+        "facing": "north"
+      },
+      "offset": 0.1,
+      "roadStart": {
+        "x": 1070,
+        "feet": 8,
+        "z": -1198
+      },
+      "approachRoadEnd": {
+        "x": 1070,
+        "feet": 8,
+        "z": -1198
+      },
+      "course": [
+        {
+          "x": 1070,
+          "feet": 8,
+          "z": -1198
+        },
+        {
+          "x": 1070.1,
+          "feet": 8,
+          "z": -1198
+        },
+        {
+          "x": 1070.1,
+          "feet": 8,
+          "z": -1197
+        },
+        {
+          "x": 1070.1,
+          "feet": 8,
+          "z": -1196
+        },
+        {
+          "x": 1070.1,
+          "feet": 8,
+          "z": -1195
+        },
+        {
+          "x": 1070.1,
+          "feet": 9,
+          "z": -1194
+        },
+        {
+          "x": 1070.1,
+          "feet": 10,
+          "z": -1193
+        },
+        {
+          "x": 1070,
+          "feet": 10,
+          "z": -1192
+        }
+      ],
+      "forward": {
+        "ok": true,
+        "frames": 88,
+        "reached": 8,
+        "reason": null
+      },
+      "reverse": {
+        "ok": true,
+        "frames": 129,
+        "reached": 8,
+        "reason": null
+      }
+    },
+    "passivePolicy": "original two inactive features; public hinged access only, no worker trade or service authority",
+    "candidateOnly": true,
+    "installed": false
+  },
+  "policy": "exact inactive fixtures; no NPC service"
+}

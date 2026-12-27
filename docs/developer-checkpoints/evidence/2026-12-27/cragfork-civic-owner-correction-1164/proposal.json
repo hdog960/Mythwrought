@@ -1,0 +1,257 @@
+{
+  "canonical": "1ece60f7332fba78d2c35dafaf112c38886ca786",
+  "queueRevision": 1164,
+  "queueSha256": "6ed1ba930d5910ef59a906e7720012e631009635408d7300a92aacccf3311c98",
+  "snapshotSha256": "4f814d00362d35cd68d3085a5b128ce771065b8e4481608f71f04c2a6651288c",
+  "archiveSha256": "752ad0be66c4f6680a50462c539f36f17841281eb9cd2604902804cd665dc37f",
+  "candidate": "r1:lighthouse:mountain:medium:001",
+  "priorIndex": {
+    "queueRevision": 1164,
+    "snapshotSha256": "4f814d00362d35cd68d3085a5b128ce771065b8e4481608f71f04c2a6651288c",
+    "archiveSha256": "752ad0be66c4f6680a50462c539f36f17841281eb9cd2604902804cd665dc37f",
+    "geometrySha256": "16dc779aa5f933a1dc2684185ac3030a2b0ad38a851b3d44f4e221209ea93ed5",
+    "state": "pending-root-reservation",
+    "advanced": false,
+    "conflicts": [],
+    "unresolved": [],
+    "existing": [],
+    "hints": [
+      "r4:civic-hall:mountain:medium:01",
+      "r4:civic-hall:mountain:medium:04"
+    ],
+    "grantsPlacementAuthority": false
+  },
+  "simulatedIndex": {
+    "queueRevision": 1164,
+    "snapshotSha256": "a19848c5b6ee7238342f4274996c648d9a796cd0b7adc8115ccc8d34f1d93dc3",
+    "archiveSha256": "5807c06e704db81cdbb4842b6b1baaf99b8f6584a1cb645fd565ed5fd1e604fa",
+    "geometrySha256": "16dc779aa5f933a1dc2684185ac3030a2b0ad38a851b3d44f4e221209ea93ed5",
+    "state": "pending-root-reservation",
+    "advanced": false,
+    "conflicts": [],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  },
+  "authority": false,
+  "mutations": [
+    {
+      "kind": "replace existing exact siteProspects entry, leave other prospects and official admission untouched",
+      "rowId": "r4:civic-hall:mountain:medium:01",
+      "from": {
+        "seed": 167826651,
+        "region": [
+          8,
+          18
+        ],
+        "state": "native and actual installed clerk, Journal, Save and cold verified",
+        "nativePairSha256": "6d4857794f649fbff1fcd3c61893c323a79832db3ec574488ef6057503a3eacc"
+      },
+      "to": {
+        "seed": 167826651,
+        "region": [
+          8,
+          18
+        ],
+        "state": "native and actual installed clerk, Journal, Save and cold verified",
+        "nativePairSha256": "6d4857794f649fbff1fcd3c61893c323a79832db3ec574488ef6057503a3eacc",
+        "origin": [
+          6626,
+          18,
+          14106
+        ],
+        "turns": 0,
+        "dimensions": [
+          27,
+          18,
+          27
+        ],
+        "road": [
+          [
+            6639,
+            16,
+            14100
+          ],
+          [
+            6639,
+            16,
+            14099
+          ],
+          [
+            6639,
+            16,
+            14098
+          ],
+          [
+            6639,
+            16,
+            14097
+          ],
+          [
+            6639,
+            16,
+            14096
+          ]
+        ],
+        "placementSha256": "d757fcbe62dae03d8a94f5e04c4787406b5ac935ca1ec3d7a3a09d39d36ea5dd",
+        "pavingSha256": "0b27e2d18c295d920df9b0bf1c3fc1edd5c36147d1f51d5d427a316871214b82",
+        "officialSiteReview": "docs/developer-checkpoints/evidence/2026-12-24/mountain-medium-civic01-catalog-370/review.json",
+        "officialNativePairPath": "docs/developer-checkpoints/evidence/2026-12-24/mountain-medium-civic01-catalog-370/artifacts/6d4857794f649fbff1fcd3c61893c323a79832db3ec574488ef6057503a3eacc",
+        "officialNativePairSha256": "6d4857794f649fbff1fcd3c61893c323a79832db3ec574488ef6057503a3eacc"
+      }
+    },
+    {
+      "kind": "move exact rejected prospect to historical-only store not indexed as geometry, preserve exact prior record",
+      "rowId": "r4:civic-hall:mountain:medium:04",
+      "from": {
+        "seed": 167826651,
+        "region": [
+          8,
+          18
+        ],
+        "center": [
+          6680,
+          14200
+        ],
+        "state": "native rejected actual high-relief terrain and bearing"
+      },
+      "verifiedActualAlternativeSites": [
+        "civ:surface-v1:1775983142:0:3",
+        "civ:surface-v1:2131249359:2:1"
+      ],
+      "reviewPath": "docs/developer-checkpoints/evidence/2026-12-24/mountain-medium-civic04-catalog-385/review.json",
+      "reviewSha256": "9ad37b410428fadc9e147cb5673a7d362c2fb09ec48d77af8fac9b4c2765a1b9"
+    },
+    {
+      "kind": "move exact already-released activeReservations row to historical-only store; no active reservation remaining",
+      "from": {
+        "candidate": "r4:civic-hall:mountain:medium:04",
+        "seed": 167826651,
+        "region": [
+          8,
+          18
+        ],
+        "stage": "released after other distinct site admitted"
+      }
+    }
+  ],
+  "ownerSnapshotSyntheticOnly": {
+    "priorClaim1": {
+      "owner": "r4:civic-hall:mountain:medium:01",
+      "version": "05b5ee50c4aaa13c37b6014e5dc3892db95bd29ca67e2530be822e90b9fa2c51",
+      "seed": 167826651,
+      "region": [
+        8,
+        18
+      ],
+      "origin": null,
+      "turns": null,
+      "dimensions": [
+        27,
+        18,
+        27
+      ],
+      "stage": "admitted",
+      "siteState": "native and actual installed clerk, Journal, Save and cold verified",
+      "source": "docs/developer-checkpoints/evidence/2026-12-24/duet-mountain-medium-civic01-job-ready/job-ready-receipt.json"
+    },
+    "priorClaim4": {
+      "owner": "r4:civic-hall:mountain:medium:04",
+      "version": "96c87ff5eee9ae70d2a976b27b7a02194312e4dd493fc696f7ec00f0d643fc57",
+      "seed": 167826651,
+      "region": [
+        8,
+        18
+      ],
+      "origin": null,
+      "turns": null,
+      "dimensions": [
+        62,
+        12,
+        57
+      ],
+      "stage": "admitted",
+      "siteState": "native rejected actual high-relief terrain and bearing",
+      "source": "docs/developer-checkpoints/evidence/2026-12-24/pixel-mountain-medium-civic04-job-ready/job-ready-receipt.json"
+    },
+    "priorReservation": {
+      "owner": "r4:civic-hall:mountain:medium:04",
+      "seed": 167826651,
+      "region": [
+        8,
+        18
+      ],
+      "stage": "released after other distinct site admitted",
+      "version": null,
+      "origin": null,
+      "turns": null,
+      "dimensions": [
+        62,
+        12,
+        57
+      ],
+      "road": []
+    },
+    "replacement": {
+      "owner": "r4:civic-hall:mountain:medium:01",
+      "version": "05b5ee50c4aaa13c37b6014e5dc3892db95bd29ca67e2530be822e90b9fa2c51",
+      "seed": 167826651,
+      "region": [
+        8,
+        18
+      ],
+      "origin": [
+        6626,
+        18,
+        14106
+      ],
+      "turns": 0,
+      "dimensions": [
+        27,
+        18,
+        27
+      ],
+      "stage": "admitted",
+      "siteState": "accepted exact installed clerk and official catalog site; native pair verified",
+      "source": "docs/developer-checkpoints/evidence/2026-12-24/duet-mountain-medium-civic01-job-ready/job-ready-receipt.json",
+      "road": [
+        [
+          6639,
+          16,
+          14100
+        ],
+        [
+          6639,
+          16,
+          14099
+        ],
+        [
+          6639,
+          16,
+          14098
+        ],
+        [
+          6639,
+          16,
+          14097
+        ],
+        [
+          6639,
+          16,
+          14096
+        ]
+      ],
+      "placementSha256": "d757fcbe62dae03d8a94f5e04c4787406b5ac935ca1ec3d7a3a09d39d36ea5dd",
+      "pavingSha256": "0b27e2d18c295d920df9b0bf1c3fc1edd5c36147d1f51d5d427a316871214b82"
+    }
+  },
+  "proof": {
+    "review": "docs/developer-checkpoints/evidence/2026-12-24/mountain-medium-civic01-catalog-370/review.json",
+    "reviewSha256": "697a8550c6a7bd1fd9398afd657a79b1942ecd00727475d7b675e9846fa4b931",
+    "nativeReport": "docs/developer-checkpoints/evidence/2026-12-24/mountain-medium-civic01-catalog-370/artifacts/8bdd28c4e88eedbd01749b3e0f39f345aa903a0831a34d848c66a2400e129161",
+    "nativeReportSha256": "8bdd28c4e88eedbd01749b3e0f39f345aa903a0831a34d848c66a2400e129161",
+    "pair": "docs/developer-checkpoints/evidence/2026-12-24/mountain-medium-civic01-catalog-370/artifacts/6d4857794f649fbff1fcd3c61893c323a79832db3ec574488ef6057503a3eacc",
+    "pairSha256": "6d4857794f649fbff1fcd3c61893c323a79832db3ec574488ef6057503a3eacc"
+  }
+}
