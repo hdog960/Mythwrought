@@ -1,0 +1,32 @@
+diff --git a/src/civilization/prestige-whole-source-preview.mjs b/src/civilization/prestige-whole-source-preview.mjs
+index 456be47..7f8af1b 100644
+--- a/src/civilization/prestige-whole-source-preview.mjs
++++ b/src/civilization/prestige-whole-source-preview.mjs
+@@ -3,6 +3,8 @@
+  * stock source plus actual physical inventory are mandatory. */
+ import {physicalRegionAt,physicalBodyRegions,runtimeMeshKey} from '../world-height.mjs';
+ import {createMobSourceRevision} from '../mobs/source-edit-epoch.mjs';
++import {resolveHearthCell} from './hearth-materializer.mjs';
++import {resolveAuthoredPack3Asset} from '../builder-assets/pack3.mjs';
+ import {bankSource,prepareBankDoors,readBankFixtures,bankFixtureVariant} from './bank-source.mjs';
+ import {bankStructuralChoices} from './bank-lantern-support.mjs';
+ import {orientedTradeShape,tradeNativeMaterialOverrides} from './trade-materializer.mjs';
+@@ -14,7 +16,17 @@ const exact=(a,b,why)=>{if(!same(a,b))denied(why);};
+ const keyFor=c=>runtimeMeshKey(c.cx,c.cz,c.section);
+ const validHealth=h=>Number.isFinite(h)&&h===100;
+ function active(q,scope){return q?.active===true&&q.naturalBirthAllowed===false&&q.site===scope.site&&q.seed===scope.seed&&q.generator===scope.generator&&digest.test(q.placementSha256)&&digest.test(q.pavedStageSha256);}
+-function physicalCell(world,c,at){
++export function physicalCell(world,c,at){
++ // Stock stable support columns and full roof tile use certified rotation-free authored identity.
++ // Do not generalize 'none' to any other asset or accept a numeric block without its saved owner.
++ if(c.asset==='pack2:013'&&c.orientation==='none'){
++  const shape=resolveHearthCell(c),state=world.getPack2State?.(...at);
++  return shape.sourcePack===2&&shape.numericId===59&&world.get(...at)===shape.numericId&&state?.id===shape.numericId&&state.rotation===0;
++ }
++ if(c.asset==='pack3:025'&&c.orientation==='none'){
++  const shape=resolveAuthoredPack3Asset(c.asset,'north'),state=world.pack3Runtime?.get(at);
++  return shape.blockId===111&&shape.yaw===0&&state?.asset===c.asset&&state.id===shape.blockId&&state.yaw===shape.yaw;
++ }
+  if(c.asset==='live:stone'||c.asset==='live:wood')return world.get(...at)===(c.asset==='live:stone'?3:4);
+  const orientation=['north','east','south','west'].indexOf(c.orientation);
+  if(orientation<0)return false;

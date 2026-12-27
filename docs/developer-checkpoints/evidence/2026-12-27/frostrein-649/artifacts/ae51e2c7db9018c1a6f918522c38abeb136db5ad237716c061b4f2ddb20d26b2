@@ -1,0 +1,130 @@
+{
+  "schema": "mythwrought.frostrein-closed-visual-check.v1",
+  "site": "B",
+  "scope": {
+    "site": "civ:surface-v1:1518278573:12:8",
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:stable:snow:large:001",
+    "sourceVersion": "2421f87dd25ab7aec72eb7c7068bd14bc15da16200b15f3a55a499225894065f",
+    "origin": [
+      9525,
+      8,
+      6472
+    ],
+    "turns": 0
+  },
+  "manifestPin": "b04f35f9e0123b5ffa699d09c20591c93de03ef7850e5173fd274d737dd1b17f",
+  "pairSha256": "ef4252a96f0832c916db7aaeb61c755cc180ba528604ecfa5bcc9efe9951a456",
+  "sourceVersion": "2421f87dd25ab7aec72eb7c7068bd14bc15da16200b15f3a55a499225894065f",
+  "nativeReportSha256": "6a08d273de0b38337c68db047040eb9088e2502222d253fa71005350069e8ee8",
+  "expected": [
+    "0ae9c42d92fec894764102ed3cef57adc32d81924916df38458aca5dbecbf804",
+    "6a604295c852e3c2810c8c53397c954fed1eacc4eae9b6eeda94c0ea1323a38f"
+  ],
+  "planDigest": "8b34a6e12a53e7b633f8759595dd797e4a781f72911969be72a6f0cff34002b3",
+  "archiveCameraSha256": "708ce0402617b167d8b456fb7ca80f51a777e429d6abf5457d463392f1e8ad40",
+  "images": [
+    {
+      "image": "whole-0.png",
+      "sha256": "9821f64e43c040f083a079286c6ab16010c38bb94db7a347405fb72670502759",
+      "seat": [
+        9580,
+        9,
+        6464
+      ],
+      "frames": [
+        110,
+        111,
+        112,
+        113
+      ],
+      "owners": [
+        "595,405",
+        "595,406",
+        "596,405",
+        "596,406",
+        "596,407",
+        "596,408",
+        "597,405",
+        "597,406",
+        "597,407",
+        "598,404",
+        "598,405",
+        "598,406",
+        "598,407",
+        "598,408",
+        "599,405",
+        "599,406"
+      ],
+      "after": 122,
+      "projectedCorners": 72232,
+      "peakMeasuredBytes": 34427916,
+      "limit": 67108864,
+      "restored": true
+    },
+    {
+      "image": "whole-1.png",
+      "sha256": "912cabe4e4ee63044921dea820935742907a6e8850ffb3c4a8a365455181e8f6",
+      "seat": [
+        9582,
+        9,
+        6547
+      ],
+      "frames": [
+        230,
+        231,
+        232,
+        233
+      ],
+      "owners": [
+        "595,405",
+        "595,406",
+        "596,405",
+        "596,406",
+        "596,407",
+        "596,408",
+        "597,405",
+        "597,406",
+        "597,407",
+        "598,404",
+        "598,405",
+        "598,406",
+        "598,407",
+        "598,408",
+        "599,405",
+        "599,406"
+      ],
+      "after": 241,
+      "projectedCorners": 72232,
+      "peakMeasuredBytes": 33880572,
+      "limit": 67108864,
+      "restored": true
+    }
+  ],
+  "pins": {
+    "report.json": "63dd837ccc0ebd2c9f015ea879105e18ce867f747ce2974cd53ee39347c71d65",
+    "whole-visual.json": "1412c3b5a8030375cca9b6978475c5da8d134e0664007c4c7e4be40bb4e95e52",
+    "camera.json": "1ce2ae45792881b1ca3be41498b77b383b0e9f66f8f367f4026641b7e35fe377",
+    "whole-0-observation.json": "097fc8a4bc9f1a1fc23ac5fbba8622bc02456b6baa0ea4f813e0b6649dc1beb4",
+    "whole-0-restored.json": "927fccbed9218ba191c8f1293cbc6052ebbc6a05359e599933cc7fd20f51fec6",
+    "whole-0-checkpoint.json": "0dc8ff2dba55f282a766e14bd7d091d305486c7b11c5c20b8f23bdf824e36782",
+    "whole-0.png": "9821f64e43c040f083a079286c6ab16010c38bb94db7a347405fb72670502759",
+    "whole-1-observation.json": "73a2d4eaf514d796a93b72eb2c0de0c9ef3e755925775408cb0cdfe8fc0bbfc7",
+    "whole-1-restored.json": "927fccbed9218ba191c8f1293cbc6052ebbc6a05359e599933cc7fd20f51fec6",
+    "whole-1-checkpoint.json": "5f395326a5534c70140602e5e40e948cc23740ed08657da99d6f077d2af014bb",
+    "whole-1.png": "912cabe4e4ee63044921dea820935742907a6e8850ffb3c4a8a365455181e8f6"
+  },
+  "scripts": {
+    "whole.mjs": "3f6f20fddfe0c69befa5bc7bb637f7b2fd7491a83d0e398e2d082772920a33e4",
+    "checks.mjs": "8466fc641cbfd4596e460d591312fa5fe049a4df948b39f47b54257a2ed20670",
+    "verify.mjs": "0846f41813ad1f91a412b91c4703d92b1b01d9029acff5b7c30043fc8164d77b"
+  },
+  "sourceRows": 9029,
+  "wholeFramesVerified": true,
+  "humanReviewPending": true,
+  "admitted": false,
+  "roleReplayed": false
+}

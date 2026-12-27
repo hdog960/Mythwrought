@@ -1,0 +1,1006 @@
+{
+  "schema": "mythwrought.whole-stable-visual-only-experiment.v1",
+  "roleReplayed": false,
+  "saveInvoked": false,
+  "animalSpawned": false,
+  "offlineRecoveryVerified": false,
+  "visualOnly": true,
+  "scope": {
+    "site": "civ:surface-v1:1518278573:12:8",
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:stable:snow:large:001",
+    "sourceVersion": "2421f87dd25ab7aec72eb7c7068bd14bc15da16200b15f3a55a499225894065f",
+    "origin": [
+      9525,
+      8,
+      6472
+    ],
+    "turns": 0
+  },
+  "sourceVersion": "2421f87dd25ab7aec72eb7c7068bd14bc15da16200b15f3a55a499225894065f",
+  "sourcePayloadSha256": "2421f87dd25ab7aec72eb7c7068bd14bc15da16200b15f3a55a499225894065f",
+  "pairSha256": "ef4252a96f0832c916db7aaeb61c755cc180ba528604ecfa5bcc9efe9951a456",
+  "nativeReportSha256": "6a08d273de0b38337c68db047040eb9088e2502222d253fa71005350069e8ee8",
+  "manifestSha256": "b04f35f9e0123b5ffa699d09c20591c93de03ef7850e5173fd274d737dd1b17f",
+  "release": "20261227-alpha-stoneledger-647",
+  "expected": [
+    "0ae9c42d92fec894764102ed3cef57adc32d81924916df38458aca5dbecbf804",
+    "6a604295c852e3c2810c8c53397c954fed1eacc4eae9b6eeda94c0ea1323a38f"
+  ],
+  "browserDependency": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "ce1ff960ce428a4a88b1b1c38516bdf1954a57fc24036161b7a0d8d0f8aec511"
+  },
+  "runnerPins": {
+    "views.mjs": "3c609484266ba70fcc293a9fa54e77f35a9acb6aec31318f7702c8f46aaf49c0",
+    "../visual/whole.mjs": "3f6f20fddfe0c69befa5bc7bb637f7b2fd7491a83d0e398e2d082772920a33e4",
+    "../visual/checks.mjs": "8466fc641cbfd4596e460d591312fa5fe049a4df948b39f47b54257a2ed20670",
+    "inputs.mjs": "3ddc8a5417331687d0eb9e573167948ebb08370f967b4a0ceb587081ed50724a",
+    "../game/src/civilization/prestige-whole-source-preview.mjs": "3a2b0bd49f638980fc600908f3e27a0b2b9a6c334702851c270ea7664364b8d7",
+    "../game/tools/civilization/prestige-whole-source-residency.mjs": "4e92bbd398f4ee169f493d77e28a3861c7d91eac1df23129b56f7540e8a57bf1",
+    "../game/tests/civ-regional-stable-controlled-browser-dot.mjs": "217c51837ff4d60d9409ac48eb3e6f0aaabd49d17d8d3c87294e3e68d58eae09",
+    "../game/tests/helpers/civ-prestige-performance-stall.mjs": "d88f3e93e1d98a05801548ae33a779ffbc6cdf9d89a69897b0abbdf3ad9a3ae9",
+    "../game/tools/civilization/shop-warm-exterior-plan.mjs": "1197c07894597c3d90f2ebabce5b7f2867dd4ab118a554dba04a94d3bf9270a3",
+    "../game/tools/civilization/prestige-foreground-clear-exterior.mjs": "d0fcc9f57045f35706d8aefb4b838395619e04c32aca93666b053f914e114a3e",
+    "../game/tests/helpers/civ-prestige-visual-views.mjs": "eb0429d034befd10b623a6201d9ef41549d7416f0855388f4909b1e840ee6933",
+    "../game/tests/helpers/civ-prestige-visual-handoff.mjs": "faaca1c9168952720f248326e174646037dc7ee250237e1c93c971c28cb29f6f"
+  },
+  "cameraSha256": "1ce2ae45792881b1ca3be41498b77b383b0e9f66f8f367f4026641b7e35fe377",
+  "errors": [],
+  "elapsed": {
+    "installed": 47180,
+    "warmVisual": 137070,
+    "visual-only": 139855
+  },
+  "installed": true,
+  "admitted": false,
+  "imageReviewPending": true,
+  "browserCustody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:39959",
+    "profileAbsentMs": 1798393773442,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "8bd10620329989962117dcb459a355b230b105ddbdbad72e6a08341c424321c8",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798393774230,
+        "requests": [
+          {
+            "requestId": "BCD96933EB6908A3FC7B4B0C8FAF54AB",
+            "method": "GET",
+            "url": "http://127.0.0.1:39959/preboot",
+            "ms": 1798393774264
+          },
+          {
+            "requestId": "68E2406D3F411700B59D2C7638C1C70B",
+            "method": "GET",
+            "url": "http://127.0.0.1:39959/?alpha-preview",
+            "ms": 1798393793066
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "BCD96933EB6908A3FC7B4B0C8FAF54AB",
+            "url": "http://127.0.0.1:39959/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798393774268
+          },
+          {
+            "requestId": "68E2406D3F411700B59D2C7638C1C70B",
+            "url": "http://127.0.0.1:39959/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798393793070
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:39959/preboot",
+            "ms": 1798393774274
+          },
+          {
+            "url": "http://127.0.0.1:39959/?alpha-preview",
+            "ms": 1798393793078
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:39959/preboot",
+            "ms": 1798393774243
+          },
+          {
+            "url": "http://127.0.0.1:39959/?alpha-preview",
+            "ms": 1798393793055
+          }
+        ],
+        "closedMs": 1798393901180,
+        "sessions": [
+          {
+            "name": "Session_13442867376433349",
+            "bytes": 16023,
+            "sha256": "50886279f04595c4b1c2dbf375bc7f0aad0c95c41779252a7e32530a683257fe",
+            "createdMs": 1798393776431.2314,
+            "modifiedMs": 1798393898885.5366,
+            "visits": [
+              "http://127.0.0.1:39959/preboot",
+              "http://127.0.0.1:39959/?alpha-preview"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bootWitness": [
+    {
+      "phase": "warm",
+      "fromServiceWorker": true,
+      "documentSha256": "c3b8446de24c2a94e0eeb0e664292740aa5afe299c6a12705e89db83bcc8d8f9"
+    }
+  ],
+  "prestigeQualification": [
+    {
+      "phase": "warm",
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:1518278573:12:8",
+      "seed": 1518278573,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "0ae9c42d92fec894764102ed3cef57adc32d81924916df38458aca5dbecbf804",
+      "pavedStageSha256": "6a604295c852e3c2810c8c53397c954fed1eacc4eae9b6eeda94c0ea1323a38f"
+    }
+  ],
+  "installedPair": {
+    "verified": true,
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "pair": [
+      "0ae9c42d92fec894764102ed3cef57adc32d81924916df38458aca5dbecbf804",
+      "6a604295c852e3c2810c8c53397c954fed1eacc4eae9b6eeda94c0ea1323a38f"
+    ],
+    "faults": [],
+    "banks": {
+      "base": "1007ff445b81b2fa7c512dcb3699d989035e399b111fe324cc1a325f5d47308e",
+      "profile": "3251de0364efce7bc3113da8bb56c88bc386fc9007f35816747bc685905c0501",
+      "pack2": "9cc4f6879fa5718b1a74d09c1d380eb2334b7da27d8cd1e0d65067c373c0f599",
+      "manual14": "e68872d4f0cbe11d0408558870af44b1945b264484dc05f0ca361a750c7a506b",
+      "pack5": "a51f5d465a696661782557b82c25610c06b3cecda229fa67d7caaa2b50e2dc9e",
+      "pack3": "936bddba5d5b1169146289218ec9238aaa8ef16ea905abda0cc9756a40d953f6"
+    }
+  },
+  "warmHealthStart": {
+    "witness": {
+      "health": 100,
+      "elapsed": 0.06829999999999928
+    },
+    "health": 100,
+    "elapsed": 0.06829999999999928,
+    "enabled": true,
+    "authority": null,
+    "lease": true,
+    "seed": 1518278573,
+    "creative": false,
+    "measured": true,
+    "source": "mobStatus().health"
+  },
+  "site": "B",
+  "manifestPin": "b04f35f9e0123b5ffa699d09c20591c93de03ef7850e5173fd274d737dd1b17f",
+  "planDigest": "8b34a6e12a53e7b633f8759595dd797e4a781f72911969be72a6f0cff34002b3",
+  "archiveCameraSha256": "708ce0402617b167d8b456fb7ca80f51a777e429d6abf5457d463392f1e8ad40",
+  "qualification": {
+    "phase": "warm",
+    "active": true,
+    "naturalBirthAllowed": false,
+    "site": "civ:surface-v1:1518278573:12:8",
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120",
+    "placementSha256": "0ae9c42d92fec894764102ed3cef57adc32d81924916df38458aca5dbecbf804",
+    "pavedStageSha256": "6a604295c852e3c2810c8c53397c954fed1eacc4eae9b6eeda94c0ea1323a38f"
+  },
+  "frames": [
+    {
+      "image": "whole-0.png",
+      "imageSha256": "9821f64e43c040f083a079286c6ab16010c38bb94db7a347405fb72670502759",
+      "label": "foreground-clear@9580,9,6464/0.58",
+      "seat": [
+        9580,
+        9,
+        6464
+      ],
+      "target": [
+        9562,
+        12.64,
+        6508.5
+      ],
+      "fullOwnerCount": 16,
+      "actualResidentBytes": 34427916,
+      "actualResidentOwners": 32,
+      "healthBefore": {
+        "witness": {
+          "health": 100,
+          "elapsed": 2.2685000000000253
+        },
+        "health": 100,
+        "elapsed": 2.2685000000000253,
+        "enabled": true,
+        "authority": null,
+        "lease": true,
+        "seed": 1518278573,
+        "creative": false,
+        "measured": true,
+        "source": "mobStatus().health"
+      },
+      "health": {
+        "witness": {
+          "health": 100,
+          "elapsed": 3.291600000000041
+        },
+        "health": 100,
+        "elapsed": 3.291600000000041,
+        "enabled": true,
+        "authority": null,
+        "lease": true,
+        "seed": 1518278573,
+        "creative": false,
+        "measured": true,
+        "source": "mobStatus().health"
+      },
+      "check": {
+        "ok": true,
+        "reason": "actual-full-owner-frames-ready-for-direct-review",
+        "owners": [
+          "595,405",
+          "595,406",
+          "596,405",
+          "596,406",
+          "596,407",
+          "596,408",
+          "597,405",
+          "597,406",
+          "597,407",
+          "598,404",
+          "598,405",
+          "598,406",
+          "598,407",
+          "598,408",
+          "599,405",
+          "599,406"
+        ],
+        "frames": [
+          110,
+          111,
+          112,
+          113
+        ],
+        "visualAccepted": false
+      },
+      "after": {
+        "frame": {
+          "frame": 122,
+          "camera": {
+            "eye": [
+              9580.5,
+              10.551800634000001,
+              6464.5
+            ],
+            "forward": [
+              -0.38722114699220767,
+              0.043536215445610385,
+              0.9209584036571427
+            ],
+            "right": [
+              -0.9218324395662548,
+              0,
+              -0.3875886393630844
+            ],
+            "up": [
+              0.016874142507582228,
+              0.9990518494776301,
+              -0.040133095693709084
+            ],
+            "aspect": 1.6151761517615175,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": 9580.5,
+            "z": 6464.5,
+            "feet": 9.001800634,
+            "onGround": true,
+            "creative": false
+          },
+          "yaw": -0.3980143156288518,
+          "pitch": 0.043549980294683634,
+          "wanted": [
+            "598,404",
+            "598,403",
+            "597,404",
+            "599,404",
+            "598,405",
+            "597,403",
+            "599,403",
+            "597,405",
+            "599,405",
+            "sky:599,403,0",
+            "598,402",
+            "596,404",
+            "600,404",
+            "598,406",
+            "597,402",
+            "599,402",
+            "596,403",
+            "600,403",
+            "596,405",
+            "600,405",
+            "597,406",
+            "599,406",
+            "596,402",
+            "600,402",
+            "596,406",
+            "596,407",
+            "597,407",
+            "598,407",
+            "595,405",
+            "595,406",
+            "596,408",
+            "598,408"
+          ],
+          "resident": [
+            "598,404",
+            "598,403",
+            "597,404",
+            "599,404",
+            "598,405",
+            "597,403",
+            "599,403",
+            "597,405",
+            "599,405",
+            "598,402",
+            "596,404",
+            "600,404",
+            "598,406",
+            "597,402",
+            "599,402",
+            "596,403",
+            "600,403",
+            "596,405",
+            "600,405",
+            "597,406",
+            "599,406",
+            "596,402",
+            "600,402",
+            "596,406",
+            "sky:599,403,0",
+            "598,407",
+            "595,405",
+            "597,407",
+            "595,406",
+            "596,407",
+            "598,408",
+            "596,408"
+          ],
+          "pending": [],
+          "drawn": [
+            "598,404",
+            "598,403",
+            "597,404",
+            "599,404",
+            "598,405",
+            "597,403",
+            "599,403",
+            "597,405",
+            "599,405",
+            "598,402",
+            "596,404",
+            "600,404",
+            "598,406",
+            "597,402",
+            "596,403",
+            "600,403",
+            "596,405",
+            "600,405",
+            "597,406",
+            "599,406",
+            "596,406",
+            "598,407",
+            "595,405",
+            "597,407",
+            "595,406",
+            "596,407",
+            "598,408",
+            "596,408"
+          ],
+          "transparentDrawn": [],
+          "transparentDrawFaults": [],
+          "pack5Drawn": [],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "status": {
+          "active": true,
+          "scope": {
+            "site": "civ:surface-v1:1518278573:12:8",
+            "seed": 1518278573,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "plot": {
+            "canonicalId": "r1:stable:snow:large:001",
+            "sourceVersion": "2421f87dd25ab7aec72eb7c7068bd14bc15da16200b15f3a55a499225894065f",
+            "origin": [
+              9525,
+              8,
+              6472
+            ],
+            "turns": 0
+          },
+          "pairSha256": "ef4252a96f0832c916db7aaeb61c755cc180ba528604ecfa5bcc9efe9951a456",
+          "manifestSha256": "b04f35f9e0123b5ffa699d09c20591c93de03ef7850e5173fd274d737dd1b17f",
+          "sourceOwners": [
+            "595,405",
+            "595,406",
+            "596,405",
+            "596,406",
+            "596,407",
+            "596,408",
+            "597,405",
+            "597,406",
+            "597,407",
+            "598,404",
+            "598,405",
+            "598,406",
+            "598,407",
+            "598,408",
+            "599,405",
+            "599,406"
+          ],
+          "limits": {
+            "totalOwners": 41,
+            "upperOwners": 8,
+            "residentBytes": 67108864
+          },
+          "allowed": [
+            "595,405",
+            "595,406",
+            "596,402",
+            "596,403",
+            "596,404",
+            "596,405",
+            "596,406",
+            "596,407",
+            "596,408",
+            "597,402",
+            "597,403",
+            "597,404",
+            "597,405",
+            "597,406",
+            "597,407",
+            "598,402",
+            "598,403",
+            "598,404",
+            "598,405",
+            "598,406",
+            "598,407",
+            "598,408",
+            "599,402",
+            "599,403",
+            "599,404",
+            "599,405",
+            "599,406",
+            "600,402",
+            "600,403",
+            "600,404",
+            "600,405",
+            "sky:599,403,0"
+          ],
+          "measured": true,
+          "stagedBytes": 0,
+          "peakBytes": 34427916,
+          "budgetVerified": true,
+          "residentBytes": 34427916,
+          "residentByteLimit": 67108864,
+          "sourceVersion": "2421f87dd25ab7aec72eb7c7068bd14bc15da16200b15f3a55a499225894065f",
+          "residentOwners": 32
+        },
+        "faults": [],
+        "canvas": {
+          "width": 596,
+          "height": 369
+        }
+      },
+      "envelope": {
+        "bounds": [
+          -0.9089225416992037,
+          0.8026510073661954,
+          -0.35571666243599387,
+          0.5534590671130497
+        ],
+        "behind": 0,
+        "corners": 72232
+      },
+      "healthRestored": {
+        "witness": {
+          "health": 100,
+          "elapsed": 3.34320000000004
+        },
+        "health": 100,
+        "elapsed": 3.34320000000004,
+        "enabled": true,
+        "authority": null,
+        "lease": true,
+        "seed": 1518278573,
+        "creative": false,
+        "measured": true,
+        "source": "mobStatus().health"
+      }
+    },
+    {
+      "image": "whole-1.png",
+      "imageSha256": "912cabe4e4ee63044921dea820935742907a6e8850ffb3c4a8a365455181e8f6",
+      "label": "foreground-clear@9582,9,6547/0.41",
+      "seat": [
+        9582,
+        9,
+        6547
+      ],
+      "target": [
+        9562,
+        11.28,
+        6508.5
+      ],
+      "fullOwnerCount": 16,
+      "actualResidentBytes": 33880572,
+      "actualResidentOwners": 36,
+      "healthBefore": {
+        "witness": {
+          "health": 100,
+          "elapsed": 5.284500000000058
+        },
+        "health": 100,
+        "elapsed": 5.284500000000058,
+        "enabled": true,
+        "authority": null,
+        "lease": true,
+        "seed": 1518278573,
+        "creative": false,
+        "measured": true,
+        "source": "mobStatus().health"
+      },
+      "health": {
+        "witness": {
+          "health": 100,
+          "elapsed": 6.811400000000103
+        },
+        "health": 100,
+        "elapsed": 6.811400000000103,
+        "enabled": true,
+        "authority": null,
+        "lease": true,
+        "seed": 1518278573,
+        "creative": false,
+        "measured": true,
+        "source": "mobStatus().health"
+      },
+      "check": {
+        "ok": true,
+        "reason": "actual-full-owner-frames-ready-for-direct-review",
+        "owners": [
+          "595,405",
+          "595,406",
+          "596,405",
+          "596,406",
+          "596,407",
+          "596,408",
+          "597,405",
+          "597,406",
+          "597,407",
+          "598,404",
+          "598,405",
+          "598,406",
+          "598,407",
+          "598,408",
+          "599,405",
+          "599,406"
+        ],
+        "frames": [
+          230,
+          231,
+          232,
+          233
+        ],
+        "visualAccepted": false
+      },
+      "after": {
+        "frame": {
+          "frame": 241,
+          "camera": {
+            "eye": [
+              9582.5,
+              10.550996249999999,
+              6547.5
+            ],
+            "forward": [
+              -0.46521653948470787,
+              0.01633931260629215,
+              -0.8850460995074929
+            ],
+            "right": [
+              0.8851642649348079,
+              0,
+              -0.4652786520811171
+            ],
+            "up": [
+              0.007602333345387615,
+              0.9998665045212555,
+              0.014462975632688632
+            ],
+            "aspect": 1.6151761517615175,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": 9582.5,
+            "z": 6547.5,
+            "feet": 9.000996249999998,
+            "onGround": true,
+            "creative": false
+          },
+          "yaw": -2.6576432657297686,
+          "pitch": 0.016340039719905095,
+          "wanted": [
+            "598,409",
+            "598,408",
+            "597,409",
+            "599,409",
+            "598,410",
+            "597,408",
+            "599,408",
+            "597,410",
+            "599,410",
+            "sky:599,409,0",
+            "598,407",
+            "596,409",
+            "600,409",
+            "598,411",
+            "597,407",
+            "599,407",
+            "596,408",
+            "600,408",
+            "596,410",
+            "600,410",
+            "597,411",
+            "599,411",
+            "596,407",
+            "600,407",
+            "596,411",
+            "596,405",
+            "596,406",
+            "597,405",
+            "597,406",
+            "598,405",
+            "598,406",
+            "595,405",
+            "595,406",
+            "599,405",
+            "599,406",
+            "598,404"
+          ],
+          "resident": [
+            "598,409",
+            "598,408",
+            "597,409",
+            "599,409",
+            "598,410",
+            "597,408",
+            "599,408",
+            "597,410",
+            "599,410",
+            "598,407",
+            "596,409",
+            "600,409",
+            "598,411",
+            "597,407",
+            "599,407",
+            "596,408",
+            "600,408",
+            "596,410",
+            "600,410",
+            "597,411",
+            "599,411",
+            "596,407",
+            "600,407",
+            "596,411",
+            "598,406",
+            "597,406",
+            "599,406",
+            "596,406",
+            "sky:599,409,0",
+            "598,405",
+            "597,405",
+            "599,405",
+            "595,406",
+            "596,405",
+            "598,404",
+            "595,405"
+          ],
+          "pending": [],
+          "drawn": [
+            "598,409",
+            "598,408",
+            "597,409",
+            "599,409",
+            "598,410",
+            "597,408",
+            "599,408",
+            "597,410",
+            "599,410",
+            "598,407",
+            "596,409",
+            "600,409",
+            "597,407",
+            "599,407",
+            "596,408",
+            "600,408",
+            "596,410",
+            "600,410",
+            "599,411",
+            "596,407",
+            "600,407",
+            "598,406",
+            "597,406",
+            "599,406",
+            "596,406",
+            "sky:599,409,0",
+            "598,405",
+            "597,405",
+            "599,405",
+            "595,406",
+            "596,405",
+            "598,404",
+            "595,405"
+          ],
+          "transparentDrawn": [],
+          "transparentDrawFaults": [],
+          "pack5Drawn": [],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "status": {
+          "active": true,
+          "scope": {
+            "site": "civ:surface-v1:1518278573:12:8",
+            "seed": 1518278573,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "plot": {
+            "canonicalId": "r1:stable:snow:large:001",
+            "sourceVersion": "2421f87dd25ab7aec72eb7c7068bd14bc15da16200b15f3a55a499225894065f",
+            "origin": [
+              9525,
+              8,
+              6472
+            ],
+            "turns": 0
+          },
+          "pairSha256": "ef4252a96f0832c916db7aaeb61c755cc180ba528604ecfa5bcc9efe9951a456",
+          "manifestSha256": "b04f35f9e0123b5ffa699d09c20591c93de03ef7850e5173fd274d737dd1b17f",
+          "sourceOwners": [
+            "595,405",
+            "595,406",
+            "596,405",
+            "596,406",
+            "596,407",
+            "596,408",
+            "597,405",
+            "597,406",
+            "597,407",
+            "598,404",
+            "598,405",
+            "598,406",
+            "598,407",
+            "598,408",
+            "599,405",
+            "599,406"
+          ],
+          "limits": {
+            "totalOwners": 41,
+            "upperOwners": 8,
+            "residentBytes": 67108864
+          },
+          "allowed": [
+            "595,405",
+            "595,406",
+            "596,405",
+            "596,406",
+            "596,407",
+            "596,408",
+            "596,409",
+            "596,410",
+            "596,411",
+            "597,405",
+            "597,406",
+            "597,407",
+            "597,408",
+            "597,409",
+            "597,410",
+            "597,411",
+            "598,404",
+            "598,405",
+            "598,406",
+            "598,407",
+            "598,408",
+            "598,409",
+            "598,410",
+            "598,411",
+            "599,405",
+            "599,406",
+            "599,407",
+            "599,408",
+            "599,409",
+            "599,410",
+            "599,411",
+            "600,407",
+            "600,408",
+            "600,409",
+            "600,410",
+            "sky:599,409,0"
+          ],
+          "measured": true,
+          "stagedBytes": 0,
+          "peakBytes": 33880572,
+          "budgetVerified": true,
+          "residentBytes": 33880572,
+          "residentByteLimit": 67108864,
+          "sourceVersion": "2421f87dd25ab7aec72eb7c7068bd14bc15da16200b15f3a55a499225894065f",
+          "residentOwners": 36
+        },
+        "faults": [],
+        "canvas": {
+          "width": 596,
+          "height": 369
+        }
+      },
+      "envelope": {
+        "bounds": [
+          -0.8758578986522718,
+          0.860057621433617,
+          -0.43087324653682213,
+          0.8367602300879036
+        ],
+        "behind": 0,
+        "corners": 72232
+      },
+      "healthRestored": {
+        "witness": {
+          "health": 100,
+          "elapsed": 6.863100000000101
+        },
+        "health": 100,
+        "elapsed": 6.863100000000101,
+        "enabled": true,
+        "authority": null,
+        "lease": true,
+        "seed": 1518278573,
+        "creative": false,
+        "measured": true,
+        "source": "mobStatus().health"
+      }
+    }
+  ],
+  "observations": [
+    "097fc8a4bc9f1a1fc23ac5fbba8622bc02456b6baa0ea4f813e0b6649dc1beb4",
+    "73a2d4eaf514d796a93b72eb2c0de0c9ef3e755925775408cb0cdfe8fc0bbfc7"
+  ],
+  "restored": [
+    "927fccbed9218ba191c8f1293cbc6052ebbc6a05359e599933cc7fd20f51fec6",
+    "927fccbed9218ba191c8f1293cbc6052ebbc6a05359e599933cc7fd20f51fec6"
+  ],
+  "checkpoints": [
+    "0dc8ff2dba55f282a766e14bd7d091d305486c7b11c5c20b8f23bdf824e36782",
+    "5f395326a5534c70140602e5e40e948cc23740ed08657da99d6f077d2af014bb"
+  ],
+  "healthStart": {
+    "witness": {
+      "health": 100,
+      "elapsed": 0.10329999999999928
+    },
+    "health": 100,
+    "elapsed": 0.10329999999999928,
+    "enabled": true,
+    "authority": null,
+    "lease": true,
+    "seed": 1518278573,
+    "creative": false,
+    "measured": true,
+    "source": "mobStatus().health"
+  },
+  "healthEnd": {
+    "witness": {
+      "health": 100,
+      "elapsed": 6.863100000000101
+    },
+    "health": 100,
+    "elapsed": 6.863100000000101,
+    "enabled": true,
+    "authority": null,
+    "lease": true,
+    "seed": 1518278573,
+    "creative": false,
+    "measured": true,
+    "source": "mobStatus().health"
+  },
+  "reviewPending": true,
+  "accepted": false,
+  "sha256": "1412c3b5a8030375cca9b6978475c5da8d134e0664007c4c7e4be40bb4e95e52",
+  "wholeReportSha256": "1412c3b5a8030375cca9b6978475c5da8d134e0664007c4c7e4be40bb4e95e52",
+  "visualHealth": {
+    "witness": {
+      "health": 100,
+      "elapsed": 6.863100000000101
+    },
+    "health": 100,
+    "elapsed": 6.863100000000101,
+    "enabled": true,
+    "authority": null,
+    "lease": true,
+    "seed": 1518278573,
+    "creative": false,
+    "measured": true,
+    "source": "mobStatus().health"
+  },
+  "afterVisual": {
+    "verified": true,
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "pair": [
+      "0ae9c42d92fec894764102ed3cef57adc32d81924916df38458aca5dbecbf804",
+      "6a604295c852e3c2810c8c53397c954fed1eacc4eae9b6eeda94c0ea1323a38f"
+    ],
+    "faults": [],
+    "banks": {
+      "base": "1007ff445b81b2fa7c512dcb3699d989035e399b111fe324cc1a325f5d47308e",
+      "profile": "3251de0364efce7bc3113da8bb56c88bc386fc9007f35816747bc685905c0501",
+      "pack2": "9cc4f6879fa5718b1a74d09c1d380eb2334b7da27d8cd1e0d65067c373c0f599",
+      "manual14": "e68872d4f0cbe11d0408558870af44b1945b264484dc05f0ca361a750c7a506b",
+      "pack5": "a51f5d465a696661782557b82c25610c06b3cecda229fa67d7caaa2b50e2dc9e",
+      "pack3": "936bddba5d5b1169146289218ec9238aaa8ef16ea905abda0cc9756a40d953f6"
+    }
+  },
+  "warmHealthEnd": {
+    "witness": {
+      "health": 100,
+      "elapsed": 6.863100000000101
+    },
+    "health": 100,
+    "elapsed": 6.863100000000101,
+    "enabled": true,
+    "authority": null,
+    "lease": true,
+    "seed": 1518278573,
+    "creative": false,
+    "measured": true,
+    "source": "mobStatus().health"
+  },
+  "warmPlayerWitness": {
+    "health": 100,
+    "elapsed": 6.863100000000101
+  },
+  "warmPerformanceSha256": "0b63a56d1608b3e4726a093285eadec72fdd24a31e7d1736ae7f051941ba591a",
+  "originClosed": "ECONNREFUSED",
+  "success": true
+}

@@ -1,0 +1,181 @@
+{
+  "schema": "mythwrought.whole-stable-visual-only-experiment.v1",
+  "roleReplayed": false,
+  "saveInvoked": false,
+  "animalSpawned": false,
+  "offlineRecoveryVerified": false,
+  "visualOnly": true,
+  "scope": {
+    "site": "civ:surface-v1:1518278573:12:8",
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:stable:snow:large:001",
+    "sourceVersion": "2421f87dd25ab7aec72eb7c7068bd14bc15da16200b15f3a55a499225894065f",
+    "origin": [
+      9525,
+      8,
+      6472
+    ],
+    "turns": 0
+  },
+  "sourceVersion": "2421f87dd25ab7aec72eb7c7068bd14bc15da16200b15f3a55a499225894065f",
+  "sourcePayloadSha256": "2421f87dd25ab7aec72eb7c7068bd14bc15da16200b15f3a55a499225894065f",
+  "pairSha256": "ef4252a96f0832c916db7aaeb61c755cc180ba528604ecfa5bcc9efe9951a456",
+  "nativeReportSha256": "6a08d273de0b38337c68db047040eb9088e2502222d253fa71005350069e8ee8",
+  "manifestSha256": "b04f35f9e0123b5ffa699d09c20591c93de03ef7850e5173fd274d737dd1b17f",
+  "release": "20261227-alpha-stoneledger-647",
+  "expected": [
+    "0ae9c42d92fec894764102ed3cef57adc32d81924916df38458aca5dbecbf804",
+    "6a604295c852e3c2810c8c53397c954fed1eacc4eae9b6eeda94c0ea1323a38f"
+  ],
+  "browserDependency": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "ce1ff960ce428a4a88b1b1c38516bdf1954a57fc24036161b7a0d8d0f8aec511"
+  },
+  "runnerPins": {
+    "views.mjs": "3c609484266ba70fcc293a9fa54e77f35a9acb6aec31318f7702c8f46aaf49c0",
+    "../visual/whole.mjs": "c14bc53aee2ab70a52bfc926b992f60c0e72d93c4a821e039f3fa022b8d22df2",
+    "../visual/checks.mjs": "024b971292c4cdf4c7e977e84a7225cb6992195eab6b1f8d285620f73e8cdcda",
+    "inputs.mjs": "3ddc8a5417331687d0eb9e573167948ebb08370f967b4a0ceb587081ed50724a",
+    "../game/src/civilization/prestige-whole-source-preview.mjs": "3a2b0bd49f638980fc600908f3e27a0b2b9a6c334702851c270ea7664364b8d7",
+    "../game/tools/civilization/prestige-whole-source-residency.mjs": "4e92bbd398f4ee169f493d77e28a3861c7d91eac1df23129b56f7540e8a57bf1",
+    "../game/tests/civ-regional-stable-controlled-browser-dot.mjs": "217c51837ff4d60d9409ac48eb3e6f0aaabd49d17d8d3c87294e3e68d58eae09",
+    "../game/tests/helpers/civ-prestige-performance-stall.mjs": "d88f3e93e1d98a05801548ae33a779ffbc6cdf9d89a69897b0abbdf3ad9a3ae9",
+    "../game/tools/civilization/shop-warm-exterior-plan.mjs": "1197c07894597c3d90f2ebabce5b7f2867dd4ab118a554dba04a94d3bf9270a3",
+    "../game/tools/civilization/prestige-foreground-clear-exterior.mjs": "d0fcc9f57045f35706d8aefb4b838395619e04c32aca93666b053f914e114a3e",
+    "../game/tests/helpers/civ-prestige-visual-views.mjs": "eb0429d034befd10b623a6201d9ef41549d7416f0855388f4909b1e840ee6933",
+    "../game/tests/helpers/civ-prestige-visual-handoff.mjs": "faaca1c9168952720f248326e174646037dc7ee250237e1c93c971c28cb29f6f"
+  },
+  "cameraSha256": "1ce2ae45792881b1ca3be41498b77b383b0e9f66f8f367f4026641b7e35fe377",
+  "errors": [],
+  "elapsed": {
+    "installed": 50545
+  },
+  "installed": false,
+  "admitted": false,
+  "imageReviewPending": true,
+  "browserCustody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:41475",
+    "profileAbsentMs": 1798393648608,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "8bd10620329989962117dcb459a355b230b105ddbdbad72e6a08341c424321c8",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798393649430,
+        "requests": [
+          {
+            "requestId": "098360ECB360D74A799D71409BF1A5FB",
+            "method": "GET",
+            "url": "http://127.0.0.1:41475/preboot",
+            "ms": 1798393649472
+          },
+          {
+            "requestId": "348E9CDD16ECB02BBA7C14C99309DF4F",
+            "method": "GET",
+            "url": "http://127.0.0.1:41475/?alpha-preview",
+            "ms": 1798393671022
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "098360ECB360D74A799D71409BF1A5FB",
+            "url": "http://127.0.0.1:41475/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798393649489
+          },
+          {
+            "requestId": "348E9CDD16ECB02BBA7C14C99309DF4F",
+            "url": "http://127.0.0.1:41475/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798393671029
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:41475/preboot",
+            "ms": 1798393649503
+          },
+          {
+            "url": "http://127.0.0.1:41475/?alpha-preview",
+            "ms": 1798393671035
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:41475/preboot",
+            "ms": 1798393649453
+          },
+          {
+            "url": "http://127.0.0.1:41475/?alpha-preview",
+            "ms": 1798393671012
+          }
+        ]
+      }
+    ]
+  },
+  "bootWitness": [
+    {
+      "phase": "warm",
+      "fromServiceWorker": true,
+      "documentSha256": "c3b8446de24c2a94e0eeb0e664292740aa5afe299c6a12705e89db83bcc8d8f9"
+    }
+  ],
+  "prestigeQualification": [
+    {
+      "phase": "warm",
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:1518278573:12:8",
+      "seed": 1518278573,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "0ae9c42d92fec894764102ed3cef57adc32d81924916df38458aca5dbecbf804",
+      "pavedStageSha256": "6a604295c852e3c2810c8c53397c954fed1eacc4eae9b6eeda94c0ea1323a38f"
+    }
+  ],
+  "installedPair": {
+    "verified": true,
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "pair": [
+      "0ae9c42d92fec894764102ed3cef57adc32d81924916df38458aca5dbecbf804",
+      "6a604295c852e3c2810c8c53397c954fed1eacc4eae9b6eeda94c0ea1323a38f"
+    ],
+    "faults": [],
+    "banks": {
+      "base": "1007ff445b81b2fa7c512dcb3699d989035e399b111fe324cc1a325f5d47308e",
+      "profile": "3251de0364efce7bc3113da8bb56c88bc386fc9007f35816747bc685905c0501",
+      "pack2": "9cc4f6879fa5718b1a74d09c1d380eb2334b7da27d8cd1e0d65067c373c0f599",
+      "manual14": "e68872d4f0cbe11d0408558870af44b1945b264484dc05f0ca361a750c7a506b",
+      "pack5": "a51f5d465a696661782557b82c25610c06b3cecda229fa67d7caaa2b50e2dc9e",
+      "pack3": "936bddba5d5b1169146289218ec9238aaa8ef16ea905abda0cc9756a40d953f6"
+    }
+  },
+  "warmHealthStart": {
+    "witness": {
+      "health": 100,
+      "elapsed": 0.37999999999999823
+    },
+    "health": 100,
+    "elapsed": 0.37999999999999823,
+    "enabled": true,
+    "authority": null,
+    "lease": true,
+    "seed": 1518278573,
+    "creative": false,
+    "measured": true,
+    "source": "mobStatus().health"
+  },
+  "failure": "AssertionError [ERR_ASSERTION]: Whole preview did not restore cleanly\n    at captureWholeStable (file:///workspace/lane18/visual/whole.mjs:103:14)\n    at async file:///workspace/lane18/harness/views.mjs:219:18",
+  "warmPerformanceSha256": "93ebe98c111692661e8c9bead6b9720962c6c7cb8ff5f9852c757db5411b80f8"
+}

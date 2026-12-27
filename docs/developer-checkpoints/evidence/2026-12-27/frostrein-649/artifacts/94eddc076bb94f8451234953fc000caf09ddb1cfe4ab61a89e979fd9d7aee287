@@ -1,0 +1,269 @@
+{
+  "site": "B",
+  "scope": {
+    "site": "civ:surface-v1:1518278573:12:8",
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:stable:snow:large:001",
+    "sourceVersion": "2421f87dd25ab7aec72eb7c7068bd14bc15da16200b15f3a55a499225894065f",
+    "origin": [
+      9525,
+      8,
+      6472
+    ],
+    "turns": 0
+  },
+  "expected": [
+    "0ae9c42d92fec894764102ed3cef57adc32d81924916df38458aca5dbecbf804",
+    "6a604295c852e3c2810c8c53397c954fed1eacc4eae9b6eeda94c0ea1323a38f"
+  ],
+  "pairSha256": "ef4252a96f0832c916db7aaeb61c755cc180ba528604ecfa5bcc9efe9951a456",
+  "nativeReportSha256": "6a08d273de0b38337c68db047040eb9088e2502222d253fa71005350069e8ee8",
+  "manifestPin": "b04f35f9e0123b5ffa699d09c20591c93de03ef7850e5173fd274d737dd1b17f",
+  "files": {
+    "report.json": "5c7b6c39bb7bbd2e4130262bc365299004da6390794e14dc8beab2d744017d33",
+    "pins.json": "af416b691bd5d50a6eb91e04c451b50399c54d789b352a8ae4e6a1c471ad3f4b",
+    "plan.json": "9f72eba3f64b5f0fd0ecb214bba45ba7a7b3966995a9780857a479823dcc697b",
+    "warm-performance.json": "5cae5d6120273ca94eba2f4b374d897386e1cfa0306b27750870dfc860bc6b98",
+    "cold-performance.json": "041d4deee8cb78adfbfb73a8752075ec709f7bb9cea3331d4751b4ed0dde9f05",
+    "checkpoint-installed.json": "e1fbebb95cb50c69421e7a13d9d95fbfce5766642c6bdb22dd63a1a8f91d9956",
+    "checkpoint-untamed.json": "891e1f3bd71975b8e1c51ff4d8b2f0da127cf409f14759ad8838b703ff3d1b16",
+    "checkpoint-tamed.json": "c28c0bcd1bed603514a3ef8c1d6eea58822c33a1774457ceaad6e67027043a72",
+    "checkpoint-sheltered.json": "945a656880d986693345dc9e1ce0959cd0f3219afd7d50e925fa40413eff1cd9",
+    "checkpoint-settings-save.json": "5229d37e545a433274b827b2a5568a7de3d392cb08f77a9c8ba8b1e1b11b6976",
+    "checkpoint-saved.json": "3ef729a5f1e589424055fdc95158243f82c0a2da6e2d3c541aa8c8d1e158e084",
+    "checkpoint-cold-ownership.json": "eb1728068054a673050f472e3eb8f125a6ad29a68d2c9df87b0f7b4010e479c7",
+    "checkpoint-cold.json": "5c7b6c39bb7bbd2e4130262bc365299004da6390794e14dc8beab2d744017d33",
+    "progress.json": "5c7b6c39bb7bbd2e4130262bc365299004da6390794e14dc8beab2d744017d33",
+    "mounted-front.png": "dd2738bb8cbc099ef80237d0f3e79a3a1fba1f9d4be5499e80452e3705b653dc",
+    "mounted-pen.png": "3ec6e9123a183559f3139caffaef64bcc6ce7a96088b4ed43d3452bbd2710a15",
+    "sheltered.png": "e1482a901b6a90cf45fc6643dbdb06afcb15bfc201f078daf0a0183ae052d3d2",
+    "cold-sheltered.png": "c69d65e0d3b6149629f9439b282a9043425689130b46d40ce6201d07144f9781"
+  },
+  "runnerPins": {
+    "run.mjs": "1b074d95c22811493b49a41fcf7778234e6691bc65746642678e8bb989ce472e",
+    "inputs.mjs": "3ddc8a5417331687d0eb9e573167948ebb08370f967b4a0ceb587081ed50724a",
+    "../game/src/civilization/prestige-whole-source-preview.mjs": "3a2b0bd49f638980fc600908f3e27a0b2b9a6c334702851c270ea7664364b8d7",
+    "../game/tools/civilization/prestige-whole-source-residency.mjs": "4e92bbd398f4ee169f493d77e28a3861c7d91eac1df23129b56f7540e8a57bf1",
+    "../game/tests/civ-regional-stable-controlled-browser-dot.mjs": "217c51837ff4d60d9409ac48eb3e6f0aaabd49d17d8d3c87294e3e68d58eae09",
+    "../game/tests/helpers/civ-prestige-performance-stall.mjs": "d88f3e93e1d98a05801548ae33a779ffbc6cdf9d89a69897b0abbdf3ad9a3ae9",
+    "../game/tools/civilization/shop-warm-exterior-plan.mjs": "1197c07894597c3d90f2ebabce5b7f2867dd4ab118a554dba04a94d3bf9270a3",
+    "../game/tools/civilization/prestige-foreground-clear-exterior.mjs": "d0fcc9f57045f35706d8aefb4b838395619e04c32aca93666b053f914e114a3e",
+    "../game/tests/helpers/civ-prestige-visual-views.mjs": "eb0429d034befd10b623a6201d9ef41549d7416f0855388f4909b1e840ee6933",
+    "../game/tests/helpers/civ-prestige-visual-handoff.mjs": "faaca1c9168952720f248326e174646037dc7ee250237e1c93c971c28cb29f6f"
+  },
+  "browserDependency": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "ce1ff960ce428a4a88b1b1c38516bdf1954a57fc24036161b7a0d8d0f8aec511"
+  },
+  "closedCustody": {
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "sessions": [
+      {
+        "name": "Session_13442867133757432",
+        "bytes": 16023,
+        "sha256": "5e77c5cd97cbb7369543659add7e8efdf283ce6b01cc6f507c563bcd5d05fb8c",
+        "createdMs": 1798393533757.2534,
+        "modifiedMs": 1798393589163.135,
+        "visits": [
+          "http://127.0.0.1:42991/preboot",
+          "http://127.0.0.1:42991/?alpha-preview"
+        ]
+      },
+      {
+        "name": "Session_13442867192663236",
+        "bytes": 18186,
+        "sha256": "691215915d4980bb11a6c61a5ab85e298f74b9a96b253fe47af081f0b0f8a227",
+        "createdMs": 1798393592659.2104,
+        "modifiedMs": 1798393609475.5657,
+        "visits": [
+          "http://127.0.0.1:42991/?alpha-preview"
+        ]
+      }
+    ],
+    "documentHistory": {
+      "sha256": "4741b7abf2a52e4250f9ad2446370af91f759d63a35acd86e8d1c4913a50c14d",
+      "rows": [
+        {
+          "id": 1,
+          "url": "http://127.0.0.1:42991/preboot",
+          "visitUs": 1798393531654330,
+          "core": 1
+        },
+        {
+          "id": 2,
+          "url": "http://127.0.0.1:42991/?alpha-preview",
+          "visitUs": 1798393551966913,
+          "core": 1
+        },
+        {
+          "id": 3,
+          "url": "http://127.0.0.1:42991/?alpha-preview",
+          "visitUs": 1798393590431496,
+          "core": 1
+        }
+      ]
+    }
+  },
+  "bootWitness": [
+    {
+      "phase": "warm",
+      "fromServiceWorker": true,
+      "documentSha256": "c3b8446de24c2a94e0eeb0e664292740aa5afe299c6a12705e89db83bcc8d8f9"
+    },
+    {
+      "phase": "cold",
+      "fromServiceWorker": true,
+      "documentSha256": "c3b8446de24c2a94e0eeb0e664292740aa5afe299c6a12705e89db83bcc8d8f9"
+    }
+  ],
+  "health": {
+    "warm": {
+      "start": {
+        "witness": {
+          "health": 100,
+          "elapsed": 0.08670000000000073
+        },
+        "health": 100,
+        "elapsed": 0.08670000000000073,
+        "enabled": true,
+        "authority": null,
+        "lease": true,
+        "seed": 1518278573,
+        "creative": false,
+        "measured": true,
+        "source": "mobStatus().health"
+      },
+      "end": {
+        "witness": {
+          "health": 100,
+          "elapsed": 1.0070000000000077
+        },
+        "health": 100,
+        "elapsed": 1.0070000000000077,
+        "enabled": true,
+        "authority": null,
+        "lease": true,
+        "seed": 1518278573,
+        "creative": false,
+        "measured": true,
+        "source": "mobStatus().health"
+      },
+      "player": {
+        "health": 100,
+        "elapsed": 1.0070000000000077
+      }
+    },
+    "cold": {
+      "start": {
+        "witness": {
+          "health": 100,
+          "elapsed": 0.035
+        },
+        "health": 100,
+        "elapsed": 0.035,
+        "enabled": true,
+        "authority": null,
+        "lease": true,
+        "seed": 1518278573,
+        "creative": false,
+        "measured": true,
+        "source": "mobStatus().health"
+      },
+      "end": {
+        "witness": {
+          "health": 100,
+          "elapsed": 0.6650000000000004
+        },
+        "health": 100,
+        "elapsed": 0.6650000000000004,
+        "enabled": true,
+        "authority": null,
+        "lease": true,
+        "seed": 1518278573,
+        "creative": false,
+        "measured": true,
+        "source": "mobStatus().health"
+      },
+      "player": {
+        "health": 100,
+        "elapsed": 0.6650000000000004
+      }
+    }
+  },
+  "role": {
+    "id": "mob-p3xz8t-1",
+    "position": [
+      9539.5,
+      9,
+      6496.5
+    ],
+    "stance": [
+      9541.15,
+      9,
+      6496.5
+    ],
+    "species": "cow",
+    "owner": "player",
+    "staying": true,
+    "label": "Cow sheltered at Frostrein Five-Court Winter Stable",
+    "pen": "stall-hall",
+    "columns": 282,
+    "workerFree": true,
+    "animalOrigin": "stock-controlled-acceptance-fixture-not-natural",
+    "settingsSave": "World edits verified and saved",
+    "originClosed": "ECONNREFUSED",
+    "interactions": [
+      "Cow tamed",
+      "Cow ordered to stay"
+    ],
+    "animalPlanSha256": "9f72eba3f64b5f0fd0ecb214bba45ba7a7b3966995a9780857a479823dcc697b",
+    "warmStatus": "40 authored species · 1 present · 1 active · 0 companions · health 100/100 · Cow sheltered at Frostrein Five-Court Winter Stable",
+    "coldStatus": "40 authored species · 1 present · 1 active · 0 companions · health 100/100 · Cow sheltered at Frostrein Five-Court Winter Stable",
+    "warmRosterSha256": "cbfbf68aba1287604ead9b10d910b78c1cc79e87532a5850c366f0b8ee9fa31d",
+    "coldRosterSha256": "7316ddb4dfd50715facac5483be78cd8c195b356686162149c37357fb0ee30d6"
+  },
+  "perf": {
+    "warm": {
+      "samples": 3,
+      "alerts": [],
+      "errors": [],
+      "states": []
+    },
+    "cold": {
+      "samples": 26,
+      "alerts": [],
+      "errors": [],
+      "states": [
+        "paused-or-not-ready",
+        "paused-or-not-ready",
+        "paused-or-not-ready"
+      ]
+    }
+  },
+  "banks": {
+    "base": "1007ff445b81b2fa7c512dcb3699d989035e399b111fe324cc1a325f5d47308e",
+    "profile": "3251de0364efce7bc3113da8bb56c88bc386fc9007f35816747bc685905c0501",
+    "pack2": "9cc4f6879fa5718b1a74d09c1d380eb2334b7da27d8cd1e0d65067c373c0f599",
+    "manual14": "e68872d4f0cbe11d0408558870af44b1945b264484dc05f0ca361a750c7a506b",
+    "pack5": "a51f5d465a696661782557b82c25610c06b3cecda229fa67d7caaa2b50e2dc9e",
+    "pack3": "936bddba5d5b1169146289218ec9238aaa8ef16ea905abda0cc9756a40d953f6"
+  },
+  "elapsed": {
+    "installed": 49715,
+    "untamed": 60006,
+    "tamed": 61465,
+    "sheltered": 66271,
+    "settings-save": 70179,
+    "saved": 70935,
+    "cold-ownership": 114687,
+    "cold": 117827
+  },
+  "verifiedEvidence": true,
+  "humanImageReviewPending": true,
+  "admitted": false
+}
