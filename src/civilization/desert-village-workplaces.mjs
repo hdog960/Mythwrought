@@ -9,7 +9,9 @@ import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
 import { findRoute } from '../mobs/navigation.mjs';
 import { createWorldQuery } from '../mobs/world-query.mjs';
 import { waterImmersion } from '../physics.mjs';
-import { BLOCK, collides } from '../voxel.mjs';
+import { sectionChunkRadius } from '../depth.mjs';
+import { seedSortingFor } from './original-seed-sorting.mjs';
+import { BLOCK, chunkCoord, collides } from '../voxel.mjs';
 import { ELDERWOOD_WORKERS } from '../world-ascension/aetherwilds-workplace-actors.mjs';
 import { runtimeSectionForY } from '../world-height.mjs';
 import { brassfanWorkplace } from './brassfan-reception.mjs';
@@ -136,7 +138,8 @@ export async function openVillageWorkplaces(ports, { scope, placement, placement
   const active = await Promise.all(inspectVillageWorkplaces(world, plots, contracts).map(async ({ contract, route, publicCell }) => {
     const { key, displayName, occupation, intents, building, publicShift, canonicalId, sourceVersion } = contract;
     const id = scope.site + ':' + key + ':' + occupation;
-    const tracksDelivery = occupation === 'barn-worker' || contract.stall !== undefined || contract.stockPolicyRevision !== undefined;
+    const sorting = seedSortingFor(contract) === contract;
+    const tracksCycles = sorting || occupation === 'barn-worker' || contract.stall !== undefined || contract.stockPolicyRevision !== undefined;
     const station = route.at(-1);
     const publicStation = publicShift === 0 ? station : route[0];
     let checkedRevision = revision(), clear = true;
@@ -155,13 +158,20 @@ export async function openVillageWorkplaces(ports, { scope, placement, placement
         ...(contract.publicService && { service: contract.publicService }),
         ...(contract.stall && { stall: contract.stall }) },
     })?.read();
+    // A long greenhouse can extend past the player's surface window. Keep the
+    // stock clock there, but a distant worker can never confirm a handoff.
+    const distant = sorting && route.some(point => [0, 2].some(axis =>
+      Math.abs(chunkCoord(point[axis]) - chunkCoord(publicCell[axis])) > sectionChunkRadius(0, 0)));
     const registration = openWorkplaceCitizen({ ...ports, indexedDB: mountainV8DatabaseFactory(ports.indexedDB),
       scope: ownerScope, placement: { scope, digest: placementSha256 }, placementReceipt: placement, reference,
       scopeToSite: true, registryGeneration: contract.registryGeneration ?? 'civ-' + biome + '-village-' + occupation,
       workplace: scope.site + ':' + key,
-      biome, appearance: contract.appearance ?? appearance, displayName, participates: routeClear, trackCycles: tracksDelivery,
+      biome, appearance: contract.appearance ?? appearance, displayName, participates: routeClear, trackCycles: tracksCycles,
+      ...(distant && { continueUnloaded: true }),
+      ...(sorting && { visitorHandoff: { canonicalId, sourceVersion, point: publicCell, observe: () =>
+        ports.canTrade?.() === true ? observe() : null } }),
       serviceShift: publicShift, servesAtStation: () => ports.canTrade?.() === true && Boolean(readPublic()) &&
-        (!tracksDelivery || (citizen.readCompletedCycles() ?? 0) > 0),
+        (!tracksCycles || (citizen.readCompletedCycles() ?? 0) > (citizen.readHandoff?.()?.cycle ?? 0)),
       assignment: { id, occupation, home: route[0], station, placement: placementSha256 },
       shifts: [route.slice(1), route.slice(0, -1).reverse()], intents,
     });
@@ -175,7 +185,7 @@ export async function openVillageWorkplaces(ports, { scope, placement, placement
       const status = readCitizen(id), actor = status?.actor;
       if (!routeClear() || status?.registrationRevision !== citizen.registrationRevision ||
           status.placementRevision !== citizen.placementRevision || status.intent !== intents.rest[publicShift] ||
-          actor?.grounded !== true || Math.abs(actor.position[1] - publicStation[1]) > .025 ||
+          actor?.grounded !== true || (sorting && !['active', 'idle'].includes(actor.state)) || Math.abs(actor.position[1] - publicStation[1]) > .025 ||
           Math.hypot(actor.position[0] - publicStation[0], actor.position[2] - publicStation[2]) > .18) return null;
       return readPublic() ?? null;
     } : null;

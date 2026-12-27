@@ -1,3 +1,4 @@
+import { seedSortingFor } from './original-seed-sorting.mjs';
 import { orientFoundationContact } from './settlement-foundation-centers.mjs';
 import { villageBakeryForPlot } from './original-village-bakeries.mjs';
 import { fernharvestApproachLength } from './original-grain-barns.mjs';
@@ -18,6 +19,33 @@ import {
 
 const directions = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] };
 const approachLength = 5;
+
+// Recessed original seed-store thresholds must reach the same three street
+// cells beyond the setback. Scan every intervening tread using stock rules.
+const seedEntrances = new Map([
+  ['r1:farm-barn:enchanted-forest:medium:002', [25, 3, 'north', 22, 1111, 'enchanted']],
+  ['r1:greenhouse:mountain:medium:002', [15, 3, 'north', 12, 2154, 'mountain']],
+  ['r1:greenhouse:mountain:large:003', [18, 5, 'north', 16, 3076, 'mountain']],
+  ['r1:greenhouse:desert:large:003', [12, 48, 'south', 22, 2049, 'desert']],
+  ['r1:greenhouse:enchanted-forest:large:003', [39, 10, 'north', 19, 3227, 'enchanted']],
+  ['r1:greenhouse:snow:large:004', [44, 4, 'north', 18, 3855, 'snow']],
+]);
+export function seedApproachLength(contract, site, normal) {
+  const spec = seedEntrances.get(contract?.canonicalId);
+  if (!spec || site?.classification !== 'town' || site.biome !== contract.canonicalId.split(':')[2]) return normal;
+  const row = seedSortingFor({ canonicalId: contract.canonicalId, sourceVersion: contract.sourceVersion, turns: 0 });
+  const [x, z, facing, height, contacts, surface] = spec;
+  if (!row || contract.setbacks !== 1 || contract.maxFoundationDepth !== 4 || contract.maxSurfaceRise !== 4 ||
+      contract.maxFoundationCells !== contacts * 4 || !Array.isArray(contract.foundations) ||
+      contract.foundations.length !== contacts || JSON.stringify(contract.orientations) !== '[0]' ||
+      JSON.stringify(contract.dimensions) !== JSON.stringify([row.extents.x, height, row.extents.z]) ||
+      JSON.stringify(contract.surfaceKinds) !== JSON.stringify([surface]) ||
+      JSON.stringify(contract.entrances) !== JSON.stringify([{ at: [x,1,z], facing, road: true }])) return normal;
+  const north = facing === 'north';
+  if (contract.foundations.some(([cx,cz]) => cx === x && (north ? cz < z : cz > z))) return normal;
+  return Math.max(normal, (north ? z : row.extents.z - 1 - z) + contract.setbacks + 3);
+}
+
 const searchStride = 4;
 const maxClearanceColumns = 8192;
 const maxFootingAdaptationProbes = 8;
@@ -73,8 +101,8 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
     JSON.stringify(contract.entrances) === JSON.stringify(bakery.paired.entrances) &&
     JSON.stringify(contract.dimensions) === JSON.stringify(bakery.contractDimensions) ?
     Math.max(approachLength, ...bakery.paired.corridors.map(c => c.clearSourceColumns.length + contract.setbacks + 3)) :
-    fernharvestApproachLength(contract, site,
-      bankApproachLength(contract, reviewedGeneralStoreApproachLength(contract, approachLength)));
+    seedApproachLength(contract, site, fernharvestApproachLength(contract, site,
+      bankApproachLength(contract, reviewedGeneralStoreApproachLength(contract, approachLength))));
   const surfaceKind = builderSurfaceKind(site.biome, contract);
   function surfaceAt(x, z) {
     if (isReserved(x, z)) return null;

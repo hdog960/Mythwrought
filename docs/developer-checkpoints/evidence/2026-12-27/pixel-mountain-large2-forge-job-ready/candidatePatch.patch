@@ -1,0 +1,38 @@
+diff --git a/src/civilization/original-blacksmith-second-layout-candidates.mjs b/src/civilization/original-blacksmith-second-layout-candidates.mjs
+--- a/src/civilization/original-blacksmith-second-layout-candidates.mjs
++++ b/src/civilization/original-blacksmith-second-layout-candidates.mjs
+@@ -195,6 +195,34 @@
+       21
+     ],
+     "stockPolicyRevision": "adventure:ad6:enchanted-forest-blacksmith-medium2-workday-v1"
++  },
++  {
++    "canonicalId": "r3a:blacksmith:mountain:large:2",
++    "producerId": "r3a:blacksmith:mountain:large:2",
++    "sourceVersion": "1fae97620905778e2dcfea16a1d9fbac83ac90251759bcb22e2662675e138f90",
++    "biome": "mountain",
++    "size": "large",
++    "classification": "town",
++    "turns": 0,
++    "entrance": [
++      19,
++      2,
++      37
++    ],
++    "placementContractSha256": "5897ad685139df902f97968affd8b2d56f8f086ec6fa876567653137d67aaab7",
++    "layout": "cold-second",
++    "fingerprint": "f93a905d",
++    "anvil": [
++      31,
++      2,
++      31
++    ],
++    "hearth": [
++      3,
++      2,
++      29
++    ],
++    "stockPolicyRevision": "adventure:ad6:mountain-blacksmith-large2-workday-v1"
+   }
+ ].map(row=>Object.freeze({...row,entrance:Object.freeze(row.entrance),anvil:Object.freeze(row.anvil),hearth:Object.freeze(row.hearth)})));
+ 

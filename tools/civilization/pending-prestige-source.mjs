@@ -521,15 +521,16 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
     // Registered stable shelter policies authenticate the same source-local contract as the intrinsic receiver.
     // They do not admit a site: the owner still requires two installed animal receipts.
     let registeredStablePlacement;
-    if(!fixture&&['stable','farm-barn'].includes(category)){
+    if(!fixture&&['stable','farm-barn','greenhouse'].includes(category)){
       const {originalRegionalStableShelters}=await import('../../src/civilization/original-stable-shelters.mjs');
       const {originalSnowTownGrainBarns}=await import('../../src/civilization/original-snow-hearth-workplaces.mjs');
       const {originalTownGrainBarns}=await import('../../src/civilization/original-grain-barns.mjs');
-      const policy=[...originalRegionalStableShelters,...originalSnowTownGrainBarns,...originalTownGrainBarns].find(p=>p.canonicalId===canonicalId&&p.sourceVersion===sourceVersion&&p.turns===0&&p.placementContractSha256);
+      const {originalSeedSorting}=await import('../../src/civilization/original-seed-sorting.mjs');
+      const policy=[...originalRegionalStableShelters,...originalSnowTownGrainBarns,...originalTownGrainBarns,...originalSeedSorting].find(p=>p.canonicalId===canonicalId&&p.sourceVersion===sourceVersion&&p.turns===0&&p.placementContractSha256);
       if(policy){
         const {intrinsicHearthContract}=await import('./qualify-residential-building-family.mjs');
         registeredStablePlacement=intrinsicHearthContract(blueprint,sourceVersion,0,createHearthFixtureContract,createPlacementContract);
-        check(hash(registeredStablePlacement)===policy.placementContractSha256&&(category==='farm-barn'?eligibleClasses.includes(policy.settlement):ordinaryClasses.includes(policy.settlement??'village')),'changed-registered-hearth-entrance-contract');
+        check(hash(registeredStablePlacement)===policy.placementContractSha256&&(category==='farm-barn'||category==='greenhouse'?eligibleClasses.includes(policy.settlement):ordinaryClasses.includes(policy.settlement??'village')),'changed-registered-hearth-entrance-contract');
       }
     }
     const portals=blueprint.portals?.filter(p=>p.from==='outside');

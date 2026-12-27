@@ -8,7 +8,7 @@ export async function openWorkplaceCitizen({ indexedDB, storage, scope, placemen
   isCurrent, assignment, displayName, appearance, biome, workplace, shifts, intents,
   registryGeneration = 'civ-host-fixture-citizens', stepHeight = 0, trackCycles = false, watchHostiles = false,
   canStartAtWorkplace, continueUnloaded = false, startUnloaded = true, participates, workplaceSeconds = restSeconds,
-  servesAtStation, serviceShift = 0,
+  servesAtStation, serviceShift = 0, visitorHandoff,
   scopeToSite = false }) {
   if (scope.worldId !== 'world:' + placement.scope.seed || scope.profileId !== placement.scope.generator ||
       !isCurrent()) return null;
@@ -44,7 +44,7 @@ export async function openWorkplaceCitizen({ indexedDB, storage, scope, placemen
     if (!receipt.ok || receipt.receipt.claim !== id || receipt.receipt.outcome !== assignmentBytes || !isCurrent()) return null;
     const key = 'mythwrought-civ-' + workplace + '-workday-v1:' + placement.scope.seed;
     const workday = openWorkdayStorage({ storage, key, id, placement: placement.digest, home, shifts, intents,
-      isCurrent, trackCycles, canStartAtWorkplace, workplaceSeconds, serviceShift });
+      isCurrent, trackCycles, canStartAtWorkplace, workplaceSeconds, serviceShift, visitorHandoff });
     // Optional runtime gate: a registered citizen can stand down (for example on a blocked route) and keep
     // its registration and saved workday, so clearing the obstruction restores the same schedule.
     const active = typeof participates === 'function' ? () => isCurrent() && participates() : isCurrent;
@@ -52,6 +52,7 @@ export async function openWorkplaceCitizen({ indexedDB, storage, scope, placemen
       ...(active === isCurrent ? {} : { isRegistered: isCurrent }),
       registrationRevision: receipt.receipt.revision, placementRevision: placementReceipt.revision,
       createWorkday: workday.open, saveWorkday: workday.save,
+      ...(visitorHandoff && trackCycles ? { readHandoff: workday.readHandoff, confirmHandoff: workday.confirmHandoff } : {}),
       ...(canStartAtWorkplace ? { firstWorkdayAtWorkplace: workday.openAtWorkplace } : {}),
       ...(servesAtStation || canStartAtWorkplace ? {
         servesAtWorkplace: observer => isCurrent() && (servesAtStation ?? canStartAtWorkplace)(observer) === true,
@@ -85,9 +86,15 @@ export function routePosition(movement, home, shifts) {
     position[axis] <= Math.max(from[axis], target[axis]) + .18);
 }
 
-function openWorkdayStorage({ storage, key, id, placement, home, shifts, intents, isCurrent, trackCycles, canStartAtWorkplace,
-  workplaceSeconds, serviceShift }) {
-  let savedBytes, restored = null;
+export function openWorkdayStorage({ storage, key, id, placement, home, shifts, intents, isCurrent, trackCycles, canStartAtWorkplace,
+  workplaceSeconds, serviceShift, visitorHandoff }) {
+  let savedBytes, restored = null, handoff;
+  // The optional visitor acknowledgement shares the placement, cycle and atomic write of its worker.
+  const validVisit = visit => visitorHandoff && visit?.canonicalId === visitorHandoff.canonicalId &&
+    visit.sourceVersion === visitorHandoff.sourceVersion && Array.isArray(visit.point) &&
+    visit.point.length === 3 && visit.point.every((n, i) => n === visitorHandoff.point[i]);
+  const receiptFor = cycle => ({ canonicalId: visitorHandoff.canonicalId, sourceVersion: visitorHandoff.sourceVersion,
+    point: [...visitorHandoff.point], cycle });
   const validCycles = movement => !trackCycles || (movement.completedCycles === undefined ||
     Number.isSafeInteger(movement.completedCycles) && movement.completedCycles >= 0);
   try {
@@ -97,10 +104,30 @@ function openWorkdayStorage({ storage, key, id, placement, home, shifts, intents
       if (saveFingerprint(payload) === checksum) {
         const record = JSON.parse(payload);
         if (record.version === 1 && record.id === id && record.placement === placement &&
-            routePosition(record.movement, home, shifts) && validCycles(record.movement)) restored = record.movement;
+            routePosition(record.movement, home, shifts) && validCycles(record.movement)) {
+          restored = record.movement;
+          const visit = record.handoff;
+          if (trackCycles && validVisit(visit) && Number.isSafeInteger(visit.cycle) &&
+              visit.cycle > 0 && visit.cycle <= restored.completedCycles) handoff = receiptFor(visit.cycle);
+        }
       }
     }
   } catch { /* A prior workday is optional when the registration reopens. */ }
+  function persist(movement, visit) {
+    if (!isCurrent() || !routePosition(movement, home, shifts) || !validCycles(movement) ||
+        trackCycles && (movement.completedCycles ?? 0) < (restored?.completedCycles ?? 0)) return false;
+    const payload = JSON.stringify({ version: 1, id, placement, movement, handoff: visit });
+    const bytes = JSON.stringify({ payload, checksum: saveFingerprint(payload) });
+    try {
+      if (storage.getItem(key) !== savedBytes || !isCurrent()) return false;
+      if (bytes !== savedBytes) storage.setItem(key, bytes);
+      if (storage.getItem(key) !== bytes) return false;
+      savedBytes = bytes;
+      restored = movement;
+      handoff = visit;
+      return true;
+    } catch { return false; }
+  }
   return {
     open: (restart = false) => createCitizenWorkday(shifts, home, intents, restart ? null : restored,
       trackCycles ? restored?.completedCycles ?? 0 : null, false, workplaceSeconds, serviceShift),
@@ -109,19 +136,12 @@ function openWorkdayStorage({ storage, key, id, placement, home, shifts, intents
       return createCitizenWorkday(shifts, home, intents, null, trackCycles ? 0 : null, true, workplaceSeconds, serviceShift);
     },
     readCompletedCycles: () => isCurrent() ? restored?.completedCycles ?? 0 : null,
-    save(movement) {
-      if (!isCurrent() || !routePosition(movement, home, shifts) || !validCycles(movement) ||
-          trackCycles && (movement.completedCycles ?? 0) < (restored?.completedCycles ?? 0)) return false;
-      const payload = JSON.stringify({ version: 1, id, placement, movement });
-      const bytes = JSON.stringify({ payload, checksum: saveFingerprint(payload) });
-      try {
-        if (storage.getItem(key) !== savedBytes || !isCurrent()) return false;
-        if (bytes !== savedBytes) storage.setItem(key, bytes);
-        if (storage.getItem(key) !== bytes) return false;
-        savedBytes = bytes;
-        restored = movement;
-        return true;
-      } catch { return false; }
+    save: movement => persist(movement, handoff),
+    readHandoff: () => handoff && isCurrent() ? receiptFor(handoff.cycle) : null,
+    confirmHandoff() {
+      const cycle = restored?.completedCycles;
+      if (!trackCycles || !visitorHandoff || !isCurrent() || !Number.isSafeInteger(cycle) || cycle <= (handoff?.cycle ?? 0)) return false;
+      return validVisit(visitorHandoff.observe()) && persist(restored, receiptFor(cycle));
     },
   };
 }

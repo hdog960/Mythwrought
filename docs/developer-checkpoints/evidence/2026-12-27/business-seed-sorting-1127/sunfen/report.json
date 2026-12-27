@@ -1,0 +1,3118 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1417612859:-156:118",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:greenhouse:temperate:large:004",
+    "sourceVersion": "78c579d5135769dccfa87d8f34c6e3a4ff5c1fef64bf1caae42549846053b22d",
+    "origin": [
+      -119464,
+      7,
+      91049
+    ],
+    "turns": 0
+  },
+  "name": "Meadowbridge",
+  "biome": "temperate",
+  "classification": "town",
+  "placementSha256": "9ae32b70cccb49a325e36ed519649004e0e05b73af89ea13122bddb8c944a239",
+  "pavingSha256": "97ca072a62b5b4db30eae8f83e75a45b561d93a268ee881bebca70f24e59836e",
+  "sourceContractSha256": "e91466aef926083d3a83063ada826587de0401737f80f56577532605d520fe4e",
+  "runnerSha256": "659bd656ae77e5111f2903a3e19cbea2b16483e339d12aba1a2c54ada86580ce",
+  "browserDependency": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779"
+  },
+  "node": "v24.22.3",
+  "screenshots": {
+    "counter.png": "7858df3a7d8970abab8314632e646b60329bd6638d28d6f89b5a5c333918b91b",
+    "confirmed.png": "830ed182967be9f22542984fea7fb82c0d1847fdd1a6802317289d04e24d1daf",
+    "saved.png": "e60f6cf721984f8f3db56847b250ff96a176d7aa235602494b8de324f68c05be",
+    "cold-counter.png": "636ca9e5037140bdd3f65639dc9f340e5cde75d175229503418b79d0819e86e6"
+  },
+  "nativeReportSha256": "a9736fe34a1cec55f4a8a565ead25e4bb604c634f6fac877c00d75367c2e4011",
+  "nativeSummarySha256": "055a2262b469700dbcc8ba1b99033ba2548aaa42ff7b163d61b44202dd640f9c",
+  "source": "r1:greenhouse:temperate:large:004",
+  "sourceVersion": "78c579d5135769dccfa87d8f34c6e3a4ff5c1fef64bf1caae42549846053b22d",
+  "pairSha256": "7bcd8505fc76d5bf2c008b3884863502eb671fafe781742a4901d8deb6bc231d",
+  "manifestSha256": "5577c75524f0364166093eaf9f299f82b0710c7e027e80593c3d7e5e06fe413e",
+  "nativeWorkers": [
+    {
+      "contract": {
+        "key": "temperate-sunfen",
+        "canonicalId": "r1:greenhouse:temperate:large:004",
+        "sourceVersion": "78c579d5135769dccfa87d8f34c6e3a4ff5c1fef64bf1caae42549846053b22d",
+        "placementContractSha256": "e91466aef926083d3a83063ada826587de0401737f80f56577532605d520fe4e",
+        "building": "Sunfen Trident Glass Conservatory",
+        "extents": {
+          "x": 73,
+          "z": 55
+        },
+        "fixtures": [
+          {
+            "at": [
+              26,
+              1,
+              10
+            ],
+            "asset": "pack4:059",
+            "numericId": 172,
+            "orientation": 0
+          },
+          {
+            "at": [
+              45,
+              1,
+              11
+            ],
+            "asset": "pack4:057",
+            "numericId": 170,
+            "orientation": 0
+          },
+          {
+            "at": [
+              13,
+              1,
+              21
+            ],
+            "asset": "pack4:057",
+            "numericId": 170,
+            "orientation": 0
+          },
+          {
+            "at": [
+              30,
+              1,
+              24
+            ],
+            "asset": "pack4:058",
+            "numericId": 171,
+            "orientation": 0
+          },
+          {
+            "at": [
+              58,
+              1,
+              23
+            ],
+            "asset": "pack4:058",
+            "numericId": 171,
+            "orientation": 0
+          },
+          {
+            "at": [
+              11,
+              1,
+              37
+            ],
+            "block": 2
+          },
+          {
+            "at": [
+              11,
+              1,
+              42
+            ],
+            "block": 2
+          },
+          {
+            "at": [
+              11,
+              1,
+              47
+            ],
+            "block": 2
+          },
+          {
+            "at": [
+              29,
+              1,
+              39
+            ],
+            "block": 2
+          },
+          {
+            "at": [
+              40,
+              1,
+              37
+            ],
+            "block": 2
+          },
+          {
+            "at": [
+              60,
+              1,
+              36
+            ],
+            "block": 2
+          },
+          {
+            "at": [
+              60,
+              1,
+              41
+            ],
+            "block": 2
+          },
+          {
+            "at": [
+              60,
+              1,
+              46
+            ],
+            "block": 2
+          }
+        ],
+        "seedStations": [
+          {
+            "fixture": 1,
+            "waypoint": 0,
+            "room": "store",
+            "label": "seed-store"
+          },
+          {
+            "fixture": 3,
+            "waypoint": 26,
+            "room": "propagation",
+            "label": "propagation-table"
+          },
+          {
+            "fixture": 0,
+            "waypoint": 42,
+            "room": "arrival",
+            "label": "arrival-bench"
+          }
+        ],
+        "publicCell": [
+          27,
+          1,
+          11
+        ],
+        "floor": 3,
+        "routeOffset": [
+          [
+            44.5,
+            1,
+            11.5
+          ],
+          [
+            44.5,
+            1,
+            12.5
+          ],
+          [
+            44.5,
+            1,
+            13.5
+          ],
+          [
+            44.5,
+            1,
+            14.5
+          ],
+          [
+            44.5,
+            1,
+            15.5
+          ],
+          [
+            44.5,
+            1,
+            16.5
+          ],
+          [
+            43.5,
+            1,
+            16.5
+          ],
+          [
+            42.5,
+            1,
+            16.5
+          ],
+          [
+            41.5,
+            1,
+            16.5
+          ],
+          [
+            40.5,
+            1,
+            16.5
+          ],
+          [
+            39.5,
+            1,
+            16.5
+          ],
+          [
+            38.5,
+            1,
+            16.5
+          ],
+          [
+            37.5,
+            1,
+            16.5
+          ],
+          [
+            36.5,
+            1,
+            16.5
+          ],
+          [
+            35.5,
+            1,
+            16.5
+          ],
+          [
+            34.5,
+            1,
+            16.5
+          ],
+          [
+            33.5,
+            1,
+            16.5
+          ],
+          [
+            32.5,
+            1,
+            16.5
+          ],
+          [
+            31.5,
+            1,
+            16.5
+          ],
+          [
+            31.5,
+            1,
+            17.5
+          ],
+          [
+            31.5,
+            1,
+            18.5
+          ],
+          [
+            31.5,
+            1,
+            19.5
+          ],
+          [
+            31.5,
+            1,
+            20.5
+          ],
+          [
+            31.5,
+            1,
+            21.5
+          ],
+          [
+            30.5,
+            1,
+            21.5
+          ],
+          [
+            30.5,
+            1,
+            22.5
+          ],
+          [
+            30.5,
+            1,
+            23.5
+          ],
+          [
+            29.5,
+            1,
+            23.5
+          ],
+          [
+            29.5,
+            1,
+            22.5
+          ],
+          [
+            29.5,
+            1,
+            21.5
+          ],
+          [
+            29.5,
+            1,
+            20.5
+          ],
+          [
+            29.5,
+            1,
+            19.5
+          ],
+          [
+            29.5,
+            1,
+            18.5
+          ],
+          [
+            29.5,
+            1,
+            17.5
+          ],
+          [
+            29.5,
+            1,
+            16.5
+          ],
+          [
+            29.5,
+            1,
+            15.5
+          ],
+          [
+            29.5,
+            1,
+            14.5
+          ],
+          [
+            28.5,
+            1,
+            14.5
+          ],
+          [
+            27.5,
+            1,
+            14.5
+          ],
+          [
+            26.5,
+            1,
+            14.5
+          ],
+          [
+            26.5,
+            1,
+            13.5
+          ],
+          [
+            26.5,
+            1,
+            12.5
+          ],
+          [
+            26.5,
+            1,
+            11.5
+          ]
+        ],
+        "turns": 0,
+        "settlement": "town",
+        "occupation": "seed-sorter",
+        "displayName": "Sunfen Trident Glass Conservatory Seed Sorter",
+        "appearance": "aw:seed-trader",
+        "publicShift": 0,
+        "publicService": "seed-sorting",
+        "intents": {
+          "travel": [
+            "carry-sorted-seeds",
+            "return-to-seed-store"
+          ],
+          "rest": [
+            "offer-sorted-seed-handoff",
+            "sort-seeds"
+          ]
+        },
+        "registryGeneration": "civ-temperate-sunfen-seed-sorter"
+      },
+      "route": [
+        [
+          -119419.5,
+          8,
+          91060.5
+        ],
+        [
+          -119419.5,
+          8,
+          91061.5
+        ],
+        [
+          -119419.5,
+          8,
+          91062.5
+        ],
+        [
+          -119419.5,
+          8,
+          91063.5
+        ],
+        [
+          -119419.5,
+          8,
+          91064.5
+        ],
+        [
+          -119419.5,
+          8,
+          91065.5
+        ],
+        [
+          -119420.5,
+          8,
+          91065.5
+        ],
+        [
+          -119421.5,
+          8,
+          91065.5
+        ],
+        [
+          -119422.5,
+          8,
+          91065.5
+        ],
+        [
+          -119423.5,
+          8,
+          91065.5
+        ],
+        [
+          -119424.5,
+          8,
+          91065.5
+        ],
+        [
+          -119425.5,
+          8,
+          91065.5
+        ],
+        [
+          -119426.5,
+          8,
+          91065.5
+        ],
+        [
+          -119427.5,
+          8,
+          91065.5
+        ],
+        [
+          -119428.5,
+          8,
+          91065.5
+        ],
+        [
+          -119429.5,
+          8,
+          91065.5
+        ],
+        [
+          -119430.5,
+          8,
+          91065.5
+        ],
+        [
+          -119431.5,
+          8,
+          91065.5
+        ],
+        [
+          -119432.5,
+          8,
+          91065.5
+        ],
+        [
+          -119432.5,
+          8,
+          91066.5
+        ],
+        [
+          -119432.5,
+          8,
+          91067.5
+        ],
+        [
+          -119432.5,
+          8,
+          91068.5
+        ],
+        [
+          -119432.5,
+          8,
+          91069.5
+        ],
+        [
+          -119432.5,
+          8,
+          91070.5
+        ],
+        [
+          -119433.5,
+          8,
+          91070.5
+        ],
+        [
+          -119433.5,
+          8,
+          91071.5
+        ],
+        [
+          -119433.5,
+          8,
+          91072.5
+        ],
+        [
+          -119434.5,
+          8,
+          91072.5
+        ],
+        [
+          -119434.5,
+          8,
+          91071.5
+        ],
+        [
+          -119434.5,
+          8,
+          91070.5
+        ],
+        [
+          -119434.5,
+          8,
+          91069.5
+        ],
+        [
+          -119434.5,
+          8,
+          91068.5
+        ],
+        [
+          -119434.5,
+          8,
+          91067.5
+        ],
+        [
+          -119434.5,
+          8,
+          91066.5
+        ],
+        [
+          -119434.5,
+          8,
+          91065.5
+        ],
+        [
+          -119434.5,
+          8,
+          91064.5
+        ],
+        [
+          -119434.5,
+          8,
+          91063.5
+        ],
+        [
+          -119435.5,
+          8,
+          91063.5
+        ],
+        [
+          -119436.5,
+          8,
+          91063.5
+        ],
+        [
+          -119437.5,
+          8,
+          91063.5
+        ],
+        [
+          -119437.5,
+          8,
+          91062.5
+        ],
+        [
+          -119437.5,
+          8,
+          91061.5
+        ],
+        [
+          -119437.5,
+          8,
+          91060.5
+        ]
+      ],
+      "publicCell": [
+        -119437,
+        8,
+        91060
+      ]
+    }
+  ],
+  "adjacentStations": [
+    {
+      "numericId": 170,
+      "hits": [
+        {
+          "at": [
+            -119419,
+            8,
+            91060
+          ],
+          "index": 0
+        }
+      ]
+    },
+    {
+      "numericId": 171,
+      "hits": [
+        {
+          "at": [
+            -119434,
+            8,
+            91073
+          ],
+          "index": 26
+        }
+      ]
+    },
+    {
+      "numericId": 172,
+      "hits": [
+        {
+          "at": [
+            -119438,
+            8,
+            91059
+          ],
+          "index": 42
+        }
+      ]
+    }
+  ],
+  "role": {
+    "key": "temperate-sunfen",
+    "canonicalId": "r1:greenhouse:temperate:large:004",
+    "sourceVersion": "78c579d5135769dccfa87d8f34c6e3a4ff5c1fef64bf1caae42549846053b22d",
+    "placementContractSha256": "e91466aef926083d3a83063ada826587de0401737f80f56577532605d520fe4e",
+    "building": "Sunfen Trident Glass Conservatory",
+    "extents": {
+      "x": 73,
+      "z": 55
+    },
+    "fixtures": [
+      {
+        "at": [
+          26,
+          1,
+          10
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          45,
+          1,
+          11
+        ],
+        "asset": "pack4:057",
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          13,
+          1,
+          21
+        ],
+        "asset": "pack4:057",
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          30,
+          1,
+          24
+        ],
+        "asset": "pack4:058",
+        "numericId": 171,
+        "orientation": 0
+      },
+      {
+        "at": [
+          58,
+          1,
+          23
+        ],
+        "asset": "pack4:058",
+        "numericId": 171,
+        "orientation": 0
+      },
+      {
+        "at": [
+          11,
+          1,
+          37
+        ],
+        "block": 2
+      },
+      {
+        "at": [
+          11,
+          1,
+          42
+        ],
+        "block": 2
+      },
+      {
+        "at": [
+          11,
+          1,
+          47
+        ],
+        "block": 2
+      },
+      {
+        "at": [
+          29,
+          1,
+          39
+        ],
+        "block": 2
+      },
+      {
+        "at": [
+          40,
+          1,
+          37
+        ],
+        "block": 2
+      },
+      {
+        "at": [
+          60,
+          1,
+          36
+        ],
+        "block": 2
+      },
+      {
+        "at": [
+          60,
+          1,
+          41
+        ],
+        "block": 2
+      },
+      {
+        "at": [
+          60,
+          1,
+          46
+        ],
+        "block": 2
+      }
+    ],
+    "seedStations": [
+      {
+        "fixture": 1,
+        "waypoint": 0,
+        "room": "store",
+        "label": "seed-store"
+      },
+      {
+        "fixture": 3,
+        "waypoint": 26,
+        "room": "propagation",
+        "label": "propagation-table"
+      },
+      {
+        "fixture": 0,
+        "waypoint": 42,
+        "room": "arrival",
+        "label": "arrival-bench"
+      }
+    ],
+    "publicCell": [
+      27,
+      1,
+      11
+    ],
+    "floor": 3,
+    "routeOffset": [
+      [
+        44.5,
+        1,
+        11.5
+      ],
+      [
+        44.5,
+        1,
+        12.5
+      ],
+      [
+        44.5,
+        1,
+        13.5
+      ],
+      [
+        44.5,
+        1,
+        14.5
+      ],
+      [
+        44.5,
+        1,
+        15.5
+      ],
+      [
+        44.5,
+        1,
+        16.5
+      ],
+      [
+        43.5,
+        1,
+        16.5
+      ],
+      [
+        42.5,
+        1,
+        16.5
+      ],
+      [
+        41.5,
+        1,
+        16.5
+      ],
+      [
+        40.5,
+        1,
+        16.5
+      ],
+      [
+        39.5,
+        1,
+        16.5
+      ],
+      [
+        38.5,
+        1,
+        16.5
+      ],
+      [
+        37.5,
+        1,
+        16.5
+      ],
+      [
+        36.5,
+        1,
+        16.5
+      ],
+      [
+        35.5,
+        1,
+        16.5
+      ],
+      [
+        34.5,
+        1,
+        16.5
+      ],
+      [
+        33.5,
+        1,
+        16.5
+      ],
+      [
+        32.5,
+        1,
+        16.5
+      ],
+      [
+        31.5,
+        1,
+        16.5
+      ],
+      [
+        31.5,
+        1,
+        17.5
+      ],
+      [
+        31.5,
+        1,
+        18.5
+      ],
+      [
+        31.5,
+        1,
+        19.5
+      ],
+      [
+        31.5,
+        1,
+        20.5
+      ],
+      [
+        31.5,
+        1,
+        21.5
+      ],
+      [
+        30.5,
+        1,
+        21.5
+      ],
+      [
+        30.5,
+        1,
+        22.5
+      ],
+      [
+        30.5,
+        1,
+        23.5
+      ],
+      [
+        29.5,
+        1,
+        23.5
+      ],
+      [
+        29.5,
+        1,
+        22.5
+      ],
+      [
+        29.5,
+        1,
+        21.5
+      ],
+      [
+        29.5,
+        1,
+        20.5
+      ],
+      [
+        29.5,
+        1,
+        19.5
+      ],
+      [
+        29.5,
+        1,
+        18.5
+      ],
+      [
+        29.5,
+        1,
+        17.5
+      ],
+      [
+        29.5,
+        1,
+        16.5
+      ],
+      [
+        29.5,
+        1,
+        15.5
+      ],
+      [
+        29.5,
+        1,
+        14.5
+      ],
+      [
+        28.5,
+        1,
+        14.5
+      ],
+      [
+        27.5,
+        1,
+        14.5
+      ],
+      [
+        26.5,
+        1,
+        14.5
+      ],
+      [
+        26.5,
+        1,
+        13.5
+      ],
+      [
+        26.5,
+        1,
+        12.5
+      ],
+      [
+        26.5,
+        1,
+        11.5
+      ]
+    ],
+    "turns": 0,
+    "settlement": "town",
+    "occupation": "seed-sorter",
+    "displayName": "Sunfen Trident Glass Conservatory Seed Sorter",
+    "appearance": "aw:seed-trader",
+    "publicShift": 0,
+    "publicService": "seed-sorting",
+    "intents": {
+      "travel": [
+        "carry-sorted-seeds",
+        "return-to-seed-store"
+      ],
+      "rest": [
+        "offer-sorted-seed-handoff",
+        "sort-seeds"
+      ]
+    },
+    "registryGeneration": "civ-temperate-sunfen-seed-sorter"
+  },
+  "steps": [
+    {
+      "phase": "installed service worker and recovered native road pair",
+      "elapsedMs": 18723
+    },
+    {
+      "phase": "offline shell and save lease active",
+      "elapsedMs": 36805
+    },
+    {
+      "phase": "exact source site, paved road and owner banks loaded",
+      "elapsedMs": 37486
+    },
+    {
+      "phase": "grounded player at the original visitor cell",
+      "elapsedMs": 40148
+    },
+    {
+      "phase": "original seed sorter completed a full cycle and offered a visitor handoff",
+      "elapsedMs": 142521
+    },
+    {
+      "phase": "player confirmed the sorted seed handoff without inventory or commerce changes",
+      "elapsedMs": 149733
+    },
+    {
+      "phase": "normal Settings Save retained the exact seed sorter workday and visitor handoff",
+      "elapsedMs": 167641
+    },
+    {
+      "phase": "origin stopped, connection refused, fresh Chromium process",
+      "elapsedMs": 174324
+    },
+    {
+      "phase": "cold cache and save lease active",
+      "elapsedMs": 199330
+    },
+    {
+      "phase": "actual stopped-origin offline worker, handoff, unchanged ledger and owner banks restored",
+      "elapsedMs": 210090
+    }
+  ],
+  "errors": [],
+  "candidateOnly": true,
+  "jobReady": false,
+  "poolCredit": false,
+  "pendingIndependentReview": true,
+  "installed": true,
+  "admitted": false,
+  "browserVersion": "156.0.8078.79",
+  "boots": [
+    {
+      "fromServiceWorker": true,
+      "offline": true,
+      "originStopped": false,
+      "htmlSha256": "bc68c7dc038fbacca2c9c1550ad33cd98376b1d7eab7d57b48e00b2cc0cc6a52"
+    },
+    {
+      "fromServiceWorker": true,
+      "offline": true,
+      "originStopped": true,
+      "htmlSha256": "bc68c7dc038fbacca2c9c1550ad33cd98376b1d7eab7d57b48e00b2cc0cc6a52"
+    }
+  ],
+  "warmOwners": {
+    "receipt": {
+      "placementSha256": "9ae32b70cccb49a325e36ed519649004e0e05b73af89ea13122bddb8c944a239",
+      "pavedStageSha256": "97ca072a62b5b4db30eae8f83e75a45b561d93a268ee881bebca70f24e59836e",
+      "plots": [
+        {
+          "canonicalId": "r1:greenhouse:temperate:large:004",
+          "sourceVersion": "78c579d5135769dccfa87d8f34c6e3a4ff5c1fef64bf1caae42549846053b22d",
+          "origin": [
+            -119464,
+            7,
+            91049
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          -119438,
+          8,
+          91059
+        ],
+        "asset": "pack4:059",
+        "purpose": "arrival-bench",
+        "expected": 172,
+        "live": false,
+        "orientation": 0,
+        "id": 172,
+        "facing": 0
+      },
+      {
+        "at": [
+          -119419,
+          8,
+          91060
+        ],
+        "asset": "pack4:057",
+        "purpose": "seed-store",
+        "expected": 170,
+        "live": false,
+        "orientation": 0,
+        "id": 170,
+        "facing": 0
+      },
+      {
+        "at": [
+          -119451,
+          8,
+          91070
+        ],
+        "asset": "pack4:057",
+        "purpose": "dry-seed-shelf",
+        "expected": 170,
+        "live": false,
+        "orientation": 0,
+        "id": 170,
+        "facing": 0
+      },
+      {
+        "at": [
+          -119434,
+          8,
+          91073
+        ],
+        "asset": "pack4:058",
+        "purpose": "propagation-table",
+        "expected": 171,
+        "live": false,
+        "orientation": 0,
+        "id": 171,
+        "facing": 0
+      },
+      {
+        "at": [
+          -119406,
+          8,
+          91072
+        ],
+        "asset": "pack4:058",
+        "purpose": "potting-table",
+        "expected": 171,
+        "live": false,
+        "orientation": 0,
+        "id": 171,
+        "facing": 0
+      },
+      {
+        "at": [
+          -119453,
+          8,
+          91086
+        ],
+        "asset": "live:dirt",
+        "purpose": "soil-bed",
+        "expected": 2,
+        "live": true,
+        "id": 2
+      },
+      {
+        "at": [
+          -119453,
+          8,
+          91091
+        ],
+        "asset": "live:dirt",
+        "purpose": "soil-bed",
+        "expected": 2,
+        "live": true,
+        "id": 2
+      },
+      {
+        "at": [
+          -119453,
+          8,
+          91096
+        ],
+        "asset": "live:dirt",
+        "purpose": "soil-bed",
+        "expected": 2,
+        "live": true,
+        "id": 2
+      },
+      {
+        "at": [
+          -119435,
+          8,
+          91088
+        ],
+        "asset": "live:dirt",
+        "purpose": "soil-bed",
+        "expected": 2,
+        "live": true,
+        "id": 2
+      },
+      {
+        "at": [
+          -119424,
+          8,
+          91086
+        ],
+        "asset": "live:dirt",
+        "purpose": "soil-bed",
+        "expected": 2,
+        "live": true,
+        "id": 2
+      },
+      {
+        "at": [
+          -119404,
+          8,
+          91085
+        ],
+        "asset": "live:dirt",
+        "purpose": "soil-bed",
+        "expected": 2,
+        "live": true,
+        "id": 2
+      },
+      {
+        "at": [
+          -119404,
+          8,
+          91090
+        ],
+        "asset": "live:dirt",
+        "purpose": "soil-bed",
+        "expected": 2,
+        "live": true,
+        "id": 2
+      },
+      {
+        "at": [
+          -119404,
+          8,
+          91095
+        ],
+        "asset": "live:dirt",
+        "purpose": "soil-bed",
+        "expected": 2,
+        "live": true,
+        "id": 2
+      }
+    ],
+    "banks": {
+      "base": "f815a54a6949af2389778d5bef307d97db4f1b6c94aa6573f0230df272d51446",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "a6c2f671498fcd71b4e9144a49c933576be947bb2104e250db138cf569598ab3",
+      "manual14": "f1ae1ed418b29234f5eab1190eb53991b055664a76daca15ba1568b589cb193d",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "ae24e1214827dbcae3bcb1c348cd5dd75e9cdeba51a09bf3d10657de97cb0080"
+    }
+  },
+  "ledgerBeforeSha256": "aa2a2b050cdd97371af6634db49f9b27a9a76ebb24399c496205612fb64926b1",
+  "seedStance": {
+    "x": -119436.5,
+    "z": 91060.5,
+    "feet": 8.000996249999998,
+    "yaw": 0,
+    "seed": 1417612859,
+    "creative": false,
+    "onGround": true
+  },
+  "seedWorkday": {
+    "id": "civ:surface-v1:1417612859:-156:118:temperate-sunfen:seed-sorter",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "offer-sorted-seed-handoff",
+    "restored": false,
+    "completedCycles": 1,
+    "actor": {
+      "id": "mob-ng0d2z-1",
+      "position": [
+        -119437.49989991963,
+        8,
+        91060.6161414246
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "warmTrace": [
+    {
+      "elapsedMs": 21677,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 0,
+      "unloaded": false
+    },
+    {
+      "elapsedMs": 22724,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 0,
+      "unloaded": false
+    },
+    {
+      "elapsedMs": 23937,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 0,
+      "unloaded": false
+    },
+    {
+      "elapsedMs": 25091,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 0,
+      "position": [
+        -119419.5,
+        8,
+        91062.19934222217
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 26368,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 0,
+      "position": [
+        -119419.5,
+        8,
+        91064.52902901436
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 27629,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 0,
+      "position": [
+        -119420.05008705244,
+        8,
+        91065.46244596927
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 28679,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 0,
+      "position": [
+        -119421.41343317191,
+        8,
+        91065.4993427947
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 29950,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 0,
+      "position": [
+        -119423.8966941568,
+        8,
+        91065.4999967548
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 30980,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 0,
+      "position": [
+        -119425.6932161738,
+        8,
+        91065.49999996586
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 32035,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 0,
+      "position": [
+        -119427.14300619859,
+        8,
+        91065.49999999869
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 33688,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 0,
+      "position": [
+        -119429.47667312752,
+        8,
+        91065.49999999999
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 34805,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 0,
+      "position": [
+        -119429.96733979417,
+        8,
+        91065.49999999999
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 35924,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 0,
+      "position": [
+        -119430.50850225727,
+        8,
+        91065.49999999999
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 36932,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 0,
+      "position": [
+        -119431.18316892392,
+        8,
+        91065.49999999999
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 38103,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 0,
+      "position": [
+        -119432.37981968762,
+        8,
+        91065.49999999999
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 39152,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 0,
+      "position": [
+        -119432.46251154484,
+        8,
+        91066.0500936372
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 40489,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 0,
+      "position": [
+        -119432.49956617651,
+        8,
+        91067.7814365645
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 42363,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 0,
+      "position": [
+        -119432.49998778151,
+        8,
+        91069.30451594653
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 43405,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 0,
+      "position": [
+        -119432.92783934307,
+        8,
+        91070.45215024624
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 44469,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 0,
+      "position": [
+        -119433.44233294688,
+        8,
+        91070.91886677718
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 45531,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 0,
+      "position": [
+        -119433.98784594236,
+        8,
+        91072.45406321167
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 46579,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 0,
+      "position": [
+        -119434.48603254526,
+        8,
+        91071.63708407684
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 47603,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 0,
+      "position": [
+        -119434.49994337404,
+        8,
+        91069.3071534072
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 48699,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 0,
+      "position": [
+        -119434.49999953044,
+        8,
+        91067.52191211344
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 49734,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 0,
+      "position": [
+        -119434.49999995374,
+        8,
+        91066.49051684313
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 50805,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 0,
+      "position": [
+        -119434.49999999955,
+        8,
+        91064.55852005204
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 51841,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 0,
+      "position": [
+        -119435.0494700803,
+        8,
+        91063.54328319467
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 52848,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 0,
+      "position": [
+        -119435.7059351414,
+        8,
+        91063.50698054353
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 53880,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 0,
+      "position": [
+        -119437.21044209226,
+        8,
+        91063.50020349688
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 54941,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 0,
+      "position": [
+        -119437.49082625624,
+        8,
+        91062.35667355737
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 55873,
+      "intent": "offer-sorted-seed-handoff",
+      "completedCycles": 0,
+      "position": [
+        -119437.49989991963,
+        8,
+        91060.6161414246
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 56881,
+      "intent": "offer-sorted-seed-handoff",
+      "completedCycles": 0,
+      "position": [
+        -119437.49989991963,
+        8,
+        91060.6161414246
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 57884,
+      "intent": "offer-sorted-seed-handoff",
+      "completedCycles": 0,
+      "position": [
+        -119437.49989991963,
+        8,
+        91060.6161414246
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 58894,
+      "intent": "offer-sorted-seed-handoff",
+      "completedCycles": 0,
+      "position": [
+        -119437.49989991963,
+        8,
+        91060.6161414246
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 59972,
+      "intent": "offer-sorted-seed-handoff",
+      "completedCycles": 0,
+      "position": [
+        -119437.49989991963,
+        8,
+        91060.6161414246
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 60999,
+      "intent": "offer-sorted-seed-handoff",
+      "completedCycles": 0,
+      "position": [
+        -119437.49989991963,
+        8,
+        91060.6161414246
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 62101,
+      "intent": "offer-sorted-seed-handoff",
+      "completedCycles": 0,
+      "position": [
+        -119437.49989991963,
+        8,
+        91060.6161414246
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 63131,
+      "intent": "offer-sorted-seed-handoff",
+      "completedCycles": 0,
+      "position": [
+        -119437.49989991963,
+        8,
+        91060.6161414246
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 63930,
+      "intent": "return-to-seed-store",
+      "completedCycles": 0,
+      "position": [
+        -119437.49993464384,
+        8,
+        91060.9228080893
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 64975,
+      "intent": "return-to-seed-store",
+      "completedCycles": 0,
+      "position": [
+        -119437.49999097509,
+        8,
+        91061.6428180511
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 66024,
+      "intent": "return-to-seed-store",
+      "completedCycles": 0,
+      "position": [
+        -119437.49999980546,
+        8,
+        91063.27092954252
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 67026,
+      "intent": "return-to-seed-store",
+      "completedCycles": 0,
+      "position": [
+        -119437.49999985755,
+        8,
+        91063.33226287585
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 68080,
+      "intent": "return-to-seed-store",
+      "completedCycles": 0,
+      "position": [
+        -119436.0500086741,
+        8,
+        91063.49408071255
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 69145,
+      "intent": "return-to-seed-store",
+      "completedCycles": 0,
+      "position": [
+        -119434.61613623198,
+        8,
+        91063.49989943104
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 70177,
+      "intent": "return-to-seed-store",
+      "completedCycles": 0,
+      "position": [
+        -119434.50056958324,
+        8,
+        91065.84180148026
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 71200,
+      "intent": "return-to-seed-store",
+      "completedCycles": 0,
+      "position": [
+        -119434.50000753991,
+        8,
+        91067.52837251463
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 72247,
+      "intent": "return-to-seed-store",
+      "completedCycles": 0,
+      "position": [
+        -119434.50000006812,
+        8,
+        91069.38644230603
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 73301,
+      "intent": "return-to-seed-store",
+      "completedCycles": 0,
+      "position": [
+        -119434.50000000089,
+        8,
+        91071.32695466581
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 74394,
+      "intent": "return-to-seed-store",
+      "completedCycles": 0,
+      "position": [
+        -119433.58210486261,
+        8,
+        91072.30726169422
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 75431,
+      "intent": "return-to-seed-store",
+      "completedCycles": 0,
+      "position": [
+        -119433.43962114202,
+        8,
+        91070.57888396415
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 76482,
+      "intent": "return-to-seed-store",
+      "completedCycles": 0,
+      "position": [
+        -119432.53362617179,
+        8,
+        91069.83710976929
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 77499,
+      "intent": "return-to-seed-store",
+      "completedCycles": 0,
+      "position": [
+        -119432.50009337731,
+        8,
+        91067.61773556346
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 78542,
+      "intent": "return-to-seed-store",
+      "completedCycles": 0,
+      "position": [
+        -119432.50000349327,
+        8,
+        91065.98172035068
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 79549,
+      "intent": "return-to-seed-store",
+      "completedCycles": 0,
+      "position": [
+        -119430.98677293198,
+        8,
+        91065.50372681038
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 80626,
+      "intent": "return-to-seed-store",
+      "completedCycles": 0,
+      "position": [
+        -119428.87949794639,
+        8,
+        91065.50002397162
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 81633,
+      "intent": "return-to-seed-store",
+      "completedCycles": 0,
+      "position": [
+        -119427.27696650797,
+        8,
+        91065.50000032538
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 82643,
+      "intent": "return-to-seed-store",
+      "completedCycles": 0,
+      "position": [
+        -119425.34766135331,
+        8,
+        91065.50000000309
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 83658,
+      "intent": "return-to-seed-store",
+      "completedCycles": 0,
+      "position": [
+        -119423.63862713473,
+        8,
+        91065.50000000004
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 84691,
+      "intent": "return-to-seed-store",
+      "completedCycles": 0,
+      "position": [
+        -119421.78732701435,
+        8,
+        91065.50000000001
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 85738,
+      "intent": "return-to-seed-store",
+      "completedCycles": 0,
+      "position": [
+        -119419.73467036962,
+        8,
+        91065.50000000001
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 86764,
+      "intent": "return-to-seed-store",
+      "completedCycles": 0,
+      "position": [
+        -119419.50601250329,
+        8,
+        91064.29338929868
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 87773,
+      "intent": "return-to-seed-store",
+      "completedCycles": 0,
+      "position": [
+        -119419.5000352199,
+        8,
+        91062.06348405314
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 88854,
+      "intent": "sort-seeds",
+      "completedCycles": 0,
+      "position": [
+        -119419.50000044901,
+        8,
+        91060.58362996421
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 89861,
+      "intent": "sort-seeds",
+      "completedCycles": 0,
+      "position": [
+        -119419.50000044901,
+        8,
+        91060.58362996421
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 90891,
+      "intent": "sort-seeds",
+      "completedCycles": 0,
+      "position": [
+        -119419.50000044901,
+        8,
+        91060.58362996421
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 91961,
+      "intent": "sort-seeds",
+      "completedCycles": 0,
+      "position": [
+        -119419.50000044901,
+        8,
+        91060.58362996421
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 92991,
+      "intent": "sort-seeds",
+      "completedCycles": 0,
+      "position": [
+        -119419.50000044901,
+        8,
+        91060.58362996421
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 93648,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 1,
+      "position": [
+        -119419.50000035886,
+        8,
+        91060.7676299642
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 94655,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 1,
+      "position": [
+        -119419.5000000089,
+        8,
+        91062.27196078631
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 95684,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 1,
+      "position": [
+        -119419.50000000013,
+        8,
+        91064.14198120192
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 96696,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 1,
+      "position": [
+        -119419.98753829395,
+        8,
+        91065.44185306088
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 97735,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 1,
+      "position": [
+        -119421.84192191718,
+        8,
+        91065.49944548844
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 98745,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 1,
+      "position": [
+        -119423.7124126587,
+        8,
+        91065.49999405506
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 99769,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 1,
+      "position": [
+        -119425.4477890191,
+        8,
+        91065.49999993741
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 100778,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 1,
+      "position": [
+        -119427.20429443095,
+        8,
+        91065.49999999849
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 101791,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 1,
+      "position": [
+        -119429.07853711644,
+        8,
+        91065.49999999996
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 102827,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 1,
+      "position": [
+        -119430.99916391392,
+        8,
+        91065.49999999999
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 103865,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 1,
+      "position": [
+        -119432.44213893343,
+        8,
+        91065.80560754689
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 104933,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 1,
+      "position": [
+        -119432.49960319983,
+        8,
+        91067.84276985886
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 105953,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 1,
+      "position": [
+        -119432.49999412635,
+        8,
+        91069.40602863418
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 106969,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 1,
+      "position": [
+        -119432.62223949152,
+        8,
+        91070.42659294922
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 107974,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 1,
+      "position": [
+        -119433.45444592192,
+        8,
+        91071.04093391784
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 109000,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 1,
+      "position": [
+        -119434.29328645278,
+        8,
+        91072.48145917947
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 110024,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 1,
+      "position": [
+        -119434.4919430505,
+        8,
+        91071.41105215471
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 111061,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 1,
+      "position": [
+        -119434.49959255026,
+        8,
+        91070.09349679918
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 112094,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 1,
+      "position": [
+        -119434.4999960307,
+        8,
+        91068.16383813045
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 113101,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 1,
+      "position": [
+        -119434.49999995947,
+        8,
+        91066.36785017647
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 114165,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 1,
+      "position": [
+        -119434.4999999997,
+        8,
+        91064.25185338539
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 115244,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 1,
+      "position": [
+        -119435.17157454259,
+        8,
+        91063.53155240614
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 116285,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 1,
+      "position": [
+        -119437.27177541044,
+        8,
+        91063.50016039275
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 117338,
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 1,
+      "position": [
+        -119437.49916858251,
+        8,
+        91061.46484470734
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 117945,
+      "intent": "offer-sorted-seed-handoff",
+      "completedCycles": 1,
+      "position": [
+        -119437.49989991963,
+        8,
+        91060.6161414246
+      ],
+      "unloaded": false,
+      "grounded": true
+    }
+  ],
+  "visitorReturns": [],
+  "closestStations": {
+    "0": {
+      "fixture": 1,
+      "waypoint": 0,
+      "room": "store",
+      "label": "seed-store",
+      "point": [
+        -119419.5,
+        8,
+        91060.5
+      ],
+      "distance": 0.06133333333127666,
+      "elapsedMs": 24479,
+      "position": [
+        -119419.5,
+        8,
+        91060.56133333333
+      ],
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 0,
+      "mode": "grounded-actor"
+    },
+    "26": {
+      "fixture": 3,
+      "waypoint": 26,
+      "room": "propagation",
+      "label": "propagation-table",
+      "point": [
+        -119433.5,
+        8,
+        91072.5
+      ],
+      "distance": 0.1035980536835839,
+      "elapsedMs": 108488,
+      "position": [
+        -119433.56022922778,
+        8,
+        91072.41570885664
+      ],
+      "intent": "carry-sorted-seeds",
+      "completedCycles": 1,
+      "mode": "grounded-actor"
+    },
+    "42": {
+      "fixture": 0,
+      "waypoint": 42,
+      "room": "arrival",
+      "label": "arrival-bench",
+      "point": [
+        -119437.5,
+        8,
+        91060.5
+      ],
+      "distance": 0.1161414677218505,
+      "elapsedMs": 55873,
+      "position": [
+        -119437.49989991963,
+        8,
+        91060.6161414246
+      ],
+      "intent": "offer-sorted-seed-handoff",
+      "completedCycles": 0,
+      "mode": "grounded-actor"
+    }
+  },
+  "beforeHandoff": {
+    "pose": {
+      "x": -119436.5,
+      "z": 91060.5,
+      "feet": 8.000996249999998,
+      "yaw": -1.45516145022594,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    },
+    "acceptance": {
+      "site": {
+        "site": "civ:surface-v1:1417612859:-156:118",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "name": "Meadowbridge",
+      "phase": "reopened",
+      "citizens": [
+        "civ:surface-v1:1417612859:-156:118:temperate-sunfen:seed-sorter"
+      ],
+      "tradeAvailable": false
+    },
+    "duty": {
+      "offer": {
+        "id": "civ_-4c_3a_temperate-sunfen",
+        "label": "Sunfen Trident Glass Conservatory",
+        "canonicalId": "r1:greenhouse:temperate:large:004",
+        "sourceVersion": "78c579d5135769dccfa87d8f34c6e3a4ff5c1fef64bf1caae42549846053b22d",
+        "service": "seed-sorting",
+        "sourceRevision": 0,
+        "point": [
+          -119437,
+          8,
+          91060
+        ],
+        "cycle": 1
+      },
+      "handoff": null
+    },
+    "worker": {
+      "id": "civ:surface-v1:1417612859:-156:118:temperate-sunfen:seed-sorter",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "offer-sorted-seed-handoff",
+      "restored": false,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-ng0d2z-1",
+        "position": [
+          -119437.49989991963,
+          8,
+          91060.6161414246
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "confirmationVisible": true
+  },
+  "handoff": {
+    "canonicalId": "r1:greenhouse:temperate:large:004",
+    "sourceVersion": "78c579d5135769dccfa87d8f34c6e3a4ff5c1fef64bf1caae42549846053b22d",
+    "point": [
+      -119437,
+      8,
+      91060
+    ],
+    "cycle": 1
+  },
+  "confirmationMessage": "You confirm the seed sorting with the worker at Sunfen Trident Glass Conservatory.",
+  "afterHandoff": {
+    "pose": {
+      "x": -119436.5,
+      "z": 91060.5,
+      "feet": 8.000996249999998,
+      "yaw": -1.45516145022594,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    },
+    "acceptance": {
+      "site": {
+        "site": "civ:surface-v1:1417612859:-156:118",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "name": "Meadowbridge",
+      "phase": "reopened",
+      "citizens": [
+        "civ:surface-v1:1417612859:-156:118:temperate-sunfen:seed-sorter"
+      ],
+      "tradeAvailable": false
+    },
+    "duty": {
+      "offer": null,
+      "handoff": {
+        "canonicalId": "r1:greenhouse:temperate:large:004",
+        "sourceVersion": "78c579d5135769dccfa87d8f34c6e3a4ff5c1fef64bf1caae42549846053b22d",
+        "point": [
+          -119437,
+          8,
+          91060
+        ],
+        "cycle": 1
+      }
+    },
+    "worker": {
+      "id": "civ:surface-v1:1417612859:-156:118:temperate-sunfen:seed-sorter",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "offer-sorted-seed-handoff",
+      "restored": false,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-ng0d2z-1",
+        "position": [
+          -119437.49989991963,
+          8,
+          91060.6161414246
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "confirmationVisible": false
+  },
+  "saved": "World edits verified and saved",
+  "savedMovement": {
+    "shift": 0,
+    "waypoint": 41,
+    "wait": 1.6666666666666685,
+    "position": [
+      -119437.49989991963,
+      8,
+      91060.6161414246
+    ],
+    "completedCycles": 1
+  },
+  "workdaySha256": "ba6cb6f4c44019fd49d4e69d303ed1a6e1304cfe25c35b45dc413da73d807d85",
+  "ledgerSha256": "aa2a2b050cdd97371af6634db49f9b27a9a76ebb24399c496205612fb64926b1",
+  "coldStance": {
+    "x": -119436.5,
+    "z": 91060.5,
+    "feet": 8.000996249999998,
+    "yaw": 0,
+    "seed": 1417612859,
+    "creative": false,
+    "onGround": true
+  },
+  "cold": {
+    "originState": "ECONNREFUSED",
+    "worker": {
+      "id": "civ:surface-v1:1417612859:-156:118:temperate-sunfen:seed-sorter",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "offer-sorted-seed-handoff",
+      "restored": true,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-ng0d2z-8",
+        "position": [
+          -119437.49989991963,
+          8,
+          91060.6161414246
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "snapshot": {
+      "pose": {
+        "x": -119436.5,
+        "z": 91060.5,
+        "feet": 8.000996249999998,
+        "yaw": 0,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "acceptance": {
+        "site": {
+          "site": "civ:surface-v1:1417612859:-156:118",
+          "seed": 1417612859,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Meadowbridge",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1417612859:-156:118:temperate-sunfen:seed-sorter"
+        ],
+        "tradeAvailable": false
+      },
+      "duty": {
+        "offer": null,
+        "handoff": {
+          "canonicalId": "r1:greenhouse:temperate:large:004",
+          "sourceVersion": "78c579d5135769dccfa87d8f34c6e3a4ff5c1fef64bf1caae42549846053b22d",
+          "point": [
+            -119437,
+            8,
+            91060
+          ],
+          "cycle": 1
+        }
+      },
+      "worker": {
+        "id": "civ:surface-v1:1417612859:-156:118:temperate-sunfen:seed-sorter",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "offer-sorted-seed-handoff",
+        "restored": true,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-ng0d2z-8",
+          "position": [
+            -119437.49989991963,
+            8,
+            91060.6161414246
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "confirmationVisible": false
+    },
+    "handoff": {
+      "canonicalId": "r1:greenhouse:temperate:large:004",
+      "sourceVersion": "78c579d5135769dccfa87d8f34c6e3a4ff5c1fef64bf1caae42549846053b22d",
+      "point": [
+        -119437,
+        8,
+        91060
+      ],
+      "cycle": 1
+    },
+    "owners": {
+      "receipt": {
+        "placementSha256": "9ae32b70cccb49a325e36ed519649004e0e05b73af89ea13122bddb8c944a239",
+        "pavedStageSha256": "97ca072a62b5b4db30eae8f83e75a45b561d93a268ee881bebca70f24e59836e",
+        "plots": [
+          {
+            "canonicalId": "r1:greenhouse:temperate:large:004",
+            "sourceVersion": "78c579d5135769dccfa87d8f34c6e3a4ff5c1fef64bf1caae42549846053b22d",
+            "origin": [
+              -119464,
+              7,
+              91049
+            ],
+            "turns": 0
+          }
+        ]
+      },
+      "road": [
+        71,
+        71,
+        71
+      ],
+      "fixtures": [
+        {
+          "at": [
+            -119438,
+            8,
+            91059
+          ],
+          "asset": "pack4:059",
+          "purpose": "arrival-bench",
+          "expected": 172,
+          "live": false,
+          "orientation": 0,
+          "id": 172,
+          "facing": 0
+        },
+        {
+          "at": [
+            -119419,
+            8,
+            91060
+          ],
+          "asset": "pack4:057",
+          "purpose": "seed-store",
+          "expected": 170,
+          "live": false,
+          "orientation": 0,
+          "id": 170,
+          "facing": 0
+        },
+        {
+          "at": [
+            -119451,
+            8,
+            91070
+          ],
+          "asset": "pack4:057",
+          "purpose": "dry-seed-shelf",
+          "expected": 170,
+          "live": false,
+          "orientation": 0,
+          "id": 170,
+          "facing": 0
+        },
+        {
+          "at": [
+            -119434,
+            8,
+            91073
+          ],
+          "asset": "pack4:058",
+          "purpose": "propagation-table",
+          "expected": 171,
+          "live": false,
+          "orientation": 0,
+          "id": 171,
+          "facing": 0
+        },
+        {
+          "at": [
+            -119406,
+            8,
+            91072
+          ],
+          "asset": "pack4:058",
+          "purpose": "potting-table",
+          "expected": 171,
+          "live": false,
+          "orientation": 0,
+          "id": 171,
+          "facing": 0
+        },
+        {
+          "at": [
+            -119453,
+            8,
+            91086
+          ],
+          "asset": "live:dirt",
+          "purpose": "soil-bed",
+          "expected": 2,
+          "live": true,
+          "id": 2
+        },
+        {
+          "at": [
+            -119453,
+            8,
+            91091
+          ],
+          "asset": "live:dirt",
+          "purpose": "soil-bed",
+          "expected": 2,
+          "live": true,
+          "id": 2
+        },
+        {
+          "at": [
+            -119453,
+            8,
+            91096
+          ],
+          "asset": "live:dirt",
+          "purpose": "soil-bed",
+          "expected": 2,
+          "live": true,
+          "id": 2
+        },
+        {
+          "at": [
+            -119435,
+            8,
+            91088
+          ],
+          "asset": "live:dirt",
+          "purpose": "soil-bed",
+          "expected": 2,
+          "live": true,
+          "id": 2
+        },
+        {
+          "at": [
+            -119424,
+            8,
+            91086
+          ],
+          "asset": "live:dirt",
+          "purpose": "soil-bed",
+          "expected": 2,
+          "live": true,
+          "id": 2
+        },
+        {
+          "at": [
+            -119404,
+            8,
+            91085
+          ],
+          "asset": "live:dirt",
+          "purpose": "soil-bed",
+          "expected": 2,
+          "live": true,
+          "id": 2
+        },
+        {
+          "at": [
+            -119404,
+            8,
+            91090
+          ],
+          "asset": "live:dirt",
+          "purpose": "soil-bed",
+          "expected": 2,
+          "live": true,
+          "id": 2
+        },
+        {
+          "at": [
+            -119404,
+            8,
+            91095
+          ],
+          "asset": "live:dirt",
+          "purpose": "soil-bed",
+          "expected": 2,
+          "live": true,
+          "id": 2
+        }
+      ],
+      "banks": {
+        "base": "f815a54a6949af2389778d5bef307d97db4f1b6c94aa6573f0230df272d51446",
+        "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+        "pack2": "a6c2f671498fcd71b4e9144a49c933576be947bb2104e250db138cf569598ab3",
+        "manual14": "f1ae1ed418b29234f5eab1190eb53991b055664a76daca15ba1568b589cb193d",
+        "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+        "pack3": "ae24e1214827dbcae3bcb1c348cd5dd75e9cdeba51a09bf3d10657de97cb0080"
+      }
+    },
+    "exactLedger": true,
+    "exactInitialWorkday": true,
+    "workdaySha256": "ba6cb6f4c44019fd49d4e69d303ed1a6e1304cfe25c35b45dc413da73d807d85",
+    "ledgerSha256": "aa2a2b050cdd97371af6634db49f9b27a9a76ebb24399c496205612fb64926b1",
+    "sameWorker": true,
+    "exactOwners": true,
+    "offline": true,
+    "glError": 0,
+    "contextLost": false
+  },
+  "visitAuditSha256": "cd3ff2fc299503083cf50a545e8f3462f10d473526364a0eb71c950bef71ecc3",
+  "verified": true,
+  "installedFunctional": true,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:42435",
+    "profileAbsentMs": 1798337070229,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "8bd10620329989962117dcb459a355b230b105ddbdbad72e6a08341c424321c8",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798337071440,
+        "requests": [
+          {
+            "requestId": "E3B50C5228E334515D9F82C9C23A077A",
+            "method": "GET",
+            "url": "http://127.0.0.1:42435/preboot",
+            "ms": 1798337072244
+          },
+          {
+            "requestId": "C4A03CDA5A8999D8D494A30012F254D3",
+            "method": "GET",
+            "url": "http://127.0.0.1:42435/?alpha-preview",
+            "ms": 1798337088967
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "E3B50C5228E334515D9F82C9C23A077A",
+            "url": "http://127.0.0.1:42435/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798337072906
+          },
+          {
+            "requestId": "C4A03CDA5A8999D8D494A30012F254D3",
+            "url": "http://127.0.0.1:42435/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798337088974
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:42435/preboot",
+            "ms": 1798337072923
+          },
+          {
+            "url": "http://127.0.0.1:42435/?alpha-preview",
+            "ms": 1798337088982
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:42435/preboot",
+            "ms": 1798337072215
+          },
+          {
+            "url": "http://127.0.0.1:42435/?alpha-preview",
+            "ms": 1798337088959
+          }
+        ],
+        "closedMs": 1798337242104,
+        "sessions": [
+          {
+            "name": "Session_13442810673399658",
+            "bytes": 16927,
+            "sha256": "7fc37bf4efb89ff564d9dba3d895f269878465c30dfb48afa6dce4cce845e173",
+            "createdMs": 1798337073398.9062,
+            "modifiedMs": 1798337238230.5889,
+            "visits": [
+              "http://127.0.0.1:42435/preboot",
+              "http://127.0.0.1:42435/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798337244501,
+        "requests": [
+          {
+            "requestId": "DA8E5457A3A0FF0D2E3B264CFE9E6040",
+            "method": "GET",
+            "url": "http://127.0.0.1:42435/?alpha-preview",
+            "ms": 1798337244623
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "DA8E5457A3A0FF0D2E3B264CFE9E6040",
+            "url": "http://127.0.0.1:42435/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798337244701
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:42435/?alpha-preview",
+            "ms": 1798337244728
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:42435/?alpha-preview",
+            "ms": 1798337244600
+          }
+        ],
+        "closedMs": 1798337280296,
+        "sessions": [
+          {
+            "name": "Session_13442810673399658",
+            "bytes": 16927,
+            "sha256": "7fc37bf4efb89ff564d9dba3d895f269878465c30dfb48afa6dce4cce845e173",
+            "createdMs": 1798337073398.9062,
+            "modifiedMs": 1798337238230.5889,
+            "visits": [
+              "http://127.0.0.1:42435/preboot",
+              "http://127.0.0.1:42435/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442810845762236",
+            "bytes": 18544,
+            "sha256": "39a1cbb11876335f69f40c5576ad872688da25cda0ffa53cbe95b043c3ac7857",
+            "createdMs": 1798337245758.7593,
+            "modifiedMs": 1798337279523.5237,
+            "visits": [
+              "http://127.0.0.1:42435/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "4b5e4fd204ab50bf8a0c4a4d68ef34b2c85f924ea2c6cf08b7908f35a2a83b7b"
+      }
+    ]
+  },
+  "wallSeconds": 210.09090152399997
+}

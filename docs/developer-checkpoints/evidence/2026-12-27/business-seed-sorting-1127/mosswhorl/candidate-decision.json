@@ -1,0 +1,46 @@
+{
+  "schema": "mythwrought.original-service-production.v1",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "priorProductionVersions": 595,
+  "status": "pending-canonical-review",
+  "candidateVersions": 2,
+  "entries": [
+    {
+      "canonicalId": "r1:farm-barn:enchanted-forest:medium:002",
+      "sourceVersion": "949fd19cb5b2cbb6e21bd0c43a83e8fc1fc497372bc5a2dbc97a9823efefdbd9",
+      "biome": "enchanted-forest",
+      "source": {
+        "path": "src/building-pool/builder-b-hearths/session33-services.mjs",
+        "blob": "825941a760a6ffd8be4ac8ca8053eb1c8e6c206f"
+      },
+      "role": "seed-sorter",
+      "classes": [
+        "town"
+      ],
+      "turns": 0,
+      "native": "sha256:806d963e4197e50654d4dc6c090ea76c0cb0477e9a4823a4a82ff16e239f4ac3#r1:farm-barn:enchanted-forest:medium:002",
+      "functional": "sha256:0000000000000000000000000000000000000000000000000000000000000000#pending-installed-run",
+      "originalVisual": "sha256:0000000000000000000000000000000000000000000000000000000000000000#pending-installed-run",
+      "placementContractSha256": "b6c8421f924c7076c5a3a25dee655fbe1053261734cf0edcc00bbd5676506534"
+    },
+    {
+      "canonicalId": "r1:greenhouse:mountain:medium:002",
+      "sourceVersion": "d040f50f9d5cde4c7516fba17b50e0295da56ca5bb56fe485151817dfdfc150c",
+      "biome": "mountain",
+      "source": {
+        "path": "src/building-pool/builder-6/session12-husbandry.mjs",
+        "blob": "89dd2b70481c3269a8a865bd7a8db94c43cfe452"
+      },
+      "role": "seed-sorter",
+      "classes": [
+        "town"
+      ],
+      "turns": 0,
+      "native": "sha256:5a89ebb11afa7551b1a4968f482eeb0bb2f0a0192555d4fd9ffcba65f87f9e24#r1:greenhouse:mountain:medium:002",
+      "functional": "sha256:0000000000000000000000000000000000000000000000000000000000000000#pending-installed-run",
+      "originalVisual": "sha256:0000000000000000000000000000000000000000000000000000000000000000#pending-installed-run",
+      "placementContractSha256": "aa807e2d1de6903d00f10aea846b4cf69d98b07227a240e549c68cacb3216336"
+    }
+  ]
+}

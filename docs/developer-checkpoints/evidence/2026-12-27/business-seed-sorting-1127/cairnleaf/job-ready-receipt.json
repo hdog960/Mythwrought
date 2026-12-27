@@ -1,0 +1,114 @@
+{
+  "schema": "mythwrought.seed-sorting-site-candidate.v1",
+  "development": "cf496082f029c3d971c16f3e41ee276f66542094",
+  "alphaSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+  "source": "r1:greenhouse:mountain:medium:002",
+  "version": "d040f50f9d5cde4c7516fba17b50e0295da56ca5bb56fe485151817dfdfc150c",
+  "contract": "aa807e2d1de6903d00f10aea846b4cf69d98b07227a240e549c68cacb3216336",
+  "building": "Cairnleaf Switchback Glasshouse",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:310:111",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:greenhouse:mountain:medium:002",
+    "sourceVersion": "d040f50f9d5cde4c7516fba17b50e0295da56ca5bb56fe485151817dfdfc150c",
+    "origin": [
+      238399,
+      13,
+      85685
+    ],
+    "turns": 0
+  },
+  "name": "Graniteway",
+  "occupation": "seed-sorter",
+  "worker": "civ:surface-v1:1417612859:310:111:mountain-cairnleaf:seed-sorter",
+  "fixtures": 30,
+  "stationFixtures": [
+    {
+      "label": "seed-store",
+      "room": "potting",
+      "at": [
+        23,
+        1,
+        11
+      ],
+      "numericId": 170,
+      "waypoint": 0
+    },
+    {
+      "label": "transfer-seat",
+      "room": "transfer",
+      "at": [
+        31,
+        1,
+        22
+      ],
+      "numericId": 171,
+      "waypoint": 17
+    },
+    {
+      "label": "potting-table",
+      "room": "potting",
+      "at": [
+        10,
+        1,
+        5
+      ],
+      "numericId": 172,
+      "waypoint": 53
+    }
+  ],
+  "routePoints": 54,
+  "routeSha256": "05f83e34382fb844c06ce246abdaaf2c48490edcdccb486a2f8777c742081504",
+  "verifiedMovementTicks": [
+    1738,
+    1738
+  ],
+  "roadCells": 3,
+  "supervisedMs": 81373,
+  "handoff": {
+    "canonicalId": "r1:greenhouse:mountain:medium:002",
+    "sourceVersion": "d040f50f9d5cde4c7516fba17b50e0295da56ca5bb56fe485151817dfdfc150c",
+    "point": [
+      238410,
+      14,
+      85691
+    ],
+    "cycle": 1
+  },
+  "visitorReturns": 0,
+  "commerce": false,
+  "ledgerUnchanged": true,
+  "settingsSave": "World edits verified and saved",
+  "offlineOrigin": "ECONNREFUSED",
+  "coldWorkdayByteIdentical": true,
+  "reportSha256": "45693486d412de723c967594384f06de6fb46e32c3b6ff5343dc68ccd2cff7f0",
+  "nativePairSha256": "ac86d70880f0a91737be1e581b7b16151365d46d082f87de0a1738c706d72434",
+  "manifestSha256": "5577c75524f0364166093eaf9f299f82b0710c7e027e80593c3d7e5e06fe413e",
+  "nativeReportSha256": "c8954b6b4ba61012ff5ae468a3ca1a94e674981795c126a60c81cf165863e078",
+  "pins": {
+    "intrinsic": "7fc518a43fae668a31aa92b36402f3c54933008f938a23a27279304fcfb110b1",
+    "workday": "d0dfdf2d049a33c8101a74bcb4e385ea676e3db44666aec5b3dcbcb5353024b2",
+    "ledger": "a0962fa14ce35070fee5faa9459e0da9a75007625e1ce6c4639ffdf453e8053f",
+    "ownerGeometry": "3a263d20097d4740693ececed7f5e3c0a008dcacbdad1d58d8cc8ae8eff475ab",
+    "visitAudit": "3e7e641b16e750ad3b74e0a20db9e8d119aa3b5fefa82079388b89a1e487141d",
+    "runner": "659bd656ae77e5111f2903a3e19cbea2b16483e339d12aba1a2c54ada86580ce",
+    "localVerification": "1c4f2f7b5f1a41ad7354fbb45f032020c5668ec7a106994dafe10021d372e77d"
+  },
+  "screenshots": {
+    "counter.png": "3c27ecdd6eb4f9cd8f551d230a38239b73dabc42d79b1cac6aae1ead058342e1",
+    "confirmed.png": "d185daa19e97444e6ae07c08f8d8f2d3203d5a518a1b853ec3692c5ae3ed4511",
+    "saved.png": "17db3b8e8f780c9d0575129c45aa7720969638db37f7a028788b7af16b5d005c",
+    "cold-counter.png": "40d7b3518da5bd18d7ebde0399de4baefa73d87e0b5dce0b334906d072785c83"
+  },
+  "verifiedFunctional": true,
+  "installedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "cataloged": false,
+  "poolCredit": false,
+  "pendingIndependentReview": true
+}

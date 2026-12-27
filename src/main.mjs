@@ -3251,6 +3251,22 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }
     return stockSettlement?.[method]?.()??null;
   };
+  const seedControls=document.createElement('div');
+  seedControls.className='world-context-actions';
+  seedControls.hidden=true;
+  const confirmSorting=document.createElement('button');
+  confirmSorting.type='button';
+  confirmSorting.className='action';
+  confirmSorting.textContent='Confirm seed sorting';
+  seedControls.append(confirmSorting);
+  if(isolatedMountain&&!developmentHost)canvas.parentElement.append(seedControls);
+  confirmSorting.onclick=()=>{
+    const visit=ordinaryService('confirmSeedSorting');
+    if(!visit){message('The seed sorting could not be confirmed.');return;}
+    seedControls.hidden=true;
+    message('You confirm the seed sorting with the worker at '+visit.label+'.');
+    canvas.focus({preventScroll:true});
+  };
   const readWarmRoom=()=>ordinaryService('readWarmRoom');
   useWarmRoom.onclick=()=>{
     const visit=readWarmRoom();
@@ -6677,6 +6693,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     delete canvas.dataset.aetherwildsWildlife;
     delete canvas.dataset.aetherwildsOwners;
     updateInstitutionDiscovery();
+    seedControls.hidden=!ordinaryService('readSeedOffer');
     const publicBath=readWarmRoom();
     warmRoomControls.hidden=!publicBath;
     if(publicBath){
@@ -9286,6 +9303,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       rimecroftFeedStatus(){return rimecroftPreview?{bound:!!rimecroftFeedBinding,result:rimecroftFeedResult,recovery:rimecroftFeedRecovery}:null;},
       ordinaryRegisteredSchoolVisit(site){const visit=ordinaryStock.find(owner=>owner.site===site)?.observe?.()??null;return isRegisteredSchoolVisit(site,visit?.id)?visit:null;},
       ordinaryRegisteredLibraryVisit(site){const visit=ordinaryStock.find(owner=>owner.site===site)?.observe?.()??null;return visit?.service==='library-visit'?visit:null;},
+      ordinarySeedSorting(site){
+        const owner=ordinaryStock.find(row=>row.site===site&&row.readSeedOffer);
+        return owner?{offer:owner.readSeedOffer(),handoff:owner.readSeedHandoff()}:null;
+      },
       ordinaryWatchtowerDuty(site){const owner=ordinaryStock.find(row=>row.site===site&&row.readWatchtowerDuty);return owner?.readWatchtowerDuty()??null;},
       ordinaryVillageWorkday(occupation,site){
         const owners=site===undefined?ordinaryStock:ordinaryStock.filter(owner=>owner.site===site);

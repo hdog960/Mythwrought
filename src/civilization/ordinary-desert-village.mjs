@@ -23,6 +23,7 @@ import { isExactElderwillowPlot, ordinaryForestSettlementBaths, originalForestBa
 import { authorizesElderwillowTownService } from './elderwillow-town-capability.mjs';
 import { admittedForestLumberyardPlot, forestLumberyardTrade, forestLumberyardWorkday, isExactForestLumberyardPlot,
   openForestLumberyardCommerce } from './original-forest-lumberyard.mjs';
+import { seedSortingFor } from './original-seed-sorting.mjs';
 import { originalRegionalGrainBarns, originalTownGrainBarns } from './original-grain-barns.mjs';
 import {petShopSources} from './original-pet-shops.mjs';
 import {regionalLivestockFeedBarns} from './rimecroft-feed-stock.mjs';
@@ -198,6 +199,48 @@ async function attachRegisteredTownStable(ports,scope,{catalog,readCatalog,roads
   if(!settlement)return Object.freeze({site:scope.site,citizens:[],isCurrent,readAnimalShelter,isTradeAvailable:()=>false});
   return Object.freeze(Object.defineProperties({}, {...Object.getOwnPropertyDescriptors(settlement),readAnimalShelter:{enumerable:true,value:readAnimalShelter}}));
 }
+// Share the verified Town placement and paved road intake. A sorter has no stock,
+// does not open a merchant venue and cannot replace another registered service.
+async function attachSeedSorting(ports, receipts, plots, catalog, digest, settlement) {
+  const { scope } = receipts;
+  const contracts = [];
+  for (const plot of plots) {
+    const role = seedSortingFor(plot);
+    if (!role) continue;
+    const { canonicalId, sourceVersion, settlement: classification } = role;
+    const [, category, biome, size] = canonicalId.split(':');
+    const [x,,z] = plot.origin, region = settlementRegionAt(x,z), row = catalog?.get?.(canonicalId);
+    if (row?.canonicalId !== canonicalId || row.sourceVersion !== sourceVersion || row.category !== category ||
+        row.biome !== biome || row.size !== size || !row.settlements?.includes(classification) ||
+        !region || scope.site !== 'civ:surface-v1:' + [scope.seed,region.regionX,region.regionZ].join(':') ||
+        !plots.every(p => p.canonicalId.split(':')[2] === biome) ||
+        plots.filter(p => p.canonicalId === canonicalId).length !== 1 ||
+        !row.placement || await digest(row.placement) !== role.placementContractSha256) continue;
+    contracts.push(role);
+  }
+  if (!contracts.length || !ports.isCurrent()) return settlement;
+  const workers = await openVillageWorkplaces(ports, receipts, { biome: contracts[0].canonicalId.split(':')[2], contracts });
+  if (!workers.length || !ports.isCurrent()) return settlement;
+  function visit(confirm = false) {
+    if (!ports.isCurrent() || ports.canTrade?.() !== true) return null;
+    for (const { citizen, observe } of workers) {
+      const cycle = citizen.readCompletedCycles();
+      if (!cycle || cycle <= (citizen.readHandoff()?.cycle ?? 0)) continue;
+      const offer = observe();
+      if (offer && (!confirm || citizen.confirmHandoff())) return { ...offer, point: [...offer.point], cycle };
+    }
+    return null;
+  }
+  const prior = settlement ?? { site: scope.site, isCurrent: ports.isCurrent, isTradeAvailable: () => false };
+  return Object.freeze(Object.defineProperties({}, {
+    ...Object.getOwnPropertyDescriptors(prior),
+    citizens: { enumerable: true, value: Object.freeze([...(prior.citizens ?? []), ...workers.map(w => w.citizen)]) },
+    readSeedOffer: { enumerable: true, value: () => visit() },
+    confirmSeedSorting: { enumerable: true, value: () => visit(true) },
+    readSeedHandoff: { enumerable: true, value: () => workers.reduce((h, w) => h ?? w.citizen.readHandoff(), null) },
+  }));
+}
+
 // Source-bound Town grain reception: retain other installed roles and real paving.
 async function attachRegisteredTownGrain(ports,scope,{catalog,readCatalog,roads},settlement){
   if(settlementClassForSite(scope?.site)!=='town'||!roads?.length)return settlement;
@@ -208,6 +251,10 @@ async function attachRegisteredTownGrain(ports,scope,{catalog,readCatalog,roads}
   if(!plots?.length)return settlement;
   const actual=catalog??await Promise.resolve().then(readCatalog).catch(()=>null);
   const digest=async value=>[...new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(value))))].map(x=>x.toString(16).padStart(2,'0')).join('');
+  const receipts={scope,placement,paving,placementSha256,pavedStageSha256},activePorts={...ports,isCurrent};
+  if (plots.some(seedSortingFor)) {
+    settlement = await attachSeedSorting(activePorts, receipts, plots, actual, digest, settlement);
+  }
   const authorized=[];
   for(const policy of [...originalSnowTownGrainBarns, ...originalTownGrainBarns]){
     const plot=plots.find(p=>p.canonicalId===policy.canonicalId&&p.sourceVersion===policy.sourceVersion&&p.turns===policy.turns);
@@ -216,7 +263,6 @@ async function attachRegisteredTownGrain(ports,scope,{catalog,readCatalog,roads}
     if(row?.sourceVersion===plot.sourceVersion&&row.biome===policy.canonicalId.split(':')[2]&&row.settlements?.includes('town')&&row.category==='farm-barn'&&row.placement&&await digest(row.placement)===policy.placementContractSha256&&region&&scope.site==='civ:surface-v1:'+ [scope.seed,region.regionX,region.regionZ].join(':'))authorized.push(policy);
   }
   if(!authorized.length||!isCurrent())return settlement;
-  const receipts={scope,placement,paving,placementSha256,pavedStageSha256},activePorts={...ports,isCurrent};
   const biome = authorized[0].canonicalId.split(':')[2];
   const workplaces=await openVillageWorkplaces(activePorts,receipts,{biome,contracts:authorized});
   const live=(await Promise.all(workplaces.map(async barn=>{const policy=authorized.find(p=>p.canonicalId===barn.canonicalId);const venue=await openBarnStockCommerce(activePorts,receipts,barn,{label:policy.building,catalogRevision:'civ:'+policy.key+':wares-v1',valuationRevision:'adventure:ad5:'+policy.key+'-v1',stockPolicyRevision:policy.stockPolicyRevision});return venue?{barn,venue}:null;}))).filter(Boolean);

@@ -1,0 +1,114 @@
+{
+  "schema": "mythwrought.seed-sorting-site-candidate.v1",
+  "development": "cf496082f029c3d971c16f3e41ee276f66542094",
+  "alphaSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+  "source": "r1:greenhouse:enchanted-forest:large:003",
+  "version": "0fb5b43a8e64cef4911fefc8a4f4b3666e397c115318db7e13304915f73226ed",
+  "contract": "0905b624d7918cc1ed594ec9dbf60bca7dae64b8143a72c4e8b4a1b206bed594",
+  "building": "Moonwillow Five-Gallery Conservatory",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:411:-214",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:greenhouse:enchanted-forest:large:003",
+    "sourceVersion": "0fb5b43a8e64cef4911fefc8a4f4b3666e397c115318db7e13304915f73226ed",
+    "origin": [
+      316212,
+      13,
+      -164049
+    ],
+    "turns": 0
+  },
+  "name": "Fernmarket",
+  "occupation": "seed-sorter",
+  "worker": "civ:surface-v1:1417612859:411:-214:enchanted-forest-moonwillow:seed-sorter",
+  "fixtures": 16,
+  "stationFixtures": [
+    {
+      "label": "seed-storage",
+      "room": "seed-spine",
+      "at": [
+        46,
+        1,
+        32
+      ],
+      "numericId": 170,
+      "waypoint": 0
+    },
+    {
+      "label": "seed-table",
+      "room": "seed-spine",
+      "at": [
+        36,
+        1,
+        50
+      ],
+      "numericId": 172,
+      "waypoint": 26
+    },
+    {
+      "label": "arrival-bench",
+      "room": "arrival",
+      "at": [
+        36,
+        1,
+        12
+      ],
+      "numericId": 171,
+      "waypoint": 68
+    }
+  ],
+  "routePoints": 69,
+  "routeSha256": "3844076a4527be3a93d7d17f50197a8bee34c40a5590c72a278736400a38f069",
+  "verifiedMovementTicks": [
+    2242,
+    2242
+  ],
+  "roadCells": 3,
+  "supervisedMs": 77404,
+  "handoff": {
+    "canonicalId": "r1:greenhouse:enchanted-forest:large:003",
+    "sourceVersion": "0fb5b43a8e64cef4911fefc8a4f4b3666e397c115318db7e13304915f73226ed",
+    "point": [
+      316249,
+      14,
+      -164036
+    ],
+    "cycle": 1
+  },
+  "visitorReturns": 0,
+  "commerce": false,
+  "ledgerUnchanged": true,
+  "settingsSave": "World edits verified and saved",
+  "offlineOrigin": "ECONNREFUSED",
+  "coldWorkdayByteIdentical": true,
+  "reportSha256": "281678e36da5198034ecd29252f6d38fef7b4fcda4e719ea43a7fdf1a8ac8ae8",
+  "nativePairSha256": "8e106f90dba4bdeaab733b821ffc0307dc61005d74a4fe82b953db14ca922082",
+  "manifestSha256": "5577c75524f0364166093eaf9f299f82b0710c7e027e80593c3d7e5e06fe413e",
+  "nativeReportSha256": "f503b36af523a43bdd5cc677eefe9cdfb2742680d2661626577d36759725a946",
+  "pins": {
+    "intrinsic": "cba6a79e9425688a9367d647a8a8ba2985cced1a3ef85f7634420af254d2b0d6",
+    "workday": "6dc1214f7213cc5f509af49d2e07afb0e6a4db1710e2ffe14ac4e01b98d39dbf",
+    "ledger": "9d14cc1ff91dfbc77715b2a250941685df5dbc61d8f701dc71b1ef71b0bfa943",
+    "ownerGeometry": "c5a3f618ea5b193c1ab437e1d8ecb48072c2943b0ca5b58fc902e5b1388d8f7a",
+    "visitAudit": "234bcd3e7e3ca401d0f1234e6d60d108a693a6380f5bb06d25ba29f7c64cc484",
+    "runner": "d9f9b41d8671cbcc818d1257eb5eeb85fbfb9298029446f9f116aa388b93ae7b",
+    "localVerification": "3ef258fe91b19c1ca608cddac73f3b1b8e867a74f15f00596fdb92069de6f9b5"
+  },
+  "screenshots": {
+    "counter.png": "5277fbc90c1d0bcd4cb1edb2ed20e23380559ee35aad1b85d0bac6b7750b35ca",
+    "confirmed.png": "6ff21f495318293feb6c4b2296e003cb254684644539746ad75f6dd85a3f376b",
+    "saved.png": "e60f6cf721984f8f3db56847b250ff96a176d7aa235602494b8de324f68c05be",
+    "cold-counter.png": "828eb7eb76135ae783deddc2be02cfa69cc6173d9a99d9676c4c31d8362b8c6e"
+  },
+  "verifiedFunctional": true,
+  "installedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "cataloged": false,
+  "poolCredit": false,
+  "pendingIndependentReview": true
+}

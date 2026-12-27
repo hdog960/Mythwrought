@@ -1,0 +1,114 @@
+{
+  "schema": "mythwrought.seed-sorting-site-candidate.v1",
+  "development": "cf496082f029c3d971c16f3e41ee276f66542094",
+  "alphaSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+  "source": "r1:greenhouse:mountain:large:003",
+  "version": "105099ebe8487756053854e557250d7d9d0604e5178c4692c97c1e8b550325fe",
+  "contract": "5d6d3eb7a7983e653d4bba5dd179cc52e3ea504f69f42c063fc3d5d3a21e37b5",
+  "building": "Cragroot Four-Terrace Seed Conservatory",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:393:-50",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:greenhouse:mountain:large:003",
+    "sourceVersion": "105099ebe8487756053854e557250d7d9d0604e5178c4692c97c1e8b550325fe",
+    "origin": [
+      302058,
+      13,
+      -38210
+    ],
+    "turns": 0
+  },
+  "name": "Screebridge",
+  "occupation": "seed-sorter",
+  "worker": "civ:surface-v1:1417612859:393:-50:mountain-cragroot:seed-sorter",
+  "fixtures": 50,
+  "stationFixtures": [
+    {
+      "label": "seed-cabinet",
+      "room": "north-seed",
+      "at": [
+        12,
+        1,
+        27
+      ],
+      "numericId": 170,
+      "waypoint": 0
+    },
+    {
+      "label": "west-bench",
+      "room": "west-gallery",
+      "at": [
+        8,
+        1,
+        44
+      ],
+      "numericId": 171,
+      "waypoint": 31
+    },
+    {
+      "label": "seed-table",
+      "room": "north-seed",
+      "at": [
+        26,
+        1,
+        7
+      ],
+      "numericId": 172,
+      "waypoint": 84
+    }
+  ],
+  "routePoints": 85,
+  "routeSha256": "a57ec751f7bf023793abd73059c9f341124a01ad4e1314e854a55b1ee8cf303b",
+  "verifiedMovementTicks": [
+    2764,
+    2764
+  ],
+  "roadCells": 3,
+  "supervisedMs": 57458,
+  "handoff": {
+    "canonicalId": "r1:greenhouse:mountain:large:003",
+    "sourceVersion": "105099ebe8487756053854e557250d7d9d0604e5178c4692c97c1e8b550325fe",
+    "point": [
+      302083,
+      14,
+      -38202
+    ],
+    "cycle": 1
+  },
+  "visitorReturns": 0,
+  "commerce": false,
+  "ledgerUnchanged": true,
+  "settingsSave": "World edits verified and saved",
+  "offlineOrigin": "ECONNREFUSED",
+  "coldWorkdayByteIdentical": true,
+  "reportSha256": "c2476a8e87bdc313e4234d4848108811548c679a8cc8a736edee9f3e3e76f891",
+  "nativePairSha256": "027fd56b29f517d23af085da7ef50ff191c8bd5fca7070aa41ce9ec00999b1a5",
+  "manifestSha256": "5577c75524f0364166093eaf9f299f82b0710c7e027e80593c3d7e5e06fe413e",
+  "nativeReportSha256": "4d023a653fd3b20c7e29ea1a67938a460f32716093543f8322abab82293dd747",
+  "pins": {
+    "intrinsic": "0191f1949c7adbbab8ae5fedd5a399ed9912108c02229ef72c0f45daadd1a93e",
+    "workday": "c7ce2aaa5556d4f6c951636cb1428743a20b39c761649cac9c9d3f7fd6c4b4d8",
+    "ledger": "fa2cbb9a92ff62d68ad82de2b8dd67f0a3275a620f6a811ee806870772b3d802",
+    "ownerGeometry": "0f8f84930982df73af6c53d052b391addd7cea83aa8862313d253d7271ba8577",
+    "visitAudit": "1cae3426d84054d6309af95233f1c7ea3ee8e35281fd5bb2f2cdcb365eb8f7f6",
+    "runner": "c577798b8a70d6eedcd131737bb86b8349973367cf244da45490d2b916fd86e7",
+    "localVerification": "d826dfaa600dd894ef8dd8817714b8755e286fcfb225c6a61951cc19a1b0df85"
+  },
+  "screenshots": {
+    "counter.png": "718931a3abd57882880bcbd86a2b8edb79c1025d585c71c25275b7a145e830ba",
+    "confirmed.png": "d878c61060304bcf0e8f39c6966b09cb67e806e904a1721a58b5d769f72d4d04",
+    "saved.png": "187e3632d77a9472cd0cd9558828025b4b5d73a1279cae2ddd55360e6a4c8b71",
+    "cold-counter.png": "1aa9cd962e8d74154261cf4cf9a3b8df0dc2d642cea4aae6c91a5677c7fcbe58"
+  },
+  "verifiedFunctional": true,
+  "installedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "cataloged": false,
+  "poolCredit": false,
+  "pendingIndependentReview": true
+}

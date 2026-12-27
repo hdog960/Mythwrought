@@ -1,0 +1,114 @@
+{
+  "schema": "mythwrought.seed-sorting-site-candidate.v1",
+  "development": "cf496082f029c3d971c16f3e41ee276f66542094",
+  "alphaSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+  "source": "r1:greenhouse:snow:large:004",
+  "version": "9e4cbfb9774688f9fd7756714a7c5bb4757b82fa4c15df0f7f0b8fb2233e4f42",
+  "contract": "b0bd6d46a02b8ac7229621deea1c44e49dfdcc02d80e69313956647ca0da758c",
+  "building": "Frostbloom Staggered Glass Garden",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:-976:1565",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:greenhouse:snow:large:004",
+    "sourceVersion": "9e4cbfb9774688f9fd7756714a7c5bb4757b82fa4c15df0f7f0b8fb2233e4f42",
+    "origin": [
+      -749247,
+      14,
+      1202305
+    ],
+    "turns": 0
+  },
+  "name": "Wintercross",
+  "occupation": "seed-sorter",
+  "worker": "civ:surface-v1:1417612859:-976:1565:snow-frostbloom:seed-sorter",
+  "fixtures": 9,
+  "stationFixtures": [
+    {
+      "label": "seed-store",
+      "room": "seed",
+      "at": [
+        14,
+        1,
+        25
+      ],
+      "numericId": 170,
+      "waypoint": 0
+    },
+    {
+      "label": "propagation-table",
+      "room": "propagation",
+      "at": [
+        49,
+        1,
+        56
+      ],
+      "numericId": 172,
+      "waypoint": 72
+    },
+    {
+      "label": "arrival-bench",
+      "room": "arrival",
+      "at": [
+        39,
+        1,
+        6
+      ],
+      "numericId": 171,
+      "waypoint": 130
+    }
+  ],
+  "routePoints": 131,
+  "routeSha256": "2ad140af089ab3bd4d46695a349383737e183ae8dce88aaaba59d4a572fb9641",
+  "verifiedMovementTicks": [
+    4282,
+    4282
+  ],
+  "roadCells": 3,
+  "supervisedMs": 77737,
+  "handoff": {
+    "canonicalId": "r1:greenhouse:snow:large:004",
+    "sourceVersion": "9e4cbfb9774688f9fd7756714a7c5bb4757b82fa4c15df0f7f0b8fb2233e4f42",
+    "point": [
+      -749207,
+      15,
+      1202312
+    ],
+    "cycle": 1
+  },
+  "visitorReturns": 0,
+  "commerce": false,
+  "ledgerUnchanged": true,
+  "settingsSave": "World edits verified and saved",
+  "offlineOrigin": "ECONNREFUSED",
+  "coldWorkdayByteIdentical": true,
+  "reportSha256": "ac9e65d992c5cbd8653abf26c0333d8c83959384bf05e7cabfba02e0e0b13bce",
+  "nativePairSha256": "bcdc415686718b0a6e3ea1934071ea7cac265c013ce4571f5d31bb4174488501",
+  "manifestSha256": "5577c75524f0364166093eaf9f299f82b0710c7e027e80593c3d7e5e06fe413e",
+  "nativeReportSha256": "f2d622e57f7609bc8ae06be20d84a0b982767fd1d91a76af4d05e5f5732ded94",
+  "pins": {
+    "intrinsic": "976d66d988173995a6cb9753baf3afe6479547b904cd5a7116d983d9df81dcef",
+    "workday": "1acc72f353c0ce27721a5ae466655dcf94bb957d3283a60124da529a84852a40",
+    "ledger": "6eb4a03e9b50bcebb1fd389017ac5d72e3894ac6a502cd42151c6af239690494",
+    "ownerGeometry": "3a548a6905cf5b968015b2acfc846f0ca49bbe1cc455f2c052a710b14b96f455",
+    "visitAudit": "1664c3f479b2da41d214af5bf1569277d99294be69b2c98db65b596d8902091b",
+    "runner": "c577798b8a70d6eedcd131737bb86b8349973367cf244da45490d2b916fd86e7",
+    "localVerification": "285b49fad8d47b01f92eb86d1ee1aecc6d08dc1feef34d55005cac63c2d9af24"
+  },
+  "screenshots": {
+    "counter.png": "05a03b9eeea107e64047d4ebab6540b94f9170c53025c8dc44b2d35876370fef",
+    "confirmed.png": "77dacb4715e1285286f19b4e4e22ba578ecf95819ad5f24d83f589b1ee684bef",
+    "saved.png": "9f87a0db05ca49c52c2f07e599a957f6c606bc4f0e86f1982ae4032d733f4c8c",
+    "cold-counter.png": "9621fa13e863520b7a458ec8cba7d6ecdb8c505f450fbeaf40f7edd6c8ff7bf1"
+  },
+  "verifiedFunctional": true,
+  "installedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "cataloged": false,
+  "poolCredit": false,
+  "pendingIndependentReview": true
+}

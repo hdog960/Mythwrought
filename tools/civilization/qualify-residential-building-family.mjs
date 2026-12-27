@@ -44,6 +44,7 @@ import { readOriginalGeometryTransfer } from './original-geometry-transfer.mjs';
 import { traceOriginalHearthRoutes } from './original-hearth-routes.mjs';
 import { verifyAuthoredHearthWorkday, verifyAuthoredInnReception } from './original-service-workday.mjs';
 import { verifyOriginalStableShelter } from './original-stable-shelter.mjs';
+import { seedSortingFor, originalSeedSorting } from '../../src/civilization/original-seed-sorting.mjs';
 import { walkResidentRoute } from './resident-route-traversal.mjs';
 import { walkHouse } from './mounted-hearth-access.mjs';
 import { authenticatePinnedBlueprint } from './pinned-builder-sources.mjs';
@@ -456,6 +457,42 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
           }
           catch (error) { result.receptionRefusal = String(error.message).split('\n')[0]; }
         }
+      } else if (originalSeedSorting.some(row => row.canonicalId === canonicalId)) {
+        check = 'original-seed-sorting-workday';
+        const plot = { ...plan, canonicalId, sourceVersion, turns }, binding = seedSortingFor(plot);
+        assert(binding && sha(JSON.stringify(blueprint)) === sourceVersion);
+        assert.equal(sha(JSON.stringify(contract)), binding.placementContractSha256);
+        assert.deepEqual(overrides, []);
+        const { routeOffset, publicCell, seedStations, fixtures, occupation, appearance, floor } = binding;
+        const walkable = new Set(blueprint.walkable.map(String));
+        const inside = (p, room) => p.every((v,i) => v >= room.min[i] && v < room.max[i]);
+        const cells = routeOffset.map(p => p.map(Math.floor));
+        const adjacent = (a,b) => a[1] === b[1] && Math.abs(a[0]-b[0]) + Math.abs(a[2]-b[2]) === 1;
+        assert([...cells, publicCell].every(p => walkable.has(String(p))));
+        assert(!cells.some(p => String(p) === String(publicCell)) && adjacent(publicCell, cells.at(-1)));
+        assert.equal(blueprint.placements.filter(c => c.role === 'furnishing').length, fixtures.length);
+        assert.deepEqual(new Set(seedStations.map(s => fixtures[s.fixture].numericId)), new Set([170,171,172]));
+        for (const [i, {fixture, waypoint, room, label}] of seedStations.entries()) {
+          const station = fixtures[fixture], bounds = blueprint.rooms.find(r => r.id === room);
+          assert(bounds && inside(station.at,bounds) && inside(cells[waypoint],bounds));
+          assert(adjacent(station.at, cells[waypoint]) && (i ? waypoint > seedStations[i-1].waypoint : waypoint === 0));
+          assert.equal(blueprint.placements.filter(c => c.role === 'furnishing' && c.asset === station.asset &&
+            String(c.at) === String(station.at) && (c.purpose ?? c.label) === label).length, 1);
+        }
+        assert.equal(seedStations.at(-1).waypoint, cells.length-1);
+        assert(inside(publicCell,blueprint.rooms.find(r => r.id === seedStations.at(-1).room)));
+        const [work] = inspectVillageWorkplaces(cold, [plot], [binding]);
+        assert(work);
+        const query = createWorldQuery(createM7MobCollisionReader(cold), { resident: () => true, sectionAt: runtimeSectionForY });
+        const verifiedMovementTicks = [work.route, work.route.toReversed()].map(path => {
+          const movement = walkResidentRoute(query, path, cold.seed, resident);
+          assert.ok(movement.ok && movement.grounded, JSON.stringify(movement));
+          return movement.ticks;
+        });
+        result.workday = { occupation, appearance, activity: 'seed sorting', liveCoverage: true,
+          derivedFromOriginalRooms: true, nativeBinding: binding, verifiedMovementTicks,
+          visitor: { room: seedStations.at(-1).room, cell: publicCell, floor },
+          staff: { room: seedStations[0].room, cell: cells[0] }, route: routeOffset };
       } else if (category === 'tavern' && villagePublicanForPlot({ canonicalId, sourceVersion, turns })) {
         check = 'original-publican-counter-and-workday';
         const plot = { ...plan, canonicalId, sourceVersion, turns }, binding = villagePublicanForPlot(plot);

@@ -1,3 +1,4 @@
+import { seedSortingFor } from './original-seed-sorting.mjs';
 import {inactiveSecondForgeAnvilAt} from './original-blacksmith-second-layout.mjs';
 import {isRegisteredTownPetShop} from './original-pet-shops.mjs';
 import {desertGatehouseBrickBindings} from './desert-gatehouse-brick-bindings.mjs';
@@ -604,6 +605,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
         buildHearthsDoorSuccessor(blueprint);
       const house = { plan, overlay, approach: approaches[0], approachFill, ...housePositions(overlay, plan) };
       if (ordinaryInstitutionHill && (institution || ['stable','inn','farm-barn','bathhouse'].includes(blueprint.category) ||
+          blueprint.category === 'greenhouse' && seedSortingFor(plan)?.settlement === site.classification ||
           blueprint.category === 'tavern' && villagePublicanForPlot(plan)?.settlement === site.classification))
         institutionHillBlueprint = blueprint;
       if (planned.hillside) hillsideHearth = house;

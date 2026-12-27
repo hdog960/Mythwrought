@@ -1,0 +1,38 @@
+{
+  "base": "e0a4cf80a344b7351a185192ae1afdb9b27b4b57",
+  "head": "1a54902c67eef99daed48a6b848969ae88e7b8fb",
+  "nativeReuseOnly": false,
+  "productionMetadata": [
+    "assets/civilization/ordinary-desert-production/catalog-pins.mjs",
+    "assets/civilization/ordinary-desert-production/catalog.json.gz",
+    "assets/civilization/ordinary-desert-production/decision.json",
+    "assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+    "assets/civilization/ordinary-desert-production/services/96345f8a0d1e5a80e81122025aa5a9051178b6ac018a09e4c7f1121ff0929ad5.json.gz",
+    "index.html",
+    "nonblock-stage-assets.json",
+    "recover.html",
+    "src/app-update.mjs",
+    "sw-m5.js",
+    "sw-nonblock-stage.js"
+  ],
+  "currentCode": [
+    "tests/civ-append-only-production-approvals.test.mjs",
+    "tests/civ-prepare-exact-forge-publication.test.mjs",
+    "tools/civilization/prepare-exact-forge-publication.mjs",
+    "tools/civilization/reviewed-family-forge.mjs",
+    "tools/civilization/verify-append-only-production-approvals.mjs"
+  ],
+  "otherRuntime": [],
+  "expected": {
+    "native": "6489c99066533368de94f2ecabab6377e1ba09621406cf4379dcdfa8e8b6acd5",
+    "pair": "7dbbad80192ea775c7781b810d96ff19aacf063b79b7646d8ec1ecc0172d203e",
+    "strict": "3ad073a2a8d433bc5a739dcde772b00fb8e06499137f344556310b1ee0534902",
+    "dynamic": "3e728757e9944d795889058e51350558ebccecefad94e2cceeaf68e8cea04cbc",
+    "entry": "d6012bfc866847c15fd77f59ae9c9034e00e37456ac5a3618cbc18e800e50c8a",
+    "manifest": "2557bdc3151bb4c6f37da2ccc067a14ece38274dedd6d375e8ba740296e970b0"
+  },
+  "unchangedExactCandidateProof": true,
+  "requiresCurrentOwnerReview": true,
+  "requiresRootHeavyGrant": true,
+  "queueRevision": 1157
+}

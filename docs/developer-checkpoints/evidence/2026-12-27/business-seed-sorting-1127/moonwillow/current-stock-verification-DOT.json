@@ -1,0 +1,89 @@
+{
+  "verified": true,
+  "candidateOnly": true,
+  "admitted": false,
+  "jobReady": false,
+  "poolCredit": false,
+  "source": "r1:greenhouse:enchanted-forest:large:003",
+  "sourceVersion": "0fb5b43a8e64cef4911fefc8a4f4b3666e397c115318db7e13304915f73226ed",
+  "contract": "0905b624d7918cc1ed594ec9dbf60bca7dae64b8143a72c4e8b4a1b206bed594",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:411:-214",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:greenhouse:enchanted-forest:large:003",
+    "sourceVersion": "0fb5b43a8e64cef4911fefc8a4f4b3666e397c115318db7e13304915f73226ed",
+    "origin": [
+      316212,
+      13,
+      -164049
+    ],
+    "turns": 0
+  },
+  "worker": "civ:surface-v1:1417612859:411:-214:enchanted-forest-moonwillow:seed-sorter",
+  "routePoints": 69,
+  "fixtures": 16,
+  "roadCells": 3,
+  "cycle": 1,
+  "handoff": {
+    "canonicalId": "r1:greenhouse:enchanted-forest:large:003",
+    "sourceVersion": "0fb5b43a8e64cef4911fefc8a4f4b3666e397c115318db7e13304915f73226ed",
+    "point": [
+      316249,
+      14,
+      -164036
+    ],
+    "cycle": 1
+  },
+  "ledgerUnchanged": true,
+  "negativeControls": [
+    "wrong version",
+    "changed crate",
+    "incorrect floor"
+  ],
+  "phases": [
+    [
+      "carry-sorted-seeds",
+      0
+    ],
+    [
+      "offer-sorted-seed-handoff",
+      0
+    ],
+    [
+      "return-to-seed-store",
+      0
+    ],
+    [
+      "sort-seeds",
+      0
+    ],
+    [
+      "carry-sorted-seeds",
+      1
+    ],
+    [
+      "offer-sorted-seed-handoff",
+      1
+    ]
+  ],
+  "hashes": {
+    "report.json": "281678e36da5198034ecd29252f6d38fef7b4fcda4e719ea43a7fdf1a8ac8ae8",
+    "private-manifest.json": "5577c75524f0364166093eaf9f299f82b0710c7e027e80593c3d7e5e06fe413e",
+    "native-report.json": "f503b36af523a43bdd5cc677eefe9cdfb2742680d2661626577d36759725a946",
+    "summary.json": "7db0b243fb91dac6dc0e7cf7d5c0bfd18f112970394c9c87f6a33236e5c42e9a",
+    "pair.json": "8e106f90dba4bdeaab733b821ffc0307dc61005d74a4fe82b953db14ca922082",
+    "role-source.json": "9b3ca2bfbc974265362bce89b99520b030853dd989479279d92b57697e701a41",
+    "workday.json": "6dc1214f7213cc5f509af49d2e07afb0e6a4db1710e2ffe14ac4e01b98d39dbf",
+    "ledger.json": "9d14cc1ff91dfbc77715b2a250941685df5dbc61d8f701dc71b1ef71b0bfa943",
+    "cold-ledger.json": "9d14cc1ff91dfbc77715b2a250941685df5dbc61d8f701dc71b1ef71b0bfa943",
+    "cold-workday.json": "6dc1214f7213cc5f509af49d2e07afb0e6a4db1710e2ffe14ac4e01b98d39dbf",
+    "visit-audit.json": "234bcd3e7e3ca401d0f1234e6d60d108a693a6380f5bb06d25ba29f7c64cc484",
+    "counter.png": "5277fbc90c1d0bcd4cb1edb2ed20e23380559ee35aad1b85d0bac6b7750b35ca",
+    "confirmed.png": "6ff21f495318293feb6c4b2296e003cb254684644539746ad75f6dd85a3f376b",
+    "saved.png": "e60f6cf721984f8f3db56847b250ff96a176d7aa235602494b8de324f68c05be",
+    "cold-counter.png": "828eb7eb76135ae783deddc2be02cfa69cc6173d9a99d9676c4c31d8362b8c6e"
+  }
+}

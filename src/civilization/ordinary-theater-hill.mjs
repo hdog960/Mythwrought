@@ -15,6 +15,7 @@ import {verifyPavedVillageConnections} from './village-connection.mjs';
 import {PHYSICAL_MAX_Y} from '../world-height.mjs';
 import {originalRegionalStableShelters} from './original-stable-shelters.mjs';
 import {originalRegionalInns} from './original-regional-inns.mjs';
+import { originalSeedSorting } from './original-seed-sorting.mjs';
 import { originalTownGrainBarns } from './original-grain-barns.mjs';
 import {originalSnowTownGrainBarns} from './original-snow-hearth-workplaces.mjs';
 import {villageBakeries} from './original-village-bakeries.mjs';
@@ -35,7 +36,7 @@ const reviewedButchers=()=>generalStoreSources.filter(s=>s.category==='butcher')
 const northPetHills=()=>generalStoreSources.filter(s=>((s.category==='pet-shop'&&(s.size==='medium'||s.key==='rimefin'||s.key==='fernmantle'))||isRegisteredTownPetShop(s))&&
   s.paired?.entrances.length===2&&s.paired.entrances.every(d=>d.road&&d.facing==='north'))
   .map(s=>({...s,placementContractSha256:s.placementSha256}));
-const exactHearthHillPolicies=()=>[originalStonefallBath,originalFrostspireBath,originalMossbasinBath,originalRimevaultBath,...exactTownBathHillPolicies,...originalRegionalStableShelters,...originalRegionalInns,...originalSnowTownGrainBarns,...originalTownGrainBarns,...villageButchers,...villageBakeries,...originalVillagePublicans,...reviewedButchers(),...northPetHills()].filter(p=>p.placementContractSha256);
+const exactHearthHillPolicies=()=>[originalStonefallBath,originalFrostspireBath,originalMossbasinBath,originalRimevaultBath,...exactTownBathHillPolicies,...originalRegionalStableShelters,...originalRegionalInns,...originalSnowTownGrainBarns,...originalTownGrainBarns,...originalSeedSorting,...villageButchers,...villageBakeries,...originalVillagePublicans,...reviewedButchers(),...northPetHills()].filter(p=>p.placementContractSha256);
 import {originalInstitutionPlacement} from './original-institution.mjs';
 import {allowsNewAlphaBuilding} from './alpha-building-scope.mjs';
 import {planSnowTreeClearance} from './prestige-snow-bearing.mjs';
@@ -376,7 +377,7 @@ export async function authorizeOrdinaryInstitutionHill(site,blueprint,contract){
     return {source:serialized,contract:expectedContract};
   }
   if(exactStable?.category==='pet-shop'&&!await prepareReviewedGeneralStore(blueprint,contract.sourceVersion))return null;
-  if(exactStable){const digest=async s=>[...new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');return source.id===contract.canonicalId&&['stable','inn','farm-barn','butcher','bakery','bathhouse','tavern','pet-shop'].includes(source.category)&&source.category===exactStable.canonicalId.split(':')[1]&&allowsNewAlphaBuilding(contract)&&await digest(serialized)===(exactStable.payloadSha256??contract.sourceVersion)&&await digest(expectedContract)===exactStable.placementContractSha256&&serialized===js(blueprint)&&expectedContract===js(contract)?{source:serialized,contract:expectedContract}:null;}
+  if(exactStable){const digest=async s=>[...new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');return source.id===contract.canonicalId&&['stable','inn','farm-barn','greenhouse','butcher','bakery','bathhouse','tavern','pet-shop'].includes(source.category)&&source.category===exactStable.canonicalId.split(':')[1]&&allowsNewAlphaBuilding(contract)&&await digest(serialized)===(exactStable.payloadSha256??contract.sourceVersion)&&await digest(expectedContract)===exactStable.placementContractSha256&&serialized===js(blueprint)&&expectedContract===js(contract)?{source:serialized,contract:expectedContract}:null;}
   const gate=deriveOriginalGatehouseGate(source,contract.sourceVersion);
   const lookout=lookoutSources.find(s=>s.canonicalId===source.id&&s.sourceVersion===contract.sourceVersion&&s.biome===site.biome&&s.settlement===site.classification);
   const townForge=registeredTownForgeHillPolicy(site,contract);
