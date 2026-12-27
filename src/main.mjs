@@ -143,6 +143,7 @@ import {inspectG2Landing,commitG2Landing} from './creative-integration/g2-landin
 import {MANUAL_FIVE_PACK_CATALOG,resolveManualFivePackAsset} from './builder-assets/manual-five-pack.mjs';
 import {createManual14SavedBridge,prepareManual14MasonryRecovery} from './builder-assets/manual14-layer.mjs';
 import {meshManual14Chunk} from './builder-assets/manual14-mesh.mjs';
+import {describeTransparentOnlyUpload,transparentOnlyDrawReceipt} from './prestige-transparent-owner-witness.mjs';
 import {uploadCompactPack1Atlas,withCompactPack1Sampling} from './builder-assets/manual-pack1-compact.mjs';
 import {createManualFivePackLiveBuilder,savedPack5EditBlocker} from './builder-assets/manual-five-pack-live.mjs';
 import {createPack3LiveBridge,isPack3BlockId,supportsStockPack3RoofInstancing} from './builder-assets/pack3-live.mjs';
@@ -5611,7 +5612,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(chunk.styledOpaque)deleteIndexedTerrainStyle(gl,chunk.styledOpaque);
   }
   // Both buffers stage before publishing; on failure neither can leak.
-  function uploadPack2Chunk({vertices,indices,indexRanges,packedOpaque:packed,roofInstances,indexedRoofSelectors,styledOpaque:styled,brickRoof:brickPacket,manualVertices=0,manualInstances=0},water,section=0,key){
+  function uploadPack2Chunk({vertices,indices,indexRanges,packedOpaque:packed,roofInstances,indexedRoofSelectors,styledOpaque:styled,brickRoof:brickPacket,manualVertices=0,manualInstances=0,transparentWitnessSource},water,section=0,key){
     let buffer=null,waterBuffer=null,waterIndexBuffer=null,indexBuffer=null,packedOpaque=null,instancedRoof=null,styledOpaque=null,brickRoof=null;
     // The indexed transparent stream keeps water first and every authored transparent triangle in order.
     const waterVertices=transparentStreamVertices(water),waterIndices=isIndexedTransparentStream(water)?water.indices:null;
@@ -5632,6 +5633,12 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         waterIndexBuffer,waterIndexCount:waterIndices?.length??0,packedOpaque,instancedRoof,styledOpaque,brickRoof,manualVertices,manualInstances,
         visualBounds:section>0||world.base?.upperSourceProfile?veilreachUploadedBounds(styled?.positions??vertices,styled?3:9):null,
         waterVisualBounds:world.base?.upperSourceProfile?veilreachUploadedBounds(waterVertices):null};
+      // Local witness metadata is bound to the exact uploaded stream.
+      // No hosted-game work, no change to streaming or material rendering.
+      if(transparentWitnessSource&&section>0&&waterBuffer&&manualVertices>0&&waterVertices.length===manualVertices*9){
+        result.transparentOnlyUpload=describeTransparentOnlyUpload({key,section,entries:transparentWitnessSource.entries,exactManualVertices:transparentWitnessSource.vertices,vertices:waterVertices,manualVertices,manualInstances,
+          opaquePresent:Boolean(vertices.length||styled||packed||roofInstances||brickPacket),indexed:Boolean(waterIndices?.length)});
+      }
       if(section>0)rendererFlightCapture?.uploadUpper(terrainGpuChunkBytes(result));
       return result;
     }catch(error){
@@ -5670,7 +5677,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     const upper=section>0?(upperPack5Override??world.pack5Layer?.upperSection?.(key)):null;
     return {...composeTerrainMesh(original,pack3.runtime,fittings.opaque,upper?.dense??null,cx,cz,section,fittings.packedOpaque,fittings.indexedOpaque,{reuseSurfaceSource:true,retainedTransparent:fittings.indexedTransparent??fittings.transparent}),
       brickRoof:upper?.brickRoof,packedOpaque:fittings.packedOpaque,indexedManual14:Boolean(fittings.indexedOpaque),
-      manualVertices:fittings.vertices,manualInstances:fittings.instances};
+      manualVertices:fittings.vertices,manualInstances:fittings.instances,
+      // Capture the authored identities and exact unindexed alpha stream at mesh construction, not from a later mutable layer.
+      ...(loopback&&alphaPreview&&globalThis[prestigeQualificationMarker]&&section>0&&fittings.instances&&fittings.transparent.length&&!fittings.opaque.length&&!fittings.packedOpaque&&!fittings.indexedOpaque&&!fittings.indexedTransparent?{transparentWitnessSource:{entries:manual14.layer.entriesInSection(cx,cz,section).map(e=>({at:[...e.at],numericId:e.numericId,asset:e.asset,sourcePack:e.sourcePack,orientation:e.orientation,variant:e.variant})),vertices:fittings.transparent}}:{})};
   }
   function meshPlayableChunk(cx,cz,section,upperPack5Override=null,readBlock){
     const key=runtimeMeshKey(cx,cz,section);
@@ -5724,7 +5733,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       buffer:item.buffer,count:item.count,indexBuffer:item.indexBuffer,indexCount:item.indexCount,indexRanges:item.indexRanges,
       packedOpaque:item.packedOpaque,instancedRoof:item.instancedRoof,styledOpaque:item.styledOpaque,brickRoof:item.brickRoof,manualVertices:item.manualVertices,manualInstances:item.manualInstances,
       waterBuffer:item.waterBuffer,waterCount:item.waterCount,waterIndexBuffer:item.waterIndexBuffer,waterIndexCount:item.waterIndexCount,
-      visualBounds:item.visualBounds,waterVisualBounds:item.waterVisualBounds});
+      visualBounds:item.visualBounds,waterVisualBounds:item.waterVisualBounds,transparentOnlyUpload:item.transparentOnlyUpload});
     // All replacements are visible before any old handle is retired.
     if(!gl.isContextLost())for(const old of originals)deleteChunkBuffers(old);
     return ready;
@@ -7141,7 +7150,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         if(c.water)visibleIslandExtras.push({x:c.x,z:c.z,section:c.section,
           waterBuffer:c.water.buffer,waterCount:c.water.count,waterVisualBounds:c.water.bounds,indexedWater:c.water});
       }
-      if(civDrawKeys)civVisualWitnessFrame={frame,camera:veilreachCamera,pose:{x:player.x,z:player.z,feet:player.feet,onGround:player.onGround,creative:g2Active()},yaw:player.yaw,pitch:renderPitch,wanted:[...wanted],resident:[...chunks.keys(),...nearbyIslandTerrain.entries.keys()],pending:[...pending.keys()],drawn:[...civDrawKeys]};
+      if(civDrawKeys)civVisualWitnessFrame={frame,camera:veilreachCamera,pose:{x:player.x,z:player.z,feet:player.feet,onGround:player.onGround,creative:g2Active()},yaw:player.yaw,pitch:renderPitch,wanted:[...wanted],resident:[...chunks.keys(),...nearbyIslandTerrain.entries.keys()],pending:[...pending.keys()],drawn:[...civDrawKeys],transparentDrawn:[],transparentDrawFaults:[]};
       if(nearbyIslandStats.owners)gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,null);
       if(loopback){
         canvas.dataset.veilreachVisibleOwners=visibleIslandOwners.join(';');
@@ -7225,6 +7234,14 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           if(upperPlanes&&veilreachOutsideSideFrustum(upperPlanes,chunk.waterVisualBounds)){waterCulled++;waterCulledVertices+=chunk.waterCount;continue;}
           if(chunk.indexedWater&&nearbyIslandTerrain.draw(chunk.indexedWater,terrainAttributes))continue;
           drawTerrainBuffer(chunk.waterBuffer,chunk.waterCount,chunk.waterIndexBuffer,chunk.waterIndexCount);
+          // Exact same stock post-cull draw, only after it returned. Never mark
+          // an owner based on mesh selection alone or count a natural-water extra.
+          if(civDrawKeys&&civVisualWitnessFrame?.frame===frame&&chunk.transparentOnlyUpload&&currentPrestigeQualification().active){
+            const key=runtimeMeshKey(chunk.x,chunk.z,chunk.section),glError=gl.getError(),contextLost=gl.isContextLost();
+            if(glError!==0||contextLost)civVisualWitnessFrame.transparentDrawFaults.push({key,glError,contextLost});
+            const receipt=transparentOnlyDrawReceipt({frame,key,chunk,resident:chunks.get(key),planes:upperPlanes,drawReturned:true,glError,contextLost});
+            if(receipt)civVisualWitnessFrame.transparentDrawn.push(receipt);
+          }
         }
         if(visibleIslandExtras.length)gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,null);
         gl.depthMask(true);gl.disable(gl.BLEND);

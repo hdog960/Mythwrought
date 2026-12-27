@@ -28,6 +28,7 @@ import { collides } from '../src/voxel.mjs';
 import { physicalRegionAt } from '../src/world-height.mjs';
 import { customerCourse, storageStands, storefrontRows, verifyReviewedGeneralStoreJob } from '../tools/civilization/reviewed-general-store.mjs';
 import {waitColdAuthoritativeHealth} from '../tools/civilization/cold-authoritative-health.mjs';
+import {singleShopHealthCapability} from '../tools/civilization/single-shop-health-capability.mjs';
 import { approachRisk, selectRetreat, trackShopPlayer } from '../tools/civilization/shop-survival.mjs';
 import { walkStockStopBatch } from './helpers/aetherwilds-stock-walk.mjs';
 import { readOrdinaryPlacementReceipts, readOrdinaryServiceLedger } from './helpers/civ-ordinary-service-ledger.mjs';
@@ -73,6 +74,11 @@ const workdayKey = 'mythwrought-civ-' + scope.site + ':' + role.key + '-workday-
 const storageCells = storageStands(source, blueprint).map(row => at([row.x, row.y, row.z]));
 const rows = storefrontRows(source, blueprint).map(row => ({ at: at([row.x, row.y, row.z]) })), regions = [...new Set(rows.map(row => physicalRegionAt(...row.at).key))].sort();
 const world = await openStagedShopWorld(paved.staged, scope), fenced = Object.hasOwn(paved.staged, 'constructionFence');
+const healthCapability=singleShopHealthCapability({world,scope,stage:paved,plot,blueprint,freshIsolatedSingleSite:true});
+if(healthCapability.state==='canonical-owner-unavailable'){
+  if(preflight){console.log(JSON.stringify({ready:false,healthCapability,scope,plot,installed:false}));process.exit(1);}
+  throw Object.assign(Error('Installed shop health preflight: '+healthCapability.reason),{healthCapability});
+}
 const exteriorIdentity={scope,plot,sourceVersion:plot.sourceVersion,sourcePayloadSha256:source.payloadSha256??source.sourceVersion,pairSha256:sha(pairBytes),nativeReportSha256:sha(nativeBytes),manifestSha256};
 const warmExterior=exteriorPlanPath?validateShopWarmExteriorPlan(JSON.parse(await readFile(exteriorPlanPath)),{...exteriorIdentity,blueprint}):null;
 if(warmExterior)validateShopWarmExteriorSeats(world,warmExterior);
@@ -170,7 +176,7 @@ if (previewSpan) {
 assert.ok(front[0]?.clear >= 5, 'No clear standing view of the shop front');
 const browserDependency=installedBrowserDependency({requireFromLauncher:createRequire(import.meta.url)});
 if (preflight) {
-  console.log(JSON.stringify({ ready: true, browserDependencies:browserDependency.identity, classification, aside, routeOwners: shiftPlan.owners, bodyProtected: shiftPlan.protectedKeys, scope, plot, ware: ware.id, counter, station, workerId, walkIn: walkIn.length, front: front[0], regions: regions.length, pairSha256: sha(pairBytes), manifestSha256, installed: false, ...(warmExterior&&{warmExteriorPlanVerified:true,warmExteriorOwners:warmExterior.owners.length,warmExteriorViews:warmExterior.plan.views.length}) }));
+  console.log(JSON.stringify({ ready: true, healthCapability, browserDependencies:browserDependency.identity, classification, aside, routeOwners: shiftPlan.owners, bodyProtected: shiftPlan.protectedKeys, scope, plot, ware: ware.id, counter, station, workerId, walkIn: walkIn.length, front: front[0], regions: regions.length, pairSha256: sha(pairBytes), manifestSha256, installed: false, ...(warmExterior&&{warmExteriorPlanVerified:true,warmExteriorOwners:warmExterior.owners.length,warmExteriorViews:warmExterior.plan.views.length}) }));
   process.exit(0);
 }
 

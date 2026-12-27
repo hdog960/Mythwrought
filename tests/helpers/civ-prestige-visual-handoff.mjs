@@ -1,5 +1,6 @@
 // Read-only Prestige visual handoff; uses actual stock draw witness and exact source rows.
 import {physicalRegionAt} from '../../src/world-height.mjs';
+import {validatedTransparentSourceOwners} from '../../src/prestige-transparent-owner-witness.mjs';
 import {veilreachProductionVP} from '../../src/veilreach/native-volume-appearance.mjs';
 import {veilreachSideFrustum,veilreachOutsideSideFrustum} from '../../src/veilreach/native-volume-frustum.mjs';
 const vec=v=>Array.isArray(v)&&v.length===3&&v.every(Number.isFinite);
@@ -23,6 +24,7 @@ export function visualFrameHandoff(rows,frame,{target,priorFrame=0}={}){
   if(!veilreachOutsideSideFrustum(planes,[x,y,z,x+1,y+1,z+1]))visible.add(k);
  }
  const wanted=new Set(frame.wanted),resident=new Set(frame.resident),pending=new Set(frame.pending),drawn=new Set(frame.drawn);
+ const transparent=validatedTransparentSourceOwners(rows,frame,planes);for(const key of transparent)drawn.add(key);
  const expected=[...visible].filter(k=>wanted.has(k)||resident.has(k)||drawn.has(k)).sort();
  const ineligible=[...visible].filter(k=>!expected.includes(k)).sort();
  const missing=expected.filter(k=>!resident.has(k)),waiting=expected.filter(k=>pending.has(k)),notDrawn=expected.filter(k=>!drawn.has(k));
@@ -30,7 +32,7 @@ export function visualFrameHandoff(rows,frame,{target,priorFrame=0}={}){
  const [dx,dy,dz]=target.map((v,i)=>v-camera.eye[i]);
  const aimError={yaw:angle(yaw,Math.atan2(dx,dz)),pitch:angle(pitch,Math.atan2(dy,Math.hypot(dx,dz)))};
  const legal=pose.onGround===true&&pose.creative===false,aimed=aimError.yaw<.04&&aimError.pitch<.04,fresh=frame.frame>priorFrame+8;
- const healthy=graphics?.shaderReady===true&&graphics.lost===false&&Array.isArray(graphics.faults)&&graphics.faults.length===0;
+ const healthy=graphics?.shaderReady===true&&graphics.lost===false&&Array.isArray(graphics.faults)&&graphics.faults.length===0&&!(frame.transparentDrawFaults?.length);
  // An ineligible visible authored region is a camera selection problem, never an approval.
  // Offscreen owners don't force loading; review must still inspect an actual screenshot.
  const ready=legal&&aimed&&fresh&&healthy&&expected.length>0&&!ineligible.length&&!missing.length&&!waiting.length&&!notDrawn.length;
