@@ -1,0 +1,81 @@
+import { livestockFeedItem, rimecroftFeedProduction } from './rimecroft-feed-stock.mjs';
+
+function course([x, z], ...corners) {
+  const path = [[x, 2, z]];
+  for (const [tx, tz] of corners) {
+    if (x !== tx && z !== tz) throw Error('The shop route must follow an aisle');
+    while (x !== tx || z !== tz) {
+      x += Math.sign(tx - x);
+      z += Math.sign(tz - z);
+      path.push([x, 2, z]);
+    }
+  }
+  return path;
+}
+
+// These north-facing originals retain both authored doors and every original display.
+const counter = (x, z, orientation = 2, variant = 'ledger-service') =>
+  ({ at: [x, 2, z], asset: 'pack5:086', orientation, variant, authoredUse: 'service-counter' });
+const shelf = (x, z, authoredUse = 'display-shelves', orientation = 1, variant = 'stepped-market-tray') =>
+  ({ at: [x, 2, z], asset: 'pack5:087', orientation, variant, authoredUse });
+const stand = (x, z, asset, role) => ({ at: [x, 2, z], asset, role });
+
+function northShop({ key, canonicalId, building, sourceVersion, placementSha256, dimensions, entrance, publicAisle,
+  clerkAisle, choices, workstations, lanterns, internalDoors = [] }) {
+  const [x, y, z] = dimensions;
+  const [left, front] = entrance;
+  const entrances = [left, left + 1].map(column => ({ at: [column, 2, front], facing: 'north', road: true }));
+  const publicCourses = entrances.map(({ at, facing }) => ({
+    entry: at, facing, route: course([at[0], front], [at[0], publicAisle[0][1]], ...publicAisle),
+  }));
+  const paired = {
+    entrances,
+    corridors: entrances.map(({ at, facing }) => ({
+      entry: at, facing, boundaryExit: [at[0], -1],
+      clearSourceColumns: Array.from({ length: front }, (_, step) => [at[0], front - step - 1]),
+    })),
+    publicCourses, choices,
+    doors: [...entrances.map(({ at, facing }) => ({ at, facing, external: true })),
+      ...internalDoors.map(([a, b, facing]) => ({ at: [a, 2, b], facing, external: false }))],
+  };
+  return Object.freeze({
+    key, canonicalId, category: 'pet-shop', biome: canonicalId.split(':')[2], building, sourceVersion,
+    originalPlacementSha256: placementSha256, placementSha256, extents: { x, y, z }, contractDimensions: dimensions,
+    size: canonicalId.split(':')[3], ...(canonicalId.split(':')[3]==='large'?{settlement:'town',
+      manual14Rows:{dunepaw:2813,willowpaw:4576}[key]}:{}), occupation: 'shopkeeper',
+    itemId: livestockFeedItem.id, stockPolicyRevision: 'adventure:ad6:' + key + '-feed-v1',
+    finiteDelivery: true, dailyTopUp: false, floor: 59, floorSymbol: 'pack2:013',
+    publicCell: publicCourses[0].route.at(-1), route: course(...clerkAisle), paired,
+    counters: 1, stacks: 0, mixedStacks: 0, singleShelves: choices.length - 1, plaster: 0,
+    workstations, lanternAsset: 'pack4:035', lanternRetained: lanterns.map(([a, b]) => [a, 2, b]),
+    frontWing: 'north',
+  });
+}
+
+export const petShopSources = Object.freeze([
+  northShop({
+    key: 'rimefin', canonicalId: 'r2:pet-shop:snow:small:01', building: 'Rimefin Three-Pocket Winter Menagerie',
+    sourceVersion: 'ad25f28a5c2981aa40d78ba1a57b093f9d296a54d1f3185755105d3d8b64db19',
+    placementSha256: 'ecf74b93204eadbf470ba0c86fd414fd7c635856e905797008475c6e99550cb6',
+    dimensions: [50, 10, 48], entrance: [23, 5], publicAisle: [[15, 7]], clerkAisle: [[33, 8], [32, 8], [32, 11], [15, 11], [15, 9]],
+    choices: [counter(15, 8), shelf(34, 8)],
+    workstations: [stand(8, 30, 'pack4:059', 'empty-animal-display'), stand(16, 33, 'pack4:057', 'empty-habitat-fixture'),
+      stand(33, 34, 'pack4:059', 'service-table'), stand(26, 35, 'pack4:057', 'habitat-supply')],
+    lanterns: [[23, 9], [10, 19], [30, 23], [12, 27], [12, 36], [29, 39]],
+  }),
+]);
+
+export const petShopWares = Object.freeze(petShopSources.map(source => Object.freeze({
+  canonicalId: source.canonicalId, policy: source.stockPolicyRevision,
+  item: livestockFeedItem, capacity: rimecroftFeedProduction.capacity,
+})));
+
+// Town eligibility follows the frozen original and its registered class.
+// A request cannot turn a village merchant into a town merchant.
+export function isRegisteredTownPetShop(subject) {
+  return petShopSources.some(s=>s.size==='large' && s.settlement==='town' &&
+    s.category==='pet-shop' && s.occupation==='shopkeeper' && s.itemId===livestockFeedItem.id &&
+    s.canonicalId===subject?.canonicalId && s.sourceVersion===subject?.sourceVersion &&
+    s.frontWing==='north' && s.paired.entrances.length===2 &&
+    s.paired.entrances.every(e=>e.road&&e.facing==='north'));
+}

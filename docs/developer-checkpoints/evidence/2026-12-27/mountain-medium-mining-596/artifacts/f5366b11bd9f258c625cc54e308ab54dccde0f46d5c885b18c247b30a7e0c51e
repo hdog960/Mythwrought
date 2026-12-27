@@ -1,0 +1,101 @@
+{
+  "source": "r3a:mining-workshop:mountain:medium:2",
+  "connectivity": [
+    {
+      "diagonal": false,
+      "roof": 1410,
+      "foundationConnectedRoof": 879,
+      "connectedAll": 6943,
+      "total": 7789
+    },
+    {
+      "diagonal": true,
+      "roof": 1410,
+      "foundationConnectedRoof": 1334,
+      "connectedAll": 7667,
+      "total": 7789
+    }
+  ],
+  "detached": [
+    {
+      "cells": 122,
+      "roof": 76,
+      "modules": [
+        {
+          "id": "roof-01",
+          "count": 76
+        },
+        {
+          "id": "roof-purlin-01",
+          "count": 46
+        }
+      ],
+      "min": [
+        29,
+        14,
+        41
+      ],
+      "max": [
+        36,
+        16,
+        52
+      ]
+    }
+  ],
+  "sites": [
+    {
+      "site": "A",
+      "origin": [
+        -1308,
+        9,
+        566
+      ],
+      "roofCells": 1410,
+      "missing": 0,
+      "wrongAssetOrientation": 0,
+      "sourceLocalYDistribution": {
+        "12": 49,
+        "13": 49,
+        "14": 126,
+        "15": 232,
+        "16": 134,
+        "17": 30,
+        "18": 196,
+        "19": 314,
+        "20": 100,
+        "21": 100,
+        "22": 68,
+        "23": 12
+      },
+      "missingSamples": [],
+      "wrongSamples": []
+    },
+    {
+      "site": "B",
+      "origin": [
+        -2709,
+        16,
+        239
+      ],
+      "roofCells": 1410,
+      "missing": 0,
+      "wrongAssetOrientation": 0,
+      "sourceLocalYDistribution": {
+        "12": 49,
+        "13": 49,
+        "14": 126,
+        "15": 232,
+        "16": 134,
+        "17": 30,
+        "18": 196,
+        "19": 314,
+        "20": 100,
+        "21": 100,
+        "22": 68,
+        "23": 12
+      },
+      "missingSamples": [],
+      "wrongSamples": []
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import {verifyGeneratedMaterialReleaseSource} from './verify-generated-material-release.mjs';
 // Verify one installed workday from its files. Emits no admission or catalog entries.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -52,8 +53,9 @@ export function verifyMaterialWorkshopPinned(read,baseManifestBytes,readSourceFi
   // Only the private geometry/catalog overlay and the generated shell files may differ.
   for (const [name, digest] of Object.entries(base.assets)) {
     if (!name.startsWith('./src/') && name !== './assets/civilization/alpha-1515-scope.mjs') continue;
-    assert.equal(manifest.assets[name], digest, name);
-    assert.equal(sha(readSourceFile(name,digest)), digest, name);
+    const canonical=readSourceFile(name,digest);assert.equal(sha(canonical),digest,name);
+    if(name==='./src/app-update.mjs'&&manifest.assets[name]!==digest){verifyGeneratedMaterialReleaseSource(canonical,read('private-app-update.mjs'),manifest.assets[name]);continue;}
+    assert.equal(manifest.assets[name],digest,name);
   }
   const service = './assets/civilization/ordinary-desert-production/services/' + sourceVersion + '.json.gz';
   assert.equal(manifest.assets[service], sha(read('service.json.gz')));
