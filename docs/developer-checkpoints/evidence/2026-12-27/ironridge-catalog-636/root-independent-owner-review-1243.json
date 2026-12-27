@@ -1,0 +1,348 @@
+{
+  "proposalSha256": "b628abd681a524861a9787c07cd18ed0350ccd8af7b30e75eebc6eb60bc098d7",
+  "reports": [
+    {
+      "label": "A",
+      "geometry": {
+        "owner": "r2:tailor:mountain:medium:02",
+        "version": "f221331f88b4e20ae0e702141da3cb59b64daa777963e417ab69c98a86e0c80d",
+        "seed": 1417612859,
+        "site": "civ:surface-v1:1417612859:5:-7",
+        "origin": [
+          4189,
+          18,
+          -4867
+        ],
+        "turns": 0,
+        "dimensions": [
+          37,
+          15,
+          37
+        ],
+        "road": [
+          [
+            4207,
+            17,
+            -4873
+          ],
+          [
+            4207,
+            17,
+            -4874
+          ],
+          [
+            4207,
+            17,
+            -4875
+          ],
+          [
+            4207,
+            17,
+            -4876
+          ],
+          [
+            4207,
+            17,
+            -4877
+          ],
+          [
+            4178,
+            17,
+            -4836
+          ],
+          [
+            4226,
+            17,
+            -4871
+          ]
+        ],
+        "placementSha256": "50f6da3b4587948ad0c3fa3d0bbc81a6c5ff82f4eb5b3c550dcaa45328bb8aac",
+        "pavingSha256": "38f2cd7ebfe1c0439227fa596834b1d1fc38c28fca50a4292723cc26f04eece8"
+      },
+      "full": {
+        "queueRevision": 1243,
+        "snapshotSha256": "2c34f810b5d145f028847d5d051153fb38908536dadf42b3861d635f4a9addd4",
+        "archiveSha256": "3dcfe9882d73cadbe6d42004ad97f4db43caa01f8047426867e06a910b82c873",
+        "geometrySha256": "adc33ebf340da166e75c9b26d673cc5ad09f641cc7e6342a959154295f1cd65c",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r2:tailor:mountain:medium:02",
+            "version": "f221331f88b4e20ae0e702141da3cb59b64daa777963e417ab69c98a86e0c80d",
+            "origin": [
+              4189,
+              18,
+              -4867
+            ],
+            "turns": 0,
+            "pairSha256": "877ca90952dc9515014e32a24781e42837c05fa3c8554a2c5441444cba935ade",
+            "reason": "road-road",
+            "at": [
+              4207,
+              17,
+              -4873
+            ]
+          },
+          {
+            "owner": "r2:tailor:mountain:medium:02",
+            "version": "f221331f88b4e20ae0e702141da3cb59b64daa777963e417ab69c98a86e0c80d",
+            "origin": [
+              4189,
+              18,
+              -4867
+            ],
+            "turns": 0,
+            "pairSha256": "877ca90952dc9515014e32a24781e42837c05fa3c8554a2c5441444cba935ade",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r2:tailor:mountain:medium:02"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "foreign": {
+        "queueRevision": 1243,
+        "snapshotSha256": "d24e0fd37ac5814e9bda92336a6013b0d40618b3b2cf08db9b82d239dedd112a",
+        "archiveSha256": "c1c3d32ce707e7fdd1a4f757af0e73e67940a47da0721c2669b45cb0684723f2",
+        "geometrySha256": "adc33ebf340da166e75c9b26d673cc5ad09f641cc7e6342a959154295f1cd65c",
+        "state": "pending-root-reservation",
+        "advanced": false,
+        "conflicts": [],
+        "unresolved": [],
+        "existing": [],
+        "hints": [],
+        "grantsPlacementAuthority": false
+      },
+      "terrain": [
+        {
+          "column": [
+            4178,
+            17,
+            -4836
+          ],
+          "bearing": {
+            "topY": 16,
+            "id": 504
+          },
+          "support": 504,
+          "feet": 0,
+          "waterSupport": null,
+          "waterFeet": null,
+          "headClear": true,
+          "grounded": true,
+          "protected": false,
+          "foreign": false
+        },
+        {
+          "column": [
+            4226,
+            17,
+            -4871
+          ],
+          "bearing": {
+            "topY": 16,
+            "id": 505
+          },
+          "support": 505,
+          "feet": 0,
+          "waterSupport": null,
+          "waterFeet": null,
+          "headClear": true,
+          "grounded": true,
+          "protected": false,
+          "foreign": false
+        }
+      ],
+      "pairSha256": "877ca90952dc9515014e32a24781e42837c05fa3c8554a2c5441444cba935ade",
+      "nativeSha256": "1ff4d87b74d7678017ae3e95e53bc77c09e8818a52ea7118e470f2f2d9155944",
+      "cameraPlanSha256": "c38e6ba12334f4453a151e9f09fd2be5da1b2167567ce33490ae43a091881542"
+    },
+    {
+      "label": "B",
+      "geometry": {
+        "owner": "r2:tailor:mountain:medium:02",
+        "version": "f221331f88b4e20ae0e702141da3cb59b64daa777963e417ab69c98a86e0c80d",
+        "seed": 1775983142,
+        "site": "civ:surface-v1:1775983142:0:-5",
+        "origin": [
+          313,
+          13,
+          -3330
+        ],
+        "turns": 0,
+        "dimensions": [
+          37,
+          15,
+          37
+        ],
+        "road": [
+          [
+            330,
+            15,
+            -3335
+          ],
+          [
+            329,
+            15,
+            -3335
+          ],
+          [
+            328,
+            15,
+            -3335
+          ],
+          [
+            331,
+            15,
+            -3335
+          ],
+          [
+            327,
+            16,
+            -3335
+          ],
+          [
+            331,
+            14,
+            -3334
+          ],
+          [
+            331,
+            13,
+            -3333
+          ],
+          [
+            331,
+            13,
+            -3332
+          ],
+          [
+            331,
+            14,
+            -3331
+          ],
+          [
+            331,
+            15,
+            -3330
+          ],
+          [
+            331,
+            15,
+            -3329
+          ],
+          [
+            293,
+            8,
+            -3301
+          ],
+          [
+            358,
+            12,
+            -3289
+          ],
+          [
+            344,
+            18,
+            -3332
+          ]
+        ],
+        "placementSha256": "51b44b6df42bd6a07a8fb88b3f993f29075eee0fefc4dc72f13f69e85ab55c88",
+        "pavingSha256": "455ecbdaea8910a93794379212b1ae3bbc56d3bb4c5daf71b3cf8f899fc83221"
+      },
+      "full": {
+        "queueRevision": 1243,
+        "snapshotSha256": "2c34f810b5d145f028847d5d051153fb38908536dadf42b3861d635f4a9addd4",
+        "archiveSha256": "3dcfe9882d73cadbe6d42004ad97f4db43caa01f8047426867e06a910b82c873",
+        "geometrySha256": "bb54cb68415761b65c28b8b56884ed277428a8a32d65e8ece904e6ffbffc9b61",
+        "state": "pending-root-reservation",
+        "advanced": false,
+        "conflicts": [],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r2:tailor:mountain:small:01"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "foreign": {
+        "queueRevision": 1243,
+        "snapshotSha256": "2c34f810b5d145f028847d5d051153fb38908536dadf42b3861d635f4a9addd4",
+        "archiveSha256": "3dcfe9882d73cadbe6d42004ad97f4db43caa01f8047426867e06a910b82c873",
+        "geometrySha256": "bb54cb68415761b65c28b8b56884ed277428a8a32d65e8ece904e6ffbffc9b61",
+        "state": "pending-root-reservation",
+        "advanced": false,
+        "conflicts": [],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r2:tailor:mountain:small:01"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "terrain": [
+        {
+          "column": [
+            293,
+            8,
+            -3301
+          ],
+          "bearing": {
+            "topY": 7,
+            "id": 401
+          },
+          "support": 401,
+          "feet": 0,
+          "waterSupport": null,
+          "waterFeet": null,
+          "headClear": true,
+          "grounded": true,
+          "protected": false,
+          "foreign": false
+        },
+        {
+          "column": [
+            358,
+            12,
+            -3289
+          ],
+          "bearing": null,
+          "support": 6,
+          "feet": 0,
+          "waterSupport": null,
+          "waterFeet": null,
+          "headClear": true,
+          "grounded": true,
+          "protected": false,
+          "foreign": false
+        },
+        {
+          "column": [
+            344,
+            18,
+            -3332
+          ],
+          "bearing": {
+            "topY": 17,
+            "id": 505
+          },
+          "support": 505,
+          "feet": 0,
+          "waterSupport": null,
+          "waterFeet": null,
+          "headClear": true,
+          "grounded": true,
+          "protected": false,
+          "foreign": false
+        }
+      ],
+      "pairSha256": "b3894d6b602703e50c5ea3cec5383baef6646e3caeacb7f60cb6d5293e3249b2",
+      "nativeSha256": "34699c6dea2c6d49c8693aab8e29d1501ab14246472dc1eaa6fdf5166501769f",
+      "cameraPlanSha256": "6db5043ab23d26c48e0b4d796a26f784f007deefa19b4d865dd252ebebc7fd04"
+    }
+  ]
+}

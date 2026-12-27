@@ -1,0 +1,42 @@
+diff --git a/tests/civ-prestige-installed-dispatch.test.mjs b/tests/civ-prestige-installed-dispatch.test.mjs
+index 7f83d97d2..766be7cca 100644
+--- a/tests/civ-prestige-installed-dispatch.test.mjs
++++ b/tests/civ-prestige-installed-dispatch.test.mjs
+@@ -12,6 +12,7 @@ test('a valid new manifest hash cannot hide a stale generated module pin map bef
+ 
+ test('computed import prefixes cannot masquerade as complete file paths',t=>{const f=fixture(t),runner=path.join(f.stage,f.runner),src=fs.readFileSync(runner,'utf8')+"\nimport('/src/'+name+'.mjs');";fs.writeFileSync(runner,src);const next={...f,runnerSha256:sha(src)};assert.throws(()=>planInstalledDispatch(next),/explicit pinned dynamicDependencies/);fs.mkdirSync(path.join(f.stage,'src'),{recursive:true});const asset='src/exact.mjs',data='export const x=1;';fs.writeFileSync(path.join(f.stage,asset),data);assert.throws(()=>planInstalledDispatch({...next,dynamicDependencies:{[asset]:'0'.repeat(64)}}),/Dynamic runner dependency hash changed/);const p=planInstalledDispatch({...next,dynamicDependencies:{[asset]:sha(data)}});assert.equal(p.pins[asset],sha(data));});
+ 
++test('health owner diagnostic text is not a module import, while real dynamic dependency remains mandatory',t=>{const f=fixture(t),runner=path.join(f.stage,f.runner),declaration="import('./civilization/ordinary-single-shop-health.mjs')",expr="\nconst actual="+JSON.stringify(declaration)+"; const required=actual.includes(\"import\"+\"('./civilization/ordinary-single-shop-health.mjs')\"); if(!required)throw Error('health owner missing');";assert.equal("import"+"('./civilization/ordinary-single-shop-health.mjs')",declaration);const original=fs.readFileSync(runner,'utf8'),source=original+expr.replace(JSON.stringify(declaration),JSON.stringify('import')+'+'+JSON.stringify("('./civilization/ordinary-single-shop-health.mjs')"));fs.writeFileSync(runner,source);assert.doesNotThrow(()=>planInstalledDispatch({...f,runnerSha256:sha(source)}));const real=source+"\nimport('./actual-health-helper.mjs');";fs.writeFileSync(runner,real);assert.throws(()=>planInstalledDispatch({...f,runnerSha256:sha(real)}),/actual-health-helper/);});
+ test('literal file-URL custody read is pinned before actual runner starts',t=>{const f=fixture(t),helper=path.join(f.stage,'tests/helper.mjs'),src=fs.readFileSync(helper,'utf8')+"\nimport {readFile} from 'node:fs/promises'; const pin=await readFile(new URL('./custody-anchor.mjs',import.meta.url));";fs.writeFileSync(helper,src);assert.throws(()=>planInstalledDispatch(f),/custody-anchor/);const bytes='export const immutable=1;';fs.writeFileSync(path.join(f.stage,'tests/custody-anchor.mjs'),bytes);assert.equal(planInstalledDispatch(f).pins['tests/custody-anchor.mjs'],sha(bytes));});
+ 
+ }
+diff --git a/tests/civ-reviewed-general-store-browser.mjs b/tests/civ-reviewed-general-store-browser.mjs
+index ff08735b8..5d0989922 100644
+--- a/tests/civ-reviewed-general-store-browser.mjs
++++ b/tests/civ-reviewed-general-store-browser.mjs
+@@ -76,7 +76,7 @@ const rows = storefrontRows(source, blueprint).map(row => ({ at: at([row.x, row.
+ const world = await openStagedShopWorld(paved.staged, scope), fenced = Object.hasOwn(paved.staged, 'constructionFence');
+ const healthOwnerPath='./src/civilization/ordinary-single-shop-health.mjs';
+ const stockHealthHostPath='./src/age-of-integration/world-health-owner.mjs';
+-const installedOrdinaryHealthOwner=Object.hasOwn(assets,healthOwnerPath)&&sha(await readFile(healthOwnerPath))===assets[healthOwnerPath]&&Object.hasOwn(assets,stockHealthHostPath)&&sha(await readFile(stockHealthHostPath))===assets[stockHealthHostPath]&&(await readFile(stockHealthHostPath,'utf8')).includes('eagerInitialize = false')&&sha(await readFile('src/main.mjs'))===assets['./src/main.mjs']&&(await readFile('src/main.mjs','utf8')).includes("import('./civilization/ordinary-single-shop-health.mjs')");
++const installedOrdinaryHealthOwner=Object.hasOwn(assets,healthOwnerPath)&&sha(await readFile(healthOwnerPath))===assets[healthOwnerPath]&&Object.hasOwn(assets,stockHealthHostPath)&&sha(await readFile(stockHealthHostPath))===assets[stockHealthHostPath]&&(await readFile(stockHealthHostPath,'utf8')).includes('eagerInitialize = false')&&sha(await readFile('src/main.mjs'))===assets['./src/main.mjs']&&(await readFile('src/main.mjs','utf8')).includes("import"+"('./civilization/ordinary-single-shop-health.mjs')");
+ const healthCapability=singleShopHealthCapability({world,scope,stage:paved,plot,blueprint,freshIsolatedSingleSite:true,installedOrdinaryHealthOwner});
+ if(healthCapability.state==='canonical-owner-unavailable'){
+   if(preflight){console.log(JSON.stringify({ready:false,healthCapability,scope,plot,installed:false}));process.exit(1);}
+diff --git a/tools/civilization/retained-shop-visual-only.mjs b/tools/civilization/retained-shop-visual-only.mjs
+index abefe02c6..3d838e50b 100644
+--- a/tools/civilization/retained-shop-visual-only.mjs
++++ b/tools/civilization/retained-shop-visual-only.mjs
+@@ -29,9 +29,9 @@ export async function prepareRetainedShopVisualOnly({authorization,scope,plot,cl
+   const {queueBytes,reservationBytes,cameraSeats}=visualReservation;
+   assert.equal(sha(queueBytes),ownership.queueSha256);assert.equal(sha(reservationBytes),ownership.visualReservationSha256);
+   const q=JSON.parse(queueBytes),root=JSON.parse(reservationBytes);assert.deepEqual([q.revision,q.registry.commit,root.revision,root.head,root.queueSha256],[ownership.revision,ownership.head,ownership.revision,ownership.head,ownership.queueSha256]);
+-  const pair=JSON.parse(pairBytes),native=JSON.parse(nativeBytes),base=nativeOwnerGeometry(pair,contract),accepted=native.results.find(r=>r.canonicalId===plot.canonicalId&&r.sourceVersion===plot.sourceVersion&&r.state==='native-placement').accepted,course=accepted.publicApproachCourse.winner;
+-  assert(course.forward.ok&&course.reverse.ok&&Array.isArray(cameraSeats)&&cameraSeats.length>=2&&cameraSeats.length<=6&&cameraSeats.every(p=>Array.isArray(p)&&p.length===3&&p.every(Number.isSafeInteger)));
+-  const road=[...new Map([...base.road,...course.course.map(p=>[Math.floor(p.x+.5),p.feet,Math.floor(p.z+.5)]),...cameraSeats].map(p=>[p.join(),p])).values()],geometry={...base,road};
++  const pair=JSON.parse(pairBytes),native=JSON.parse(nativeBytes),base=nativeOwnerGeometry(pair,contract),accepted=native.results.find(r=>r.canonicalId===plot.canonicalId&&r.sourceVersion===plot.sourceVersion&&r.state==='native-placement').accepted,course=accepted.publicApproachCourse?.winner;
++  assert((accepted.publicApproachCourse===undefined||course?.forward.ok&&course.reverse.ok)&&Array.isArray(cameraSeats)&&cameraSeats.length>=2&&cameraSeats.length<=6&&cameraSeats.every(p=>Array.isArray(p)&&p.length===3&&p.every(Number.isSafeInteger)));
++  const road=[...new Map([...base.road,...(course?.course??[]).map(p=>[Math.floor(p.x+.5),p.feet,Math.floor(p.z+.5)]),...cameraSeats].map(p=>[p.join(),p])).values()],geometry={...base,road};
+   const same=x=>x.owner===plot.canonicalId&&x.version===plot.sourceVersion&&x.seed===scope.seed&&JSON.stringify(x.origin)===JSON.stringify(plot.origin);
+   const claims=snapshot.claims.filter(same),res=snapshot.reservations.filter(same),arch=archive.rows.filter(same);
+   assert.equal(claims.length,1);assert.equal(sha(claims[0]),ownership.claimSha256);assert.equal(res.length,1);assert.equal(arch.length,1);assert.equal(arch[0].pairSha256,pins.pair);

@@ -1,0 +1,157 @@
+{
+  "positive": {
+    "rolePins": [
+      "63583ec12d811e7cfcee7f7b488b6b1e46956259234e5d611a535f1af4df2321",
+      "e9dd87601f84958ecf659db70442f1214aff50e464b3e1cc25ba8d31b2bbe6bc",
+      "7ac5f7fc6390b580954bbc7c1242fd0bcd204c1b0efbbea4b597cb02e779e311",
+      "834101a01857069472f6cd8c67441a94a160949c68f06da60cb2d11861cfb27b"
+    ],
+    "reservedVisualProof": {
+      "originalSnapshotSha256": "97421320bd472742e335bb60a04ab1297b15fb7959e3cac21f23a97be4abd502",
+      "derivedSnapshotSha256": "80c582fc3cd6631f01694ce3a66498a41f164069bbbabf45f6923e66d11bf3b2",
+      "reservationSha256": "c9cdbfab582cf7a99063408f8eea0a133a90eb01e84f2a7d22253aaf8e548636",
+      "geometry": {
+        "owner": "r2:tailor:mountain:medium:02",
+        "version": "f221331f88b4e20ae0e702141da3cb59b64daa777963e417ab69c98a86e0c80d",
+        "seed": 1417612859,
+        "site": "civ:surface-v1:1417612859:5:-7",
+        "origin": [
+          4189,
+          18,
+          -4867
+        ],
+        "turns": 0,
+        "dimensions": [
+          37,
+          15,
+          37
+        ],
+        "road": [
+          [
+            4207,
+            17,
+            -4873
+          ],
+          [
+            4207,
+            17,
+            -4874
+          ],
+          [
+            4207,
+            17,
+            -4875
+          ],
+          [
+            4207,
+            17,
+            -4876
+          ],
+          [
+            4207,
+            17,
+            -4877
+          ],
+          [
+            4178,
+            17,
+            -4836
+          ],
+          [
+            4226,
+            17,
+            -4871
+          ]
+        ],
+        "placementSha256": "50f6da3b4587948ad0c3fa3d0bbc81a6c5ff82f4eb5b3c550dcaa45328bb8aac",
+        "pavingSha256": "38f2cd7ebfe1c0439227fa596834b1d1fc38c28fca50a4292723cc26f04eece8"
+      },
+      "full": {
+        "queueRevision": 1244,
+        "snapshotSha256": "97421320bd472742e335bb60a04ab1297b15fb7959e3cac21f23a97be4abd502",
+        "archiveSha256": "8e19eba513dcab61c44f069769212775371ee418530e1459ddd7971f8455d578",
+        "geometrySha256": "adc33ebf340da166e75c9b26d673cc5ad09f641cc7e6342a959154295f1cd65c",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r2:tailor:mountain:medium:02",
+            "version": "f221331f88b4e20ae0e702141da3cb59b64daa777963e417ab69c98a86e0c80d",
+            "origin": [
+              4189,
+              18,
+              -4867
+            ],
+            "turns": 0,
+            "pairSha256": "877ca90952dc9515014e32a24781e42837c05fa3c8554a2c5441444cba935ade",
+            "reason": "road-road",
+            "at": [
+              4207,
+              17,
+              -4873
+            ]
+          },
+          {
+            "owner": "r2:tailor:mountain:medium:02",
+            "version": "f221331f88b4e20ae0e702141da3cb59b64daa777963e417ab69c98a86e0c80d",
+            "origin": [
+              4189,
+              18,
+              -4867
+            ],
+            "turns": 0,
+            "pairSha256": "877ca90952dc9515014e32a24781e42837c05fa3c8554a2c5441444cba935ade",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [],
+        "grantsPlacementAuthority": false
+      },
+      "foreign": {
+        "queueRevision": 1244,
+        "snapshotSha256": "cb9002b076872d57b4ae94323699a14b5b523b0e8ad01d2fa0db0957fa6de55e",
+        "archiveSha256": "c1c3d32ce707e7fdd1a4f757af0e73e67940a47da0721c2669b45cb0684723f2",
+        "geometrySha256": "adc33ebf340da166e75c9b26d673cc5ad09f641cc7e6342a959154295f1cd65c",
+        "state": "pending-root-reservation",
+        "advanced": false,
+        "conflicts": [],
+        "unresolved": [],
+        "existing": [],
+        "hints": [],
+        "grantsPlacementAuthority": false
+      }
+    }
+  },
+  "failures": [
+    {
+      "name": "missing reservation permission",
+      "message": "Missing or ambiguous self claim"
+    },
+    {
+      "name": "wrong reservation pin",
+      "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'c9cdbfab582cf7a99063408f8eea0a133a90eb01e84f2a7d22253aaf8e548636'\n- '0000000000000000000000000000000000000000000000000000000000000000'\n"
+    },
+    {
+      "name": "wrong camera seat",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  [\n    'civ:surface-v1:1417612859:5:-7',\n    [\n      4189,\n      18,\n...\n      [\n+       4226,\n-       4227,\n        17,\n        -4871\n      ]\n    ],\n    [\n...\n      [\n+       4226,\n-       4227,\n        17,\n        -4871\n      ]\n    ],\n    '877ca90952dc9515014e32a24781e42837c05fa3c8554a2c5441444cba935ade',\n"
+    },
+    {
+      "name": "wrong reservation row with fresh pin",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    cameraOnlyColumns: [\n      [\n        4178,\n        17,\n...\n      ],\n-     [\n-       4226,\n-       17,\n-       -4871\n-     ]\n    ],\n    seed: 1417612859,\n    site: 'civ:surface-v1:1417612859:5:-7',\n    stage: 'reserved',\n    turns: 0,\n"
+    },
+    {
+      "name": "foreign reservation with fresh snapshot pin",
+      "message": "The expression evaluated to a falsy value:\n\n  assert(full.conflicts.length&&full.conflicts.every(x=>x.owner===plot.canonicalId&&x.version===plot.sourceVersion)&&!full.unresolved.length)\n"
+    },
+    {
+      "name": "changed actual pair",
+      "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ '877ca90952dc9515014e32a24781e42837c05fa3c8554a2c5441444cba935ade'\n- '9505ae2ed5a6f028dd8d40d0dccef5efaa584b64e667776bd8f9953d6fc61245'\n"
+    },
+    {
+      "name": "requested trade",
+      "message": "Expected values to be strictly equal:\n\ntrue !== false\n"
+    }
+  ]
+}

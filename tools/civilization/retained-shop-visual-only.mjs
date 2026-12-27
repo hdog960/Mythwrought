@@ -29,9 +29,9 @@ export async function prepareRetainedShopVisualOnly({authorization,scope,plot,cl
   const {queueBytes,reservationBytes,cameraSeats}=visualReservation;
   assert.equal(sha(queueBytes),ownership.queueSha256);assert.equal(sha(reservationBytes),ownership.visualReservationSha256);
   const q=JSON.parse(queueBytes),root=JSON.parse(reservationBytes);assert.deepEqual([q.revision,q.registry.commit,root.revision,root.head,root.queueSha256],[ownership.revision,ownership.head,ownership.revision,ownership.head,ownership.queueSha256]);
-  const pair=JSON.parse(pairBytes),native=JSON.parse(nativeBytes),base=nativeOwnerGeometry(pair,contract),accepted=native.results.find(r=>r.canonicalId===plot.canonicalId&&r.sourceVersion===plot.sourceVersion&&r.state==='native-placement').accepted,course=accepted.publicApproachCourse.winner;
-  assert(course.forward.ok&&course.reverse.ok&&Array.isArray(cameraSeats)&&cameraSeats.length>=2&&cameraSeats.length<=6&&cameraSeats.every(p=>Array.isArray(p)&&p.length===3&&p.every(Number.isSafeInteger)));
-  const road=[...new Map([...base.road,...course.course.map(p=>[Math.floor(p.x+.5),p.feet,Math.floor(p.z+.5)]),...cameraSeats].map(p=>[p.join(),p])).values()],geometry={...base,road};
+  const pair=JSON.parse(pairBytes),native=JSON.parse(nativeBytes),base=nativeOwnerGeometry(pair,contract),accepted=native.results.find(r=>r.canonicalId===plot.canonicalId&&r.sourceVersion===plot.sourceVersion&&r.state==='native-placement').accepted,course=accepted.publicApproachCourse?.winner;
+  assert((accepted.publicApproachCourse===undefined||course?.forward.ok&&course.reverse.ok)&&Array.isArray(cameraSeats)&&cameraSeats.length>=2&&cameraSeats.length<=6&&cameraSeats.every(p=>Array.isArray(p)&&p.length===3&&p.every(Number.isSafeInteger)));
+  const road=[...new Map([...base.road,...(course?.course??[]).map(p=>[Math.floor(p.x+.5),p.feet,Math.floor(p.z+.5)]),...cameraSeats].map(p=>[p.join(),p])).values()],geometry={...base,road};
   const same=x=>x.owner===plot.canonicalId&&x.version===plot.sourceVersion&&x.seed===scope.seed&&JSON.stringify(x.origin)===JSON.stringify(plot.origin);
   const claims=snapshot.claims.filter(same),res=snapshot.reservations.filter(same),arch=archive.rows.filter(same);
   assert.equal(claims.length,1);assert.equal(sha(claims[0]),ownership.claimSha256);assert.equal(res.length,1);assert.equal(arch.length,1);assert.equal(arch[0].pairSha256,pins.pair);

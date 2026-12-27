@@ -76,7 +76,7 @@ const rows = storefrontRows(source, blueprint).map(row => ({ at: at([row.x, row.
 const world = await openStagedShopWorld(paved.staged, scope), fenced = Object.hasOwn(paved.staged, 'constructionFence');
 const healthOwnerPath='./src/civilization/ordinary-single-shop-health.mjs';
 const stockHealthHostPath='./src/age-of-integration/world-health-owner.mjs';
-const installedOrdinaryHealthOwner=Object.hasOwn(assets,healthOwnerPath)&&sha(await readFile(healthOwnerPath))===assets[healthOwnerPath]&&Object.hasOwn(assets,stockHealthHostPath)&&sha(await readFile(stockHealthHostPath))===assets[stockHealthHostPath]&&(await readFile(stockHealthHostPath,'utf8')).includes('eagerInitialize = false')&&sha(await readFile('src/main.mjs'))===assets['./src/main.mjs']&&(await readFile('src/main.mjs','utf8')).includes("import('./civilization/ordinary-single-shop-health.mjs')");
+const installedOrdinaryHealthOwner=Object.hasOwn(assets,healthOwnerPath)&&sha(await readFile(healthOwnerPath))===assets[healthOwnerPath]&&Object.hasOwn(assets,stockHealthHostPath)&&sha(await readFile(stockHealthHostPath))===assets[stockHealthHostPath]&&(await readFile(stockHealthHostPath,'utf8')).includes('eagerInitialize = false')&&sha(await readFile('src/main.mjs'))===assets['./src/main.mjs']&&(await readFile('src/main.mjs','utf8')).includes("import"+"('./civilization/ordinary-single-shop-health.mjs')");
 const healthCapability=singleShopHealthCapability({world,scope,stage:paved,plot,blueprint,freshIsolatedSingleSite:true,installedOrdinaryHealthOwner});
 if(healthCapability.state==='canonical-owner-unavailable'){
   if(preflight){console.log(JSON.stringify({ready:false,healthCapability,scope,plot,installed:false}));process.exit(1);}

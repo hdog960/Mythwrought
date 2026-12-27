@@ -1,0 +1,322 @@
+{
+  "checks": [
+    {
+      "label": "A",
+      "review": {
+        "queueRevision": 1244,
+        "snapshotSha256": "97421320bd472742e335bb60a04ab1297b15fb7959e3cac21f23a97be4abd502",
+        "archiveSha256": "8e19eba513dcab61c44f069769212775371ee418530e1459ddd7971f8455d578",
+        "geometrySha256": "adc33ebf340da166e75c9b26d673cc5ad09f641cc7e6342a959154295f1cd65c",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r2:tailor:mountain:medium:02",
+            "version": "f221331f88b4e20ae0e702141da3cb59b64daa777963e417ab69c98a86e0c80d",
+            "origin": [
+              4189,
+              18,
+              -4867
+            ],
+            "turns": 0,
+            "pairSha256": "877ca90952dc9515014e32a24781e42837c05fa3c8554a2c5441444cba935ade",
+            "reason": "road-road",
+            "at": [
+              4207,
+              17,
+              -4873
+            ]
+          },
+          {
+            "owner": "r2:tailor:mountain:medium:02",
+            "version": "f221331f88b4e20ae0e702141da3cb59b64daa777963e417ab69c98a86e0c80d",
+            "origin": [
+              4189,
+              18,
+              -4867
+            ],
+            "turns": 0,
+            "pairSha256": "877ca90952dc9515014e32a24781e42837c05fa3c8554a2c5441444cba935ade",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [],
+        "grantsPlacementAuthority": false
+      },
+      "filtered": {
+        "queueRevision": 1244,
+        "snapshotSha256": "cb9002b076872d57b4ae94323699a14b5b523b0e8ad01d2fa0db0957fa6de55e",
+        "archiveSha256": "c1c3d32ce707e7fdd1a4f757af0e73e67940a47da0721c2669b45cb0684723f2",
+        "geometrySha256": "adc33ebf340da166e75c9b26d673cc5ad09f641cc7e6342a959154295f1cd65c",
+        "state": "pending-root-reservation",
+        "advanced": false,
+        "conflicts": [],
+        "unresolved": [],
+        "existing": [],
+        "hints": [],
+        "grantsPlacementAuthority": false
+      },
+      "root": {
+        "candidate": "r2:tailor:mountain:medium:02",
+        "version": "f221331f88b4e20ae0e702141da3cb59b64daa777963e417ab69c98a86e0c80d",
+        "seed": 1417612859,
+        "region": [
+          5,
+          -7
+        ],
+        "site": "civ:surface-v1:1417612859:5:-7",
+        "origin": [
+          4189,
+          18,
+          -4867
+        ],
+        "turns": 0,
+        "dimensions": [
+          37,
+          15,
+          37
+        ],
+        "road": [
+          [
+            4207,
+            17,
+            -4873
+          ],
+          [
+            4207,
+            17,
+            -4874
+          ],
+          [
+            4207,
+            17,
+            -4875
+          ],
+          [
+            4207,
+            17,
+            -4876
+          ],
+          [
+            4207,
+            17,
+            -4877
+          ],
+          [
+            4178,
+            17,
+            -4836
+          ],
+          [
+            4226,
+            17,
+            -4871
+          ]
+        ],
+        "pairSha256": "877ca90952dc9515014e32a24781e42837c05fa3c8554a2c5441444cba935ade",
+        "placementSha256": "50f6da3b4587948ad0c3fa3d0bbc81a6c5ff82f4eb5b3c550dcaa45328bb8aac",
+        "pavingSha256": "38f2cd7ebfe1c0439227fa596834b1d1fc38c28fca50a4292723cc26f04eece8",
+        "stage": "reserved",
+        "ownerReviewSha256": "aeb438722c347207c127afeb8f26f79e6e00384f087972be61b653bce96f7943",
+        "reviewedGeometrySha256": "adc33ebf340da166e75c9b26d673cc5ad09f641cc7e6342a959154295f1cd65c",
+        "reservationRevision": 1244,
+        "cameraOnlyColumns": [
+          [
+            4178,
+            17,
+            -4836
+          ],
+          [
+            4226,
+            17,
+            -4871
+          ]
+        ],
+        "purpose": "Retained exact A visual-only, previous role and Save unchanged."
+      }
+    },
+    {
+      "label": "B",
+      "review": {
+        "queueRevision": 1244,
+        "snapshotSha256": "97421320bd472742e335bb60a04ab1297b15fb7959e3cac21f23a97be4abd502",
+        "archiveSha256": "8e19eba513dcab61c44f069769212775371ee418530e1459ddd7971f8455d578",
+        "geometrySha256": "bb54cb68415761b65c28b8b56884ed277428a8a32d65e8ece904e6ffbffc9b61",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r2:tailor:mountain:medium:02",
+            "version": "f221331f88b4e20ae0e702141da3cb59b64daa777963e417ab69c98a86e0c80d",
+            "origin": [
+              313,
+              13,
+              -3330
+            ],
+            "turns": 0,
+            "reason": "plot-road",
+            "at": [
+              331,
+              15,
+              -3330
+            ]
+          },
+          {
+            "owner": "r2:tailor:mountain:medium:02",
+            "version": "f221331f88b4e20ae0e702141da3cb59b64daa777963e417ab69c98a86e0c80d",
+            "origin": [
+              313,
+              13,
+              -3330
+            ],
+            "turns": 0,
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r2:tailor:mountain:small:01"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "filtered": {
+        "queueRevision": 1244,
+        "snapshotSha256": "8f030f55d920b78e40548f67e90f912118e6a817537093bacf64306106d698ab",
+        "archiveSha256": "196501fa3eea3de0a86b6a5342a6632cc6a3c3a4570bf1fc02cf4310ad71a877",
+        "geometrySha256": "bb54cb68415761b65c28b8b56884ed277428a8a32d65e8ece904e6ffbffc9b61",
+        "state": "pending-root-reservation",
+        "advanced": false,
+        "conflicts": [],
+        "unresolved": [],
+        "existing": [],
+        "hints": [
+          "r2:tailor:mountain:small:01"
+        ],
+        "grantsPlacementAuthority": false
+      },
+      "root": {
+        "candidate": "r2:tailor:mountain:medium:02",
+        "version": "f221331f88b4e20ae0e702141da3cb59b64daa777963e417ab69c98a86e0c80d",
+        "seed": 1775983142,
+        "region": [
+          0,
+          -5
+        ],
+        "site": "civ:surface-v1:1775983142:0:-5",
+        "origin": [
+          313,
+          13,
+          -3330
+        ],
+        "turns": 0,
+        "dimensions": [
+          37,
+          15,
+          37
+        ],
+        "road": [
+          [
+            330,
+            15,
+            -3335
+          ],
+          [
+            329,
+            15,
+            -3335
+          ],
+          [
+            328,
+            15,
+            -3335
+          ],
+          [
+            331,
+            15,
+            -3335
+          ],
+          [
+            327,
+            16,
+            -3335
+          ],
+          [
+            331,
+            14,
+            -3334
+          ],
+          [
+            331,
+            13,
+            -3333
+          ],
+          [
+            331,
+            13,
+            -3332
+          ],
+          [
+            331,
+            14,
+            -3331
+          ],
+          [
+            331,
+            15,
+            -3330
+          ],
+          [
+            331,
+            15,
+            -3329
+          ],
+          [
+            293,
+            8,
+            -3301
+          ],
+          [
+            358,
+            12,
+            -3289
+          ],
+          [
+            344,
+            18,
+            -3332
+          ]
+        ],
+        "pairSha256": "b3894d6b602703e50c5ea3cec5383baef6646e3caeacb7f60cb6d5293e3249b2",
+        "placementSha256": "51b44b6df42bd6a07a8fb88b3f993f29075eee0fefc4dc72f13f69e85ab55c88",
+        "pavingSha256": "455ecbdaea8910a93794379212b1ae3bbc56d3bb4c5daf71b3cf8f899fc83221",
+        "stage": "reserved",
+        "ownerReviewSha256": "aeb438722c347207c127afeb8f26f79e6e00384f087972be61b653bce96f7943",
+        "reviewedGeometrySha256": "bb54cb68415761b65c28b8b56884ed277428a8a32d65e8ece904e6ffbffc9b61",
+        "reservationRevision": 1244,
+        "cameraOnlyColumns": [
+          [
+            293,
+            8,
+            -3301
+          ],
+          [
+            358,
+            12,
+            -3289
+          ],
+          [
+            344,
+            18,
+            -3332
+          ]
+        ],
+        "purpose": "Exact independent B further actual role, Save/cold and strict complete exterior."
+      }
+    }
+  ],
+  "queueSha256": "01d47d05606631c45517e247b471e72295bbabb12c1e373391d39100efa2e89d",
+  "reservationSha256": "c9cdbfab582cf7a99063408f8eea0a133a90eb01e84f2a7d22253aaf8e548636"
+}
