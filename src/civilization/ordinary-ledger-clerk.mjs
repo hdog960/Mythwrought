@@ -59,6 +59,8 @@ const embassySources = [
   ['r4:embassy:temperate:medium:02', '2dd96b6bd9519429e7f07b69a5d51c0e4b6588b26214f23cf766caa420708b75', '52e98257e54d2de28fb7303d5c018606be69b9d8dd48eee6064d40b2f9fc2526', 'treaty-archive'],
   ['r4:embassy:desert:small:01', 'd5d71cd228e536c78bb60dbebf7af707d6fa2d4db2266dbcc91fdf5a3a345bca', 'cb70b59f4c1e6c8f95cbaf4347bee135be9b975659e078155d0733145cab41a7', 'treaty-archive'],
   ['r4:embassy:temperate:small:02', '2ebb7ae0b06f92813e786cafc32be066b5d4ed3bd048e252b1e22a92cafbe084', 'ff7e182c5fbc2467a4cb867c8ef5da51cb8f1e7b6a206e4c18c6f94074687fcb', 'treaty-archive'],
+  ['r4:embassy:mountain:medium:01', '4660c40e1711d5ee5c094165bb264aa1acc04ffadde52726e01013ff6a09a48f', 'c397e259bebb28107de1f755e4d90f8629a71925a8d179952f5c982f0ce47862', 'treaty-archive'],
+  ['r4:embassy:mountain:small:01', 'd29dffa99f81ee5e06027a53bafd41da1f19b21a2d22974b5c1f411813bcc342', '96c2eaa410148d4b94838e88489e8524681ad41c34ae32b6dfefe2ceefa36b89', 'treaty-archive'],
 ].map(([canonicalId, sourceVersion, placementSha256, recordsRoom]) => {
   const [, category, biome, size] = canonicalId.split(':');
   return Object.freeze({ canonicalId, sourceVersion, placementSha256, category, biome, size, recordsRoom,

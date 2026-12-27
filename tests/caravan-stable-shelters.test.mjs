@@ -7,6 +7,7 @@ import { getSpecies } from '../src/mobs/species.mjs';
 import { BLOCK } from '../src/voxel.mjs';
 
 const sizes = {
+  'r1:stable:snow:small:005': [152,144],
   'r1:stable:snow:large:001': [282],
   'r1:stable:desert:medium:005': [370],
   'r1:stable:temperate:large:005': Array(8).fill(3),
@@ -42,6 +43,10 @@ for (const [canonicalId, counts] of Object.entries(sizes)) {
     }
     const occupant=cow(policy.columns[0]);
     assert.equal(shelter(cow([0,0]),query),null);
+    if (canonicalId==='r1:stable:snow:small:005') {
+      for (const point of [[12,65],[12,70],[48,63],[48,70],[19,44],[48,44],[32,5]])
+        assert.equal(shelter(cow(point),query),null,'Open yard or portal counted as shelter');
+    }
     assert.equal(shelter(occupant,{grounded:()=>false}),null);
     assert.equal(open({turns:1}),null);
     assert.equal(open({sourceVersion:'0'.repeat(64)}),null);
@@ -83,6 +88,23 @@ for (const canonicalId of Object.keys(sizes)) {
       assert.deepEqual(portals.map(p=>p.at),[[31,1,10],[25,1,22],[45,1,29],[25,1,48],[45,1,51],[45,1,14]]);
     } else assert(portals.every(p=>p.passable && p.opening==='two-high-physical-opening'));
     assert(mount(blueprint));
+    if (canonicalId==='r1:stable:snow:small:005') {
+      assert.equal(portals.length,31);
+      assert.equal(blueprint.architecturalIdentity.workingAnimalFeeding,false);
+      assert.equal(policy.uniqueRoofWings,true);
+      const openings = new Set(portals.map(p=>p.at.join()));
+      const tops = new Map(blueprint.placements.filter(p=>p.role==='roof').map(p=>[[p.at[0],p.at[2]].join(),p]));
+      for (const [i,id] of ['west-feeding-refuge','east-dry-hoof-hall'].entries()) {
+        const room=blueprint.rooms.find(r=>r.id===id);
+        const columns=blueprint.walkable.filter(p=>p.every((v,k)=>v>=room.min[k]&&v<room.max[k])&&
+          !openings.has(p.join())&&tops.get([p[0],p[2]].join())?.rimeboundActualUniqueRoofWing===id);
+        assert.deepEqual(policy.columnsByPen[i].map(c=>c.join()).sort(),columns.map(([x,,z])=>{
+          const roof=tops.get([x,z].join());
+          assert.equal(roof.orientation,'north');
+          return [x,z,roof.at[1],roof.asset,0].join();
+        }).sort());
+      }
+    }
     if (policy.tetherWing) {
       const west=portals.find(p=>p.from===policy.linkedPenAisle&&p.to===policy.penNames[0]);
       assert.deepEqual(west.at,policy.tetherWing.threshold);
@@ -108,6 +130,7 @@ import { createHash } from 'node:crypto';
 import { inspectStagedStable } from '../tools/civilization/prepare-initial-stable.mjs';
 import { consecutiveVillageRoadStages, villagePlacementStageScope } from '../src/civilization/placement-stage.mjs';
 for (const [canonicalId, variable, digest] of [
+  ['r1:stable:snow:small:005', 'RIMEBOUND_PAIR', '04881117a5c7511bc83805a669a72ffbce7798eca0706b367399a864dd8dea6c'],
   ['r1:stable:snow:large:001', 'FROSTREIN_PAIR', 'ee8164d8440d5bf887133077fe7e47fd8a8ef857eeab95f8f26d55adf030cf1a'],
   ['r1:stable:temperate:large:005', 'ALDERBROOK_PAIR', '01300500deff2d538c91509165b855e9cef05cb632a6299ab08e5d9fba1e5018'],
   ['r1:stable:desert:medium:005', 'DUNESALT_PAIR', '850d9bac43355f33c7a687c8946b5f9700ea23f0869887ee49e348307b0f6d88'],

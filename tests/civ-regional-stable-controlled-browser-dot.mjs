@@ -223,7 +223,7 @@ try {
   // For plain native pairs capture real mounted road-facing geometry, not a synthetic preview.
   if(!explicitScope){
     const [x,y,z]=R.road[0].at;
-    await page.evaluate(({x,y,z,ox,oz})=>{const t=window.__mythwroughtTest;t.teleportCave(x,y+1,z,{offsetX:.5,offsetZ:.5});t.setOrientation(Math.atan2(ox+19-x,oz+2-z),0);},{x,y,z,ox:stable.canonicalId==='r1:stable:snow:large:001'?ox+12:ox,oz});
+    await page.evaluate(({x,y,z,ox,oz})=>{const t=window.__mythwroughtTest;t.teleportCave(x,y+1,z,{offsetX:.5,offsetZ:.5});t.setOrientation(Math.atan2(ox+19-x,oz+2-z),0);},{x,y,z,ox:stable.canonicalId==='r1:stable:snow:large:001'?ox+12:stable.canonicalId==='r1:stable:snow:small:005'?ox+13:ox,oz:stable.canonicalId==='r1:stable:snow:small:005'?oz+3:oz});
     await page.waitForFunction(()=>{const t=window.__mythwroughtTest,p=t.m5ObservedPose();return p.onGround&&!p.creative&&t.flightInfo().resident;});
     await page.screenshot({path:resolve(out,'mounted-front.png')});
   }

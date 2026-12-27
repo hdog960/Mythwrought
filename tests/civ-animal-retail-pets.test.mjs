@@ -218,3 +218,50 @@ test('Village sources retain every exact fixture, display, door and counter', { 
     assert.equal(await prepareReviewedGeneralStore(blueprint, '0'.repeat(64)), null);
   }
 });
+
+test('Stonepaws preserves both east thresholds, the sales shelf and distinct customer and clerk aisles', {skip: !process.env.BUILDER && 'BUILDER=pinned Builder checkout'}, async () => {
+  const { openPinnedBuilderSources } = await import('../tools/civilization/pinned-builder-sources.mjs');
+  const frozen = await openPinnedBuilderSources(process.env.BUILDER);
+  const load = file => import(pathToFileURL(resolve(process.env.BUILDER, file)));
+  const { createTradeFixtureContract } = await load('tools/building-pool/fixture-placement-contracts.mjs');
+  const { createPlacementContract } = await load('src/building-pool/unified/placement.mjs');
+  const shop = petShopSources.find(s => s.key === 'stonepaws');
+  const { blueprint, foundations } = await frozen.inherited.inspectPlacementSource(shop.canonicalId, shop.sourceVersion);
+  const proof = await prepareReviewedGeneralStore(blueprint, shop.sourceVersion);
+  assert.equal(proof.authority, false);
+  assert.equal(proof.role.occupation, 'shopkeeper');
+  assert.deepEqual([proof.skip, proof.moves, proof.supports], [[], [], []]);
+  const original = createTradeFixtureContract(blueprint, {
+    sourceVersion: shop.sourceVersion, turns: 0, maxFoundationCells: foundations.length * 4,
+  });
+  const fixed = await reviewedGeneralStorePlacement(blueprint, shop.sourceVersion, original, createPlacementContract);
+  assert.deepEqual(fixed, { ...original, entrances: shop.paired.entrances });
+  assert.equal(await reviewedGeneralStorePlacement(blueprint, shop.sourceVersion, { ...original, setbacks: 7 }, createPlacementContract), null);
+  const doors = blueprint.openings.filter(o => o.doorSymbol === 'pack2:020');
+  assert.equal(doors.length, 8);
+  assert.deepEqual(proof.doors, doors.map(o => ({ at: [o.x,o.y,o.z], facing: o.intendedFacing, external: o.type === 'entrance' })));
+  const fixtures = blueprint.voxels.filter(v => ['fixture', 'decor'].includes(v.kind));
+  assert.equal(proof.role.fixtures.length, fixtures.length + 2 * doors.length);
+  for (const v of fixtures) {
+    const f = proof.role.fixtures.find(c => c.asset === v.material && c.at.join() === [v.x,v.y,v.z].join());
+    assert(f);
+    if (v.material.startsWith('pack5:')) assert.deepEqual([f.authoredUse, f.variant, f.orientation], [v.role, v.physicalVariant, 2]);
+  }
+  assert.deepEqual(proof.choices.find(f => f.authoredUse === 'sales-floor').at, [36,2,23]);
+  assert.deepEqual(shop.route[0], [36,2,22]);
+  assert.deepEqual(shop.route.at(-1), [32,2,10]);
+  assert.deepEqual(shop.publicCell, [32,2,8]);
+  const clerk = new Set(shop.route.map(p => p.join()));
+  assert.equal(clerk.size, 17);
+  assert(clerk.has('33,2,15'));
+  for (const {entry, route} of shop.paired.publicCourses) {
+    assert.deepEqual(route[0], entry);
+    assert.deepEqual(route.at(-1), shop.publicCell);
+    assert(route.some(p => p.join() === '34,2,15'));
+    assert(route.every(p => !clerk.has(p.join())));
+  }
+  const moved = structuredClone(blueprint);
+  moved.voxels.find(v => v.material === 'pack5:086').x++;
+  assert.equal(await prepareReviewedGeneralStore(moved, shop.sourceVersion), null);
+  assert.equal(await prepareReviewedGeneralStore(blueprint, '0'.repeat(64)), null);
+});

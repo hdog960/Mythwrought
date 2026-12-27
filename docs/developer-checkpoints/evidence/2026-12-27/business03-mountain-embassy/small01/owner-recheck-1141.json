@@ -1,0 +1,91 @@
+{
+  "owner": {
+    "queueRevision": 1141,
+    "snapshotSha256": "bcfd57acef0e22578213c8b609102b93eef58ffbc181cfc11c4f1e657db6b7a0",
+    "archiveSha256": "4f7d4e9387d4d2efcb3ffed7e26f9d24025d55c0fc10a590465193d7d7bd69ed",
+    "geometrySha256": "b1c8995e01ee932a4da641f82859bf660d0587b5e0d7147060581584d7c83a74",
+    "state": "late-owner-overlap",
+    "advanced": true,
+    "conflicts": [
+      {
+        "owner": "r4:embassy:mountain:small:01",
+        "version": "d29dffa99f81ee5e06027a53bafd41da1f19b21a2d22974b5c1f411813bcc342",
+        "origin": [
+          83138,
+          8,
+          115754
+        ],
+        "turns": 0,
+        "reason": "road-road",
+        "at": [
+          83174,
+          7,
+          115752
+        ]
+      },
+      {
+        "owner": "r4:embassy:mountain:small:01",
+        "version": "d29dffa99f81ee5e06027a53bafd41da1f19b21a2d22974b5c1f411813bcc342",
+        "origin": [
+          83138,
+          8,
+          115754
+        ],
+        "turns": 0,
+        "reason": "plot-plot"
+      }
+    ],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  },
+  "geometry": {
+    "owner": "r4:embassy:mountain:small:01",
+    "version": "d29dffa99f81ee5e06027a53bafd41da1f19b21a2d22974b5c1f411813bcc342",
+    "seed": 167826651,
+    "site": "civ:surface-v1:167826651:108:150",
+    "origin": [
+      83138,
+      8,
+      115754
+    ],
+    "turns": 0,
+    "dimensions": [
+      74,
+      17,
+      91
+    ],
+    "road": [
+      [
+        83174,
+        7,
+        115752
+      ],
+      [
+        83173,
+        7,
+        115752
+      ],
+      [
+        83172,
+        6,
+        115752
+      ],
+      [
+        83175,
+        8,
+        115752
+      ],
+      [
+        83171,
+        7,
+        115752
+      ]
+    ],
+    "placementSha256": "85570d9f54416243553411d8dc64e3a2b9cb0b0511807f32ed7bda6459f07049",
+    "pavingSha256": "29e98b93efa9a6c944a9c8fa46a730e477c51a52357fc3570a804200d5e9a249"
+  },
+  "fullReviewColumns": 6989,
+  "foreignExteriorHits": []
+}

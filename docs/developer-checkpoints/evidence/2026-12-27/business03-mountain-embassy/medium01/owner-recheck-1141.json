@@ -1,0 +1,101 @@
+{
+  "owner": {
+    "queueRevision": 1141,
+    "snapshotSha256": "bcfd57acef0e22578213c8b609102b93eef58ffbc181cfc11c4f1e657db6b7a0",
+    "archiveSha256": "4f7d4e9387d4d2efcb3ffed7e26f9d24025d55c0fc10a590465193d7d7bd69ed",
+    "geometrySha256": "19da180127c90b37edd73b6bf12014264c4c9962ee784a32bfacdffa7bffcf41",
+    "state": "late-owner-overlap",
+    "advanced": true,
+    "conflicts": [
+      {
+        "owner": "r4:embassy:mountain:medium:01",
+        "version": "4660c40e1711d5ee5c094165bb264aa1acc04ffadde52726e01013ff6a09a48f",
+        "origin": [
+          189138,
+          9,
+          209872
+        ],
+        "turns": 0,
+        "reason": "road-road",
+        "at": [
+          189173,
+          5,
+          209868
+        ]
+      },
+      {
+        "owner": "r4:embassy:mountain:medium:01",
+        "version": "4660c40e1711d5ee5c094165bb264aa1acc04ffadde52726e01013ff6a09a48f",
+        "origin": [
+          189138,
+          9,
+          209872
+        ],
+        "turns": 0,
+        "reason": "plot-plot"
+      }
+    ],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  },
+  "geometry": {
+    "owner": "r4:embassy:mountain:medium:01",
+    "version": "4660c40e1711d5ee5c094165bb264aa1acc04ffadde52726e01013ff6a09a48f",
+    "seed": 167826651,
+    "site": "civ:surface-v1:167826651:246:273",
+    "origin": [
+      189138,
+      9,
+      209872
+    ],
+    "turns": 0,
+    "dimensions": [
+      71,
+      13,
+      60
+    ],
+    "road": [
+      [
+        189173,
+        5,
+        209868
+      ],
+      [
+        189172,
+        5,
+        209868
+      ],
+      [
+        189171,
+        5,
+        209868
+      ],
+      [
+        189174,
+        8,
+        209870
+      ],
+      [
+        189174,
+        7,
+        209869
+      ],
+      [
+        189174,
+        6,
+        209868
+      ],
+      [
+        189170,
+        6,
+        209868
+      ]
+    ],
+    "placementSha256": "13368a1fa3d5fc3d5a0c8e6ff010b4ca3b42a841c4bea4c67a444275b709a644",
+    "pavingSha256": "690546fe02520ef1cfe7d8b64d133a7499312d2f65b786293b50c1b48080c1b4"
+  },
+  "fullReviewColumns": 4553,
+  "foreignExteriorHits": []
+}

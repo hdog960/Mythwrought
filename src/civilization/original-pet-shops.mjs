@@ -52,7 +52,61 @@ function northShop({ key, canonicalId, building, sourceVersion, placementSha256,
   });
 }
 
+// Preserve the original paired east entrances and all six interior leaves.
+// The two pins cover the raw trade contract and its exact authored facing.
+function sideShop({ key, canonicalId, building, sourceVersion, originalPlacementSha256, placementSha256,
+  dimensions, facing, entrance, publicAisle, clerkAisle, internalDoors, counter, shelf, display, storage, lantern }) {
+  const [x, y, z] = dimensions, [threshold, first] = entrance;
+  const outward = facing === 'west' ? -1 : 1, edge = facing === 'west' ? -1 : x;
+  const entrances = [first, first + 1].map(row => ({ at: [threshold, 2, row], facing, road: true }));
+  const publicCourses = entrances.map(({ at }) => ({
+    entry: at, facing, route: course([threshold, at[2]], [publicAisle[0][0], at[2]], ...publicAisle),
+  }));
+  const paired = {
+    entrances,
+    corridors: entrances.map(({ at }) => ({
+      entry: at, facing, boundaryExit: [edge, at[2]],
+      clearSourceColumns: Array.from({ length: Math.abs(edge - threshold) - 1 },
+        (_, step) => [threshold + outward * (step + 1), at[2]]),
+    })),
+    publicCourses,
+    choices: [
+      { at: counter, asset: 'pack5:086', orientation: 2, variant: 'ledger-service', authoredUse: 'service-counter' },
+      { at: shelf, asset: 'pack5:087', orientation: 2, variant: 'stepped-market-tray', authoredUse: 'sales-floor' },
+    ],
+    doors: [
+      ...entrances.map(({ at }) => ({ at, facing, external: true })),
+      ...internalDoors.map(([a, b, side]) => ({ at: [a, 2, b], facing: side, external: false })),
+    ],
+  };
+  return Object.freeze({
+    key, canonicalId, category: 'pet-shop', size: 'small', biome: canonicalId.split(':')[2], building, sourceVersion,
+    originalPlacementSha256, placementSha256, extents: { x, y, z }, contractDimensions: dimensions,
+    occupation: 'shopkeeper', itemId: livestockFeedItem.id, stockPolicyRevision: 'adventure:ad6:' + key + '-feed-v1',
+    finiteDelivery: true, dailyTopUp: false, floor: 59, floorSymbol: 'pack2:013',
+    publicCell: publicCourses[0].route.at(-1), route: course(...clerkAisle), paired,
+    counters: 1, stacks: 0, mixedStacks: 0, singleShelves: 1, plaster: 0,
+    workstations: [
+      { at: display, asset: 'pack4:057', role: 'empty-animal-display' },
+      { at: storage, asset: 'pack4:057', role: 'storage' },
+    ],
+    lanternAsset: 'pack4:035', lanternRetained: [lantern], frontWing: facing,
+  });
+}
+
 export const petShopSources = Object.freeze([
+  sideShop({
+    key: 'stonepaws', canonicalId: 'r2:pet-shop:mountain:small:02', building: 'Stonepaws Switchback Habitat Store',
+    sourceVersion: 'f8510738e6ca38e4b89ec3c287f39dcc4e942ced5d53233fe8870e7055ce39a3',
+    originalPlacementSha256: 'e9d726608f1dae7e569f0ee3c2be3920c9cbf4923de5f826f3b7a6342bdcc901',
+    placementSha256: '9a87011328fc06b0cce8889d50280cffbaf510f82bb963bf05af3335597f1877',
+    dimensions: [49, 8, 47], facing: 'east', entrance: [43, 23],
+    publicAisle: [[39, 20], [34, 20], [34, 8], [32, 8]],
+    clerkAisle: [[36, 22], [33, 22], [33, 10], [32, 10]],
+    internalDoors: [[33, 15, 'north'], [34, 15, 'north'], [29, 24, 'west'], [29, 25, 'west'],
+      [15, 34, 'south'], [16, 34, 'south']],
+    counter: [32, 2, 9], shelf: [36, 2, 23], display: [18, 2, 27], storage: [13, 2, 38], lantern: [39, 2, 26],
+  }),
   northShop({
     key: 'rimefin', canonicalId: 'r2:pet-shop:snow:small:01', building: 'Rimefin Three-Pocket Winter Menagerie',
     sourceVersion: 'ad25f28a5c2981aa40d78ba1a57b093f9d296a54d1f3185755105d3d8b64db19',

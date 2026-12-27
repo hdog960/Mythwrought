@@ -1,7 +1,7 @@
 import { readSettlementBearingColumn, settlementBiomeAt } from './site-discovery.mjs';
 import { traverseRetainedDescent } from '../living-underworld/retained-switchback-descent-route.mjs';
 import { STEP_HEIGHT } from '../physics.mjs';
-import { collides } from '../voxel.mjs';
+import { BLOCK, collides } from '../voxel.mjs';
 import { pavedRoadPosition, VILLAGE_ROAD_PAVING_ID } from './village-road.mjs';
 
 const maxRouteAttempts = 4;
@@ -93,6 +93,14 @@ function walkSettlementEntrance(world, { plan, approaches }, requiredEntrance, i
         entry.some((value, axis) => value !== requiredEntrance.at[axis]))) return false;
     const [ix, iz] = directions[facing], lateral = ix ? 2 : 0;
     const [x, y, z] = entry;
+    // Rimebound's authored stone apron is two cells deep. The ground survey
+    // predates the foundation at local [32,0,3] and [32,0,4]. Measure the
+    // second tread only when both exact original stone cells are mounted.
+    const twinApron = plan.canonicalId==='r1:stable:snow:small:005' &&
+      plan.sourceVersion==='5c635adecb096c991de41478f2f5a1bcd3319ea2cbf11659c7c5649998455745' &&
+      plan.turns===0 && facing==='north' && x===plan.origin[0]+32 && y===plan.origin[1]+1 && z===plan.origin[2]+5 &&
+      approach.length>=3 && [1,2].every(i=>approach[i-1][0]===x && approach[i-1][2]===z-i &&
+        terrain.get(x,y-1,z-i)===BLOCK.STONE);
     for (const offset of [.1, -.1, 0, .25, -.25, .375, -.375]) {
       const route = [roadPose(terrain, separateGateRoads?approach.at(-1):roadEnd)];
       if (index > 0&&!separateGateRoads) route.push(roadPose(terrain, approach.at(-1)));
@@ -101,7 +109,8 @@ function walkSettlementEntrance(world, { plan, approaches }, requiredEntrance, i
         // A raised authored front threshold can occupy the last planned approach.
         // Read its actual supported top, never change terrain or guess new route cells.
         // Both stock journeys below still must pass the exact door and all surrounding steps.
-        if(point===approach[0]&&point[1]===y-1&&point[0]===x-ix&&point[2]===z-iz){
+        const tread = twinApron && point===approach[1] ? 2 : 1;
+        if(point===approach[tread-1]&&point[1]===y-1&&point[0]===x-ix*tread&&point[2]===z-iz*tread){
           const bx=point[0]+.5,bz=point[2]+.5;
           if(collides(terrain,bx,step.feet,bz)&&!collides(terrain,bx,y,bz)&&collides(terrain,bx,y-.002,bz))step.feet=y;
         }

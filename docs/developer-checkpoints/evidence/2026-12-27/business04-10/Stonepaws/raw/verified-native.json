@@ -1,0 +1,113 @@
+{
+  "scope": "Native pair and stock physics only",
+  "installed": false,
+  "admitted": false,
+  "readinessCredit": 0,
+  "head": "82a95fc68c9965515f91c762b20ff9440f9d42fc",
+  "site": "civ:surface-v1:160000001:-4:-2",
+  "seed": 160000001,
+  "origin": [
+    -2821,
+    12,
+    -1223
+  ],
+  "turns": 0,
+  "workerId": "civ:surface-v1:160000001:-4:-2:stonepaws:shopkeeper",
+  "publicCell": [
+    -2789,
+    14,
+    -1215
+  ],
+  "roadCells": 5,
+  "canonicalId": "r2:pet-shop:mountain:small:02",
+  "sourceVersion": "f8510738e6ca38e4b89ec3c287f39dcc4e942ced5d53233fe8870e7055ce39a3",
+  "placementSha256": "9a87011328fc06b0cce8889d50280cffbaf510f82bb963bf05af3335597f1877",
+  "voxels": 4517,
+  "counts": {
+    "pack1:004": 1732,
+    "pack2:013": 1844,
+    "pack5:086": 1,
+    "pack5:087": 1,
+    "pack4:035": 1,
+    "pack4:057": 2,
+    "pack4:030": 14,
+    "pack3:025": 922
+  },
+  "fixtures": 21,
+  "skip": [],
+  "moves": [],
+  "supports": [],
+  "publicCourses": [
+    {
+      "entry": [
+        43,
+        2,
+        23
+      ],
+      "steps": 27,
+      "interpolationSamples": 417,
+      "forward": {
+        "ok": true,
+        "frames": 377,
+        "reached": 27,
+        "reason": null
+      },
+      "reverse": {
+        "ok": true,
+        "frames": 378,
+        "reached": 27,
+        "reason": null
+      }
+    },
+    {
+      "entry": [
+        43,
+        2,
+        24
+      ],
+      "steps": 28,
+      "interpolationSamples": 433,
+      "forward": {
+        "ok": true,
+        "frames": 391,
+        "reached": 28,
+        "reason": null
+      },
+      "reverse": {
+        "ok": true,
+        "frames": 393,
+        "reached": 28,
+        "reason": null
+      }
+    }
+  ],
+  "clerk": {
+    "steps": 17,
+    "interpolationSamples": 257,
+    "forward": {
+      "ok": true,
+      "frames": 232,
+      "reached": 17,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 232,
+      "reached": 17,
+      "reason": null
+    }
+  },
+  "reportSha256": "21db6c7e6700f5c1d8bbc927072539225fc6a8e73054e83d0ed824d4d4bfc10f",
+  "pairSha256": "72bd24e3ab196dcfdbb11164a4c04d1e08639e4130a7a21cb56a06f8b6ee64cc",
+  "placementStageSha256": "c46c3aa1de9026e6bc17afe368074351d88e6481df6b4b210ae57f43e3eb1b76",
+  "pavedStageSha256": "07c9cb0ad476cab89f5094f18fc0b75bf9984b3cd7166dff95de127c0f290371",
+  "pins": {
+    "verify-pair.mjs": "26967a4036cf98b9cb2d141a678357b2424364cf54114a128485f0d8fbd81cc6",
+    "../Pool04-10.patch": "58e8daee80d3cc68189e490f2361995552896629361e42fe82edc90a30a6cc7c",
+    "../base596.patch": "66c7fcf091d6c6354890349950754265c24504a70faf540fe7cbbaf025caa608",
+    "../validation/reconciliation.json": "302219bdd2c366d317d2c33d2217b93831f38e5d2ea2008f76a0aac652b116e2",
+    "input.json": "7ad420d60a3fc2637da895255a0a132f7bd99572f6c58ad491ad6b9204700455",
+    "bank.json": "48a5bd1be94d205d393a889442f9c9996934d01698f8d57bbefa59d6571a58e0",
+    "../validation/tests.log": "540885c5f1425932bac99d26f31b297c2a984e3a8bf22fa1b4f0af7c81b4ae74"
+  }
+}

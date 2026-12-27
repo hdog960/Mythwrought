@@ -201,12 +201,24 @@ export function verifyOriginalStableShelter(world, blueprint, plan, overlay, rev
     const stance=loadingPoints.find(point=>groundedInside(point,loading)&&(portal&&linkedPolicy?crosses(playerAt(center(point)),portal,aisle):traversable(playerAt(center(point)),aisle)));
     assert.ok(stance,'No reversible livestock route from the original loading room');
   }
+  let dryWing;
+  if (registeredPolicy?.uniqueRoofWings) {
+    assert.equal(blueprint.id,'r1:stable:snow:small:005');
+    const portals = new Set(blueprint.portals.map(p=>p.at.join()));
+    const tagged = new Map(blueprint.placements.filter(p=>p.role==='roof')
+      .map(p=>[[p.at[0],p.at[2]].join(),p]));
+    dryWing = (room,[x,y,z]) => {
+      const roof=tagged.get([x,z].join());
+      return !portals.has([x,y,z].join()) && roof?.rimeboundActualUniqueRoofWing===room.id &&
+        placements.get(roof.at.join())?.asset===roof.asset;
+    };
+  }
   const pens = [];
   const reachedRooms = new Map([[aisleRoom.id, aisle]]);
   for (const room of rooms) {
     const stances = linkedPolicy?.tetherWing ?
       tetherWingStances(blueprint,room,linkedPolicy) :
-      blueprint.walkable.filter(point => inRoom(point, room));
+      blueprint.walkable.filter(point => inRoom(point, room) && (!dryWing || dryWing(room,point)));
     const certified = [];
     for (const [x, y, z] of stances) {
       const floor = [x, y - 1, z], floorId = stableFloor.get(placements.get(floor.join(','))?.asset);
@@ -221,6 +233,12 @@ export function verifyOriginalStableShelter(world, blueprint, plan, overlay, rev
         if (mounted?.id !== resolvePack3BuilderAsset(roof.asset, roofYaw).blockId || mounted.yaw !== roofYaw) continue;
       } else if (world.get(...at(roof.at)) !== roofId) continue;
       certified.push({ at: [x, y, z], floor: floorId, roof: roof.at, roofAsset: roof.asset, ...(linkedPens && { roofYaw }) });
+    }
+    if (dryWing) {
+      const expected=registeredPolicy.columnsByPen[registeredPolicy.penNames.indexOf(room.id)];
+      assert.equal(stances.length,expected.length);
+      assert.deepEqual(certified.map(({at:[x,,z],roof,roofAsset,roofYaw})=>[x,z,roof[1],roofAsset,roofYaw].join()).sort(),
+        expected.map(column=>column.join()).sort());
     }
     if (registeredPolicy?.penRoutes) {
       const target = p => playerAt(center(p));

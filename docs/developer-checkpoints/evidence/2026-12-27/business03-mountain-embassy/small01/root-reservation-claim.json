@@ -1,0 +1,333 @@
+{
+  "schema": "embassy-native-review-v1",
+  "stage": "candidate",
+  "grantsPlacementAuthority": false,
+  "reserved": false,
+  "owner": "r4:embassy:mountain:small:01",
+  "version": "d29dffa99f81ee5e06027a53bafd41da1f19b21a2d22974b5c1f411813bcc342",
+  "seed": 167826651,
+  "site": "civ:surface-v1:167826651:108:150",
+  "origin": [
+    83138,
+    8,
+    115754
+  ],
+  "turns": 0,
+  "dimensions": [
+    74,
+    17,
+    91
+  ],
+  "road": [
+    [
+      83174,
+      7,
+      115752
+    ],
+    [
+      83173,
+      7,
+      115752
+    ],
+    [
+      83172,
+      6,
+      115752
+    ],
+    [
+      83175,
+      8,
+      115752
+    ],
+    [
+      83171,
+      7,
+      115752
+    ]
+  ],
+  "placementSha256": "85570d9f54416243553411d8dc64e3a2b9cb0b0511807f32ed7bda6459f07049",
+  "pavingSha256": "29e98b93efa9a6c944a9c8fa46a730e477c51a52357fc3570a804200d5e9a249",
+  "region": [
+    108,
+    150
+  ],
+  "generator": "mythwrought-world-ascension-v120",
+  "settlement": {
+    "id": "civ:surface-v1:167826651:108:150",
+    "biome": "mountain",
+    "classification": "village",
+    "name": "Slatefield"
+  },
+  "bounds": [
+    83138,
+    115754,
+    83212,
+    115845
+  ],
+  "boundsOrder": "x0,z0,xEndExclusive,zEndExclusive",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "nativeReportSha256": "1b459b143336c6b6ac7012a3678a53d3aa6d8b31192ffb7a2b7a6104ac62156d",
+  "pairSha256": "d3e4ca3987a3c15f4e845fd928510fef62cae9578a955e95d79603b351c26a02",
+  "nativePairSha256": "d3e4ca3987a3c15f4e845fd928510fef62cae9578a955e95d79603b351c26a02",
+  "placementContractSha256": "96c2eaa410148d4b94838e88489e8524681ad41c34ae32b6dfefe2ceefa36b89",
+  "footprintSha256": "7b768c308bce086be29bc9b7c953bc2d9b74aa11f1d1188435755cc1067861ee",
+  "pairRoadSha256": "cba35cb5a2d5dfa7dbbe3ec7e8ecd73b597e40a905f1ab5063c73d3c8e9c38ba",
+  "roadSha256": "c1a53f4457b2fa86f248253973229f40c5ac93ae31e3db7baabba9f514e40169",
+  "paving": [
+    {
+      "at": [
+        83174,
+        7,
+        115752
+      ],
+      "prior": 1,
+      "state": {
+        "id": 71,
+        "rotation": 1
+      }
+    },
+    {
+      "at": [
+        83173,
+        7,
+        115752
+      ],
+      "prior": 1,
+      "state": {
+        "id": 71,
+        "rotation": 1
+      }
+    },
+    {
+      "at": [
+        83172,
+        6,
+        115752
+      ],
+      "prior": 1,
+      "state": {
+        "id": 71,
+        "rotation": 1
+      }
+    }
+  ],
+  "retained": [
+    [
+      83175,
+      8,
+      115752
+    ],
+    [
+      83171,
+      7,
+      115752
+    ]
+  ],
+  "course": [
+    [
+      83175,
+      8,
+      115752
+    ],
+    [
+      83174,
+      8,
+      115752
+    ],
+    [
+      83173,
+      8,
+      115752
+    ],
+    [
+      83172,
+      7,
+      115752
+    ],
+    [
+      83171,
+      7,
+      115752
+    ]
+  ],
+  "entrances": [
+    {
+      "at": [
+        83175,
+        9,
+        115757
+      ],
+      "facing": "north",
+      "road": true
+    }
+  ],
+  "publicApproach": {
+    "entrance": {
+      "index": 0,
+      "at": [
+        83175,
+        9,
+        115757
+      ],
+      "facing": "north"
+    },
+    "offset": 0.1,
+    "roadStart": {
+      "x": 83175,
+      "feet": 8,
+      "z": 115752
+    },
+    "approachRoadEnd": {
+      "x": 83175,
+      "feet": 8,
+      "z": 115752
+    },
+    "course": [
+      {
+        "x": 83175,
+        "feet": 8,
+        "z": 115752
+      },
+      {
+        "x": 83175.1,
+        "feet": 8,
+        "z": 115752
+      },
+      {
+        "x": 83175.1,
+        "feet": 8,
+        "z": 115753
+      },
+      {
+        "x": 83175.1,
+        "feet": 8,
+        "z": 115754
+      },
+      {
+        "x": 83175.1,
+        "feet": 8,
+        "z": 115755
+      },
+      {
+        "x": 83175.1,
+        "feet": 8,
+        "z": 115756
+      },
+      {
+        "x": 83175.1,
+        "feet": 9,
+        "z": 115757
+      },
+      {
+        "x": 83175,
+        "feet": 9,
+        "z": 115758
+      }
+    ],
+    "forward": {
+      "ok": true,
+      "frames": 88,
+      "reached": 8,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 106,
+      "reached": 8,
+      "reason": null
+    }
+  },
+  "clerkStops": [
+    {
+      "kind": "consular-office",
+      "id": "terraces-mountain-small-2",
+      "access": [
+        58,
+        1,
+        42
+      ],
+      "at": [
+        83196,
+        9,
+        115796
+      ]
+    },
+    {
+      "kind": "treaty-archive",
+      "id": "terraces-mountain-small-3",
+      "access": [
+        16,
+        1,
+        75
+      ],
+      "at": [
+        83154,
+        9,
+        115829
+      ]
+    }
+  ],
+  "clerkRouteSha256": "6dc9d6d9d6d990612bf2b613e77037f19fb37386b77ac675e1cd398e0c91b181",
+  "physicalBoundsXYZ": {
+    "min": [
+      83135,
+      -1,
+      115752
+    ],
+    "endExclusive": [
+      83213,
+      25,
+      115846
+    ]
+  },
+  "reviewBoundsXZ": {
+    "min": [
+      83135,
+      115752
+    ],
+    "endExclusive": [
+      83213,
+      115846
+    ]
+  },
+  "changedByOwner": {
+    "placement": {
+      "base": 12684,
+      "pack2": 5,
+      "manual14": 1788,
+      "pack3": 3239,
+      "pack5": 0
+    },
+    "paving": {
+      "base": 3,
+      "pack2": 3,
+      "manual14": 0,
+      "pack3": 0,
+      "pack5": 0
+    }
+  },
+  "affectedCells": 17685,
+  "affectedColumns": 5615,
+  "exteriorColumns": 252,
+  "reviewColumns": 6989,
+  "changes": {
+    "file": "changes.json.gz",
+    "sha256": "ae638f259b992974b847b1dd1b1a111ad4264cc061b6644b4c11f9a27a48652f",
+    "jsonSha256": "6c9f566e179e01eab195fab3f6cd2bb0d9d380f5aee405c500e1bfeb63f36a27"
+  },
+  "stockReview": {
+    "queueRevision": 1136,
+    "snapshotSha256": "12b0345b11af3a6d37aa22aad32be08da011ed4b22be52ca1842c351c7715d8e",
+    "archiveSha256": "e7ed6403d661a328945fa81c2b7f71333809fd9374cda8b427577d747c5f4a6e",
+    "geometrySha256": "b1c8995e01ee932a4da641f82859bf660d0587b5e0d7147060581584d7c83a74",
+    "state": "pending-root-reservation",
+    "advanced": false,
+    "conflicts": [],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  },
+  "occupiedColumnRunsZX": []
+}
