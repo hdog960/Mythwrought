@@ -22,7 +22,7 @@ import { mobSaveKey } from '../src/mobs/live-game.mjs';
 import { getSpecies } from '../src/mobs/species.mjs';
 import { ordinaryTheaterBrowserDependency } from '../tools/civilization/ordinary-theater-browser-dependency.mjs';
 import { retireSavedTab, startColdCustody } from './helpers/civ-prestige-cold-custody.mjs';
-import { armPrestigeQualification, verifyPrestigeQualification, recoverScopedSettlementFixture } from './helpers/civ-reviewed-offline-stage.mjs';
+import { assertPrestigeQualificationLaunch, armPrestigeQualification, verifyPrestigeQualification, recoverScopedSettlementFixture } from './helpers/civ-reviewed-offline-stage.mjs';
 
 const [pairFile, pairPin, animalFile, animalPin, manifestPin, out,nativeFile,nativePin,sourceFile,compatFile,compatPin,priorVisualFile] = process.argv.slice(2);
 assert.ok(out, 'usage: PAIR PAIR_SHA256 ANIMAL_PLAN ANIMAL_SHA256 MANIFEST_SHA256 OUT_DIR');
@@ -88,7 +88,8 @@ assert.ok(settlementName, 'no stock settlement name for this site');
 const { chromium, executablePath, identity: browserDependency } = __prestigeInstalledDependency;
 const report = { schema: 'mythwrought.installed-regional-stable-controlled-receipt.v1', animalOrigin:'stock-controlled-acceptance-fixture-not-natural', scope, plot: stable, pairSha256: pairPin,
   animalPlanSha256: animalPin, manifestSha256: manifestPin, release, expected, browserDependency, errors: [], elapsed: {}, installed: false };
-await mkdir(out);
+assertPrestigeQualificationLaunch();
+  await mkdir(out);
 const profile = resolve(out, 'profile');
 const progress = async phase => { report.elapsed[phase] = Math.round(performance.now() - started);
   await writeFile(resolve(out, 'progress.json'), JSON.stringify(report, null, 2) + '\n'); };

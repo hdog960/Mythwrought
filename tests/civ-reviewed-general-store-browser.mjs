@@ -31,7 +31,7 @@ import { walkStockStopBatch } from './helpers/aetherwilds-stock-walk.mjs';
 import { readOrdinaryPlacementReceipts, readOrdinaryServiceLedger } from './helpers/civ-ordinary-service-ledger.mjs';
 import { readDocumentHistory, retireSavedTab, startColdCustody } from './helpers/civ-prestige-cold-custody.mjs';
 import { visualFrameHandoff } from './helpers/civ-prestige-visual-handoff.mjs';
-import { recoverScopedSettlementFixture,armPrestigeQualification,verifyPrestigeQualification } from './helpers/civ-reviewed-offline-stage.mjs';
+import { assertPrestigeQualificationLaunch,recoverScopedSettlementFixture,armPrestigeQualification,verifyPrestigeQualification } from './helpers/civ-reviewed-offline-stage.mjs';
 
 const [manifestSha256,pairPath,nativePath,outputArgument,...options]=process.argv.slice(2);
 assert(outputArgument&&/^[a-f0-9]{64}$/.test(manifestSha256),'Pass MANIFEST_SHA256 PAIR NATIVE_REPORT NEW_OUTPUT [--preflight] [--exterior-plan=FILE]');
@@ -172,7 +172,8 @@ if (preflight) {
 
 // 3. Only the sealed files of this build are ever served.
 const types = { '.mjs': 'text/javascript', '.js': 'text/javascript', '.html': 'text/html', '.json': 'application/json', '.png': 'image/png', '.css': 'text/css', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.gz': 'application/gzip' };
-await mkdir(out('.'));
+assertPrestigeQualificationLaunch();
+  await mkdir(out('.'));
 const server = createServer(async (request, response) => {
   try {
     const { pathname } = new URL(request.url, 'http://localhost');

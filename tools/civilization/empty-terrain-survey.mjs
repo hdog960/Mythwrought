@@ -1,3 +1,17 @@
+/** Exact source envelope must fit the odd survey square, including authored setbacks. */
+export function minimumSourceSurveyReach(contract) {
+  const [width,,depth]=contract.dimensions;
+  const margin=contract.setbacks;
+  if (![width,depth,margin].every(Number.isSafeInteger)||width<1||depth<1||margin<0)
+    throw Error('Invalid source survey envelope');
+  return Math.ceil((Math.max(width,depth)+2*margin-1)/2);
+}
+export function sourceSurveyEnvelope(contract, reach) {
+  if(!Number.isSafeInteger(reach)||reach<0)throw Error('Invalid survey reach');
+  const requiredReach=minimumSourceSurveyReach(contract);
+  return {ok:reach>=requiredReach,requiredReach,reach,dimensions:contract.dimensions,margin:contract.setbacks,
+    ...(reach<requiredReach&&{reason:'footprint-outside-survey'})};
+}
 // Read-only explanation of an empty nomination set, never a placement decision.
 // The stock scan calls readBearing only inside the requested biome. Keep its
 // actual responses (including valid topY zero) without probing the world again.

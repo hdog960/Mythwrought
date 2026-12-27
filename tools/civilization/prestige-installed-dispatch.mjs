@@ -26,5 +26,12 @@ export function planInstalledDispatch({stage,runner,runnerSha256,manifestSha256,
  return {stage,runner,runnerSha256,manifestSha256,consumers,pins};
 }
 export function preflightInstalledDispatch(config){const p=planInstalledDispatch(config);const dep=checkStageDependencies({stage:p.stage,consumers:p.consumers,modules:config.modules,chromium:config.chromium,playwright:config.playwright});return {...p,dependencies:dep,ready:true};}
-export function runInstalledDispatch(config,args=[]){ const p=preflightInstalledDispatch(config);assert(Array.isArray(args)&&args.every(v=>typeof v==='string'),'Provide exact runner arguments');const env={...process.env,NODE_PATH:p.dependencies.modules,CHROMIUM_EXECUTABLE_PATH:p.dependencies.chromium,MW_PRESTIGE_QUALIFICATION:'1'}; const result=spawnSync(process.execPath,[path.join(p.stage,p.runner),...args],{cwd:p.stage,env,stdio:'inherit'});if(result.error)throw result.error;return{...p,exitCode:result.status};}
+export const d3d11InstalledFlags='--enable-gpu --use-gl=angle --use-angle=d3d11 --disable-software-rasterizer --disable-crash-reporter';
+export function installedDispatchEnvironment(config,dependencies,parent=process.env){
+ assert(config.rendererProfile===undefined||config.rendererProfile==='windows-d3d11','Unknown installed renderer profile');
+ const env={...parent,NODE_PATH:dependencies.modules,CHROMIUM_EXECUTABLE_PATH:dependencies.chromium,MW_PRESTIGE_QUALIFICATION:'1'};
+ if(config.rendererProfile==='windows-d3d11'){assert(process.platform==='win32','D3D11 profile requires Windows');env.CHROMIUM_ARGS=d3d11InstalledFlags;}
+ return env;
+}
+export function runInstalledDispatch(config,args=[]){ const p=preflightInstalledDispatch(config);assert(Array.isArray(args)&&args.every(v=>typeof v==='string'),'Provide exact runner arguments');const env=installedDispatchEnvironment(config,p.dependencies); const result=spawnSync(process.execPath,[path.join(p.stage,p.runner),...args],{cwd:p.stage,env,stdio:'inherit'});if(result.error)throw result.error;return{...p,exitCode:result.status};}
 if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){const [mode,configFile,...args]=process.argv.slice(2);assert(['probe','run'].includes(mode)&&configFile,'Usage: node --experimental-vm-modules prestige-installed-dispatch.mjs probe|run exact-plan.json [runner args]');const config=JSON.parse(fs.readFileSync(configFile,'utf8'));if(mode==='probe'){assert(!args.length);console.log(JSON.stringify(preflightInstalledDispatch(config)));}else{const result=runInstalledDispatch(config,args);console.log(JSON.stringify({ready:result.ready,exitCode:result.exitCode,runnerSha256:result.runnerSha256,manifestSha256:result.manifestSha256}));process.exitCode=result.exitCode??1;}}

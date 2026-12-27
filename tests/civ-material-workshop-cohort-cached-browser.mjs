@@ -31,7 +31,7 @@ import { readOrdinaryPlacementReceipts, readOrdinaryServiceLedger } from './help
 import { installPrestigeShell } from './helpers/civ-prestige-install.mjs';
 import { readDocumentHistory, retireSavedTab } from './helpers/civ-prestige-cold-custody-observed.mjs';
 import { visualFrameHandoff } from './helpers/civ-prestige-visual-handoff.mjs';
-import { recoverScopedSettlementFixture,armPrestigeQualification,verifyPrestigeQualification } from './helpers/civ-reviewed-offline-stage.mjs';
+import { assertPrestigeQualificationLaunch,recoverScopedSettlementFixture,armPrestigeQualification,verifyPrestigeQualification } from './helpers/civ-reviewed-offline-stage.mjs';
 
 import { shopExteriorArguments, validateShopWarmExteriorSeats } from '../tools/civilization/shop-warm-exterior-plan.mjs';
 import { MATERIAL_EXTERIOR_VIEWPORT, materialExteriorIdentity, validateMaterialWarmExteriorPlan, captureMaterialWarmExterior } from '../tools/civilization/material-workshop-warm-exterior-plan.mjs';
@@ -69,7 +69,8 @@ await inspectSavedVillageStage(paving,world=>{
 const preparationMs=performance.now()-beganPreparation;if(cacheWrite){const bytes=JSON.stringify({schema:'mythwrought.material-cohort-plan-cache.v1',identity:cacheIdentity,plans:roles.map(r=>r.visual.plan)});await writeFile(cacheWrite,bytes,{flag:'wx'});console.log(JSON.stringify({cohortPlanSha256:sha(bytes),path:cacheWrite}));}
 const {chromium,executablePath,identity}=__prestigeInstalledDependency;if(preflight){console.log(JSON.stringify({scope,plots:stage.plots,roles:roles.map(r=>({id:r.canonicalId,worker:r.workerId,visualOwners:r.visual.owners.length,views:r.visual.plan.views.length})),preparationMs,dependency:identity,installed:false}));process.exit(0);}
 const began=performance.now(),report={schema:'mythwrought.material-workshop-cohort-trial.v1',scope,expected,manifestSha256,nativeSha256:sha(nativeBytes),pairSha256:sha(pair),browser:identity,candidateOnly:true,admitted:false,cohortVerified:false,steps:[],errors:[],roles:roles.map(r=>r.receipt),preparationMs,...(cachePin&&{cohortPlanSha256:cachePin})};
-await mkdir(directory);for(let i=0;i<roles.length;i++)await mkdir(out('role-'+i));
+assertPrestigeQualificationLaunch();
+  await mkdir(directory);for(let i=0;i<roles.length;i++)await mkdir(out('role-'+i));
 const write=(f,data)=>writeFile(out(f),JSON.stringify(data,null,2)+'\n');const note=async message=>{const seconds=Math.round((performance.now()-began)/100)/10;console.log(seconds+'s '+message);report.steps.push({message,seconds});await write('report.json',report);};
 const mime = { '.html': 'text/html', '.css': 'text/css', '.mjs': 'text/javascript', '.js': 'text/javascript',
   '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.gz': 'application/gzip', '.svg': 'image/svg+xml', '.png': 'image/png' };

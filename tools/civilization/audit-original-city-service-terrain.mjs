@@ -2,7 +2,7 @@ import {isRegisteredTownPetShop} from '../../src/civilization/original-pet-shops
 import { chunkCoord, chunkWindow } from '../../src/voxel.mjs';
 import {rankedTemperateVillagePotionMerchant} from './ranked-temperate-village-potion-merchant.mjs';
 import {switchbackStoneMarketWorkdays} from '../../src/civilization/original-mountain-market-workday.mjs';
-import {observeBearing,emptyTerrainResult} from './empty-terrain-survey.mjs';
+import {observeBearing,emptyTerrainResult,sourceSurveyEnvelope} from './empty-terrain-survey.mjs';
 import {smallBarracksIds,smallBarracksSource} from '../../src/civilization/small-barracks-sources.mjs';
 import {ownerFileOptions,nativeOwnerGeometry} from './prestige-owner-claims.mjs';
 import { bankFixtureVariant, bankApproachLength, bankHillSource, bankPlacement, expandedLedgerBank } from '../../src/civilization/bank-source.mjs';
@@ -1098,6 +1098,14 @@ for (const canonicalId of ids) {
     const deadline=performance.now()+55000;
     merchantTreeProjection=projectMountainMerchantFootprint(world,site,generalSource,contract,merchantTreeOrigin,{reservedAt,independentReservedAt,claimRecords,current:()=>performance.now()<deadline});
     if(!merchantTreeProjection.ok){const refusal={canonicalId,sourceVersion,role,state:'exception',attempts:0,merchantTreeRefusal:{reason:merchantTreeProjection.reason,at:merchantTreeProjection.at}};results.push(refusal);console.log(JSON.stringify(refusal));continue;}
+  }
+  if (terrainReachFlag && !fixedPose && !merchantTreeProjection) {
+    const envelope=sourceSurveyEnvelope(contract,terrainReach);
+    if(!envelope.ok){
+      const refusal={canonicalId,sourceVersion,role,state:'terrain-refusal',reason:envelope.reason,attempts:0,
+        terrainSurvey:{envelope,flat:{...envelope,windows:0,dry:0,reserved:0},hill:{entered:false}}};
+      results.push(refusal);console.log(JSON.stringify(refusal));continue;
+    }
   }
   if (!terrain && !fixedPose&&!merchantTreeProjection) {
     const reach = terrainReach ?? (wideSurvey ? 256 : 192);

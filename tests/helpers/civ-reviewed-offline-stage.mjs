@@ -1,3 +1,8 @@
+// This guard belongs only to actual installed Prestige runners; normal Alpha has no dependency on it.
+export function assertPrestigeQualificationLaunch(env=process.env){
+ if(env.MW_PRESTIGE_QUALIFICATION!=='1')throw Error('Prestige actual launch requires controlled installed dispatch (MW_PRESTIGE_QUALIFICATION=1)');
+ return true;
+}
 // Explicit isolated runner opt-in; each warm/cold browser context must arm before navigation.
 export async function armPrestigeQualification(page,origin,identity,expected){
  if(process.env.MW_PRESTIGE_QUALIFICATION!=='1')return false;

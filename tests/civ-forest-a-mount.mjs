@@ -23,7 +23,7 @@ import {trackShopPlayer} from '../tools/civilization/shop-survival.mjs';
 import {readOrdinaryServiceLedger} from './helpers/civ-ordinary-service-ledger.mjs';
 import {freshPrestigeProfile,observePrestigeShell} from './helpers/civ-prestige-install.mjs';
 import {retireSavedTab,startColdCustody} from './helpers/civ-prestige-cold-custody-observed.mjs';
-import {recoverScopedSettlementFixture,armPrestigeQualification,verifyPrestigeQualification} from './helpers/civ-reviewed-offline-stage.mjs';
+import {assertPrestigeQualificationLaunch,recoverScopedSettlementFixture,armPrestigeQualification,verifyPrestigeQualification} from './helpers/civ-reviewed-offline-stage.mjs';
 import {visualProgressWindow} from './helpers/civ-prestige-visual-progress.mjs';
 import {visualFrameHandoff} from './helpers/civ-prestige-visual-handoff.mjs';
 
@@ -237,6 +237,7 @@ export async function captureReviewed(c,bytes,approval){
   same([identity.version,executablePath,identity.executableSha256],
     [dependencies.playwright,dependencies.chromium,c.chromiumSha256]);
   const out=resolve(c.output),objects=join(out,'objects');
+  assertPrestigeQualificationLaunch();
   await mkdir(out,{mode:0o700});await mkdir(objects,{mode:0o700});
   const store=async data=>{
     const p=sha(data),file=join(objects,p);

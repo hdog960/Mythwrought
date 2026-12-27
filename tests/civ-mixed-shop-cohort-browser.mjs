@@ -24,7 +24,7 @@ import {readShopOwners,visitShop} from './helpers/civ-mixed-shop-service.mjs';
 import {readOrdinaryServiceLedger} from './helpers/civ-ordinary-service-ledger.mjs';
 import {installPrestigeShell} from './helpers/civ-prestige-install.mjs';
 import {readDocumentHistory,retireSavedTab} from './helpers/civ-prestige-cold-custody-observed.mjs';
-import {armPrestigeQualification,verifyPrestigeQualification,recoverScopedSettlementFixture} from './helpers/civ-reviewed-offline-stage.mjs';
+import {assertPrestigeQualificationLaunch,armPrestigeQualification,verifyPrestigeQualification,recoverScopedSettlementFixture} from './helpers/civ-reviewed-offline-stage.mjs';
 
 const same=assert.deepStrictEqual, encode=o=>Buffer.from(JSON.stringify(o));
 export async function shopPreflight(config,reservationSha256,queueRevision,live=false){
@@ -71,6 +71,7 @@ async function run(config,reservationSha256,queueRevision,prepared){
   assert.equal(executablePath,dispatch.dependencies.chromium);
   assert.equal(process.env.MW_PRESTIGE_QUALIFICATION,'1');
   const directory=resolve(config.output),out=name=>join(directory,name);
+  assertPrestigeQualificationLaunch();
   await mkdir(directory);await mkdir(out('objects'));
   const store=async bytes=>{
     const pin=sha(bytes),file=out('objects/'+pin);

@@ -26,7 +26,7 @@ import { ordinaryTheaterBrowserDependency } from '../tools/civilization/ordinary
 import { validateSchoolPublicApproach } from '../tools/civilization/school-public-approach-course.mjs';
 import { openPinnedBuilderSources } from '../tools/civilization/pinned-builder-sources.mjs';
 import { buildStageCacheManifest } from '../scripts/ci/build-stage-cache-manifest.mjs';
-import { armPrestigeQualification, verifyPrestigeQualification, recoverScopedSettlementFixture } from './helpers/civ-reviewed-offline-stage.mjs';
+import { assertPrestigeQualificationLaunch, armPrestigeQualification, verifyPrestigeQualification, recoverScopedSettlementFixture } from './helpers/civ-reviewed-offline-stage.mjs';
 import { startColdCustody, retireSavedTab, readSessions, readDocumentHistory } from './helpers/civ-prestige-cold-custody-observed.mjs';
 import { walkStockStopBatch, aimStockVoxel } from './helpers/aetherwilds-stock-walk.mjs';
 import { sourceVisualOccupancy } from './helpers/civ-prestige-visual-handoff.mjs';
@@ -128,7 +128,8 @@ const rows = source.cells.map(({at: p, asset, role}) => ({
 
 
 const {chromium, executablePath, identity: browserDependency} = browser;
-await mkdir(out);
+assertPrestigeQualificationLaunch();
+  await mkdir(out);
 const profile = resolve(out, 'profile'), start = performance.now();
 const report = {
   schema: 'lane15.small-institution-access.v3', ownerCheck, scope, plot, record, builderHead, builderTree,

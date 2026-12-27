@@ -28,7 +28,7 @@ import { readOrdinaryPlacementReceipts, readOrdinaryServiceLedger } from './help
 import { installPrestigeShell } from './helpers/civ-prestige-install.mjs';
 import { readDocumentHistory, retireSavedTab } from './helpers/civ-prestige-cold-custody-observed.mjs';
 import { visualFrameHandoff } from './helpers/civ-prestige-visual-handoff.mjs';
-import { recoverScopedSettlementFixture,armPrestigeQualification,verifyPrestigeQualification } from './helpers/civ-reviewed-offline-stage.mjs';
+import { assertPrestigeQualificationLaunch,recoverScopedSettlementFixture,armPrestigeQualification,verifyPrestigeQualification } from './helpers/civ-reviewed-offline-stage.mjs';
 
 import { shopExteriorArguments, validateShopWarmExteriorSeats } from '../tools/civilization/shop-warm-exterior-plan.mjs';
 import { MATERIAL_EXTERIOR_VIEWPORT, materialExteriorIdentity, validateMaterialWarmExteriorPlan, captureMaterialWarmExterior } from '../tools/civilization/material-workshop-warm-exterior-plan.mjs';
@@ -131,7 +131,8 @@ const report = { schema: 'mythwrought.material-workshop-job.v1', scope, plot, na
   displayName: row.displayName, fixtures: fixturePoints, supply, pairSha256, nativeSha256, manifestSha256,
   runnerSha256: sha(await readFile(new URL(import.meta.url))), browser: identity, node: process.version, candidateOnly: true,
   admitted: false, installed: false, verified: false, steps: [], errors: [], trades: [] };
-await mkdir(directory);
+assertPrestigeQualificationLaunch();
+  await mkdir(directory);
 const write = (file, doc) => writeFile(out(file), JSON.stringify(doc, null, 2) + '\n');
 const note = async message => {
   const seconds = Math.round((performance.now() - began) / 100) / 10;
