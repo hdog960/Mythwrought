@@ -9,3 +9,9 @@ export function rankedVillagePotionMerchant({canonicalId,sourceVersion,contractS
 
 // Historical Temperate-only API remains unchanged for existing callers.
 export function rankedTemperateVillagePotionMerchant(input){return input?.biome==='temperate'&&rankedVillagePotionMerchant(input);}
+
+// Registered Snow Village tailors reuse the existing owner-aware merchant rank and issuer.
+export function rankedVillageSnowTailorMerchant({canonicalId,sourceVersion,contractSha256,classification,biome,turns,villageGeneralStoreProbe,bakerySource,reviewedButcher}){
+ if(!villageGeneralStoreProbe||bakerySource||reviewedButcher||classification!=='village'||biome!=='snow'||turns!==0)return false;
+ return generalStoreSources.some(row=>row.canonicalId===canonicalId&&row.sourceVersion===sourceVersion&&row.placementSha256===contractSha256&&row.category==='tailor'&&supportsOrdinaryMerchantHillSource({classification,biome},row,turns));
+}

@@ -503,8 +503,17 @@ export function chooseMerchantHillBase({low,high}={}){
 export function supportsOrdinaryMerchantHillSource(site,source,turns){
  if(!source||site?.classification!=='village'||site.biome!==source.biome)return false;
  if(['mountain','temperate'].includes(source.biome))return true;
- if(source.biome!=='enchanted-forest'||turns!==0)return false;
+ if(turns!==0||!['snow','enchanted-forest'].includes(source.biome))return false;
  const row=generalStoreSources.find(r=>r.canonicalId===source.canonicalId&&r.sourceVersion===source.sourceVersion&&r.placementSha256===source.placementSha256);
+ // A Snow tailor enters the same stock issuer; no terrain permission changes.
+ // Bind a real registered tailor, approved stock policy, and original north door(s).
+ if(source.biome==='snow'){
+  if(!row||row.biome!==site.biome||row.category!=='tailor'||row.occupation!=='tailor'||(row.settlement??'village')!=='village'||!row.stockPolicyRevision||!row.itemId)return false;
+  if(js([source.category,source.occupation,source.stockPolicyRevision,source.itemId,source.frontWing,source.entrance,source.paired?.entrances])!==js([row.category,row.occupation,row.stockPolicyRevision,row.itemId,row.frontWing,row.entrance,row.paired?.entrances]))return false;
+  const doors=row.paired?.entrances??(row.frontWing==='north'&&row.entrance?[{at:row.entrance,facing:row.frontWing,road:true}]:null);
+  return Array.isArray(doors)&&[1,2].includes(doors.length)&&doors.every(d=>d.road===true&&d.facing==='north'&&d.at?.length===3&&d.at.every(Number.isSafeInteger))&&
+   (doors.length===1||doors[0].at[1]===doors[1].at[1]&&doors[0].at[2]===doors[1].at[2]&&Math.abs(doors[0].at[0]-doors[1].at[0])===1);
+ }
  if(!row||row.biome!==site.biome||row.category!=='potion-shop'||(row.settlement??'village')!=='village'||(row.occupation??'shopkeeper')!=='shopkeeper')return false;
  const doors=row.paired?.entrances;
  return Array.isArray(doors)&&[1,2].includes(doors.length)&&doors.every(d=>d.road===true&&d.facing==='north'&&d.at?.length===3&&d.at.every(Number.isSafeInteger))&&
