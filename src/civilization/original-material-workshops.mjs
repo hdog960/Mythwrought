@@ -540,7 +540,8 @@ export const materialWorkshopForPlot = plot => plot?.turns === 0 ? materialWorks
 // Some frozen Builder slots have an explicit producer ID distinct from the
 // Alpha catalog ID. Only these exact rows may place the unchanged producer bytes.
 import { masonAliases } from './stonemason-identities.mjs';
-const mapped = [...masonAliases, ...materialWorkshops.filter(row => row.producerId),...familyForgeCandidates.filter(row=>row.producerId!==row.canonicalId)];
+import { armorers } from './original-armorers.mjs';
+const mapped = [...armorers.filter(row => row.producerId), ...masonAliases, ...materialWorkshops.filter(row => row.producerId),...familyForgeCandidates.filter(row=>row.producerId!==row.canonicalId)];
 export const workshopForProducer = (producerId, sourceVersion) =>
   mapped.find(row => row.producerId === producerId && row.sourceVersion === sourceVersion);
 

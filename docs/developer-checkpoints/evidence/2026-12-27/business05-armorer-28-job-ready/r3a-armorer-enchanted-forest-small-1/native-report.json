@@ -1,0 +1,264 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 2131249359,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:2131249359:0:-10",
+    "classification": "town",
+    "biome": "enchanted-forest",
+    "center": [
+      351,
+      9,
+      -7386
+    ],
+    "radius": 30,
+    "minY": 5,
+    "maxY": 9,
+    "bearingSamples": 22,
+    "surfaceMaterials": [
+      403,
+      404,
+      405
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 32,
+  "townModuleProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r3a:armorer:enchanted-forest:small:1",
+      "sourceVersion": "a5607f1d8c0243cbd081fc818c90bb961632152d8cd06a8b8530f85fb93e6365",
+      "role": "craft",
+      "state": "native-placement",
+      "centers": 0,
+      "attempts": 0,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {},
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          359,
+          8,
+          -7415
+        ],
+        "turns": 0,
+        "foundations": 0,
+        "stageSha256": "92c5120a5d9f26c87bb71ebaada93c36e0bc7a7a26b9db1240d607b84b667385",
+        "mountedEntrances": [
+          {
+            "at": [
+              369,
+              10,
+              -7389
+            ],
+            "facing": "south",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "id": "workzone-0",
+              "accessNode": "zone-0"
+            },
+            {
+              "id": "workzone-1",
+              "accessNode": "zone-1"
+            },
+            {
+              "id": "workzone-2",
+              "accessNode": "zone-2"
+            }
+          ],
+          "courses": [
+            {
+              "from": "entry",
+              "to": "zone-0",
+              "positions": 21,
+              "movementTicks": [
+                284,
+                284
+              ]
+            },
+            {
+              "from": "zone-0",
+              "to": "zone-1",
+              "positions": 8,
+              "movementTicks": [
+                101,
+                101
+              ]
+            },
+            {
+              "from": "zone-1",
+              "to": "zone-2",
+              "positions": 8,
+              "movementTicks": [
+                101,
+                101
+              ]
+            }
+          ]
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:2131249359:0:-10",
+            "seed": 2131249359,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "town",
+          "plot": {
+            "canonicalId": "r3a:armorer:enchanted-forest:small:1",
+            "sourceVersion": "a5607f1d8c0243cbd081fc818c90bb961632152d8cd06a8b8530f85fb93e6365",
+            "origin": [
+              359,
+              8,
+              -7415
+            ],
+            "turns": 0
+          },
+          "contractSha256": "312efafa58365548a599c03575ddf18869d3f8e9f392063b8fae3e6f5ab595b7",
+          "placementSha256": "92c5120a5d9f26c87bb71ebaada93c36e0bc7a7a26b9db1240d607b84b667385",
+          "mountedImageSha256": "1a73f41b450147b1d308fef12e8af7130f48d740f9b86ca4862f9c1b70604854",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                369,
+                10,
+                -7389
+              ],
+              "facing": "south"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": 369,
+              "feet": 9,
+              "z": -7384
+            },
+            "approachRoadEnd": {
+              "x": 369,
+              "feet": 9,
+              "z": -7384
+            },
+            "course": [
+              {
+                "x": 369,
+                "feet": 9,
+                "z": -7384
+              },
+              {
+                "x": 369.1,
+                "feet": 9,
+                "z": -7384
+              },
+              {
+                "x": 369.1,
+                "feet": 9,
+                "z": -7385
+              },
+              {
+                "x": 369.1,
+                "feet": 8,
+                "z": -7386
+              },
+              {
+                "x": 369.1,
+                "feet": 8,
+                "z": -7387
+              },
+              {
+                "x": 369.1,
+                "feet": 9,
+                "z": -7388
+              },
+              {
+                "x": 369.1,
+                "feet": 9.5,
+                "z": -7389
+              },
+              {
+                "x": 369,
+                "feet": 9.5,
+                "z": -7390
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 106,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 120,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "68f071114d48c77efd398ea4e128b0dfc309f452655185e4f2be020d5ecf3bb5"
+        },
+        "institutionRoad": {
+          "end": [
+            365,
+            9,
+            -7384
+          ],
+          "counts": {},
+          "course": [
+            [
+              369,
+              9,
+              -7384
+            ],
+            [
+              368,
+              9,
+              -7384
+            ],
+            [
+              367,
+              9,
+              -7384
+            ],
+            [
+              366,
+              9,
+              -7384
+            ],
+            [
+              365,
+              9,
+              -7384
+            ]
+          ],
+          "retainedStart": null
+        },
+        "pavedStageSha256": "68f071114d48c77efd398ea4e128b0dfc309f452655185e4f2be020d5ecf3bb5"
+      }
+    }
+  ],
+  "worldMilliseconds": 9703,
+  "sourcePlacementStage": {
+    "scope": {
+      "site": "civ:surface-v1:2131249359:-1:4",
+      "seed": 2131249359,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "archiveSha256": "d8e4eb5b2e2cea861161b71749afdc915e5e142d4cb382bf26fe0ef664d79eef",
+    "slot": "before"
+  },
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 17475
+}

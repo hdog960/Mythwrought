@@ -5,6 +5,7 @@ import {originalVillagePublicans} from './original-village-publicans.mjs';
 import {smallBarracksSource} from './small-barracks-sources.mjs';
 import {bankHillSource,bankSource,eldercoinApproach,fableApproach} from './bank-source.mjs';
 import {villageLumberyards} from './original-village-lumberyards.mjs';
+import { armorers } from './original-armorers.mjs';
 import {materialWorkshops, matchesModuleProducer} from './original-material-workshops.mjs';
 import {smallForgeCandidates} from './original-blacksmith-workplace.mjs';
 import {prepareReviewedGeneralStore,generalStoreSources} from './original-general-store.mjs';
@@ -89,7 +90,7 @@ export function supportsOrdinaryInstitutionHillSite(site,contract){
     (Object.hasOwn(contract, 'orientations') ? js(contract.orientations) === '[0]' : contract.turns === 0);
  }
  if(site?.classification==='town'&&lookoutSources.some(s=>s.canonicalId===contract?.canonicalId&&s.sourceVersion===contract?.sourceVersion&&s.biome===site.biome&&s.settlement==='town'))return allowsNewAlphaBuilding(contract);
- if(site?.classification==='town'&&[...villageLumberyards,...materialWorkshops].some(r=>r.classification==='town'&&r.canonicalId===contract?.canonicalId&&r.sourceVersion===contract?.sourceVersion&&r.biome===site.biome))return allowsNewAlphaBuilding(contract);
+ if(site?.classification==='town'&&[...villageLumberyards,...materialWorkshops,...armorers].some(r=>r.classification==='town'&&r.canonicalId===contract?.canonicalId&&r.sourceVersion===contract?.sourceVersion&&r.biome===site.biome))return allowsNewAlphaBuilding(contract);
  return site?.classification==='town'&&Boolean(contract)&&allowsNewAlphaBuilding(contract)&&(/^r4:(?:civic-hall|schoolhouse|library|healers-house):[^:]+:large:\d+$/.test(contract?.canonicalId??'')||(site.biome==='desert'&&contract?.canonicalId==='r4:schoolhouse:desert:medium:02'&&contract?.sourceVersion==='12bb9525eff083b537f219cbc92bcce9f1a4dbdc4203da03c5e49ef0b63832a5'));
 }
 export const isOrdinaryInstitutionHillTreeContact=(world,biome,x,y,z)=>biome==='snow'?
@@ -384,7 +385,7 @@ export async function authorizeOrdinaryInstitutionHill(site,blueprint,contract){
    if(source.type!=='blacksmith'||source.id!==(townForge.producerId??townForge.canonicalId)||await digest(serialized)!==townForge.sourceVersion||await digest(expectedContract)!==townForge.placementContractSha256)return null;
   }
   const craft = Boolean(townForge)||allowsNewAlphaBuilding(contract) && matchesModuleProducer(contract, source.id) &&
-    [...villageLumberyards, ...materialWorkshops, ...smallForgeCandidates.filter(r => r.classification === 'village')].some(r =>
+    [...villageLumberyards, ...materialWorkshops, ...armorers, ...smallForgeCandidates.filter(r => r.classification === 'village')].some(r =>
       r.classification === site.classification && r.canonicalId === contract.canonicalId &&
       r.sourceVersion === contract.sourceVersion && r.biome === site.biome);
   const barracks=site.classification==='village'&&allowsNewAlphaBuilding(contract)&&smallBarracksSource(source.id,contract.sourceVersion,site.biome);

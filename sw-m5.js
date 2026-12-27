@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261227-alpha-desert-medium-forge2-606';
-const ASSET_RELEASE='20261227-alpha-desert-medium-forge2-606';
+const CACHE_NAME=CACHE_PREFIX+'20261227-alpha-28-armorers-job-ready';
+const ASSET_RELEASE='20261227-alpha-28-armorers-job-ready';
 const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/services/ebf0e46f12e533c019567e7255286527601ff4fafe4d122fdc9634732705c49f.json.gz",
   "./assets/civilization/ordinary-desert-production/services/d7cf3cacc4ba4e7e9f2249b985d560ee140226c25586326eef41acc5a6012fff.json.gz",
@@ -151,6 +151,8 @@ const SOURCE_ASSETS=[
   "./src/civilization/stonemason-identities.mjs",
   "./src/civilization/original-stonemasons.mjs",
   "./src/civilization/ordinary-stonemason.mjs",
+  "./src/civilization/original-armorers.mjs",
+  "./src/civilization/ordinary-armorer.mjs",
   "./src/civilization/ordinary-village-lumberyard.mjs",
   "./src/civilization/original-village-lumberyards.mjs",
   "./src/civilization/original-village-bakeries.mjs",

@@ -253,7 +253,9 @@ export async function openOrdinarySettlement(ports, scope, options = {}) {
   }
   const withMason=await attachVillageMerchant(ports,scope,options,withWorkshops,()=>import('./ordinary-stonemason.mjs')
     .then(m=>({owns:m.stonemasonForPlot,open:m.openStonemason})),['town']);
-  const withForge=await attachSmallForge(ports,scope,options,withMason);
+  const withArmorer=await attachVillageMerchant(ports,scope,options,withMason,()=>import('./ordinary-armorer.mjs')
+    .then(m=>({owns:m.armorerForPlot,open:m.openArmorer})),['town']);
+  const withForge=await attachSmallForge(ports,scope,options,withArmorer);
   const withLookout=await attachDesertWatchtowerLookout(ports,scope,options,withForge);
   const withGrain=await attachRegisteredTownGrain(ports,scope,options,withLookout);
   const withBaths=await attachRegisteredTownBaths(ports,scope,options,withGrain);

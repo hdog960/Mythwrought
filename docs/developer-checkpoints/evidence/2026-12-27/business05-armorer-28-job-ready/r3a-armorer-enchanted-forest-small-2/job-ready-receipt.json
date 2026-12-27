@@ -1,0 +1,138 @@
+{
+  "schema": "mythwrought.business-pool05-armorer.v1",
+  "head": "3887aaebc78c045f804f93c5cc2856c68a5442bf",
+  "reservation": {
+    "revision": 1135,
+    "reserveSha256": "6b80b8117cc2c9830283426706671b8801da0215ee629a2fcad56f1a09d25779",
+    "contractArchiveSha256": "5b71b3e6508af62fdfa394f046833a7c0ecca33e9328178b3730c77567dd0005",
+    "preflightNativeCheckSha256": "370abfbd7701d93e22cbeb80365f16503407ff436bbf1216585ecde707cc528f",
+    "priorSite": "civ:surface-v1:2131249359:3:-1",
+    "priorJobReceiptSha256": "8080ff751b70ae0c881fb5f1277d1a46be637c17e0b84a02fc5e47826cb98ce8"
+  },
+  "id": "r3a:armorer:enchanted-forest:small:2",
+  "version": "8313055f8cbbb578409fd72054361e6c470f74ac019988dc0b1baed03568cc05",
+  "producerId": "r3a:armorer:enchanted-forest:small:2",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "sourcePath": "src/building-pool/roadmap-3a/m2-metalwork-second-variants.mjs",
+  "sourceBlob": "46d9359a9a54f6984e8cdfab94e1c58d4c61c36f",
+  "placementContractSha256": "85f15384bc469979c5b44ae96399f7807421f438d85f0bb933a6c623090f2c38",
+  "role": "armorer",
+  "workerId": "civ:surface-v1:2131249359:-6:-15:r3a-armorer-enchanted-forest-small-2:armorer",
+  "building": "Armorer",
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "verifiedFunctional": true,
+  "installedFunctional": true,
+  "admitted": false,
+  "cataloged": false,
+  "scope": {
+    "site": "civ:surface-v1:2131249359:-6:-15",
+    "seed": 2131249359,
+    "generator": "mythwrought-world-ascension-v120",
+    "name": "Glimmerway",
+    "classification": "town",
+    "biome": "enchanted-forest",
+    "origin": [
+      -4239,
+      10,
+      -11084
+    ],
+    "turns": 0
+  },
+  "fixtures": [
+    {
+      "at": [
+        8,
+        2,
+        18
+      ],
+      "asset": "pack5:088",
+      "variant": "blackiron-horn",
+      "orientation": 0
+    },
+    {
+      "at": [
+        20,
+        2,
+        5
+      ],
+      "asset": "pack4:057",
+      "numericId": 170,
+      "orientation": 0,
+      "variant": null
+    }
+  ],
+  "station": [
+    -4229.5,
+    12,
+    -11065.5
+  ],
+  "publicCell": [
+    -4229,
+    12,
+    -11066
+  ],
+  "routeCells": 26,
+  "observedDuties": [
+    "carry-material-to-anvil",
+    "prepare-abrasive-for-plate-shaping",
+    "return-to-harness-stock",
+    "collect-harness-stock"
+  ],
+  "recipe": "artifice:recipe:stone-grit",
+  "inputs": [
+    {
+      "itemId": "artifice:material:flint-shard",
+      "quantity": 1
+    }
+  ],
+  "output": {
+    "itemId": "artifice:material:stone-grit",
+    "quantity": 3
+  },
+  "foundingLots": 4,
+  "capacity": 12,
+  "initialStock": 0,
+  "paid": [
+    {
+      "side": "buy",
+      "quantity": 1,
+      "totalUnits": 120
+    },
+    {
+      "side": "sell",
+      "quantity": 1,
+      "totalUnits": 80
+    }
+  ],
+  "account": {
+    "wallet": 960,
+    "funds": 1040,
+    "stock": 3,
+    "revision": 3,
+    "lastSupplyCycle": 1
+  },
+  "settingsSave": "World edits verified and saved",
+  "originStopped": "ECONNREFUSED",
+  "coldRestored": true,
+  "placementSha256": "faa8e9a4ee773f09c04f2dc4caaea1d0ad1a0d1ccb010c3371ef1fbf07b23d08",
+  "pavingSha256": "593f7af45dbf529b5275b6ae48a078c90ed471953983aa37f10102d5e72f5f6f",
+  "nativeReportSha256": "e36c1172078cc33ea62dcadef66c2017839b50d53060f1ed300b8177000d1c2c",
+  "nativePairSha256": "023fcf54f4eb27fff0ad6c28cd8c9a09cd12678107912363c06ef38869ae54f5",
+  "reportSha256": "9546d5cbc7961c865b14e9c266df41ad16dd8a9ab2ea13d81cb8d67b71288752",
+  "manifestSha256": "ac64b99d7ef898600ef78b0a001a00258cb1f463251f8e9032c254bdde8a6214",
+  "ledgerSha256": "aa7cbfa04505a14640da13ea40f09ba292d492736cfcf995917f68c11c94f6b6",
+  "workdaySha256": "ed0ab8c2357267e1644dc10a9bf7c938cb48aef9b219272150ce48abfe25e40d",
+  "coldAuditSha256": "4aafaf41bac05e005231611622fc6b52ff6802964f01a27c90c9e97c202098e6",
+  "runnerSha256": "ec8cbca60b4eba25850ca0cf277d8b2e24cd23f1eb196aaff0a8649b737bb328",
+  "verificationSha256": "9396363ef96290fa17e3ee3faa33ffef93314c97b1eff36c1b648baf91bd4d7f",
+  "screenshots": {
+    "front": "a4482330ab0b26d74746d04827425641ae462fd695c03f21a70dfdb2f3cec11b",
+    "worker": "dd2f796d160245a86502c5a262b5961ce7b04b3cf93c8cd92c1b7145ad6db340",
+    "cold-worker": "6f2957cab2cac755e0f8febb53d106660e8d8ccd313ffc5b121ea36139856408",
+    "buy": "6f7a1f00c2d7d4cfe20a912220618316f22a7cd7488419a199cb19e2109c6b69",
+    "sell": "d0cfe9532f69e9a43fbdd31019ed766e062077f642367fc06713ed48ca0c3f4a",
+    "save": "3d442e80048d36af7b97a9cb5bcdf29c0b050cae9189829bda109f884526f4a3"
+  }
+}

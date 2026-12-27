@@ -1,3 +1,4 @@
+import { armorerForPlot } from '../../src/civilization/original-armorers.mjs';
 import {inactiveSecondForgeSource} from '../../src/civilization/original-blacksmith-second-layout.mjs';
 import { matchesMasonSource } from '../../src/civilization/stonemason-identities.mjs';
 import assert from 'node:assert/strict';
@@ -18,8 +19,9 @@ export {originalModulePlacement} from '../../src/civilization/original-module-pl
 // straight links only.
 export function authoredCorner(blueprint, plan, a, b) {
   const mason = plan.turns === 0 && matchesMasonSource(plan.canonicalId, blueprint, plan.sourceVersion);
+  const armorer = armorerForPlot(plan)?.producerId === blueprint.id && typeof blueprint.id === 'string';
   const exactFifth=plan.turns===0&&[['r3:blacksmith:desert:small:5','3263d40035ee91c8e215b5307fd0fe978c338680eaa7f7f092fe4dae7fb2cac8'],['r3:blacksmith:temperate:large:4','747536480a4566edea378d37fc5f69c7c9434dc2e5ac26a14d35c835febe50ee'],['r3a:blacksmith:enchanted-forest:large:4','667df3bfb9092f59550bdf9c0e1bd3cca4724b6b40d159109f3b70e9b88573d6'],['r3:blacksmith:mountain:medium:5','8dc805592252cd5ce83103505442791a1cafa2a26670f92070a22e3651d151f4']].some(([id,version])=>plan.canonicalId===id&&plan.sourceVersion===version)&&matchesModuleProducer(plan,blueprint.id)&&inactiveSecondForgeSource(blueprint,plan.sourceVersion)?.canonicalId===plan.canonicalId;
-  if (a.y !== b.y || !mason && !exactFifth && ![forestLumberyardWorkday, ...villageLumberyards, ...materialWorkshops].some(({ canonicalId, sourceVersion }) =>
+  if (a.y !== b.y || !mason && !armorer && !exactFifth && ![forestLumberyardWorkday, ...villageLumberyards, ...materialWorkshops].some(({ canonicalId, sourceVersion }) =>
     plan.canonicalId === canonicalId && plan.sourceVersion === sourceVersion && matchesModuleProducer(plan, blueprint.id))) return null;
   const cleared = (x, z) => blueprint.clearances.some(lane => a.y === lane.y && x >= lane.x && x < lane.x + lane.width &&
     z >= lane.z && z < lane.z + lane.depth);
@@ -27,7 +29,7 @@ export function authoredCorner(blueprint, plan, a, b) {
     [from.x + Math.sign(to.x - from.x) * i, from.z + Math.sign(to.z - from.z) * i]).every(cell => cleared(...cell));
   const corners = [{ x: a.x, y: a.y, z: b.z }, { x: b.x, y: a.y, z: a.z }]
     .filter(corner => open(a, corner) && open(corner, b));
-  return (mason || exactFifth) && corners.length !== 1 ? null : corners[0] ?? null;
+  return (mason || armorer || exactFifth) && corners.length !== 1 ? null : corners[0] ?? null;
 }
 
 export function verifyOriginalModuleNavigation(world, blueprint, plan) {

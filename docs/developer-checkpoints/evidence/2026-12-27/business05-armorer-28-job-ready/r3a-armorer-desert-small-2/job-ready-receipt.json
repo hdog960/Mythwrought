@@ -1,0 +1,138 @@
+{
+  "schema": "mythwrought.business-pool05-armorer.v1",
+  "head": "3887aaebc78c045f804f93c5cc2856c68a5442bf",
+  "reservation": {
+    "revision": 1135,
+    "reserveSha256": "6b80b8117cc2c9830283426706671b8801da0215ee629a2fcad56f1a09d25779",
+    "contractArchiveSha256": "5b71b3e6508af62fdfa394f046833a7c0ecca33e9328178b3730c77567dd0005",
+    "preflightNativeCheckSha256": "e0415df9326e7993c06ffbbf07caf39aa447d9575da2bd186764075257385c48",
+    "priorSite": "civ:surface-v1:180:3:3",
+    "priorJobReceiptSha256": "753edf6087d0eb5159b721ec98061142491f9a0f2edbbeab567d23ddd6e1e637"
+  },
+  "id": "r3a:armorer:desert:small:2",
+  "version": "d6fe271caca25056df84ab188d6a798286b831071bb9e8144fb5498a1c7db90d",
+  "producerId": "r3a:armorer:desert:small:2",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "sourcePath": "src/building-pool/roadmap-3a/m2-metalwork-second-variants.mjs",
+  "sourceBlob": "46d9359a9a54f6984e8cdfab94e1c58d4c61c36f",
+  "placementContractSha256": "ae0757b3afca73940952e4bcdd18bd52926d66cfa87ed82e38f1ec1cb77baa7c",
+  "role": "armorer",
+  "workerId": "civ:surface-v1:180:13:-5:r3a-armorer-desert-small-2:armorer",
+  "building": "Armorer",
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "verifiedFunctional": true,
+  "installedFunctional": true,
+  "admitted": false,
+  "cataloged": false,
+  "scope": {
+    "site": "civ:surface-v1:180:13:-5",
+    "seed": 180,
+    "generator": "mythwrought-world-ascension-v120",
+    "name": "Duneway",
+    "classification": "town",
+    "biome": "desert",
+    "origin": [
+      10168,
+      15,
+      -3548
+    ],
+    "turns": 0
+  },
+  "fixtures": [
+    {
+      "at": [
+        8,
+        2,
+        19
+      ],
+      "asset": "pack5:088",
+      "variant": "blackiron-horn",
+      "orientation": 0
+    },
+    {
+      "at": [
+        17,
+        2,
+        5
+      ],
+      "asset": "pack4:057",
+      "numericId": 170,
+      "orientation": 0,
+      "variant": null
+    }
+  ],
+  "station": [
+    10177.5,
+    17,
+    -3528.5
+  ],
+  "publicCell": [
+    10178,
+    17,
+    -3529
+  ],
+  "routeCells": 24,
+  "observedDuties": [
+    "carry-material-to-anvil",
+    "prepare-abrasive-for-plate-shaping",
+    "return-to-harness-stock",
+    "collect-harness-stock"
+  ],
+  "recipe": "artifice:recipe:stone-grit",
+  "inputs": [
+    {
+      "itemId": "artifice:material:flint-shard",
+      "quantity": 1
+    }
+  ],
+  "output": {
+    "itemId": "artifice:material:stone-grit",
+    "quantity": 3
+  },
+  "foundingLots": 4,
+  "capacity": 12,
+  "initialStock": 0,
+  "paid": [
+    {
+      "side": "buy",
+      "quantity": 1,
+      "totalUnits": 120
+    },
+    {
+      "side": "sell",
+      "quantity": 1,
+      "totalUnits": 80
+    }
+  ],
+  "account": {
+    "wallet": 960,
+    "funds": 1040,
+    "stock": 3,
+    "revision": 3,
+    "lastSupplyCycle": 1
+  },
+  "settingsSave": "World edits verified and saved",
+  "originStopped": "ECONNREFUSED",
+  "coldRestored": true,
+  "placementSha256": "6f5762fe2c7cbaba9427676e6e4778bbe4ab6b07f215a15300d92c7c9c270610",
+  "pavingSha256": "01ec2ea556205a8574f0afe2aedb3df92b19d24fe3aafd984514aa90f28acb5b",
+  "nativeReportSha256": "0c7b60130945bb4bc6e9ab552a3c67ebbf174e2d8b938deefe5eb396b01b0223",
+  "nativePairSha256": "8ce176960d47820a457f648ef8aa2e66fcfd492a5a63dc9a855c9db72fa4faea",
+  "reportSha256": "864751e397ec4158ddd3a103b0385136f925ebf1ac26050ca20c3bafa7b8aea5",
+  "manifestSha256": "ac64b99d7ef898600ef78b0a001a00258cb1f463251f8e9032c254bdde8a6214",
+  "ledgerSha256": "63f88575ac0c4627532c089fb00ed56f7bc57ab90c0ac31b0fca12939f1aa19b",
+  "workdaySha256": "da1a8590db36da522174bb18ec6f5badc312ba3627bd19f6ae8a3b8eda086337",
+  "coldAuditSha256": "7451b1934e907cd409f7a92deb943990c8dd598c73d1e5082c29a8582a99e911",
+  "runnerSha256": "ec8cbca60b4eba25850ca0cf277d8b2e24cd23f1eb196aaff0a8649b737bb328",
+  "verificationSha256": "b0d7d5c8ade73e852f9339147ef900e4cd2171abcc2eba516c1ff89a1e83aa7a",
+  "screenshots": {
+    "front": "a0edd76a6e58befd83130212ebe0bd859f007af2dd6c1b447b2a24df5e7e892f",
+    "worker": "aa842c9ae8dfd438c18b87c05a01a265c52506106a8775690cd984453dea8839",
+    "cold-worker": "ca6050473c1a0cedd859d68f0eced3a143f3d9b925228cbbbba34f4e1996ec62",
+    "buy": "13c0051790f7aa71f9dbabe36070b1da9fba4bbba1931b4f3db24e9a287e8e41",
+    "sell": "891be20fe3c3c0ed7e34918607cf881ca8701c6e80c119c1d8d993b23be2c931",
+    "save": "2f37063f3cd2596d1757bb5db0fa743fd910b68d7bbf80e5a7a7647a68989452"
+  }
+}

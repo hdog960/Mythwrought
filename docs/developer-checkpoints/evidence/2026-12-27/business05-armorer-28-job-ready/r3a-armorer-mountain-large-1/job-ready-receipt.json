@@ -1,0 +1,225 @@
+{
+  "schema": "mythwrought.business-pool05-armorer-paired.v1",
+  "head": "3887aaebc78c045f804f93c5cc2856c68a5442bf",
+  "reservation": {
+    "revision": 1135,
+    "reserveSha256": "6b80b8117cc2c9830283426706671b8801da0215ee629a2fcad56f1a09d25779",
+    "contractArchiveSha256": "bb4d4adbfc0e5bdb8f7114d970db4004d60f4c7e1bcb52f5db21418116b79c43",
+    "preflightNativeCheckSha256": "688da853ad78553ee231c894c3a886c58e238885deb41eddc04a286a50f94a36",
+    "priorSite": "civ:surface-v1:1417612859:7:5",
+    "priorJobReceiptSha256": "432331f99399b95840385608573b38aeea901549f61fbba502b947a6c879dcde"
+  },
+  "id": "r3a:armorer:mountain:large:1",
+  "version": "42b9aee72a96471532ad9f204f747236056c683bf669f2bb93833d706582e00f",
+  "producerId": "r3a:armorer:mountain:large:1",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "sourcePath": "src/building-pool/roadmap-3a/m1-coverage-workshops.mjs",
+  "sourceBlob": "d9213bf8ade9c135d8fe74f98d2f029cddf96713",
+  "placementContractSha256": "4cae2e7ae2977052c6c0e7ceda857de3cf6bf39762f9315f94c926c6c7353470",
+  "role": "armorer",
+  "workerId": "civ:surface-v1:1417612859:4:14:r3a-armorer-mountain-large-1:armorer",
+  "building": "Armorer",
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "verifiedFunctional": true,
+  "installedFunctional": true,
+  "admitted": false,
+  "cataloged": false,
+  "scope": {
+    "site": "civ:surface-v1:1417612859:4:14",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120",
+    "name": "Graniteway",
+    "classification": "town",
+    "biome": "mountain",
+    "origin": [
+      3555,
+      14,
+      10986
+    ],
+    "turns": 0
+  },
+  "fixtures": [
+    {
+      "at": [
+        6,
+        0,
+        6
+      ],
+      "asset": "pack1:002",
+      "numericId": 10,
+      "orientation": 0,
+      "variant": "lower"
+    },
+    {
+      "at": [
+        6,
+        1,
+        6
+      ],
+      "asset": "pack1:007",
+      "numericId": 15,
+      "orientation": 0,
+      "variant": "paired-stone-slab"
+    },
+    {
+      "at": [
+        28,
+        0,
+        30
+      ],
+      "asset": "pack1:002",
+      "numericId": 10,
+      "orientation": 0,
+      "variant": "lower"
+    },
+    {
+      "at": [
+        28,
+        1,
+        30
+      ],
+      "asset": "pack1:007",
+      "numericId": 15,
+      "orientation": 0,
+      "variant": "paired-stone-slab"
+    },
+    {
+      "at": [
+        6,
+        2,
+        6
+      ],
+      "asset": "pack5:088",
+      "variant": "blackiron-horn",
+      "orientation": 0
+    },
+    {
+      "at": [
+        28,
+        2,
+        30
+      ],
+      "asset": "pack1:007",
+      "numericId": 15,
+      "orientation": 0,
+      "variant": "lower"
+    }
+  ],
+  "station": [
+    3561.5,
+    15.5,
+    10993.5
+  ],
+  "publicCell": [
+    3562,
+    15.5,
+    10993
+  ],
+  "pairedSupports": [
+    {
+      "name": "primary armorer preparation bench",
+      "asset": "pack5:088",
+      "anchor": [
+        6,
+        2,
+        6
+      ],
+      "at": [
+        6,
+        1,
+        6
+      ],
+      "supportAt": [
+        6,
+        0,
+        6
+      ],
+      "variant": "paired-stone-slab"
+    },
+    {
+      "name": "fortress-armor-gallery stock marker",
+      "asset": "pack1:007",
+      "anchor": [
+        28,
+        2,
+        30
+      ],
+      "at": [
+        28,
+        1,
+        30
+      ],
+      "supportAt": [
+        28,
+        0,
+        30
+      ],
+      "variant": "paired-stone-slab"
+    }
+  ],
+  "sourceCells": 5492,
+  "routeCells": 45,
+  "observedDuties": [
+    "carry-material-to-anvil",
+    "prepare-abrasive-for-plate-shaping",
+    "return-to-harness-stock",
+    "collect-harness-stock"
+  ],
+  "recipe": "artifice:recipe:stone-grit",
+  "inputs": [
+    {
+      "itemId": "artifice:material:flint-shard",
+      "quantity": 1
+    }
+  ],
+  "output": {
+    "itemId": "artifice:material:stone-grit",
+    "quantity": 3
+  },
+  "foundingLots": 4,
+  "capacity": 12,
+  "initialStock": 0,
+  "paid": [
+    {
+      "side": "buy",
+      "quantity": 1,
+      "totalUnits": 120
+    },
+    {
+      "side": "sell",
+      "quantity": 1,
+      "totalUnits": 80
+    }
+  ],
+  "account": {
+    "wallet": 960,
+    "funds": 1040,
+    "stock": 3,
+    "revision": 3,
+    "lastSupplyCycle": 1
+  },
+  "settingsSave": "World edits verified and saved",
+  "originStopped": "ECONNREFUSED",
+  "coldRestored": true,
+  "placementSha256": "a8a323034a4edb7b0e6d71528d9f0abdc1a68b1858b2dd483ddce50aada190bd",
+  "pavingSha256": "6a6422cf3a6a73a798ba9bc79b4bbe602606a95b81d96fd13191380c7b3ea23d",
+  "nativeReportSha256": "a8067a0b226d5dc9ac1f807e53e0bf5993225c4ab28b938d536878a41395a10c",
+  "nativePairSha256": "300ff448148c16c4f0304c1eb45d65c39515f87570ccdf46bdfd15299fda0e29",
+  "reportSha256": "6a76910081ba388794625af147ac1c9af37da0e8a08ff27c5cf38efe1d7b9769",
+  "manifestSha256": "ac64b99d7ef898600ef78b0a001a00258cb1f463251f8e9032c254bdde8a6214",
+  "ledgerSha256": "85159496f4f537055deede5d36be231b44bed424b12124bdc406a5c3937d890d",
+  "workdaySha256": "1d53655165bb2c253bba5af99ec86c313d880d9ae682021705798b57e26f86ad",
+  "coldAuditSha256": "396ea6c44c5f2bc6890dfd2ae90505f2d841a1dd13eb14af879b46ed7a17fda6",
+  "runnerSha256": "6d00e88219659bfa47bd69a6d631ae3f3479f7b8f5c5de784d6453f8594a5074",
+  "verificationSha256": "d5fa1c2a6b3551fdb94a9098090adcf088e8ad564c473571b8ff0a4a5a3c11f5",
+  "screenshots": {
+    "front": "6752c5c322b641ba31d62b58adae75404bf2a4dc8096c67a1033d9da6e64f0f9",
+    "worker": "5c5a41b0a3c7ba715ad13175014d16337a9ec73ed1ee7c3ae5bda03a2b429d6c",
+    "cold-worker": "e4af04069ee894f4a3381f7aba732b72035bf97148659bdfe752db2cb2bee0cc",
+    "buy": "b0aea7af2429dd961a361f9a327fe8270171c71a21314ab8e3377c6ce1f0797d",
+    "sell": "f8ec0b767d04e1c915ece81d533a3841aa85d8709983b0ce54555c8db7dde2e4",
+    "save": "3d442e80048d36af7b97a9cb5bcdf29c0b050cae9189829bda109f884526f4a3"
+  }
+}

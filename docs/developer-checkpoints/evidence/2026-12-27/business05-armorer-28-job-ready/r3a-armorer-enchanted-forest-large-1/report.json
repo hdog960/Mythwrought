@@ -1,0 +1,3704 @@
+{
+  "runnerSha256": "6d00e88219659bfa47bd69a6d631ae3f3479f7b8f5c5de784d6453f8594a5074",
+  "sourceSha256": "8163d75d607fe4954cbf1142f8f04a52e5004c3e8a8498f0e5228d0d998c06ae",
+  "producerId": "r3a:armorer:enchanted-forest:large:1",
+  "workerId": "civ:surface-v1:2131249359:13:2:r3a-armorer-enchanted-forest-large-1:armorer",
+  "placementContractSha256": "d93fa5abfaaae7a197206bf434a2aa269e0d640d6d457fedddea1c6248ad7430",
+  "role": "armorer",
+  "browser": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779"
+  },
+  "node": "v24.22.3",
+  "supply": {
+    "canonicalId": "r3a:armorer:enchanted-forest:large:1",
+    "itemId": "artifice:material:stone-grit",
+    "crafting": {
+      "schemaVersion": 1,
+      "id": "artifice:recipe:stone-grit",
+      "stationRef": "artifice:candidate-station:handcraft",
+      "ingredients": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "artifice:material:stone-grit",
+          "quantity": 3
+        }
+      ],
+      "durationTicks": 7,
+      "requirements": {
+        "status": "pending-owner-mapping"
+      },
+      "unlock": {
+        "kind": "candidate-starter"
+      },
+      "authority": "isolated-candidate"
+    },
+    "foundingLots": 4,
+    "capacity": 12
+  },
+  "stockPolicyRevision": "adventure:ad6:r3a-armorer-enchanted-forest-large-1-workday-v1",
+  "render": "economy",
+  "viewport": [
+    820,
+    460
+  ],
+  "waitingViewport": [
+    300,
+    200
+  ],
+  "schema": "mythwrought.town-armorer-job.v1",
+  "scope": {
+    "site": "civ:surface-v1:2131249359:13:2",
+    "seed": 2131249359,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3a:armorer:enchanted-forest:large:1",
+    "sourceVersion": "8163d75d607fe4954cbf1142f8f04a52e5004c3e8a8498f0e5228d0d998c06ae",
+    "origin": [
+      10373,
+      9,
+      1709
+    ],
+    "turns": 0
+  },
+  "expected": [
+    "60db3345972c237b4f80748b5b2bc819cde1e774806472d71fab32f64cf4b9fa",
+    "367349694135718dbfcb6fc93990533d191e8fdfc7e1daf383f6fc74feb03a81"
+  ],
+  "pairSha256": "2aaeabc8c556bf7613857adbb181d545a7ef14d4b88bdf9deadc7391822757e1",
+  "nativeSha256": "108154d66cae39ca02f5c5f8f71b5745380c61b7da1d4c4c3d88ef77bf06e7f7",
+  "manifestSha256": "ac64b99d7ef898600ef78b0a001a00258cb1f463251f8e9032c254bdde8a6214",
+  "candidateOnly": true,
+  "admitted": false,
+  "installed": true,
+  "errors": [],
+  "steps": [
+    {
+      "message": "warm start",
+      "seconds": 1.551
+    },
+    {
+      "message": "service worker activated",
+      "seconds": 8.748
+    },
+    {
+      "message": "committed native pair",
+      "seconds": 27.945
+    },
+    {
+      "message": "exact sealed workshop, paved street and saved owners opened by the installed game; nothing delivered or sold yet",
+      "seconds": 48.682
+    },
+    {
+      "message": "the workshop front drew from a standing place outside",
+      "seconds": 60.018
+    },
+    {
+      "message": "customer walked the last two cells to service",
+      "seconds": 63.266
+    },
+    {
+      "message": "observed the first complete workday",
+      "seconds": 133.543
+    },
+    {
+      "message": "the worker finished a real shift, delivered one lot, and traded: buy 120, sell 80",
+      "seconds": 142.577
+    },
+    {
+      "message": "stock after trades: 3 on the shelf after 1 deliveries",
+      "seconds": 142.671
+    },
+    {
+      "message": "the normal Settings Save kept the paid and delivered records",
+      "seconds": 149.258
+    },
+    {
+      "message": "cold start",
+      "seconds": 151.212
+    },
+    {
+      "message": "a separate offline start recovered the same worker, workday, ledger, workshop and road",
+      "seconds": 181.649
+    }
+  ],
+  "trades": [
+    {
+      "side": "buy",
+      "units": 120,
+      "quote": "Commerce\nClose\nBuy Stone Grit\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "44d0fcd4-2e81-4aab-ac3d-3c596bddedb4",
+        "quoteId": "44d0fcd4-2e81-4aab-ac3d-3c596bddedb4",
+        "merchantId": "r3a:armorer:enchanted-forest:large:1",
+        "itemId": "artifice:material:stone-grit",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "account": {
+        "wallet": 880,
+        "funds": 1120,
+        "stock": 2,
+        "revision": 2,
+        "lastSupplyCycle": 1
+      },
+      "worker": {
+        "id": "civ:surface-v1:2131249359:13:2:r3a-armorer-enchanted-forest-large-1:armorer",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "prepare-abrasive-for-plate-shaping",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-z8w2j3-1",
+          "position": [
+            10379.508475602972,
+            10.5,
+            1716.6001132221272
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "side": "sell",
+      "units": 80,
+      "quote": "Commerce\nClose\nBuy Stone Grit\nReview offer\nSell Stone Grit\nReview offer\n\n80 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "1af7ae92-0513-4636-9104-272566132381",
+        "quoteId": "1af7ae92-0513-4636-9104-272566132381",
+        "merchantId": "r3a:armorer:enchanted-forest:large:1",
+        "itemId": "artifice:material:stone-grit",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      },
+      "account": {
+        "wallet": 960,
+        "funds": 1040,
+        "stock": 3,
+        "revision": 3,
+        "lastSupplyCycle": 1
+      },
+      "worker": {
+        "id": "civ:surface-v1:2131249359:13:2:r3a-armorer-enchanted-forest-large-1:armorer",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "prepare-abrasive-for-plate-shaping",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-z8w2j3-1",
+          "position": [
+            10379.508475602972,
+            10.5,
+            1716.6001132221272
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    }
+  ],
+  "name": "Glimmerway",
+  "fixtures": [
+    {
+      "at": [
+        6,
+        0,
+        6
+      ],
+      "asset": "pack1:002",
+      "numericId": 10,
+      "orientation": 0,
+      "variant": "lower"
+    },
+    {
+      "at": [
+        6,
+        1,
+        6
+      ],
+      "asset": "pack1:007",
+      "numericId": 15,
+      "orientation": 0,
+      "variant": "paired-stone-slab"
+    },
+    {
+      "at": [
+        26,
+        0,
+        30
+      ],
+      "asset": "pack1:002",
+      "numericId": 10,
+      "orientation": 0,
+      "variant": "lower"
+    },
+    {
+      "at": [
+        26,
+        1,
+        30
+      ],
+      "asset": "pack1:007",
+      "numericId": 15,
+      "orientation": 0,
+      "variant": "paired-stone-slab"
+    },
+    {
+      "at": [
+        6,
+        2,
+        6
+      ],
+      "asset": "pack5:088",
+      "variant": "blackiron-horn",
+      "orientation": 0
+    },
+    {
+      "at": [
+        26,
+        2,
+        30
+      ],
+      "asset": "pack1:007",
+      "numericId": 15,
+      "orientation": 0,
+      "variant": "lower"
+    }
+  ],
+  "job": "armorer",
+  "crafting": {
+    "schemaVersion": 1,
+    "id": "artifice:recipe:stone-grit",
+    "stationRef": "artifice:candidate-station:handcraft",
+    "ingredients": [
+      {
+        "itemId": "artifice:material:flint-shard",
+        "quantity": 1
+      }
+    ],
+    "outputs": [
+      {
+        "itemId": "artifice:material:stone-grit",
+        "quantity": 3
+      }
+    ],
+    "durationTicks": 7,
+    "requirements": {
+      "status": "pending-owner-mapping"
+    },
+    "unlock": {
+      "kind": "candidate-starter"
+    },
+    "authority": "isolated-candidate"
+  },
+  "footpath": [
+    [
+      10389.5,
+      10.004999999999997,
+      1750.5
+    ],
+    [
+      10389.6,
+      10.004999999999997,
+      1750.5
+    ],
+    [
+      10389.6,
+      10.004999999999997,
+      1749.5
+    ],
+    [
+      10389.6,
+      10.004999999999997,
+      1748.5
+    ],
+    [
+      10389.6,
+      10.004999999999997,
+      1747.5
+    ],
+    [
+      10389.6,
+      10.004999999999997,
+      1746.5
+    ],
+    [
+      10389.6,
+      10.504999999999997,
+      1745.5
+    ],
+    [
+      10389.5,
+      10.504999999999997,
+      1744.5
+    ],
+    [
+      10389.5,
+      10.504999999999919,
+      1743.5
+    ],
+    [
+      10389.5,
+      10.504999999999919,
+      1742.5
+    ],
+    [
+      10389.5,
+      10.504999999999919,
+      1741.5
+    ],
+    [
+      10389.5,
+      10.504999999999919,
+      1740.5
+    ],
+    [
+      10389.5,
+      10.504999999999919,
+      1739.5
+    ],
+    [
+      10389.5,
+      10.504999999999919,
+      1738.5
+    ],
+    [
+      10389.5,
+      10.504999999999919,
+      1737.5
+    ],
+    [
+      10389.5,
+      10.504999999999919,
+      1736.5
+    ],
+    [
+      10389.5,
+      10.504999999999919,
+      1735.5
+    ],
+    [
+      10389.5,
+      10.504999999999919,
+      1734.5
+    ],
+    [
+      10389.5,
+      10.504999999999919,
+      1733.5
+    ],
+    [
+      10389.5,
+      10.504999999999919,
+      1732.5
+    ],
+    [
+      10389.5,
+      10.504999999999919,
+      1731.5
+    ],
+    [
+      10389.5,
+      10.504999999999919,
+      1730.5
+    ],
+    [
+      10389.5,
+      10.504999999999919,
+      1729.5
+    ],
+    [
+      10389.5,
+      10.504999999999919,
+      1728.5
+    ],
+    [
+      10389.5,
+      10.504999999999919,
+      1727.5
+    ],
+    [
+      10389.5,
+      10.504999999999919,
+      1726.5
+    ],
+    [
+      10389.5,
+      10.504999999999919,
+      1725.5
+    ],
+    [
+      10389.5,
+      10.504999999999919,
+      1724.5
+    ],
+    [
+      10389.5,
+      10.504999999999919,
+      1723.5
+    ],
+    [
+      10389.5,
+      10.504999999999919,
+      1722.5
+    ],
+    [
+      10389.5,
+      10.504999999999919,
+      1721.5
+    ],
+    [
+      10389.5,
+      10.504999999999919,
+      1720.5
+    ],
+    [
+      10389.5,
+      10.504999999999919,
+      1719.5
+    ],
+    [
+      10389.5,
+      10.504999999999919,
+      1718.5
+    ],
+    [
+      10389.5,
+      10.504999999999919,
+      1717.5
+    ],
+    [
+      10389.5,
+      10.504999999999919,
+      1716.5
+    ],
+    [
+      10388.5,
+      10.504999999999919,
+      1716.5
+    ],
+    [
+      10387.5,
+      10.504999999999919,
+      1716.5
+    ],
+    [
+      10386.5,
+      10.504999999999919,
+      1716.5
+    ],
+    [
+      10385.5,
+      10.504999999999919,
+      1716.5
+    ],
+    [
+      10384.5,
+      10.504999999999919,
+      1716.5
+    ],
+    [
+      10383.5,
+      10.504999999999919,
+      1716.5
+    ],
+    [
+      10382.5,
+      10.504999999999919,
+      1716.5
+    ],
+    [
+      10381.5,
+      10.504999999999919,
+      1716.5
+    ],
+    [
+      10380.5,
+      10.504999999999919,
+      1716.5
+    ]
+  ],
+  "before": {
+    "ledgerSha256": "9e77745b754bdeddb06b2758c083bfc0fefcf73f977a09fb7b125803769d1d8c",
+    "priorPayments": 0,
+    "priorRestocks": 0,
+    "initialStock": null,
+    "account": null
+  },
+  "samples": [
+    {
+      "t": 1798340726608,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10398.764000000003,
+        10.5,
+        1738.5
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340727140,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10397.984657777783,
+        10.5,
+        1738.5
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340727597,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10396.972228971463,
+        10.5,
+        1738.5
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340728555,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10396.308123197994,
+        10.5,
+        1738.5
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340728583,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10396.185456531328,
+        10.5,
+        1738.5
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340729283,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10395.409637652276,
+        10.5,
+        1738.5
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340729626,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10394.620388772246,
+        10.5,
+        1738.5
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340730090,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10393.552005553807,
+        10.5,
+        1738.5
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340730595,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10393.306672220475,
+        10.5,
+        1738.5
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340731127,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10392.347606817928,
+        10.5,
+        1738.5
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340731587,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10391.734273484597,
+        10.5,
+        1738.5
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340732086,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10391.067905171545,
+        10.5,
+        1738.5
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340732587,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10390.105429970467,
+        10.5,
+        1738.5
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340733087,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.55361083651,
+        10.5,
+        1738.133311480443
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340733587,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.505639908622,
+        10.5,
+        1737.2321237137962
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340734158,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.500629432503,
+        10.5,
+        1736.5252620219815
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340734879,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.500059215232,
+        10.5,
+        1735.4315062255828
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340735603,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.500005974374,
+        10.5,
+        1734.5939820156439
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340735603,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.500005974374,
+        10.5,
+        1734.5939820156439
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340736149,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.500003629733,
+        10.5,
+        1734.164648682317
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340736595,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.500000120674,
+        10.5,
+        1732.786301754727
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340737098,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.500000016213,
+        10.5,
+        1731.8774536610554
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340737696,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.500000002652,
+        10.5,
+        1731.2249953243545
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340738124,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.500000000226,
+        10.5,
+        1730.067943424886
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340738591,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.50000000003,
+        10.5,
+        1729.2894483592697
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340739092,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.50000000003,
+        10.5,
+        1729.2894483592697
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340739593,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.50000000003,
+        10.5,
+        1729.2894483592697
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340740132,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.500000000013,
+        10.5,
+        1728.7987816926031
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340740614,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.500000000004,
+        10.5,
+        1727.8486604498014
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340741115,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.500000000002,
+        10.5,
+        1726.8168312451958
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340741616,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.500000000002,
+        10.5,
+        1726.225337070283
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340742214,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.500000000002,
+        10.5,
+        1724.9086583889862
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340742648,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.500000000002,
+        10.5,
+        1724.0612387052527
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340743119,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.500000000002,
+        10.5,
+        1723.224891992712
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340743639,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.500000000002,
+        10.5,
+        1722.1905384482804
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340744121,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.500000000002,
+        10.5,
+        1721.350747252886
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340744622,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.500000000002,
+        10.5,
+        1720.46197722758
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340745121,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.500000000002,
+        10.5,
+        1719.6646438942469
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340745630,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.500000000002,
+        10.5,
+        1718.5933315524321
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340746163,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.500000000002,
+        10.5,
+        1717.6733315524323
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340746626,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10388.766541658517,
+        10.5,
+        1717.5222088915298
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340747127,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10387.92539973468,
+        10.5,
+        1717.5032236801985
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340747626,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10386.973230084423,
+        10.5,
+        1717.5002856971337
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340748127,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10386.12481734269,
+        10.5,
+        1717.5000390521648
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340748632,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10385.225971335749,
+        10.5,
+        1717.5000038976332
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340749129,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10384.276963287446,
+        10.5,
+        1717.5000003219316
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340749628,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10383.490783434854,
+        10.5,
+        1717.500000041829
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340750130,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10382.592993613249,
+        10.5,
+        1717.500000003926
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340750632,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10381.558608905189,
+        10.5,
+        1717.500000000407
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340751131,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10380.822608905191,
+        10.5,
+        1717.5000000001237
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340751631,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10379.676114455644,
+        10.5,
+        1717.5000000000061
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340752132,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10379.522572391403,
+        10.5,
+        1716.766623488894
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340752636,
+      "intent": "prepare-abrasive-for-plate-shaping",
+      "position": [
+        10379.50847560297,
+        10.5,
+        1716.6001132221272
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340753135,
+      "intent": "prepare-abrasive-for-plate-shaping",
+      "position": [
+        10379.50847560297,
+        10.5,
+        1716.6001132221272
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340753636,
+      "intent": "prepare-abrasive-for-plate-shaping",
+      "position": [
+        10379.50847560297,
+        10.5,
+        1716.6001132221272
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340754137,
+      "intent": "prepare-abrasive-for-plate-shaping",
+      "position": [
+        10379.50847560297,
+        10.5,
+        1716.6001132221272
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340754637,
+      "intent": "prepare-abrasive-for-plate-shaping",
+      "position": [
+        10379.50847560297,
+        10.5,
+        1716.6001132221272
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340755138,
+      "intent": "prepare-abrasive-for-plate-shaping",
+      "position": [
+        10379.50847560297,
+        10.5,
+        1716.6001132221272
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340755646,
+      "intent": "prepare-abrasive-for-plate-shaping",
+      "position": [
+        10379.50847560297,
+        10.5,
+        1716.6001132221272
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340756145,
+      "intent": "prepare-abrasive-for-plate-shaping",
+      "position": [
+        10379.50847560297,
+        10.5,
+        1716.6001132221272
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340756644,
+      "intent": "prepare-abrasive-for-plate-shaping",
+      "position": [
+        10379.50847560297,
+        10.5,
+        1716.6001132221272
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340757152,
+      "intent": "prepare-abrasive-for-plate-shaping",
+      "position": [
+        10379.50847560297,
+        10.5,
+        1716.6001132221272
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340757647,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10379.501543878587,
+        10.5,
+        1717.3360805795528
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340758148,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10380.354233088752,
+        10.5,
+        1717.4834157220046
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340758651,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10381.374426780565,
+        10.5,
+        1717.4986886376905
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340759151,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10382.21026895563,
+        10.5,
+        1717.4997576714095
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340759651,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10383.0588353325,
+        10.5,
+        1717.4999616965547
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340760189,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10384.080528367962,
+        10.5,
+        1717.49999686647
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340760651,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10384.906956451603,
+        10.5,
+        1717.4999996577972
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340761151,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10385.754494250887,
+        10.5,
+        1717.4999999561494
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340761651,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10386.713646303002,
+        10.5,
+        1717.4999999960633
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340762158,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10387.441372547857,
+        10.5,
+        1717.4999999994322
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340762652,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10388.465209961967,
+        10.5,
+        1717.4999999999513
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340763178,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10389.37788779585,
+        10.5,
+        1717.4999999999943
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340763654,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10389.491523949859,
+        10.5,
+        1718.3998865641524
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340764179,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10389.49903770091,
+        10.5,
+        1719.3751024193116
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340764679,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10389.49982238637,
+        10.5,
+        1720.210737527084
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340765158,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10389.499968071992,
+        10.5,
+        1720.9978268903951
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340765680,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10389.499997374684,
+        10.5,
+        1722.019351213612
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340766177,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10389.499999750025,
+        10.5,
+        1722.9070315285796
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340766680,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10389.499999967977,
+        10.5,
+        1723.7545463042595
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340767178,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10389.499999997124,
+        10.5,
+        1724.7136713256386
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340767680,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10389.49999999968,
+        10.5,
+        1725.6867232302204
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340768181,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10389.499999999965,
+        10.5,
+        1726.526551635173
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340768680,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10389.499999999996,
+        10.5,
+        1727.4766728808606
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340769198,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10389.499999999998,
+        10.5,
+        1728.4471687529522
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340769681,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10389.499999999998,
+        10.5,
+        1729.1218354196187
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340770183,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10389.499999999998,
+        10.5,
+        1730.1426629288264
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340770684,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10389.499999999998,
+        10.5,
+        1731.0300082772526
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340771188,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10389.499999999998,
+        10.5,
+        1731.9387612944506
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340771684,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10389.499999999998,
+        10.5,
+        1732.836441340479
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340772186,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10389.499999999998,
+        10.5,
+        1733.8094615516209
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340772688,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10389.499999999998,
+        10.5,
+        1734.6492527470666
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340773189,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10389.499999999998,
+        10.5,
+        1735.5380227723972
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340773689,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10389.499999999998,
+        10.5,
+        1736.4471802333064
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340774190,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10389.499999999998,
+        10.5,
+        1737.4066684475604
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340774690,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10389.499999999998,
+        10.5,
+        1738.3266684475602
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340775189,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10390.29457986994,
+        10.5,
+        1738.4828839011054
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340775691,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10391.197263410004,
+        10.5,
+        1738.497705861403
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340776192,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10392.026769915577,
+        10.5,
+        1738.4997143028663
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340776693,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10392.936515990523,
+        10.5,
+        1738.4999647812747
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340777192,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10393.896695330917,
+        10.5,
+        1738.499996760946
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340777693,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10394.723036712554,
+        10.5,
+        1738.4999996780684
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340778196,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10395.631883231812,
+        10.5,
+        1738.4999999633496
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340778695,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10396.59100638675,
+        10.5,
+        1738.499999996735
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340779198,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10397.564057761478,
+        10.5,
+        1738.4999999996403
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340779712,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10398.465218877693,
+        10.5,
+        1738.4999999999652
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340780199,
+      "intent": "return-to-harness-stock",
+      "position": [
+        10399.323885544356,
+        10.5,
+        1738.4999999999939
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340780699,
+      "intent": "collect-harness-stock",
+      "position": [
+        10399.415339824345,
+        10.5,
+        1738.499999999997
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340781200,
+      "intent": "collect-harness-stock",
+      "position": [
+        10399.415339824345,
+        10.5,
+        1738.499999999997
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340781701,
+      "intent": "collect-harness-stock",
+      "position": [
+        10399.415339824345,
+        10.5,
+        1738.499999999997
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340782204,
+      "intent": "collect-harness-stock",
+      "position": [
+        10399.415339824345,
+        10.5,
+        1738.499999999997
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340782703,
+      "intent": "collect-harness-stock",
+      "position": [
+        10399.415339824345,
+        10.5,
+        1738.499999999997
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340783208,
+      "intent": "collect-harness-stock",
+      "position": [
+        10399.415339824345,
+        10.5,
+        1738.499999999997
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340783704,
+      "intent": "collect-harness-stock",
+      "position": [
+        10399.415339824345,
+        10.5,
+        1738.499999999997
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340784229,
+      "intent": "collect-harness-stock",
+      "position": [
+        10399.415339824345,
+        10.5,
+        1738.499999999997
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340784727,
+      "intent": "collect-harness-stock",
+      "position": [
+        10399.415339824345,
+        10.5,
+        1738.499999999997
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340785208,
+      "intent": "collect-harness-stock",
+      "position": [
+        10399.415339824345,
+        10.5,
+        1738.499999999997
+      ],
+      "grounded": true,
+      "cycles": 0
+    },
+    {
+      "t": 1798340785715,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10398.58621064623,
+        10.5,
+        1738.4999999999998
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340786209,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10397.727543979567,
+        10.5,
+        1738.4999999999998
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340786723,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10396.756572714725,
+        10.5,
+        1738.4999999999998
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340787210,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10396.041853739964,
+        10.5,
+        1738.4999999999998
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340787714,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10395.031573424512,
+        10.5,
+        1738.4999999999998
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340788212,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10394.245410907664,
+        10.5,
+        1738.4999999999998
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340788713,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10393.28630810566,
+        10.5,
+        1738.4999999999998
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340789230,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10392.251929175483,
+        10.5,
+        1738.4999999999998
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340789714,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10391.350774842758,
+        10.5,
+        1738.4999999999998
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340790217,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10390.584657157005,
+        10.5,
+        1738.4999999999998
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340790720,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.614162295526,
+        10.5,
+        1738.4999999999998
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340791218,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.51097841091,
+        10.5,
+        1737.5405032333315
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340791717,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.501330556986,
+        10.5,
+        1736.626106488312
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340792222,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.50019407384,
+        10.5,
+        1735.7287674742165
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340792745,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.500022714572,
+        10.5,
+        1734.7574210229905
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340793222,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.500003189365,
+        10.5,
+        1733.9195948646384
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340793722,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.500000384498,
+        10.5,
+        1733.1544361210078
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340794227,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.500000033642,
+        10.5,
+        1732.0615468216768
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340794738,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.500000003698,
+        10.5,
+        1731.2250401077004
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340795225,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.50000000048,
+        10.5,
+        1730.374641141339
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340795725,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.500000000045,
+        10.5,
+        1729.4734632852471
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340796224,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.500000000004,
+        10.5,
+        1728.5233342915512
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340796726,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.500000000002,
+        10.5,
+        1727.6141695532533
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340797226,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.500000000002,
+        10.5,
+        1726.81683621992
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340797733,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.500000000002,
+        10.5,
+        1725.7346727950219
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340798239,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.500000000002,
+        10.5,
+        1724.8473262052278
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340798734,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.500000000002,
+        10.5,
+        1723.9385728356247
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340799228,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.500000000002,
+        10.5,
+        1723.1022257091904
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340799739,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.500000000002,
+        10.5,
+        1722.1292053805944
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340800228,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.500000000002,
+        10.5,
+        1721.2894140472524
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340800729,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.500000000002,
+        10.5,
+        1720.5846439556333
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340801230,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.500000000002,
+        10.5,
+        1719.4301531425726
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340801746,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.500000000002,
+        10.5,
+        1718.5319982395586
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340802238,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10389.500000000002,
+        10.5,
+        1717.673331572892
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340802741,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10388.64429860229,
+        10.5,
+        1717.5120233077346
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340803240,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10387.802736590496,
+        10.5,
+        1717.5022941388816
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340803749,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10386.850563440354,
+        10.5,
+        1717.5002116411988
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340804242,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10385.940817343218,
+        10.5,
+        1717.50002755185
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340804744,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10385.225971335829,
+        10.5,
+        1717.500003897634
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340805436,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10384.338296620816,
+        10.5,
+        1717.5000003473447
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340805744,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10383.30678343488,
+        10.5,
+        1717.500000034061
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340806279,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10382.531660279928,
+        10.5,
+        1717.5000000037057
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340806749,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10381.435942238531,
+        10.5,
+        1717.5000000003597
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340807248,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10380.596114455644,
+        10.5,
+        1717.5000000000368
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340807749,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10379.622106022582,
+        10.5,
+        1717.5000000000043
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340808250,
+      "intent": "carry-material-to-anvil",
+      "position": [
+        10379.512224427363,
+        10.5,
+        1716.644394070376
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340808838,
+      "intent": "prepare-abrasive-for-plate-shaping",
+      "position": [
+        10379.508475602972,
+        10.5,
+        1716.6001132221272
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340809253,
+      "intent": "prepare-abrasive-for-plate-shaping",
+      "position": [
+        10379.508475602972,
+        10.5,
+        1716.6001132221272
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340809788,
+      "intent": "prepare-abrasive-for-plate-shaping",
+      "position": [
+        10379.508475602972,
+        10.5,
+        1716.6001132221272
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340810253,
+      "intent": "prepare-abrasive-for-plate-shaping",
+      "position": [
+        10379.508475602972,
+        10.5,
+        1716.6001132221272
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340811317,
+      "intent": "prepare-abrasive-for-plate-shaping",
+      "position": [
+        10379.508475602972,
+        10.5,
+        1716.6001132221272
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340811346,
+      "intent": "prepare-abrasive-for-plate-shaping",
+      "position": [
+        10379.508475602972,
+        10.5,
+        1716.6001132221272
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340811786,
+      "intent": "prepare-abrasive-for-plate-shaping",
+      "position": [
+        10379.508475602972,
+        10.5,
+        1716.6001132221272
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340812281,
+      "intent": "prepare-abrasive-for-plate-shaping",
+      "position": [
+        10379.508475602972,
+        10.5,
+        1716.6001132221272
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340812785,
+      "intent": "prepare-abrasive-for-plate-shaping",
+      "position": [
+        10379.508475602972,
+        10.5,
+        1716.6001132221272
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340813280,
+      "intent": "prepare-abrasive-for-plate-shaping",
+      "position": [
+        10379.508475602972,
+        10.5,
+        1716.6001132221272
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340813782,
+      "intent": "prepare-abrasive-for-plate-shaping",
+      "position": [
+        10379.508475602972,
+        10.5,
+        1716.6001132221272
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340814280,
+      "intent": "prepare-abrasive-for-plate-shaping",
+      "position": [
+        10379.508475602972,
+        10.5,
+        1716.6001132221272
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340814782,
+      "intent": "prepare-abrasive-for-plate-shaping",
+      "position": [
+        10379.508475602972,
+        10.5,
+        1716.6001132221272
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340815292,
+      "intent": "prepare-abrasive-for-plate-shaping",
+      "position": [
+        10379.508475602972,
+        10.5,
+        1716.6001132221272
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340815791,
+      "intent": "prepare-abrasive-for-plate-shaping",
+      "position": [
+        10379.508475602972,
+        10.5,
+        1716.6001132221272
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340816282,
+      "intent": "prepare-abrasive-for-plate-shaping",
+      "position": [
+        10379.508475602972,
+        10.5,
+        1716.6001132221272
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340816838,
+      "intent": "prepare-abrasive-for-plate-shaping",
+      "position": [
+        10379.508475602972,
+        10.5,
+        1716.6001132221272
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340817299,
+      "intent": "prepare-abrasive-for-plate-shaping",
+      "position": [
+        10379.508475602972,
+        10.5,
+        1716.6001132221272
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340817784,
+      "intent": "prepare-abrasive-for-plate-shaping",
+      "position": [
+        10379.508475602972,
+        10.5,
+        1716.6001132221272
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340818300,
+      "intent": "prepare-abrasive-for-plate-shaping",
+      "position": [
+        10379.508475602972,
+        10.5,
+        1716.6001132221272
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340818792,
+      "intent": "prepare-abrasive-for-plate-shaping",
+      "position": [
+        10379.508475602972,
+        10.5,
+        1716.6001132221272
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340819291,
+      "intent": "prepare-abrasive-for-plate-shaping",
+      "position": [
+        10379.508475602972,
+        10.5,
+        1716.6001132221272
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340821632,
+      "intent": "prepare-abrasive-for-plate-shaping",
+      "position": [
+        10379.508475602972,
+        10.5,
+        1716.6001132221272
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340821632,
+      "intent": "prepare-abrasive-for-plate-shaping",
+      "position": [
+        10379.508475602972,
+        10.5,
+        1716.6001132221272
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340821632,
+      "intent": "prepare-abrasive-for-plate-shaping",
+      "position": [
+        10379.508475602972,
+        10.5,
+        1716.6001132221272
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340821632,
+      "intent": "prepare-abrasive-for-plate-shaping",
+      "position": [
+        10379.508475602972,
+        10.5,
+        1716.6001132221272
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340821798,
+      "intent": "prepare-abrasive-for-plate-shaping",
+      "position": [
+        10379.508475602972,
+        10.5,
+        1716.6001132221272
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340822306,
+      "intent": "prepare-abrasive-for-plate-shaping",
+      "position": [
+        10379.508475602972,
+        10.5,
+        1716.6001132221272
+      ],
+      "grounded": true,
+      "cycles": 1
+    },
+    {
+      "t": 1798340822852,
+      "intent": "prepare-abrasive-for-plate-shaping",
+      "position": [
+        10379.508475602972,
+        10.5,
+        1716.6001132221272
+      ],
+      "grounded": true,
+      "cycles": 1
+    }
+  ],
+  "frontage": {
+    "frames": [
+      {
+        "frame": 63,
+        "camera": {
+          "eye": [
+            10389.5,
+            10.550996249999999,
+            1758.5
+          ],
+          "forward": [
+            0.03754884056309839,
+            0.2132774143983993,
+            -0.9762698546405602
+          ],
+          "right": [
+            0.9992611746313143,
+            0,
+            0.03843312210120431
+          ],
+          "up": [
+            -0.00819691690900283,
+            0.9769916808793888,
+            0.21311983963407408
+          ],
+          "aspect": 1.3127413127413128,
+          "tan": 0.7265425280053609
+        },
+        "pose": {
+          "x": 10389.5,
+          "z": 1758.5,
+          "feet": 9.000996249999998,
+          "onGround": true,
+          "creative": false
+        },
+        "yaw": 3.1031500635686053,
+        "pitch": 0.2149283366977734,
+        "wanted": [
+          "649,109",
+          "649,108",
+          "648,109",
+          "650,109",
+          "649,110",
+          "648,108",
+          "650,108",
+          "648,110",
+          "650,110",
+          "sky:649,108,0",
+          "sky:648,108,0",
+          "sky:650,108,0",
+          "sky:649,107,0",
+          "sky:648,107,0",
+          "sky:650,107,0",
+          "sky:649,110,0",
+          "sky:648,110,0",
+          "sky:650,109,0",
+          "649,107",
+          "647,109",
+          "651,109",
+          "649,111",
+          "648,107",
+          "650,107",
+          "651,108"
+        ],
+        "resident": [
+          "649,109",
+          "649,108",
+          "648,109",
+          "650,109",
+          "649,110",
+          "648,108",
+          "650,108",
+          "648,110",
+          "650,110",
+          "649,107",
+          "647,109",
+          "651,109",
+          "649,111",
+          "648,107",
+          "650,107",
+          "651,108",
+          "sky:649,108,0",
+          "sky:650,109,0",
+          "sky:649,110,0",
+          "sky:648,108,0",
+          "sky:650,108,0"
+        ],
+        "pending": [
+          "sky:649,107,0",
+          "sky:648,107,0",
+          "sky:650,107,0",
+          "sky:648,110,0"
+        ],
+        "drawn": [
+          "649,109",
+          "649,108",
+          "648,109",
+          "650,109",
+          "649,110",
+          "648,108",
+          "650,108",
+          "648,110",
+          "650,110",
+          "649,107",
+          "647,109",
+          "651,109",
+          "648,107",
+          "650,107",
+          "651,108",
+          "sky:649,108,0",
+          "sky:648,108,0",
+          "sky:650,108,0"
+        ],
+        "pack5Drawn": [
+          "10379,11,1715/pack5:088/0/blackiron-horn"
+        ],
+        "graphics": {
+          "lost": false,
+          "shaderReady": true,
+          "faults": []
+        }
+      },
+      {
+        "frame": 64,
+        "camera": {
+          "eye": [
+            10389.5,
+            10.550996249999999,
+            1758.5
+          ],
+          "forward": [
+            0.03754884056309839,
+            0.2132774143983993,
+            -0.9762698546405602
+          ],
+          "right": [
+            0.9992611746313143,
+            0,
+            0.03843312210120431
+          ],
+          "up": [
+            -0.00819691690900283,
+            0.9769916808793888,
+            0.21311983963407408
+          ],
+          "aspect": 1.3127413127413128,
+          "tan": 0.7265425280053609
+        },
+        "pose": {
+          "x": 10389.5,
+          "z": 1758.5,
+          "feet": 9.000996249999998,
+          "onGround": true,
+          "creative": false
+        },
+        "yaw": 3.1031500635686053,
+        "pitch": 0.2149283366977734,
+        "wanted": [
+          "649,109",
+          "649,108",
+          "648,109",
+          "650,109",
+          "649,110",
+          "648,108",
+          "650,108",
+          "648,110",
+          "650,110",
+          "sky:649,108,0",
+          "sky:648,108,0",
+          "sky:650,108,0",
+          "sky:649,107,0",
+          "sky:648,107,0",
+          "sky:650,107,0",
+          "sky:649,110,0",
+          "sky:648,110,0",
+          "sky:650,109,0",
+          "649,107",
+          "647,109",
+          "651,109",
+          "649,111",
+          "648,107",
+          "650,107",
+          "651,108"
+        ],
+        "resident": [
+          "649,109",
+          "649,108",
+          "648,109",
+          "650,109",
+          "649,110",
+          "648,108",
+          "650,108",
+          "648,110",
+          "650,110",
+          "649,107",
+          "647,109",
+          "651,109",
+          "649,111",
+          "648,107",
+          "650,107",
+          "651,108",
+          "sky:649,108,0",
+          "sky:650,109,0",
+          "sky:649,110,0",
+          "sky:648,108,0",
+          "sky:650,108,0"
+        ],
+        "pending": [
+          "sky:649,107,0",
+          "sky:648,107,0",
+          "sky:650,107,0",
+          "sky:648,110,0"
+        ],
+        "drawn": [
+          "649,109",
+          "649,108",
+          "648,109",
+          "650,109",
+          "649,110",
+          "648,108",
+          "650,108",
+          "648,110",
+          "650,110",
+          "649,107",
+          "647,109",
+          "651,109",
+          "648,107",
+          "650,107",
+          "651,108",
+          "sky:649,108,0",
+          "sky:648,108,0",
+          "sky:650,108,0"
+        ],
+        "pack5Drawn": [
+          "10379,11,1715/pack5:088/0/blackiron-horn"
+        ],
+        "graphics": {
+          "lost": false,
+          "shaderReady": true,
+          "faults": []
+        }
+      },
+      {
+        "frame": 65,
+        "camera": {
+          "eye": [
+            10389.5,
+            10.550996249999999,
+            1758.5
+          ],
+          "forward": [
+            0.03754884056309839,
+            0.2132774143983993,
+            -0.9762698546405602
+          ],
+          "right": [
+            0.9992611746313143,
+            0,
+            0.03843312210120431
+          ],
+          "up": [
+            -0.00819691690900283,
+            0.9769916808793888,
+            0.21311983963407408
+          ],
+          "aspect": 1.3127413127413128,
+          "tan": 0.7265425280053609
+        },
+        "pose": {
+          "x": 10389.5,
+          "z": 1758.5,
+          "feet": 9.000996249999998,
+          "onGround": true,
+          "creative": false
+        },
+        "yaw": 3.1031500635686053,
+        "pitch": 0.2149283366977734,
+        "wanted": [
+          "649,109",
+          "649,108",
+          "648,109",
+          "650,109",
+          "649,110",
+          "648,108",
+          "650,108",
+          "648,110",
+          "650,110",
+          "sky:649,108,0",
+          "sky:648,108,0",
+          "sky:650,108,0",
+          "sky:649,107,0",
+          "sky:648,107,0",
+          "sky:650,107,0",
+          "sky:649,110,0",
+          "sky:648,110,0",
+          "sky:650,109,0",
+          "649,107",
+          "647,109",
+          "651,109",
+          "649,111",
+          "648,107",
+          "650,107",
+          "651,108"
+        ],
+        "resident": [
+          "649,109",
+          "649,108",
+          "648,109",
+          "650,109",
+          "649,110",
+          "648,108",
+          "650,108",
+          "648,110",
+          "650,110",
+          "649,107",
+          "647,109",
+          "651,109",
+          "649,111",
+          "648,107",
+          "650,107",
+          "651,108",
+          "sky:649,108,0",
+          "sky:650,109,0",
+          "sky:649,110,0",
+          "sky:648,108,0",
+          "sky:650,108,0"
+        ],
+        "pending": [
+          "sky:649,107,0",
+          "sky:648,107,0",
+          "sky:650,107,0",
+          "sky:648,110,0"
+        ],
+        "drawn": [
+          "649,109",
+          "649,108",
+          "648,109",
+          "650,109",
+          "649,110",
+          "648,108",
+          "650,108",
+          "648,110",
+          "650,110",
+          "649,107",
+          "647,109",
+          "651,109",
+          "648,107",
+          "650,107",
+          "651,108",
+          "sky:649,108,0",
+          "sky:648,108,0",
+          "sky:650,108,0"
+        ],
+        "pack5Drawn": [
+          "10379,11,1715/pack5:088/0/blackiron-horn"
+        ],
+        "graphics": {
+          "lost": false,
+          "shaderReady": true,
+          "faults": []
+        }
+      },
+      {
+        "frame": 66,
+        "camera": {
+          "eye": [
+            10389.5,
+            10.550996249999999,
+            1758.5
+          ],
+          "forward": [
+            0.03754884056309839,
+            0.2132774143983993,
+            -0.9762698546405602
+          ],
+          "right": [
+            0.9992611746313143,
+            0,
+            0.03843312210120431
+          ],
+          "up": [
+            -0.00819691690900283,
+            0.9769916808793888,
+            0.21311983963407408
+          ],
+          "aspect": 1.3127413127413128,
+          "tan": 0.7265425280053609
+        },
+        "pose": {
+          "x": 10389.5,
+          "z": 1758.5,
+          "feet": 9.000996249999998,
+          "onGround": true,
+          "creative": false
+        },
+        "yaw": 3.1031500635686053,
+        "pitch": 0.2149283366977734,
+        "wanted": [
+          "649,109",
+          "649,108",
+          "648,109",
+          "650,109",
+          "649,110",
+          "648,108",
+          "650,108",
+          "648,110",
+          "650,110",
+          "sky:649,108,0",
+          "sky:648,108,0",
+          "sky:650,108,0",
+          "sky:649,107,0",
+          "sky:648,107,0",
+          "sky:650,107,0",
+          "sky:649,110,0",
+          "sky:648,110,0",
+          "sky:650,109,0",
+          "649,107",
+          "647,109",
+          "651,109",
+          "649,111",
+          "648,107",
+          "650,107",
+          "651,108"
+        ],
+        "resident": [
+          "649,109",
+          "649,108",
+          "648,109",
+          "650,109",
+          "649,110",
+          "648,108",
+          "650,108",
+          "648,110",
+          "650,110",
+          "649,107",
+          "647,109",
+          "651,109",
+          "649,111",
+          "648,107",
+          "650,107",
+          "651,108",
+          "sky:649,108,0",
+          "sky:650,109,0",
+          "sky:649,110,0",
+          "sky:648,108,0",
+          "sky:650,108,0",
+          "sky:648,110,0"
+        ],
+        "pending": [
+          "sky:649,107,0",
+          "sky:648,107,0",
+          "sky:650,107,0"
+        ],
+        "drawn": [
+          "649,109",
+          "649,108",
+          "648,109",
+          "650,109",
+          "649,110",
+          "648,108",
+          "650,108",
+          "648,110",
+          "650,110",
+          "649,107",
+          "647,109",
+          "651,109",
+          "648,107",
+          "650,107",
+          "651,108",
+          "sky:649,108,0",
+          "sky:648,108,0",
+          "sky:650,108,0"
+        ],
+        "pack5Drawn": [
+          "10379,11,1715/pack5:088/0/blackiron-horn"
+        ],
+        "graphics": {
+          "lost": false,
+          "shaderReady": true,
+          "faults": []
+        }
+      }
+    ],
+    "frame": {
+      "frame": 66,
+      "camera": {
+        "eye": [
+          10389.5,
+          10.550996249999999,
+          1758.5
+        ],
+        "forward": [
+          0.03754884056309839,
+          0.2132774143983993,
+          -0.9762698546405602
+        ],
+        "right": [
+          0.9992611746313143,
+          0,
+          0.03843312210120431
+        ],
+        "up": [
+          -0.00819691690900283,
+          0.9769916808793888,
+          0.21311983963407408
+        ],
+        "aspect": 1.3127413127413128,
+        "tan": 0.7265425280053609
+      },
+      "pose": {
+        "x": 10389.5,
+        "z": 1758.5,
+        "feet": 9.000996249999998,
+        "onGround": true,
+        "creative": false
+      },
+      "yaw": 3.1031500635686053,
+      "pitch": 0.2149283366977734,
+      "wanted": [
+        "649,109",
+        "649,108",
+        "648,109",
+        "650,109",
+        "649,110",
+        "648,108",
+        "650,108",
+        "648,110",
+        "650,110",
+        "sky:649,108,0",
+        "sky:648,108,0",
+        "sky:650,108,0",
+        "sky:649,107,0",
+        "sky:648,107,0",
+        "sky:650,107,0",
+        "sky:649,110,0",
+        "sky:648,110,0",
+        "sky:650,109,0",
+        "649,107",
+        "647,109",
+        "651,109",
+        "649,111",
+        "648,107",
+        "650,107",
+        "651,108"
+      ],
+      "resident": [
+        "649,109",
+        "649,108",
+        "648,109",
+        "650,109",
+        "649,110",
+        "648,108",
+        "650,108",
+        "648,110",
+        "650,110",
+        "649,107",
+        "647,109",
+        "651,109",
+        "649,111",
+        "648,107",
+        "650,107",
+        "651,108",
+        "sky:649,108,0",
+        "sky:650,109,0",
+        "sky:649,110,0",
+        "sky:648,108,0",
+        "sky:650,108,0",
+        "sky:648,110,0"
+      ],
+      "pending": [
+        "sky:649,107,0",
+        "sky:648,107,0",
+        "sky:650,107,0"
+      ],
+      "drawn": [
+        "649,109",
+        "649,108",
+        "648,109",
+        "650,109",
+        "649,110",
+        "648,108",
+        "650,108",
+        "648,110",
+        "650,110",
+        "649,107",
+        "647,109",
+        "651,109",
+        "648,107",
+        "650,107",
+        "651,108",
+        "sky:649,108,0",
+        "sky:648,108,0",
+        "sky:650,108,0"
+      ],
+      "pack5Drawn": [
+        "10379,11,1715/pack5:088/0/blackiron-horn"
+      ],
+      "graphics": {
+        "lost": false,
+        "shaderReady": true,
+        "faults": []
+      }
+    },
+    "handoff": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "648,108",
+        "648,109",
+        "649,108",
+        "649,109",
+        "650,108",
+        "650,109",
+        "sky:648,108,0",
+        "sky:649,108,0",
+        "sky:650,108,0"
+      ],
+      "offscreen": [],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0,
+        "pitch": 0.0006605080763938399
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 66
+    },
+    "view": {
+      "at": [
+        10389,
+        9,
+        1758
+      ],
+      "clear": 8,
+      "score": 800
+    },
+    "target": [
+      10390,
+      13.4,
+      1745.5
+    ],
+    "required": [
+      "648,108",
+      "648,109",
+      "649,108",
+      "649,109",
+      "650,108",
+      "650,109",
+      "sky:648,108,0",
+      "sky:649,108,0",
+      "sky:650,108,0"
+    ],
+    "witness": {
+      "frame": 66,
+      "missing": [],
+      "pending": [],
+      "faults": [],
+      "pose": {
+        "x": 10389.5,
+        "z": 1758.5,
+        "feet": 9.000996249999998,
+        "yaw": 3.1031500635686053,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "ready": true,
+      "n": 4,
+      "reason": "capture-for-review",
+      "drawnInView": 9
+    },
+    "sha256": "2805f7f6fb1e8b4f66b34be6fbdb890bc6e0810856fd2deb3ee9e256c425bfbd"
+  },
+  "gameWalk": [
+    {
+      "point": [
+        10382.5,
+        10.504999999999919,
+        1716.5
+      ],
+      "reached": {
+        "x": 10382.5,
+        "z": 1716.5,
+        "feet": 10.500000372517773,
+        "yaw": 3.1031500635686053,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        10381.5,
+        10.504999999999919,
+        1716.5
+      ],
+      "reached": {
+        "x": 10381.536091386595,
+        "z": 1716.5,
+        "feet": 10.500000372517773,
+        "yaw": -1.5707963267948966,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        10380.5,
+        10.504999999999919,
+        1716.5
+      ],
+      "reached": {
+        "x": 10380.580285474794,
+        "z": 1716.5,
+        "feet": 10.500000372517773,
+        "yaw": -1.5707963267948966,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      }
+    }
+  ],
+  "walkedIn": 3,
+  "warm": {
+    "serving": {
+      "p": {
+        "x": 10380.576997106955,
+        "z": 1716.5,
+        "feet": 10.500000372517773,
+        "yaw": 0,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:2131249359:13:2:r3a-armorer-enchanted-forest-large-1:armorer",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "prepare-abrasive-for-plate-shaping",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-z8w2j3-1",
+          "position": [
+            10379.508475602972,
+            10.5,
+            1716.6001132221272
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    "startedMs": 1798340676402,
+    "closedMs": 1798340824131
+  },
+  "workerSha256": "4965fb74e874d9ad3d958d1c5e648c34f74a39774f59c3fad2ed0e84a0626c01",
+  "delivered": {
+    "wallet": 1000,
+    "funds": 1000,
+    "stock": 3,
+    "revision": 1,
+    "lastSupplyCycle": 1
+  },
+  "buySha256": "1a1d0769768f749fba0c577441e00942f84c499edff57ff40ea171e788db1d94",
+  "sellSha256": "33813d876f82bea62135d9e6486fc8d2b9cca3fa8e66e19bebab93651223e43d",
+  "restock": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:armorer:enchanted-forest:large:1",
+      "itemId": "artifice:material:stone-grit",
+      "cycle": 1,
+      "quantity": 3,
+      "recipeId": "artifice:recipe:stone-grit",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "firstPaid": {
+    "receipts": [
+      {
+        "kind": "adventure-trade",
+        "pendingRevision": "44d0fcd4-2e81-4aab-ac3d-3c596bddedb4",
+        "quoteId": "44d0fcd4-2e81-4aab-ac3d-3c596bddedb4",
+        "merchantId": "r3a:armorer:enchanted-forest:large:1",
+        "itemId": "artifice:material:stone-grit",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      {
+        "kind": "adventure-trade",
+        "pendingRevision": "1af7ae92-0513-4636-9104-272566132381",
+        "quoteId": "1af7ae92-0513-4636-9104-272566132381",
+        "merchantId": "r3a:armorer:enchanted-forest:large:1",
+        "itemId": "artifice:material:stone-grit",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      }
+    ]
+  },
+  "account": {
+    "wallet": 960,
+    "funds": 1040,
+    "stock": 3,
+    "revision": 3,
+    "lastSupplyCycle": 1
+  },
+  "settingsSave": "World edits verified and saved",
+  "saveSha256": "3d442e80048d36af7b97a9cb5bcdf29c0b050cae9189829bda109f884526f4a3",
+  "saved": {
+    "ledgerSha256": "2aebbbaa94b806d3750128d2981c7ca0dd356af330759da2732fec24798f7cf4",
+    "workdaySha256": "0b5d42eeb3d9aa4747acba24948958346c72af695dd165cdeeeaff96a9afce59",
+    "cycle": 1,
+    "ownership": [
+      "60db3345972c237b4f80748b5b2bc819cde1e774806472d71fab32f64cf4b9fa",
+      "367349694135718dbfcb6fc93990533d191e8fdfc7e1daf383f6fc74feb03a81"
+    ]
+  },
+  "originClosed": "ECONNREFUSED",
+  "firstGrounded": {
+    "id": "civ:surface-v1:2131249359:13:2:r3a-armorer-enchanted-forest-large-1:armorer",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "prepare-abrasive-for-plate-shaping",
+    "restored": true,
+    "completedCycles": 1,
+    "actor": {
+      "id": "mob-z8w2j3-g",
+      "position": [
+        10379.508475602972,
+        10.5,
+        1716.6001132221272
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "coldWorkerSha256": "3a7a2ff0c90d264d8c774533b43fad02adac0738ce6e716b71d1c4219a741332",
+  "cold": {
+    "phase": "prepare-abrasive-for-plate-shaping",
+    "tradeAvailable": true,
+    "ledgerSha256": "2aebbbaa94b806d3750128d2981c7ca0dd356af330759da2732fec24798f7cf4",
+    "workdaySha256": "0b5d42eeb3d9aa4747acba24948958346c72af695dd165cdeeeaff96a9afce59",
+    "ownership": [
+      "60db3345972c237b4f80748b5b2bc819cde1e774806472d71fab32f64cf4b9fa",
+      "367349694135718dbfcb6fc93990533d191e8fdfc7e1daf383f6fc74feb03a81"
+    ],
+    "exactLedger": true,
+    "exactWorkday": true,
+    "fromServiceWorker": true,
+    "restored": {
+      "id": "civ:surface-v1:2131249359:13:2:r3a-armorer-enchanted-forest-large-1:armorer",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "prepare-abrasive-for-plate-shaping",
+      "restored": true,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-z8w2j3-g",
+        "position": [
+          10379.508475602972,
+          10.5,
+          1716.6001132221272
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "customer": {
+      "x": 10380.5,
+      "z": 1716.5,
+      "feet": 10.500000518761112,
+      "yaw": 3.141592653589793,
+      "seed": 2131249359,
+      "creative": false,
+      "onGround": true
+    },
+    "glError": 0,
+    "contextLost": false,
+    "startedMs": 1798340826051
+  },
+  "verified": true,
+  "jobReady": false,
+  "awaitingIndependentReview": true,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:46335",
+    "profileAbsentMs": 1798340674877,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "8bd10620329989962117dcb459a355b230b105ddbdbad72e6a08341c424321c8",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798340676402,
+        "requests": [
+          {
+            "requestId": "636773758DB502EEF77B5DD3DAB104CF",
+            "method": "GET",
+            "url": "http://127.0.0.1:46335/preboot",
+            "ms": 1798340676639
+          },
+          {
+            "requestId": "B91749CC51BF9915F22A0CE4D256F9FD",
+            "method": "GET",
+            "url": "http://127.0.0.1:46335/?alpha-preview",
+            "ms": 1798340702840
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "636773758DB502EEF77B5DD3DAB104CF",
+            "url": "http://127.0.0.1:46335/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798340676655
+          },
+          {
+            "requestId": "B91749CC51BF9915F22A0CE4D256F9FD",
+            "url": "http://127.0.0.1:46335/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798340702851
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:46335/preboot",
+            "ms": 1798340676680
+          },
+          {
+            "url": "http://127.0.0.1:46335/?alpha-preview",
+            "ms": 1798340702859
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:46335/preboot",
+            "ms": 1798340676433
+          },
+          {
+            "url": "http://127.0.0.1:46335/?alpha-preview",
+            "ms": 1798340702829
+          }
+        ],
+        "closedMs": 1798340824130,
+        "sessions": [
+          {
+            "name": "Session_13442814278155948",
+            "bytes": 16892,
+            "sha256": "db6478279d606418c86e1b07dc510323963f391a59984dca628ffdda58f17caa",
+            "createdMs": 1798340678155.1768,
+            "modifiedMs": 1798340823586.23,
+            "visits": [
+              "http://127.0.0.1:46335/preboot",
+              "http://127.0.0.1:46335/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798340826051,
+        "requests": [
+          {
+            "requestId": "85D6F6BE5FD7C68D5CB2989DCB1A7A00",
+            "method": "GET",
+            "url": "http://127.0.0.1:46335/?alpha-preview",
+            "ms": 1798340826119
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "85D6F6BE5FD7C68D5CB2989DCB1A7A00",
+            "url": "http://127.0.0.1:46335/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798340826161
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:46335/?alpha-preview",
+            "ms": 1798340826189
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:46335/?alpha-preview",
+            "ms": 1798340826098
+          }
+        ],
+        "closedMs": 1798340856504,
+        "sessions": [
+          {
+            "name": "Session_13442814278155948",
+            "bytes": 16892,
+            "sha256": "db6478279d606418c86e1b07dc510323963f391a59984dca628ffdda58f17caa",
+            "createdMs": 1798340678155.1768,
+            "modifiedMs": 1798340823586.23,
+            "visits": [
+              "http://127.0.0.1:46335/preboot",
+              "http://127.0.0.1:46335/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442814427601003",
+            "bytes": 18520,
+            "sha256": "cccbc0f652e92846b11d3ebf93085bbd919dd15118d43ce3e756d5feccfd9ac8",
+            "createdMs": 1798340827598.3137,
+            "modifiedMs": 1798340856298.9143,
+            "visits": [
+              "http://127.0.0.1:46335/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "5442f9b4962f908e8559214563af00e21307b6b6b26b709fd53769f2a813df84"
+      }
+    ]
+  },
+  "wallSeconds": 181.65
+}

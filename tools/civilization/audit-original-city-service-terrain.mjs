@@ -11,6 +11,7 @@ import { freshModuleRoofScreen } from './fresh-module-roof-screen.mjs';
 import {protectedHillContacts} from './protected-hill-contacts.mjs';
 import {createHillRefusalIndex,rankOrdinaryHillParcels} from './rank-ordinary-hill-parcels.mjs';
 import { isAlternateMasonId, matchesMasonSource } from '../../src/civilization/stonemason-identities.mjs';
+import { armorers } from '../../src/civilization/original-armorers.mjs';
 import { stonemasons } from '../../src/civilization/original-stonemasons.mjs';
 import {lookoutSources} from '../../src/civilization/original-watchtower-lookout.mjs';
 import {createSourceLookoutRetreatAlignment} from './lookout-retreat-alignment.mjs';
@@ -830,7 +831,10 @@ for (const canonicalId of ids) {
   const exactTownMason = townModuleProbe && entry?.category === 'stonemason' && requestedTurn === 0 &&
     stonemasons.some(row => row.canonicalId === canonicalId && row.sourceVersion === source?.version &&
       row.biome === site.biome && row.classification === classification);
-  const exactVillageCraft=exactTownMason || moduleProbe&&['blacksmith','lumberyard','carpenter','mining-workshop'].includes(entry?.category)&&requestedTurn===0&&registeredVillageCraft(canonicalId,source?.version??null,site.biome,classification);
+  const exactTownArmorer = townModuleProbe && entry?.category === 'armorer' && requestedTurn === 0 &&
+    armorers.some(row => row.canonicalId === canonicalId && row.sourceVersion === source?.version &&
+      row.biome === site.biome && row.classification === classification);
+  const exactVillageCraft=exactTownArmorer || exactTownMason || moduleProbe&&['blacksmith','lumberyard','carpenter','mining-workshop'].includes(entry?.category)&&requestedTurn===0&&registeredVillageCraft(canonicalId,source?.version??null,site.biome,classification);
   const bank = bankProbe && bankClerkSources.find(b => b.canonicalId === canonicalId && b.sourceVersion === source?.version);
   const exactBarracks=villageModuleProbe&&entry?.category==='barracks'&&requestedTurn===0&&smallBarracksSource(canonicalId,source?.version??null,site.biome);
   const role = bank ? 'clerk' : exactBarracks ? 'barracks-guard' : exactVillageCraft ? 'craft' : exactVillageGatehouse ? 'gatehouse-guard' : exactTownLookout ? 'watchtower-lookout' : auxiliary ? 'auxiliary' : tradeShop ? 'commerce' : classRole ??
@@ -857,6 +861,8 @@ for (const canonicalId of ids) {
   // The native placement contract addresses the canonical slot. The original
   // producer payload and its verified archive identity stay intact.
   if (isAlternateMasonId(canonicalId)) assert(matchesMasonSource(canonicalId, authoredBlueprint, sourceVersion));
+  if (exactTownArmorer) assert(armorers.some(r => r.canonicalId === canonicalId && r.sourceVersion === sourceVersion &&
+    (r.producerId ?? r.canonicalId) === producerId && authoredBlueprint.type === 'armorer'));
   const mappedWorkshop = workshopForProducer(producerId, sourceVersion);
   if (mappedWorkshop) {
     assert.equal(mappedWorkshop.canonicalId, canonicalId);

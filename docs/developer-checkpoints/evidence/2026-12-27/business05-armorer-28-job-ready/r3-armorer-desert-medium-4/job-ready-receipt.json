@@ -1,0 +1,138 @@
+{
+  "schema": "mythwrought.business-pool05-armorer.v1",
+  "head": "3887aaebc78c045f804f93c5cc2856c68a5442bf",
+  "reservation": {
+    "revision": 1135,
+    "reserveSha256": "6b80b8117cc2c9830283426706671b8801da0215ee629a2fcad56f1a09d25779",
+    "contractArchiveSha256": "5b71b3e6508af62fdfa394f046833a7c0ecca33e9328178b3730c77567dd0005",
+    "preflightNativeCheckSha256": "046b621984ee6677d74a195e2ba1f294bbd08c21cf987aaa765144ae5a8e0fd3",
+    "priorSite": "civ:surface-v1:180:3:3",
+    "priorJobReceiptSha256": "c9e29399a36046b36a5e49e7b58519971a9ef04a84f18d67d809a6d3e51dfbc1"
+  },
+  "id": "r3:armorer:desert:medium:4",
+  "version": "1f65a98b273a124c365b4cc554eefa02c0642dcd67463107531f355269ec0c3d",
+  "producerId": "r3a:armorer:desert:medium:4",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "sourcePath": "src/building-pool/roadmap-3a/m2-metalwork-fourth-variants.mjs",
+  "sourceBlob": "f9be71f8f2c7449962a36e4404a4813301c29d31",
+  "placementContractSha256": "5a39ee97f58b9c2692ead733bdef65c7150b54b086cd36f8e0415dbcf97a229b",
+  "role": "armorer",
+  "workerId": "civ:surface-v1:180:-10:-16:r3-armorer-desert-medium-4:armorer",
+  "building": "Armorer",
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "verifiedFunctional": true,
+  "installedFunctional": true,
+  "admitted": false,
+  "cataloged": false,
+  "scope": {
+    "site": "civ:surface-v1:180:-10:-16",
+    "seed": 180,
+    "generator": "mythwrought-world-ascension-v120",
+    "name": "Sunford",
+    "classification": "town",
+    "biome": "desert",
+    "origin": [
+      -7318,
+      10,
+      -11924
+    ],
+    "turns": 0
+  },
+  "fixtures": [
+    {
+      "at": [
+        29,
+        2,
+        29
+      ],
+      "asset": "pack5:088",
+      "variant": "blackiron-horn",
+      "orientation": 0
+    },
+    {
+      "at": [
+        5,
+        2,
+        24
+      ],
+      "asset": "pack4:057",
+      "numericId": 170,
+      "orientation": 0,
+      "variant": null
+    }
+  ],
+  "station": [
+    -7289.5,
+    12,
+    -11894.5
+  ],
+  "publicCell": [
+    -7291,
+    12,
+    -11895
+  ],
+  "routeCells": 28,
+  "observedDuties": [
+    "carry-material-to-anvil",
+    "prepare-cutting-flakes",
+    "return-to-harness-stock",
+    "collect-repair-materials"
+  ],
+  "recipe": "artifice:recipe:flint-flake",
+  "inputs": [
+    {
+      "itemId": "artifice:material:flint-shard",
+      "quantity": 1
+    }
+  ],
+  "output": {
+    "itemId": "artifice:material:flint-flake",
+    "quantity": 2
+  },
+  "foundingLots": 4,
+  "capacity": 8,
+  "initialStock": 0,
+  "paid": [
+    {
+      "side": "buy",
+      "quantity": 1,
+      "totalUnits": 120
+    },
+    {
+      "side": "sell",
+      "quantity": 1,
+      "totalUnits": 80
+    }
+  ],
+  "account": {
+    "wallet": 960,
+    "funds": 1040,
+    "stock": 2,
+    "revision": 3,
+    "lastSupplyCycle": 1
+  },
+  "settingsSave": "World edits verified and saved",
+  "originStopped": "ECONNREFUSED",
+  "coldRestored": true,
+  "placementSha256": "a3ea28776c94a4ac21b9025e805415b9f6bdfd06ee6484526837ca7af66d0958",
+  "pavingSha256": "9f7b65a54e2c19b0dbcb9e83582dc44ed7b7cb7388dafb34d9b3a84126a704f1",
+  "nativeReportSha256": "b045c58adef3d8ee47a33c8d69073557c16b108e72ac9c422ee6024220be241f",
+  "nativePairSha256": "bb7f9a28472d490e4f0f950e1dd407d527e67e22b099086d33c6a547ee4d2f95",
+  "reportSha256": "03e82a8fec952023f9cf1162ef6771c35d2b329d2cd6aaa359f185fbf9089b52",
+  "manifestSha256": "ac64b99d7ef898600ef78b0a001a00258cb1f463251f8e9032c254bdde8a6214",
+  "ledgerSha256": "f4526f497d7187481a48d34ab544e92549eaef95b41833b5a0fd748c3c9e906b",
+  "workdaySha256": "0dcb5f9da27203bccaa20373b263046e8b224dc3f01ba416323d7b49b4119926",
+  "coldAuditSha256": "86e77c9123632607925af4d18c8d2ad835500cf0248047decae79fb32b2b43e9",
+  "runnerSha256": "ec8cbca60b4eba25850ca0cf277d8b2e24cd23f1eb196aaff0a8649b737bb328",
+  "verificationSha256": "65f17309a58be23670ef7bc68b0ec55553415c8110668b57fc76f606e6a4feeb",
+  "screenshots": {
+    "front": "97750c3bd44c44a86adf3a330dc2db74386038633669cd0a9fee89d447de5181",
+    "worker": "8630cbab186c0bc5636e7f78631e0ffb6557467fd592dba26c118b86dfc91b31",
+    "cold-worker": "cb6d340bee2a7462fc0f32b66314d77683a24543d00a1bf4ba35a5d1c3f660b4",
+    "buy": "16197060f33db5af97d5cd3736f47f561dc8620d90828261b9c6bf5558c57f6f",
+    "sell": "58e47dbd15b97cc1fb638cf2b5c41321eb9b05ba2c8524ed28ec3b814e80445a",
+    "save": "e5b1c8af130d38b222bf9ff53e621d1520a601ece3f23a244531384be960a7fc"
+  }
+}

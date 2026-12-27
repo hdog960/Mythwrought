@@ -1,9 +1,17 @@
+import { armorers } from './original-armorers.mjs';
 import { workshopForProducer } from './original-material-workshops.mjs';
 import { isAlternateMasonId, masonCanonicalId } from './stonemason-identities.mjs';
 
 /** Construct the original default-facing footprint from a Builder module plan. */
 export function originalModulePlacement(blueprint, sourceVersion, surfaceKind) {
   let canonicalId = workshopForProducer(blueprint.id, sourceVersion)?.canonicalId ?? blueprint.id;
+  const armorer = armorers.find(r => r.canonicalId === blueprint.id || r.producerId === blueprint.id);
+  if (armorer) {
+    if (blueprint.id !== (armorer.producerId ?? armorer.canonicalId) || sourceVersion !== armorer.sourceVersion ||
+        canonicalId !== armorer.canonicalId || blueprint.type !== 'armorer' || blueprint.size !== armorer.size ||
+        blueprint.biome !== armorer.biome || blueprint.variant !== Number(canonicalId.split(':').at(-1)))
+      throw Error('Original armorer requires its pinned producer and source version');
+  }
   if (isAlternateMasonId(blueprint.id)) {
     canonicalId = masonCanonicalId(blueprint, sourceVersion);
     if (!canonicalId) throw Error('Original module requires its pinned producer and source version');

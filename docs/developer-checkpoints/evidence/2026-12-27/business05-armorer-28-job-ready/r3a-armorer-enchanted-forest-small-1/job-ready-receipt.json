@@ -1,0 +1,225 @@
+{
+  "schema": "mythwrought.business-pool05-armorer-paired.v1",
+  "head": "3887aaebc78c045f804f93c5cc2856c68a5442bf",
+  "reservation": {
+    "revision": 1135,
+    "reserveSha256": "6b80b8117cc2c9830283426706671b8801da0215ee629a2fcad56f1a09d25779",
+    "contractArchiveSha256": "bb4d4adbfc0e5bdb8f7114d970db4004d60f4c7e1bcb52f5db21418116b79c43",
+    "preflightNativeCheckSha256": "9a1c05775866b413999c5e558e54a696f26570b6f8b0b9c149ce8dc07e2d8a9b",
+    "priorSite": "civ:surface-v1:2131249359:3:-1",
+    "priorJobReceiptSha256": "c7f20897ccd1c858910d4b32e8531f44db593ea6f944c9be6d47a732dd1aad16"
+  },
+  "id": "r3a:armorer:enchanted-forest:small:1",
+  "version": "a5607f1d8c0243cbd081fc818c90bb961632152d8cd06a8b8530f85fb93e6365",
+  "producerId": "r3a:armorer:enchanted-forest:small:1",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "sourcePath": "src/building-pool/roadmap-3a/m1-coverage-workshops.mjs",
+  "sourceBlob": "d9213bf8ade9c135d8fe74f98d2f029cddf96713",
+  "placementContractSha256": "312efafa58365548a599c03575ddf18869d3f8e9f392063b8fae3e6f5ab595b7",
+  "role": "armorer",
+  "workerId": "civ:surface-v1:2131249359:0:-10:r3a-armorer-enchanted-forest-small-1:armorer",
+  "building": "Armorer",
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "verifiedFunctional": true,
+  "installedFunctional": true,
+  "admitted": false,
+  "cataloged": false,
+  "scope": {
+    "site": "civ:surface-v1:2131249359:0:-10",
+    "seed": 2131249359,
+    "generator": "mythwrought-world-ascension-v120",
+    "name": "Elderreach",
+    "classification": "town",
+    "biome": "enchanted-forest",
+    "origin": [
+      359,
+      8,
+      -7415
+    ],
+    "turns": 0
+  },
+  "fixtures": [
+    {
+      "at": [
+        6,
+        0,
+        6
+      ],
+      "asset": "pack1:002",
+      "numericId": 10,
+      "orientation": 0,
+      "variant": "lower"
+    },
+    {
+      "at": [
+        6,
+        1,
+        6
+      ],
+      "asset": "pack1:007",
+      "numericId": 15,
+      "orientation": 0,
+      "variant": "paired-stone-slab"
+    },
+    {
+      "at": [
+        13,
+        0,
+        20
+      ],
+      "asset": "pack1:002",
+      "numericId": 10,
+      "orientation": 0,
+      "variant": "lower"
+    },
+    {
+      "at": [
+        13,
+        1,
+        20
+      ],
+      "asset": "pack1:007",
+      "numericId": 15,
+      "orientation": 0,
+      "variant": "paired-stone-slab"
+    },
+    {
+      "at": [
+        6,
+        2,
+        6
+      ],
+      "asset": "pack5:088",
+      "variant": "blackiron-horn",
+      "orientation": 0
+    },
+    {
+      "at": [
+        13,
+        2,
+        20
+      ],
+      "asset": "pack1:007",
+      "numericId": 15,
+      "orientation": 0,
+      "variant": "lower"
+    }
+  ],
+  "station": [
+    366.5,
+    9.5,
+    -7408.5
+  ],
+  "publicCell": [
+    367,
+    9.5,
+    -7409
+  ],
+  "pairedSupports": [
+    {
+      "name": "primary armorer preparation bench",
+      "asset": "pack5:088",
+      "anchor": [
+        6,
+        2,
+        6
+      ],
+      "at": [
+        6,
+        1,
+        6
+      ],
+      "supportAt": [
+        6,
+        0,
+        6
+      ],
+      "variant": "paired-stone-slab"
+    },
+    {
+      "name": "vine-bound-armor-shed stock marker",
+      "asset": "pack1:007",
+      "anchor": [
+        13,
+        2,
+        20
+      ],
+      "at": [
+        13,
+        1,
+        20
+      ],
+      "supportAt": [
+        13,
+        0,
+        20
+      ],
+      "variant": "paired-stone-slab"
+    }
+  ],
+  "sourceCells": 2472,
+  "routeCells": 20,
+  "observedDuties": [
+    "carry-material-to-anvil",
+    "prepare-abrasive-for-plate-shaping",
+    "return-to-harness-stock",
+    "collect-harness-stock"
+  ],
+  "recipe": "artifice:recipe:stone-grit",
+  "inputs": [
+    {
+      "itemId": "artifice:material:flint-shard",
+      "quantity": 1
+    }
+  ],
+  "output": {
+    "itemId": "artifice:material:stone-grit",
+    "quantity": 3
+  },
+  "foundingLots": 4,
+  "capacity": 12,
+  "initialStock": 0,
+  "paid": [
+    {
+      "side": "buy",
+      "quantity": 1,
+      "totalUnits": 120
+    },
+    {
+      "side": "sell",
+      "quantity": 1,
+      "totalUnits": 80
+    }
+  ],
+  "account": {
+    "wallet": 960,
+    "funds": 1040,
+    "stock": 3,
+    "revision": 3,
+    "lastSupplyCycle": 1
+  },
+  "settingsSave": "World edits verified and saved",
+  "originStopped": "ECONNREFUSED",
+  "coldRestored": true,
+  "placementSha256": "92c5120a5d9f26c87bb71ebaada93c36e0bc7a7a26b9db1240d607b84b667385",
+  "pavingSha256": "68f071114d48c77efd398ea4e128b0dfc309f452655185e4f2be020d5ecf3bb5",
+  "nativeReportSha256": "24ee4bdb38c16dc2eac97b841bc2a709732a94a30b6fa5c00f13812605437f14",
+  "nativePairSha256": "d78ba2c8692420097751cef6d46b1662dfecba052a83c5fddab89a613d605c8d",
+  "reportSha256": "0106f5fac459c34fffeccf888db812e372065e28d7263c58c4db1e0e365836bf",
+  "manifestSha256": "ac64b99d7ef898600ef78b0a001a00258cb1f463251f8e9032c254bdde8a6214",
+  "ledgerSha256": "edd4a67c209edd99433154cd3240dec98966a86078de96b4e95c60cf61e49a3c",
+  "workdaySha256": "dcc14e2b0f416818b1aabf791b7b74ee220ab270b0861bc5f6c7c2c3937fd35a",
+  "coldAuditSha256": "a126e7736818ac2b7c696aec43e1fd927956b175fbc27cd91a6bda77128044d5",
+  "runnerSha256": "6d00e88219659bfa47bd69a6d631ae3f3479f7b8f5c5de784d6453f8594a5074",
+  "verificationSha256": "36172aa8b357aede27620143fbf01e5565bf2e28ec7fe33276745625d96f76b4",
+  "screenshots": {
+    "front": "cf3215d4f45d846af06c84a3d3714ff7ee2d6590e698f1008ca76846119bde2d",
+    "worker": "9fdeec27ab3126801f17cd94b05130c141b0d4f86333e0ce8b88190b03d0523c",
+    "cold-worker": "ea4c7b39f7c926af2a9d4e3a23596f94d09c65f38eff9f18efd34bdcfe725aa4",
+    "buy": "d32bc15faea8403341a59b24918a03cc9e3e7718f41a50a2aee1197245155737",
+    "sell": "81549f7fe8b85d51e94652a95424414baec9032b24ec5b8b1475c328938cd30f",
+    "save": "718f0d6236ab40a6630ff4c9f4076957273efd5f4e7a0ecca03a7c6af3c9a839"
+  }
+}

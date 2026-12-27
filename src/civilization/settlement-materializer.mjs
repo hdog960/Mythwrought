@@ -8,6 +8,7 @@ import { isAlternateMasonId } from './stonemason-identities.mjs';
 import { bindMasonBearings } from './original-stonemasons.mjs';
 import {villageLumberyards} from './original-village-lumberyards.mjs';
 import { villagePublicanForPlot } from './original-village-publicans.mjs';
+import { armorers, bindArmorerBearings } from './original-armorers.mjs';
 import {materialWorkshops, matchesModuleProducer} from './original-material-workshops.mjs';
 import {smallForgeCandidates} from './original-blacksmith-workplace.mjs';
 import {mountainMerchantContactInScope} from './mountain-merchant-tree-projection.mjs';
@@ -212,6 +213,8 @@ export function originalModuleStaticPlacements(blueprint, sourceVersion) {
     const orientation = authored?.orientation, variant = authored?.variant ?? (anvil ? 'blackiron-horn' : undefined);
     return { at: cell, asset, orientation, variant };
   }));
+  if (blueprint.type === 'armorer' && blueprint.variant === 1)
+    return bindArmorerBearings(blueprint, sourceVersion, staticPlacements);
   if (isAlternateMasonId(blueprint.id)) return bindMasonBearings(blueprint, sourceVersion, staticPlacements);
   return originalBlacksmithHearthPlacements(blueprint, sourceVersion, staticPlacements);
 }
@@ -594,7 +597,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
       const plot = originalModulePlot(blueprint, plan);
       if (ordinaryInstitutionHill && ((blueprint.type === 'stonemason' && exactTownMasonHill(site, plan)) ||
         ['gatehouse','watchtower'].includes(blueprint.type)||blueprint.type==='blacksmith'&&registeredTownForgeHillPolicy(site,plan)||
-        site.classification==='village'&&smallBarracksSource(plan.canonicalId,plan.sourceVersion,site.biome)||[...villageLumberyards,...materialWorkshops,...smallForgeCandidates.filter(r=>r.classification==='village')].some(r=>r.classification===site.classification&&r.canonicalId===plan.canonicalId&&r.sourceVersion===plan.sourceVersion&&r.biome===site.biome))) institutionHillBlueprint=blueprint;
+        site.classification==='village'&&smallBarracksSource(plan.canonicalId,plan.sourceVersion,site.biome)||[...villageLumberyards,...materialWorkshops,...armorers,...smallForgeCandidates.filter(r=>r.classification==='village')].some(r=>r.classification===site.classification&&r.canonicalId===plan.canonicalId&&r.sourceVersion===plan.sourceVersion&&r.biome===site.biome))) institutionHillBlueprint=blueprint;
       positioned.push({ plan, approach: approaches[0], approachFill, ...plot });
     } else if (institution || Array.isArray(blueprint.placements) && Array.isArray(blueprint.walkable)) {
       const overlay = institution ? originalInstitutionPlacement(blueprint, plan.sourceVersion).overlay :

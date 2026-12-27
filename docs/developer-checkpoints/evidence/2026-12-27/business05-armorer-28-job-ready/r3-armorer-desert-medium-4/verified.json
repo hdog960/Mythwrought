@@ -1,0 +1,354 @@
+{
+  "verified": true,
+  "candidateOnly": true,
+  "admitted": false,
+  "head": "3887aaebc78c045f804f93c5cc2856c68a5442bf",
+  "reservation": {
+    "revision": 1135,
+    "reserveSha256": "6b80b8117cc2c9830283426706671b8801da0215ee629a2fcad56f1a09d25779",
+    "contractArchiveSha256": "5b71b3e6508af62fdfa394f046833a7c0ecca33e9328178b3730c77567dd0005",
+    "preflightNativeCheckSha256": "046b621984ee6677d74a195e2ba1f294bbd08c21cf987aaa765144ae5a8e0fd3",
+    "priorSite": "civ:surface-v1:180:3:3",
+    "priorJobReceiptSha256": "c9e29399a36046b36a5e49e7b58519971a9ef04a84f18d67d809a6d3e51dfbc1"
+  },
+  "checkedCells": {
+    "cells": 4449,
+    "paired": [],
+    "checkedStages": [
+      "placement",
+      "paving"
+    ]
+  },
+  "plot": {
+    "canonicalId": "r3:armorer:desert:medium:4",
+    "sourceVersion": "1f65a98b273a124c365b4cc554eefa02c0642dcd67463107531f355269ec0c3d",
+    "origin": [
+      -7318,
+      10,
+      -11924
+    ],
+    "turns": 0
+  },
+  "scope": {
+    "site": "civ:surface-v1:180:-10:-16",
+    "seed": 180,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "worker": "civ:surface-v1:180:-10:-16:r3-armorer-desert-medium-4:armorer",
+  "station": [
+    -7289.5,
+    12,
+    -11894.5
+  ],
+  "producerId": "r3a:armorer:desert:medium:4",
+  "bearings": [
+    {
+      "name": "mail and plate shaping anvil",
+      "assetRef": "pack5:088",
+      "at": [
+        29,
+        2,
+        29
+      ],
+      "supportAt": [
+        29,
+        1,
+        29
+      ]
+    },
+    {
+      "name": "armor material crate",
+      "assetRef": "pack4:057",
+      "at": [
+        5,
+        2,
+        24
+      ],
+      "supportAt": [
+        5,
+        1,
+        24
+      ]
+    }
+  ],
+  "corners": [
+    {
+      "from": "rear",
+      "to": "west-bay",
+      "at": [
+        16,
+        2,
+        6
+      ]
+    },
+    {
+      "from": "front",
+      "to": "east-bay",
+      "at": [
+        16,
+        2,
+        14
+      ]
+    }
+  ],
+  "observedDuties": [
+    "carry-material-to-anvil",
+    "prepare-cutting-flakes",
+    "return-to-harness-stock",
+    "collect-repair-materials"
+  ],
+  "publicCell": [
+    -7291,
+    12,
+    -11895
+  ],
+  "fixtures": [
+    {
+      "at": [
+        29,
+        2,
+        29
+      ],
+      "asset": "pack5:088",
+      "variant": "blackiron-horn",
+      "orientation": 0
+    },
+    {
+      "at": [
+        5,
+        2,
+        24
+      ],
+      "asset": "pack4:057",
+      "numericId": 170,
+      "orientation": 0,
+      "variant": null
+    }
+  ],
+  "route": [
+    [
+      -7311.5,
+      12,
+      -11899.5
+    ],
+    [
+      -7310.5,
+      12,
+      -11899.5
+    ],
+    [
+      -7310.5,
+      12,
+      -11898.5
+    ],
+    [
+      -7309.5,
+      12,
+      -11898.5
+    ],
+    [
+      -7308.5,
+      12,
+      -11898.5
+    ],
+    [
+      -7307.5,
+      12,
+      -11898.5
+    ],
+    [
+      -7306.5,
+      12,
+      -11898.5
+    ],
+    [
+      -7305.5,
+      12,
+      -11898.5
+    ],
+    [
+      -7304.5,
+      12,
+      -11898.5
+    ],
+    [
+      -7303.5,
+      12,
+      -11898.5
+    ],
+    [
+      -7302.5,
+      12,
+      -11898.5
+    ],
+    [
+      -7301.5,
+      12,
+      -11898.5
+    ],
+    [
+      -7300.5,
+      12,
+      -11898.5
+    ],
+    [
+      -7299.5,
+      12,
+      -11898.5
+    ],
+    [
+      -7298.5,
+      12,
+      -11898.5
+    ],
+    [
+      -7297.5,
+      12,
+      -11898.5
+    ],
+    [
+      -7296.5,
+      12,
+      -11898.5
+    ],
+    [
+      -7295.5,
+      12,
+      -11898.5
+    ],
+    [
+      -7294.5,
+      12,
+      -11898.5
+    ],
+    [
+      -7293.5,
+      12,
+      -11898.5
+    ],
+    [
+      -7292.5,
+      12,
+      -11898.5
+    ],
+    [
+      -7291.5,
+      12,
+      -11898.5
+    ],
+    [
+      -7290.5,
+      12,
+      -11898.5
+    ],
+    [
+      -7289.5,
+      12,
+      -11898.5
+    ],
+    [
+      -7289.5,
+      12,
+      -11897.5
+    ],
+    [
+      -7289.5,
+      12,
+      -11896.5
+    ],
+    [
+      -7289.5,
+      12,
+      -11895.5
+    ],
+    [
+      -7289.5,
+      12,
+      -11894.5
+    ]
+  ],
+  "job": "armorer",
+  "serviceStops": 3,
+  "recordedPoses": 3,
+  "recipe": "artifice:recipe:flint-flake",
+  "deliveries": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3:armorer:desert:medium:4",
+      "itemId": "artifice:material:flint-flake",
+      "cycle": 1,
+      "quantity": 2,
+      "recipeId": "artifice:recipe:flint-flake",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "paid": [
+    {
+      "kind": "adventure-trade",
+      "pendingRevision": "002b1fdf-db01-4e0b-93f0-ce05e104c3c3",
+      "quoteId": "002b1fdf-db01-4e0b-93f0-ce05e104c3c3",
+      "merchantId": "r3:armorer:desert:medium:4",
+      "itemId": "artifice:material:flint-flake",
+      "side": "buy",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 120
+    },
+    {
+      "kind": "adventure-trade",
+      "pendingRevision": "3df8d510-08c4-4da6-8986-c1a8acc70e61",
+      "quoteId": "3df8d510-08c4-4da6-8986-c1a8acc70e61",
+      "merchantId": "r3:armorer:desert:medium:4",
+      "itemId": "artifice:material:flint-flake",
+      "side": "sell",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 80
+    }
+  ],
+  "account": {
+    "wallet": 960,
+    "funds": 1040,
+    "stock": 2,
+    "revision": 3,
+    "lastSupplyCycle": 1
+  },
+  "savedCycles": 1,
+  "settingsSave": true,
+  "originStopped": true,
+  "coldRestored": true,
+  "frontageRegions": 6,
+  "placementSha256": "a3ea28776c94a4ac21b9025e805415b9f6bdfd06ee6484526837ca7af66d0958",
+  "pavingSha256": "9f7b65a54e2c19b0dbcb9e83582dc44ed7b7cb7388dafb34d9b3a84126a704f1",
+  "build": {
+    "runner": "ec8cbca60b4eba25850ca0cf277d8b2e24cd23f1eb196aaff0a8649b737bb328",
+    "manifest": "ac64b99d7ef898600ef78b0a001a00258cb1f463251f8e9032c254bdde8a6214",
+    "custody": "8bd10620329989962117dcb459a355b230b105ddbdbad72e6a08341c424321c8"
+  },
+  "policySha256": "caa9782d263ba49d4392f73025fda33e931b7d015111c946cf006f0eee3691df",
+  "verifierSha256": "0fe89844e77b995da186ac0f24952eba74b9d2ce03c531cd9026218347a36478",
+  "hashes": {
+    "report.json": "03e82a8fec952023f9cf1162ef6771c35d2b329d2cd6aaa359f185fbf9089b52",
+    "actual-installed-runner.mjs": "ec8cbca60b4eba25850ca0cf277d8b2e24cd23f1eb196aaff0a8649b737bb328",
+    "private-manifest.json": "ac64b99d7ef898600ef78b0a001a00258cb1f463251f8e9032c254bdde8a6214",
+    "native-pair.json": "bb7f9a28472d490e4f0f950e1dd407d527e67e22b099086d33c6a547ee4d2f95",
+    "original-source.json": "1f65a98b273a124c365b4cc554eefa02c0642dcd67463107531f355269ec0c3d",
+    "witness.json": "b0f8eb03484388d7c77a0b630538f21c7770c87a2a18d030543cac1be37e686d",
+    "native-report.json": "b045c58adef3d8ee47a33c8d69073557c16b108e72ac9c422ee6024220be241f",
+    "ledger.json": "f4526f497d7187481a48d34ab544e92549eaef95b41833b5a0fd748c3c9e906b",
+    "ledger-before.json": "4f647eafe9ffafdba0f9445b0cd8085e37292edeb4c675f50dcde3098c2ad32f",
+    "workday.json": "0dcb5f9da27203bccaa20373b263046e8b224dc3f01ba416323d7b49b4119926",
+    "cold-audit.json": "86e77c9123632607925af4d18c8d2ad835500cf0248047decae79fb32b2b43e9",
+    "front.png": "97750c3bd44c44a86adf3a330dc2db74386038633669cd0a9fee89d447de5181",
+    "worker.png": "8630cbab186c0bc5636e7f78631e0ffb6557467fd592dba26c118b86dfc91b31",
+    "cold-worker.png": "cb6d340bee2a7462fc0f32b66314d77683a24543d00a1bf4ba35a5d1c3f660b4",
+    "buy.png": "16197060f33db5af97d5cd3736f47f561dc8620d90828261b9c6bf5558c57f6f",
+    "sell.png": "58e47dbd15b97cc1fb638cf2b5c41321eb9b05ba2c8524ed28ec3b814e80445a",
+    "save.png": "e5b1c8af130d38b222bf9ff53e621d1520a601ece3f23a244531384be960a7fc"
+  }
+}
