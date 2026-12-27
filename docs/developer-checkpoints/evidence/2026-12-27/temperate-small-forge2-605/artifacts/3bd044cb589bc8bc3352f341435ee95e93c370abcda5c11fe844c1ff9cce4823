@@ -1,0 +1,5986 @@
+{
+  "schema": "mythwrought.small-forge-job.v1",
+  "scope": {
+    "site": "civ:surface-v1:180:4:-2",
+    "seed": 180,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3a:blacksmith:temperate:small:2",
+    "sourceVersion": "d7cf3cacc4ba4e7e9f2249b985d560ee140226c25586326eef41acc5a6012fff",
+    "origin": [
+      3391,
+      8,
+      -1094
+    ],
+    "turns": 0
+  },
+  "expected": [
+    "b4537ad3893203f0f30260e2813881a7ec33410adb30b0bbe50ceb5b6c3e62fc",
+    "4c7cdb87a5c93279d4f6c3db811dae5cfa637c897d6595ab99a0d910a34974b7"
+  ],
+  "pairSha256": "1db4d6500d9c6da15705751896f9994a2ee03909db220db32924b538cf9cbb26",
+  "nativeSha256": "ad486f3f40b07e1cf1046cd878a0df2c1ea784c319b28fe889ec725b5ee2d7b5",
+  "manifestSha256": "391a13bc6a92ff9e8c203f2926eda350993b8c1785f0d390905e21650ebd6ff3",
+  "candidateOnly": true,
+  "admitted": false,
+  "installed": true,
+  "errors": [],
+  "steps": [
+    {
+      "message": "exact sealed forge, paved street and saved owners opened by the installed game; nothing forged or sold yet",
+      "seconds": 35.184
+    },
+    {
+      "message": "the whole forge drew from a standing place outside",
+      "seconds": 38.646
+    },
+    {
+      "message": "the customer walked from the paved road through the door to the anvil",
+      "seconds": 43.936
+    },
+    {
+      "message": "the smith finished a real shift, forged two flakes from one shard, and traded: buy 120, sell 80",
+      "seconds": 73.438
+    },
+    {
+      "message": "the next finished shift forged two more: 4 on the shelf after 2 deliveries",
+      "seconds": 95.291
+    },
+    {
+      "message": "the normal Settings Save kept the paid and forged records",
+      "seconds": 95.97
+    },
+    {
+      "message": "a separate offline start recovered the same smith, workday, ledger, forge and road",
+      "seconds": 109.387
+    }
+  ],
+  "trades": [
+    {
+      "side": "buy",
+      "units": 120,
+      "quote": "Commerce\nClose\nBuy Flint Flake\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "ad158b6f-3b61-4cac-b812-83c242ac90b7",
+        "quoteId": "ad158b6f-3b61-4cac-b812-83c242ac90b7",
+        "merchantId": "r3a:blacksmith:temperate:small:2",
+        "itemId": "artifice:material:flint-flake",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "worker": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "work-at-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3403.383912314205,
+            9.5,
+            -1079.5000984824344
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "side": "sell",
+      "units": 80,
+      "quote": "Commerce\nClose\nBuy Flint Flake\nReview offer\nSell Flint Flake\nReview offer\n\n80 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "ef090ea7-d313-449d-9afc-164909cef4af",
+        "quoteId": "ef090ea7-d313-449d-9afc-164909cef4af",
+        "merchantId": "r3a:blacksmith:temperate:small:2",
+        "itemId": "artifice:material:flint-flake",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      },
+      "worker": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "work-at-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3403.383912314205,
+            9.5,
+            -1079.5000984824344
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    }
+  ],
+  "currentPhase": "cold",
+  "prestigeQualification": [
+    {
+      "phase": "warm",
+      "status": {
+        "active": true,
+        "naturalBirthAllowed": false,
+        "site": "civ:surface-v1:180:4:-2",
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v120",
+        "placementSha256": "b4537ad3893203f0f30260e2813881a7ec33410adb30b0bbe50ceb5b6c3e62fc",
+        "pavedStageSha256": "4c7cdb87a5c93279d4f6c3db811dae5cfa637c897d6595ab99a0d910a34974b7"
+      }
+    },
+    {
+      "phase": "cold",
+      "status": {
+        "active": true,
+        "naturalBirthAllowed": false,
+        "site": "civ:surface-v1:180:4:-2",
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v120",
+        "placementSha256": "b4537ad3893203f0f30260e2813881a7ec33410adb30b0bbe50ceb5b6c3e62fc",
+        "pavedStageSha256": "4c7cdb87a5c93279d4f6c3db811dae5cfa637c897d6595ab99a0d910a34974b7"
+      }
+    }
+  ],
+  "frontage": {
+    "view": {
+      "label": "complementary@3390,7,-1102",
+      "seat": [
+        3390,
+        7,
+        -1102
+      ],
+      "target": [
+        3401.5,
+        18.5,
+        -1083
+      ],
+      "countable": [
+        "211,-68",
+        "211,-69",
+        "212,-68",
+        "212,-69",
+        "213,-68",
+        "213,-69",
+        "sky:212,-68,0",
+        "sky:212,-69,0",
+        "sky:213,-68,0",
+        "sky:213,-69,0"
+      ],
+      "visible": [
+        "211,-68",
+        "211,-69",
+        "212,-68",
+        "212,-69",
+        "213,-68",
+        "213,-69",
+        "sky:212,-68,0",
+        "sky:212,-69,0",
+        "sky:213,-68,0",
+        "sky:213,-69,0"
+      ],
+      "ineligible": [],
+      "sight": {
+        "hits": 41,
+        "blocked": 0,
+        "misses": 0,
+        "bins": 41,
+        "ratio": 1,
+        "occupancy": 0.4871686366166964,
+        "bounds": [
+          -0.7509396276682035,
+          0.641534818622622,
+          -0.6492636786718292,
+          0.7501692169604939
+        ],
+        "behind": 0
+      },
+      "gap": 6,
+      "angle": 16
+    },
+    "target": [
+      3401.5,
+      18.5,
+      -1083
+    ],
+    "required": [
+      "211,-68",
+      "211,-69",
+      "212,-68",
+      "212,-69",
+      "213,-68",
+      "213,-69",
+      "sky:212,-68,0",
+      "sky:212,-69,0",
+      "sky:213,-68,0",
+      "sky:213,-69,0"
+    ],
+    "witness": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "211,-68",
+        "211,-69",
+        "212,-68",
+        "212,-69",
+        "213,-68",
+        "213,-69",
+        "sky:212,-68,0",
+        "sky:212,-69,0",
+        "sky:213,-68,0",
+        "sky:213,-69,0"
+      ],
+      "offscreen": [],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0,
+        "pitch": 0.0003832511308474728
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 103,
+      "n": 4
+    },
+    "views": [
+      {
+        "view": {
+          "label": "complementary@3390,7,-1102",
+          "seat": [
+            3390,
+            7,
+            -1102
+          ],
+          "target": [
+            3401.5,
+            18.5,
+            -1083
+          ],
+          "countable": [
+            "211,-68",
+            "211,-69",
+            "212,-68",
+            "212,-69",
+            "213,-68",
+            "213,-69",
+            "sky:212,-68,0",
+            "sky:212,-69,0",
+            "sky:213,-68,0",
+            "sky:213,-69,0"
+          ],
+          "visible": [
+            "211,-68",
+            "211,-69",
+            "212,-68",
+            "212,-69",
+            "213,-68",
+            "213,-69",
+            "sky:212,-68,0",
+            "sky:212,-69,0",
+            "sky:213,-68,0",
+            "sky:213,-69,0"
+          ],
+          "ineligible": [],
+          "sight": {
+            "hits": 41,
+            "blocked": 0,
+            "misses": 0,
+            "bins": 41,
+            "ratio": 1,
+            "occupancy": 0.4871686366166964,
+            "bounds": [
+              -0.7509396276682035,
+              0.641534818622622,
+              -0.6492636786718292,
+              0.7501692169604939
+            ],
+            "behind": 0
+          },
+          "gap": 6,
+          "angle": 16
+        },
+        "frame": {
+          "frame": 103,
+          "camera": {
+            "eye": [
+              3390.5,
+              8.549990085658854,
+              -1101.5
+            ],
+            "forward": [
+              0.4639848692292382,
+              0.4192736000126024,
+              0.7803381891582643
+            ],
+            "right": [
+              -0.8595358880206613,
+              0,
+              0.51107539287715
+            ],
+            "up": [
+              -0.2142804198494578,
+              0.9078599277049694,
+              -0.36038070611045175
+            ],
+            "aspect": 1.298474945533769,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": 3390.5,
+            "z": -1101.5,
+            "feet": 6.999990085658854,
+            "onGround": true,
+            "creative": false
+          },
+          "yaw": 0.5364354576047312,
+          "pitch": 0.43264504868289744,
+          "wanted": [
+            "211,-69",
+            "211,-70",
+            "210,-69",
+            "212,-69",
+            "211,-68",
+            "210,-70",
+            "212,-70",
+            "210,-68",
+            "212,-68",
+            "sky:212,-69,0",
+            "sky:212,-68,0",
+            "sky:213,-69,0",
+            "sky:213,-68,0",
+            "211,-71",
+            "209,-69",
+            "213,-69",
+            "211,-67",
+            "210,-71",
+            "212,-71",
+            "209,-70",
+            "213,-70",
+            "209,-68",
+            "213,-68",
+            "210,-67",
+            "212,-67"
+          ],
+          "resident": [
+            "211,-69",
+            "211,-70",
+            "210,-69",
+            "212,-69",
+            "211,-68",
+            "210,-70",
+            "212,-70",
+            "210,-68",
+            "212,-68",
+            "211,-71",
+            "209,-69",
+            "213,-69",
+            "211,-67",
+            "210,-71",
+            "212,-71",
+            "209,-70",
+            "213,-70",
+            "209,-68",
+            "213,-68",
+            "210,-67",
+            "212,-67",
+            "sky:212,-69,0",
+            "sky:212,-68,0",
+            "sky:213,-69,0",
+            "sky:213,-68,0"
+          ],
+          "pending": [],
+          "drawn": [
+            "211,-69",
+            "211,-70",
+            "212,-69",
+            "211,-68",
+            "212,-70",
+            "210,-68",
+            "212,-68",
+            "213,-69",
+            "211,-67",
+            "213,-70",
+            "213,-68",
+            "210,-67",
+            "212,-67",
+            "sky:212,-69,0",
+            "sky:212,-68,0",
+            "sky:213,-69,0",
+            "sky:213,-68,0"
+          ],
+          "pack5Drawn": [
+            "3403,10,-1079/pack5:088/0/blackiron-horn"
+          ],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "witness": {
+          "ready": true,
+          "reason": "capture-for-review",
+          "expected": [
+            "211,-68",
+            "211,-69",
+            "212,-68",
+            "212,-69",
+            "213,-68",
+            "213,-69",
+            "sky:212,-68,0",
+            "sky:212,-69,0",
+            "sky:213,-68,0",
+            "sky:213,-69,0"
+          ],
+          "offscreen": [],
+          "ineligible": [],
+          "missing": [],
+          "pending": [],
+          "notDrawn": [],
+          "aimError": {
+            "yaw": 0,
+            "pitch": 0.0003832511308474728
+          },
+          "legal": true,
+          "aimed": true,
+          "fresh": true,
+          "healthy": true,
+          "frame": 103,
+          "n": 4
+        },
+        "sha256": "8d8116519bc9474453390ab35992d997da0cb88dbc863fcd3a93a055298b8163",
+        "file": "front-0-0.png",
+        "balancedScene": {
+          "file": "balanced-main-0-0.png",
+          "sha256": "903adf935db52d89e836bbdd417017ea8acbb0d2cf75e357c8b3c45ee05f0500",
+          "reviewPending": true
+        }
+      }
+    ],
+    "attempts": [
+      {
+        "cohort": 0,
+        "frames": [
+          {
+            "view": {
+              "label": "complementary@3390,7,-1102",
+              "seat": [
+                3390,
+                7,
+                -1102
+              ],
+              "target": [
+                3401.5,
+                18.5,
+                -1083
+              ],
+              "countable": [
+                "211,-68",
+                "211,-69",
+                "212,-68",
+                "212,-69",
+                "213,-68",
+                "213,-69",
+                "sky:212,-68,0",
+                "sky:212,-69,0",
+                "sky:213,-68,0",
+                "sky:213,-69,0"
+              ],
+              "visible": [
+                "211,-68",
+                "211,-69",
+                "212,-68",
+                "212,-69",
+                "213,-68",
+                "213,-69",
+                "sky:212,-68,0",
+                "sky:212,-69,0",
+                "sky:213,-68,0",
+                "sky:213,-69,0"
+              ],
+              "ineligible": [],
+              "sight": {
+                "hits": 41,
+                "blocked": 0,
+                "misses": 0,
+                "bins": 41,
+                "ratio": 1,
+                "occupancy": 0.4871686366166964,
+                "bounds": [
+                  -0.7509396276682035,
+                  0.641534818622622,
+                  -0.6492636786718292,
+                  0.7501692169604939
+                ],
+                "behind": 0
+              },
+              "gap": 6,
+              "angle": 16
+            },
+            "frame": {
+              "frame": 103,
+              "camera": {
+                "eye": [
+                  3390.5,
+                  8.549990085658854,
+                  -1101.5
+                ],
+                "forward": [
+                  0.4639848692292382,
+                  0.4192736000126024,
+                  0.7803381891582643
+                ],
+                "right": [
+                  -0.8595358880206613,
+                  0,
+                  0.51107539287715
+                ],
+                "up": [
+                  -0.2142804198494578,
+                  0.9078599277049694,
+                  -0.36038070611045175
+                ],
+                "aspect": 1.298474945533769,
+                "tan": 0.7265425280053609
+              },
+              "pose": {
+                "x": 3390.5,
+                "z": -1101.5,
+                "feet": 6.999990085658854,
+                "onGround": true,
+                "creative": false
+              },
+              "yaw": 0.5364354576047312,
+              "pitch": 0.43264504868289744,
+              "wanted": [
+                "211,-69",
+                "211,-70",
+                "210,-69",
+                "212,-69",
+                "211,-68",
+                "210,-70",
+                "212,-70",
+                "210,-68",
+                "212,-68",
+                "sky:212,-69,0",
+                "sky:212,-68,0",
+                "sky:213,-69,0",
+                "sky:213,-68,0",
+                "211,-71",
+                "209,-69",
+                "213,-69",
+                "211,-67",
+                "210,-71",
+                "212,-71",
+                "209,-70",
+                "213,-70",
+                "209,-68",
+                "213,-68",
+                "210,-67",
+                "212,-67"
+              ],
+              "resident": [
+                "211,-69",
+                "211,-70",
+                "210,-69",
+                "212,-69",
+                "211,-68",
+                "210,-70",
+                "212,-70",
+                "210,-68",
+                "212,-68",
+                "211,-71",
+                "209,-69",
+                "213,-69",
+                "211,-67",
+                "210,-71",
+                "212,-71",
+                "209,-70",
+                "213,-70",
+                "209,-68",
+                "213,-68",
+                "210,-67",
+                "212,-67",
+                "sky:212,-69,0",
+                "sky:212,-68,0",
+                "sky:213,-69,0",
+                "sky:213,-68,0"
+              ],
+              "pending": [],
+              "drawn": [
+                "211,-69",
+                "211,-70",
+                "212,-69",
+                "211,-68",
+                "212,-70",
+                "210,-68",
+                "212,-68",
+                "213,-69",
+                "211,-67",
+                "213,-70",
+                "213,-68",
+                "210,-67",
+                "212,-67",
+                "sky:212,-69,0",
+                "sky:212,-68,0",
+                "sky:213,-69,0",
+                "sky:213,-68,0"
+              ],
+              "pack5Drawn": [
+                "3403,10,-1079/pack5:088/0/blackiron-horn"
+              ],
+              "graphics": {
+                "lost": false,
+                "shaderReady": true,
+                "faults": []
+              }
+            },
+            "witness": {
+              "ready": true,
+              "reason": "capture-for-review",
+              "expected": [
+                "211,-68",
+                "211,-69",
+                "212,-68",
+                "212,-69",
+                "213,-68",
+                "213,-69",
+                "sky:212,-68,0",
+                "sky:212,-69,0",
+                "sky:213,-68,0",
+                "sky:213,-69,0"
+              ],
+              "offscreen": [],
+              "ineligible": [],
+              "missing": [],
+              "pending": [],
+              "notDrawn": [],
+              "aimError": {
+                "yaw": 0,
+                "pitch": 0.0003832511308474728
+              },
+              "legal": true,
+              "aimed": true,
+              "fresh": true,
+              "healthy": true,
+              "frame": 103,
+              "n": 4
+            },
+            "sha256": "8d8116519bc9474453390ab35992d997da0cb88dbc863fcd3a93a055298b8163",
+            "file": "front-0-0.png",
+            "balancedScene": {
+              "file": "balanced-main-0-0.png",
+              "sha256": "903adf935db52d89e836bbdd417017ea8acbb0d2cf75e357c8b3c45ee05f0500",
+              "reviewPending": true
+            }
+          }
+        ],
+        "rejected": false,
+        "uncovered": []
+      }
+    ],
+    "uncovered": [],
+    "sha256": "8d8116519bc9474453390ab35992d997da0cb88dbc863fcd3a93a055298b8163"
+  },
+  "balancedExterior": {
+    "candidateOnly": true,
+    "reviewPending": true,
+    "strictOwnerProofRequiredSeparately": true,
+    "captures": [
+      {
+        "view": {
+          "label": "complementary@3390,7,-1102",
+          "seat": [
+            3390,
+            7,
+            -1102
+          ],
+          "target": [
+            3401.5,
+            18.5,
+            -1083
+          ],
+          "countable": [
+            "211,-68",
+            "211,-69",
+            "212,-68",
+            "212,-69",
+            "213,-68",
+            "213,-69",
+            "sky:212,-68,0",
+            "sky:212,-69,0",
+            "sky:213,-68,0",
+            "sky:213,-69,0"
+          ],
+          "visible": [
+            "211,-68",
+            "211,-69",
+            "212,-68",
+            "212,-69",
+            "213,-68",
+            "213,-69",
+            "sky:212,-68,0",
+            "sky:212,-69,0",
+            "sky:213,-68,0",
+            "sky:213,-69,0"
+          ],
+          "ineligible": [],
+          "sight": {
+            "hits": 41,
+            "blocked": 0,
+            "misses": 0,
+            "bins": 41,
+            "ratio": 1,
+            "occupancy": 0.4871686366166964,
+            "bounds": [
+              -0.7509396276682035,
+              0.641534818622622,
+              -0.6492636786718292,
+              0.7501692169604939
+            ],
+            "behind": 0
+          },
+          "gap": 6,
+          "angle": 16
+        },
+        "frame": {
+          "frame": 103,
+          "camera": {
+            "eye": [
+              3390.5,
+              8.549990085658854,
+              -1101.5
+            ],
+            "forward": [
+              0.4639848692292382,
+              0.4192736000126024,
+              0.7803381891582643
+            ],
+            "right": [
+              -0.8595358880206613,
+              0,
+              0.51107539287715
+            ],
+            "up": [
+              -0.2142804198494578,
+              0.9078599277049694,
+              -0.36038070611045175
+            ],
+            "aspect": 1.298474945533769,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": 3390.5,
+            "z": -1101.5,
+            "feet": 6.999990085658854,
+            "onGround": true,
+            "creative": false
+          },
+          "yaw": 0.5364354576047312,
+          "pitch": 0.43264504868289744,
+          "wanted": [
+            "211,-69",
+            "211,-70",
+            "210,-69",
+            "212,-69",
+            "211,-68",
+            "210,-70",
+            "212,-70",
+            "210,-68",
+            "212,-68",
+            "sky:212,-69,0",
+            "sky:212,-68,0",
+            "sky:213,-69,0",
+            "sky:213,-68,0",
+            "211,-71",
+            "209,-69",
+            "213,-69",
+            "211,-67",
+            "210,-71",
+            "212,-71",
+            "209,-70",
+            "213,-70",
+            "209,-68",
+            "213,-68",
+            "210,-67",
+            "212,-67"
+          ],
+          "resident": [
+            "211,-69",
+            "211,-70",
+            "210,-69",
+            "212,-69",
+            "211,-68",
+            "210,-70",
+            "212,-70",
+            "210,-68",
+            "212,-68",
+            "211,-71",
+            "209,-69",
+            "213,-69",
+            "211,-67",
+            "210,-71",
+            "212,-71",
+            "209,-70",
+            "213,-70",
+            "209,-68",
+            "213,-68",
+            "210,-67",
+            "212,-67",
+            "sky:212,-69,0",
+            "sky:212,-68,0",
+            "sky:213,-69,0",
+            "sky:213,-68,0"
+          ],
+          "pending": [],
+          "drawn": [
+            "211,-69",
+            "211,-70",
+            "212,-69",
+            "211,-68",
+            "212,-70",
+            "210,-68",
+            "212,-68",
+            "213,-69",
+            "211,-67",
+            "213,-70",
+            "213,-68",
+            "210,-67",
+            "212,-67",
+            "sky:212,-69,0",
+            "sky:212,-68,0",
+            "sky:213,-69,0",
+            "sky:213,-68,0"
+          ],
+          "pack5Drawn": [
+            "3403,10,-1079/pack5:088/0/blackiron-horn"
+          ],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "witness": {
+          "ready": true,
+          "reason": "capture-for-review",
+          "expected": [
+            "211,-68",
+            "211,-69",
+            "212,-68",
+            "212,-69",
+            "213,-68",
+            "213,-69",
+            "sky:212,-68,0",
+            "sky:212,-69,0",
+            "sky:213,-68,0",
+            "sky:213,-69,0"
+          ],
+          "offscreen": [],
+          "ineligible": [],
+          "missing": [],
+          "pending": [],
+          "notDrawn": [],
+          "aimError": {
+            "yaw": 0,
+            "pitch": 0.0003832511308474728
+          },
+          "legal": true,
+          "aimed": true,
+          "fresh": true,
+          "healthy": true,
+          "frame": 103,
+          "n": 4
+        },
+        "file": "balanced-main-0-0.png",
+        "sha256": "903adf935db52d89e836bbdd417017ea8acbb0d2cf75e357c8b3c45ee05f0500",
+        "ready": true
+      }
+    ]
+  },
+  "walkedIn": 15,
+  "neutralPlan": {
+    "p": [
+      3402.5,
+      9.5,
+      -1077.5
+    ],
+    "path": [
+      [
+        3402.5,
+        9.5,
+        -1078.5
+      ],
+      [
+        3402.5,
+        9.5,
+        -1077.5
+      ]
+    ],
+    "dist": {
+      "nearest": 2,
+      "furthest": 12.165525060596437
+    },
+    "actorRoutePoints": 14,
+    "serviceDistance": {
+      "nearest": 1,
+      "furthest": 11.180339887498947
+    },
+    "toNeutral": [
+      [
+        3402.5,
+        9.5,
+        -1077.5
+      ]
+    ],
+    "toCustomer": [
+      [
+        3402.5,
+        9.5,
+        -1078.5
+      ]
+    ],
+    "scope": "single exact route",
+    "covered": true
+  },
+  "serviceHandoff": {
+    "mode": "at-station",
+    "guestSteps": 1,
+    "maxActive": 16.5
+  },
+  "actorTrace": [
+    {
+      "label": "guest-before-neutral",
+      "seconds": 43.939,
+      "pose": {
+        "x": 3402.3959285918527,
+        "z": -1078.4933901966194,
+        "feet": 9.500989666056958,
+        "yaw": 1.6213916642318829,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.5,
+            9.5,
+            -1080.228096637127
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 2.5697765778648862
+    },
+    {
+      "label": "guest-before-neutral",
+      "seconds": 44.97,
+      "pose": {
+        "x": 3402.4007050552395,
+        "z": -1078.4935475950917,
+        "feet": 9.500989666056958,
+        "yaw": 1.6213916642318829,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3401.706544772664,
+            9.5,
+            -1079.5061123754008
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 1.2276587197701014
+    },
+    {
+      "label": "guest-before-neutral",
+      "seconds": 45.985,
+      "pose": {
+        "x": 3402.4007050552395,
+        "z": -1078.4935475950917,
+        "feet": 9.500989666056958,
+        "yaw": 1.6213916642318829,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "work-at-anvil",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3403.3844937747854,
+            9.5,
+            -1079.500070911992
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 1.407454948539922
+    },
+    {
+      "label": "guest-before-neutral",
+      "seconds": 47.002,
+      "pose": {
+        "x": 3402.4007050552395,
+        "z": -1078.4935475950917,
+        "feet": 9.500989666056958,
+        "yaw": 1.6213916642318829,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "work-at-anvil",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3403.3844937747854,
+            9.5,
+            -1079.500070911992
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 1.407454948539922
+    },
+    {
+      "label": "guest-before-neutral",
+      "seconds": 48.014,
+      "pose": {
+        "x": 3402.4007050552395,
+        "z": -1078.4935475950917,
+        "feet": 9.500989666056958,
+        "yaw": 1.6213916642318829,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "work-at-anvil",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3403.3844937747854,
+            9.5,
+            -1079.500070911992
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 1.407454948539922
+    },
+    {
+      "label": "guest-before-neutral",
+      "seconds": 49.031,
+      "pose": {
+        "x": 3402.4007050552395,
+        "z": -1078.4935475950917,
+        "feet": 9.500989666056958,
+        "yaw": 1.6213916642318829,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "work-at-anvil",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3403.3844937747854,
+            9.5,
+            -1079.500070911992
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 1.407454948539922
+    },
+    {
+      "label": "first-shift",
+      "seconds": 50.339,
+      "pose": {
+        "x": 3402.492286364942,
+        "z": -1077.5771828170987,
+        "feet": 9.500989666056958,
+        "yaw": 0.09960904500894656,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "work-at-anvil",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3403.3844937747854,
+            9.5,
+            -1079.500070911992
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 2.1197954353336974
+    },
+    {
+      "label": "first-shift",
+      "seconds": 51.053,
+      "pose": {
+        "x": 3402.492799366996,
+        "z": -1077.57204970626,
+        "feet": 9.500989666056958,
+        "yaw": 0.09960904500894656,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3403.0778271091044,
+            9.5,
+            -1079.5000463257882
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 2.0148023287529004
+    },
+    {
+      "label": "first-shift",
+      "seconds": 51.767,
+      "pose": {
+        "x": 3402.492799366996,
+        "z": -1077.57204970626,
+        "feet": 9.500989666056958,
+        "yaw": 0.09960904500894656,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3401.805622352179,
+            9.5,
+            -1079.5000022871905
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 2.046756801383464
+    },
+    {
+      "label": "first-shift",
+      "seconds": 52.49,
+      "pose": {
+        "x": 3402.492799366996,
+        "z": -1077.57204970626,
+        "feet": 9.500989666056958,
+        "yaw": 0.09960904500894656,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.6022565262547,
+            9.5,
+            -1079.621843461186
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 2.7885133441338747
+    },
+    {
+      "label": "first-shift",
+      "seconds": 53.209,
+      "pose": {
+        "x": 3402.492799366996,
+        "z": -1077.57204970626,
+        "feet": 9.500989666056958,
+        "yaw": 0.09960904500894656,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.506588326686,
+            9.5,
+            -1080.888651481978
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 3.8658610470819594
+    },
+    {
+      "label": "first-shift",
+      "seconds": 53.938,
+      "pose": {
+        "x": 3402.492799366996,
+        "z": -1077.57204970626,
+        "feet": 9.500989666056958,
+        "yaw": 0.09960904500894656,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.5002516319455,
+            9.5,
+            -1082.2098243283763
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 5.047692534416215
+    },
+    {
+      "label": "first-shift",
+      "seconds": 54.646,
+      "pose": {
+        "x": 3402.492799366996,
+        "z": -1077.57204970626,
+        "feet": 9.500989666056958,
+        "yaw": 0.09960904500894656,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.500008030927,
+            9.5,
+            -1083.467046842277
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 6.222717135043387
+    },
+    {
+      "label": "first-shift",
+      "seconds": 55.367,
+      "pose": {
+        "x": 3402.492799366996,
+        "z": -1077.57204970626,
+        "feet": 9.500989666056958,
+        "yaw": 0.09960904500894656,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.5000004302015,
+            9.5,
+            -1084.7842185472205
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 7.482421198583443
+    },
+    {
+      "label": "first-shift",
+      "seconds": 56.085,
+      "pose": {
+        "x": 3402.492799366996,
+        "z": -1077.57204970626,
+        "feet": 9.500989666056958,
+        "yaw": 0.09960904500894656,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.5000000231407,
+            9.5,
+            -1086.122444859406
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 8.779550472536295
+    },
+    {
+      "label": "first-shift",
+      "seconds": 56.809,
+      "pose": {
+        "x": 3402.492799366996,
+        "z": -1077.57204970626,
+        "feet": 9.500989666056958,
+        "yaw": 0.09960904500894656,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.5000000006257,
+            9.5,
+            -1087.3800227526904
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 10.008375722069518
+    },
+    {
+      "label": "first-shift",
+      "seconds": 57.541,
+      "pose": {
+        "x": 3402.492799366996,
+        "z": -1077.57204970626,
+        "feet": 9.500989666056958,
+        "yaw": 0.09960904500894656,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.500000000038,
+            9.5,
+            -1088.7105353819154
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 11.31534853478797
+    },
+    {
+      "label": "first-shift",
+      "seconds": 58.267,
+      "pose": {
+        "x": 3402.492799366996,
+        "z": -1077.57204970626,
+        "feet": 9.500989666056958,
+        "yaw": 0.09960904500894656,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "sort-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.500000000004,
+            9.5,
+            -1089.4153317344058
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 12.009770127495516
+    },
+    {
+      "label": "first-shift",
+      "seconds": 58.982,
+      "pose": {
+        "x": 3402.492799366996,
+        "z": -1077.57204970626,
+        "feet": 9.500989666056958,
+        "yaw": 0.09960904500894656,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "sort-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.500000000004,
+            9.5,
+            -1089.4153317344058
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 12.009770127495516
+    },
+    {
+      "label": "first-shift",
+      "seconds": 59.707,
+      "pose": {
+        "x": 3402.492799366996,
+        "z": -1077.57204970626,
+        "feet": 9.500989666056958,
+        "yaw": 0.09960904500894656,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "sort-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.500000000004,
+            9.5,
+            -1089.4153317344058
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 12.009770127495516
+    },
+    {
+      "label": "first-shift",
+      "seconds": 60.438,
+      "pose": {
+        "x": 3402.492799366996,
+        "z": -1077.57204970626,
+        "feet": 9.500989666056958,
+        "yaw": 0.09960904500894656,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "sort-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.500000000004,
+            9.5,
+            -1089.4153317344058
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 12.009770127495516
+    },
+    {
+      "label": "first-shift",
+      "seconds": 61.16,
+      "pose": {
+        "x": 3402.492799366996,
+        "z": -1077.57204970626,
+        "feet": 9.500989666056958,
+        "yaw": 0.09960904500894656,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "sort-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.500000000004,
+            9.5,
+            -1089.4153317344058
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 12.009770127495516
+    },
+    {
+      "label": "first-shift",
+      "seconds": 61.892,
+      "pose": {
+        "x": 3402.492799366996,
+        "z": -1077.57204970626,
+        "feet": 9.500989666056958,
+        "yaw": 0.09960904500894656,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "sort-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.500000000004,
+            9.5,
+            -1089.4153317344058
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 12.009770127495516
+    },
+    {
+      "label": "first-shift",
+      "seconds": 62.627,
+      "pose": {
+        "x": 3402.492799366996,
+        "z": -1077.57204970626,
+        "feet": 9.500989666056958,
+        "yaw": 0.09960904500894656,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "sort-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.500000000004,
+            9.5,
+            -1089.4153317344058
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 12.009770127495516
+    },
+    {
+      "label": "first-shift",
+      "seconds": 63.355,
+      "pose": {
+        "x": 3402.492799366996,
+        "z": -1077.57204970626,
+        "feet": 9.500989666056958,
+        "yaw": 0.09960904500894656,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.5000000000005,
+            9.5,
+            -1088.624336669188
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 11.230507398510914
+    },
+    {
+      "label": "first-shift",
+      "seconds": 64.074,
+      "pose": {
+        "x": 3402.492799366996,
+        "z": -1077.57204970626,
+        "feet": 9.500989666056958,
+        "yaw": 0.09960904500894656,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.5000000000005,
+            9.5,
+            -1087.3699033517307
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 9.998459150047179
+    },
+    {
+      "label": "first-shift",
+      "seconds": 64.804,
+      "pose": {
+        "x": 3402.492799366996,
+        "z": -1077.57204970626,
+        "feet": 9.500989666056958,
+        "yaw": 0.09960904500894656,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.5000000000005,
+            9.5,
+            -1086.0418524438069
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 8.701080836887721
+    },
+    {
+      "label": "first-shift",
+      "seconds": 65.524,
+      "pose": {
+        "x": 3402.492799366996,
+        "z": -1077.57204970626,
+        "feet": 9.500989666056958,
+        "yaw": 0.09960904500894656,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.5000000000005,
+            9.5,
+            -1084.7249061347652
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 7.425267968491543
+    },
+    {
+      "label": "first-shift",
+      "seconds": 66.261,
+      "pose": {
+        "x": 3402.492799366996,
+        "z": -1077.57204970626,
+        "feet": 9.500989666056958,
+        "yaw": 0.09960904500894656,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.5000000000005,
+            9.5,
+            -1083.408974564655
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 6.167733872310585
+    },
+    {
+      "label": "first-shift",
+      "seconds": 66.982,
+      "pose": {
+        "x": 3402.492799366996,
+        "z": -1077.57204970626,
+        "feet": 9.500989666056958,
+        "yaw": 0.09960904500894656,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.5000000000005,
+            9.5,
+            -1082.1292623648276
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 4.973875403798034
+    },
+    {
+      "label": "first-shift",
+      "seconds": 67.706,
+      "pose": {
+        "x": 3402.492799366996,
+        "z": -1077.57204970626,
+        "feet": 9.500989666056958,
+        "yaw": 0.09960904500894656,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.5000000000005,
+            9.5,
+            -1080.7987747735397
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 3.7924931083535895
+    },
+    {
+      "label": "first-shift",
+      "seconds": 68.441,
+      "pose": {
+        "x": 3402.492799366996,
+        "z": -1077.57204970626,
+        "feet": 9.500989666056958,
+        "yaw": 0.09960904500894656,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.621875037476,
+            9.5,
+            -1079.6002487412197
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 2.7593385388897356
+    },
+    {
+      "label": "first-shift",
+      "seconds": 69.169,
+      "pose": {
+        "x": 3402.492799366996,
+        "z": -1077.57204970626,
+        "feet": 9.500989666056958,
+        "yaw": 0.09960904500894656,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3401.95013612547,
+            9.5,
+            -1079.5058016448802
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 2.0084521288347372
+    },
+    {
+      "label": "first-shift",
+      "seconds": 69.894,
+      "pose": {
+        "x": 3402.492799366996,
+        "z": -1077.57204970626,
+        "feet": 9.500989666056958,
+        "yaw": 0.09960904500894656,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3403.2712325265334,
+            9.5,
+            -1079.500194073795
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 2.079350592354211
+    },
+    {
+      "label": "first-shift",
+      "seconds": 70.626,
+      "pose": {
+        "x": 3402.492799366996,
+        "z": -1077.57204970626,
+        "feet": 9.500989666056958,
+        "yaw": 0.09960904500894656,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "work-at-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3403.383912314205,
+            9.5,
+            -1079.5000984824344
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 2.124018448128668
+    },
+    {
+      "label": "second-shift",
+      "seconds": 73.702,
+      "pose": {
+        "x": 3402.4999531319486,
+        "z": -1077.578250442098,
+        "feet": 9.500989666056958,
+        "yaw": 0.0005989492779167311,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "work-at-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3403.383912314205,
+            9.5,
+            -1079.5000984824344
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 2.115392097470586
+    },
+    {
+      "label": "second-shift",
+      "seconds": 74.428,
+      "pose": {
+        "x": 3402.499956093093,
+        "z": -1077.5733065430984,
+        "feet": 9.500989666056958,
+        "yaw": 0.0005989492779167311,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "work-at-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3403.383912314205,
+            9.5,
+            -1079.5000984824344
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 2.1198834350816242
+    },
+    {
+      "label": "second-shift",
+      "seconds": 75.156,
+      "pose": {
+        "x": 3402.499956093093,
+        "z": -1077.5733065430984,
+        "feet": 9.500989666056958,
+        "yaw": 0.0005989492779167311,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3403.3225789812527,
+            9.5,
+            -1079.5000916488877
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 2.0950439756759835
+    },
+    {
+      "label": "second-shift",
+      "seconds": 75.872,
+      "pose": {
+        "x": 3402.499956093093,
+        "z": -1077.5733065430984,
+        "feet": 9.500989666056958,
+        "yaw": 0.0005989492779167311,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3401.9892192077186,
+            9.5,
+            -1079.5000050699095
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 1.9932434320217816
+    },
+    {
+      "label": "second-shift",
+      "seconds": 76.591,
+      "pose": {
+        "x": 3402.499956093093,
+        "z": -1077.5733065430984,
+        "feet": 9.500989666056958,
+        "yaw": 0.0005989492779167311,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.72908836819,
+            9.5,
+            -1079.5000001915316
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 2.616891460113663
+    },
+    {
+      "label": "second-shift",
+      "seconds": 77.324,
+      "pose": {
+        "x": 3402.499956093093,
+        "z": -1077.5733065430984,
+        "feet": 9.500989666056958,
+        "yaw": 0.0005989492779167311,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.508560441246,
+            9.5,
+            -1080.7046713514553
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 3.7109435734338607
+    },
+    {
+      "label": "second-shift",
+      "seconds": 78.058,
+      "pose": {
+        "x": 3402.499956093093,
+        "z": -1077.5733065430984,
+        "feet": 9.500989666056958,
+        "yaw": 0.0005989492779167311,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.500410660392,
+            9.5,
+            -1082.0258288561047
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 4.880895090580593
+    },
+    {
+      "label": "second-shift",
+      "seconds": 78.784,
+      "pose": {
+        "x": 3402.499956093093,
+        "z": -1077.5733065430984,
+        "feet": 9.500989666056958,
+        "yaw": 0.0005989492779167311,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.5000122546166,
+            9.5,
+            -1083.364012012093
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 6.126340276682638
+    },
+    {
+      "label": "second-shift",
+      "seconds": 79.501,
+      "pose": {
+        "x": 3402.499956093093,
+        "z": -1077.5733065430984,
+        "feet": 9.500989666056958,
+        "yaw": 0.0005989492779167311,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.5000005032575,
+            9.5,
+            -1084.6615525949412
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 7.364988421768133
+    },
+    {
+      "label": "second-shift",
+      "seconds": 80.217,
+      "pose": {
+        "x": 3402.499956093093,
+        "z": -1077.5733065430984,
+        "feet": 9.500989666056958,
+        "yaw": 0.0005989492779167311,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.5000000343725,
+            9.5,
+            -1085.9384453547145
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 8.600893649756316
+    },
+    {
+      "label": "second-shift",
+      "seconds": 80.944,
+      "pose": {
+        "x": 3402.499956093093,
+        "z": -1077.5733065430984,
+        "feet": 9.500989666056958,
+        "yaw": 0.0005989492779167311,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.500000001221,
+            9.5,
+            -1087.2656227980706
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 9.896505380982378
+    },
+    {
+      "label": "second-shift",
+      "seconds": 81.67,
+      "pose": {
+        "x": 3402.499956093093,
+        "z": -1077.5733065430984,
+        "feet": 9.500989666056958,
+        "yaw": 0.0005989492779167311,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.5000000000446,
+            9.5,
+            -1088.587868794606
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 11.194659707488114
+    },
+    {
+      "label": "second-shift",
+      "seconds": 82.39,
+      "pose": {
+        "x": 3402.499956093093,
+        "z": -1077.5733065430984,
+        "feet": 9.500989666056958,
+        "yaw": 0.0005989492779167311,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "sort-forge-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.500000000004,
+            9.5,
+            -1089.4153317725536
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 12.009720475903517
+    },
+    {
+      "label": "second-shift",
+      "seconds": 83.122,
+      "pose": {
+        "x": 3402.499956093093,
+        "z": -1077.5733065430984,
+        "feet": 9.500989666056958,
+        "yaw": 0.0005989492779167311,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "sort-forge-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.500000000004,
+            9.5,
+            -1089.4153317725536
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 12.009720475903517
+    },
+    {
+      "label": "second-shift",
+      "seconds": 83.843,
+      "pose": {
+        "x": 3402.499956093093,
+        "z": -1077.5733065430984,
+        "feet": 9.500989666056958,
+        "yaw": 0.0005989492779167311,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "sort-forge-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.500000000004,
+            9.5,
+            -1089.4153317725536
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 12.009720475903517
+    },
+    {
+      "label": "second-shift",
+      "seconds": 84.577,
+      "pose": {
+        "x": 3402.499956093093,
+        "z": -1077.5733065430984,
+        "feet": 9.500989666056958,
+        "yaw": 0.0005989492779167311,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "sort-forge-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.500000000004,
+            9.5,
+            -1089.4153317725536
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 12.009720475903517
+    },
+    {
+      "label": "second-shift",
+      "seconds": 85.308,
+      "pose": {
+        "x": 3402.499956093093,
+        "z": -1077.5733065430984,
+        "feet": 9.500989666056958,
+        "yaw": 0.0005989492779167311,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "sort-forge-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.500000000004,
+            9.5,
+            -1089.4153317725536
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 12.009720475903517
+    },
+    {
+      "label": "second-shift",
+      "seconds": 86.043,
+      "pose": {
+        "x": 3402.499956093093,
+        "z": -1077.5733065430984,
+        "feet": 9.500989666056958,
+        "yaw": 0.0005989492779167311,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "sort-forge-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.500000000004,
+            9.5,
+            -1089.4153317725536
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 12.009720475903517
+    },
+    {
+      "label": "second-shift",
+      "seconds": 86.777,
+      "pose": {
+        "x": 3402.499956093093,
+        "z": -1077.5733065430984,
+        "feet": 9.500989666056958,
+        "yaw": 0.0005989492779167311,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "sort-forge-stock",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.500000000004,
+            9.5,
+            -1089.4153317725536
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 12.009720475903517
+    },
+    {
+      "label": "second-shift",
+      "seconds": 87.499,
+      "pose": {
+        "x": 3402.499956093093,
+        "z": -1077.5733065430984,
+        "feet": 9.500989666056958,
+        "yaw": 0.0005989492779167311,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.500000000001,
+            9.5,
+            -1088.8019984392204
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 11.405408632413424
+    },
+    {
+      "label": "second-shift",
+      "seconds": 88.22,
+      "pose": {
+        "x": 3402.499956093093,
+        "z": -1077.5733065430984,
+        "feet": 9.500989666056958,
+        "yaw": 0.0005989492779167311,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.5000000000005,
+            9.5,
+            -1087.4925700311119
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 10.118874073677103
+    },
+    {
+      "label": "second-shift",
+      "seconds": 88.945,
+      "pose": {
+        "x": 3402.499956093093,
+        "z": -1077.5733065430984,
+        "feet": 9.500989666056958,
+        "yaw": 0.0005989492779167311,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.5000000000005,
+            9.5,
+            -1086.1645191165856
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 8.820927267421549
+    },
+    {
+      "label": "second-shift",
+      "seconds": 89.68,
+      "pose": {
+        "x": 3402.499956093093,
+        "z": -1077.5733065430984,
+        "feet": 9.500989666056958,
+        "yaw": 0.0005989492779167311,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.5000000000005,
+            9.5,
+            -1084.84757280437
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 7.544188095094872
+    },
+    {
+      "label": "second-shift",
+      "seconds": 90.41,
+      "pose": {
+        "x": 3402.499956093093,
+        "z": -1077.5733065430984,
+        "feet": 9.500989666056958,
+        "yaw": 0.0005989492779167311,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.5000000000005,
+            9.5,
+            -1083.531641232301
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 6.285027974707121
+    },
+    {
+      "label": "second-shift",
+      "seconds": 91.139,
+      "pose": {
+        "x": 3402.499956093093,
+        "z": -1077.5733065430984,
+        "feet": 9.500989666056958,
+        "yaw": 0.0005989492779167311,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.5000000000005,
+            9.5,
+            -1082.1905956988398
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 5.031817119294457
+    },
+    {
+      "label": "second-shift",
+      "seconds": 91.853,
+      "pose": {
+        "x": 3402.499956093093,
+        "z": -1077.5733065430984,
+        "feet": 9.500989666056958,
+        "yaw": 0.0005989492779167311,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.5000000000005,
+            9.5,
+            -1080.9214414405328
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 3.899978418621751
+    },
+    {
+      "label": "second-shift",
+      "seconds": 92.592,
+      "pose": {
+        "x": 3402.499956093093,
+        "z": -1077.5733065430984,
+        "feet": 9.500989666056958,
+        "yaw": 0.0005989492779167311,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3400.5000000000005,
+            9.5,
+            -1079.6141622725622
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 2.8574317984481374
+    },
+    {
+      "label": "second-shift",
+      "seconds": 93.324,
+      "pose": {
+        "x": 3402.499956093093,
+        "z": -1077.5733065430984,
+        "feet": 9.500989666056958,
+        "yaw": 0.0005989492779167311,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3401.8274762861497,
+            9.5,
+            -1079.5070958357983
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 2.047381283324372
+    },
+    {
+      "label": "second-shift",
+      "seconds": 94.058,
+      "pose": {
+        "x": 3402.499956093093,
+        "z": -1077.5733065430984,
+        "feet": 9.500989666056958,
+        "yaw": 0.0005989492779167311,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3403.148565904006,
+            9.5,
+            -1079.5002981374391
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 2.033221899221164
+    },
+    {
+      "label": "second-shift",
+      "seconds": 94.787,
+      "pose": {
+        "x": 3402.499956093093,
+        "z": -1077.5733065430984,
+        "feet": 9.500989666056958,
+        "yaw": 0.0005989492779167311,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "smith": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "work-at-anvil",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3403.3839123142043,
+            9.5,
+            -1079.5000984824344
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:180:4:-2",
+          "seed": 180,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Hazelhollow",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:180:4:-2:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "actualDistance": 2.119883435081245
+    }
+  ],
+  "defenseTrace": [
+    {
+      "label": "guest-before-neutral",
+      "seconds": 43.942,
+      "snapshot": {
+        "pose": {
+          "x": 3402.3959285918527,
+          "z": -1078.4933901966194,
+          "feet": 9.500989666056958,
+          "yaw": 1.6213916642318829,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "guest-before-neutral",
+      "seconds": 44.973,
+      "snapshot": {
+        "pose": {
+          "x": 3402.4007050552395,
+          "z": -1078.4935475950917,
+          "feet": 9.500989666056958,
+          "yaw": 1.6213916642318829,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "guest-before-neutral",
+      "seconds": 45.988,
+      "snapshot": {
+        "pose": {
+          "x": 3402.4007050552395,
+          "z": -1078.4935475950917,
+          "feet": 9.500989666056958,
+          "yaw": 1.6213916642318829,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "guest-before-neutral",
+      "seconds": 47.005,
+      "snapshot": {
+        "pose": {
+          "x": 3402.4007050552395,
+          "z": -1078.4935475950917,
+          "feet": 9.500989666056958,
+          "yaw": 1.6213916642318829,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "guest-before-neutral",
+      "seconds": 48.02,
+      "snapshot": {
+        "pose": {
+          "x": 3402.4007050552395,
+          "z": -1078.4935475950917,
+          "feet": 9.500989666056958,
+          "yaw": 1.6213916642318829,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "guest-before-neutral",
+      "seconds": 49.037,
+      "snapshot": {
+        "pose": {
+          "x": 3402.4007050552395,
+          "z": -1078.4935475950917,
+          "feet": 9.500989666056958,
+          "yaw": 1.6213916642318829,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 50.341,
+      "snapshot": {
+        "pose": {
+          "x": 3402.492286364942,
+          "z": -1077.5771828170987,
+          "feet": 9.500989666056958,
+          "yaw": 0.09960904500894656,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 51.056,
+      "snapshot": {
+        "pose": {
+          "x": 3402.492799366996,
+          "z": -1077.57204970626,
+          "feet": 9.500989666056958,
+          "yaw": 0.09960904500894656,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 51.769,
+      "snapshot": {
+        "pose": {
+          "x": 3402.492799366996,
+          "z": -1077.57204970626,
+          "feet": 9.500989666056958,
+          "yaw": 0.09960904500894656,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 52.493,
+      "snapshot": {
+        "pose": {
+          "x": 3402.492799366996,
+          "z": -1077.57204970626,
+          "feet": 9.500989666056958,
+          "yaw": 0.09960904500894656,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 53.213,
+      "snapshot": {
+        "pose": {
+          "x": 3402.492799366996,
+          "z": -1077.57204970626,
+          "feet": 9.500989666056958,
+          "yaw": 0.09960904500894656,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 53.94,
+      "snapshot": {
+        "pose": {
+          "x": 3402.492799366996,
+          "z": -1077.57204970626,
+          "feet": 9.500989666056958,
+          "yaw": 0.09960904500894656,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 54.651,
+      "snapshot": {
+        "pose": {
+          "x": 3402.492799366996,
+          "z": -1077.57204970626,
+          "feet": 9.500989666056958,
+          "yaw": 0.09960904500894656,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 55.37,
+      "snapshot": {
+        "pose": {
+          "x": 3402.492799366996,
+          "z": -1077.57204970626,
+          "feet": 9.500989666056958,
+          "yaw": 0.09960904500894656,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 56.089,
+      "snapshot": {
+        "pose": {
+          "x": 3402.492799366996,
+          "z": -1077.57204970626,
+          "feet": 9.500989666056958,
+          "yaw": 0.09960904500894656,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 56.816,
+      "snapshot": {
+        "pose": {
+          "x": 3402.492799366996,
+          "z": -1077.57204970626,
+          "feet": 9.500989666056958,
+          "yaw": 0.09960904500894656,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 57.546,
+      "snapshot": {
+        "pose": {
+          "x": 3402.492799366996,
+          "z": -1077.57204970626,
+          "feet": 9.500989666056958,
+          "yaw": 0.09960904500894656,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 58.268,
+      "snapshot": {
+        "pose": {
+          "x": 3402.492799366996,
+          "z": -1077.57204970626,
+          "feet": 9.500989666056958,
+          "yaw": 0.09960904500894656,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 58.991,
+      "snapshot": {
+        "pose": {
+          "x": 3402.492799366996,
+          "z": -1077.57204970626,
+          "feet": 9.500989666056958,
+          "yaw": 0.09960904500894656,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 59.714,
+      "snapshot": {
+        "pose": {
+          "x": 3402.492799366996,
+          "z": -1077.57204970626,
+          "feet": 9.500989666056958,
+          "yaw": 0.09960904500894656,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 60.444,
+      "snapshot": {
+        "pose": {
+          "x": 3402.492799366996,
+          "z": -1077.57204970626,
+          "feet": 9.500989666056958,
+          "yaw": 0.09960904500894656,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 61.172,
+      "snapshot": {
+        "pose": {
+          "x": 3402.492799366996,
+          "z": -1077.57204970626,
+          "feet": 9.500989666056958,
+          "yaw": 0.09960904500894656,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 61.906,
+      "snapshot": {
+        "pose": {
+          "x": 3402.492799366996,
+          "z": -1077.57204970626,
+          "feet": 9.500989666056958,
+          "yaw": 0.09960904500894656,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 62.635,
+      "snapshot": {
+        "pose": {
+          "x": 3402.492799366996,
+          "z": -1077.57204970626,
+          "feet": 9.500989666056958,
+          "yaw": 0.09960904500894656,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 63.359,
+      "snapshot": {
+        "pose": {
+          "x": 3402.492799366996,
+          "z": -1077.57204970626,
+          "feet": 9.500989666056958,
+          "yaw": 0.09960904500894656,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 64.08,
+      "snapshot": {
+        "pose": {
+          "x": 3402.492799366996,
+          "z": -1077.57204970626,
+          "feet": 9.500989666056958,
+          "yaw": 0.09960904500894656,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 64.806,
+      "snapshot": {
+        "pose": {
+          "x": 3402.492799366996,
+          "z": -1077.57204970626,
+          "feet": 9.500989666056958,
+          "yaw": 0.09960904500894656,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 65.53,
+      "snapshot": {
+        "pose": {
+          "x": 3402.492799366996,
+          "z": -1077.57204970626,
+          "feet": 9.500989666056958,
+          "yaw": 0.09960904500894656,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 66.269,
+      "snapshot": {
+        "pose": {
+          "x": 3402.492799366996,
+          "z": -1077.57204970626,
+          "feet": 9.500989666056958,
+          "yaw": 0.09960904500894656,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 66.986,
+      "snapshot": {
+        "pose": {
+          "x": 3402.492799366996,
+          "z": -1077.57204970626,
+          "feet": 9.500989666056958,
+          "yaw": 0.09960904500894656,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 67.713,
+      "snapshot": {
+        "pose": {
+          "x": 3402.492799366996,
+          "z": -1077.57204970626,
+          "feet": 9.500989666056958,
+          "yaw": 0.09960904500894656,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 68.448,
+      "snapshot": {
+        "pose": {
+          "x": 3402.492799366996,
+          "z": -1077.57204970626,
+          "feet": 9.500989666056958,
+          "yaw": 0.09960904500894656,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 69.171,
+      "snapshot": {
+        "pose": {
+          "x": 3402.492799366996,
+          "z": -1077.57204970626,
+          "feet": 9.500989666056958,
+          "yaw": 0.09960904500894656,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 69.903,
+      "snapshot": {
+        "pose": {
+          "x": 3402.492799366996,
+          "z": -1077.57204970626,
+          "feet": 9.500989666056958,
+          "yaw": 0.09960904500894656,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "first-shift",
+      "seconds": 70.64,
+      "snapshot": {
+        "pose": {
+          "x": 3402.492799366996,
+          "z": -1077.57204970626,
+          "feet": 9.500989666056958,
+          "yaw": 0.09960904500894656,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "before-open-trade",
+      "seconds": 71.761,
+      "snapshot": {
+        "pose": {
+          "x": 3402.49944396901,
+          "z": -1078.428343921888,
+          "feet": 9.500989666056958,
+          "yaw": 1.6423819820332801,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "before-review-buy",
+      "seconds": 72.435,
+      "snapshot": {
+        "pose": {
+          "x": 3402.49944396901,
+          "z": -1078.428343921888,
+          "feet": 9.500989666056958,
+          "yaw": 1.6423819820332801,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": true,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "before-confirm-buy",
+      "seconds": 72.541,
+      "snapshot": {
+        "pose": {
+          "x": 3402.49944396901,
+          "z": -1078.428343921888,
+          "feet": 9.500989666056958,
+          "yaw": 1.6423819820332801,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": true,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "confirm-buy",
+      "seconds": 72.619,
+      "snapshot": {
+        "pose": {
+          "x": 3402.49944396901,
+          "z": -1078.428343921888,
+          "feet": 9.500989666056958,
+          "yaw": 1.6423819820332801,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": true,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "confirm-buy",
+      "seconds": 72.884,
+      "snapshot": {
+        "pose": {
+          "x": 3402.49944396901,
+          "z": -1078.428343921888,
+          "feet": 9.500989666056958,
+          "yaw": 1.6423819820332801,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": true,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "before-review-sell",
+      "seconds": 72.902,
+      "snapshot": {
+        "pose": {
+          "x": 3402.49944396901,
+          "z": -1078.428343921888,
+          "feet": 9.500989666056958,
+          "yaw": 1.6423819820332801,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": true,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "before-confirm-sell",
+      "seconds": 73.006,
+      "snapshot": {
+        "pose": {
+          "x": 3402.49944396901,
+          "z": -1078.428343921888,
+          "feet": 9.500989666056958,
+          "yaw": 1.6423819820332801,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": true,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "confirm-sell",
+      "seconds": 73.088,
+      "snapshot": {
+        "pose": {
+          "x": 3402.49944396901,
+          "z": -1078.428343921888,
+          "feet": 9.500989666056958,
+          "yaw": 1.6423819820332801,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": true,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "confirm-sell",
+      "seconds": 73.351,
+      "snapshot": {
+        "pose": {
+          "x": 3402.49944396901,
+          "z": -1078.428343921888,
+          "feet": 9.500989666056958,
+          "yaw": 1.6423819820332801,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": true,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 73.705,
+      "snapshot": {
+        "pose": {
+          "x": 3402.4999531319486,
+          "z": -1077.578250442098,
+          "feet": 9.500989666056958,
+          "yaw": 0.0005989492779167311,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 74.443,
+      "snapshot": {
+        "pose": {
+          "x": 3402.499956093093,
+          "z": -1077.5733065430984,
+          "feet": 9.500989666056958,
+          "yaw": 0.0005989492779167311,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 75.158,
+      "snapshot": {
+        "pose": {
+          "x": 3402.499956093093,
+          "z": -1077.5733065430984,
+          "feet": 9.500989666056958,
+          "yaw": 0.0005989492779167311,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 75.874,
+      "snapshot": {
+        "pose": {
+          "x": 3402.499956093093,
+          "z": -1077.5733065430984,
+          "feet": 9.500989666056958,
+          "yaw": 0.0005989492779167311,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 76.597,
+      "snapshot": {
+        "pose": {
+          "x": 3402.499956093093,
+          "z": -1077.5733065430984,
+          "feet": 9.500989666056958,
+          "yaw": 0.0005989492779167311,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 77.331,
+      "snapshot": {
+        "pose": {
+          "x": 3402.499956093093,
+          "z": -1077.5733065430984,
+          "feet": 9.500989666056958,
+          "yaw": 0.0005989492779167311,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 78.064,
+      "snapshot": {
+        "pose": {
+          "x": 3402.499956093093,
+          "z": -1077.5733065430984,
+          "feet": 9.500989666056958,
+          "yaw": 0.0005989492779167311,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 78.787,
+      "snapshot": {
+        "pose": {
+          "x": 3402.499956093093,
+          "z": -1077.5733065430984,
+          "feet": 9.500989666056958,
+          "yaw": 0.0005989492779167311,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 79.504,
+      "snapshot": {
+        "pose": {
+          "x": 3402.499956093093,
+          "z": -1077.5733065430984,
+          "feet": 9.500989666056958,
+          "yaw": 0.0005989492779167311,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 80.219,
+      "snapshot": {
+        "pose": {
+          "x": 3402.499956093093,
+          "z": -1077.5733065430984,
+          "feet": 9.500989666056958,
+          "yaw": 0.0005989492779167311,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 80.952,
+      "snapshot": {
+        "pose": {
+          "x": 3402.499956093093,
+          "z": -1077.5733065430984,
+          "feet": 9.500989666056958,
+          "yaw": 0.0005989492779167311,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 81.673,
+      "snapshot": {
+        "pose": {
+          "x": 3402.499956093093,
+          "z": -1077.5733065430984,
+          "feet": 9.500989666056958,
+          "yaw": 0.0005989492779167311,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 82.397,
+      "snapshot": {
+        "pose": {
+          "x": 3402.499956093093,
+          "z": -1077.5733065430984,
+          "feet": 9.500989666056958,
+          "yaw": 0.0005989492779167311,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 83.125,
+      "snapshot": {
+        "pose": {
+          "x": 3402.499956093093,
+          "z": -1077.5733065430984,
+          "feet": 9.500989666056958,
+          "yaw": 0.0005989492779167311,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 83.848,
+      "snapshot": {
+        "pose": {
+          "x": 3402.499956093093,
+          "z": -1077.5733065430984,
+          "feet": 9.500989666056958,
+          "yaw": 0.0005989492779167311,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 84.59,
+      "snapshot": {
+        "pose": {
+          "x": 3402.499956093093,
+          "z": -1077.5733065430984,
+          "feet": 9.500989666056958,
+          "yaw": 0.0005989492779167311,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 85.313,
+      "snapshot": {
+        "pose": {
+          "x": 3402.499956093093,
+          "z": -1077.5733065430984,
+          "feet": 9.500989666056958,
+          "yaw": 0.0005989492779167311,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 86.056,
+      "snapshot": {
+        "pose": {
+          "x": 3402.499956093093,
+          "z": -1077.5733065430984,
+          "feet": 9.500989666056958,
+          "yaw": 0.0005989492779167311,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 86.787,
+      "snapshot": {
+        "pose": {
+          "x": 3402.499956093093,
+          "z": -1077.5733065430984,
+          "feet": 9.500989666056958,
+          "yaw": 0.0005989492779167311,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 87.512,
+      "snapshot": {
+        "pose": {
+          "x": 3402.499956093093,
+          "z": -1077.5733065430984,
+          "feet": 9.500989666056958,
+          "yaw": 0.0005989492779167311,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 88.222,
+      "snapshot": {
+        "pose": {
+          "x": 3402.499956093093,
+          "z": -1077.5733065430984,
+          "feet": 9.500989666056958,
+          "yaw": 0.0005989492779167311,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 88.958,
+      "snapshot": {
+        "pose": {
+          "x": 3402.499956093093,
+          "z": -1077.5733065430984,
+          "feet": 9.500989666056958,
+          "yaw": 0.0005989492779167311,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 89.688,
+      "snapshot": {
+        "pose": {
+          "x": 3402.499956093093,
+          "z": -1077.5733065430984,
+          "feet": 9.500989666056958,
+          "yaw": 0.0005989492779167311,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 90.415,
+      "snapshot": {
+        "pose": {
+          "x": 3402.499956093093,
+          "z": -1077.5733065430984,
+          "feet": 9.500989666056958,
+          "yaw": 0.0005989492779167311,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 91.142,
+      "snapshot": {
+        "pose": {
+          "x": 3402.499956093093,
+          "z": -1077.5733065430984,
+          "feet": 9.500989666056958,
+          "yaw": 0.0005989492779167311,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 91.861,
+      "snapshot": {
+        "pose": {
+          "x": 3402.499956093093,
+          "z": -1077.5733065430984,
+          "feet": 9.500989666056958,
+          "yaw": 0.0005989492779167311,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 92.599,
+      "snapshot": {
+        "pose": {
+          "x": 3402.499956093093,
+          "z": -1077.5733065430984,
+          "feet": 9.500989666056958,
+          "yaw": 0.0005989492779167311,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 93.33,
+      "snapshot": {
+        "pose": {
+          "x": 3402.499956093093,
+          "z": -1077.5733065430984,
+          "feet": 9.500989666056958,
+          "yaw": 0.0005989492779167311,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 94.063,
+      "snapshot": {
+        "pose": {
+          "x": 3402.499956093093,
+          "z": -1077.5733065430984,
+          "feet": 9.500989666056958,
+          "yaw": 0.0005989492779167311,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "second-shift",
+      "seconds": 94.789,
+      "snapshot": {
+        "pose": {
+          "x": 3402.499956093093,
+          "z": -1077.5733065430984,
+          "feet": 9.500989666056958,
+          "yaw": 0.0005989492779167311,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    },
+    {
+      "label": "before-open-trade",
+      "seconds": 95.079,
+      "snapshot": {
+        "pose": {
+          "x": 3402.4999966021483,
+          "z": -1078.4282853885052,
+          "feet": 9.500989666056958,
+          "yaw": 3.1415452734029468,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "dialog": false,
+        "hostiles": []
+      },
+      "decision": {
+        "action": "watch",
+        "reason": "no qualifying attack or unsafe exposure"
+      }
+    }
+  ],
+  "warm": {
+    "serving": {
+      "p": {
+        "x": 3402.4994024190755,
+        "z": -1078.4229893546612,
+        "feet": 9.500989666056958,
+        "yaw": 3.133833090893754,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "work-at-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3403.383912314205,
+            9.5,
+            -1079.5000984824344
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    "startedMs": 1798343146124,
+    "closedMs": 1798343241427
+  },
+  "anvilSha256": "16b6729b42a6f8725565c52f6bc124180f4e4e46257dbd6317b3956f89ef2d11",
+  "nextShift": {
+    "prior": 1,
+    "away": 1,
+    "off": {
+      "p": {
+        "x": 3402.499956093093,
+        "z": -1077.5733065430984,
+        "feet": 9.500989666056958,
+        "yaw": 0.0005989492779167311,
+        "seed": 180,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:180:4:-2:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "work-at-anvil",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-50-1",
+          "position": [
+            3403.3839123142043,
+            9.5,
+            -1079.5000984824344
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "available": false,
+      "traceSeconds": 94.787
+    }
+  },
+  "restock": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:blacksmith:temperate:small:2",
+      "itemId": "artifice:material:flint-flake",
+      "cycle": 1,
+      "quantity": 2,
+      "recipeId": "artifice:recipe:flint-flake",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:blacksmith:temperate:small:2",
+      "itemId": "artifice:material:flint-flake",
+      "cycle": 2,
+      "quantity": 2,
+      "recipeId": "artifice:recipe:flint-flake",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "firstPaid": {
+    "receipts": [
+      {
+        "kind": "adventure-trade",
+        "pendingRevision": "ad158b6f-3b61-4cac-b812-83c242ac90b7",
+        "quoteId": "ad158b6f-3b61-4cac-b812-83c242ac90b7",
+        "merchantId": "r3a:blacksmith:temperate:small:2",
+        "itemId": "artifice:material:flint-flake",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      {
+        "kind": "adventure-trade",
+        "pendingRevision": "ef090ea7-d313-449d-9afc-164909cef4af",
+        "quoteId": "ef090ea7-d313-449d-9afc-164909cef4af",
+        "merchantId": "r3a:blacksmith:temperate:small:2",
+        "itemId": "artifice:material:flint-flake",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      }
+    ]
+  },
+  "account": {
+    "wallet": 960,
+    "funds": 1040,
+    "stock": 4,
+    "revision": 4,
+    "lastSupplyCycle": 2
+  },
+  "settingsSave": "World edits verified and saved",
+  "saved": {
+    "ledgerSha256": "9805174d6b54a63fabffdbce8cf8da7f84909d385bbfce2cbefae3b4acb7b059",
+    "workdaySha256": "789d82c113b0437448241ad1361365731caaf01f70fc0d4e5fb6bae6173097d4",
+    "cycle": 2,
+    "ownership": [
+      "b4537ad3893203f0f30260e2813881a7ec33410adb30b0bbe50ceb5b6c3e62fc",
+      "4c7cdb87a5c93279d4f6c3db811dae5cfa637c897d6595ab99a0d910a34974b7"
+    ]
+  },
+  "originClosed": "ECONNREFUSED",
+  "coldAnvilSha256": "04e9284f9dc3b53f74899e8b1c0aa5b1a5f8f94defb173521e23685e8d7f0263",
+  "cold": {
+    "exactLedger": true,
+    "exactWorkday": true,
+    "fromServiceWorker": true,
+    "restored": {
+      "id": "civ:surface-v1:180:4:-2:blacksmith",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "work-at-anvil",
+      "restored": true,
+      "completedCycles": 2,
+      "actor": {
+        "id": "mob-50-2",
+        "position": [
+          3403.3839123142043,
+          9.5,
+          -1079.5000984824344
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "customer": {
+      "x": 3402.5,
+      "z": -1078.5,
+      "feet": 9.500000449652486,
+      "yaw": 3.141592653589793,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    "glError": 0,
+    "contextLost": false,
+    "startedMs": 1798343241860
+  },
+  "verified": true,
+  "jobReady": true,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:63365",
+    "profileAbsentMs": 1798343145685,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "8bd10620329989962117dcb459a355b230b105ddbdbad72e6a08341c424321c8",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798343146124,
+        "requests": [
+          {
+            "requestId": "3918326B3E021683DFC7B72B06D4D117",
+            "method": "GET",
+            "url": "http://127.0.0.1:63365/preboot",
+            "ms": 1798343146139
+          },
+          {
+            "requestId": "3A76DBF8DC4D40E65A821186EC226B38",
+            "method": "GET",
+            "url": "http://127.0.0.1:63365/?alpha-preview",
+            "ms": 1798343163272
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "3918326B3E021683DFC7B72B06D4D117",
+            "url": "http://127.0.0.1:63365/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798343146145
+          },
+          {
+            "requestId": "3A76DBF8DC4D40E65A821186EC226B38",
+            "url": "http://127.0.0.1:63365/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798343163275
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:63365/preboot",
+            "ms": 1798343146151
+          },
+          {
+            "url": "http://127.0.0.1:63365/?alpha-preview",
+            "ms": 1798343163279
+          }
+        ],
+        "closedMs": 1798343241426,
+        "sessions": [
+          {
+            "name": "Session_13442816748468814",
+            "bytes": 12293,
+            "sha256": "00d3d3f2054bef9655af42da1896e80f323aeb247aa733d088112c0a2de1a071",
+            "createdMs": 1798343148458.6536,
+            "modifiedMs": 1798343241158.594,
+            "visits": [
+              "http://127.0.0.1:63365/preboot",
+              "http://127.0.0.1:63365/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798343241860,
+        "requests": [
+          {
+            "requestId": "0435DA9174D6BBE9B4A54BE38FE70FE4",
+            "method": "GET",
+            "url": "http://127.0.0.1:63365/?alpha-preview",
+            "ms": 1798343241872
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "0435DA9174D6BBE9B4A54BE38FE70FE4",
+            "url": "http://127.0.0.1:63365/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798343241890
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:63365/?alpha-preview",
+            "ms": 1798343241893
+          }
+        ],
+        "closedMs": 1798343254830,
+        "sessions": [
+          {
+            "name": "Session_13442816748468814",
+            "bytes": 12293,
+            "sha256": "00d3d3f2054bef9655af42da1896e80f323aeb247aa733d088112c0a2de1a071",
+            "createdMs": 1798343148458.6536,
+            "modifiedMs": 1798343241158.594,
+            "visits": [
+              "http://127.0.0.1:63365/preboot",
+              "http://127.0.0.1:63365/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442816844233050",
+            "bytes": 10612,
+            "sha256": "b36e2718c00e787f4456e058df6e2e8aa8eaf5ae3d0b4775cca2d7775acb768f",
+            "createdMs": 1798343244232.3086,
+            "modifiedMs": 1798343254661.913,
+            "visits": [
+              "http://127.0.0.1:63365/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "fe35648c054095d64c02f6132466fa4ed312fe4cc673540ec4af6cf791f6af3e"
+      }
+    ]
+  },
+  "wallSeconds": 109.387
+}
