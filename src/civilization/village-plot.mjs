@@ -1,5 +1,6 @@
 import { orientFoundationContact } from './settlement-foundation-centers.mjs';
 import { villageBakeryForPlot } from './original-village-bakeries.mjs';
+import { fernharvestApproachLength } from './original-grain-barns.mjs';
 import { bankApproachLength } from './bank-source.mjs';
 import {reviewedGeneralStoreApproachLength} from './original-general-store.mjs';
 import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
@@ -72,7 +73,8 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
     JSON.stringify(contract.entrances) === JSON.stringify(bakery.paired.entrances) &&
     JSON.stringify(contract.dimensions) === JSON.stringify(bakery.contractDimensions) ?
     Math.max(approachLength, ...bakery.paired.corridors.map(c => c.clearSourceColumns.length + contract.setbacks + 3)) :
-    bankApproachLength(contract, reviewedGeneralStoreApproachLength(contract, approachLength));
+    fernharvestApproachLength(contract, site,
+      bankApproachLength(contract, reviewedGeneralStoreApproachLength(contract, approachLength)));
   const surfaceKind = builderSurfaceKind(site.biome, contract);
   function surfaceAt(x, z) {
     if (isReserved(x, z)) return null;

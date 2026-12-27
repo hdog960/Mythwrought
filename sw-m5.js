@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261227-alpha-mountain-large1-forge-job';
-const ASSET_RELEASE='20261227-alpha-mountain-large1-forge-job';
+const CACHE_NAME=CACHE_PREFIX+'20261227-alpha-fernharvest-job-ready';
+const ASSET_RELEASE='20261227-alpha-fernharvest-job-ready';
 const SOURCE_ASSETS=[
   "./src/civilization/original-blacksmith-second-layout.mjs",
   "./src/civilization/original-blacksmith-second-layout-candidates.mjs",

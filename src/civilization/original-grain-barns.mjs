@@ -83,6 +83,42 @@ function townGrainBarn(source) {
   });
 }
 
+const fernharvest = townGrainBarn({
+  canonicalId: "r1:farm-barn:enchanted-forest:large:003",
+  sourceVersion: "f41877251d5ec8f585cf61453b4020fbd35ba4cdb27fcfc3bd84c38b1377bfad",
+  placementContractSha256: "a6c64a1e484cfc0a02db090456d7a810669481811ad9bcf11c4ee61eede8915e",
+  building: "Fernharvest Seven-Spur Granary",
+  extents: {"x":82,"z":84},
+  fixtures: [{"at":[14,1,9],"asset":"pack4:058","numericId":171,"orientation":0},{"at":[36,1,42],"asset":"pack4:059","numericId":172,"orientation":0}],
+  publicCell: [21,1,18],
+  floor: 3,
+  routeOffset: [[43.5,1,37.5],[42.5,1,37.5],[41.5,1,37.5],[40.5,1,37.5],[39.5,1,37.5],[38.5,1,37.5],[37.5,1,37.5],[36.5,1,37.5],[35.5,1,37.5],[34.5,1,37.5],[33.5,1,37.5],[32.5,1,37.5],[31.5,1,37.5],[30.5,1,37.5],[29.5,1,37.5],[28.5,1,37.5],[27.5,1,37.5],[26.5,1,37.5],[25.5,1,37.5],[24.5,1,37.5],[23.5,1,37.5],[22.5,1,37.5],[21.5,1,37.5],[21.5,1,36.5],[21.5,1,35.5],[21.5,1,34.5],[21.5,1,33.5],[21.5,1,32.5],[21.5,1,31.5],[21.5,1,30.5],[21.5,1,29.5],[22.5,1,29.5],[22.5,1,28.5],[22.5,1,27.5],[22.5,1,26.5],[22.5,1,25.5],[22.5,1,24.5],[22.5,1,23.5],[22.5,1,22.5],[22.5,1,21.5],[22.5,1,20.5],[22.5,1,19.5],[22.5,1,18.5]],
+});
+
+// The single cart entrance is seven empty columns inside the north boundary.
+// Retain the entire setback and inspect three more treads on the same heading.
+export function fernharvestApproachLength(contract, site, normal) {
+  if (contract?.canonicalId !== fernharvest.canonicalId || contract.sourceVersion !== fernharvest.sourceVersion ||
+      site?.classification !== 'town' || site.biome !== 'enchanted-forest' ||
+      contract.setbacks !== 1 || JSON.stringify(contract.dimensions) !== '[82,19,84]' ||
+      JSON.stringify(contract.orientations) !== '[0]' || JSON.stringify(contract.surfaceKinds) !== '["enchanted"]' ||
+      JSON.stringify(contract.entrances) !== '[{"at":[20,1,7],"facing":"north","road":true}]' ||
+      contract.maxFoundationDepth !== 4 || contract.maxFoundationCells !== 12252 || contract.maxSurfaceRise !== 4 ||
+      !Array.isArray(contract.foundations) || contract.foundations.length !== 3063) return normal;
+
+  // Check the six original foundation rectangles in Builder order. No
+  // foundation or new threshold may occupy the recessed lane.
+  let index = 0;
+  for (const [x0, x1, z0, z1] of [[10,69,30,44], [12,31,7,29], [47,68,12,29],
+    [10,27,45,72], [34,50,45,63], [55,69,45,76]]) {
+    for (let x = x0; x <= x1; x++) for (let z = z0; z <= z1; z++) {
+      const at = contract.foundations[index++];
+      if (!Array.isArray(at) || at.length !== 2 || at[0] !== x || at[1] !== z) return normal;
+    }
+  }
+  return Math.max(normal, contract.entrances[0].at[2] + contract.setbacks + 3);
+}
+
 export const originalTownGrainBarns = Object.freeze([
   townGrainBarn({
     canonicalId: "r1:farm-barn:mountain:small:004",
@@ -172,4 +208,5 @@ export const originalTownGrainBarns = Object.freeze([
     floor: 3,
     routeOffset: [[44.5,1,48.5],[44.5,1,47.5],[44.5,1,46.5],[44.5,1,45.5],[44.5,1,44.5],[44.5,1,43.5],[44.5,1,42.5],[44.5,1,41.5],[44.5,1,40.5],[44.5,1,39.5],[44.5,1,38.5],[44.5,1,37.5],[44.5,1,36.5],[44.5,1,35.5],[44.5,1,34.5],[44.5,1,33.5],[45.5,1,33.5],[45.5,1,32.5],[45.5,1,31.5],[45.5,1,30.5],[45.5,1,29.5],[45.5,1,28.5],[45.5,1,27.5],[45.5,1,26.5],[45.5,1,25.5],[45.5,1,24.5],[45.5,1,23.5],[45.5,1,22.5],[45.5,1,21.5],[45.5,1,20.5],[45.5,1,19.5]],
   }),
+  fernharvest,
 ]);

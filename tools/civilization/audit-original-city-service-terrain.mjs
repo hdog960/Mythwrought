@@ -269,7 +269,7 @@ assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && se
   (!minBaseYFlag || ids.length === 1 && Number.isSafeInteger(minBaseY) && minBaseY >= 4 && minBaseY <= (maxBaseY ?? 22)) &&
   (!(wideCityOption || authoredTradeOption) || classification === 'city') &&
   (!boundedFooting || wideCityOption && ids.length === 1) &&
-  (!paveWorkplaces || hearthReport && (classification === 'village' || cityHearth || townHearth)) && (!townHearth || townCounter || ids.length===1&&terrainReachFlag&&originalRegionalInns.some(inn=>inn.canonicalId===ids[0]&&inn.settlement==='town'&&inn.placementContractSha256&&inn.turns===commonTurn)||ids.length===1&&terrainReachFlag&&registeredTownBaths.some(bath=>bath.canonicalId===ids[0]&&bath.placementContractSha256&&bath.turns===commonTurn)||ids.length===1&&(ids[0].startsWith('r1:inn:mountain:')||ids[0]==='r1:inn:temperate:large:001'||ids[0]==='r1:inn:desert:large:004'||ids[0]==='r1:farm-barn:snow:large:001'||ids[0]==='r1:farm-barn:mountain:large:002'||ids[0]==='r1:farm-barn:mountain:small:004'||ids[0]==='r1:bathhouse:temperate:large:001'||ids[0]==='r1:bathhouse:temperate:large:002'||ids[0]==='r1:bathhouse:snow:large:001'||ids[0]==='r1:bathhouse:mountain:large:001')&&terrainReachFlag&&commonTurn===0) &&
+  (!paveWorkplaces || hearthReport && (classification === 'village' || cityHearth || townHearth)) && (!townHearth || townCounter || ids.length===1&&terrainReachFlag&&originalRegionalInns.some(inn=>inn.canonicalId===ids[0]&&inn.settlement==='town'&&inn.placementContractSha256&&inn.turns===commonTurn)||ids.length===1&&terrainReachFlag&&registeredTownBaths.some(bath=>bath.canonicalId===ids[0]&&bath.placementContractSha256&&bath.turns===commonTurn)||ids.length===1&&(ids[0].startsWith('r1:inn:mountain:')||ids[0]==='r1:inn:temperate:large:001'||ids[0]==='r1:inn:desert:large:004'||ids[0]==='r1:farm-barn:snow:large:001'||ids[0]==='r1:farm-barn:enchanted-forest:large:003'||ids[0]==='r1:farm-barn:mountain:large:002'||ids[0]==='r1:farm-barn:mountain:small:004'||ids[0]==='r1:bathhouse:temperate:large:001'||ids[0]==='r1:bathhouse:temperate:large:002'||ids[0]==='r1:bathhouse:snow:large:001'||ids[0]==='r1:bathhouse:mountain:large:001')&&terrainReachFlag&&commonTurn===0) &&
   [homeOption, villageHomeOption, forestOption, hearthOption, shelterOption].filter(Boolean).length <= 1 &&
   (!retainedOption || !priorOption && (retainedWorkplace ? hearthReport : shelterReport)) &&
   (!retryModuleBatch || classification === 'city' && ids.length === 1 && !wideSurvey && !terrainReachFlag) &&
@@ -1139,6 +1139,10 @@ for (const canonicalId of ids) {
   const exactStableHill=Boolean(scopedService?.shelter?.liveCoverage&&blueprint.category==='stable'&&supportsOrdinaryInstitutionHillSite(site,contract));
   const exactInnHill=Boolean(scopedService?.reception&&inn?.placementContractSha256&&blueprint.category==='inn'&&supportsOrdinaryInstitutionHillSite(site,contract));
   const exactGrainHill=Boolean(scopedService?.workday?.nativeBinding?.occupation==='barn-worker'&&blueprint.category==='farm-barn'&&supportsOrdinaryInstitutionHillSite(site,contract));
+  const fernharvest = exactGrainHill && canonicalId === 'r1:farm-barn:enchanted-forest:large:003' &&
+      sourceVersion === 'f41877251d5ec8f585cf61453b4020fbd35ba4cdb27fcfc3bd84c38b1377bfad' &&
+      site.biome === 'enchanted-forest' && site.classification === 'town' && width === 82 && depth === 84 &&
+      terrainCenter && commonTurn === 0;
   const exactPublicanHill = Boolean(publican && supportsOrdinaryInstitutionHillSite(site, contract));
   const exactBathHill=Boolean(scopedService?.workday?.nativeBinding?.occupation==='bath-attendant'&&blueprint.category==='bathhouse'&&supportsOrdinaryInstitutionHillSite(site,contract));
   const exactBankHill = Boolean(bank && bank.biome === site.biome && supportsOrdinaryInstitutionHillSite(site, contract) &&
@@ -1178,7 +1182,7 @@ for (const canonicalId of ids) {
     const ranked=upper ? upper.hills(terrain) : ordinary && terrain && terrainReachFlag ?
       rankOrdinaryHillParcels(world, site, contract, terrain, {
         isReserved: outsideWindow, current, owners, queueRevision: ownerFiles?.queueRevision,
-        ...((wideVault || stoneharrow || ironheather) && { limit: 192 }),
+        ...((wideVault || stoneharrow || ironheather || fernharvest) && { limit: 192 }),
         ...(exactTemperatePotionMerchantHill&&shopScreen&&{screenPose:pose=>shopScreen({...pose,entrances:contract.entrances.map(e=>({...e,at:e.at.map((n,i)=>n+pose.origin[i])}))})}),
       }) : null;
     // Center the parcel on the requested survey point. A complete
@@ -1239,6 +1243,16 @@ for (const canonicalId of ids) {
       }
       ranked.poses.sort((a,b) => costs.get(a) - costs.get(b));
     }
+    if (fernharvest && ranked) {
+      // An ordinary roof starts at local Y7 here. Rank the surveyed center's
+      // section alignment first. Rooted crowns, cuts, fill, grade, slope,
+      // reservations and the stock renderer are still checked at the actual site.
+      const cost = ({ center: [x,,z] }) => {
+        const dx = x - terrainCenter[0], dz = z - terrainCenter[1];
+        return (dx % 16 || dz % 16 ? 1000 : 0) + Math.hypot(dx,dz);
+      };
+      ranked.poses.sort((a,b) => cost(a) - cost(b) || a.work - b.work);
+    }
     if(ranked)console.log(JSON.stringify({ordinaryHillSurvey:ranked}));
     // Nomination only. Every proposed bank still requires a complete authorized hill and physical replay.
     // Both recessed exterior lanes continue past the generic five-step hill screen.
@@ -1280,7 +1294,10 @@ for (const canonicalId of ids) {
         const ground=bearing(cx,cz);
         if(!ground||ground.water){hillSurvey.unusableCenters=(hillSurvey.unusableCenters??0)+1;continue;}
         const x0=cx-Math.floor(w/2),z0=cz-Math.floor(d/2);
-        const selection=chooseInstitutionHillBase(terrain,{x:x0,z:z0,width:w,depth:d,preferredBaseY:ground.topY+1,permitSparse:supportsOrdinaryInstitutionHillBiome(site.biome),...(exactTownLookout&&{allowsBaseY:y=>(minBaseY===undefined||y>=minBaseY)&&(maxBaseY===undefined||y<=maxBaseY)&&canAlignRetreat(y)})});
+        const selection=chooseInstitutionHillBase(terrain,{x:x0,z:z0,width:w,depth:d,preferredBaseY:ground.topY+1,permitSparse:supportsOrdinaryInstitutionHillBiome(site.biome),
+          // Keep the entire original roof above the Y19 surface section.
+          ...(fernharvest && {allowsBaseY:y=>y===13}),
+          ...(exactTownLookout&&{allowsBaseY:y=>(minBaseY===undefined||y>=minBaseY)&&(maxBaseY===undefined||y<=maxBaseY)&&canAlignRetreat(y)})});
         if(!selection){institutionHillRefusals.push({pose:{origin:[x0,ground.topY+1,z0],turns},reason:'no-authorized-bearing-base'});continue;}
         const pose={origin:[x0,selection.baseY,z0],turns},held=promising.length;
         const repeated=probes=>{
@@ -1375,7 +1392,7 @@ for (const canonicalId of ids) {
       const survey = { site, plots: [{ candidate }], isCurrent: hill?.current ?? (() => true), ...(hill && (hill.merchant?{ordinaryMerchantHill:hill.proof}:{ordinaryInstitutionHill:hill.proof})),...(!hill&&merchantTreeProjection?.contacts.length&&{trees:{kind:'ordinary-mountain-merchant',contacts:merchantTreeProjection.contacts,reservedAt:merchantTreeProjection.reservedAt,record:merchantTreeProjection.record,before:JSON.stringify(storeBank.before)}}) };
       const catalog = { loadBlueprint: (id, scope) => id === canonicalId && scope.version === sourceVersion &&
         scope.settlement === classification ? blueprint : null, ...((hill||merchantTreeProjection) && {get:id=>id===canonicalId?{canonicalId,sourceVersion,placement:contract,settlements:[classification]}:null}) };
-      const resolveManual14Source = (moduleCells || expandedBank || expandedShop || expandedInn) && (source => resolveOriginalManual14Construction({
+      const resolveManual14Source = (moduleCells || expandedBank || expandedShop || expandedInn || fernharvest) && (source => resolveOriginalManual14Construction({
         ...catalog,
         get: id => id === canonicalId ? { canonicalId, sourceVersion, placement: contract, settlements: [classification] } : null,
       }, source));
@@ -1383,7 +1400,11 @@ for (const canonicalId of ids) {
       const writer = await prepareSettlementMaterializer({ world, survey, catalog,
         buildHearthsDoorSuccessor: buildingOverlay });
       let readback;
-      const stage = await writer.stageForWorld(storage, { resolveManual14Source }, value => { readback = value; });
+      // The two full wood journals alone with their primary and the roof
+      // exceed the road record budget. Stage the actual fenced construction
+      // owner so the stock road encoder can reference its exact journals.
+      const stageOptions = fernharvest && hill ? { manual14Expansion: { resolveSource: resolveManual14Source } } : { resolveManual14Source };
+      const stage = await writer.stageForWorld(storage, stageOptions, value => { readback = value; });
       assert.ok(stage.ok && readback.reopened?.source === 'primary');
       if(general)capturedMerchantPlacement={scope:stage.scope,placement:stage.record};
       const { world: cold } = readback.reopened;
