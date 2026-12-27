@@ -1,0 +1,113 @@
+{
+  "preflight": {
+    "ready": true,
+    "healthCapability": {
+      "state": "requires-live-authority-observation",
+      "reason": "signed-single-shop-needs-live-durable-owner-binding",
+      "measured": false
+    },
+    "browserDependencies": {
+      "version": "1.62.1",
+      "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+      "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+      "executableSha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779"
+    },
+    "classification": "village",
+    "aside": [
+      [
+        6720346,
+        11,
+        466680
+      ],
+      [
+        6720345,
+        11,
+        466680
+      ]
+    ],
+    "routeOwners": [
+      {
+        "key": "420022,29166",
+        "cell": [
+          6720362,
+          10,
+          466662
+        ]
+      },
+      {
+        "key": "420021,29166",
+        "cell": [
+          6720351,
+          10,
+          466662
+        ]
+      },
+      {
+        "key": "420021,29167",
+        "cell": [
+          6720350,
+          10,
+          466672
+        ]
+      }
+    ],
+    "bodyProtected": [
+      "420021,29167"
+    ],
+    "scope": {
+      "site": "civ:surface-v1:937901:8750:607",
+      "seed": 937901,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "plot": {
+      "canonicalId": "r2:potion-shop:enchanted-forest:medium:02",
+      "sourceVersion": "b0b3e4435503baa6ad4e100da30dcaa6f7dba0dccae2939fcb152eb80b9c0b6e",
+      "origin": [
+        6720333,
+        9,
+        466646
+      ],
+      "turns": 0
+    },
+    "ware": "artifice:material:frontier-meadow-dawn-dew",
+    "counter": [
+      6720347,
+      11,
+      466680
+    ],
+    "station": [
+      6720347.5,
+      11,
+      466678.5
+    ],
+    "workerId": "civ:surface-v1:937901:8750:607:mossvial:shopkeeper",
+    "walkIn": 54,
+    "front": {
+      "at": [
+        6720361,
+        9,
+        466640
+      ],
+      "clear": 8,
+      "score": 800
+    },
+    "regions": 6,
+    "pairSha256": "434c96470fe247a071ed4c082c4d302c5334a451e095846993526427a2d78fc5",
+    "manifestSha256": "2231b8c2db56b68001916d21866b030d96159c275ec8cc783fd9c2f249b325e6",
+    "installed": false,
+    "warmExteriorPlanVerified": true,
+    "warmExteriorOwners": 15,
+    "warmExteriorViews": 2
+  },
+  "dispatch": {
+    "ready": true,
+    "exitCode": 0,
+    "runnerSha256": "5118aa0bc10341b060555ad9cb92fc626f74d3fbf13b9f02c02bfd35596e738c",
+    "manifestSha256": "2231b8c2db56b68001916d21866b030d96159c275ec8cc783fd9c2f249b325e6"
+  },
+  "manifest": "2231b8c2db56b68001916d21866b030d96159c275ec8cc783fd9c2f249b325e6",
+  "runner": "5118aa0bc10341b060555ad9cb92fc626f74d3fbf13b9f02c02bfd35596e738c",
+  "exteriorPlanSha256": "180f324fa5e538d0d50877174981893a69715743ef650e9af4dbaefea6869f40",
+  "extraTestPaths": "5ea7bb322346b3396876988b0333f7eb4812100259a0d6def5b4005ccd5aee8e",
+  "allExtraPathsIdenticalToSealedSources": true
+}

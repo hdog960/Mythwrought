@@ -1,0 +1,38 @@
+{
+  "key": "mossvial",
+  "index": 2,
+  "archive": "../l11-work/hill-8750.json",
+  "site": "civ:surface-v1:937901:8750:607",
+  "source": {
+    "canonicalId": "r2:potion-shop:enchanted-forest:medium:02",
+    "sourceVersion": "b0b3e4435503baa6ad4e100da30dcaa6f7dba0dccae2939fcb152eb80b9c0b6e",
+    "placementContractSha256": "5427a303e7323a377b7d282087067d04da7ec1b89ccf4bb46ff9e23ca32a0304"
+  },
+  "bankSha256": "3fe9818bbd0a7bc593e382b6c313c92afbd39084adf139e1c7b5528b89bc83b4",
+  "auditSha256": "e23237ac992dda26feb50539ae37cb84f6fefabf6f648e14a7a2b9d3657f5067",
+  "node": "v24.22.3",
+  "cli": [
+    "tools/civilization/audit-original-city-service-terrain.mjs",
+    "/workspace/builder",
+    "/dev/shm/arc11x/l11-work/native/mv5/native-report.json",
+    "937901",
+    "mythwrought-world-ascension-v120",
+    "8750,607",
+    "r2:potion-shop:enchanted-forest:medium:02",
+    "--turn=0",
+    "--terrain-reach=54",
+    "--terrain-center=6720380,466661",
+    "--village-general-store-bank=/dev/shm/arc11x/l11-work/native/mv5/bank.json",
+    "--capture-public-approach-course",
+    "--geometry-directory=/dev/shm/arc11x/l11-work/geometry",
+    "--queue-revision=0",
+    "--owner-snapshot=/dev/shm/arc11x/l11-proof/owners/snapshot.json",
+    "--owner-sha256=04e76ce15827bb90250d96c3ef0b557aed0fe5032e23b1a4735e52bfba88aab0",
+    "--owner-pairs=/dev/shm/arc11x/l11-proof/owners/collected.json",
+    "--owner-pairs-sha256=0ce57d25da2c8867ad53686f81209fee5b3887c5779b905cb72cb31fe95ac470"
+  ],
+  "timeoutMs": 90000,
+  "elapsedMs": 52461,
+  "exitCode": 0,
+  "signal": null
+}

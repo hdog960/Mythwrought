@@ -1,0 +1,101 @@
+{
+  "purpose": "Supplemental photographs of the restored q1230 worker and signed original. No role or catalog credit.",
+  "revision": 1237,
+  "head": "a62e74b97383c4fa96ecf497912d6ce3220387ad",
+  "originalCommit": "08739d6ec1d9ead37d50b036cc9b91e846759106",
+  "stage": "1562680",
+  "pins": {
+    "pair": "1e3c3e3e12effaea954265ee54c2b8b35712039edc789bba081a257743d61e8f",
+    "native": "068a98f26da548d6734592428cd7771185932b21e7a1bfdbdba2dbae17e8245d",
+    "manifest": "2231b8c2db56b68001916d21866b030d96159c275ec8cc783fd9c2f249b325e6",
+    "report": "f113ce9ef55efbc32b1b07c9b9b951161853f6bb247462248f89053b0738d545",
+    "ledger": "a695ad2ef1f38ada69e146dee4002d0fe928e094c11d73d956a4b718864da068",
+    "workdays": "4a2329297ed7673982d32d7d50c689d2b6acb09303472932b447b62f579e21fa",
+    "coldAudit": "b0827ae757a3d04a2d794de7a7c489b8638abca63edc9807b4d1e5745a7b6e8e",
+    "front": "68622ed03233dbe23e9e09e0a2c26032e692b403c9fa833520930aa561bfe191",
+    "counter": "6867015c55f86fe396c9d66ed910d18106ed94cffc2086b814710da99ca27d64",
+    "coldCounter": "7357807e0fd50ca39c03c8830886361a24c98d697efef0634e40b7c09e25e26c"
+  },
+  "self": "4eb45512f947d17960753144cb1f11902efb90bded4f2843e40c9d418b15cbd4",
+  "views": [
+    {
+      "file": "cliffview/cliffview-0.png",
+      "sha256": "da3a1cb08b7854db4eebff83d3b3db1f79771f21d8db9cc0b353bc1e6dec9e83",
+      "seat": [
+        -3824221,
+        6,
+        832259
+      ],
+      "broad": true,
+      "frame": 83
+    },
+    {
+      "file": "cliffview/cliffview-1.png",
+      "sha256": "d61d3ee879c6ed7dfa5854be59b226d378df670d785cc8654cba303810f4d591",
+      "seat": [
+        -3824142,
+        6,
+        832270
+      ],
+      "broad": true,
+      "frame": 161
+    }
+  ],
+  "profileReopens": [
+    {
+      "label": "cliffview",
+      "worker": "civ:surface-v1:937901:-4980:1083:cliffroot:shopkeeper",
+      "archive": {
+        "day": "f202184e08fc1d8b5f4a44675e89ab263cc8aba25e764ea0fc3de5a60e2e815e",
+        "wait": 1.5000000000000013
+      },
+      "preMount": {
+        "day": "b574ee59c4f692066eac418d3877f0c536369697171e89365fda9f1c8ae93f15",
+        "wait": 4.95
+      },
+      "before": {
+        "original": {
+          "files": 2321,
+          "total": 51795966,
+          "sha256": "13b1b2647d533dabe6edca437c17d8dfbc05f89f8c066a15d349edf794785197"
+        },
+        "clone": {
+          "files": 2321,
+          "total": 51795966,
+          "sha256": "13b1b2647d533dabe6edca437c17d8dfbc05f89f8c066a15d349edf794785197"
+        }
+      },
+      "after": {
+        "original": {
+          "files": 2321,
+          "total": 51795966,
+          "sha256": "13b1b2647d533dabe6edca437c17d8dfbc05f89f8c066a15d349edf794785197"
+        },
+        "clone": {
+          "files": 2322,
+          "total": 51948905,
+          "sha256": "f06b2b9bc4b7e2c1bd02bc58ae48757debb820c54d330484010896b6218dae2a"
+        }
+      },
+      "origin": "http://127.0.0.1:43227",
+      "cycles": 2,
+      "workday": {
+        "beforeSha256": "b574ee59c4f692066eac418d3877f0c536369697171e89365fda9f1c8ae93f15",
+        "afterSha256": "b574ee59c4f692066eac418d3877f0c536369697171e89365fda9f1c8ae93f15",
+        "bytes": 333
+      },
+      "ledger": {
+        "beforeSha256": "a695ad2ef1f38ada69e146dee4002d0fe928e094c11d73d956a4b718864da068",
+        "afterSha256": "a695ad2ef1f38ada69e146dee4002d0fe928e094c11d73d956a4b718864da068",
+        "bytes": 17213
+      }
+    }
+  ],
+  "originalZIP": "70c3392db4b452a4c5f7885a6d5d5bc33385104c2141d5724ebaa43e9781b001",
+  "afterClosure": {
+    "originRefused": true,
+    "checkedUtc": "2026-12-27T11:38:13.384789+00:00",
+    "ledgerAndWorkday": "closed-bytes.json"
+  },
+  "diagnostic": "Original inline check failed on erroneously assigned prior frame. Raw refusal retained. The exact frames passed stock coverage on independent review with stock start-of-view reference and before/after photo checks. After bytes extracted from the already closed disposable copy."
+}
