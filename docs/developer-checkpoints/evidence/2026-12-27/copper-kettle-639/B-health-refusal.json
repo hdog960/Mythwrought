@@ -1,0 +1,390 @@
+{
+  "schema": "mythwrought.village-publican-installed-job.v1",
+  "canonicalId": "r1:tavern:temperate:small:002",
+  "sourceVersion": "f9f7e57813df1d5f8d4f6442a45a78fd9913efbbf3170aee105b200176793ae0",
+  "placementContractSha256": "847de3fd5e6268513bbfdf256418f065f32f99e862a829c628ddc02c387dd951",
+  "scope": {
+    "site": "civ:surface-v1:43:-5:3",
+    "seed": 43,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "settlement": "Oakwick",
+  "plot": {
+    "canonicalId": "r1:tavern:temperate:small:002",
+    "sourceVersion": "f9f7e57813df1d5f8d4f6442a45a78fd9913efbbf3170aee105b200176793ae0",
+    "origin": [
+      -3489,
+      9,
+      2610
+    ],
+    "turns": 0
+  },
+  "pairSha256": "4c72b4d107f0d67d5448c24dc26485b710dc27f3afff6acdfabeef44f6a4a747",
+  "nativeReportSha256": "3e1d5e1d2d5d5d483a59d628e2492ecdde02b6960af06cc7fc8ea01c7764ee7c",
+  "manifestSha256": "cd64b618f022e89d81c55a488da06e03806b5cd76969c3e273f4091905167541",
+  "runnerSha256": "fc22ae11334f60292275203a8fa00876a16270140dfeced741eb90de78febb70",
+  "candidateOnly": true,
+  "admitted": false,
+  "installed": false,
+  "verified": false,
+  "jobReady": false,
+  "steps": [
+    {
+      "phase": "installed sealed service worker and mounted the native pair",
+      "elapsedMs": 10514,
+      "atUtc": "2026-12-27T13:18:39.827Z"
+    }
+  ],
+  "errors": [],
+  "trades": [],
+  "screenshots": {},
+  "occupation": "publican",
+  "building": "Copper Kettle Wayside",
+  "workerId": "civ:surface-v1:43:-5:3:copper-kettle:publican",
+  "route": [
+    [
+      -3482.5,
+      10,
+      2615.5
+    ],
+    [
+      -3483.5,
+      10,
+      2615.5
+    ],
+    [
+      -3483.5,
+      10,
+      2614.5
+    ],
+    [
+      -3482.5,
+      10,
+      2614.5
+    ],
+    [
+      -3481.5,
+      10,
+      2614.5
+    ]
+  ],
+  "counter": [
+    -3480,
+    10,
+    2614
+  ],
+  "fixtures": [
+    {
+      "at": [
+        7,
+        1,
+        3
+      ],
+      "asset": "pack4:059",
+      "numericId": 172,
+      "orientation": 0
+    },
+    {
+      "at": [
+        11,
+        1,
+        6
+      ],
+      "asset": "pack4:058",
+      "numericId": 171,
+      "orientation": 0
+    }
+  ],
+  "item": {
+    "schemaVersion": 1,
+    "id": "artifice:material:dry-twig",
+    "name": "Dry Twig",
+    "description": "A light woody branch useful in basic assembly.",
+    "category": "wood",
+    "rarity": "common",
+    "tier": 0,
+    "stackMax": 64,
+    "icon": "assets/age-of-artifice/rm/dry-twig.svg",
+    "tags": [
+      "twig",
+      "lightweight"
+    ],
+    "properties": [
+      "lightweight"
+    ],
+    "acquisition": {
+      "status": "pending-owner-mapping",
+      "proposal": "Deadwood gathering candidate; source owner mapping pending."
+    },
+    "intendedUses": [
+      "handles",
+      "basic crafting"
+    ]
+  },
+  "policy": "adventure:ad6:saffroncup-v1",
+  "capacity": 10,
+  "ownerReview": {
+    "queueRevision": 1254,
+    "snapshotSha256": "1d964f5a6e8c0a35ea84d26f7c84c830b979cb85dea450b7ba3883f830e70049",
+    "archiveSha256": "65a3482e14c47b39fdca8b90571238a1fc45e0324b1489f236e28a46f8b341bb",
+    "geometrySha256": "fee9db37c4ab59cec0f36175e95e661112b490d16e56db74ac1d32a968c2bf9d",
+    "state": "pending-root-reservation",
+    "advanced": false,
+    "conflicts": [],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  },
+  "sourceSha256": "f9f7e57813df1d5f8d4f6442a45a78fd9913efbbf3170aee105b200176793ae0",
+  "publicPath": {
+    "walkIn": [
+      [
+        -3483.5,
+        8.93017578125,
+        2600.5
+      ],
+      [
+        -3483.5,
+        8.93017578125,
+        2601.5
+      ],
+      [
+        -3483.5,
+        7.93017578125,
+        2602.5
+      ],
+      [
+        -3483.5,
+        7.93017578125,
+        2603.5
+      ],
+      [
+        -3483.5,
+        7.93017578125,
+        2604.5
+      ],
+      [
+        -3483.5,
+        8,
+        2605.5
+      ],
+      [
+        -3483.4,
+        8,
+        2605.5
+      ],
+      [
+        -3483.4,
+        8,
+        2606.5
+      ],
+      [
+        -3483.4,
+        8,
+        2607.5
+      ],
+      [
+        -3483.4,
+        8,
+        2608.5
+      ],
+      [
+        -3483.4,
+        9,
+        2609.5
+      ],
+      [
+        -3483.4,
+        10,
+        2611.5
+      ],
+      [
+        -3483.5,
+        10,
+        2612.5
+      ],
+      [
+        -3482.5,
+        10,
+        2612.5
+      ],
+      [
+        -3481.5,
+        10,
+        2612.5
+      ],
+      [
+        -3480.5,
+        10,
+        2612.5
+      ],
+      [
+        -3480.5,
+        10,
+        2613.5
+      ],
+      [
+        -3480.5,
+        10,
+        2614.5
+      ],
+      [
+        -3479.5,
+        10,
+        2614.5
+      ]
+    ],
+    "start": [
+      -3484,
+      9,
+      2600
+    ],
+    "aside": [
+      -3480.5,
+      10,
+      2614.5
+    ],
+    "forward": {
+      "ok": true,
+      "frames": 288,
+      "reached": 19,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 323,
+      "reached": 19,
+      "reason": null
+    },
+    "leaves": []
+  },
+  "startedUtc": "2026-12-27T13:18:29.312Z",
+  "browser": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "browserVersion": "159.0.8154.113",
+  "boots": [
+    {
+      "originStopped": false,
+      "fromServiceWorker": true,
+      "offline": true,
+      "htmlSha256": "d8757231e933bd4b481a836dfe84cb194050b49aaa42fc1120372cfb2a08045a"
+    }
+  ],
+  "prestigeQualification": [
+    {
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:43:-5:3",
+      "seed": 43,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "184bfd0b625316fcd7f051f685bef7ca7cc872ecb362da29769b1c67b63e4488",
+      "pavedStageSha256": "d6275e5b8f812be13a8617d175707e3f4f6d94215c9f7c3b510f1f2f5f27ebe3"
+    }
+  ],
+  "healthReady": [],
+  "failure": "Error: Installed cold health: invalid-authoritative-health\n    at refuse (file:///D:/MW-CopperKettle-Live-1255-DOT/tools/civilization/cold-authoritative-health.mjs:5:44)\n    at waitColdAuthoritativeHealth (file:///D:/MW-CopperKettle-Live-1255-DOT/tools/civilization/cold-authoritative-health.mjs:19:30)\n    at async boot (file:///D:/MW-CopperKettle-Live-1255-DOT/tests/civ-village-publican-browser.mjs:273:34)\n    at async file:///D:/MW-CopperKettle-Live-1255-DOT/tests/civ-village-publican-browser.mjs:481:3",
+  "failureState": {
+    "pose": {
+      "x": 0.5,
+      "z": 0.5,
+      "feet": 5,
+      "yaw": 3.141592653589793,
+      "seed": 43,
+      "creative": false,
+      "onGround": true
+    },
+    "worker": {
+      "id": "civ:surface-v1:43:-5:3:copper-kettle:publican",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "walk-to-tavern-counter",
+      "restored": false,
+      "completedCycles": 0
+    },
+    "venue": {
+      "site": {
+        "site": "civ:surface-v1:43:-5:3",
+        "seed": 43,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "name": "Oakwick",
+      "phase": "reopened",
+      "citizens": [
+        "civ:surface-v1:43:-5:3:copper-kettle:publican"
+      ],
+      "tradeAvailable": false
+    },
+    "status": "Move, look, mine and place · ☰ for help"
+  },
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:59162",
+    "profileAbsentMs": 1798377509336,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "8bd10620329989962117dcb459a355b230b105ddbdbad72e6a08341c424321c8",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798377510026,
+        "requests": [
+          {
+            "requestId": "384C7E284E574A84A74DE90AD0D3C982",
+            "method": "GET",
+            "url": "http://127.0.0.1:59162/preboot",
+            "ms": 1798377510039
+          },
+          {
+            "requestId": "F6A5756D4AD8E2213993524B3B70713E",
+            "method": "GET",
+            "url": "http://127.0.0.1:59162/?alpha-preview",
+            "ms": 1798377519847
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "384C7E284E574A84A74DE90AD0D3C982",
+            "url": "http://127.0.0.1:59162/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798377510716
+          },
+          {
+            "requestId": "F6A5756D4AD8E2213993524B3B70713E",
+            "url": "http://127.0.0.1:59162/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798377519847
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:59162/preboot",
+            "ms": 1798377510721
+          },
+          {
+            "url": "http://127.0.0.1:59162/?alpha-preview",
+            "ms": 1798377519847
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:59162/preboot",
+            "ms": 1798377510032
+          },
+          {
+            "url": "http://127.0.0.1:59162/?alpha-preview",
+            "ms": 1798377519831
+          }
+        ]
+      }
+    ]
+  },
+  "elapsedMs": 21294,
+  "finishedUtc": "2026-12-27T13:18:50.607Z"
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "mythwrought.dot-catalog-timeline.v1",
+  "candidate": "r1:tavern:temperate:small:002",
+  "earliestObservedAssignmentUtc": "2026-12-27T13:08:11.000Z",
+  "basis": "earliest source-specific assignment observed; conservative minimum",
+  "nativeB": {
+    "start": "2026-12-27T13:11:43.229Z",
+    "end": "2026-12-27T13:11:51.608Z",
+    "elapsedSeconds": 8.377,
+    "reportSha256": "3e1d5e1d2d5d5d483a59d628e2492ecdde02b6960af06cc7fc8ea01c7764ee7c"
+  },
+  "healthRefusal": {
+    "start": "2026-12-27T13:18:22.2809406Z",
+    "end": "2026-12-27T13:18:50.6733377Z",
+    "seconds": 28.392,
+    "reportSha256": "5adeff0a649365f049b195d8474cc66a8c9d1df1aa2931d8caa7800acc9f9fd7"
+  },
+  "fixPause": {
+    "startedAt": "2026-12-27T13:18:50.6733377Z",
+    "resumedAt": "2026-12-27T13:43:47.1811536Z",
+    "seconds": 1496.5078159,
+    "reason": "Actual source-bound publican authoritative health receiver missing; corrective implementation, exact compile and dispatch restart after connection delay"
+  },
+  "B": {
+    "start": "2026-12-27T13:43:47.1811536Z",
+    "end": "2026-12-27T13:44:56.6890142Z",
+    "seconds": 69.5078606,
+    "reportSha256": "8aae88980c349301ef7d53edb11c2a3e4573ddd46f97a045f31ea167b25ec068"
+  },
+  "A": {
+    "start": "2026-12-27T13:45:09.9813512Z",
+    "end": "2026-12-27T13:46:01.3065017Z",
+    "seconds": 51.3251505,
+    "reportSha256": "811eb95eeb0bb2a0e2ba25e0a8154c297561fdc4f1c7d8a7b86a55086f5ec586",
+    "visualOnly": true
+  },
+  "reviewSha256": "6b01f898821548510b50b865dcf93d1330deb71282311e6bae41f9699fb676b4",
+  "rolePriorReportSha256": "87b4105595cc74a514ee4aab7495463b38e8f7bf7d50dc35f8fdfa82b2c058e0",
+  "canonicalPreAdmission": "bf7acb6c7a9e2ab123b943195e8e662315b1fc78"
+}

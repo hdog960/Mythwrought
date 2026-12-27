@@ -1,0 +1,522 @@
+{
+  "schema": "mythwrought.village-publican-installed-job.v1",
+  "canonicalId": "r1:tavern:temperate:small:002",
+  "sourceVersion": "f9f7e57813df1d5f8d4f6442a45a78fd9913efbbf3170aee105b200176793ae0",
+  "placementContractSha256": "847de3fd5e6268513bbfdf256418f065f32f99e862a829c628ddc02c387dd951",
+  "scope": {
+    "site": "civ:surface-v1:27501:-7:-2",
+    "seed": 27501,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "settlement": "Hazelhollow",
+  "plot": {
+    "canonicalId": "r1:tavern:temperate:small:002",
+    "sourceVersion": "f9f7e57813df1d5f8d4f6442a45a78fd9913efbbf3170aee105b200176793ae0",
+    "origin": [
+      -5053,
+      7,
+      -1161
+    ],
+    "turns": 0
+  },
+  "pairSha256": "c04fac9500fbe25c4ba8666c456c12691af7ddeff63eae6908d88f93d89ada1b",
+  "nativeReportSha256": "ee43261fb7a92e5d1334a754c916481b8e4fb3256757677a20665c03860001ba",
+  "manifestSha256": "dc7ea959bd823151d4dbb0df0a65e6deb929d9ffd2050136ab42bd2149134009",
+  "runnerSha256": "fc22ae11334f60292275203a8fa00876a16270140dfeced741eb90de78febb70",
+  "candidateOnly": true,
+  "admitted": false,
+  "installed": true,
+  "verified": false,
+  "jobReady": false,
+  "steps": [
+    {
+      "phase": "installed sealed service worker and mounted the native pair",
+      "elapsedMs": 17172,
+      "atUtc": "2026-12-27T13:45:41.494Z"
+    },
+    {
+      "phase": "exact site, paved road and all owner banks open offline from the installed build",
+      "elapsedMs": 33661,
+      "atUtc": "2026-12-27T13:45:57.983Z"
+    }
+  ],
+  "errors": [],
+  "trades": [],
+  "screenshots": {},
+  "occupation": "publican",
+  "building": "Copper Kettle Wayside",
+  "workerId": "civ:surface-v1:27501:-7:-2:copper-kettle:publican",
+  "route": [
+    [
+      -5046.5,
+      8,
+      -1155.5
+    ],
+    [
+      -5047.5,
+      8,
+      -1155.5
+    ],
+    [
+      -5047.5,
+      8,
+      -1156.5
+    ],
+    [
+      -5046.5,
+      8,
+      -1156.5
+    ],
+    [
+      -5045.5,
+      8,
+      -1156.5
+    ]
+  ],
+  "counter": [
+    -5044,
+    8,
+    -1157
+  ],
+  "fixtures": [
+    {
+      "at": [
+        7,
+        1,
+        3
+      ],
+      "asset": "pack4:059",
+      "numericId": 172,
+      "orientation": 0
+    },
+    {
+      "at": [
+        11,
+        1,
+        6
+      ],
+      "asset": "pack4:058",
+      "numericId": 171,
+      "orientation": 0
+    }
+  ],
+  "item": {
+    "schemaVersion": 1,
+    "id": "artifice:material:dry-twig",
+    "name": "Dry Twig",
+    "description": "A light woody branch useful in basic assembly.",
+    "category": "wood",
+    "rarity": "common",
+    "tier": 0,
+    "stackMax": 64,
+    "icon": "assets/age-of-artifice/rm/dry-twig.svg",
+    "tags": [
+      "twig",
+      "lightweight"
+    ],
+    "properties": [
+      "lightweight"
+    ],
+    "acquisition": {
+      "status": "pending-owner-mapping",
+      "proposal": "Deadwood gathering candidate; source owner mapping pending."
+    },
+    "intendedUses": [
+      "handles",
+      "basic crafting"
+    ]
+  },
+  "policy": "adventure:ad6:saffroncup-v1",
+  "capacity": 10,
+  "ownerReview": {
+    "queueRevision": 1102,
+    "snapshotSha256": "1f87d4f7c0422690960f11de9c99e405b6e87f1798c4cc810fcd1a8fc469db5a",
+    "archiveSha256": "3b72e184641a23dc4d9c2a9482c8650a87dc55998ee21208e159afea5290f1f6",
+    "geometrySha256": "01919d7f9a575b8fe2ff7d51a7947bf30220a6682126fc78b2dd0311258ab63e",
+    "state": "pending-root-reservation",
+    "advanced": false,
+    "conflicts": [],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  },
+  "sourceSha256": "f9f7e57813df1d5f8d4f6442a45a78fd9913efbbf3170aee105b200176793ae0",
+  "publicPath": {
+    "walkIn": [
+      [
+        -5047.5,
+        4.93017578125,
+        -1170.5
+      ],
+      [
+        -5047.5,
+        4.93017578125,
+        -1169.5
+      ],
+      [
+        -5047.5,
+        4.93017578125,
+        -1168.5
+      ],
+      [
+        -5047.5,
+        4.93017578125,
+        -1167.5
+      ],
+      [
+        -5047.5,
+        4.93017578125,
+        -1166.5
+      ],
+      [
+        -5047.5,
+        5,
+        -1165.5
+      ],
+      [
+        -5047.4,
+        5,
+        -1165.5
+      ],
+      [
+        -5047.4,
+        5,
+        -1164.5
+      ],
+      [
+        -5047.4,
+        5,
+        -1163.5
+      ],
+      [
+        -5047.4,
+        6,
+        -1162.5
+      ],
+      [
+        -5047.4,
+        7,
+        -1161.5
+      ],
+      [
+        -5047.4,
+        8,
+        -1159.5
+      ],
+      [
+        -5047.5,
+        8,
+        -1158.5
+      ],
+      [
+        -5046.5,
+        8,
+        -1158.5
+      ],
+      [
+        -5045.5,
+        8,
+        -1158.5
+      ],
+      [
+        -5044.5,
+        8,
+        -1158.5
+      ],
+      [
+        -5044.5,
+        8,
+        -1157.5
+      ],
+      [
+        -5044.5,
+        8,
+        -1156.5
+      ],
+      [
+        -5043.5,
+        8,
+        -1156.5
+      ]
+    ],
+    "start": [
+      -5048,
+      5,
+      -1171
+    ],
+    "aside": [
+      -5044.5,
+      8,
+      -1156.5
+    ],
+    "forward": {
+      "ok": true,
+      "frames": 268,
+      "reached": 19,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 343,
+      "reached": 19,
+      "reason": null
+    },
+    "leaves": []
+  },
+  "startedUtc": "2026-12-27T13:45:24.322Z",
+  "browser": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "browserVersion": "159.0.8154.113",
+  "boots": [
+    {
+      "originStopped": false,
+      "fromServiceWorker": true,
+      "offline": true,
+      "htmlSha256": "dd1df296d08df9c49f5d9f64e62e23ad5bc2d9bac0d0fd2a807c229e20cbc9c6"
+    }
+  ],
+  "prestigeQualification": [
+    {
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:27501:-7:-2",
+      "seed": 27501,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "881e7b5a2e4c783bddab2873804f1c169529d80b39f0b3ab4251b52ed80f1ae9",
+      "pavedStageSha256": "7e9f1c3cdf3354cd13f8ef15a78de181aa46a3c1c4023401015f489c111b0cac"
+    }
+  ],
+  "healthReady": [
+    {
+      "measured": true,
+      "health": 100,
+      "elapsed": 0.05020000000000073,
+      "authority": "canonical",
+      "reads": 16,
+      "ms": 1405
+    }
+  ],
+  "held": {
+    "receipt": {
+      "placementSha256": "881e7b5a2e4c783bddab2873804f1c169529d80b39f0b3ab4251b52ed80f1ae9",
+      "pavedStageSha256": "7e9f1c3cdf3354cd13f8ef15a78de181aa46a3c1c4023401015f489c111b0cac",
+      "plots": [
+        {
+          "canonicalId": "r1:tavern:temperate:small:002",
+          "sourceVersion": "f9f7e57813df1d5f8d4f6442a45a78fd9913efbbf3170aee105b200176793ae0",
+          "origin": [
+            -5053,
+            7,
+            -1161
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          -5046,
+          8,
+          -1158
+        ],
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -5042,
+          8,
+          -1155
+        ],
+        "numericId": 171,
+        "orientation": 0
+      }
+    ],
+    "doors": [
+      {
+        "point": [
+          -5048,
+          8,
+          -1160
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 0,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "point": [
+          -5048,
+          9,
+          -1160
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 0,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "point": [
+          -5049,
+          8,
+          -1152
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 0,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "point": [
+          -5049,
+          9,
+          -1152
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 0,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "point": [
+          -5044,
+          8,
+          -1150
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 1,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "point": [
+          -5044,
+          9,
+          -1150
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 1,
+          "variant": "standard",
+          "open": true
+        }
+      }
+    ],
+    "banks": {
+      "base": "4a41c703a9639c10f5f3639c7c9075c8200954502a146b76de6f9cef8fbebb04",
+      "profile": "3622c97300bda8615d6477580ccdfa3d866acc8babdc68a0d85d6be18c768f79",
+      "pack2": "6873293c1d82f41a1ed624997417f08651e0800287badc18f7896e5950b31d75",
+      "manual14": "ccfb1f91e688e840c829fd368d7afc029e4462c9b2af2cae90f1fc2522c5719d",
+      "pack5": "3fee10bbc2885177a94d189a03532c4f9ddd66cab2563866300fa63110f31248",
+      "pack3": "6249b75621e190775705dbeca3d2253698040c7c53765c0579f39bc21d73071c"
+    }
+  },
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:62696",
+    "profileAbsentMs": 1798379124331,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "8bd10620329989962117dcb459a355b230b105ddbdbad72e6a08341c424321c8",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798379124953,
+        "requests": [
+          {
+            "requestId": "19F39A3516B9F909AF9D2DA8D8CA7686",
+            "method": "GET",
+            "url": "http://127.0.0.1:62696/preboot",
+            "ms": 1798379124968
+          },
+          {
+            "requestId": "52E0F95D46788ECDBBF9BFB109F19E7B",
+            "method": "GET",
+            "url": "http://127.0.0.1:62696/?alpha-preview",
+            "ms": 1798379141508
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "19F39A3516B9F909AF9D2DA8D8CA7686",
+            "url": "http://127.0.0.1:62696/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798379125651
+          },
+          {
+            "requestId": "52E0F95D46788ECDBBF9BFB109F19E7B",
+            "url": "http://127.0.0.1:62696/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798379141510
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:62696/preboot",
+            "ms": 1798379125658
+          },
+          {
+            "url": "http://127.0.0.1:62696/?alpha-preview",
+            "ms": 1798379141513
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:62696/preboot",
+            "ms": 1798379124961
+          },
+          {
+            "url": "http://127.0.0.1:62696/?alpha-preview",
+            "ms": 1798379141500
+          }
+        ],
+        "closedMs": 1798379161203,
+        "sessions": [
+          {
+            "name": "Session_13442852727305755",
+            "bytes": 12328,
+            "sha256": "e7b2851205c4be5eba77f2b16274792d690760debb8a6233753ff80b9817b9ce",
+            "createdMs": 1798379127302.5337,
+            "modifiedMs": 1798379161004.9766,
+            "visits": [
+              "http://127.0.0.1:62696/preboot",
+              "http://127.0.0.1:62696/?alpha-preview"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "elapsedMs": 36884,
+  "finishedUtc": "2026-12-27T13:46:01.206Z"
+}
