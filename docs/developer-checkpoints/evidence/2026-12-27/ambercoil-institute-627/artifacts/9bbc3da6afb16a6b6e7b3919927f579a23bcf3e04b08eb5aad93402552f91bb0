@@ -1,0 +1,379 @@
+{
+  "schema": "mythwrought.business-pool-15.public-access.v1",
+  "id": "r4:magical-research-institute:desert:small:03",
+  "version": "9bfc4bb49ffec1b468e2614b9d001e73dea375272518da59b3f44a12ec00ed90",
+  "workerFree": true,
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "admitted": false,
+  "rootBinding": {
+    "pair": "c8629b62cf47ab63c31168662694c444bb4b8bed3eec255e9d754eff1139eaf9",
+    "source": "9bfc4bb49ffec1b468e2614b9d001e73dea375272518da59b3f44a12ec00ed90",
+    "native": "15e0c53b6f8f8e64901e50ec4f77c46e8fd7914369a46bb49bec190f11d11ecb",
+    "plot": [
+      24999,
+      8,
+      8203
+    ],
+    "site": "civ:surface-v1:27379:32:10",
+    "turns": 0,
+    "intake": "8b12b8e2b930398207f94df3b691621a7e8135ad1c20e4c2baa8662fb055b16b",
+    "subject": "c6c233291998cdd6fbc651e5fd9e19a3eb5a62ebdfb30179356aac9e6416bde2",
+    "walk": "7c23e5bc849cbc51045b497fc1732702ff183d82aaa6c0dd08bde3d915b6f781",
+    "circuit": "fc8c8f62e884e79ed363d5765d3c1e6a730b0c19348070a919d37fa36de89c77",
+    "access": [
+      [
+        25008,
+        8199
+      ],
+      [
+        25007,
+        8199
+      ],
+      [
+        25006,
+        8199
+      ],
+      [
+        25009,
+        8199
+      ],
+      [
+        25005,
+        8199
+      ],
+      [
+        25009,
+        8200
+      ],
+      [
+        25009,
+        8201
+      ],
+      [
+        25009,
+        8202
+      ],
+      [
+        25009,
+        8203
+      ],
+      [
+        25009,
+        8204
+      ],
+      [
+        25009,
+        8205
+      ]
+    ],
+    "ownerReview": "599e397cd2ad95f779ee10ee7cb1ee8949a0f57d1e47eec7ef87dbd9586cbff5",
+    "rootReservation": 1212
+  },
+  "publicCircuitSha256": "fc8c8f62e884e79ed363d5765d3c1e6a730b0c19348070a919d37fa36de89c77",
+  "ownerReview": {
+    "queueRevision": 1123,
+    "snapshotSha256": "d7fbf93d290cf34cea614e6651789b718400efa1d55300d099ce91f9e5722c24",
+    "archiveSha256": "e61fd2d2f947e209c79d3858e2763742362990282e5760636ecec89694922b4f",
+    "geometrySha256": "770a757f371c53a6a71e1cd90500d092f11e8dd91d6dc3c3b34ae0394a54e952",
+    "state": "pending-root-reservation",
+    "advanced": false,
+    "conflicts": [],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  },
+  "agent": "Business Pool 15",
+  "job": "Research hall access through the original open hinged entrance. The two authored fixtures are inactive. No NPC service, exercise, trade or restocking requirement is present in this version.",
+  "role": {
+    "kind": "passive-public-access",
+    "worker": false,
+    "priceCoins": null,
+    "rooms": [
+      "research-hall",
+      "secure-repository",
+      "sun-survey",
+      "sand-crystallography",
+      "heat-exchange-lab",
+      "spectral-study"
+    ],
+    "fixtures": [
+      {
+        "at": [
+          10,
+          2,
+          20
+        ],
+        "role": "fixture",
+        "asset": "pack4:058",
+        "facing": "north",
+        "feature": "unapproved-bench"
+      },
+      {
+        "at": [
+          25,
+          2,
+          41
+        ],
+        "role": "fixture",
+        "asset": "pack4:059",
+        "facing": "north",
+        "feature": "unapproved-scribe-table"
+      }
+    ],
+    "gate": [
+      25009,
+      10,
+      8204
+    ]
+  },
+  "features": [
+    {
+      "kind": "visitor-bench",
+      "at": [
+        10,
+        2,
+        20
+      ],
+      "dependency": "pack4:058",
+      "active": false
+    },
+    {
+      "kind": "work-table",
+      "at": [
+        25,
+        2,
+        41
+      ],
+      "dependency": "pack4:059",
+      "active": false
+    }
+  ],
+  "sourceName": "Ambercoil Sun and Sand Institute",
+  "privateQualification": {
+    "warm": {
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:27379:32:10",
+      "seed": 27379,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "e2f495104cd7b4f99fb89bb15dc7f9004fb9aea948e11ed4210224597f912f46",
+      "pavedStageSha256": "33ab735773bdfacd345c7199edb588e2fe1a4512cb125f0c41a611614db38f9f"
+    },
+    "cold": {
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:27379:32:10",
+      "seed": 27379,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "e2f495104cd7b4f99fb89bb15dc7f9004fb9aea948e11ed4210224597f912f46",
+      "pavedStageSha256": "33ab735773bdfacd345c7199edb588e2fe1a4512cb125f0c41a611614db38f9f"
+    }
+  },
+  "nativeBase": "6259df93b0fae120c61ab4628d92058ee482ad17",
+  "base": "750ab933f5c24e751ea4731380c720718a6d2ab7",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "placementContractSha256": "fa68230ac2168bb75856668147d979e4be3b64461b5fadd1ab9679c146fc4eea",
+  "scope": {
+    "site": "civ:surface-v1:27379:32:10",
+    "seed": 27379,
+    "generator": "mythwrought-world-ascension-v120",
+    "biome": "desert",
+    "classification": "village",
+    "origin": [
+      24999,
+      8,
+      8203
+    ],
+    "turns": 0,
+    "placementSha256": "e2f495104cd7b4f99fb89bb15dc7f9004fb9aea948e11ed4210224597f912f46",
+    "pavingSha256": "33ab735773bdfacd345c7199edb588e2fe1a4512cb125f0c41a611614db38f9f",
+    "baselineSha256": "9683ec61dfd90e839b4bfd6945fd25ec90c9f51be19a9bc99b3a0024dd6cf8b5",
+    "runtimeDependenciesSha256": "d1c13cb693e81ece878f2483ee9b4fcb5c8e2f6e80c354cc4253400793897495"
+  },
+  "reportSha256": "6b6282bab98a5dd2f52675476b425a2f8f36edcae332f635c6617780f0d61f9b",
+  "nativePairSha256": "c8629b62cf47ab63c31168662694c444bb4b8bed3eec255e9d754eff1139eaf9",
+  "nativeReportSha256": "15e0c53b6f8f8e64901e50ec4f77c46e8fd7914369a46bb49bec190f11d11ecb",
+  "manifestSha256": "d1c13cb693e81ece878f2483ee9b4fcb5c8e2f6e80c354cc4253400793897495",
+  "alphaScopeSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+  "pavedWalkSha256": "7c23e5bc849cbc51045b497fc1732702ff183d82aaa6c0dd08bde3d915b6f781",
+  "auditSha256": "e9c6caa62a10252b201ae96c97a06ff9d021d47517a2b991e6bee1a0e8c32f9e",
+  "visualUnionProofSha256": "184d7d4ea475c65ef202756efbbe038e26ab9e9d8f7865d55422facb7e9493f7",
+  "installed": {
+    "publicAccess": [
+      {
+        "kind": "research-hall",
+        "index": 24,
+        "at": [
+          25021.5,
+          10,
+          8217.5
+        ]
+      },
+      {
+        "kind": "secure-repository",
+        "index": 89,
+        "at": [
+          25022.5,
+          10,
+          8257.5
+        ]
+      },
+      {
+        "kind": "spectral-study",
+        "index": 99,
+        "at": [
+          25031.5,
+          10,
+          8258.5
+        ]
+      },
+      {
+        "kind": "work-table",
+        "index": 151,
+        "at": [
+          25024.5,
+          10,
+          8243.5
+        ]
+      },
+      {
+        "kind": "heat-exchange-lab",
+        "index": 163,
+        "at": [
+          25019.5,
+          10,
+          8236.5
+        ]
+      },
+      {
+        "kind": "sand-crystallography",
+        "index": 177,
+        "at": [
+          25009.5,
+          10,
+          8232.5
+        ]
+      },
+      {
+        "kind": "visitor-bench",
+        "index": 189,
+        "at": [
+          25009.5,
+          10,
+          8222.5
+        ]
+      },
+      {
+        "kind": "sun-survey",
+        "index": 202,
+        "at": [
+          25009.5,
+          10,
+          8209.5
+        ]
+      },
+      {
+        "kind": "inside",
+        "index": 206,
+        "at": [
+          25009.5,
+          10,
+          8205.5
+        ]
+      }
+    ],
+    "walkedRoomStops": 207,
+    "fullRouteStops": 229,
+    "wholeExteriorActualOwners": [
+      "1562,512",
+      "1562,513",
+      "1562,514",
+      "1562,515",
+      "1562,516",
+      "1563,512",
+      "1563,513",
+      "1563,514",
+      "1563,515",
+      "1563,516",
+      "1564,513",
+      "1564,514",
+      "1564,515",
+      "1564,516"
+    ],
+    "walk": "Continuous W input from the outer reserved approach through north door and back",
+    "legs": [
+      12,
+      12
+    ],
+    "positioning": "Separate grounded exterior cameras, outer approach start and cold hall. No repositioning during the crossings or room circuit.",
+    "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+    "preset": "economy",
+    "stockSave": "World edits verified and saved",
+    "cold": "ECONNREFUSED",
+    "owners": [
+      "1562,512",
+      "1562,513",
+      "1562,514",
+      "1562,515",
+      "1562,516",
+      "1563,512",
+      "1563,513",
+      "1563,514",
+      "1563,515",
+      "1563,516",
+      "1564,513",
+      "1564,514",
+      "1564,515",
+      "1564,516"
+    ],
+    "elapsedMs": {
+      "installed": 17266,
+      "warm": 36456,
+      "exterior": 49257,
+      "occupancy": 50152,
+      "interior": 54044,
+      "rooms": 113630,
+      "returned": 117397,
+      "saved": 119969,
+      "groundedColdHall": 207744,
+      "cold": 222148
+    }
+  },
+  "settlementName": "Umberbrook",
+  "fixtures": [
+    {
+      "at": [
+        25009,
+        10,
+        8223
+      ],
+      "role": "fixture",
+      "manual": true,
+      "id": 171
+    },
+    {
+      "at": [
+        25024,
+        10,
+        8244
+      ],
+      "role": "fixture",
+      "manual": true,
+      "id": 172
+    }
+  ],
+  "runnerSha256": "4e06abb317d79f1188bc7b0793073ce4f9d02a6ddbc5ddeafe4093cdb7301040",
+  "screenshots": {
+    "exterior.png": "5f65d5dff435bac7ac598e84077a98cebd91839b277b34cfeab8aeddfd189e3c",
+    "exterior-2.png": "8ce1b51102192c6ddefa3a2dc62bd1681449f7a1ce388c118253ec59f66a6adc",
+    "interior.png": "e56e07d91c49b5fe96ef1070af4686e2b647aa93ebea343cccad7aa3b0ee9747",
+    "cold-hall.png": "1572d77570fc0cac04f8995b0d0a9c378aada979e02c3dd40b1d67de30395cc1",
+    "settings-save.png": "bc3be7f0e1f87a4112d1eb9a35e893ce313c75b78baf03c789ebe621b7eb7e4f"
+  },
+  "pavedWalkFrames": 257,
+  "physicalCells": 6306,
+  "verificationScope": "Private function review only. No catalog or site-count decision."
+}
