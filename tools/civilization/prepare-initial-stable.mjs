@@ -13,6 +13,8 @@ import {originalRegionalStableShelters} from '../../src/civilization/original-st
 import {draftVillagePlacementStorage,readVillagePlacementSave} from '../../src/civilization/placement-save-repair.mjs';
 import {consecutiveVillageRoadStages,openVillagePlacementStage} from '../../src/civilization/placement-stage.mjs';
 import {buildReviewedHearthOverlay} from '../../src/civilization/reviewed-hearth-overlay.mjs';
+import {authoredBareRecessFacing} from '../../src/civilization/authored-bare-recess.mjs';
+import {orientFoundationContact} from '../../src/civilization/settlement-foundation-centers.mjs';
 import {housePositions} from '../../src/civilization/hearth-materializer.mjs';
 import {inspectPrimarySettlementSite,matchesPrimarySettlementBiome,settlementClassAtRegion} from '../../src/civilization/site-discovery.mjs';
 import {mountSettlementConstruction} from '../../src/civilization/settlement-materializer.mjs';
@@ -87,10 +89,22 @@ export async function openPendingStable(builder,{canonicalId,sourceVersion,place
       planPlacement:(id,o,ground)=>exact(id,o)&&o.turns===0?planBuildingPlacement(placement,{origin:o.origin,turns:0},ground):null})};
 }
 
+// Placement stages store the turn and origin. Recover an authored side entrance
+// before asking the stock house transform to check the exact portal cell.
+function stableEntrance(overlay,plot){
+  const directions=['north','east','south','west'], bare=authoredBareRecessFacing(overlay.original);
+  assert(directions[plot.turns]);
+  if(!bare)return {facing:directions[plot.turns]};
+  const {width,depth}=overlay.original.footprint;
+  const [x,y,z]=overlay.original.portals.find(p=>p.from==='outside').at;
+  const [u,v]=orientFoundationContact(x,z,width,depth,plot.turns);
+  return {facing:directions[(directions.indexOf(bare.facing)+plot.turns)%4],
+    at:[plot.origin[0]+u,plot.origin[1]+y,plot.origin[2]+v]};
+}
+
 /** Compare the authored certified local cells through the same stock Hearth transform as actual placement. */
 export function verifiedStablePenColumns({overlay,plot,certified,expected}){
- const facing=['north','east','south','west'][plot.turns];assert(facing);
- const {at}=housePositions(overlay,{...plot,entrances:[{facing}]});
+ const {at}=housePositions(overlay,{...plot,entrances:[stableEntrance(overlay,plot)]});
  const rotated=certified.map(r=>{const [x,,z]=at(r.at);return column([x-plot.origin[0],z-plot.origin[2]]);}).sort();
  assert.deepEqual(rotated,expected.map(column).sort(),'Incomplete or wrong-turn authored pen');
  return true;
@@ -107,8 +121,8 @@ export async function inspectStagedStable({blueprint,policy,mount,explicitPolicy
     const stockShelter=explicitPolicy?openStandaloneStableShelter(world,plot,()=>true,policy):inspectRegionalStableShelter(world,plots);
     assert(stockShelter,'The stock shelter owner does not find every floor and roof cell');
     onCheck('verify-stable-native-animal-route');
-    const overlay=mount(blueprint),facing=['north','east','south','west'][plot.turns];
-    const shelter=verifyOriginalStableShelter(world,blueprint,{...plot,entrances:[{facing}]},overlay,explicitPolicy?policy:undefined);
+    const overlay=mount(blueprint);
+    const shelter=verifyOriginalStableShelter(world,blueprint,{...plot,entrances:[stableEntrance(overlay,plot)]},overlay,explicitPolicy?policy:undefined);
     onCheck('verify-stable-complete-pen-coverage');
     assert(shelter.liveCoverage&&shelter.pens.length===policy.penNames.length);
     const pens=policy.penNames.map((name,i)=>{

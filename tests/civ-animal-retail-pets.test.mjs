@@ -185,7 +185,7 @@ test('Builder sources retain every exact fixture, display, door and counter', { 
 test('Village sources retain every exact fixture, display, door and counter', { skip: !process.env.BUILDER && 'BUILDER=pinned Builder checkout' }, async () => {
   const { openPinnedBuilderSources } = await import('../tools/civilization/pinned-builder-sources.mjs');
   const frozen = await openPinnedBuilderSources(process.env.BUILDER);
-  for (const shop of petShopSources.filter(s=>s.size==='medium'||s.key==='rimefin')) {
+  for (const shop of petShopSources.filter(s=>s.size==='medium'||s.key==='rimefin'||s.key==='fernmantle')) {
     const { blueprint } = await frozen.inherited.inspectPlacementSource(shop.canonicalId, shop.sourceVersion);
     assert.equal(blueprint.title, shop.building);
     const proof = await prepareReviewedGeneralStore(blueprint, shop.sourceVersion);
@@ -196,6 +196,22 @@ test('Village sources retain every exact fixture, display, door and counter', { 
     const [x, y, z] = proof.choices.find(f => f.asset === 'pack5:086').at;
     assert.deepEqual(shop.publicCell, [x, y, z - 1]);
     assert.deepEqual(shop.route.at(-1), [x, y, z + 1]);
+    if (shop.key === 'fernmantle') {
+      assert.deepEqual([proof.skip, proof.moves, proof.supports], [[], [], []]);
+      const supplies = proof.choices.find(f => f.authoredUse === 'supply-display');
+      assert.deepEqual(supplies.at, [15, 2, 7]);
+      assert.deepEqual(shop.route[0], [14, 2, 7]);
+      assert.equal(shop.route.length, 10);
+      const worker = new Set(shop.route.map(cell => cell.join()));
+      assert.equal(worker.size, shop.route.length);
+      assert.equal(shop.paired.publicCourses.length, 2);
+      for (const {entry, route} of shop.paired.publicCourses) {
+        const [col, y, z] = entry;
+        assert.deepEqual(route.slice(0, 3), [entry, [col, y, z + 1], [col, y, z + 2]]);
+        assert.deepEqual(route.slice(-4), [[8, y, 7], [8, y, 6], [7, y, 6], shop.publicCell]);
+        assert(route.every(cell => !worker.has(cell.join())));
+      }
+    }
     const moved = structuredClone(blueprint);
     moved.voxels.find(v => v.material === 'pack5:086').x++;
     assert.equal(await prepareReviewedGeneralStore(moved, shop.sourceVersion), null);

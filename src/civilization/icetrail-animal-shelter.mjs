@@ -100,7 +100,16 @@ function regionalShelters(world, plots, policies = originalRegionalStableShelter
       const roof = world.pack3Runtime?.get([x, roofY, z]);
       return roof?.id === pack3Id && roof.yaw === yaw;
     };
-    const intact = () => policy.columns.every(([x, z]) => covered(x + originX, z + originZ));
+    // A named internal bay loses its shelter when its rail is removed
+    // or its original doorless gate is obstructed.
+    const intactBay = ({gate:[u,y,v]}) => {
+      const x = originX + u, z = originZ + v;
+      return world.get(x,floorY,z) === policy.floor &&
+        world.get(x,floorY+y,z) === BLOCK.AIR && world.get(x,floorY+y+1,z) === BLOCK.AIR &&
+        [-1,0,1].every(dx => world.get(x+dx,floorY+y,z-2) === BLOCK.WOOD);
+    };
+    const intact = () => (!policy.bays || policy.bays.every(intactBay)) &&
+      policy.columns.every(([x, z]) => covered(x + originX, z + originZ));
     const coveredFootprint = footprint => {
       const pen = columns.get(footprint[0].join(','))?.pen;
       return footprint.every(([x, z]) => columns.get([x, z].join(','))?.pen === pen && covered(x, z));

@@ -20,6 +20,60 @@ const facings = ['north', 'east', 'south', 'west'];
 const center = ([x, feet, z]) => [x + .5, feet, z + .5];
 const distanceTo = (point, target) => point.reduce((sum, value, axis) => sum + Math.abs(value - target[axis]), 0);
 
+// Long connected aisles cross several named rooms. Walk the original portals
+// in order. Both directions of every leg must pass the stock cow navigator.
+function checkCaravanRoute(blueprint, policy, pen, aisle, certified, grounded, traverse) {
+  const walk = new Set(blueprint.walkable.map(p => p.join()));
+  const entrance = blueprint.portals.find(p => p.from === 'outside');
+  assert(entrance.passable && entrance.to === policy.linkedPenAisle);
+  const chain = policy.penRoutes[policy.penNames.indexOf(pen)];
+  const bay = policy.bays?.find(p=>p.name===pen);
+  assert.equal(chain.at(-1),bay?.wing??pen);
+  const points = [entrance.at];
+  let from = entrance.to;
+  function leg(target) {
+    assert(walk.has(target.join()) && grounded(target), 'Ungrounded livestock threshold '+target);
+    const start = points.at(-1);
+    const otherPortals = new Set(blueprint.portals.map(p=>p.at.join()).filter(k=>k!==target.join()));
+    const queue = [start], prior = new Map([[start.join(),null]]);
+    for (const [x,y,z] of queue) {
+      if (prior.has(target.join())) break;
+      for (const p of [[x+1,y,z],[x-1,y,z],[x,y,z+1],[x,y,z-1]]) {
+        const key = p.join();
+        if (prior.has(key) || !walk.has(key)) continue;
+        if (otherPortals.has(key)) continue;
+        prior.set(key,[x,y,z]);
+        queue.push(p);
+      }
+    }
+    assert(prior.has(target.join()),'Disconnected original livestock passage '+from+' to '+target);
+    const path = [];
+    for (let p=target; prior.get(p.join()); p=prior.get(p.join())) path.unshift(p);
+    for (const point of path) {
+      assert(grounded(point) && traverse(points.at(-1),point),'No reversible stock cow route to '+point);
+      points.push(point);
+    }
+  }
+  assert(grounded(entrance.at));
+  leg(aisle);
+  for (const to of chain) {
+    const portal = blueprint.portals.find(p=>p.from===from && p.to===to && p.passable);
+    assert(portal,'Missing original livestock portal '+from+' to '+to);
+    leg(portal.at);
+    from = to;
+  }
+  if (bay) {
+    assert.equal(certified.length,3);
+    leg(bay.gate);
+  }
+  const threshold = points.at(-1);
+  const stance = certified.filter(c=>grounded(c.at)).sort((a,b)=>distanceTo(a.at,threshold)-distanceTo(b.at,threshold))[0];
+  assert(stance,'No covered livestock stance in '+pen);
+  leg(stance.at);
+  return {room:pen, stance:stance.at, certified, via:chain.at(-2)??entrance.to, reversibleWaypoints:points,
+    ...(bay && {gate:bay.gate,wing:bay.wing})};
+}
+
 /** Authored arrival may connect a stable with two, four or more pens. The
  * exact passable interior portal, not a room-count heuristic, chooses loading stances. */
 export function stableLoadingApproach({blueprint,loading,aisleRoom,linkedPolicy,rooms}){
@@ -28,6 +82,29 @@ export function stableLoadingApproach({blueprint,loading,aisleRoom,linkedPolicy,
  const points=portal?blueprint.walkable.filter(point=>point.every((n,i)=>n>=loading.min[i]&&n<loading.max[i])).sort((a,b)=>distanceTo(a,portal.at)-distanceTo(b,portal.at)):blueprint.walkable;
  return{portal:portal||null,points};
 }
+// The producer names this physical portal "west service court", but its
+// generic room box is on the opposite side. Use only the actual west
+// tether outline with its original ridge. Keep all portal cells clear.
+function tetherWingStances(blueprint,room,policy) {
+  assert.equal(blueprint.id,'r1:stable:desert:medium:005');
+  const {outline,ridge,threshold}=policy.tetherWing;
+  const {program,outlineRectangles}=blueprint.architecturalIdentity;
+  assert(program.includes('shaded western tether wing'));
+  const [left,front,right,back]=outlineRectangles[outline];
+  assert.deepEqual([left,front,right,back],[7,11,20,44]);
+  const entry=blueprint.portals.find(p=>p.from===policy.linkedPenAisle && p.to===room.id);
+  assert(entry?.passable && entry.opening==='two-high-physical-opening');
+  assert.deepEqual(entry.at,threshold);
+  const under=new Set(blueprint.placements.filter(c=>c.role==='roof'&&
+    c.roofProfile===ridge&&c.asset==='pack3:023').map(({at:[x,,z]})=>[x,z].join()));
+  const inside=([x,y,z])=>y===1 && x>left && x<right && z>front && z<back && under.has([x,z].join());
+  assert(inside(entry.at));
+  const openings=new Set(blueprint.portals.map(p=>p.at.join()));
+  const stances=blueprint.walkable.filter(p=>inside(p)&&!openings.has(p.join()));
+  assert.equal(stances.length,policy.columns.length);
+  return stances;
+}
+
 export function verifyOriginalStableShelter(world, blueprint, plan, overlay, reviewedPolicy) {
   const legacyPlan = blueprint.architecturalIdentity?.plan === 'stable';
   if (blueprint.category !== 'stable') return undefined;
@@ -43,7 +120,18 @@ export function verifyOriginalStableShelter(world, blueprint, plan, overlay, rev
   const linkedPens = brambleclasp || Boolean(linkedPolicy);
   const authoredPens = legacyPlan ? penNames : brambleclasp ? brambleclaspPens :
     linkedPolicy ? new Set(linkedPolicy.penNames) : null;
-  const rooms = blueprint.rooms.filter(room => authoredPens ? authoredPens.has(room.id) :
+  // Read the eight named bays from the producer's solid rear rails.
+  // Their gates are literal openings inside a room, never extra door leaves.
+  const rooms = linkedPolicy?.bays?.map(({name,wing,gate:[x,y,z]})=>{
+    const parent = blueprint.rooms.find(room => room.id===wing);
+    const rails = blueprint.placements.filter(c=>c.originalEmptyStallRail===name);
+    assert(parent && rails.every(c=>c.asset==='live:wood' && c.role==='partition' &&
+      c.occupancy.kind==='full-cell' && world.get(...housePositions(overlay,plan).at(c.at))===BLOCK.WOOD));
+    assert.deepEqual(rails.map(c=>c.at),[-1,0,1].map(dx=>[x+dx,y,z-2]));
+    const min=[x-1,y,z-1], max=[x+2,y+1,z];
+    assert(min.every((v,i)=>v>=parent.min[i] && max[i]<=parent.max[i]));
+    return {id:name,min,max};
+  }) ?? blueprint.rooms.filter(room => authoredPens ? authoredPens.has(room.id) :
     /^(?:west|east)-(?:forward|middle|rear)$|^(?:west|east)-.+-(?:stall|shelter)$|^(?:west|east)-.+-pen(?:-|$)/.test(room.id));
   const authoredAisle = legacyPlan ? 'aisle' : brambleclasp ? 'front-bough-reception' : linkedPolicy?.linkedPenAisle;
   const namedAisle = blueprint.rooms.find(room => authoredAisle ? room.id === authoredAisle : /aisle|carriage-lane/.test(room.id));
@@ -116,7 +204,9 @@ export function verifyOriginalStableShelter(world, blueprint, plan, overlay, rev
   const pens = [];
   const reachedRooms = new Map([[aisleRoom.id, aisle]]);
   for (const room of rooms) {
-    const stances = blueprint.walkable.filter(point => inRoom(point, room));
+    const stances = linkedPolicy?.tetherWing ?
+      tetherWingStances(blueprint,room,linkedPolicy) :
+      blueprint.walkable.filter(point => inRoom(point, room));
     const certified = [];
     for (const [x, y, z] of stances) {
       const floor = [x, y - 1, z], floorId = stableFloor.get(placements.get(floor.join(','))?.asset);
@@ -131,6 +221,12 @@ export function verifyOriginalStableShelter(world, blueprint, plan, overlay, rev
         if (mounted?.id !== resolvePack3BuilderAsset(roof.asset, roofYaw).blockId || mounted.yaw !== roofYaw) continue;
       } else if (world.get(...at(roof.at)) !== roofId) continue;
       certified.push({ at: [x, y, z], floor: floorId, roof: roof.at, roofAsset: roof.asset, ...(linkedPens && { roofYaw }) });
+    }
+    if (registeredPolicy?.penRoutes) {
+      const target = p => playerAt(center(p));
+      pens.push(checkCaravanRoute(blueprint,registeredPolicy,room.id,aisleStance,certified,
+        p=>query.grounded(target(p),animal.body), (a,b)=>traversable(target(a),target(b))));
+      continue;
     }
     // The split wings enter each rear pen through its already verified front pen.
     const linked = linkedPens && blueprint.portals.find(({ from, to, passable }) =>

@@ -63,6 +63,18 @@ export const petShopSources = Object.freeze([
       stand(33, 34, 'pack4:059', 'service-table'), stand(26, 35, 'pack4:057', 'habitat-supply')],
     lanterns: [[23, 9], [10, 19], [30, 23], [12, 27], [12, 36], [29, 39]],
   }),
+
+  northShop({
+    key: 'fernmantle', canonicalId: 'r2:pet-shop:enchanted-forest:small:01', building: 'Fernmantle Staggered Companion Arcade',
+    sourceVersion: '8eebf61570f939138f11ae588ef22c3aaef87ca91974efac8284ff80990589f4',
+    placementSha256: '01169c8fb36795d331d38efa3f5958b41517c44addd2d942e56cb756bdbb779b',
+    dimensions: [57, 10, 40], entrance: [10, 5], publicAisle: [[8, 7], [8, 6], [6, 6]], clerkAisle: [[14, 7], [14, 8], [6, 8]],
+    choices: [counter(6, 7), shelf(15, 7, 'supply-display'), shelf(20, 12, 'empty-animal-display', 1, 'curio-arcade'),
+      shelf(32, 20, 'empty-animal-display', 3, 'curio-arcade'), shelf(27, 21, 'supply-display')],
+    workstations: [stand(45, 24, 'pack4:057', 'storage'), stand(40, 28, 'pack4:057', 'storage'),
+      stand(50, 34, 'pack4:057', 'storage')],
+    lanterns: [[12, 9], [24, 16], [36, 25], [48, 30]],
+  }),
 ]);
 
 export const petShopWares = Object.freeze(petShopSources.map(source => Object.freeze({

@@ -1,3 +1,4 @@
+import { caravanShelters } from '../../src/civilization/caravan-shelters.mjs';
 import {isRegisteredTownPetShop} from '../../src/civilization/original-pet-shops.mjs';
 import {isOpenRecess,openRecessPlacement} from './open-hearth-recess.mjs';
 // Developer input for the existing read-only frontage screen. No catalog admission or site authority.
@@ -107,6 +108,20 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
     assert.deepEqual([registered.category,registered.biome,registered.size,entry.sourceVersion],[category,biome,size,sourceVersion]);
     const eligibleClasses=classes.filter(c=>isSettlementSizeEligible(c,size));
     const ordinaryClasses=eligibleClasses.filter(classification=>production.acceptsSite({biome,classification}));
+    // Opening a reviewed original for a detached Town probe gives it no generation weight.
+    if (category === 'stable' && caravanShelters.some(p => p.canonicalId === canonicalId)) {
+      const {openCaravanStable} = await import('./caravan-stable-source.mjs');
+      const exact = await openCaravanStable(builder, canonicalId);
+      const {placement, policy} = exact;
+      const mounted = exact.mount(blueprint);
+      const contractSha256 = hash(placement);
+      check(eligibleClasses.includes(policy.settlement) && policy.sourceVersion === sourceVersion &&
+        contractSha256 === policy.placementContractSha256, 'changed-original-animal-shelter');
+      return {placement,readTransfer,mounted,report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,
+        sourcePath:original.sourcePath,sourceBlob:original.sourceBlob,contractSha256,dimensions:placement.dimensions,
+        contacts:placement.foundations.length,turns:0,state:'source-bound-only',basis:'registered-hearth-intrinsic',
+        requires:['prefab-receipt','two-installed-stable-witnesses','owner-review']},retainedRefusal:'requires-stock-stable-receiver'};
+    }
     // The approved original stall-divider receipt pairs these authored cells. Reopen
     // that receipt instead of asking the generic single-cell resolver to guess.
     if(canonicalId==='r1:stable:enchanted-forest:medium:002'||canonicalId==='r1:stable:desert:medium:002'||canonicalId==='r1:stable:enchanted-forest:small:001'||canonicalId==='r1:stable:snow:medium:002'){

@@ -122,7 +122,7 @@ import {planHeightStream} from '../src/world-height-stream.mjs';
 import {sectionWindow, sectionChunkRadius} from '../src/depth.mjs';
 import {runtimeMeshKey} from '../src/world-height.mjs';
 const projected = new Map();
-const previewSpan = { fernhaven: 29, rimehaven: 39, rimefin: 25, dunepaw: 42, willowpaw: 44 }[source.key];
+const previewSpan = { fernmantle: 28, fernhaven: 29, rimehaven: 39, rimefin: 25, dunepaw: 42, willowpaw: 44 }[source.key];
 function projectsFullFront({at:[x,feet,z]}) {
   if (!previewSpan) return true;
   const key = [Math.floor(x/16),feet,Math.floor(z/16)].join();

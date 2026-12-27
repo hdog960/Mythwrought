@@ -31,7 +31,7 @@ import {originalMossbasinBath} from './original-forest-bathhouses.mjs';
 const reviewedButchers=()=>generalStoreSources.filter(s=>s.category==='butcher').map(s=>({...s,placementContractSha256:s.placementSha256}));
 // Exact original paired village and town pet counters keep the whole-crown, bearing,
 // grade and route requirements used by registered food shops.
-const northPetHills=()=>generalStoreSources.filter(s=>((s.category==='pet-shop'&&(s.size==='medium'||s.key==='rimefin'))||isRegisteredTownPetShop(s))&&
+const northPetHills=()=>generalStoreSources.filter(s=>((s.category==='pet-shop'&&(s.size==='medium'||s.key==='rimefin'||s.key==='fernmantle'))||isRegisteredTownPetShop(s))&&
   s.paired?.entrances.length===2&&s.paired.entrances.every(d=>d.road&&d.facing==='north'))
   .map(s=>({...s,placementContractSha256:s.placementSha256}));
 const exactHearthHillPolicies=()=>[originalStonefallBath,originalFrostspireBath,originalMossbasinBath,originalRimevaultBath,...exactTownBathHillPolicies,...originalRegionalStableShelters,...originalRegionalInns,...originalSnowTownGrainBarns,...originalTownGrainBarns,...villageButchers,...villageBakeries,...originalVillagePublicans,...reviewedButchers(),...northPetHills()].filter(p=>p.placementContractSha256);

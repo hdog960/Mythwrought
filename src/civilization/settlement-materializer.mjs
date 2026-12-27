@@ -609,7 +609,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
       const orient = tradePlacementTransform(blueprint, plan);
       // The hill proof itself binds the exact registered trade source and contract before any terrain is read.
       if (ordinaryInstitutionHill && (blueprint.category === 'butcher' || blueprint.category === 'bakery' ||
-          blueprint.category === 'pet-shop' && generalStoreSources.some(s => ((s.category==='pet-shop'&&(s.size==='medium'||s.key==='rimefin')) ||
+          blueprint.category === 'pet-shop' && generalStoreSources.some(s => ((s.category==='pet-shop'&&(s.size==='medium'||s.key==='rimefin'||s.key==='fernmantle')) ||
             (isRegisteredTownPetShop(s) && site.classification === 'town')) &&
             s.canonicalId === plan.canonicalId && s.sourceVersion === plan.sourceVersion && s.frontWing === 'north') ||
           blueprint.category === 'bank' && (bankHillSource(plan) || site.biome === 'mountain' && bankSource(plan)))) institutionHillBlueprint = blueprint;

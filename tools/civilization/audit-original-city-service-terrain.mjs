@@ -554,6 +554,49 @@ function inspectPavedPublican(world, scope, paved, row, interior) {
     verifiedMovementTicks: [outward.ticks, returning.ticks], outward, returning };
 }
 
+// The original Frostrein entrance is ten cells inside the north edge. The
+// five-step trade approach stops inside the reserved pad. Prove the remaining
+// straight lane on the signed hill projection, before the pad becomes committed
+// edits. Never expose a prepared cell to the road survey as free terrain.
+function frostreinRecess(world, proof, candidate) {
+  const {plan, approaches} = candidate;
+  const [ox,y,oz] = plan.origin, x = ox+31;
+  const gate = plan.entrances[0];
+  if (plan.turns !== 0 || plan.entrances.length !== 1 || gate.facing !== 'north' ||
+      gate.at.join() !== [x,y+1,oz+10].join() || approaches.length !== 1 ||
+      approaches[0].at(-1).join() !== [x,y,oz+5].join()) return null;
+  const fills = new Map(proof.rows.brush.edits.map(e=>[e.at.join(),e]));
+  const course = [], cells = [];
+  for (let z=oz+5; z>=oz-1; z--) {
+    if (outsideSearch(x,z)) return null;
+    const before = readSettlementPlotBearing(world,x,z,'snow');
+    const after = readSettlementPlotBearing(proof.view,x,z,'snow');
+    if (!before || before.water || !after || after.water || after.topY !== y-1 ||
+        before.topY > after.topY) return null;
+    for (let u=x-1; u<=x+1; u++) for (let v=z-1; v<=z+1; v++) {
+      if (outsideSearch(u,v) || readSettlementPlotBearing(world,u,v,'snow')?.water ||
+          readSettlementPlotBearing(proof.view,u,v,'snow')?.water) return null;
+    }
+    for (let level=before.topY-2; level<=y+2; level++) {
+      const at = [x,level,z], old = world.get(...at), id = proof.view.get(...at);
+      if (settlementCellProtected(world,...at)) return null;
+      if (old !== id) {
+        const row = fills.get(at.join());
+        if (old !== 0 || row?.prior !== old || row.state.id !== id || level>=y) return null;
+      }
+      cells.push({at,id});
+    }
+    course.push([x,y,z]);
+  }
+  return verifyPavedVillageConnections(proof.view,[course]).ok ? {course,cells} : null;
+}
+
+function intactFrostreinRecess(world, {course,cells}) {
+  return cells.every(({at,id})=>world.get(...at)===id && !world.manual14Layer?.get?.(at) &&
+    !world.pack3Runtime?.get?.(at) && !world.pack5Layer?.cell?.(at)) &&
+    verifyPavedVillageConnections(world,[course]).ok;
+}
+
 function prepareScopedAccess(world, storage, survey, candidate, expandedManual14Store, hill, publican) {
   const { site } = survey;
   const ownReservation = hearthPlotReservation(candidate);
@@ -674,6 +717,15 @@ function prepareScopedAccess(world, storage, survey, candidate, expandedManual14
     const dir={north:[0,-1],east:[1,0],south:[0,1],west:[-1,0]}[facing];
     const [ox,,oz]=candidate.plan.origin,[w,,d]=hill.dimensions;
     const [wx,wz]=candidate.plan.turns%2?[d,w]:[w,d];
+    if (hill.frostrein) {
+      const {course} = hill.frostrein;
+      if (naturalPrefix.length || course[0].join() !== start.join() ||
+          course.some(([a,,b])=>outsideSearch(a,b)||water(a,b)) ||
+          !intactFrostreinRecess(world,hill.frostrein))
+        return {ok:false,state:'stable-recess-mismatch',counts};
+      roadStart=course.at(-1);
+      naturalPrefix=course.slice(0,-1);
+    }
     if(dir&&!hill.merchantGrade&&!naturalPrefix.length){
       const u=x+dir[0],v=z+dir[1],ground=column(u,v);
       const exterior=u===ox-1&&facing==='west'||u===ox+wx&&facing==='east'||
@@ -707,6 +759,7 @@ function prepareScopedAccess(world, storage, survey, candidate, expandedManual14
       const link=step.done&&step.value;
       if(!link?.forward.ok||!link.reverse.ok||link.route.at(-1)?.join()!==end.join()||
         !institutionRoadIntermediatesClear(link.route,legal)){tally('no-verified-two-way-route');continue;}
+      if (hill.frostrein && naturalPrefix.length+link.route.length-1>16) continue;
       const {plan}=prepareSurveyedRoadPlacement({survey:{...survey,links:[link.route]},world,storage,
         retainNaturalApproaches:true,verifyNavigation:true,expandedManual14Store,retainPack3Owner:true,isReserved:(a,c)=>outsideSearch(a,c)||water(a,c)});
       if (plan.ok) {
@@ -1179,7 +1232,7 @@ for (const canonicalId of ids) {
     (bankHillSource(bank) || site.biome === 'mountain' && site.classification === 'village'));
   const reviewedButcher=generalStoreSources.includes(generalSource)&&generalSource.category==='butcher';
   const registeredPetHill=generalStoreSources.includes(generalSource)&&generalSource.category==='pet-shop'&&
-    (generalSource.size==='medium'||generalSource.key==='rimefin'||isRegisteredTownPetShop(generalSource))&&generalSource.paired?.entrances.length===2&&generalSource.paired.entrances.every(d=>d.road&&d.facing==='north');
+    (generalSource.size==='medium'||generalSource.key==='rimefin'||generalSource.key==='fernmantle'||isRegisteredTownPetShop(generalSource))&&generalSource.paired?.entrances.length===2&&generalSource.paired.entrances.every(d=>d.road&&d.facing==='north');
   const exactFoodShopHill=Boolean((butcherSource||bakerySource||reviewedButcher||registeredPetHill)&&supportsOrdinaryInstitutionHillSite(site,contract));
   if (!promising.length && ((institutionProbe && institution)||exactStableHill||exactInnHill||exactGrainHill||exactBathHill||exactPublicanHill||exactFoodShopHill||exactBankHill||exactTownLookout||exactVillageCraft||exactTownForgeHill||exactBarracks||exactVillageGatehouse||(villageGeneralStoreProbe && generalSource?.biome==="temperate")) && !fixedPose && !retainedWorld &&
       generator === 'mythwrought-world-ascension-v120' && supportsOrdinaryInstitutionHillBiome(site.biome)) {
@@ -1377,7 +1430,13 @@ for (const canonicalId of ids) {
             if (overRoofStage(candidate)) return 'ground-roof-instance-staging';
             const budget = upper?.beforeMount(candidate,proof.view,parcel,proof.rows.institutionGrade?.courses);
             if (budget) return budget;
-            promising.push(candidate);hillProofs.set(candidate,{proof:proof.proof,current,dimensions:contract.dimensions,...(proof.rows.institutionGrade&&{institutionGrade:proof.rows.institutionGrade}),...(merchant&&{merchant:true,merchantGrade:proof.rows.merchantGrade})});return true;
+            let frostrein;
+            if (exactStableHill && canonicalId==='r1:stable:snow:large:001' &&
+                sourceVersion==='2421f87dd25ab7aec72eb7c7068bd14bc15da16200b15f3a55a499225894065f') {
+              frostrein=frostreinRecess(world,proof,candidate);
+              if (!frostrein) return 'invalid-frostrein-recess';
+            }
+            promising.push(candidate);hillProofs.set(candidate,{proof:proof.proof,current,dimensions:contract.dimensions,...(frostrein&&{frostrein}),...(proof.rows.institutionGrade&&{institutionGrade:proof.rows.institutionGrade}),...(merchant&&{merchant:true,merchantGrade:proof.rows.merchantGrade})});return true;
           },
         });
         let step;do{step=scan.next();}while(!step.done&&current());
@@ -1604,6 +1663,13 @@ for (const canonicalId of ids) {
           mountSettlementConstruction(reopened.world,coldPort,{allowCompactPack1:true,includePack3:true,expandedManual14Store:coldExpanded});
           assert.ok(hasWalkableSettlementEntrance(reopened.world,candidate),'Paved institution public approach is unusable');
           const {course,retainedStart}=scopedRoad.institutionRoad;
+          if (hill?.frostrein) {
+            const lane=hill.frostrein.course;
+            assert.deepEqual(course.slice(0,lane.length),lane);
+            assert.ok(intactFrostreinRecess(reopened.world,hill.frostrein) &&
+              lane.every(([x,,z])=>!paved.road.some(({at})=>x===at[0]&&z===at[2])),
+              'Frostrein must retain the complete unpaved native recess');
+          }
           if(retainedStart)assert.ok(!paved.road.some(({at})=>at[0]===retainedStart[0]&&at[2]===retainedStart[2]),'Institution natural approach was paved');
           assert.ok(verifyPavedVillageConnections(reopened.world,[course]).ok,'Cold institution whole road is not bidirectional');
           if(canonicalId.startsWith('r4:civic-hall:'))assert.ok(civicVillageStreet(reopened.world,stage.scope,paved.plots[0],blueprint,paved.road.map(r=>r.at.join(','))),'Cold native civic frontage must satisfy actual clerk receiver');

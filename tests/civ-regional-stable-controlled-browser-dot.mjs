@@ -22,7 +22,7 @@ import { mobSaveKey } from '../src/mobs/live-game.mjs';
 import { getSpecies } from '../src/mobs/species.mjs';
 import { ordinaryTheaterBrowserDependency } from '../tools/civilization/ordinary-theater-browser-dependency.mjs';
 import { retireSavedTab, startColdCustody } from './helpers/civ-prestige-cold-custody.mjs';
-import { recoverScopedSettlementFixture } from './helpers/civ-reviewed-offline-stage.mjs';
+import { armPrestigeQualification, verifyPrestigeQualification, recoverScopedSettlementFixture } from './helpers/civ-reviewed-offline-stage.mjs';
 
 const [pairFile, pairPin, animalFile, animalPin, manifestPin, out,nativeFile,nativePin,sourceFile,compatFile,compatPin,priorVisualFile] = process.argv.slice(2);
 assert.ok(out, 'usage: PAIR PAIR_SHA256 ANIMAL_PLAN ANIMAL_SHA256 MANIFEST_SHA256 OUT_DIR');
@@ -120,14 +120,17 @@ async function launch(phase) {
   page.on('dialog', d => d.accept());
   page.setDefaultTimeout(180000);
   await custody.begin(page, phase);
+  await armPrestigeQualification(page,origin,scope,expected);
 }
-async function boot() {
+async function boot(phase) {
   await context.setOffline(true);
   const response = await page.goto(origin + '/?alpha-preview', { waitUntil: 'domcontentloaded' });
-  assert.ok(response.fromServiceWorker());
+  assert.ok(response.fromServiceWorker() && sha(await response.body())===assets['./']);
   await page.waitForFunction(s => { const t = window.__mythwroughtTest, p = t?.fourBiomeProfile();
     return p?.seed === s.seed && p.generator === s.generator && t.ordinarySettlementStatus().saveLease &&
       document.querySelector('#scene').dataset.mobWriter === 'active'; }, scope);
+  const active=await verifyPrestigeQualification(page,scope,expected);
+  if (active) (report.prestigeQualification??=[]).push({phase,...active});
   if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
 }
 const inspect = () => page.evaluate(async scope => {
@@ -198,7 +201,7 @@ try {
   await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated');
   assert.deepEqual(await page.evaluate(async () => [localStorage.length, (await indexedDB.databases()).length]), [0, 0], 'fresh profile required');
   assert.ok(await recoverScopedSettlementFixture(page, { identity: scope, placement, paving, expected, name: settlementName }));
-  await boot();
+  await boot('warm');
   report.installedPair = await inspect();
   assert.deepEqual([report.installedPair.verified, report.installedPair.pair], [true, expected]);
   await progress('installed');
@@ -220,7 +223,7 @@ try {
   // For plain native pairs capture real mounted road-facing geometry, not a synthetic preview.
   if(!explicitScope){
     const [x,y,z]=R.road[0].at;
-    await page.evaluate(({x,y,z,ox,oz})=>{const t=window.__mythwroughtTest;t.teleportCave(x,y+1,z,{offsetX:.5,offsetZ:.5});t.setOrientation(Math.atan2(ox+19-x,oz+2-z),0);},{x,y,z,ox,oz});
+    await page.evaluate(({x,y,z,ox,oz})=>{const t=window.__mythwroughtTest;t.teleportCave(x,y+1,z,{offsetX:.5,offsetZ:.5});t.setOrientation(Math.atan2(ox+19-x,oz+2-z),0);},{x,y,z,ox:stable.canonicalId==='r1:stable:snow:large:001'?ox+12:ox,oz});
     await page.waitForFunction(()=>{const t=window.__mythwroughtTest,p=t.m5ObservedPose();return p.onGround&&!p.creative&&t.flightInfo().resident;});
     await page.screenshot({path:resolve(out,'mounted-front.png')});
   }
@@ -260,7 +263,7 @@ try {
   await progress('saved');
 
   await launch('cold');
-  await boot();
+  await boot('cold');
   report.cold = await inspect();
   assert.deepEqual(report.cold, report.saved);
   const coldRoster = await roster();
