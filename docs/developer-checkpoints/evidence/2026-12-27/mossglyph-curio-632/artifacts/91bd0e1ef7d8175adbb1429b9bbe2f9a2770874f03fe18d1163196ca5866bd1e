@@ -1,0 +1,17 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';import{createHash}from'node:crypto';import{createPrestigeOwnerIndex}from'./repo/tools/civilization/prestige-owner-claims.mjs';
+const [r,q,repo]=process.argv.slice(2),a=r+'/retained-A',b='D:/Mythwrought-Local-Workforce-DOT',read=f=>fs.readFileSync(f),sha=b=>createHash('sha256').update(b).digest('hex'),json=f=>JSON.parse(read(f));
+const receipt=json(a+'/job-ready-receipt.json'),pins={...receipt.pins,source:receipt.version,contract:receipt.contract},files={pair:'native-pair.json',native:'native-report.json',manifest:'private-manifest.json',report:'actual-job-report.json',ledger:'ledger.json',workdays:'workdays.json',coldAudit:'cold-audit.json',front:'front.png',counter:'counter.png',coldCounter:'cold-counter.png',source:'original-source.json',contract:'contract.json'};
+const artifacts=Object.fromEntries(Object.entries(files).map(([k,f])=>{let p=a+'/'+f;assert.equal(sha(read(p)),pins[k]);return[pins[k],p]}));
+const snapshotPath=b+'/mythwrought-claims-rev1230.json',archivePath=b+'/owner-pairs-rev1230.json',snapshot=json(snapshotPath),archive=json(archivePath),head='08739d6ec1d9ead37d50b036cc9b91e846759106';
+const snapshotSha256='f9de80e96ab16b6c7f93e91f1f5236faf5e5962bb0c60a1be65110c42ed41ad2',archiveSha256='126adbe0030da204fd591cb3f84b1c845e0201b89cf46349ade8273ac2ea84c0';
+assert.equal(sha(read(snapshotPath)),snapshotSha256);assert.equal(sha(read(archivePath)),archiveSha256);assert.equal(sha(read(q)),'a74740e4ae1ab99de6c26cbaf359f8876e4876f5534b9cad17b8cf4dc90a4b08');
+const idx=createPrestigeOwnerIndex({ownerSnapshot:snapshot,ownerPairs:archive.rows,queueRevision:1230,snapshotSha256,archiveSha256});
+const row=snapshot.claims.find(x=>x.owner===receipt.source&&x.seed===receipt.scope.seed&&x.version===receipt.version);
+const claimSha256=sha(Buffer.from(JSON.stringify(row)));const aOwner=idx.recheck(read(a+'/native-pair.json'),json(a+'/contract.json'),claimSha256);
+assert.equal(aOwner.state,'pending-root-reservation');assert.equal(aOwner.existing.length,1);assert.equal(aOwner.existing[0].pairSha256,pins.pair);assert.deepEqual(aOwner.conflicts,[]);assert.deepEqual(aOwner.unresolved,[]);
+const subject={canonicalId:receipt.source,sourceVersion:receipt.version,classification:'village',biome:'enchanted-forest',occupation:receipt.role,ware:receipt.ware,scope:receipt.scope,origin:receipt.origin,turns:0};
+const authorization={schema:'mythwrought.retained-shop-visual-only.v1',operation:'visual-only',roleReplay:false,trade:false,save:false,subject,pins,ownership:{revision:1230,head,snapshotSha256,archiveSha256,claimSha256}};
+const descriptor={authorization,queue:{path:q,sha256:sha(read(q))},repository:repo,ownerSnapshotPath:snapshotPath,ownerArchivePath:archivePath,artifacts};
+const identity={canonicalId:receipt.source,sourceVersion:receipt.version,contractSha256:receipt.contract,classification:'village',occupation:receipt.role,ware:receipt.ware,pairSha256:pins.pair,nativeSha256:pins.native};
+for(const [f,d]of [['A-visual-authorization.json',descriptor],['A-exact-identity.json',identity],['A-owner-q1230.json',aOwner]])fs.writeFileSync(r+'/'+f,JSON.stringify(d,null,2)+'\n',{flag:'wx'});
+console.log({claimSha256,authorization:sha(read(r+'/A-visual-authorization.json')),identity:sha(read(r+'/A-exact-identity.json'))});

@@ -1,0 +1,126 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:27194:91:33",
+    "seed": 27194,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:magic-shop:enchanted-forest:small:02",
+    "sourceVersion": "843a3a43be1716a9011267f187ca8204d7fbfab62297fb95be30a04b9f56c990",
+    "origin": [
+      70112,
+      10,
+      25863
+    ],
+    "turns": 0
+  },
+  "pairSha256": "5a7a9353dd0177eb57cae2e118c0a71ad6e78edd7bf64094e26a21a794275788",
+  "manifestSha256": "a16a5a54944386874bf5222bef56b2390d4125eee16a730101b46eb6ef40885d",
+  "reportPin": "56a973e378688a65ee695991864521dbd6406701947fdeda1d351d17cf130761",
+  "candidateOnly": true,
+  "verified": false,
+  "installed": false,
+  "admitted": false,
+  "errors": [],
+  "steps": [],
+  "trades": [],
+  "refills": [],
+  "prestigeQualification": [
+    {
+      "phase": "warm",
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:27194:91:33",
+      "seed": 27194,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "f4959c9a10af891cb0442ed8413eb751bc3f57929842cf7af8749f7db513b389",
+      "pavedStageSha256": "97543fc3c39b4d599c329ca270963b97e121c8b7d64c2b967bce3c6440e01c96"
+    }
+  ],
+  "failure": "Error: Installed cold health: cold-health-timeout\n    at refuse (file:///D:/Mossglyph-B-installed-DOT/tools/civilization/cold-authoritative-health.mjs:5:44)\n    at bounded (file:///D:/Mossglyph-B-installed-DOT/tools/civilization/cold-authoritative-health.mjs:9:101)\n    at waitColdAuthoritativeHealth (file:///D:/Mossglyph-B-installed-DOT/tools/civilization/cold-authoritative-health.mjs:13:21)\n    at async enterWorld (file:///D:/Mossglyph-B-installed-DOT/tests/civ-reviewed-general-store-browser-full-health.mjs:237:163)\n    at async file:///D:/Mossglyph-B-installed-DOT/tests/civ-reviewed-general-store-browser-full-health.mjs:374:3",
+  "failureState": {
+    "pose": {
+      "x": 0.5,
+      "z": 0.5,
+      "feet": 9,
+      "yaw": 3.141592653589793,
+      "seed": 27194,
+      "creative": false,
+      "onGround": true
+    },
+    "clerk": {
+      "id": "civ:surface-v1:27194:91:33:mossglyph:shopkeeper",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "walk-to-sales-counter",
+      "restored": false,
+      "completedCycles": 0
+    },
+    "status": "Move, look, mine and place · ☰ for help",
+    "dialog": ""
+  },
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:61823",
+    "profileAbsentMs": 1798364960917,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "8bd10620329989962117dcb459a355b230b105ddbdbad72e6a08341c424321c8",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798364961339,
+        "requests": [
+          {
+            "requestId": "74B96CB34CD519288D4C9973D41F1CF2",
+            "method": "GET",
+            "url": "http://127.0.0.1:61823/preboot",
+            "ms": 1798364961350
+          },
+          {
+            "requestId": "F877FBAAE33E502AC417D712AB2DDCFE",
+            "method": "GET",
+            "url": "http://127.0.0.1:61823/?alpha-preview",
+            "ms": 1798364974948
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "74B96CB34CD519288D4C9973D41F1CF2",
+            "url": "http://127.0.0.1:61823/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798364961355
+          },
+          {
+            "requestId": "F877FBAAE33E502AC417D712AB2DDCFE",
+            "url": "http://127.0.0.1:61823/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798364974951
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:61823/preboot",
+            "ms": 1798364961358
+          },
+          {
+            "url": "http://127.0.0.1:61823/?alpha-preview",
+            "ms": 1798364974954
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:61823/preboot",
+            "ms": 1798364961342
+          },
+          {
+            "url": "http://127.0.0.1:61823/?alpha-preview",
+            "ms": 1798364974942
+          }
+        ]
+      }
+    ]
+  },
+  "wallSeconds": 36.592
+}
