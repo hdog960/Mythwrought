@@ -1,0 +1,193 @@
+{
+  "schema": "mythwrought.material-workshop-warm-exterior-plan.v1",
+  "scope": {
+    "site": "civ:surface-v1:167826651:1:0",
+    "seed": 167826651,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3a:mining-workshop:temperate:medium:1",
+    "sourceVersion": "21906ae45e544456195fd812077e247d2adbee12211a587d7f8bb634529a2577",
+    "origin": [
+      1205,
+      7,
+      486
+    ],
+    "turns": 0
+  },
+  "sourceVersion": "21906ae45e544456195fd812077e247d2adbee12211a587d7f8bb634529a2577",
+  "sourcePayloadSha256": "21906ae45e544456195fd812077e247d2adbee12211a587d7f8bb634529a2577",
+  "manifestSha256": "2aada970cd6a0166aab14a2920cb4049ef9bc0839a94ad7071e4cfb0d4f408ae",
+  "pairSha256": "d045913b73ef03ad19de0d701bda47d66e7aa1bd7d797752f5976ead69db9960",
+  "nativeReportSha256": "49d82f8fc7b0c8a6afd3d512c2b89217244ddbb18d0845653bf6a02b18f9f16e",
+  "aspect": 1.2986577181208054,
+  "viewport": {
+    "width": 932,
+    "height": 520
+  },
+  "canvas": {
+    "width": 596,
+    "height": 459,
+    "aspect": 1.2986577181208054
+  },
+  "coverageMode": "complete-union",
+  "owners": [
+    "75,30",
+    "75,31",
+    "75,32",
+    "76,30",
+    "76,31",
+    "76,32",
+    "sky:75,30,0",
+    "sky:75,31,0",
+    "sky:75,32,0"
+  ],
+  "uncovered": [],
+  "views": [
+    {
+      "label": "complementary@1238,7,520",
+      "seat": [
+        1238,
+        7,
+        520
+      ],
+      "target": [
+        1218.5,
+        14,
+        500.5
+      ],
+      "countable": [
+        "75,30",
+        "75,31",
+        "75,32",
+        "76,30",
+        "76,31",
+        "76,32",
+        "sky:75,30,0",
+        "sky:75,31,0",
+        "sky:75,32,0"
+      ],
+      "visible": [
+        "75,30",
+        "75,31",
+        "75,32",
+        "76,30",
+        "76,31",
+        "76,32",
+        "sky:75,30,0",
+        "sky:75,31,0",
+        "sky:75,32,0"
+      ],
+      "ineligible": [],
+      "sight": {
+        "hits": 38,
+        "blocked": 0,
+        "misses": 0,
+        "bins": 38,
+        "ratio": 1,
+        "occupancy": 0.491110819028101,
+        "bounds": [
+          -0.7527550996148643,
+          0.715775289417159,
+          -0.43304238971005277,
+          0.9046509197265057
+        ],
+        "behind": 0
+      },
+      "gap": 8,
+      "angle": 3
+    },
+    {
+      "label": "complementary@1225,7,473",
+      "seat": [
+        1225,
+        7,
+        473
+      ],
+      "target": [
+        1218.5,
+        14,
+        500.5
+      ],
+      "countable": [
+        "75,30",
+        "75,31",
+        "76,30",
+        "76,31",
+        "sky:75,30,0",
+        "sky:75,31,0"
+      ],
+      "visible": [
+        "75,30",
+        "75,31",
+        "75,32",
+        "76,30",
+        "76,31",
+        "76,32",
+        "sky:75,30,0",
+        "sky:75,31,0",
+        "sky:75,32,0"
+      ],
+      "ineligible": [
+        "75,32",
+        "76,32",
+        "sky:75,32,0"
+      ],
+      "sight": {
+        "hits": 42,
+        "blocked": 0,
+        "misses": 0,
+        "bins": 42,
+        "ratio": 1,
+        "occupancy": 0.4843602744027035,
+        "bounds": [
+          -0.9009363161868915,
+          0.8053174986693862,
+          -0.4077467540014269,
+          0.7277473212302875
+        ],
+        "behind": 0
+      },
+      "gap": 8,
+      "angle": 19
+    }
+  ],
+  "complementaryShellFraming": [
+    {
+      "label": "complementary@1238,7,520",
+      "sight": {
+        "hits": 38,
+        "blocked": 0,
+        "misses": 0,
+        "bins": 38,
+        "ratio": 1,
+        "occupancy": 0.491110819028101,
+        "bounds": [
+          -0.7527550996148643,
+          0.715775289417159,
+          -0.43304238971005277,
+          0.9046509197265057
+        ],
+        "behind": 0
+      }
+    },
+    {
+      "label": "complementary@1225,7,473",
+      "sight": {
+        "hits": 42,
+        "blocked": 0,
+        "misses": 0,
+        "bins": 42,
+        "ratio": 1,
+        "occupancy": 0.4843602744027035,
+        "bounds": [
+          -0.9009363161868915,
+          0.8053174986693862,
+          -0.4077467540014269,
+          0.7277473212302875
+        ],
+        "behind": 0
+      }
+    }
+  ]
+}
