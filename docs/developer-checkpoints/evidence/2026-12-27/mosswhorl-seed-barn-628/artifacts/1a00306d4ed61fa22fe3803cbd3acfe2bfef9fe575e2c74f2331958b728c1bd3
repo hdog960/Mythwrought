@@ -1,0 +1,11 @@
+# Retained A exterior supplement
+
+Read receipt.json for the decision and image-review.json for the visible foreground. The original folder contains the accepted historical records and exact source inputs. The capture folder is provenance only. The custody folder contains local game test records and pins. No browser or network is needed for verification.
+
+From this extracted folder with GAME set to a checkout of 448bc7ff92e0dcbce52cfc0d616c05bf71dbae72 run
+
+    sha256sum --check --quiet SHA256SUMS
+    node av1216-framecheck.mjs original visual/visual-only.json
+    node av1216-verify.mjs
+
+The first Node command checks raw frames without applying image review. The second checks custody and applies the separate image judgments to unmodified stock frames. Its exit code signifies verification of the record. Read union.ok for stock coverage.

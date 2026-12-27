@@ -1,0 +1,125 @@
+{
+  "schema": "mythwrought.seed-sorting-site-candidate.v1",
+  "development": "cf496082f029c3d971c16f3e41ee276f66542094",
+  "alphaSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+  "source": "r1:farm-barn:enchanted-forest:medium:002",
+  "version": "949fd19cb5b2cbb6e21bd0c43a83e8fc1fc497372bc5a2dbc97a9823efefdbd9",
+  "contract": "b6c8421f924c7076c5a3a25dee655fbe1053261734cf0edcc00bbd5676506534",
+  "building": "Mosswhorl Staggered Seed Barn",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:198:159",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:farm-barn:enchanted-forest:medium:002",
+    "sourceVersion": "949fd19cb5b2cbb6e21bd0c43a83e8fc1fc497372bc5a2dbc97a9823efefdbd9",
+    "origin": [
+      152385,
+      10,
+      122585
+    ],
+    "turns": 0
+  },
+  "name": "Moonbridge",
+  "occupation": "seed-sorter",
+  "worker": "civ:surface-v1:1417612859:198:159:enchanted-forest-mosswhorl:seed-sorter",
+  "fixtures": 8,
+  "stationFixtures": [
+    {
+      "label": "seed-rack",
+      "room": "seed-store",
+      "at": [
+        39,
+        1,
+        10
+      ],
+      "numericId": 170,
+      "waypoint": 0
+    },
+    {
+      "label": "seed-prep-table",
+      "room": "seed-prep",
+      "at": [
+        39,
+        1,
+        18
+      ],
+      "numericId": 171,
+      "waypoint": 6
+    },
+    {
+      "label": "sorting-table",
+      "room": "sorting",
+      "at": [
+        25,
+        1,
+        21
+      ],
+      "numericId": 171,
+      "waypoint": 35
+    },
+    {
+      "label": "receiving-bench",
+      "room": "receiving",
+      "at": [
+        25,
+        1,
+        9
+      ],
+      "numericId": 172,
+      "waypoint": 45
+    }
+  ],
+  "routePoints": 46,
+  "routeSha256": "9a2bd7e5e76689cbce3600f81278598f9e1c3e5c14e50e0f5927ecaeb9e42bd7",
+  "verifiedMovementTicks": [
+    1464,
+    1466
+  ],
+  "roadCells": 17,
+  "supervisedMs": 12457,
+  "handoff": {
+    "canonicalId": "r1:farm-barn:enchanted-forest:medium:002",
+    "sourceVersion": "949fd19cb5b2cbb6e21bd0c43a83e8fc1fc497372bc5a2dbc97a9823efefdbd9",
+    "point": [
+      152409,
+      11,
+      122595
+    ],
+    "cycle": 1
+  },
+  "visitorReturns": 1,
+  "commerce": false,
+  "ledgerUnchanged": true,
+  "settingsSave": "World edits verified and saved",
+  "offlineOrigin": "ECONNREFUSED",
+  "coldWorkdayByteIdentical": true,
+  "reportSha256": "422498672f7e286750229891776928355854b7bbbeb93418507297fee0ea988c",
+  "nativePairSha256": "69d3dc2a93cb36f96a8e60e63558d857009833211366e0ff091ead35f5278edd",
+  "manifestSha256": "5dc2954844d408bd191e9c93b0e92cc49afedb55e97dece58f6e280c1a5d7eef",
+  "nativeReportSha256": "942ec59ff55bfa7fa96c47185dda3d02f52594157e153f7b9d0751d0ca0ca27a",
+  "pins": {
+    "intrinsic": "806d963e4197e50654d4dc6c090ea76c0cb0477e9a4823a4a82ff16e239f4ac3",
+    "workday": "921b85abcb15f0391aa608ac96897c32b92f704a211af1db1e63463392deaf0e",
+    "ledger": "92127734ab2910ead9b5fbb3f8f23ed9cbeacb13d0c1d28bebac4565a599f025",
+    "ownerGeometry": "0193e621bb0c4e3694d28f37fb7109de90b72701085d61224032c230fc532796",
+    "visitAudit": "65e8660d5859b1d7def0d6440fbbe782f8e6d2cc5b8229b173c72c61d4549ab0",
+    "runner": "84964c69bf21f08d94081b4576509255e07bae356476ba8bb01e9d7dc1116ec0",
+    "localVerification": "33168157e642ad09ebf293bc155e68446b18ed478eff597c481db798dc7d614f"
+  },
+  "screenshots": {
+    "counter.png": "cc976f6734a758f3316b45572d36158db3c894e84ce1df79dbd50d4c740e77be",
+    "confirmed.png": "1d3cbefbea2875f7151a9bac7c75ed2fecfe59a54f8d74134098d7066b335b60",
+    "saved.png": "dcc6c9b56b0134841ca76aa2ae391613d6db2730ce3a32279e8d0d32c7a630eb",
+    "cold-counter.png": "b5b576d43407750aa6008fe2d160cfd2b061911f3295571cea3a6f55c7f3274b"
+  },
+  "verifiedFunctional": true,
+  "installedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "cataloged": false,
+  "poolCredit": false,
+  "pendingIndependentReview": true
+}
