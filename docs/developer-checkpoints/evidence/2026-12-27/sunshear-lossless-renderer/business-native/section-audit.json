@@ -1,0 +1,541 @@
+{
+  "schema": "lane08-sunshear-saved-stage-control-v1",
+  "tip": "be6c9e21c9441481bcc7a52cbd68af9ee7e0b7e7",
+  "source": {
+    "canonicalId": "r1:greenhouse:desert:small:004",
+    "sourceVersion": "bab1adf0685a91fc6bcbd509b0ad80bc95bf28ea1732d07893c5371f0802f632",
+    "placementContractSha256": "36dee459aa7f66e569bfdfb886ac24a796f2e023cc1e7969bc922e96b4dd9bba"
+  },
+  "scope": {
+    "site": "civ:surface-v1:1417612859:250:-195",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "owner": {
+    "owner": "r1:greenhouse:desert:small:004",
+    "version": "bab1adf0685a91fc6bcbd509b0ad80bc95bf28ea1732d07893c5371f0802f632",
+    "seed": 1417612859,
+    "site": "civ:surface-v1:1417612859:250:-195",
+    "origin": [
+      192355,
+      10,
+      -149455
+    ],
+    "turns": 0,
+    "dimensions": [
+      114,
+      55,
+      78
+    ],
+    "road": [
+      [
+        192411,
+        9,
+        -149459
+      ],
+      [
+        192410,
+        9,
+        -149459
+      ],
+      [
+        192409,
+        10,
+        -149459
+      ],
+      [
+        192412,
+        10,
+        -149459
+      ],
+      [
+        192408,
+        11,
+        -149459
+      ]
+    ],
+    "placementSha256": "3eb106507bc96863b1edf3b1fec1aff0592e44380b7d205e27193bc0d26ed748",
+    "pavingSha256": "861084105c354655221a559702631d767c85d1cdaf57eb4de6b033b1d697a6af"
+  },
+  "paved": [
+    {
+      "at": [
+        192411,
+        9,
+        -149459
+      ],
+      "prior": 258,
+      "state": {
+        "id": 71,
+        "rotation": 1
+      }
+    },
+    {
+      "at": [
+        192410,
+        9,
+        -149459
+      ],
+      "prior": 258,
+      "state": {
+        "id": 71,
+        "rotation": 1
+      }
+    },
+    {
+      "at": [
+        192409,
+        10,
+        -149459
+      ],
+      "prior": 258,
+      "state": {
+        "id": 71,
+        "rotation": 1
+      }
+    }
+  ],
+  "approach": {
+    "entrance": {
+      "index": 0,
+      "at": [
+        192412,
+        11,
+        -149453
+      ],
+      "facing": "north"
+    },
+    "offset": 0.1,
+    "roadStart": {
+      "x": 192412,
+      "feet": 10,
+      "z": -149459
+    },
+    "approachRoadEnd": {
+      "x": 192412,
+      "feet": 10,
+      "z": -149459
+    },
+    "course": [
+      {
+        "x": 192412,
+        "feet": 10,
+        "z": -149459
+      },
+      {
+        "x": 192412.1,
+        "feet": 10,
+        "z": -149459
+      },
+      {
+        "x": 192412.1,
+        "feet": 10,
+        "z": -149458
+      },
+      {
+        "x": 192412.1,
+        "feet": 10,
+        "z": -149457
+      },
+      {
+        "x": 192412.1,
+        "feet": 10,
+        "z": -149456
+      },
+      {
+        "x": 192412.1,
+        "feet": 10,
+        "z": -149455
+      },
+      {
+        "x": 192412.1,
+        "feet": 10,
+        "z": -149454
+      },
+      {
+        "x": 192412.1,
+        "feet": 11,
+        "z": -149453
+      },
+      {
+        "x": 192412,
+        "feet": 11,
+        "z": -149452
+      }
+    ],
+    "forward": {
+      "ok": true,
+      "frames": 102,
+      "reached": 9,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 120,
+      "reached": 9,
+      "reason": null
+    }
+  },
+  "supervisedMs": 45243,
+  "role": "inventory-clerk",
+  "publicService": "inventory-inspection",
+  "controlledMovementTicks": [
+    1146,
+    1146
+  ],
+  "cap": 884736,
+  "stageCap": 2097152,
+  "surfacePlanStatic": {
+    "samples": 46,
+    "peakBytes": 7312884,
+    "peakOwners": 12,
+    "peakSingleUpload": 855480,
+    "affectedVisibleKeys": [
+      "sky:12024,-9340,0"
+    ]
+  },
+  "changedPacketsAdmission": {
+    "bytes": 1499072,
+    "owners": 3,
+    "staged": 1499072,
+    "peak": 1499072
+  },
+  "authoredCounts": {
+    "foundation": 6097,
+    "wall": 4604,
+    "roof": 6097,
+    "support": 228,
+    "window": 14,
+    "furnishing": 7
+  },
+  "sourceCellsChecked": 17047,
+  "routePoints": 36,
+  "inspectionStations": [
+    [
+      192442,
+      11,
+      -149433
+    ],
+    [
+      192415,
+      11,
+      -149443
+    ]
+  ],
+  "publicCell": [
+    192414,
+    11,
+    -149442
+  ],
+  "sectionCount": 51,
+  "affectedSections": 3,
+  "peakResident": 855480,
+  "sections": [
+    {
+      "key": "sky:12025,-9341,0",
+      "bytes": 655380
+    },
+    {
+      "key": "sky:12025,-9340,0",
+      "bytes": 541680
+    },
+    {
+      "key": "sky:12026,-9341,0",
+      "bytes": 498540
+    },
+    {
+      "key": "sky:12026,-9340,0",
+      "bytes": 772260
+    },
+    {
+      "key": "sky:12023,-9341,0",
+      "bytes": 388908
+    },
+    {
+      "key": "sky:12023,-9340,0",
+      "bytes": 794220
+    },
+    {
+      "key": "sky:12024,-9341,0",
+      "bytes": 175680
+    },
+    {
+      "key": "sky:12024,-9340,0",
+      "bytes": 491412,
+      "stockRefusal": {
+        "phase": "section-resident",
+        "bytes": 937908,
+        "cap": 884736
+      },
+      "identicalVertexWords": 189360,
+      "identicalIndices": 90234,
+      "vertexSha256": "36378d4cb022f7f30a62c125033becc954a52786979b722ae5ee7670897056b4",
+      "indexSha256": "a493fa145c98953868089467f50d05a3aef69be788c83555a80a0a67c4fccb18",
+      "positionSha256": "c8da0ec5cc06d8f80b9502c4bd0b81af0575e7522d9588aded7d7183e7f521e8",
+      "texelSha256": "a9c850e67b9dca4d058b40274889b9ab597d2e1c3ad084933ad481bb2c56b178",
+      "styleIdSha256": "e1f1ebed45ed30c717c28adcc9ba0b39de3c76072a8a4efa9e3e0a6b059694d6"
+    },
+    {
+      "key": "sky:12027,-9341,0",
+      "bytes": 292800
+    },
+    {
+      "key": "sky:12027,-9340,0",
+      "bytes": 849120
+    },
+    {
+      "key": "sky:12028,-9341,0",
+      "bytes": 542004
+    },
+    {
+      "key": "sky:12028,-9340,0",
+      "bytes": 614880
+    },
+    {
+      "key": "sky:12024,-9339,0",
+      "bytes": 855480
+    },
+    {
+      "key": "sky:12025,-9339,0",
+      "bytes": 523872
+    },
+    {
+      "key": "sky:12026,-9339,0",
+      "bytes": 585600
+    },
+    {
+      "key": "sky:12027,-9339,0",
+      "bytes": 675468
+    },
+    {
+      "key": "sky:12022,-9339,0",
+      "bytes": 320616
+    },
+    {
+      "key": "sky:12022,-9338,0",
+      "bytes": 347700
+    },
+    {
+      "key": "sky:12022,-9339,1",
+      "bytes": 322140
+    },
+    {
+      "key": "sky:12022,-9338,1",
+      "bytes": 414180
+    },
+    {
+      "key": "sky:12023,-9339,0",
+      "bytes": 379800
+    },
+    {
+      "key": "sky:12023,-9339,1",
+      "bytes": 333060
+    },
+    {
+      "key": "sky:12023,-9338,1",
+      "bytes": 428220
+    },
+    {
+      "key": "sky:12023,-9338,0",
+      "bytes": 430788
+    },
+    {
+      "key": "sky:12024,-9338,0",
+      "bytes": 516140,
+      "stockRefusal": {
+        "phase": "section-resident",
+        "bytes": 999420,
+        "cap": 884736
+      },
+      "identicalVertexWords": 204408,
+      "identicalIndices": 90894,
+      "vertexSha256": "1e125d08be7fc6c6ba6074a9eff4c7dc9d3610ea04dece039d9f72dae3fa6ac9",
+      "indexSha256": "40fdd1edddb769bbb837767df36a984c3b1198e9cc1d26624b4d4a564341686f",
+      "positionSha256": "31c2cf3a00887bbd2810248f1a848814ef2b1b038f04a637778bfd7ea5d38a79",
+      "texelSha256": "50ac8d07fc1da360fda910cd5b613bd13152dcebd404d56e754e0c4030b3ca74",
+      "styleIdSha256": "23bcaa28afca7fd54d1434a036b36546df7d84244ae3ed8873f8ee2d3685b89f"
+    },
+    {
+      "key": "sky:12027,-9338,0",
+      "bytes": 409920
+    },
+    {
+      "key": "sky:12027,-9337,0",
+      "bytes": 127440
+    },
+    {
+      "key": "sky:12028,-9339,0",
+      "bytes": 761280
+    },
+    {
+      "key": "sky:12028,-9338,0",
+      "bytes": 491520,
+      "stockRefusal": {
+        "phase": "section-resident",
+        "bytes": 936960,
+        "cap": 884736
+      },
+      "identicalVertexWords": 188928,
+      "identicalIndices": 90624,
+      "vertexSha256": "2fd0559cf4c6b39b47bfc733ad9a5700e8a507f6fa753d24bfd63c6678ad804f",
+      "indexSha256": "b317eb47e77f0f5ea1b306b27bf0f09125e65e4a12a5c4832b6ed1cef87c2078",
+      "positionSha256": "edf5eed0f44057a93a59c613bbf755fcea318b0f5cabbf6efdb3930d58b83b37",
+      "texelSha256": "e21e1cb88153749e7e6508b7989750684e5bc2aac4a3c71764fb1b4a59fa1cee",
+      "styleIdSha256": "c4dd07e743d109b10ad6ff3ea0ff18175cabdd914448a85a4a139341577d7eb8"
+    },
+    {
+      "key": "sky:12028,-9337,0",
+      "bytes": 203904
+    },
+    {
+      "key": "sky:12029,-9339,0",
+      "bytes": 358956
+    },
+    {
+      "key": "sky:12029,-9338,0",
+      "bytes": 175680
+    },
+    {
+      "key": "sky:12029,-9337,0",
+      "bytes": 38232
+    },
+    {
+      "key": "sky:12023,-9337,0",
+      "bytes": 263520
+    },
+    {
+      "key": "sky:12024,-9337,0",
+      "bytes": 761280
+    },
+    {
+      "key": "sky:12025,-9338,0",
+      "bytes": 351360
+    },
+    {
+      "key": "sky:12025,-9337,0",
+      "bytes": 347700
+    },
+    {
+      "key": "sky:12025,-9339,1",
+      "bytes": 380868
+    },
+    {
+      "key": "sky:12025,-9338,1",
+      "bytes": 406260
+    },
+    {
+      "key": "sky:12025,-9337,1",
+      "bytes": 413580
+    },
+    {
+      "key": "sky:12026,-9339,1",
+      "bytes": 426812
+    },
+    {
+      "key": "sky:12026,-9338,1",
+      "bytes": 688640
+    },
+    {
+      "key": "sky:12026,-9337,1",
+      "bytes": 520576
+    },
+    {
+      "key": "sky:12027,-9339,1",
+      "bytes": 344088
+    },
+    {
+      "key": "sky:12027,-9338,1",
+      "bytes": 812160
+    },
+    {
+      "key": "sky:12027,-9337,1",
+      "bytes": 795240
+    },
+    {
+      "key": "sky:12022,-9341,0",
+      "bytes": 365616
+    },
+    {
+      "key": "sky:12022,-9340,0",
+      "bytes": 230580
+    },
+    {
+      "key": "sky:12029,-9341,0",
+      "bytes": 420552
+    },
+    {
+      "key": "sky:12029,-9340,0",
+      "bytes": 305856
+    },
+    {
+      "key": "sky:12026,-9337,0",
+      "bytes": 203904
+    }
+  ],
+  "isolatedWebGL2": {
+    "browser": "156.0.8078.79",
+    "backend": "WebGL2 / SwiftShader",
+    "shaderBlockSha256": "51f56986bbaf7cae0a3b07fe7227ae62d0f570f44543ba2ba02ee8b641e49f58",
+    "viewport": [
+      256,
+      256
+    ],
+    "rows": [
+      {
+        "key": "sky:12024,-9340,0",
+        "rounds": [
+          {
+            "resident": 491412,
+            "indices": 90234,
+            "coveredPixels": 15684,
+            "rgbaSha256": "9918edcdbcef89bbe1c8809dd4419e064f0cfd58c3678d69e2b75e2972aa5c85"
+          },
+          {
+            "resident": 491412,
+            "indices": 90234,
+            "coveredPixels": 15684,
+            "rgbaSha256": "9918edcdbcef89bbe1c8809dd4419e064f0cfd58c3678d69e2b75e2972aa5c85"
+          }
+        ]
+      },
+      {
+        "key": "sky:12024,-9338,0",
+        "rounds": [
+          {
+            "resident": 516140,
+            "indices": 90894,
+            "coveredPixels": 14522,
+            "rgbaSha256": "ce3a6992b1229b56c11840895a020b0f26e093cc2851574cad514171942d19f0"
+          },
+          {
+            "resident": 516140,
+            "indices": 90894,
+            "coveredPixels": 14522,
+            "rgbaSha256": "ce3a6992b1229b56c11840895a020b0f26e093cc2851574cad514171942d19f0"
+          }
+        ]
+      },
+      {
+        "key": "sky:12028,-9338,0",
+        "rounds": [
+          {
+            "resident": 491520,
+            "indices": 90624,
+            "coveredPixels": 8074,
+            "rgbaSha256": "459944ba8bd1e58090cadfe0ce868e0b9e50d3a90a769cafbe0821c8c457ff6c"
+          },
+          {
+            "resident": 491520,
+            "indices": 90624,
+            "coveredPixels": 8074,
+            "rgbaSha256": "459944ba8bd1e58090cadfe0ce868e0b9e50d3a90a769cafbe0821c8c457ff6c"
+          }
+        ]
+      }
+    ]
+  },
+  "installed": false,
+  "reserved": false,
+  "jobReady": false,
+  "poolCredit": false
+}

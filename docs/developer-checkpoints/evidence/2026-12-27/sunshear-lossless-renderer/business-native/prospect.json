@@ -1,0 +1,277 @@
+{
+  "schema": "mythwrought.lane08.sunshear-native-prospect.v1",
+  "target": "Root live owner and road reservation review",
+  "base": "be6c9e21c9441481bcc7a52cbd68af9ee7e0b7e7",
+  "admissions": 613,
+  "queueRevisionReported": 1168,
+  "liveQueueSupplied": false,
+  "authority": false,
+  "reserved": false,
+  "installed": false,
+  "jobReady": false,
+  "poolCredit": false,
+  "productionQualified": false,
+  "source": {
+    "canonicalId": "r1:greenhouse:desert:small:004",
+    "sourceVersion": "bab1adf0685a91fc6bcbd509b0ad80bc95bf28ea1732d07893c5371f0802f632",
+    "placementContractSha256": "36dee459aa7f66e569bfdfb886ac24a796f2e023cc1e7969bc922e96b4dd9bba"
+  },
+  "scope": {
+    "site": "civ:surface-v1:1417612859:250:-195",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "alphaSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+  "productionApprovalsSha256": "3b92225b7cf90d5ee75ec54b7f49b81eb85759a47be1bb47e5dd24c67dfe0f65",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "priorDependency": {
+    "archive": "Lane08-1163-Inventory.zip",
+    "archiveSha256": "cc13b9af7bc1f7dac2fa69e3bb807ec2a0dc66b44f1e4b6f13e69363d813fdb9",
+    "patch": "Lane08-inspections.patch",
+    "patchSha256": "76c475b9a1905b7ad975d98f990580f122f2e2cad7aa824ac111ead5be92b22a",
+    "unchanged": true
+  },
+  "previousRefusal": {
+    "reportSha256": "a34bdc611065a182f0cec7aa189e1242e36cf682f5b6ac8dff655f503f27c9be",
+    "site": "civ:surface-v1:1417612859:134:130",
+    "replayed": false
+  },
+  "policy": {
+    "approved": true,
+    "implementedInDetachedCandidate": true,
+    "role": "inventory-clerk",
+    "service": "inventory-inspection",
+    "recordKind": "inventory",
+    "stationCells": [
+      [
+        192442,
+        11,
+        -149433
+      ],
+      [
+        192415,
+        11,
+        -149443
+      ]
+    ],
+    "fixtureNumericId": 172,
+    "sourceOverrides": [],
+    "publicCell": [
+      192414,
+      11,
+      -149442
+    ],
+    "trade": false,
+    "routePoints": 36,
+    "controlledMovementTicks": [
+      1146,
+      1146
+    ],
+    "installedInteractionProven": false,
+    "settingsSaveProven": false,
+    "stoppedOriginColdProven": false
+  },
+  "native": {
+    "state": "native-placement",
+    "candidate": {
+      "owner": "r1:greenhouse:desert:small:004",
+      "version": "bab1adf0685a91fc6bcbd509b0ad80bc95bf28ea1732d07893c5371f0802f632",
+      "seed": 1417612859,
+      "site": "civ:surface-v1:1417612859:250:-195",
+      "origin": [
+        192355,
+        10,
+        -149455
+      ],
+      "turns": 0,
+      "dimensions": [
+        114,
+        55,
+        78
+      ],
+      "road": [
+        [
+          192411,
+          9,
+          -149459
+        ],
+        [
+          192410,
+          9,
+          -149459
+        ],
+        [
+          192409,
+          10,
+          -149459
+        ],
+        [
+          192412,
+          10,
+          -149459
+        ],
+        [
+          192408,
+          11,
+          -149459
+        ]
+      ],
+      "placementSha256": "3eb106507bc96863b1edf3b1fec1aff0592e44380b7d205e27193bc0d26ed748",
+      "pavingSha256": "861084105c354655221a559702631d767c85d1cdaf57eb4de6b033b1d697a6af"
+    },
+    "screen": {
+      "indexSha256": "e0f6e52268a87b196f1325e7ee0af46ab2a857a6b8530d3e5b12c5ce93af9475",
+      "checked": 749,
+      "queueInputSupplied": false,
+      "reservation": false
+    },
+    "authority": false,
+    "siteClass": "town",
+    "biome": "desert",
+    "supervisedMs": 45243,
+    "actualPavers": [
+      {
+        "at": [
+          192411,
+          9,
+          -149459
+        ],
+        "prior": 258,
+        "state": {
+          "id": 71,
+          "rotation": 1
+        }
+      },
+      {
+        "at": [
+          192410,
+          9,
+          -149459
+        ],
+        "prior": 258,
+        "state": {
+          "id": 71,
+          "rotation": 1
+        }
+      },
+      {
+        "at": [
+          192409,
+          10,
+          -149459
+        ],
+        "prior": 258,
+        "state": {
+          "id": 71,
+          "rotation": 1
+        }
+      }
+    ],
+    "fullRoadCourse": [
+      [
+        192412,
+        10,
+        -149459
+      ],
+      [
+        192411,
+        10,
+        -149459
+      ],
+      [
+        192410,
+        10,
+        -149459
+      ],
+      [
+        192409,
+        11,
+        -149459
+      ],
+      [
+        192408,
+        11,
+        -149459
+      ]
+    ],
+    "approach": {
+      "forward": {
+        "ok": true,
+        "frames": 102,
+        "reached": 9,
+        "reason": null
+      },
+      "reverse": {
+        "ok": true,
+        "frames": 120,
+        "reached": 9,
+        "reason": null
+      }
+    },
+    "saveUnchanged": true,
+    "nativeReportSha256": "0f39fdc6b50fb152c62ed9e1a4ab6f696861bf046346d54238ee270fd5ab2ae3",
+    "nativePairSha256": "f3a9a358769ef043b8191f1dbfdc9eba6aeaf91435753f24ecda3dedcf12646f",
+    "intrinsicSha256": "f84feff10e3cc7b7e097c3d2cd11628400a9423b7da9789187332e3af5632afb"
+  },
+  "renderer": {
+    "stockSha256": "f435edc6ea86215800098488f172da9bdb53fb11ea2fe1c9b235d9745b3f4448",
+    "candidateSha256": "5554e76ca735e0a74a0f8567710bcd95ad19731525cb14049e9e447927f018e2",
+    "patchSha256": "54bb0c25a7c3828b5d171a37ece3c91b365745929ff9cfc40c1be20d06dd7626",
+    "stageCacheSha256": "09b8e7686ef8dd2bc2780d123e9980488c6e2530b5de06df670a3249b90bf772",
+    "sectionCap": 884736,
+    "stageCap": 2097152,
+    "sections": 51,
+    "peakBytes": 855480,
+    "changed": [
+      {
+        "key": "sky:12024,-9340,0",
+        "before": 937908,
+        "after": 491412
+      },
+      {
+        "key": "sky:12024,-9338,0",
+        "before": 999420,
+        "after": 516140
+      },
+      {
+        "key": "sky:12028,-9338,0",
+        "before": 936960,
+        "after": 491520
+      }
+    ],
+    "wordsCompared": 582696,
+    "indicesCompared": 271752,
+    "webglDraws": 6,
+    "surfaceStreamSamples": 46,
+    "evidenceSha256": "c5a4abcdd71dd9b5ecd2b6c3287af9775e623e695f594de5739111096764c6af"
+  },
+  "tests": {
+    "applyCheck": true,
+    "cacheManifestCheck": true,
+    "focused": {
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "skipped": 0
+    },
+    "control": {
+      "tests": 94,
+      "pass": 90,
+      "fail": 4,
+      "skipped": 0
+    },
+    "candidate": {
+      "tests": 99,
+      "pass": 95,
+      "fail": 4,
+      "skipped": 0
+    },
+    "identicalBaselineFailures": [
+      "tests/civ-pack3-refusal-diagnostics.test.mjs:9:1",
+      "tests/civ-upper-cpu-composition-budget.test.mjs:16:1",
+      "tests/civ-upper-cpu-composition-budget.test.mjs:38:1",
+      "tests/civ-upper-style-no-roof.test.mjs:87:1"
+    ]
+  }
+}

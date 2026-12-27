@@ -320,6 +320,13 @@ export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, 
       if (retainedBytes + allocationUpperBound > UPPER_STAGE_BYTES) {
         return indexUpperSpans(parts, compact, packedOpaque, retainedBytes, reuseSurfaceSource,cpuLimit);
       }
+      // The compact roof alone can exceed residency while a dense join fits
+      // staging. Reuse the exact style encoder only for that oversized suffix,
+      // retaining the normal staging cap and every original index.
+      if (reuseSurfaceSource && compact && suffixBytes > UPPER_SECTION_BYTES &&
+          !fittings.length && !packedOpaque && !furniture && (!retainedTransparent || retainedTransparent.byteLength === 0)) {
+        return indexUpperSpans(parts, compact, packedOpaque, retainedBytes, reuseSurfaceSource, UPPER_STAGE_BYTES);
+      }
     }
     // Only normal surface composition can submit rebased ranges. Upper, styled,
     // instanced and indexed-fitting paths retain their stricter stage budgets.
