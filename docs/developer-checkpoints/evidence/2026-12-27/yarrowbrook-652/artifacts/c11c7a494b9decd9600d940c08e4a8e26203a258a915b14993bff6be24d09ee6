@@ -1,0 +1,27 @@
+Prestige preboot profile D:\MW-E1291\mw-SyPKf1\p
+r4:embassy:temperate:medium:02 mounted 13885 ms
+offline check { online: true, blocked: true }
+world open civ:surface-v1:1417612859:7:13 economy
+r4:embassy:temperate:medium:02 warm 25246 ms
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+116412 !== 116875
+
+    at captureEmbassy (file:///D:/Mythwrought-Local-Workforce-DOT/Pool10-1279-dot/Pool10-646-q1278-Embassy-Temperate-Medium02/private1290/stage/tests/helpers/civ-embassy-strict-exterior.mjs:4:2448)
+    at async file:///D:/Mythwrought-Local-Workforce-DOT/Pool10-1279-dot/Pool10-646-q1278-Embassy-Temperate-Medium02/private1290/stage/tests/civ-embassy-strict-qualification-DOT.mjs:521:24 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 116412,
+  expected: 116875,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.15.0
+{"ready":true,"exitCode":1,"runnerSha256":"70c9cb13465f280b4b52ee4c09d151a9685e9b1012a49d05c6513ddd5efd6b73","manifestSha256":"7a278bd1b4e77a4938334acf26987098ea01df03889946b9667b45919c8fb167"}
+(node:23924) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

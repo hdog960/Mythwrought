@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import {tmpdir} from 'node:os';
 import vm from 'node:vm';
 import {createHash} from 'node:crypto';
 import {isBuiltin} from 'node:module';
@@ -27,7 +28,34 @@ export function planInstalledDispatch({stage,runner,runnerSha256,manifestSha256,
  visit(runner);for(const [p,h] of Object.entries(dynamicDependencies)){assert.equal(sha(read(p)),h,'Dynamic runner dependency hash changed '+p);visit(p);}assert(consumers.playwright?.length,'No exact Playwright consumer found');
  return {stage,runner,runnerSha256,manifestSha256,consumers,pins,shell};
 }
-export function preflightInstalledDispatch(config){const p=planInstalledDispatch(config);const dep=checkStageDependencies({stage:p.stage,consumers:p.consumers,modules:config.modules,chromium:config.chromium,playwright:config.playwright});return {...p,dependencies:dep,ready:true};}
+// Mirror freshPrestigeProfile's final path guard without allocating the parent or leaf.
+// The installer still checks again immediately before mkdtemp, including on retries.
+export function checkPrestigeProfilePath(parent,platform=process.platform){
+ const paths=platform==='win32'?path.win32:path.posix;
+ assert(paths.isAbsolute(parent),'Use an absolute, private MW_PRESTIGE_PROFILE_ROOT');
+ const candidate=paths.join(parent,'mw-XXXXXX','p');
+ const length=candidate.length,socketBytes=Buffer.byteLength(paths.join(candidate,'SingletonSocket'));
+ assert(length<=64&&(platform!=='linux'||socketBytes<=107),
+   'Set MW_PRESTIGE_PROFILE_ROOT to a short existing private directory (profile '+length+'/64 chars'+
+   (platform==='linux'?', socket '+socketBytes+'/107 bytes':'')+')');
+ return {root:parent,length,...(platform==='linux'&&{socketBytes})};
+}
+
+export function preflightPrestigeProfileRoot(){
+ // Use Node's actual TMPDIR/TMP/TEMP precedence, including Windows TEMP before TMP.
+ const root=process.env.MW_PRESTIGE_PROFILE_ROOT??tmpdir();
+ assert(path.isAbsolute(root),'Use an absolute, private MW_PRESTIGE_PROFILE_ROOT');
+ const parent=fs.realpathSync.native(root);
+ assert(fs.statSync(parent).isDirectory(),'MW_PRESTIGE_PROFILE_ROOT must resolve to a directory');
+ return checkPrestigeProfilePath(parent);
+}
+
+export function preflightInstalledDispatch(config){
+ const profile=preflightPrestigeProfileRoot();
+ const p=planInstalledDispatch(config);
+ const dep=checkStageDependencies({stage:p.stage,consumers:p.consumers,modules:config.modules,chromium:config.chromium,playwright:config.playwright});
+ return {...p,profile,dependencies:dep,ready:true};
+}
 export const d3d11InstalledFlags='--enable-gpu --use-gl=angle --use-angle=d3d11 --disable-software-rasterizer --disable-crash-reporter';
 export function installedDispatchEnvironment(config,dependencies,parent=process.env){
  assert(config.rendererProfile===undefined||config.rendererProfile==='windows-d3d11','Unknown installed renderer profile');
@@ -35,5 +63,8 @@ export function installedDispatchEnvironment(config,dependencies,parent=process.
  if(config.rendererProfile==='windows-d3d11'){assert(process.platform==='win32','D3D11 profile requires Windows');env.CHROMIUM_ARGS=d3d11InstalledFlags;}
  return env;
 }
-export function runInstalledDispatch(config,args=[]){ const p=preflightInstalledDispatch(config);assert(Array.isArray(args)&&args.every(v=>typeof v==='string'),'Provide exact runner arguments');const env=installedDispatchEnvironment(config,p.dependencies); const result=spawnSync(process.execPath,[path.join(p.stage,p.runner),...args],{cwd:p.stage,env,stdio:'inherit'});if(result.error)throw result.error;return{...p,exitCode:result.status};}
+export function runInstalledDispatch(config,args=[]){ const p=preflightInstalledDispatch(config);assert(Array.isArray(args)&&args.every(v=>typeof v==='string'),'Provide exact runner arguments');const env=installedDispatchEnvironment(config,p.dependencies);
+ // Pass the checked absolute parent across the stage cwd change. Never rewrite global TEMP or TMP.
+ env.MW_PRESTIGE_PROFILE_ROOT=p.profile.root;
+ const result=spawnSync(process.execPath,[path.join(p.stage,p.runner),...args],{cwd:p.stage,env,stdio:'inherit'});if(result.error)throw result.error;return{...p,exitCode:result.status};}
 if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){const [mode,configFile,...args]=process.argv.slice(2);assert(['probe','run'].includes(mode)&&configFile,'Usage: node --experimental-vm-modules prestige-installed-dispatch.mjs probe|run exact-plan.json [runner args]');const config=JSON.parse(fs.readFileSync(configFile,'utf8'));if(mode==='probe'){assert(!args.length);console.log(JSON.stringify(preflightInstalledDispatch(config)));}else{const result=runInstalledDispatch(config,args);console.log(JSON.stringify({ready:result.ready,exitCode:result.exitCode,runnerSha256:result.runnerSha256,manifestSha256:result.manifestSha256}));process.exitCode=result.exitCode??1;}}

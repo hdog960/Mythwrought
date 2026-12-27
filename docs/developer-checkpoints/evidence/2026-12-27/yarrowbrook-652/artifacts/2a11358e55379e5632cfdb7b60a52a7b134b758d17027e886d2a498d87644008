@@ -1,0 +1,21 @@
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Set MW_PRESTIGE_PROFILE_ROOT to a short existing private directory
+    at freshPrestigeProfile (file:///D:/Mythwrought-Local-Workforce-DOT/Pool10-1279-dot/Pool10-646-q1278-Embassy-Temperate-Medium02/private1290/stage/tests/helpers/civ-prestige-install.mjs:14:3)
+    at async installPrestigeShell (file:///D:/Mythwrought-Local-Workforce-DOT/Pool10-1279-dot/Pool10-646-q1278-Embassy-Temperate-Medium02/private1290/stage/tests/helpers/civ-prestige-install.mjs:73:19)
+    at async install (file:///D:/Mythwrought-Local-Workforce-DOT/Pool10-1279-dot/Pool10-646-q1278-Embassy-Temperate-Medium02/private1290/stage/tests/civ-embassy-strict-qualification-DOT.mjs:136:3)
+    at async file:///D:/Mythwrought-Local-Workforce-DOT/Pool10-1279-dot/Pool10-646-q1278-Embassy-Temperate-Medium02/private1290/stage/tests/civ-embassy-strict-qualification-DOT.mjs:514:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v26.15.0
+{"ready":true,"exitCode":1,"runnerSha256":"66233f037eca0de76cdbe5eabc9d1ad8c115b19bb80a136e66f58c674b90fe41","manifestSha256":"8375ae982e9d6c242e7e6c37f4bde2fe7a13ada84ad2bdcd2fd9001569c70da8"}
+(node:17764) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

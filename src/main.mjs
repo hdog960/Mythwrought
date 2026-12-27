@@ -9478,6 +9478,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       },
       block(x,y,z){return manual14.layer.get([x,y,z])?.numericId??pack3.getAt(x,y,z)?.id??world.get(x,y,z);},
       manual14Block(x,y,z){return manual14.layer.get([x,y,z])??null;},
+      prestigePack2Cell(x,y,z){if(!currentPrestigeQualification().active||!alphaPreview||!loopback||g2Active()||!g2Ready({x:player.x,y:player.feet,z:player.z})||![x,y,z].every(Number.isSafeInteger))throw Error('Resident qualification-only Pack 2 reader required');return world.getPack2State(...[x,y,z])??null;},
       pack5Block(x,y,z){return pack5Builder?.layer.cell([x,y,z])??null;},
       // Localhost-only building-roadmap acceptance: the actual internal
       // production builder contract, not a separate mock voxel world.

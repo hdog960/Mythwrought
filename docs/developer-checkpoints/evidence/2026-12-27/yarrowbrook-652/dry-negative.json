@@ -1,0 +1,50 @@
+{
+  "state": "ready-for-owner-write",
+  "cases": [
+    {
+      "name": "duplicate independent site",
+      "refused": true,
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(sites.length===2&&new Set(sites.map(s=>s.scope.seed)).size===2)\n"
+    },
+    {
+      "name": "unregistered source",
+      "refused": true,
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(source&&isReviewedEmbassy(entry)&&entry.sourceVersion===version&&entry.role==='clerk')\n"
+    },
+    {
+      "name": "wrong source visual session",
+      "refused": true,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  [\n    {\n      generator: 'mythwrought-world-ascension-v120',\n      seed: 167826651,\n      site: 'civ:sur"
+    },
+    {
+      "name": "replayed historical role",
+      "refused": true,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    true,\n+   true,\n    false,\n    false,\n-   false,\n    'ECONNREFUSED',\n    false,\n    false\n  ]\n"
+    },
+    {
+      "name": "replayed historical Save",
+      "refused": true,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    true,\n    false,\n    false,\n+   true,\n-   false,\n    'ECONNREFUSED',\n    false,\n    false\n  ]\n"
+    },
+    {
+      "name": "health injury",
+      "refused": true,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'ready',\n+   99,\n-   100,\n    'canonical',\n    100,\n    true,\n    167826651,\n    true,\n"
+    },
+    {
+      "name": "swapped root owner",
+      "refused": true,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'cd207f2a8690b1020892be707dcb21f3eafa86bb8cf1a82fa121bb4adb46862c'\n- '53bcec1566ba10c522ddf1f12002f4e0e031ff4db20b0eaacf2c86172"
+    },
+    {
+      "name": "swapped native camera",
+      "refused": true,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  [\n    'r4:embassy:temperate:medium:02',\n    '2dd96b6bd9519429e7f07b69a5d51c0e4b6588b26214f23cf766caa4207"
+    },
+    {
+      "name": "changed bank",
+      "refused": true,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    banks: {\n+     base: '35ff91a22e47340d2ab1723b6047c81c13d4d9a2161ac6da8753855d104d719a',\n-     base: '00000000000000"
+    }
+  ]
+}

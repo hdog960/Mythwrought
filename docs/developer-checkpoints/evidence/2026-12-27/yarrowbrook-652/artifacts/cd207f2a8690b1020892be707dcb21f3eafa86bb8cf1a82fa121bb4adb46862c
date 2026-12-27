@@ -1,0 +1,163 @@
+{
+  "schema": "mythwrought.root-embassy-installed-authorization.v1",
+  "authorized": true,
+  "queueRevision": 1291,
+  "queueSha256": "540fc8cd724ea2905f5f1617f19cfb08da1122b5caf287856c24fc2c01655dc4",
+  "head": "d3b3b25ce810ec914bb86136949b0cfdd470b3cb",
+  "claimsSha256": "66de75aa2ba3d32d8e5c4e099768fcefaf9d6283d416ae5cc81d7147de83a3cf",
+  "ownersSha256": "34630ff78d00a45344397be3a9d91fa1e2117ca73ce442a61e909e21ac9fa21c",
+  "sites": [
+    {
+      "site": "civ:surface-v1:167826651:41:41",
+      "pairSha256": "ef6d6ac13d0d8f2df0632bcff608f5d098fcdc965ffd1eb12a209f4255480cc2",
+      "nativeSha256": "285997b8a11a9faa59de9d602b45c1f472f7767afa06d974a7bc1ed425ab01d0",
+      "cameraSha256": "3aecf276f137be27071293c370096a826ebbd5d344c19d0ae606d667877c4965",
+      "manifestSha256": "7a278bd1b4e77a4938334acf26987098ea01df03889946b9667b45919c8fb167",
+      "visualOnly": true,
+      "reservationSha256": "205cc821f0e3a34623782b0e644d3ba499039b66c057dc8bad70ae60203586d7",
+      "roadColumns": 547,
+      "exactCameraSeats": [
+        [
+          31992,
+          9,
+          31658
+        ],
+        [
+          31948,
+          10,
+          31765
+        ],
+        [
+          31920,
+          7,
+          31719
+        ],
+        [
+          32015,
+          8,
+          31735
+        ]
+      ],
+      "oldCameraMetadataCount": 4,
+      "review": {
+        "queueRevision": 1291,
+        "snapshotSha256": "66de75aa2ba3d32d8e5c4e099768fcefaf9d6283d416ae5cc81d7147de83a3cf",
+        "archiveSha256": "34630ff78d00a45344397be3a9d91fa1e2117ca73ce442a61e909e21ac9fa21c",
+        "geometrySha256": "8b7aa5aae661c807041176c14184e25edcf615ef19b476fba6e4fdd632d61b54",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r4:embassy:temperate:medium:02",
+            "version": "2dd96b6bd9519429e7f07b69a5d51c0e4b6588b26214f23cf766caa420708b75",
+            "origin": [
+              31926,
+              8,
+              31666
+            ],
+            "turns": 0,
+            "pairSha256": "ef6d6ac13d0d8f2df0632bcff608f5d098fcdc965ffd1eb12a209f4255480cc2",
+            "reason": "plot-road",
+            "at": [
+              31970,
+              8,
+              31666
+            ]
+          },
+          {
+            "owner": "r4:embassy:temperate:medium:02",
+            "version": "2dd96b6bd9519429e7f07b69a5d51c0e4b6588b26214f23cf766caa420708b75",
+            "origin": [
+              31926,
+              8,
+              31666
+            ],
+            "turns": 0,
+            "pairSha256": "ef6d6ac13d0d8f2df0632bcff608f5d098fcdc965ffd1eb12a209f4255480cc2",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [],
+        "grantsPlacementAuthority": false
+      }
+    },
+    {
+      "site": "civ:surface-v1:1417612859:7:13",
+      "pairSha256": "66087ea43cae36c0e8e68bb21c7559d2ce132c050a7863dcead01d496357e49a",
+      "nativeSha256": "9d70bad77cd5a1e2ade30382a6a7fdb1b5a15a7e5dc618c3649c6761c3740969",
+      "cameraSha256": "cb8fe82462ae968aff7a8dadece8f12f24c6fbf504fe1e8ce07a854156efcba8",
+      "manifestSha256": "7a278bd1b4e77a4938334acf26987098ea01df03889946b9667b45919c8fb167",
+      "visualOnly": false,
+      "reservationSha256": "7bee9d55b8310a55e690f7e07bb3630af03dfadc661de4751f1380f6e205383c",
+      "roadColumns": 650,
+      "exactCameraSeats": [
+        [
+          5714,
+          10,
+          10276
+        ],
+        [
+          5702,
+          7,
+          10383
+        ],
+        [
+          5680,
+          8,
+          10318
+        ],
+        [
+          5775,
+          6,
+          10306
+        ]
+      ],
+      "oldCameraMetadataCount": 4,
+      "review": {
+        "queueRevision": 1291,
+        "snapshotSha256": "66de75aa2ba3d32d8e5c4e099768fcefaf9d6283d416ae5cc81d7147de83a3cf",
+        "archiveSha256": "34630ff78d00a45344397be3a9d91fa1e2117ca73ce442a61e909e21ac9fa21c",
+        "geometrySha256": "ab9be04ad9edbe6f16a5c136506f2c6daaf828aec26d1290b8cf55d0d2464f2c",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r4:embassy:temperate:medium:02",
+            "version": "2dd96b6bd9519429e7f07b69a5d51c0e4b6588b26214f23cf766caa420708b75",
+            "origin": [
+              5680,
+              8,
+              10284
+            ],
+            "turns": 0,
+            "reason": "plot-road",
+            "at": [
+              5724,
+              8,
+              10284
+            ]
+          },
+          {
+            "owner": "r4:embassy:temperate:medium:02",
+            "version": "2dd96b6bd9519429e7f07b69a5d51c0e4b6588b26214f23cf766caa420708b75",
+            "origin": [
+              5680,
+              8,
+              10284
+            ],
+            "turns": 0,
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [],
+        "grantsPlacementAuthority": false
+      }
+    }
+  ],
+  "authorizedUTC": "2026-12-27T19:12:52.899Z",
+  "authorizedBy": "Dot root"
+}

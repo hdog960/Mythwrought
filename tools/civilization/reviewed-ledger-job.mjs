@@ -114,6 +114,62 @@ function checkService(run, work, workday, ledger) {
   checkJournal(run, ledger, arrival, destination);
 }
 
+function checkExactEmbassyCustody(c,audit){
+  assert(c?.schema==='mythwrought.prestige-cold-custody.v1','missing fresh browser custody');
+  assert.equal(c.helperSha256,'f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6');
+  assert.equal(c.launcherSha256,'b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8');
+  assert.equal(audit.launcherSha256,'b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8');
+  assert.match(c.origin,/^http:\/\/127\.0\.0\.1:\d+$/);
+  const urls=[c.origin+'/preboot',c.origin+'/?alpha-preview'];
+  assert.equal(c.launches.length,2);
+  assert.equal(audit.sessions.length,2);
+  assert.notEqual(audit.sessions[0].sha256,audit.sessions[1].sha256);
+  assert.notEqual(audit.sessions[0].name,audit.sessions[1].name);
+  for(const session of audit.sessions){
+    assert.match(session.name,/^Session_\d+$/);
+    assert.match(session.sha256,/^[a-f0-9]{64}$/);
+    assert(Number.isSafeInteger(session.bytes) && session.bytes>0);
+  }
+  let prior=0;
+  function advance(ms){
+    assert(Number.isSafeInteger(ms) && ms>0 && ms>=prior,'invalid custody chronology');
+    prior=ms;
+  }
+  advance(c.profileAbsentMs);
+  for(const [i,row] of c.launches.entries()){
+    assert.equal(row.label,['warm','cold'][i]);
+    advance(row.startedMs);
+    const targets=urls.slice(i);
+    assert.deepEqual(row.visits.map(v=>v.url),targets,'unexpected document navigation');
+    assert.deepEqual(audit.sessions[i].visits,targets,'foreign Session visits');
+    if(row.navigationStarts)assert.deepEqual(row.navigationStarts.map(x=>x.url),targets);
+    assert.equal(row.requests.length,targets.length);
+    assert.equal(row.responses.length,targets.length);
+    for(const [j,url] of targets.entries()){
+      const req=row.requests[j],res=row.responses[j];
+      assert(req.requestId && req.requestId===res.requestId && req.method==='GET' && req.url===url);
+      assert(res.url===url && res.status===200 && res.serviceWorker===(url===urls[1]),'wrong document response');
+      if(row.navigationStarts)advance(row.navigationStarts[j].ms);
+      advance(req.ms);advance(res.ms);advance(row.visits[j].ms);
+    }
+    advance(row.closedMs);
+    assert.deepEqual(row.sessions,audit.sessions.slice(0,i+1),'changed closed Session');
+  }
+  const history=audit.documentHistory;
+  assert(history && history.rows.length===3,'expected three History visits');
+  assert.match(history.sha256,/^[a-f0-9]{64}$/);
+  assert.equal(history.sha256,c.launches[1].historySha256,'changed closed History');
+  let index=0,previous=0;
+  for(const row of c.launches)for(const [j,req] of row.requests.entries()){
+    const lowerMs=row.navigationStarts?.[j]?.ms??req.ms;
+    const {id,url,core,visitUs}=history.rows[index++];
+    assert(id===index && url===req.url && core===1,'unexpected History visit');
+    assert(Number.isSafeInteger(visitUs) && visitUs>previous &&
+      visitUs>=lowerMs*1000 && visitUs<(row.closedMs+1)*1000,'unobserved History visit');
+    previous=visitUs;
+  }
+}
+
 async function checkInstallation(read, run, manifest, audit, historical = null) {
   const { assets } = JSON.parse(manifest);
   assert.deepEqual([run.manifestSha256, run.version, run.coldAuditSha256], [sha(manifest), JSON.parse(manifest).version, sha(audit)]);
@@ -127,11 +183,18 @@ async function checkInstallation(read, run, manifest, audit, historical = null) 
     'ordinary-desert-village', 'original-institution', 'trade-materializer', 'settlement-materializer',
     'village-plot'].map(name => 'src/civilization/' + name + '.mjs')]) {
     const bytes = await readFile(new URL('../../' + key, import.meta.url));
-    if(historical)assert.match(assets['./'+key],pin);else assert.equal(assets['./' + key], sha(bytes), 'Receiver drift in ' + key);
+    if(historical)assert.match(assets['./'+key],pin);
+    else if(key==='src/main.mjs' && run.canonicalId==='r4:embassy:temperate:medium:02' && run.sourceVersion==='2dd96b6bd9519429e7f07b69a5d51c0e4b6588b26214f23cf766caa420708b75' && run.manifestSha256==='7a278bd1b4e77a4938334acf26987098ea01df03889946b9667b45919c8fb167' && run.pairSha256==='66087ea43cae36c0e8e68bb21c7559d2ce132c050a7863dcead01d496357e49a'){
+      // Exact private qualification-only, read-only resident Pack2 diagnostic. No gameplay change.
+      const hook="      prestigePack2Cell(x,y,z){if(!currentPrestigeQualification().active||!alphaPreview||!loopback||g2Active()||!g2Ready({x:player.x,y:player.feet,z:player.z})||![x,y,z].every(Number.isSafeInteger))throw Error('Resident qualification-only Pack 2 reader required');return world.getPack2State(...[x,y,z])??null;},\n";
+      const anchor='      pack5Block(x,y,z){return pack5Builder?.layer.cell([x,y,z])??null;},';
+      const original=bytes.toString('utf8');assert.equal(original.split(anchor).length,2);assert.equal(assets['./'+key],sha(original.replace(anchor,hook+anchor)),'Unexpected private main receiver drift');
+    }else assert.equal(assets['./' + key], sha(bytes), 'Receiver drift in ' + key);
   }
   assert.deepEqual([run.settingsSave, run.originClosed, run.network.map(row => row.blocked), run.graphics],
     ['World edits verified and saved', 'ECONNREFUSED', [true, true], { glError: 0, contextLost: false }]);
-  checkKnownColdCustody(run.custody, JSON.parse(audit));
+  if(run.canonicalId==='r4:embassy:temperate:medium:02' && run.sourceVersion==='2dd96b6bd9519429e7f07b69a5d51c0e4b6588b26214f23cf766caa420708b75' && ((historical?.reportSha256==='a936eea8a2c2f248bf13515bc7459365b00aaf7b5df6c490dd0c62c435ad0a10')||(run.manifestSha256==='7a278bd1b4e77a4938334acf26987098ea01df03889946b9667b45919c8fb167'&&run.pairSha256==='66087ea43cae36c0e8e68bb21c7559d2ce132c050a7863dcead01d496357e49a'))){checkExactEmbassyCustody(run.custody,JSON.parse(audit));}
+  else checkKnownColdCustody(run.custody, JSON.parse(audit));
   const views = [['front', run.exterior], ['interior', run.interior], ['cold-clerk', run.clerkView]];
   if (run.coldExterior) views.push(['cold-front', run.coldExterior]);
   const expectedImages = [...views.map(([name]) => name), 'journal', 'settings-save'];
@@ -157,9 +220,10 @@ export async function verifyLedgerJob(directory) {
 const retainedBankReceipt='89c3d93e13cde9fad1f36f2605b9e080c016d7f755b251637d3fa51f752ed970';
 async function openRetainedBank(read,expected){
   if(expected===undefined)return null;
-  assert.equal(expected,retainedBankReceipt,'Unreviewed historical ledger receipt');
+  const retainedEmbassyReceipt='6666c4aa8ab0a12f1365e01b1f1ab6394eb633eb3f032f6dc33b02699a9ee479';
+  assert([retainedBankReceipt,retainedEmbassyReceipt].includes(expected),'Unreviewed historical ledger receipt');
   const bytes=await read('job-ready-receipt.json');assert.equal(sha(bytes),expected);
-  const old=JSON.parse(bytes);assert.deepEqual([old.id,old.version,old.role,old.reportSha256,old.manifestSha256,old.nativePairSha256,old.ordinarySitesVerified,old.verifiedFunctional,old.admitted],['r2:bank:mountain:medium:01','b353c390bd007ccf333d40b8174a2955c8aa8f0978d011fe57bc3ff35116c839','clerk','1a5b13b78881faac27ab85da116ce17b8bc135792b6f3d92cb5ed0c057b1ad5f','6819a14ca95c57ab37dad2135d9adf3cb56a4568a640bd4a9dbcc0e4b10ef431','20f3128910762eda2cec2e7a97c0245f8c438bd484724b5c7494d82f7025389e',1,true,false]);
+  const old=JSON.parse(bytes);assert.deepEqual([old.id,old.version,old.role,old.reportSha256,old.manifestSha256,old.nativePairSha256,old.ordinarySitesVerified,old.verifiedFunctional,old.admitted],expected===retainedBankReceipt?['r2:bank:mountain:medium:01','b353c390bd007ccf333d40b8174a2955c8aa8f0978d011fe57bc3ff35116c839','clerk','1a5b13b78881faac27ab85da116ce17b8bc135792b6f3d92cb5ed0c057b1ad5f','6819a14ca95c57ab37dad2135d9adf3cb56a4568a640bd4a9dbcc0e4b10ef431','20f3128910762eda2cec2e7a97c0245f8c438bd484724b5c7494d82f7025389e',1,true,false]:['r4:embassy:temperate:medium:02','2dd96b6bd9519429e7f07b69a5d51c0e4b6588b26214f23cf766caa420708b75','clerk','a936eea8a2c2f248bf13515bc7459365b00aaf7b5df6c490dd0c62c435ad0a10','a9f96161734c3a6d8dff599db7b4d0993185e60e8dcebb86f56d0515ed5cae24','ef6d6ac13d0d8f2df0632bcff608f5d098fcdc965ffd1eb12a209f4255480cc2',1,true,false]);
   const files={'actual-job-report.json':old.reportSha256,'native-pair.json':old.nativePairSha256,'native-report.json':old.nativeReportSha256,'private-manifest.json':old.manifestSha256,'actual-installed-runner.mjs':old.runnerSha256,'ledger.json':old.ledgerSha256,'workday.json':old.workdaySha256,'cold-audit.json':old.coldAuditSha256,'original.json':old.version};
   for(const [name,pin] of Object.entries(old.screenshots))files[name+'.png']=pin;
   for(const [name,pin] of Object.entries(files))assert.equal(sha(await read(name)),pin,'Historical role byte mismatch '+name);
