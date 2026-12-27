@@ -1,6 +1,7 @@
 const __prestigeInstalledDependency=installedBrowserDependency({requireFromLauncher:createRequire(import.meta.url)});
 import { installedBrowserDependency } from '../tools/civilization/ordinary-theater-browser-dependency.mjs';
 import assert from 'node:assert/strict';
+import {waitColdAuthoritativeHealth} from '../tools/civilization/cold-authoritative-health.mjs';
 import { createHash } from 'node:crypto';
 import { readFile, readdir, rename, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
@@ -209,6 +210,7 @@ try {
   assert.ok((await cold.goto(origin+'?alpha-preview',{waitUntil:'domcontentloaded'})).fromServiceWorker());
   assert.equal(await cold.locator('meta[name="mythwrought-release"]').getAttribute('content'),release);
   await waitForStaff(cold);
+  report.coldInitialHealth=await waitColdAuthoritativeHealth(cold,{seed:identity.seed,requireFull:true});
   const retained=await readState(cold);
   verify(retained,true);
   assert.equal(retained.placementJournal,staffed.placementJournal);

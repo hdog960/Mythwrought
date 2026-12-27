@@ -45,6 +45,7 @@ export function trackShopPlayer(){
   // including animation frames between Playwright reads. Other guards keep
   // the existing read() result and thresholds.
   let coldHealth='pending';
+  let healthReadiness='pending', measured, firstHealth, readinessFault;
   const observed=()=>({now:performance.now(),pose:game.m5ObservedPose(),
     frame:Number(document.getElementById('scene').dataset.renderedFrames)});
   function messages(records){
@@ -61,6 +62,17 @@ export function trackShopPlayer(){
   function read(){
     messages(observer.takeRecords());
     const mob=game.mobStatus(), {health,elapsed}=mob??{};
+    if(mob!==null&&mob!==undefined){
+      const authority=mob.healthAuthority;
+      if(!Number.isFinite(health)||health<0||health>100||!Number.isFinite(elapsed)||elapsed<0||authority!=='canonical'){
+        readinessFault??='invalid-authoritative-health';healthReadiness='invalid';
+      }else{
+        firstHealth??=health;measured={health,elapsed,authority};
+        if(!readinessFault)healthReadiness='ready';
+      }
+    }else if(healthReadiness!=='pending'){
+      readinessFault??='authoritative-health-lost';healthReadiness='invalid';
+    }
     if(coldHealth!=='invalid' && (mob!==null || coldHealth!=='pending'))
       coldHealth=health===100?'ready':'invalid';
     if(Number.isFinite(health)){
@@ -73,5 +85,5 @@ export function trackShopPlayer(){
   }
   function tick(){read();requestAnimationFrame(tick);}
   tick();
-  return {read,coldHealth:()=>coldHealth};
+  return {read,coldHealth:()=>coldHealth,readiness:()=>{const current=read();return {state:healthReadiness,measured,firstHealth,readinessFault,incident:current.incident,customer:game.m5ObservedPose(),lease:game.ordinarySettlementStatus().saveLease};}};
 }

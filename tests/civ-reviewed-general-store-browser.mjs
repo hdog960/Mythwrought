@@ -27,6 +27,7 @@ import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-sto
 import { collides } from '../src/voxel.mjs';
 import { physicalRegionAt } from '../src/world-height.mjs';
 import { customerCourse, storageStands, storefrontRows, verifyReviewedGeneralStoreJob } from '../tools/civilization/reviewed-general-store.mjs';
+import {waitColdAuthoritativeHealth} from '../tools/civilization/cold-authoritative-health.mjs';
 import { approachRisk, selectRetreat, trackShopPlayer } from '../tools/civilization/shop-survival.mjs';
 import { walkStockStopBatch } from './helpers/aetherwilds-stock-walk.mjs';
 import { readOrdinaryPlacementReceipts, readOrdinaryServiceLedger } from './helpers/civ-ordinary-service-ledger.mjs';
@@ -233,6 +234,7 @@ async function enterWorld(cold = false) {
   const qualification=await verifyPrestigeQualification(page,scope,[sha(placement),sha(paving)]);
   if(qualification)(report.prestigeQualification??=[]).push({phase:cold?'cold':'warm',...qualification});
   player = await page.evaluateHandle(trackShopPlayer);
+  if(cold) report.cold.initialHealth=await waitColdAuthoritativeHealth(page,{seed:scope.seed,player,requireFull:true});
   if (cold && source.category === 'pet-shop') {
     // Keep the clerk's floor in view during streaming on the low-cost preset.
     await page.evaluate(() => window.__mythwroughtTest.setOrientation(0, -Math.PI/2+.02));
@@ -511,6 +513,7 @@ try {
   assert.equal(await readOrdinaryServiceLedger(page, scope), ledger);
   const { glError, contextLost } = await page.evaluate(() => window.__mythwroughtTest.mobAcceptanceSnapshot());
   await checkPlayer();
+  report.cold.finalHealth=await waitColdAuthoritativeHealth(page,{seed:scope.seed,player,requireFull:true});
   Object.assign(report.cold, { ledgerSha256: sha(ledger), workdaySha256: [sha(workday)], glError, contextLost });
   await retireSavedTab(page, origin);
   await context.close();
