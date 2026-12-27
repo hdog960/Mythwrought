@@ -232,7 +232,7 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
     // remain independent; no candidate approval can be inferred here.
     // A medium butcher also has an archived Builder fixture for another turn or budget; its exact row pins its own contract.
     const townPet = category === 'pet-shop' && isRegisteredTownPetShop({canonicalId,sourceVersion});
-    const merchantClass = size === 'large' && (['potion-shop','magic-shop','butcher'].includes(category) || townPet) ? 'town' : 'village';
+    const merchantClass = size === 'large' && (['potion-shop','magic-shop','butcher'].includes(category) || townPet || canonicalId==='r2:bookshop:desert:large:04') ? 'town' : 'village';
     if(['general-store','bookshop','tailor','jeweler','butcher','potion-shop','magic-shop','pet-shop'].includes(category)&&(!fixture||category==='butcher')&&(merchantClass==='town'?eligibleClasses:ordinaryClasses).includes(merchantClass)){
       const {generalStoreSources,prepareReviewedGeneralStore,reviewedGeneralStorePlacement,reviewedShopSize}=await import('../../src/civilization/original-general-store.mjs');
       const source=generalStoreSources.find(s=>s.canonicalId===canonicalId);

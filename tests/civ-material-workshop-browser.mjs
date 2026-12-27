@@ -111,7 +111,7 @@ const plan = await inspectSavedVillageStage(paving, world => {
 }, { allowCompactPack1: true, resolveManual14Source: source => resolveOriginalManual14Construction(catalog, source) });
 const exteriorInput={scope,plot,blueprint,manifestSha256,pairSha256,nativeReportSha256:nativeSha256};
 const exteriorIdentity=materialExteriorIdentity(exteriorInput);
-const fullExterior=exteriorPlanPath?validateMaterialWarmExteriorPlan(JSON.parse(await readFile(exteriorPlanPath)),exteriorInput):null;
+const fullExterior=exteriorPlanPath?validateMaterialWarmExteriorPlan(JSON.parse(await readFile(exteriorPlanPath)),exteriorInput,{fresh:true}):null;
 if(fullExterior)await inspectSavedVillageStage(paving,world=>validateShopWarmExteriorSeats(world,fullExterior),{allowCompactPack1:true,resolveManual14Source:source=>resolveOriginalManual14Construction(catalog,source)});
 const { station, publicCell } = plan;
 const frontage = originalModuleStaticPlacements(blueprint, sourceVersion)

@@ -5,6 +5,13 @@ const facings = Object.keys(directions);
 const legacyInstitutionSchema = 'mythwrought.building-pool.roadmap-4.v1';
 const originalInstitutionSchema = 'mythwrought.building-pool.roadmap-4b.v1';
 const legacyInstitutionTypes = new Set(['civic-hall', 'embassy', 'castle-palace']);
+// These original single-storey archives have a public consultation room.
+// Their timber fittings and forecourt belong to the legacy source.
+const publicArchives = new Map([
+  ['r4:grand-archive:desert:medium:02', '007314394f67a13d2d156ed8057600fe4d1d47526adb5d0e6730317f2851d228'],
+  ['r4:grand-archive:mountain:small:03', '8e78f8341be32835f77e27676555efaac055b18ee5d2a1955949d8d8b025ab6b'],
+  ['r4:grand-archive:snow:small:01', '928901ab37843ecc77f7c192b47dc85d7b87d040f7e9fe1beec19c7e772b356c'],
+]);
 const legacyBaseMaterials = { 'base:stone': 'live:stone', 'base:wood': 'live:wood', 'base:deepstone': 'live:deepstone' };
 
 // Authored records bridge in the twin lodges. Other shared workrooms are not ledgers.
@@ -26,12 +33,19 @@ export function guildLedgerSpace(source) {
 
 export const isOriginalInstitutionBlueprint = blueprint => blueprint.schema === originalInstitutionSchema ||
   blueprint.schema === legacyInstitutionSchema && (legacyInstitutionTypes.has(blueprint.type) ||
+    blueprint.type === 'grand-archive' && publicArchives.has(blueprint.id) ||
     Boolean(guildLedgerSpace(blueprint)));
 
 export function originalInstitutionPlacement(blueprint, sourceVersion) {
   if (!isOriginalInstitutionBlueprint(blueprint)) throw Error('Invalid original institution schema');
   const legacy = blueprint.schema === legacyInstitutionSchema;
-  const timberFurniture = legacy && (blueprint.type === 'embassy' || blueprint.type === 'guildhall');
+  const archive = publicArchives.has(blueprint.id);
+  if (archive && (!legacy || sourceVersion !== publicArchives.get(blueprint.id) ||
+    blueprint.id !== ['r4', blueprint.type, blueprint.biome, blueprint.size, String(blueprint.variant).padStart(2, '0')].join(':') ||
+    blueprint.architecturalNotes?.storyCount !== 1 || blueprint.openings.some(row => row.plannedClosure) ||
+    blueprint.cells.some(c => c.role === 'fixture' && c.asset !== 'pack2:015')))
+    throw Error('Unexpected archive source or fittings');
+  const timberFurniture = legacy && (blueprint.type === 'embassy' || blueprint.type === 'guildhall' || archive);
   const entries = blueprint.openings.filter(row => row.kind === 'entrance');
   // The legacy schema records the direction of travel into the institution.
   if (entries.length !== 1 || entries[0].facing !== (legacy ? 'south' : 'north')) throw Error('Invalid original institution entrance');

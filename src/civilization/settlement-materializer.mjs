@@ -13,7 +13,7 @@ import { armorers, bindArmorerBearings } from './original-armorers.mjs';
 import {materialWorkshops, matchesModuleProducer} from './original-material-workshops.mjs';
 import {smallForgeCandidates} from './original-blacksmith-workplace.mjs';
 import {mountainMerchantContactInScope} from './mountain-merchant-tree-projection.mjs';
-import {prepareReviewedGeneralStore,generalStoreSources} from './original-general-store.mjs';
+import {prepareReviewedGeneralStore,generalStoreSources,isDesertManuscriptShop} from './original-general-store.mjs';
 import {planSnowTreeClearance} from './prestige-snow-bearing.mjs';
 import {prepareAuthoredStageStairs, requiresAuthoredStageStairs} from './authored-stage-stair-receiving.mjs';
 import {exactTownMasonHill,rederiveOrdinaryMerchantHill,rederiveOrdinaryInstitutionHill,rederiveOrdinaryTheaterHill,supportsOrdinaryInstitutionHillBiome,supportsOrdinaryInstitutionHillSite,registeredTownForgeHillPolicy} from './ordinary-theater-hill.mjs';
@@ -617,6 +617,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
           blueprint.category === 'pet-shop' && generalStoreSources.some(s => ((s.category==='pet-shop'&&(s.size==='medium'||s.key==='rimefin'||s.key==='fernmantle')) ||
             (isRegisteredTownPetShop(s) && site.classification === 'town')) &&
             s.canonicalId === plan.canonicalId && s.sourceVersion === plan.sourceVersion && s.frontWing === 'north') ||
+          generalStoreSources.some(s=>isDesertManuscriptShop(s)&&s.canonicalId===blueprint.id&&s.sourceVersion===plan.sourceVersion) ||
           blueprint.category === 'bank' && (bankHillSource(plan) || site.biome === 'mountain' && bankSource(plan)))) institutionHillBlueprint = blueprint;
       positioned.push({ blueprint, plan, approaches, orient, candidate: planned });
     }

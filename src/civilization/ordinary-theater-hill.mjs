@@ -8,7 +8,7 @@ import {villageLumberyards} from './original-village-lumberyards.mjs';
 import { armorers } from './original-armorers.mjs';
 import {materialWorkshops, matchesModuleProducer} from './original-material-workshops.mjs';
 import {smallForgeCandidates} from './original-blacksmith-workplace.mjs';
-import {prepareReviewedGeneralStore,generalStoreSources} from './original-general-store.mjs';
+import {prepareReviewedGeneralStore,generalStoreSources,isDesertManuscriptShop} from './original-general-store.mjs';
 import {mountainMerchantContactInScope} from './mountain-merchant-tree-projection.mjs';
 import {readSettlementPlotBearing,settlementCellProtected} from './site-discovery.mjs';
 import {verifyPavedVillageConnections} from './village-connection.mjs';
@@ -30,7 +30,7 @@ const exactTownBathHillPolicies = Object.freeze([
 import {originalFrostspireBath,originalRimevaultBath} from './original-frostspire-bath.mjs';
 import {originalMossbasinBath} from './original-forest-bathhouses.mjs';
 // A reviewed double-door or single-door butcher is as exact as a registered one: its row pins the original, the payload and the contract.
-const reviewedButchers=()=>generalStoreSources.filter(s=>s.category==='butcher').map(s=>({...s,placementContractSha256:s.placementSha256}));
+const reviewedButchers=()=>generalStoreSources.filter(s=>s.category==='butcher'||isDesertManuscriptShop(s)).map(s=>({...s,placementContractSha256:s.placementSha256}));
 // Exact original paired village and town pet counters keep the whole-crown, bearing,
 // grade and route requirements used by registered food shops.
 const northPetHills=()=>generalStoreSources.filter(s=>((s.category==='pet-shop'&&(s.size==='medium'||s.key==='rimefin'||s.key==='fernmantle'))||isRegisteredTownPetShop(s))&&
@@ -226,7 +226,7 @@ function derive(world,input){
  const {proofs:localProofs,...serializableTrees}=trees;return {ok:true,rows:{trees:serializableTrees,brush,...(input.institution&&{cuts:excavation.cuts}),...(merchantGrade&&{merchantGrade}),...(institutionGrade&&{institutionGrade})},view:raised};
 }
 
-// Only an exact registered bakery or reviewed butcher can use the west-facing paired-door lane.
+// Only an exact registered bakery or reviewed merchant can use the west-facing paired-door lane.
 function westBakeryPair(contract, pose) {
  return pose.turns === 0 && contract.entrances[0]?.facing === 'west' && [...villageBakeries,...reviewedButchers(),...northPetHills()].some(row =>
    row.canonicalId === contract.canonicalId && row.sourceVersion === contract.sourceVersion &&
@@ -377,7 +377,7 @@ export async function authorizeOrdinaryInstitutionHill(site,blueprint,contract){
     return {source:serialized,contract:expectedContract};
   }
   if(exactStable?.category==='pet-shop'&&!await prepareReviewedGeneralStore(blueprint,contract.sourceVersion))return null;
-  if(exactStable){const digest=async s=>[...new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');return source.id===contract.canonicalId&&['stable','inn','farm-barn','greenhouse','butcher','bakery','bathhouse','tavern','pet-shop'].includes(source.category)&&source.category===exactStable.canonicalId.split(':')[1]&&allowsNewAlphaBuilding(contract)&&await digest(serialized)===(exactStable.payloadSha256??contract.sourceVersion)&&await digest(expectedContract)===exactStable.placementContractSha256&&serialized===js(blueprint)&&expectedContract===js(contract)?{source:serialized,contract:expectedContract}:null;}
+  if(exactStable){const digest=async s=>[...new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');return source.id===contract.canonicalId&&['stable','inn','farm-barn','greenhouse','butcher','bookshop','bakery','bathhouse','tavern','pet-shop'].includes(source.category)&&source.category===exactStable.canonicalId.split(':')[1]&&allowsNewAlphaBuilding(contract)&&await digest(serialized)===(exactStable.payloadSha256??contract.sourceVersion)&&await digest(expectedContract)===exactStable.placementContractSha256&&serialized===js(blueprint)&&expectedContract===js(contract)?{source:serialized,contract:expectedContract}:null;}
   const gate=deriveOriginalGatehouseGate(source,contract.sourceVersion);
   const lookout=lookoutSources.find(s=>s.canonicalId===source.id&&s.sourceVersion===contract.sourceVersion&&s.biome===site.biome&&s.settlement===site.classification);
   const townForge=registeredTownForgeHillPolicy(site,contract);

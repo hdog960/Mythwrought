@@ -120,6 +120,8 @@ export const villageBakeryWares = Object.freeze(villageBakeries.map(({ canonical
 
 // Each original shop or stall owns its workday stock. Both bookshops have travel shelves.
 export const originalShopWares = Object.freeze([
+  Object.freeze({ canonicalId: 'r2:bookshop:desert:large:04', policy: 'adventure:ad6:sunchalk-workday-v1',
+    item: desertTravelVolume, capacity: 8 }),
   Object.freeze({ canonicalId: 'r2:bookshop:desert:medium:04', policy: 'adventure:ad6:ochreprint-workday-v1',
     item: desertTravelVolume, capacity: 8 }),
   Object.freeze({ canonicalId: 'r2:jeweler:desert:medium:04', policy: 'adventure:ad6:ochrefacet-workday-v1',

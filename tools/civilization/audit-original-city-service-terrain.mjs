@@ -23,7 +23,7 @@ import {projectMountainMerchantFootprint} from '../../src/civilization/mountain-
 import {claimedColumns} from './plan-initial-prestige-frontage.mjs';
 import {hillRefusalOwner,nominateClearHillCenters} from './clear-hill-centers.mjs';
 import {sharedGatehouseGateSources} from '../../src/civilization/original-gatehouse-gate.mjs';
-import {generalStoreSources,prepareReviewedGeneralStore,reviewedGeneralStorePlacement} from '../../src/civilization/original-general-store.mjs';
+import {generalStoreSources,prepareReviewedGeneralStore,reviewedGeneralStorePlacement,isDesertManuscriptShop} from '../../src/civilization/original-general-store.mjs';
 import {planShiftAside,shopLotScreen,checkMountedShopSeats} from './workday-observer.mjs';
 import {reviewedGeneralStoreStreet} from '../../src/civilization/ordinary-reviewed-general-store.mjs';
 import {customerCourse} from './reviewed-general-store.mjs';
@@ -197,7 +197,7 @@ if(storeBank?.roadRetry){const {path,sha256,origin}=storeBank.roadRetry,raw=awai
  assert.deepEqual(row.mountedRefusals,[{origin,turns:0,type:'AssertionError',reason:'Cold stock merchant entrance/road refused'}]);}
 // Shop banks derive the class from the pinned registration, never the supplied site.
 const townShop = villageGeneralStoreProbe && generalStoreSources.some(shop =>
-  shop.settlement === 'town' && shop.size === 'large' && (['potion-shop','magic-shop','butcher'].includes(shop.category)||isRegisteredTownPetShop(shop)) &&
+  shop.settlement === 'town' && shop.size === 'large' && (['potion-shop','magic-shop','butcher'].includes(shop.category)||isRegisteredTownPetShop(shop)||isDesertManuscriptShop(shop)) &&
   shop.canonicalId === storeBank?.source?.canonicalId && shop.sourceVersion === storeBank.source.sourceVersion &&
   shop.placementSha256 === storeBank.source.placementContractSha256);
 const classification = townShop || townBankProbe ? 'town' : bankProbe || villageInstitutionProbe || villageGeneralStoreProbe || villageModuleProbe ? 'village' : townTradeProbe || townModuleProbe || townInstitutionProbe || townShelterProbe || townHearth ? 'town' :
@@ -1003,7 +1003,7 @@ for (const canonicalId of ids) {
   const petPages=isRegisteredTownPetShop(generalSource)&&
     tradeManualCells.length===generalSource.manual14Rows;
   const expandedShop = requestedTurn === 0 && tradeManualCells.length > MANUAL14_MAX_CELLS &&
-    (petPages || (generalStoreSources.includes(generalSource) && generalSource.category === 'butcher') ||
+    (petPages || (isDesertManuscriptShop(generalSource) && generalSource.manual14Rows === tradeManualCells.length) || (generalStoreSources.includes(generalSource) && generalSource.category === 'butcher') ||
      (villageBakeries.includes(generalSource) && generalSource.manual14Rows === tradeManualCells.length));
   const tradeLimit = expandedBank || expandedShop ? MANUAL14_EXPANDED_MAX_ROWS : MANUAL14_MAX_CELLS;
   if (tradeManualCells.length > tradeLimit) {
@@ -1279,7 +1279,7 @@ for (const canonicalId of ids) {
   const reviewedButcher=generalStoreSources.includes(generalSource)&&generalSource.category==='butcher';
   const registeredPetHill=generalStoreSources.includes(generalSource)&&generalSource.category==='pet-shop'&&
     (generalSource.size==='medium'||generalSource.key==='rimefin'||generalSource.key==='fernmantle'||isRegisteredTownPetShop(generalSource))&&generalSource.paired?.entrances.length===2&&generalSource.paired.entrances.every(d=>d.road&&d.facing==='north');
-  const exactFoodShopHill=Boolean((butcherSource||bakerySource||reviewedButcher||registeredPetHill)&&supportsOrdinaryInstitutionHillSite(site,contract));
+  const exactFoodShopHill=Boolean((butcherSource||bakerySource||reviewedButcher||registeredPetHill||isDesertManuscriptShop(generalSource))&&supportsOrdinaryInstitutionHillSite(site,contract));
   if (!promising.length && ((institutionProbe && institution)||exactStableHill||exactInnHill||exactSeedHill||exactGrainHill||exactBathHill||exactPublicanHill||exactFoodShopHill||exactBankHill||exactTownLookout||exactVillageCraft||exactTownForgeHill||exactBarracks||exactVillageGatehouse||(villageGeneralStoreProbe && generalSource?.biome==="temperate")) && !fixedPose && !retainedWorld &&
       generator === 'mythwrought-world-ascension-v120' && supportsOrdinaryInstitutionHillBiome(site.biome)) {
     if(!world.pack3Runtime)mountSettlementConstruction(world,storage,{allowCompactPack1:true,includePack3:true});
@@ -1315,7 +1315,7 @@ for (const canonicalId of ids) {
         isReserved: outsideWindow, current, owners, queueRevision: ownerFiles?.queueRevision,
         ...((wideVault || stoneharrow || ironheather || fernharvest || exactSeedHill) && { limit: 192 }),
         ...(forestTown && {screenPose: rejectOutsideWindow}),
-        ...(exactTemperatePotionMerchantHill&&shopScreen&&{screenPose:pose=>shopScreen({...pose,entrances:contract.entrances.map(e=>({...e,at:e.at.map((n,i)=>n+pose.origin[i])}))})}),
+        ...((exactTemperatePotionMerchantHill||isDesertManuscriptShop(generalSource))&&shopScreen&&{screenPose:pose=>shopScreen({...pose,entrances:contract.entrances.map(e=>({...e,at:e.at.map((n,i)=>n+pose.origin[i])}))})}),
         ...((isRegisteredTownPetShop(generalSource)||generalSource?.key==="rimefin")&&shopScreen&&{screenPose:pose=>stockRowSpread(pose.origin)||distantStock(pose.origin)||frontOverflow(pose.origin)||shopScreen({...pose,entrances:contract.entrances.map(e=>({...e,at:e.at.map((n,i)=>n+pose.origin[i])}))})}),
       }) : null;
     // Center the parcel on the requested survey point. A complete
@@ -1753,7 +1753,13 @@ for (const canonicalId of ids) {
             assert(general.role.occupation === 'shopkeeper' && inspectVillageWorkplaces(reopened.world,
               [{canonicalId,sourceVersion,origin:plan.origin,turns:plan.turns}], [general.role]).length === 1,
               'Cold pet shop fixtures or workday lost after hill and road');
-          }else if(exactTownLookout||exactVillageCraft||exactTownForgeHill||exactBarracks){verifyOriginalModuleNavigation(reopened.world,blueprint,plan);}else if(exactInnHill){const plot={canonicalId,sourceVersion,origin:plan.origin,turns:plan.turns};const [desk]=inspectVillageWorkplaces(reopened.world,[plot],[inn]);const rooms=inspectVillageGuestRooms(reopened.world,plot);assert(desk?.publicCell&&rooms?.rooms.length===inn.rooms.length,'Cold exact inn job or guest rooms lost after hill and road');}else if(exactStableHill){assert(inspectRegionalStableShelter(reopened.world,[{canonicalId,sourceVersion,origin:plan.origin,turns:plan.turns}]),'Cold exact stable pens lost after hill and road');}else if(exactSeedHill||exactGrainHill){assert(inspectVillageWorkplaces(reopened.world,[{canonicalId,sourceVersion,origin:plan.origin,turns:plan.turns}],[scopedService.workday.nativeBinding]).length===1,'Cold exact agricultural workday lost after hill and road');}else if(exactBathHill){assert(inspectVillageWorkplaces(reopened.world,[{canonicalId,sourceVersion,origin:plan.origin,turns:plan.turns}],[scopedService.workday.nativeBinding]).length===1,'Cold exact bath workday lost after hill and road');}else if(!hill.merchant&&!butcherSource&&!bakerySource&&!reviewedButcher&&!exactBankHill)verifyOriginalInstitution(reopened.world,blueprint,institution,plan,hearthsDoorCrossing);
+          }else if(exactTownLookout||exactVillageCraft||exactTownForgeHill||exactBarracks){verifyOriginalModuleNavigation(reopened.world,blueprint,plan);}else if(exactInnHill){const plot={canonicalId,sourceVersion,origin:plan.origin,turns:plan.turns};const [desk]=inspectVillageWorkplaces(reopened.world,[plot],[inn]);const rooms=inspectVillageGuestRooms(reopened.world,plot);assert(desk?.publicCell&&rooms?.rooms.length===inn.rooms.length,'Cold exact inn job or guest rooms lost after hill and road');}else if(exactStableHill){assert(inspectRegionalStableShelter(reopened.world,[{canonicalId,sourceVersion,origin:plan.origin,turns:plan.turns}]),'Cold exact stable pens lost after hill and road');}else if(exactSeedHill||exactGrainHill){assert(inspectVillageWorkplaces(reopened.world,[{canonicalId,sourceVersion,origin:plan.origin,turns:plan.turns}],[scopedService.workday.nativeBinding]).length===1,'Cold exact agricultural workday lost after hill and road');}else if(exactBathHill){assert(inspectVillageWorkplaces(reopened.world,[{canonicalId,sourceVersion,origin:plan.origin,turns:plan.turns}],[scopedService.workday.nativeBinding]).length===1,'Cold exact bath workday lost after hill and road');}
+          else if(isDesertManuscriptShop(generalSource)){
+            const [seller]=inspectVillageWorkplaces(reopened.world,paved.plots,[general.role]);
+            assert.deepEqual(seller?.route,interiors.nativeWorkday.route,'Bookseller route changed after paving');
+            assert.deepEqual(seller?.publicCell,interiors.nativeWorkday.publicCell);
+            assert(reviewedGeneralStoreStreet(reopened.world,stage.scope,paved.plots[0],paved.road.map(r=>r.at.join(','))),'Cold bookseller street refused');
+          }else if(!hill.merchant&&!butcherSource&&!bakerySource&&!reviewedButcher&&!exactBankHill)verifyOriginalInstitution(reopened.world,blueprint,institution,plan,hearthsDoorCrossing);
           if (hill) assert.ok(hill.current(),'Institution hill deadline or source changed');
           if (exactBankHill && bank.canonicalId === 'r2:bank:enchanted-forest:small:02')
             assert(scopedRoad.institutionRoad.courses.length === 18 &&

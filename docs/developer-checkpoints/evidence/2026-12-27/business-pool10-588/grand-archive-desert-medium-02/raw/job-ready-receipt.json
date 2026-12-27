@@ -1,0 +1,355 @@
+{
+  "schema": "mythwrought.business-pool-10.public-room.v3",
+  "id": "r4:grand-archive:desert:medium:02",
+  "version": "007314394f67a13d2d156ed8057600fe4d1d47526adb5d0e6730317f2851d228",
+  "agent": "Business Pool 10",
+  "workerFree": true,
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "admitted": false,
+  "secondSiteRequired": true,
+  "base": "70ad9e007c64708fcba796ce081d623c9cd8d0a4",
+  "job": "Public passage to the authored desert-canal-courtyard-scriptorium-arrival and back. No staffed service or transaction.",
+  "role": {
+    "kind": "passive-public-access",
+    "worker": false,
+    "priceCoins": null,
+    "room": "desert-canal-courtyard-scriptorium-arrival",
+    "roomKind": "consultation-room",
+    "point": [
+      40150,
+      10,
+      19308
+    ],
+    "gate": [
+      40158,
+      10,
+      19300
+    ],
+    "forecourt": [
+      [
+        40158,
+        10,
+        19296
+      ],
+      [
+        40158,
+        10,
+        19297
+      ],
+      [
+        40158,
+        10,
+        19298
+      ],
+      [
+        40158,
+        10,
+        19299
+      ],
+      [
+        40158,
+        10,
+        19300
+      ]
+    ],
+    "roomPath": [
+      [
+        40158,
+        10,
+        19300
+      ],
+      [
+        40158,
+        10,
+        19301
+      ],
+      [
+        40158,
+        10,
+        19302
+      ],
+      [
+        40158,
+        10,
+        19303
+      ],
+      [
+        40158,
+        10,
+        19304
+      ],
+      [
+        40158,
+        10,
+        19305
+      ],
+      [
+        40158,
+        10,
+        19306
+      ],
+      [
+        40157,
+        10,
+        19306
+      ],
+      [
+        40157,
+        10,
+        19307
+      ],
+      [
+        40157,
+        10,
+        19308
+      ],
+      [
+        40156,
+        10,
+        19308
+      ],
+      [
+        40155,
+        10,
+        19308
+      ],
+      [
+        40154,
+        10,
+        19308
+      ],
+      [
+        40153,
+        10,
+        19308
+      ],
+      [
+        40152,
+        10,
+        19308
+      ],
+      [
+        40151,
+        10,
+        19308
+      ],
+      [
+        40150,
+        10,
+        19308
+      ]
+    ],
+    "controls": [
+      [
+        40158.5,
+        10,
+        19298.5
+      ],
+      [
+        40158.5,
+        10,
+        19299.5
+      ],
+      [
+        40158.5,
+        10,
+        19300.5
+      ],
+      [
+        40158.5,
+        10,
+        19301.5
+      ],
+      [
+        40158.5,
+        10,
+        19304.5
+      ],
+      [
+        40158.5,
+        10,
+        19306.5
+      ],
+      [
+        40157.5,
+        10,
+        19306.5
+      ],
+      [
+        40157.5,
+        10,
+        19308.5
+      ],
+      [
+        40156.5,
+        10,
+        19308.5
+      ],
+      [
+        40150.5,
+        10,
+        19308.5
+      ]
+    ],
+    "rooms": [
+      "desert-canal-courtyard-scriptorium-arrival",
+      "desert-canal-courtyard-scriptorium-west-public",
+      "desert-canal-courtyard-scriptorium-east-public",
+      "desert-canal-courtyard-scriptorium-west-private",
+      "desert-canal-courtyard-scriptorium-east-private"
+    ],
+    "fixtures": [
+      {
+        "at": [
+          46,
+          1,
+          14
+        ],
+        "role": "fixture",
+        "asset": "pack2:015",
+        "facing": "north"
+      },
+      {
+        "at": [
+          26,
+          1,
+          50
+        ],
+        "role": "fixture",
+        "asset": "pack2:015",
+        "facing": "north"
+      },
+      {
+        "at": [
+          66,
+          1,
+          29
+        ],
+        "role": "fixture",
+        "asset": "pack2:015",
+        "facing": "north"
+      },
+      {
+        "at": [
+          26,
+          1,
+          72
+        ],
+        "role": "fixture",
+        "asset": "pack2:015",
+        "facing": "north"
+      },
+      {
+        "at": [
+          66,
+          1,
+          59
+        ],
+        "role": "fixture",
+        "asset": "pack2:015",
+        "facing": "north"
+      }
+    ]
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:52:25",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120",
+    "classification": "village",
+    "biome": "desert",
+    "origin": [
+      40112,
+      9,
+      19293
+    ],
+    "turns": 0,
+    "placementAuthority": "ordinary",
+    "servicePath": "ordinary",
+    "placementSha256": "afbf4e959622b9c13037731395ef0547f25737ae0b848ce06803079a8e85a387",
+    "pavingSha256": "b0866ec164e32fc4b55f32292635ddda341ef46c851067cd40001c11eaa94811",
+    "baselineSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+    "runtimeDependenciesSha256": "386d92012833d21d2211231dbd6eaf709a0a01c87f122c6d907aec68df89c46a"
+  },
+  "settlementName": "Saltwick",
+  "donor": "docs/developer-checkpoints/evidence/2026-12-24/pixel-town-desert-large-01-job-ready/pair.json",
+  "reportSha256": "4efd90e8fc8ff9ba0854baa5042d48c83be37f44870c9bbba9e5f549eeb14fc9",
+  "nativePairSha256": "651920e65f1023c95b472b6b388c85b9d8233fb02508bb24b81a8f0e0cbfc0c4",
+  "nativeReportSha256": "ee34deb599cef7b3a4f55669af5e7c73907f874a2eff448fcc5607bb3396d86c",
+  "manifestSha256": "386d92012833d21d2211231dbd6eaf709a0a01c87f122c6d907aec68df89c46a",
+  "alphaScopeSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+  "runnerSha256": "1f24a9d6039d0b6dbbe94bab629376e7fdcdd814131dce535f4f1ea298f0f25e",
+  "replaySha256": "d7982cd9d1fb560534bf6290e153ff11456f1e732fa49b8ee3dbee3cf38bf056",
+  "auditSha256": "799a478e92c1f234c50baecbd4f4caaf4fd4ff4891a8c430fd6186f74196e685",
+  "screenshots": {
+    "gallery-1.png": "317fdaa48cc5ac7e3fc2d7745f88cefaf40b60fb2aac7bfb1cffbe9a3648b4d2",
+    "gallery-2.png": "8417f93fd46e9f581c679d6e996b2613e29b3722d9c3c00ab59f97f2d0700c8a",
+    "exterior.png": "389371403af71ef1b4565ade97eb28d143adcea480ebca97c55a7dad858b8661",
+    "gate.png": "adfcfb54c3d6bdf21286a73df46afd88b9eb5824c86b1103f15b62f6b219c531",
+    "interior.png": "f3d43d09cf6f65826799f201665403e4628b72c1ce50fdd00a17c9fe0d2fc03e",
+    "cold-room.png": "a8d4e23220dfee0f242ebd37192d3dd0430e66f16555c50f797cf9724a91eb65",
+    "settings-save.png": "d8ce91f3e186aa9ad9f155fb19af009b6e498bb052f15a11dc9c5f3f3851a34b"
+  },
+  "cellCount": 14993,
+  "physicalFixtures": [
+    {
+      "at": [
+        40158,
+        10,
+        19307
+      ],
+      "role": "fixture",
+      "manual": false,
+      "id": 61
+    },
+    {
+      "at": [
+        40138,
+        10,
+        19343
+      ],
+      "role": "fixture",
+      "manual": false,
+      "id": 61
+    },
+    {
+      "at": [
+        40178,
+        10,
+        19322
+      ],
+      "role": "fixture",
+      "manual": false,
+      "id": 61
+    },
+    {
+      "at": [
+        40138,
+        10,
+        19365
+      ],
+      "role": "fixture",
+      "manual": false,
+      "id": 61
+    },
+    {
+      "at": [
+        40178,
+        10,
+        19352
+      ],
+      "role": "fixture",
+      "manual": false,
+      "id": 61
+    }
+  ],
+  "pavedRouteFrames": 794,
+  "installedLegs": [
+    9,
+    9
+  ],
+  "settingsSave": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "visualUnionProofSha256": "e22c1c1c0e93747dd0083915280f825d9f0a313679e8cc6ccc2562b621985803"
+}
