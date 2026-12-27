@@ -90,8 +90,8 @@ const queue=JSON.parse(queueBytes);assert.equal(queue.revision,authorization.own
 assert.equal(execFileSync('git',['rev-parse','HEAD'],{cwd:descriptor.repository,encoding:'utf8'}).trim(),queue.registry.commit,'Current canonical checkout changed');
 const ownerSnapshotBytes=await readFile(descriptor.ownerSnapshotPath),ownerArchiveBytes=await readFile(descriptor.ownerArchivePath);
 const starting=process.cwd();let qualified;
-try{process.chdir(descriptor.repository);qualified=await prepareRetainedShopVisualOnly({authorization,scope,plot,classification,biome:source.biome,occupation:role.occupation,ware:ware.id,placed,pairBytes,nativeBytes,ownerSnapshotBytes,ownerArchiveBytes,readArtifact:k=>readFile(descriptor.artifacts[k])});}finally{process.chdir(starting);}
-const {rolePins,priorReportSha256}=qualified;
+try{process.chdir(descriptor.repository);qualified=await prepareRetainedShopVisualOnly({authorization,scope,plot,classification,biome:source.biome,occupation:role.occupation,ware:ware.id,placed,pairBytes,nativeBytes,ownerSnapshotBytes,ownerArchiveBytes,readArtifact:k=>readFile(descriptor.artifacts[k]),...(descriptor.visualReservationPath&&{visualReservation:{queueBytes,reservationBytes:await readFile(descriptor.visualReservationPath),cameraSeats:warmExterior.plan.views.map(v=>v.seat)}})});}finally{process.chdir(starting);}
+const {rolePins,priorReportSha256,reservedVisualProof}=qualified;
 const browserDependency=installedBrowserDependency({requireFromLauncher:createRequire(import.meta.url)});
 if(preflight){console.log(JSON.stringify({ready:true,visualOnly:true,roleReplay:false,rolePins,scope,plot,manifestSha256,owners:warmExterior.owners.length,views:warmExterior.plan.views.length,browserDependencies:browserDependency.identity}));process.exit(0);}
 // 3. Only the sealed files of this build are ever served.
@@ -176,7 +176,7 @@ try {
     const visual=await captureShopWarmExterior(page,warmExterior,exteriorIdentity,{file:out,writeFile});
     const after=await held();assert.deepEqual(after,prior);const playerWitness=await player.evaluate(p=>p.read());assert.equal(playerWitness.health,100);assert(!playerWitness.incident);
     assert.deepEqual(report.errors,[]);
-    const supplement={currentOwnerSha256:authorization.ownership.snapshotSha256,authorizationSha256:proofSha,playerWitness,schema:'mythwrought.retained-shop-visual-supplement.v1',scope,plot,pairSha256:sha(pairBytes),nativeReportSha256:sha(nativeBytes),manifestSha256,priorJobReportSha256:priorReportSha256,visualReportSha256:visual.sha256,initial:prior,after,actualSourceOwners:visual.receipt.visualUnion.owners,roleReplayed:false,saveInvoked:false,tradeInvoked:false,offlineRecoveryVerified:false,candidateOnly:true,admitted:false};
+    const supplement={currentOwnerSha256:authorization.ownership.snapshotSha256,authorizationSha256:proofSha,playerWitness,schema:'mythwrought.retained-shop-visual-supplement.v1',scope,plot,pairSha256:sha(pairBytes),nativeReportSha256:sha(nativeBytes),manifestSha256,priorJobReportSha256:priorReportSha256,visualReportSha256:visual.sha256,initial:prior,after,actualSourceOwners:visual.receipt.visualUnion.owners,roleReplayed:false,saveInvoked:false,tradeInvoked:false,offlineRecoveryVerified:false,candidateOnly:true,admitted:false,...(reservedVisualProof&&{reservedVisualProof})};
     await retireSavedTab(page,origin);await context.close();context=undefined;await custody.closed('warm');server.closeAllConnections();server.close();
     await writeFile(out('visual-supplement.json'),JSON.stringify({...supplement,custody:custody.data},null,2)+'\n',{flag:'wx'});
     console.log(JSON.stringify({visualOnly:true,owners:supplement.actualSourceOwners.length,reportSha256:visual.sha256}));
