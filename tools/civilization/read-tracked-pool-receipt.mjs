@@ -21,7 +21,7 @@ function companions(r){
   const groups=[
     [report,['actual-job-report.json','actual-report.json','stock-report.json','report.json','site-1/actual-job-report.json']],
     [pair,['native-pair.json','pair.json','site-1/native-pair.json']],
-    [manifest,['private-manifest.json','nonblock-stage-assets.json','site-1/private-manifest.json']]
+    [manifest,['private-manifest.json','nonblock-stage-assets.json','site-1/private-manifest.json',...(r.schema==='mythwrought.dot-verified-job-ready.v1'?['manifest.json']:[])]]
   ];
   if(r.visualUnionProofSha256)groups.push([r.visualUnionProofSha256,['visual-union-proof.json']]);
   if(r.secondReportSha256)groups.push([r.secondReportSha256,['owner-packet/artifacts/'+(pin(r.secondReportSha256)?r.secondReportSha256:''),'site-2/actual-job-report.json']]);
