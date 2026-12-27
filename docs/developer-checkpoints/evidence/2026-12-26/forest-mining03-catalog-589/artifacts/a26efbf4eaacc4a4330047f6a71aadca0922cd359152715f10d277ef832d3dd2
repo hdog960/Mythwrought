@@ -1,0 +1,251 @@
+{
+  "schema": "mythwrought.material-workshop-job.v1",
+  "scope": {
+    "site": "civ:surface-v1:2131249359:4:-4",
+    "seed": 2131249359,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3:mining-workshop:enchanted-forest:small:3",
+    "sourceVersion": "cd5330bb1e9884c0fc0885c4bfb1f4ab8304516f664cf2a93426163d71ef0567",
+    "origin": [
+      3357,
+      8,
+      -2699
+    ],
+    "turns": 0
+  },
+  "name": "Larkhollow",
+  "expected": [
+    "903303dfe994d4c7ec5a7aaab27683188792514767658ac16666e2f58e19b74d",
+    "6a4bcde2f6841e1fcba8c2e2a2e689600b0323ddac5ccd7828b4bca3e6bef385"
+  ],
+  "role": "mining-workshop",
+  "workerId": "civ:surface-v1:2131249359:4:-4:r3-mining-workshop-enchanted-forest-small-3:mining-workshop",
+  "displayName": "Mining Workshop",
+  "fixtures": [
+    {
+      "at": [
+        9,
+        2,
+        13
+      ],
+      "asset": "pack4:057",
+      "orientation": 0,
+      "numericId": 170,
+      "point": [
+        3366,
+        10,
+        -2686
+      ]
+    },
+    {
+      "at": [
+        28,
+        2,
+        13
+      ],
+      "asset": "pack1:007",
+      "orientation": 0,
+      "numericId": 15,
+      "variant": "lower",
+      "point": [
+        3385,
+        10,
+        -2686
+      ]
+    }
+  ],
+  "supply": {
+    "canonicalId": "r3:mining-workshop:enchanted-forest:small:3",
+    "itemId": "artifice:material:flint-flake",
+    "crafting": {
+      "schemaVersion": 1,
+      "id": "artifice:recipe:flint-flake",
+      "stationRef": "artifice:candidate-station:handcraft",
+      "ingredients": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "artifice:material:flint-flake",
+          "quantity": 2
+        }
+      ],
+      "durationTicks": 8,
+      "requirements": {
+        "status": "pending-owner-mapping"
+      },
+      "unlock": {
+        "kind": "candidate-starter"
+      },
+      "authority": "isolated-candidate"
+    },
+    "capacity": 8,
+    "foundingLots": 4
+  },
+  "pairSha256": "b8a06e0215581c394caaebad9cfc03f25f27c8c6fa436aa1c9636664b7c1b8a1",
+  "nativeSha256": "8a875dd29ef72831c6d65558ec3b4c9a62de06527a51fc78f268f243516d0fbd",
+  "manifestSha256": "83c2751a61a8356d5f131f676881ef56efc4bc8c9cfef0f7985d38b50f652e06",
+  "runnerSha256": "24c218d65f0f5e09a1e3994467fcfec2b92789c762f6b07363b35ac68af332ef",
+  "browser": {
+    "version": "1.64.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "313d23ce667d93962d3a1ab4be80908cefe840e4d9e48f1cd5863b91f65e8e39",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "node": "v26.15.0",
+  "candidateOnly": true,
+  "admitted": false,
+  "installed": true,
+  "verified": false,
+  "steps": [
+    {
+      "message": "Exact full source exterior captured; role workday not replayed",
+      "seconds": 57.8
+    }
+  ],
+  "errors": [],
+  "trades": [],
+  "shellAttempts": [
+    {
+      "profileId": "mw-esVvnu",
+      "shellRequests": 2030,
+      "state": "activated",
+      "cache": "mythwrought-m5-shell-20261227-private-gizmo-forest-mining3-1107",
+      "verified": 2031,
+      "elapsedMs": 5197
+    }
+  ],
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:64861",
+    "profileAbsentMs": 1798329999918,
+    "launcherSha256": "43231d82155a3e356eb1fa59a9374ec64e5195d5efe07a15983ed150102f7326",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798330000473,
+        "requests": [
+          {
+            "requestId": "38A8864FC8CA649F8A8FCB36D2FEF430",
+            "method": "GET",
+            "url": "http://127.0.0.1:64861/preboot",
+            "ms": 1798330000485
+          },
+          {
+            "requestId": "A3ED2D03AD1D48D80F30721441D057AF",
+            "method": "GET",
+            "url": "http://127.0.0.1:64861/?alpha-preview",
+            "ms": 1798330022355
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "38A8864FC8CA649F8A8FCB36D2FEF430",
+            "url": "http://127.0.0.1:64861/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798330000495
+          },
+          {
+            "requestId": "A3ED2D03AD1D48D80F30721441D057AF",
+            "url": "http://127.0.0.1:64861/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798330022358
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:64861/preboot",
+            "ms": 1798330000521
+          },
+          {
+            "url": "http://127.0.0.1:64861/?alpha-preview",
+            "ms": 1798330022363
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:64861/preboot",
+            "ms": 1798330000476
+          },
+          {
+            "url": "http://127.0.0.1:64861/?alpha-preview",
+            "ms": 1798330022349
+          }
+        ],
+        "closedMs": 1798330058399,
+        "sessions": [
+          {
+            "name": "Session_13442803602723888",
+            "bytes": 16061,
+            "sha256": "6e0d39297c0a3693eb5e7b55706fa03fc7f8b8bab0d77c039b9943f823ceadd8",
+            "createdMs": 1798330002711.757,
+            "modifiedMs": 1798330057816.8247,
+            "visits": [
+              "http://127.0.0.1:64861/preboot",
+              "http://127.0.0.1:64861/?alpha-preview"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "prestigeQualification": [
+    {
+      "phase": "warm",
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:2131249359:4:-4",
+      "seed": 2131249359,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "903303dfe994d4c7ec5a7aaab27683188792514767658ac16666e2f58e19b74d",
+      "pavedStageSha256": "6a4bcde2f6841e1fcba8c2e2a2e689600b0323ddac5ccd7828b4bca3e6bef385"
+    }
+  ],
+  "preset": "economy",
+  "warmOwners": {
+    "receipt": {
+      "placementSha256": "903303dfe994d4c7ec5a7aaab27683188792514767658ac16666e2f58e19b74d",
+      "pavedStageSha256": "6a4bcde2f6841e1fcba8c2e2a2e689600b0323ddac5ccd7828b4bca3e6bef385",
+      "plots": [
+        {
+          "canonicalId": "r3:mining-workshop:enchanted-forest:small:3",
+          "sourceVersion": "cd5330bb1e9884c0fc0885c4bfb1f4ab8304516f664cf2a93426163d71ef0567",
+          "origin": [
+            3357,
+            8,
+            -2699
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "banks": {
+      "base": "bd41d3c87ea789b2cc3ba3449185f20ef055a43c6c1c9f809518a8a836bacf4a",
+      "profile": "0ceceb03035b442fde68a8ae498e53fd591bd7f15350df4b4c8f13377ed4b6bd",
+      "pack2": "3d534fc917eea6eee9fb4002731b0540e0e2cd79e73756bc953247d1a6e58f14",
+      "manual14": "eb55723c7b9a026900e001bdacbad2d2273d51f677158d206c73e736731880c5",
+      "pack5": "8441822d50aa2554d7db1273baf7e347f1f5d2549e89c59cbdee5bbb7281f0fe",
+      "pack3": "ad0de3eb52f257437aa83601805f5b06bdf6753ead99df1bea3669ab413c78e4",
+      "constructionFence": "5bd9c4f5520c96491f2fe3f227e34e4f9dd1962a8a221c9f8aba039a80eab56f"
+    },
+    "road": [
+      71,
+      71,
+      71
+    ]
+  },
+  "visualReportSha256": "81d023c21c96ba2bed08dd7d1136ed7018121eceaf2f1b250501206910f17d39",
+  "visualOnly": true,
+  "workdayReplayed": false,
+  "saveInvoked": false,
+  "tradeInvoked": false,
+  "wallSeconds": 58.499
+}

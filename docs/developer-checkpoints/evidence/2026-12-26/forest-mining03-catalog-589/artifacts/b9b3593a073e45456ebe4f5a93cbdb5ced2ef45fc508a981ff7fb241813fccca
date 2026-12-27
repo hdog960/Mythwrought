@@ -1,0 +1,83 @@
+{
+  "schema": "mythwrought.material-workshop-one-site.v1",
+  "id": "r3:mining-workshop:enchanted-forest:small:3",
+  "version": "cd5330bb1e9884c0fc0885c4bfb1f4ab8304516f664cf2a93426163d71ef0567",
+  "role": "mining-workshop",
+  "workerId": "civ:surface-v1:167826651:4:1:r3-mining-workshop-enchanted-forest-small-3:mining-workshop",
+  "producerId": "r3a:mining-workshop:enchanted-forest:small:3",
+  "source": {
+    "path": "src/building-pool/roadmap-3a/m4-mining-third-variants.mjs",
+    "blob": "907c16c6f2df20b7261bf0228c341355d126a6ea"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "placementContractSha256": "d2c8f725a66583acac00c56194b4ad5b96c76175d0120a859881af5b06c49f97",
+  "scope": {
+    "site": "civ:surface-v1:167826651:4:1",
+    "seed": 167826651,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    3358,
+    9,
+    1149
+  ],
+  "settlement": "Eldergrove",
+  "fixtures": [
+    {
+      "at": [
+        9,
+        2,
+        13
+      ],
+      "asset": "pack4:057",
+      "orientation": 0,
+      "numericId": 170,
+      "point": [
+        3367,
+        11,
+        1162
+      ]
+    },
+    {
+      "at": [
+        28,
+        2,
+        13
+      ],
+      "asset": "pack1:007",
+      "orientation": 0,
+      "numericId": 15,
+      "variant": "lower",
+      "point": [
+        3386,
+        11,
+        1162
+      ]
+    }
+  ],
+  "deliveries": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3:mining-workshop:enchanted-forest:small:3",
+      "itemId": "artifice:material:flint-flake",
+      "cycle": 1,
+      "quantity": 2,
+      "recipeId": "artifice:recipe:flint-flake",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "reportSha256": "e40100e5afe99dc8417f58850def84e5cf1ecf00ca69a55a6d45ea6e92593c3b",
+  "nativeSha256": "bcabcb85fad154dad4649a9d0d11089fff42d05b303010e7f74783f3fc7b2b47",
+  "nativePairSha256": "cb412c35dd6a2002ef4cf1504ec69a6fe85ca8ee1d98327432fc94ac71f0cbfd",
+  "manifestSha256": "83c2751a61a8356d5f131f676881ef56efc4bc8c9cfef0f7985d38b50f652e06"
+}

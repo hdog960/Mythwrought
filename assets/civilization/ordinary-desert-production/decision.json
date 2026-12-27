@@ -2,41 +2,31 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 587,
+  "priorProductionVersions": 588,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r2:butcher:enchanted-forest:small:02",
-      "sourceVersion": "466dbcdfed86896c3220476c7ca2fe4bcfddb2da8e21be4f48146f2528413640",
+      "canonicalId": "r3:mining-workshop:enchanted-forest:small:3",
+      "sourceVersion": "cd5330bb1e9884c0fc0885c4bfb1f4ab8304516f664cf2a93426163d71ef0567",
       "biome": "enchanted-forest",
       "source": {
-        "path": "src/building-pool/roadmap-2b/m1-regional-forms.mjs",
-        "blob": "30c3b39a702685ce1d2b7c119a3cb1b306725747"
+        "path": "src/building-pool/roadmap-3a/m4-mining-third-variants.mjs",
+        "blob": "907c16c6f2df20b7261bf0228c341355d126a6ea"
       },
-      "role": "butcher",
-      "placementContractSha256": "9a8a211f85ce7280fba0af7c77a89e44bd98abd0cf7e665f4ebf704d5f13b17e",
-      "prefabDependenciesSha256": "1021a644114e43f653b379c2f4097802a92199350fb95c712b81024b692a996d",
+      "role": "mining-workshop",
+      "placementContractSha256": "d2c8f725a66583acac00c56194b4ad5b96c76175d0120a859881af5b06c49f97",
+      "prefabDependenciesSha256": "9434665bfb7e2914c4112ad2c35e87349327700bc7fb9d20a63afaa905afad89",
       "classes": [
         "village"
       ],
-      "native": "sha256:4a832d1f1e0396bfe31376563f0d86421d3261be1b926f2cfb82de1b41ca9d14#r2:butcher:enchanted-forest:small:02",
-      "originalVisual": "sha256:4a832d1f1e0396bfe31376563f0d86421d3261be1b926f2cfb82de1b41ca9d14#r2:butcher:enchanted-forest:small:02",
-      "functional": "sha256:959fb174e88cf9848ea8e63d38e49f52d40002cce63e5dbe2b0c19006bf9744e#r2:butcher:enchanted-forest:small:02",
-      "placementReceipt": "sha256:4c82c21f559623be9a9a89d2d82751a766c3ef3060354b34f934c3e216f4bb18#r2:butcher:enchanted-forest:small:02",
-      "prefabQualificationReceiptSha256": "6c911da8892b57787142eff517c9233007affff91c98f8e72bae06a55c4d2567",
+      "native": "sha256:380940eb4d2e092e4875f41c39ea4b720fccfe0e3d55a6570cb4ee883fa7a00a#r3:mining-workshop:enchanted-forest:small:3",
+      "originalVisual": "sha256:380940eb4d2e092e4875f41c39ea4b720fccfe0e3d55a6570cb4ee883fa7a00a#r3:mining-workshop:enchanted-forest:small:3",
+      "functional": "sha256:38464ab021c005a12081851c05813c3ecfb89ae93ca1919e69321d31aba9b1fc#r3:mining-workshop:enchanted-forest:small:3",
+      "placementReceipt": "sha256:a0b8c9de64632515777d1945ddfc4569bde0eac80abce3ace6f53b99985f1f1f#r3:mining-workshop:enchanted-forest:small:3",
+      "prefabQualificationReceiptSha256": "59a23063adf72f5913fcd889244eae214dfc5eb4bca3c152f78c2b1c3fa58047",
       "siteQualificationReceiptsSha256": [
-        "4c82c21f559623be9a9a89d2d82751a766c3ef3060354b34f934c3e216f4bb18",
-        "3fb741b9ca69f95a8564915692165aa96f99708077dd2512a4e2c92899580e80"
-      ],
-      "staffedJobEvidenceSha256": [
-        "959fb174e88cf9848ea8e63d38e49f52d40002cce63e5dbe2b0c19006bf9744e",
-        "ae23f59b86730bf710feae5ac9208a4e292aabe851a6e69985f86b0459a4db3f",
-        "fb8d185fcc49c3e85a31e8487f100f67bfd4aa30b2c36efbd1bddf4fedc84461",
-        "863a37402ece8347e660eabc5de8abb725a58503a9758f22974f3706d3027c39",
-        "2ba877a5273f8a9510095607cc114f447fe1b51a99bd61ee7e32d429b51c3e33",
-        "abe3b23220d0ba364764f06cf1cb0f0451c4b9c37fcc200cccb6f4878ff77260",
-        "fb1c181d03e8a2f619ce33025d5fa017adba20c0c15942865c55147c6389745b",
-        "a7cde2074ecea0b16b6cf96d448f2f859b3ac8d1be1575c5a9bff53e9d99af72"
+        "a0b8c9de64632515777d1945ddfc4569bde0eac80abce3ace6f53b99985f1f1f",
+        "4427d69259ec1d57f358a5d11b126037eae5d3d84fdfd4496f98eab713f80a04"
       ]
     }
   ]

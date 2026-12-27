@@ -1,0 +1,149 @@
+{
+  "A": {
+    "queueRevision": 1109,
+    "snapshotSha256": "051d5005d53f5df62cfefe75e9efe4507df34a54666380aa6913362d0df125cc",
+    "archiveSha256": "a4869551bfea81d8a14415d49ce368b0a24b59ec6d742afb68a4020f7b8279ff",
+    "geometrySha256": "54bd78863dcce9376fa4e769b199f00d8a7df18ea090089a93009df60d87afac",
+    "state": "pending-root-reservation",
+    "advanced": false,
+    "conflicts": [],
+    "unresolved": [],
+    "existing": [
+      {
+        "owner": "r3:mining-workshop:enchanted-forest:small:3",
+        "version": "cd5330bb1e9884c0fc0885c4bfb1f4ab8304516f664cf2a93426163d71ef0567",
+        "origin": [
+          3357,
+          8,
+          -2699
+        ],
+        "turns": 0,
+        "pairSha256": "b8a06e0215581c394caaebad9cfc03f25f27c8c6fa436aa1c9636664b7c1b8a1"
+      }
+    ],
+    "hints": [
+      "r4:library:enchanted-forest:medium:01",
+      "r4:healers-house:enchanted-forest:small:02"
+    ],
+    "grantsPlacementAuthority": false,
+    "self": {
+      "claimSha256": "20d59736097db03f6c9d3c696801f647243e92289871f050791ce3ce6afc1fda",
+      "receiptSha256": "be736dab909b8856f2830dc7f9c0a2ab049beb70d362835238e573e1b7dee4a3",
+      "pairSha256": "b8a06e0215581c394caaebad9cfc03f25f27c8c6fa436aa1c9636664b7c1b8a1",
+      "nativeReportSha256": "8a875dd29ef72831c6d65558ec3b4c9a62de06527a51fc78f268f243516d0fbd",
+      "footprintSha256": "47e9236ea8dd010c2f8c31a23e0484c9b8a72233551f099a4bd97e5f239c8e8b",
+      "pairRoadSha256": "b10261082441f186ed2c365b076cd3a38a34db490c5ef3ccd9c6ca44651aa503",
+      "roadSha256": "44e33bb35e6d3b2885ae9290f29a367fe7b72ac711b1cba62ec53c57accbbd5f"
+    },
+    "candidate": {
+      "owner": "r3:mining-workshop:enchanted-forest:small:3",
+      "version": "cd5330bb1e9884c0fc0885c4bfb1f4ab8304516f664cf2a93426163d71ef0567",
+      "seed": 2131249359,
+      "site": "civ:surface-v1:2131249359:4:-4",
+      "origin": [
+        3357,
+        8,
+        -2699
+      ],
+      "turns": 0,
+      "dimensions": [
+        47,
+        36,
+        53
+      ],
+      "road": [
+        [
+          3378,
+          6,
+          -2644
+        ],
+        [
+          3377,
+          6,
+          -2644
+        ],
+        [
+          3376,
+          6,
+          -2644
+        ],
+        [
+          3379,
+          7,
+          -2644
+        ],
+        [
+          3375,
+          7,
+          -2644
+        ]
+      ],
+      "placementSha256": "903303dfe994d4c7ec5a7aaab27683188792514767658ac16666e2f58e19b74d",
+      "pavingSha256": "6a4bcde2f6841e1fcba8c2e2a2e689600b0323ddac5ccd7828b4bca3e6bef385"
+    }
+  },
+  "B": {
+    "review": {
+      "queueRevision": 1109,
+      "snapshotSha256": "051d5005d53f5df62cfefe75e9efe4507df34a54666380aa6913362d0df125cc",
+      "archiveSha256": "a4869551bfea81d8a14415d49ce368b0a24b59ec6d742afb68a4020f7b8279ff",
+      "geometrySha256": "2968b9abaed9d10671a509926614c2140c7fc02be8d050264b3434561e37315c",
+      "state": "pending-root-reservation",
+      "advanced": true,
+      "conflicts": [],
+      "unresolved": [],
+      "existing": [],
+      "hints": [
+        "r1:inn:enchanted-forest:medium:003"
+      ],
+      "grantsPlacementAuthority": false
+    },
+    "geometry": {
+      "owner": "r3:mining-workshop:enchanted-forest:small:3",
+      "version": "cd5330bb1e9884c0fc0885c4bfb1f4ab8304516f664cf2a93426163d71ef0567",
+      "seed": 167826651,
+      "site": "civ:surface-v1:167826651:4:1",
+      "origin": [
+        3358,
+        9,
+        1149
+      ],
+      "turns": 0,
+      "dimensions": [
+        47,
+        36,
+        53
+      ],
+      "road": [
+        [
+          3379,
+          8,
+          1204
+        ],
+        [
+          3378,
+          8,
+          1204
+        ],
+        [
+          3377,
+          8,
+          1204
+        ],
+        [
+          3380,
+          9,
+          1204
+        ],
+        [
+          3376,
+          9,
+          1204
+        ]
+      ],
+      "placementSha256": "e24dc38093a56f71f7b007db32bb77453f1e640f7e9475e9d727bdad1de0a9b7",
+      "pavingSha256": "e0ccc019335831934c41f7019ed5cbd2b43bf6446f928216c488325d396a8244"
+    }
+  },
+  "admitted": false
+}
