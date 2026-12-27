@@ -7,7 +7,8 @@ import {resolveHearthCell} from './hearth-materializer.mjs';
 import {resolveAuthoredPack3Asset} from '../builder-assets/pack3.mjs';
 import {bankSource,prepareBankDoors,readBankFixtures,bankFixtureVariant} from './bank-source.mjs';
 import {bankStructuralChoices} from './bank-lantern-support.mjs';
-import {orientedTradeShape,tradeNativeMaterialOverrides} from './trade-materializer.mjs';
+import {orientedTradeShape,tradeNativeMaterialOverrides,approvedSolidTradeWallCells} from './trade-materializer.mjs';
+import {generalStoreSources,prepareReviewedGeneralStore,reviewedShopCategory,reviewedShopSize} from './original-general-store.mjs';
 const settlementStageDigest=async record=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(record))),x=>x.toString(16).padStart(2,'0')).join('');
 const issued=new WeakMap(),digest=/^[a-f0-9]{64}$/,same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const MAX_OWNERS=64,MAX_UPPER=24,MAX_RESIDENT_BYTES=64*1024*1024;
@@ -62,6 +63,28 @@ function physicalBankCell(world,c,at){
  if(shape.sourcePack===5){const v=world.pack5Layer?.cell(at);return v?.symbolicId===c.asset&&v.rotation===shape.orientation&&v.variant===shape.variant&&same(v.anchor,at);}
  return false;
 }
+// Exact registered shop source whose native mapping is one source voxel per cell.
+// Movements, multi-cell ownership and other authored corrections remain refused
+// until their physical owner mapping has an independent typed receiver.
+export async function shopPreviewCells(blueprint,plot,entry,classification){
+ const source=generalStoreSources.find(s=>s.canonicalId===plot.canonicalId&&s.sourceVersion===plot.sourceVersion);
+ if(!source||plot.turns!==0||entry.category!==reviewedShopCategory(source)||entry.biome!==source.biome||entry.size!==reviewedShopSize(source)||classification!==(source.settlement??'village')||await settlementStageDigest(JSON.stringify(entry.placement))!==source.placementSha256)denied('compiled-shop-source');
+ const proof=await prepareReviewedGeneralStore(blueprint,plot.sourceVersion);
+ if(!proof||proof.skip.length||proof.moves.length||proof.supports.length||proof.structuralFloor?.length||!Array.isArray(blueprint.voxels)||!blueprint.voxels.length)denied('compiled-shop-fixtures');
+ const choices=new Map(proof.choices.map(f=>[f.at.join(','),f]));if(choices.size!==proof.choices.length)denied('compiled-shop-fixtures');
+ const overrides=tradeNativeMaterialOverrides(blueprint),walls=approvedSolidTradeWallCells(blueprint,plot.sourceVersion);
+ return blueprint.voxels.map(v=>{
+  const at=[v.x,v.y,v.z],key=at.join(','),fix=choices.get(key),native=overrides.get(key),material=walls.has(key)?'pack2:013':v.material;
+  if(!at.every(Number.isSafeInteger)||typeof material!=='string')denied('source-coordinate');
+  if(native)return {at,bankNative:native};
+  const variant=proof.numericCrate&&key===proof.numericCrate.at.join(',')?null:fix?.variant??v.physicalVariant;
+  if(material.startsWith('pack5:')&&!variant)denied('compiled-shop-fixtures');
+  const shape=orientedTradeShape(material,fix?.orientation??v.orientation??0,plot.turns,variant);
+  if(![1,2,3,4,5].includes(shape.sourcePack))denied('unsupported-shop-material');
+  if(proof.numericCrate&&key===proof.numericCrate.at.join(',')&&shape.numericId!==proof.numericCrate.numericId)denied('compiled-shop-crate');
+  return {at,asset:material,bankShape:shape};
+ });
+}
 export async function openWholeSourcePreview({request,world,catalog,qualification,readQualification,readHealth,readFaults}){
  if(!request||request.visualOnly!==true||request.optIn!==true||!active(qualification,request.scope)||!validHealth(readHealth())||readFaults().length)denied('scope-health-opt-in');
  const {scope,plot,placement,paving,seat,limits,pairBytes,manifestSha256}=request;
@@ -75,12 +98,12 @@ export async function openWholeSourcePreview({request,world,catalog,qualificatio
  if(P.plots.filter(p=>same(p,plot)).length!==1||R.plots.filter(p=>same(p,plot)).length!==1)denied('exact-plot');
  const entry=catalog.get(plot.canonicalId);if(entry?.canonicalId!==plot.canonicalId||entry.sourceVersion!==plot.sourceVersion||!entry.settlements?.includes(request.classification))denied('compiled-catalog-source');
  const blueprint=await catalog.loadBlueprint(plot.canonicalId,{settlement:request.classification,version:plot.sourceVersion});
- if(blueprint?.id!==plot.canonicalId||await settlementStageDigest(JSON.stringify(blueprint))!==plot.sourceVersion)denied('compiled-payload');
+ const shop=generalStoreSources.find(s=>s.canonicalId===plot.canonicalId&&s.sourceVersion===plot.sourceVersion); if(blueprint?.id!==plot.canonicalId||await settlementStageDigest(JSON.stringify(blueprint))!==(shop?.payloadSha256??plot.sourceVersion))denied('compiled-payload');
  const bankVoxels=Array.isArray(blueprint.voxels)&&blueprint.category==='bank';
- const sourceCells=bankVoxels?await bankPreviewCells(blueprint,plot,entry):blueprint.placements;
+ const sourceCells=bankVoxels?await bankPreviewCells(blueprint,plot,entry):shop?await shopPreviewCells(blueprint,plot,entry,request.classification):blueprint.placements;
  if(!Array.isArray(sourceCells)||!sourceCells.length)denied('compiled-payload');
  if(!active(readQualification(),scope)||!same(readQualification(),qualification)||!validHealth(readHealth())||readFaults().length)denied('stale-scope');
- const rows=[],owners=new Map(),cells=new Set();for(const c of sourceCells){if(!Array.isArray(c.at)||c.at.length!==3||!c.at.every(Number.isSafeInteger))denied('source-coordinate');const at=c.at.map((n,i)=>n+plot.origin[i]),id=at.join();if(cells.has(id)||!(bankVoxels?physicalBankCell(world,c,at):physicalCell(world,c,at)))denied('actual-source-inventory');cells.add(id);rows.push({at});const region=physicalRegionAt(...at);if(!region||region.kind==='depth')denied('unsupported-source-section');owners.set(region.key,{cx:region.cx,cz:region.cz,section:region.kind==='upper'?region.section+1:0,occupied:true});}
+ const rows=[],owners=new Map(),cells=new Set();for(const c of sourceCells){if(!Array.isArray(c.at)||c.at.length!==3||!c.at.every(Number.isSafeInteger))denied('source-coordinate');const at=c.at.map((n,i)=>n+plot.origin[i]),id=at.join();if(cells.has(id)||!((bankVoxels||shop)?physicalBankCell(world,c,at):physicalCell(world,c,at)))denied('actual-source-inventory');cells.add(id);rows.push({at});const region=physicalRegionAt(...at);if(!region||region.kind==='depth')denied('unsupported-source-section');owners.set(region.key,{cx:region.cx,cz:region.cz,section:region.kind==='upper'?region.section+1:0,occupied:true});}
  if(owners.size>limits.totalOwners||[...owners.values()].filter(c=>c.section>0).length>limits.upperOwners)denied('source-owner-budget');
  const revision=createMobSourceRevision(world),sourceRevision=revision();const grant=Object.freeze({});issued.set(grant,{revision,sourceRevision,world,scope,plot,pairSha256,manifestSha256,seat:[...seat],qualification,readQualification,readHealth,readFaults,owners,limits:{...limits},rows,allowed:null,revoked:false});return grant;
 }

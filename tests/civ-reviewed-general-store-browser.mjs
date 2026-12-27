@@ -388,8 +388,8 @@ try {
   step('the whole shop front drew from a standing place outside');
   if(warmExterior){
     const prior=await held();
-    try{const visual=await captureShopWarmExterior(page,warmExterior,exteriorIdentity,{file:out,writeFile});assert.deepEqual(await held(),prior);report.warmExterior={visualReportSha256:visual.sha256,visualOwners:visual.receipt.visualUnion.owners.length,wallSeconds:visual.receipt.wallSeconds,reviewPending:true};step('actual complete source exterior captured in same warm session; independent review pending');}
-    catch(error){assert.deepEqual(await held(),prior);report.warmExterior={failed:true,reason:String(error.message??error)};step('source exterior requires later visual-only supplement; preserve actual workday');}
+    try{if(warmExterior.plan.foregroundProof?.viewport?.width===1252){await page.setViewportSize({width:1600,height:656});}const visual=await captureShopWarmExterior(page,warmExterior,exteriorIdentity,{file:out,writeFile});assert.deepEqual(await held(),prior);report.warmExterior={visualReportSha256:visual.sha256,visualOwners:visual.receipt.visualUnion.owners.length,wallSeconds:visual.receipt.wallSeconds,reviewPending:true};step('actual complete source exterior captured in same warm session; independent review pending');}
+    catch(error){assert.deepEqual(await held(),prior);report.warmExterior={failed:true,reason:String(error.message??error)};step('source exterior requires later visual-only supplement; preserve actual workday');}finally{if(warmExterior.plan.foregroundProof?.viewport?.width===1252)await page.setViewportSize({width:932,height:520});}
   }
   await checkPlayer();
   // A pet shop has complete native round trips for the exterior and BOTH
