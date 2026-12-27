@@ -1,0 +1,280 @@
+{
+  "schema": "mythwrought.small-forge-job.v1",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:3:-1",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3:blacksmith:mountain:large:1",
+    "sourceVersion": "745c008940bd86a155e8ab37dd447146b3b1532473f8853ca0c51dbd95253e59",
+    "origin": [
+      2735,
+      18,
+      -337
+    ],
+    "turns": 0
+  },
+  "expected": [
+    "37901359fbdf5fccfa21019f1051e54437f00621262172152c402e0a0772a47d",
+    "729d5c27b96e86e3b8194f8a56b2db361997e71587e48972b1f10981a7941b6f"
+  ],
+  "pairSha256": "79cb14d7fa24c232c1986df4f1e35cd631e541c4ba3b620c86fc49db3bdcca4c",
+  "nativeSha256": "7982266cf4c8430c8bfa2e17043647e27e968c05f58c7a3bd16493e94caa2c78",
+  "manifestSha256": "6fa74480d7874aa18fb14783de8246773c8f6ae9bef495af2ec9eff362e74df9",
+  "candidateOnly": true,
+  "admitted": false,
+  "installed": false,
+  "errors": [],
+  "steps": [
+    {
+      "message": "exact sealed forge, paved street and saved owners opened by the installed game; nothing forged or sold yet",
+      "seconds": 21.389
+    }
+  ],
+  "trades": [],
+  "currentPhase": "warm",
+  "prestigeQualification": [
+    {
+      "phase": "warm",
+      "status": {
+        "active": true,
+        "naturalBirthAllowed": false,
+        "site": "civ:surface-v1:1417612859:3:-1",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120",
+        "placementSha256": "37901359fbdf5fccfa21019f1051e54437f00621262172152c402e0a0772a47d",
+        "pavedStageSha256": "729d5c27b96e86e3b8194f8a56b2db361997e71587e48972b1f10981a7941b6f"
+      }
+    }
+  ],
+  "frontage": {
+    "view": {
+      "at": [
+        2747,
+        17,
+        -298
+      ],
+      "clear": 8,
+      "score": 800
+    },
+    "target": [
+      2748,
+      22.4,
+      -310.5
+    ],
+    "required": [
+      "170,-20",
+      "170,-21",
+      "170,-22",
+      "171,-20",
+      "171,-21",
+      "171,-22",
+      "172,-20",
+      "172,-21",
+      "172,-22",
+      "sky:170,-20,0",
+      "sky:170,-21,0",
+      "sky:170,-22,0",
+      "sky:171,-20,0",
+      "sky:171,-21,0",
+      "sky:171,-22,0",
+      "sky:172,-20,0",
+      "sky:172,-21,0",
+      "sky:172,-22,0"
+    ],
+    "witness": {
+      "frame": 6999,
+      "missing": [
+        "170,-22",
+        "171,-22",
+        "172,-22",
+        "sky:170,-22,0",
+        "sky:171,-22,0",
+        "sky:172,-22,0"
+      ],
+      "pending": [],
+      "faults": [],
+      "pose": {
+        "x": 2747.5,
+        "z": -297.5,
+        "feet": 17.001800634000002,
+        "yaw": 3.1031500635686053,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "ready": false,
+      "n": 0,
+      "reason": "camera-selection",
+      "drawnInView": 12
+    },
+    "sha256": "560f36d2f94027bd0b435cfff16ad8309ee20e4ca0da6744b08a6463f025fbc4"
+  },
+  "failure": "AssertionError [ERR_ASSERTION]: The forge front never finished drawing: {\"frame\":6999,\"missing\":[\"170,-22\",\"171,-22\",\"172,-22\",\"sky:170,-22,0\",\"sky:171,-22,0\",\"sky:172,-22,0\"],\"pending\":[],\"faults\":[],\"pose\":{\"x\":2747.5,\"z\":-297.5,\"feet\":17.001800634000002,\"yaw\":3.1031500635686053,\"seed\":1417612859,\"creative\":false,\"onGround\":true},\"ready\":false,\"n\":0,\"reason\":\"camera-selection\",\"drawnInView\":12}\n    at forgeFront (file:///D:/Mythwrought-Local-Workforce-DOT/pixel-forge-ecology-mountain-1108/family-qualification-static-dispatch-runner.mjs:87:153)\n    at async file:///D:/Mythwrought-Local-Workforce-DOT/pixel-forge-ecology-mountain-1108/family-qualification-static-dispatch-runner.mjs:92:3",
+  "failedThreat": {
+    "pose": {
+      "x": 2747.5,
+      "z": -297.5,
+      "feet": 17.001800634000002,
+      "yaw": 3.1031500635686053,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    },
+    "health": 100,
+    "status": "Move, look, mine and place · ☰ for help",
+    "dialog": false,
+    "hostiles": []
+  },
+  "failedLedger": {
+    "ledgerSha256": "d40c730fe66e8e1937485d2ff0604066ed8b3c4a4a822981e6db7aaf91e386e7",
+    "ledger": {
+      "version": 1,
+      "scope": "[\"world:1417612859:civ:surface-v1:1417612859:3:-1\",\"mythwrought-world-ascension-v120\",\"combined-civ-placement-v1\"]",
+      "revision": 2,
+      "state": "{\"settlement\":\"civ:surface-v1:1417612859:3:-1\"}",
+      "receipts": [
+        {
+          "revision": 1,
+          "request": {
+            "actorId": "civ-builder",
+            "source": "civ:placement",
+            "sourceRevision": "0",
+            "attemptId": "civ:surface-v1:1417612859:3:-1",
+            "expectedRevision": 0,
+            "evidence": "{\"site\":\"civ:surface-v1:1417612859:3:-1\",\"seed\":1417612859,\"generator\":\"mythwrought-world-ascension-v120\",\"digest\":\"37901359fbdf5fccfa21019f1051e54437f00621262172152c402e0a0772a47d\"}"
+          },
+          "claim": "civ:surface-v1:1417612859:3:-1",
+          "outcome": "{\"reference\":\"{\\\"site\\\":\\\"civ:surface-v1:1417612859:3:-1\\\",\\\"seed\\\":1417612859,\\\"generator\\\":\\\"mythwrought-world-ascension-v120\\\",\\\"digest\\\":\\\"37901359fbdf5fccfa21019f1051e54437f00621262172152c402e0a0772a47d\\\"}\",\"placements\":[{\"canonicalId\":\"r3:blacksmith:mountain:large:1\",\"sourceVersion\":\"745c008940bd86a155e8ab37dd447146b3b1532473f8853ca0c51dbd95253e59\",\"origin\":[2735,18,-337],\"turns\":0}]}"
+        },
+        {
+          "revision": 2,
+          "request": {
+            "actorId": "civ-builder",
+            "source": "civ:road",
+            "sourceRevision": "0",
+            "attemptId": "civ:surface-v1:1417612859:3:-1:road",
+            "expectedRevision": 1,
+            "evidence": "{\"site\":\"civ:surface-v1:1417612859:3:-1\",\"seed\":1417612859,\"generator\":\"mythwrought-world-ascension-v120\",\"digest\":\"729d5c27b96e86e3b8194f8a56b2db361997e71587e48972b1f10981a7941b6f\",\"kind\":\"road\"}"
+          },
+          "claim": "civ:surface-v1:1417612859:3:-1:road",
+          "outcome": "{\"site\":\"civ:surface-v1:1417612859:3:-1\",\"seed\":1417612859,\"generator\":\"mythwrought-world-ascension-v120\",\"digest\":\"729d5c27b96e86e3b8194f8a56b2db361997e71587e48972b1f10981a7941b6f\",\"kind\":\"road\"}"
+        }
+      ]
+    },
+    "workday": {
+      "version": 1,
+      "id": "civ:surface-v1:1417612859:3:-1:blacksmith",
+      "placement": "37901359fbdf5fccfa21019f1051e54437f00621262172152c402e0a0772a47d",
+      "movement": {
+        "shift": 0,
+        "waypoint": 0,
+        "wait": 0,
+        "position": [
+          2747.5000000000005,
+          19.5,
+          -333.38012885511625
+        ],
+        "completedCycles": 2
+      }
+    }
+  },
+  "failureState": {
+    "pose": {
+      "x": 2747.5,
+      "z": -297.5,
+      "feet": 17.001800634000002,
+      "yaw": 3.1031500635686053,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    },
+    "smith": {
+      "id": "civ:surface-v1:1417612859:3:-1:blacksmith",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "return-to-forge-stock",
+      "restored": false,
+      "completedCycles": 2,
+      "actor": {
+        "id": "mob-ng0d2z-1",
+        "position": [
+          2747.5000000000005,
+          19.5,
+          -326.5879207501059
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    },
+    "venue": {
+      "site": {
+        "site": "civ:surface-v1:1417612859:3:-1",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "name": "Slateford",
+      "phase": "reopened",
+      "citizens": [
+        "civ:surface-v1:1417612859:3:-1:blacksmith"
+      ],
+      "tradeAvailable": false
+    }
+  },
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:49676",
+    "profileAbsentMs": 1798330372270,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "8bd10620329989962117dcb459a355b230b105ddbdbad72e6a08341c424321c8",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798330372713,
+        "requests": [
+          {
+            "requestId": "E055CEFBC41E6DA781AC68C0FAD33DB6",
+            "method": "GET",
+            "url": "http://127.0.0.1:49676/preboot",
+            "ms": 1798330372729
+          },
+          {
+            "requestId": "D45CDA1FEFCC430525415D51C79485C7",
+            "method": "GET",
+            "url": "http://127.0.0.1:49676/?alpha-preview",
+            "ms": 1798330383322
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "E055CEFBC41E6DA781AC68C0FAD33DB6",
+            "url": "http://127.0.0.1:49676/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798330372736
+          },
+          {
+            "requestId": "D45CDA1FEFCC430525415D51C79485C7",
+            "url": "http://127.0.0.1:49676/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798330383324
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:49676/preboot",
+            "ms": 1798330372738
+          },
+          {
+            "url": "http://127.0.0.1:49676/?alpha-preview",
+            "ms": 1798330383327
+          }
+        ]
+      }
+    ]
+  },
+  "wallSeconds": 142.055
+}

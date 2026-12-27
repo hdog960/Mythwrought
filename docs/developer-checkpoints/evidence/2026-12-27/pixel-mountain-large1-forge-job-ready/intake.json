@@ -1,0 +1,177 @@
+{
+  "schema": "pixel-real-installed-job-intake-v1",
+  "candidateOnly": true,
+  "admitted": false,
+  "canonicalId": "r3:blacksmith:mountain:large:1",
+  "sourceVersion": "745c008940bd86a155e8ab37dd447146b3b1532473f8853ca0c51dbd95253e59",
+  "placementContractSha256": "269364c9a21c43cb3051773fdc886cce15edcf01da7915aa1b78552e9f6cd71b",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:3:-1",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3:blacksmith:mountain:large:1",
+    "sourceVersion": "745c008940bd86a155e8ab37dd447146b3b1532473f8853ca0c51dbd95253e59",
+    "origin": [
+      2735,
+      18,
+      -337
+    ],
+    "turns": 0
+  },
+  "jobReadyPendingCanonicalReview": true,
+  "ownerRevision": 1113,
+  "ownerGeometry": "45ac92e7b84a58fb47b36bc47350613978b41b2a7d081c2077a4220a43dd8c49",
+  "elapsedSeconds": 144.85,
+  "workdays": 2,
+  "deliveries": 2,
+  "paid": [
+    {
+      "kind": "adventure-trade",
+      "pendingRevision": "e012077c-00d4-4098-9df1-d6cbca295a13",
+      "quoteId": "e012077c-00d4-4098-9df1-d6cbca295a13",
+      "merchantId": "r3:blacksmith:mountain:large:1",
+      "itemId": "artifice:material:flint-flake",
+      "side": "buy",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 120
+    },
+    {
+      "kind": "adventure-trade",
+      "pendingRevision": "b6a17742-08d2-4f5c-9e45-afcb57b2f3a5",
+      "quoteId": "b6a17742-08d2-4f5c-9e45-afcb57b2f3a5",
+      "merchantId": "r3:blacksmith:mountain:large:1",
+      "itemId": "artifice:material:flint-flake",
+      "side": "sell",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 80
+    }
+  ],
+  "normalSave": "World edits verified and saved",
+  "offline": true,
+  "qualification": {
+    "warm": true,
+    "cold": true,
+    "snapshots": 128,
+    "requiredCycles": 2,
+    "paid": 2,
+    "defenseTraceSha256": "47df13dd4dfc5529f4ee01ce325dd180cd99e84f993533f708755071fbd1a67b"
+  },
+  "artifacts": {
+    "source": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-ecology-mountain-1108\\r3-blacksmith-mountain-large-1-source.json",
+      "sha256": "745c008940bd86a155e8ab37dd447146b3b1532473f8853ca0c51dbd95253e59"
+    },
+    "contract": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-ecology-mountain-1108\\r3-blacksmith-mountain-large-1-source-contract.json",
+      "sha256": "8056e8e7fdab8d66e291b85b072d0f35c483283b00137f741593ff5744de9d08"
+    },
+    "native": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-ecology-mountain-1108\\mountain-native-a.json",
+      "sha256": "7982266cf4c8430c8bfa2e17043647e27e968c05f58c7a3bd16493e94caa2c78"
+    },
+    "pair": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-ecology-mountain-1108\\mountain-native-a.json.r3-blacksmith-mountain-large-1.module.json",
+      "sha256": "79cb14d7fa24c232c1986df4f1e35cd631e541c4ba3b620c86fc49db3bdcca4c"
+    },
+    "owner": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-ecology-mountain-1108\\mountain-owner-recheck-1113.json",
+      "sha256": "cbc0675fb30508a9f90a7be8b4218a260d16fb110480fede7aacf426ba6db180"
+    },
+    "manifest": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-ecology-mountain-1108\\private-manifest.json",
+      "sha256": "d7fbdbf9633f78b44b511e8d2f698d5b962d9efbf99bc710d6e62c646e0a25d8"
+    },
+    "runner": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-ecology-mountain-1108\\family-qualification-camera-fenced-runner.mjs",
+      "sha256": "879e7b6ddd74e893e30d36f92158cc85bd2c4de5b1e9afae50fdcedaa0211791"
+    },
+    "dispatchPlan": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-ecology-mountain-1108\\mountain-large1-camera-fenced-dispatch-plan-1113.json",
+      "sha256": "8ac1a2ed28be80cf269658401e5c269fadbb88fdecbceb9d71764a070e22f6e8"
+    },
+    "dispatchProbe": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-ecology-mountain-1108\\mountain-large1-camera-fenced-dispatch-probe-1113.txt",
+      "sha256": "de26160d5460a5ee68a7a765d369bd2eb27d5a67d63a4940e20ba44256834731"
+    },
+    "cameraPreflight": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-ecology-mountain-1108\\mountain-camera-fenced-preflight-1113.json",
+      "sha256": "f2274cf68220dec87ba74ecdbf326a62921189449cca20ee96c9cc5a1651db60"
+    },
+    "actualStart": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-ecology-mountain-1108\\mountain-camera-fenced-actual-1113-started-utc.txt",
+      "sha256": "b56dba9ea91d22e8b73f53395c8e92ab6ebc4f16229c1d83332ae99251ce7534"
+    },
+    "report": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-ecology-mountain-1108\\mountain-camera-fenced-actual-1113\\report.json",
+      "sha256": "c330751993c6b62750657f04e8125275670761b1972c15d4a24f04199c57133e"
+    },
+    "witness": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-ecology-mountain-1108\\mountain-camera-fenced-actual-1113\\witness.json",
+      "sha256": "53d91c9d76270cdfc5532d8ca11e187966d561b7dc933af302bc1ab80bf180d8"
+    },
+    "ledger": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-ecology-mountain-1108\\mountain-camera-fenced-actual-1113\\ledger.json",
+      "sha256": "8abbfb1621843e3233284d675ef28b6343051e0a680602b525a516723c80799e"
+    },
+    "workday": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-ecology-mountain-1108\\mountain-camera-fenced-actual-1113\\workday.json",
+      "sha256": "2d0124dfcc28996fe38fedb4249e6fc1d97de1b39775aad7f3c200467d75d4e7"
+    },
+    "coldAudit": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-ecology-mountain-1108\\mountain-camera-fenced-actual-1113\\cold-audit.json",
+      "sha256": "8c97378ae4a0d73a22666c5edb26f984182b1a383bdbf54011a6e9aecb6a62c3"
+    },
+    "front": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-ecology-mountain-1108\\mountain-camera-fenced-actual-1113\\front.png",
+      "sha256": "c2c579f9d9615f9233639822c3997bd93e260b35e33abd847b8c3cc11979abbc"
+    },
+    "anvil": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-ecology-mountain-1108\\mountain-camera-fenced-actual-1113\\anvil.png",
+      "sha256": "c274fdc6dbbab6fda60130fe84148cfc631e4e83450088cd57270b25c73d8f78"
+    },
+    "coldAnvil": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-ecology-mountain-1108\\mountain-camera-fenced-actual-1113\\cold-anvil.png",
+      "sha256": "a5afe8008d6ddae376dcc2e9c869fe606e438c05b3df11a7368868929287851b"
+    },
+    "actorTrace": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-ecology-mountain-1108\\mountain-camera-fenced-actual-1113\\actor-trace.json",
+      "sha256": "925ae1a114144520ed8a177e2129e9b55a73ba0f57f43d43cd23efc5a1384acd"
+    },
+    "defenseTrace": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-ecology-mountain-1108\\mountain-camera-fenced-actual-1113\\defense-trace.json",
+      "sha256": "47df13dd4dfc5529f4ee01ce325dd180cd99e84f993533f708755071fbd1a67b"
+    },
+    "typed": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-ecology-mountain-1108\\mountain-camera-fenced-actual-1113\\typed-neutral-job-verification.json",
+      "sha256": "9deda5a33bb5f5361a53cada92ff0d9eab01cb0992bf9068dff36c4dcd778056"
+    },
+    "gate": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-ecology-mountain-1108\\mountain-camera-fenced-actual-1113\\qualification-gate-verification.json",
+      "sha256": "f90f17fcdcbe4569546fd238cb4afb9717899f3075c117e91af8e8fb8c7f6b27"
+    },
+    "typedRunner": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-ecology-mountain-1108\\verify-neutral-forge-job.mjs",
+      "sha256": "ff1cf89a79cea329e521e50af3584feaec3054d4b0d6b3f3ad1bdcf5662c92f1"
+    },
+    "typedVerifier": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-ecology-mountain-1108\\tools\\civilization\\reviewed-registered-small-forge-job.mjs",
+      "sha256": "33e7e2bdfee75bdbcbca26babb486426a215db4fa7b236baada658170354bc15"
+    },
+    "gateVerifier": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-ecology-mountain-1108\\verify-forge-qualification-gate.mjs",
+      "sha256": "237ae4a32e86098747d166b6863ddbdefae1b3711d532933250bdeea87ef4e80"
+    },
+    "failedReport": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-ecology-mountain-1108\\mountain-ecology-actual-1109\\report.json",
+      "sha256": "23b8a319a768e6841f25f184c97b9cf2734724aa6c86208c5207c9d732022978"
+    },
+    "patch": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-ecology-mountain-1108\\mountain-large1-intake-1113\\mountain-large1-only.patch",
+      "sha256": "f86bb49b6d6a53f7730c37654ae74cefbeec2b051962774e114a0e3c76eccb1e"
+    }
+  }
+}

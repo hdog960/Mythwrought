@@ -101,9 +101,24 @@ export const familyForgeCandidates=Object.freeze([
     "placementContractSha256": "92c9e2ad2cd56483749809bd6599f2a9245e4a51e23a2480859fae8ee529e244",
     "deck": "full-wood",
     "stockPolicyRevision": "adventure:ad6:enchanted-forest-blacksmith-large1-workday-v1"
-  }
+  },
+{
+  "canonicalId": "r3:blacksmith:mountain:large:1",
+  "producerId": "r3:blacksmith:mountain:large:1",
+  "sourceVersion": "745c008940bd86a155e8ab37dd447146b3b1532473f8853ca0c51dbd95253e59",
+  "biome": "mountain",
+  "size": "large",
+  "classification": "town",
+  "turns": 0,
+  "entrance": [
+    12,
+    2,
+    26
+  ],
+  "placementContractSha256": "269364c9a21c43cb3051773fdc886cce15edcf01da7915aa1b78552e9f6cd71b",
+  "stockPolicyRevision": "adventure:ad6:mountain-blacksmith-large1-workday-v1"
+}
 ].map(row=>Object.freeze({...row,entrance:Object.freeze(row.entrance)})));
 export const familyForgeForId=id=>familyForgeCandidates.find(r=>r.canonicalId===id);
 export const familyForgeForProducer=(producerId,sourceVersion)=>familyForgeCandidates.find(r=>r.producerId===producerId&&r.sourceVersion===sourceVersion);
 export const familyForgeStockPolicy=id=>familyForgeForId(id)?.stockPolicyRevision;
-
