@@ -1,0 +1,384 @@
+{
+  "schema": "mythwrought.lane08.installed-replacement-yard.v1",
+  "rootGo": {
+    "schema": "mythwrought.lane08.received-reservation.v1",
+    "head": "0152ac06de78999c377b9f9a6475b3424453b458",
+    "queueRevision": 1189,
+    "admissions": 618,
+    "canonicalId": "r3:lumberyard:desert:medium:3",
+    "version": "c0e5d98e016db345b428c3d19e0f1cc927ec76d1b2c23ba2b3015cc9442f5967",
+    "scope": {
+      "site": "civ:surface-v1:32232:32:12",
+      "seed": 32232,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "origin": [
+      24990,
+      12,
+      9546
+    ],
+    "turns": 0,
+    "pairSha256": "5ca3ae0b7b457e81811dd7b1cbcd629399bcdc8b101117174199e360434af4d5",
+    "nativeSha256": "44f0781c3c6010808edb1a1243cd4b5c224a894ba31ebdfde6e42348aaab395b",
+    "contractSha256": "1d7d3b9412176c2109fb7fbed3614ebff2669533f436b13be8a63348b88376f8",
+    "accessSha256": "8bd1767318db04c57a9c310bdfcbfd72abc335c28ab7036c3021ab9f06eac26d",
+    "roleSha256": "1169989fc546dc17620a5f5728b98d22b5edaabbe83296a0aa6672ed1c0f4896",
+    "geometrySha256": "085e00fcd57accc839079c92efa58ebafaa3ca7794c13aafc636c15bf6e024b8",
+    "geometryFileSha256": "9066d1aae57e007ab4f5ec7634cb0e3d321d92ac169e3942a34e6349385b0160",
+    "ownerColumns": 78,
+    "reservationSha256": "0f640e700db976c82b59dc2cadb6a1b6c60827572ec545119827bb49b77c8765",
+    "selfOwnerReviewSha256": "4e5b04492366e91dd53c6d6f8eb41031476fb74f858c20919c81ab98d128c47e",
+    "rootGo": true,
+    "source": "Root via user",
+    "liveOwnerBytesAvailableHere": false,
+    "manifestSha256": "4f4a1111b42b7816380529fd0d51ae64b5138a093d0acbae2e5653982465aa9e"
+  },
+  "candidateOnly": true,
+  "admitted": false,
+  "jobReady": false,
+  "poolCredit": false,
+  "acceptance": "Root review required",
+  "source": {
+    "canonicalId": "r3:lumberyard:desert:medium:3",
+    "sourceVersion": "c0e5d98e016db345b428c3d19e0f1cc927ec76d1b2c23ba2b3015cc9442f5967",
+    "origin": [
+      24990,
+      12,
+      9546
+    ],
+    "turns": 0
+  },
+  "settlement": "Saltwick",
+  "scope": {
+    "site": "civ:surface-v1:32232:32:12",
+    "seed": 32232,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "worker": "civ:surface-v1:32232:32:12:desert-lumberyard-medium-3:lumber-worker",
+  "fixtures": [
+    {
+      "at": [
+        8,
+        2,
+        13
+      ],
+      "block": 4,
+      "point": [
+        24998,
+        14,
+        9559
+      ]
+    },
+    {
+      "at": [
+        32,
+        2,
+        9
+      ],
+      "numericId": 170,
+      "orientation": 0,
+      "point": [
+        25022,
+        14,
+        9555
+      ]
+    }
+  ],
+  "publicCell": [
+    25020,
+    13.5,
+    9555
+  ],
+  "signedPavers": [
+    {
+      "at": [
+        25009,
+        9,
+        9588
+      ],
+      "prior": 257,
+      "state": {
+        "id": 71,
+        "rotation": 1
+      }
+    },
+    {
+      "at": [
+        25010,
+        9,
+        9588
+      ],
+      "prior": 261,
+      "state": {
+        "id": 71,
+        "rotation": 1
+      }
+    },
+    {
+      "at": [
+        25011,
+        9,
+        9588
+      ],
+      "prior": 261,
+      "state": {
+        "id": 71,
+        "rotation": 1
+      }
+    },
+    {
+      "at": [
+        25012,
+        9,
+        9588
+      ],
+      "prior": 261,
+      "state": {
+        "id": 71,
+        "rotation": 1
+      }
+    },
+    {
+      "at": [
+        25013,
+        9,
+        9588
+      ],
+      "prior": 261,
+      "state": {
+        "id": 71,
+        "rotation": 1
+      }
+    }
+  ],
+  "visitedStops": 53,
+  "fullOwnerColumns": 78,
+  "additionalPavers": 0,
+  "placementSha256": "512a2809d7eac24af3929fd8d0564df419b3a15b338eb9683ca70d818c1a791d",
+  "pavingSha256": "6bd67b37f0a33cb925bf1ead9bdc3263b123cec748c442fe502cf53578da3510",
+  "qualification": [
+    {
+      "phase": "warm",
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:32232:32:12",
+      "seed": 32232,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "512a2809d7eac24af3929fd8d0564df419b3a15b338eb9683ca70d818c1a791d",
+      "pavedStageSha256": "6bd67b37f0a33cb925bf1ead9bdc3263b123cec748c442fe502cf53578da3510"
+    },
+    {
+      "phase": "cold",
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:32232:32:12",
+      "seed": 32232,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "512a2809d7eac24af3929fd8d0564df419b3a15b338eb9683ca70d818c1a791d",
+      "pavedStageSha256": "6bd67b37f0a33cb925bf1ead9bdc3263b123cec748c442fe502cf53578da3510"
+    }
+  ],
+  "health": {
+    "min": 100,
+    "samples": 42,
+    "incidents": 0
+  },
+  "supply": {
+    "canonicalId": "r3:lumberyard:desert:medium:3",
+    "itemId": "artifice:material:splitwood-slat",
+    "capacity": 8
+  },
+  "paid": [
+    {
+      "side": "buy",
+      "units": 120,
+      "wallet": 880,
+      "merchantFunds": 1120,
+      "shelf": 0,
+      "player": 1,
+      "revision": 6
+    },
+    {
+      "side": "sell",
+      "units": 80,
+      "wallet": 960,
+      "merchantFunds": 1040,
+      "shelf": 1,
+      "player": 0,
+      "revision": 9
+    },
+    {
+      "side": "buy",
+      "units": 120,
+      "wallet": 840,
+      "merchantFunds": 1160,
+      "shelf": 7,
+      "player": 1,
+      "revision": 19
+    }
+  ],
+  "restocks": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3:lumberyard:desert:medium:3",
+      "itemId": "artifice:material:splitwood-slat",
+      "cycle": 1,
+      "quantity": 1
+    },
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3:lumberyard:desert:medium:3",
+      "itemId": "artifice:material:splitwood-slat",
+      "cycle": 2,
+      "quantity": 1
+    },
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3:lumberyard:desert:medium:3",
+      "itemId": "artifice:material:splitwood-slat",
+      "cycle": 3,
+      "quantity": 1
+    },
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3:lumberyard:desert:medium:3",
+      "itemId": "artifice:material:splitwood-slat",
+      "cycle": 4,
+      "quantity": 1
+    },
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3:lumberyard:desert:medium:3",
+      "itemId": "artifice:material:splitwood-slat",
+      "cycle": 5,
+      "quantity": 1
+    },
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3:lumberyard:desert:medium:3",
+      "itemId": "artifice:material:splitwood-slat",
+      "cycle": 6,
+      "quantity": 1
+    },
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3:lumberyard:desert:medium:3",
+      "itemId": "artifice:material:splitwood-slat",
+      "cycle": 7,
+      "quantity": 1
+    },
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3:lumberyard:desert:medium:3",
+      "itemId": "artifice:material:splitwood-slat",
+      "cycle": 8,
+      "quantity": 1
+    }
+  ],
+  "peakBeforeThirdTrade": {
+    "wallet": 960,
+    "funds": 1040,
+    "stock": 8,
+    "revision": 10,
+    "lastSupplyCycle": 8
+  },
+  "savedAccount": {
+    "wallet": 840,
+    "funds": 1160,
+    "stock": 7,
+    "revision": 11,
+    "lastSupplyCycle": 8
+  },
+  "savedPlayerStock": {
+    "artifice:material:splitwood-slat": 1
+  },
+  "settings": "World edits verified and saved",
+  "saved": {
+    "ledgerSha256": "a09cc94e7248ae7e847a189821b3df9e05062a232fc78635a3d6a0453a65c5ec",
+    "workdaySha256": "c933908c6b8c21827f158a53d91c2853ade86168225ce69606d34a83e2b54d35",
+    "cycle": 8,
+    "ownership": [
+      "512a2809d7eac24af3929fd8d0564df419b3a15b338eb9683ca70d818c1a791d",
+      "6bd67b37f0a33cb925bf1ead9bdc3263b123cec748c442fe502cf53578da3510"
+    ]
+  },
+  "cold": {
+    "origin": "ECONNREFUSED",
+    "fromServiceWorker": true,
+    "ms": 14288.616024999996,
+    "workerId": "civ:surface-v1:32232:32:12:desert-lumberyard-medium-3:lumber-worker",
+    "restored": true,
+    "observedNextCycle": 9,
+    "workdayByteIdentical": true,
+    "ledgerByteIdentical": true,
+    "ownership": [
+      "512a2809d7eac24af3929fd8d0564df419b3a15b338eb9683ca70d818c1a791d",
+      "6bd67b37f0a33cb925bf1ead9bdc3263b123cec748c442fe502cf53578da3510"
+    ]
+  },
+  "limitations": {
+    "supply": "At #618 both yards deliver once per completed shift through shift 8. No ninth top-up. No policy change.",
+    "reader": {
+      "sha256": "2dea048470174c38153246822aac3315ccf38462d73fba226d55c9113c2e49b2",
+      "accepted": false,
+      "reason": "The unchanged #618 verifier requires only two paid outcomes and a final wallet of 960. This run has three paid outcomes and a wallet of 840."
+    },
+    "owner": "The original q1182 native geometry and signed pair are unchanged. Root provided the q1189 reservation and self-check digests. Live owner records remain with Root."
+  },
+  "visualReview": {
+    "front.png": "Both wings, the opening and upper supports are visible from the standing exterior view. A low dune covers part of the base. All eight frontage regions drew.",
+    "worker.png": "Visible close side view of the grounded worker beside the Ironbound Supply Crate. The Trade prompt is visible. The bottom of the figure is cropped.",
+    "warm-wide.png": "Full worker visible against the freight stack from the reserved retreat tile. The actor is at freight while the customer is away and cannot trade.",
+    "warm-counter.png": "The worker returned to the same freight station for the fifth delivery. The whole actor is visible from the retreat tile.",
+    "cold-worker.png": "Restored worker clearly visible at the matching freight crate in darker light. The Trade prompt is visible. The bottom of the figure is cropped.",
+    "cold-wide.png": "The full restored worker returned to freight and is clearly visible in front of the crate stack from the retreat tile."
+  },
+  "frontRegions": [
+    "1561,598",
+    "1562,598",
+    "1563,598",
+    "1564,598",
+    "sky:1561,598,0",
+    "sky:1562,598,0",
+    "sky:1563,598,0",
+    "sky:1564,598,0"
+  ],
+  "reportSha256": "7284d7cd82eddd0dde574e3cae35683e9f20d61a19981833c68377d92fadec8d",
+  "nativePairSha256": "5ca3ae0b7b457e81811dd7b1cbcd629399bcdc8b101117174199e360434af4d5",
+  "manifestSha256": "4f4a1111b42b7816380529fd0d51ae64b5138a093d0acbae2e5653982465aa9e",
+  "nativeSha256": "44f0781c3c6010808edb1a1243cd4b5c224a894ba31ebdfde6e42348aaab395b",
+  "verificationSha256": "9e5fb2afb26cb09637c85ce890bc688330075a93684d4929ccc13fbc2b02557d",
+  "healthAndCustodySha256": "5e1b9a8d8aa80616b116c15ca1190c9dc4a176ac68f60f7cc9bc0d8ddd4e677b",
+  "runnerSha256": "52f7400683fe668c50f37a2aa87b6771af5ecd964e87742e0255b285a833b161",
+  "hashes": {
+    "original-source.json": "c0e5d98e016db345b428c3d19e0f1cc927ec76d1b2c23ba2b3015cc9442f5967",
+    "contract.json": "5daee309df685c847113cf64b2f1b959d75741fb7743bce7b6e1280a8ab0e174",
+    "role.json": "b98690a66055a7504ede9ee78f90361034cfdc1cfb90b76df546e48a42599fc1",
+    "access.json": "8bd1767318db04c57a9c310bdfcbfd72abc335c28ab7036c3021ab9f06eac26d",
+    "geometry.json": "9066d1aae57e007ab4f5ec7634cb0e3d321d92ac169e3942a34e6349385b0160",
+    "root-go.json": "0b3524a783a524eceafe501faa02f650f2afe26a0f790beb12c2a9ea167d7d59",
+    "pair.json": "5ca3ae0b7b457e81811dd7b1cbcd629399bcdc8b101117174199e360434af4d5",
+    "native.json": "44f0781c3c6010808edb1a1243cd4b5c224a894ba31ebdfde6e42348aaab395b",
+    "private-manifest.json": "4f4a1111b42b7816380529fd0d51ae64b5138a093d0acbae2e5653982465aa9e",
+    "witness.json": "15feb47eaf35cf5b0297015d183656cd790265d9bebfdd947618637fd890fe1b",
+    "report.json": "7284d7cd82eddd0dde574e3cae35683e9f20d61a19981833c68377d92fadec8d",
+    "ledger.json": "a09cc94e7248ae7e847a189821b3df9e05062a232fc78635a3d6a0453a65c5ec",
+    "workday.json": "c933908c6b8c21827f158a53d91c2853ade86168225ce69606d34a83e2b54d35",
+    "cold-ledger.json": "a09cc94e7248ae7e847a189821b3df9e05062a232fc78635a3d6a0453a65c5ec",
+    "cold-workday.json": "c933908c6b8c21827f158a53d91c2853ade86168225ce69606d34a83e2b54d35",
+    "cold-audit.json": "65eb59dac49077de627c9e622f8fec500431f515225427a2d6a348c3170d03b8",
+    "front.png": "efbecb8f0b78b0d2bc041f73b4c32a926750df919e981eb4c1282c1c403114ae",
+    "worker.png": "540df0681509cb3ac9dffe4ff1fe604468014e4bbc17c0dcfe4387e0551aaa78",
+    "cold-worker.png": "53251aebec54d0d4d1dc32ebd6c3be63761e5e093a2400a9ccafc178df548a36",
+    "quote.png": "689fc06f9c424badff3fa389f202ca5adf8497180889bc342858c0f0808d99af",
+    "trade.png": "229a2f97da681897ee1e0d8a54bd4fdefa1a1e1216308cf4d37d2465bf559663",
+    "settings-save.png": "c8402fc4ae5e2ff13788cf1bf9d5e703a8e1955f793024c6c05b57dca68da4b2",
+    "quote-sell-2.png": "0c17c2032b5ff383017ff198e2ee3b3868f3dc04cca152a79133bccf21e1311a",
+    "first-paid.png": "27a8d5e6856b1e0113e1e3214fbed0d6fcc0b4e137ce93e37249d986302ae294",
+    "warm-wide.png": "e2fb147664665730afa3544b53eedfd6f83910b1e9e506531ca9b205e15f7a1a",
+    "warm-counter.png": "d7952eb3abc21a04bdb318985014cd8f89ef2a5f87d813c3e62403eb32289cec",
+    "capacity.png": "3ace17d586eb6330808c1b4f76fe0ae311c656ea174120e9a4f62a23d6d1f53a",
+    "quote-buy-3.png": "e60f3701af35e946e3ca47be132b616e7242c56b708b20bced29856968d41dc1",
+    "cold-wide.png": "bcef997212a6bf29395f4e87c50d4fb63a7132c1a982e9e98c7e371ab946333b"
+  }
+}

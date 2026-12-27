@@ -1,0 +1,253 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 22403,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:22403:39:-11",
+    "classification": "village",
+    "biome": "enchanted-forest",
+    "center": [
+      30326,
+      10,
+      -8167
+    ],
+    "radius": 16,
+    "minY": 6,
+    "maxY": 11,
+    "bearingSamples": 24,
+    "surfaceMaterials": [
+      405
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 46,
+  "villageModuleProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r3:lumberyard:enchanted-forest:small:4",
+      "sourceVersion": "f67ce3e9ec42c6b624cee9dc3f5deac045db4054f764d5479b5e0875086bdf11",
+      "role": "craft",
+      "state": "native-placement",
+      "centers": 0,
+      "attempts": 0,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {},
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          30294,
+          10,
+          -8205
+        ],
+        "turns": 0,
+        "foundations": 0,
+        "stageSha256": "575f66c90d5be4b5b3b8eee7449592ece13fe52df33d0e24115d6656b6cdd227",
+        "mountedEntrances": [
+          {
+            "at": [
+              30311,
+              12,
+              -8172
+            ],
+            "facing": "south",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "id": "west-storage",
+              "accessNode": "west"
+            },
+            {
+              "id": "open-cart-court",
+              "accessNode": "center"
+            },
+            {
+              "id": "east-industry",
+              "accessNode": "east"
+            }
+          ],
+          "courses": [
+            {
+              "from": "entry",
+              "to": "center",
+              "positions": 17,
+              "movementTicks": [
+                228,
+                228
+              ]
+            },
+            {
+              "from": "center",
+              "to": "west",
+              "positions": 18,
+              "movementTicks": [
+                244,
+                244
+              ]
+            },
+            {
+              "from": "center",
+              "to": "east",
+              "positions": 20,
+              "movementTicks": [
+                272,
+                272
+              ]
+            }
+          ]
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:22403:39:-11",
+            "seed": 22403,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "village",
+          "plot": {
+            "canonicalId": "r3:lumberyard:enchanted-forest:small:4",
+            "sourceVersion": "f67ce3e9ec42c6b624cee9dc3f5deac045db4054f764d5479b5e0875086bdf11",
+            "origin": [
+              30294,
+              10,
+              -8205
+            ],
+            "turns": 0
+          },
+          "contractSha256": "97f447659bc24caa4da0b62fc3bcbff6ce5e8fff36a2febaf9594124a5b3c24e",
+          "placementSha256": "575f66c90d5be4b5b3b8eee7449592ece13fe52df33d0e24115d6656b6cdd227",
+          "mountedImageSha256": "00abd8e0a226e47d840f4b7ad449d8dda8960205c0f2f29741d2246a9c865a96",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                30311,
+                12,
+                -8172
+              ],
+              "facing": "south"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": 30311,
+              "feet": 11,
+              "z": -8167
+            },
+            "approachRoadEnd": {
+              "x": 30311,
+              "feet": 11,
+              "z": -8167
+            },
+            "course": [
+              {
+                "x": 30311,
+                "feet": 11,
+                "z": -8167
+              },
+              {
+                "x": 30311.1,
+                "feet": 11,
+                "z": -8167
+              },
+              {
+                "x": 30311.1,
+                "feet": 11,
+                "z": -8168
+              },
+              {
+                "x": 30311.1,
+                "feet": 11,
+                "z": -8169
+              },
+              {
+                "x": 30311.1,
+                "feet": 11,
+                "z": -8170
+              },
+              {
+                "x": 30311.1,
+                "feet": 11,
+                "z": -8171
+              },
+              {
+                "x": 30311.1,
+                "feet": 12,
+                "z": -8172
+              },
+              {
+                "x": 30311,
+                "feet": 12,
+                "z": -8173
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 106,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "c7f3ef5313c67099249d05bdbb3be967b2a42134849925d32cc042b8cd60657d"
+        },
+        "institutionRoad": {
+          "end": [
+            30307,
+            12,
+            -8167
+          ],
+          "counts": {},
+          "course": [
+            [
+              30311,
+              11,
+              -8167
+            ],
+            [
+              30310,
+              11,
+              -8167
+            ],
+            [
+              30309,
+              11,
+              -8167
+            ],
+            [
+              30308,
+              11,
+              -8167
+            ],
+            [
+              30307,
+              12,
+              -8167
+            ]
+          ],
+          "retainedStart": null
+        },
+        "pavedStageSha256": "c7f3ef5313c67099249d05bdbb3be967b2a42134849925d32cc042b8cd60657d"
+      }
+    }
+  ],
+  "worldMilliseconds": 5613,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 15685
+}

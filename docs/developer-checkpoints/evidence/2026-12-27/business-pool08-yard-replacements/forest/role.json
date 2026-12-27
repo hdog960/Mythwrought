@@ -1,0 +1,223 @@
+{
+  "classification": "village",
+  "key": "enchanted-forest-lumberyard-small-4",
+  "canonicalId": "r3:lumberyard:enchanted-forest:small:4",
+  "biome": "enchanted-forest",
+  "building": "Enchanted Forest Lumberyard",
+  "sourceVersion": "f67ce3e9ec42c6b624cee9dc3f5deac045db4054f764d5479b5e0875086bdf11",
+  "fingerprint": "a8cb2446",
+  "placementContractSha256": "97f447659bc24caa4da0b62fc3bcbff6ce5e8fff36a2febaf9594124a5b3c24e",
+  "extents": {
+    "x": 33,
+    "z": 34
+  },
+  "gate": [
+    17,
+    2,
+    33
+  ],
+  "floor": 59,
+  "route": [
+    [
+      7,
+      2,
+      11
+    ],
+    [
+      8,
+      2,
+      11
+    ],
+    [
+      9,
+      2,
+      11
+    ],
+    [
+      10,
+      2,
+      11
+    ],
+    [
+      11,
+      2,
+      11
+    ],
+    [
+      12,
+      2,
+      11
+    ],
+    [
+      13,
+      2,
+      11
+    ],
+    [
+      14,
+      2,
+      11
+    ],
+    [
+      15,
+      2,
+      11
+    ],
+    [
+      16,
+      2,
+      11
+    ],
+    [
+      17,
+      2,
+      11
+    ],
+    [
+      18,
+      2,
+      11
+    ],
+    [
+      19,
+      2,
+      11
+    ],
+    [
+      20,
+      2,
+      11
+    ],
+    [
+      21,
+      2,
+      11
+    ],
+    [
+      22,
+      2,
+      11
+    ],
+    [
+      22,
+      2,
+      12
+    ],
+    [
+      22,
+      2,
+      13
+    ],
+    [
+      23,
+      2,
+      13
+    ],
+    [
+      23,
+      2,
+      14
+    ],
+    [
+      23,
+      2,
+      15
+    ],
+    [
+      23,
+      2,
+      16
+    ],
+    [
+      23,
+      2,
+      17
+    ],
+    [
+      23,
+      2,
+      18
+    ],
+    [
+      23,
+      2,
+      19
+    ],
+    [
+      23,
+      2,
+      20
+    ],
+    [
+      23,
+      2,
+      21
+    ],
+    [
+      23,
+      2,
+      22
+    ],
+    [
+      23,
+      2,
+      23
+    ],
+    [
+      24,
+      2,
+      23
+    ],
+    [
+      24,
+      2,
+      24
+    ]
+  ],
+  "publicCell": [
+    23,
+    2,
+    24
+  ],
+  "fixtures": [
+    {
+      "at": [
+        7,
+        2,
+        10
+      ],
+      "block": 4
+    },
+    {
+      "at": [
+        25,
+        2,
+        24
+      ],
+      "numericId": 170,
+      "orientation": 0
+    }
+  ],
+  "surfaces": {
+    "interior-mushroom plaster retainer": [
+      "pack5:079",
+      17
+    ]
+  },
+  "turns": 0,
+  "publicShift": 0,
+  "displayName": "Lumberyard Worker",
+  "occupation": "lumber-worker",
+  "registryGeneration": "civ-enchanted-forest-lumberyard-small-4-worker-v1",
+  "intents": {
+    "travel": [
+      "carry-timber-to-freight",
+      "return-to-log-racks"
+    ],
+    "rest": [
+      "load-freight-stock",
+      "sort-log-racks"
+    ]
+  },
+  "stockPolicyRevision": "adventure:ad6:enchanted-forest-lumberyard-small-4-workday-v1"
+}

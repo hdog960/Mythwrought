@@ -1,0 +1,238 @@
+{
+  "schema": "mythwrought.lane08.three-sale-yard-review.v1",
+  "development": "0152ac06de78999c377b9f9a6475b3424453b458",
+  "scope": {
+    "site": "civ:surface-v1:32232:32:12",
+    "seed": 32232,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3:lumberyard:desert:medium:3",
+    "sourceVersion": "c0e5d98e016db345b428c3d19e0f1cc927ec76d1b2c23ba2b3015cc9442f5967",
+    "origin": [
+      24990,
+      12,
+      9546
+    ],
+    "turns": 0
+  },
+  "sourceVersion": "c0e5d98e016db345b428c3d19e0f1cc927ec76d1b2c23ba2b3015cc9442f5967",
+  "contractSha256": "1d7d3b9412176c2109fb7fbed3614ebff2669533f436b13be8a63348b88376f8",
+  "roleSha256": "1169989fc546dc17620a5f5728b98d22b5edaabbe83296a0aa6672ed1c0f4896",
+  "ownerGeometrySha256": "085e00fcd57accc839079c92efa58ebafaa3ca7794c13aafc636c15bf6e024b8",
+  "pavingBlocks": 5,
+  "ownerColumns": 78,
+  "suppliedByRoot": {
+    "reservationSha256": "0f640e700db976c82b59dc2cadb6a1b6c60827572ec545119827bb49b77c8765",
+    "selfOwnerReviewSha256": "4e5b04492366e91dd53c6d6f8eb41031476fb74f858c20919c81ab98d128c47e",
+    "liveOwnerBytesAvailableHere": false
+  },
+  "candidateOnly": true,
+  "jobReady": false,
+  "poolCredit": false,
+  "admitted": false,
+  "rootVerificationRequired": true,
+  "canonicalVerifier": {
+    "sha256": "2dea048470174c38153246822aac3315ccf38462d73fba226d55c9113c2e49b2",
+    "accepted": false,
+    "reason": "The unchanged #618 verifier requires only two paid outcomes and a final wallet of 960. This run has three paid outcomes and a wallet of 840."
+  },
+  "detachedVerifier": {
+    "sha256": "450f02f4af316d0bc51b5186527667704771945d341823d968350d759991af00",
+    "accepted": true,
+    "stockCustodyRetained": true,
+    "inputsUnmodified": true
+  },
+  "walkedStops": 53,
+  "worker": "civ:surface-v1:32232:32:12:desert-lumberyard-medium-3:lumber-worker",
+  "completedCyclesAtSave": 8,
+  "reopensAfterWorkday": 7,
+  "restoredWorkerCycle": 8,
+  "nextColdCycle": 9,
+  "ledgerRevisions": 20,
+  "deliveries": [
+    {
+      "cycle": 1,
+      "quantity": 1,
+      "remaining": 1,
+      "revision": 4
+    },
+    {
+      "cycle": 2,
+      "quantity": 1,
+      "remaining": 2,
+      "revision": 11
+    },
+    {
+      "cycle": 3,
+      "quantity": 1,
+      "remaining": 3,
+      "revision": 12
+    },
+    {
+      "cycle": 4,
+      "quantity": 1,
+      "remaining": 4,
+      "revision": 13
+    },
+    {
+      "cycle": 5,
+      "quantity": 1,
+      "remaining": 5,
+      "revision": 14
+    },
+    {
+      "cycle": 6,
+      "quantity": 1,
+      "remaining": 6,
+      "revision": 15
+    },
+    {
+      "cycle": 7,
+      "quantity": 1,
+      "remaining": 7,
+      "revision": 16
+    },
+    {
+      "cycle": 8,
+      "quantity": 1,
+      "remaining": 8,
+      "revision": 17
+    }
+  ],
+  "transactions": [
+    {
+      "side": "buy",
+      "units": 120,
+      "wallet": 880,
+      "merchantFunds": 1120,
+      "shelf": 0,
+      "player": 1,
+      "revision": 6
+    },
+    {
+      "side": "sell",
+      "units": 80,
+      "wallet": 960,
+      "merchantFunds": 1040,
+      "shelf": 1,
+      "player": 0,
+      "revision": 9
+    },
+    {
+      "side": "buy",
+      "units": 120,
+      "wallet": 840,
+      "merchantFunds": 1160,
+      "shelf": 7,
+      "player": 1,
+      "revision": 19
+    }
+  ],
+  "maximumShelf": 8,
+  "finalAccount": {
+    "wallet": 840,
+    "funds": 1160,
+    "stock": 7,
+    "revision": 11,
+    "lastSupplyCycle": 8
+  },
+  "playerInventory": {
+    "artifice:material:splitwood-slat": 1
+  },
+  "stockCapacity": 8,
+  "totalDelivered": 8,
+  "cycleNineAdditionalQuantityByStockRule": 0,
+  "controlledBoots": 2,
+  "suspendedAmbientBirths": true,
+  "healthSamples": 42,
+  "playerHealth": 100,
+  "cacheVerified": true,
+  "visualReviewRequired": true,
+  "images": [
+    {
+      "file": "worker.png",
+      "phase": "warm",
+      "tracked": true,
+      "handoff": "capture-for-review"
+    },
+    {
+      "file": "warm-wide.png",
+      "phase": "warm",
+      "tracked": true,
+      "handoff": "capture-for-review"
+    },
+    {
+      "file": "warm-counter.png",
+      "phase": "warm",
+      "tracked": true,
+      "handoff": "capture-for-review"
+    },
+    {
+      "file": "cold-worker.png",
+      "phase": "cold",
+      "tracked": true,
+      "handoff": "capture-for-review"
+    },
+    {
+      "file": "cold-wide.png",
+      "phase": "cold",
+      "tracked": true,
+      "handoff": "capture-for-review"
+    }
+  ],
+  "frontageRegionsDrawn": 8,
+  "custody": {
+    "warmClosedMs": 1798359779005,
+    "coldStartedMs": 1798359779786,
+    "origin": "ECONNREFUSED",
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "coldWorkdayByteIdentical": true,
+    "coldLedgerByteIdentical": true
+  },
+  "negativeControls": [
+    "changed placement",
+    "changed road",
+    "wrong merchant version",
+    "wrong delivery amount",
+    "altered quote",
+    "missing final action",
+    "invented player stock",
+    "altered funds",
+    "changed reportSha256",
+    "changed nativePairSha256",
+    "changed manifestSha256"
+  ],
+  "hashes": {
+    "original-source.json": "c0e5d98e016db345b428c3d19e0f1cc927ec76d1b2c23ba2b3015cc9442f5967",
+    "contract.json": "5daee309df685c847113cf64b2f1b959d75741fb7743bce7b6e1280a8ab0e174",
+    "role.json": "b98690a66055a7504ede9ee78f90361034cfdc1cfb90b76df546e48a42599fc1",
+    "access.json": "8bd1767318db04c57a9c310bdfcbfd72abc335c28ab7036c3021ab9f06eac26d",
+    "geometry.json": "9066d1aae57e007ab4f5ec7634cb0e3d321d92ac169e3942a34e6349385b0160",
+    "root-go.json": "0b3524a783a524eceafe501faa02f650f2afe26a0f790beb12c2a9ea167d7d59",
+    "pair.json": "5ca3ae0b7b457e81811dd7b1cbcd629399bcdc8b101117174199e360434af4d5",
+    "native.json": "44f0781c3c6010808edb1a1243cd4b5c224a894ba31ebdfde6e42348aaab395b",
+    "private-manifest.json": "4f4a1111b42b7816380529fd0d51ae64b5138a093d0acbae2e5653982465aa9e",
+    "witness.json": "15feb47eaf35cf5b0297015d183656cd790265d9bebfdd947618637fd890fe1b",
+    "report.json": "7284d7cd82eddd0dde574e3cae35683e9f20d61a19981833c68377d92fadec8d",
+    "ledger.json": "a09cc94e7248ae7e847a189821b3df9e05062a232fc78635a3d6a0453a65c5ec",
+    "workday.json": "c933908c6b8c21827f158a53d91c2853ade86168225ce69606d34a83e2b54d35",
+    "cold-ledger.json": "a09cc94e7248ae7e847a189821b3df9e05062a232fc78635a3d6a0453a65c5ec",
+    "cold-workday.json": "c933908c6b8c21827f158a53d91c2853ade86168225ce69606d34a83e2b54d35",
+    "cold-audit.json": "65eb59dac49077de627c9e622f8fec500431f515225427a2d6a348c3170d03b8",
+    "front.png": "efbecb8f0b78b0d2bc041f73b4c32a926750df919e981eb4c1282c1c403114ae",
+    "worker.png": "540df0681509cb3ac9dffe4ff1fe604468014e4bbc17c0dcfe4387e0551aaa78",
+    "cold-worker.png": "53251aebec54d0d4d1dc32ebd6c3be63761e5e093a2400a9ccafc178df548a36",
+    "quote.png": "689fc06f9c424badff3fa389f202ca5adf8497180889bc342858c0f0808d99af",
+    "trade.png": "229a2f97da681897ee1e0d8a54bd4fdefa1a1e1216308cf4d37d2465bf559663",
+    "settings-save.png": "c8402fc4ae5e2ff13788cf1bf9d5e703a8e1955f793024c6c05b57dca68da4b2",
+    "quote-sell-2.png": "0c17c2032b5ff383017ff198e2ee3b3868f3dc04cca152a79133bccf21e1311a",
+    "first-paid.png": "27a8d5e6856b1e0113e1e3214fbed0d6fcc0b4e137ce93e37249d986302ae294",
+    "warm-wide.png": "e2fb147664665730afa3544b53eedfd6f83910b1e9e506531ca9b205e15f7a1a",
+    "warm-counter.png": "d7952eb3abc21a04bdb318985014cd8f89ef2a5f87d813c3e62403eb32289cec",
+    "capacity.png": "3ace17d586eb6330808c1b4f76fe0ae311c656ea174120e9a4f62a23d6d1f53a",
+    "quote-buy-3.png": "e60f3701af35e946e3ca47be132b616e7242c56b708b20bced29856968d41dc1",
+    "cold-wide.png": "bcef997212a6bf29395f4e87c50d4fb63a7132c1a982e9e98c7e371ab946333b"
+  }
+}

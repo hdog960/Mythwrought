@@ -1,0 +1,300 @@
+// Read-only, detached evidence adapter for the two #618 replacement lumberyards.
+// node yd1189-verify.mjs GAME SITE > verification.json
+// node yd1189-verify.mjs GAME --print-extension > /tmp/reviewed-village-lumberyard-job.mjs
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {execFileSync} from 'node:child_process';
+const [game,site]=process.argv.slice(2), eq=assert.deepEqual;
+assert(game&&site,'Expected a clean #618 checkout and the installed evidence directory');
+const head='0152ac06de78999c377b9f9a6475b3424453b458';
+const sha=b=>createHash('sha256').update(b).digest('hex'),hash=x=>sha(JSON.stringify(x));
+const read=p=>readFileSync(resolve(game,p)),load=p=>import(pathToFileURL(resolve(game,p+'.mjs')));
+const stockPath='tools/civilization/reviewed-village-lumberyard-job.mjs';
+const stock=read(stockPath),stockPin='2dea048470174c38153246822aac3315ccf38462d73fba226d55c9113c2e49b2';
+eq(execFileSync('git',['-C',game,'rev-parse','HEAD'],{encoding:'utf8'}).trim(),head);
+eq(sha(stock),stockPin,'Changed stock job verifier');
+let extension=stock.toString();
+function exact(old,replacement){
+ eq(extension.split(old).length,2);
+ extension=extension.replace(old,replacement);
+}
+exact("['sell',canonicalId,supply.itemId,1,80]]","['sell',canonicalId,supply.itemId,1,80],['buy',canonicalId,supply.itemId,1,120]]");
+exact("const {wallet,stock,lastSupplyCycle}=state.merchantAccount;assert.deepEqual([wallet,stock,lastSupplyCycle],[960,delivered,delivered]);",
+ "const {wallet,funds,stock,lastSupplyCycle}=state.merchantAccount;assert.deepEqual([wallet,funds,stock,lastSupplyCycle,delivered,state.inventory.stock],[840,1160,7,8,8,{[supply.itemId]:1}]);\n  assert.deepEqual([r.paidCapacity.wallet,r.paidCapacity.funds,r.paidCapacity.stock,r.paidCapacity.lastSupplyCycle],[960,1040,8,8]);");
+if(site==='--print-extension'){
+ process.stdout.write(extension);
+ process.exit(0);
+}
+// Execute only the pinned #618 source with the two substitutions above. Resolve its unchanged imports to that same checkout.
+const baselineURL=pathToFileURL(resolve(game,stockPath));
+const bound=extension.replace(/from '(\.\.\/[^']+)'/g,(_,p)=>"from '"+new URL(p,baselineURL).href+"'");
+const {verifyVillageLumberyardJob:extendedVerify}=await import('data:text/javascript;base64,'+Buffer.from(bound).toString('base64'));
+const {verifyVillageLumberyardJob:stockVerify}=await load('tools/civilization/reviewed-village-lumberyard-job');
+const {villageLumberyardForPlot}=await load('src/civilization/original-village-lumberyards');
+const {verifyCompanionPins}=await load('tools/civilization/read-tracked-pool-receipt');
+const {combinedVillagePlacementScope}=await load('src/civilization/service-placement');
+const {villagePlacementReceiptReference,villageCohortPlacementOutcome,openVillagePlacementStage}=await load('src/civilization/placement-stage');
+const {redwashTerms}=await load('src/civilization/redwash-stock-commerce');
+const {deliveryStockForPolicy,merchantRestockQuantity,planCommerceSettlement}=await load('src/age-of-discovery/commerce-settlement');
+const {gameplayTransition}=await load('src/age-of-integration/gameplay-transactions');
+const {privateCivilizationActor:actorId,privateCommerceInventoryCapacity,readPrivateInventory,replayPrivateCommerceInventory,replayPrivateCommercePending}=await load('src/age-of-integration/private-inventory-ports');
+const {planSharedMerchantRestock,validPrivateCivilizationState}=await load('src/age-of-integration/private-roster-adoption');
+const {routePosition}=await load('src/civilization/workplace-citizen');
+const {alphaBuildingScope}=await load('assets/civilization/alpha-1515-scope');
+const {originalModuleStaticPlacements}=await load('src/civilization/settlement-materializer');
+const {visualFrameHandoff}=await load('tests/helpers/civ-prestige-visual-handoff');
+const files={
+ source:'original-source.json',contract:'contract.json',role:'role.json',access:'access.json',geometry:'geometry.json',go:'root-go.json',
+ pair:'pair.json',native:'native.json',manifest:'private-manifest.json',witness:'witness.json',report:'report.json',
+ ledger:'ledger.json',workday:'workday.json',coldLedger:'cold-ledger.json',coldWorkday:'cold-workday.json',coldAudit:'cold-audit.json',
+ front:'front.png',worker:'worker.png',coldWorker:'cold-worker.png',quote:'quote.png',trade:'trade.png',save:'settings-save.png'
+};
+const names=Object.keys(files),readSite=f=>readFileSync(join(site,f));
+const bytes=Object.fromEntries(names.map(k=>[k,readSite(files[k])]));
+const artifacts=Object.fromEntries(names.map(k=>[k,sha(bytes[k])]));
+const byDigest=new Map(names.map(k=>[artifacts[k],bytes[k]])),open=k=>JSON.parse(bytes[k]);
+const r=open('report'),scope=r.scope,{plot}=r,{canonicalId,sourceVersion}=plot,role=open('role'),a=open('access'),g=open('geometry'),w=open('witness'),m=open('manifest');
+const expected={
+ 'r3:lumberyard:enchanted-forest:small:4':[
+  'f67ce3e9ec42c6b624cee9dc3f5deac045db4054f764d5479b5e0875086bdf11','7123a1d3555ad471a72e844056ed8107f5346acae17be163f3a19f689265ba5a',
+  'ac9c10d0e1ce6cc5d1dd42723882b61471a790c4db9641f252bd345b5ec6f45b','5bed31e2c83346350ad3a194684471788c3012f93abf0632ebef8dabe111aa1c',
+  '80c7a3540545e5bd2bd56f92275c8784bb389beb0ff139e98e369fca9ca0d89c',56,'civ:surface-v1:22403:39:-11',[30294,10,-8205]],
+ 'r3:lumberyard:desert:medium:3':[
+  'c0e5d98e016db345b428c3d19e0f1cc927ec76d1b2c23ba2b3015cc9442f5967','5ca3ae0b7b457e81811dd7b1cbcd629399bcdc8b101117174199e360434af4d5',
+  '44f0781c3c6010808edb1a1243cd4b5c224a894ba31ebdfde6e42348aaab395b','9066d1aae57e007ab4f5ec7634cb0e3d321d92ac169e3942a34e6349385b0160',
+  '085e00fcd57accc839079c92efa58ebafaa3ca7794c13aafc636c15bf6e024b8',78,'civ:surface-v1:32232:32:12',[24990,12,9546]]
+};
+assert(Object.hasOwn(expected,canonicalId));
+eq([sourceVersion,artifacts.pair,artifacts.native,artifacts.geometry,g.geometrySha256,g.columns.distinct,scope.site,plot.origin],expected[canonicalId]);
+const go=open('go'),forest=canonicalId==='r3:lumberyard:enchanted-forest:small:4';
+eq(artifacts.go,forest?'817dfac83c679f40438db548bb295fb65c3aa22a4a11f06178b9c2288962573b':'0b3524a783a524eceafe501faa02f650f2afe26a0f790beb12c2a9ea167d7d59');
+eq([go.head,go.queueRevision,go.rootGo,go.scope,go.origin,go.turns,go.canonicalId,go.version,go.ownerColumns],
+   [head,1189,true,scope,plot.origin,plot.turns,canonicalId,sourceVersion,g.columns.distinct]);
+eq([go.manifestSha256,go.pairSha256,go.nativeSha256,go.geometryFileSha256,go.geometrySha256,go.accessSha256,go.contractSha256,go.roleSha256],
+   [artifacts.manifest,artifacts.pair,artifacts.native,artifacts.geometry,g.geometrySha256,artifacts.access,g.contractSha256,g.roleSha256]);
+const {stage}=openVillagePlacementStage(open('pair').paving,scope);
+eq([stage.road.length,g.pavers,a.road.pavers],[forest?2:5,stage.road,stage.road]);
+eq([g.pairSha256,g.nativeSha256,g.accessSha256,g.contractSha256,g.roleSha256,sourceVersion],[artifacts.pair,artifacts.native,artifacts.access,hash(open('contract')),hash(role),artifacts.source]);
+eq([a.plot,a.scope,a.worker.route,a.worker.publicCell,a.worker.fixtures],[plot,scope,w.route.route,w.route.publicCell,w.fixtures]);
+eq(role,villageLumberyardForPlot(plot));
+assert(alphaBuildingScope.originals.some(([id,v,stage])=>id===canonicalId&&v===sourceVersion&&stage==='alpha'));
+const {geometry:geo}=g,columns=new Set(geo.road.map(([x,,z])=>x+','+z));
+eq(columns.size,g.columns.distinct);
+eq(g.geometrySha256,hash([JSON.stringify([geo.owner,geo.version,geo.seed,geo.origin]),geo.site,geo.dimensions,geo.turns,geo.road,geo.placementSha256,geo.pavingSha256]));
+eq([r.failure,r.jobReady,r.role,r.workerId,r.fixtures,r.supply],[undefined,false,role.occupation,w.workerId,w.fixtures,deliveryStockForPolicy(role.stockPolicyRevision)]);
+eq([w.workerId,w.placementContractSha256,w.role],[scope.site+':'+role.key+':'+role.occupation,role.placementContractSha256,role.occupation]);
+eq([r.quoteSha256,r.tradeSha256,r.saveSha256],[artifacts.quote,artifacts.trade,artifacts.save]);
+for(const k of ['front','worker','coldWorker','quote','trade','save'])eq(artifacts[k],r.screenshots[files[k]]);
+for(const pic of ['quote-sell-2.png','quote-buy-3.png','first-paid.png','capacity.png','cold-wide.png'])assert(Object.hasOwn(r.screenshots,pic));
+for(const [pic,pin] of Object.entries(r.screenshots)){
+ assert.match(pic,/^[a-z0-9-]+\.png$/);
+ const raw=readSite(pic);eq(raw.subarray(0,8).toString('hex'),'89504e470d0a1a0a');eq(sha(raw),pin,pic);
+}
+assert(bytes.ledger.equals(bytes.coldLedger)&&bytes.workday.equals(bytes.coldWorkday),'Saved bytes differ from cold custody');
+eq([r.rootGo,r.geometrySha256,r.qualificationEnv,r.poolCredit,r.cold.ownership],[go,g.geometrySha256,'1',false,r.expected]);
+eq([r.boots.length,r.prestigeQualification.length],[2,2]);
+assert(r.coldReadyMs>=0&&r.coldReadyMs<30000&&r.coldReadyMs===r.boots[1].readyMs);
+for(const [i,phase] of ['warm','cold'].entries()){
+ const q=r.prestigeQualification[i],b=r.boots[i],cache=r[phase+'Cache'];
+ eq([q.phase,q.active,q.naturalBirthAllowed,q.site,q.seed,q.generator,q.placementSha256,q.pavedStageSha256],
+    [phase,true,false,scope.site,scope.seed,scope.generator,g.geometry.placementSha256,g.geometry.pavingSha256]);
+ eq([b.phase,b.originStopped,b.offline,b.fromServiceWorker,b.htmlSha256,cache.online],
+    [phase,i===1,true,true,m.assets['./'],false]);
+ const initial=(i===0?r.initialWarmHealth:r.initialColdHealth).sample;
+ eq([initial.coldHealth,initial.health,initial.lease,initial.customer.seed,initial.customer.creative],['ready',100,true,scope.seed,false]);
+ assert(!initial.incident);
+ const keys=['./','./src/main.mjs','./src/civilization/original-village-lumberyards.mjs','./src/civilization/ordinary-village-lumberyard.mjs','./src/civilization/stock-settlement-commerce.mjs','./src/age-of-discovery/commerce-settlement.mjs','./src/civilization/prestige-qualification-ecology.mjs','./src/terrain-mesh-composition.mjs','./assets/civilization/ordinary-desert-production/services/'+sourceVersion+'.json.gz'];
+ eq(cache.entries,Object.fromEntries(keys.map(k=>[k,m.assets[k]])));
+}
+eq(r.warmCache,r.coldCache);
+for(const h of r.healthChecks){
+ assert(!h.incident&&h.health===100&&h.online===false&&h.qualified&&h.lease&&!h.faults.length&&h.pose.creative===false&&h.pose.seed===scope.seed);
+}
+for(const tag of ['warm-ready','road','arrival','paid-buy','paid-sell','before-save','settings-saved','cold-ready','cold-closedown'])
+ assert(r.healthChecks.some(h=>h.tag===tag&&h.phase===(tag.startsWith('cold-')?'cold':'warm')));
+eq(r.healthChecks.filter(h=>h.tag.startsWith('paid-')).map(h=>h.tag),['paid-buy','paid-sell','paid-buy']);
+const source=open('source'),depth=source.envelope.depth,frontal=originalModuleStaticPlacements(source,sourceVersion)
+ .filter(r=>r.at[2]>=depth-Math.floor(depth/3)).map(r=>({at:r.at.map((v,i)=>v+plot.origin[i])}));
+const front=visualFrameHandoff(frontal,r.frontage.frame,{target:r.frontage.target});
+eq(r.frontage.witness.drawn,front);assert(front.ready);
+const images=[];
+for(const view of r.views){
+ const {file,phase,before,after,around,target,prior,tracked}=view;
+ eq(view.sha256,r.screenshots[file]);eq(around,[{at:w.fixtures.at(-1).point},{at:w.route.route.at(-1).map(Math.floor)}]);
+ eq(view.handoff,visualFrameHandoff(around,before.frame,{target,priorFrame:prior}));
+ const good=s=>s.worker?.id===w.workerId&&s.worker.restored===(phase==='cold')&&s.worker.actor?.grounded&&
+  s.worker.actor.id===s.mob.tracked?.id&&s.mob.tracked.species===w.workerId&&s.mob.tracked.grounded&&
+  s.mob.visible&&s.mob.drawn>0&&s.mob.drawCalls>0&&!s.mob.glError&&!s.mob.contextLost&&
+  s.pose.onGround&&!s.pose.creative&&s.resident&&s.bodyClear&&!s.active&&s.offline;
+ eq(tracked,!!(good(before)&&good(after)&&before.worker.actor.id===after.worker.actor.id&&view.handoff.ready));
+ images.push({file,phase,tracked,handoff:view.handoff.reason});
+}
+for(const phase of ['warm','cold'])assert(images.some(v=>v.phase===phase&&v.file===(phase==='warm'?'worker.png':'cold-worker.png')));
+for(const path of ['src/civilization/original-village-lumberyards.mjs','src/civilization/ordinary-village-lumberyard.mjs','src/civilization/ordinary-desert-village.mjs','src/civilization/ordinary-reviewed-general-store.mjs','src/age-of-discovery/commerce-settlement.mjs','src/civilization/placement-stage.mjs','src/civilization/workplace-citizen.mjs','src/persistence.mjs','src/civilization/settlement-materializer.mjs','src/main.mjs','src/physics.mjs','src/voxel.mjs','src/terrain-mesh-composition.mjs','src/civilization/ordinary-theater-hill.mjs','src/civilization/stock-settlement-commerce.mjs','src/age-of-integration/private-roster-adoption.mjs']){
+ eq(m.assets['./'+path],sha(read(path)),path+' differs from the reviewed runtime');
+}
+const companionPins={reportSha256:artifacts.report,nativePairSha256:artifacts.pair,manifestSha256:artifacts.manifest};
+assert(verifyCompanionPins(companionPins,readSite));
+for(const k of Object.keys(companionPins))assert(!verifyCompanionPins({...companionPins,[k]:'0'.repeat(64)},readSite));
+const inputs={canonicalId,sourceVersion,artifacts,readArtifact:pin=>{assert(byDigest.has(pin));return byDigest.get(pin);}};
+const itemId='artifice:material:splitwood-slat',actions=[['buy',120],['sell',80],['buy',120]];
+const asTuple=([side,units])=>[side,canonicalId,itemId,1,units];
+// Only this exact canonical two-transaction assertion may differ. No receipt is removed or edited.
+await assert.rejects(stockVerify(inputs),e=>{
+ eq(e.code,'ERR_ASSERTION');eq(e.operator,'deepStrictEqual');
+ eq(e.actual,actions.map(asTuple));eq(e.expected,actions.slice(0,2).map(asTuple));return true;
+});
+const {delivered,cycles}=await extendedVerify(inputs);
+eq(delivered,8);assert(cycles>=8);
+const day=JSON.parse(open('workday').payload),route=w.route.route;
+assert(routePosition(day.movement,route[0],[route.slice(1),route.slice(0,-1).reverse()]));
+eq([r.customerWalk.completed.length,r.walkedIn],[w.customerWalk.length,w.customerWalk.length]);
+eq(w.customerWalk.length,a.customer.course.length);
+assert(!r.customerWalk.blocked);
+for(const [i,{point,reached}] of r.customerWalk.completed.entries()){
+ eq(point,w.customerWalk[i]);const [x,feet,z]=point;
+ assert(reached.onGround&&!reached.creative&&reached.seed===scope.seed);
+ const stop=a.customer.course[i];eq([x,z],[stop.x+.5,stop.z+.5]);assert(Math.abs(stop.feet-feet)<.026);
+ assert(Math.hypot(x-reached.x,z-reached.z)<.14&&Math.abs(feet-reached.feet)<.025);
+ assert(columns.has(Math.floor(x)+','+Math.floor(z)),'Visitor outside full owner access');
+}
+eq([r.customerWalk.completed.at(-1).point[0],r.customerWalk.completed.at(-1).point[2]],[w.route.publicCell[0]+.5,w.route.publicCell[2]+.5]);
+const retreat=w.customerWalk.slice(-5,-1).reverse(),goal=w.route.publicCell.map((x,i)=>x+(i===1?0:.5));
+const returning=[...retreat.slice(0,-1).reverse(),goal],station=route.at(-1);
+function witnessedWalk(walk,planned){
+ assert(!walk.blocked);eq(walk.completed.map(s=>s.point),planned);
+ for(const {point:[x,feet,z],reached:p} of walk.completed){
+  assert(p.onGround&&!p.creative&&p.seed===scope.seed&&Math.hypot(x-p.x,z-p.z)<.14&&Math.abs(feet-p.feet)<.025);
+  assert(columns.has(Math.floor(x)+','+Math.floor(z)));
+ }
+}
+function witnessedDeparture(row,prior){
+ eq([row.prior,row.away,row.off.available,row.off.w.id],[prior,retreat.length,false,w.workerId]);
+ assert(row.off.w.actor.grounded&&row.off.w.completedCycles>prior);
+ witnessedWalk(row.retreat,retreat);
+}
+let previous=r.warm.serving.w.completedCycles;
+eq(r.nextShift,r.workdays[0]);
+for(const row of r.workdays){
+ witnessedDeparture(row,previous);witnessedWalk(row.back,returning);
+ const {w:clerk,p}=row.serving;
+ eq([clerk.id,clerk.intent],[w.workerId,role.intents.rest[0]]);
+ assert(clerk.actor.grounded&&clerk.completedCycles>=row.off.w.completedCycles);
+ assert(Math.hypot(clerk.actor.position[0]-station[0],clerk.actor.position[2]-station[2])<=.18);
+ assert(p.seed===scope.seed&&p.onGround&&!p.creative&&Math.floor(p.x)===Math.floor(goal[0])&&Math.floor(p.z)===Math.floor(goal[2]));
+ previous=clerk.completedCycles;
+ const total=Math.min(previous,8);
+ eq([row.account.stock,row.account.lastSupplyCycle,row.account.wallet,row.account.funds],[total,total,960,1040]);
+}
+eq(r.workdays.at(-1).account,r.paidCapacity);assert(previous>=8&&cycles>=previous);
+witnessedDeparture(r.cold.away,r.cold.restored.completedCycles);
+// Replay the signed aggregate using #618's policy, reservation and inventory readers.
+// The eight founding lots are a lifetime ceiling for these exact yard policies.
+const terms={...redwashTerms,itemId,merchantId:canonicalId,placementVersion:sourceVersion,
+ catalogRevision:'civ:'+role.key+':wares-v1',valuationRevision:'adventure:ad5:'+role.key+'-v1',
+ stockPolicyRevision:role.stockPolicyRevision,stockCapacity:8,stock:0};
+const owner=combinedVillagePlacementScope(scope);
+const placementReference=villagePlacementReceiptReference(scope,geo.placementSha256,'placement');
+const roadReference=villagePlacementReceiptReference(scope,geo.pavingSha256,'road');
+const binding={terms,placementReference};
+function replay(raw){
+ const {result}=gameplayTransition(raw,{kind:'snapshot'},{scope:owner,validateState:validPrivateCivilizationState,
+  readContext:()=>({...owner,actorId,mode:'survival',active:true,writable:true})});
+ assert(result.ok&&result.raw===raw,'Invalid aggregate or receipt chain');
+ const doc=JSON.parse(raw),state=JSON.parse(doc.state),receipts=doc.receipts;
+ eq(receipts.slice(0,3).map(x=>x.request.source),['civ:placement','civ:road','civ:merchant-offer']);
+ assert(receipts.every(x=>x.request.actorId===actorId&&x.request.attemptId===x.claim));
+ const [building,road,offer]=receipts;
+ eq([building.claim,building.request.evidence,building.outcome],[scope.site,placementReference,villageCohortPlacementOutcome(placementReference,open('pair').placement)]);
+ eq([road.claim,road.request.evidence,road.outcome],[scope.site+':road',roadReference,roadReference]);
+ eq([state.settlement,state.merchantOffer,offer.claim,JSON.parse(offer.request.evidence),JSON.parse(offer.outcome)],
+    [scope.site,binding,'offer:'+canonicalId,binding,{kind:'civ-merchant-offer',binding}]);
+ let account={wallet:terms.playerFunds,funds:terms.merchantFunds,stock:0,revision:0},inventory=readPrivateInventory('{}',actorId),pending=null;
+ const deliveries=[],transactions=[];
+ for(let index=3;index<receipts.length;){
+  const x=receipts[index];
+  if(x.request.source==='civ:commerce:restock'){
+   const plan=planSharedMerchantRestock({terms,account,pending,request:x.request});
+   assert(plan,'Stock policy rejected delivery');
+   eq([x.claim,x.outcome],[plan.claim,plan.outcome]);
+   const lot=JSON.parse(x.outcome),previous=account.lastSupplyCycle??0;
+   assert(lot.cycle>previous&&lot.cycle<=8&&lot.quantity===lot.cycle-previous);
+   eq([lot.kind,lot.merchantId,lot.itemId],['adventure-merchant-restock',canonicalId,itemId]);
+   account=plan.account;assert(account.stock<=8);
+   if(deliveries.length>0)eq(r.workdays[deliveries.length-1].account,account);
+   deliveries.push({cycle:lot.cycle,quantity:lot.quantity,remaining:account.stock,revision:x.revision});
+   index++;continue;
+  }
+  const triplet=receipts.slice(index,index+3),[reserve,action,clear]=triplet;
+  eq(triplet.map(x=>x.request.source),['civ:commerce:reserve','civ:commerce:action','civ:commerce:clear']);
+  const i=transactions.length;assert(i<actions.length);
+  const [side,units]=actions[i],trade=r.trades[i],actual=JSON.parse(action.outcome),quote=JSON.parse(action.request.evidence);
+  eq([trade.side,trade.units,trade.actual],[side,units,actual]);
+  eq([actual.kind,actual.side,actual.totalUnits,actual.quantity,actual.merchantId,actual.itemId,actual.currencyRef],
+     ['adventure-trade',side,units,1,canonicalId,itemId,'adventure:coin']);
+  assert(trade.quote.includes(units+' coins — confirm to trade.')&&trade.quote.includes('Splitwood Slat'));
+  if(i===2){eq(r.paidCapacity,account);eq([account.stock,account.lastSupplyCycle],[8,8]);}
+  for(const receipt of triplet){
+   const plan=replayPrivateCommercePending(pending,receipt,receipts[receipt.revision-2],owner);
+   assert(plan,'Invalid reservation/action/clearance');pending=plan.pending;
+  }
+  eq(pending,null);
+  const proposal=planCommerceSettlement(quote,{
+   scope:{...owner,actorId},accessId:canonicalId,currencyRef:terms.currencyRef,catalogRevision:terms.catalogRevision,
+   valuationRevision:terms.valuationRevision,stockPolicyRevision:terms.stockPolicyRevision,mode:'survival',active:true,inReach:true,authorized:true,
+   aggregateRevision:action.request.expectedRevision,stockCapacity:8,balance:account.wallet,merchantFunds:account.funds,
+   inventoryQuantity:inventory.stock[itemId]??0,inventoryCapacity:privateCommerceInventoryCapacity(inventory,itemId,true),
+   quoteInput:{...terms,side,quantity:1,revision:account.revision,stock:account.stock}
+  },request=>request===quote);
+  assert(proposal.ok,proposal.reason);
+  const {playerCurrencyDelta,merchantCurrencyDelta,merchantStockDelta}=proposal.plan;
+  account={...account,wallet:account.wallet+playerCurrencyDelta,funds:account.funds+merchantCurrencyDelta,
+   stock:account.stock+merchantStockDelta,revision:account.revision+1};
+  inventory=replayPrivateCommerceInventory(inventory,action,terms,owner,reserve);
+  assert(inventory,'Invalid inventory transition');
+  eq([trade.merchantAccount,trade.stock],[account,inventory.stock]);
+  assert(trade.worker.id===w.workerId&&trade.worker.actor.grounded&&trade.worker.completedCycles>=account.lastSupplyCycle);
+  transactions.push({side,units,wallet:account.wallet,merchantFunds:account.funds,shelf:account.stock,player:inventory.stock[itemId]??0,revision:action.revision});
+  index+=3;
+ }
+ eq(transactions.length,3);
+ eq(deliveries.length,r.workdays.length+1);
+ eq([account,state.merchantAccount,state.inventory,state.adventure],[r.account,account,inventory,{pendingTrade:null}]);
+ eq([account.wallet,account.funds,account.stock,account.lastSupplyCycle,inventory.stock],[840,1160,7,8,{[itemId]:1}]);
+ eq(merchantRestockQuantity(terms,account.stock,8,9),0);
+ return {ledgerRevisions:doc.revision,deliveries,transactions,maximumShelf:r.paidCapacity.stock,finalAccount:account,playerInventory:inventory.stock,
+  stockCapacity:8,totalDelivered:deliveries.reduce((n,v)=>n+v.quantity,0),cycleNineAdditionalQuantityByStockRule:0};
+}
+const checked=replay(bytes.ledger.toString());
+const controls={
+ 'changed placement':doc=>doc.receipts[0].request.evidence=roadReference,
+ 'changed road':doc=>doc.receipts[1].request.evidence=placementReference,
+ 'wrong merchant version':doc=>{const state=JSON.parse(doc.state);state.merchantOffer.terms.placementVersion='0'.repeat(64);doc.state=JSON.stringify(state);},
+ 'wrong delivery amount':doc=>{const x=doc.receipts.find(x=>x.request.source==='civ:commerce:restock');x.outcome=JSON.stringify({...JSON.parse(x.outcome),quantity:99});},
+ 'altered quote':doc=>{const x=doc.receipts.filter(x=>x.request.source==='civ:commerce:action').at(-1);x.request.evidence=JSON.stringify({...JSON.parse(x.request.evidence),expectedTotalUnits:121});},
+ 'missing final action':doc=>{doc.receipts.splice(-3);doc.revision=doc.receipts.length;},
+ 'invented player stock':doc=>{const state=JSON.parse(doc.state);state.inventory.stock[itemId]=2;doc.state=JSON.stringify(state);},
+ 'altered funds':doc=>{const state=JSON.parse(doc.state);state.merchantAccount.funds--;doc.state=JSON.stringify(state);}
+};
+for(const mutate of Object.values(controls)){
+ const wrong=open('ledger');mutate(wrong);assert.throws(()=>replay(JSON.stringify(wrong)));
+}
+console.log(JSON.stringify({
+ schema:'mythwrought.lane08.three-sale-yard-review.v1',development:head,scope,plot,sourceVersion,
+ contractSha256:g.contractSha256,roleSha256:g.roleSha256,ownerGeometrySha256:g.geometrySha256,
+ pavingBlocks:stage.road.length,ownerColumns:g.columns.distinct,
+ suppliedByRoot:{reservationSha256:go.reservationSha256,selfOwnerReviewSha256:go.selfOwnerReviewSha256,liveOwnerBytesAvailableHere:false},
+ candidateOnly:true,jobReady:false,poolCredit:false,admitted:false,rootVerificationRequired:true,
+ canonicalVerifier:{sha256:stockPin,accepted:false,reason:'The unchanged #618 verifier requires only two paid outcomes and a final wallet of 960. This run has three paid outcomes and a wallet of 840.'},
+ detachedVerifier:{sha256:sha(extension),accepted:true,stockCustodyRetained:true,inputsUnmodified:true},
+ walkedStops:r.walkedIn,worker:w.workerId,completedCyclesAtSave:cycles,reopensAfterWorkday:r.workdays.length,
+ restoredWorkerCycle:r.cold.restored.completedCycles,nextColdCycle:r.cold.away.off.w.completedCycles,...checked,
+ controlledBoots:r.boots.length,suspendedAmbientBirths:true,healthSamples:r.healthChecks.length,
+ playerHealth:100,cacheVerified:true,visualReviewRequired:true,images,frontageRegionsDrawn:front.expected.length,
+ custody:{warmClosedMs:r.warm.closedMs,coldStartedMs:r.cold.startedMs,origin:r.originClosed,launcherSha256:r.custody.launcherSha256,
+  helperSha256:r.custody.helperSha256,coldWorkdayByteIdentical:true,coldLedgerByteIdentical:true},
+ negativeControls:[...Object.keys(controls),...Object.keys(companionPins).map(k=>'changed '+k)],hashes:{...Object.fromEntries(names.map(k=>[files[k],artifacts[k]])),...r.screenshots}
+},null,2));

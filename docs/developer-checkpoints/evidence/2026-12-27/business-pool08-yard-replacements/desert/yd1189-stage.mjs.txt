@@ -1,0 +1,67 @@
+// Private cache stage for the two authorized native pairs. Run only via yd1189-stage.sh.
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { cp, readFile, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { gunzipSync } from 'node:zlib';
+import { bindPendingWriterSources } from './tools/civilization/prestige-qualification-flow.mjs';
+import { openOriginalServiceProduction, writeOriginalServiceProduction } from './tools/civilization/write-original-service-production.mjs';
+import { villageLumberyards } from './src/civilization/original-village-lumberyards.mjs';
+import { openVillagePlacementStage, consecutiveVillageRoadStages } from './src/civilization/placement-stage.mjs';
+const [builder,output]=process.argv.slice(2);
+const sha=b=>createHash('sha256').update(b).digest('hex'),hash=o=>sha(JSON.stringify(o)),eq=assert.deepEqual;
+const area='assets/civilization/ordinary-desert-production';
+assert.equal(process.cwd(),'/workspace/yd1189-shell');
+const priorBytes=await readFile('nonblock-stage-assets.json'),prior=JSON.parse(priorBytes);
+eq(sha(priorBytes),'7fa04c7564b30eaa5a08665a30e968a6bdc447ad671d68f4941e586b348a131f');
+eq(sha(await readFile('src/terrain-mesh-composition.mjs')),'5554e76ca735e0a74a0f8567710bcd95ad19731525cb14049e9e447927f018e2');
+eq(sha(await readFile(area+'/production-approvals.json.gz')),'680cac2ec1dfb4fae2669acaa6593cbfea46a74b7bfa6ba4e84f13692ec76eb0');
+const data=[
+ ['forest','r3:lumberyard:enchanted-forest:small:4','f67ce3e9ec42c6b624cee9dc3f5deac045db4054f764d5479b5e0875086bdf11','7123a1d3555ad471a72e844056ed8107f5346acae17be163f3a19f689265ba5a','ac9c10d0e1ce6cc5d1dd42723882b61471a790c4db9641f252bd345b5ec6f45b','80c7a3540545e5bd2bd56f92275c8784bb389beb0ff139e98e369fca9ca0d89c',56,2],
+ ['desert','r3:lumberyard:desert:medium:3','c0e5d98e016db345b428c3d19e0f1cc927ec76d1b2c23ba2b3015cc9442f5967','5ca3ae0b7b457e81811dd7b1cbcd629399bcdc8b101117174199e360434af4d5','44f0781c3c6010808edb1a1243cd4b5c224a894ba31ebdfde6e42348aaab395b','085e00fcd57accc839079c92efa58ebafaa3ca7794c13aafc636c15bf6e024b8',78,5],
+];
+const roles=[],proof=[];
+for(const [folder,id,version,pairSha,nativeSha,ownerSha,columns,pavers] of data){
+ const bytes=f=>readFile('../yd1182-pack/'+folder+'/'+f+'.json'),j=async f=>JSON.parse(await bytes(f));
+ const role=villageLumberyards.find(r=>r.canonicalId===id&&r.sourceVersion===version);
+ eq(role,await j('role'));eq([role.occupation,role.turns,role.classification],['lumber-worker',0,'village']);
+ eq([sha(await bytes('original-source')),sha(await bytes('pair')),sha(await bytes('native'))],[version,pairSha,nativeSha]);
+ const n=await j('native'),pair=await j('pair'),g=await j('geometry'),contract=await j('contract');
+ eq([hash(contract),g.contractSha256,n.results[0].accepted.publicApproachCourse.contractSha256],Array(3).fill(role.placementContractSha256));
+ eq([g.geometrySha256,g.geometry.road.length,g.columns.paved,g.roleSha256],[ownerSha,columns,pavers,hash(role)]);
+ assert(consecutiveVillageRoadStages(pair.placement,pair.paving,g.scope));
+ const stage=openVillagePlacementStage(pair.paving,g.scope).stage;
+ eq(stage.road,g.pavers);eq(stage.plots,[{canonicalId:id,sourceVersion:version,origin:g.geometry.origin,turns:0}]);
+ eq([n.saveUnchanged,n.site.id,n.results[0].state,sha(pair.placement),sha(pair.paving)],[true,g.scope.site,'native-placement',g.geometry.placementSha256,g.geometry.pavingSha256]);
+ roles.push(role);proof.push({contract,nativeSha});
+}
+const pending=await bindPendingWriterSources({root:process.cwd(),builder:resolve(builder),entries:roles});
+const {builderHead,builderTree}=pending;
+const stock=await openOriginalServiceProduction(area,{builderHead,builderTree});
+eq([builderHead,stock.packet.admissions.length],['adcdef7351e4c18a0129c50624cad4f7889e828b',618]);
+for(const role of roles)assert(!stock.packet.admissions.some(r=>r.canonicalId===role.canonicalId||r.sourceVersion===role.sourceVersion));
+const {catalog,geometry,payloads}=pending.prepareTransfer(stock);
+const placeholder='sha256:'+'0'.repeat(64)+'#pending-installed-run';
+const entries=pending.bound.map((entry,i)=>{
+ const role=roles[i];eq(entry.placement,proof[i].contract);
+ return {...entry,role:role.occupation,classes:[role.classification],turns:role.turns,native:'sha256:'+proof[i].nativeSha+'#'+role.canonicalId,functional:placeholder,originalVisual:placeholder};
+});
+await writeOriginalServiceProduction({output:resolve(output),builderHead,builderTree,catalog,packet:stock.packet,geometry,payloads,candidateOnly:true,entries});
+const decision=JSON.parse(await readFile(resolve(output,'decision.json')));
+eq([decision.status,decision.priorProductionVersions,decision.candidateVersions],['pending-canonical-review',618,2]);
+await cp(resolve(output),area,{recursive:true});
+const release=(await readFile('src/app-update.mjs','utf8')).match(/GAME_RELEASE='([^']+)'/)[1];
+for(const f of ['sw-m5.js','sw-nonblock-stage.js']){
+ const src=(await readFile(f,'utf8')).replaceAll(release,'20261227-private-yd1189-'+hash(roles).slice(0,10))
+ .replace(prior.version,prior.version.replace(/\d+$/,v=>String(Number(v)+1)));
+ await writeFile(f,src);
+}
+for(const args of [[],['--check']])execFileSync(process.execPath,['scripts/ci/build-stage-cache-manifest.mjs',...args],{stdio:'inherit'});
+const manifestBytes=await readFile('nonblock-stage-assets.json'),m=JSON.parse(manifestBytes),fo='./'+area+'/';
+const changed=Object.keys(m.assets).filter(p=>m.assets[p]!==prior.assets[p]).sort();
+const paths=roles.map(r=>fo+'services/'+r.sourceVersion+'.json.gz');
+eq(changed,['./','./index.html','./src/app-update.mjs','./sw-m5.js','./sw-nonblock-stage.js',fo+'catalog-pins.mjs',fo+'catalog.json.gz',fo+'production-approvals.json.gz',...paths].sort());
+eq(Object.keys(prior.assets).filter(k=>!m.assets[k]),[]);
+for(const [i,f] of paths.entries()){const b=await readFile(f);eq(sha(b),m.assets[f]);eq(sha(gunzipSync(b)),roles[i].sourceVersion);}
+console.log(JSON.stringify({head:'0152ac06de78999c377b9f9a6475b3424453b458',builderHead,builderTree,baseManifestSha256:sha(priorBytes),privateManifestSha256:sha(manifestBytes),cacheVersion:m.version,release:(await readFile('src/app-update.mjs','utf8')).match(/GAME_RELEASE='([^']+)'/)[1],decisionSha256:sha(await readFile(resolve(output,'decision.json'))),assetCount:Object.keys(m.assets).length,changed:Object.fromEntries(changed.map(k=>[k,m.assets[k]])),candidateOnly:true,admitted:false},null,2));

@@ -1,0 +1,206 @@
+{
+  "classification": "village",
+  "key": "desert-lumberyard-medium-3",
+  "canonicalId": "r3:lumberyard:desert:medium:3",
+  "biome": "desert",
+  "building": "Desert Lumberyard",
+  "sourceVersion": "c0e5d98e016db345b428c3d19e0f1cc927ec76d1b2c23ba2b3015cc9442f5967",
+  "fingerprint": "5ff3a564",
+  "placementContractSha256": "1d7d3b9412176c2109fb7fbed3614ebff2669533f436b13be8a63348b88376f8",
+  "extents": {
+    "x": 41,
+    "z": 38
+  },
+  "gate": [
+    18,
+    2,
+    37
+  ],
+  "floor": {
+    "asset": "pack1:007",
+    "variant": "lower"
+  },
+  "route": [
+    [
+      8,
+      1.5,
+      12
+    ],
+    [
+      9,
+      1.5,
+      12
+    ],
+    [
+      10,
+      1.5,
+      12
+    ],
+    [
+      11,
+      1.5,
+      12
+    ],
+    [
+      12,
+      1.5,
+      12
+    ],
+    [
+      13,
+      1.5,
+      12
+    ],
+    [
+      14,
+      1.5,
+      12
+    ],
+    [
+      15,
+      1.5,
+      12
+    ],
+    [
+      16,
+      1.5,
+      12
+    ],
+    [
+      17,
+      1.5,
+      12
+    ],
+    [
+      18,
+      1.5,
+      12
+    ],
+    [
+      19,
+      1.5,
+      12
+    ],
+    [
+      20,
+      1.5,
+      12
+    ],
+    [
+      21,
+      1.5,
+      12
+    ],
+    [
+      22,
+      1.5,
+      12
+    ],
+    [
+      22,
+      1.5,
+      11
+    ],
+    [
+      23,
+      1.5,
+      11
+    ],
+    [
+      24,
+      1.5,
+      11
+    ],
+    [
+      25,
+      1.5,
+      11
+    ],
+    [
+      26,
+      1.5,
+      11
+    ],
+    [
+      27,
+      1.5,
+      11
+    ],
+    [
+      28,
+      1.5,
+      11
+    ],
+    [
+      29,
+      1.5,
+      11
+    ],
+    [
+      30,
+      1.5,
+      11
+    ],
+    [
+      31,
+      1.5,
+      11
+    ],
+    [
+      31,
+      1.5,
+      10
+    ],
+    [
+      31,
+      1.5,
+      9
+    ]
+  ],
+  "publicCell": [
+    30,
+    1.5,
+    9
+  ],
+  "fixtures": [
+    {
+      "at": [
+        8,
+        2,
+        13
+      ],
+      "block": 4
+    },
+    {
+      "at": [
+        32,
+        2,
+        9
+      ],
+      "numericId": 170,
+      "orientation": 0
+    }
+  ],
+  "surfaces": {
+    "interior-plastered oasis wind-stopper": [
+      "pack5:079",
+      5
+    ]
+  },
+  "turns": 0,
+  "publicShift": 0,
+  "displayName": "Lumberyard Worker",
+  "occupation": "lumber-worker",
+  "registryGeneration": "civ-desert-lumberyard-medium-3-worker-v1",
+  "intents": {
+    "travel": [
+      "carry-timber-to-freight",
+      "return-to-log-racks"
+    ],
+    "rest": [
+      "load-freight-stock",
+      "sort-log-racks"
+    ]
+  },
+  "stockPolicyRevision": "adventure:ad6:desert-lumberyard-medium-3-workday-v1"
+}

@@ -1,0 +1,25 @@
+// Local, read-only status of the ongoing optional cold movement observation.
+// The page and isolated launch belong to this one local Playwright job.
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {setTimeout as delay} from 'node:timers/promises';
+const pid=11004,src=fs.readFileSync('/proc/'+pid+'/cmdline','utf8').split('\0');
+assert.equal(src[1],'tests/yd1189-actual.mjs');assert.equal(src.at(-2),'/workspace/yd1189-live-forest');
+const path='http://127.0.0.1:9229/json/list';
+if(!await fetch(path).catch(()=>null)){process.kill(pid,'SIGUSR1');await delay(360);}
+const [target]=await(await fetch(path)).json();assert(target.url.endsWith('yd1189-actual.mjs'));
+const ws=new WebSocket(target.webSocketDebuggerUrl);
+await new Promise(ok=>ws.onopen=ok);
+const expression=`(async()=>{
+ const {chromium}=process.getBuiltinModule('module').createRequire(process.cwd()+'/tests/yd1189-actual.mjs')('playwright');
+ const [context]=[...chromium._contexts], [page]=context.pages();
+ if(!page.url().endsWith('/?alpha-preview')) throw Error('Not the live local game');
+ return page.evaluate(()=>{
+  const t=window.__mythwroughtTest;
+  return {ms:Date.now(),online:navigator.onLine,health:t.mobStatus()?.health,pose:t.m5ObservedPose(),worker:t.ordinaryVillageWorkday('lumber-worker','civ:surface-v1:22403:39:-11'),q:t.prestigeQualificationEcologyStatus(),recent:window.yardObservations.slice(-4),chunks:t.snapshot().chunks,gl:t.gpuUploadFaults()};
+ });
+})()`;
+const message=await new Promise(ok=>{ws.onmessage=e=>ok(JSON.parse(e.data));ws.send(JSON.stringify({id:1,method:'Runtime.evaluate',params:{expression,awaitPromise:true,returnByValue:true}}))});
+ws.close();
+if(message.result?.exceptionDetails)throw Error(message.result.exceptionDetails.exception.description);
+console.log(JSON.stringify(message.result.result.value,null,2));

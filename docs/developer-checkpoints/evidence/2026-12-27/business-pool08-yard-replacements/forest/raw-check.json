@@ -1,0 +1,139 @@
+{
+  "schema": "mythwrought.lane08.raw-custody-check.v1",
+  "reportSha256": "f7e51374e776b2a94f26ab4e257425c368d37731e11e6422e729ebabdbf20006",
+  "runnerSha256": "65f21e1eff17ed177b5cb5b2328a70337105fcefc0950945b4987620cf749a78",
+  "verifiedHistory": {
+    "sha256": "c6882857dbb46a49fdc813423195c93a696b0619243fde37aa447615f9fe1a2c",
+    "rows": [
+      {
+        "id": 1,
+        "url": "http://127.0.0.1:40587/preboot",
+        "visitUs": 1798358757056450,
+        "core": 1
+      },
+      {
+        "id": 2,
+        "url": "http://127.0.0.1:40587/?alpha-preview",
+        "visitUs": 1798358771572649,
+        "core": 1
+      },
+      {
+        "id": 3,
+        "url": "http://127.0.0.1:40587/?alpha-preview",
+        "visitUs": 1798359156511137,
+        "core": 1
+      }
+    ]
+  },
+  "verifiedSessions": [
+    {
+      "name": "Session_13442832359161182",
+      "bytes": 16092,
+      "sha256": "40fb3918fa64bf84ffc5943f200d948fa3789181ada19093d6fa53d77e344d55",
+      "visits": [
+        "http://127.0.0.1:40587/preboot",
+        "http://127.0.0.1:40587/?alpha-preview"
+      ]
+    },
+    {
+      "name": "Session_13442832758702086",
+      "bytes": 18601,
+      "sha256": "85685fdd5a94ecffc823190b3a74407ac4f7edbf37f0a4e695866db4a2cc04c0",
+      "visits": [
+        "http://127.0.0.1:40587/?alpha-preview"
+      ]
+    }
+  ],
+  "timesFromOriginalCustody": true,
+  "baseManifest": "7fa04c7564b30eaa5a08665a30e968a6bdc447ad671d68f4941e586b348a131f",
+  "privateManifest": "4f4a1111b42b7816380529fd0d51ae64b5138a093d0acbae2e5653982465aa9e",
+  "changed": [
+    "./",
+    "./assets/civilization/ordinary-desert-production/catalog-pins.mjs",
+    "./assets/civilization/ordinary-desert-production/catalog.json.gz",
+    "./assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+    "./assets/civilization/ordinary-desert-production/services/c0e5d98e016db345b428c3d19e0f1cc927ec76d1b2c23ba2b3015cc9442f5967.json.gz",
+    "./assets/civilization/ordinary-desert-production/services/f67ce3e9ec42c6b624cee9dc3f5deac045db4054f764d5479b5e0875086bdf11.json.gz",
+    "./index.html",
+    "./src/app-update.mjs",
+    "./sw-m5.js",
+    "./sw-nonblock-stage.js"
+  ],
+  "production": "pending-canonical-review",
+  "workerId": "civ:surface-v1:22403:39:-11:enchanted-forest-lumberyard-small-4:lumber-worker",
+  "routeStops": 31,
+  "warm": {
+    "actors": [
+      "mob-hab-1"
+    ],
+    "grounded": 188,
+    "intents": [
+      "carry-timber-to-freight",
+      "load-freight-stock",
+      "return-to-log-racks",
+      "sort-log-racks"
+    ],
+    "cycle": 8
+  },
+  "cold": {
+    "actors": [
+      "mob-hab-2"
+    ],
+    "grounded": 91,
+    "intents": [
+      "load-freight-stock",
+      "return-to-log-racks",
+      "sort-log-racks",
+      "carry-timber-to-freight"
+    ],
+    "cycle": 9
+  },
+  "walkDays": [
+    {
+      "prior": 1,
+      "off": 2,
+      "return": 2,
+      "shelf": 2
+    },
+    {
+      "prior": 2,
+      "off": 3,
+      "return": 3,
+      "shelf": 3
+    },
+    {
+      "prior": 3,
+      "off": 4,
+      "return": 4,
+      "shelf": 4
+    },
+    {
+      "prior": 4,
+      "off": 5,
+      "return": 5,
+      "shelf": 5
+    },
+    {
+      "prior": 5,
+      "off": 6,
+      "return": 6,
+      "shelf": 6
+    },
+    {
+      "prior": 6,
+      "off": 7,
+      "return": 7,
+      "shelf": 7
+    },
+    {
+      "prior": 7,
+      "off": 8,
+      "return": 8,
+      "shelf": 8
+    }
+  ],
+  "coldLedgerAndWorkday": true,
+  "coldStartMs": 8880.018584999954,
+  "acceptedByRoot": false,
+  "poolCredit": false
+}
